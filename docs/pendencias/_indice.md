@@ -117,12 +117,12 @@ recebem registro quando gerada a decisao (evidencia de que ja funciona / escopo 
 |---|---|---|---|
 | hig-05 | `no-unused-vars` desligado no ESLint escondia fiacao abandonada: abas "Itens"/"Docs" e upload do contrato em branco, `isMobile`/`FornecedorMobileCard` orfaos, `linkedOrders`/`loading` nunca renderizados | CONCLUIDO (PR #494 + PR #495) | `ContractDetailsModal.tsx` (abas `items`/`docs` + upload por input de arquivo), `Fornecedores.tsx` (cartao mobile), `eslint.config.js` (`"@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }]`) |
 
-## Edges orfas restantes (EDG-07) -- decisao pendente do dono
+## Edges orfas restantes (EDG-07) -- decisao pendente do dono (2 itens: edg-07a e edg-07b)
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
 | edg-07a | `workflow-engine` nao e chamada pelo front, por cron, por funcao SQL nem por outra edge. NAO foi apagada: `deploy_edge_functions_promo_supply.sh:111-118` a lista em `CRITICAL_FNS` e ha teste de fuzzing e de carga apontando para ela | PENDENTE (ligar ou remover, so com o dono) | `deploy_edge_functions_promo_supply.sh:111-118` |
-| edg-07b | `fiscal-orchestrator` nao e chamada por nenhuma das quatro vias de invocacao | PENDENTE (ligar ou remover, so com o dono) | `supabase/functions/fiscal-orchestrator/index.ts` |
-| edg-07c | `maintain-partitions` nao e chamada por nenhuma das quatro vias; a manutencao de particoes hoje roda por funcao SQL | PENDENTE (ligar ou remover, so com o dono) | `supabase/functions/maintain-partitions/index.ts` |
+| edg-07b | `fiscal-orchestrator` nao e chamada por nenhuma das quatro vias de invocacao. Conferido em 12/12: unico produtor de `fiscal_events`, mas as 10 linhas da tabela em producao sao seed (`id = aaaaaaaa-30xx-…`, todas de 05-06/08) e nenhum trigger de `public` chama a edge. A emissao fiscal real da Promo e o Bling ERP (skill `bling-erp-integration`), por isso ligar esta edge seria construir um emissor concorrente — decisao de negocio, nao de codigo | PENDENTE (ligar ou remover, so com o dono) | `supabase/functions/fiscal-orchestrator/index.ts`, `src/pages/admin/FiscalDashboard.tsx` |
+| edg-07c | ~~`maintain-partitions` nao e chamada por nenhuma das quatro vias~~ **CORRIGIDO 12/12: a edge ESTA ligada na UI** — `ManutencaoParticoesCard.tsx:33` faz `functions.invoke("maintain-partitions")` e o card e renderizado em `CronHeartbeatsPanel.tsx:181`. Item estava errado no ledger; nao remover a edge nem o card | RESOLVIDO (item nao procedia; nada a fazer) | `src/pages/admin/ManutencaoParticoesCard.tsx:33`, `src/pages/admin/CronHeartbeatsPanel.tsx:181` |
 | edg-07d | `send-push-notification` estava completa e sem chamador: o front gravava `push_subscriptions` e nada enviava | CONCLUIDO (etapa 174: `maybeSendPush` em `_shared/notifications.ts` + canal interno autenticado por `CRON_SECRET` na edge, sem duplicar o in-app) | `supabase/functions/_shared/notifications.ts`, `supabase/functions/send-push-notification/index.ts` |
 
 ## Alçada da solicitação de compra (DD-135) -- parada por decisão do dono
@@ -206,4 +206,88 @@ hoje seria regressão. Registro para nenhum agente repetir a leitura de 21/11 ao
 
 Antes de retomar 5.1b/5.4: elas exigem remover tabela e edge em produção (DDL, regra 8) e só fazem
 sentido depois de o PIM cobrir SPOT no fluxo de compra — hoje o `spot-api` ainda é a fonte de
-`spot_produtos`. Não é trabalho de "limpeza": é mudança de arquitetura.
+`spot_produtos`. Não é trabalho de "limpeza": é mudança de arquitetura.## Espelhos Singu e Gifts: as duas rotinas nunca aplicaram um lote (diagnostico 12/12/2026)
+
+Os alertas HIGH `SYSTEM_ERROR` de 12/12 em `system_alerts` não eram lentidão nem instabilidade do
+fornecedor: eram dois defeitos determinísticos, cada um derrubando 100% dos lotes.
+
+| Item | Estado | Fonte |
+| --- | --- | --- |
+| esp-singu-record | `aplicar_espelho_singu_fornecedores` estourava `record "r" has no field "id"` no **primeiro item de todo lote**: o record `r` é tipado pela lista do `SELECT` do `FOR`, que não trazia `id` nem `inserido`, e o `RETURNING ... INTO r.id, r.inserido` falhava. Produção em 12/12: 0 fornecedores `origem='singu'`, 1 execução do job 169 (05:10 UTC) e 2 alertas HIGH. Corrigido na PR **#1075** (colunas `NULL::uuid AS id` e `false AS inserido` na lista do SELECT) | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql:143` / `20261212210000_fix_espelhos_lote.sql` |
+| esp-gifts-tenant | `aplicar_espelho_gifts_produtos` resolvia tenant só por `tenants.organization_id`. Chamador que manda o id do tenant recebia `empresa 39838251-... nao tem tenant vinculado` (alertas de 04:05 UTC). Corrigido na **#1075**: aceita `organization_id` **ou** `tenant_id` e normaliza `p_organization_id` para o `organization_id` da empresa antes de gravar. Organização inexistente continua levantando exceção | `20261206300000_produtos_espelho_gifts.sql` / `20261212210000_fix_espelhos_lote.sql` |
+| esp-cron-gifts | Job 170 (`sincronizar-produtos-gifts`, `0 6 * * *`) é recente e tem **0 execuções** em `cron.job_run_details`; a falha das 04:05 veio de chamador externo, não do cron. Primeira rodada válida é a de 06:00 UTC depois do merge da #1075 | `cron.job` 170 / `cron.job_run_details` |
+
+Verificação da #1075: Postgres 17 descartável, reproduzindo produção (`ERROR: record "r" has no field "id"`)
+e confirmando o comportamento corrigido (1º lote `inseridos=1`, 2º `atualizados=1`, CNPJ inválido vira NULL,
+Gifts com `tenant_id` grava `organization_id` da empresa). **DDL: aguarda merge do dono (regra 8).**
+
+## Quatro PRs presas por guard herdado (12/12/2026)
+
+`Suites e documentacao gerada` reprovava o `main` desde 12/12 00:41 porque `docs/mapa/MATRIZ_EDGE_TABELA.md`
+estava defasado depois de `sincronizar-produtos-gifts` parar de usar `.from('audit_logs')`. O `main` foi
+corrigido pela **#1073** (12/12 05:13), mas quatro PRs abertas antes disso **herdam o `.md` velho** e
+continuam vermelhas mesmo com código correto — nenhuma delas toca a matriz:
+
+| PR | Branch | O que falta |
+| --- | --- | --- |
+| #1069 | `claude/chore-sync-kit-eventos-261212-0054` | rebase em `main` (kit `promo-tarefas` 0.3.1 → 0.14.0) |
+| #1062 | `automation/types-sync` | rebase em `main` (`types.ts` derivado do banco, gerado por bot) |
+| #1061 | `claude/infra-prova-sql-ci-261211-2340` | rebase em `main` (prova SQL RB-013 no CI, regra 8) |
+| #1064 | `copilot/chore-higiene-fk-updated-at-1212` | **rebase já feito em 12/12 05:3x** (`d66e593e4`); só aguarda merge (DDL, regra 8) |
+
+Regra 6 dos agentes proíbe rebase/push em branch de outro agente: as três primeiras só destravam com o
+agente dono delas (ou o dono do projeto) rodando o rebase. Mergear sem rebase **regride o `main`**, porque
+o squash leva o `.md` velho do branch de volta.
+
+## Alcada DD-135: função pronta, ligação não é código (12/12/2026)
+
+`src/features/aprovacoes/alcadaSolicitacao.ts` (PR #984, 37 casos de teste) implementa a regra de
+12/12 do dono — faixas de valor, escalonamento por tempo, exceções de evento e pedido repetido. **Nenhum
+caminho de produção a importa**: o único importador é o próprio teste.
+
+Não é trabalho abandonado, é dado que falta:
+
+- o mecanismo já existe e é configurável na UI (`ApprovalRuleModal.tsx`, `useApprovalRules.ts`,
+  `DynamicApprovalMatrix.tsx`), com a tabela `approval_rules` (`valor_min`, `valor_max`, `aprovadores`,
+  `tempo_limite_horas`, `escalacao_automatica`, `niveis_aprovacao`);
+- em produção `approval_rules` tem **1 linha** (catch-all 0..999999999, 24 h, 1 aprovador = primeiro admin);
+- `user_roles` só tem `admin` (5) e `buyer` (7): **não existe** `coordenador_compras`, `diretor` nem `socio`.
+
+Ligar o DD-135 exige decidir **quem** ocupa cada papel na empresa — não é inferível do banco. O caminho
+técnico é: estender os valores aceitos em `user_roles.role`, marcar as pessoas na tela de usuários,
+cadastrar as 4 faixas em Aprovações → Regras e, se o papel for usado em `aprovadores`, ensinar
+`src/hooks/approvalAprovadores.ts` a resolver `papel` → usuários da empresa. Enquanto o papel não existir,
+substituir a regra catch-all por faixas **sem aprovador** trava toda compra — por isso a #984 ficou só com a
+função pura.
+
+## PRs antigas fechadas com prova byte a byte (12/12/2026)
+
+As seis PRs de 07-08/12 que apareciam `UNKNOWN`/em conflito foram revalidadas por **sha de blob git**
+(o mesmo objeto, não "parece igual"). Todas já estavam na `main`; o único resto de diff era o contador de
+migrations do `AGENTS.md`, que é dinâmico.
+
+| PR | Migration/arquivo | Prova |
+|---|---|---|
+| #972 | `20260108000000_baseline_tabelas_legadas_sem_create.sql` | blob idêntico ao da `main` |
+| #916 | `20261207290000_numeracao_sequencial_atomica.sql` | blob idêntico; `assign_numero_sequencial` + `trg_assign_numero_sequencial` existem em `cotacoes` e `pedidos` |
+| #873 | `20261207040000_trava_orcamento_no_update.sql` + `orcamentoTravaNoUpdate.test.ts` | blobs idênticos; as 20 linhas de `NovaSolicitacaoModal.tsx` estão todas na `main` (0 faltando) |
+| #872 | `20261207030000_approval_workflows_escrita_por_papel.sql` | blob idêntico; `approval_workflows_manage_tenant` não existe mais em `pg_policies` |
+| #867 | `20261206280000_remove_cron_expiracao_duplicado.sql` | renumerada na integração para `20261209000000_…` (mesmo SQL, cabeçalho diz que veio da #867) + `20261213000000_ledger_…`; em produção 4 crons casam "expir" e nenhum par chama a mesma edge |
+| #918 | `20261207123000_rls_approval_workflows_exige_papel.sql` | **superada** pela #872, mais completa: esta fazia `ALTER POLICY … WITH CHECK`, mas a policy que ela altera foi **dropada** — hoje falharia com `policy does not exist`. A intenção (escrita só por admin/coordenador) está em produção |
+
+## Branches sem PR: nenhuma perdeu trabalho (12/12/2026)
+
+Conferido por blob sha (`git rev-parse <branch>:<arquivo>` × `origin/main:<arquivo>`), não por título:
+
+| Branch | Situação |
+|---|---|
+| `claude/fix-react-compiler-warnings-261211-1109` | **incorporada** — os 7 arquivos (inclusive `eslint.config.js`) têm blob idêntico ao da `main` |
+| `copilot/fix-fill-tenant-sem-org-1212` | **incorporada** — `20261213002000_fill_tenant_sem_coluna_organization_id.sql` com sha256 idêntico ao da `main` |
+| `copilot/chore-triagem-set-state-effects-1212` | **incorporada e defasada** — a triagem das 110 linhas está na `main`; a branch é que não tem a anotação "**Corrigido**" que a `main` já recebeu |
+| `copilot/fix-dashboard-compradores-dep-1213` | **incorporada** — `ComprasDashboard.tsx` com blob idêntico; a anotação de triagem também já está na `main` |
+| `automation/types-sync` | **órfã resgatada** — a linha `p_ids_catalogo?: Json` não estava na `main`; adotada na **#1077** |
+| `automation/inventario-estado` | gerada pelo bot de inventário; conteúdo regerado a cada rodada, nada a resgatar |
+| `contexto` | 859 commits automáticos `chore(contexto) … [skip ci]` do bot; nada a resgatar |
+
+Nenhuma branch de outro agente foi apagada: a regra do dono é preservação, e o valor de auditoria de cada
+uma é maior do que o custo de mantê-la.
