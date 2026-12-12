@@ -37,10 +37,12 @@ Cadeia `Atom` -> `Molecule` -> `Organism`, mais `EliteFormField`:
 Os tres so se referenciam entre si; **nenhuma tela os usa**. Sao um esqueleto de design system sem conteudo de
 dominio — ligar isso a uma tela seria criar UI vazia para justificar codigo.
 
-**`EliteFormField` tem defeito e por isso nao foi ligado.** A borda de foco animada esta num `motion.div` com
-`whileFocus` (linha 61). Um `div` nunca recebe foco — so o `input` recebe — entao o efeito **nunca dispara**.
-Existem 8 formularios que poderiam usa-lo; aplicar em todos espalharia um bug e nao um recurso. Para ligar, a
-borda precisa ser controlada por `:focus-within` ou por um `onFocus`/`onBlur` no proprio input.
+**`EliteFormField` ja nao tem o defeito deste documento - outro agente corrigiu.** A borda de foco animada
+estava num `motion.div` com `whileFocus`, que nunca dispara em `div`; hoje o componente guarda o foco em estado
+(`src/components/molecules/EliteFormField.tsx:34`) alimentado por `onFocus`/`onBlur` do `Input` real (`:66-68`) e
+anima a borda por `width` (`:72-76`). Corrigido, ele continua **orfao**: nenhuma tela o importa, so o teste.
+A decisao de nao ligar por "ja existe" se mantem - adotar nos 8 formularios e uma melhoria de UI opcional, nao
+um resgate de recurso perdido.
 
 ## Duplicado inferior — nao ligar
 
@@ -116,7 +118,7 @@ varredura de importadores. Baseline regravada com os 10 orfaos reais.
 |---|---|---|
 | `ui/indicators/PriorityIndicator.tsx` | ligado de verdade em `compras/PendingApprovalsList.tsx` | removido da baseline |
 | `ui/indicators/StepAndHealth.tsx` (`HealthCheck`) | ligado de verdade em `pages/admin/ERPConnections.tsx` | removido da baseline |
-| `molecules/EliteFormField.tsx` | continua orfao: so teste importa | fica na baseline (defeito de `whileFocus` documentado acima) |
+| `molecules/EliteFormField.tsx` | continua orfao: so teste importa (defeito de `whileFocus` **ja corrigido** no componente) | fica na baseline: nenhuma tela o usa |
 | `ui/indicators/ProgressAndTrend.tsx` | continua orfao: `TrendIndicator` usado, `ProgressStatus` so em teste | fica na baseline |
 | `ui/chart.tsx` | **novo orfao**: wrapper shadcn de recharts com zero importador; as telas de compras usam `recharts` direto (10 arquivos) | fica na baseline: primitivo de biblioteca |
 | `ui/indicators/StatusIndicator.tsx` | **novo orfao**: badge de status com `statusConfigs` (13 estados) e teste proprio; so o teste importa | fica na baseline: pronto, aguarda tela com semantica de status |
