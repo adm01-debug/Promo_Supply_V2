@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): sincronizar types.ts com o banco [auto] (#1077)",
+   "docs(pendencias): registra adoção do kit promo-tarefas e reconcilia o plano de catálogo (#1072)",
+   "docs(mapa): regenera a matriz edge x tabela (#1073)",
    "feat(fornecedores): WhatsApp do fornecedor abre no Zapp, nao no celular pessoal (#1071)",
-   "fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)",
-   "docs(lint): triagem dos 66 avisos set-state-in-effect e dos 6 exhaustive-deps (#1067)",
-   "fix(tenant): trigger de tenant funciona em tabela sem organization_id (#1065)",
-   "feat(auth): verifica assinatura da passkey e reativa o login (#1063)"
+   "fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)"
   ]
  },
  "pr_template": null,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46c62e4eadf85aa89b1107c0b1971c16ee885a50` (2026-12-12T01:27:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c8a574de7e5caebf0c477845e0908210f456cabc` (2026-12-12T03:50:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2135 |
 | arquivos_codigo | 1330 |
-| linhas_codigo | 245883 |
+| linhas_codigo | 245884 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -354,21 +354,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- AGENTS.md (57)
-- docs/auditoria-revalidacao-2026-11-29.md (20)
-- src/pages/admin/alertRunbooks.ts (16)
-- src/integrations/supabase/types.ts (14)
+- AGENTS.md (54)
+- docs/auditoria-revalidacao-2026-11-29.md (19)
+- src/pages/admin/alertRunbooks.ts (15)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (13)
+- src/integrations/supabase/types.ts (13)
 - docs/pendencias/_indice.md (12)
-- src/pages/admin/__tests__/alertRunbooks.test.ts (12)
-- src/pages/cotacao/Cotacao.tsx (12)
-- bun.lock (11)
-- package-lock.json (11)
-- package.json (11)
-- src/pages/pedidos/PedidoDetailsDialog.tsx (11)
-- src/pages/auth/Auth.tsx (10)
-- src/pages/historico/HistoricoProdutosTab.tsx (10)
-- docs/qa/baseline-orfaos-componentes.json (9)
+- src/pages/admin/__tests__/alertRunbooks.test.ts (11)
+- src/pages/cotacao/Cotacao.tsx (11)
+- bun.lock (10)
+- package-lock.json (10)
+- package.json (10)
+- src/pages/pedidos/PedidoDetailsDialog.tsx (10)
+- src/pages/auth/Auth.tsx (9)
+- src/pages/historico/HistoricoProdutosTab.tsx (9)
+- docs/qa/baseline-orfaos-componentes.json (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -441,6 +441,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-12 `c8a574d` chore(db): sincronizar types.ts com o banco [auto] (#1077)
+- 2026-12-12 `9f51354` docs(pendencias): registra adoção do kit promo-tarefas e reconcilia o plano de catálogo (#1072)
+- 2026-12-12 `c70e04f` docs(mapa): regenera a matriz edge x tabela (#1073)
 - 2026-12-12 `46c62e4` feat(fornecedores): WhatsApp do fornecedor abre no Zapp, nao no celular pessoal (#1071)
 - 2026-12-11 `fa69512` fix(dashboard): comprador do card de urgencias atualiza quando o RPC responde depois (#1068)
 - 2026-12-11 `9a21908` docs(lint): triagem dos 66 avisos set-state-in-effect e dos 6 exhaustive-deps (#1067)
@@ -453,9 +456,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-11 `bef081d` fix(db): escrita sem sessao resolve tenant e auditoria volta a gravar (#1058)
 - 2026-12-11 `2688746` fix(espelho-gifts): grava tenant_id na aplicacao do espelho (#1057)
 - 2026-12-11 `776f781` fix(gifts): sincroniza com as tabelas reais do PIM (#1056)
-- 2026-12-11 `168d967` infra(banco): adota o kit de eventos RB-004 — o Supply passa a poder receber e publicar evento (#1054)
-- 2026-12-11 `499c406` feat(gifts): espelho de produtos e técnicas do PIM Gifts V4 → Supply (#1055)
-- 2026-12-11 `71762eb` feat(singu): espelho de fornecedores Singu V2 no Supply (DDL-GATED) (#1052)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

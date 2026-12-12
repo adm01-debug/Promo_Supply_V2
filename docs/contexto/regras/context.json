@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "46c62e4eadf85aa89b1107c0b1971c16ee885a50",
+  "sha": "c8a574de7e5caebf0c477845e0908210f456cabc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-12 04:47 UTC",
+  "generated_at": "2026-12-12 07:31 UTC",
   "files_total": 2136,
   "code_files": 1949,
-  "code_lines": 309574,
+  "code_lines": 309575,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "5b646f3acc65243c",
+ "facts_hash": "5ef8127e23d85842",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -40860,7 +40860,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 10477,
+   "lines": 10478,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -135139,7 +135139,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10418,
+   "lines": 10419,
    "exports": [
     "type Json",
     "type Database",
@@ -158174,10 +158174,38 @@
   }
  },
  "git": {
-  "sha": "46c62e4eadf85aa89b1107c0b1971c16ee885a50",
+  "sha": "c8a574de7e5caebf0c477845e0908210f456cabc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "c8a574d",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1077)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
+   {
+    "sha": "9f51354",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra adoção do kit promo-tarefas e reconcilia o plano de catálogo (#1072)",
+    "files": [
+     "docs/agentes/catalogo-e-fornecedores.md",
+     "docs/pendencias/_indice.md"
+    ]
+   },
+   {
+    "sha": "c70e04f",
+    "date": "2026-12-12",
+    "author": "adm01-debug",
+    "subject": "docs(mapa): regenera a matriz edge x tabela (#1073)",
+    "files": [
+     "docs/mapa/MATRIZ_EDGE_TABELA.md"
+    ]
+   },
    {
     "sha": "46c62e4",
     "date": "2026-12-12",
@@ -158469,54 +158497,6 @@
      "src/components/compras/__tests__/comparadorUsaCatalogoPim.test.tsx",
      "src/pages/sourcing/RFxCreate.tsx"
     ]
-   },
-   {
-    "sha": "27e462a",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "feat(pagamentos): Supply recebe pagamento.efetuado e guarda o comprovante da OC uma vez so (RB-013) (#1028)",
-    "files": [
-     "deploy_edge_functions_promo_supply.sh",
-     "docs/agentes/deploy.md",
-     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-     "scripts/ci/scripts-operacionais.unit.mjs",
-     "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
-     "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
-     "src/hooks/useComprovantesFornecedor.ts",
-     "src/pages/pedidos/PedidoDetailsDialog.tsx",
-     "supabase/config.toml",
-     "supabase/functions/eventos-inbox/index.ts",
-     "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
-     "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
-     "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
-     "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql",
-     "supabase/tests/sql/comprovante_fornecedor.sh",
-     "supabase/tests/sql/comprovante_fornecedor.stub.sql",
-     "supabase/tests/sql/comprovante_fornecedor.test.sql"
-    ]
-   },
-   {
-    "sha": "74a7fd8",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(devolucoes): leitura sem empresa vinculada falha em vez de consultar tenant zero (#1038)",
-    "files": [
-     "src/hooks/useDevolucoes.ts"
-    ]
-   },
-   {
-    "sha": "efd9dcd",
-    "date": "2026-12-11",
-    "author": "adm01-debug",
-    "subject": "fix(kpis): tail spend passa a medir cauda longa e limiar de melhor preco deixa de ser numero solto (#1037)",
-    "files": [
-     "src/components/compras/BuyerPerformancePanel.tsx",
-     "src/hooks/__tests__/executiveDashboardDerive.test.ts",
-     "src/hooks/executiveDashboardDerive.ts",
-     "src/hooks/useBuyerPerformanceData.ts",
-     "src/hooks/useExecutiveDashboardData.ts",
-     "src/lib/comprasKpis.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -158533,27 +158513,19 @@
     5
    ],
    [
+    "src/integrations/supabase/types.ts",
+    4
+   ],
+   [
+    "docs/agentes/catalogo-e-fornecedores.md",
+    4
+   ],
+   [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
     4
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "docs/agentes/catalogo-e-fornecedores.md",
-    3
-   ],
-   [
     "supabase/functions/sincronizar-produtos-gifts/index.ts",
-    3
-   ],
-   [
-    "deploy_edge_functions_promo_supply.sh",
-    3
-   ],
-   [
-    "supabase/config.toml",
     3
    ],
    [
@@ -158569,16 +158541,24 @@
     2
    ],
    [
-    "eslint.config.js",
+    "deploy_edge_functions_promo_supply.sh",
     2
    ],
    [
-    "src/hooks/useDevolucoes.ts",
+    "supabase/config.toml",
+    2
+   ],
+   [
+    "eslint.config.js",
     2
    ],
    [
     "docs/auditoria-revalidacao-2026-11-29.md",
     2
+   ],
+   [
+    "docs/pendencias/_indice.md",
+    1
    ],
    [
     "src/components/fornecedores/FornecedorMobileCard.tsx",
