@@ -125,6 +125,18 @@ Os 2 casos "PIM ja tem imagem" da medicao anterior **saem do criterio**: consult
 `images` vazio e `primary_image_url` nulo em todos e `description` vazia em 5 de 6; conferindo os mesmos 6 no
 Supply, o padrao e **identico** (`P@12214` tem descricao nos dois, os outros 5 nao tem nos dois). O espelho
 esta fiel tambem na descricao: o vazio e do PIM, nao do mapa de campos.
+
+### Os 12 produtos `origem='manual'` nao podem ser "limpos"
+
+`produtos` ativos por origem (12/12 20:28): `gifts` 8094 (141 sem imagem), `manual` **12** (todos sem imagem,
+`gifts_sincronizado_em` nulo). Os 12 sao a seed de 05/08/2026 (`CAN-001`, `TI-001`, `MOCH-001`...,
+`created_by` nulo, `gifts_product_id` nulo): nao existem no PIM e por isso nunca recebem midia.
+
+Nao sao descartaveis: **8 `solicitacoes`** apontam para eles, e ha 24 linhas de `estoque` presas aos mesmos
+ids (`pedido_itens`, `produto_fornecedores`, `repurchase_suggestions` = 0). Desativar ou apagar quebra o
+historico dessas 8 solicitacoes. Ficam como estao: `origem='manual'` ja os mantem fora do espelho, e as telas
+de catalogo/compras leem a view do PIM (`v_compras_catalogo`), nao `produtos`.
+
 ## Branches: nenhuma perdeu trabalho (auditoria byte a byte, 12/12/2026)
 
 Pergunta do dono: nenhum trabalho de outro agente em nenhuma branch pode ser perdido. Auditadas as **28
