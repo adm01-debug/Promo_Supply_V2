@@ -72,9 +72,14 @@ Consequências para quem mexer em `supabase/functions/sincronizar-cadastros-sing
   no Singu e as 4 páginas em série consumiam 60 s dos 120 s de `timeout_milliseconds` do cron (rodada
   medida: 68 s, `leitura_ms 60485`). A primeira página traz o `count` e define quantas faltam; sem `count`
   a leitura volta a ser em série, e uma página curta encerra a rodada;
+- a passada de inativação **não refaz o upsert**: ela só resolve os ids que vieram no lote e roda o
+  UPDATE. Reexecutar o upsert dos 1944 fornecedores nessa chamada custava ~6,5 s medidos em produção
+  (12/12/2026) e estourava o `statement_timeout`, desfazendo a transação inteira — a inativação
+  simplesmente não acontecia e o fornecedor removido do Singu seguia selecionável;
 - toda rodada grava trilha em `audit_logs` (`entity_id = 'espelho_singu'`, com `metadata.sucesso`
   separando o que deu certo do que falhou). Sem essa trilha, uma rodada 500 por `statement_timeout` do
   Singu deixava o espelho parecendo fresco — foi o que aconteceu em 2 das 4 rodadas de 12/12/2026.
+
 
 ## Vale para todos os fornecedores
 
