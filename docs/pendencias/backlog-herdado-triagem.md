@@ -194,13 +194,44 @@ limpa, o conteudo ja esta la. Onde a reversao falha por drift, cada ponto foi co
 | Branch | Situacao |
 |---|---|
 | `copilot/chore-residuo-refatoracoes-261212-0800` | o **codigo todo** esta na `main` (`src/main.tsx:41` chama `performanceMonitor.initAll()`, `Contratos.tsx:233-235` tem o estado vazio, `HistoricoProdutosTab.tsx:56` tem `aria-label`, `Contratos.vazio.test.tsx` existe, `ComprasDashboard` sem os imports mortos). Faltava so o registro de QA em `docs/qa/05-PROGRESSO.md` - recuperado neste PR |
-| `claude/chore-cron-causa-raiz-261212-1745` | PR #1106 (aberta) |
-| `claude/feat-squash-backup-dir-261212-1815` | PR #1108 (aberta) |
-| esta branch | PR #1107 (aberta) |
+| `claude/chore-cron-causa-raiz-261212-1745` | PR #1106 - **mergeada** 12/12 (`4c2985bce`) |
+| `claude/feat-squash-backup-dir-261212-1815` | PR #1108 - **mergeada** 12/12 (`74303cdea`) |
+| `claude/chore-triagem-backlog-herdado-261212-1750` | PR #1107 - **mergeada** 12/12 (`72d33b1dc`) |
 
 Conclusao: das 28 branches, **25 ja estavam incorporadas** a `main` (17 por reversao limpa, 8 com drift
-provado por arquivo:linha), **1** tinha apenas o registro de QA faltando e **3** sao trabalho desta sessao,
-ainda em PR aberta. Nenhuma perdeu codigo.
+provado por arquivo:linha), **1** tinha apenas o registro de QA faltando e **3** eram trabalho desta sessao,
+mergeado em 12/12 (#1106, #1108 e #1107). Nenhuma perdeu codigo.
+
+### Varredura final: 105 PRs fechadas sem merge + branches vivas (12/12/2026, `git ls-remote`)
+
+A auditoria acima olhou so as branches que **ainda existiam** no remoto: quando uma branch e' apagada apos o
+merge, o `git branch -r` local continua listando uma ref obsoleta. A verdade do remoto naquele momento eram
+**30 heads**, e a varredura nova cobriu o resto da historia:
+
+- **1.074 PRs** no total; **1.073 fechadas** e so a #1107 aberta. Dessas, 105 foram fechadas **sem merge**
+  (abandonadas). Os 105 heads foram buscados por `pull/<n>/head` e conferidos contra a `main`.
+- **104 de 105 nao tem nenhuma linha fora da `main`**: todo `+` do diff `merge-base..head` ja existe,
+  identico, no arquivo correspondente da `main` (zero ausentes). O conteudo foi absorvido por outra PR ou
+  nunca chegou a ser alteracao real.
+- **1 merece registro: #496** (`infra(contexto): passa as credenciais da Management API ao coletor`,
+  25/11). Tem historia propria (sem base comum com a `main`), entao a comparacao automatica nao consegue
+  afirmar "incorporado". O que ela pedia ja esta na `main`: `.github/workflows/contexto.yml:217-219` exporta
+  `SUPABASE_PROJECT_REF` (de `secrets.VITE_SUPABASE_PROJECT_ID`), `SUPABASE_ACCESS_TOKEN` e `EVENTO`, e
+  `scripts/supabase_snapshot/snapshot.py:81-83` le os tres. Ou seja, o pedido foi atendido por outro caminho;
+  nenhum passo manual a recuperar.
+- **3 branches vivas sem PR mergeada, todas incorporadas**: `automation/inventario-estado` (inventario em
+  `inventario/estado/`), `copilot/chore-higiene-fk-updated-at-1212-nova` e
+  `claude/chore-sync-kit-eventos-261212-0054` - zero linhas ausentes na `main`. `contexto` continua fora da
+  auditoria de linhas por ser o espelho gerado (`scripts/ai-context/gerar.mjs`, publicado pelo workflow
+  `contexto.yml`), sem historia comum com a `main`. Os 970 arquivos `docs/contexto/**` que ele publica
+  **nao existem na `main`** aqui, o que e' por desenho (a `main` e' a fonte, nao guarda o espelho).
+
+### Gate de tipos das edges: nao esta pulado (medido 12/12/2026)
+
+`deno check --no-lock` em `supabase/functions/*/index.ts`: **47 arquivos, 0 falhas** (mesmo numero de
+diretorios das 47 edges deployadas). `.github/workflows/main.yml:131-141` roda esse laco e falha o job se
+algum index reprovar. As falhas antigas em `eventos-inbox` (`pagamentoEfetuado.ts`) e
+`send-push-notification` (`webpush.ts`) foram corrigidas e o passo esta de pe.
 ## Botoes sem acao: medido, nao ha botao morto (12/12/2026)
 
 O backlog herdado pedia "ligar 62 botoes sem acao" sem lista nominal. Em vez de aceitar o numero, medi:
