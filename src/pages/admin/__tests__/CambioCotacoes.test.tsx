@@ -48,7 +48,7 @@ vi.mock("@/components/ui/select", () => {
   return {
     Select: ({ value, onValueChange, children }: { value: string; onValueChange: (v: string) => void; children: ReactNode }) => (
       <select aria-label={rotuloDo(children)} value={value} onChange={(e) => onValueChange(e.target.value)}>
-        <option value="" />
+        <option value="">Selecione</option>
         {children}
       </select>
     ),

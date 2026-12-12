@@ -46,9 +46,11 @@ Se algum desses já estiver vermelho quando você começar, é regressão poster
 
 
 
-- Gate `jsx-a11y/label-has-associated-control` ligado em `warn` na etapa 239 acusa 171 rotulos sem controle associado em 44 arquivos fora das 3 partes do achado UX-06 (`NovaSolicitacaoModal.tsx`, `FiltrosAvancados.tsx`, `KPITargetsConfig.tsx`, `DigitalSignature.tsx`, `PenaltyEscalationConfigPanel.tsx`, `AdvancedAccessibility.tsx` e mais 38). Sao avisos, nao erro de build - e a lista a zerar antes de promover a regra para `error`.
+- Gate `jsx-a11y/label-has-associated-control` ligado em `warn` na etapa 239 acusava 171 rotulos sem controle associado em 44 arquivos fora das 3 partes do achado UX-06 (`NovaSolicitacaoModal.tsx`, `FiltrosAvancados.tsx`, `KPITargetsConfig.tsx`, `DigitalSignature.tsx`, `PenaltyEscalationConfigPanel.tsx`, `AdvancedAccessibility.tsx` e mais 38). Sao avisos, nao erro de build - e a lista a zerar antes de promover a regra para `error`.
 
-  Corrigido parcialmente em `copilot/fix-achados-funcionais-261212-0915`: os 3 rotulos de `/pedidos` apontados pelo lint (`Busca Global`, `Status do Pedido`, `Entidade Fornecedora`) agora tem `htmlFor` e os controles tem `id` (`pedidos-busca`, `pedidos-status`, `pedidos-fornecedor`); o arquivo saiu de 3 warnings para 0. Os outros 43 arquivos seguem pendentes.
+  ZERADO em 12/12/2026: os 168 rotulos dos 43 arquivos restantes foram associados ao controle no #1084, e o #1098 fechou o ultimo lote (com o `depth` da regra corrigido - o rotulo de um `<Button asChild>` mora 3-4 niveis abaixo do componente). Medicao desta sessao sobre a `main` em `de4a9848e`: `npx eslint src -f json` em 1.063 arquivos -> **0 ocorrencias**. A regra ja esta em `error` no `eslint.config.js:35`, entao rotulo novo sem controle reprova o Quality Gate.
+
+  `jsx-a11y/control-has-associated-label` (o par desta regra, para controle so-icone) tambem chegou a zero neste PR: tinha 1 aviso, o `<option value="" />` sem texto do mock de `Select` em `src/pages/admin/__tests__/CambioCotacoes.test.tsx:51`, agora com o placeholder "Selecione". Com a lista zerada a regra subiu de `warn` para `error` - e o unico gate de acessibilidade do repo que ainda era aviso.
 
 - `src/components/compras/ContractModal.tsx:301` - o `DialogContent` passa `aria-describedby="dialog-desc"` e nenhum `DialogDescription`/`id="dialog-desc"` existe no arquivo: referencia orfa. Medido no repo inteiro: 39 arquivos com esse `aria-describedby` e o `id` so existe em `src/pages/admin/PunchOutCatalogs.tsx:229` - 38 referencias sem destino.
 
