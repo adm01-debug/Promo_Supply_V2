@@ -68,6 +68,10 @@ Consequências para quem mexer em `supabase/functions/sincronizar-cadastros-sing
   recebida com todo o espelho, portanto um lote parcial marcaria como ausente tudo que ficou para trás
   (foi o que derrubou 1800 fornecedores numa rodada);
 - cron diário `sincronizar-fornecedores-singu` roda às 05:10 e apenas dispara o `net.http_post`;
+- a leitura vai em **páginas de 500 em paralelo (2 por vez)** desde 12/12/2026: uma página levava ~15 s
+  no Singu e as 4 páginas em série consumiam 60 s dos 120 s de `timeout_milliseconds` do cron (rodada
+  medida: 68 s, `leitura_ms 60485`). A primeira página traz o `count` e define quantas faltam; sem `count`
+  a leitura volta a ser em série, e uma página curta encerra a rodada;
 - toda rodada grava trilha em `audit_logs` (`entity_id = 'espelho_singu'`, com `metadata.sucesso`
   separando o que deu certo do que falhou). Sem essa trilha, uma rodada 500 por `statement_timeout` do
   Singu deixava o espelho parecendo fresco — foi o que aconteceu em 2 das 4 rodadas de 12/12/2026.
