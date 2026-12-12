@@ -28,6 +28,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { buildHelloChamadaUrl } from "@/lib/helloWeb";
 import { format } from "date-fns/format";
 import { ptBR } from "date-fns/locale/pt-BR";
 import React from "react";
@@ -99,6 +100,14 @@ export function ChatArea({
     );
   }
 
+  // A ligacao sai pela central (Hello V3), nao pelo discador do aparelho de quem
+  // clicou: `null` quando o telefone cadastrado nao e um telefone brasileiro
+  // completo, e ai o botao fica desabilitado dizendo o motivo.
+  const helloUrl = buildHelloChamadaUrl(selectedContact.telefone, {
+    ref: selectedContact.fornecedorId,
+    nome: selectedContact.name,
+  });
+
   return (
     <>
       {/* Ultra-Premium Glass Header */}
@@ -140,20 +149,25 @@ export function ChatArea({
             <span className="text-[10px] font-black uppercase tracking-widest text-primary">IA INSIGHT</span>
           </div>
           {/* QA (botoes/mocks): os dois botoes tinham `aria-label` e nenhum
-              `onClick`. "Ligar" passa a abrir o telefone cadastrado do fornecedor
-              (`tel:`) e fica desabilitado quando nao ha telefone, em vez de
-              parecer clicavel. Chamada de video nao tem nenhuma infraestrutura
-              neste sistema: fica desabilitada e diz isso. */}
+              `onClick`. "Ligar" abre o telefone cadastrado do fornecedor na
+              central de chamadas (Hello V3) e fica desabilitado quando nao ha
+              telefone valido, em vez de parecer clicavel. Chamada de video nao
+              tem nenhuma infraestrutura neste sistema: fica desabilitada e diz
+              isso. */}
           <Button
             aria-label={selectedContact.telefone ? `Ligar para ${selectedContact.telefone}` : "Ligar para o contato (sem telefone cadastrado)"}
-            title={selectedContact.telefone ?? "Fornecedor sem telefone cadastrado"}
+            title={
+              !selectedContact.telefone
+                ? "Fornecedor sem telefone cadastrado"
+                : helloUrl
+                  ? `Ligar para ${selectedContact.telefone} pela central (Hello)`
+                  : `Telefone cadastrado incompleto (${selectedContact.telefone}): corrija no cadastro do fornecedor`
+            }
             variant="ghost"
             size="icon"
-            disabled={!selectedContact.telefone}
+            disabled={!helloUrl}
             onClick={() => {
-              if (selectedContact.telefone) {
-                window.location.href = `tel:${selectedContact.telefone.replace(/[^\d+]/g, "")}`;
-              }
+              if (helloUrl) window.open(helloUrl, "_blank", "noopener,noreferrer");
             }}
             className="h-9 w-9 rounded-xl hover:bg-primary/5 hover:text-primary transition-all"
           >
