@@ -30,6 +30,14 @@ interface UseRecentlyViewedReturn {
 
 const DEFAULT_MAX_ITEMS = 30;
 const DEFAULT_STORAGE_KEY = 'recently_viewed';
+// Cada instância do hook tem estado próprio; sem este evento, a página gravada pela casca
+// (MainLayout) nunca aparecia na busca, que monta outra instância e ficava com a lista do mount.
+const RECENTLY_VIEWED_EVENT = 'recently-viewed:changed';
+
+interface RecentViewedChange {
+  storageKey: string;
+  items: RecentItem[];
+}
 
 /**
  * Hook para gerenciar itens visualizados recentemente
@@ -64,7 +72,22 @@ export function useRecentlyViewed(
     } catch (error) {
       logger.warn('Failed to save recently viewed items', { error: error instanceof Error ? error.message : String(error) });
     }
+    // Quem gravou já está com este array no estado: o listener ignora a referência igual.
+    window.dispatchEvent(new CustomEvent<RecentViewedChange>(RECENTLY_VIEWED_EVENT, {
+      detail: { storageKey, items: recentItems },
+    }));
   }, [recentItems, storageKey]);
+
+  // Mantém as outras instâncias do hook na mesma lista
+  useEffect(() => {
+    const aoMudarRecentes = (evento: Event) => {
+      const detalhe = (evento as CustomEvent<RecentViewedChange>).detail;
+      if (!detalhe || detalhe.storageKey !== storageKey) return;
+      setRecentItems((atual) => (atual === detalhe.items ? atual : detalhe.items));
+    };
+    window.addEventListener(RECENTLY_VIEWED_EVENT, aoMudarRecentes);
+    return () => window.removeEventListener(RECENTLY_VIEWED_EVENT, aoMudarRecentes);
+  }, [storageKey]);
 
   // Add a new item to recent history
   const addRecentItem = useCallback((item: Omit<RecentItem, 'viewedAt'>) => {
@@ -172,6 +195,7 @@ export function useTrackPageView(
   const { addRecentItem } = useRecentlyViewed();
 
   useEffect(() => {
+    if (!pageId) return;
     addRecentItem({
       id: pageId,
       type: pageType,

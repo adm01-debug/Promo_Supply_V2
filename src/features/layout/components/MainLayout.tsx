@@ -9,7 +9,8 @@ import { useGlobalUndo } from "@/hooks/useGlobalUndo";
 import { useSessionIdleTimeout } from "@/hooks/useSessionIdleTimeout";
 import { useScrollRestoration } from "@/hooks/useScrollRestoration";
 import { usePerformanceMonitor } from "@/hooks/usePerformanceMonitor";
-import { Breadcrumbs } from "./Breadcrumbs";
+import { useTrackPageView } from "@/hooks/useRecentlyViewed";
+import { Breadcrumbs, routeLabels } from "./Breadcrumbs";
 import { SkipLinks } from "@/components/accessibility/SkipLinks";
 import { BottomNavigation } from "@/components/mobile/BottomNavigation";
 import { MobileRefreshWrapper } from "@/components/mobile/MobileRefreshWrapper";
@@ -52,6 +53,16 @@ export const MainLayout = memo(({ children }: MainLayoutProps) => {
   useSessionIdleTimeout();
   useScrollRestoration();
   usePerformanceMonitor();
+
+  // `useTrackPageView` nasceu em `useRecentlyViewed` e nunca era chamado: a seção
+  // "Visualizados recentemente" da busca só mostrava item escolhido no próprio resultado,
+  // nunca a página em que o usuário estava. Home/`/compras` fica de fora para não encher a lista.
+  const segmentoDaRota = location.pathname.split('/').filter(Boolean)[0] ?? '';
+  useTrackPageView(
+    segmentoDaRota && segmentoDaRota !== 'compras' ? location.pathname : '',
+    routeLabels[segmentoDaRota] ?? segmentoDaRota,
+    'page',
+  );
 
   const { open: commandPaletteOpen, setOpen: setCommandPaletteOpen } = useCommandPalette();
   const { resetAllTours } = useAllTourPreferences();
