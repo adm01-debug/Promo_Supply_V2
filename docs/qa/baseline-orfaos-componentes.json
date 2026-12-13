@@ -1,6 +1,6 @@
 {
   "aviso": "Baseline de componentes orfaos de src/. Orfao novo reprova o guard (etapa 274).",
-  "total_componentes": 264,
+  "total_componentes": 266,
   "orfaos": [
     "src/components/animations/MotionComponents.tsx",
     "src/components/atoms/PreloadLink.tsx",
@@ -9,7 +9,6 @@
     "src/components/ui/chart.tsx",
     "src/components/ui/form.tsx",
     "src/components/ui/indicators/ProgressAndTrend.tsx",
-    "src/components/ui/indicators/StatusIndicator.tsx",
     "src/components/ui/kbd.tsx",
     "src/components/ui/sidebar.tsx"
   ]
