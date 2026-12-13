@@ -1,4 +1,5 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import 'fake-indexeddb/auto';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { secureStorage } from '../secureStorage';
 
 // ─── secureStorage ────────────────────────────────────────────────────────────
@@ -34,11 +35,11 @@ describe('secureStorage', () => {
       expect(await secureStorage.getItem('long')).toBe(long);
     });
 
-    it('stores values with the enc1: prefix in localStorage', async () => {
+    it('stores values with the enc2: prefix in localStorage', async () => {
       await secureStorage.setItem('k', 'secret');
       const raw = localStorage.getItem('k');
       expect(raw).not.toBeNull();
-      expect(raw!.startsWith('enc1:')).toBe(true);
+      expect(raw!.startsWith('enc2:')).toBe(true);
     });
 
     it('raw value differs from plaintext (actually encrypted)', async () => {
@@ -68,7 +69,7 @@ describe('secureStorage', () => {
       expect(await secureStorage.getItem('no-such-key')).toBeNull();
     });
 
-    it('returns raw value for legacy plaintext (no enc1: prefix)', async () => {
+    it('returns raw value for legacy plaintext (no prefix)', async () => {
       localStorage.setItem('legacy', 'plain value');
       expect(await secureStorage.getItem('legacy')).toBe('plain value');
     });
@@ -78,21 +79,33 @@ describe('secureStorage', () => {
       expect(await secureStorage.getItem('old')).toBe('{"foo":42}');
     });
 
-    it('removes key and returns null when ciphertext is corrupt', async () => {
-      localStorage.setItem('bad', 'enc1:not-valid-base64-ciphertext!!');
+    it('does not remove the key when enc2: ciphertext is corrupt, just returns null', async () => {
+      localStorage.setItem('bad', 'enc2:not-valid-base64-ciphertext!!');
       const result = await secureStorage.getItem('bad');
       expect(result).toBeNull();
-      expect(localStorage.getItem('bad')).toBeNull();
+      // A falha pode ser o IndexedDB indisponivel nesta aba, nao dado
+      // corrompido — nao apaga a chave do usuario.
+      expect(localStorage.getItem('bad')).toBe('enc2:not-valid-base64-ciphertext!!');
     });
 
-    it('removes key and returns null when enc1: payload is valid base64 but wrong key', async () => {
-      // Encrypt with session key, then wipe the session key so decryption fails
-      await secureStorage.setItem('rotated', 'value');
-      sessionStorage.removeItem('__psv2_sk__');
-      // Next call generates a new key, so decryption of old ciphertext fails
-      const result = await secureStorage.getItem('rotated');
+    it('returns null without removing for the legacy enc1: (sessionStorage-key) scheme', async () => {
+      localStorage.setItem('old-session', 'enc1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
+      const result = await secureStorage.getItem('old-session');
       expect(result).toBeNull();
-      expect(localStorage.getItem('rotated')).toBeNull();
+      expect(localStorage.getItem('old-session')).toBe('enc1:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
+    });
+  });
+
+  // ── setItem failure: no plaintext fallback ──────────────────────────────────
+
+  describe('setItem failure', () => {
+    it('throws instead of falling back to plaintext when encryption fails', async () => {
+      const encryptSpy = vi
+        .spyOn(crypto.subtle, 'encrypt')
+        .mockRejectedValueOnce(new Error('falha simulada de cifragem'));
+      await expect(secureStorage.setItem('k', 'secret')).rejects.toThrow();
+      expect(localStorage.getItem('k')).toBeNull();
+      encryptSpy.mockRestore();
     });
   });
 
@@ -122,7 +135,7 @@ describe('secureStorage', () => {
       await secureStorage.setItem('raw', 'hello');
       const raw = secureStorage.getRawItem('raw');
       expect(raw).not.toBeNull();
-      expect(raw!.startsWith('enc1:')).toBe(true);
+      expect(raw!.startsWith('enc2:')).toBe(true);
     });
 
     it('returns null for missing key', () => {
