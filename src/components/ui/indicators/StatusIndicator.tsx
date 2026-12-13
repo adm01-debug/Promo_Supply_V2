@@ -50,7 +50,9 @@ export const StatusIndicator = ({
   status, label, showDot = true, showPulse = false, showIcon = false,
   size = "default", tooltip, animated = true, className,
 }: StatusIndicatorProps) => {
-  const config = statusConfigs[status];
+  // Status fora do vocabulario (valor novo no banco, registro antigo) cai em
+  // "neutral" em vez de derrubar a lista inteira com `config` undefined.
+  const config = statusConfigs[status] ?? statusConfigs.neutral;
   const displayLabel = label || config.label;
   const Icon = config.icon;
 
