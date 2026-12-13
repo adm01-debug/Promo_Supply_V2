@@ -232,16 +232,29 @@ estava defasado depois de `sincronizar-produtos-gifts` parar de usar `.from('aud
 corrigido pela **#1073** (12/12 05:13), mas quatro PRs abertas antes disso **herdam o `.md` velho** e
 continuam vermelhas mesmo com código correto — nenhuma delas toca a matriz:
 
-| PR | Branch | O que falta |
+| PR | Branch | O que faltava |
 | --- | --- | --- |
 | #1069 | `claude/chore-sync-kit-eventos-261212-0054` | rebase em `main` (kit `promo-tarefas` 0.3.1 → 0.14.0) |
 | #1062 | `automation/types-sync` | rebase em `main` (`types.ts` derivado do banco, gerado por bot) |
 | #1061 | `claude/infra-prova-sql-ci-261211-2340` | rebase em `main` (prova SQL RB-013 no CI, regra 8) |
-| #1064 | `copilot/chore-higiene-fk-updated-at-1212` | **rebase já feito em 12/12 05:3x** (`d66e593e4`); só aguarda merge (DDL, regra 8) |
+| #1064 | `copilot/chore-higiene-fk-updated-at-1212` | **rebase já feito em 12/12 05:3x** (`d66e593e4`); só aguardava merge (DDL, regra 8) |
 
 Regra 6 dos agentes proíbe rebase/push em branch de outro agente: as três primeiras só destravam com o
 agente dono delas (ou o dono do projeto) rodando o rebase. Mergear sem rebase **regride o `main`**, porque
 o squash leva o `.md` velho do branch de volta.
+
+### Estado final das quatro (13/12/2026) — nenhuma perdeu trabalho
+
+| PR | Estado | Prova de que o conteúdo está no `main` |
+| --- | --- | --- |
+| #1069 | **CLOSED** (sem merge) | o kit entrou por `claude/chore-sync-kit-eventos`; os arquivos do kit batem hash a hash com o `main` |
+| #1062 | **CLOSED** | `types.ts` é artefato gerado do banco; o `main` já tem a versão da rodada seguinte |
+| #1061 | **MERGED** | prova SQL RB-013 no CI está no `main` |
+| #1064 | **MERGED** | higiene de FK/`updated_at` na `main` |
+
+A #1061 e a #1064 são regra 8 (CI e DDL) e foram mergeadas com autorização do dono em 12/12. As duas
+fechadas sem merge não eram trabalho perdido: eram **artefatos regeneráveis** (#1062) ou **duplicata
+byte-idêntica** (#1069), conferidos arquivo por arquivo antes de fechar.
 
 ## Alcada DD-135: função pronta, ligação não é código (12/12/2026)
 
