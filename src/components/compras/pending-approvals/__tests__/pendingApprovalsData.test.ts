@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { getTimeStatus, getTimeProgress, normalizarPrioridade } from '../pendingApprovalsData';
+import { getTimeStatus, getTimeProgress, normalizarPrioridade, calcularRotuloAlcadaDD135 } from '../pendingApprovalsData';
 
 // ─── getTimeStatus ────────────────────────────────────────────────────────────
 
@@ -158,5 +158,20 @@ describe('normalizarPrioridade', () => {
     expect(normalizarPrioridade(undefined)).toBe('media');
     expect(normalizarPrioridade('')).toBe('media');
     expect(normalizarPrioridade('critica')).toBe('media');
+  });
+});
+// ─── calcularRotuloAlcadaDD135 ──────────────────────────────────────────────
+
+describe('calcularRotuloAlcadaDD135', () => {
+  it('valor zero: rotulo de valor invalido, nunca derruba a tela', () => {
+    expect(calcularRotuloAlcadaDD135(0)).toBe('Alçada DD-135: valor inválido');
+  });
+
+  it('valor pequeno: auto-aprovavel', () => {
+    expect(calcularRotuloAlcadaDD135(100)).toBe('Alçada DD-135: auto-aprovável');
+  });
+
+  it('valor alto: Coordenador + Diretor, com a suposicao de 0 cotacoes acusando a falta', () => {
+    expect(calcularRotuloAlcadaDD135(60000)).toBe('Alçada DD-135: Coordenador de Compras + Diretor · faltam 3 cotação(ões)');
   });
 });

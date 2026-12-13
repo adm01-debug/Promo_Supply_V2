@@ -200,3 +200,37 @@ export function calcularEscalonamentoAlcada(
   const venceEm = new Date(abertaEm.getTime() + aposHoras * 3_600_000);
   return { escalar: !jaRespondida && agora.getTime() >= venceEm.getTime(), paraPapel, venceEm };
 }
+
+const ROTULO_PAPEL_APROVADOR: Record<PapelAprovadorCompra, string> = {
+  coordenador_compras: 'Coordenador de Compras',
+  diretor: 'Diretor',
+  socio: 'Sócio',
+};
+
+/**
+ * Rotulo informativo (NAO normativo) da decisao de alcada, para exibir na
+ * tela de aprovacoes enquanto a ligacao real espera decisao do dono
+ * (docs/pendencias/_indice.md:259-273): os papeis 'diretor'/'socio' nao
+ * existem em `user_roles` hoje, e quem chama `decidirAlcadaSolicitacao` para
+ * gerar este rotulo normalmente nao tem `fornecedorHomologado` nem
+ * `cotacoesAnexadas` reais (ver o chamador para a suposicao exata). Este
+ * rotulo e SO LEITURA: nunca usar para liberar ou bloquear um botao de
+ * aprovacao, nem para decidir quem e o aprovador de fato.
+ */
+export function rotuloInformativoAlcada(decisao: DecisaoAlcadaSolicitacao): string {
+  switch (decisao.modo) {
+    case 'valor_invalido':
+      return 'Alçada DD-135: valor inválido';
+    case 'regra_dd43_fornecedor_nao_homologado':
+      return 'Alçada DD-135: fornecedor não homologado (regra DD-43)';
+    case 'auto_aprovada':
+      return 'Alçada DD-135: auto-aprovável';
+    case 'aprovacao': {
+      const papeis = decisao.aprovadores.map((papel) => ROTULO_PAPEL_APROVADOR[papel]).join(' + ');
+      const faltam = decisao.cotacoesFaltantes > 0
+        ? ` · faltam ${decisao.cotacoesFaltantes} cotação(ões)`
+        : '';
+      return `Alçada DD-135: ${papeis}${faltam}`;
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import { decidirAlcadaSolicitacao, rotuloInformativoAlcada } from '@/features/aprovacoes/alcadaSolicitacao';
+
 export interface PendingApprovalItem {
   id: string;
   workflow_id: string;
@@ -13,6 +15,11 @@ export interface PendingApprovalItem {
   total_etapas: number;
   aprovadores_anteriores: string[];
   urgente: boolean;
+  /**
+   * Rotulo informativo (nunca normativo) da alcada DD-135 para este valor.
+   * Ver `calcularRotuloAlcadaDD135` abaixo para as suposicoes assumidas.
+   */
+  alcadaDD135Label: string;
   /**
    * Prioridade crua de `solicitacoes.prioridade`
    * (`baixa | media | alta | urgente`). `urgente` continua existindo porque o
@@ -33,6 +40,22 @@ export type FilterStatus = 'all' | 'urgente' | 'escalado' | 'normal';
  */
 export function normalizarPrioridade(valor: string | null | undefined): PendingApprovalItem['prioridade'] {
   return valor === 'baixa' || valor === 'media' || valor === 'alta' || valor === 'urgente' ? valor : 'media';
+}
+
+/**
+ * Rotulo informativo da alcada DD-135 (docs/pendencias/_indice.md:259-273)
+ * para o valor da solicitacao. ASSUME `fornecedorHomologado: true` e
+ * `cotacoesAnexadas: 0` porque, no instante em que o workflow de aprovacao
+ * nasce, a solicitacao normalmente ainda nao tem fornecedor definido (so 8
+ * de 296 linhas em producao) nem contagem de cotacoes anexadas (o app nao
+ * grava esse numero hoje) — ver `src/hooks/useApprovalWorkflow.ts`. Por isso
+ * e SO LEITURA: mostra a faixa por valor que a DD-135 preveria se o
+ * fornecedor ja estivesse homologado, nunca controla um botao de aprovacao.
+ */
+export function calcularRotuloAlcadaDD135(valor: number): string {
+  return rotuloInformativoAlcada(
+    decidirAlcadaSolicitacao({ valorTotal: valor, fornecedorHomologado: true, cotacoesAnexadas: 0 })
+  );
 }
 
 export const getTimeStatus = (prazoLimite: string) => {
