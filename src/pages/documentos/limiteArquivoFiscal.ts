@@ -20,8 +20,14 @@ function emMegabytes(bytes: number): string {
 /**
  * Devolve a mensagem de recusa, ou `null` quando o arquivo cabe no limite.
  * Recebe só o tamanho para poder ser testado sem `File`.
+ *
+ * Tamanho que não é número finito (`File.size` ausente) não é prova de arquivo
+ * grande: `NaN <= limite` é `false`, e sem esta guarda o upload era recusado com
+ * "Arquivo de NaN MB". Sem medida, deixa passar — a edge `process-invoice-idp`
+ * ainda recusa acima de 10 MB.
  */
 export function mensagemArquivoGrande(bytes: number): string | null {
+  if (!Number.isFinite(bytes)) return null;
   if (bytes <= TAMANHO_MAXIMO_NOTA_BYTES) return null;
   return (
     `Arquivo de ${emMegabytes(bytes)}: o limite para notas fiscais é ` +
