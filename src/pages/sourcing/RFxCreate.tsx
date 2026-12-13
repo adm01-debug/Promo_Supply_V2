@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";;
+import { useFormDirty } from "@/hooks/useFormDirty";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -236,6 +237,12 @@ const RFxCreate = () => {
     ],
     invitations: fornecedoresDaUrl,
   });
+
+  // Wizard longo e sem rascunho: fechar a aba no meio perdia tudo o que ja tinha
+  // sido digitado. O snapshot e' o estado inicial (que ja vem da query string),
+  // entao o aviso do navegador so aparece depois de uma edicao de verdade.
+  const [formInicial] = useState(() => JSON.stringify(formData));
+  useFormDirty(JSON.stringify(formData) !== formInicial && !orfao);
 
   const { data: categories = [] } = useQuery({
     queryKey: ['categorias'],
