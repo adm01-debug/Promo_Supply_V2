@@ -16,6 +16,7 @@ import { conciliarNotaComPedido, resolverFornecedorPorCnpj } from "./conciliacao
 import { salvarDocumentoFiscal } from "./persistenciaFiscal";
 import { lerNotaFiscalXml } from "./leituraXmlFiscal";
 import { montarChaveNotaFiscal } from "@/features/documentos/nomeArquivoFiscal";
+import { mensagemArquivoGrande } from "./limiteArquivoFiscal";
 import { RevisaoDocumentoFiscalDialog } from "./RevisaoDocumentoFiscalDialog";
 import { resolveStoredFileUrl } from "@/lib/storageFiles";
 
@@ -87,6 +88,13 @@ const DocumentosFiscais = () => {
       return;
     }
 
+    const xmlGrande = mensagemArquivoGrande(file.size);
+    if (xmlGrande) {
+      toast.error(xmlGrande);
+      e.target.value = "";
+      return;
+    }
+
     try {
       const text = await file.text();
       // Sem numero, chave de 44 digitos e valor total nao existe NF-e: recusar e
@@ -145,6 +153,13 @@ const DocumentosFiscais = () => {
 
     if (!file.type.includes("pdf") && !file.type.includes("image")) {
       toast.error("Apenas arquivos PDF ou Imagem são aceitos");
+      return;
+    }
+
+    const pdfGrande = mensagemArquivoGrande(file.size);
+    if (pdfGrande) {
+      toast.error(pdfGrande);
+      e.target.value = "";
       return;
     }
 
