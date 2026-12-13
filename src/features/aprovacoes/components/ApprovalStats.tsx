@@ -16,7 +16,34 @@ interface ApprovalMetrics {
   tempoMedioGeral: number;
   totalAprovadas: number;
   totalRejeitadas: number;
+  /** Diferenca em pontos percentuais contra o periodo anterior; null sem amostra anterior. */
+  variacaoTaxaPontos: number | null;
+  /** Diferenca em horas contra o periodo anterior; null sem amostra anterior. */
+  variacaoTempoHoras: number | null;
 }
+
+/**
+ * Rodape de variacao do cartao. Antes era texto fixo ("+2.3% vs periodo anterior"),
+ * exibido ao lado de valores medidos como se tambem fosse medicao. Agora vem da
+ * comparacao com o periodo anterior e desaparece quando nao ha amostra anterior.
+ *
+ * `melhorQuandoSobe` separa a cor (bom/ruim) do icone (subiu/caiu): no tempo medio
+ * de decisao, cair e bom.
+ */
+const rodapeVariacao = (
+  valor: number | null,
+  sufixo: string,
+  melhorQuandoSobe: boolean,
+): Pick<StatCardProps, 'trend' | 'trendValue' | 'trendIcon'> => {
+  if (valor === null) return {};
+  const arredondado = Number(valor.toFixed(1));
+  const subiu = arredondado > 0;
+  return {
+    trend: arredondado === 0 || subiu === melhorQuandoSobe ? 'up' : 'down',
+    trendValue: `${subiu ? '+' : ''}${arredondado.toFixed(1)}${sufixo} vs período anterior`,
+    trendIcon: arredondado < 0 ? TrendingDown : ArrowUpRight,
+  };
+};
 
 const StatCard = ({ title, value, icon: Icon, trend, trendValue, trendIcon: TrendIcon, variant = 'default' }: StatCardProps) => {
   const variantColors = {
@@ -53,18 +80,14 @@ export const ApprovalKPIs = ({ metrics }: { metrics: ApprovalMetrics }) => (
       title="Taxa de Aprovação"
       value={`${metrics.taxaAprovacao.toFixed(1)}%`}
       icon={Target}
-      trend="up"
-      trendValue="+2.3% vs período anterior"
-      trendIcon={ArrowUpRight}
+      {...rodapeVariacao(metrics.variacaoTaxaPontos, 'pp', true)}
     />
     <StatCard 
       title="Tempo Médio"
       value={`${metrics.tempoMedioGeral.toFixed(1)}h`}
       icon={Timer}
-      trend="down"
-      trendValue="-0.8h vs período anterior"
-      trendIcon={TrendingDown}
       variant="info"
+      {...rodapeVariacao(metrics.variacaoTempoHoras, 'h', false)}
     />
     <StatCard 
       title="Total Aprovadas"

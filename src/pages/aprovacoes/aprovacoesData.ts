@@ -43,10 +43,12 @@ export function inicioDaJanela(periodo: string, agora: Date = new Date()): Date 
   return inicio;
 }
 
-export function dentroDaJanela(valor: string | null | undefined, inicio: Date): boolean {
+/** `fim` exclusivo: usado para recortar o periodo ANTERIOR, que termina onde o atual comeca. */
+export function dentroDaJanela(valor: string | null | undefined, inicio: Date, fim?: Date): boolean {
   if (!valor) return false;
   const quando = new Date(valor).getTime();
-  return Number.isFinite(quando) && quando >= inicio.getTime();
+  if (!Number.isFinite(quando) || quando < inicio.getTime()) return false;
+  return fim === undefined || quando < fim.getTime();
 }
 
 const horasEntre = (de: string | null | undefined, ate: string | null | undefined): number | null => {
@@ -61,11 +63,11 @@ const media = (valores: number[]): number | null =>
   valores.length === 0 ? null : valores.reduce((acc, valor) => acc + valor, 0) / valores.length;
 
 /** Tempo entre a criacao da etapa e a decisao, so para etapas decididas dentro da janela. */
-export function tempoMedioDecisaoHoras(steps: ApprovalStep[], inicio: Date): number | null {
+export function tempoMedioDecisaoHoras(steps: ApprovalStep[], inicio: Date, fim?: Date): number | null {
   const duracoes: number[] = [];
   for (const step of steps) {
     if (step.status !== "approved" && step.status !== "rejected") continue;
-    if (!dentroDaJanela(step.decidido_em, inicio)) continue;
+    if (!dentroDaJanela(step.decidido_em, inicio, fim)) continue;
     const horas = horasEntre(step.created_at, step.decidido_em);
     if (horas !== null) duracoes.push(horas);
   }
@@ -77,8 +79,9 @@ export function resumirAprovacoes(
   pendentes: number,
   steps: ApprovalStep[],
   inicio: Date,
+  fim?: Date,
 ): ResumoAprovacoes {
-  const naJanela = history.filter((h) => dentroDaJanela(h.created_at, inicio));
+  const naJanela = history.filter((h) => dentroDaJanela(h.created_at, inicio, fim));
   const aprovadas = naJanela.filter((h) => h.acao === "approved").length;
   const rejeitadas = naJanela.filter((h) => h.acao === "rejected").length;
   const escalacoes = naJanela.filter((h) => h.acao === "escalated").length;
@@ -89,7 +92,7 @@ export function resumirAprovacoes(
     aprovadas,
     rejeitadas,
     escalacoes,
-    tempoMedioHoras: tempoMedioDecisaoHoras(steps, inicio),
+    tempoMedioHoras: tempoMedioDecisaoHoras(steps, inicio, fim),
     taxaAprovacao: decididas > 0 ? (aprovadas / decididas) * 100 : null,
   };
 }

@@ -64,6 +64,18 @@ const Aprovacoes = () => {
     [allHistory, workflows.length, allSteps, inicio],
   );
 
+  /**
+   * Periodo anterior de igual duracao, para a variacao dos KPIs: recuar os mesmos
+   * meses a partir do inicio da janela atual, que tambem e o fim (exclusivo) dela.
+   * `pendentes` nao entra na comparacao (e sempre o aberto de hoje), por isso 0.
+   */
+  const inicioAnterior = useMemo(() => inicioDaJanela(periodo, inicio), [periodo, inicio]);
+
+  const resumoAnterior = useMemo(
+    () => resumirAprovacoes(allHistory, 0, allSteps, inicioAnterior, inicio),
+    [allHistory, allSteps, inicioAnterior, inicio],
+  );
+
   const tendencia = useMemo(() => serieMensal(allHistory, allSteps, periodo), [allHistory, allSteps, periodo]);
 
   const distribuicao = useMemo(() => distribuicaoPorStatus(allWorkflows), [allWorkflows]);
@@ -250,6 +262,14 @@ const Aprovacoes = () => {
                   tempoMedioGeral: resumo.tempoMedioHoras,
                   totalAprovadas: resumo.aprovadas,
                   totalRejeitadas: resumo.rejeitadas,
+                  variacaoTaxaPontos:
+                    resumoAnterior.taxaAprovacao === null
+                      ? null
+                      : resumo.taxaAprovacao - resumoAnterior.taxaAprovacao,
+                  variacaoTempoHoras:
+                    resumoAnterior.tempoMedioHoras === null
+                      ? null
+                      : resumo.tempoMedioHoras - resumoAnterior.tempoMedioHoras,
                 }}
               />
             )}
