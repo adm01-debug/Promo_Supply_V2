@@ -371,5 +371,33 @@ export function useSourcingWorkflow(eventId: string | null) {
     },
   });
 
-  return { alterarStatus, adjudicar, registrarProposta };
+  // `sourcing_invitations` so sabia INSERT (na criacao do evento, RFxCreate). Para
+  // tirar um convidado adicionado por engano, antes so dava DELETE direto no banco.
+  // So remove quem ainda nao respondeu: depois de 'submitted' o convite sustenta a
+  // proposta (`sourcing_responses.invitation_id`, NOT NULL) e remover quebraria o
+  // historico que a adjudicacao depende.
+  const removerConvite = useMutation({
+    mutationFn: async ({ invitationId }: { invitationId: string; razaoSocial: string }) => {
+      if (!eventId) throw new Error('Evento não identificado');
+      const { data, error } = await supabase
+        .from('sourcing_invitations')
+        .delete()
+        .eq('id', invitationId)
+        .eq('event_id', eventId)
+        .in('status', ['pending', 'viewed'])
+        .select('id');
+      if (error) throw error;
+      if (!data || data.length === 0) {
+        throw new Error('Este convite já tem resposta ou mudou de estado; recarregue a página');
+      }
+      return { id: invitationId };
+    },
+    onSuccess: (_d, { razaoSocial }) => {
+      invalidate();
+      toast.success(`Convite de ${razaoSocial} removido.`);
+    },
+    onError: (err: Error) => toast.error('Erro: ' + err.message),
+  });
+
+  return { alterarStatus, adjudicar, registrarProposta, removerConvite };
 }

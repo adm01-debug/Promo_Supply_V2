@@ -41,8 +41,9 @@ const RFxDetails = memo(() => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { event, loadingEvent } = useSourcingEventDetails(id || null);
-  const { alterarStatus, adjudicar, registrarProposta } = useSourcingWorkflow(id || null);
+  const { alterarStatus, adjudicar, registrarProposta, removerConvite } = useSourcingWorkflow(id || null);
   const [conviteProposta, setConviteProposta] = useState<string | null>(null);
+  const [conviteRemover, setConviteRemover] = useState<{ id: string; razaoSocial: string } | null>(null);
   const [aba, setAba] = useState("overview");
   const [cancelamentoAberto, setCancelamentoAberto] = useState(false);
   const [adjudicacaoAberta, setAdjudicacaoAberta] = useState(false);
@@ -284,13 +285,28 @@ const RFxDetails = memo(() => {
                             </p>
                             <p className="text-xs text-muted-foreground">{inv.email_contato}</p>
                           </div>
-                          <Button
-                            variant="outline"
-                            size="sm"
-                            onClick={() => setConviteProposta(inv.id)}
-                          >
-                            Registrar proposta
-                          </Button>
+                          <div className="flex items-center gap-2">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => setConviteProposta(inv.id)}
+                            >
+                              Registrar proposta
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="text-destructive hover:text-destructive"
+                              onClick={() =>
+                                setConviteRemover({
+                                  id: inv.id,
+                                  razaoSocial: inv.fornecedor?.razao_social || 'Fornecedor sem cadastro',
+                                })
+                              }
+                            >
+                              Remover
+                            </Button>
+                          </div>
                         </div>
                       ))}
                     </Card>
@@ -510,6 +526,33 @@ const RFxDetails = memo(() => {
             registrarProposta.mutate(input, { onSuccess: () => setConviteProposta(null) })
           }
         />
+
+        <Dialog open={!!conviteRemover} onOpenChange={(aberto) => !aberto && setConviteRemover(null)}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Remover convite de {conviteRemover?.razaoSocial}?</DialogTitle>
+              <DialogDescription>
+                O fornecedor deixa de contar como convidado deste evento e não pode mais enviar
+                proposta. Não há como reconvidar pela tela depois — se for engano, cancele aqui.
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setConviteRemover(null)}>
+                Manter convite
+              </Button>
+              <Button
+                variant="destructive"
+                disabled={removerConvite.isPending}
+                onClick={() =>
+                  conviteRemover &&
+                  removerConvite.mutate(conviteRemover, { onSuccess: () => setConviteRemover(null) })
+                }
+              >
+                {removerConvite.isPending ? 'Removendo...' : 'Remover convite'}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
 
         <Dialog open={cancelamentoAberto} onOpenChange={setCancelamentoAberto}>
           <DialogContent>

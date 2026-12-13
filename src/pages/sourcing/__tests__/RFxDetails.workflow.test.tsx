@@ -29,6 +29,7 @@ const workflow = {
   alterarStatus: { mutate: vi.fn(), isPending: false },
   adjudicar: { mutate: vi.fn(), isPending: false },
   registrarProposta: { mutate: vi.fn(), isPending: false },
+  removerConvite: { mutate: vi.fn(), isPending: false },
 };
 
 vi.mock('@/hooks/useLicitacoes', () => ({
@@ -261,6 +262,33 @@ describe('RFxDetails — comprador registra a proposta do convidado (CRUD-02)', 
     tela();
     abrirAbaRespostas();
     expect(screen.queryByText('Convidados sem proposta')).toBeNull();
+  });
+
+  it('remover convite pede confirmacao e so chama a mutation ao confirmar', () => {
+    estadoEvento.event = evento({ invitations: convites });
+    tela();
+    abrirAbaRespostas();
+
+    fireEvent.click(screen.getAllByText('Remover')[0]);
+    expect(workflow.removerConvite.mutate).not.toHaveBeenCalled();
+    expect(screen.getByText('Remover convite de Fornecedor Alfa?')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByText('Remover convite'));
+    expect(workflow.removerConvite.mutate).toHaveBeenCalledWith(
+      { id: 'inv1', razaoSocial: 'Fornecedor Alfa' },
+      expect.objectContaining({ onSuccess: expect.any(Function) }),
+    );
+  });
+
+  it('manter convite fecha o dialogo sem chamar a mutation', () => {
+    estadoEvento.event = evento({ invitations: convites });
+    tela();
+    abrirAbaRespostas();
+
+    fireEvent.click(screen.getAllByText('Remover')[0]);
+    fireEvent.click(screen.getByText('Manter convite'));
+    expect(workflow.removerConvite.mutate).not.toHaveBeenCalled();
+    expect(screen.queryByText('Remover convite de Fornecedor Alfa?')).toBeNull();
   });
 
   it('exige preco em todos os lotes e manda itens, total e convite para a mutation', () => {
