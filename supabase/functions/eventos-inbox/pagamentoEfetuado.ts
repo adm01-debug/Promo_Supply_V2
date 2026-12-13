@@ -60,6 +60,36 @@ export const DadosSchema = z.object({
 
 export type DadosPagamentoEfetuado = z.infer<typeof DadosSchema>;
 
+type Objeto = Record<string, unknown>;
+const ehObjeto = (v: unknown): v is Objeto => typeof v === 'object' && v !== null && !Array.isArray(v);
+
+/**
+ * O Finance fala dois formatos de `pagamento.efetuado` v1, e o Supply aceita os dois:
+ *   - RB-012 (até 12/12): `ids.finance_conta_pagar_id`, `ids.finance_transferencia_id`,
+ *     `ids.supply_pagamento_id` e `dados.comprovante` = objeto do arquivo;
+ *   - contrato do registro central (Finance #955, migration 20261216120000):
+ *     `ids.finance_titulo_id`, os outros dois ids em `dados`, `dados.comprovante` = link (texto)
+ *     e o arquivo em `dados.comprovante_arquivo`.
+ * Devolve sempre o formato RB-012, que é o que `registrar_pagamento_efetuado` lê. Nenhum campo
+ * é descartado: o que veio a mais segue em `dados`. Um id que aparece nos dois lugares com
+ * valores diferentes fica como veio em `ids`, e o schema/banco decide.
+ */
+export function normalizarFormato(ids: unknown, dados: unknown): { ids: unknown; dados: unknown } {
+  if (!ehObjeto(ids) || !ehObjeto(dados)) return { ids, dados };
+  const idsOut: Objeto = { ...ids };
+  if (idsOut.finance_conta_pagar_id === undefined && ids.finance_titulo_id !== undefined) {
+    idsOut.finance_conta_pagar_id = ids.finance_titulo_id;
+  }
+  for (const campo of ['finance_transferencia_id', 'supply_pagamento_id'] as const) {
+    if (idsOut[campo] === undefined && dados[campo] !== undefined && dados[campo] !== null) idsOut[campo] = dados[campo];
+  }
+  const dadosOut: Objeto = { ...dados };
+  if (!ehObjeto(dados.comprovante) && ehObjeto(dados.comprovante_arquivo)) {
+    dadosOut.comprovante = dados.comprovante_arquivo;
+  }
+  return { ids: idsOut, dados: dadosOut };
+}
+
 /** O banco recusou por regra de negócio (OC/parcela que não existem): 422, sem reenvio útil. */
 export class RecusaDeNegocio extends Error {
   constructor(public codigo: string, mensagem: string) {
@@ -192,8 +222,9 @@ export function criarHandlerPagamentoEfetuado(opts: {
     if (e.tipo !== TIPO_EVENTO) return json({ erro: 'tipo_nao_suportado', tipo: e.tipo }, 422);
     if (e.versao !== 1) return json({ erro: 'versao_nao_suportada', versao: e.versao }, 422);
     if (e.origem !== 'finance' || !e.ocorrido_em) return json({ erro: 'origem_invalida' }, 422);
-    const ids = IdsSchema.safeParse(e.ids);
-    const dados = DadosSchema.safeParse(e.dados);
+    const normalizado = normalizarFormato(e.ids, e.dados);
+    const ids = IdsSchema.safeParse(normalizado.ids);
+    const dados = DadosSchema.safeParse(normalizado.dados);
     if (!ids.success || !dados.success) {
       const campo = [...(ids.success ? [] : ids.error.issues), ...(dados.success ? [] : dados.error.issues)][0]?.path.join('.');
       return json({ erro: 'evento_invalido', campo }, 400);
@@ -205,8 +236,8 @@ export function criarHandlerPagamentoEfetuado(opts: {
         evento_id: e.evento_id,
         origem: e.origem,
         ocorrido_em: e.ocorrido_em,
-        ids: e.ids,
-        dados: e.dados,
+        ids: ids.data as Record<string, string>,
+        dados: dados.data,
       });
     } catch (erro) {
       if (erro instanceof RecusaDeNegocio) return json({ erro: erro.codigo }, 422);
