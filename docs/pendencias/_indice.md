@@ -403,7 +403,7 @@ done
 | --- | --- |
 | `contexto` | espelho automático (`chore(contexto) … [skip ci]`), 859 commits de bot; apagar quebra a automação e não há trabalho humano |
 | `copilot/chore-cron-pgnet-261213-0500` | PR **#1135 fechada** em 13/12 04:00 UTC: a hipótese de "comando com uuid literal" foi **refutada** — ver `edge-singu-cron-nao-gravou.md` → "Hipótese refutada". Branch preservada, nada aplicado |
-| `copilot/fix-watchdog-job-mudo-261213-0530` | PR **#1137** fechada em 13/12/2026: a correção foi refeita como **migration nova**, porque a `20261205103000` já está em `schema_migrations` e editar arquivo aplicado não reaplica DDL. Entregue na **#1148** (`20261213140000`, aplicada em produção) e **corrigida na `20261213150000`** — o bloco 171b da #1148 ficou fora do laço e nunca alertava. Branch preservada |
+| `copilot/fix-watchdog-job-mudo-261213-0530` | PR **#1137** fechada em 13/12/2026: a correção foi refeita como **migration nova**, porque a `20261205103000` já está em `schema_migrations` e editar arquivo aplicado não reaplica DDL. Entregue na **#1148** (`20261213140000`, aplicada em produção) e **corrigida na `20261213150000`** (#1149, aplicada em produção pelo run `49129160806`) — o bloco 171b da #1148 ficou fora do laço e nunca alertava. Branch preservada |
 
 Resultado: **30 branches não mergeadas auditadas, 27 apagadas com prova, 3 mantidas, nenhum trabalho
 perdido.** O `git worktree list` do clone ficou só com o principal e as pastas de `_worktrees/` vazias.
