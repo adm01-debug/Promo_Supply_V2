@@ -138,7 +138,10 @@ function paraProduto(bruto: Record<string, unknown>): ProdutoLote | null {
     gifts_product_id: id,
     codigo,
     nome,
-    descricao: typeof bruto.description === "string" ? bruto.description : null,
+    // `description` vem vazio em produtos antigos, mas o Gifts ja tem o texto na
+    // meta description / resumo curto / descricao de IA. Ordem: completa > curta > IA > SEO.
+    descricao: primeiro(bruto.description) ?? primeiro(bruto.short_description) ??
+      primeiro(bruto.ai_description) ?? primeiro(bruto.meta_description),
     unidade: "un",
     codigo_ncm: primeiro(bruto.ncm_code),
     imagem_url: primeiro(bruto.images) ?? primeiro(bruto.primary_image_url),
@@ -362,7 +365,7 @@ Deno.serve(async (req) => {
       const { data, total } = await lerGifts<Record<string, unknown>>(
         gifts,
         "products",
-        "select=id,sku,name,description,ncm_code,images,primary_image_url,tags,is_active&is_active=eq.true&order=sku.asc",
+        "select=id,sku,name,description,short_description,ai_description,meta_description,ncm_code,images,primary_image_url,tags,is_active&is_active=eq.true&order=sku.asc",
         pagina * PAGINA_GIFTS,
       );
       if (total !== null) totalGifts = total;
