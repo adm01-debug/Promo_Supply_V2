@@ -246,10 +246,10 @@ const GerarOrdem = () => {
     }, [selectedCotacao?.id, selectedCotacao?.valor_frete, selectedCotacao?.desconto_percentual, selectedCotacao?.valor_unitario, quantidadeCotacao]);
 
   // QA J4-12: a condicao de pagamento dos documentos que vao ao fornecedor vem da
-  // cotacao escolhida, nao de um literal. A consulta do hook de cotacoes ja traz
-  // `condicao_pagamento`.
-  const condicaoPagamentoDaCotacao =
-    (cotacoes.find((c) => c.id === cotacaoId) || cotacoes.find((c) => c.selecionada))?.condicao_pagamento ?? null;
+  // cotacao escolhida, nao de um literal. J4-24 (residuo): a escolha e' a mesma da
+  // OC -- a vencedora --, e nao `?cotacao=` da URL, como ainda acontecia aqui
+  // enquanto o pedido gravado (linha 386) ja usava a vencedora.
+  const condicaoPagamentoDaCotacao = selectedCotacao?.condicao_pagamento ?? null;
 
   const gerarMensagemWhatsApp = () => {
     setMensagemWhatsApp(buildWhatsAppMessage(
