@@ -471,3 +471,19 @@ mostra só a raiz do clone: nenhuma worktree sobrando.
   (`spot-api-sync-orders-30min`) dispara a cada 30 min e enfileira com `status_code 200`, mas nada chega ao log. Hipótese: credencial
   ausente ou inválida — `spot-api/index.ts:34` lê `SPOT_API_ACCESS_KEY` e `:172` lança 500 quando ela está vazia. Não verificado além
   disso: o token atual não lê os secrets do projeto (403). Precisa da chave/sessão do dono do SPOT.
+### SPOT: o sync funciona; o alerta "falhou" era do catálogo desativado (conferido em 14/12/2026)
+
+A leitura anterior ("o spot-api está parado por credencial/sessão inválida") **não se confirmou**. O que existe:
+
+| fato | evidência |
+| --- | --- |
+| token SPOT é renovado normalmente | `spot_sessions` tem 1 linha válida `spot-api-token` criada em 13/12 20:30 e reescrita a cada renovação; `spot_api_sync_log` grava `getOrders` `success` a cada 30 min até 22:00 |
+| job agendado funciona | `cron.job` 121 (`spot-api-sync-orders-30min`, `SELECT public._invoke_spot_sync('getOrders')`) com `cron.job_run_details` `succeeded` de hora em hora |
+| conta SPOT não devolve pedido | todas as rodadas gravam `records_processed 0`, e `spot_pedidos` tem **0 linhas** |
+| o alerta `[spot-api] spot-api falhou` de 13/12 06:00 **não** é do job 121 | o job 121 roda `:00`/`:30` e não disparou às 06:00 (as rodadas das 05:50/06:20 existem). 06:00 é o horário do job **170**, que chama `spot-api` com `syncCatalog` — ação que a INT-01 removeu (catálogo agora vem do Gifts). A edge responde `400 Ação inválida` e isso vira `logger.error` |
+| erro anterior `Invalid session.` | `system_alerts` 05/12 10:00 e 06/12 03:01, `occurrences 2` — já resolvidos pelo fluxo de reautenticação (`getToken(forceNew)`) |
+
+**Pendente de decisão técnica (não é trabalho perdido de agente):** algum job/rotina fora do repo continua chamando
+`spot-api` às 06:00 com ação inexistente; enquanto isso, todo dia 06:00 nasce um `SYSTEM_ERROR` falso que mascara erro
+real. A tela `/catalogo-spot` ("Espelho de pedidos sincronizado") está vazia porque a conta SPOT não tem pedido no
+retorno `Status: ALL` — não por falha de leitura.
