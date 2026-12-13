@@ -6,6 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { ThreeWayMatchPanel } from "@/components/pagamentos/ThreeWayMatchPanel";
+import { AvisoConferenciaDocumentos } from "@/components/pagamentos/AvisoConferenciaDocumentos";
 import {
   CreditCard, Building2, Copy, Calendar,
   FileText, QrCode, DollarSign, Clock, AlertTriangle, Banknote, Image
@@ -250,6 +251,7 @@ interface Props {
               <p className="rounded-md bg-info/10 px-3 py-2 text-sm text-info" data-testid="status-financeiro">
                 {descreverStatusNoFinanceiro(pagamento.status, pagamento.gatilho)}
               </p>
+              {!isPago && <AvisoConferenciaDocumentos pagamento={pagamento} />}
               {pagamento.parcela != null && (
                 <p className="text-xs text-muted-foreground">
                   Parcela {pagamento.parcela}
