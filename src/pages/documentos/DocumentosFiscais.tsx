@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FileText, Upload, CheckCircle, XCircle, Clock, Search, AlertTriangle, FileCheck, BrainCircuit, Loader2 } from "lucide-react";
+import { FileText, Upload, CheckCircle, XCircle, Clock, Search, AlertTriangle, FileCheck, BrainCircuit, Loader2, ExternalLink, ClipboardCheck } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
@@ -16,6 +16,8 @@ import { conciliarNotaComPedido, resolverFornecedorPorCnpj } from "./conciliacao
 import { salvarDocumentoFiscal } from "./persistenciaFiscal";
 import { lerNotaFiscalXml } from "./leituraXmlFiscal";
 import { montarChaveNotaFiscal } from "@/features/documentos/nomeArquivoFiscal";
+import { RevisaoDocumentoFiscalDialog } from "./RevisaoDocumentoFiscalDialog";
+import { resolveStoredFileUrl } from "@/lib/storageFiles";
 
 type FiscalDocumentInsert = Database["public"]["Tables"]["fiscal_documents"]["Insert"];
 
@@ -35,6 +37,7 @@ const LEGACY_TENANT_ID = "00000000-0000-0000-0000-000000000000";
 
 const DocumentosFiscais = () => {
   const [search, setSearch] = useState("");
+  const [emRevisao, setEmRevisao] = useState<Database["public"]["Tables"]["fiscal_documents"]["Row"] | null>(null);
   const queryClient = useQueryClient();
 
   const { data: documents, isLoading, isError, error, refetch } = useQuery({
@@ -108,7 +111,12 @@ const DocumentosFiscais = () => {
         valor_produtos: nota.valor_produtos,
         valor_frete: nota.valor_frete,
         valor_desconto: nota.valor_desconto,
-        status: "validada",
+        source_type: "xml",
+        // QA J7-26: ate aqui o XML entrava como "validada" so por ter sido lido.
+        // A leitura confere numero, chave de 44 digitos e valor total, mas nao o
+        // emissor (CNPJ) nem o confronto com o pedido -- entao a nota entra
+        // "pendente" e so vira "validada" na revisao, como a nota lida pela IA.
+        status: "pendente",
         fornecedor_id: fornecedorId,
         uploaded_by: user?.id ?? null,
         tenant_id: LEGACY_TENANT_ID,
@@ -119,7 +127,7 @@ const DocumentosFiscais = () => {
       toast.success(
         situacao === "atualizado"
           ? `NF-e ${nota.numero_nf} já estava cadastrada: os dados foram atualizados.`
-          : `NF-e ${nota.numero_nf} importada com sucesso!`,
+          : `NF-e ${nota.numero_nf} importada. Confira os campos na revisão para validar.`,
       );
     } catch (err) {
       logger.error("fiscal_documents.xml_upload_failed", { error: err });
@@ -248,6 +256,20 @@ const DocumentosFiscais = () => {
     onError: () => toast.error("Erro na conciliação"),
   });
 
+  const abrirArquivo = async (caminho: string) => {
+    try {
+      const href = await resolveStoredFileUrl("fiscal-documents", caminho);
+      if (!href) {
+        toast.error("Arquivo não encontrado no armazenamento.");
+        return;
+      }
+      window.open(href, "_blank", "noopener,noreferrer");
+    } catch (err) {
+      logger.error("fiscal_documents.abrir_arquivo_falhou", { error: err });
+      toast.error("Não foi possível abrir o arquivo da nota.");
+    }
+  };
+
   const filtered = documents?.filter(d =>
     !search || d.numero_nf.toLowerCase().includes(search.toLowerCase()) ||
     d.chave_acesso?.toLowerCase().includes(search.toLowerCase())
@@ -371,7 +393,10 @@ const DocumentosFiscais = () => {
                       {formatCurrency(Number(doc.valor_total))}
                     </TableCell>
                     <TableCell>
-                      <Badge variant={doc.status === "validada" ? "default" : "secondary"}>{doc.status}</Badge>
+                      <Badge variant={
+                        doc.status === "validada" ? "default" :
+                        doc.status === "rejeitada" ? "destructive" : "secondary"
+                      }>{doc.status}</Badge>
                     </TableCell>
                     <TableCell>
                       <Badge variant={
@@ -383,11 +408,29 @@ const DocumentosFiscais = () => {
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      {doc.reconciliation_status === "pending" && (
-                        <Button size="sm" variant="outline" onClick={() => reconcileMutation.mutate(doc.id)}>
-                          Conciliar
-                        </Button>
-                      )}
+                      <div className="flex items-center justify-end gap-2">
+                        {doc.file_path && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => void abrirArquivo(doc.file_path as string)}
+                          >
+                            <ExternalLink className="h-4 w-4 mr-1" aria-hidden="true" />
+                            Arquivo
+                          </Button>
+                        )}
+                        {doc.status === "pendente" && (
+                          <Button size="sm" onClick={() => setEmRevisao(doc)}>
+                            <ClipboardCheck className="h-4 w-4 mr-1" aria-hidden="true" />
+                            Revisar
+                          </Button>
+                        )}
+                        {doc.status !== "pendente" && doc.reconciliation_status === "pending" && (
+                          <Button size="sm" variant="outline" onClick={() => reconcileMutation.mutate(doc.id)}>
+                            Conciliar
+                          </Button>
+                        )}
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -427,7 +470,13 @@ const DocumentosFiscais = () => {
           </CardContent>
         </Card>
       </div>
-      
+
+      <RevisaoDocumentoFiscalDialog
+        documento={emRevisao}
+        open={!!emRevisao}
+        onOpenChange={(aberto) => { if (!aberto) setEmRevisao(null); }}
+      />
+
     </ModuleErrorBoundary>
   );
 };

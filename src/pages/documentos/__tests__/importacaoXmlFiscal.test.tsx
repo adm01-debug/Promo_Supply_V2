@@ -102,7 +102,9 @@ describe("import de XML fiscal recusa arquivo que nao e NF-e (QA J7-26)", () => 
     expect(payload.numero_nf).toBe("12345");
     expect(payload.chave_acesso).toBe(CHAVE);
     expect(payload.valor_total).toBe(1500.5);
-    expect(payload.status).toBe("validada");
+    // J7-28: nota entra pendente e so vira "validada" na revisao (numero, serie,
+    // data e valor conferidos por uma pessoa).
+    expect(payload.status).toBe("pendente");
     expect(payload.data_emissao).toBe("2026-01-15");
   });
 });
