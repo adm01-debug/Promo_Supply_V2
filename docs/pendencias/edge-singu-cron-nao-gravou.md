@@ -61,3 +61,53 @@ select to_char(created_at,'MM-DD HH24:MI') as quando,
   `net._http_response` das 05:10 e os secrets `sync_cron_key` / `edge_invoke_service_key` no Vault.
 - **Se `duracao_ms` voltar para ~68 000**: a leitura em paralelo nao esta no ar -
   `CONCORRENCIA_SINGU` em `supabase/functions/sincronizar-cadastros-singu/index.ts:27` e o deploy da edge.
+
+---
+
+## Achado de 13/12/2026 03:19 UTC: o job **nao disparou** — e a causa esta no comando do job
+
+Nao foi a edge, nao foi o Singu, nao foi o Vault. O agendador **nao executou**.
+
+Medido em producao as 03:19 UTC de 13/12 (`lmypcdfsrgfftzhxawao`, so leitura):
+
+| job | nome | agenda | `active` | ultima execucao em `cron.job_run_details` |
+| --- | --- | --- | --- | --- |
+| 169 | `sincronizar-fornecedores-singu` | `10 5 * * *` | `true` | **12/12 05:10** (nenhuma em 13/12) |
+| 170 | `sincronizar-produtos-gifts` | `0 6 * * *` | `true` | **12/12 06:00** (nenhuma em 13/12) |
+| 112 | `xbz-sync-pedidos-30min` | `*/30 * * * *` | `true` | 13/12 03:00 — rodou 7x hoje |
+| 118 | `sla-alerts-check` | `*/30 * * * *` | `true` | 13/12 03:00 — rodou 7x hoje |
+
+`pg_cron` 1.6.4, 43 jobs ativos. O agendador funciona; os jobs **112/118/121** provam isso no mesmo dia.
+A diferenca entre os dois grupos e o comando gravado:
+
+```
+ok     112/118/121   SELECT public._invoke_xbz_sync();                    -- sem argumento
+quebra 169/170       SELECT public._invoke_sincronizar_*(<uuid>);         -- uuid literais
+```
+
+Job cuja funcao nao aceita argumento (`_invoke_sincronizar_singu()` e
+`_invoke_sincronizar_produtos_gifts()` sao 0-arg) nao pode ser remontado por uma rotina que reescreve
+comando com uuid literal, e para de disparar mantendo o registro `active = true`. Isso explica o sintoma exato:
+"job ativo, sem falha registrada, e sem nenhuma execucao".
+
+**O que NAO e causa** (verificado): `sync_cron_key` e `edge_invoke_service_key` estao os dois no Vault; a
+funcao executa normalmente quando chamada (12/12 23:27: `status_code 200`, `atualizados 1944`,
+`inativados 0`, `duracao_ms 14231`). **NAO VERIFICADO** qual rotina apagou as chamadas — o que esta provado
+e o efeito.
+
+### Correcao
+
+Migration `20261213040000_cron_repara_comando_estatico.sql` recria os dois jobs **sem argumento** (mesmo
+padrao do grupo que continuou funcionando; a funcao resolve organizacao/tenant sozinha a cada execucao).
+Idempotente: sai do ar antes de recriar. Regra 8 (DDL) — aguarda autorizacao do dono.
+
+Apos aplicar, a prova continua a mesma das duas consultas acima, agora valendo a partir da rodada de 14/12.
+
+### Um alarme falso que vale registrar
+
+`net._http_response` tem 12 linhas de falha em sequencia, a cada 30 min, 12/12 21:30 -> 13/12 03:00, todas
+com `Timeout of 60000 ms ... (DNS time: 60000 ms)`. Nao e o Singu nem o Supply: sao respostas de **outro
+projeto** no banco compartilhado de `pg_net` — a URL do nosso `net.http_post` e literal
+(`lmypcdfsrgfftzhxawao.supabase.co`), entao resolver DNS daqui e sempre o mesmo alvo. No mesmo periodo o
+nosso `pg_net` respondeu 252 de 259 chamadas com 200 e a rodada manual do Singu as 23:27 voltou 200.
+Nao ha acao a tomar aqui.
