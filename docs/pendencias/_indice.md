@@ -576,3 +576,21 @@ que pareciam abertos ainda existem no codigo.
 | Edges `alert-sev`, `sla-reve`, `xbz-cron`, `ai-risk` (T4 do `_ordem.md`) | **nome de apelido, nao edge** | nenhuma pasta com esse nome em `supabase/functions/`; as 47 pastas deployadas ja foram conferidas uma a uma e todas tem chamador |
 | `lib/stores` (L09) | **todos os 5 stores tem consumidor** | `buyerAlertsStore` (BuyerPerformanceAlerts + dashboard), `dashboardLayoutStore` (DraggableDashboard + ComprasDashboard), `kpiTargetsStore` (KPITargetsConfig + AdvancedProcurementKPIs), `slaSettingsStore` (4 telas), `undoStore` (HistoricoCompras + 2 hooks) |
 | Dados mock/TODO no codigo | **0 mock, 0 TODO/FIXME de trabalho pendente** | busca por `mockUsers\|mockCategories\|mockData\|MOCK_` fora de teste nao retorna nada; as 2 ocorrencias de "TODO" sao a palavra portuguesa em comentario (`RiskHeatMap.tsx:84`, `sincronizar-cadastros-singu/index.ts:286`) |
+
+## Kit de eventos RB-004: metade de entrada ligada, metade de saida nao construida (medido em 14/12)
+
+Medido em producao: `evento_inbox` 0, `outbox` 0, `outbox_entregas` 0, `evento_destinos` 0,
+`evento_publicacao_falha` 0. As 7 funcoes do kit existem no banco (`eventos_publicar`, `eventos_receber`,
+`eventos_reservar_lote`, `eventos_finalizar`, `eventos_reenfileirar`, `eventos_reenviar_janela`,
+`eventos_reprocessar_entrada`) e a edge `eventos-inbox` esta publicada, entao **receber funciona**.
+
+| Metade | Estado | Evidencia |
+|---|---|---|
+| Entrada (Supply **recebe** evento assinado) | **LIGADA** | edge `eventos-inbox` chama `eventos_receber` via `_shared/promo-tarefas/eventos.ts:307`; a funcao existe em producao (foi o que a migration `20261211160000_promo_eventos.sql` passou a fornecer) |
+| Saida (Supply **envia** evento para Finance/Tarefas) | **NAO CONSTRUIDA, por decisao** | `criarHandlerDespachante`/`despacharLote` existem em `_shared/promo-tarefas/eventos.ts:122-186`, mas nenhuma edge os usa; nenhum `cron.job` cita `eventos%`; `evento_destinos` esta vazia, ou seja **nem ha destino cadastrado para onde enviar**. A propria migration `20261213180000_compra_emitida_e_origem_solicitacao.sql:26` registra: "nao ha edge que chame eventos_reservar_lote nem cron" |
+| Por que nao e buraco funcional hoje | o caminho de saida que **existe e funciona** e o `integration_outbox` + edge `process-outbox` (cron `outbox-worker-1min`, `*/15`): e por ali que `solicitar_pagamento_pedido` enfileira `pagamento.solicitado` (RB-008, `20261207010000_supply_pede_pagamento_ao_finance.sql:323`) | `cron.job` tem `outbox-worker-1min` a cada 15 min; `integration_outbox` esta vazia porque nenhum pedido pediu pagamento ao Finance ainda — nao por defeito |
+| O que falta para ligar a saida do kit | 3 pecas, todas dependentes do dono: (1) linha em `evento_destinos` com URL real e o **nome** do segredo `PROMO_EVENTOS_*`; (2) edge despachante usando `criarHandlerDespachante` (o modelo esta pronto no kit); (3) `cron.job` chamando essa edge | segredo e URL do Finance/Tarefas sao dados de negocio, nao de codigo |
+
+Nao implementei a saida do kit porque ela duplicaria o `integration_outbox` que ja entrega pagamento ao
+Finance, e porque a peca que falta e decisao de negocio (qual destino, qual segredo). Fica registrado aqui
+para nenhum agente futuro tratar as tabelas vazias como defeito.
