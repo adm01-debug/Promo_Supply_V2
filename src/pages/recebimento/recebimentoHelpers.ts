@@ -17,6 +17,8 @@ export interface OrderItem {
   quantidade_recebida: number | null;
   unidade: string | null;
   valor_unitario: number;
+  /** Produto do cadastro ligado ao item: sem ele o recebimento nao tem onde somar estoque. */
+  produto_id?: string | null;
   pim_product_id?: string | null;
   pim_variant_id?: string | null;
   codigo_fornecedor?: string | null;
@@ -37,6 +39,14 @@ export interface ReceivingEntry {
   observacao_geral: string;
   timestamp: string;
   synced: boolean;
+  /**
+   * CD escolhido para dar entrada no estoque. `null`/ausente = o conferente nao
+   * quis lancar (ou a tela ainda nao tinha essa escolha, em entradas antigas da
+   * fila). O sync so lanca a entrada quando este campo vem preenchido.
+   */
+  localizacao_estoque?: string | null;
+  /** Produto escolhido na tela para item que ainda nao tinha vinculo no pedido. */
+  produto_por_item?: Record<string, string>;
   /**
    * Motivo pelo qual esta entrada nao pode mais sincronizar sozinha: conflito com
    * outra conferencia, pedido nao encontrado (cancelado/excluido) ou transicao de

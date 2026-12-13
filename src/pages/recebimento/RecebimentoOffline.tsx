@@ -14,10 +14,12 @@ import { PageHeader } from "@/components/ui/page-header";
 import { toast } from "@/lib/feedbackToast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/features/auth";
+import { logger } from "@/lib/logger";
 import { cn } from "@/lib/utils";
 import { format } from "date-fns/format";
 import { parseISO } from "date-fns/parseISO";
 import { ReceivingFormView } from "./ReceivingFormView";
+import { lancarEntradaEstoque, vincularProdutosAosItens } from "./entradaEstoque";
 
 import {
   type PendingOrder,
@@ -107,6 +109,13 @@ export default function RecebimentoOffline() {
   const [offlineEntries, setOfflineEntries] = useState<ReceivingEntry[]>(getOfflineEntries);
   const [generateComplementary, setGenerateComplementary] = useState(true);
   const [checklist, setChecklist] = useState<ChecklistDraft>(CHECKLIST_VAZIO);
+  // Entrada no estoque: sem escolher o CD nao da para saber onde somar (existe uma
+  // linha de `estoque` por produto e localizacao), entao a escolha e do conferente.
+  const [lancarEstoque, setLancarEstoque] = useState(false);
+  const [localizacaoEstoque, setLocalizacaoEstoque] = useState("");
+  const [produtoPorItem, setProdutoPorItem] = useState<Record<string, string>>({});
+  const [locaisEstoque, setLocaisEstoque] = useState<string[]>([]);
+  const [produtosEstoque, setProdutosEstoque] = useState<Array<{ id: string; codigo: string | null; nome: string }>>([]);
   // Idade do cache usado offline: "Usando dados em cache" nao dizia de quando.
   const [cachedAt, setCachedAt] = useState<string | null>(null);
 
@@ -122,6 +131,32 @@ export default function RecebimentoOffline() {
     };
   }, []);
 
+  // Opcoes do painel de entrada no estoque: CDs que tem linha de estoque e produtos do
+  // cadastro (para vincular item que ainda nao tem produto no pedido).
+  const carregarOpcoesEstoque = useCallback(async () => {
+    if (!isOnlineRef.current) return;
+    // Falha de leitura (RLS, tabela indisponivel) nao pode derrubar a tela de
+    // recebimento: o painel de estoque fica sem opcoes e avisa, o resto funciona.
+    try {
+      const [estoqueRes, produtosRes] = await Promise.all([
+        supabase.from("estoque").select("localizacao"),
+        supabase.from("produtos").select("id, codigo, nome").eq("ativo", true).order("nome").limit(500),
+      ]);
+      if (!estoqueRes?.error) {
+        const locais = Array.from(
+          new Set((estoqueRes?.data ?? []).map(e => e.localizacao as string | null).filter((l): l is string => Boolean(l))),
+        ).sort();
+        setLocaisEstoque(locais);
+        setLocalizacaoEstoque(prev => (prev && locais.includes(prev) ? prev : ""));
+      }
+      if (!produtosRes?.error) {
+        setProdutosEstoque((produtosRes?.data ?? []) as Array<{ id: string; codigo: string | null; nome: string }>);
+      }
+    } catch (err: unknown) {
+      logger.warn("Nao foi possivel carregar as opcoes de entrada no estoque", { error: err });
+    }
+  }, []);
+
   // Fetch pending orders
   const fetchOrders = useCallback(async () => {
     if (!isOnlineRef.current) {
@@ -135,7 +170,7 @@ export default function RecebimentoOffline() {
         .select(`
           id, numero, valor_total, status, observacoes, data_previsao,
           fornecedor:fornecedores(razao_social),
-          pedido_itens(id, descricao, quantidade, quantidade_recebida, unidade, valor_unitario, pim_product_id, pim_variant_id, codigo_fornecedor, ncm, ipi_rate)
+          pedido_itens(id, descricao, quantidade, quantidade_recebida, unidade, valor_unitario, produto_id, pim_product_id, pim_variant_id, codigo_fornecedor, ncm, ipi_rate)
         `)
         .in("status", ["aprovado", "enviado", "em_transito", "parcial"])
         .order("data_previsao", { ascending: true });
@@ -150,13 +185,14 @@ export default function RecebimentoOffline() {
         valor_total: p.valor_total || 0,
         status: p.status,
         observacoes: p.observacoes,
-        itens: ((p.pedido_itens || []) as Array<{ id: string; descricao: string; quantidade: number; quantidade_recebida: number; unidade: string; valor_unitario: number; pim_product_id: string | null; pim_variant_id: string | null; codigo_fornecedor: string | null; ncm: string | null; ipi_rate: number | null }>).map((i) => ({
+        itens: ((p.pedido_itens || []) as Array<{ id: string; descricao: string; quantidade: number; quantidade_recebida: number; unidade: string; valor_unitario: number; produto_id: string | null; pim_product_id: string | null; pim_variant_id: string | null; codigo_fornecedor: string | null; ncm: string | null; ipi_rate: number | null }>).map((i) => ({
           id: i.id,
           descricao: i.descricao,
           quantidade: i.quantidade,
           quantidade_recebida: i.quantidade_recebida,
           unidade: i.unidade,
           valor_unitario: i.valor_unitario,
+          produto_id: i.produto_id,
           pim_product_id: i.pim_product_id,
           pim_variant_id: i.pim_variant_id,
           codigo_fornecedor: i.codigo_fornecedor,
@@ -187,6 +223,10 @@ export default function RecebimentoOffline() {
   useEffect(() => {
     fetchOrders();
   }, [fetchOrders]);
+
+  useEffect(() => {
+    carregarOpcoesEstoque();
+  }, [carregarOpcoesEstoque, isOnline]);
 
   // On mount, load cached orders if offline
   useEffect(() => {
@@ -220,6 +260,15 @@ export default function RecebimentoOffline() {
     setItemNotes(notes);
     setGeneralNote("");
     setChecklist(CHECKLIST_VAZIO);
+    // O vinculo ja existente no pedido vale como escolha; o conferente so precisa
+    // escolher produto para item que ainda nao tem nenhum.
+    setProdutoPorItem(
+      Object.fromEntries(
+        order.itens
+          .filter(item => item.produto_id)
+          .map(item => [item.id, item.produto_id as string]),
+      ),
+    );
   };
 
   const totalOrdered = selectedOrder?.itens.reduce((s, i) => s + i.quantidade, 0) || 0;
@@ -250,6 +299,8 @@ export default function RecebimentoOffline() {
       observacao_geral: generalNote,
       timestamp: new Date().toISOString(),
       synced: false,
+      localizacao_estoque: lancarEstoque ? localizacaoEstoque || null : null,
+      produto_por_item: lancarEstoque ? produtoPorItem : undefined,
     };
 
     if (isOnline) {
@@ -301,6 +352,44 @@ export default function RecebimentoOffline() {
         entry.synced = true;
         toast.success(isComplete ? "Recebimento completo registrado!" : "Recebimento parcial registrado!");
 
+        // Entrada no estoque: sem isso a mercadoria e dada como recebida e o saldo do
+        // CD fica igual. O vinculo do produto fica gravado no item para o proximo
+        // recebimento do mesmo pedido ser automatico.
+        if (entry.localizacao_estoque) {
+          const vinculos = Object.fromEntries(
+            selectedOrder.itens
+              .filter(item => !item.produto_id && (receivedQty[item.id] || 0) > 0 && produtoPorItem[item.id])
+              .map(item => [item.id, produtoPorItem[item.id]]),
+          );
+          if (Object.keys(vinculos).length > 0) {
+            const { erro } = await vincularProdutosAosItens(vinculos);
+            if (erro) toast.warning(`Recebimento salvo, mas o vinculo do produto falhou: ${erro}`);
+          }
+          const resultado = await lancarEntradaEstoque({
+            pedidoNumero: selectedOrder.numero,
+            localizacao: entry.localizacao_estoque,
+            itens: selectedOrder.itens.map(item => ({
+              item_id: item.id,
+              quantidade: receivedQty[item.id] || 0,
+              produto_id: item.produto_id ?? produtoPorItem[item.id] ?? null,
+            })),
+            usuarioId: user?.id ?? null,
+          });
+          if (resultado.erro) {
+            toast.warning(`Recebimento salvo, mas a entrada no estoque falhou: ${resultado.erro}`);
+          } else if (resultado.lancados > 0) {
+            toast.success(`${resultado.lancados} item(ns) deram entrada no estoque (${entry.localizacao_estoque}).`);
+          }
+          if (resultado.semProduto > 0) {
+            toast.info(`${resultado.semProduto} item(ns) sem produto vinculado: não deram entrada no estoque.`);
+          }
+          if (resultado.semLinhaDeEstoque > 0) {
+            toast.warning(
+              `${resultado.semLinhaDeEstoque} item(ns) não têm linha de estoque em ${entry.localizacao_estoque}: entrada não lançada.`,
+            );
+          }
+        }
+
         if (checklist.enabled) {
           const resultado = await registrarChecklist(selectedOrder.id, checklist, user?.id ?? null);
           if (resultado.ok) {
@@ -345,7 +434,7 @@ export default function RecebimentoOffline() {
     }
 
     setSaving(false);
-  }, [selectedOrder, receivedQty, itemNotes, generalNote, isOnline, isComplete, totalReceived, offlineEntries, fetchOrders, generateComplementary, checklist, user?.id]);
+  }, [selectedOrder, receivedQty, itemNotes, generalNote, isOnline, isComplete, totalReceived, offlineEntries, fetchOrders, generateComplementary, checklist, user?.id, lancarEstoque, localizacaoEstoque, produtoPorItem]);
 
   /**
    * Dados minimos do pedido para o sync: quantidade pedida (para decidir o status) e
@@ -418,6 +507,27 @@ export default function RecebimentoOffline() {
           if (erroStatus) throw new Error(erroStatus);
         }
 
+        // Entrada no estoque das entradas conferidas offline: o CD e os vinculos
+        // foram escolhidos na tela antes de salvar. Falha aqui nao bloqueia o sync
+        // (a quantidade ja esta gravada); vira aviso para o conferente relancar.
+        if (entry.localizacao_estoque) {
+          const resultado = await lancarEntradaEstoque({
+            pedidoNumero: entry.pedido_numero,
+            localizacao: entry.localizacao_estoque,
+            itens: entry.items.map(item => ({
+              item_id: item.item_id,
+              quantidade: item.quantidade_recebida,
+              produto_id: entry.produto_por_item?.[item.item_id] ?? null,
+            })),
+            usuarioId: user?.id ?? null,
+          });
+          if (resultado.erro) {
+            toast.warning(`Recebimento sincronizado, mas a entrada no estoque falhou: ${resultado.erro}`);
+          } else if (resultado.lancados > 0) {
+            toast.success(`${resultado.lancados} item(ns) deram entrada no estoque (${entry.localizacao_estoque}).`);
+          }
+        }
+
         entry.synced = true;
         syncedCount++;
       } catch (err: unknown) {
@@ -458,7 +568,7 @@ export default function RecebimentoOffline() {
       fetchOrders();
     }
     setSyncing(false);
-  }, [offlineEntries, isOnline, fetchOrders, orders, buscarPedidoParaSync]);
+  }, [offlineEntries, isOnline, fetchOrders, orders, buscarPedidoParaSync, user?.id]);
 
   useEffect(() => {
     if (isOnline && offlineEntries.some(e => !e.synced)) {
@@ -661,6 +771,16 @@ export default function RecebimentoOffline() {
             onSetGenerateComplementary={setGenerateComplementary}
             checklist={checklist}
             onSetChecklist={setChecklist}
+            locaisEstoque={locaisEstoque}
+            produtos={produtosEstoque}
+            lancarEstoque={lancarEstoque}
+            onSetLancarEstoque={setLancarEstoque}
+            localizacaoEstoque={localizacaoEstoque}
+            onSetLocalizacaoEstoque={setLocalizacaoEstoque}
+            produtoPorItem={produtoPorItem}
+            onSetProdutoDoItem={(itemId, produtoId) =>
+              setProdutoPorItem(prev => ({ ...prev, [itemId]: produtoId }))
+            }
           />
         )}
       </div>
