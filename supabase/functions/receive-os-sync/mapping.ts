@@ -27,6 +27,9 @@
  *    OC e saem no evento `compra.emitida` (contrato v1 exige o id do pedido).
  *    Ausentes ou fora do formato UUID viram null: o payload antigo continua
  *    valendo e a solicitacao nasce do mesmo jeito.
+ *  - `produto_sku` (SKU do Promo Gifts, dono do catalogo) e' gravado na coluna
+ *    `solicitacoes.produto_sku`, alem do texto da descricao, para sair em
+ *    `compra.emitida` como `dados.itens[].sku` (o Estoki casa com `produtos.sku`).
  */
 
 export interface OsPayload {
@@ -142,6 +145,8 @@ export interface SolicitacaoDraft {
   /** null quando a origem nao e' o Champions ou o payload nao mandou. */
   champions_pedido_id: string | null;
   champions_item_id: string | null;
+  /** SKU do Promo Gifts vindo em `payload.produto_sku`; null quando nao veio. */
+  produto_sku: string | null;
 }
 
 export class OsPayloadError extends Error {
@@ -231,6 +236,7 @@ export function buildSolicitacaoDraft(
     origem_sistema: origem,
     champions_pedido_id: origem === "promo_champions" ? uuidOuNull(payload.champions_pedido_id) : null,
     champions_item_id: origem === "promo_champions" ? uuidOuNull(payload.champions_item_id) : null,
+    produto_sku: sku,
   };
 }
 /** Linha pronta para `.insert()`; o Record evita cast no handler. */
