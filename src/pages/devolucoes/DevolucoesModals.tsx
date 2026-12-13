@@ -18,6 +18,26 @@ import { DevolucaoRastreioSection } from "./DevolucaoRastreioSection";
 import { DevolucaoAceiteSection } from "./DevolucaoAceiteSection";
 import { useImageCompression } from "@/hooks/useImageCompression";
 import { resolveStoredFileUrl } from "@/lib/storageFiles";
+import { getCompressedPreviewUrl } from "@/lib/imageCompression";
+
+// Preview da foto usa URL comprimida e revoga no unmount: `URL.createObjectURL` inline no
+// JSX criava um blob novo a cada render e nenhum era liberado.
+function FotoThumb({ foto, alt }: { foto: File; alt: string }) {
+  const [url, setUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    let vivo = true;
+    let criada: string | null = null;
+    getCompressedPreviewUrl(foto, 120).then((u) => {
+      if (vivo) { criada = u; setUrl(u); }
+      else URL.revokeObjectURL(u);
+    });
+    return () => { vivo = false; if (criada) URL.revokeObjectURL(criada); };
+  }, [foto]);
+
+  if (!url) return <div className="w-10 h-10 rounded border border-border bg-muted animate-pulse" aria-hidden="true" />;
+  return <img src={url} alt={alt} className="w-10 h-10 object-cover rounded border border-border" />;
+}
 
 export const MOTIVO_LABELS: Record<string, string> = {
   defeito: "Defeito de Fabricação",
@@ -274,7 +294,7 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
                     </label>
                     {item.fotos.map((foto, fidx) => (
                       <div key={fidx} className="relative group">
-                        <img src={URL.createObjectURL(foto)} alt={foto.name} className="w-10 h-10 object-cover rounded border border-border" />
+                        <FotoThumb foto={foto} alt={foto.name} />
                         <button
                           type="button"
                           onClick={() => removerFotoItemLocal(item._uid, fidx)}
