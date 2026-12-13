@@ -42,19 +42,31 @@ export function normalizarPrioridade(valor: string | null | undefined): PendingA
   return valor === 'baixa' || valor === 'media' || valor === 'alta' || valor === 'urgente' ? valor : 'media';
 }
 
+/** Dados reais da solicitacao que o rotulo consegue ler hoje. */
+export interface DadosAlcadaDD135 {
+  /** Fornecedor homologado? Ainda nao ha coluna de homologacao em `fornecedores`. */
+  fornecedorHomologado?: boolean;
+  /** Cotacoes realmente anexadas (contadas em `cotacoes` por `solicitacao_id`). */
+  cotacoesAnexadas?: number;
+}
+
 /**
  * Rotulo informativo da alcada DD-135 (docs/pendencias/_indice.md:259-273)
- * para o valor da solicitacao. ASSUME `fornecedorHomologado: true` e
- * `cotacoesAnexadas: 0` porque, no instante em que o workflow de aprovacao
- * nasce, a solicitacao normalmente ainda nao tem fornecedor definido (so 8
- * de 296 linhas em producao) nem contagem de cotacoes anexadas (o app nao
- * grava esse numero hoje) — ver `src/hooks/useApprovalWorkflow.ts`. Por isso
- * e SO LEITURA: mostra a faixa por valor que a DD-135 preveria se o
- * fornecedor ja estivesse homologado, nunca controla um botao de aprovacao.
+ * para o valor da solicitacao. Quando `dados` nao vem, assume
+ * `fornecedorHomologado: true` e `cotacoesAnexadas: 0` — no instante em que o
+ * workflow nasce, a solicitacao normalmente ainda nao tem fornecedor (8 de 296
+ * linhas em producao). Quem tem a contagem real passa `cotacoesAnexadas`
+ * (o certo para "faltam N cotacoes") mas `fornecedorHomologado` continua
+ * suposto: nao existe coluna de homologacao em `fornecedores`, a regra DD-43
+ * decide isso por fora. SO LEITURA: nunca controla botao de aprovacao.
  */
-export function calcularRotuloAlcadaDD135(valor: number): string {
+export function calcularRotuloAlcadaDD135(valor: number, dados?: DadosAlcadaDD135): string {
   return rotuloInformativoAlcada(
-    decidirAlcadaSolicitacao({ valorTotal: valor, fornecedorHomologado: true, cotacoesAnexadas: 0 })
+    decidirAlcadaSolicitacao({
+      valorTotal: valor,
+      fornecedorHomologado: dados?.fornecedorHomologado ?? true,
+      cotacoesAnexadas: dados?.cotacoesAnexadas ?? 0,
+    })
   );
 }
 
