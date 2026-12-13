@@ -1,4 +1,4 @@
-import { type LucideIcon, TrendingDown, Timer, Target, CheckCircle2, XCircle, ArrowUpRight } from "lucide-react";
+import { type LucideIcon, TrendingDown, Timer, Target, CheckCircle2, XCircle, ArrowUpRight, Minus } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 interface StatCardProps {
@@ -36,12 +36,18 @@ const rodapeVariacao = (
   melhorQuandoSobe: boolean,
 ): Pick<StatCardProps, 'trend' | 'trendValue' | 'trendIcon'> => {
   if (valor === null) return {};
-  const arredondado = Number(valor.toFixed(1));
+  // `|| 0` mata o -0 de uma queda que arredonda para zero: sem isso o texto sairia
+  // "-0.0" com seta para cima, numero negativo e icone de alta no mesmo rodape.
+  const arredondado = Number(valor.toFixed(1)) || 0;
+  // Sem mudanca nao e alta nem queda: estado neutro, em vez de verde com seta para cima.
+  if (arredondado === 0) {
+    return { trend: 'flat', trendValue: 'sem variação vs período anterior', trendIcon: Minus };
+  }
   const subiu = arredondado > 0;
   return {
-    trend: arredondado === 0 || subiu === melhorQuandoSobe ? 'up' : 'down',
+    trend: subiu === melhorQuandoSobe ? 'up' : 'down',
     trendValue: `${subiu ? '+' : ''}${arredondado.toFixed(1)}${sufixo} vs período anterior`,
-    trendIcon: arredondado < 0 ? TrendingDown : ArrowUpRight,
+    trendIcon: subiu ? ArrowUpRight : TrendingDown,
   };
 };
 
@@ -65,7 +71,15 @@ const StatCard = ({ title, value, icon: Icon, trend, trendValue, trendIcon: Tren
         </div>
       </div>
       {trend && (
-        <div className={`mt-2 flex items-center gap-1 text-xs ${trend === 'up' ? 'text-success' : 'text-destructive'}`}>
+        <div
+          className={`mt-2 flex items-center gap-1 text-xs ${
+            trend === 'flat'
+              ? 'text-muted-foreground'
+              : trend === 'up'
+                ? 'text-success'
+                : 'text-destructive'
+          }`}
+        >
           {TrendIcon && <TrendIcon className="w-3 h-3" />}
           {trendValue}
         </div>
