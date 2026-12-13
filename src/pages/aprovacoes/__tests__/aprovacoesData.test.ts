@@ -8,6 +8,7 @@ import {
   gargalos,
   historicoDaLista,
   inicioDaJanela,
+  janelaAnteriorCoberta,
   resumirAprovacoes,
   serieMensal,
   tempoMedioDecisaoHoras,
@@ -202,6 +203,44 @@ describe('historicoDaLista', () => {
     expect(item[0]).toMatchObject({ id: 'abc', solicitacao: '12345678', valor: 1500, acao: 'approved', por: 'Ana' });
     expect(item[1]).toMatchObject({ solicitacao: 'N/A', valor: 0, por: 'Sistema' });
     expect(historicoDaLista([])).toEqual([]);
+  });
+});
+
+describe('janelaAnteriorCoberta', () => {
+  const inicio = inicioDaJanela('3m', AGORA);
+  const inicioAnterior = inicioDaJanela('3m', inicio);
+  const umaEtapa = [step({ status: 'approved', created_at: horasAtras(1) })];
+
+  it('cobre quando nenhuma das duas leituras bateu no teto', () => {
+    const linhas = [history({ created_at: horasAtras(1), acao: 'approved' })];
+    expect(janelaAnteriorCoberta(linhas, umaEtapa, inicioAnterior, 100, 500)).toBe(true);
+  });
+
+  it('nao cobre quando as etapas bateram no teto', () => {
+    // o corte das etapas e por created_at e o filtro por decidido_em: campos
+    // diferentes, entao bater no teto ja tira a prova de cobertura.
+    const etapas = Array.from({ length: 3 }, () =>
+      step({ status: 'approved', created_at: horasAtras(1) }),
+    );
+    expect(janelaAnteriorCoberta([], etapas, inicioAnterior, 100, 3)).toBe(false);
+  });
+
+  it('historico truncado so cobre se a linha mais antiga carregada for anterior a janela', () => {
+    // teto 2 atingido com as duas linhas dentro do periodo ATUAL: o periodo
+    // anterior ficou fora do corte, logo nao da para comparar.
+    const soAtual = [
+      history({ created_at: horasAtras(24), acao: 'approved' }),
+      history({ created_at: horasAtras(48), acao: 'rejected' }),
+    ];
+    expect(janelaAnteriorCoberta(soAtual, umaEtapa, inicioAnterior, 2, 500)).toBe(false);
+
+    // mesma quantidade, mas a mais antiga e anterior ao inicio da janela anterior:
+    // tudo do periodo anterior esta carregado.
+    const atravessaAJanela = [
+      history({ created_at: horasAtras(24), acao: 'approved' }),
+      history({ created_at: horasAtras(24 * 220), acao: 'approved' }),
+    ];
+    expect(janelaAnteriorCoberta(atravessaAJanela, umaEtapa, inicioAnterior, 2, 500)).toBe(true);
   });
 });
 
