@@ -82,13 +82,27 @@ consumidor (`MotionCard`, `MotionButton`, `FadeIn`, `ScaleIn`, `SlideIn`,
 `AnimatedList`, `AnimatedListItem`, `HoverScale`, `AttentionPulse`,
 `SuccessCheck`, `LoadingSpinner`, `EntranceAnimation`). São primitivas
 genéricas, com `motionVariants.ts` e testes próprios ao lado — não é feature
-inacabada. `AnimatedCounter` e `PageTransition`, do mesmo arquivo, já estão em
-uso (4 e 8 arquivos). Fica na baseline.
+inacabada. Fica na baseline.
 
-`ProgressAndTrend.tsx`: `TrendIndicator` já é usado em `PipelineChart.tsx`;
-`ProgressStatus` ficou sem consumidor **e tinha um defeito real** — sem guarda
+**Correção de 13/12/2026:** este parágrafo afirmava que `AnimatedCounter` e
+`PageTransition`, do mesmo arquivo, "já estão em uso (4 e 8 arquivos)". Era
+contagem de **ocorrência do nome**, não de import. Nenhum arquivo importa de
+`animations/MotionComponents` (`grep -rn "from '...animations/MotionComponents'" src/`
+= vazio). O `AnimatedCounter` vivo vem de `src/components/ui/indicators/MiscIndicators.tsx:89`
+e de `src/components/compras/enhanced-kpi/EnhancedKpiHelpers.tsx:25` (mais um local em
+`src/components/ui/page-header-extras.tsx:14`); o `PageTransition` vivo vem de
+`src/features/layout/transitions/PageTransition.tsx:11`. Os **18** símbolos do arquivo
+estão sem consumidor, não 16.
+
+`ProgressAndTrend.tsx`: `ProgressStatus` ficou sem consumidor **e tinha um defeito real** — sem guarda
 de divisão, `total = 0` produzia `NaN%` e a barra desaparecia. Corrigido
 (`total > 0 ? ... : 0`); fica na baseline pronta para uso.
+
+**Correção de 13/12/2026:** este parágrafo afirmava que `TrendIndicator` "já é usado em
+`PipelineChart.tsx`". Também era ocorrência de nome: `src/components/compras/PipelineChart.tsx:81`
+declara um `TrendIndicator` **local** (`const`, não exportado, não importado) e o usa em `:179`
+e `:224`. O `TrendIndicator` exportado em `src/components/ui/indicators/ProgressAndTrend.tsx:65`
+tem zero consumidor, igual ao `ProgressStatus` — o arquivo inteiro está órfão.
 ## Situacao
 
 | Classe | Qtd | Acao |
@@ -126,3 +140,53 @@ varredura de importadores. Baseline regravada com os 10 orfaos reais.
 `StatusIndicator` nao foi ligado agora porque nenhuma tela o consome e substituir os `Badge`
 existentes exigiria inventar mapeamento de status de dominio para `StatusType` em cada uma ?
 espalharia UI sem proposito, exatamente o que a etapa 274 evita.
+
+## Quarta varredura — 13/12/2026: grafo de imports, não ocorrência de nome
+
+As duas correções acima vêm do mesmo erro de método, que é o erro que este documento existe
+para evitar: **contar a ocorrência do nome** em vez da **aresta de import**. Um nome pode
+aparecer num comentário, num JSDoc ou numa declaração local homônima e parecer uso.
+
+Método desta varredura: BFS no grafo de imports a partir da única entrada de runtime
+(`index.html` → `src/main.tsx`), resolvendo o alias `@/` (`tsconfig.json:7-9`,
+`vite.config.ts:324-326`), `import()`/`lazy`, `import.meta.glob` e barrel. Órfão = arquivo de
+`src/` com export e inalcançável a partir da entrada. Re-export em `index.*` não conta como uso:
+quem só é citado por barrel passa por checagem de símbolo.
+
+Contas: **1082** arquivos em `src/` = 1070 de código + 2 `.d.ts` + 10 não-código.
+Dos 1070: **451** de teste/story e **619** não-teste. Dos 619: **600** alcançáveis e
+**19 órfãos** — 1 classe A (feature perdida), 6 B (duplicata), 4 C (morto), 8 D (intencional).
+
+### Órfãos que este documento ainda não cobria
+
+| Arquivo | Classe | Evidência |
+|---|---|---|
+| `components/compras/MainLayout.tsx` | morto | O arquivo inteiro é uma linha: `export { MainLayout } from "@/features/layout/components/MainLayout"`. Nenhum import aponta para o caminho `compras/MainLayout`. Mesmo caso do `ui/status-indicators.tsx` removido no #941. |
+| `atoms/Atom.tsx`, `molecules/Molecule.tsx` | protótipo | Fazem parte da ilha `Atom` → `Molecule` → `Organism` já descrita acima; só não apareciam na baseline porque cada um é citado no import do outro. |
+
+`features/aprovacoes/alcadaSolicitacao.ts` é o único órfão de classe A e está **parado por
+decisão do dono**, registrado em `docs/pendencias/_indice.md:132-157` e `:246-266`: ligar exige
+decidir quem ocupa Coordenador/Diretor/Sócio na empresa. Medido em produção em 13/12/2026:
+`user_roles` tem 7 `buyer` + 5 `admin` e nenhum dos três papéis; `approval_rules` tem 1 linha
+ativa (catch-all 0..999999999, 24 h), a provisória do backfill `20261205140000`. Trocar a
+catch-all por faixas sem aprovador travaria toda compra.
+
+Órfãos de `src/hooks` e `src/lib` continuam em `docs/qa/orfaos-hooks-lib.md` e em
+`docs/pendencias/hk-dead-mortos.md` (`hk-dead`, DESCARTADO).
+
+### Falso órfão corrigido
+
+`features/aprovacoes/components/ApprovalCharts.tsx` e `ApprovalStats.tsx` **não** são órfãos:
+`src/pages/aprovacoes/Aprovacoes.tsx:19-22` importa `ApprovalTrendChart`,
+`StatusDistributionChart`, `BottleneckAnalysis` e `ApprovalKPIs` de `@/features/aprovacoes` e os
+desenha em `:247`, `:265`, `:274` e `:284`. Quem varrer por nome de arquivo (`ApprovalCharts`)
+em vez de por símbolo exportado acusa falso positivo nos dois.
+
+### Limite conhecido do guard
+
+`scripts/ci/check-orfaos-componentes.mjs` compara o **nome base** do arquivo com o texto dos
+imports. Isso lhe custa `components/compras/MainLayout.tsx`: o nome `MainLayout` aparece nos
+imports do `features/layout/components/MainLayout.tsx`, que é vivo, então o guard o conta como
+ligado. Colisão de nome base entre um arquivo vivo e um morto é um falso negativo estrutural do
+critério textual — registrado aqui, não corrigido nesta PR (mexer no guard mexe na baseline e no
+CI).
