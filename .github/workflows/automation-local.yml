@@ -16,7 +16,11 @@ permissions:
   contents: read
 
 concurrency:
-  group: automation-local-${{ github.workflow }}-${{ github.ref }}
+  # Em push na main o sufixo e o SHA: cada merge tem seu proprio grupo, entao um merge
+  # novo nao cancela o run (nem o pendente) do merge anterior -- esse run produz o check
+  # obrigatorio "Contratos da automacao local" da branch protection. Em PR o sufixo e fixo,
+  # mantendo o cancelamento do run antigo do mesmo PR. Mesmo idioma de types-sync.yml:63.
+  group: automation-local-${{ github.workflow }}-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'ref' }}
   cancel-in-progress: true
 
 jobs:
