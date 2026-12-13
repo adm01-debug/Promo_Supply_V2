@@ -17,7 +17,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns/format";
 import type { Pagamento } from "@/hooks/usePagamentos";
 import { formatCurrency } from "@/lib/utils";
-import { calcularAbatimentoCredito, mensagemAbatimentoBloqueado, statusAbatimentoAlcancavel, statusAlvoAbatimento } from "@/lib/creditoFornecedor";
+import { calcularAbatimentoCredito, mensagemAbatimentoBloqueado, separarCreditosPorValidade, statusAbatimentoAlcancavel, statusAlvoAbatimento } from "@/lib/creditoFornecedor";
 import { resolveStoredFileUrl } from "@/lib/storageFiles";
 import { descreverStatusNoFinanceiro, GATILHOS, type GatilhoParcela } from "@/lib/pedidoPagamento";
 import { resolverTenantId } from "@/lib/tenant";
@@ -83,7 +83,13 @@ interface Props {
     placeholderData: undefined,
   });
 
-  const totalCreditos = creditos.reduce((s: number, c) => s + (c.saldo || 0), 0);
+  // QA J8-28: credito vencido continua `ativo` no banco (ninguem marca
+  // `expirado`), entao a validade e' respeitada aqui: o vencido aparece com o
+  // motivo e sem o botao de aplicar, em vez de sumir ou de ser oferecido.
+  const hoje = format(new Date(), 'yyyy-MM-dd');
+  const { utilizaveis: creditosUtilizaveis, vencidos: creditosVencidos } = separarCreditosPorValidade(creditos, hoje);
+  const totalCreditos = creditosUtilizaveis.reduce((s: number, c) => s + (c.saldo || 0), 0);
+  const totalCreditosVencidos = creditosVencidos.reduce((s: number, c) => s + (c.saldo || 0), 0);
   const saldoRestante = pagamento ? pagamento.valor - (pagamento.valor_pago || 0) : 0;
   const percentPago = pagamento ? ((pagamento.valor_pago || 0) / pagamento.valor) * 100 : 0;
   const isPago = pagamento?.status === 'pago';
@@ -209,7 +215,7 @@ interface Props {
             {!isPago && <TabsTrigger value="status">Status</TabsTrigger>}
             <TabsTrigger value="detalhes">Detalhes</TabsTrigger>
             <TabsTrigger value="historico">Histórico</TabsTrigger>
-            {!isPago && totalCreditos > 0 && <TabsTrigger value="creditos">Créditos</TabsTrigger>}
+            {!isPago && (totalCreditos > 0 || totalCreditosVencidos > 0) && <TabsTrigger value="creditos">Créditos</TabsTrigger>}
           </TabsList>
 
           {/* Tab Status (RB-008: somente leitura) */}
@@ -352,15 +358,17 @@ interface Props {
           </TabsContent>
 
           {/* Tab Créditos */}
-          {!isPago && totalCreditos > 0 && (
+          {!isPago && (totalCreditos > 0 || totalCreditosVencidos > 0) && (
             <TabsContent value="creditos" className="space-y-3">
-              <div className="p-3 bg-success/5 dark:bg-success/10 border border-success/20 dark:border-success/30 rounded-lg">
-                <p className="text-sm text-success dark:text-success flex items-center gap-2">
-                  <DollarSign className="h-4 w-4" />
-                  {formatCurrency(totalCreditos)} em créditos disponíveis para este fornecedor
-                </p>
-              </div>
-              {creditos.map((c) => (
+              {totalCreditos > 0 && (
+                <div className="p-3 bg-success/5 dark:bg-success/10 border border-success/20 dark:border-success/30 rounded-lg">
+                  <p className="text-sm text-success dark:text-success flex items-center gap-2">
+                    <DollarSign className="h-4 w-4" />
+                    {formatCurrency(totalCreditos)} em créditos disponíveis para este fornecedor
+                  </p>
+                </div>
+              )}
+              {creditosUtilizaveis.map((c) => (
                 <Card key={c.id} className="p-3">
                   <div className="flex justify-between items-center">
                     <div>
@@ -372,6 +380,32 @@ interface Props {
                       <Button size="sm" variant="outline" className="mt-1" onClick={() => handleApplyCredit(c)}>
                         Aplicar
                       </Button>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+              {creditosVencidos.length > 0 && (
+                <div className="p-3 bg-warning/5 dark:bg-warning/10 border border-warning/20 dark:border-warning/30 rounded-lg">
+                  <p className="text-sm text-warning dark:text-warning flex items-center gap-2">
+                    <AlertTriangle className="h-4 w-4" />
+                    {formatCurrency(totalCreditosVencidos)} em créditos vencidos — não podem ser aplicados
+                  </p>
+                </div>
+              )}
+              {creditosVencidos.map((c) => (
+                <Card key={c.id} className="p-3 opacity-70">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <p className="text-sm font-medium">{c.tipo?.replace(/_/g, ' ') || 'Crédito'}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {c.data_validade
+                          ? `Vencido em ${format(new Date(c.data_validade), 'dd/MM/yyyy')}`
+                          : 'Vencido'}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-bold text-muted-foreground">{formatCurrency(c.saldo)}</p>
+                      <Badge variant="outline" className="mt-1">Vencido</Badge>
                     </div>
                   </div>
                 </Card>

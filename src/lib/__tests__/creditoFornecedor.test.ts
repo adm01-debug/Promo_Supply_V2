@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   calcularAbatimentoCredito,
+  creditoVencido,
+  separarCreditosPorValidade,
   mensagemAbatimentoBloqueado,
   statusAbatimentoAlcancavel,
   statusAlvoAbatimento,
@@ -84,5 +86,49 @@ describe('mensagemAbatimentoBloqueado', () => {
   it('explica o bloqueio de cada alvo', () => {
     expect(mensagemAbatimentoBloqueado('pago')).toContain('Aprove o pagamento');
     expect(mensagemAbatimentoBloqueado('parcial')).toContain('parcial');
+  });
+});
+describe('creditoVencido (QA J8-28)', () => {
+  it('validade anterior a hoje esta vencida', () => {
+    expect(creditoVencido('2026-12-01', '2026-12-13')).toBe(true);
+  });
+
+  it('vence no fim do dia: a propria data ainda vale', () => {
+    expect(creditoVencido('2026-12-13', '2026-12-13')).toBe(false);
+  });
+
+  it('validade futura continua valendo', () => {
+    expect(creditoVencido('2027-01-31', '2026-12-13')).toBe(false);
+  });
+
+  it('sem validade nunca vence', () => {
+    expect(creditoVencido(null, '2026-12-13')).toBe(false);
+    expect(creditoVencido(undefined, '2026-12-13')).toBe(false);
+  });
+
+  it('compara so a data, mesmo com timestamp na coluna', () => {
+    expect(creditoVencido('2026-12-13T23:59:59Z', '2026-12-13T08:00:00Z')).toBe(false);
+    expect(creditoVencido('2026-12-12T23:59:59Z', '2026-12-13T00:00:00Z')).toBe(true);
+  });
+});
+
+describe('separarCreditosPorValidade (QA J8-28)', () => {
+  const hoje = '2026-12-13';
+
+  it('separa sem apagar nada: total de entrada = total de saida', () => {
+    const creditos = [
+      { id: 'a', saldo: 100, data_validade: '2026-11-30' },
+      { id: 'b', saldo: 200, data_validade: null },
+      { id: 'c', saldo: 300, data_validade: '2027-02-01' },
+      { id: 'd', saldo: 50, data_validade: '2026-12-13' },
+    ];
+    const { utilizaveis, vencidos } = separarCreditosPorValidade(creditos, hoje);
+    expect(vencidos.map((c) => c.id)).toEqual(['a']);
+    expect(utilizaveis.map((c) => c.id)).toEqual(['b', 'c', 'd']);
+    expect(utilizaveis.length + vencidos.length).toBe(creditos.length);
+  });
+
+  it('lista vazia devolve os dois lados vazios', () => {
+    expect(separarCreditosPorValidade([], hoje)).toEqual({ utilizaveis: [], vencidos: [] });
   });
 });
