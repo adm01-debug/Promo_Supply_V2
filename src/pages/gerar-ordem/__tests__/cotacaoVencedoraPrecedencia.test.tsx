@@ -17,12 +17,12 @@ let paramCotacao: string | null = null;
 const COTACAO_VENCEDORA = {
   id: 'cot-vencedora', solicitacao_id: 's1', fornecedor_id: 'for-vencedor',
   valor_unitario: 10, quantidade: 100, valor_frete: 50, desconto_percentual: 0,
-  selecionada: true,
+  selecionada: true, condicao_pagamento: '30 DDL',
 };
 const COTACAO_PERDEDORA = {
   id: 'cot-perdedora', solicitacao_id: 's1', fornecedor_id: 'for-perdedor',
   valor_unitario: 99, quantidade: 100, valor_frete: 900, desconto_percentual: 0,
-  selecionada: false,
+  selecionada: false, condicao_pagamento: 'Vista via PIX',
 };
 
 const FORNECEDORES = [
@@ -113,7 +113,23 @@ describe('GerarOrdem - a cotacao vencedora manda, nao o ?cotacao= da URL (J4-24)
       // 100 x 10 + 50 de frete da vencedora. Com a perdedora seria 9.900 + 900.
       valor_total: 1050,
       valor_frete: 50,
+      condicao_pagamento: '30 DDL',
     }));
+  });
+
+  it('a mensagem ao fornecedor leva a condicao da vencedora, nao a do ?cotacao= da URL', async () => {
+    paramCotacao = 'cot-perdedora';
+    renderizar();
+
+    await waitFor(() => expect(screen.getByText('Vencedor Ltda')).toBeInTheDocument());
+    const gerar = await screen.findByRole('button', { name: /Gerar Mensagem Autom/i });
+    await act(async () => { fireEvent.click(gerar); });
+
+    const textos = () => screen.getAllByRole('textbox').map((c) => (c as HTMLTextAreaElement).value);
+    await waitFor(() => expect(textos().some((v) => /pagamento/i.test(v))).toBe(true));
+    const mensagem = textos().find((v) => /pagamento/i.test(v)) as string;
+    expect(mensagem).toContain('30 DDL');
+    expect(mensagem).not.toContain('Vista via PIX');
   });
 
   it('avisa na tela que o ?cotacao= divergente foi ignorado', async () => {
