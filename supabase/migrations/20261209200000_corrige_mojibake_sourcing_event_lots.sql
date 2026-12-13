@@ -1,7 +1,7 @@
 -- Corrige o nome corrompido (mojibake) de 6 lotes de sourcing em producao.
 --
 -- docs/prod-readiness.md Sec.9 item 8: 6 linhas de public.sourcing_event_lots tem
--- `nome` com texto ilegivel ("CotaÃ§Ã£o RÃ¡pida â ..."). Quem olha a lista de
+-- `nome` com texto ilegivel ("Cotação Rápida — ..."). Quem olha a lista de
 -- lotes de licitacao/cotacao em massa ve o texto quebrado -- passa impressao de
 -- sistema com erro para fornecedores e compradores.
 --

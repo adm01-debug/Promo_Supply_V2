@@ -17,7 +17,7 @@ function payload(over: Partial<OsPayload> = {}): OsPayload {
     produto_sku: "SKU-1",
     quantidade: 10,
     unidade: "un",
-    tecnica: "SublimaÃ§Ã£o - Caneca",
+    tecnica: "Sublimação - Caneca",
     material: "Porcelana",
     empresa: "Acme LTDA",
     prazo_entrega: "2026-12-01",
@@ -62,7 +62,7 @@ Deno.test("titulo cita a OS e o produto", () => {
 
 Deno.test("descricao carrega tecnica, material, SKU e cliente", () => {
   const d = buildSolicitacaoDraft(payload(), opts);
-  for (const trecho of ["SublimaÃ§Ã£o - Caneca", "Porcelana", "SKU-1", "Acme LTDA", "10"]) {
+  for (const trecho of ["Sublimação - Caneca", "Porcelana", "SKU-1", "Acme LTDA", "10"]) {
     assertEquals(d.descricao.includes(trecho), true, `faltou ${trecho}`);
   }
 });
