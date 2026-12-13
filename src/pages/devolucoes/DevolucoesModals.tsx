@@ -15,6 +15,7 @@ import { format } from "date-fns/format";
 import { toast } from "@/lib/feedbackToast";
 import { formatCurrency, formatDate, generateUniqueKey } from "@/lib/utils";
 import { DevolucaoRastreioSection } from "./DevolucaoRastreioSection";
+import { DevolucaoAceiteSection } from "./DevolucaoAceiteSection";
 import { useImageCompression } from "@/hooks/useImageCompression";
 import { resolveStoredFileUrl } from "@/lib/storageFiles";
 
@@ -311,7 +312,7 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
 }
 
 export function DevolucaoDetailModal({ devolucao: devolucaoSelecionada, open, onClose }: { devolucao: Devolucao | null; open: boolean; onClose: () => void }) {
-  const { devolucoes, updateStatus, atualizarRastreio, uploadFotosItem, removerFotoItem } = useDevolucoes();
+  const { devolucoes, updateStatus, atualizarRastreio, atualizarAceiteItens, uploadFotosItem, removerFotoItem } = useDevolucoes();
   const { itens: itensDevolucao, refetch: refetchItensDevolucao } = useDevolucaoItens(devolucaoSelecionada?.id);
   // A prop e um retrato do clique; a lista do hook e invalidada apos salvar o envio,
   // entao o modal reflete NF/rastreio gravados sem precisar fechar e reabrir.
@@ -382,6 +383,17 @@ export function DevolucaoDetailModal({ devolucao: devolucaoSelecionada, open, on
           )}
 
           <DevolucaoRastreioSection devolucao={devolucao} onSalvar={atualizarRastreio} />
+
+          <DevolucaoAceiteSection
+            status={devolucao.status}
+            valorPedido={devolucao.valor_total ?? 0}
+            itens={itensDevolucao as unknown as Parameters<typeof DevolucaoAceiteSection>[0]["itens"]}
+            onSalvar={async (itens) => {
+              const salvo = await atualizarAceiteItens(devolucao.id, itens);
+              if (salvo) refetchItensDevolucao();
+              return salvo;
+            }}
+          />
 
           {itensDevolucao.length > 0 && (
             <div className="space-y-3">
