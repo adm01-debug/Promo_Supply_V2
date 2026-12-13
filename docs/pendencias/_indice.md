@@ -515,3 +515,18 @@ inventado. O ponto que continua valendo é `AISupplierSuggestion`, que exibe for
 
 O documento fica como registro histórico: foi superado item a item, e as pendências reais (papéis da alçada, SPOT
 com catálogo desligado, watchdog em producao) vivem no `_indice.md`.
+
+### Varredura de integridade do ambiente (13/12/2026, apos a revalidacao dos botoes)
+
+Medido em producao (`lmypcdfsrgfftzhxawao`), nao por leitura de documento:
+
+| Item | Medida | Veredito |
+| --- | --- | --- |
+| Cron jobs | 43 jobs, todos `active`; 7 dias de `cron.job_run_details` | nenhuma rotina parada nem desativada |
+| Falha isolada | job 126 `run-all-health-scans-hourly` falhou 1x em 12/12 00:17 (`fill_tenant_id_from_profile` lia `new.organization_id` em tabela sem a coluna) | ja corrigido (migration `20261213002000`, presente no repo **e** em producao: `pg_get_functiondef` usa `to_jsonb(new) ? 'organization_id'`); 167 rodadas boas depois |
+| Tabelas em `public` | 146 tabelas | **0** sem RLS (`relrowsecurity = false` nao retornou linha) |
+| Edge functions | 47 deployadas, status `ACTIVE`; 47 pastas no repo (+`tests`) | nenhuma edge escrita e nao publicada, nenhuma deployada sem pasta |
+| `system_alerts` aberto | 9 tipos, 3 deles `stale_alerts` | `scan_stale_alerts` e o `resolve_alert` (RPC + botao "Resolver" no HealthDashboard) funcionam: e por desenho que alerta HIGH so fecha com decisao, nao sozinho |
+| XBZ pago sem debito | **1** pedido: P0247737, R$ 168,30, pago 08/12, `id_lote_debito_status = 2` | dos 11 de 09/12 (R$ 38.990,39), 10 tiveram o debito efetivado e fecharam o alerta sozinhos; resta este — dinheiro, nao codigo |
+| `sourcing_event_lots` com mojibake | 0 linhas | a correcao de 09/12 esta aplicada |
+| Arquivos `.ts`/`.tsx` sem nenhum import | 8 de 630 (`MotionComponents`, `PreloadLink`, `EliteFormField`, `Organism`, `ProgressAndTrend`, `kbd`, `useBulkOperations`, `useFormDataProtection`) | biblioteca de design system que os componentes `Elite*` substituiram; nenhum e funcionalidade de negocio. Nao apagados (regra de zero perda), ficam registrados aqui |

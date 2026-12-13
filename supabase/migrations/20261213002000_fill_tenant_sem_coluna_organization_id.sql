@@ -16,8 +16,8 @@
 -- grava em profiles) e as edges/crons que inserem nessas tabelas abortavam.
 -- Dry-run em producao reproduziu o erro.
 --
--- Correcao: ler a empresa pelo `to_jsonb(new)` Ã¢â‚¬â€ o mesmo teste que define
--- `v_tem_org` Ã¢â‚¬â€ em vez de tocar a coluna direto. O resto da funcao fica igual.
+-- Correcao: ler a empresa pelo `to_jsonb(new)` — o mesmo teste que define
+-- `v_tem_org` — em vez de tocar a coluna direto. O resto da funcao fica igual.
 -- ==================================================================
 
 CREATE OR REPLACE FUNCTION public.fill_tenant_id_from_profile()
