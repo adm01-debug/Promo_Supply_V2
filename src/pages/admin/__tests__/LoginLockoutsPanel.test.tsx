@@ -13,7 +13,7 @@ import { LoginLockoutsPanel } from "../LoginLockoutsPanel";
 const { updateSpy, eqSpy, linhas } = vi.hoisted(() => ({
   updateSpy: vi.fn(),
   eqSpy: vi.fn(),
-  linhas: { atual: [] as unknown[] },
+  linhas: { atual: [] as Record<string, unknown>[] },
 }));
 
 vi.mock("@/integrations/supabase/client", () => ({
@@ -32,11 +32,7 @@ vi.mock("@/lib/feedbackToast", () => ({ toast: { success: vi.fn(), error: vi.fn(
 
 vi.mock("@tanstack/react-query", () => ({
   useQueryClient: () => ({ invalidateQueries: vi.fn() }),
-  useQuery: ({ queryFn }: { queryFn: () => Promise<unknown[]> }) => {
-    let data: unknown[] = [];
-    void queryFn().then((r) => { data = r; });
-    return { data: linhas.atual.length ? linhas.atual.map((r: unknown) => mapeado(r)) : data, isLoading: false, isError: false };
-  },
+  useQuery: () => ({ data: linhas.atual.map(mapeado), isLoading: false, isError: false }),
   useMutation: ({ mutationFn, onSuccess }: { mutationFn: (v: unknown) => Promise<unknown>; onSuccess?: (d: unknown, v: unknown) => void }) => ({
     mutate: (v: unknown) => { void mutationFn(v).then((d) => onSuccess?.(d, v)); },
     isPending: false,
