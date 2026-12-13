@@ -13,6 +13,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import {
   ArrowLeft,
   Gavel,
@@ -24,13 +25,16 @@ import {
   ArrowRight,
   Brain,
   PlayCircle,
-  Trophy
+  Trophy,
+  Search,
+  UserPlus,
 } from "lucide-react";
 import { useSourcingEventDetails } from "@/hooks/useLicitacoes";
 import {
   podeTransicionar,
   TRANSICOES_SOURCING,
   useSourcingWorkflow,
+  useFornecedoresParaConvite,
   type SourcingStatus,
 } from "@/hooks/useSourcingWorkflow";
 import { RegistrarPropostaDialog } from "./RegistrarPropostaDialog";
@@ -41,9 +45,12 @@ const RFxDetails = memo(() => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { event, loadingEvent } = useSourcingEventDetails(id || null);
-  const { alterarStatus, adjudicar, registrarProposta, removerConvite } = useSourcingWorkflow(id || null);
+  const { alterarStatus, adjudicar, registrarProposta, removerConvite, convidarFornecedor } = useSourcingWorkflow(id || null);
   const [conviteProposta, setConviteProposta] = useState<string | null>(null);
   const [conviteRemover, setConviteRemover] = useState<{ invitationId: string; razaoSocial: string } | null>(null);
+  const [convidarAberto, setConvidarAberto] = useState(false);
+  const [buscaFornecedor, setBuscaFornecedor] = useState("");
+  const { data: fornecedoresConvidaveis } = useFornecedoresParaConvite(event?.category_id ?? null);
   const [aba, setAba] = useState("overview");
   const [cancelamentoAberto, setCancelamentoAberto] = useState(false);
   const [adjudicacaoAberta, setAdjudicacaoAberta] = useState(false);
@@ -119,6 +126,7 @@ const RFxDetails = memo(() => {
   );
   const aceitaProposta = ['published', 'in_progress', 'evaluation'].includes(status);
   const conviteEscolhido = convidadosSemProposta.find((i) => i.id === conviteProposta) ?? null;
+  const fornecedoresJaConvidados = new Set((event.invitations ?? []).map((i) => i.fornecedor_id));
   const semMaisTransicoes = (TRANSICOES_SOURCING[status] ?? []).length === 0;
   const respostaEscolhida = respostas.find((r) => r.id === respostaVencedora) ?? null;
   const valorEscolhido = respostaEscolhida?.total_preco ?? 0;
@@ -271,6 +279,15 @@ const RFxDetails = memo(() => {
                   ) : (
                     <div className="text-center py-12 bg-muted/30 border-2 border-dashed rounded-lg">
                       <p className="text-muted-foreground">Aguardando as primeiras propostas dos fornecedores convidados.</p>
+                    </div>
+                  )}
+
+                  {aceitaProposta && (
+                    <div className="flex justify-end">
+                      <Button variant="outline" size="sm" className="gap-1" onClick={() => setConvidarAberto(true)}>
+                        <UserPlus className="w-4 h-4" />
+                        Convidar fornecedor
+                      </Button>
                     </div>
                   )}
 
@@ -533,7 +550,7 @@ const RFxDetails = memo(() => {
               <DialogTitle>Remover convite de {conviteRemover?.razaoSocial}?</DialogTitle>
               <DialogDescription>
                 O fornecedor deixa de contar como convidado deste evento e não pode mais enviar
-                proposta. Não há como reconvidar pela tela depois — se for engano, cancele aqui.
+                proposta. Dá para convidar de novo em "Convidar fornecedor" se for engano.
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
@@ -549,6 +566,79 @@ const RFxDetails = memo(() => {
                 }
               >
                 {removerConvite.isPending ? 'Removendo...' : 'Remover convite'}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog
+          open={convidarAberto}
+          onOpenChange={(aberto) => {
+            setConvidarAberto(aberto);
+            if (!aberto) setBuscaFornecedor("");
+          }}
+        >
+          <DialogContent className="max-w-lg">
+            <DialogHeader>
+              <DialogTitle>Convidar fornecedor</DialogTitle>
+              <DialogDescription>
+                Só aparecem fornecedores com e-mail cadastrado e que ainda não foram convidados.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Input
+                placeholder="Buscar por razão social..."
+                className="pl-9"
+                value={buscaFornecedor}
+                onChange={(e) => setBuscaFornecedor(e.target.value)}
+              />
+            </div>
+            <div className="max-h-80 overflow-y-auto space-y-2">
+              {(fornecedoresConvidaveis ?? [])
+                .filter((f) => !fornecedoresJaConvidados.has(f.id))
+                .filter((f) =>
+                  (f.razao_social || f.nome_fantasia || '')
+                    .toLowerCase()
+                    .includes(buscaFornecedor.toLowerCase()),
+                )
+                .map((f) => {
+                  const semEmail = !f.email;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      disabled={semEmail || convidarFornecedor.isPending}
+                      title={semEmail ? 'Fornecedor sem e-mail cadastrado' : undefined}
+                      onClick={() =>
+                        !semEmail &&
+                        convidarFornecedor.mutate(
+                          {
+                            fornecedorId: f.id,
+                            email: f.email as string,
+                            razaoSocial: f.razao_social || f.nome_fantasia || 'Fornecedor sem cadastro',
+                          },
+                          { onSuccess: () => setConvidarAberto(false) },
+                        )
+                      }
+                      className="w-full flex items-center justify-between gap-2 text-left p-3 rounded-lg border hover:bg-muted/50 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <div>
+                        <p className="text-sm font-medium">{f.razao_social || f.nome_fantasia}</p>
+                        {semEmail && <p className="text-xs text-destructive">Sem e-mail cadastrado</p>}
+                      </div>
+                    </button>
+                  );
+                })}
+              {(fornecedoresConvidaveis ?? []).filter((f) => !fornecedoresJaConvidados.has(f.id)).length === 0 && (
+                <p className="text-sm text-muted-foreground text-center py-6">
+                  Nenhum fornecedor disponível para convidar.
+                </p>
+              )}
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setConvidarAberto(false)}>
+                Fechar
               </Button>
             </DialogFooter>
           </DialogContent>

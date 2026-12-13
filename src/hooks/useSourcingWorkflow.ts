@@ -399,5 +399,57 @@ export function useSourcingWorkflow(eventId: string | null) {
     onError: (err: Error) => toast.error('Erro: ' + err.message),
   });
 
-  return { alterarStatus, adjudicar, registrarProposta, removerConvite };
+  // `sourcing_invitations` so sabia INSERT na criacao do evento (RFxCreate). Depois
+  // de publicado nao dava para convidar mais ninguem pela tela - so UPDATE direto no
+  // banco. UNIQUE (event_id, fornecedor_id) e' quem garante que convidar duas vezes o
+  // mesmo fornecedor falha com erro claro, nao linha duplicada.
+  const convidarFornecedor = useMutation({
+    mutationFn: async ({ fornecedorId, email }: { fornecedorId: string; email: string; razaoSocial: string }) => {
+      if (!eventId) throw new Error('Evento não identificado');
+      const { error } = await supabase.from('sourcing_invitations').insert({
+        event_id: eventId,
+        tenant_id: resolverTenantId(tenantId, organizationId),
+        fornecedor_id: fornecedorId,
+        email_contato: email,
+        token: crypto.randomUUID(),
+      });
+      if (error) throw error;
+    },
+    onSuccess: (_d, { razaoSocial }) => {
+      invalidate();
+      toast.success(`${razaoSocial} convidado!`);
+    },
+    onError: (err: Error) => toast.error('Erro: ' + err.message),
+  });
+
+  return { alterarStatus, adjudicar, registrarProposta, removerConvite, convidarFornecedor };
+}
+
+export type FornecedorConvidavel = {
+  id: string;
+  razao_social: string | null;
+  nome_fantasia: string | null;
+  email: string | null;
+};
+
+/** Mesma fonte que RFxCreate usa no passo de convite (categoria filtra quando o evento tem uma). */
+export function useFornecedoresParaConvite(categoryId: string | null) {
+  return useQuery<FornecedorConvidavel[]>({
+    queryKey: ['fornecedores-by-category', categoryId],
+    queryFn: async () => {
+      let query = supabase.from('fornecedores').select('id, razao_social, nome_fantasia, email');
+      if (categoryId) {
+        const { data: catSuppliers } = await supabase
+          .from('fornecedor_categorias')
+          .select('fornecedor_id')
+          .eq('categoria_id', categoryId);
+        if (catSuppliers && catSuppliers.length > 0) {
+          query = query.in('id', catSuppliers.map((c) => c.fornecedor_id as string));
+        }
+      }
+      const { data, error } = await query;
+      if (error) throw error;
+      return (data ?? []) as FornecedorConvidavel[];
+    },
+  });
 }
