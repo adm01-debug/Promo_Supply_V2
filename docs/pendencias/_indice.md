@@ -225,6 +225,39 @@ Verificação da #1075: Postgres 17 descartável, reproduzindo produção (`ERRO
 e confirmando o comportamento corrigido (1º lote `inseridos=1`, 2º `atualizados=1`, CNPJ inválido vira NULL,
 Gifts com `tenant_id` grava `organization_id` da empresa). **DDL: aguarda merge do dono (regra 8).**
 
+## Espelho Singu: rodada que não lê fornecedor agora deixa trilha e alerta (13/12/2026)
+
+O guard `lote.length === 0` já existia desde a #1052, mas a rodada vazia saía **200 sem `audit_logs` e sem
+`system_alerts`**: se o Singu deixasse de marcar `is_supplier`, o espelho congelava e toda rodada parecia
+saudável. É o pior tipo de silêncio — o número no painel não muda e nada acusa.
+
+| Item | Estado | Fonte |
+| --- | --- | --- |
+| rodada vazia silenciosa | **Corrigido na #1139** (`36e536cd5`, merge 13/12 04:0x UTC): `log.error`, trilha em `audit_logs` (`sucesso:false`, `motivo:"nada_lido"`, `total_singu`, `request_id`, `entity_id="espelho_singu"`) e alerta HIGH `espelho_singu_sem_leitura` com dedupe por alerta aberto no tenant. Tudo em `try/catch` para a rodada vazia não virar 500 | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
+| `MATRIZ_EDGE_TABELA.md` | Regerada na **#1143** (`463f46288`): a edge passou a usar `system_alerts` e o guard `node scripts/ci/gerar-matriz-edge-tabela.mjs --check` (`guards.yml:100`) reprovava a `main` desde a #1139 | `docs/mapa/MATRIZ_EDGE_TABELA.md` |
+| deploy da edge | **Publicado** — `sincronizar-cadastros-singu` **v27 ACTIVE**, `verify_jwt=false` (o run `49064570902` do workflow ficou `queued`: o repositório inteiro estava sem runner; o deploy foi feito pelo mesmo comando do workflow, `supabase functions deploy <fn> --project-ref`, a partir da `main` `36e536cd5`) | Management API `/v1/projects/lmypcdfsrgfftzhxawao/functions/sincronizar-cadastros-singu` |
+| prova do caminho do cron | `SELECT public._invoke_sincronizar_singu()` (a função que o job 169 chama) → `net._http_response` id 153778: `status_code 200`, `inseridos 0, atualizados 1944, inativados 0, lidas 1944, duracao_ms 10294`. Invocação HTTP direta da v27: `200 em 14,8 s`, mesma contagem. `audit_logs` em 13/12 04:17:03 `sucesso=true, atualizados 1944, inativados 0`; `system_alerts` com `alert_type='espelho_singu_sem_leitura'` = **0 linhas** | `pg_net`, `audit_logs`, `system_alerts` |
+
+O caminho de escrita não mudou: quem separa campo de cadastro de campo de operação continua sendo
+`aplicar_espelho_singu_fornecedores`. A #1139 só acrescenta o que fazer quando **não há nada para aplicar**.
+
+## Produtos sem foto: o vazio é da fonte, não do mapa de campos (13/12/2026)
+
+Medido em produção: `produtos` 8.110 linhas, `imagem_url` vazio em **151** (139 `origem='gifts'` + 12
+`manual`), `descricao` vazio em **0**. A suspeita era mapa de campos incompleto na
+`sincronizar-produtos-gifts`, que lê `products.images[]` e `primary_image_url`.
+
+Conferido no Gifts (`doufsxqlfjyuvxuezpln`) produto a produto nos 139 ids:
+
+- `products.images` vazio **e** `primary_image_url` nulo nos 139;
+- as quatro colunas alternativas (`primary_image_fallback_url`, `set_image_url`, `box_image`, `og_image_url`)
+  nulas nos 139 (no Gifts inteiro só 4 produtos têm alternativa e nenhum deles está nesta lista);
+- a tabela canônica `product_images` (73.104 linhas) **não tem nenhuma linha** para nenhum dos 139 ids,
+  nem inativa nem deletada (`deleted_at` nunca preenchido na base).
+
+No Gifts inteiro: 8.537 produtos, 564 sem imagem em qualquer fonte, dos quais **139 ativos** — exatamente os
+139 que aparecem sem foto no Supply. Conclusão: **não há campo faltando nem dado a preencher por código**;
+são 139 produtos ativos que precisam de foto cadastrada no Gifts. Nada foi inventado no Supply.
 ## Quatro PRs presas por guard herdado (12/12/2026)
 
 `Suites e documentacao gerada` reprovava o `main` desde 12/12 00:41 porque `docs/mapa/MATRIZ_EDGE_TABELA.md`
