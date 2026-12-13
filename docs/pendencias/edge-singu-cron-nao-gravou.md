@@ -157,3 +157,20 @@ conter a fase 171b — mas **com um defeito de posicionamento**, provado no banc
 
 Compilada em transacao com rollback (`DO $outer$ ... EXECUTE ... RAISE`) antes do PR: sem erro de sintaxe, nada
 persistido.
+
+**Aplicada e provada em producao (13/12/2026)**:
+
+- `aplicar-migration-prod.yml`, run `49129160806` = `completed/success`; `supabase_migrations.schema_migrations`
+  passou a ter `20261213150000`;
+- posicionamento conferido no `prosrc`: `strpos(prosrc, '-- 171b:')` = **7141**, primeiro `END LOOP;` da fase 171 =
+  **9483** → o bloco esta **dentro** do laco (na versao anterior estava depois);
+- prova funcional sem tocar em job real: `DO $outer$ ... cron.schedule('teste-171b-rollback') ...
+  PERFORM public.cron_watchdog() ... RAISE` → **1 alerta** `cron_watchdog.sem_execucao.teste-171b-rollback` criado
+  para um job mensal que nunca rodou, e a transacao foi revertida. Residuo conferido: `job_teste = 0`,
+  `alerta_teste = 0`;
+- estado de producao apos a DDL: **0** alertas `cron_watchdog.%` abertos — nao ha job silencioso acima do limite
+  hoje, e o `cron-watchdog-15min` (job 123) passa a usar a funcao corrigida a partir da proxima rodada.
+
+Limite conhecido da regra: `>= 2 periodos` com piso de 6 h. Job de hora em hora alerta em 6 h de silencio, job
+diario em 48 h, **semanal em 13 dias**. Se o dono quiser alerta na primeira semana perdida de um job semanal, o
+multiplicador tem de cair para `1.5` — decisao de negocio, nao aplicada.
