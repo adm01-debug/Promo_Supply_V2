@@ -1,4 +1,4 @@
-# Cahier de pendÃƒÂªncias Ã¢â‚¬â€ Promo_Supply_V2
+# Cahier de pendências — Promo_Supply_V2
 
 Meta do objetivo: CADA item abaixo tem registro final em `docs/pendencias/<ID>-<slug>.md` com estado
 (CONCLUIDO / AGUARDANDO HUMANO / DESCARTADO), evidencia (arquivo:linha / diff / saida), camadas (DB/RLS/edge/UI),
@@ -27,12 +27,12 @@ catalogo, Fase 2 execucao vertical por item.
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
 | fake-invoice | `process-invoice-idp` fabricava NF com valor fixo de R$ 1.250,50 e chave de zeros | CONCLUIDO (PR #283) | `process-invoice-idp` chama `callAIGateway` (OpenRouter, `google/gemini-2.5-flash`) com o PDF/imagem em base64; `extraction.ts` normaliza e devolve `null` + `campos_ausentes` em vez de inventar. Sem `OPENROUTER_API_KEY` ou com gateway fora responde 503 `fonte=indisponivel`. Front grava `status: pendente` (nao `validada`) e recusa gravar quando numero ou valor total nao foram lidos |
-| fake-ai-guided | `guided-buying-ai` responde por if/else literais, montado em todo app | CONCLUIDO (PR #177) | `guided-buying-ai/index.ts` usa `callAIGateway` real com fallback determinÃƒÂ­stico |
+| fake-ai-guided | `guided-buying-ai` responde por if/else literais, montado em todo app | CONCLUIDO (PR #177) | `guided-buying-ai/index.ts` usa `callAIGateway` real com fallback determinístico |
 | fake-dash | `useDashboardKPIs`/`useExecutiveDashboardData` literais + Math.random | CONCLUIDO (PR #181, merge 2026-11-20) | KPI SLA/card fabricado removido; dashboard Executivo/KPIs usam dados reais via RPC; top-5 = 77.5% prod. `kpiTargetsStore` virou metas (objetivos), nao dados simulados |
 | fake-sla | `slaSettingsStore.ts:37` e-mail fixo multi-tenant | CONCLUIDO (PR #194, merge 2026-11-20) | default `emailRecipients: []` + seed via `profile.email` em `SLASettingsPanel.tsx` |
-| fake-kpi-targets | metas sao objetivos configurÃ¡veis (KPITargetsConfig + persist localStorage), nÃ£o dados simulados | CONCLUIDO | `kpiTargetsStore.ts` |
-| fake-sla-analysis | `slaAnalysisData.ts` e `SLABySupplierAnalysis.tsx` geravam 6 fornecedores hardcoded com todos os numeros via `Math.random()` no import | CONCLUIDO (PR #284) | `buildSupplierSLAData` agrega `pedidos` reais (conformidade = `data_entrega <= data_previsao`, lead time = `data_entrega - data_emissao`, criticos = previsao vencida sem entrega) + `fornecedores.avaliacao`/`prazo_medio_entrega`; sem amostra o campo e `null` e a tela mostra `â€”`. `useSupplierSlaData` filtra pelo periodo (3m/6m/12m) e tem estados loading/erro/vazio |
-| fake-price-comparator | `priceComparatorHelpers.ts` inventava `unitPrice` (25 + random*50), forma de pagamento, estoque, nota e prazo; a economia era `preco medio x 1,2` | CONCLUIDO (PR #285) | `generateQuotesFromSuppliers` recebe as `cotacoes` reais (vinculo via `solicitacoes.produto_id` -> `cotacoes.solicitacao_id`) e nunca inventa valor: precedencia `produto_fornecedores` -> `cotacoes` -> ausente; campos sem fonte viram `null` e a tela mostra `â€”`, com `coverage` (X de Y com preco) |
+| fake-kpi-targets | metas sao objetivos configuráveis (KPITargetsConfig + persist localStorage), não dados simulados | CONCLUIDO | `kpiTargetsStore.ts` |
+| fake-sla-analysis | `slaAnalysisData.ts` e `SLABySupplierAnalysis.tsx` geravam 6 fornecedores hardcoded com todos os numeros via `Math.random()` no import | CONCLUIDO (PR #284) | `buildSupplierSLAData` agrega `pedidos` reais (conformidade = `data_entrega <= data_previsao`, lead time = `data_entrega - data_emissao`, criticos = previsao vencida sem entrega) + `fornecedores.avaliacao`/`prazo_medio_entrega`; sem amostra o campo e `null` e a tela mostra `—`. `useSupplierSlaData` filtra pelo periodo (3m/6m/12m) e tem estados loading/erro/vazio |
+| fake-price-comparator | `priceComparatorHelpers.ts` inventava `unitPrice` (25 + random*50), forma de pagamento, estoque, nota e prazo; a economia era `preco medio x 1,2` | CONCLUIDO (PR #285) | `generateQuotesFromSuppliers` recebe as `cotacoes` reais (vinculo via `solicitacoes.produto_id` -> `cotacoes.solicitacao_id`) e nunca inventa valor: precedencia `produto_fornecedores` -> `cotacoes` -> ausente; campos sem fonte viram `null` e a tela mostra `—`, com `coverage` (X de Y com preco) |
 | fake-busca-api | `simulateAPISearch` em `cotacaoHelpers.ts` inventava fornecedor encontrado (`Math.random() > 0.3`), preco (20 + random*15), frete, prazo, estoque e forma de pagamento, com `setTimeout` de 2s fingindo chamada de API | CONCLUIDO | substituido por `fetchRegisteredQuotes`, que le as `cotacoes` ja registradas da solicitacao; sem cotacao registrada a tela diz que nao encontrou, nunca inventa |
 | fake-ai-cotacao | `handleAiAnalyze` em `Cotacao.tsx` devolvia texto fixo ("15% savings", "Gold-level compliance", "zero delivery delays") apos `setTimeout` de 2s, para qualquer cotacao | CONCLUIDO | substituido por `buildQuoteAnalysis`, que calcula menor total, media real, economia sobre a media e quantas cotacoes estao sem prazo; risco/historico sao apontados como fora de escopo com link para o SLA |
 
@@ -42,28 +42,28 @@ catalogo, Fase 2 execucao vertical por item.
 | edge-alert-sev | `alert-dispatcher` severidade `.in(["HIGH","CRITICAL"])` vs `critical`/`medium` + canal `webhook` fora do CHECK | CONCLUIDO (PR #189, merge 2026-11-20) | `alert-dispatcher/index.ts:247,337` |
 |  edge-sla-reve | `check-sla-alerts` regrediu - botao manual manda JWT usuario -> 401 | CONCLUIDO (PR #187, merge 2026-11-20) | `check-sla-alerts/index.ts:88` / `NotificationSettingsPanel.tsx:59` |
 | edge-xbz-cron | cron `xbz-sync-pedidos-30min` agendado e ativo em prod | CONCLUIDO (medido 12/12/2026 - dado existe) | Medido em producao 12/12/2026 20:10: `xbz_credentials` 1 linha ativa com `last_login_ok=true`; `xbz_pedidos` 232 linhas (ultimo 11/12 15:31), `xbz_pedido_status_history` 92; catalogo XBZ (`xbz_produtos`/`xbz_cores`/`xbz_produto_fiscal`) **foi dropado** - catalogo vive no PIM desde a decisao de 06/12. O watchdog da PR #264 mede o dado, nao o agendador |
-| edge-spot | `spot-api` fora do deploy script | CONCLUIDO Ã¢â‚¬â€ ACTIVE v14 em prod, deploy via `deploy-edge-functions.yml` (todo push em main com `supabase/functions/**`) | `spot-api/index.ts` + prod list API |
+| edge-spot | `spot-api` fora do deploy script | CONCLUIDO — ACTIVE v14 em prod, deploy via `deploy-edge-functions.yml` (todo push em main com `supabase/functions/**`) | `spot-api/index.ts` + prod list API |
 | edge-erp | `erp-sync` stub 501 | DESCARTADO (stub honesto HIGH-C5 - intencional, grava `erp_sync_log` pending + retorna 501; nao finge sucesso) | `erp-sync/index.ts:76-111`. Ressalva medida: a tentativa e gravada como `processed` (`:106` + `_shared/idempotency.ts:74`), entao reenvio identico volta **200** com o payload `pending` (`idempotency.ts:54`) - o front passou a tratar payload sem `status` de sucesso como erro (`ERPConnections.tsx:273-281`); aviso na UI + docs alinhados (`servicos-externos.md:16`) |
 | edge-ai-risk | `ai-supplier-risk` `const logger` dentro do try -> ReferenceError no catch | CONCLUIDO (PR #190, merge 2026-11-20) | `ai-supplier-risk/index.ts:37-38,162` |
 | edge-push | `send-push-notification` usa VAPID (JWT ES256) + cifragem aes128gcm (RFC 8291) | CONCLUIDO | #205 / `webpush.ts` |
-| edge-audit | `run-audit` sem chamador | CONCLUIDO (PR #203, merge 2026-11-11) â€” painel Compliance RLS em /auditoria (admin) | run-audit/ + RlsCompliancePanel.tsx |
+| edge-audit | `run-audit` sem chamador | CONCLUIDO (PR #203, merge 2026-11-11) — painel Compliance RLS em /auditoria (admin) | run-audit/ + RlsCompliancePanel.tsx |
 | edge-maintain | (edge completa, sem cron.schedule) | INATIVO POR DECISAO (nao agendar - tabelas <1 MB; gate de reavaliacao scan-particoes-semanal ja roda; 20261117230000:96-100) | edge-maintain.md + 20261117230000:87-100 |
-| edge-fiscal | `fiscal-orchestrator` resposta desonesta + sem retry worker | CONCLUIDO (PR #121) Ã¢â‚¬â€ retry SEFAZ com backoff + resposta honesta (`fiscal_events`, "agendado para reprocessamento"); item desatualizado | `fiscal-orchestrator/index.ts:28-63,130-165` |
+| edge-fiscal | `fiscal-orchestrator` resposta desonesta + sem retry worker | CONCLUIDO (PR #121) — retry SEFAZ com backoff + resposta honesta (`fiscal_events`, "agendado para reprocessamento"); item desatualizado | `fiscal-orchestrator/index.ts:28-63,130-165` |
 | job-outbox-worker | cron `outbox-worker-1min` (`*/15 * * * *`) sobre outbox sem produtor | INATIVO POR DECISAO (nao desagendar: `20261121153000` recria; claim atomico + DLQ de fonte unica prontos; 96 invocacoes/dia) | job-outbox-worker.md + `20261127150000` |
 | edge-bridge | (integracao completa, falta EXTERNAL_DB_URL/KEY em prod) | CONCLUIDO (refutado - nao morto; JWT+allowlist+rate limit em external-db-bridge/index.ts, deploy :100) | validate-bridge.ts |
-| edge-suggestion | `ai-supplier-suggestion` sem chamador em src | CONCLUIDO (PR #207, merge 2026-11-20) â€” AISupplierSuggestion consulta edge real com fallback honesto | AISupplierSuggestion.tsx |
-| edge-singu-lentidao | o Singu responde devagar (pagina de 500 em ~15 s; `/rest/v1/` em 52-91 s; `vw_companies_completo`/`company_addresses` dÃ£o 500 em qualquer select) e a rodada vivia no fio do timeout de 120 s do cron | MITIGADO no Supply / **AGUARDANDO DONO DO SINGU** | `leitura_ms` 60485 -> 11999 e `duracao_ms` 68151 -> 20783 apos #1101/#1103; mediÃ§Ã£o em `net._http_response` 152789/152964 + `audit_logs.entity_id='espelho_singu'` / `edge-singu-lentidao.md` |
+| edge-suggestion | `ai-supplier-suggestion` sem chamador em src | CONCLUIDO (PR #207, merge 2026-11-20) — AISupplierSuggestion consulta edge real com fallback honesto | AISupplierSuggestion.tsx |
+| edge-singu-lentidao | o Singu responde devagar (pagina de 500 em ~15 s; `/rest/v1/` em 52-91 s; `vw_companies_completo`/`company_addresses` dão 500 em qualquer select) e a rodada vivia no fio do timeout de 120 s do cron | MITIGADO no Supply / **AGUARDANDO DONO DO SINGU** | `leitura_ms` 60485 -> 11999 e `duracao_ms` 68151 -> 20783 apos #1101/#1103; medição em `net._http_response` 152789/152964 + `audit_logs.entity_id='espelho_singu'` / `edge-singu-lentidao.md` |
 | edge-singu-cron-nao-gravou | o job 169 dispara (`cron.job_run_details` 12/12 05:10 `succeeded`) mas a rodada automatica **nao gravou** em `fornecedores`: `max(updated_at)` ficou em 15:09 (execucao manual) e o ultimo write anterior era 11/12; antes da #1102 a edge nao deixava trilha em `audit_logs`, entao a resposta das 05:10 ja nao existe no `pg_net` | **PROVA ADIADA** para a rodada de 13/12 05:10 UTC | criterio de validacao em `edge-singu-cron-nao-gravou.md` (`audit_logs.entity_id='espelho_singu'` com `sucesso=true`, `atualizados 1944`, `inativados 0`, `duracao_ms` ~20 000) / `cron.job` 169 |
 | edge-singu-cron-causa-raiz | a rodada automatica das 05:10 **falhava todo dia**, nao "passava em silencio": `system_alerts` de 12/12 05:10 tem `sincronizacao falhou` + `falha ao aplicar lote` (HIGH) no horario do job 169. Causa: `vw_companies_completo`/`company_addresses` voltam 500 por `statement_timeout` (~19 s) | **CORRIGIDO** (#1101 leitura so em `companies`; #1102 trilha em `audit_logs`; #1103 leitura paralela) / falta observar 13/12 05:10 | `sincronizar-cadastros-singu/index.ts:66-73`; `leitura_ms` 60485 -> 11999; criterio em `edge-singu-cron-nao-gravou.md` / `edge-singu-cron-causa-raiz.md` |
 | backlog-herdado-triagem | os 42 itens do backlog herdado dos chats nasceram nao verificados no codigo | CONCLUIDO - 35 entregues (inclui os 62 botoes, medidos em 0 mortos), 4 decisao do dono, 1 entregue (#1108) e 1 passo de processo (VAPID, regra 8); varredura final provou 105/105 PRs fechadas sem merge e as 3 branches vivas sem perda, e o gate deno check das 47 edges em 0 falhas | tabela item a item com arquivo:linha em backlog-herdado-triagem.md |
-| obs-cron-watchdog | `cron_watchdog()` filtrava 13 nomes de job (11 inexistentes) e **nunca foi agendado** â€” vigiava 2 de 26 jobs e mesmo esses nunca eram checados | CONCLUIDO (PR #266, 2026-11-22) | Medido em prod: `weekly-procurement-report`, `weekly-summary-report-job` e `cotacao-followup-check` agendados desde `20261121153000` e com `last_run = null`, sem alerta. Passa a vigiar todo job ativo, SLA derivado do `schedule` (3Ã— perÃ­odo, mÃ­n. 10 min), dedupe por alerta aberto e auto-resoluÃ§Ã£o. Job `123` `cron-watchdog-15min` ativo |
-| obs-system-error | `check_telemetry_alerts()` (TRIGGER em `telemetry_logs`) inseria 1 `SYSTEM_ERROR` por `logger.error`, sem dedupe nem resoluÃ§Ã£o | CONCLUIDO (PR #267, 2026-11-22) | Medido em prod: **450 abertos**, dos quais **421 sÃ£o a mesma mensagem** `[spot-api] spot-api falhou`. Passa a manter 1 alerta por `(mensagem, tenant)` com `occurrences`/`last_seen`, colapsa backlog (450â†’10) e auto-resolve o que parou hÃ¡ >24h via `cron_watchdog-15min`. SemÃ¢ntica preservada: todo `logger.error` ainda alerta |
-| obs-cron-sla | cron_watchdog() da #266 derivava SLA de 90 dias para jobs semanais e alertava job recÃ©m-agendado antes do 1Âº slot | CONCLUIDO (PR #270, 2026-11-22) | Medido em prod: 8 schedules semanais anunciavam SLA: 129600 min; weekly-procurement-report e weekly-summary-report-job (criados 11-21 15:30, 1Âº slot 11-23) abriram 2 alertas HIGH falsos em 11:51 de domingo. Parser passa a usar dow>dom>mÃªs (semanais 129600â†’10140 min, frequentes inalterados), e a tabela cron_watchdog_seen ancora a 1Âª observaÃ§Ã£o: sem histÃ³rico sÃ³ alerta apÃ³s 1 perÃ­odo + 1h. Verificado: 0 falsos positivos, alerta abre com atraso real (observado hÃ¡ 240h), idempotente |
+| obs-cron-watchdog | `cron_watchdog()` filtrava 13 nomes de job (11 inexistentes) e **nunca foi agendado** — vigiava 2 de 26 jobs e mesmo esses nunca eram checados | CONCLUIDO (PR #266, 2026-11-22) | Medido em prod: `weekly-procurement-report`, `weekly-summary-report-job` e `cotacao-followup-check` agendados desde `20261121153000` e com `last_run = null`, sem alerta. Passa a vigiar todo job ativo, SLA derivado do `schedule` (3× período, mín. 10 min), dedupe por alerta aberto e auto-resolução. Job `123` `cron-watchdog-15min` ativo |
+| obs-system-error | `check_telemetry_alerts()` (TRIGGER em `telemetry_logs`) inseria 1 `SYSTEM_ERROR` por `logger.error`, sem dedupe nem resolução | CONCLUIDO (PR #267, 2026-11-22) | Medido em prod: **450 abertos**, dos quais **421 são a mesma mensagem** `[spot-api] spot-api falhou`. Passa a manter 1 alerta por `(mensagem, tenant)` com `occurrences`/`last_seen`, colapsa backlog (450→10) e auto-resolve o que parou há >24h via `cron_watchdog-15min`. Semântica preservada: todo `logger.error` ainda alerta |
+| obs-cron-sla | cron_watchdog() da #266 derivava SLA de 90 dias para jobs semanais e alertava job recém-agendado antes do 1º slot | CONCLUIDO (PR #270, 2026-11-22) | Medido em prod: 8 schedules semanais anunciavam SLA: 129600 min; weekly-procurement-report e weekly-summary-report-job (criados 11-21 15:30, 1º slot 11-23) abriram 2 alertas HIGH falsos em 11:51 de domingo. Parser passa a usar dow>dom>mês (semanais 129600→10140 min, frequentes inalterados), e a tabela cron_watchdog_seen ancora a 1ª observação: sem histórico só alerta após 1 período + 1h. Verificado: 0 falsos positivos, alerta abre com atraso real (observado há 240h), idempotente |
 | fake-dash-sla | `useDashboardKPIs` devolvia `avgSla: 1.8` e `taxaSlaReal: 85` literais, com `comparisons.sla` (current 85 / previous 82 / trend 3) e sparkline `[80,82,81,84,83,85,85]` inventada | CONCLUIDO (PR #298) | RPC `get_compras_sla_metrics` calcula media de atraso e % no prazo de `pedidos.data_entrega` x `solicitacoes.data_necessidade` (janela atual e anterior, mesmas guardas de `auth.uid()`/`get_user_grupo_id`); sparkline vazia ate existir serie historica. Medido em prod: 22 pares entregues, todos no prazo, delta -195..-3 dias |
-| seg-perms-seed | `permissions` e `role_permissions` com 0 linhas em prod â€” `usePermissions.hasPermission` retorna false para nao-admin, derrubando todo `PermissionGate` | CONCLUIDO (PR #296) | Medido: `perms=0, rp=0`. Migration `20261123090000` versiona o seed idempotente (44 permissions; admin 44, coordinator 23, buyer 14, finance 12), ja aplicado em prod |
-| seg-scim-tenant | gate do `scim-v2` exigia o Bearer ser exatamente `SCIM_BEARER_TOKEN`, ignorando o hash por tenant â€” com `sso_configurations` vazia nenhum token da UI funcionava | CONCLUIDO (PR #295) | Gate aceita hash por tenant (`scim_token_hash` de linhas `is_active`) OU o segredo global, comparacao em tempo constante, fail-closed (503 sem credencial / 401 sem match). `SSOConfig` ganhou geracao de token por empresa |
-| oc-fornecedor-errado | `GerarOrdem` caia em `fornecedoresData[0]` quando a cotacao nao tinha `fornecedor_id` â€” exibia razao social/CNPJ de outro fornecedor e gravava `pedidos.fornecedor_id` errado | CONCLUIDO (PR #297, merge 2026-11-22) | Fallback removido (`id: ""` + "Selecione um fornecedor") e "Finalizar e Salvar OC" com `disabled` enquanto `!fornecedor.id` |
-| obs-cron-contrato | Cron contract-expiry-check (07:00 UTC) chamava check-expiry-alerts, a MESMA edge do expiry-alerts-check â€” nenhum alerta de contrato vencendo/vencido era emitido desde 20261121153000. Corrigido cobrindo contrato na prÃ³pria edge, jÃ¡ que trocar o comando do job exige DDL em cron.job que o role das migrations nÃ£o possui | CONCLUIDO (PR desta rodada, 2026-11-22) | Prod: 5 contratos (4 ctive, 1 pending_approval), 12 destinatÃ¡rios (5 admin + 7 buyer) com 	enant_id. Regras puras em check-expiry-alerts/contractExpiry.ts, 14 testes Deno. Job 115 intocado (cron.alter_job/cron.unschedule negados a postgres e a ci_snapshot: ver 20261121180000_fix_owner_crons_negocio.sql:21-28) |
+| seg-perms-seed | `permissions` e `role_permissions` com 0 linhas em prod — `usePermissions.hasPermission` retorna false para nao-admin, derrubando todo `PermissionGate` | CONCLUIDO (PR #296) | Medido: `perms=0, rp=0`. Migration `20261123090000` versiona o seed idempotente (44 permissions; admin 44, coordinator 23, buyer 14, finance 12), ja aplicado em prod |
+| seg-scim-tenant | gate do `scim-v2` exigia o Bearer ser exatamente `SCIM_BEARER_TOKEN`, ignorando o hash por tenant — com `sso_configurations` vazia nenhum token da UI funcionava | CONCLUIDO (PR #295) | Gate aceita hash por tenant (`scim_token_hash` de linhas `is_active`) OU o segredo global, comparacao em tempo constante, fail-closed (503 sem credencial / 401 sem match). `SSOConfig` ganhou geracao de token por empresa |
+| oc-fornecedor-errado | `GerarOrdem` caia em `fornecedoresData[0]` quando a cotacao nao tinha `fornecedor_id` — exibia razao social/CNPJ de outro fornecedor e gravava `pedidos.fornecedor_id` errado | CONCLUIDO (PR #297, merge 2026-11-22) | Fallback removido (`id: ""` + "Selecione um fornecedor") e "Finalizar e Salvar OC" com `disabled` enquanto `!fornecedor.id` |
+| obs-cron-contrato | Cron contract-expiry-check (07:00 UTC) chamava check-expiry-alerts, a MESMA edge do expiry-alerts-check — nenhum alerta de contrato vencendo/vencido era emitido desde 20261121153000. Corrigido cobrindo contrato na própria edge, já que trocar o comando do job exige DDL em cron.job que o role das migrations não possui | CONCLUIDO (PR desta rodada, 2026-11-22) | Prod: 5 contratos (4 ctive, 1 pending_approval), 12 destinatários (5 admin + 7 buyer) com 	enant_id. Regras puras em check-expiry-alerts/contractExpiry.ts, 14 testes Deno. Job 115 intocado (cron.alter_job/cron.unschedule negados a postgres e a ci_snapshot: ver 20261121180000_fix_owner_crons_negocio.sql:21-28) |
 | edge-spot-portal | spot-proxy lia spot_sessions sem filtrar o tipo e invalidava o token da API WS do spot-api ao limpar sessoes antigas (portal e API dividem a mesma tabela) | CONCLUIDO (PR desta rodada, 2026-11-22) | Prod: spot_sessions 94 linhas, 94 tag=spot-api-token e 0 tag=spot-portal-cookie - o lado portal nunca funcionou e cada chamada do spot-proxy podia pegar o token da API como cookie. Regras puras em spot-proxy/sessions.ts, 10 testes Deno; leitura e invalidacao passam a filtrar metadata.tag |
 | edge-spot-typecheck | deno check spot-proxy/index.ts falhava com TS2304 (2 erros): action era const dentro do try e o catch fazia typeof action - nenhum guard de CI roda deno check, entao a regressao de tipo passava | CONCLUIDO (PR desta rodada, 2026-11-22) | let action: SpotAction ou undefined declarado antes do try; log usa action ?? unknown. deno check supabase/functions/spot-proxy/index.ts = 0 erros. Suite deno test 127 passed. Varredura em 39 edges: 46 erros herdados em outros arquivos (fora do escopo, anotados) |
 
@@ -71,15 +71,15 @@ catalogo, Fase 2 execucao vertical por item.
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
 | hk-dead | hooks orfaos (tree-shaken, sem barrel; remocao sem ganho de runtime) | DESCARTADO (arquivamento documentado - NAO remover; useBulkOperations ancorado por teste) | hk-dead-mortos.md |
-| hk-fuse | `useFuseSearch` motor Fuse morto, mas `normalizeText` usado por 8 callers | DESCARTADO (manter como hk-dead â€” arquivo necessario, motor tree-shaken) | `normalizeText`: PendingApprovalsList, enhanced-search, AdvancedSearch, CommandPalette, searchConfig, SupplierChat |
-| hk-offline | `useOfflineSync` fila nunca alimentada em runtime, mas wired no OfflineIndicator | DESCARTADO (manter â€” condicao de origem: sync pendente; motor completo) | `OfflineIndicator.tsx:11` (isOnline/isSyncing/pendingCount/hasPendingOperations) |
+| hk-fuse | `useFuseSearch` motor Fuse morto, mas `normalizeText` usado por 8 callers | DESCARTADO (manter como hk-dead — arquivo necessario, motor tree-shaken) | `normalizeText`: PendingApprovalsList, enhanced-search, AdvancedSearch, CommandPalette, searchConfig, SupplierChat |
+| hk-offline | `useOfflineSync` fila nunca alimentada em runtime, mas wired no OfflineIndicator | DESCARTADO (manter — condicao de origem: sync pendente; motor completo) | `OfflineIndicator.tsx:11` (isOnline/isSyncing/pendingCount/hasPendingOperations) |
 | hk-dlq | `useWorkflowDLQ` sem UI de retry | CONCLUIDO - WorkflowDLQPanel em Aprovacoes (retry/descartar/limpar) | `useApprovalWorkflow.ts` + `WorkflowDLQPanel.tsx` |
-| hk-badges | `useSidebarBadges` conta tabela errada (`workflow_approvals`) | CONCLUIDO Ã¢â‚¬â€ passa a contar `approval_workflows` por `organization_id` | `useSidebarBadges.ts:26` |
-| hk-permissions | `DependencyHealthBadge` usa `isAdmin` que nao existe -> nunca renderiza | CONCLUIDO Ã¢â‚¬â€ `useAuth().isAdmin` (fonte real), badge passa a renderizar para admin | `DependencyHealthBadge.tsx:102,116` |
+| hk-badges | `useSidebarBadges` conta tabela errada (`workflow_approvals`) | CONCLUIDO — passa a contar `approval_workflows` por `organization_id` | `useSidebarBadges.ts:26` |
+| hk-permissions | `DependencyHealthBadge` usa `isAdmin` que nao existe -> nunca renderiza | CONCLUIDO — `useAuth().isAdmin` (fonte real), badge passa a renderizar para admin | `DependencyHealthBadge.tsx:102,116` |
 | hk-account-filter | `useAccountFilters` upsert tipado (sem cast never) | CONCLUIDO | `useAccountFilters.ts` |
 | hk-buyer-perf | `useBuyerPerformanceData` taxa real + economia por fornecedor | CONCLUIDO | `useBuyerPerformanceData.ts` |
 | hk-purchase-hist | avgDeliveryDays calculado por entrega real | CONCLUIDO | `usePurchaseHistory.ts` |
-| hk-push | `useRealPushNotifications` VAPID placeholder | CONCLUIDO â€” VAPID vem do env (`VITE_VAPID_PUBLIC_KEY`); sem key nÃ£o registra (evita gravar endpoints inalcanÃ§Ã¡veis); SW com handler `push` entregue (#234) | #228 + #234 / `useRealPushNotifications.ts:85-95`, `public/push-handler.js` |
+| hk-push | `useRealPushNotifications` VAPID placeholder | CONCLUIDO — VAPID vem do env (`VITE_VAPID_PUBLIC_KEY`); sem key não registra (evita gravar endpoints inalcançáveis); SW com handler `push` entregue (#234) | #228 + #234 / `useRealPushNotifications.ts:85-95`, `public/push-handler.js` |
 | hk-idle | `useSessionIdleTimeout` catch vazio | DESCARTADO (manter - best-effort intencional: signOut nunca lanca unhandled) | `useSessionIdleTimeout.ts:28-30` |
 
 ## Front - componentes/telas (A6) sem acao
@@ -90,10 +90,10 @@ catalogo, Fase 2 execucao vertical por item.
 | ui-acomp-filtros | "FILTROS AVANCADOS" sem acao | CONCLUIDO (PR #185, merge 2026-11-20) | `Acompanhamento.tsx:298` |
 | ui-acomp-nfe | "VISUALIZAR NF-E" sem acao | CONCLUIDO (PR #184, merge 2026-11-20) | `Acompanhamento.tsx:450` |
 | ui-acomp-logs | "HISTORICO DE LOGS" sem acao | CONCLUIDO (PR #184, merge 2026-11-20) | `Acompanhamento.tsx:451` |
-| ui-spot-checkout | "Finalizar Pedido" SPOT so toast (compromisso financeiro - decisao do dono) | CONCLUIDO (2026-11-22) | `CatalogoSpot.tsx` â€” botao chama `getCheckoutInfo()` (action `checkout`), abre dialog com total, enderecos cadastrados e `ExternalLink` para a pagina de destino da SPOT (`openExternalSpotUrl`, allowlist de host). Confirmacao final do pedido continua no portal do fornecedor por decisao de negocio. Teste: `src/hooks/__tests__/useSpotIntegration.checkout.test.tsx` (2 casos) |
+| ui-spot-checkout | "Finalizar Pedido" SPOT so toast (compromisso financeiro - decisao do dono) | CONCLUIDO (2026-11-22) | `CatalogoSpot.tsx` — botao chama `getCheckoutInfo()` (action `checkout`), abre dialog com total, enderecos cadastrados e `ExternalLink` para a pagina de destino da SPOT (`openExternalSpotUrl`, allowlist de host). Confirmacao final do pedido continua no portal do fornecedor por decisao de negocio. Teste: `src/hooks/__tests__/useSpotIntegration.checkout.test.tsx` (2 casos) |
 | ui-bulk-undo | "Desfazer" em bulk so toast | CONCLUIDO | `BulkOperationsPreview.tsx:189` (PR #198) |
 | ui-erp-* | varios botoes ERP sem acao | CONCLUIDO (PR #201) | `ERPConnections.tsx` |
-| ui-workflow-* | WorkflowAdmin "Novo/Configurar/Regra/Editar" sem acao | CONCLUIDO (PR #193, merge 2026-11-20) | `WorkflowAdmin.tsx` Ã¢â‚¬â€ 4 botoes + dialogs de workflow e regra SoD |
+| ui-workflow-* | WorkflowAdmin "Novo/Configurar/Regra/Editar" sem acao | CONCLUIDO (PR #193, merge 2026-11-20) | `WorkflowAdmin.tsx` — 4 botoes + dialogs de workflow e regra SoD |
 | ui-magiclink | "Ver via Magic Link" disabled fixo | CONCLUIDO | `PortalFornecedor.tsx:378` (PR #199) |
 | ui-pedidos-com | "E-MAIL CRIPTOGRAFADO"/"HUB"/"REDESPACHO" sem acao | CONCLUIDO | `PedidoDetailsDialog.tsx:193,196,430` (PR #200) |
 | ui-exec-dash | carta executive/insights "GERAR PEDIDO PREDITIVO"/"FULL REPORT" sem acao | CONCLUIDO (PR #202) | Anexo A6 items 21-23,43 |
@@ -111,7 +111,7 @@ catalogo, Fase 2 execucao vertical por item.
 | doc-security | SECURITY.md ja honesto (14 WARNs documentados como divida arquitetural) | DESCARTADO (ja era honesto) | DOCS/SECURITY.md:11,28-80 |
 | doc-secdef | get_user_role/has_permission classificados sem chamador | DESCARTADO (da lista de quebra) | secdef-classificacao.md:638 |
 
-Nota: audit listou >150 itens NÃƒÆ’O IMPLEMENTADO e ~190 PARCIAL. Este cahier concentra os executaveis em ordem de
+Nota: audit listou >150 itens NÃO IMPLEMENTADO e ~190 PARCIAL. Este cahier concentra os executaveis em ordem de
 impacto; detalhes completos estao em `auditoria-implementacao-261120.md` (Anexos A1-A7). Itens descartados so
 recebem registro quando gerada a decisao (evidencia de que ja funciona / escopo fora).
 
@@ -125,104 +125,104 @@ recebem registro quando gerada a decisao (evidencia de que ja funciona / escopo 
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
 | edg-07a | `workflow-engine` nao e chamada pelo front, por cron, por funcao SQL nem por outra edge. NAO foi apagada: `deploy_edge_functions_promo_supply.sh:111-118` a lista em `CRITICAL_FNS` e ha teste de fuzzing e de carga apontando para ela | DECIDIDO (12/12/2026): manter documentada - ligar exigiria mudanca de arquitetura e remover apagaria trabalho de outro agente | `deploy_edge_functions_promo_supply.sh:111-118` |
-| edg-07b | `fiscal-orchestrator` nao e chamada por nenhuma das quatro vias de invocacao. Conferido em 12/12: unico produtor de `fiscal_events`, mas as 10 linhas da tabela em producao sao seed (`id = aaaaaaaa-30xx-â€¦`, todas de 05-06/08) e nenhum trigger de `public` chama a edge. A emissao fiscal real da Promo e o Bling ERP (skill `bling-erp-integration`), por isso ligar esta edge seria construir um emissor concorrente â€” decisao de negocio, nao de codigo | DECIDIDO (12/12/2026): manter documentada - ligar exigiria mudanca de arquitetura e remover apagaria trabalho de outro agente | `supabase/functions/fiscal-orchestrator/index.ts`, `src/pages/admin/FiscalDashboard.tsx` |
-| edg-07c | ~~`maintain-partitions` nao e chamada por nenhuma das quatro vias~~ **CORRIGIDO 12/12: a edge ESTA ligada na UI** â€” `ManutencaoParticoesCard.tsx:33` faz `functions.invoke("maintain-partitions")` e o card e renderizado em `CronHeartbeatsPanel.tsx:181`. Item estava errado no ledger; nao remover a edge nem o card | RESOLVIDO (item nao procedia; nada a fazer) | `src/pages/admin/ManutencaoParticoesCard.tsx:33`, `src/pages/admin/CronHeartbeatsPanel.tsx:181` |
+| edg-07b | `fiscal-orchestrator` nao e chamada por nenhuma das quatro vias de invocacao. Conferido em 12/12: unico produtor de `fiscal_events`, mas as 10 linhas da tabela em producao sao seed (`id = aaaaaaaa-30xx-…`, todas de 05-06/08) e nenhum trigger de `public` chama a edge. A emissao fiscal real da Promo e o Bling ERP (skill `bling-erp-integration`), por isso ligar esta edge seria construir um emissor concorrente — decisao de negocio, nao de codigo | DECIDIDO (12/12/2026): manter documentada - ligar exigiria mudanca de arquitetura e remover apagaria trabalho de outro agente | `supabase/functions/fiscal-orchestrator/index.ts`, `src/pages/admin/FiscalDashboard.tsx` |
+| edg-07c | ~~`maintain-partitions` nao e chamada por nenhuma das quatro vias~~ **CORRIGIDO 12/12: a edge ESTA ligada na UI** — `ManutencaoParticoesCard.tsx:33` faz `functions.invoke("maintain-partitions")` e o card e renderizado em `CronHeartbeatsPanel.tsx:181`. Item estava errado no ledger; nao remover a edge nem o card | RESOLVIDO (item nao procedia; nada a fazer) | `src/pages/admin/ManutencaoParticoesCard.tsx:33`, `src/pages/admin/CronHeartbeatsPanel.tsx:181` |
 | edg-07d | `send-push-notification` estava completa e sem chamador: o front gravava `push_subscriptions` e nada enviava | CONCLUIDO (etapa 174: `maybeSendPush` em `_shared/notifications.ts` + canal interno autenticado por `CRON_SECRET` na edge, sem duplicar o in-app) | `supabase/functions/_shared/notifications.ts`, `supabase/functions/send-push-notification/index.ts` |
 
-## AlÃ§ada da solicitaÃ§Ã£o de compra (DD-135) -- parada por decisÃ£o do dono
+## Alçada da solicitação de compra (DD-135) -- parada por decisão do dono
 
 | ID | Item | Estado | Fonte |
 |---|---|---|---|
-| alcada-135 | A funÃ§Ã£o pura da alÃ§ada estÃ¡ pronta e testada (37 casos) mas **nÃ£o Ã© importada por nenhum caminho de produÃ§Ã£o**: o Ãºnico consumidor Ã© o prÃ³prio teste | PARCIAL POR DECISÃƒO -- nÃ£o Ã© trabalho abandonado; a ligaÃ§Ã£o depende de decisÃ£o de negÃ³cio (quem Ã© Coordenador/Diretor/SÃ³cio dentro do Supply) | `src/features/aprovacoes/alcadaSolicitacao.ts` / PR #984 |
+| alcada-135 | A função pura da alçada está pronta e testada (37 casos) mas **não é importada por nenhum caminho de produção**: o único consumidor é o próprio teste | PARCIAL POR DECISÃO -- não é trabalho abandonado; a ligação depende de decisão de negócio (quem é Coordenador/Diretor/Sócio dentro do Supply) | `src/features/aprovacoes/alcadaSolicitacao.ts` / PR #984 |
 
-O que a funÃ§Ã£o jÃ¡ faz (`alcadaSolicitacao.ts`): faixas 2.500 / 10.000 / 50.000, evento 10.000, desconto de
-5%, subida por prazo de 4 h e 12 h, mÃ­nimo de 3 cotaÃ§Ãµes, `decidirAlcadaSolicitacao`,
+O que a função já faz (`alcadaSolicitacao.ts`): faixas 2.500 / 10.000 / 50.000, evento 10.000, desconto de
+5%, subida por prazo de 4 h e 12 h, mínimo de 3 cotações, `decidirAlcadaSolicitacao`,
 `calcularEscalonamentoAlcada`, `ehPedidoRepetidoComPrecoEstavel` -- pura, sem banco.
 
-O que falta para ligar (tudo listado na seÃ§Ã£o "Fora desta PR" da #984):
+O que falta para ligar (tudo listado na seção "Fora desta PR" da #984):
 
-1. mapa papel -> usuÃ¡rio. Medido em produÃ§Ã£o em 10/12/2026: `user_roles` tem **7 `buyer` + 5 `admin`** e
-   **zero `coordinator`** -- Diretor e SÃ³cio nÃ£o existem como papel. Criar papel fictÃ­cio seria inventar dado,
-   entÃ£o a ligaÃ§Ã£o para aqui atÃ© o dono dizer quem ocupa cada faixa;
-2. agendador da subida por prazo (4 h / 12 h) -- hoje nada reavalia a alÃ§ada com o tempo;
-3. campos de entrada que a funÃ§Ã£o espera e hoje nÃ£o sÃ£o coletados: evento, fornecedor homologado,
-   Ãºltima compra, nÃºmero de cotaÃ§Ãµes;
+1. mapa papel -> usuário. Medido em produção em 10/12/2026: `user_roles` tem **7 `buyer` + 5 `admin`** e
+   **zero `coordinator`** -- Diretor e Sócio não existem como papel. Criar papel fictício seria inventar dado,
+   então a ligação para aqui até o dono dizer quem ocupa cada faixa;
+2. agendador da subida por prazo (4 h / 12 h) -- hoje nada reavalia a alçada com o tempo;
+3. campos de entrada que a função espera e hoje não são coletados: evento, fornecedor homologado,
+   última compra, número de cotações;
 4. ajuste do trigger `auto_approve_low_value_solicitacao` (`20261128200000`), que usa o menor entre
    `approval_rules.valor_min` e `cost_centers.approval_threshold` com legado de R$ 1.000;
-5. aposentar a regra "Alcada padrao" criada pelo backfill `20261205140000` (0 -> 999999999, um Ãºnico admin).
+5. aposentar a regra "Alcada padrao" criada pelo backfill `20261205140000` (0 -> 999999999, um único admin).
 
-Sem regressÃ£o: o fluxo de hoje (trigger + `approval_rules`) continua funcionando exatamente como antes. A DD-135
-acrescenta uma camada, nÃ£o substitui nada -- e por isso pode esperar a decisÃ£o sem risco.
+Sem regressão: o fluxo de hoje (trigger + `approval_rules`) continua funcionando exatamente como antes. A DD-135
+acrescenta uma camada, não substitui nada -- e por isso pode esperar a decisão sem risco.
 
-## Dependabot trava sozinho no CI (decisÃ£o do dono)
+## Dependabot trava sozinho no CI (decisão do dono)
 
 5 PRs do Dependabot abertas em 09/12/2026 (#966, #967, #968, #969, #1001) falham sempre pelos
-mesmos dois motivos, estruturais e nÃ£o deste repositÃ³rio de cÃ³digo â€” nenhuma delas pode ser
-corrigida sÃ³ empurrando commit na branch do bot (regra 8: branch alheia Ã© sÃ³ leitura):
+mesmos dois motivos, estruturais e não deste repositório de código — nenhuma delas pode ser
+corrigida só empurrando commit na branch do bot (regra 8: branch alheia é só leitura):
 
-1. **`Quality Gate` recusa com "SUPABASE_DB_URL nao esta disponivel neste run"** â€” o GitHub nÃ£o
-   envia secrets do repositÃ³rio para workflows disparados por PR do Dependabot (proteÃ§Ã£o padrÃ£o
+1. **`Quality Gate` recusa com "SUPABASE_DB_URL nao esta disponivel neste run"** — o GitHub não
+   envia secrets do repositório para workflows disparados por PR do Dependabot (proteção padrão
    contra PR malicioso lendo segredo). O guard de RLS exige o secret e, sem ele, sai 1 de
-   propÃ³sito (`scripts/rls-audit.ts:247,273`, descrito em `AGENTS.md`) â€” entÃ£o toda PR do
+   propósito (`scripts/rls-audit.ts:247,273`, descrito em `AGENTS.md`) — então toda PR do
    Dependabot nasce vermelha nesse job, mesmo sem tocar em banco.
-2. **`Suites e documentacao gerada` recusa em `check-lockfiles-sync.unit.mjs`** â€” o Dependabot
-   atualiza sÃ³ um lockfile por PR (`bun.lock` ou `package-lock.json`, nunca os dois), e o guard
+2. **`Suites e documentacao gerada` recusa em `check-lockfiles-sync.unit.mjs`** — o Dependabot
+   atualiza só um lockfile por PR (`bun.lock` ou `package-lock.json`, nunca os dois), e o guard
    que existe exatamente para apanhar isso (ver `AGENTS.md`, "overrides.dompurify/lodash/ws") pega
-   a divergÃªncia.
+   a divergência.
 
-**DecisÃ£o do dono**: ou (a) aprovar e mergear essas 5 PRs manualmente, rodando
+**Decisão do dono**: ou (a) aprovar e mergear essas 5 PRs manualmente, rodando
 `npm install --package-lock-only` localmente antes do merge para sincronizar os dois lockfiles, e
 pulando/ignorando o job de RLS nessas PRs; ou (b) mudar o workflow para dar `permissions` /
-reenviar o secret em runs do Dependabot (risco de seguranÃ§a a pesar) e/ou acrescentar um passo que
-sincronize os lockfiles automaticamente. As duas opÃ§Ãµes sÃ£o mudanÃ§a de CI/workflow â€” regra 8, nÃ£o
+reenviar o secret em runs do Dependabot (risco de segurança a pesar) e/ou acrescentar um passo que
+sincronize os lockfiles automaticamente. As duas opções são mudança de CI/workflow — regra 8, não
 decido isso sozinho.
 
-## Kit `promo-tarefas`: eventos adotados, tarefas nÃ£o (registro, nÃ£o Ã© pendÃªncia)
+## Kit `promo-tarefas`: eventos adotados, tarefas não (registro, não é pendência)
 
-`supabase/functions/_shared/promo-tarefas/` Ã© cÃ³pia vendorizada do kit `adm01-debug/promo-tarefas`
-(sincronizada para 0.14.0 pela #1069). O kit tem duas metades e sÃ³ uma foi adotada:
+`supabase/functions/_shared/promo-tarefas/` é cópia vendorizada do kit `adm01-debug/promo-tarefas`
+(sincronizada para 0.14.0 pela #1069). O kit tem duas metades e só uma foi adotada:
 
-- **Eventos â€” adotado e aplicado.** A migration `20261211160000_promo_eventos.sql` criou
+- **Eventos — adotado e aplicado.** A migration `20261211160000_promo_eventos.sql` criou
   `evento_destinos`, `outbox`, `outbox_entregas`, `evento_inbox`, `evento_publicacao_falha` e as
-  seis funÃ§Ãµes `eventos_*`. Verificado no banco de produÃ§Ã£o em 12/12/2026: as cinco tabelas existem
-  com exatamente as colunas do modelo (inclusive `outbox.chave_unica`) e `eventos_receber()` existe â€”
-  Ã© a funÃ§Ã£o que a edge publicada `eventos-inbox` chama.
-- **Tarefas â€” nÃ£o adotado.** `_shared/promo-tarefas/bancoSupabase.ts:15,25,33` chama
+  seis funções `eventos_*`. Verificado no banco de produção em 12/12/2026: as cinco tabelas existem
+  com exatamente as colunas do modelo (inclusive `outbox.chave_unica`) e `eventos_receber()` existe —
+  é a função que a edge publicada `eventos-inbox` chama.
+- **Tarefas — não adotado.** `_shared/promo-tarefas/bancoSupabase.ts:15,25,33` chama
   `public.tarefas_processar_evento`, `public.tarefas_api_listar` e `public.tarefas_api_atualizar`,
-  e **nenhuma migration deste repositÃ³rio cria essas trÃªs funÃ§Ãµes** (verificado em produÃ§Ã£o:
-  `pg_proc` tem 0 delas). `criarBancoSupabase()` nÃ£o tem chamador em nenhuma edge.
+  e **nenhuma migration deste repositório cria essas três funções** (verificado em produção:
+  `pg_proc` tem 0 delas). `criarBancoSupabase()` não tem chamador em nenhuma edge.
 
-Impacto hoje: nenhum â€” o mÃ³dulo de tarefas Ã© biblioteca latente. A partir do momento em que uma edge
+Impacto hoje: nenhum — o módulo de tarefas é biblioteca latente. A partir do momento em que uma edge
 passar a usar `criarBancoSupabase()`, ela falha em runtime com `function ... does not exist`. Adotar
-de verdade exige copiar `sql/promo_tarefas_modelo.sql` (migration do kit) do kit numa migration prÃ³pria (DDL, regra 8),
-nÃ£o consertar `bancoSupabase.ts`.
-## Plano "Supply = sÃ³ compras, catÃ¡logo no PIM": o que jÃ¡ nÃ£o vale (reconciliaÃ§Ã£o, 12/12/2026)
+de verdade exige copiar `sql/promo_tarefas_modelo.sql` (migration do kit) do kit numa migration própria (DDL, regra 8),
+não consertar `bancoSupabase.ts`.
+## Plano "Supply = só compras, catálogo no PIM": o que já não vale (reconciliação, 12/12/2026)
 
 `docs/planos/PLANO_PROMO_SUPPLY_SO_COMPRAS_CATALOGO_NO_PROMO_GIFTS.md` (21/11/2026) tem 12 PRs e 6
-decisÃµes. Uma parte foi executada; outra foi **superada** por decisÃµes posteriores, e executÃ¡-la
-hoje seria regressÃ£o. Registro para nenhum agente repetir a leitura de 21/11 ao pÃ© da letra:
+decisões. Uma parte foi executada; outra foi **superada** por decisões posteriores, e executá-la
+hoje seria regressão. Registro para nenhum agente repetir a leitura de 21/11 ao pé da letra:
 
-| Parte do plano | Estado em 12/12/2026 | EvidÃªncia |
+| Parte do plano | Estado em 12/12/2026 | Evidência |
 | --- | --- | --- |
-| **D-1** "`produtos` morre" / **5.1a** "remove camada de catÃ¡logo do front" / **5.2** "drop das tabelas de catÃ¡logo" | **Superado.** A decisÃ£o do dono de 06/12 manteve `produtos` como **espelho de leitura** do PIM (cron diÃ¡rio, `origem='gifts'`), e Ã© isso que o front lÃª. | `docs/agentes/catalogo-e-fornecedores.md:16-29`; produÃ§Ã£o em 12/12: 8094 produtos `origem=gifts`, 12 `manual`, 0 inativos. Remover a tabela apaga o Ãºnico catÃ¡logo que a compra enxerga hoje. |
-| **5.1b** "`xbz-proxy` sem catÃ¡logo, cores e ficha fiscal" e **5.4** "desliga duplicaÃ§Ã£o SPOT" | **Pendente, mas por decisÃ£o de negÃ³cio (D-3 = "segunda rodada").** Ainda hÃ¡ cÃ³digo lendo `xbz_produtos`/`spot_produtos`. | `supabase/functions/spot-api/index.ts`, `src/pages/catalogo-spot/useSpotCatalog.ts`, `src/pages/admin/DeveloperDocs.tsx`. |
-| **9.2** "arquivos que mudam de fonte, nÃ£o morrem" | **JÃ¡ Ã© a realidade** â€” o front lÃª o espelho, nÃ£o chama o PIM em tempo real. | `src/hooks/useProdutos.ts:42`, `src/components/compras/PriceComparator.tsx`, `src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts`. |
+| **D-1** "`produtos` morre" / **5.1a** "remove camada de catálogo do front" / **5.2** "drop das tabelas de catálogo" | **Superado.** A decisão do dono de 06/12 manteve `produtos` como **espelho de leitura** do PIM (cron diário, `origem='gifts'`), e é isso que o front lê. | `docs/agentes/catalogo-e-fornecedores.md:16-29`; produção em 12/12: 8094 produtos `origem=gifts`, 12 `manual`, 0 inativos. Remover a tabela apaga o único catálogo que a compra enxerga hoje. |
+| **5.1b** "`xbz-proxy` sem catálogo, cores e ficha fiscal" e **5.4** "desliga duplicação SPOT" | **Pendente, mas por decisão de negócio (D-3 = "segunda rodada").** Ainda há código lendo `xbz_produtos`/`spot_produtos`. | `supabase/functions/spot-api/index.ts`, `src/pages/catalogo-spot/useSpotCatalog.ts`, `src/pages/admin/DeveloperDocs.tsx`. |
+| **9.2** "arquivos que mudam de fonte, não morrem" | **Já é a realidade** — o front lê o espelho, não chama o PIM em tempo real. | `src/hooks/useProdutos.ts:42`, `src/components/compras/PriceComparator.tsx`, `src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts`. |
 
-Antes de retomar 5.1b/5.4: elas exigem remover tabela e edge em produÃ§Ã£o (DDL, regra 8) e sÃ³ fazem
-sentido depois de o PIM cobrir SPOT no fluxo de compra â€” hoje o `spot-api` ainda Ã© a fonte de
-`spot_produtos`. NÃ£o Ã© trabalho de "limpeza": Ã© mudanÃ§a de arquitetura.## Espelhos Singu e Gifts: as duas rotinas nunca aplicaram um lote (diagnostico 12/12/2026)
+Antes de retomar 5.1b/5.4: elas exigem remover tabela e edge em produção (DDL, regra 8) e só fazem
+sentido depois de o PIM cobrir SPOT no fluxo de compra — hoje o `spot-api` ainda é a fonte de
+`spot_produtos`. Não é trabalho de "limpeza": é mudança de arquitetura.## Espelhos Singu e Gifts: as duas rotinas nunca aplicaram um lote (diagnostico 12/12/2026)
 
-Os alertas HIGH `SYSTEM_ERROR` de 12/12 em `system_alerts` nÃ£o eram lentidÃ£o nem instabilidade do
-fornecedor: eram dois defeitos determinÃ­sticos, cada um derrubando 100% dos lotes.
+Os alertas HIGH `SYSTEM_ERROR` de 12/12 em `system_alerts` não eram lentidão nem instabilidade do
+fornecedor: eram dois defeitos determinísticos, cada um derrubando 100% dos lotes.
 
 | Item | Estado | Fonte |
 | --- | --- | --- |
-| esp-singu-record | `aplicar_espelho_singu_fornecedores` estourava `record "r" has no field "id"` no **primeiro item de todo lote**: o record `r` Ã© tipado pela lista do `SELECT` do `FOR`, que nÃ£o trazia `id` nem `inserido`, e o `RETURNING ... INTO r.id, r.inserido` falhava. ProduÃ§Ã£o em 12/12: 0 fornecedores `origem='singu'`, 1 execuÃ§Ã£o do job 169 (05:10 UTC) e 2 alertas HIGH. Corrigido na PR **#1075** (colunas `NULL::uuid AS id` e `false AS inserido` na lista do SELECT) | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql:143` / `20261212210000_fix_espelhos_lote.sql` |
-| esp-gifts-tenant | `aplicar_espelho_gifts_produtos` resolvia tenant sÃ³ por `tenants.organization_id`. Chamador que manda o id do tenant recebia `empresa 39838251-... nao tem tenant vinculado` (alertas de 04:05 UTC). Corrigido na **#1075**: aceita `organization_id` **ou** `tenant_id` e normaliza `p_organization_id` para o `organization_id` da empresa antes de gravar. OrganizaÃ§Ã£o inexistente continua levantando exceÃ§Ã£o | `20261206300000_produtos_espelho_gifts.sql` / `20261212210000_fix_espelhos_lote.sql` |
-| esp-cron-gifts | Job 170 (`sincronizar-produtos-gifts`, `0 6 * * *`) Ã© recente e tem **0 execuÃ§Ãµes** em `cron.job_run_details`; a falha das 04:05 veio de chamador externo, nÃ£o do cron. Primeira rodada vÃ¡lida Ã© a de 06:00 UTC depois do merge da #1075 | `cron.job` 170 / `cron.job_run_details` |
+| esp-singu-record | `aplicar_espelho_singu_fornecedores` estourava `record "r" has no field "id"` no **primeiro item de todo lote**: o record `r` é tipado pela lista do `SELECT` do `FOR`, que não trazia `id` nem `inserido`, e o `RETURNING ... INTO r.id, r.inserido` falhava. Produção em 12/12: 0 fornecedores `origem='singu'`, 1 execução do job 169 (05:10 UTC) e 2 alertas HIGH. Corrigido na PR **#1075** (colunas `NULL::uuid AS id` e `false AS inserido` na lista do SELECT) | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql:143` / `20261212210000_fix_espelhos_lote.sql` |
+| esp-gifts-tenant | `aplicar_espelho_gifts_produtos` resolvia tenant só por `tenants.organization_id`. Chamador que manda o id do tenant recebia `empresa 39838251-... nao tem tenant vinculado` (alertas de 04:05 UTC). Corrigido na **#1075**: aceita `organization_id` **ou** `tenant_id` e normaliza `p_organization_id` para o `organization_id` da empresa antes de gravar. Organização inexistente continua levantando exceção | `20261206300000_produtos_espelho_gifts.sql` / `20261212210000_fix_espelhos_lote.sql` |
+| esp-cron-gifts | Job 170 (`sincronizar-produtos-gifts`, `0 6 * * *`) é recente e tem **0 execuções** em `cron.job_run_details`; a falha das 04:05 veio de chamador externo, não do cron. Primeira rodada válida é a de 06:00 UTC depois do merge da #1075 | `cron.job` 170 / `cron.job_run_details` |
 
-VerificaÃ§Ã£o da #1075: Postgres 17 descartÃ¡vel, reproduzindo produÃ§Ã£o (`ERROR: record "r" has no field "id"`)
-e confirmando o comportamento corrigido (1Âº lote `inseridos=1`, 2Âº `atualizados=1`, CNPJ invÃ¡lido vira NULL,
+Verificação da #1075: Postgres 17 descartável, reproduzindo produção (`ERROR: record "r" has no field "id"`)
+e confirmando o comportamento corrigido (1º lote `inseridos=1`, 2º `atualizados=1`, CNPJ inválido vira NULL,
 Gifts com `tenant_id` grava `organization_id` da empresa). **DDL: aguarda merge do dono (regra 8).**
 
 ## Quatro PRs presas por guard herdado (12/12/2026)
@@ -230,68 +230,68 @@ Gifts com `tenant_id` grava `organization_id` da empresa). **DDL: aguarda merge 
 `Suites e documentacao gerada` reprovava o `main` desde 12/12 00:41 porque `docs/mapa/MATRIZ_EDGE_TABELA.md`
 estava defasado depois de `sincronizar-produtos-gifts` parar de usar `.from('audit_logs')`. O `main` foi
 corrigido pela **#1073** (12/12 05:13), mas quatro PRs abertas antes disso **herdam o `.md` velho** e
-continuam vermelhas mesmo com cÃ³digo correto â€” nenhuma delas toca a matriz:
+continuam vermelhas mesmo com código correto — nenhuma delas toca a matriz:
 
 | PR | Branch | O que falta |
 | --- | --- | --- |
-| #1069 | `claude/chore-sync-kit-eventos-261212-0054` | rebase em `main` (kit `promo-tarefas` 0.3.1 â†’ 0.14.0) |
+| #1069 | `claude/chore-sync-kit-eventos-261212-0054` | rebase em `main` (kit `promo-tarefas` 0.3.1 → 0.14.0) |
 | #1062 | `automation/types-sync` | rebase em `main` (`types.ts` derivado do banco, gerado por bot) |
 | #1061 | `claude/infra-prova-sql-ci-261211-2340` | rebase em `main` (prova SQL RB-013 no CI, regra 8) |
-| #1064 | `copilot/chore-higiene-fk-updated-at-1212` | **rebase jÃ¡ feito em 12/12 05:3x** (`d66e593e4`); sÃ³ aguarda merge (DDL, regra 8) |
+| #1064 | `copilot/chore-higiene-fk-updated-at-1212` | **rebase já feito em 12/12 05:3x** (`d66e593e4`); só aguarda merge (DDL, regra 8) |
 
-Regra 6 dos agentes proÃ­be rebase/push em branch de outro agente: as trÃªs primeiras sÃ³ destravam com o
+Regra 6 dos agentes proíbe rebase/push em branch de outro agente: as três primeiras só destravam com o
 agente dono delas (ou o dono do projeto) rodando o rebase. Mergear sem rebase **regride o `main`**, porque
 o squash leva o `.md` velho do branch de volta.
 
-## Alcada DD-135: funÃ§Ã£o pronta, ligaÃ§Ã£o nÃ£o Ã© cÃ³digo (12/12/2026)
+## Alcada DD-135: função pronta, ligação não é código (12/12/2026)
 
 `src/features/aprovacoes/alcadaSolicitacao.ts` (PR #984, 37 casos de teste) implementa a regra de
-12/12 do dono â€” faixas de valor, escalonamento por tempo, exceÃ§Ãµes de evento e pedido repetido. **Nenhum
-caminho de produÃ§Ã£o a importa**: o Ãºnico importador Ã© o prÃ³prio teste.
+12/12 do dono — faixas de valor, escalonamento por tempo, exceções de evento e pedido repetido. **Nenhum
+caminho de produção a importa**: o único importador é o próprio teste.
 
-NÃ£o Ã© trabalho abandonado, Ã© dado que falta:
+Não é trabalho abandonado, é dado que falta:
 
-- o mecanismo jÃ¡ existe e Ã© configurÃ¡vel na UI (`ApprovalRuleModal.tsx`, `useApprovalRules.ts`,
+- o mecanismo já existe e é configurável na UI (`ApprovalRuleModal.tsx`, `useApprovalRules.ts`,
   `DynamicApprovalMatrix.tsx`), com a tabela `approval_rules` (`valor_min`, `valor_max`, `aprovadores`,
   `tempo_limite_horas`, `escalacao_automatica`, `niveis_aprovacao`);
-- em produÃ§Ã£o `approval_rules` tem **1 linha** (catch-all 0..999999999, 24 h, 1 aprovador = primeiro admin);
-- `user_roles` sÃ³ tem `admin` (5) e `buyer` (7): **nÃ£o existe** `coordenador_compras`, `diretor` nem `socio`.
+- em produção `approval_rules` tem **1 linha** (catch-all 0..999999999, 24 h, 1 aprovador = primeiro admin);
+- `user_roles` só tem `admin` (5) e `buyer` (7): **não existe** `coordenador_compras`, `diretor` nem `socio`.
 
-Ligar o DD-135 exige decidir **quem** ocupa cada papel na empresa â€” nÃ£o Ã© inferÃ­vel do banco. O caminho
-tÃ©cnico Ã©: estender os valores aceitos em `user_roles.role`, marcar as pessoas na tela de usuÃ¡rios,
-cadastrar as 4 faixas em AprovaÃ§Ãµes â†’ Regras e, se o papel for usado em `aprovadores`, ensinar
-`src/hooks/approvalAprovadores.ts` a resolver `papel` â†’ usuÃ¡rios da empresa. Enquanto o papel nÃ£o existir,
-substituir a regra catch-all por faixas **sem aprovador** trava toda compra â€” por isso a #984 ficou sÃ³ com a
-funÃ§Ã£o pura.
+Ligar o DD-135 exige decidir **quem** ocupa cada papel na empresa — não é inferível do banco. O caminho
+técnico é: estender os valores aceitos em `user_roles.role`, marcar as pessoas na tela de usuários,
+cadastrar as 4 faixas em Aprovações → Regras e, se o papel for usado em `aprovadores`, ensinar
+`src/hooks/approvalAprovadores.ts` a resolver `papel` → usuários da empresa. Enquanto o papel não existir,
+substituir a regra catch-all por faixas **sem aprovador** trava toda compra — por isso a #984 ficou só com a
+função pura.
 
 ## PRs antigas fechadas com prova byte a byte (12/12/2026)
 
 As seis PRs de 07-08/12 que apareciam `UNKNOWN`/em conflito foram revalidadas por **sha de blob git**
-(o mesmo objeto, nÃ£o "parece igual"). Todas jÃ¡ estavam na `main`; o Ãºnico resto de diff era o contador de
-migrations do `AGENTS.md`, que Ã© dinÃ¢mico.
+(o mesmo objeto, não "parece igual"). Todas já estavam na `main`; o único resto de diff era o contador de
+migrations do `AGENTS.md`, que é dinâmico.
 
 | PR | Migration/arquivo | Prova |
 |---|---|---|
-| #972 | `20260108000000_baseline_tabelas_legadas_sem_create.sql` | blob idÃªntico ao da `main` |
-| #916 | `20261207290000_numeracao_sequencial_atomica.sql` | blob idÃªntico; `assign_numero_sequencial` + `trg_assign_numero_sequencial` existem em `cotacoes` e `pedidos` |
-| #873 | `20261207040000_trava_orcamento_no_update.sql` + `orcamentoTravaNoUpdate.test.ts` | blobs idÃªnticos; as 20 linhas de `NovaSolicitacaoModal.tsx` estÃ£o todas na `main` (0 faltando) |
-| #872 | `20261207030000_approval_workflows_escrita_por_papel.sql` | blob idÃªntico; `approval_workflows_manage_tenant` nÃ£o existe mais em `pg_policies` |
-| #867 | `20261206280000_remove_cron_expiracao_duplicado.sql` | renumerada na integraÃ§Ã£o para `20261209000000_â€¦` (mesmo SQL, cabeÃ§alho diz que veio da #867) + `20261213000000_ledger_â€¦`; em produÃ§Ã£o 4 crons casam "expir" e nenhum par chama a mesma edge |
-| #918 | `20261207123000_rls_approval_workflows_exige_papel.sql` | **superada** pela #872, mais completa: esta fazia `ALTER POLICY â€¦ WITH CHECK`, mas a policy que ela altera foi **dropada** â€” hoje falharia com `policy does not exist`. A intenÃ§Ã£o (escrita sÃ³ por admin/coordenador) estÃ¡ em produÃ§Ã£o |
+| #972 | `20260108000000_baseline_tabelas_legadas_sem_create.sql` | blob idêntico ao da `main` |
+| #916 | `20261207290000_numeracao_sequencial_atomica.sql` | blob idêntico; `assign_numero_sequencial` + `trg_assign_numero_sequencial` existem em `cotacoes` e `pedidos` |
+| #873 | `20261207040000_trava_orcamento_no_update.sql` + `orcamentoTravaNoUpdate.test.ts` | blobs idênticos; as 20 linhas de `NovaSolicitacaoModal.tsx` estão todas na `main` (0 faltando) |
+| #872 | `20261207030000_approval_workflows_escrita_por_papel.sql` | blob idêntico; `approval_workflows_manage_tenant` não existe mais em `pg_policies` |
+| #867 | `20261206280000_remove_cron_expiracao_duplicado.sql` | renumerada na integração para `20261209000000_…` (mesmo SQL, cabeçalho diz que veio da #867) + `20261213000000_ledger_…`; em produção 4 crons casam "expir" e nenhum par chama a mesma edge |
+| #918 | `20261207123000_rls_approval_workflows_exige_papel.sql` | **superada** pela #872, mais completa: esta fazia `ALTER POLICY … WITH CHECK`, mas a policy que ela altera foi **dropada** — hoje falharia com `policy does not exist`. A intenção (escrita só por admin/coordenador) está em produção |
 
 ## Branches sem PR: nenhuma perdeu trabalho (12/12/2026)
 
-Conferido por blob sha (`git rev-parse <branch>:<arquivo>` Ã— `origin/main:<arquivo>`), nÃ£o por tÃ­tulo:
+Conferido por blob sha (`git rev-parse <branch>:<arquivo>` × `origin/main:<arquivo>`), não por título:
 
-| Branch | SituaÃ§Ã£o |
+| Branch | Situação |
 |---|---|
-| `claude/fix-react-compiler-warnings-261211-1109` | **incorporada** â€” os 7 arquivos (inclusive `eslint.config.js`) tÃªm blob idÃªntico ao da `main` |
-| `copilot/fix-fill-tenant-sem-org-1212` | **incorporada** â€” `20261213002000_fill_tenant_sem_coluna_organization_id.sql` com sha256 idÃªntico ao da `main` |
-| `copilot/chore-triagem-set-state-effects-1212` | **incorporada e defasada** â€” a triagem das 110 linhas estÃ¡ na `main`; a branch Ã© que nÃ£o tem a anotaÃ§Ã£o "**Corrigido**" que a `main` jÃ¡ recebeu |
-| `copilot/fix-dashboard-compradores-dep-1213` | **incorporada** â€” `ComprasDashboard.tsx` com blob idÃªntico; a anotaÃ§Ã£o de triagem tambÃ©m jÃ¡ estÃ¡ na `main` |
-| `automation/types-sync` | **Ã³rfÃ£ resgatada** â€” a linha `p_ids_catalogo?: Json` nÃ£o estava na `main`; adotada na **#1077** |
-| `automation/inventario-estado` | gerada pelo bot de inventÃ¡rio; conteÃºdo regerado a cada rodada, nada a resgatar |
-| `contexto` | 859 commits automÃ¡ticos `chore(contexto) â€¦ [skip ci]` do bot; nada a resgatar |
+| `claude/fix-react-compiler-warnings-261211-1109` | **incorporada** — os 7 arquivos (inclusive `eslint.config.js`) têm blob idêntico ao da `main` |
+| `copilot/fix-fill-tenant-sem-org-1212` | **incorporada** — `20261213002000_fill_tenant_sem_coluna_organization_id.sql` com sha256 idêntico ao da `main` |
+| `copilot/chore-triagem-set-state-effects-1212` | **incorporada e defasada** — a triagem das 110 linhas está na `main`; a branch é que não tem a anotação "**Corrigido**" que a `main` já recebeu |
+| `copilot/fix-dashboard-compradores-dep-1213` | **incorporada** — `ComprasDashboard.tsx` com blob idêntico; a anotação de triagem também já está na `main` |
+| `automation/types-sync` | **órfã resgatada** — a linha `p_ids_catalogo?: Json` não estava na `main`; adotada na **#1077** |
+| `automation/inventario-estado` | gerada pelo bot de inventário; conteúdo regerado a cada rodada, nada a resgatar |
+| `contexto` | 859 commits automáticos `chore(contexto) … [skip ci]` do bot; nada a resgatar |
 
-Nenhuma branch de outro agente foi apagada: a regra do dono Ã© preservaÃ§Ã£o, e o valor de auditoria de cada
-uma Ã© maior do que o custo de mantÃª-la.
+Nenhuma branch de outro agente foi apagada: a regra do dono é preservação, e o valor de auditoria de cada
+uma é maior do que o custo de mantê-la.
