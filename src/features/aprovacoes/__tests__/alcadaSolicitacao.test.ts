@@ -4,6 +4,7 @@ import {
   calcularEscalonamentoAlcada,
   decidirAlcadaSolicitacao,
   ehPedidoRepetidoComPrecoEstavel,
+  rotuloInformativoAlcada,
   type EntradaAlcadaSolicitacao,
 } from '../alcadaSolicitacao';
 
@@ -259,5 +260,41 @@ describe('alcada da solicitacao - valores moram num lugar so', () => {
       horasAteSubirAoSocio: 12,
       cotacoesMinimasAcimaDoLimiteDiretor: 3,
     });
+  });
+});
+
+describe('rotuloInformativoAlcada', () => {
+  it('valor invalido', () => {
+    expect(rotuloInformativoAlcada(decidirAlcadaSolicitacao(base(0)))).toBe('Alçada DD-135: valor inválido');
+  });
+
+  it('fornecedor nao homologado (DD-43)', () => {
+    const decisao = decidirAlcadaSolicitacao(base(100, { fornecedorHomologado: false }));
+    expect(rotuloInformativoAlcada(decisao)).toBe('Alçada DD-135: fornecedor não homologado (regra DD-43)');
+  });
+
+  it('auto-aprovavel ate o limite', () => {
+    const decisao = decidirAlcadaSolicitacao(base(ALCADA_SOLICITACAO_DD135.limiteAutoAprovacao));
+    expect(rotuloInformativoAlcada(decisao)).toBe('Alçada DD-135: auto-aprovável');
+  });
+
+  it('faixa do coordenador, sem cotacoes faltando (nao exige)', () => {
+    const decisao = decidirAlcadaSolicitacao(base(ALCADA_SOLICITACAO_DD135.limiteCoordenador));
+    expect(rotuloInformativoAlcada(decisao)).toBe('Alçada DD-135: Coordenador de Compras');
+  });
+
+  it('faixa coordenador + diretor', () => {
+    const decisao = decidirAlcadaSolicitacao(base(ALCADA_SOLICITACAO_DD135.limiteDiretor));
+    expect(rotuloInformativoAlcada(decisao)).toBe('Alçada DD-135: Coordenador de Compras + Diretor');
+  });
+
+  it('acima do limite do diretor, sem nenhuma cotacao anexada: acusa as 3 faltando', () => {
+    const decisao = decidirAlcadaSolicitacao(base(ALCADA_SOLICITACAO_DD135.limiteDiretor + 1, { cotacoesAnexadas: 0 }));
+    expect(rotuloInformativoAlcada(decisao)).toBe('Alçada DD-135: Coordenador de Compras + Diretor · faltam 3 cotação(ões)');
+  });
+
+  it('acima do limite do diretor, com as 3 cotacoes anexadas: nao acusa falta', () => {
+    const decisao = decidirAlcadaSolicitacao(base(ALCADA_SOLICITACAO_DD135.limiteDiretor + 1, { cotacoesAnexadas: 3 }));
+    expect(rotuloInformativoAlcada(decisao)).toBe('Alçada DD-135: Coordenador de Compras + Diretor');
   });
 });

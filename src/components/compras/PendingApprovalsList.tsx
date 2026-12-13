@@ -62,6 +62,7 @@ import { useCallbackSemAlcada } from "@/hooks/useAlcadaSemRegra";
 import {
   PendingApprovalItem,
   normalizarPrioridade,
+  calcularRotuloAlcadaDD135,
   SortOption,
   FilterStatus,
   getTimeStatus,
@@ -168,6 +169,7 @@ export const PendingApprovalsList = () => {
         total_etapas: workflow?.total_etapas || 1,
         urgente: solicitacao?.prioridade === 'urgente',
         prioridade: normalizarPrioridade(solicitacao?.prioridade),
+        alcadaDD135Label: calcularRotuloAlcadaDD135(workflow?.valor || 0),
         escalado: !!step.delegacao_id,
         categoria: categoria?.nome || "Geral",
         aprovadores_anteriores: history.map(h => h.usuario_nome || 'Aprovador')
@@ -491,6 +493,12 @@ export const PendingApprovalsList = () => {
                           sinal na tela; aprovacao de prioridade 'alta' parecia
                           igual a uma 'baixa'. */}
                       <PriorityIndicator priority={approval.prioridade} size="sm" animated={false} />
+                      {/* So leitura: faixa que a DD-135 preveria com fornecedor
+                          ja homologado (suposicao, ver pendingApprovalsData.ts).
+                          Nao controla quem pode clicar em aprovar/reprovar. */}
+                      <Badge variant="outline" className="text-[10px] text-muted-foreground" title="Informativo: não controla a aprovação">
+                        {approval.alcadaDD135Label}
+                      </Badge>
                       {approval.escalado && (
                         <Badge variant="outline" className="text-[10px] border-purple-500 text-purple-500">
                           <ArrowUpRight className="w-3 h-3 mr-1" />ESCALADO
