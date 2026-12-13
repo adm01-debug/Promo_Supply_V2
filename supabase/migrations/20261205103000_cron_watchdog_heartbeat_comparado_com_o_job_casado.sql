@@ -214,6 +214,52 @@ BEGIN
   END LOOP;
 
   -- -------------------------------------------------------------------------
+  -- 171b: job ativo que NAO RODOU na sua janela.
+  --
+  -- A fase 171 so olha job que executou e falhou (`v_execucoes_janela > 0`).
+  -- Job que parou de disparar tem zero execucao: cai fora dos dois ramos, nao
+  -- alerta e ainda resolve alerta aberto. Foi o que aconteceu em 12-13/12/2026
+  -- com os jobs 169 (`sincronizar-fornecedores-singu`) e 170
+  -- (`sincronizar-produtos-gifts`): os dois `active = true`, ultima execucao em
+  -- 12/12, e nenhum alerta -- o vigia percorre todas as fases de `cron.job`
+  -- neste mesmo laco, entao cada job ativo passa por aqui.
+  --
+  -- Piso de 24 h: um job diario (periodo 86400) nao vira alarme diario entre a
+  -- metade do dia e a proxima execucao. Job de alta frequencia pega o problema
+  -- em dois periodos.
+  -- -------------------------------------------------------------------------
+  v_alert_type := 'cron_watchdog.sem_execucao.' || v_job.jobname;
+
+  IF v_execucoes_janela = 0
+     AND v_janela_seg >= greatest(v_periodo_seg * 2, 86400) THEN
+    IF NOT EXISTS (
+      SELECT 1 FROM public.system_alerts
+       WHERE alert_type = v_alert_type AND resolved_at IS NULL
+    ) THEN
+      INSERT INTO public.system_alerts (alert_type, severity, message, metadata)
+      VALUES (
+        v_alert_type,
+        'HIGH',
+        format('Cron job %s esta ativo (schedule: %s) mas nao tem execucao ha %s min: o agendador nao o dispara',
+               v_job.jobname,
+               v_job.schedule,
+               v_janela_seg / 60),
+        jsonb_build_object(
+          'job', v_job.jobname,
+          'schedule', v_job.schedule,
+          'runs_in_window', 0,
+          'window_seconds', v_janela_seg,
+          'period_seconds', v_periodo_seg
+        )
+      );
+    END IF;
+  ELSE
+    UPDATE public.system_alerts
+       SET resolved_at = now()
+     WHERE alert_type = v_alert_type AND resolved_at IS NULL;
+  END IF;
+
+  -- -------------------------------------------------------------------------
   -- 172: cron_heartbeats -- o lado da edge que cron.job_run_details nao ve.
   -- O pg_net devolve na hora, entao o job fica 'succeeded' mesmo com a edge em
   -- 500 ou sem ser chamada. O unico registro duravel e' esta tabela (escrita

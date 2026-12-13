@@ -61,3 +61,18 @@ select to_char(created_at,'MM-DD HH24:MI') as quando,
   `net._http_response` das 05:10 e os secrets `sync_cron_key` / `edge_invoke_service_key` no Vault.
 - **Se `duracao_ms` voltar para ~68 000**: a leitura em paralelo nao esta no ar -
   `CONCORRENCIA_SINGU` em `supabase/functions/sincronizar-cadastros-singu/index.ts:27` e o deploy da edge.
+
+---
+
+## Segundo achado (13/12/2026): o vigia nao via job que para de disparar
+
+Junto com a causa raiz acima veio um defeito no `cron_watchdog()` que explica por que ninguem foi avisado.
+
+- **fase 171** (cruzamento `cron.job` x `cron.job_run_details`) so alerta quando a janela tem execucao e **todas** falharam (`v_execucoes_janela > 0 AND v_falhas_janela = v_execucoes_janela`). Job com **zero** execucao cai fora dos dois ramos: nao alerta e ainda **resolve** alerta aberto.
+- **fase 172** (`cron_heartbeats`) percorre apenas os **9** nomes que alguma edge escreve. Nenhuma das rotinas do espelho (Singu, Gifts) registra heartbeat.
+
+Resultado: "job ativo que parou de disparar" e o unico estado invisivel para o vigia. Os jobs 169/170 ficaram mudos de 12/12 05:10/06:00 ate 13/12 03:19 **sem gerar um unico alerta**.
+
+**Correcao** (mesmo PR, migration): fase **171b** — para job ativo cuja janela (3x o periodo) tem extensao maior que dois periodos (piso de 24 h, para nao transformar job diario em alarme diario), a ausencia de execucao vira alerta `cron_watchdog.sem_execucao.<job>`, com auto-resolucao quando o job volta a rodar. Mesmo padrao das fases existentes.
+
+**Verificado**: o corpo novo da funcao foi compilado em producao dentro de `BEGIN ... ROLLBACK` (consultado pela Management API em modo transacao revertida) — sem erro de sintaxe e **sem persistir nada**. As fases 171 e 172 estao intactas.
