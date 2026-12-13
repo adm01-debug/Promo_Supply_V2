@@ -174,4 +174,24 @@ describe('calcularRotuloAlcadaDD135', () => {
   it('valor alto: Coordenador + Diretor, com a suposicao de 0 cotacoes acusando a falta', () => {
     expect(calcularRotuloAlcadaDD135(60000)).toBe('Alçada DD-135: Coordenador de Compras + Diretor · faltam 3 cotação(ões)');
   });
+
+  it('valor alto com 3 cotacoes reais: nao acusa falta', () => {
+    expect(calcularRotuloAlcadaDD135(60000, { cotacoesAnexadas: 3 }))
+      .toBe('Alçada DD-135: Coordenador de Compras + Diretor');
+  });
+
+  it('valor alto com 1 cotacao real: acusa que faltam 2', () => {
+    expect(calcularRotuloAlcadaDD135(60000, { cotacoesAnexadas: 1 }))
+      .toBe('Alçada DD-135: Coordenador de Compras + Diretor · faltam 2 cotação(ões)');
+  });
+
+  it('faixa do coordenador nao exige cotacao, contagem real nao muda o rotulo', () => {
+    expect(calcularRotuloAlcadaDD135(5000, { cotacoesAnexadas: 0 }))
+      .toBe('Alçada DD-135: Coordenador de Compras');
+  });
+
+  it('fornecedor nao homologado passa a ser representavel', () => {
+    expect(calcularRotuloAlcadaDD135(5000, { fornecedorHomologado: false }))
+      .toBe('Alçada DD-135: fornecedor não homologado (regra DD-43)');
+  });
 });

@@ -58,6 +58,8 @@ import { useApprovalWorkflow, type ApprovalStep, type ApprovalWorkflowWithRelati
 import { toast } from "@/lib/feedbackToast";
 import { useAuth } from "@/features/auth";
 import { resolverTenantId } from "@/lib/tenant";
+import { supabase } from "@/integrations/supabase/client";
+import { logger } from "@/lib/logger";
 import { useCallbackSemAlcada } from "@/hooks/useAlcadaSemRegra";
 import {
   PendingApprovalItem,
@@ -142,6 +144,35 @@ export const PendingApprovalsList = () => {
     }
   };
 
+  // Cotacoes realmente anexadas por solicitacao: o rotulo DD-135 antes assumia
+  // 0 e acusava "faltam 3 cotacoes" mesmo com cotacoes ja no lugar.
+  const [cotacoesPorSolicitacao, setCotacoesPorSolicitacao] = useState<Map<string, number>>(new Map());
+
+  useEffect(() => {
+    const ids = Array.from(new Set(
+      allWorkflows.map(w => w.solicitacao_id).filter((id): id is string => Boolean(id))
+    ));
+    if (ids.length === 0) return;
+    let cancelado = false;
+    (async () => {
+      const { data, error } = await supabase
+        .from('cotacoes')
+        .select('solicitacao_id')
+        .in('solicitacao_id', ids);
+      if (cancelado) return;
+      if (error) {
+        logger.error('Falha ao contar cotacoes das solicitacoes pendentes', { error: error.message });
+        return;
+      }
+      const contagem = new Map<string, number>();
+      for (const linha of data ?? []) {
+        if (linha.solicitacao_id) contagem.set(linha.solicitacao_id, (contagem.get(linha.solicitacao_id) ?? 0) + 1);
+      }
+      setCotacoesPorSolicitacao(contagem);
+    })();
+    return () => { cancelado = true; };
+  }, [allWorkflows]);
+
   // Map pendingSteps to the format expected by the UI
   const approvals: PendingApprovalItem[] = useMemo(() => {
     return pendingSteps.map((step: ApprovalStep) => {
@@ -169,13 +200,17 @@ export const PendingApprovalsList = () => {
         total_etapas: workflow?.total_etapas || 1,
         urgente: solicitacao?.prioridade === 'urgente',
         prioridade: normalizarPrioridade(solicitacao?.prioridade),
-        alcadaDD135Label: calcularRotuloAlcadaDD135(workflow?.valor || 0),
+        alcadaDD135Label: calcularRotuloAlcadaDD135(workflow?.valor || 0, {
+          cotacoesAnexadas: workflow?.solicitacao_id
+            ? (cotacoesPorSolicitacao.get(workflow.solicitacao_id) ?? 0)
+            : 0,
+        }),
         escalado: !!step.delegacao_id,
         categoria: categoria?.nome || "Geral",
         aprovadores_anteriores: history.map(h => h.usuario_nome || 'Aprovador')
       };
     });
-  }, [pendingSteps, allWorkflows, allHistory]);
+  }, [pendingSteps, allWorkflows, allHistory, cotacoesPorSolicitacao]);
   useEffect(() => {
     fetchAllHistory();
   }, [fetchAllHistory]);
@@ -494,7 +529,8 @@ export const PendingApprovalsList = () => {
                           igual a uma 'baixa'. */}
                       <PriorityIndicator priority={approval.prioridade} size="sm" animated={false} />
                       {/* So leitura: faixa que a DD-135 preveria com fornecedor
-                          ja homologado (suposicao, ver pendingApprovalsData.ts).
+                          ja homologado (suposicao) e cotacoes contadas de
+                          verdade (ver pendingApprovalsData.ts).
                           Nao controla quem pode clicar em aprovar/reprovar. */}
                       <Badge variant="outline" className="text-[10px] text-muted-foreground" title="Informativo: não controla a aprovação">
                         {approval.alcadaDD135Label}
