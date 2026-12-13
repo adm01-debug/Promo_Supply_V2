@@ -460,3 +460,14 @@ mantém a função. Resultado: **nenhuma PR fechada sem merge tem funcionalidade
 
 Branches antigas continuam preservadas em `origin-arquivo/*` (971 refs) e nas tags `arquivo/*`. `git worktree list`
 mostra só a raiz do clone: nenhuma worktree sobrando.
+
+### Dois itens conferidos na mesma varredura
+
+- **wd-mudo-prod (#1137)** — parecia defeito vivo (vigia ignoraria job ativo que parou de disparar e ainda resolveria o alerta
+  dele), mas a correção **já está em produção**: `pg_get_functiondef('cron_watchdog')` contém o alerta `cron_watchdog.sem_execucao.`
+  e o ramo `v_execucoes_janela = 0`. Falta só alinhar repo e banco — é DDL, por isso a PR continua aberta esperando autorização.
+  Branch `copilot/fix-watchdog-job-mudo-261213-0530`.
+- **edge-spot** — `spot_api_sync_log` não recebe linha desde 10/12 23:30 (`records_processed 0`); o job 121
+  (`spot-api-sync-orders-30min`) dispara a cada 30 min e enfileira com `status_code 200`, mas nada chega ao log. Hipótese: credencial
+  ausente ou inválida — `spot-api/index.ts:34` lê `SPOT_API_ACCESS_KEY` e `:172` lança 500 quando ela está vazia. Não verificado além
+  disso: o token atual não lê os secrets do projeto (403). Precisa da chave/sessão do dono do SPOT.
