@@ -172,5 +172,27 @@ persistido.
   hoje, e o `cron-watchdog-15min` (job 123) passa a usar a funcao corrigida a partir da proxima rodada.
 
 Limite conhecido da regra: `>= 2 periodos` com piso de 6 h. Job de hora em hora alerta em 6 h de silencio, job
-diario em 48 h, **semanal em 13 dias**. Se o dono quiser alerta na primeira semana perdida de um job semanal, o
-multiplicador tem de cair para `1.5` — decisao de negocio, nao aplicada.
+diario em 48 h, **semanal em 13 dias**. Multiplicador ajustado de `2` para `1,5` na `20261213170000` (ver "Quarto achado" abaixo): semanal passa a
+alertar em ~10,5 dias em vez de 13.
+
+## Quarto achado (13/12/2026): job semanal ficava 13 dias mudo
+
+Com a 171b finalmente no lugar certo (`20261213150000`), sobrou um numero que nao servia ao negocio: a folga
+minima era `2 periodos`. Para job **semanal** isso da **13 dias** antes do primeiro alerta (2 x 604800 s) e
+para job **mensal**, **60 dias** — o vigia avisaria depois do estrago que ele existe para evitar.
+
+`supabase/migrations/20261213170000_cron_watchdog_171b_folga_periodo_1_5.sql` muda a folga para **1,5 periodo**,
+mantendo o piso de 6 h:
+
+| cadencia | antes (2x) | agora (1,5x) |
+| --- | --- | --- |
+| hora em hora | 6 h (piso) | 6 h (piso) |
+| diario | 48 h | 36 h |
+| semanal | 13 dias | **10,5 dias** |
+| mensal | 60 dias | **39 dias** |
+
+**Prova em transacao revertida** (nada persistido): job semanal de teste (`0 5 * * 1`) com uma unica execucao
+gravada **11 dias** atras, rodando a funcao **nova** no mesmo bloco → **1 alerta**
+`cron_watchdog.sem_execucao.teste-171e-semanal`. Rodando a funcao **antiga** (a de producao, 2 periodos) sobre o
+mesmo cenario → **0 alertas** (`ROLLBACK_PROVA171E ... alertas=0`): o teste separa as duas regras, nao apenas
+confirma que "algo alerta".
