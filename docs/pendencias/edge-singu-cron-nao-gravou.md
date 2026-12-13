@@ -104,3 +104,30 @@ continua existindo só nela.
 Lição para o próximo diagnóstico: antes de atribuir "job mudo", cruzar a **frequência do schedule** com o
 horário da medição e confirmar `command` x assinatura da função com `pg_get_function_arguments` **e**
 `pg_get_function_identity_arguments` (a segunda esconde argumentos com default).
+---
+
+## Terceiro achado (13/12/2026): o vigia nao via job ativo que para de disparar
+
+Depois de fechar as rodadas de 13/12, sobrou a pergunta "por que ninguem foi avisado?" — e a resposta estava no
+`cron_watchdog()` de producao.
+
+- **fase 171** so alerta quando a janela tem execucao e **todas** falharam (`v_execucoes_janela > 0 AND
+  v_falhas_janela = v_execucoes_janela`). Job com **zero** execucao cai fora dos dois ramos: nao alerta e ainda
+  **resolve** o alerta aberto dele.
+- **fase 172** (`cron_heartbeats`) percorre apenas os **9** nomes que alguma edge escreve. Nenhuma rotina do
+  espelho (Singu, Gifts) registra heartbeat.
+
+Resultado: "job ativo que parou de disparar" e o unico estado invisivel para o vigia. Os jobs 169
+(`sincronizar-fornecedores-singu`) e 170 (`sincronizar-produtos-gifts`) ficaram mudos de 12/12 05:10/06:00 ate
+13/12 03:19 **sem gerar um unico alerta**.
+
+**Correcao** — `supabase/migrations/20261213140000_cron_watchdog_fase_171b_job_ativo_sem_execucao.sql`:
+fase **171b** no mesmo laco dos jobs. Para job ativo cuja janela (3x o periodo) ja passou de dois periodos —
+com piso de 24 h, para job diario nao virar alarme diario entre a metade do dia e a proxima execucao — a
+ausencia de execucao vira alerta `cron_watchdog.sem_execucao.<job>` (HIGH), com auto-resolucao quando o job
+volta a rodar. Mesmo padrao das fases existentes (dedupe por alerta aberto).
+
+**Por que migration nova**: a `20261205103000` ja esta em `supabase_migrations.schema_migrations`; editar
+arquivo aplicado nao reaplica o DDL e cria divergencia silenciosa entre git e banco. O corpo da funcao na
+migration nova e o `pg_get_functiondef` de producao (fases 171, 171(c), 172 e 173 intactas) + o bloco 171b, e
+nenhum outro comando da migration antiga (`cron.schedule`) e repetido.
