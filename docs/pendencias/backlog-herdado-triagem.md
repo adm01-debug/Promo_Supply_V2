@@ -30,7 +30,7 @@ codigo · **PARCIAL** = parte entregue, parte ainda falta · **N/A** = passo de 
 | `validate-bridge.ts` (exit codes, contrato, resumo X/Y) | FEITO | `--json` + `process.exit` |
 | `realtime-audit.ts` (`removeAllChannels`, `--root`, `--json`) | FEITO | `removeAllChannels` implementado |
 | `stress-test.ts` (args, p95/p99, throughput, `--confirm`) | FEITO | flags `--confirm`, `p95`/`p99` |
-| `squash-migrations.sh` (git rm, protecao baseline, `--backup-dir`) | **PARCIAL** | `git rm` + protecao de baseline + arquivo `*_squashed_baseline.sql` existem (`:10-32`); **`--backup-dir` nao existe** |
+| `squash-migrations.sh` (git rm, protecao baseline, `--backup-dir`) | FEITO (reconferido 13/12) | a tabela dizia "`--backup-dir` nao existe", mas existe em `scripts/squash-migrations.sh:15` (uso), `:25` (doc) e `:81` (parse); alem de `git rm` + protecao de baseline (`:10-32`) |
 | Testes unitarios dos scripts | FEITO (outro caminho) | nao ha `scripts/tests/*.test.ts`, mas ha `scripts/ci/**/*.unit.mjs` (ex.: `gentypes.unit.mjs`, `regras-negocio.unit.mjs`) rodando no CI |
 | Rodar validacoes (tsc, eslint, bash -n, vitest) | N/A | passo de processo do agente anterior |
 | Criar branch/commits/PR | N/A | passo de processo |
@@ -143,6 +143,17 @@ de catalogo/compras leem a view do PIM (`v_compras_catalogo`), nao a tabela `pro
 fornecedor SPOT/Stricker (3663 linhas, todas com imagem). O numero que aparece na tela de compras e o da view,
 nao os 141 da tabela `produtos` do Supply. Ou seja: "produto sem foto" na tela hoje so acontece para linha do
 PIM sem `image_url`, e o espelho local nao e a fonte dessa tela.
+
+### Prova de que o mapa de campos nao perde nada (13/12)
+
+Comparados os 5 produtos com imagem no Supply contra o PIM nos **tres** campos de imagem que o PIM tem
+(`primary_image_url`, `primary_image_fallback_url`, `set_image_url`): `imagem_url` do Supply e **identica**
+nos 5 (mesma URL `imagedelivery.net`). Nao ha caso de "o PIM tem e o mapa descartou". O que falta nos outros
+141 falta tambem no PIM.
+
+Fechamento: nao ha codigo a escrever para os 141. O trabalho e do PIM (ingerir midia desses SKUs); quando
+ele ingerir, a rodada `sincronizar-produtos-gifts` (cron `170`, `0 6 * * *`) preenche sozinha. O item deixa
+de ser pendencia de engenharia e vira **pendencia de conteudo do PIM**.
 
 ## Branches: nenhuma perdeu trabalho (auditoria byte a byte, 12/12/2026)
 

@@ -828,3 +828,22 @@ offline do mesmo item continuam com valor absoluto: a ultima vence).
 - grep -rn "utilizarCredito|creditos_fornecedor" src -> useDevolucoes.ts:264-283 (implementacao acumulada, sem nenhum chamador) e src/components/pagamentos/PagamentoDetailModal.tsx:137-168 (implementacao em uso, que sobrescreve valor_utilizado)
 - cat docs/contexto/supabase/tables/public/{pedidos,pedido_itens,estoque,estoque_movimentacoes,receiving_checklists,devolucoes,devolucao_itens,creditos_fornecedor}.md -> pedido_itens sem CHECK em quantidade_recebida; devolucoes.status sem CHECK e sem trigger de transicao; creditos_fornecedor sem UNIQUE em devolucao_id e sem CHECK de valor>=0; estoque.quantidade_atual sem piso; pedidos com validate_pedido_status_transition registrado DUAS vezes (trg_validate_pedido_status e validate_pedido_status)
 - grep -in "credito|devolu" docs/contexto/supabase/cron.md -> nenhum job cuida de validade de credito (status 'expirado' sem produtor)
+
+---
+
+## Reverificação de 13/12/2026 — quatro cenários que constavam como "já existe no banco, nenhuma tela usa"
+
+Os quatro cenários abaixo estavam listados como divergência na reverificação anterior (a nota final
+deste arquivo ainda diz "zero resultados" para `nf_devolucao|codigo_rastreamento`). Reconferidos em
+13/12/2026 contra o código da `main` (`9df9991f0`): **os quatro estão fechados**, com guarda em código e
+não apenas coluna no banco.
+
+| Cenário | Veredicto 13/12 | Prova |
+| --- | --- | --- |
+| J8-26 | CORRIGIDO — excluir devolução com crédito emitido é bloqueado | `src/hooks/useDevolucoes.ts:534-573` consulta `creditos_fornecedor` por `devolucao_id`, recusa quando `count > 0` ou `status = 'credito_emitido'`, confere `.select('id')` no delete (0 linhas = sem permissão) e invalida cache. Teste: `src/hooks/__tests__/useDevolucoes.exclusao.test.tsx` |
+| J8-27 | CORRIGIDO — NF, transportadora e rastreio editáveis no fluxo da devolução | `src/pages/devolucoes/DevolucaoRastreioSection.tsx` (campos `nf_devolucao`, `transportadora`, `codigo_rastreamento`) montado em `DevolucoesModals.tsx:385` com `onSalvar={atualizarRastreio}`; teste `__tests__/DevolucaoRastreioSection.test.tsx` |
+| J7-10 | CORRIGIDO — `get_pagamentos_kpis` recusa organização alheia | `supabase/migrations/20261112223649_security_papel_empresa_kpis.sql:107-119`: `SECURITY DEFINER` + `p_organization_id IS DISTINCT FROM get_user_grupo_id()` → `RAISE EXCEPTION ... ERRCODE = '42501'`. A mesma migration cobre `get_pedidos_kpis`, `get_fornecedores_kpis` e `get_solicitacoes_kpis` |
+| J7-32 | CORRIGIDO — duas abas confirmando o mesmo pagamento: a segunda é rejeitada | `src/components/pagamentos/PagamentoDetailModal.tsx:140-209`: compare-and-swap em dois passos (crédito por `saldo`, pagamento por `status` + `valor_pago`, `.select('id')` nos dois) com estorno completo do crédito quando o pagamento não grava. O `insert` em `payment_history` (`:203`) acontece depois do CAS, então não é ponto de duplicação |
+
+A nota final deste arquivo continua valendo para o resto: `quantidade_aceita`/`estado_item` seguem sem tela, e
+`utilizarCredito` (`useDevolucoes.ts:264-283`) continua sem chamador — esses dois **não** foram corrigidos.
