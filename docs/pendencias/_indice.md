@@ -299,8 +299,9 @@ byte-idêntica** (#1069), conferidos arquivo por arquivo antes de fechar.
 ## Alcada DD-135: função pronta, ligação não é código (12/12/2026)
 
 `src/features/aprovacoes/alcadaSolicitacao.ts` (PR #984, 37 casos de teste) implementa a regra de
-12/12 do dono — faixas de valor, escalonamento por tempo, exceções de evento e pedido repetido. **Nenhum
-caminho de produção a importa**: o único importador é o próprio teste.
+12/12 do dono — faixas de valor, escalonamento por tempo, exceções de evento e pedido repetido. Ela **é usada
+em produção como rótulo** de alçada (`pendingApprovalsData.ts:1` → `PendingApprovalsList.tsx:70` e
+`ApprovalModals.tsx:12`); o que não existe é a alçada **calculando** a aprovação, porque isso depende dos papéis.
 
 Não é trabalho abandonado, é dado que falta:
 
