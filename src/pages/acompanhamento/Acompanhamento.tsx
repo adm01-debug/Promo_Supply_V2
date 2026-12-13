@@ -40,7 +40,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useRealtimeSubscription } from "@/hooks/useRealtimeSubscription";
 import {
-  type AcompanhamentoPedido, calcularSLA, getStatusLabel, getTipoLabel,
+  type AcompanhamentoPedido, atualizacaoDeStatusAplicada, calcularSLA, getStatusLabel, getTipoLabel,
   getStatusBadgeColor, mapPedidoStatus, gerarEtapasPipeline, avaliarAlteracaoStatusKanban,
 } from "./AcompanhamentoHelpers";
 import { KANBAN_STATUS_SEM_ESCRITA } from "@/features/pedidos/statusTransitions";
@@ -177,7 +177,7 @@ const Acompanhamento = () => {
         id: p.numero || p.id.slice(0, 8), pedidoUuid: p.id, produto: sol?.descricao || `Pedido ${p.numero}`,
         quantidade: sol?.quantidade || 0, quantidadeReal: sol?.quantidade || 0,
         status: mapPedidoStatus(p.status), empresa: 'Promo Supply', vendedor: '',
-        prazoEntrega: p.data_previsao || sol?.data_necessidade || new Date().toISOString(),
+        prazoEntrega: p.data_previsao || sol?.data_necessidade || null,
         fornecedorSelecionado: forn?.nome_fantasia || forn?.razao_social || null,
         valorTotal: Number(p.valor_total) || null, valorUnitario: null,
         createdAt: p.created_at, tipo: 'produto',
@@ -229,13 +229,22 @@ const Acompanhamento = () => {
       toast.error(avaliacao.mensagem);
       return;
     }
-    const { error } = await supabase.from('pedidos').update({ status: avaliacao.dbStatus }).eq('id', pedido.id);
-    if (error) {
-      toast.error(`Erro ao atualizar pedido: ${error.message}`);
+    const resultado = await supabase
+      .from('pedidos')
+      .update({ status: avaliacao.dbStatus })
+      .eq('id', pedido.id)
+      .select('id')
+      .maybeSingle();
+    if (resultado.error) {
+      toast.error(`Erro ao atualizar pedido: ${resultado.error.message}`);
       return;
     }
     queryClient.invalidateQueries({ queryKey: ['acompanhamento-pedidos'] });
     queryClient.invalidateQueries({ queryKey: ['pedidos'] });
+    if (!atualizacaoDeStatusAplicada(resultado)) {
+      toast.error(`Pedido #${pedido.numero ?? pedidoId} não foi atualizado: sem permissão ou o pedido não existe mais.`);
+      return;
+    }
     toast.success(`Pedido #${pedido.numero ?? pedidoId} atualizado para ${getStatusLabel(novoStatus)}`);
   };
 
@@ -492,7 +501,7 @@ const Acompanhamento = () => {
                               <div className="flex items-center gap-2 text-muted-foreground"><Truck className="w-3.5 h-3.5" /><span className="font-medium">Parceiro: {pedido.fornecedorSelecionado || 'N/D'}</span></div>
                               <div className={cn("flex items-center gap-2 font-bold", pedido.sla.color)}>
                                 <Calendar className="w-3.5 h-3.5" />
-                                <span>Chegada: {new Date(pedido.prazoEntrega).toLocaleDateString('pt-BR')}</span>
+                                <span>Chegada: {pedido.prazoEntrega ? new Date(pedido.prazoEntrega).toLocaleDateString('pt-BR') : 'Sem prazo definido'}</span>
                               </div>
                             </div>
                             
@@ -698,7 +707,7 @@ const Acompanhamento = () => {
             <div>
               <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">Status do Pedido</p>
               <div className="flex flex-wrap gap-2">
-                {['todos', 'PEDIDO_GERADO', 'AGUARDANDO_PAGAMENTO', 'EM_TRANSITO', 'PARCIAL', 'ENTREGUE', 'CANCELADO'].map(status => (
+                {['todos', 'PEDIDO_GERADO', 'AGUARDANDO_PAGAMENTO', 'EM_TRANSITO', 'PARCIAL', 'ENTREGUE'].map(status => (
                   <EliteButton
                     key={status}
                     variant={filtroStatus === status ? 'default' : 'outline'}
