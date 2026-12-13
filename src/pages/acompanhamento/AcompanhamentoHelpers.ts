@@ -14,7 +14,7 @@ import {
   transicaoDeStatusPermitida, KANBAN_TO_DB_STATUS, KANBAN_STATUS_SEM_ESCRITA,
 } from "@/features/pedidos/statusTransitions";
 
-export type SLAStatus = 'atrasado' | 'critico' | 'atencao' | 'no_prazo' | 'entregue';
+export type SLAStatus = 'atrasado' | 'critico' | 'atencao' | 'no_prazo' | 'entregue' | 'sem_prazo';
 
 export interface AcompanhamentoPedido {
   id: string;
@@ -25,7 +25,8 @@ export interface AcompanhamentoPedido {
   status: string;
   empresa: string;
   vendedor: string;
-  prazoEntrega: string;
+  /** `pedidos.data_previsao` ou `solicitacoes.data_necessidade`; `null` quando nenhum dos dois existe. */
+  prazoEntrega: string | null;
   fornecedorSelecionado: string | null;
   valorTotal: number | null;
   valorUnitario: number | null;
@@ -70,9 +71,14 @@ export const getTipoLabel = (tipo: string): string => {
   return labels[tipo] || tipo;
 };
 
-export const calcularSLA = (prazoEntrega: string, statusPedido: string): SLAInfo => {
+export const calcularSLA = (prazoEntrega: string | null | undefined, statusPedido: string): SLAInfo => {
   if (statusPedido === 'ENTREGUE') {
     return { status: 'entregue', diasRestantes: 0, label: 'Entregue', color: 'text-success', bgColor: 'bg-success/10', icon: CheckCircle2 };
+  }
+  // Sem data de previsao nao existe prazo: inventar `hoje` fazia todo pedido sem
+  // data entrar como "Vence HOJE" e inflar o KPI de criticos (cenario J5-22).
+  if (!prazoEntrega) {
+    return { status: 'sem_prazo', diasRestantes: 0, label: 'Sem prazo definido', color: 'text-muted-foreground', bgColor: 'bg-muted/20', icon: Timer };
   }
   const prazo = parseISO(prazoEntrega);
   const hoje = new Date();
@@ -139,6 +145,15 @@ export const mapPedidoStatus = (status: string): string => {
   };
   return map[status] || status.toUpperCase();
 };
+
+/**
+ * `update()` barrado por RLS, pedido ja excluido ou de outro tenant volta como 204 sem `error`:
+ * o `data` vem `null` e o toast de sucesso mentia (cenarios J5-03 e J5-12). O update precisa
+ * de `.select('id')` para que a linha gravada apareca aqui.
+ */
+export const atualizacaoDeStatusAplicada = (
+  resultado: { data: { id: string } | null; error: { message: string } | null },
+): boolean => !resultado.error && Boolean(resultado.data);
 
 export type AvaliacaoStatusKanban =
   | { permitido: true; dbStatus: string }
@@ -237,7 +252,7 @@ export const gerarEtapasEnhanced = (pedido: AcompanhamentoPedido): TimelineStep[
     { id: 'pedido', nome: 'Pedido Gerado', status: 'pendente', dataReal: new Date(dataBase.getTime() + 259200000).toISOString(), data: new Date(dataBase.getTime() + 259200000).toLocaleDateString('pt-BR'), descricao: 'Ordem de compra emitida', responsavel: 'Sistema', duracao: '< 1 hora', documentos: [{ nome: 'OC-' + pedido.id + '.pdf', url: '#' }] },
     { id: 'pagamento', nome: 'Pagamento Realizado', status: 'pendente', dataReal: new Date(dataBase.getTime() + 345600000).toISOString(), data: new Date(dataBase.getTime() + 345600000).toLocaleDateString('pt-BR'), descricao: pedido.valorTotal ? `Valor: ${formatCurrency(pedido.valorTotal)}` : 'Aguardando pagamento', responsavel: 'Financeiro', duracao: '1-3 dias', documentos: pedido.valorTotal ? [{ nome: 'NF-' + pedido.id + '.pdf', url: '#' }] : undefined },
     { id: 'transito', nome: 'Em Trânsito', status: 'pendente', dataReal: new Date(dataBase.getTime() + 432000000).toISOString(), data: new Date(dataBase.getTime() + 432000000).toLocaleDateString('pt-BR'), descricao: 'Produto em transporte para entrega', responsavel: 'Transportadora', duracao: '2-5 dias', observacoes: 'Código de rastreamento disponível' },
-    { id: 'entregue', nome: 'Entregue', status: 'pendente', data: new Date(pedido.prazoEntrega).toLocaleDateString('pt-BR'), descricao: 'Produto entregue e conferido', responsavel: 'Almoxarifado' },
+    { id: 'entregue', nome: 'Entregue', status: 'pendente', data: pedido.prazoEntrega ? new Date(pedido.prazoEntrega).toLocaleDateString('pt-BR') : 'Sem prazo definido', descricao: 'Produto entregue e conferido', responsavel: 'Almoxarifado' },
   ];
 
   return todasEtapas.map((etapa, index) => ({

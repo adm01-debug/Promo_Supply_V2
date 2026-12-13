@@ -695,6 +695,18 @@ escritos.
 
 **Caminho rastreado (exemplo):** KanbanBoard.tsx:139-152 -> Acompanhamento.tsx:200-222 -> policy 'Buyers coordinators admins can manage orders' -> trigger validate_pedido_status_transition (em_transito->entregue permitido) -> auto_create_pagamento_on_delivery (functions/public/auto_create_pagamento_on_delivery__12ae32cb1ec02d01.sql) -> pagamentos
 
+**Correcoes de 13/12/2026 (J5-03, J5-06, J5-07, J5-12, J5-13, J5-15, J5-16, J5-17, J5-20, J5-21, J5-22):**
+J5-06/J5-07 (card em `parcial`/`enviado` evaporando), J5-15 (pedido complementar sem `organization_id`),
+J5-16 (lote tudo-ou-nada) e J5-17 (matriz do front divergindo do trigger) ja estavam corrigidos na `main`.
+Fechados nesta rodada: J5-03/J5-12 -- o `update` de `Acompanhamento.tsx` nao tinha `.select('id')`, entao RLS
+barrado, pedido excluido ou de outro tenant voltavam 204 sem `error` e o toast dizia sucesso; agora a linha
+gravada e exigida (`atualizacaoDeStatusAplicada`). J5-13 -- a opcao `CANCELADO` saiu do filtro, que nunca
+podia casar com uma consulta que exclui cancelados. J5-20 -- o Kanban de solicitacoes pagina em blocos de
+1000 em vez de cortar em 200 sem avisar. J5-21 -- todas as transicoes validas aparecem no card (o corte em
+duas escondia `Rejeitada`/`Cancelada`). J5-22 -- pedido sem `data_previsao` deixou de virar "Vence HOJE":
+`calcularSLA` devolve `sem_prazo`. Testes: `AcompanhamentoHelpers.test.ts` (56 casos) cobre `sem_prazo` e a
+regra de `update` que nao gravou.
+
 
 ### J6 — Recebimento de materiais em /recebimento (online e offline) + pedido complementar
 

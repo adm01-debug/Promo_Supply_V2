@@ -43,13 +43,25 @@ const KanbanWorkflow = () => {
   const { data: solicitacoes } = useQuery({
     queryKey: ["kanban-solicitacoes"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("solicitacoes")
-        .select("id, numero, titulo, status, prioridade, valor_estimado, created_at, data_necessidade, departamento")
-        .order("created_at", { ascending: false })
-        .limit(200);
-      if (error) throw error;
-      return data;
+      // `.limit(200)` cortava a carteira em silencio: passada a 201a solicitacao os
+      // contadores das colunas ficavam errados e o card nao aparecia (cenario J5-20).
+      const PAGINA = 1000;
+      const linhas: {
+        id: string; numero: string; titulo: string; status: string; prioridade: string;
+        valor_estimado: number | null; created_at: string;
+        data_necessidade: string | null; departamento: string | null;
+      }[] = [];
+      for (let pagina = 0; pagina < 100; pagina++) {
+        const { data, error } = await supabase
+          .from("solicitacoes")
+          .select("id, numero, titulo, status, prioridade, valor_estimado, created_at, data_necessidade, departamento")
+          .order("created_at", { ascending: false })
+          .range(pagina * PAGINA, pagina * PAGINA + PAGINA - 1);
+        if (error) throw error;
+        linhas.push(...(data ?? []));
+        if (!data || data.length < PAGINA) break;
+      }
+      return linhas;
     },
   });
 
@@ -198,7 +210,7 @@ const KanbanWorkflow = () => {
                           )}
                           {validTargets.length > 0 && (
                             <div className="flex gap-1 pt-1 flex-wrap">
-                              {validTargets.slice(0, 2).map(target => (
+                              {validTargets.map(target => (
                                 <Button
                                   key={target.id}
                                   size="sm"
