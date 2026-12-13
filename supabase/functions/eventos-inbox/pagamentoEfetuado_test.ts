@@ -312,3 +312,69 @@ Deno.test('urlDeDownloadValida', () => {
   assertEquals(urlDeDownloadValida('https://x.supabase.co:8443/storage/v1/object/sign/b/a?token=1', 'b'), null);
   assertEquals(urlDeDownloadValida('https://supabase.co.evil.test/storage/v1/object/sign/b/a?token=1', 'b'), null);
 });
+
+/** Formato do registro central (Finance #955, migration 20261216120000), montado igual ao SQL de lá. */
+async function envelopeContrato(sobre: { dados?: Record<string, unknown>; ids?: Record<string, unknown> } = {}) {
+  const antigo = await envelope();
+  const arquivo = antigo.dados.comprovante as Record<string, unknown>;
+  return {
+    ...antigo,
+    ids: { supply_pedido_compra_id: OC, finance_titulo_id: antigo.ids.finance_conta_pagar_id, ...(sobre.ids ?? {}) },
+    dados: {
+      parcela_numero: 2,
+      pagamento_id: antigo.ids.finance_transferencia_id,
+      valor: 987.65,
+      comprovante: arquivo.url_assinada,
+      pago_em: '2026-12-15T03:00:00+00:00',
+      comprovante_arquivo: arquivo,
+      supply_pagamento_id: antigo.ids.supply_pagamento_id,
+      finance_transferencia_id: antigo.ids.finance_transferencia_id,
+      idempotency_key: antigo.dados.idempotency_key,
+      compra_numero: 'OC-2026-0001',
+      parcela: 2,
+      total_parcelas: 3,
+      valor_solicitado: 1000,
+      moeda: 'BRL',
+      data_pagamento: '2026-12-15',
+      meio: 'pix',
+      ...(sobre.dados ?? {}),
+    },
+  };
+}
+
+Deno.test('formato do registro central: aceito, o banco recebe os ids e o comprovante no formato RB-012', async () => {
+  const vistos: Array<{ ids: Record<string, string>; dados: Record<string, unknown> }> = [];
+  const b = criarBancoFake();
+  const banco: BancoComprovantes = { ...b.banco, registrar: (e) => (vistos.push(e), b.banco.registrar(e)) };
+  const { handler, a } = montar({ banco });
+  const res = await handler(await post(await envelopeContrato()));
+  assertEquals(res.status, 200);
+  assertEquals((await res.json()).arquivo_anexado, true);
+  const antigo = await envelope();
+  assertEquals(vistos[0].ids.finance_conta_pagar_id, antigo.ids.finance_conta_pagar_id);
+  assertEquals(vistos[0].ids.finance_transferencia_id, antigo.ids.finance_transferencia_id);
+  assertEquals(vistos[0].ids.supply_pagamento_id, antigo.ids.supply_pagamento_id);
+  assertEquals((vistos[0].dados.comprovante as Record<string, unknown>).sha256, (antigo.dados.comprovante as Record<string, unknown>).sha256);
+  assertEquals(a.guardados.length, 1);
+});
+
+Deno.test('formato do registro central sem o arquivo do comprovante é 400 e nada é gravado', async () => {
+  const { handler, b } = montar();
+  const sem = await envelopeContrato();
+  delete (sem.dados as Record<string, unknown>).comprovante_arquivo;
+  assertEquals((await handler(await post(sem))).status, 400);
+  const semTitulo = await envelopeContrato({ ids: { finance_titulo_id: 'nao-e-uuid' } });
+  assertEquals((await handler(await post(semTitulo))).status, 400);
+  assertEquals(b.chamadas.registrar, 0);
+});
+
+Deno.test('os dois formatos do mesmo pagamento não geram dois comprovantes', async () => {
+  const { handler, b } = montar();
+  assertEquals((await handler(await post(await envelope()))).status, 200);
+  const novo = await envelopeContrato();
+  (novo as Record<string, unknown>).evento_id = crypto.randomUUID();
+  const r = await handler(await post(novo));
+  assertEquals(r.status, 200);
+  assertEquals((await r.json()).repetido, true);
+  assertEquals(b.comprovantes.size, 1);
+});
