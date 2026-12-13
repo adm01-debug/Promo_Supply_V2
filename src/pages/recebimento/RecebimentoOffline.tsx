@@ -27,6 +27,8 @@ import {
   getOfflineEntries,
   saveOfflineEntries,
   getCachedOrders,
+  getCachedOrdersInfo,
+  limparSincronizadas,
   saveCachedOrders,
   statusFromReceived,
   aplicarStatusRecebimento,
@@ -105,6 +107,8 @@ export default function RecebimentoOffline() {
   const [offlineEntries, setOfflineEntries] = useState<ReceivingEntry[]>(getOfflineEntries);
   const [generateComplementary, setGenerateComplementary] = useState(true);
   const [checklist, setChecklist] = useState<ChecklistDraft>(CHECKLIST_VAZIO);
+  // Idade do cache usado offline: "Usando dados em cache" nao dizia de quando.
+  const [cachedAt, setCachedAt] = useState<string | null>(null);
 
   // Online/offline detection
   useEffect(() => {
@@ -162,13 +166,15 @@ export default function RecebimentoOffline() {
       }));
 
       setOrders(mapped);
+      setCachedAt(null);
       // Cache for offline use
       saveCachedOrders(mapped);
     } catch (err: unknown) {
       // Try cached data
-      const cached = getCachedOrders();
-      if (cached) {
-        setOrders(cached);
+      const cache = getCachedOrdersInfo();
+      if (cache) {
+        setOrders(cache.orders);
+        setCachedAt(cache.savedAt);
         toast.info("Usando dados em cache");
       } else {
         toast.error("Erro ao buscar pedidos");
@@ -185,9 +191,10 @@ export default function RecebimentoOffline() {
   // On mount, load cached orders if offline
   useEffect(() => {
     if (!isOnline) {
-      const cached = getCachedOrders();
-      if (cached) {
-        setOrders(cached);
+      const cache = getCachedOrdersInfo();
+      if (cache) {
+        setOrders(cache.orders);
+        setCachedAt(cache.savedAt);
         setLoading(false);
       }
     }
@@ -428,8 +435,12 @@ export default function RecebimentoOffline() {
     // Sem nada sincronizado NEM bloqueado nada muda: reescrever o array aqui
     // re-dispararia o efeito de sync em laco enquanto a falha for transitoria.
     if (syncedCount > 0 || bloqueadasAgora > 0) {
-      saveOfflineEntries(offlineEntries);
-      setOfflineEntries([...offlineEntries]);
+      // A entrada sincronizada nao serve mais para nada (os contadores so olham as
+      // nao sincronizadas) e ficava para sempre no localStorage: a fila crescia a
+      // cada recebimento ate estourar a cota e derrubar a gravacao seguinte.
+      const restantes = limparSincronizadas(offlineEntries);
+      saveOfflineEntries(restantes);
+      setOfflineEntries(restantes);
     }
     if (syncedCount > 0) {
       toast.success(`${syncedCount} recebimento(s) sincronizado(s)!`);
@@ -483,6 +494,11 @@ export default function RecebimentoOffline() {
             <span className="text-sm font-medium">
               {isOnline ? "Online — dados sincronizados" : "Offline — salvando localmente"}
             </span>
+            {cachedAt && (
+              <span className="text-xs text-muted-foreground">
+                lista de {format(parseISO(cachedAt), "dd/MM 'às' HH:mm")}
+              </span>
+            )}
           </div>
           <div className="flex items-center gap-2">
             {unsyncedCount > 0 && (

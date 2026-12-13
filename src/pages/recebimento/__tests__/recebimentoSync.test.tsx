@@ -253,8 +253,11 @@ describe("J6-16 - sync offline do recebimento", () => {
     expect(gravado.status).toBe("entregue");
     expect(String(gravado.observacoes)).toContain("caixa amassada");
     expect(String(gravado.observacoes)).toContain("entrega fora do horario");
+    // J6-28: a entrada sincronizada sai da fila. Antes ela ficava para sempre no
+    // localStorage (nada lia as sincronizadas) e a fila crescia a cada recebimento
+    // ate estourar a cota do navegador.
     await waitFor(() =>
-      expect(JSON.parse(localStorage.getItem(OFFLINE_STORAGE_KEY) || "[]")[0].synced).toBe(true),
+      expect(JSON.parse(localStorage.getItem(OFFLINE_STORAGE_KEY) || "[]")).toHaveLength(0),
     );
   });
 
