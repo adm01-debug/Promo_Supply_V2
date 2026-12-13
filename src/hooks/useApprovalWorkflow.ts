@@ -9,6 +9,7 @@ import { resolverAprovadoresRegra } from './approvalAprovadores';
 import { useCallbackSemAlcada } from './useAlcadaSemRegra';
 import { useApprovalRules } from './useApprovalRules';
 import { useApprovalHistory } from './useApprovalHistory';
+import { LIMITE_ETAPAS_APROVACAO } from '@/pages/aprovacoes/aprovacoesData';
 import type { Database } from '@/integrations/supabase/types';
 import type {
   ApprovalWorkflow,
@@ -179,7 +180,7 @@ async function anexarSolicitantes(
         .select(SELECT_WORKFLOW_COM_RELACOES)
         .eq('organization_id', organizationId)
         .order('created_at', { ascending: false })
-        .limit(500);
+        .limit(LIMITE_ETAPAS_APROVACAO);
       if (error) throw error;
       setAllWorkflows(await anexarSolicitantes((data ?? []) as unknown as ApprovalWorkflowWithRelations[]));
       setFetchError(null);
