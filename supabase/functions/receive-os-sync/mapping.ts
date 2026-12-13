@@ -21,6 +21,12 @@
  *    solicitacao fica pendente para sempre na fila do comprador. Por isso
  *    `valor_estimado: 0` e' proibido -- zero significa "de graca", nao
  *    "nao sei".
+ *  - `origem_sistema` diz de onde veio (o `external_ref` sozinho mistura o id
+ *    da OS do Design com o id do item do pedido do Champions). Quando a origem
+ *    e' o Champions, `champions_pedido_id` e `champions_item_id` viajam ate a
+ *    OC e saem no evento `compra.emitida` (contrato v1 exige o id do pedido).
+ *    Ausentes ou fora do formato UUID viram null: o payload antigo continua
+ *    valendo e a solicitacao nasce do mesmo jeito.
  */
 
 export interface OsPayload {
@@ -42,6 +48,10 @@ export interface OsPayload {
   valor_total?: unknown;
   valor?: unknown;
   total?: unknown;
+  /** Champions `orders.id`. So vale com `source: promo_champions`. */
+  champions_pedido_id?: unknown;
+  /** Champions `order_items.id`. So vale com `source: promo_champions`. */
+  champions_item_id?: unknown;
 }
 
 export interface OsEventBody {
@@ -73,6 +83,11 @@ function text(value: unknown, max = 500): string | null {
   const trimmed = value.trim();
   if (!trimmed) return null;
   return trimmed.length > max ? trimmed.slice(0, max) : trimmed;
+}
+
+function uuidOuNull(value: unknown): string | null {
+  const raw = text(value, 64);
+  return raw && UUID_RE.test(raw) ? raw : null;
 }
 
 function quantidade(value: unknown): number {
@@ -123,6 +138,10 @@ export interface SolicitacaoDraft {
    * parar por isso, mas a solicitacao fica sem dono e sem notificacao.
    */
   solicitante_id: string | null;
+  origem_sistema: Origem;
+  /** null quando a origem nao e' o Champions ou o payload nao mandou. */
+  champions_pedido_id: string | null;
+  champions_item_id: string | null;
 }
 
 export class OsPayloadError extends Error {
@@ -209,6 +228,9 @@ export function buildSolicitacaoDraft(
     tenant_id: opts.tenantId,
     external_ref: osId,
     solicitante_id: opts.solicitanteId ?? null,
+    origem_sistema: origem,
+    champions_pedido_id: origem === "promo_champions" ? uuidOuNull(payload.champions_pedido_id) : null,
+    champions_item_id: origem === "promo_champions" ? uuidOuNull(payload.champions_item_id) : null,
   };
 }
 /** Linha pronta para `.insert()`; o Record evita cast no handler. */

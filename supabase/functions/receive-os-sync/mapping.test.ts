@@ -186,3 +186,47 @@ Deno.test("origem ausente ou desconhecida cai no Promo Design (comportamento ant
   const desconhecida = buildSolicitacaoDraft(payload({ source: "outro_sistema" }), opts);
   assertEquals(desconhecida.descricao.includes("Promo Design"), true);
 });
+
+const PEDIDO_CHAMPIONS = "0b6c7d8e-1f2a-4b3c-8d4e-5f6a7b8c9d0e";
+const ITEM_CHAMPIONS = "1c7d8e9f-2a3b-4c4d-9e5f-6a7b8c9d0e1f";
+
+Deno.test("origem Champions grava origem_sistema e os ids do pedido e do item", () => {
+  const d = buildSolicitacaoDraft(
+    payload({
+      source: "promo_champions",
+      champions_pedido_id: PEDIDO_CHAMPIONS,
+      champions_item_id: ITEM_CHAMPIONS,
+    }),
+    opts,
+  );
+  assertEquals(d.origem_sistema, "promo_champions");
+  assertEquals(d.champions_pedido_id, PEDIDO_CHAMPIONS);
+  assertEquals(d.champions_item_id, ITEM_CHAMPIONS);
+  assertEquals(d.external_ref, OS_ID);
+});
+
+Deno.test("payload antigo do Champions (sem os ids novos) continua valendo, ids nulos", () => {
+  const d = buildSolicitacaoDraft(payload({ source: "promo_champions" }), opts);
+  assertEquals(d.origem_sistema, "promo_champions");
+  assertEquals(d.champions_pedido_id, null);
+  assertEquals(d.champions_item_id, null);
+});
+
+Deno.test("id do Champions fora do formato UUID vira null em vez de derrubar o insert", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ source: "promo_champions", champions_pedido_id: "PED-7", champions_item_id: 42 }),
+    opts,
+  );
+  assertEquals(d.champions_pedido_id, null);
+  assertEquals(d.champions_item_id, null);
+});
+
+Deno.test("origem Design nunca grava id do Champions, mesmo que o payload mande", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ champions_pedido_id: PEDIDO_CHAMPIONS, champions_item_id: ITEM_CHAMPIONS }),
+    opts,
+  );
+  assertEquals(d.origem_sistema, "promo_design");
+  assertEquals(d.champions_pedido_id, null);
+  assertEquals(d.champions_item_id, null);
+});

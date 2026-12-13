@@ -117,3 +117,58 @@ Deno.test("target fora da malha segue sem assinatura (comportamento anterior)", 
     body: '{"a":1}',
   });
 });
+
+// compra.emitida (20261213180000): destino Estoki, assinado com PROMO_EVENTOS_ESTOKI.
+
+const linhaEstoki = {
+  target: "estoki",
+  endpoint: "https://ookjbflsnoefnsixrspc.supabase.co/functions/v1/eventos-inbox",
+  headers: null,
+  payload: {
+    evento_id: "4d2e8f10-6b7a-4c3d-9e1f-0a1b2c3d4e5f",
+    tipo: "compra.emitida",
+    versao: 1,
+    origem: "supply",
+    ocorrido_em: "2026-12-13T18:00:00.000000+00:00",
+    idempotency_key: `compra.emitida:${OC}`,
+    ids: {
+      supply_pedido_compra_id: OC,
+      champions_pedido_id: "0b6c7d8e-1f2a-4b3c-8d4e-5f6a7b8c9d0e",
+      champions_item_id: "1c7d8e9f-2a3b-4c4d-9e5f-6a7b8c9d0e1f",
+      singu_fornecedor_id: "2d8e9f0a-3b4c-4d5e-8f6a-7b8c9d0e1f2a",
+    },
+    dados: {
+      numero: "PED-000035",
+      valor_total: 1500.5,
+      previsao_chegada: "2026-12-20T03:00:00+00:00",
+      moeda: "BRL",
+      itens: [{
+        champions_pedido_id: "0b6c7d8e-1f2a-4b3c-8d4e-5f6a7b8c9d0e",
+        champions_item_id: "1c7d8e9f-2a3b-4c4d-9e5f-6a7b8c9d0e1f",
+        quantidade: 500,
+        valor_unitario: 3.001,
+      }],
+    },
+  },
+};
+
+Deno.test("estoki: sai assinado e o recebedor do kit aceita com o contrato exigido", async () => {
+  const envio = await prepararEnvio(linhaEstoki, env({ [SEGREDO_ASSINATURA_POR_TARGET.estoki]: SEGREDO }));
+  if ("aguardar" in envio) throw new Error(envio.aguardar);
+  assertEquals(envio.url, linhaEstoki.endpoint);
+  const recebidos: Envelope[] = [];
+  const handler = criarHandlerRecebedor({
+    segredos: [SEGREDO],
+    modoContrato: "exigir",
+    caixa: { receber: (e) => Promise.resolve(recebidos.push(e) === 1) },
+  });
+  const res = await handler(new Request(envio.url, { method: "POST", headers: envio.headers, body: envio.body }));
+  assertEquals(res.status, 200);
+  assertEquals(recebidos[0].tipo, "compra.emitida");
+  assertEquals(recebidos[0].ids.champions_pedido_id, linhaEstoki.payload.ids.champions_pedido_id);
+});
+
+Deno.test("estoki: sem PROMO_EVENTOS_ESTOKI nao envia e nao gasta tentativa", async () => {
+  assertEquals(SEGREDO_ASSINATURA_POR_TARGET.estoki, "PROMO_EVENTOS_ESTOKI");
+  assertEquals(await prepararEnvio(linhaEstoki, env({})), { aguardar: "sem_segredo:PROMO_EVENTOS_ESTOKI" });
+});
