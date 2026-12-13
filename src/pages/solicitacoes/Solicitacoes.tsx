@@ -64,6 +64,7 @@ import {
 } from "@/components/ui/sheet";
 import { BulkPlanningConsole } from "@/components/compras/BulkPlanningConsole";
 import { montarEmpresas } from "@/features/solicitacoes/pessoasDaEmpresa";
+import { OnboardingTour, useOnboardingTour, solicitacoesTourSteps } from "@/components/onboarding/OnboardingTour";
 import { PRIMEIRA_PAGINA, mostrarPaginador, paginaAnterior, proximaPagina, temPaginaAnterior, temProximaPagina } from '@/lib/paginacao';
 
 // Tamanho da pagina da listagem: mantem o default do hook (useSolicitacoes),
@@ -71,6 +72,7 @@ import { PRIMEIRA_PAGINA, mostrarPaginador, paginaAnterior, proximaPagina, temPa
 const SOLICITACOES_PAGE_SIZE = 100;
 
 const Solicitacoes = () => {
+  const { isOpen: tourAberto, complete: concluirTour, skip: pularTour } = useOnboardingTour('solicitacoes');
   const { user, availableEmpresas } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
   // Leitura da query string usada pelos deep links de notificação (`?triagem=...`).
@@ -331,7 +333,7 @@ const Solicitacoes = () => {
     <ModuleErrorBoundary module="solicitacoes">
       <ElitePageWrapper>
         <div className="space-y-10 pb-20">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8" data-tour="solicitacoes-header">
             <div className="flex items-center gap-5">
               <div className="w-16 h-16 bg-violet-500/10 rounded-[2rem] flex items-center justify-center text-violet-400 shadow-inner">
                 <ClipboardList className="w-8 h-8" />
@@ -397,7 +399,7 @@ const Solicitacoes = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6" data-tour="solicitacoes-stats">
             <ExecutiveMetricCard
               title="Total de Solicitações"
               value={stats.total}
@@ -430,6 +432,7 @@ const Solicitacoes = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="bg-white/[0.02] p-8 rounded-[2.5rem] border border-white/5 backdrop-blur-2xl shadow-2xl"
+            data-tour="solicitacoes-busca"
           >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               <div className="md:col-span-2">
@@ -482,6 +485,7 @@ const Solicitacoes = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.4 }}
+                data-tour="solicitacoes-kanban"
               >
                 <SolicitacaoKanban 
                   solicitacoes={filteredSolicitacoes} 
@@ -585,6 +589,12 @@ const Solicitacoes = () => {
               statusOptions={bulkStatusOptions}
             />
           </AnimatePresence>
+          <OnboardingTour
+            steps={solicitacoesTourSteps}
+            isOpen={tourAberto}
+            onComplete={concluirTour}
+            onSkip={pularTour}
+          />
         </div>
       </ElitePageWrapper>
     </ModuleErrorBoundary>

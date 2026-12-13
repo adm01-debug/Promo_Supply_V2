@@ -35,6 +35,7 @@ import { useIsMobile } from "@/hooks/use-mobile";
 import { exportToCSV, pedidoColumns } from "@/lib/exportData";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
+import { OnboardingTour, useOnboardingTour, pedidosTourSteps } from "@/components/onboarding/OnboardingTour";
 import { motion, AnimatePresence } from "framer-motion";
 import { PRIMEIRA_PAGINA, mostrarPaginador, paginaAnterior, proximaPagina, temPaginaAnterior, temProximaPagina } from '@/lib/paginacao';
 
@@ -53,6 +54,7 @@ const statusConfig: Record<string, { label: string; color: string; icon: LucideI
 const PEDIDOS_PAGE_SIZE = 50;
 
 const Pedidos = () => {
+  const { isOpen: tourAberto, complete: concluirTour, skip: pularTour } = useOnboardingTour('pedidos');
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [fornecedorFilter, setFornecedorFilter] = useState("all");
@@ -263,7 +265,7 @@ const Pedidos = () => {
     <ModuleErrorBoundary module="pedidos">
       <ElitePageWrapper>
         <div className="space-y-10 pb-20">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8" data-tour="pedidos-header">
             <div className="flex items-center gap-5">
               <div className="w-16 h-16 bg-violet-500/10 rounded-[2rem] flex items-center justify-center text-violet-400 shadow-inner border border-violet-500/10 relative group">
                 <FileText className="w-8 h-8" />
@@ -302,6 +304,7 @@ const Pedidos = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="bg-white/[0.02] p-8 rounded-[2.5rem] border border-white/5 backdrop-blur-2xl shadow-2xl"
+            data-tour="pedidos-filtros"
           >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               <div className="md:col-span-2 relative group">
@@ -356,7 +359,7 @@ const Pedidos = () => {
             </div>
           </motion.div>
 
-          <Card className="rounded-[2.5rem] border-white/5 bg-white/[0.03] backdrop-blur-3xl overflow-hidden shadow-2xl">
+          <Card className="rounded-[2.5rem] border-white/5 bg-white/[0.03] backdrop-blur-3xl overflow-hidden shadow-2xl" data-tour="pedidos-tabela">
             <CardContent className="p-0">
               {isMobile ? (
                 <div className="p-5 space-y-5">
@@ -520,6 +523,12 @@ const Pedidos = () => {
       />
 
       <PedidoDetailsDialog open={detailsOpen} onOpenChange={fecharDetalhes} pedido={selectedPedido} />
+      <OnboardingTour
+        steps={pedidosTourSteps}
+        isOpen={tourAberto}
+        onComplete={concluirTour}
+        onSkip={pularTour}
+      />
     </ModuleErrorBoundary>
   );
 };
