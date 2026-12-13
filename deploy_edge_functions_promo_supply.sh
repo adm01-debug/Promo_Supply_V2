@@ -117,6 +117,11 @@ FUNCTIONS=(
   "admin-usuarios"
   "maintain-partitions"
   "process-solicitacao-neural"
+
+  # Produtor de `security_logs` (chamado por `src/lib/eventosSeguranca.ts`).
+  # Publicada a mao em 12/12/2026; sem esta linha o `--only` a recusava e
+  # qualquer mudanca nela nunca era republicada.
+  "security-event"
 )
 
 # Nunca publicar, nem por --only. `migrate-helper` devolve a service_role e a URL
