@@ -42,6 +42,8 @@ export const ESPERA_DESTINO_MS = 60 * 60 * 1000;
  */
 export const SEGREDO_ASSINATURA_POR_TARGET: Readonly<Record<string, string>> = {
   finance: "PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE",
+  // compra.emitida (20261213180000). Mesmo segredo cadastrado no `eventos-inbox` do Estoki.
+  estoki: "PROMO_EVENTOS_ESTOKI",
 };
 
 export type Envio =
