@@ -11,6 +11,13 @@ import {
   aplicarStatusRecebimento,
   buildReceivingObservation,
   gravarItensRecebidos,
+  parseQuantidade,
+  limparSincronizadas,
+  MAX_ENTRIES_FILA,
+  ORDERS_CACHE_KEY,
+  getCachedOrdersInfo,
+  getCachedOrders,
+  saveCachedOrders,
 } from '../recebimentoHelpers';
 import type { CamposStatusPedido, ReceivingEntry } from '../recebimentoHelpers';
 
@@ -419,5 +426,83 @@ describe('aplicarStatusRecebimento', () => {
 
     expect(erro).toBeNull();
     expect(patches).toEqual([{ observacoes: 'conferido' }]);
+  });
+});
+
+
+// --- fila offline: limpeza e cota -------------------------------------------------
+
+describe('limparSincronizadas', () => {
+  it('remove o que ja entrou no banco e mantem o que ainda falta', () => {
+    const entries = [
+      makeEntry({ timestamp: 't1', synced: true }),
+      makeEntry({ timestamp: 't2', synced: false }),
+      makeEntry({ timestamp: 't3', synced: true }),
+    ];
+    const restantes = limparSincronizadas(entries);
+    expect(restantes.map(e => e.timestamp)).toEqual(['t2']);
+  });
+
+  it('mantem entrada bloqueada: ela guarda uma conferencia que nao chegou ao pedido', () => {
+    const entries = [
+      makeEntry({ timestamp: 'b1', synced: false, bloqueada: { motivo: 'mudou no banco', em: 'x' } }),
+    ];
+    expect(limparSincronizadas(entries)).toHaveLength(1);
+  });
+
+  it('corta o excesso pelas entradas mais novas quando passa do teto', () => {
+    const entries = Array.from({ length: MAX_ENTRIES_FILA + 5 }, (_, i) =>
+      makeEntry({ timestamp: `t${String(i).padStart(4, '0')}`, synced: false }),
+    );
+    const restantes = limparSincronizadas(entries);
+    expect(restantes).toHaveLength(MAX_ENTRIES_FILA);
+    expect(restantes[0].timestamp).toBe('t0005');
+    expect(restantes[restantes.length - 1].timestamp).toBe(`t${String(MAX_ENTRIES_FILA + 4).padStart(4, '0')}`);
+  });
+});
+
+describe('cache de pedidos com data', () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('guarda e devolve a hora em que o cache foi gravado', () => {
+    saveCachedOrders([], new Date('2026-12-12T08:30:00Z'));
+    const info = getCachedOrdersInfo();
+    expect(info?.savedAt).toBe('2026-12-12T08:30:00.000Z');
+  });
+
+  it('le o formato antigo (array puro) sem perder o cache de quem ja usava a tela', () => {
+    localStorage.setItem(ORDERS_CACHE_KEY, JSON.stringify([{ id: 'P1', numero: 'OC-1' }]));
+    const info = getCachedOrdersInfo();
+    expect(info?.orders).toHaveLength(1);
+    expect(info?.savedAt).toBeNull();
+  });
+
+  it('getCachedOrders continua devolvendo so a lista', () => {
+    localStorage.setItem(ORDERS_CACHE_KEY, JSON.stringify({ orders: [{ id: 'P1' }], savedAt: 'x' }));
+    expect(getCachedOrders()).toHaveLength(1);
+  });
+
+  it('devolve null quando o cache esta corrompido', () => {
+    localStorage.setItem(ORDERS_CACHE_KEY, '{nao-e-json');
+    expect(getCachedOrdersInfo()).toBeNull();
+  });
+});
+
+describe('parseQuantidade', () => {
+  it('aceita inteiro digitado', () => {
+    expect(parseQuantidade('12')).toEqual({ valor: 12, descartouFracao: false });
+  });
+
+  it('marca a fracao descartada em vez de truncar em silencio', () => {
+    expect(parseQuantidade('2.7')).toEqual({ valor: 2, descartouFracao: true });
+    expect(parseQuantidade('2,7')).toEqual({ valor: 2, descartouFracao: true });
+  });
+
+  it('trata campo vazio, texto e negativo como zero', () => {
+    expect(parseQuantidade('')).toEqual({ valor: 0, descartouFracao: false });
+    expect(parseQuantidade('abc')).toEqual({ valor: 0, descartouFracao: false });
+    expect(parseQuantidade('-5')).toEqual({ valor: 0, descartouFracao: false });
   });
 });

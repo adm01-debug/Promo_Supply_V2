@@ -751,6 +751,23 @@ regra de `update` que nao gravou.
 
 **Caminho rastreado (exemplo):** ReceivingFormView.tsx:191-199 -> RecebimentoOffline.handleSave:186-205 -> pedido_itens UPDATE (ok) -> pedidos UPDATE -> trigger validate_pedido_status_transition recusa -> erro descartado -> toast de sucesso
 
+**Estado medido em 13/12/2026 (nao e a matriz acima, que foi levantada antes das #370 e #686):**
+Ja fechados no codigo: J6-01/J6-02/J6-10/J6-13/J6-15/J6-18/J6-29 (o retorno de `gravarItensRecebidos`,
+`aplicarStatusRecebimento` e `registrarChecklist` e lido; a entrada vira `bloqueada` com motivo quando a
+falha e definitiva e o toast deixa de anunciar sucesso); J6-05 (`buildReceivingObservation` preserva as
+observacoes existentes); J6-11 (`/recebimento` exige `ROLES_ORDEM` em `routes/AppRoutes.tsx:163`);
+J6-16 (o sync busca o pedido no banco quando ele ainda nao esta em memoria e grava as observacoes
+por item); J6-17/J6-19/J6-27 (compare-and-set por `quantidade_base`, idempotente no retry); J6-20/J6-23
+(`createComplementaryOrder` devolve `duplicate` e apaga o pedido orfao em erro); J6-25
+(`registrarChecklist` grava `receiving_checklists`).
+Fechados nesta rodada: J6-08 (`parseQuantidade` marca a fracao descartada e a tela avisa em vez de
+truncar em silencio), J6-26 (`getCachedOrdersInfo` guarda `savedAt`, o banner mostra "lista de dd/MM
+as HH:mm"; formato antigo continua legivel), J6-28 (`limparSincronizadas` tira a entrada sincronizada
+da fila e limita a 200; `saveOfflineEntries` tem fallback quando o localStorage estoura a cota).
+Continua aberto: J6-06 (quantidade acima do pedido agora avisa na tela, mas o banco segue sem CHECK),
+J6-24 (nenhum caminho de recebimento escreve em `estoque_movimentacoes`) e J6-27 (duas conferencias
+offline do mesmo item continuam com valor absoluto: a ultima vence).
+
 
 ### J8 — Devolucao ao fornecedor e credito (/devolucoes, modal de redespacho em /pedidos, aplicacao do credito em /pagamentos)
 

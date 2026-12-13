@@ -1,5 +1,6 @@
+import { useState } from "react";
 import {
-  Check, Loader2, CheckCircle2, X, Save, Truck,
+  AlertCircle, Check, Loader2, CheckCircle2, X, Save, Truck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn, formatCurrency } from '@/lib/utils';
-import type { PendingOrder } from "./recebimentoHelpers";
+import { parseQuantidade, type PendingOrder } from "./recebimentoHelpers";
 import { ReceivingChecklistCard } from "./ReceivingChecklistCard";
 import type { ChecklistDraft } from "./recebimentoChecklist";
 
@@ -45,6 +46,9 @@ export function ReceivingFormView({
   checklist, onSetChecklist,
 }: ReceivingFormViewProps) {
   const isPartial = totalReceived > 0 && !isComplete;
+  // Itens em que o conferente digitou fracao: a coluna e integer, entao a parte
+  // decimal e descartada e ele precisa saber disso antes de salvar.
+  const [fracaoDescartada, setFracaoDescartada] = useState<Record<string, boolean>>({});
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -115,10 +119,11 @@ export function ReceivingFormView({
                         type="number"
                         min={0}
                         value={received}
-                        onChange={e => onSetReceivedQty(prev => ({
-                          ...prev,
-                          [item.id]: Math.max(0, parseInt(e.target.value, 10) || 0),
-                        }))}
+                        onChange={e => {
+                          const { valor, descartouFracao } = parseQuantidade(e.target.value);
+                          onSetReceivedQty(prev => ({ ...prev, [item.id]: valor }));
+                          setFracaoDescartada(prev => ({ ...prev, [item.id]: descartouFracao }));
+                        }}
                         className="w-16 text-center h-8"
                       />
                       <Button
@@ -147,6 +152,17 @@ export function ReceivingFormView({
                     <Check className="w-3 h-3 mr-1" /> Tudo
                   </Button>
                 </div>
+
+                {fracaoDescartada[item.id] ? (
+                  <p className="flex items-center gap-1 text-xs text-warning">
+                    <AlertCircle className="w-3 h-3" /> A parte decimal foi descartada: a conferência é em unidades inteiras.
+                  </p>
+                ) : null}
+                {received > item.quantidade ? (
+                  <p className="flex items-center gap-1 text-xs text-warning">
+                    <AlertCircle className="w-3 h-3" /> Acima do pedido ({item.quantidade} {item.unidade || "un"}): registre o motivo na observação.
+                  </p>
+                ) : null}
 
                 <Input
                   placeholder="Observação sobre este item..."

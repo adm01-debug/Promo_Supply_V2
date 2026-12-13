@@ -87,22 +87,79 @@ export function getOfflineEntries(): ReceivingEntry[] {
 }
 
 export function saveOfflineEntries(entries: ReceivingEntry[]) {
-  localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify(entries));
+  try {
+    localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify(entries));
+  } catch {
+    // Cota estourada: a conferencia nao pode ser perdida por causa do historico.
+    // Grava so o que ainda falta sincronizar (mais novo primeiro) e tenta de novo.
+    const essenciais = limparSincronizadas(entries);
+    localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify(essenciais));
+  }
 }
 
 export const ORDERS_CACHE_KEY = "offline-orders-cache";
 
-export function getCachedOrders(): PendingOrder[] | null {
+/**
+ * Teto da fila offline. Sem teto o array so cresce: nada removia as entradas ja
+ * sincronizadas e `saveOfflineEntries` reescrevia a lista inteira a cada sync, ate
+ * estourar a cota do localStorage e derrubar a gravacao da conferencia (o
+ * `localStorage.setItem` lanca QuotaExceededError, que nao era tratado).
+ */
+export const MAX_ENTRIES_FILA = 200;
+
+/** Remove da fila o que ja entrou no banco; entrada bloqueada fica para o conferente ver. */
+export function limparSincronizadas(entries: ReceivingEntry[]): ReceivingEntry[] {
+  const restantes = entries.filter((e) => !e.synced);
+  return restantes.length > MAX_ENTRIES_FILA
+    ? restantes.slice(restantes.length - MAX_ENTRIES_FILA)
+    : restantes;
+}
+
+export interface CachedOrdersInfo {
+  orders: PendingOrder[];
+  savedAt: string | null;
+}
+
+/**
+ * Cache dos pedidos para uso offline. Guarda quando foi gravado: o conferente
+ * recebia os dados do dia anterior sem nenhuma indicacao de idade (o aviso "Usando
+ * dados em cache" e um toast que so aparece quando a busca online falha).
+ * Aceita o formato antigo (array puro) para nao perder cache de quem ja usava a tela.
+ */
+export function getCachedOrdersInfo(): CachedOrdersInfo | null {
   try {
-    const cached = localStorage.getItem(ORDERS_CACHE_KEY);
-    return cached ? (JSON.parse(cached) as PendingOrder[]) : null;
+    const bruto = localStorage.getItem(ORDERS_CACHE_KEY);
+    if (!bruto) return null;
+    const parsed: unknown = JSON.parse(bruto);
+    if (Array.isArray(parsed)) return { orders: parsed as PendingOrder[], savedAt: null };
+    const info = parsed as Partial<CachedOrdersInfo> | null;
+    if (!info || !Array.isArray(info.orders)) return null;
+    return { orders: info.orders, savedAt: typeof info.savedAt === "string" ? info.savedAt : null };
   } catch {
     return null;
   }
 }
 
-export function saveCachedOrders(orders: PendingOrder[]) {
-  localStorage.setItem(ORDERS_CACHE_KEY, JSON.stringify(orders));
+export function getCachedOrders(): PendingOrder[] | null {
+  return getCachedOrdersInfo()?.orders ?? null;
+}
+
+export function saveCachedOrders(orders: PendingOrder[], savedAt: Date = new Date()) {
+  localStorage.setItem(ORDERS_CACHE_KEY, JSON.stringify({ orders, savedAt: savedAt.toISOString() }));
+}
+
+/**
+ * Quantidade conferida a partir do que foi digitado. O campo e `input type=number` e
+ * a coluna e integer, entao 2,7 virava 2 sem aviso; aqui a truncagem e explicita para a
+ * tela poder dizer que a fracao foi descartada.
+ */
+export function parseQuantidade(texto: string): { valor: number; descartouFracao: boolean } {
+  const normalizado = texto.replace(",", ".").trim();
+  if (normalizado === "") return { valor: 0, descartouFracao: false };
+  const numero = Number(normalizado);
+  if (!Number.isFinite(numero) || numero <= 0) return { valor: 0, descartouFracao: false };
+  const valor = Math.floor(numero);
+  return { valor, descartouFracao: numero !== valor };
 }
 
 /** Linha de um pedido complementar: saldo nao entregue de um item. */
