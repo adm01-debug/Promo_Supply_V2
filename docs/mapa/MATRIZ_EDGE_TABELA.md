@@ -46,7 +46,7 @@
 | `scim-v2` | `scim_provisioning_log`, `sso_configurations` |
 | `security-event` | — |
 | `send-push-notification` | `profiles`, `push_subscriptions`, `user_roles`, `user_tenants` |
-| `sincronizar-cadastros-singu` | `audit_logs` |
+| `sincronizar-cadastros-singu` | `audit_logs`, `system_alerts` |
 | `sincronizar-produtos-gifts` | — |
 | `spot-api` | `spot_api_sync_log`, `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
 | `spot-proxy` | `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
@@ -98,7 +98,7 @@
 | `spot_pedidos` | `spot-api`, `spot-proxy` |
 | `spot_sessions` | `spot-api`, `spot-proxy` |
 | `sso_configurations` | `scim-v2` |
-| `system_alerts` | `alert-dispatcher`, `health-dashboard`, `run-audit` |
+| `system_alerts` | `alert-dispatcher`, `health-dashboard`, `run-audit`, `sincronizar-cadastros-singu` |
 | `telemetry_logs` | `telemetry` |
 | `tenants` | `admin-usuarios`, `receive-os-sync`, `spot-api`, `spot-proxy`, `xbz-sync-pedidos` |
 | `user_roles` | `admin-usuarios`, `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |
