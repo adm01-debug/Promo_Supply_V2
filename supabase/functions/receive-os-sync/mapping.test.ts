@@ -2,6 +2,7 @@ import { assertEquals, assertThrows } from "https://deno.land/std@0.224.0/assert
 import {
   buildSolicitacaoDraft,
   OsPayloadError,
+  toInsertRow,
   validateOsPayload,
   type OsPayload,
 } from "./mapping.ts";
@@ -229,4 +230,18 @@ Deno.test("origem Design nunca grava id do Champions, mesmo que o payload mande"
   assertEquals(d.origem_sistema, "promo_design");
   assertEquals(d.champions_pedido_id, null);
   assertEquals(d.champions_item_id, null);
+});
+
+Deno.test("SKU do Gifts vai para a coluna produto_sku (sai em compra.emitida)", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ source: "promo_champions", produto_sku: "  XBZ-15095-ROX  " }),
+    opts,
+  );
+  assertEquals(d.produto_sku, "XBZ-15095-ROX");
+  assertEquals(toInsertRow(d).produto_sku, "XBZ-15095-ROX");
+});
+
+Deno.test("payload sem SKU nasce com produto_sku null", () => {
+  const d = buildSolicitacaoDraft(payload({ source: "promo_champions", produto_sku: undefined }), opts);
+  assertEquals(d.produto_sku, null);
 });
