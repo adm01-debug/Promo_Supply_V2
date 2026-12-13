@@ -7,7 +7,7 @@
  * Aqui cobramos: cada acao de fluxo chama a mutation certa, o botao da sala de leilao
  * aparece quando o evento esta em andamento, e os botoes sem backend possivel sairam.
  */
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -25,11 +25,16 @@ const estadoEvento = {
   loadingEvent: false,
 };
 
+const estadoFornecedores = {
+  data: [] as Array<{ id: string; razao_social: string | null; nome_fantasia: string | null; email: string | null }>,
+};
+
 const workflow = {
   alterarStatus: { mutate: vi.fn(), isPending: false },
   adjudicar: { mutate: vi.fn(), isPending: false },
   registrarProposta: { mutate: vi.fn(), isPending: false },
   removerConvite: { mutate: vi.fn(), isPending: false },
+  convidarFornecedor: { mutate: vi.fn(), isPending: false },
 };
 
 vi.mock('@/hooks/useLicitacoes', () => ({
@@ -42,7 +47,11 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: {} }));
 
 vi.mock('@/hooks/useSourcingWorkflow', async (importOriginal) => {
   const real = await importOriginal<typeof import('@/hooks/useSourcingWorkflow')>();
-  return { ...real, useSourcingWorkflow: () => workflow };
+  return {
+    ...real,
+    useSourcingWorkflow: () => workflow,
+    useFornecedoresParaConvite: () => estadoFornecedores,
+  };
 });
 
 import RFxDetails from '../RFxDetails';
@@ -103,6 +112,9 @@ beforeEach(() => {
   workflow.adjudicar.isPending = false;
   estadoEvento.loadingEvent = false;
   estadoEvento.event = evento();
+  workflow.convidarFornecedor.mutate.mockReset();
+  workflow.convidarFornecedor.isPending = false;
+  estadoFornecedores.data = [];
 });
 
 describe('RFxDetails — botoes decorativos (J11-10)', () => {
@@ -289,6 +301,53 @@ describe('RFxDetails — comprador registra a proposta do convidado (CRUD-02)', 
     fireEvent.click(screen.getByText('Manter convite'));
     expect(workflow.removerConvite.mutate).not.toHaveBeenCalled();
     expect(screen.queryByText('Remover convite de Fornecedor Alfa?')).toBeNull();
+  });
+
+  it('convidar fornecedor so lista quem tem email e ainda nao foi convidado', () => {
+    estadoEvento.event = evento({ invitations: convites });
+    estadoFornecedores.data = [
+      { id: 'forn1', razao_social: 'Fornecedor Alfa', nome_fantasia: null, email: 'a@alfa.com' },
+      { id: 'forn9', razao_social: 'Fornecedor Novo', nome_fantasia: null, email: 'novo@novo.com' },
+      { id: 'forn10', razao_social: 'Fornecedor Sem Email', nome_fantasia: null, email: null },
+    ];
+    tela();
+    abrirAbaRespostas();
+    fireEvent.click(screen.getByText('Convidar fornecedor'));
+
+    const dialogo = screen.getByText(/Só aparecem fornecedores/).closest('[role="dialog"]') as HTMLElement;
+    expect(within(dialogo).queryByText('Fornecedor Alfa')).toBeNull();
+    expect(within(dialogo).getByText('Fornecedor Novo')).toBeInTheDocument();
+    expect(within(dialogo).getByText('Fornecedor Sem Email')).toBeInTheDocument();
+    expect(within(dialogo).getByText('Sem e-mail cadastrado')).toBeInTheDocument();
+  });
+
+  it('convidar fornecedor chama a mutation com id, email e razao social', () => {
+    estadoEvento.event = evento({ invitations: convites });
+    estadoFornecedores.data = [
+      { id: 'forn9', razao_social: 'Fornecedor Novo', nome_fantasia: null, email: 'novo@novo.com' },
+    ];
+    tela();
+    abrirAbaRespostas();
+    fireEvent.click(screen.getByText('Convidar fornecedor'));
+    fireEvent.click(screen.getByText('Fornecedor Novo'));
+
+    expect(workflow.convidarFornecedor.mutate).toHaveBeenCalledWith(
+      { fornecedorId: 'forn9', email: 'novo@novo.com', razaoSocial: 'Fornecedor Novo' },
+      expect.objectContaining({ onSuccess: expect.any(Function) }),
+    );
+  });
+
+  it('convidar fornecedor sem email nao chama a mutation', () => {
+    estadoEvento.event = evento({ invitations: convites });
+    estadoFornecedores.data = [
+      { id: 'forn10', razao_social: 'Fornecedor Sem Email', nome_fantasia: null, email: null },
+    ];
+    tela();
+    abrirAbaRespostas();
+    fireEvent.click(screen.getByText('Convidar fornecedor'));
+    fireEvent.click(screen.getByText('Fornecedor Sem Email'));
+
+    expect(workflow.convidarFornecedor.mutate).not.toHaveBeenCalled();
   });
 
   it('exige preco em todos os lotes e manda itens, total e convite para a mutation', () => {
