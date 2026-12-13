@@ -333,8 +333,54 @@ Deno.serve(async (req) => {
 
     // Nenhum fornecedor lido: nao mexe no espelho, senao a inativacao em massa
     // apagaria o que ja estava sincronizado por causa de uma falha silenciosa.
+    // O ramo tambem grava trilha e abre alerta: ate 13/12/2026 ele saia 200 sem
+    // `audit_logs`, entao o espelho podia congelar por semanas (por exemplo, se
+    // o Singu parasse de marcar `is_supplier`) sem ninguem ver.
     if (lote.length === 0) {
-      log.warn("nenhum fornecedor lido do Singu; espelho mantido como esta", { total_singu: totalSingu });
+      log.error("nenhum fornecedor lido do Singu; espelho mantido como esta", { total_singu: totalSingu });
+      const motivo = (totalSingu ?? 0) > 0
+        ? `Singu respondeu ${totalSingu} empresas, mas nenhuma voltou com is_supplier=true`
+        : "leitura do Singu voltou vazia";
+      try {
+        const { error: erroTrilha } = await supabase.from("audit_logs").insert({
+          tenant_id: tenantId,
+          organization_id: organizationId || null,
+          action_type: "update",
+          entity_type: "fornecedor",
+          entity_id: "espelho_singu",
+          entity_description: `Espelho de fornecedores do Singu nao foi atualizado: ${motivo}`.slice(0, 1000),
+          metadata: {
+            sucesso: false,
+            motivo: "nada_lido",
+            lidas: 0,
+            total_singu: totalSingu,
+            request_id: requestId,
+          },
+        });
+        if (erroTrilha) log.warn("nao foi possivel gravar a rodada vazia em audit_logs", { error: erroTrilha.message });
+
+        // `alert-dispatcher` so faz fan-out de HIGH/CRITICAL; um alerta aberto por vez
+        // evita que a rodada diaria vire spam enquanto o problema nao for corrigido.
+        const { data: aberto } = await supabase
+          .from("system_alerts")
+          .select("id")
+          .eq("alert_type", "espelho_singu_sem_leitura")
+          .eq("tenant_id", tenantId)
+          .is("resolved_at", null)
+          .limit(1);
+        if (!aberto || aberto.length === 0) {
+          const { error: erroAlerta } = await supabase.from("system_alerts").insert({
+            tenant_id: tenantId,
+            alert_type: "espelho_singu_sem_leitura",
+            severity: "HIGH",
+            message: `Espelho de fornecedores congelado: ${motivo}`,
+            metadata: { total_singu: totalSingu, request_id: requestId },
+          });
+          if (erroAlerta) log.warn("nao foi possivel abrir system_alerts", { error: erroAlerta.message });
+        }
+      } catch (e) {
+        log.warn("falha ao registrar rodada sem leitura", { error: (e as Error).message });
+      }
       return json({ ...acumulado, lidas: 0, total_singu: totalSingu, aviso: "Nada lido do Singu; espelho inalterado." }, 200, cors);
     }
 
