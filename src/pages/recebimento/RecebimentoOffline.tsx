@@ -405,6 +405,14 @@ export default function RecebimentoOffline() {
           const result = await createComplementaryOrder(selectedOrder, receivedQty);
           if (result.created) {
             toast.info(`Pedido complementar ${result.numero} criado com ${result.itemCount} item(ns) pendente(s)`);
+            // QA J6-21: o saldo saiu do pedido original; sem o aviso o conferente ve
+            // o valor do original cair e nao sabe por que.
+            if (result.valorOriginalAjustado != null) {
+              toast.info(
+                `Pedido original ajustado para ${result.valorOriginalAjustado.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })} (o saldo foi para o complementar)`,
+              );
+            }
+            if (result.error) toast.warning(result.error);
           } else if (result.reason === "duplicate") {
             toast.warning(
               `Pedido complementar nao gerado: o saldo deste pedido ja virou o complementar ${result.numero ?? "existente"}`,
