@@ -87,3 +87,32 @@ describe('agruparProdutosPim', () => {
   });
 });
 
+
+// QA J10-13: o minimo de compra do fornecedor vem do PIM por variante
+// (`min_quantity`, com `min_order_quantity` como reserva). O produto agrupado
+// precisa carregar o MAIOR minimo: mandar menos que o lote de qualquer variante
+// faz o fornecedor recusar o pedido inteiro.
+describe('agruparProdutosPim / lote minimo de compra', () => {
+  it('carrega o min_quantity da variante', () => {
+    const [produto] = agruparProdutosPim([linha({ min_quantity: 50 })]);
+    expect(produto.min_quantity).toBe(50);
+  });
+
+  it('fica com o maior minimo entre as variantes', () => {
+    const [produto] = agruparProdutosPim([
+      linha({ sku: 'REF-1-AZUL', min_quantity: 50 }),
+      linha({ sku: 'REF-1-VERDE', min_quantity: 100, color_name: 'Verde' }),
+    ]);
+    expect(produto.min_quantity).toBe(100);
+  });
+
+  it('usa min_order_quantity quando a variante nao traz min_quantity', () => {
+    const [produto] = agruparProdutosPim([linha({ min_quantity: null, min_order_quantity: 24 })]);
+    expect(produto.min_quantity).toBe(24);
+  });
+
+  it('sem nenhum dos dois campos fica nulo (tela usa 1)', () => {
+    const [produto] = agruparProdutosPim([linha({})]);
+    expect(produto.min_quantity).toBeNull();
+  });
+});

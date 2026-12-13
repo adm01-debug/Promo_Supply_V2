@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 
 vi.mock('@/lib/feedbackToast', () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
-import { STATUS_CONFIG, extractSpotProductId, openExternalSpotUrl } from '../spotHelpers';
+import { STATUS_CONFIG, extractSpotProductId, openExternalSpotUrl, quantidadeDeCompra } from '../spotHelpers';
 import { toast } from '@/lib/feedbackToast';
 
 // ─── STATUS_CONFIG ────────────────────────────────────────────────────────────
@@ -144,5 +144,38 @@ describe('openExternalSpotUrl', () => {
     openExternalSpotUrl(':::not-a-url:::');
     expect(windowOpenSpy).toHaveBeenCalledTimes(1);
     expect(toast.error).not.toHaveBeenCalled();
+  });
+});
+
+// ─── quantidadeDeCompra (QA J10-13) ───────────────────────────────────────────
+// O botao "Adicionar" mandava 1 unidade e ignorava o lote minimo do fornecedor,
+// que vem do PIM em `min_quantity`. A regra fica aqui e a tela so exibe o aviso.
+
+describe('quantidadeDeCompra', () => {
+  it('aceita quantidade igual ou acima do minimo', () => {
+    expect(quantidadeDeCompra(50, 50)).toBe(50);
+    expect(quantidadeDeCompra(120, 50)).toBe(120);
+  });
+
+  it('recusa quantidade abaixo do minimo do fornecedor', () => {
+    expect(quantidadeDeCompra(10, 50)).toBeNull();
+    expect(quantidadeDeCompra(49, 50)).toBeNull();
+  });
+
+  it('sem minimo informado, basta ser pelo menos 1', () => {
+    expect(quantidadeDeCompra(1, null)).toBe(1);
+    expect(quantidadeDeCompra(1, undefined)).toBe(1);
+    expect(quantidadeDeCompra(7, 0)).toBe(7);
+  });
+
+  it('recusa zero, negativa, fracao abaixo do piso e valor invalido', () => {
+    expect(quantidadeDeCompra(0, 1)).toBeNull();
+    expect(quantidadeDeCompra(-3, null)).toBeNull();
+    expect(quantidadeDeCompra(Number.NaN, null)).toBeNull();
+    expect(quantidadeDeCompra(2.7, 3)).toBeNull();
+  });
+
+  it('trunca fracao quando o resultado ainda respeita o minimo', () => {
+    expect(quantidadeDeCompra(10.9, 5)).toBe(10);
   });
 });

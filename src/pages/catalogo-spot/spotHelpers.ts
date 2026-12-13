@@ -104,3 +104,22 @@ export const proximaQuantidadeCarrinho = (
   if (alvo === base) return null;
   return alvo;
 };
+
+/**
+ * QA J10-13: o botao de adicionar mandava quantidade fixa 1 e ignorava o minimo de
+ * compra do fornecedor (`min_quantity` da variante no PIM), entao o pedido ia menor
+ * que o lote minimo e o fornecedor recusava — ou pior, cobrava o lote e entregava o
+ * pedido antigo. A regra fica aqui para ser testada sem a tela.
+ *
+ * @param digitada  valor que o comprador digitou no campo
+ * @param minimo    `min_quantity` do produto; ausente/0/negativo = sem minimo
+ * @returns quantidade a enviar, ou `null` quando o valor nao serve (a tela avisa)
+ */
+export const quantidadeDeCompra = (digitada: number, minimo?: number | null): number | null => {
+  if (!Number.isFinite(digitada)) return null;
+  const alvo = Math.floor(digitada);
+  if (alvo < 1) return null;
+  const piso = typeof minimo === 'number' && Number.isFinite(minimo) && minimo > 0 ? Math.ceil(minimo) : 1;
+  if (alvo < piso) return null;
+  return alvo;
+};
