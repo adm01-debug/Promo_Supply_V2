@@ -46,6 +46,7 @@ import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ExecutiveMetricCard } from "@/components/compras/executive/ExecutiveMetricCard";
+import { OnboardingTour, useOnboardingTour, fornecedorTourSteps } from "@/components/onboarding/OnboardingTour";
 
 import { 
   type LegacyFornecedor, adaptToLegacy, 
@@ -53,6 +54,7 @@ import {
 } from './fornecedorHelpers';
 
 const Fornecedores = () => {
+  const { isOpen: tourAberto, complete: concluirTour, skip: pularTour } = useOnboardingTour('fornecedores');
   const isMobile = useIsMobile();
   // Deep link: /fornecedores?busca=<nome> (usado pelo menu do chat do
   // fornecedor, que antes tinha item "Ver perfil completo" sem acao nenhuma).
@@ -188,7 +190,7 @@ const Fornecedores = () => {
     <ModuleErrorBoundary module="fornecedores">
       <ElitePageWrapper>
         <div className="space-y-10 pb-20">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8" data-tour="fornecedor-header">
             <div className="flex items-center gap-5">
               <div className="w-16 h-16 bg-emerald-500/10 rounded-[2rem] flex items-center justify-center text-emerald-400 shadow-inner">
                 <Network className="w-8 h-8" />
@@ -213,7 +215,7 @@ const Fornecedores = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6" data-tour="fornecedor-kpis">
             <ExecutiveMetricCard
               title="Total de Fornecedores"
               value={kpis.total}
@@ -240,6 +242,7 @@ const Fornecedores = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="bg-white/[0.02] p-8 rounded-[2.5rem] border border-white/5 backdrop-blur-2xl shadow-2xl"
+            data-tour="fornecedor-filtros"
           >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               <div className="md:col-span-2 relative group">
@@ -280,7 +283,7 @@ const Fornecedores = () => {
             </div>
           </motion.div>
 
-          <Card className="rounded-[2.5rem] border-white/5 bg-white/[0.03] backdrop-blur-3xl overflow-hidden shadow-2xl">
+          <Card className="rounded-[2.5rem] border-white/5 bg-white/[0.03] backdrop-blur-3xl overflow-hidden shadow-2xl" data-tour="fornecedor-tabela">
             <CardContent className="p-0">
               {isMobile ? (
                 <div className="p-5 space-y-5">
@@ -449,6 +452,12 @@ const Fornecedores = () => {
         open={historicoAberto}
         onOpenChange={setHistoricoAberto}
         fornecedor={fornecedorDoHistorico}
+      />
+      <OnboardingTour
+        steps={fornecedorTourSteps}
+        isOpen={tourAberto}
+        onComplete={concluirTour}
+        onSkip={pularTour}
       />
     </ModuleErrorBoundary>
   );

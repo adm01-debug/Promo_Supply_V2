@@ -586,7 +586,7 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button className="relative">
+        <Button className="relative" data-tour="solicitacoes-nova">
           <Plus className="w-4 h-4 mr-2" />
           Nova Solicitação
           {temRascunho && (

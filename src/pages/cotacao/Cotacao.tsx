@@ -50,6 +50,7 @@ import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn, formatCurrency } from "@/lib/utils";
 import { dispararFollowUpManual, podeDispararFollowUp } from "./followUpManual";
+import { OnboardingTour, useOnboardingTour, cotacaoTourSteps } from "@/components/onboarding/OnboardingTour";
 
 export interface ResumoFollowUpCotacao {
   ultimoFollowUpEm: string | null;
@@ -83,6 +84,7 @@ export function resumoFollowUpDaCotacao(
 }
 
 const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
+  const { isOpen: tourAberto, complete: concluirTour, skip: pularTour } = useOnboardingTour('cotacao');
   // Filtro por id no servidor: o `find` sobre a primeira pagina do hook
   // (100 linhas mais recentes) nao achava solicitacao antiga aberta por link.
   const { solicitacoes, loading: loadingSolicitacoes, error: erroSolicitacoes, refetch: recarregarSolicitacao } = useSolicitacoes({ id: solicitacaoId });
@@ -297,6 +299,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   }
 
   return (
+    <>
     <ModuleErrorBoundary module="cotacoes">
       <ElitePageWrapper>
         <div className="space-y-10 pb-20">
@@ -315,7 +318,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
             </div>
 
             <div className="flex items-center gap-3">
-              <EliteButton onClick={() => abrirModalManual(null)} className="h-11 px-8 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none shadow-lg shadow-violet-500/20 font-black text-[10px] tracking-widest uppercase">
+              <EliteButton onClick={() => abrirModalManual(null)} data-tour="cotacao-manual" className="h-11 px-8 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none shadow-lg shadow-violet-500/20 font-black text-[10px] tracking-widest uppercase">
                 <Plus className="w-4 h-4 mr-2" /> ADD QUOTE
               </EliteButton>
             </div>
@@ -324,6 +327,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
+            data-tour="cotacao-produto"
             className="bg-white/[0.03] p-8 rounded-[2.5rem] border border-white/5 backdrop-blur-2xl relative overflow-hidden shadow-2xl"
           >
             <div className="absolute top-0 right-0 p-8 opacity-5 rotate-12">
@@ -451,7 +455,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                 onRenovar={handleRenovarExpirada}
               />
 
-              <Card className="p-8 rounded-[2.5rem] border-white/5 bg-white/[0.02] backdrop-blur-2xl shadow-xl overflow-hidden">
+              <Card className="p-8 rounded-[2.5rem] border-white/5 bg-white/[0.02] backdrop-blur-2xl shadow-xl overflow-hidden" data-tour="cotacao-busca">
                  <div className="flex items-center gap-4 mb-8">
                     <div className="p-2.5 rounded-xl bg-violet-500/10 text-violet-400">
                       <RefreshCw className="w-5 h-5" />
@@ -595,7 +599,14 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      <OnboardingTour
+        steps={cotacaoTourSteps}
+        isOpen={tourAberto}
+        onComplete={concluirTour}
+        onSkip={pularTour}
+      />
     </ModuleErrorBoundary>
+    </>
   );
 };
 
