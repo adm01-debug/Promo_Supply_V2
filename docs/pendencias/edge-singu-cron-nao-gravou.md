@@ -61,3 +61,46 @@ select to_char(created_at,'MM-DD HH24:MI') as quando,
   `net._http_response` das 05:10 e os secrets `sync_cron_key` / `edge_invoke_service_key` no Vault.
 - **Se `duracao_ms` voltar para ~68 000**: a leitura em paralelo nao esta no ar -
   `CONCORRENCIA_SINGU` em `supabase/functions/sincronizar-cadastros-singu/index.ts:27` e o deploy da edge.
+
+## Hipótese refutada: "comando dos jobs 169/170 com uuid literal" (13/12 04:00 UTC)
+
+O PR #1135 nasceu da hipótese de que `cron.job` 169 e 170 guardavam
+`SELECT public._invoke_sincronizar_*(<uuid>)` para funções 0-arg, e que isso impedia o disparo. A medição
+refutou as duas pontas:
+
+```sql
+-- command gravado (coluna inteira, sem truncar)
+select jobid, command from cron.job where jobid in (169,170);
+-- 169 | SELECT public._invoke_sincronizar_singu();
+-- 170 | SELECT public._invoke_sincronizar_produtos_gifts();
+
+-- assinatura real (identidade ignora default, então as duas colunas foram conferidas)
+select proname, pg_get_function_arguments(oid), pg_get_function_identity_arguments(oid)
+  from pg_proc where proname like '_invoke_sincronizar%';
+-- as duas: "" e ""  -> 0-arg, sem default
+
+-- execuções
+select jobid, status, start_time from cron.job_run_details where jobid in (169,170);
+-- 169 | succeeded | 2026-12-12 05:10:00
+-- 170 | succeeded | 2026-12-12 06:00:00
+```
+
+Por que parecia mudo, e não era:
+
+- os dois jobs são **diários** (`10 5 * * *` e `0 6 * * *`); o diagnóstico foi escrito às **03:19 UTC de
+  13/12**, antes da rodada do dia. "Nenhuma execução em 13/12" era o horário, não o sintoma.
+- a comparação com 112/118/121 ("rodaram 7× no mesmo dia") não mede saúde: são `*/30` e `*/15`, contra
+  diárias. Frequência diferente, número diferente.
+- a ausência de linha em `audit_logs` nas rodadas de 05:10 e 06:00 de 12/12 tem explicação própria: a edge
+  só passou a gravar a trilha no contrato atual com a **#1102**, mergeada 12/12 **15:08 UTC**. O primeiro
+  registro (`audit_logs.entity_id = 'espelho_singu'`, `sucesso = true`, `atualizados 1944`,
+  `inativados 0`) é de **15:09 UTC** — logo depois do deploy da correção.
+
+Conclusão: **nenhum job deixou de disparar**. A causa real das falhas de 12/12 foi o `statement_timeout` do
+Singu (`vw_companies_completo`/`company_addresses`), já corrigida por #1101, #1102 e #1103 — ver
+`edge-singu-cron-causa-raiz.md`. O PR #1135 foi fechado sem mergear; a branch foi preservada e a migration
+continua existindo só nela.
+
+Lição para o próximo diagnóstico: antes de atribuir "job mudo", cruzar a **frequência do schedule** com o
+horário da medição e confirmar `command` x assinatura da função com `pg_get_function_arguments` **e**
+`pg_get_function_identity_arguments` (a segunda esconde argumentos com default).
