@@ -488,3 +488,30 @@ A leitura anterior ("o spot-api está parado por credencial/sessão inválida") 
 `spot-api` às 06:00 com ação inexistente; enquanto isso, todo dia 06:00 nasce um `SYSTEM_ERROR` falso que mascara erro
 real. A tela `/catalogo-spot` ("Espelho de pedidos sincronizado") está vazia porque a conta SPOT não tem pedido no
 retorno `Status: ALL` — não por falha de leitura.
+
+## Revalidacao de `docs/prod-readiness.md` (14/12/2026)
+
+As 332 referencias `arquivo:linha` do documento conferem com o codigo atual (0 arquivo ausente). Mas as
+**linhas andaram** e os botoes que estavam mortos foram ligados por PRs posteriores. Rótulo por rótulo:
+
+| O que o doc dava como morto | Estado hoje |
+| --- | --- |
+| `Acompanhamento.tsx:198` NOVA ATUALIZAÇÃO | **ligado** (`:328`): invalida as queries de pedidos/solicitações/fornecedores e recarrega |
+| `Acompanhamento.tsx:298` FILTROS AVANÇADOS | ligado (`:446`) |
+| `Acompanhamento.tsx:450` VISUALIZAR NF-E / `:451` HISTÓRICO DE LOGS | **ligados** (`:599`/`:603`): abrem documentos fiscais e timeline, com estado de erro e vazio |
+| `CatalogoSpot.tsx:216` Finalizar Pedido | não é mais toast "em desenvolvimento" (`:285`) |
+| `WorkflowAdmin.tsx:54/136/167/204` Novo Workflow / Configurar / Adicionar e Editar Regra | **ligados**: diálogos de template (`:390`, `:704`) e de SoD (`:504`, `:754`) |
+| `ERPConnections.tsx:80/119/159/208/224` Configurar Nova Conexão, Documentação, Log, Configurar Campos | **ligados** (`:323`, `:372`, `:493`, `:516`, com diálogo em `:648`) |
+| `PunchOutCatalogs.tsx:52/91` Novo Catálogo / engrenagem | **ligado**: diálogo de criação/edição (`:191`, `:247`) |
+| `SSOConfig.tsx:214` Gerar Token SCIM | **ligado** (`:251`, com "Gerar novo Token" quando já existe) |
+| `RelatoriosCharts.tsx:202/247` FULL REPORT e seta da linha | **ligados** (`:254` navega) |
+| `Relatorios.tsx:240` ABRIR CHAMADO | **ligado** (`:280`) |
+| `PortalFornecedor.tsx:378` Magic Link | **ligado** (`:433`), com estado "Enviando..." |
+| `BulkOperationsPreview.tsx:189` Desfazer | **ligado** com snapshot para as cinco ações em massa |
+
+**Mocks:** `Acompanhamento.tsx` não tem mais lista fixa nem `Math.random` — lê `pedidos`, `solicitacoes`,
+`fornecedores`, documentos fiscais e logs do banco (`:100-145`). `executiveDashboardData.ts` também não tem dado
+inventado. O ponto que continua valendo é `AISupplierSuggestion`, que exibe fornecedor escrito no código.
+
+O documento fica como registro histórico: foi superado item a item, e as pendências reais (papéis da alçada, SPOT
+com catálogo desligado, watchdog em producao) vivem no `_indice.md`.
