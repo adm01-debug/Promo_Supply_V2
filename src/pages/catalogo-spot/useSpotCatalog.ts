@@ -49,6 +49,8 @@ export interface SpotCachedProduct {
   color_hex?: string | null;
   no_replenishment?: boolean;
   em_estoque?: boolean;
+  /** Lote minimo de compra do fornecedor (maior `min_quantity` entre as variantes). */
+  min_quantity?: number | null;
 }
 
 export interface SpotCachedSku {
@@ -138,6 +140,7 @@ export function agruparProdutosPim(rows: BridgeRow[]): SpotCachedProduct[] {
         color_hex: textoOuNulo(row.color_hex),
         your_price: preco,
         no_replenishment: row.is_stockout === true,
+        min_quantity: numeroOuNulo(row.min_quantity) ?? numeroOuNulo(row.min_order_quantity),
         _estoque: estoque,
       });
       continue;
@@ -147,6 +150,10 @@ export function agruparProdutosPim(rows: BridgeRow[]): SpotCachedProduct[] {
       atual.your_price = preco;
     }
     atual._estoque += estoque;
+    const minimoDaLinha = numeroOuNulo(row.min_quantity) ?? numeroOuNulo(row.min_order_quantity);
+    if (minimoDaLinha !== null) {
+      atual.min_quantity = Math.max(atual.min_quantity ?? 0, minimoDaLinha);
+    }
     atual.color_name ??= textoOuNulo(row.color_name);
     atual.color_hex ??= textoOuNulo(row.color_hex);
     atual.no_replenishment = atual.no_replenishment === true && row.is_stockout === true;
