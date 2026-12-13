@@ -53,12 +53,12 @@ describe('alcada da solicitacao - faixas por valor', () => {
     expect(d).toMatchObject({ modo: 'aprovacao', motivo: 'faixa_coordenador', aprovadores: ['coordenador_compras'] });
   });
 
-  it('R$ 10.000,01 exige Coordenador + diretor, que sobe ao socio em 12 h', () => {
+  it('R$ 10.000,01 exige Coordenador + diretor; diretor e o teto, nao sobe mais', () => {
     expect(decidirAlcadaSolicitacao(base(10000.01))).toEqual({
       modo: 'aprovacao',
       motivo: 'faixa_coordenador_e_diretor',
       aprovadores: ['coordenador_compras', 'diretor'],
-      escalonamento: { paraPapel: 'socio', aposHoras: 12 },
+      escalonamento: null,
       cotacoesMinimas: 0,
       cotacoesFaltantes: 0,
     });
@@ -218,12 +218,11 @@ describe('alcada da solicitacao - para quem sobe e quando', () => {
     });
   });
 
-  it('faixa Coordenador + diretor: 11 h 59 min nao sobe; 12 h exatas sobe ao socio', () => {
-    expect(calcularEscalonamentoAlcada(diretor, abertaEm, new Date(horas(12).getTime() - 60_000)).escalar).toBe(false);
-    expect(calcularEscalonamentoAlcada(diretor, abertaEm, horas(12))).toEqual({
-      escalar: true,
-      paraPapel: 'socio',
-      venceEm: horas(12),
+  it('faixa Coordenador + diretor nao escala por prazo (diretor e o teto)', () => {
+    expect(calcularEscalonamentoAlcada(diretor, abertaEm, horas(100))).toEqual({
+      escalar: false,
+      paraPapel: null,
+      venceEm: null,
     });
   });
 
@@ -257,7 +256,6 @@ describe('alcada da solicitacao - valores moram num lugar so', () => {
       limiteEventoAutoAprovacao: 10000,
       variacaoMaximaPedidoRepetidoPercentual: 5,
       horasAteSubirAoDiretor: 4,
-      horasAteSubirAoSocio: 12,
       cotacoesMinimasAcimaDoLimiteDiretor: 3,
     });
   });
