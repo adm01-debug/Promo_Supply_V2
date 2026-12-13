@@ -97,26 +97,45 @@ interface Props {
 
   const handleApplyCredit = useCallback(async (credito: { id: string; saldo: number; valor_utilizado: number | null; tenant_id?: string | null }) => {
     if (!pagamento || !user) return;
-    const creditSaldo = Number(credito.saldo) || 0;
-    const valorUtilizadoAtual = Number(credito.valor_utilizado) || 0;
-    const aplicar = Math.min(creditSaldo, saldoRestante);
-    if (!(aplicar > 0)) {
-      toast({ title: "Crédito não aplicado", description: "Não há saldo a abater neste pagamento.", variant: "destructive" });
-      return;
-    }
-    const novoValorPago = (pagamento.valor_pago || 0) + aplicar;
-    const alvoStatus = statusAlvoAbatimento(novoValorPago, pagamento.valor);
-    const novoStatus = statusAlvoAbatimento(novoValorPago, pagamento.valor);
-    if (!statusAbatimentoAlcancavel(pagamento.status, novoValorPago, pagamento.valor)) {
-      toast({
-        title: "Crédito não aplicado",
-        description: mensagemAbatimentoBloqueado(alvoStatus),
-        variant: "destructive",
-      });
-      return;
-    }
 
     try {
+      // QA J7-19/J7-20: as props (`pagamento.valor_pago`) e a lista de creditos
+      // vem da tela e podem estar velhas -- duas abas no mesmo pagamento, dois
+      // cliques em sequencia. Reler o estado real aqui e gravar com UPDATE
+      // condicional no valor lido (compare-and-swap): o segundo clique nao
+      // sobrescreve o abatimento do primeiro (lost update de valor_pago/saldo).
+      const [pagamentoLido, creditoLido] = await Promise.all([
+        supabase.from('pagamentos').select('valor, valor_pago, status').eq('id', pagamento.id).maybeSingle(),
+        supabase.from('creditos_fornecedor').select('saldo, valor_utilizado').eq('id', credito.id).maybeSingle(),
+      ]);
+      if (pagamentoLido.error) throw pagamentoLido.error;
+      if (creditoLido.error) throw creditoLido.error;
+      if (!pagamentoLido.data) throw new Error('Pagamento nao encontrado: recarregue a lista.');
+      if (!creditoLido.data) throw new Error('Credito nao encontrado: recarregue a lista.');
+
+      const valorTotal = Number(pagamentoLido.data.valor) || 0;
+      const valorPagoLido = Number(pagamentoLido.data.valor_pago) || 0;
+      const statusLido = pagamentoLido.data.status as Pagamento['status'];
+      const creditSaldo = Number(creditoLido.data.saldo) || 0;
+      const valorUtilizadoAtual = Number(creditoLido.data.valor_utilizado) || 0;
+      const aplicar = Math.min(creditSaldo, valorTotal - valorPagoLido);
+
+      if (!(aplicar > 0)) {
+        toast({ title: "Crédito não aplicado", description: "Não há saldo a abater neste pagamento.", variant: "destructive" });
+        return;
+      }
+
+      const novoValorPago = valorPagoLido + aplicar;
+      const novoStatus = statusAlvoAbatimento(novoValorPago, valorTotal);
+      if (!statusAbatimentoAlcancavel(statusLido, novoValorPago, valorTotal)) {
+        toast({
+          title: "Crédito não aplicado",
+          description: mensagemAbatimentoBloqueado(novoStatus),
+          variant: "destructive",
+        });
+        return;
+      }
+
       // Update credit
       // QA-084/124: `.select('id')` e obrigatorio nos dois UPDATE. A RLS barra a
       // linha EM SILENCIO -- 0 linhas e nenhum erro -- entao, sem conferir, o
@@ -129,19 +148,26 @@ interface Props {
           ...calcularAbatimentoCredito({ saldo: creditSaldo, valor_utilizado: valorUtilizadoAtual }, aplicar),
           utilizado_em_pagamento_id: pagamento.id,
         })
-        .eq('id', credito.id)
-        .select('id');
+        .eq('saldo', creditSaldo)
+        .eq('id', credito.id).select('id');
       if (creditError) throw creditError;
       if (!creditoAfetado || creditoAfetado.length === 0) {
-        throw new Error('Nada foi gravado no crédito: registro inexistente ou sem permissão.');
+        throw new Error('Nada foi gravado no crédito: registro inexistente, sem permissão ou saldo alterado em outra aba.');
       }
 
       // Update pagamento
-      const { data: pagamentoAfetado, error: pagamentoErrorBruto } = await supabase.from('pagamentos').update({
+      // Os filtros `status`/`valor_pago` sao a condicao do compare-and-swap: se
+      // outro clique abatiu antes, este UPDATE encontra 0 linhas e cai no estorno.
+      let updatePagamento = supabase.from('pagamentos').update({
         valor_pago: novoValorPago,
         status: novoStatus,
         data_pagamento: novoStatus === 'pago' ? new Date().toISOString().split('T')[0] : pagamento.data_pagamento,
-      }).eq('id', pagamento.id).select('id');
+      }).eq('status', statusLido);
+      updatePagamento = pagamentoLido.data.valor_pago === null
+        ? updatePagamento.is('valor_pago', null)
+        : updatePagamento.eq('valor_pago', valorPagoLido);
+      const { data: pagamentoAfetado, error: pagamentoErrorBruto } =
+        await updatePagamento.eq('id', pagamento.id).select('id');
 
       // 0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara.
       const pagamentoError = pagamentoErrorBruto ?? (
@@ -188,7 +214,7 @@ interface Props {
     } catch (err: unknown) {
       toast({ title: "Erro", description: (err as Error).message, variant: "destructive" });
     }
-  }, [pagamento, user, saldoRestante, queryClient, tenantId, organizationId, recarregarCreditos]);
+  }, [pagamento, user, queryClient, tenantId, organizationId, recarregarCreditos]);
 
   const handleCopiar = (texto: string, tipo: string) => {
     navigator.clipboard.writeText(texto);
