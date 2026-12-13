@@ -368,8 +368,8 @@ done
 | Branch | Por quê |
 | --- | --- |
 | `contexto` | espelho automático (`chore(contexto) … [skip ci]`), 859 commits de bot; apagar quebra a automação e não há trabalho humano |
-| `copilot/chore-cron-pgnet-261213-0500` | PR **#1135** — DDL (regra 8), aguarda autorização |
-| `copilot/fix-watchdog-job-mudo-261213-0530` | PR **#1137** — DDL (regra 8), aguarda autorização |
+| `copilot/chore-cron-pgnet-261213-0500` | PR **#1135 fechada** em 13/12 04:00 UTC: a hipótese de "comando com uuid literal" foi **refutada** — ver `edge-singu-cron-nao-gravou.md` → "Hipótese refutada". Branch preservada, nada aplicado |
+| `copilot/fix-watchdog-job-mudo-261213-0530` | PR **#1137** — DDL (regra 8), aguarda autorização. O buraco do vigia (fase 171 ignora job com zero execução e o `ELSE` ainda resolve o alerta) está provado no `prosrc` de produção, independente do diagnóstico de 12/12 |
 
 Resultado: **30 branches não mergeadas auditadas, 27 apagadas com prova, 3 mantidas, nenhum trabalho
 perdido.** O `git worktree list` do clone ficou só com o principal e as pastas de `_worktrees/` vazias.
