@@ -1,9 +1,9 @@
 /**
  * Alcada da SOLICITACAO DE COMPRA (DD-135, decisao do dono, 08/12/2026; papeis
- * revisados pelo dono em 13/12/2026: "diretor" absorve o antigo teto "socio" e
+ * revisados pelo dono em 13/12/2026: "diretor" absorve o antigo teto "socio",
  * "coordenador" da alcada mapeia para o valor 'coordinator' ja existente no enum
- * app_role; "assistente" foi criado no enum app_role mas ainda sem uso nesta
- * funcao, ver NAO VERIFICADO na PR).
+ * app_role, e "assistente" sempre auxilia o Coordenador ate R$ 5.000, nunca
+ * decide sozinho).
  *
  * Funcao pura que decide QUEM aprova uma solicitacao e, quando a regra manda subir
  * por falta de resposta, PARA QUEM e QUANDO sobe. Nao le banco, nao grava, nao agenda.
@@ -14,7 +14,8 @@
  *
  * Faixas (valor total da solicitacao, limites INCLUSIVOS no teto de cada faixa):
  *   ate R$ 2.500,00            aprova sozinha, registra e avisa o Coordenador de Compras
- *   R$ 2.500,01 a R$ 10.000    Coordenador de Compras; sem resposta em 4 h, sobe ao diretor
+ *   R$ 2.500,01 a R$ 5.000     Assistente + Coordenador de Compras; sem resposta em 4 h, sobe ao diretor
+ *   R$ 5.000,01 a R$ 10.000    Coordenador de Compras; sem resposta em 4 h, sobe ao diretor
  *   R$ 10.000,01 a R$ 50.000   Coordenador + diretor (diretor e o teto; nao sobe mais)
  *   acima de R$ 50.000         Coordenador + diretor, com no minimo 3 cotacoes anexadas
  * Excecoes que aprovam sozinhas:
@@ -24,13 +25,15 @@
  * Fornecedor nao homologado: segue a regra existente (DD-43) e nao e decidido aqui.
  */
 
-export type PapelAprovadorCompra = 'coordenador_compras' | 'diretor';
+export type PapelAprovadorCompra = 'assistente' | 'coordenador_compras' | 'diretor';
 
 // DD-135 (decisao do dono, 08/12/2026; papeis revisados 13/12/2026): unico lugar dos
 // valores da alcada de solicitacao.
 export const ALCADA_SOLICITACAO_DD135 = {
   /** Ate este valor (inclusive) a solicitacao aprova sozinha. */
   limiteAutoAprovacao: 2500,
+  /** Ate este valor (inclusive), o assistente auxilia o Coordenador de Compras. */
+  limiteAssistente: 5000,
   /** Ate este valor (inclusive) decide so o Coordenador de Compras. */
   limiteCoordenador: 10000,
   /** Ate este valor (inclusive) decidem Coordenador + diretor; acima exige cotacoes. */
@@ -70,6 +73,7 @@ export type MotivoDaAlcada =
   | 'ate_limite_auto_aprovacao'
   | 'evento_ate_limite'
   | 'pedido_repetido_preco_estavel'
+  | 'faixa_assistente_e_coordenador'
   | 'faixa_coordenador'
   | 'faixa_coordenador_e_diretor'
   | 'acima_do_limite_do_diretor';
@@ -142,6 +146,19 @@ export function decidirAlcadaSolicitacao(entrada: EntradaAlcadaSolicitacao): Dec
     return { modo: 'auto_aprovada', motivo: 'pedido_repetido_preco_estavel', registrar: true, avisarCoordenador: false };
   }
 
+  if (valor <= emCentavos(regra.limiteAssistente)) {
+    return {
+      modo: 'aprovacao',
+      motivo: 'faixa_assistente_e_coordenador',
+      // Assistente sempre atua, mas so como auxiliar do Coordenador (decisao do
+      // dono, 13/12/2026): nunca decide sozinho, nem acima deste teto.
+      aprovadores: ['assistente', 'coordenador_compras'],
+      escalonamento: { paraPapel: 'diretor', aposHoras: regra.horasAteSubirAoDiretor },
+      cotacoesMinimas: 0,
+      cotacoesFaltantes: 0,
+    };
+  }
+
   if (valor <= emCentavos(regra.limiteCoordenador)) {
     return {
       modo: 'aprovacao',
@@ -206,6 +223,7 @@ export function calcularEscalonamentoAlcada(
 }
 
 const ROTULO_PAPEL_APROVADOR: Record<PapelAprovadorCompra, string> = {
+  assistente: 'Assistente',
   coordenador_compras: 'Coordenador de Compras',
   diretor: 'Diretor',
 };

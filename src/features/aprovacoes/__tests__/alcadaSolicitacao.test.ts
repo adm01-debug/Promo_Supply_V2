@@ -37,8 +37,26 @@ describe('alcada da solicitacao - faixas por valor', () => {
     expect(decidirAlcadaSolicitacao(base(0.01)).modo).toBe('auto_aprovada');
   });
 
-  it('R$ 2.500,01 passa para o Coordenador de Compras, que sobe ao diretor em 4 h', () => {
+  it('R$ 2.500,01 passa para Assistente + Coordenador (ate R$ 5.000), que sobe ao diretor em 4 h', () => {
     expect(decidirAlcadaSolicitacao(base(2500.01))).toEqual({
+      modo: 'aprovacao',
+      motivo: 'faixa_assistente_e_coordenador',
+      aprovadores: ['assistente', 'coordenador_compras'],
+      escalonamento: { paraPapel: 'diretor', aposHoras: 4 },
+      cotacoesMinimas: 0,
+      cotacoesFaltantes: 0,
+    });
+  });
+
+  it('R$ 5.000,00 (borda) ainda e Assistente + Coordenador', () => {
+    expect(decidirAlcadaSolicitacao(base(5000))).toMatchObject({
+      motivo: 'faixa_assistente_e_coordenador',
+      aprovadores: ['assistente', 'coordenador_compras'],
+    });
+  });
+
+  it('R$ 5.000,01 passa a ser so do Coordenador (assistente nao atua mais acima disto)', () => {
+    expect(decidirAlcadaSolicitacao(base(5000.01))).toEqual({
       modo: 'aprovacao',
       motivo: 'faixa_coordenador',
       aprovadores: ['coordenador_compras'],
@@ -251,6 +269,7 @@ describe('alcada da solicitacao - valores moram num lugar so', () => {
   it('os parametros da DD-135 batem com a decisao do dono', () => {
     expect(ALCADA_SOLICITACAO_DD135).toEqual({
       limiteAutoAprovacao: 2500,
+      limiteAssistente: 5000,
       limiteCoordenador: 10000,
       limiteDiretor: 50000,
       limiteEventoAutoAprovacao: 10000,
