@@ -23,6 +23,12 @@ describe("limite de tamanho da nota fiscal (J7-24)", () => {
     expect(mensagemArquivoGrande(120 * 1024)).toBeNull();
   });
 
+  it("tamanho desconhecido nao e recusado como arquivo grande", () => {
+    expect(mensagemArquivoGrande(Number.NaN)).toBeNull();
+    expect(mensagemArquivoGrande(undefined as unknown as number)).toBeNull();
+    expect(mensagemArquivoGrande(Number.POSITIVE_INFINITY)).toBeNull();
+  });
+
   it("mostra uma casa decimal no tamanho recusado", () => {
     expect(mensagemArquivoGrande(Math.round(11.4 * MB))).toContain("11.4 MB");
   });
