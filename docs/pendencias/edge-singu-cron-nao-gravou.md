@@ -131,3 +131,29 @@ volta a rodar. Mesmo padrao das fases existentes (dedupe por alerta aberto).
 arquivo aplicado nao reaplica o DDL e cria divergencia silenciosa entre git e banco. O corpo da funcao na
 migration nova e o `pg_get_functiondef` de producao (fases 171, 171(c), 172 e 173 intactas) + o bloco 171b, e
 nenhum outro comando da migration antiga (`cron.schedule`) e repetido.
+
+## Correcao da correcao (13/12/2026, `20261213150000`): o bloco 171b ficou fora do laco
+
+A `20261213140000` foi aplicada em producao (`aplicar-migration-prod.yml`, run `49123448792`) e a funcao passou a
+conter a fase 171b — mas **com um defeito de posicionamento**, provado no banco logo depois:
+
+- o bloco foi inserido **depois** do `END LOOP;` da fase 171. Fora do laco ele executa **uma vez**, com as
+  variaveis da **ultima** iteracao (`v_job`, `v_janela_seg`, `v_execucoes_janela` do ultimo job processado),
+  entao nunca avalia o job que parou de disparar;
+- prova: `select public.cron_watchdog()` rodado logo apos a DDL, com o job **11** (`reset-pg-stat-statements`,
+  semanal, ativo) **sem rodar ha 9.251 min**, gerou **zero** alertas `cron_watchdog.sem_execucao.%`;
+- segundo defeito na mesma condicao: `v_janela_seg >= greatest(v_periodo_seg * 2, 86400)` comparava o **tamanho
+  da janela** (cap de 7 dias) com o periodo. Para job de hora em hora (`v_janela_seg = 10800`) a condicao e'
+  sempre falsa — o alerta era **inalcancavel** justamente para a classe de job mais sensivel.
+
+**Correcao** — `supabase/migrations/20261213150000_cron_watchdog_171b_dentro_do_laco.sql`:
+
+- bloco movido para o **fim da iteracao**, antes do `END LOOP;` da fase 171, onde `v_job` / `v_periodo_seg` /
+  `v_execucoes_janela` sao do job corrente;
+- condicao passa a ser a **folga desde a ultima execucao** (`v_job.last_run`, ja carregado pelo `SELECT` do
+  laco) `>= 2 periodos`, com piso de **6 h** para nao alarmar job de alta frequencia entre duas rodadas. Job
+  sem nenhuma execucao registrada (`last_run IS NULL`) alerta com mensagem propria ("nunca registrou execucao");
+- metadados do alerta ganham `sem_execucao_seconds`, para a triagem saber ha quanto tempo esta mudo.
+
+Compilada em transacao com rollback (`DO $outer$ ... EXECUTE ... RAISE`) antes do PR: sem erro de sintaxe, nada
+persistido.
