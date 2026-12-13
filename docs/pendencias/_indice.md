@@ -547,3 +547,32 @@ Varredura de privilegios de funcao e de segredos de edge em producao (`lmypcdfsr
 | `SEFAZ_WEBHOOK_URL` / `SEFAZ_API_TOKEN` ausentes | `fiscal-orchestrator` nao despacha para a SEFAZ | `fiscal-orchestrator/index.ts:23-35` — `logger.warn` e segue; `fiscal_events` tem 10 linhas e os retries continuam na fila |
 | Segredos que o codigo exige e que existem | 31 secrets no projeto | `VAPID_PRIVATE_KEY/PUBLIC_KEY`, `OPENROUTER_API_KEY`, `SPOT_*`, `SINGU_*`, `GIFTS_*`, `XBZ_ENCRYPTION_KEY`, `PSV2_ENCRYPTION_KEY`, `SCIM_BEARER_TOKEN`, `CRON_SECRET`, `SYNC_CRON_KEY` e `PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE` presentes |
 | Tabelas vazias que parecem funcionalidade morta | nao sao | `produto_fornecedores` (0) foi substituida pelo PIM do Gifts (`SupplierEcosystemSection.tsx:61` documenta); `contract_items`/`devolucao_itens` vazias sao contratos/devolucoes legados anteriores ao formulario que grava itens (`ContractModal.tsx:302`) |
+
+## Varredura de produtividade do banco e revalidacao dos achados antigos (14/12/2026)
+
+Medido em producao (`lmypcdfsrgfftzhxawao`) em 13/12 23:13 UTC. Objetivo: separar alerta legitimo de alerta
+que o proprio scanner deixou de atualizar quando o problema foi resolvido — e conferir se os achados antigos
+que pareciam abertos ainda existem no codigo.
+
+| Item | Estado medido | Evidencia |
+|---|---|---|
+| `slow_query_hotspot`: queryid 4645881503845618907, media 598 ms em 108 chamadas | **e o espelho do Singu, nao query do app.** E o `SELECT` que o PostgREST monta em volta de `aplicar_espelho_singu_fornecedores(...)`: 1.944 fornecedores gravados em lote a cada rodada. O "hotspot" e custo de escrita esperado, nao Seq Scan sem indice | `extensions.pg_stat_statements` filtrado por esse queryid mostra a chamada `aplicar_espelho_singu_fornecedores`; `audit_logs.entity_id='espelho_singu'` tem 3 rodadas em 13/12 e 4 em 12/12 (5832 e 7776 fornecedores atualizados) — o numero de chamadas bate com a operacao, nao com navegacao |
+| `schema_hygiene_updated_at` (trigger de `updated_at` em `produto_personalizacoes`) | **ja corrigido; alerta ficou orfao** | trigger presente em producao: `trg_update_produto_personalizacoes_updated_at`, criado por `supabase/migrations/20261213001000_higiene_fk_e_updated_at.sql` (PR #1064, mergeada em 12/12 11:02Z) |
+| `fk_missing_cascade` LOW e MEDIUM (5 chaves estrangeiras) | **ja corrigido; alertas ficaram orfaos** | em producao as FKs de `comprovantes_fornecedor` (`evento_id`, `pagamento_id`, `pedido_id`) estao com `ON DELETE RESTRICT ON UPDATE CASCADE` (`confdeltype='r'`, `confupdtype='c'`), exatamente o que a mesma migration #1064 aplicou |
+| Causa dos alertas orfaos | **o scanner nao fecha alerta cujo fato deixou de existir.** Esses dois tipos so recebem `scan` enquanto o defeito aparece; quando a migration corrige, nenhuma varredura reencontra a linha e o alerta antigo fica aberto para sempre, sem reincidencia nem atualizacao de `last_seen` | `system_alerts` abertos: `schema_hygiene_updated_at` parou em 11/12 22:17 e `fk_missing_cascade` em 11/12 22:17 / 11/12 11:17; a correcao entrou em 12/12 11:02 — ultima ocorrencia sempre anterior a correcao. `slow_query_hotspot` e `temp_file_spill` continuam atualizando, ou seja, esses dois tipos de fato rodam |
+| Impacto | medio: quem abre `/admin/health` ve defeito que nao existe mais e perde tempo procurando; nao ha risco de dado | — |
+
+| Achado antigo revalidado no codigo atual | Estado | Evidencia (14/12) |
+|---|---|---|
+| 3.3 Bloqueio de IP e geo-restricao aplicados no login | **CONCLUIDO** | `public.check_login_access` decide por IP (`blocked_ips`) e por pais (`geo_settings`/`allowed_countries`/`blocked_countries`) lendo o IP do header (`x-forwarded-for`/`x-real-ip`), grava `geo_access_logs` e a tela chama antes de gastar a tentativa (`src/pages/auth/Auth.tsx:151-165`, 4 testes em `Auth.bloqueioIp.test.tsx`). E fail-open de proposito quando a funcao falha |
+| 2.13 Centro de custo pai = "Nenhum" | **CONCLUIDO** | `ConfiguracoesCentroCusto.tsx:42,299` usa `NON_PARENT` como sentinela de tela e grava `parent_id: form.parent_id \|\| null` (`:196`) — a string `"none"` nao chega mais ao uuid |
+| 2.6 Recebimento offline marca entregue com 1 unidade | **CONCLUIDO** | `RecebimentoOffline.tsx:277` usa `(receivedQty[i.id] \|\| 0) >= i.quantidade`, o mesmo criterio do recebimento online |
+| 2.7 Badge "Aprovacoes" contava a tabela errada | **CONCLUIDO** | `useSidebarBadges.ts:29` conta `approval_workflows` (a tabela que a UI grava), nao `workflow_approvals` |
+| 2.11 IDs ficticios (`user-1`, `cat-1`) gravados em `approval_rules` | **CONCLUIDO** | nao existe mais `mockUsers`/`mockCategories` no codigo (`ApprovalRuleModal.tsx` nao tem nenhuma ocorrencia) |
+| 3.6 "Gerar Token SCIM" sem `onClick` | **CONCLUIDO** | `SSOConfig.tsx:250` liga o botao a `generateScimToken` (`:110-129`), que gera e mostra o token uma unica vez |
+| 3.7 Deploy automatizado preserva `verify_jwt=false` | **CONCLUIDO** | `deploy_edge_functions_promo_supply.sh` lista as funcoes sem JWT explicitamente e `.github/workflows/deploy-edge-functions.yml:214` usa o script; `supabase/config.toml` e a fonte unica citada na propria linha 164 |
+| 3.2 MFA/TOTP exigido no login | **CONCLUIDO** | `src/pages/auth/MfaDesafio.tsx:29-52` usa `useMFA().verifyMFA` na tela de desafio e `src/lib/mfaSessao.ts` concentra a checagem |
+| Acompanhamento (fio-3) e cotacao vencedora (fio-1) | **CONCLUIDO** | `Acompanhamento.tsx:233` grava `pedidos.status`; `Cotacao.tsx` persiste a selecao via `selectCotacao` |
+| Edges `alert-sev`, `sla-reve`, `xbz-cron`, `ai-risk` (T4 do `_ordem.md`) | **nome de apelido, nao edge** | nenhuma pasta com esse nome em `supabase/functions/`; as 47 pastas deployadas ja foram conferidas uma a uma e todas tem chamador |
+| `lib/stores` (L09) | **todos os 5 stores tem consumidor** | `buyerAlertsStore` (BuyerPerformanceAlerts + dashboard), `dashboardLayoutStore` (DraggableDashboard + ComprasDashboard), `kpiTargetsStore` (KPITargetsConfig + AdvancedProcurementKPIs), `slaSettingsStore` (4 telas), `undoStore` (HistoricoCompras + 2 hooks) |
+| Dados mock/TODO no codigo | **0 mock, 0 TODO/FIXME de trabalho pendente** | busca por `mockUsers\|mockCategories\|mockData\|MOCK_` fora de teste nao retorna nada; as 2 ocorrencias de "TODO" sao a palavra portuguesa em comentario (`RiskHeatMap.tsx:84`, `sincronizar-cadastros-singu/index.ts:286`) |
