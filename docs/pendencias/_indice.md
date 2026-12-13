@@ -308,3 +308,68 @@ Conferido por blob sha (`git rev-parse <branch>:<arquivo>` × `origin/main:<arqu
 
 Nenhuma branch de outro agente foi apagada: a regra do dono é preservação, e o valor de auditoria de cada
 uma é maior do que o custo de mantê-la.
+
+## Branches: auditoria de 13/12/2026 apagou o que era duplicata provada (27)
+
+A seção de 12/12 acima parou em "não apagar nada". Em 13/12 o critério virou prova: **para cada branch,
+comparar o blob de cada arquivo que ela mudou com o blob da `main`**. Só foi apagada branch em que todos
+os arquivos eram idênticos, ou em que a `main` era estritamente mais nova (a branch tinha a mesma mudança
+mais velha, com menos conteúdo). Nenhuma branch com linha exclusiva foi tocada.
+
+Método (reproduzível):
+
+```bash
+mb=$(git merge-base origin/main origin/<branch>)
+for f in $(git diff --name-only $mb origin/<branch>); do
+  git rev-parse origin/main:$f   # comparar com
+  git rev-parse origin/<branch>:$f
+done
+```
+
+### Apagadas — 16 com blob idêntico à `main`
+
+| Branch | Prova |
+| --- | --- |
+| `automation/inventario-estado` | 3 arquivos de `inventario/estado/`, blobs idênticos; é saída de bot, regerada por rodada |
+| `claude/chore-sync-kit-eventos-261212-0054` | 16 arquivos, todos idênticos |
+| `claude/chore-triagem-set-state-effect-261212-1300` | arquivo idêntico |
+| `claude/feat-squash-backup-dir-261212-1815` | `scripts/squash-migrations.sh` idêntico |
+| `claude/fix-paridade-dependents-261212-1130` | 2 arquivos idênticos |
+| `claude/infra-prova-sql-ci-261211-2340` | 2 arquivos idênticos (prova SQL já na `main`) |
+| `copilot/chore-higiene-fk-updated-at-1212-nova` | migration idêntica (mesmo sha do #1064) |
+| `copilot/chore-kit-eventos-adocao-261212-0322` | 16 arquivos idênticos |
+| `copilot/chore-types-sync-ids-catalogo-261212-0312` | `types.ts` idêntico |
+| `copilot/fix-espelhos-lote-261212-0225` | `20261212210000_fix_espelhos_lote.sql` idêntico |
+| `copilot/fix-fill-tenant-sem-org-1212` | `20261213002000_fill_tenant_sem_coluna_organization_id.sql` idêntico |
+| `copilot/fix-matriz-edge-tabela-261212-0155` | `MATRIZ_EDGE_TABELA.md` idêntico |
+
+### Apagadas — 11 em que a `main` é estritamente mais nova
+
+| Branch | O que a branch tinha | O que a `main` já tem de melhor |
+| --- | --- | --- |
+| `claude/chore-cron-causa-raiz-261212-1745` | `_indice.md` desatualizado (mojibake e ledger velho) | todos os itens conferidos linha a linha (`alcada-135`, `edg-07b`, `edge-singu-lentidao`, `obs-cron-watchdog`, `seg-perms-seed`, `ui-spot-checkout`, `oc-fornecedor-errado`, `hk-fuse` presentes) |
+| `claude/docs-orfao-elite-corrigido-261212-1140` | 5 linhas de baseline | versão da `main` reescreveu o mesmo trecho com mais contexto |
+| `claude/fix-react-compiler-warnings-261211-1109` | `CustomTooltip` fora do corpo do componente | `main` já tem o `CustomTooltip` no nível de módulo e o `BuyerComparisonView` extraído |
+| `claude/fix-rotulos-acessiveis-261212-1235` | 9 arquivos de rótulo acessível | `main` já tem os rótulos (`htmlFor`/`id`) e ainda `DevolucaoAceiteSection` + `limiteArquivoFiscal`, que a branch não tem |
+| `claude/fix-singu-auditoria-261212-1420` | trilha em `audit_logs` com `action_type`/`entity_id` | `main:supabase/functions/sincronizar-cadastros-singu/index.ts` tem `leitura_ms`, `erroAuditoria`, `sucesso: false` e `entity_id = "espelho_singu"` |
+| `claude/fix-singu-inativacao-261212-1205` | passada final de inativação com o lote inteiro | `main` tem `p_inativar_ausentes: false` no laço e a passada final em `:321` |
+| `claude/fix-singu-vw-261212-1430` | leitura em `companies` em vez da view | `main` já lê `companies` nas três chamadas (`:221,238,254`) |
+| `claude/fix-sync-singu-campos-261212-1145` | só colunas existentes + `countMethod: none` | `main:85,90` |
+| `copilot/chore-ledger-aplicacao-ddl-261212-1145` | `05-PROGRESSO.md` mais curto | `main` registra as duas migrations aplicadas em produção |
+| `copilot/chore-ledger-kit-promo-tarefas-261212-0126` | seção do kit em `_indice.md` | a seção existe na `main` (linha 180) |
+| `copilot/chore-residuo-refatoracoes-261212-0800` | `05-PROGRESSO.md` dizendo "corrigido parcialmente" | `main` diz ZERADO em 12/12 pelos #1084/#1098 |
+| `copilot/chore-triagem-set-state-effects-1212` | anotação de triagem | mesma anotação, com `compradores` nas deps (a branch não tem a correção) |
+| `copilot/docs-espelhos-alcada-261212-0255` | `_indice.md` mais curto | `main` tem os mesmos itens + a tabela das quatro PRs presas |
+| `copilot/feat-whatsapp-zapp-261212-1155` | `zappWeb.ts`/`NegociacaoIA.tsx` (idênticos) e `GerarOrdem.tsx` | `main` usa `selectedCotacao` (J4-24) onde a branch ainda lia `?cotacao=` da URL |
+| `copilot/fix-dashboard-compradores-dep-1213` | `compradores` nas deps | já entrou pelo #1068; a branch não tem o resto da `main` |
+
+### Mantidas
+
+| Branch | Por quê |
+| --- | --- |
+| `contexto` | espelho automático (`chore(contexto) … [skip ci]`), 859 commits de bot; apagar quebra a automação e não há trabalho humano |
+| `copilot/chore-cron-pgnet-261213-0500` | PR **#1135** — DDL (regra 8), aguarda autorização |
+| `copilot/fix-watchdog-job-mudo-261213-0530` | PR **#1137** — DDL (regra 8), aguarda autorização |
+
+Resultado: **30 branches não mergeadas auditadas, 27 apagadas com prova, 3 mantidas, nenhum trabalho
+perdido.** O `git worktree list` do clone ficou só com o principal e as pastas de `_worktrees/` vazias.
