@@ -43,7 +43,7 @@ const RFxDetails = memo(() => {
   const { event, loadingEvent } = useSourcingEventDetails(id || null);
   const { alterarStatus, adjudicar, registrarProposta, removerConvite } = useSourcingWorkflow(id || null);
   const [conviteProposta, setConviteProposta] = useState<string | null>(null);
-  const [conviteRemover, setConviteRemover] = useState<{ id: string; razaoSocial: string } | null>(null);
+  const [conviteRemover, setConviteRemover] = useState<{ invitationId: string; razaoSocial: string } | null>(null);
   const [aba, setAba] = useState("overview");
   const [cancelamentoAberto, setCancelamentoAberto] = useState(false);
   const [adjudicacaoAberta, setAdjudicacaoAberta] = useState(false);
@@ -299,7 +299,7 @@ const RFxDetails = memo(() => {
                               className="text-destructive hover:text-destructive"
                               onClick={() =>
                                 setConviteRemover({
-                                  id: inv.id,
+                                  invitationId: inv.id,
                                   razaoSocial: inv.fornecedor?.razao_social || 'Fornecedor sem cadastro',
                                 })
                               }

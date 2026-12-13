@@ -275,7 +275,7 @@ describe('RFxDetails — comprador registra a proposta do convidado (CRUD-02)', 
 
     fireEvent.click(screen.getByText('Remover convite'));
     expect(workflow.removerConvite.mutate).toHaveBeenCalledWith(
-      { id: 'inv1', razaoSocial: 'Fornecedor Alfa' },
+      { invitationId: 'inv1', razaoSocial: 'Fornecedor Alfa' },
       expect.objectContaining({ onSuccess: expect.any(Function) }),
     );
   });
