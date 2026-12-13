@@ -6221,6 +6221,8 @@ export type Database = {
           aprovador_id: string | null
           categoria_id: string | null
           centro_custo: string | null
+          champions_item_id: string | null
+          champions_pedido_id: string | null
           cost_center_id: string | null
           created_at: string
           data_aprovacao: string | null
@@ -6235,10 +6237,12 @@ export type Database = {
           numero: string
           observacoes: string | null
           organization_id: string | null
+          origem_sistema: string | null
           pim_product_id: string | null
           pim_variant_id: string | null
           prioridade: string
           produto_id: string | null
+          produto_sku: string | null
           quantidade: number
           solicitante_id: string | null
           status: string
@@ -6258,6 +6262,8 @@ export type Database = {
           aprovador_id?: string | null
           categoria_id?: string | null
           centro_custo?: string | null
+          champions_item_id?: string | null
+          champions_pedido_id?: string | null
           cost_center_id?: string | null
           created_at?: string
           data_aprovacao?: string | null
@@ -6272,10 +6278,12 @@ export type Database = {
           numero: string
           observacoes?: string | null
           organization_id?: string | null
+          origem_sistema?: string | null
           pim_product_id?: string | null
           pim_variant_id?: string | null
           prioridade?: string
           produto_id?: string | null
+          produto_sku?: string | null
           quantidade?: number
           solicitante_id?: string | null
           status?: string
@@ -6294,6 +6302,8 @@ export type Database = {
           aprovador_id?: string | null
           categoria_id?: string | null
           centro_custo?: string | null
+          champions_item_id?: string | null
+          champions_pedido_id?: string | null
           cost_center_id?: string | null
           created_at?: string
           data_aprovacao?: string | null
@@ -6308,10 +6318,12 @@ export type Database = {
           numero?: string
           observacoes?: string | null
           organization_id?: string | null
+          origem_sistema?: string | null
           pim_product_id?: string | null
           pim_variant_id?: string | null
           prioridade?: string
           produto_id?: string | null
+          produto_sku?: string | null
           quantidade?: number
           solicitante_id?: string | null
           status?: string
