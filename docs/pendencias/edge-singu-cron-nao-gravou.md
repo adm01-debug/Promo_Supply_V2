@@ -196,3 +196,22 @@ gravada **11 dias** atras, rodando a funcao **nova** no mesmo bloco → **1 aler
 `cron_watchdog.sem_execucao.teste-171e-semanal`. Rodando a funcao **antiga** (a de producao, 2 periodos) sobre o
 mesmo cenario → **0 alertas** (`ROLLBACK_PROVA171E ... alertas=0`): o teste separa as duas regras, nao apenas
 confirma que "algo alerta".
+
+### Regra nova em producao (13/12/2026)
+
+A `20261213170000` esta aplicada no banco de producao (`lmypcdfsrgfftzhxawao`, projeto do Supply). Conferido no
+banco, nao no relatorio do workflow:
+
+- `supabase_migrations.schema_migrations` tem a linha `20261213170000 / cron_watchdog_171b_folga_periodo_1_5`.
+- `pg_proc.prosrc` de `cron_watchdog()` mostra `v_sem_rodar_seg >= greatest((v_periodo_seg * 3) / 2, 21600)`
+  e **nao** mais `(v_periodo_seg * 2)`.
+- O SQL registrado na tabela e identico ao arquivo da `main` (`a80b38d6b`): 19.840 bytes contra 19.841 (a unica
+  diferenca e o newline final), comparado apos normalizar quebras de linha.
+- `cron-watchdog-15min` seguiu `succeeded` nas rodadas de 16:45 e 17:00 UTC, sem erro de funcao.
+- **0** alertas `cron_watchdog.%` abertos — a regra mais apertada nao disparou ruido nos jobs atuais.
+
+O workflow de aplicacao (`aplicar-migration-prod.yml`) registrou `failure` na rodada que eu disparei (run
+`49137901138`, 17:02 UTC) **sem executar SQL**: o runner nao iniciou (`The job was not started because your
+account is locked due to a billing issue`). **Nao verificado** quem aplicou a migration nessa janela — o certo e
+que o conteudo registrado em `schema_migrations` e identico ao arquivo da `main`, ou seja, producao e repositorio
+nao divergem.
