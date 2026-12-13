@@ -530,3 +530,19 @@ Medido em producao (`lmypcdfsrgfftzhxawao`), nao por leitura de documento:
 | XBZ pago sem debito | **1** pedido: P0247737, R$ 168,30, pago 08/12, `id_lote_debito_status = 2` | dos 11 de 09/12 (R$ 38.990,39), 10 tiveram o debito efetivado e fecharam o alerta sozinhos; resta este — dinheiro, nao codigo |
 | `sourcing_event_lots` com mojibake | 0 linhas | a correcao de 09/12 esta aplicada |
 | Arquivos `.ts`/`.tsx` sem nenhum import | 8 de 630 (`MotionComponents`, `PreloadLink`, `EliteFormField`, `Organism`, `ProgressAndTrend`, `kbd`, `useBulkOperations`, `useFormDataProtection`) | biblioteca de design system que os componentes `Elite*` substituiram; nenhum e funcionalidade de negocio. Nao apagados (regra de zero perda), ficam registrados aqui |
+
+## Drift de ACL em funcao SECURITY DEFINER e segredos ausentes (14/12/2026)
+
+Varredura de privilegios de funcao e de segredos de edge em producao (`lmypcdfsrgfftzhxawao`).
+
+| Item | Estado medido | Evidencia |
+|---|---|---|
+| `aplicar_espelho_singu_fornecedores` com EXECUTE para `authenticated` | **FURO ABERTO** — a funcao e `SECURITY DEFINER`, escreve o espelho de fornecedores e o corpo nao checa papel. Qualquer usuario logado podia chama-la por `POST /rest/v1/rpc/...` e reescrever/inativar fornecedores | `proacl = {postgres=X,authenticated=X,service_role=X}` lido em 13/12; `20261206180000_fornecedores_espelho_singu.sql:177` concedia so `service_role`; `20261212210000_fix_espelhos_lote.sql` recriou a funcao e os privilegios padrao voltaram. Correcao proposta na migration `20261213220000_revoga_authenticated_espelho_singu.sql` (PR aberta, DDL) |
+| `record_failed_login`, `scan_fk_without_cascade_listar` alcancaveis por `authenticated` | baixo risco, registrado | escrevem pouco e nao tocam dado de negocio; `record_failed_login` so conta tentativa |
+| `check_login_access`, `log_login_attempt` com `anon` | correto | login roda antes de haver sessao |
+| `security_definer_drift` (13 funcoes novas de eventos/Gifts) | revisao trimestral: **todas conferem** | as 13 tem `SET search_path` (`eventos_*` usam `search_path=""`); nenhuma exposta a `anon`; so `aplicar_espelho_singu_fornecedores` estava a `authenticated` (item acima) |
+| `RESEND_API_KEY` ausente nos secrets do projeto | funcionalidade degradada | `check-cotacao-followup/index.ts:28-38` e `alert-dispatcher/index.ts:34,138` pulam e-mail com `logger.warn`; o resto do fluxo segue. Depende de credencial do dono |
+| `SLACK_WEBHOOK_URL` ausente | canal Slack do dispatcher desligado | `alert-dispatcher/index.ts:33,394`; `alert_subscriptions` tem 3 assinaturas por outro canal |
+| `SEFAZ_WEBHOOK_URL` / `SEFAZ_API_TOKEN` ausentes | `fiscal-orchestrator` nao despacha para a SEFAZ | `fiscal-orchestrator/index.ts:23-35` — `logger.warn` e segue; `fiscal_events` tem 10 linhas e os retries continuam na fila |
+| Segredos que o codigo exige e que existem | 31 secrets no projeto | `VAPID_PRIVATE_KEY/PUBLIC_KEY`, `OPENROUTER_API_KEY`, `SPOT_*`, `SINGU_*`, `GIFTS_*`, `XBZ_ENCRYPTION_KEY`, `PSV2_ENCRYPTION_KEY`, `SCIM_BEARER_TOKEN`, `CRON_SECRET`, `SYNC_CRON_KEY` e `PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE` presentes |
+| Tabelas vazias que parecem funcionalidade morta | nao sao | `produto_fornecedores` (0) foi substituida pelo PIM do Gifts (`SupplierEcosystemSection.tsx:61` documenta); `contract_items`/`devolucao_itens` vazias sao contratos/devolucoes legados anteriores ao formulario que grava itens (`ContractModal.tsx:302`) |
