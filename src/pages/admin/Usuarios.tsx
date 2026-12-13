@@ -19,6 +19,7 @@ import {
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { LoginLockoutsPanel } from "./LoginLockoutsPanel";
 import {
   PAPEIS_ATRIBUIVEIS, aplicarPapel, carregarPerfisEPapeis, carregarStatus, definirAtivo,
   ehPapelAtribuivel, filtrarUsuarios, montarUsuarios, salvarPerfil, validarAlteracaoDePapel,
@@ -271,6 +272,8 @@ const Usuarios = () => {
           )}
         </CardContent>
       </Card>
+
+      <LoginLockoutsPanel />
 
       <AlertDialog open={!!aDesativar} onOpenChange={(o) => !o && setADesativar(null)}>
         <AlertDialogContent>
