@@ -22,6 +22,22 @@ vi.mock('@/features/pedidos', () => ({
 vi.mock('@/hooks/useFornecedores', () => ({ useFornecedores: () => ({ fornecedores: [] }) }));
 vi.mock('@/features/empresas/hooks/useEmpresaFilter', () => ({ useEmpresaFilter: () => ({ empresaIds: [] }) }));
 vi.mock('@/hooks/use-mobile', () => ({ useIsMobile: () => false }));
+vi.mock("@/components/onboarding/OnboardingTour", () => ({
+  OnboardingTour: () => null,
+  useOnboardingTour: () => ({
+    isOpen: false,
+    setIsOpen: vi.fn(),
+    complete: vi.fn(),
+    skip: vi.fn(),
+    restart: vi.fn(),
+    isLoading: false,
+    preference: null,
+    isCompleted: false,
+    isSkipped: false,
+  }),
+  pedidosTourSteps: [],
+}));
+
 vi.mock('@/lib/feedbackToast', () => ({
   toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() },
 }));

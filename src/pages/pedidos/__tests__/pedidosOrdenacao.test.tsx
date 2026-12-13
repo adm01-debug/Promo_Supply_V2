@@ -3,6 +3,22 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Pedidos from "@/pages/pedidos/Pedidos";
 
+vi.mock("@/components/onboarding/OnboardingTour", () => ({
+  OnboardingTour: () => null,
+  useOnboardingTour: () => ({
+    isOpen: false,
+    setIsOpen: vi.fn(),
+    complete: vi.fn(),
+    skip: vi.fn(),
+    restart: vi.fn(),
+    isLoading: false,
+    preference: null,
+    isCompleted: false,
+    isSkipped: false,
+  }),
+  pedidosTourSteps: [],
+}));
+
 vi.mock("@/lib/feedbackToast", () => ({
   toast: { success: vi.fn(), info: vi.fn(), error: vi.fn() },
 }));
