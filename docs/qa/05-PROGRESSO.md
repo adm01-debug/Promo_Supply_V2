@@ -1781,3 +1781,44 @@ Nota de recuperacao (12/12/2026): este registro ficou apenas na branch
 (`src/main.tsx:41`, `Contratos.tsx:233-235`, `HistoricoProdutosTab.tsx:56`, `Contratos.vazio.test.tsx`).
 Recuperado aqui para nao perder o historico; o diff de codigo da branch nao tinha nada que a `main` ja nao
 tivesse.
+## Catalogo: descricao do Gifts, animacao estavel e rotulos (13/12/2026)
+
+Tres PRs mergeadas nesta rodada, com o efeito medido em producao:
+
+- **#1112 (descricao do Gifts)** -- `sincronizar-produtos-gifts` so lia `products.description`; no catalogo do
+  Gifts esse campo vem vazio em boa parte dos produtos e o texto esta em `short_description`,
+  `ai_description` e `meta_description`. `paraProduto` passou a cair em cascata nesses campos e o `select`
+  do Gifts passou a pedi-los. Medido em producao depois da rodada (`net._http_response` do caminho do cron):
+  `sem_descricao` **148 -> 0** em 8110 produtos ativos, `media_chars` 0 -> 55,7. Amostra conferida:
+  `VI-00194` "Quatro copos americanos multiuso em vidro.\nCapacidade: 190 ml cada.". Nao houve migration: o
+  RPC `aplicar_espelho_gifts_produtos` ja escreve `descricao = excluded.descricao`.
+- **#1111 (animacao das particulas)** -- `Confetti`/`Sparkle`/`FloatingHeart` e as 50 pecas do confete do
+  tutorial sorteavam `Math.random()` dentro do corpo do componente, ou seja a cada render: a animacao
+  reiniciava posicao e cor em qualquer re-render (inclusive no re-render causado pela propria animacao).
+  O sorteio foi congelado em `useState` (inicializador roda uma vez). Prova por mutacao: com o codigo antigo
+  os 2 arquivos de teste novos falham em 3 casos; com a correcao, 4 casos passam. Os 24 avisos
+  `react-hooks/purity` do React Compiler sairam.
+- **#1110 (rotulos acessiveis)** -- ultimo aviso `jsx-a11y` do repo zerado e a regra subiu para `error`,
+  entao rotulo sem vinculo com o campo passa a quebrar o build em vez de so avisar.
+
+Verificacao: CI verde nas tres PRs (Quality Gate, Unit & Integration, E2E Playwright, Guards offline,
+Dependency Review, CodeQL); deploy Vercel de producao confirmado em `promo-supply-v2.vercel.app`
+(`Last-Modified` 13/12 00:34 UTC, HTTP 200). A edge `sincronizar-produtos-gifts` foi publicada e provada pelo
+caminho do cron (`select public._invoke_sincronizar_produtos_gifts()` -> `200`).
+
+### Auditoria das branches de outros agentes
+
+As 29 branches remotas de outros agentes foram reconferidas por **patch-id** (`git show <commit> |
+git patch-id --stable`) contra os 800 commits recentes da `main`, alem da comparacao de conteudo de arquivo
+ja registrada acima:
+
+| Branch | Veredito | Prova |
+| --- | --- | --- |
+| `claude/fix-singu-inativacao-261212-1205` | INCORPORADA | patch-id identico ao commit `de40036f8` da `main` (fix da inativacao em massa) |
+| `claude/fix-singu-vw-261212-1430` | INCORPORADA | patch-id identico ao commit `040b28f65` da `main` (leitura so em `companies`) |
+| `claude/fix-sync-singu-campos-261212-1145` | INCORPORADA | patch-id identico ao commit `8371acde1` da `main` (colunas reais de `companies`) |
+| `claude/fix-singu-auditoria-261212-1420` | INCORPORADA | `sincronizar-cadastros-singu/index.ts:344-387` da `main` grava `audit_logs` (`action_type`, `entity_id='espelho_singu'`) nas duas saidas; a rodada manual de 13/12 deixou a linha |
+| `copilot/fix-espelhos-lote-261212-0225` | INCORPORADA | migration `20261212210000_fix_espelhos_lote.sql` identica e aplicada no banco |
+
+Nenhuma branch carregava trabalho parcial pendente: o que nao bateu por patch-id estava byte a byte igual na
+`main` ou era documentacao ja superada. As branches seguem no remoto como rede de seguranca.
