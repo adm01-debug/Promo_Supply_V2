@@ -766,3 +766,22 @@ Provado em `postgres:17-alpine` antes do push:
 Nenhum dos 6 alertas abertos de `slow_query_hotspot` corresponde a query medida hoje -- a query parou de ser lenta,
 entao a primeira rodada da #1204 fecha os 6. Consequencia a acompanhar: com reset de estatistica diario a janela de
 medicao e curta, entao um hotspot pode fechar e reabrir no dia seguinte sem que nada tenha mudado no codigo.
+
+### A #1195 nao foi descartada: as tres partes dela vivem no trio #1202 / #1203 / #1204
+
+O ledger registrava o defeito dos orfaos pela #1195 mas nao dizia onde a correcao foi parar, e alguem lendo so
+o historico concluiria que o trabalho se perdeu. O que existia na #1195 e onde esta agora:
+
+| Parte da #1195 | Para onde foi | Prova |
+| --- | --- | --- |
+| `scan_fk_without_cascade()`: um aberto por severidade, atualizado no lugar, fechado quando a severidade some | **#1202** (`20261214190000`) | a prova da #1195 contava `system_alerts` inteira e estourava com o alerta legado aberto; a do #1202 conta por `dedup_key`, entao roda em producao com o historico presente |
+| `scan_schema_hygiene()`: um aberto por `table_name`, fechado quando a tabela ganha o gatilho | **#1203** (`20261214191000`) | nasce 1 -> duplicata de 3 dias fecha -> gatilho criado fecha o pendente (container `postgres:17-alpine`, `NOTICE: prova ok`) |
+| `scan_slow_query_hotspots()`: um aberto por `queryid`, sem a janela de 6 h | **#1204** (`20261214192000`) | prova 1 (hotspot real como `authenticated`, 50 execucoes, `550,6 ms`) e prova 2 (duplicata fecha, um aberto por query) |
+| `comment on function` das tres funcoes | restaurado nos tres arquivos do trio | `obj_description(...,'pg_proc')` devolve o texto original em cada container |
+| Consolidacao de duplicata | **mais forte no trio**: `v_vivos` guarda a linha que a propria rodada acabou de tocar, entao a rodada nao fecha o alerta que mantem vivo | `3 abertos da mesma chave -> 1 aberto + 2 fechados como duplicata` |
+| Mecanismo unico, uma migration de 435 linhas | **tres funcoes, tres arquivos**: assinaturas e `RETURNS` diferentes, revisao menor por PR | tabela acima, no registro do mapa de alertas |
+
+Semantica preservada em todas as chaves de `metadata`: `last_seen_at`, `auto_resolved_at` e `auto_resolved_reason`
+sao gravados com o mesmo significado da #1195. A #1204 mantem os guards da #1195 (`pg_stat_statements` vazio ou
+rodada batendo no `LIMIT` nao fecham nada) e passou a gravar `resolved_in_round`/`sintetico`, que a #1195 nao tinha.
+
