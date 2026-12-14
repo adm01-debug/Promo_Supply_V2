@@ -691,3 +691,78 @@ origem stubada nos dois estados da causa:
 | Reaplicação da migration | idempotente, zero `ERROR` |
 | ACL | `authenticated` → `false`, `service_role` → `true` |
 | `scan_slow_query_hotspots` (caso mais forte) | 3 abertos da query 111 → **1 aberto** com `mean_ms` novo (600, não o 301 antigo) e 2 fechados como "duplicata da mesma query"; query 999 fora do corte fechada; hotspot novo nasce aberto |
+## Delta de 14/12/2026 16:3x UTC: 12 -> 19 linhas, e o aumento e todo XBZ
+
+Recontagem por `alert_type` com o mesmo filtro (`resolved_at is null`). Nada alem do XBZ se moveu desde o mapa acima:
+
+| `alert_type` | Abertos | Mais antigo | Veredito |
+| --- | --- | --- | --- |
+| `xbz_pagamento_confirmado` HIGH | **7** (era 1) | 10/12 02:08 | crescimento real de pendencia de dinheiro, nao defeito de scanner |
+| `slow_query_hotspot` MEDIUM | 6 | 12/12 16:17 | inalterado -- a #1204 e quem passa a manter 1 |
+| `stale_alerts` HIGH | 2 | 09/12 14:40 | inalterado -- derivados do #12 e do #4 |
+| `fk_missing_cascade` MEDIUM + LOW | 2 | 11/12 11:17 / 22:17 | inalterado -- #1202 |
+| `schema_hygiene_updated_at` MEDIUM | 1 | 11/12 22:17 | inalterado -- #1203 |
+| `security_definer_drift` HIGH | 1 | 12/12 05:23 | inalterado -- #1196 / #1199 |
+
+### Os 7 alertas XBZ sao dinheiro, nao codigo
+
+`registrar_alerta_pagamento_xbz` (`20261209180000`) emite por **estado**: pagamento confirmado no XBZ com debito
+nao efetivado. A regra e idempotente (`dedupe_key` = `xbz_pagamento:<tenant>:<pedido>`) e `last_seen_at` e reescrito
+a cada varredura -- todos os 7 em `14/12 16:31` --, entao **nao** sao duplicatas de um mesmo problema.
+
+| Pedido | Valor | Pago em | `id_lote_debito_status` |
+| --- | --- | --- | --- |
+| P0247737 | R$ 168,30 | 08/12 17:07 | 2 |
+| P0452497 | R$ 667,59 | 14/12 11:48 | 2 |
+| P0452722 | R$ 210,54 | 14/12 11:48 | 2 |
+| P0452918 | R$ 385,99 | 14/12 11:48 | 2 |
+| P0453108 | R$ 385,99 | 14/12 11:48 | 2 |
+| P0453265 | R$ 385,99 | 14/12 11:48 | 2 |
+| P0453388 | R$ 561,44 | 14/12 11:48 | 2 |
+| **Total** | **R$ 2.765,84** | | |
+
+Seis foram pagos no mesmo instante de hoje (11:48) -- e o lag normal entre confirmacao e debito, nao erro. O unico
+com mais de dois dias e **P0247737** (pago 08/12, alerta desde 10/12, R$ 168,30): o debito nao saiu cinco dias
+depois do pagamento e e onde a decisao de negocio e necessaria. `id_lote_debito_status: 2` e estado do lado XBZ --
+nenhuma tabela deste projeto o resolve; o alerta fecha sozinho quando o estado mudar.
+
+### A porteira de CI que travava toda PR saiu no #1206
+
+`b4e759b3e` sincronizou `package-lock.json` com o bump do #1191 (`@types/node`, `jsdom`, `lovable-tagger`,
+`serialize-javascript`, `typescript-eslint`). Antes disso o teste "a versao resolvida e a MESMA nos dois lockfiles"
+(`scripts/ci/check-lockfiles-sync.unit.mjs`) reprovava em **qualquer** PR, porque a divergencia ja estava na `main`;
+o drift vinha do #1191, que alterou `package.json` e `bun.lock` sem regenerar o npm-lock. Agora 5/5 e `npm ci`
+volta a resolver.
+
+### Os tres scanners de alerta viram um: #1195 absorvida por #1202 / #1203 / #1204
+
+A #1195 reescrevia `scan_fk_without_cascade`, `scan_schema_hygiene` e `scan_slow_query_hotspots` de uma vez.
+O que ela tinha de melhor foi trazido para as tres PRs menores, e ela fica **superada** -- nao descartada:
+
+| O que so existia na #1195 | Onde esta agora |
+| --- | --- |
+| chave logica (`dedup_key`) sem janela de tempo | #1202 (FK), #1203 (higiene), #1204 (lenta) |
+| consolidacao de alerta duplicado da mesma chave | as tres |
+| guarda `v_medido`: `pg_stat_statements` vazio nao fecha nada | #1204 |
+| guarda `v_achados < 20`: `LIMIT 20` nao fecha o que nao viu | #1204 |
+
+Mergear as quatro seria pior: as quatro redefinem as **mesmas** tres funcoes, e a #1195 por cima apagaria o que o
+trio ganhou (prova do FK por `dedup_key`, `total`/`last_seen_at` no update).
+
+Provado em `postgres:17-alpine` antes do push:
+
+- **FK** -- 1 FK `LOW` no stub + alerta legado aberto de 3 dias: prova do autor passa, reaplicar e idempotente, e 3
+  alertas abertos da mesma chave viram **1 aberto + 3 fechados como duplicata**; severidade `MEDIUM` sem FK
+  correspondente nao e tocada.
+- **Higiene** -- `public.sinth_sem_trigger` sem gatilho nasce 1 `MEDIUM`; duplicata de 3 dias consolida em
+  **1 aberto**; ao criar o gatilho `update_updated_at_column()` a rodada seguinte deixa **0 abertos**.
+- **Lenta** -- hotspot real (role `authenticated`, `calls=50`, `mean=550,6 ms`, fora das exclusoes do filtro):
+  `prova 1 ok` **e** `prova 2 ok` -- antes a prova 2 era pulada por falta de hotspot.
+
+### O corte de query lenta mede 0 hoje -- e isso fecha os 6 alertas abertos
+
+`select count(*) from scan_slow_query_hotspots()` = **0** com `pg_stat_statements` em 405 linhas e 56 queries com
+`calls >= 50`: nao e instrumentacao vazia (por isso a guarda `v_medido` importa), e `stats_reset = 14/12 05:00`.
+Nenhum dos 6 alertas abertos de `slow_query_hotspot` corresponde a query medida hoje -- a query parou de ser lenta,
+entao a primeira rodada da #1204 fecha os 6. Consequencia a acompanhar: com reset de estatistica diario a janela de
+medicao e curta, entao um hotspot pode fechar e reabrir no dia seguinte sem que nada tenha mudado no codigo.
