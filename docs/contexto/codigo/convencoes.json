@@ -1,0 +1,84 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "onde_ficam": {
+  "telas": [
+   "src/pages (28)",
+   "src/components (1)",
+   "src/routes (1)"
+  ],
+  "componentes": [
+   "src/components (225)",
+   "src/pages (107)",
+   "src/features (33)"
+  ],
+  "hooks": [
+   "src/hooks (75)",
+   "src/features (15)",
+   "src/components (11)"
+  ],
+  "servicos_logica": [
+   "src/lib (54)",
+   "src/stores (5)",
+   "src/integrations (3)"
+  ],
+  "testes": [
+   "co-localizado (__tests__) (451)",
+   "outro (62)",
+   "co-localizado (*.test) (60)"
+  ],
+  "edge_functions": "supabase/functions",
+  "migrations": "supabase/migrations",
+  "scripts": [
+   "scripts/ci (20)",
+   "scripts/types-sync (7)",
+   "scripts/inventario (5)"
+  ],
+  "docs": [
+   "(raiz) (4)",
+   "docs (4)"
+  ]
+ },
+ "nomenclatura": {
+  "componentes": "PascalCase (86%)",
+  "hooks": "use + PascalCase",
+  "servicos": "camelCase (96%)",
+  "edge_functions": "kebab-case (98%)",
+  "tabelas": "snake_case (86%)"
+ },
+ "barrels_index": 4,
+ "extensao_componentes": [
+  ".tsx (368)"
+ ],
+ "alias_imports": {
+  "(raiz)": {
+   "@/": "src/"
+  }
+ },
+ "commits": {
+  "convencao": "conventional commits (observado)",
+  "exemplos": [
+   "docs(pendencias): registra onde cada parte da 1195 vive e prova a absorcao pelo trio (#1208)",
+   "fix: scanner de higiene fecha o alerta quando a tabela ganha o gatilho de updated_at (#1203)",
+   "fix: um alerta por query lenta (hoje sao 6 abertos para a mesma query) (#1204)",
+   "fix: scanner de FK fecha o alerta quando o defeito já foi consertado (#1202)",
+   "docs(pendencias): mede o delta de 12 para 19 alertas e registra a saida do bloqueio de lockfile (#1207)"
+  ]
+ },
+ "pr_template": null,
+ "codeowners": null,
+ "contributing": null,
+ "instrucoes_agentes": [
+  "AGENTS.md",
+  "CLAUDE.md"
+ ],
+ "typescript": {
+  "strict": true,
+  "noImplicitAny": null,
+  "tsconfigs": [
+   "tsconfig.app.json",
+   "tsconfig.json",
+   "tsconfig.node.json"
+  ]
+ }
+}
