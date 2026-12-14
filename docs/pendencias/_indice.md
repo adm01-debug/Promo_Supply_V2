@@ -632,16 +632,62 @@ Nada foi apagado nesta auditoria: as branches acima ficam como estão porque o c
 de deixá-las (todas já cobertas por conteúdo no main ou por PR aberta). As únicas branches sem PR aberta e com
 diff exclusivo continuam sendo as da #1188/#1186/#1195/#1196/#1197/#1199 — todas são a própria PR.
 
-## Espelho do Singu: duas rodadas 100% automáticas boas seguidas (medido em 14/12/2026 13:5x UTC)
+## Espelho do Singu: três rodadas 100% automáticas boas seguidas (medido em 14/12/2026)
 
 | Rodada | Disparo | `cron.job_run_details` | Efeito na base |
 | --- | --- | --- | --- |
+| 12/12 05:10 | `cron.job` **169**, sem mão humana | `status=succeeded`, `return_message="1 row"`, `05:10:00.095 → 05:10:00.118` | `audit_logs` `entity_id='espelho_singu'`: "0 novos, **1944 atualizados, 0 inativados**" |
 | 13/12 05:10 | `cron.job` **169** (`sincronizar-fornecedores-singu`, `10 5 * * *`), sem mão humana | `status=succeeded`, `return_message="1 row"`, `05:10:00.181 → 05:10:00.211` | `audit_logs` `entity_id='espelho_singu'`: "0 novos, **1944 atualizados, 0 inativados**" |
 | 14/12 05:10 | mesmo job, sem mão humana | `status=succeeded`, `return_message="1 row"`, `05:10:00.142 → 05:10:00.225` | `audit_logs` `entity_id='espelho_singu'`: "0 novos, **1944 atualizados, 0 inativados**" |
 
-Conclusão: o caminho 100% automático (cron → `_invoke_sincronizar_singu` → edge → espelho) está estável por duas
+Conclusão: o caminho 100% automático (cron → `_invoke_sincronizar_singu` → edge → espelho) está estável por três
 rodadas consecutivas, e o número que importa é `inativados: 0` — a inativação em massa não voltou. Nenhuma rodada
 de 15/12 existe ainda no momento desta medição (o job roda às 05:10 UTC).
 
 O texto da trilha fica em `audit_logs.entity_description`; `new_values` está nulo nessas linhas, então quem for
 procurar `inativados` precisa ler a descrição (ou a coluna equivalente que a edge gravar a partir daqui).
+
+## Alertas abertos em `/admin/health` em 14/12/2026: mapa de causa e quem fecha cada um
+
+Medido com `select alert_type, severity, created_at, title, metadata from public.system_alerts where resolved_at is null`.
+Doze linhas abertas — e apenas **duas** são defeito de negócio real. O resto é scanner sem caminho de fechamento
+ou duplicata da mesma causa. Isto existe para nenhum agente futuro tratar o painel cheio como 12 problemas.
+
+| # | Alerta | Aberto desde | Veredito (medido) | Quem resolve |
+| --- | --- | --- | --- | --- |
+| 1 | `fk_missing_cascade` MEDIUM "3 chaves estrangeiras" | 11/12 11:17 | **obsoleto** — `select … from scan_fk_without_cascade_listar()` hoje devolve **só LOW, 2 linhas**; o nível MEDIUM já foi consertado e o alerta nunca fecha | migration da **#1202** |
+| 2 | `fk_missing_cascade` LOW "2 chaves estrangeiras" | 11/12 22:17 | **ativo** (2 FKs reais sem política explícita) e o número está certo; só falta o caminho de fechamento para quando forem consertadas | migration da **#1202** (fecha quando some) |
+| 3 | `schema_hygiene_updated_at` MEDIUM `public.produto_personalizacoes` | 11/12 22:17 | **falso positivo obsoleto** — `select count(*) from scan_schema_hygiene()` = **0**; `trg_update_produto_personalizacoes_updated_at` existe (`BEFORE`, row-level, `update_updated_at_column()`, recriado pelo `20261213001000`) | migration da **#1203** |
+| 4 | `security_definer_drift` HIGH | 12/12 05:23 | **ativo** — o inventário divergiu do baseline; é o sinal que a #1196 (baseline das 14 auditadas) e a #1199 (ACL de anon/authenticated nos espelhos) tratam | **#1196** / **#1199** |
+| 5-10 | `slow_query_hotspot` MEDIUM × **6**, todos `queryid=4645881503845618907` | 12/12 16:17 → 13/12 23:17, um a cada 6 h | **6 linhas = 1 problema**: o dedupe tinha janela de 6 h, então cada rodada inseria outra. A query é a chamada PostgREST a `aplicar_espelho_singu_fornecedores` (média ~600 ms em 53→108 chamadas) — chamada de função por HTTP, não SQL mal indexado | migration da **#1204** (fecha 5, mantém 1 atualizado) |
+| 11 | `stale_alerts` HIGH — "1 alerta `xbz_pagamento_confirmado`/HIGH aberto há >24h" | 09/12 14:40 | **dependente do #12**: é o vigia de alertas apontando para o alerta 12 | fecha quando o 12 fechar |
+| 12 | `xbz_pagamento_confirmado` HIGH — pedido **P0247737** | 10/12 02:08 | **único alerta de negócio real na lista**: pagamento confirmado no XBZ sem débito efetivado. Precisa de decisão sobre o pedido (o dinheiro não foi lançado) | investigação humana/de negócio |
+| — | `stale_alerts` HIGH — "1 alerta `security_definer_drift`/HIGH aberto há >24h" | 13/12 06:17 | derivado do #4; fecha junto | junto com **#1196** |
+
+Por que três migrations: são **três funções diferentes** com o mesmo defeito (dedupe sem caminho de fechamento),
+cada uma com assinatura e `RETURNS` próprios. Fazer uma só exigiria reescrever as três de qualquer forma, e a
+revisão fica menor separada:
+
+| PR | Função | Defeito provado |
+| --- | --- | --- |
+| **#1202** | `scan_fk_without_cascade()` | alerta por severidade com dedupe de 7 dias, `CONTINUE` quando já existe aberto, nenhum fechamento |
+| **#1203** | `scan_schema_hygiene()` | dedupe de **30 dias** por `metadata.table_name`; o único fechamento foi um `UPDATE` solto dentro da `20261206073000`, que rodou uma vez em 06/12 |
+| **#1204** | `scan_slow_query_hotspots()` | dedupe com janela de **6 horas** → uma linha nova por rodada; 6 abertas para a mesma query |
+
+Regra comum das três: um alerta aberto por chave, atualizado no lugar enquanto a causa existe, e fechado com
+`resolved_at` + `metadata.auto_resolved_at` / `auto_resolved_reason` (`resolved_by` NULL — convenção da
+`20261209140000`) quando a causa sai da medição.
+
+### Como isso foi validado (não é "deveria funcionar")
+
+Cada migration rodou em container `postgres:17-alpine` com a tabela `system_alerts` real do repo e a função de
+origem stubada nos dois estados da causa:
+
+| Caso | Resultado medido |
+| --- | --- |
+| Causa continua, alerta antigo | não fecha e é **atualizado no lugar** (título/contagem/amostra de agora); continua **um** aberto, não duplica |
+| Causa cessou | fecha com `auto_resolved_reason` descritivo |
+| Rodada limpa (0 linhas na medição) | fecha todos os abertos daquele tipo |
+| Reaplicação da migration | idempotente, zero `ERROR` |
+| ACL | `authenticated` → `false`, `service_role` → `true` |
+| `scan_slow_query_hotspots` (caso mais forte) | 3 abertos da query 111 → **1 aberto** com `mean_ms` novo (600, não o 301 antigo) e 2 fechados como "duplicata da mesma query"; query 999 fora do corte fechada; hotspot novo nasce aberto |
