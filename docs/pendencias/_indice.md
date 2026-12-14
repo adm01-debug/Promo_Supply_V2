@@ -177,6 +177,17 @@ corrigida só empurrando commit na branch do bot (regra 8: branch alheia é só 
    que existe exatamente para apanhar isso (ver `AGENTS.md`, "overrides.dompurify/lodash/ws") pega
    a divergência.
 
+**Advisories abertos em 14/12/2026 (2 medium, avaliados e sem impacto neste app):**
+
+| pacote | versão | corrige em | por que não afeta | evidência |
+|---|---|---|---|---|
+| `terser` | 5.51.2 | 5.51.3 (patch) | vaza `sourcesContent` de *input* sourcemap; o build usa Vite 8 (rolldown/esbuild) e o `terser` só existe como *peer opcional* de `vite`/`@rollup/plugin-terser` — nada o invoca | `bun.lock:2341`, `bun.lock:2455` (peer `optionalPeers`), nenhuma referência a `terser` em `vite.config.*` nem em `scripts/` |
+| `css-what` | 6.2.2 | 8.1.0 (major) | injeta delimitador de regra quando um seletor **não confiável** é reparseado e reemitido num stylesheet; é transitivo de `css-select`/`cheerio-select` e **nenhum código parseia seletor** | `bun.lock:1315,1317`, `grep -rln 'cheerio|css-select|css-what' scripts/ src/` → 0 arquivos |
+
+Não mexi em nenhum dos dois: o `terser` exigiria reescrever `bun.lock`, `bun.lockb` e `package-lock.json`
+por um advisory que não roda, e o `css-what` é bump major (8.x) fora dos ranges `^6.1.0` de quem o puxa.
+A avaliação fica registrada para o próximo agente não tratar os 2 alertas como dívida de código.
+
 **Decisão do dono**: ou (a) aprovar e mergear essas 5 PRs manualmente, rodando
 `npm install --package-lock-only` localmente antes do merge para sincronizar os dois lockfiles, e
 pulando/ignorando o job de RLS nessas PRs; ou (b) mudar o workflow para dar `permissions` /
