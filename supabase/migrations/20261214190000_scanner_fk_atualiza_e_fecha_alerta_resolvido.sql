@@ -49,6 +49,7 @@ DECLARE
   v_dedup_key text;
   v_existente uuid;
   v_vistas text[] := ARRAY[]::text[];
+  v_vivos uuid[] := ARRAY[]::uuid[];
 BEGIN
   FOR rec IN
     SELECT
@@ -102,6 +103,7 @@ BEGIN
                            )
        WHERE a.id = v_existente;
       v_atualizados := v_atualizados + 1;
+      v_vivos := v_vivos || v_existente;
       CONTINUE;
     END IF;
 
@@ -126,6 +128,23 @@ BEGIN
     v_alerts_created := v_alerts_created + 1;
   END LOOP;
 
+  -- Rodadas antigas podiam deixar mais de um aberto para a mesma chave logica.
+  -- Sobrevive o que o scanner acabou de atualizar (o que reflete a medicao de
+  -- agora); os outros fecham como duplicata da mesma causa.
+  UPDATE public.system_alerts a
+     SET resolved_at = now(),
+         metadata = a.metadata || jsonb_build_object(
+           'auto_resolved_at', now(),
+           'auto_resolved_reason', 'scan_fk_without_cascade: duplicata da mesma chave; o alerta vivo e ' || m.keep_id::text,
+           'resolved_in_round', true
+         )
+    FROM (SELECT unnest(v_vivos) AS keep_id) m
+    JOIN public.system_alerts k ON k.id = m.keep_id
+   WHERE a.alert_type = 'fk_missing_cascade'
+     AND a.resolved_at IS NULL
+     AND a.id <> m.keep_id
+     AND (a.metadata->>'dedup_key') IS NOT DISTINCT FROM (k.metadata->>'dedup_key');
+
   -- Severidade que nao voltou a aparecer: o defeito daquele nivel acabou.
   UPDATE public.system_alerts a
      SET resolved_at = now(),
@@ -142,6 +161,9 @@ BEGIN
   RETURN v_alerts_created;
 END;
 $function$;
+
+comment on function public.scan_fk_without_cascade() is
+'Um alerta aberto por gravidade: reencontrado e atualizado no lugar, e fechado sozinho quando nao ha mais FK sem politica naquele nivel. Roda em run_all_health_scans.';
 
 revoke execute on function public.scan_fk_without_cascade() from public, anon, authenticated;
 grant execute on function public.scan_fk_without_cascade() to service_role;
@@ -170,9 +192,12 @@ begin
   end if;
 
   select count(*) into v_abertos_antes
-    from public.system_alerts where alert_type = 'fk_missing_cascade' and resolved_at is null;
-  if v_abertos_antes > 1 then
-    raise exception 'nasceu mais de um alerta aberto por severidade: %', v_abertos_antes;
+    from public.system_alerts
+   where alert_type = 'fk_missing_cascade'
+     and resolved_at is null
+     and metadata->>'dedup_key' = 'fk_no_cascade:LOW';
+  if v_abertos_antes <> 1 then
+    raise exception 'esperava um alerta por chave logica, achou %', v_abertos_antes;
   end if;
 
   delete from public.system_alerts where id = v_id;
