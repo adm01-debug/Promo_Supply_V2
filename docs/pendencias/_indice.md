@@ -177,6 +177,17 @@ corrigida só empurrando commit na branch do bot (regra 8: branch alheia é só 
    que existe exatamente para apanhar isso (ver `AGENTS.md`, "overrides.dompurify/lodash/ws") pega
    a divergência.
 
+**Advisories abertos em 14/12/2026 (2 medium, avaliados e sem impacto neste app):**
+
+| pacote | versão | corrige em | por que não afeta | evidência |
+|---|---|---|---|---|
+| `terser` | 5.51.2 | 5.51.3 (patch) | vaza `sourcesContent` de *input* sourcemap; o build usa Vite 8 (rolldown/esbuild) e o `terser` só existe como *peer opcional* de `vite`/`@rollup/plugin-terser` — nada o invoca | `bun.lock:2341`, `bun.lock:2455` (peer `optionalPeers`), nenhuma referência a `terser` em `vite.config.*` nem em `scripts/` |
+| `css-what` | 6.2.2 | 8.1.0 (major) | injeta delimitador de regra quando um seletor **não confiável** é reparseado e reemitido num stylesheet; é transitivo de `css-select`/`cheerio-select` e **nenhum código parseia seletor** | `bun.lock:1315,1317`, `grep -rln 'cheerio|css-select|css-what' scripts/ src/` → 0 arquivos |
+
+Não mexi em nenhum dos dois: o `terser` exigiria reescrever `bun.lock`, `bun.lockb` e `package-lock.json`
+por um advisory que não roda, e o `css-what` é bump major (8.x) fora dos ranges `^6.1.0` de quem o puxa.
+A avaliação fica registrada para o próximo agente não tratar os 2 alertas como dívida de código.
+
 **Decisão do dono**: ou (a) aprovar e mergear essas 5 PRs manualmente, rodando
 `npm install --package-lock-only` localmente antes do merge para sincronizar os dois lockfiles, e
 pulando/ignorando o job de RLS nessas PRs; ou (b) mudar o workflow para dar `permissions` /
@@ -485,10 +496,18 @@ A leitura anterior ("o spot-api está parado por credencial/sessão inválida") 
 | o alerta `[spot-api] spot-api falhou` de 13/12 06:00 **não** é do job 121 | o job 121 roda `:00`/`:30` e não disparou às 06:00 (as rodadas das 05:50/06:20 existem). 06:00 é o horário do job **170**, que chama `spot-api` com `syncCatalog` — ação que a INT-01 removeu (catálogo agora vem do Gifts). A edge responde `400 Ação inválida` e isso vira `logger.error` |
 | erro anterior `Invalid session.` | `system_alerts` 05/12 10:00 e 06/12 03:01, `occurrences 2` — já resolvidos pelo fluxo de reautenticação (`getToken(forceNew)`) |
 
-**Pendente de decisão técnica (não é trabalho perdido de agente):** algum job/rotina fora do repo continua chamando
-`spot-api` às 06:00 com ação inexistente; enquanto isso, todo dia 06:00 nasce um `SYSTEM_ERROR` falso que mascara erro
-real. A tela `/catalogo-spot` ("Espelho de pedidos sincronizado") está vazia porque a conta SPOT não tem pedido no
-retorno `Status: ALL` — não por falha de leitura.
+**O disparo das 06:00 sem chamador no repo CESSOU (medido em 14/12/2026).** O que existia era: job `170` é
+`sincronizar-produtos-gifts` e chama a edge do Gifts (`_invoke_sincronizar_produtos_gifts()`, sem argumentos, ACL
+exclusiva `postgres`+`service_role`), não o `spot-api`; logo o `400` de ação inexistente vinha de rotina **fora** do
+repositório, que deixou de chamar. Evidência: `system_alerts` daquele tipo tem **uma única linha** (`fbc3cb2d…`,
+criada 13/12 06:00:48, `occurrences 1`, `last_seen` 13/12 06:00:48) e ela foi auto-fechada em 14/12 06:15 — sem
+reincidência nem incremento de `occurrences` na rodada das 06:00 de 14/12. Se voltar, o sinal é `occurrences` subindo
+com `last_seen` novo, não alerta novo.
+
+Nota de diagnóstico: `net._http_response` guarda ~6 h (medido em 14/12 13:30: 459 linhas entre 07:30 e 13:29), então
+janela antiga não se confere ali — `system_alerts`/`audit_logs` são a trilha durável. A tela `/catalogo-spot`
+("Espelho de pedidos sincronizado") está vazia porque a conta SPOT não tem pedido no retorno `Status: ALL` — não por
+falha de leitura.
 
 ## Revalidacao de `docs/prod-readiness.md` (14/12/2026)
 
