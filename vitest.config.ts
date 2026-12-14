@@ -19,6 +19,14 @@ export default defineConfig({
       "src/**/*.{test,spec}.{ts,tsx}",
     ],
     testTimeout: 10_000,
+    // A CI nao tem .env: qualquer modulo que importe src/integrations/supabase/client.ts
+    // (createClient no topo do arquivo) quebrava a suite com "supabaseUrl is required".
+    // Valores ficticios bastam porque nenhum teste fala com o Supabase real.
+    env: {
+      VITE_SUPABASE_URL: "http://127.0.0.1:54321",
+      VITE_SUPABASE_PUBLISHABLE_KEY: "chave-publica-de-teste",
+      VITE_SUPABASE_PROJECT_ID: "projeto-de-teste",
+    },
     pool: 'forks',
     isolate: true,
     css: false,
