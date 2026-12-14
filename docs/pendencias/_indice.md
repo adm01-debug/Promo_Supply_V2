@@ -631,3 +631,17 @@ histórico (`git diff origin/main origin/<branch> -- <arquivo>` vazio = conteúd
 Nada foi apagado nesta auditoria: as branches acima ficam como estão porque o custo de apagar é maior que o
 de deixá-las (todas já cobertas por conteúdo no main ou por PR aberta). As únicas branches sem PR aberta e com
 diff exclusivo continuam sendo as da #1188/#1186/#1195/#1196/#1197/#1199 — todas são a própria PR.
+
+## Espelho do Singu: duas rodadas 100% automáticas boas seguidas (medido em 14/12/2026 13:5x UTC)
+
+| Rodada | Disparo | `cron.job_run_details` | Efeito na base |
+| --- | --- | --- | --- |
+| 13/12 05:10 | `cron.job` **169** (`sincronizar-fornecedores-singu`, `10 5 * * *`), sem mão humana | `status=succeeded`, `return_message="1 row"`, `05:10:00.181 → 05:10:00.211` | `audit_logs` `entity_id='espelho_singu'`: "0 novos, **1944 atualizados, 0 inativados**" |
+| 14/12 05:10 | mesmo job, sem mão humana | `status=succeeded`, `return_message="1 row"`, `05:10:00.142 → 05:10:00.225` | `audit_logs` `entity_id='espelho_singu'`: "0 novos, **1944 atualizados, 0 inativados**" |
+
+Conclusão: o caminho 100% automático (cron → `_invoke_sincronizar_singu` → edge → espelho) está estável por duas
+rodadas consecutivas, e o número que importa é `inativados: 0` — a inativação em massa não voltou. Nenhuma rodada
+de 15/12 existe ainda no momento desta medição (o job roda às 05:10 UTC).
+
+O texto da trilha fica em `audit_logs.entity_description`; `new_values` está nulo nessas linhas, então quem for
+procurar `inativados` precisa ler a descrição (ou a coluna equivalente que a edge gravar a partir daqui).
