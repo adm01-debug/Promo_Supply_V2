@@ -31,7 +31,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/features/auth";
 import { toast } from "@/lib/feedbackToast";
-import type { Database } from "@/integrations/supabase/types";
+import { Constants, type Database } from "@/integrations/supabase/types";
 import { calcularSlaMedioHoras, formatarHoras } from "@/lib/workflowSla";
 import { validarGrafoParaAtivar } from "@/lib/workflowEtapas";
 import WorkflowEtapasDialog from "./WorkflowEtapasDialog";
@@ -78,8 +78,8 @@ const WorkflowAdmin = () => {
   const [etapasTemplate, setEtapasTemplate] = useState<WorkflowTemplate | null>(null);
   const [instanciaParaCancelar, setInstanciaParaCancelar] = useState<MonitoringInstance | null>(null);
 
-  type AppRole = "admin" | "coordinator" | "buyer" | "finance" | "viewer";
-  const APP_ROLES: AppRole[] = ["admin", "coordinator", "buyer", "finance", "viewer"];
+  type AppRole = Database["public"]["Enums"]["app_role"];
+  const APP_ROLES: readonly AppRole[] = Constants.public.Enums.app_role;
 
   // Dialog de Adicionar/Editar Regra SoD
   const [ruleDialog, setRuleDialog] = useState<"new" | "edit" | null>(null);
