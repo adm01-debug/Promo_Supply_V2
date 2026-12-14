@@ -691,3 +691,35 @@ origem stubada nos dois estados da causa:
 | Reaplicação da migration | idempotente, zero `ERROR` |
 | ACL | `authenticated` → `false`, `service_role` → `true` |
 | `scan_slow_query_hotspots` (caso mais forte) | 3 abertos da query 111 → **1 aberto** com `mean_ms` novo (600, não o 301 antigo) e 2 fechados como "duplicata da mesma query"; query 999 fora do corte fechada; hotspot novo nasce aberto |
+## Vigia SECURITY DEFINER: 14 funcoes legitimas apontadas como drift (corrigido na #1196)
+
+O alerta `security_definer_drift` HIGH (`8db3731e-0c68-4dd7-896e-3b8dd656d258`, aberto em 12/12 05:23)
+nao era defeito de seguranca: era inventario velho. `public.scan_security_definer_drift()` esta correto
+(dedupe de 1 alerta aberto por tipo e fecha sozinho quando `added` e `removed` chegam a 0); o
+`public.security_definer_baseline` estava congelado em 10/12 e nao conhecia as 14 funcoes criadas depois.
+
+**Auditoria das 14 (medida em producao em 14/12, `pg_proc` + `has_function_privilege`):** 13 tem ACL
+exclusiva de `postgres` + `service_role` (`anon = false`, `authenticated = false`). A decima quarta,
+`aplicar_espelho_singu_fornecedores(uuid,uuid,jsonb,boolean)`, era a unica alcancavel por `authenticated`
+— o furo ja tratado em `20261213220000_revoga_authenticated_espelho_singu.sql` (PR #1185).
+
+| Grupo | Funcoes | Quem chama |
+|---|---|---|
+| Kit de eventos RB-004 | `eventos_publicar`, `eventos_receber`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_reenfileirar`, `eventos_reenviar_janela`, `eventos_reprocessar_entrada` | edges do kit + manutencao, `service_role` |
+| Espelhos (regra do dono: fornecedores do Singu, catalogo do Gifts) | `aplicar_espelho_singu_fornecedores`, `aplicar_espelho_gifts_produtos` | `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts` |
+| Outros | `publicar_compra_emitida`, `ler_segredos_singu`, `ler_segredos_gifts`, `_invoke_sincronizar_singu`, `_invoke_sincronizar_produtos_gifts` | trigger/webhook interno, edges e `cron.job` |
+
+**Correcao:** migration `20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql` grava as 14 no
+baseline com `approved_by = 'owner_authorization_20261214'` e justificativa por funcao, repete de forma
+idempotente o `REVOKE` de `PUBLIC`/`anon`/`authenticated` no espelho do Singu (para o baseline nunca ser
+gravado aprovando funcao alcancavel pela API REST, mesmo se a ordem de deploy inverter) e roda o scanner
+uma vez no fim, imprimindo o resultado na aplicacao.
+
+**Verificado em Postgres 17 descartavel (container):** alerta HIGH aberto com `added = 14` -> depois da
+migration `added = 0`, `removed = 0`, alerta fechado (`resolved_at` preenchido); `authenticated` e `anon`
+sem EXECUTE no espelho do Singu, `service_role` com EXECUTE; reaplicar a migration nao duplica linha
+(baseline 16 -> 16); criar uma 15a funcao SECURITY DEFINER depois reabre o alerta (`added = 1`), provando
+que a aceitacao **nao cega o vigia**; a migration avisa com `WARNING` quando ainda sobra funcao fora do
+baseline.
+
+**Estado:** PR #1196 aberta, **nao aplicada em producao** (DDL, aguardando autorizacao do dono).
