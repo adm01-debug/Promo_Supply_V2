@@ -1,0 +1,63 @@
+diff --git a/supabase/functions/_shared/notifications.ts b/supabase/functions/_shared/notifications.ts
+index 99c3c7d5c..f472154eb 100644
+--- a/supabase/functions/_shared/notifications.ts
++++ b/supabase/functions/_shared/notifications.ts
+@@ -1,4 +1,5 @@
+ import { validarActionUrl } from "./actionUrl.ts";
++import { avisarColaboradorPeloZapp } from "./zappMensagens.ts";
+ 
+ // deno-lint-ignore no-explicit-any
+ type Db = any;
+@@ -90,6 +91,10 @@ export async function insertNotification(
+   const { error } = await supabase.from("notifications").insert(paraGravar);
+     if (error) return { ok: false, error, action_url_invalido: motivoUrl };
+     await maybeSendPush(supabase, notif, tenantId);
++    // Alerta que exige acao imediata tambem chega no WhatsApp do colaborador
++    // (canal do Zapp). Sem ZAPP_MENSAGENS_URL/SECRET, ou sem telefone no
++    // profile, nao sai nada e a notificacao in-app continua valendo.
++    await avisarColaboradorPeloZapp(supabase, notif).catch(() => undefined);
+     return { ok: true, action_url_invalido: motivoUrl };
+ }
+ 
+@@ -138,6 +143,8 @@ export async function insertNotificationsBatch(
+   // gerava push. `maybeSendPush` nunca lanca e curto-circuita por prioridade,
+   // preferencia e inscricao, por isso vai em paralelo sem try/catch aqui.
+   await Promise.all(resolvidos.map((n) => maybeSendPush(supabase, n, n.tenant_id)));
++  // Mesmo fio do push, agora para o WhatsApp do colaborador (canal do Zapp).
++  await Promise.all(resolvidos.map((n) => avisarColaboradorPeloZapp(supabase, n).catch(() => undefined)));
+ 
+   return { inserted: resolvidos.length, skipped };
+ }
+diff --git a/supabase/functions/escalate-solicitacao/index.ts b/supabase/functions/escalate-solicitacao/index.ts
+index 81dd1c181..917725957 100644
+--- a/supabase/functions/escalate-solicitacao/index.ts
++++ b/supabase/functions/escalate-solicitacao/index.ts
+@@ -16,6 +16,7 @@ import { buildCorsHeaders } from "../_shared/security.ts";
+ import { EdgeLogger } from "../_shared/logger.ts";
+ import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
+ import { insertNotification } from "../_shared/notifications.ts";
++import { enviarParaGrupo } from "../_shared/zappMensagens.ts";
+ import { buildResponseHeaders } from "../_shared/http.ts";
+ import {
+   acaoAprovacao,
+@@ -208,6 +209,20 @@ Deno.serve(async (req) => {
+       }
+     }
+ 
++    // Escalonamento e cobranca de gestor: alem do alerta individual, o grupo de
++    // trabalho da gerencia vira a mensagem no WhatsApp da empresa (canal do
++    // Zapp). Sem `ZAPP_GRUPO_GERENCIA` configurado, so segue o alerta in-app.
++    if (target === "gerencia") {
++      const avisoGrupo = await enviarParaGrupo(
++        "GERENCIA",
++        `*${titulo}*\n\n${mensagem}\n\n_${sol.titulo}_ — Promo Supply`,
++      ).catch(() => undefined);
++      logger.info("Escalonamento no grupo da gerencia", {
++        solicitacaoId: sol.id,
++        ok: avisoGrupo?.ok ?? false,
++      });
++    }
++
+     logger.info("Escalonamento processado", {
+       target,
+       solicitacaoId: sol.id,
