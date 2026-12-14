@@ -345,6 +345,17 @@ BEGIN
      WHERE j.active
        AND (j.jobname = v_hb.job_name OR j.command ILIKE '%' || v_hb.job_name || '%');
 
+    -- Corrida no mesmo minuto: o pg_cron dispara e a edge grava o heartbeat
+    -- alguns segundos depois. Caso real 14/12 12:00 -- job
+    -- check-cotacao-followup disparado 12:00:00.2 e heartbeat gravado 12:00:08:
+    -- o vigia rodou entre os dois e abriu alerta fantasma HIGH 'a toa. Enquanto
+    -- o disparo estiver dentro da janela de gravacao (2 rodadas do vigia de
+    -- 15 min) nao se conclui nada; a rodada seguinte avalia com dados firmes.
+    IF v_hb_job_run IS NOT NULL
+       AND v_hb_job_run > now() - interval '30 minutes' THEN
+      CONTINUE;
+    END IF;
+
     IF v_hb_job_run IS NOT NULL
        AND v_hb_job_run > v_hb.last_run_at + make_interval(secs => v_hb_folga_seg) THEN
       IF NOT EXISTS (
