@@ -691,3 +691,27 @@ origem stubada nos dois estados da causa:
 | Reaplicação da migration | idempotente, zero `ERROR` |
 | ACL | `authenticated` → `false`, `service_role` → `true` |
 | `scan_slow_query_hotspots` (caso mais forte) | 3 abertos da query 111 → **1 aberto** com `mean_ms` novo (600, não o 301 antigo) e 2 fechados como "duplicata da mesma query"; query 999 fora do corte fechada; hotspot novo nasce aberto |
+## Higiene de FK: as 2 chaves de `produto_personalizacoes` ficaram sem acao explicita (corrigido na #1197)
+
+O alerta `fk_missing_cascade` LOW de 11/12 22:17 continuava aberto depois da #1064. Causa medida nas
+constraints de producao: a #1064 (`20261213001000_higiene_fk_e_updated_at.sql`) fechou o nivel MEDIUM
+(`outbox_entregas` + `comprovantes_fornecedor`) e criou o trigger de `updated_at`, mas **nao tocou** nas duas
+FKs de `public.produto_personalizacoes`, que seguiam com `confupdtype = 'a'` (NO ACTION implicito):
+
+| Constraint | Antes | Depois |
+|---|---|---|
+| `produto_personalizacoes_organization_id_fkey` | upd `a` / del `a` | upd CASCADE / del **RESTRICT** |
+| `produto_personalizacoes_produto_id_fkey` | upd `a` / del `c` | upd CASCADE / del CASCADE |
+
+Politica: `organization_id` aceita nulo, mas SET NULL tornaria a personalizacao uma linha "global" e mudaria
+o publico dela em silencio -- RESTRICT faz a exclusao de organization falhar alto. `produto_id` e obrigatoria,
+entao CASCADE (o detalhe morre com o produto do espelho). Medido antes da migration: 15960 linhas, 0 orfa,
+0 `organization_id` nulo, RLS ativa com 1 policy.
+
+Migration `20261214180000_produto_personalizacoes_fk_acao_explicita.sql` (PR #1197, **nao aplicada em
+producao**). Validada em `postgres:17-alpine`: aplica com `ON_ERROR_STOP=1`, `NOTICE OK | organizations=r e
+produtos=c`, reaplicacao idempotente; `DELETE` de organization com personalizacao **falha** e `DELETE` de
+produto **apaga** a personalizacao (0 linhas restantes).
+
+Os dois alertas `fk_missing_cascade` de nivel MEDIUM e o `schema_hygiene_updated_at` ja nao tem defeito por
+tras -- quem os fecha e' o scanner da #1195 (auto-resolucao de chave que nao voltou).
