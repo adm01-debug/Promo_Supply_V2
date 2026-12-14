@@ -613,3 +613,21 @@ Medido em producao: `evento_inbox` 0, `outbox` 0, `outbox_entregas` 0, `evento_d
 Nao implementei a saida do kit porque ela duplicaria o `integration_outbox` que ja entrega pagamento ao
 Finance, e porque a peca que falta e decisao de negocio (qual destino, qual segredo). Fica registrado aqui
 para nenhum agente futuro tratar as tabelas vazias como defeito.
+
+## Auditoria de 15/12/2026: nenhuma branch rastreada carrega trabalho exclusivo (prova por diff)
+
+Feita depois do merge da #1200, comparando cada branch remota com `origin/main` pelo **conteúdo**, não pelo
+histórico (`git diff origin/main origin/<branch> -- <arquivo>` vazio = conteúdo idêntico; squash não engana).
+
+| Branch | Conclusão | Evidência |
+| --- | --- | --- |
+| `copilot/fix-security-event-no-deploy-261213-1846` | conteúdo **no main** | `git show origin/main:deploy_edge_functions_promo_supply.sh \| grep -n security-event` → linha **124**; `git diff origin/main origin/<branch> -- deploy_edge_functions_promo_supply.sh` volta vazio; `supabase/functions/security-event/index.ts` existe no repo |
+| `copilot/fix-testes-env-supabase-261215-0320` | conteúdo **no main** (entrou pela #1189, `ef5b4c4fb`) | `git show origin/main:vitest.config.ts` → bloco `env:` em **22-28** com `VITE_SUPABASE_URL/PUBLISHABLE_KEY/PROJECT_ID` fictícios |
+| `copilot/chore-ledger-orfaos-261213-1835` | conteúdo **no main**, branch 204 linhas de ledger atrás | marcas `anim-kit-duplicado`, `form-hooks` e `Limpeza de 14/12/2026: branch SKU` presentes uma vez cada no `_indice.md` do main; `git diff origin/main origin/<branch>` só remove o que o main já acrescentou depois |
+| `claude/feat-dd135-diretor-assistente-261214-0030` e `claude/feat-resgate-alcada-dd135-261214-0440` | **mesmo conteúdo da #1188**, nada exclusivo | as duas mudam exatamente `alcadaSolicitacao.ts` (+44), `alcadaSolicitacao.test.ts` (+37/-), `pendingApprovalsData.test.ts` (+7) e a migration `app_role_diretor_assistente` (+51); a #1188 carrega as mesmas linhas com a migration renomeada para `20261213260000`. O `DocumentosFiscais.tsx` e os 4 testes de documentos que aparecem no diff são o main **antigo** dentro da branch, não trabalho dela |
+| `claude/feat-liga-securestorage-sessao-supabase-261213-0620` | conteúdo **no main** (já registrado em 13/12) | `src/integrations/supabase/client.ts` usa `storage: secureStorage`; `src/lib/secureStorage.ts` é a versão IndexedDB com chave não-extraível |
+| `refs/arquivo/vigia/...` (as ~950 restantes) | **não são branches de trabalho** | são os refs de resgate do vigia diário (`refs/arquivo/...`), preservação por definição — não se apagam nem se mergeiam |
+
+Nada foi apagado nesta auditoria: as branches acima ficam como estão porque o custo de apagar é maior que o
+de deixá-las (todas já cobertas por conteúdo no main ou por PR aberta). As únicas branches sem PR aberta e com
+diff exclusivo continuam sendo as da #1188/#1186/#1195/#1196/#1197/#1199 — todas são a própria PR.
