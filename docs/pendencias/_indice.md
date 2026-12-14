@@ -733,3 +733,36 @@ nenhuma tabela deste projeto o resolve; o alerta fecha sozinho quando o estado m
 (`scripts/ci/check-lockfiles-sync.unit.mjs`) reprovava em **qualquer** PR, porque a divergencia ja estava na `main`;
 o drift vinha do #1191, que alterou `package.json` e `bun.lock` sem regenerar o npm-lock. Agora 5/5 e `npm ci`
 volta a resolver.
+
+### Os tres scanners de alerta viram um: #1195 absorvida por #1202 / #1203 / #1204
+
+A #1195 reescrevia `scan_fk_without_cascade`, `scan_schema_hygiene` e `scan_slow_query_hotspots` de uma vez.
+O que ela tinha de melhor foi trazido para as tres PRs menores, e ela fica **superada** -- nao descartada:
+
+| O que so existia na #1195 | Onde esta agora |
+| --- | --- |
+| chave logica (`dedup_key`) sem janela de tempo | #1202 (FK), #1203 (higiene), #1204 (lenta) |
+| consolidacao de alerta duplicado da mesma chave | as tres |
+| guarda `v_medido`: `pg_stat_statements` vazio nao fecha nada | #1204 |
+| guarda `v_achados < 20`: `LIMIT 20` nao fecha o que nao viu | #1204 |
+
+Mergear as quatro seria pior: as quatro redefinem as **mesmas** tres funcoes, e a #1195 por cima apagaria o que o
+trio ganhou (prova do FK por `dedup_key`, `total`/`last_seen_at` no update).
+
+Provado em `postgres:17-alpine` antes do push:
+
+- **FK** -- 1 FK `LOW` no stub + alerta legado aberto de 3 dias: prova do autor passa, reaplicar e idempotente, e 3
+  alertas abertos da mesma chave viram **1 aberto + 3 fechados como duplicata**; severidade `MEDIUM` sem FK
+  correspondente nao e tocada.
+- **Higiene** -- `public.sinth_sem_trigger` sem gatilho nasce 1 `MEDIUM`; duplicata de 3 dias consolida em
+  **1 aberto**; ao criar o gatilho `update_updated_at_column()` a rodada seguinte deixa **0 abertos**.
+- **Lenta** -- hotspot real (role `authenticated`, `calls=50`, `mean=550,6 ms`, fora das exclusoes do filtro):
+  `prova 1 ok` **e** `prova 2 ok` -- antes a prova 2 era pulada por falta de hotspot.
+
+### O corte de query lenta mede 0 hoje -- e isso fecha os 6 alertas abertos
+
+`select count(*) from scan_slow_query_hotspots()` = **0** com `pg_stat_statements` em 405 linhas e 56 queries com
+`calls >= 50`: nao e instrumentacao vazia (por isso a guarda `v_medido` importa), e `stats_reset = 14/12 05:00`.
+Nenhum dos 6 alertas abertos de `slow_query_hotspot` corresponde a query medida hoje -- a query parou de ser lenta,
+entao a primeira rodada da #1204 fecha os 6. Consequencia a acompanhar: com reset de estatistica diario a janela de
+medicao e curta, entao um hotspot pode fechar e reabrir no dia seguinte sem que nada tenha mudado no codigo.
