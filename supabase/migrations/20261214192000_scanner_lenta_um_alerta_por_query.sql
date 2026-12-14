@@ -45,8 +45,14 @@ DECLARE
   v_dedupe_key text;
   v_existente uuid;
   v_atualizados int := 0;
+  v_achados int := 0;
+  v_medido boolean := false;
   v_vistas text[] := ARRAY[]::text[];
 BEGIN
+  -- Reset de pg_stat_statements (ou coleta ainda vazia) deixa a tabela sem linha:
+  -- a rodada nao mediu nada e fechar alerta por ausencia seria falso positivo.
+  SELECT count(*) > 0 INTO v_medido FROM extensions.pg_stat_statements;
+
   FOR rec IN
     SELECT
       s.queryid,
@@ -78,6 +84,7 @@ BEGIN
 
     v_dedupe_key := 'slow_query:' || rec.queryid::text;
     v_vistas := v_vistas || v_dedupe_key;
+    v_achados := v_achados + 1;
 
     SELECT a.id INTO v_existente
       FROM public.system_alerts a
@@ -153,7 +160,10 @@ BEGIN
     RETURN NEXT;
   END LOOP;
 
-  -- Query que nao voltou ao corte: deixou de ser lenta.
+  -- Query que nao voltou ao corte: deixou de ser lenta. So fecha se a rodada
+  -- mediu de verdade (v_medido) e se nao bateu no LIMIT 20 -- senao as queries
+  -- fora das 20 primeiras seriam fechadas a cada rodada.
+  IF v_medido AND v_achados < 20 THEN
   UPDATE public.system_alerts a
      SET resolved_at = now(),
          metadata = a.metadata || jsonb_build_object(
@@ -165,10 +175,14 @@ BEGIN
    WHERE a.alert_type = 'slow_query_hotspot'
      AND a.resolved_at IS NULL
      AND NOT ((a.metadata->>'dedupe_key') = ANY (v_vistas));
+  END IF;
 
   RETURN;
 END;
 $function$;
+
+comment on function public.scan_slow_query_hotspots() is
+'Um alerta aberto por queryid: reencontrado e atualizado no lugar (sem linha nova a cada janela de dedupe), e fechado sozinho quando a query sai do limiar. Roda em run_all_health_scans.';
 
 revoke execute on function public.scan_slow_query_hotspots() from public, anon, authenticated;
 grant execute on function public.scan_slow_query_hotspots() to service_role;
