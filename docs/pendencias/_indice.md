@@ -485,10 +485,18 @@ A leitura anterior ("o spot-api está parado por credencial/sessão inválida") 
 | o alerta `[spot-api] spot-api falhou` de 13/12 06:00 **não** é do job 121 | o job 121 roda `:00`/`:30` e não disparou às 06:00 (as rodadas das 05:50/06:20 existem). 06:00 é o horário do job **170**, que chama `spot-api` com `syncCatalog` — ação que a INT-01 removeu (catálogo agora vem do Gifts). A edge responde `400 Ação inválida` e isso vira `logger.error` |
 | erro anterior `Invalid session.` | `system_alerts` 05/12 10:00 e 06/12 03:01, `occurrences 2` — já resolvidos pelo fluxo de reautenticação (`getToken(forceNew)`) |
 
-**Pendente de decisão técnica (não é trabalho perdido de agente):** algum job/rotina fora do repo continua chamando
-`spot-api` às 06:00 com ação inexistente; enquanto isso, todo dia 06:00 nasce um `SYSTEM_ERROR` falso que mascara erro
-real. A tela `/catalogo-spot` ("Espelho de pedidos sincronizado") está vazia porque a conta SPOT não tem pedido no
-retorno `Status: ALL` — não por falha de leitura.
+**O disparo das 06:00 sem chamador no repo CESSOU (medido em 14/12/2026).** O que existia era: job `170` é
+`sincronizar-produtos-gifts` e chama a edge do Gifts (`_invoke_sincronizar_produtos_gifts()`, sem argumentos, ACL
+exclusiva `postgres`+`service_role`), não o `spot-api`; logo o `400` de ação inexistente vinha de rotina **fora** do
+repositório, que deixou de chamar. Evidência: `system_alerts` daquele tipo tem **uma única linha** (`fbc3cb2d…`,
+criada 13/12 06:00:48, `occurrences 1`, `last_seen` 13/12 06:00:48) e ela foi auto-fechada em 14/12 06:15 — sem
+reincidência nem incremento de `occurrences` na rodada das 06:00 de 14/12. Se voltar, o sinal é `occurrences` subindo
+com `last_seen` novo, não alerta novo.
+
+Nota de diagnóstico: `net._http_response` guarda ~6 h (medido em 14/12 13:30: 459 linhas entre 07:30 e 13:29), então
+janela antiga não se confere ali — `system_alerts`/`audit_logs` são a trilha durável. A tela `/catalogo-spot`
+("Espelho de pedidos sincronizado") está vazia porque a conta SPOT não tem pedido no retorno `Status: ALL` — não por
+falha de leitura.
 
 ## Revalidacao de `docs/prod-readiness.md` (14/12/2026)
 
