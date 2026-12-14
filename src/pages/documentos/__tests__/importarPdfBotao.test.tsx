@@ -19,6 +19,10 @@ vi.mock("@/lib/feedbackToast", () => ({
   toast: { success: vi.fn(), info: vi.fn(), error: vi.fn(), warning: vi.fn() },
 }));
 
+vi.mock("@/features/auth", () => ({
+  useAuth: () => ({ hasRole: () => false }),
+}));
+
 describe("DocumentosFiscais - 'Importar PDF (IA)' abre o seletor de arquivo", () => {
   it("o texto do botao fica dentro do <label> do input, sem <button> interativo no meio", () => {
     render(

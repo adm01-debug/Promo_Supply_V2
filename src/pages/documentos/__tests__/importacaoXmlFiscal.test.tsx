@@ -31,6 +31,10 @@ vi.mock("@/lib/feedbackToast", () => ({
   toast: { success: vi.fn(), info: vi.fn(), error: vi.fn(), warning: vi.fn() },
 }));
 
+vi.mock("@/features/auth", () => ({
+  useAuth: () => ({ hasRole: () => false }),
+}));
+
 const CHAVE = "3".repeat(44);
 
 const xmlCompleto = `<?xml version="1.0"?><nfeProc><NFe><infNFe Id="NFe${CHAVE}"><ide><nNF>12345</nNF><serie>1</serie><dhEmi>2026-01-15T10:00:00-03:00</dhEmi></ide><emit><CNPJ>12345678000190</CNPJ></emit><total><ICMSTot><vNF>1500.50</vNF><vProd>1400.00</vProd></ICMSTot></total></infNFe></NFe></nfeProc>`;

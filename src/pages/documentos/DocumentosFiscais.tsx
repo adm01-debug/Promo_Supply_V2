@@ -5,11 +5,12 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FileText, Upload, CheckCircle, XCircle, Clock, Search, AlertTriangle, FileCheck, BrainCircuit, Loader2, ExternalLink, ClipboardCheck } from "lucide-react";
+import { FileText, Upload, CheckCircle, XCircle, Clock, Search, AlertTriangle, FileCheck, BrainCircuit, Loader2, ExternalLink, ClipboardCheck, ShieldCheck } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { toast } from "@/lib/feedbackToast";
+import { useAuth } from "@/features/auth";
 import { formatCurrency, formatDate } from '@/lib/utils';
 import { logger } from "@/lib/logger";
 import { conciliarNotaComPedido, resolverFornecedorPorCnpj } from "./conciliacaoFiscal";
@@ -40,6 +41,8 @@ const DocumentosFiscais = () => {
   const [search, setSearch] = useState("");
   const [emRevisao, setEmRevisao] = useState<Database["public"]["Tables"]["fiscal_documents"]["Row"] | null>(null);
   const queryClient = useQueryClient();
+  const { hasRole } = useAuth();
+  const podeManifestar = hasRole(["admin", "finance", "buyer"]);
 
   const { data: documents, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["fiscal-documents"],
@@ -271,6 +274,58 @@ const DocumentosFiscais = () => {
     onError: () => toast.error("Erro na conciliação"),
   });
 
+  // Ultimo evento de manifestacao (SEFAZ) por documento, para nao reenviar a
+  // mesma nota e para mostrar o resultado real (fiscal-orchestrator grava em
+  // fiscal_events; manifestacao nao tem coluna propria em fiscal_documents).
+  const { data: manifestacoes } = useQuery({
+    queryKey: ["fiscal-manifestacoes"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("fiscal_events")
+        .select("document_id, status, created_at")
+        .eq("action", "manifest")
+        .order("created_at", { ascending: false })
+        .limit(500);
+      if (error) throw error;
+      const porDocumento = new Map<string, string>();
+      for (const evento of data) {
+        if (evento.document_id && !porDocumento.has(evento.document_id)) {
+          porDocumento.set(evento.document_id, evento.status);
+        }
+      }
+      return porDocumento;
+    },
+    enabled: podeManifestar,
+  });
+
+  const manifestarMutation = useMutation({
+    mutationFn: async (doc: Database["public"]["Tables"]["fiscal_documents"]["Row"]) => {
+      if (!doc.chave_acesso) throw new Error("Nota sem chave de acesso: não dá para manifestar.");
+      const { data, error } = await supabase.functions.invoke("fiscal-orchestrator", {
+        body: {
+          action: "manifest",
+          type: "NFE",
+          document_id: doc.id,
+          payload: { chave_acesso: doc.chave_acesso, evento: "ciencia" },
+        },
+      });
+      if (error) throw error;
+      return data as { success?: boolean; message?: string };
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["fiscal-manifestacoes"] });
+      if (data?.success) {
+        toast.success("Ciência da operação enviada à SEFAZ.");
+      } else {
+        toast.warning(data?.message || "Manifestação registrada como pendente: sem confirmação da SEFAZ.");
+      }
+    },
+    onError: (err: unknown) => {
+      const message = err instanceof Error ? err.message : "Erro desconhecido";
+      toast.error("Erro ao manifestar: " + message);
+    },
+  });
+
   const abrirArquivo = async (caminho: string) => {
     try {
       const href = await resolveStoredFileUrl("fiscal-documents", caminho);
@@ -444,6 +499,24 @@ const DocumentosFiscais = () => {
                           <Button size="sm" variant="outline" onClick={() => reconcileMutation.mutate(doc.id)}>
                             Conciliar
                           </Button>
+                        )}
+                        {podeManifestar && doc.chave_acesso && manifestacoes?.get(doc.id) !== "sent" && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={manifestarMutation.isPending && manifestarMutation.variables?.id === doc.id}
+                            onClick={() => manifestarMutation.mutate(doc)}
+                          >
+                            {manifestarMutation.isPending && manifestarMutation.variables?.id === doc.id ? (
+                              <Loader2 className="h-4 w-4 mr-1 animate-spin" aria-hidden="true" />
+                            ) : (
+                              <ShieldCheck className="h-4 w-4 mr-1" aria-hidden="true" />
+                            )}
+                            Manifestar
+                          </Button>
+                        )}
+                        {podeManifestar && doc.chave_acesso && manifestacoes?.get(doc.id) === "sent" && (
+                          <Badge variant="secondary">Manifestada</Badge>
                         )}
                       </div>
                     </TableCell>

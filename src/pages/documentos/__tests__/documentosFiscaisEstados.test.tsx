@@ -28,6 +28,10 @@ vi.mock("@/lib/feedbackToast", () => ({
   toast: { success: vi.fn(), info: vi.fn(), error: vi.fn(), warning: vi.fn() },
 }));
 
+vi.mock("@/features/auth", () => ({
+  useAuth: () => ({ hasRole: () => false }),
+}));
+
 const renderizar = () =>
   render(
     <MemoryRouter>
