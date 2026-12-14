@@ -186,8 +186,13 @@ describe('calcularRotuloAlcadaDD135', () => {
   });
 
   it('faixa do coordenador nao exige cotacao, contagem real nao muda o rotulo', () => {
-    expect(calcularRotuloAlcadaDD135(5000, { cotacoesAnexadas: 0 }))
+    expect(calcularRotuloAlcadaDD135(7000, { cotacoesAnexadas: 0 }))
       .toBe('Alçada DD-135: Coordenador de Compras');
+  });
+
+  it('faixa assistente+coordenador (ate R$ 5.000) nao exige cotacao', () => {
+    expect(calcularRotuloAlcadaDD135(5000, { cotacoesAnexadas: 0 }))
+      .toBe('Alçada DD-135: Assistente + Coordenador de Compras');
   });
 
   it('fornecedor nao homologado passa a ser representavel', () => {
