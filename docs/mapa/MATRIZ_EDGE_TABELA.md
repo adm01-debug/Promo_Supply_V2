@@ -130,3 +130,4 @@
 | `_shared/security.ts` | `user_tenants` |
 | `_shared/telemetry.ts` | `telemetry_logs` |
 | `_shared/xbz_auth.ts` | `user_roles`, `user_tenants`, `xbz_carrinho_log`, `xbz_credentials` |
+| `_shared/zappMensagens.ts` | `profiles` |
