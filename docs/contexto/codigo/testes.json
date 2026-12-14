@@ -1084,11 +1084,11 @@
   {
    "arquivo": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
    "tipo": "unit",
-   "linhas": 198,
+   "linhas": 203,
    "testa": [
     "src/components/compras/pending-approvals/pendingApprovalsData.ts"
    ],
-   "casos": 28
+   "casos": 29
   },
   {
    "arquivo": "src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts",
@@ -1403,11 +1403,11 @@
   {
    "arquivo": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
    "tipo": "unit",
-   "linhas": 301,
+   "linhas": 318,
    "testa": [
     "src/features/aprovacoes/alcadaSolicitacao.ts"
    ],
-   "casos": 36
+   "casos": 38
   },
   {
    "arquivo": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2eba0733df` · branch `main` · 2026-12-14 20:20 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2fec7a5242` · branch `main` · 2026-12-14 20:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -667,7 +667,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webauthn_credentials` | `created_at` | default now() |
 | `webauthn_credentials` | `updated_at` | default now() |
 | `webauthn_challenges` | `id` | PK; default gen_random_uuid() |
-| … +1127 linhas — lista completa em `context.json` | | |
+| … +1129 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1322,8 +1322,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | BucketVencimento | vencido \| vence_1d \| vence_7d \| vence_30d \| ok \| sem_prazo | `src/components/security/secretRotation.ts` |
 | CelebrationType | success \| achievement \| milestone \| streak \| level-up \| purchase \| savings \| record \| first-time | `src/components/ui/celebration-particles.tsx` |
 | StatusType | pending \| processing \| approved \| completed \| cancelled \| error \| warning \| info \| draft \| active \| inactive \| success \| neutral | `src/components/ui/indicators/StatusIndicator.tsx` |
-| PapelAprovadorCompra | coordenador_compras \| diretor \| socio | `src/features/aprovacoes/alcadaSolicitacao.ts` |
-| MotivoDaAlcada | ate_limite_auto_aprovacao \| evento_ate_limite \| pedido_repetido_preco_estavel \| faixa_coordenador \| faixa_coordenador_e_diretor \| acima_do_limite_do_diretor | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| PapelAprovadorCompra | assistente \| coordenador_compras \| diretor | `src/features/aprovacoes/alcadaSolicitacao.ts` |
+| MotivoDaAlcada | ate_limite_auto_aprovacao \| evento_ate_limite \| pedido_repetido_preco_estavel \| faixa_assistente_e_coordenador \| faixa_coordenador \| faixa_coordenador_e_diretor \| acima_do_limite_do_diretor | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | DecisaoSolicitacao | aprovada \| rejeitada | `src/features/aprovacoes/decidirSolicitacao.ts` |
 | AppRole | admin \| coordinator \| buyer \| finance \| viewer \| supplier | `src/features/auth/types/authRoles.ts` |
 | SearchCategory | all \| pages \| solicitacoes \| pedidos \| fornecedores \| pagamentos \| contratos | `src/features/layout/components/search/searchConfig.ts` |
@@ -2801,7 +2801,7 @@ _nenhum item encontrado_
 | `values (current_database(), 1, v_bytes - 200::bigint*1024*1024, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `values (current_database(), 1, v_bytes, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `and s.created_at < now() - interval '24 hours'` | `supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql` |
-| … +53 linhas — lista completa em `context.json` | |
+| … +55 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -3249,7 +3249,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `coordinator` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 
-## K. Testes como especificação (5732 testes em 514 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5735 testes em 514 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3267,8 +3267,8 @@ _nenhum item encontrado_
 | `src/tests/spot/spotApi.test.ts` | 48 | parseSpotDecimal · converte vírgula decimal (HandlingCosts  · aceita número e string com espaços · devolve null para vazio ou inválido … |
 | `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 47 | o registro tem os 35 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
 | `src/lib/__tests__/exportData.test.ts` | 46 | formatCurrency · formats a positive number with R$ · formats zero · returns empty string for NaN … |
+| `src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts` | 45 | alcada da solicitacao - faixas por valor · R$ 2.500,00 (borda) aprova sozinha, registra e avisa o Coordenador · valor pequeno (R$ 0,01) tambem aprova sozinho · R$ 2.500,01 passa para Assistente + Coordenador (ate R$ 5.000), que sobe ao diretor em 4 h … |
 | `src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts` | 45 | getStatusLabel · maps %s → %s · returns the raw status for unknown values · returns empty string for empty input … |
-| `src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts` | 43 | alcada da solicitacao - faixas por valor · R$ 2.500,00 (borda) aprova sozinha, registra e avisa o Coordenador · valor pequeno (R$ 0,01) tambem aprova sozinho · R$ 2.500,01 passa para o Coordenador de Compras, que sobe ao diretor em 4 h … |
 | `src/components/animations/__tests__/motionVariants.test.ts` | 39 | fadeInVariants · has hidden state with opacity 0 and y offset · has visible state with opacity 1 and y 0 · scaleVariants … |
 | `src/pages/admin/__tests__/alertRunbooks.test.ts` | 38 | getRunbook · returns generic runbook for null · returns generic runbook for undefined · returns generic runbook for empty string … |
 | `src/features/solicitacoes/schemas/__tests__/solicitacao.schemas.test.ts` | 37 | SolicitacaoStatusSchema · has exactly 7 valid status values · rejects unknown status · rejects empty string … |
@@ -3277,9 +3277,9 @@ _nenhum item encontrado_
 | `src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts` | 37 | fornecedorHelpers · adaptToLegacy · maps id correctly · uses nome_fantasia when present … |
 | `src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts` | 37 | objetoDoSnapshot · aceita objeto · recusa null, array, numero e string · acaoDaLinha … |
 | `src/components/pagamentos/__tests__/applyAdvancedFilters.test.ts` | 36 | applyAdvancedFilters — no filters · returns all items when all filters are default · returns empty array when input is empty · applyAdvancedFilters — search filter … |
+| `src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts` | 33 | getTimeStatus · returns  · returns text-destructive color for overdue · returns bg-destructive bgColor for overdue … |
 | `src/pages/admin/__tests__/usuariosAdmin.test.ts` | 33 | montarUsuarios · junta perfil, papel e estado, e ordena por nome · sem resposta da edge de status, o estado e desconhecido, nunca  · papel legado duplicado mostra o de maior privilegio; papel fora do enum e ignorado … |
 | `src/pages/compliance/__tests__/complianceHelpers.test.ts` | 33 | actionTypeLabels · has entries for warning, standard_fine, double_fine, temp_block, permanent_block · each entry has label, color, and icon · warning label is  … |
-| `src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts` | 32 | getTimeStatus · returns  · returns text-destructive color for overdue · returns bg-destructive bgColor for overdue … |
 | `src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts` | 32 | SUPPLIER_COLORS · has 6 supplier entries · all values are non-empty strings · SUPPLIER_PALETTE … |
 | `src/features/auth/schemas/__tests__/auth.schemas.test.ts` | 32 | RegimeTributarioSchema · accepts simples_nacional · accepts lucro_presumido · accepts lucro_real … |
 | `src/features/layout/transitions/__tests__/config.test.ts` | 32 | DEFAULT_TRANSITION · is  · is a string · ROUTE_OVERRIDES … |
@@ -3700,7 +3700,6 @@ _nenhum item encontrado_
 | acima de R$ 50.000         Coordenador + diretor, com no minimo 3 cotacoes anexadas | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | Fornecedor nao homologado: segue a regra existente (DD-43) e nao e decidido aqui. | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | Sem resposta do Coordenador neste prazo, sobe ao diretor. */ | `src/features/aprovacoes/alcadaSolicitacao.ts` |
-| Sem resposta de Coordenador + diretor neste prazo, sobe ao socio. */ | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | Compra de evento (limite proprio de auto-aprovacao). */ | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | Fornecedor homologado? Nao homologado segue a regra DD-43 (nao decidida aqui). */ | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | DD-135 nao define subida por prazo acima de R$ 50.000. | `src/features/aprovacoes/alcadaSolicitacao.ts` |
@@ -3900,4 +3899,5 @@ _nenhum item encontrado_
 | * Devolve a mensagem de recusa, ou `null` quando o arquivo cabe no limite. | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | grande: `NaN <= limite` é `false`, e sem esta guarda o upload era recusado com | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | dia 10 nao pode ser recusada como "futura" no dia 10. | `src/pages/documentos/revisaoFiscal.ts` |
-| … +199 linhas — lista completa em `context.json` | |
+| do solicitante, nao preco negociado, e servia apenas de fallback. | `src/pages/gerar-ordem/GerarOrdem.tsx` |
+| … +198 linhas — lista completa em `context.json` | |

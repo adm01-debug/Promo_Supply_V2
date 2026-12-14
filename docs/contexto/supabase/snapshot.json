@@ -35883,9 +35883,13 @@
             {
               "file": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "170:sincronizar-produtos-gifts"
           ],
@@ -35920,9 +35924,13 @@
             {
               "file": "supabase/migrations/20261206181000_fornecedores_sync_singu_cron.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "169:sincronizar-fornecedores-singu"
           ],
@@ -36388,9 +36396,13 @@
             {
               "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -36427,9 +36439,17 @@
             {
               "file": "supabase/migrations/20261212140000_singu_inativacao_sem_reupsert.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213220000_espelhos_sem_execute_para_api.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -38734,9 +38754,13 @@
             {
               "file": "supabase/migrations/20261213170000_cron_watchdog_171b_folga_periodo_1_5.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 15,
           "cron": [
             "123:cron-watchdog-15min"
           ],
@@ -38996,9 +39020,13 @@
             {
               "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -39027,8 +39055,13 @@
       {
         "args": "p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -39065,9 +39098,13 @@
             {
               "file": "supabase/migrations/20261211160000_promo_eventos.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -39096,8 +39133,13 @@
       {
         "args": "p_evento_id uuid, p_destino text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -39126,8 +39168,13 @@
       {
         "args": "p_destino text, p_de timestamp with time zone, p_ate timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -39156,8 +39203,13 @@
       {
         "args": "p_evento_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -39190,9 +39242,13 @@
             {
               "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41476,9 +41532,13 @@
             {
               "file": "supabase/migrations/20261206310000_produtos_sync_gifts_cron.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -41511,9 +41571,13 @@
             {
               "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -42118,9 +42182,13 @@
             {
               "file": "supabase/migrations/20261213190000_solicitacao_produto_sku_compra_emitida.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -42779,9 +42847,13 @@
             {
               "file": "supabase/migrations/20261213170000_cron_watchdog_171b_folga_periodo_1_5.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.cron_watchdog"
@@ -43856,9 +43928,13 @@
             {
               "file": "supabase/migrations/20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [
             "127:security-definer-drift-daily"
           ],

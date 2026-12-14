@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2eba0733dfc58fc469410fff7898a7e6248b68e4",
+  "sha": "2fec7a5242949cce67bee66c501ea541091e2faa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-14 20:20 UTC",
-  "files_total": 2203,
-  "code_files": 2011,
-  "code_lines": 322008,
+  "generated_at": "2026-12-14 20:45 UTC",
+  "files_total": 2208,
+  "code_files": 2016,
+  "code_lines": 322807,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "e47821236c1e9861",
+ "facts_hash": "2cb0c2a58fea1296",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 687,
-   ".sql": 630,
+   ".sql": 635,
    ".tsx": 612,
    ".mjs": 74,
    ".py": 5,
@@ -12815,7 +12815,10 @@
       "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint produto_personalizacoes_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT",
+     "constraint produto_personalizacoes_produto_id_fkey FOREIGN KEY (produto_id) REFERENCES public.produtos(id) ON UPDATE CASCADE ON DELETE CASCADE"
+    ],
     "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql",
     "comment": "Copia das tecnicas de personalizacao disponiveis por produto. Fonte: print_area_techniques + tabela_preco_gravacao_oficial do Promo Gifts V4.",
     "origin": "migration"
@@ -29002,6 +29005,11 @@
    "supabase/migrations/20261213170000_cron_watchdog_171b_folga_periodo_1_5.sql",
    "supabase/migrations/20261213180000_compra_emitida_e_origem_solicitacao.sql",
    "supabase/migrations/20261213190000_solicitacao_produto_sku_compra_emitida.sql",
+   "supabase/migrations/20261213220000_espelhos_sem_execute_para_api.sql",
+   "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql",
+   "supabase/migrations/20261213260000_app_role_diretor_assistente.sql",
+   "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+   "supabase/migrations/20261214180000_produto_personalizacoes_fk_acao_explicita.sql",
    "supabase/migrations/20261214190000_scanner_fk_atualiza_e_fecha_alerta_resolvido.sql",
    "supabase/migrations/20261214191000_scanner_higiene_fecha_alerta_de_tabela_consertada.sql",
    "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
@@ -34926,6 +34934,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "cron_watchdog",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cron_watchdog",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "aplicar_espelho_singu_fornecedores",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_espelho_singu_fornecedores",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "scan_fk_without_cascade",
     "objkind": "function",
@@ -36318,6 +36358,14 @@
    {
     "src": "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql",
     "stmt": "execute format('alter table public.%I validate constraint %I', r.tabela, r.conname);"
+   },
+   {
+    "src": "supabase/migrations/20261213220000_espelhos_sem_execute_para_api.sql",
+    "stmt": "EXECUTE format('REVOKE ALL ON FUNCTION %s FROM PUBLIC, anon, authenticated', v_fn);"
+   },
+   {
+    "src": "supabase/migrations/20261213220000_espelhos_sem_execute_para_api.sql",
+    "stmt": "EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO service_role', v_fn);"
    },
    {
     "src": "supabase/rollbacks/20261126164500_revert_fks_aprovador_auth_users.sql",
@@ -40118,7 +40166,7 @@
   {
    "module": "src/components",
    "files": 368,
-   "lines": 64706,
+   "lines": 64711,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -40341,7 +40389,7 @@
   {
    "module": "src/features/aprovacoes",
    "files": 9,
-   "lines": 1150,
+   "lines": 1189,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -41845,8 +41893,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 512,
-   "lines": 56882,
+   "files": 517,
+   "lines": 57637,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -46930,12 +46978,12 @@
    {
     "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
     "name": "PapelAprovadorCompra",
-    "values": "coordenador_compras | diretor | socio"
+    "values": "assistente | coordenador_compras | diretor"
    },
    {
     "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
     "name": "MotivoDaAlcada",
-    "values": "ate_limite_auto_aprovacao | evento_ate_limite | pedido_repetido_preco_estavel | faixa_coordenador | faixa_coordenador_e_diretor | acima_do_limite_do_diretor"
+    "values": "ate_limite_auto_aprovacao | evento_ate_limite | pedido_repetido_preco_estavel | faixa_assistente_e_coordenador | faixa_coordenador | faixa_coordenador_e_diretor | acima_do_limite_do_diretor"
    },
    {
     "file": "src/features/aprovacoes/decidirSolicitacao.ts",
@@ -51193,10 +51241,6 @@
    {
     "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
     "text": "Sem resposta do Coordenador neste prazo, sobe ao diretor. */"
-   },
-   {
-    "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
-    "text": "Sem resposta de Coordenador + diretor neste prazo, sobe ao socio. */"
    },
    {
     "file": "src/features/aprovacoes/alcadaSolicitacao.ts",
@@ -58666,6 +58710,16 @@
     "table": "produto_personalizacoes",
     "column": "updated_at",
     "rule": "default now()"
+   },
+   {
+    "table": "produto_personalizacoes",
+    "column": "(tabela)",
+    "rule": "constraint produto_personalizacoes_organization_id_fkey FOREIGN KEY (organization_id) REFERENCES public.organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT"
+   },
+   {
+    "table": "produto_personalizacoes",
+    "column": "(tabela)",
+    "rule": "constraint produto_personalizacoes_produto_id_fkey FOREIGN KEY (produto_id) REFERENCES public.produtos(id) ON UPDATE CASCADE ON DELETE CASCADE"
    },
    {
     "table": "evento_destinos",
@@ -70774,6 +70828,14 @@
     "line": "AND created_at < now() - interval '2 hours';"
    },
    {
+    "file": "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql",
+    "line": "AND created_at < now() - interval '2 hours';"
+   },
+   {
+    "file": "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql",
+    "line": "AND v_hb_job_run > now() - interval '30 minutes' THEN"
+   },
+   {
     "file": "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
     "line": "now() - interval '30 hours')"
    },
@@ -74195,6 +74257,10 @@
    },
    {
     "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
+    "name": "faixa assistente+coordenador (ate R$ 5.000) nao exige cotacao"
+   },
+   {
+    "file": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
     "name": "fornecedor nao homologado passa a ser representavel"
    },
    {
@@ -76071,7 +76137,15 @@
    },
    {
     "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
-    "name": "R$ 2.500,01 passa para o Coordenador de Compras, que sobe ao diretor em 4 h"
+    "name": "R$ 2.500,01 passa para Assistente + Coordenador (ate R$ 5.000), que sobe ao diretor em 4 h"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "R$ 5.000,00 (borda) ainda e Assistente + Coordenador"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    "name": "R$ 5.000,01 passa a ser so do Coordenador (assistente nao atua mais acima disto)"
    },
    {
     "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
@@ -76079,7 +76153,7 @@
    },
    {
     "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
-    "name": "R$ 10.000,01 exige Coordenador + diretor, que sobe ao socio em 12 h"
+    "name": "R$ 10.000,01 exige Coordenador + diretor; diretor e o teto, nao sobe mais"
    },
    {
     "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
@@ -76179,7 +76253,7 @@
    },
    {
     "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
-    "name": "faixa Coordenador + diretor: 11 h 59 min nao sobe; 12 h exatas sobe ao socio"
+    "name": "faixa Coordenador + diretor nao escala por prazo (diretor e o teto)"
    },
    {
     "file": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
@@ -105744,13 +105818,13 @@
   "roles": [
    "admin",
    "approver",
+   "assistente",
    "buyer",
    "c",
    "coordenador_compras",
    "coordinator",
    "diretor",
    "finance",
-   "socio",
    "supplier",
    "viewer"
   ],
@@ -114299,6 +114373,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "cron_watchdog",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cron_watchdog",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "aplicar_espelho_singu_fornecedores",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "aplicar_espelho_singu_fornecedores",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "scan_fk_without_cascade",
     "objkind": "function",
@@ -117819,6 +117925,13 @@
     "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.%I validate constraint %I', r.tabela, r.conname);`",
     "where": [
      "supabase/migrations/20261208200000_valida_fk_e_resolve_tenant_zero.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
+    "msg": "2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `EXECUTE format('REVOKE ALL ON FUNCTION %s FROM PUBLIC, anon, authenticated', v_fn);` · `EXECUTE format('GRANT EXECUTE ON FUNCTION %s TO service_role', v_fn);`",
+    "where": [
+     "supabase/migrations/20261213220000_espelhos_sem_execute_para_api.sql"
     ]
    },
    {
@@ -126594,7 +126707,7 @@
   },
   "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts": {
    "path": "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-   "lines": 198,
+   "lines": 203,
    "is_test": true,
    "tests": [
     "getTimeStatus",
@@ -126628,6 +126741,7 @@
     "valor alto com 3 cotacoes reais: nao acusa falta",
     "valor alto com 1 cotacao real: acusa que faltam 2",
     "faixa do coordenador nao exige cotacao, contagem real nao muda o rotulo",
+    "faixa assistente+coordenador (ate R$ 5.000) nao exige cotacao",
     "fornecedor nao homologado passa a ser representavel"
    ]
   },
@@ -129800,7 +129914,7 @@
   },
   "src/features/aprovacoes/alcadaSolicitacao.ts": {
    "path": "src/features/aprovacoes/alcadaSolicitacao.ts",
-   "lines": 237,
+   "lines": 259,
    "exports": [
     "type PapelAprovadorCompra",
     "const ALCADA_SOLICITACAO_DD135",
@@ -129818,11 +129932,11 @@
    "enums": [
     {
      "name": "PapelAprovadorCompra",
-     "values": "coordenador_compras | diretor | socio"
+     "values": "assistente | coordenador_compras | diretor"
     },
     {
      "name": "MotivoDaAlcada",
-     "values": "ate_limite_auto_aprovacao | evento_ate_limite | pedido_repetido_preco_estavel | faixa_coordenador | faixa_coordenador_e_diretor | acima_do_limite_do_diretor"
+     "values": "ate_limite_auto_aprovacao | evento_ate_limite | pedido_repetido_preco_estavel | faixa_assistente_e_coordenador | faixa_coordenador | faixa_coordenador_e_diretor | acima_do_limite_do_diretor"
     }
    ],
    "rule_comments": [
@@ -129831,7 +129945,6 @@
     "acima de R$ 50.000         Coordenador + diretor, com no minimo 3 cotacoes anexadas",
     "Fornecedor nao homologado: segue a regra existente (DD-43) e nao e decidido aqui.",
     "Sem resposta do Coordenador neste prazo, sobe ao diretor. */",
-    "Sem resposta de Coordenador + diretor neste prazo, sobe ao socio. */",
     "Compra de evento (limite proprio de auto-aprovacao). */",
     "Fornecedor homologado? Nao homologado segue a regra DD-43 (nao decidida aqui). */",
     "DD-135 nao define subida por prazo acima de R$ 50.000.",
@@ -129980,15 +130093,17 @@
   },
   "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts": {
    "path": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
-   "lines": 301,
+   "lines": 318,
    "is_test": true,
    "tests": [
     "alcada da solicitacao - faixas por valor",
     "R$ 2.500,00 (borda) aprova sozinha, registra e avisa o Coordenador",
     "valor pequeno (R$ 0,01) tambem aprova sozinho",
-    "R$ 2.500,01 passa para o Coordenador de Compras, que sobe ao diretor em 4 h",
+    "R$ 2.500,01 passa para Assistente + Coordenador (ate R$ 5.000), que sobe ao diretor em 4 h",
+    "R$ 5.000,00 (borda) ainda e Assistente + Coordenador",
+    "R$ 5.000,01 passa a ser so do Coordenador (assistente nao atua mais acima disto)",
     "R$ 10.000,00 (borda) ainda e so do Coordenador",
-    "R$ 10.000,01 exige Coordenador + diretor, que sobe ao socio em 12 h",
+    "R$ 10.000,01 exige Coordenador + diretor; diretor e o teto, nao sobe mais",
     "R$ 50.000,00 (borda) ainda nao exige cotacoes",
     "R$ 50.000,01 exige Coordenador + diretor e no minimo 3 cotacoes anexadas",
     "acima de R$ 50.000 com %s cotacao(oes) anexada(s) faltam %i",
@@ -130013,7 +130128,7 @@
     "valor invalido ainda e reportado como invalido antes da DD-43",
     "alcada da solicitacao - para quem sobe e quando",
     "faixa do Coordenador: 3 h 59 min ainda nao sobe; 4 h exatas sobe ao diretor",
-    "faixa Coordenador + diretor: 11 h 59 min nao sobe; 12 h exatas sobe ao socio",
+    "faixa Coordenador + diretor nao escala por prazo (diretor e o teto)",
     "fluxo ja respondido nunca sobe, mesmo vencido o prazo",
     "auto-aprovada, acima de R$ 50.000, valor invalido e DD-43 nao sobem por prazo",
     "alcada da solicitacao - valores moram num lugar so",
@@ -162000,6 +162115,30 @@
    "path": "supabase/migrations/20261213190000_solicitacao_produto_sku_compra_emitida.sql",
    "lines": 192
   },
+  "supabase/migrations/20261213220000_espelhos_sem_execute_para_api.sql": {
+   "path": "supabase/migrations/20261213220000_espelhos_sem_execute_para_api.sql",
+   "lines": 47
+  },
+  "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql": {
+   "path": "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql",
+   "lines": 474,
+   "temporal": [
+    "AND created_at < now() - interval '2 hours';",
+    "AND v_hb_job_run > now() - interval '30 minutes' THEN"
+   ]
+  },
+  "supabase/migrations/20261213260000_app_role_diretor_assistente.sql": {
+   "path": "supabase/migrations/20261213260000_app_role_diretor_assistente.sql",
+   "lines": 52
+  },
+  "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql": {
+   "path": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+   "lines": 122
+  },
+  "supabase/migrations/20261214180000_produto_personalizacoes_fk_acao_explicita.sql": {
+   "path": "supabase/migrations/20261214180000_produto_personalizacoes_fk_acao_explicita.sql",
+   "lines": 60
+  },
   "supabase/migrations/20261214190000_scanner_fk_atualiza_e_fecha_alerta_resolvido.sql": {
    "path": "supabase/migrations/20261214190000_scanner_fk_atualiza_e_fecha_alerta_resolvido.sql",
    "lines": 206
@@ -162790,10 +162929,51 @@
   }
  },
  "git": {
-  "sha": "2eba0733dfc58fc469410fff7898a7e6248b68e4",
+  "sha": "2fec7a5242949cce67bee66c501ea541091e2faa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "2fec7a5",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "chore(db): resgata o DDL de baseline SECURITY DEFINER e da FK de produto_personalizacoes (#1196, #1197) (#1209)",
+    "files": [
+     "docs/pendencias/_indice.md",
+     "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+     "supabase/migrations/20261214180000_produto_personalizacoes_fk_acao_explicita.sql"
+    ]
+   },
+   {
+    "sha": "4aef6aa",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(cron): vigia alerta job ativo que parou de disparar (resgata #1137) (#1186)",
+    "files": [
+     "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql"
+    ]
+   },
+   {
+    "sha": "3b33a5b",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): fecha EXECUTE de anon/authenticated na porta de escrita do espelho do Singu (#1199)",
+    "files": [
+     "supabase/migrations/20261213220000_espelhos_sem_execute_para_api.sql"
+    ]
+   },
+   {
+    "sha": "0618109",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(aprovacoes): papel diretor/assistente na alcada e diretor como teto (resgata #1183) (#1188)",
+    "files": [
+     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
+     "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+     "src/features/aprovacoes/alcadaSolicitacao.ts",
+     "supabase/migrations/20261213260000_app_role_diretor_assistente.sql"
+    ]
+   },
    {
     "sha": "2eba073",
     "date": "2026-12-14",
@@ -163040,59 +163220,44 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "e9456a6",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(sourcing): convidar fornecedor novo em evento de cotação já publicado (#1164)",
-    "files": [
-     "src/hooks/__tests__/useSourcingWorkflow.convidarFornecedor.test.tsx",
-     "src/hooks/useSourcingWorkflow.ts",
-     "src/pages/sourcing/RFxDetails.tsx",
-     "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx"
-    ]
-   },
-   {
-    "sha": "226f3af",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(pedidos): testes montam a pagina com o tour mockado (#1167)",
-    "files": [
-     "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
-     "src/pages/pedidos/__tests__/pedidosA11y.test.tsx",
-     "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx",
-     "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx"
-    ]
-   },
-   {
-    "sha": "afea861",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(busca): paginas visitadas entram nos recentes (#1166)",
-    "files": [
-     "docs/pendencias/_indice.md",
-     "src/features/layout/components/Breadcrumbs.tsx",
-     "src/features/layout/components/MainLayout.tsx",
-     "src/hooks/__tests__/useRecentlyViewed.sync.test.ts",
-     "src/hooks/useRecentlyViewed.ts"
-    ]
-   },
-   {
-    "sha": "e46550b",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(devolucoes): preview das fotos do defeito usa URL comprimida e revogada (#1165)",
-    "files": [
-     "docs/pendencias/_indice.md",
-     "src/pages/devolucoes/DevolucoesModals.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
-    18
+    17
+   ],
+   [
+    "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
+    2
+   ],
+   [
+    "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261214180000_produto_personalizacoes_fk_acao_explicita.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261213220000_espelhos_sem_execute_para_api.sql",
+    1
+   ],
+   [
+    "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
+    1
+   ],
+   [
+    "src/features/aprovacoes/alcadaSolicitacao.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261213260000_app_role_diretor_assistente.sql",
+    1
    ],
    [
     "supabase/migrations/20261214191000_scanner_higiene_fecha_alerta_de_tabela_consertada.sql",
@@ -163136,38 +163301,6 @@
    ],
    [
     "src/pages/documentos/__tests__/importarPdfBotao.test.tsx",
-    1
-   ],
-   [
-    "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
-    1
-   ],
-   [
-    "src/components/compras/PendingApprovalsList.tsx",
-    1
-   ],
-   [
-    "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-    1
-   ],
-   [
-    "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-    1
-   ],
-   [
-    "supabase/functions/punchout-encrypt/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/receive-os-sync/mapping.test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql",
     1
    ]
   ]

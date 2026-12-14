@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2eba0733dfc58fc469410fff7898a7e6248b68e4",
+  "commit": "2fec7a5242949cce67bee66c501ea541091e2faa",
   "branch": "main",
-  "data_commit": "2026-12-14T16:01:15-03:00",
+  "data_commit": "2026-12-14T17:06:31-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "2fec7a5",
+    "data": "2026-12-14",
+    "assunto": "chore(db): resgata o DDL de baseline SECURITY DEFINER e da FK de produto_personalizacoes (#1196, #1197) (#1209)"
+   },
+   {
+    "sha": "4aef6aa",
+    "data": "2026-12-14",
+    "assunto": "fix(cron): vigia alerta job ativo que parou de disparar (resgata #1137) (#1186)"
+   },
+   {
+    "sha": "3b33a5b",
+    "data": "2026-12-14",
+    "assunto": "fix(seguranca): fecha EXECUTE de anon/authenticated na porta de escrita do espelho do Singu (#1199)"
+   },
+   {
+    "sha": "0618109",
+    "data": "2026-12-14",
+    "assunto": "feat(aprovacoes): papel diretor/assistente na alcada e diretor como teto (resgata #1183) (#1188)"
+   },
    {
     "sha": "2eba073",
     "data": "2026-12-14",
@@ -111,33 +131,13 @@
     "sha": "5421296",
     "data": "2026-12-13",
     "assunto": "docs(pendencias): watchdog ja corrigido em producao e spot parado sem credencial (#1173)"
-   },
-   {
-    "sha": "eb7a673",
-    "data": "2026-12-13",
-    "assunto": "docs(pendencias): auditoria de cobertura das 109 PRs fechadas sem merge (#1172)"
-   },
-   {
-    "sha": "a495357",
-    "data": "2026-12-13",
-    "assunto": "fix(deploy): incluir security-event na lista do script manual de functions (#1171)"
-   },
-   {
-    "sha": "417f864",
-    "data": "2026-12-13",
-    "assunto": "docs(ledger): registrar kit de animacao orfao, hooks de formulario e limpeza de 14/12 (#1170)"
-   },
-   {
-    "sha": "b6615f0",
-    "data": "2026-12-13",
-    "assunto": "feat(sourcing): aviso ao fechar a aba com o RFx pela metade (#1169)"
    }
   ],
-  "arquivos_mudados_7d": 432,
+  "arquivos_mudados_7d": 437,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 296
+    "mudancas": 286
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -148,12 +148,12 @@
     "mudancas": 82
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 80
-   },
-   {
     "pasta": "src/features/layout",
     "mudancas": 79
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 76
    },
    {
     "pasta": "src/components/ui",
@@ -165,15 +165,11 @@
    },
    {
     "pasta": "docs/pendencias/_indice.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/pages/catalogo-xbz",
     "mudancas": 34
-   },
-   {
-    "pasta": "src/pages/historico",
-    "mudancas": 32
    },
    {
     "pasta": "src/components/security",
@@ -184,22 +180,26 @@
     "mudancas": 30
    },
    {
+    "pasta": "src/pages/historico",
+    "mudancas": 30
+   },
+   {
     "pasta": "src/pages/recebimento",
     "mudancas": 29
    },
    {
-    "pasta": "src/pages/pedidos",
-    "mudancas": 28
+    "pasta": "src/pages/catalogo-spot",
+    "mudancas": 27
    },
    {
-    "pasta": "src/components/pagamentos",
+    "pasta": "src/pages/cotacao",
     "mudancas": 27
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": "AGENTS.md",
@@ -242,10 +242,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "mudancas": 8
    },
@@ -258,15 +254,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "eslint.config.js",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/components/pagamentos/PagamentoDetailModal.tsx",
     "mudancas": 7
    },
    {
@@ -274,7 +262,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "eslint.config.js",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/pagamentos/PagamentoDetailModal.tsx",
     "mudancas": 6
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/licitacoes/Licitacoes.tsx",
+    "arquivo": "src/pages/recebimento/RecebimentoOffline.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/recebimento/RecebimentoOffline.tsx",
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2202,
+  "arquivos_total": 2207,
   "arquivos_codigo": 1380,
-  "linhas_codigo": 255179,
+  "linhas_codigo": 255223,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 110,
   "edge_functions": 47,
   "tabelas": 153,
-  "migrations": 512,
+  "migrations": 517,
   "cron_jobs": 93,
   "testes": 586,
   "workflows": 16,
@@ -436,11 +436,11 @@
   },
   "src/components": {
    "arquivos": 368,
-   "linhas": 64706
+   "linhas": 64711
   },
   "src/features": {
    "arquivos": 121,
-   "linhas": 15722
+   "linhas": 15761
   },
   "src/hooks": {
    "arquivos": 154,

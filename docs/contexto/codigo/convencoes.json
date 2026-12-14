@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "docs(pendencias): registra onde cada parte da 1195 vive e prova a absorcao pelo trio (#1208)",
-   "fix: scanner de higiene fecha o alerta quando a tabela ganha o gatilho de updated_at (#1203)",
-   "fix: um alerta por query lenta (hoje sao 6 abertos para a mesma query) (#1204)",
-   "fix: scanner de FK fecha o alerta quando o defeito já foi consertado (#1202)",
-   "docs(pendencias): mede o delta de 12 para 19 alertas e registra a saida do bloqueio de lockfile (#1207)"
+   "chore(db): resgata o DDL de baseline SECURITY DEFINER e da FK de produto_personalizacoes (#1196, #1197) (#1209)",
+   "fix(cron): vigia alerta job ativo que parou de disparar (resgata #1137) (#1186)",
+   "fix(seguranca): fecha EXECUTE de anon/authenticated na porta de escrita do espelho do Singu (#1199)",
+   "feat(aprovacoes): papel diretor/assistente na alcada e diretor como teto (resgata #1183) (#1188)",
+   "docs(pendencias): registra onde cada parte da 1195 vive e prova a absorcao pelo trio (#1208)"
   ]
  },
  "pr_template": null,
