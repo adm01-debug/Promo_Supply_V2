@@ -32,7 +32,9 @@ set search_path to 'public', 'pg_catalog'
 as $function$
 DECLARE
   v_rec   record;
-  v_dedup_days int := 30;
+  v_ids uuid[];
+  v_manter uuid;
+  i int;
   v_vistas text[] := ARRAY[]::text[];
   v_fechados int := 0;
 BEGIN
@@ -75,12 +77,17 @@ BEGIN
     v_vistas   := v_vistas || v_rec.tbl;
     RETURN NEXT;
 
-    IF NOT EXISTS (
-      SELECT 1 FROM public.system_alerts
-      WHERE alert_type = 'schema_hygiene_updated_at'
-        AND (metadata->>'table_name') = v_rec.tbl
-        AND created_at > now() - (v_dedup_days || ' days')::interval
-    ) THEN
+    -- Um alerta por tabela: a chave e o table_name, nao a data de criacao. A
+    -- janela de 30 dias que existia aqui criava uma linha nova a cada 30 dias
+    -- enquanto o defeito continuasse aberto.
+    SELECT array_agg(a.id ORDER BY a.created_at)
+      INTO v_ids
+      FROM public.system_alerts a
+     WHERE a.alert_type = 'schema_hygiene_updated_at'
+       AND a.resolved_at IS NULL
+       AND (a.metadata->>'table_name') = v_rec.tbl;
+
+    IF v_ids IS NULL THEN
       INSERT INTO public.system_alerts (alert_type, severity, title, description, metadata)
       VALUES (
         'schema_hygiene_updated_at',
@@ -96,9 +103,41 @@ BEGIN
               v_rec.tbl_short, v_rec.tbl
             ),
           'diagnostic_sql',
-            format('SELECT tgname, tgenabled FROM pg_trigger WHERE tgrelid = ''%s''::regclass AND NOT tgisinternal;', v_rec.tbl)
+            format('SELECT tgname, tgenabled FROM pg_trigger WHERE tgrelid = ''%s''::regclass AND NOT tgisinternal;', v_rec.tbl),
+          'last_seen_at', now()
         )
       );
+    ELSE
+      v_manter := v_ids[1];
+
+      UPDATE public.system_alerts a
+         SET severity    = 'MEDIUM',
+             title       = format('[MEDIUM] %s sem trigger de updated_at', v_rec.tbl),
+             description = format('A tabela %s tem coluna updated_at mas nenhum trigger a mantém — o valor só muda se o app enviar explicitamente. Quebra auditoria e cache invalidation.', v_rec.tbl),
+             metadata    = COALESCE(a.metadata, '{}'::jsonb) || jsonb_build_object(
+                             'table_name', v_rec.tbl,
+                             'fix_sql',
+                               format(
+                                 'CREATE TRIGGER trg_%s_set_updated_at BEFORE UPDATE ON %s '
+                                 'FOR EACH ROW EXECUTE FUNCTION public.update_updated_at_column();',
+                                 v_rec.tbl_short, v_rec.tbl
+                               ),
+                             'diagnostic_sql',
+                               format('SELECT tgname, tgenabled FROM pg_trigger WHERE tgrelid = ''%s''::regclass AND NOT tgisinternal;', v_rec.tbl),
+                             'last_seen_at', now())
+       WHERE a.id = v_manter;
+
+      IF array_length(v_ids, 1) > 1 THEN
+        FOR i IN 2..array_length(v_ids, 1) LOOP
+          UPDATE public.system_alerts a
+             SET resolved_at = now(),
+                 metadata = COALESCE(a.metadata, '{}'::jsonb) || jsonb_build_object(
+                              'auto_resolved_at', now(),
+                              'auto_resolved_reason', 'scan_schema_hygiene: duplicata da mesma tabela; o alerta vivo e ' || v_manter::text,
+                              'resolved_in_round', true)
+           WHERE a.id = v_ids[i];
+        END LOOP;
+      END IF;
     END IF;
   END LOOP;
 
@@ -119,6 +158,9 @@ BEGIN
   RETURN;
 END;
 $function$;
+
+comment on function public.scan_schema_hygiene() is
+'Um alerta aberto por tabela: reencontrado e atualizado no lugar, e fechado sozinho quando a tabela passa a manter updated_at. Roda em run_all_health_scans.';
 
 revoke execute on function public.scan_schema_hygiene() from public, anon, authenticated;
 grant execute on function public.scan_schema_hygiene() to service_role;
