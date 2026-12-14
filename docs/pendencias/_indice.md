@@ -691,3 +691,26 @@ origem stubada nos dois estados da causa:
 | Reaplicação da migration | idempotente, zero `ERROR` |
 | ACL | `authenticated` → `false`, `service_role` → `true` |
 | `scan_slow_query_hotspots` (caso mais forte) | 3 abertos da query 111 → **1 aberto** com `mean_ms` novo (600, não o 301 antigo) e 2 fechados como "duplicata da mesma query"; query 999 fora do corte fechada; hotspot novo nasce aberto |
+## Scanner de saude fechava nada: alerta cujo defeito sumiu ficava aberto para sempre (corrigido na #1195)
+
+Os tres scanners da rodada horaria (`run_all_health_scans`, `cron.job` 126, minuto 17) so criavam alerta —
+nunca olhavam de volta. O que estava aberto em 14/12/2026:
+
+| Alerta | Desde | Situacao real medida |
+|---|---|---|
+| `fk_missing_cascade` MEDIUM (`comprovantes_fornecedor`) | 11/12 | corrigido: `scan_fk_without_cascade_listar()` hoje so devolve 2 linhas, ambas LOW em `produto_personalizacoes` |
+| `schema_hygiene_updated_at` (`public.produto_personalizacoes`) | 11/12 | `scan_schema_hygiene()` hoje devolve 0 linhas |
+| 6x `slow_query_hotspot` queryid 4645881503845618907 | 12–13/12 | a mesma query: linha nova a cada 6 h, porque o dedupe nao tinha "um aberto por chave" |
+
+O `slow_query_hotspot` e o SELECT do PostgREST em volta de `aplicar_espelho_singu_fornecedores` (casa com as
+3 rodadas/dia registradas em `audit_logs.entity_id='espelho_singu'`). Nao e query de tela.
+
+- **Correcao**: PR #1195 — migration `20261214160000_scanner_fecha_alerta_cujo_defeito_sumiu.sql`. Chave logica
+  por alerta; reencontrado e atualizado no lugar (`last_seen_at`); duplicata fechada apontando a mantida; chave
+  ausente numa rodada que **mediu** fecha com `auto_resolved_reason`. Guards: nada e fechado se
+  `pg_stat_statements` estiver vazio ou se a rodada bater no `LIMIT 20`.
+- **Verificado** em Postgres 17 descartavel (container, stubs): MEDIUM orfao fechado, LOW vivo atualizado sem
+  linha nova, higiene orfa fechada, 6 duplicatas -> 1 aberta + 5 fechadas, total de linhas estavel em 10 nas
+  3 rodadas e na reaplicacao.
+- **NAO aplicado em producao**: DDL, aguarda autorizacao (regra 8). Ate o apply, os 3 orfaos seguem abertos em
+  `/admin/health`.
