@@ -1,30 +1,39 @@
--- 171b: o vigia de cron passa a ver o job ativo que NAO RODOU na janela.
+-- =============================================================================
+-- 20261213250000 -- cron_watchdog fase 172: heartbeat atrasado pela corrida do
+-- minuto do disparo (resgata #1137)
+-- =============================================================================
+-- Defeito medido em producao em 14/12/2026: 4 alertas HIGH falsos por dia em
+-- `system_alerts` (`cron_heartbeat.stale.*`), todos criados no minuto exato em
+-- que o pg_cron disparou o job e auto-fechados 15 min depois:
 --
--- A fase 171 do vigia so olha job que executou e falhou (`v_execucoes_janela > 0`).
--- Job que parou de disparar tem zero execucao: cai fora dos dois ramos, nao alerta
--- e ainda resolve alerta aberto. Foi o que aconteceu em 12-13/12/2026 com os jobs
--- 169 (`sincronizar-fornecedores-singu`) e 170 (`sincronizar-produtos-gifts`):
--- os dois `active = true`, ultima execucao em 12/12, e nenhum alerta -- o vigia
--- percorre todas as fases de `cron.job` neste mesmo laco, entao cada job ativo
--- passa por aqui.
+--   14/12 07:00:00.15  check-expiry-alerts
+--   14/12 08:00:00.18  weekly-summary-report
+--   14/12 11:00:00.16  weekly-report
+--   14/12 12:00:00.23  check-cotacao-followup  (heartbeat gravado 12:00:08.10)
+--   13/12 12:00:00.xx  check-cotacao-followup
 --
--- Piso de 24 h: job diario (periodo 86400) nao vira alarme diario entre a metade
--- do dia e a proxima execucao. Job de alta frequencia pega o problema em dois
--- periodos.
+-- Causa: o pg_cron marca o disparo e a edge grava `cron_heartbeats` segundos
+-- depois; o vigia roda a cada 15 min (job 123 `cron-watchdog-15min`) e, quando
+-- cai nesse intervalo, compara `v_hb_job_run` (disparo de agora) com
+-- `v_hb.last_run_at + folga` e conclui "a edge nao executou".
 --
--- Por que migration nova em vez de editar 20261205103000: aquela version ja esta
--- em `supabase_migrations.schema_migrations` (aplicada em producao). Migration
--- aplicada e imutavel e nao roda de novo -- editar o arquivo nao mudaria a funcao
--- no banco. Aqui o corpo inteiro de `cron_watchdog()` e recriado com o bloco novo.
+-- Correcao: janela de 30 min (duas rodadas do vigia) antes de comparar. Se o
+-- job disparou agora, o heartbeat ainda pode chegar. O caminho de defeito real
+-- - edge que nunca grava, ou que morreu antes de registrar - continua alertando,
+-- porque a comparacao com a folga proporcional segue valendo depois da janela.
 --
--- Reversao: reaplicar o corpo de `cron_watchdog()` da 20261205103000.
+-- Corpo = pg_get_functiondef de producao (apos a 20261213170000, com as fases
+-- 171, 171b dentro do laco, 171(c), 172 e 173 intactas); so a guarda e' nova.
+--
+-- Reversao: reaplicar o corpo de `cron_watchdog()` da 20261213170000.
+-- =============================================================================
 
 CREATE OR REPLACE FUNCTION public.cron_watchdog()
-RETURNS void
-LANGUAGE plpgsql
-SECURITY DEFINER
-SET search_path TO 'public','cron','extensions'
-AS $$
+ RETURNS void
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'cron', 'extensions'
+AS $function$
 DECLARE
   v_job RECORD;
   v_periodo_seg INT;
@@ -34,6 +43,7 @@ DECLARE
   v_falhas_janela INT;
   v_execucoes_janela INT;
   v_janela_seg INT;
+  v_sem_rodar_seg INT;
   v_min_falhas INT;
   v_alert_type TEXT;
   v_hb RECORD;
@@ -202,27 +212,30 @@ BEGIN
        WHERE alert_type = 'cron_watchdog.failing.' || v_job.jobname
          AND resolved_at IS NULL;
     END IF;
-  END LOOP;
-
   -- -------------------------------------------------------------------------
   -- 171b: job ativo que NAO RODOU na sua janela.
   --
-  -- A fase 171 so olha job que executou e falhou (`v_execucoes_janela > 0`).
+  -- A fase 171 so olha job que executou e falhou (v_execucoes_janela > 0).
   -- Job que parou de disparar tem zero execucao: cai fora dos dois ramos, nao
-  -- alerta e ainda resolve alerta aberto. Foi o que aconteceu em 12-13/12/2026
-  -- com os jobs 169 (`sincronizar-fornecedores-singu`) e 170
-  -- (`sincronizar-produtos-gifts`): os dois `active = true`, ultima execucao em
-  -- 12/12, e nenhum alerta -- o vigia percorre todas as fases de `cron.job`
-  -- neste mesmo laco, entao cada job ativo passa por aqui.
+  -- alerta e ainda resolve alerta aberto. Foi o caso dos jobs 169 e 170 em
+  -- 12-13/12/2026.
   --
-  -- Piso de 24 h: um job diario (periodo 86400) nao vira alarme diario entre a
-  -- metade do dia e a proxima execucao. Job de alta frequencia pega o problema
-  -- em dois periodos.
+  -- Condicao = folga desde a ultima execucao >= 1,5 periodo, com piso de 6 h.
+  -- 20261213170000: o multiplicador 2 deixava job SEMANAL 13 dias mudo antes
+  -- do primeiro alerta (2 x 604800). Com 1,5: horario 6 h (piso), diario 36 h,
+  -- semanal ~10,5 dias, mensal ~39 dias. Ver edge-singu-cron-nao-gravou.md.
   -- -------------------------------------------------------------------------
   v_alert_type := 'cron_watchdog.sem_execucao.' || v_job.jobname;
 
+  -- Folga desde a ultima execucao; o laco ja traz lr.last_run.
+  -- Piso de 6 h: job de alta frequencia nao vira alarme entre duas execucoes.
+  v_sem_rodar_seg := CASE
+    WHEN v_job.last_run IS NULL THEN 2147483647
+    ELSE extract(epoch FROM now() - v_job.last_run)::int
+  END;
+
   IF v_execucoes_janela = 0
-     AND v_janela_seg >= greatest(v_periodo_seg * 2, 86400) THEN
+     AND v_sem_rodar_seg >= greatest((v_periodo_seg * 3) / 2, 21600) THEN
     IF NOT EXISTS (
       SELECT 1 FROM public.system_alerts
        WHERE alert_type = v_alert_type AND resolved_at IS NULL
@@ -231,15 +244,21 @@ BEGIN
       VALUES (
         v_alert_type,
         'HIGH',
-        format('Cron job %s esta ativo (schedule: %s) mas nao tem execucao ha %s min: o agendador nao o dispara',
+        format('Cron job %s esta ativo (schedule: %s) e %s',
                v_job.jobname,
                v_job.schedule,
-               v_janela_seg / 60),
+               CASE WHEN v_job.last_run IS NULL
+                    THEN 'nunca registrou execucao desde que o vigia observa'
+                    ELSE format('nao tem execucao ha %s min: o agendador nao o dispara',
+                                v_sem_rodar_seg / 60)
+               END),
         jsonb_build_object(
           'job', v_job.jobname,
           'schedule', v_job.schedule,
           'runs_in_window', 0,
           'window_seconds', v_janela_seg,
+          'sem_execucao_seconds', CASE WHEN v_job.last_run IS NULL THEN NULL
+                                       ELSE v_sem_rodar_seg END,
           'period_seconds', v_periodo_seg
         )
       );
@@ -249,6 +268,8 @@ BEGIN
        SET resolved_at = now()
      WHERE alert_type = v_alert_type AND resolved_at IS NULL;
   END IF;
+
+  END LOOP;
 
   -- -------------------------------------------------------------------------
   -- 172: cron_heartbeats -- o lado da edge que cron.job_run_details nao ve.
@@ -345,12 +366,14 @@ BEGIN
      WHERE j.active
        AND (j.jobname = v_hb.job_name OR j.command ILIKE '%' || v_hb.job_name || '%');
 
-    -- Corrida no mesmo minuto: o pg_cron dispara e a edge grava o heartbeat
-    -- alguns segundos depois. Caso real 14/12 12:00 -- job
-    -- check-cotacao-followup disparado 12:00:00.2 e heartbeat gravado 12:00:08:
-    -- o vigia rodou entre os dois e abriu alerta fantasma HIGH 'a toa. Enquanto
-    -- o disparo estiver dentro da janela de gravacao (2 rodadas do vigia de
-    -- 15 min) nao se conclui nada; a rodada seguinte avalia com dados firmes.
+    -- Guarda de corrida (medida em 14/12/2026): o pg_cron dispara no minuto
+    -- exato do agendamento e a edge grava o heartbeat alguns segundos depois.
+    -- O vigia roda a cada 15 min e, se cair nesse intervalo, lia "job disparou
+    -- depois do heartbeat" e criava alerta fantasma HIGH, fechado 15 min depois
+    -- por ele mesmo (4 por dia: check-expiry-alerts 07:00, weekly-summary-report
+    -- 08:00, weekly-report 11:00, check-cotacao-followup 12:00). Janela de 30
+    -- min = duas rodadas do vigia: se o job disparou agora, o heartbeat ainda
+    -- pode chegar; o defeito real (edge nunca grava) continua sendo pego.
     IF v_hb_job_run IS NOT NULL
        AND v_hb_job_run > now() - interval '30 minutes' THEN
       CONTINUE;
@@ -444,7 +467,7 @@ BEGIN
      WHERE alert_type = v_dead_letter_type AND resolved_at IS NULL;
   END IF;
 END;
-$$;
+$function$;
 
 REVOKE ALL ON FUNCTION public.cron_watchdog() FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.cron_watchdog() TO service_role;
