@@ -311,9 +311,9 @@
         "name": "ai-demand-prediction",
         "slug": "ai-demand-prediction",
         "status": "ACTIVE",
-        "updated_at": 1797330012722,
+        "updated_at": 1797377142079,
         "verify_jwt": true,
-        "version": 66
+        "version": 67
       },
       {
         "created_at": 1785935824160,
@@ -323,9 +323,9 @@
         "name": "ai-negotiation",
         "slug": "ai-negotiation",
         "status": "ACTIVE",
-        "updated_at": 1797330015514,
+        "updated_at": 1797377145085,
         "verify_jwt": true,
-        "version": 67
+        "version": 68
       },
       {
         "created_at": 1785935827299,
@@ -335,9 +335,9 @@
         "name": "ai-supplier-risk",
         "slug": "ai-supplier-risk",
         "status": "ACTIVE",
-        "updated_at": 1797033778797,
+        "updated_at": 1797377147859,
         "verify_jwt": true,
-        "version": 53
+        "version": 54
       },
       {
         "created_at": 1785935830982,
@@ -347,9 +347,9 @@
         "name": "ai-supplier-suggestion",
         "slug": "ai-supplier-suggestion",
         "status": "ACTIVE",
-        "updated_at": 1797330020024,
+        "updated_at": 1797377150757,
         "verify_jwt": true,
-        "version": 67
+        "version": 68
       },
       {
         "created_at": 1785935866015,
@@ -743,9 +743,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1797349776615,
+        "updated_at": 1797377129605,
         "verify_jwt": false,
-        "version": 109
+        "version": 110
       },
       {
         "created_at": 1785935930982,

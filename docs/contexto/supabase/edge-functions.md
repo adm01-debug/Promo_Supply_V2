@@ -5,10 +5,10 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | slug | nome | status | versão | verify_jwt | entrypoint |
 |---|---|---|---|---|---|
 | admin-usuarios | admin-usuarios | ACTIVE | 14 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/admin-usuarios/index.ts |
-| ai-demand-prediction | ai-demand-prediction | ACTIVE | 66 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-demand-prediction/index.ts |
-| ai-negotiation | ai-negotiation | ACTIVE | 67 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-negotiation/index.ts |
-| ai-supplier-risk | ai-supplier-risk | ACTIVE | 53 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-supplier-risk/index.ts |
-| ai-supplier-suggestion | ai-supplier-suggestion | ACTIVE | 67 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-supplier-suggestion/index.ts |
+| ai-demand-prediction | ai-demand-prediction | ACTIVE | 67 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-demand-prediction/index.ts |
+| ai-negotiation | ai-negotiation | ACTIVE | 68 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-negotiation/index.ts |
+| ai-supplier-risk | ai-supplier-risk | ACTIVE | 54 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-supplier-risk/index.ts |
+| ai-supplier-suggestion | ai-supplier-suggestion | ACTIVE | 68 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-supplier-suggestion/index.ts |
 | alert-dispatcher | alert-dispatcher | ACTIVE | 54 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/alert-dispatcher/index.ts |
 | check-approval-escalations | check-approval-escalations | ACTIVE | 58 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-approval-escalations/index.ts |
 | check-cotacao-followup | check-cotacao-followup | ACTIVE | 58 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-cotacao-followup/index.ts |
@@ -41,7 +41,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | send-push-notification | send-push-notification | ACTIVE | 66 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/send-push-notification/index.ts |
 | sincronizar-cadastros-singu | sincronizar-cadastros-singu | ACTIVE | 51 | não | file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts |
 | sincronizar-produtos-gifts | sincronizar-produtos-gifts | ACTIVE | 32 | não | file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts |
-| spot-api | spot-api | ACTIVE | 109 | não | file:///app/supabase/functions/spot-api/index.ts |
+| spot-api | spot-api | ACTIVE | 110 | não | file:///app/supabase/functions/spot-api/index.ts |
 | spot-proxy | spot-proxy | ACTIVE | 52 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-proxy/index.ts |
 | system-simulation | system-simulation | ACTIVE | 63 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts |
 | telemetry | telemetry | ACTIVE | 65 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/telemetry/index.ts |

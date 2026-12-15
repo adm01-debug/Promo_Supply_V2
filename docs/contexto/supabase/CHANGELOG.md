@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 23:25 UTC
+
+- **edge functions** alterado (5): `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `spot-api`
+
 ## 2026-12-15 19:34 UTC
 
 - **edge functions** alterado (1): `dependency-health`
