@@ -26,8 +26,11 @@ import {
   chunk,
   describeSpotError,
   evaluateQuota,
+  parseSpotDate,
   parseSpotDecimal,
   readOrdersDetails,
+  SPOT_ORDER_STATUSES,
+  SPOT_ORDERS_PAGE,
 } from "../_shared/spot_api.ts";
 
 const BASE_URL = (Deno.env.get("SPOT_API_BASE_URL") ?? "https://ws.spotgifts.com.br/api/v1SSL").replace(/\/+$/, "");
@@ -488,28 +491,37 @@ async function createOrder(
 }
 
 async function getOrders(db: SupabaseClient, logger: EdgeLogger, tenantId: string | null) {
-  // OrdersV1 exige o parametro `Status`; sem ele a API responde
-  // {"ErrorCode":2,"ErrorMessage":"There was a problem with your request."}
-  // (verificado contra ws.spotgifts.com.br em 2026-11-21). `ALL` traz todos
-  // os status e devolve ErrorCode null mesmo quando a conta nao tem pedidos.
-  const response = await callSpot<Record<string, unknown>>(db, logger, "OrdersV1", "getOrders", {
-    skipQuota: true,
-    query: { Status: "ALL" },
-  });
-  const details = readOrdersDetails(response);
+  // OrdersV1 exige `status` e nao tem valor para "todos": uma consulta por status (ver SPOT_ORDER_STATUSES).
+  const responses = await Promise.all(
+    SPOT_ORDER_STATUSES.map((status) =>
+      callSpot<Record<string, unknown>>(db, logger, "OrdersV1", "getOrders", {
+        skipQuota: true,
+        query: { status, number: String(SPOT_ORDERS_PAGE) },
+      }),
+    ),
+  );
+  // Um pedido pode mudar de status entre duas consultas: fica uma linha por OrderStamp.
+  const porPedido = new Map<string, Record<string, unknown>>();
+  for (const d of responses.flatMap(readOrdersDetails)) {
+    const stamp = String(d.OrderStamp ?? "").trim();
+    if (stamp) porPedido.set(stamp, d);
+  }
   const now = new Date().toISOString();
 
   const rows: Record<string, unknown>[] = [];
-  for (const d of details) {
-    const stamp = String(d.OrderStamp ?? "").trim();
-    if (!stamp) continue;
+  for (const [stamp, d] of porPedido) {
+    const dia = parseSpotDate(d.Date);
     rows.push({
       spot_order_id: stamp,
       internal_reference: d.InternalReference ? String(d.InternalReference) : null,
+      // A SPOT manda so o dia: meio-dia UTC mostra o mesmo dia no horario de Brasilia.
+      data_pedido: dia ? `${dia}T12:00:00Z` : null,
+      transportadora: d.Courier ? String(d.Courier) : null,
+      itens: Array.isArray(d.OrderLines) ? d.OrderLines : [],
       status: String(d.Status ?? "PROCESSING"),
       valor_total: parseSpotDecimal(d.OrderTotal) ?? 0,
       codigo_rastreamento: d.Tracking ? String(d.Tracking) : null,
-      estimated_ship_date: d.ShippingDate ? String(d.ShippingDate) : null,
+      estimated_ship_date: parseSpotDate(d.ShippingDate),
       last_synced_at: now,
       status_synced_at: now,
       // A chave entra so quando a empresa foi resolvida, e vale para TODAS as
