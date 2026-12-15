@@ -124,6 +124,15 @@ jobs:
           fi
           bun run test:rls
 
+      # Trava de versao do kit promo-tarefas. O .promo-tarefas.lock diz qual versao do kit
+      # esta copiada em supabase/functions/_shared/promo-tarefas e nas edges de eventos.
+      # Sem este passo a copia envelhece em silencio: quando esta branch nasceu, o Supply
+      # estava na 0.14.0 com o kit na 0.19.10, e eventos-inbox/eventos-despachante tinham
+      # parado de acompanhar o contrato sem ninguem ver. O check compara byte a byte com o
+      # manifesto da versao e falha fechado.
+      - name: Check kit promo-tarefas (versao e arquivos)
+        run: node scripts/check-promo-tarefas.mjs
+
       # Gate de tipos das edges. deno test nao faz type-check: sem este passo uma
       # regressao de tipo em supabase/functions/ entra na main sem ninguem ver.
       # Escopo: supabase/functions/*/index.ts (uma entrada por edge). Roda antes dos testes
