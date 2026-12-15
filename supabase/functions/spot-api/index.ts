@@ -22,6 +22,7 @@ import { EdgeLogger } from "../_shared/logger.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { retry } from "../_shared/retry.ts";
 import {
+  assignInternalReferences,
   buildInternalReference,
   chunk,
   describeSpotError,
@@ -509,11 +510,12 @@ async function getOrders(db: SupabaseClient, logger: EdgeLogger, tenantId: strin
   const now = new Date().toISOString();
 
   const rows: Record<string, unknown>[] = [];
-  for (const [stamp, d] of porPedido) {
+  for (const { stamp, order: d, internalReference } of assignInternalReferences(porPedido)) {
     const dia = parseSpotDate(d.Date);
     rows.push({
       spot_order_id: stamp,
-      internal_reference: d.InternalReference ? String(d.InternalReference) : null,
+      internal_reference: internalReference,
+      referencia_cliente: d.InternalReference ? String(d.InternalReference) : null,
       // A SPOT manda so o dia: meio-dia UTC mostra o mesmo dia no horario de Brasilia.
       data_pedido: dia ? `${dia}T12:00:00Z` : null,
       transportadora: d.Courier ? String(d.Courier) : null,

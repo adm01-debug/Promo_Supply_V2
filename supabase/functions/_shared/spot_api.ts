@@ -269,6 +269,27 @@ export function parseSpotDate(value: unknown): string | null {
   return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso ? null : iso;
 }
 
+/**
+ * `spot_pedidos.internal_reference` e unica, mas a SPOT aceita pedido cancelado e refeito com a MESMA referencia
+ * (medido em 2026-12-15: 3 referencias repetidas em 30 pedidos). A referencia fica com o pedido vigente: nao
+ * cancelado, depois o mais recente. Devolve primeiro quem fica sem ela, para o upsert liberar o valor antes.
+ */
+export function assignInternalReferences(
+  orders: Iterable<readonly [string, Record<string, unknown>]>,
+): Array<{ stamp: string; order: Record<string, unknown>; internalReference: string | null }> {
+  const rank = ([stamp, order]: readonly [string, Record<string, unknown>]) =>
+    `${String(order.Status ?? "").toUpperCase() === "CANCELED" ? 0 : 1}|${parseSpotDate(order.Date) ?? ""}|${stamp}`;
+  const sorted = [...orders].sort((a, b) => (rank(a) < rank(b) ? 1 : -1));
+  const used = new Set<string>();
+  const result = sorted.map(([stamp, order]) => {
+    const reference = String(order.InternalReference ?? "").trim();
+    const keeps = reference !== "" && !used.has(reference);
+    if (keeps) used.add(reference);
+    return { stamp, order, internalReference: keeps ? reference : null };
+  });
+  return [...result.filter((r) => r.internalReference === null), ...result.filter((r) => r.internalReference !== null)];
+}
+
 /** Referência interna única para OrderV1 — evita o erro 70 (duplicidade). */
 export function buildInternalReference(prefix = "PS"): string {
   return `${prefix}-${Date.now().toString(36).toUpperCase()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
