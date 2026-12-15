@@ -30,12 +30,18 @@ DO $t$ DECLARE v_legado text[]; v_kit int; BEGIN
     RAISE EXCEPTION 'emissores ainda na integration_outbox: %', v_legado;
   END IF;
 
+  -- Dois publicam (compra e pagamento); o gatilho de entrega so consulta a outbox.
   SELECT count(*) INTO v_kit FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
    WHERE n.nspname = 'public'
-     AND p.proname IN ('publicar_compra_emitida', 'registrar_pedido_pagamento',
-                       'auto_create_pagamento_on_delivery')
+     AND p.proname IN ('publicar_compra_emitida', 'registrar_pedido_pagamento')
      AND p.prosrc LIKE '%eventos_publicar%';
-  IF v_kit <> 3 THEN RAISE EXCEPTION 'so % emissores publicam pelo kit (esperado 3)', v_kit; END IF;
+  IF v_kit <> 2 THEN RAISE EXCEPTION 'so % emissores publicam pelo kit (esperado 2)', v_kit; END IF;
+
+  IF NOT EXISTS (SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+                  WHERE n.nspname = 'public' AND p.proname = 'auto_create_pagamento_on_delivery'
+                    AND p.prosrc LIKE '%public.outbox%') THEN
+    RAISE EXCEPTION 'gatilho de entrega nao consulta a outbox';
+  END IF;
 
   IF NOT EXISTS (SELECT 1 FROM public.outbox LIMIT 0) THEN NULL; END IF;
 END $t$;
@@ -94,8 +100,7 @@ DO $t$ DECLARE v_chave text; v_1 uuid; v_2 uuid; v_n int; v_dest text; BEGIN
   SELECT count(*) INTO v_n FROM public.outbox_entregas WHERE evento_id = v_1;
   IF v_n <> 1 THEN RAISE EXCEPTION 'entregas=% para um destino (esperado 1)', v_n; END IF;
 
-  SELECT d.nome INTO v_dest FROM public.outbox_entregas e
-    JOIN public.evento_destinos d ON d.id = e.destino_id WHERE e.evento_id = v_1;
+  SELECT e.destino INTO v_dest FROM public.outbox_entregas e WHERE e.evento_id = v_1;
   IF v_dest <> 'estoki' THEN RAISE EXCEPTION 'compra.emitida foi para o destino %', v_dest; END IF;
 END $t$;
 
@@ -105,8 +110,7 @@ DO $t$ DECLARE v_chave text; v_1 uuid; v_dest text; v_n int; BEGIN
            '{"compra":{"numero":"OC-TESTE"}}'::jsonb, '{"supply_pedido_compra_id":"abc"}'::jsonb, v_chave);
   IF v_1 IS NULL THEN RAISE EXCEPTION 'pagamento.solicitado sem evento'; END IF;
 
-  SELECT d.nome INTO v_dest FROM public.outbox_entregas e
-    JOIN public.evento_destinos d ON d.id = e.destino_id WHERE e.evento_id = v_1;
+  SELECT e.destino INTO v_dest FROM public.outbox_entregas e WHERE e.evento_id = v_1;
   IF v_dest <> 'finance' THEN RAISE EXCEPTION 'pagamento.solicitado foi para o destino %', v_dest; END IF;
 
   SELECT count(*) INTO v_n FROM public.outbox_entregas WHERE evento_id = v_1;

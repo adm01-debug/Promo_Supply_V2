@@ -6,11 +6,13 @@
 // vazia para sempre (comentario da 20261213180000). Esta edge e o despachante que
 // faltava: mesma fila, mesmo formato de envelope, entrega assinada pelo kit.
 //
-// Quem chama: o cron `eventos-despachante-1min` via `public._invoke_edge_function`
-// (`Authorization: Bearer <edge_invoke_service_key do Vault>`); um cron externo
-// pode usar `x-cron-secret` = `PROMO_EVENTOS_CRON_SECRET`. Deploy com
-// `verify_jwt = false` (supabase/config.toml): a autenticacao e o portao abaixo,
-// nao o gateway — igual ao `eventos-inbox` deste projeto.
+// Quem chama: o cron `eventos-despachante-1min` (migration 20261215120000) via
+// `net.http_post` com `x-cron-secret` lido de `vault.decrypted_secrets`
+// (`promo_eventos_cron`) na hora da execucao; qualquer cron que use
+// `public._invoke_edge_function` manda `Authorization: Bearer
+// <edge_invoke_service_key do Vault>` e e' aceito pela conferencia no banco.
+// Deploy com `verify_jwt = false` (supabase/config.toml): a autenticacao e o
+// portao abaixo, nao o gateway — igual ao `eventos-inbox` deste projeto.
 //
 // Segredos de destino: so variaveis com o prefixo do kit sao lidas
 // (`evento_destinos.segredo_env` ja e travado nesse formato pelo banco).
