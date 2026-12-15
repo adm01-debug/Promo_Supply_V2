@@ -1,4 +1,5 @@
 import { validarActionUrl } from "./actionUrl.ts";
+import { avisarColaboradorPeloZapp } from "./zappMensagens.ts";
 
 // deno-lint-ignore no-explicit-any
 type Db = any;
@@ -90,6 +91,10 @@ export async function insertNotification(
   const { error } = await supabase.from("notifications").insert(paraGravar);
     if (error) return { ok: false, error, action_url_invalido: motivoUrl };
     await maybeSendPush(supabase, notif, tenantId);
+    // Alerta que exige acao imediata tambem chega no WhatsApp do colaborador
+    // (canal do Zapp). Sem ZAPP_MENSAGENS_URL/SECRET, ou sem telefone no
+    // profile, nao sai nada e a notificacao in-app continua valendo.
+    await avisarColaboradorPeloZapp(supabase, notif).catch(() => undefined);
     return { ok: true, action_url_invalido: motivoUrl };
 }
 
@@ -138,6 +143,8 @@ export async function insertNotificationsBatch(
   // gerava push. `maybeSendPush` nunca lanca e curto-circuita por prioridade,
   // preferencia e inscricao, por isso vai em paralelo sem try/catch aqui.
   await Promise.all(resolvidos.map((n) => maybeSendPush(supabase, n, n.tenant_id)));
+  // Mesmo fio do push, agora para o WhatsApp do colaborador (canal do Zapp).
+  await Promise.all(resolvidos.map((n) => avisarColaboradorPeloZapp(supabase, n).catch(() => undefined)));
 
   return { inserted: resolvidos.length, skipped };
 }

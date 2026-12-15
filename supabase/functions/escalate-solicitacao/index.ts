@@ -16,6 +16,7 @@ import { buildCorsHeaders } from "../_shared/security.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { insertNotification } from "../_shared/notifications.ts";
+import { enviarParaGrupo } from "../_shared/zappMensagens.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import {
   acaoAprovacao,
@@ -206,6 +207,20 @@ Deno.serve(async (req) => {
       } else {
         auditoriaRegistrada = true;
       }
+    }
+
+    // Escalonamento e cobranca de gestor: alem do alerta individual, o grupo de
+    // trabalho da gerencia vira a mensagem no WhatsApp da empresa (canal do
+    // Zapp). Sem `ZAPP_GRUPO_GERENCIA` configurado, so segue o alerta in-app.
+    if (target === "gerencia") {
+      const avisoGrupo = await enviarParaGrupo(
+        "GERENCIA",
+        `*${titulo}*\n\n${mensagem}\n\n_${sol.titulo}_ — Promo Supply`,
+      ).catch(() => undefined);
+      logger.info("Escalonamento no grupo da gerencia", {
+        solicitacaoId: sol.id,
+        ok: avisoGrupo?.ok ?? false,
+      });
     }
 
     logger.info("Escalonamento processado", {
