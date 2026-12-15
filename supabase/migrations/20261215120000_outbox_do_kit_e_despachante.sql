@@ -48,6 +48,18 @@
 --     existiam: `PROMO_EVENTOS_ESTOKI` e `PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE`.
 --     Sem ele a entrega vira `erro` (`sem_segredo:<nome>`) e aparece em
 --     `evento_fila_saude`.
+--     ORDEM IMPORTA: conferido em 15/12/2026, a env tem
+--     `PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE` mas NAO tem `PROMO_EVENTOS_ESTOKI`.
+--     Os dois recebedores existem e respondem (`eventos-inbox` do Estoki e do
+--     Finance devolvem 405 `metodo_nao_permitido` a um GET sem assinatura). Se o
+--     cron subir antes do segredo do Estoki, cada `compra.emitida` gasta as 7
+--     tentativas do destino (backoff ate 32 min, ~1h20) e vira `morto`; a
+--     recuperacao e `public.eventos_reenfileirar(...)`, mas o certo e cadastrar
+--     o segredo antes de aplicar.
+--   * `FINANCE_INBOX_URL` existe na env com um valor de 64 hex, nao uma URL: o
+--     caminho antigo (`env:FINANCE_INBOX_URL` da `integration_outbox`) ficava em
+--     `destino_sem_https` para sempre. Por isso a URL do Finance virou linha de
+--     `evento_destinos`, e nao mais leitura de env.
 --   * Prova: `select * from public.evento_fila_saude;` e
 --     `select status, count(*) from public.outbox_entregas group by 1;`
 --
