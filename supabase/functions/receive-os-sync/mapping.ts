@@ -55,6 +55,20 @@ export interface OsPayload {
   champions_pedido_id?: unknown;
   /** Champions `order_items.id`. So vale com `source: promo_champions`. */
   champions_item_id?: unknown;
+  /** Cor vendida do item (Champions `order_items`). Texto do cadastro. */
+  cor?: unknown;
+  /** Local/area de gravacao em texto. */
+  local?: unknown;
+  /** Pecas que recebem gravacao; pode ser menor que `quantidade`. */
+  quantidade_personalizada?: unknown;
+  /** Gifts `order_items.id` (linha do orcamento). */
+  gifts_item_id?: unknown;
+  /**
+   * Pares tecnica x area x quantidade do item, como no contrato
+   * `pedido.criado` v1. Traz ids do Gifts; nomes em texto quando a origem
+   * manda. Ausente = origem antiga, que so manda `tecnica`.
+   */
+  personalizacoes?: unknown;
 }
 
 export interface OsEventBody {
@@ -118,6 +132,72 @@ function isoDate(value: unknown): string | null {
   if (Number.isNaN(parsed.getTime())) return null;
   return parsed.toISOString().slice(0, 10);
 }
+
+/**
+ * Uma gravacao do item no formato do contrato `pedido.criado` v1. Os ids sao
+ * o que a origem garante; nome em texto e' extra que a origem pode mandar.
+ */
+interface Gravacao {
+  tecnica: string | null;
+  local: string | null;
+  quantidade: number | null;
+}
+
+function gravacaoDe(bruto: unknown): Gravacao | null {
+  if (!bruto || typeof bruto !== "object") return null;
+  const o = bruto as Record<string, unknown>;
+  const tecnica = text(o.tecnica, 200) ?? text(o.tecnica_nome, 200) ?? text(o.gifts_tecnica_id, 64);
+  const local = text(o.local, 200) ?? text(o.area, 200) ?? text(o.area_nome, 200) ??
+    text(o.gifts_area_id, 64);
+  const qtd = quantidadeOuNull(o.quantidade);
+  if (!tecnica && !local && qtd === null) return null;
+  return { tecnica, local, quantidade: qtd };
+}
+
+function quantidadeOuNull(value: unknown): number | null {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return Math.round(n);
+}
+
+/** `personalizacoes[]` do contrato; ignora o que nao for objeto valido. */
+function gravacoesDe(value: unknown): Gravacao[] {
+  if (!Array.isArray(value)) return [];
+  return value.map(gravacaoDe).filter((g): g is Gravacao => g !== null);
+}
+
+/**
+ * Texto unico com tudo que o comprador precisa para mandar fabricar e gravar:
+ * tecnica, cor, local e quantas pecas recebem a gravacao. Sem isso a
+ * solicitacao chegava com o nome do produto e mais nada, e o comprador tinha
+ * que perguntar a cor e o local antes de cotar.
+ *
+ * Fonte da verdade continua sendo o Champions/Gifts (dono do pedido e do
+ * catalogo); aqui so traduzimos o que veio no payload -- nada e' inventado e
+ * campo ausente nao vira texto.
+ */
+function resumoPersonalizacao(payload: OsPayload): string | null {
+  const cor = text(payload.cor, 120);
+  const local = text(payload.local, 200);
+  const qtd = quantidadeOuNull(payload.quantidade_personalizada);
+  const gravacoes = gravacoesDe(payload.personalizacoes);
+
+  const partes: string[] = [];
+  if (gravacoes.length) {
+    const descritas = gravacoes.map((g) => {
+      const onde = [g.tecnica, g.local].filter(Boolean).join(" em ");
+      return g.quantidade ? `${onde} (${g.quantidade} pç)` : onde;
+    });
+    partes.push(descritas.join("; "));
+  }
+  if (cor) partes.push(`cor ${cor}`);
+  if (local && !gravacoes.some((g) => g.local === local)) partes.push(`local ${local}`);
+  if (qtd) partes.push(`${qtd} pç personalizadas`);
+
+  if (!partes.length) return null;
+  return partes.join(", ").slice(0, 1000);
+}
+
 
 export interface SolicitacaoDraft {
   /** null = o trigger trg_assign_numero_solicitacao gera dentro do INSERT. */
@@ -195,12 +275,15 @@ export function buildSolicitacaoDraft(
   const origem = origemDe(payload.source);
   const rotuloOrigem = ROTULO_ORIGEM[origem];
   const documento = origem === "promo_champions" ? "pedido" : "OS";
+  const personalizacao = resumoPersonalizacao(payload);
+  const giftsItemId = uuidOuNull(payload.gifts_item_id);
 
   const descricaoPartes = [
     `Solicitacao gerada pelo ${documento} ${osNumber} no ${rotuloOrigem}.`,
     `Produto: ${produto}.`,
     sku ? `SKU: ${sku}.` : null,
     tecnica ? `Tecnica: ${tecnica}.` : null,
+    personalizacao ? `Personalizacao: ${personalizacao}.` : null,
     material ? `Material: ${material}.` : null,
     `Quantidade: ${qtd}.`,
     empresa ? `Cliente: ${empresa}.` : null,
@@ -210,6 +293,7 @@ export function buildSolicitacaoDraft(
   const observacoesPartes = [
     `Origem: ${rotuloOrigem} (${documento} ${osNumber})`,
     osId ? `os_id: ${osId}` : null,
+    giftsItemId ? `item Gifts: ${giftsItemId}` : null,
     empresa ? `Cliente: ${empresa}` : null,
   ].filter(Boolean);
 
