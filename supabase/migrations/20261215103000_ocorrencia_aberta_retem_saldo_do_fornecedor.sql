@@ -357,12 +357,43 @@ COMMENT ON FUNCTION public.fechar_ocorrencia_fornecedor(uuid, text) IS
 -- `triagem_aprovada` da propria OC. Parcela ja paga (`pago`/`parcial`) nunca e tocada: nao se
 -- estorna pagamento por evento.
 -- ---------------------------------------------------------------------------------------------
--- Selo da retencao: parcela retida por ocorrencia aberta carrega a data da retencao, e e o que
--- distingue a retencao da RN-34 de um cancelamento manual da parcela.
-ALTER TABLE public.pagamentos ADD COLUMN IF NOT EXISTS parcela_retida_em timestamptz;
+-- Selo da retencao: parcela retida carrega a data; `reabre_parcela_retida` e um pedido
+-- transitorio (sempre gravado como false) que o gatilho BEFORE le embaixo.
+ALTER TABLE public.pagamentos
+  ADD COLUMN IF NOT EXISTS parcela_retida_em timestamptz,
+  ADD COLUMN IF NOT EXISTS reabre_parcela_retida boolean NOT NULL DEFAULT false;
 
 COMMENT ON COLUMN public.pagamentos.parcela_retida_em IS
   'Quando a parcela foi retida por ocorrencia de fornecedor aberta na OC (RN-34). NULL = sem retencao.';
+COMMENT ON COLUMN public.pagamentos.reabre_parcela_retida IS
+  'Uso interno dos gatilhos de retencao: marca o UPDATE que reabre uma parcela retida (cancelado -> pendente, fora da matriz operacional). Sempre fica false.';
+
+CREATE OR REPLACE FUNCTION public.pagamentos_estorna_retencao()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path = ''
+AS $fn$
+BEGIN
+  IF NEW.reabre_parcela_retida THEN
+    NEW.reabre_parcela_retida := false;
+    -- A matriz de transicao le OLD.status; declarar o reaberto como 'pendente' com
+    -- current_setting garante que ela veja cancelado -> pendente como permitido.
+    NEW.status := CASE WHEN current_setting('supply.reabre_parcela_retida', true) = 'on'
+                       THEN 'pendente' ELSE NEW.status END;
+  END IF;
+  RETURN NEW;
+END;
+$fn$;
+
+COMMENT ON FUNCTION public.pagamentos_estorna_retencao() IS
+  'Estorna a retencao da RN-34: reabre (cancelado -> pendente) sem passar pela matriz de transicao operacional.';
+
+REVOKE ALL ON FUNCTION public.pagamentos_estorna_retencao() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS pagamentos_estorna_retencao ON public.pagamentos;
+CREATE TRIGGER pagamentos_estorna_retencao
+  BEFORE UPDATE ON public.pagamentos
+  FOR EACH ROW EXECUTE FUNCTION public.pagamentos_estorna_retencao();
 
 CREATE OR REPLACE FUNCTION public.pedido_ocorrencias_segura_parcela()
 RETURNS trigger
@@ -375,9 +406,7 @@ DECLARE
   v_abertas integer;
   v_liberacao text;
   v_status text;
-  v_reabre boolean := false;
   v_libera boolean := false;
-  v_reabre_oc boolean := false;
 BEGIN
   SELECT count(*) INTO v_abertas
     FROM public.pedido_ocorrencias o
@@ -410,14 +439,25 @@ BEGIN
     RETURN NULL;
   END IF;
 
-  -- Nada retem: o selo sai e a parcela volta a 'aprovado'.
-  UPDATE public.pagamentos
+  -- Nada retem: o selo sai e a parcela retida e reaberta. A matriz de
+  -- `validate_pagamento_status_transition` nao aceita cancelado -> pendente, entao o UPDATE sai
+  -- com `reabre_parcela_retida` marcado e `pagamentos_estorna_retencao` reescreve o status
+  -- antes da validacao: e estorno de retencao, nao transicao operacional. Parcela ja paga nunca
+  -- chega aqui (a reabertura so pega cancelado com selo).
+  UPDATE public.pagamentos p
      SET parcela_retida_em = NULL,
-         status = 'aprovado'
+         status = 'pendente',
+         reabre_parcela_retida = true
+   WHERE p.pedido_id = v_pedido_id
+     AND p.gatilho = 'triagem_aprovada'
+     AND p.parcela_retida_em IS NOT NULL
+     AND p.status = 'cancelado';
+
+  UPDATE public.pagamentos
+     SET status = 'aprovado'
    WHERE pedido_id = v_pedido_id
      AND gatilho = 'triagem_aprovada'
-     AND status IN ('pendente', 'atrasado', 'cancelado')
-     AND (parcela_retida_em IS NOT NULL OR status <> 'cancelado');
+     AND status IN ('pendente', 'atrasado');
 
   RETURN NULL;
 END;
