@@ -14,3 +14,18 @@
 - **Regra de negocio:** entrega garantida de eventos para sistemas externos (Bitrix, Inter, WhatsApp, ERP). Hoje nenhum desses fluxos passa pela outbox.
 - **Raio de impacto:** nenhum no runtime de negocio. Custo atual = 96 invocacoes de edge/dia sem trabalho util.
 - **Como verificar que continua saudavel:** `SELECT count(*) FROM public.integration_outbox;` deve continuar 0 enquanto nao houver produtor, e `SELECT count(*) FROM public.system_alerts WHERE alert_type = 'outbox_dead_letter' AND resolved_at IS NULL;` deve continuar 0. Se algum dos dois sair de zero sem que uma integracao tenha sido ligada, **e sinal de produtor acidental ou de reentrega** - investigar antes de mexer no agendamento.
+
+## Atualizacao de 15/12/2026: os dois emissores sairam da tabela (PR #1217)
+
+`publicar_compra_emitida` e `registrar_pedido_pagamento` passaram a publicar na outbox do kit
+(`outbox`/`outbox_entregas`, edge `eventos-despachante`, migration `20261215120000`); o gatilho
+`auto_create_pagamento_on_delivery` ja consulta `public.outbox`. Ou seja: a `integration_outbox` agora tem
+**zero produtores**, e o job `outbox-worker-1min` continua rodando sobre tabela vazia.
+
+Aposentadoria planejada (PR propria, depois de a #1217 entrar na main), sem pressa e sem perder fila:
+
+1. medir `SELECT count(*) FROM public.integration_outbox;` — se houver linha nao entregue, deixar o worker rodando ate zerar;
+2. provar zero produtor por 7 dias: o contador precisa ficar estavel em 0 e nenhum `idx_scan` novo em `idx_outbox_worker` alem do proprio job;
+3. desagendar `outbox-worker-1min` (lembrar: `20261121153000_religa_crons_negocio_vault.sql:36-42` recria o job com `WHERE NOT EXISTS`, entao a remocao precisa ser na mesma PR que tira essa clausula) e manter tabela + edge por mais 7 dias;
+4. so entao remover `process-outbox`, `claim_outbox_batch`, `cleanup_old_integration_outbox` e a tabela, com tag/`pg_dump` antes (regra de zero perda);
+5. `docs/pendencias/_indice.md:601` e a secao "Kit de eventos RB-004" ficam desatualizados a partir do passo 3 e precisam ser ajustados na mesma PR.
