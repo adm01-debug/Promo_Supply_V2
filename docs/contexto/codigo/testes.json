@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 608,
+ "total": 609,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
@@ -5411,6 +5411,7 @@
   "supabase/tests/sql/comprovante_fornecedor.stub.sql",
   "supabase/tests/sql/comprovante_fornecedor.test.sql",
   "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
+  "supabase/tests/sql/ocorrencia_ids_nao_uuid.test.sql",
   "supabase/tests/sql/outbox_do_kit.stub.sql",
   "supabase/tests/sql/outbox_do_kit.test.sql",
   "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
