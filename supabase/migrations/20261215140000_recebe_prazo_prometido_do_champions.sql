@@ -41,6 +41,7 @@ DECLARE
   v_contagem timestamptz;
   v_recebido_em timestamptz;
   v_resumo jsonb;
+  v_status text;
 BEGIN
   IF nullif(btrim(coalesce(p_origem, '')), '') IS NULL THEN
     RAISE EXCEPTION 'origem_invalida: prazo prometido sem origem.'
@@ -70,9 +71,9 @@ BEGIN
   ON CONFLICT (evento_id) DO NOTHING;
 
   IF NOT FOUND THEN
-    SELECT p.status INTO v_resumo FROM public.pedidos p WHERE p.id = v_pedido_id;
+    SELECT p.status INTO v_status FROM public.pedidos p WHERE p.id = v_pedido_id;
     RETURN jsonb_build_object(
-      'repetido', true, 'pedido_id', v_pedido_id, 'status', v_resumo, 'alterou', false
+      'repetido', true, 'pedido_id', v_pedido_id, 'status', v_status, 'alterou', false
     );
   END IF;
 
