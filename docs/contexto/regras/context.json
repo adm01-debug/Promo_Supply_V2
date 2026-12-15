@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "7c86f0055472ce8d77eddce01145ac5bb389e239",
+  "sha": "35685352e5a4af7dbf68f7a0745437a022545a08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 17:41 UTC",
-  "files_total": 2261,
-  "code_files": 2065,
-  "code_lines": 332186,
+  "generated_at": "2026-12-15 19:10 UTC",
+  "files_total": 2266,
+  "code_files": 2069,
+  "code_lines": 332734,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "cfb8a3c377b2be94",
+ "facts_hash": "593ac158a127252f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 708,
-   ".sql": 658,
+   ".sql": 662,
    ".tsx": 617,
    ".mjs": 74,
    ".py": 5,
@@ -20587,15 +20587,6 @@
     "src": "supabase/migrations/20261213001000_higiene_fk_e_updated_at.sql"
    },
    {
-    "name": "a2_publica_compra_emitida",
-    "when": "AFTER UPDATE OF STATUS",
-    "table": "pedidos",
-    "function": "publicar_compra_emitida",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261213180000_compra_emitida_e_origem_solicitacao.sql"
-   },
-   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -20630,6 +20621,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql"
+   },
+   {
+    "name": "a2_publica_compra_emitida",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "pedidos",
+    "function": "publicar_compra_emitida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql"
    }
   ],
   "functions": {
@@ -28489,6 +28489,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "uq_integration_outbox_idempotency_key",
+    "table": "integration_outbox",
+    "columns": "(payload ->> 'idempotency_key'",
+    "unique": true,
+    "where": "",
+    "src": "supabase/tests/sql/compra_emitida.stub.sql"
    }
   ],
   "cron_jobs": [
@@ -29496,6 +29504,7 @@
    "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
    "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql",
    "supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql",
+   "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",
    "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
    "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
@@ -29598,8 +29607,11 @@
    "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
    "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
    "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql",
+   "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql",
    "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
    "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
+   "supabase/tests/sql/compra_emitida.stub.sql",
+   "supabase/tests/sql/compra_emitida.test.sql",
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "supabase/tests/sql/comprovante_fornecedor.test.sql",
    "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
@@ -35681,6 +35693,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publicar_compra_emitida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql"
    },
    {
     "kind": "revoke",
@@ -42741,8 +42761,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 524,
-   "lines": 59922,
+   "files": 525,
+   "lines": 60138,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42833,8 +42853,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 102,
-   "lines": 8270,
+   "files": 103,
+   "lines": 8294,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42925,14 +42945,16 @@
   },
   {
    "module": "supabase/tests",
-   "files": 12,
-   "lines": 1973,
+   "files": 14,
+   "lines": 2281,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "supabase/tests/sql/compra_emitida.stub.sql",
+    "supabase/tests/sql/compra_emitida.test.sql",
     "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "supabase/tests/sql/comprovante_fornecedor.test.sql",
     "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
@@ -100729,15 +100751,6 @@
     "src": "supabase/migrations/20261213001000_higiene_fk_e_updated_at.sql"
    },
    {
-    "name": "a2_publica_compra_emitida",
-    "when": "AFTER UPDATE OF STATUS",
-    "table": "pedidos",
-    "function": "publicar_compra_emitida",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261213180000_compra_emitida_e_origem_solicitacao.sql"
-   },
-   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -100772,6 +100785,15 @@
     "condition": "",
     "each": "row",
     "src": "supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql"
+   },
+   {
+    "name": "a2_publica_compra_emitida",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "pedidos",
+    "function": "publicar_compra_emitida",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql"
    }
   ],
   "db_functions": {
@@ -116684,6 +116706,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publicar_compra_emitida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql"
    },
    {
     "kind": "revoke",
@@ -165296,6 +165326,10 @@
    "path": "supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql",
    "lines": 206
   },
+  "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql": {
+   "path": "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",
+   "lines": 216
+  },
   "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql": {
    "path": "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
    "lines": 89
@@ -165838,6 +165872,10 @@
    "path": "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql",
    "lines": 5
   },
+  "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql": {
+   "path": "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql",
+   "lines": 24
+  },
   "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql": {
    "path": "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
    "lines": 11
@@ -165845,6 +165883,16 @@
   "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql": {
    "path": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
    "lines": 211
+  },
+  "supabase/tests/sql/compra_emitida.stub.sql": {
+   "path": "supabase/tests/sql/compra_emitida.stub.sql",
+   "lines": 111,
+   "is_test": true
+  },
+  "supabase/tests/sql/compra_emitida.test.sql": {
+   "path": "supabase/tests/sql/compra_emitida.test.sql",
+   "lines": 197,
+   "is_test": true
   },
   "supabase/tests/sql/comprovante_fornecedor.stub.sql": {
    "path": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
@@ -166152,10 +166200,23 @@
   }
  },
  "git": {
-  "sha": "7c86f0055472ce8d77eddce01145ac5bb389e239",
+  "sha": "35685352e5a4af7dbf68f7a0745437a022545a08",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "3568535",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(compra-emitida): publicar ao abrir a OC e mandar o SKU do item (#1244)",
+    "files": [
+     "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",
+     "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql",
+     "supabase/tests/sql/compra_emitida.sh",
+     "supabase/tests/sql/compra_emitida.stub.sql",
+     "supabase/tests/sql/compra_emitida.test.sql"
+    ]
+   },
    {
     "sha": "7c86f00",
     "date": "2026-12-15",
@@ -166516,15 +166577,6 @@
     "files": [
      "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql"
     ]
-   },
-   {
-    "sha": "ae6a5ef",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: scanner de FK fecha o alerta quando o defeito já foi consertado (#1202)",
-    "files": [
-     "supabase/migrations/20261214190000_scanner_fk_atualiza_e_fecha_alerta_resolvido.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -166593,19 +166645,19 @@
     2
    ],
    [
-    "supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql",
+    "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",
     1
    ],
    [
-    "supabase/tests/sql/ocorrencia_ids_nao_uuid.test.sql",
+    "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql",
     1
    ],
    [
-    "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
+    "supabase/tests/sql/compra_emitida.sh",
     1
    ],
    [
-    "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+    "supabase/tests/sql/compra_emitida.stub.sql",
     1
    ]
   ]

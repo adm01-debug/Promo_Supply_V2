@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `7c86f00554` · branch `main` · 2026-12-15 17:41 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `35685352e5` · branch `main` · 2026-12-15 19:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -797,11 +797,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_fornecedores_recusa_cadastro_manual | BEFORE INSERT | `fornecedores` | `fornecedores_recusa_cadastro_manual` |  |
 | a0_guard_pagamento_supply_so_pede | BEFORE INSERT OR UPDATE OR DELETE | `pagamentos` | `guard_pagamento_supply_so_pede` |  |
 | trg_update_produto_personalizacoes_updated_at | BEFORE UPDATE | `produto_personalizacoes` | `update_updated_at_column` |  |
-| a2_publica_compra_emitida | AFTER UPDATE OF STATUS | `pedidos` | `publicar_compra_emitida` |  |
 | trg_validate_solicitacao_status | BEFORE UPDATE | `solicitacoes` | `validate_solicitacao_status_transition` |  |
 | trg_recalculate_qualification_score | AFTER INSERT OR UPDATE | `supplier_documents` | `trigger_recalculate_qualification_score` |  |
 | guard_solicitacao_exige_orcamento | BEFORE INSERT | `solicitacoes` | `guard_solicitacao_exige_orcamento` |  |
 | trg_assign_numero_solicitacao | BEFORE INSERT | `solicitacoes` | `assign_numero_solicitacao` |  |
+| a2_publica_compra_emitida | AFTER UPDATE OF STATUS | `pedidos` | `publicar_compra_emitida` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 

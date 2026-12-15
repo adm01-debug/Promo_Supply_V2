@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7c86f0055472ce8d77eddce01145ac5bb389e239",
+  "commit": "35685352e5a4af7dbf68f7a0745437a022545a08",
   "branch": "main",
-  "data_commit": "2026-12-15T14:29:26-03:00",
+  "data_commit": "2026-12-15T15:58:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3568535",
+    "data": "2026-12-15",
+    "assunto": "fix(compra-emitida): publicar ao abrir a OC e mandar o SKU do item (#1244)"
+   },
    {
     "sha": "7c86f00",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "4aef6aa",
     "data": "2026-12-14",
     "assunto": "fix(cron): vigia alerta job ativo que parou de disparar (resgata #1137) (#1186)"
-   },
-   {
-    "sha": "3b33a5b",
-    "data": "2026-12-14",
-    "assunto": "fix(seguranca): fecha EXECUTE de anon/authenticated na porta de escrita do espelho do Singu (#1199)"
    }
   ],
-  "arquivos_mudados_7d": 473,
+  "arquivos_mudados_7d": 478,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 279
+    "mudancas": 274
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2260,
+  "arquivos_total": 2265,
   "arquivos_codigo": 1406,
   "linhas_codigo": 260079,
   "rotas": 63,
@@ -326,9 +326,9 @@
   "hooks": 111,
   "edge_functions": 48,
   "tabelas": 154,
-  "migrations": 524,
+  "migrations": 525,
   "cron_jobs": 94,
-  "testes": 609,
+  "testes": 611,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 113
