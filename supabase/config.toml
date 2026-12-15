@@ -48,8 +48,10 @@ verify_jwt = false
 # public._invoke_edge_function mandam `Authorization: Bearer <edge_invoke_service_key>`.
 # O gateway NAO pode exigir JWT: o portao da propria funcao
 # (supabase/functions/eventos-despachante/autorizacao.ts) aceita x-cron-secret igual a
-# PROMO_EVENTOS_CRON_SECRET, Bearer igual ao service_role ou token conferido pela RPC
-# `eventos_despachante_autorizado` no Vault, e recusa o resto com 401.
+# PROMO_EVENTOS_CRON_SECRET ou token conferido pela RPC
+# `eventos_despachante_autorizado`, que compara so com `promo_eventos_cron` no Vault
+# (constante no tempo) -- e recusa o resto com 401. `SUPABASE_SERVICE_ROLE_KEY` NAO
+# autoriza: pode ser a anon key, que vai no bundle do front.
 # verify_jwt = true faria o gateway derrubar o cron antes.
 [functions.eventos-despachante]
 verify_jwt = false

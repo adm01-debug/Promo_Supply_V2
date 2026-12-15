@@ -58,8 +58,8 @@ Deno.serve(async (req) => {
       headers: { 'Content-Type': 'application/json' },
     });
   }
-  // Sem `edge_invoke_service_key` no Vault nem `PROMO_EVENTOS_CRON_SECRET` nao ha
-  // como provar quem chamou: recusar e' a unica resposta segura.
+  // A conferencia no banco sempre existe nesta funcao; sem ela e sem segredo na
+  // env nao haveria como provar quem chamou.
   if (!portao || !despachar) {
     return new Response(JSON.stringify({ erro: 'sem_segredo_do_cron' }), {
       status: 500,
