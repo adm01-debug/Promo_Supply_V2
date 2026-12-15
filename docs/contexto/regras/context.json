@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3934506c26568ce7ed369f48a9b69c0abe4bec9d",
+  "sha": "4d3110612d022b890d637cf308ea48be01dd2be7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 11:20 UTC",
+  "generated_at": "2026-12-15 11:37 UTC",
   "files_total": 2251,
   "code_files": 2055,
-  "code_lines": 330132,
+  "code_lines": 330191,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c76bafa1a4facaf0",
+ "facts_hash": "21ed2ae9699f7ab7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -24187,6 +24187,17 @@
     "raises": [],
     "tables": []
    },
+   "eventos_despachante_autorizado": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "hook_password_verification_attempt": {
     "args": "",
     "returns": "?",
@@ -24243,6 +24254,17 @@
     "tables": []
    },
    "registrar_pagamento_efetuado": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_prazo_prometido": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -28735,6 +28757,10 @@
    "vault.decrypted_secrets": {
     "body": "SELECT id, name, description, secret AS decrypted_secret, created_at FROM vault.secrets",
     "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+   },
+   "prazo_aceite_por_fornecedor": {
+    "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
+    "src": "src/integrations/supabase/types.ts"
    }
   },
   "sources": [
@@ -41566,7 +41592,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 10523,
+   "lines": 10582,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -103910,6 +103936,17 @@
     "raises": [],
     "tables": []
    },
+   "eventos_despachante_autorizado": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "hook_password_verification_attempt": {
     "args": "",
     "returns": "?",
@@ -103966,6 +104003,17 @@
     "tables": []
    },
    "registrar_pagamento_efetuado": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_prazo_prometido": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -104660,6 +104708,10 @@
    "vault.decrypted_secrets": {
     "body": "SELECT id, name, description, secret AS decrypted_secret, created_at FROM vault.secrets",
     "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+   },
+   "prazo_aceite_por_fornecedor": {
+    "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
+    "src": "src/integrations/supabase/types.ts"
    }
   },
   "pagination": [
@@ -119271,20 +119323,6 @@
      "src/components/compras/scorecard/supplierScorecardData.ts",
      "src/hooks/useSupplierQualification.ts",
      "src/pages/portal-fornecedor/portalFornecedorData.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `eventos_despachante_autorizado` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/eventos-despachante/index.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `registrar_prazo_prometido` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/eventos-inbox/index.ts"
     ]
    },
    {
@@ -140102,7 +140140,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10462,
+   "lines": 10521,
    "exports": [
     "type Json",
     "type Database",
@@ -165249,10 +165287,19 @@
   }
  },
  "git": {
-  "sha": "3934506c26568ce7ed369f48a9b69c0abe4bec9d",
+  "sha": "4d3110612d022b890d637cf308ea48be01dd2be7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "4d31106",
+    "date": "2026-12-15",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1232)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "3934506",
     "date": "2026-12-15",
@@ -165599,16 +165646,6 @@
     "files": [
      "docs/pendencias/_indice.md"
     ]
-   },
-   {
-    "sha": "5d0461e",
-    "date": "2026-12-14",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump the desenvolvimento group with 5 updates (#1191)",
-    "files": [
-     "bun.lock",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -165623,6 +165660,10 @@
    [
     ".github/workflows/main.yml",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
@@ -165686,10 +165727,6 @@
    ],
    [
     "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/prazo_prometido.sh",
     1
    ]
   ]

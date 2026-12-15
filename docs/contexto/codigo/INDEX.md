@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3934506c26568ce7ed369f48a9b69c0abe4bec9d` (2026-12-15T08:17:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d3110612d022b890d637cf308ea48be01dd2be7` (2026-12-15T08:33:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2250 |
 | arquivos_codigo | 1401 |
-| linhas_codigo | 259271 |
+| linhas_codigo | 259330 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -363,7 +363,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - AGENTS.md (30)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
-- src/integrations/supabase/types.ts (11)
+- src/integrations/supabase/types.ts (12)
 - bun.lock (10)
 - package-lock.json (10)
 - package.json (10)
@@ -446,6 +446,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `4d31106` chore(db): sincronizar types.ts com o banco [auto] (#1232)
 - 2026-12-15 `3934506` feat(eventos): recebe pedido.prazo_iniciado do Champions e grava data_previsao na OC (#1239)
 - 2026-12-15 `8605be5` chore(ci): rodar todas as provas SQL de banco em vez de listar uma por uma (#1230)
 - 2026-12-15 `eedd502` chore(acompanhamento): remove gerarEtapasEnhanced orfa e libera 9 arquivos do baseline (#1238)
@@ -460,7 +461,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `ac5cb0b` feat(supply): recebe triagem.ok do Estoki e libera o saldo do fabricado (#1216)
 - 2026-12-14 `024d9f1` fix(singu): trilha de falha nao se perde e leitura tolera 5xx do Singu (#1211)
 - 2026-12-14 `53663a4` fix(zapp): colaborador enderecado por e-mail do DP e falha do canal no log (#1215)
-- 2026-12-14 `b00baee` feat(supply): avisa colaborador e gerencia pelo Zapp Web V2 (#1213)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

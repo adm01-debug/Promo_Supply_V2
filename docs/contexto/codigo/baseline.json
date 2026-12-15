@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3934506c26568ce7ed369f48a9b69c0abe4bec9d",
+  "commit": "4d3110612d022b890d637cf308ea48be01dd2be7",
   "branch": "main",
-  "data_commit": "2026-12-15T08:17:16-03:00",
+  "data_commit": "2026-12-15T08:33:50-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "4d31106",
+    "data": "2026-12-15",
+    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1232)"
+   },
    {
     "sha": "3934506",
     "data": "2026-12-15",
@@ -126,11 +131,6 @@
     "sha": "ae6a5ef",
     "data": "2026-12-14",
     "assunto": "fix: scanner de FK fecha o alerta quando o defeito já foi consertado (#1202)"
-   },
-   {
-    "sha": "8168545",
-    "data": "2026-12-14",
-    "assunto": "docs(pendencias): mede o delta de 12 para 19 alertas e registra a saida do bloqueio de lockfile (#1207)"
    }
   ],
   "arquivos_mudados_7d": 489,
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "bun.lock",
@@ -301,14 +301,14 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 286
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 285
    },
    {
     "autor": "github-actions[bot]",
+    "commits": 8
+   },
+   {
+    "autor": "dependabot[bot]",
     "commits": 7
    }
   ]
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2250,
   "arquivos_codigo": 1401,
-  "linhas_codigo": 259271,
+  "linhas_codigo": 259330,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -452,7 +452,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 10523
+   "linhas": 10582
   },
   "src/lib": {
    "arquivos": 108,
@@ -562,7 +562,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 10462
+   "linhas": 10521
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
