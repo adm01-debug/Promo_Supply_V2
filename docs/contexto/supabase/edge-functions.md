@@ -15,7 +15,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | check-expiry-alerts | check-expiry-alerts | ACTIVE | 56 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-expiry-alerts/index.ts |
 | check-sla-alerts | check-sla-alerts | ACTIVE | 59 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-sla-alerts/index.ts |
 | cotacao-followup-request | cotacao-followup-request | ACTIVE | 19 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/cotacao-followup-request/index.ts |
-| dependency-health | dependency-health | ACTIVE | 120 | não | file:///app/supabase/functions/dependency-health/index.ts |
+| dependency-health | dependency-health | ACTIVE | 121 | não | file:///app/supabase/functions/dependency-health/index.ts |
 | erp-credential-encrypt | erp-credential-encrypt | ACTIVE | 33 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-credential-encrypt/index.ts |
 | erp-sync | erp-sync | ACTIVE | 64 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-sync/index.ts |
 | escalate-solicitacao | escalate-solicitacao | ACTIVE | 36 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/escalate-solicitacao/index.ts |
@@ -32,7 +32,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | process-outbox | process-outbox | ACTIVE | 47 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-outbox/index.ts |
 | process-solicitacao-neural | process-solicitacao-neural | ACTIVE | 55 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-solicitacao-neural/index.ts |
 | punchout-encrypt | punchout-encrypt | ACTIVE | 45 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-encrypt/index.ts |
-| punchout-receive | punchout-receive | ACTIVE | 109 | não | file:///app/supabase/functions/punchout-receive/index.ts |
+| punchout-receive | punchout-receive | ACTIVE | 110 | não | file:///app/supabase/functions/punchout-receive/index.ts |
 | punchout-setup | punchout-setup | ACTIVE | 46 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-setup/index.ts |
 | receive-os-sync | receive-os-sync | ACTIVE | 91 | não | file:///app/supabase/functions/receive-os-sync/index.ts |
 | run-audit | run-audit | ACTIVE | 51 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts |
@@ -45,7 +45,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | spot-proxy | spot-proxy | ACTIVE | 52 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-proxy/index.ts |
 | system-simulation | system-simulation | ACTIVE | 63 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts |
 | telemetry | telemetry | ACTIVE | 65 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/telemetry/index.ts |
-| webauthn-authenticate | webauthn-authenticate | ACTIVE | 107 | não | file:///app/supabase/functions/webauthn-authenticate/index.ts |
+| webauthn-authenticate | webauthn-authenticate | ACTIVE | 108 | não | file:///app/supabase/functions/webauthn-authenticate/index.ts |
 | webauthn-register | webauthn-register | ACTIVE | 46 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-register/index.ts |
 | weekly-report | weekly-report | ACTIVE | 54 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/weekly-report/index.ts |
 | weekly-summary-report | weekly-summary-report | ACTIVE | 54 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/weekly-summary-report/index.ts |

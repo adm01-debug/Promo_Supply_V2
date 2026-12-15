@@ -5,7 +5,9 @@ CREATE OR REPLACE FUNCTION public.registrar_ocorrencia_aberta(p_evento_id uuid, 
  SET search_path TO ''
 AS $function$
 DECLARE
+  v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
   v_pedido_id uuid;
+  v_pedido_id_text text;
   v_ped record;
   v_ocorrencia_id text;
   v_motivo text;
@@ -19,9 +21,12 @@ BEGIN
       USING ERRCODE = '22023';
   END IF;
 
-  v_pedido_id := nullif(btrim(coalesce(p_ids ->> 'supply_pedido_compra_id', '')), '')::uuid;
+  v_pedido_id_text := nullif(btrim(coalesce(p_ids ->> 'supply_pedido_compra_id', '')), '');
+  IF v_pedido_id_text ~* v_uuid THEN
+    v_pedido_id := lower(v_pedido_id_text)::uuid;
+  END IF;
   IF v_pedido_id IS NULL THEN
-    RAISE EXCEPTION 'pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.'
+    RAISE EXCEPTION 'pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id em formato uuid.'
       USING ERRCODE = 'P0002';
   END IF;
 
@@ -37,7 +42,6 @@ BEGIN
       USING ERRCODE = '22023';
   END IF;
 
-  -- Primeira trava de idempotencia: o mesmo evento_id nao processa duas vezes.
   INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
   VALUES (
     p_evento_id, 'ocorrencia.aberta', p_origem, p_ocorrido_em,

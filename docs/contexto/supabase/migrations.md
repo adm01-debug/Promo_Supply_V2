@@ -525,5 +525,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261215103000 | [ocorrencia_aberta_retem_saldo_do_fornecedor](migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql) | 35 |
 | 20261215120000 | [outbox_do_kit_e_despachante](migrations/20261215120000_outbox_do_kit_e_despachante.sql) | 15 |
 | 20261215140000 | [recebe_prazo_prometido_do_champions](migrations/20261215140000_recebe_prazo_prometido_do_champions.sql) | 4 |
+| 20261215160000 | [ocorrencia_ids_nao_uuid_recusa_sem_500](migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql) | 4 |
 | 20261216120000 | [porta_prazo_aceite_por_fornecedor](migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql) | 5 |
 | 20261219120000 | [triagem_ok_recusa_sem_aprovar_oc](migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql) | 5 |

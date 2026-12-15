@@ -431,9 +431,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1797330338845,
+        "updated_at": 1797355819245,
         "verify_jwt": false,
-        "version": 120
+        "version": 121
       },
       {
         "created_at": 1795210713630,
@@ -635,9 +635,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1797349776615,
+        "updated_at": 1797355819245,
         "verify_jwt": false,
-        "version": 109
+        "version": 110
       },
       {
         "created_at": 1785935848102,
@@ -791,9 +791,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1797349776615,
+        "updated_at": 1797355819245,
         "verify_jwt": false,
-        "version": 107
+        "version": 108
       },
       {
         "created_at": 1785935893295,
@@ -43381,7 +43381,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "5cf0c8c50c1560e3",
+        "definition_sha": "e97bb36259f15fb6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -43525,11 +43525,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
               "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -43540,7 +43544,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "8223f933715b1e4e",
+        "definition_sha": "c6bc2d5e7fa3aaf7",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -62554,6 +62558,12 @@
         "statements": 4,
         "statements_sha": "c21bcbefe05053c7",
         "version": "20261215140000"
+      },
+      {
+        "name": "ocorrencia_ids_nao_uuid_recusa_sem_500",
+        "statements": 4,
+        "statements_sha": "74b48f33987a50fb",
+        "version": "20261215160000"
       },
       {
         "name": "porta_prazo_aceite_por_fornecedor",

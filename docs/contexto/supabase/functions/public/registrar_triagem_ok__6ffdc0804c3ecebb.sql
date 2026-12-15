@@ -6,6 +6,7 @@ CREATE OR REPLACE FUNCTION public.registrar_triagem_ok(p_evento_id uuid, p_orige
 AS $function$
 DECLARE
   v_pedido_id uuid;
+  v_pedido_id_text text;
   v_ped record;
   v_qtd_aprovada numeric;
   v_qtd_recebida numeric;
@@ -28,7 +29,10 @@ BEGIN
       USING ERRCODE = '22023';
   END IF;
 
-  v_pedido_id := nullif(btrim(coalesce(p_ids ->> 'supply_pedido_compra_id', '')), '')::uuid;
+  v_pedido_id_text := nullif(btrim(coalesce(p_ids ->> 'supply_pedido_compra_id', '')), '');
+  IF v_pedido_id_text ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN
+    v_pedido_id := lower(v_pedido_id_text)::uuid;
+  END IF;
   IF v_pedido_id IS NULL THEN
     RAISE EXCEPTION 'pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.'
       USING ERRCODE = 'P0002';

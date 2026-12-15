@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 18:27 UTC
+
+- **edge functions** alterado (3): `dependency-health`, `punchout-receive`, `webauthn-authenticate`
+- **functions** alterado (2): `public.registrar_ocorrencia_aberta(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.registrar_triagem_ok(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`
+- **migrations** adicionado (1): `20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500`
+
 ## 2026-12-15 16:26 UTC
 
 - **edge functions** alterado (6): `punchout-receive`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `webauthn-authenticate`
