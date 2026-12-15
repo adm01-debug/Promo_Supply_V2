@@ -147,6 +147,11 @@ CREATE TABLE IF NOT EXISTS public.pagamentos (
   gatilho text, percentual numeric, prioridade text, banco_pagador text,
   idempotency_key text
 );
+CREATE TABLE IF NOT EXISTS public.integration_outbox (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  target text, endpoint text, payload jsonb, status text DEFAULT 'pending',
+  tentativas int DEFAULT 0, created_at timestamptz DEFAULT now()
+);
 CREATE OR REPLACE FUNCTION public.generate_sequential_number(p_prefixo text, p_tabela text)
 RETURNS text LANGUAGE sql VOLATILE AS $fn$
   SELECT p_prefixo || '-' || lpad((floor(random() * 900000) + 100000)::int::text, 6, '0')

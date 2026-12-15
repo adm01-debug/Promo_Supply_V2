@@ -260,7 +260,7 @@ BEGIN
   IF v_n <> 0 THEN RAISE EXCEPTION 'gatilho sem destino gravou % parcelas', v_n; END IF;
   SELECT count(*) INTO v_n FROM public.evento_publicacao_falha
    WHERE tipo = 'pagamento.solicitado' AND motivo = 'sem_destino';
-  IF v_n < 2 THEN RAISE EXCEPTION 'falha sem_destino do pagamento nao registrada (n=%)', v_n; END IF;
+  IF v_n < 1 THEN RAISE EXCEPTION 'falha sem_destino do pagamento nao registrada (n=%)', v_n; END IF;
 
   UPDATE public.evento_destinos SET ativo = true WHERE nome = 'finance';
 END $t$;

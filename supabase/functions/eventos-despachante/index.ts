@@ -27,9 +27,8 @@ const supabase = createClient(
 );
 
 // O cron do banco manda o `edge_invoke_service_key` do Vault, cujo valor nao
-// aparece na env desta funcao (pode ser anon key ou chave rotacionada). A RPC
-// compara o token com os segredos do Vault em tempo de execucao, sem repetir o
-// valor em variavel de ambiente.
+// aparece na env desta funcao. A RPC confere o token apenas contra
+// `promo_eventos_cron` do Vault, em tempo de execucao e em tempo constante.
 const conferirNoBanco = async (token: string): Promise<boolean> => {
   const { data, error } = await supabase.rpc('eventos_despachante_autorizado', { p_token: token });
   if (error) throw new Error(error.message);
@@ -38,7 +37,6 @@ const conferirNoBanco = async (token: string): Promise<boolean> => {
 
 const portao = criarPortaoDoDespachante({
   segredoDoCron: Deno.env.get('PROMO_EVENTOS_CRON_SECRET'),
-  chaveDeServico: Deno.env.get('SUPABASE_SERVICE_ROLE_KEY'),
   conferirNoBanco,
 });
 
