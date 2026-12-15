@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(admin): regras SoD leem os papéis do enum do banco (#1212)",
    "chore(db): resgata o DDL de baseline SECURITY DEFINER e da FK de produto_personalizacoes (#1196, #1197) (#1209)",
    "fix(cron): vigia alerta job ativo que parou de disparar (resgata #1137) (#1186)",
    "fix(seguranca): fecha EXECUTE de anon/authenticated na porta de escrita do espelho do Singu (#1199)",
-   "feat(aprovacoes): papel diretor/assistente na alcada e diretor como teto (resgata #1183) (#1188)",
-   "docs(pendencias): registra onde cada parte da 1195 vive e prova a absorcao pelo trio (#1208)"
+   "feat(aprovacoes): papel diretor/assistente na alcada e diretor como teto (resgata #1183) (#1188)"
   ]
  },
  "pr_template": null,

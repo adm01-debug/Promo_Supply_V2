@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "2fec7a5242949cce67bee66c501ea541091e2faa",
+  "sha": "6f174c32119f4de00b3912e743e963b9c1dd4be1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-14 20:45 UTC",
+  "generated_at": "2026-12-15 00:04 UTC",
   "files_total": 2208,
   "code_files": 2016,
   "code_lines": 322807,
@@ -162929,10 +162929,19 @@
   }
  },
  "git": {
-  "sha": "2fec7a5242949cce67bee66c501ea541091e2faa",
+  "sha": "6f174c32119f4de00b3912e743e963b9c1dd4be1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "6f174c3",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(admin): regras SoD leem os papéis do enum do banco (#1212)",
+    "files": [
+     "src/pages/admin/WorkflowAdmin.tsx"
+    ]
+   },
    {
     "sha": "2fec7a5",
     "date": "2026-12-14",
@@ -163211,15 +163220,6 @@
      "src/pages/sourcing/RFxCreate.tsx",
      "src/pages/sourcing/__tests__/rfxCreateAvisoSaida.test.tsx"
     ]
-   },
-   {
-    "sha": "0747268",
-    "date": "2026-12-13",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts derivado do banco (#1162)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -163230,6 +163230,10 @@
    [
     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
     2
+   ],
+   [
+    "src/pages/admin/WorkflowAdmin.tsx",
+    1
    ],
    [
     "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
@@ -163297,10 +163301,6 @@
    ],
    [
     "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
-    1
-   ],
-   [
-    "src/pages/documentos/__tests__/importarPdfBotao.test.tsx",
     1
    ]
   ]

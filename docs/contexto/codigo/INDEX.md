@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2fec7a5242949cce67bee66c501ea541091e2faa` (2026-12-14T17:06:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6f174c32119f4de00b3912e743e963b9c1dd4be1` (2026-12-14T20:31:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -443,6 +443,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-14 `6f174c3` fix(admin): regras SoD leem os papéis do enum do banco (#1212)
 - 2026-12-14 `2fec7a5` chore(db): resgata o DDL de baseline SECURITY DEFINER e da FK de produto_personalizacoes (#1196, #1197) (#1209)
 - 2026-12-14 `4aef6aa` fix(cron): vigia alerta job ativo que parou de disparar (resgata #1137) (#1186)
 - 2026-12-14 `3b33a5b` fix(seguranca): fecha EXECUTE de anon/authenticated na porta de escrita do espelho do Singu (#1199)
@@ -457,7 +458,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `f80470d` docs(pendencias): auditoria de 15/12 prova que nenhuma branch carrega trabalho exclusivo (#1201)
 - 2026-12-14 `4d2b748` docs(pendencias): registra que o disparo do spot-api as 06:00 cessou (#1200)
 - 2026-12-14 `5d0461e` chore(deps-dev): bump the desenvolvimento group with 5 updates (#1191)
-- 2026-12-13 `ef5b4c4` fix(testes): env ficticio do Supabase no vitest — a suite volta a carregar sem .env (#1189)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

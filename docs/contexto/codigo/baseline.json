@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2fec7a5242949cce67bee66c501ea541091e2faa",
+  "commit": "6f174c32119f4de00b3912e743e963b9c1dd4be1",
   "branch": "main",
-  "data_commit": "2026-12-14T17:06:31-03:00",
+  "data_commit": "2026-12-14T20:31:17-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "6f174c3",
+    "data": "2026-12-14",
+    "assunto": "fix(admin): regras SoD leem os papéis do enum do banco (#1212)"
+   },
    {
     "sha": "2fec7a5",
     "data": "2026-12-14",
@@ -126,14 +131,9 @@
     "sha": "7add03d",
     "data": "2026-12-13",
     "assunto": "docs(pendencias): estado real do SPOT (sync ok, alerta das 06:00 vem de acao removida) (#1174)"
-   },
-   {
-    "sha": "5421296",
-    "data": "2026-12-13",
-    "assunto": "docs(pendencias): watchdog ja corrigido em producao e spot parado sem credencial (#1173)"
    }
   ],
-  "arquivos_mudados_7d": 437,
+  "arquivos_mudados_7d": 438,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 82
+    "mudancas": 83
    },
    {
     "pasta": "src/features/layout",
