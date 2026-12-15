@@ -5,7 +5,7 @@
     "urls": 63,
     "paginas": 59,
     "protegidas": 56,
-    "hooks_distintos": 107,
+    "hooks_distintos": 113,
     "problemas": 0
   },
   "urls": [
@@ -16,7 +16,7 @@
       "protegida": false,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 6,
       "hooks": [],
       "buckets": [],
       "edges": [
@@ -78,7 +78,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAccountFilters",
@@ -129,7 +129,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 6,
       "hooks": [
         {
           "nome": "useFeedbackPreferences",
@@ -158,7 +158,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAuth",
@@ -168,6 +168,7 @@
       "buckets": [],
       "edges": [
         "dependency-health",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -190,7 +191,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 5,
       "hooks": [
         {
           "nome": "useFeedbackPreferences",
@@ -218,7 +219,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -233,6 +234,7 @@
       "edges": [
         "erp-credential-encrypt",
         "erp-sync",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -276,7 +278,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -286,6 +288,7 @@
       "buckets": [],
       "edges": [
         "maintain-partitions",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -337,7 +340,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -364,6 +367,7 @@
       "edges": [
         "punchout-encrypt",
         "punchout-setup",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -381,6 +385,8 @@
         "profiles",
         "punchout_catalogs",
         "punchout_sessions",
+        "qualification_history",
+        "supplier_documents",
         "user_roles",
         "user_tenants"
       ],
@@ -395,7 +401,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useAuth",
@@ -404,6 +410,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -427,7 +434,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAlterarStatusProjeto",
@@ -472,6 +479,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -498,7 +506,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 16,
       "hooks": [
         {
           "nome": "useAuth",
@@ -511,6 +519,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -555,7 +564,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
@@ -590,7 +599,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 20,
       "hooks": [
         {
           "nome": "useAuth",
@@ -604,12 +613,14 @@
       "buckets": [],
       "edges": [
         "admin-usuarios",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
         "current_tenant_id"
       ],
       "tabelas": [
+        "account_lockouts",
         "active_sessions",
         "profiles",
         "user_roles",
@@ -626,7 +637,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -639,6 +650,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -666,7 +678,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 51,
+      "arquivos_lidos": 54,
       "hooks": [
         {
           "nome": "useApprovalHistory",
@@ -715,6 +727,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -753,7 +766,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -767,6 +780,7 @@
       "buckets": [],
       "edges": [
         "run-audit",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -791,7 +805,7 @@
       "protegida": false,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAccountLockout",
@@ -816,6 +830,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry",
         "webauthn-authenticate",
         "webauthn-register"
@@ -860,7 +875,7 @@
       "protegida": false,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAccountLockout",
@@ -885,6 +900,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry",
         "webauthn-authenticate",
         "webauthn-register"
@@ -929,7 +945,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 22,
       "hooks": [
         {
           "nome": "useAuth",
@@ -950,6 +966,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -975,7 +992,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -992,6 +1009,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1015,7 +1033,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useDebouncedValue",
@@ -1066,7 +1084,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 37,
+      "arquivos_lidos": 39,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1095,6 +1113,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1118,7 +1137,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1131,6 +1150,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1215,6 +1235,7 @@
       "edges": [
         "ai-demand-prediction",
         "escalate-solicitacao",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1232,7 +1253,6 @@
         "approval_workflows",
         "categorias",
         "cotacoes",
-        "dashboard_filter_favorites",
         "fornecedores",
         "licitacao_lances",
         "licitacao_propostas",
@@ -1263,7 +1283,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 40,
       "hooks": [
         {
           "nome": "useApprovalHistory",
@@ -1308,6 +1328,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1345,7 +1366,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1365,6 +1386,7 @@
       ],
       "edges": [
         "generate-contract-pdf",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1395,7 +1417,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 60,
+      "arquivos_lidos": 68,
       "hooks": [
         {
           "nome": "useApprovalHistory",
@@ -1438,6 +1460,18 @@
           "arquivo": "src/hooks/useFornecedores.ts"
         },
         {
+          "nome": "useHapticFeedback",
+          "arquivo": "src/hooks/useMobileGestures.ts"
+        },
+        {
+          "nome": "useIsMobile",
+          "arquivo": "src/hooks/use-mobile.tsx"
+        },
+        {
+          "nome": "useOnboardingTour",
+          "arquivo": "src/components/onboarding/OnboardingTour.tsx"
+        },
+        {
           "nome": "usePriceHistoryAnalysis",
           "arquivo": "src/components/compras/price-history/priceHistoryHelpers.ts"
         },
@@ -1450,6 +1484,10 @@
           "arquivo": "src/features/solicitacoes/index.ts"
         },
         {
+          "nome": "useSwipeGesture",
+          "arquivo": "src/hooks/useMobileGestures.ts"
+        },
+        {
           "nome": "useWorkflowDLQ",
           "arquivo": "src/hooks/useWorkflowDLQ.ts"
         }
@@ -1458,6 +1496,7 @@
       "edges": [
         "ai-supplier-suggestion",
         "cotacao-followup-request",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1484,9 +1523,12 @@
         "pagamentos",
         "pedidos",
         "profiles",
+        "qualification_history",
         "solicitacoes",
+        "supplier_documents",
         "user_roles",
         "user_tenants",
+        "user_tour_preferences",
         "workflow_dlq"
       ],
       "imports_quebrados": []
@@ -1498,7 +1540,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 60,
+      "arquivos_lidos": 68,
       "hooks": [
         {
           "nome": "useApprovalHistory",
@@ -1541,6 +1583,18 @@
           "arquivo": "src/hooks/useFornecedores.ts"
         },
         {
+          "nome": "useHapticFeedback",
+          "arquivo": "src/hooks/useMobileGestures.ts"
+        },
+        {
+          "nome": "useIsMobile",
+          "arquivo": "src/hooks/use-mobile.tsx"
+        },
+        {
+          "nome": "useOnboardingTour",
+          "arquivo": "src/components/onboarding/OnboardingTour.tsx"
+        },
+        {
           "nome": "usePriceHistoryAnalysis",
           "arquivo": "src/components/compras/price-history/priceHistoryHelpers.ts"
         },
@@ -1553,6 +1607,10 @@
           "arquivo": "src/features/solicitacoes/index.ts"
         },
         {
+          "nome": "useSwipeGesture",
+          "arquivo": "src/hooks/useMobileGestures.ts"
+        },
+        {
           "nome": "useWorkflowDLQ",
           "arquivo": "src/hooks/useWorkflowDLQ.ts"
         }
@@ -1561,6 +1619,7 @@
       "edges": [
         "ai-supplier-suggestion",
         "cotacao-followup-request",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1587,9 +1646,12 @@
         "pagamentos",
         "pedidos",
         "profiles",
+        "qualification_history",
         "solicitacoes",
+        "supplier_documents",
         "user_roles",
         "user_tenants",
+        "user_tour_preferences",
         "workflow_dlq"
       ],
       "imports_quebrados": []
@@ -1601,7 +1663,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 71,
+      "arquivos_lidos": 73,
       "hooks": [
         {
           "nome": "useAccountFilters",
@@ -1694,6 +1756,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1738,7 +1801,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 43,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1746,6 +1809,10 @@
         },
         {
           "nome": "useCreditosFornecedor",
+          "arquivo": "src/hooks/useDevolucoes.ts"
+        },
+        {
+          "nome": "useDevolucaoItens",
           "arquivo": "src/hooks/useDevolucoes.ts"
         },
         {
@@ -1769,12 +1836,19 @@
           "arquivo": "src/hooks/useFornecedores.ts"
         },
         {
+          "nome": "useImageCompression",
+          "arquivo": "src/hooks/useImageCompression.ts"
+        },
+        {
           "nome": "useRealtimeSubscription",
           "arquivo": "src/hooks/useRealtimeSubscription.ts"
         }
       ],
-      "buckets": [],
+      "buckets": [
+        "documentos"
+      ],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1795,6 +1869,8 @@
         "pedido_itens",
         "pedidos",
         "profiles",
+        "qualification_history",
+        "supplier_documents",
         "user_roles",
         "user_tenants"
       ],
@@ -1807,8 +1883,12 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 25,
       "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/features/auth/index.ts"
+        },
         {
           "nome": "useFeedbackPreferences",
           "arquivo": "src/hooks/useFeedback.ts"
@@ -1818,14 +1898,23 @@
         "fiscal-documents"
       ],
       "edges": [
+        "fiscal-orchestrator",
         "process-invoice-idp",
+        "security-event",
         "telemetry"
       ],
-      "rpcs": [],
+      "rpcs": [
+        "current_tenant_id"
+      ],
       "tabelas": [
+        "active_sessions",
         "fiscal_documents",
+        "fiscal_events",
         "fornecedores",
-        "pedidos"
+        "pedidos",
+        "profiles",
+        "user_roles",
+        "user_tenants"
       ],
       "imports_quebrados": []
     },
@@ -1836,7 +1925,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1861,6 +1950,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1885,11 +1975,15 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 51,
+      "arquivos_lidos": 62,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/features/auth/index.ts"
+        },
+        {
+          "nome": "useCatalogoPim",
+          "arquivo": "src/hooks/useCatalogoPim.ts"
         },
         {
           "nome": "useCategorias",
@@ -1924,12 +2018,20 @@
           "arquivo": "src/hooks/use-mobile.tsx"
         },
         {
+          "nome": "useOnboardingTour",
+          "arquivo": "src/components/onboarding/OnboardingTour.tsx"
+        },
+        {
           "nome": "useRealtimeSubscription",
           "arquivo": "src/hooks/useRealtimeSubscription.ts"
         },
         {
           "nome": "useSalvarFornecedorCategorias",
           "arquivo": "src/hooks/useFornecedorCategorias.ts"
+        },
+        {
+          "nome": "useSwipeGesture",
+          "arquivo": "src/hooks/useMobileGestures.ts"
         },
         {
           "nome": "useToast",
@@ -1940,6 +2042,7 @@
       "edges": [
         "ai-supplier-risk",
         "ai-supplier-suggestion",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -1960,9 +2063,12 @@
         "produto_fornecedores",
         "produtos",
         "profiles",
+        "qualification_history",
         "solicitacoes",
+        "supplier_documents",
         "user_roles",
-        "user_tenants"
+        "user_tenants",
+        "user_tour_preferences"
       ],
       "imports_quebrados": []
     },
@@ -1973,7 +2079,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 39,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2002,6 +2108,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2032,7 +2139,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAccountFilters",
@@ -2069,6 +2176,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2095,7 +2203,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2108,6 +2216,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2131,7 +2240,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2172,6 +2281,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2191,12 +2301,14 @@
         "pagamentos",
         "pedidos",
         "profiles",
+        "qualification_history",
         "sourcing_event_criteria",
         "sourcing_event_lots",
         "sourcing_event_questions",
         "sourcing_events",
         "sourcing_invitations",
         "sourcing_responses",
+        "supplier_documents",
         "user_roles",
         "user_tenants"
       ],
@@ -2209,7 +2321,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2231,6 +2343,7 @@
       "buckets": [],
       "edges": [
         "ai-negotiation",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2258,7 +2371,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 40,
       "hooks": [
         {
           "nome": "useApprovalHistory",
@@ -2307,6 +2420,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2345,7 +2459,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 47,
+      "arquivos_lidos": 48,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2380,20 +2494,17 @@
           "arquivo": "src/hooks/useRealtimeSubscription.ts"
         }
       ],
-      "buckets": [
-        "comprovantes"
-      ],
+      "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
         "current_tenant_id",
-        "generate_sequential_number",
         "get_pagamentos_kpis"
       ],
       "tabelas": [
         "active_sessions",
-        "audit_logs",
         "creditos_fornecedor",
         "financial_audit_logs",
         "fiscal_documents",
@@ -2413,11 +2524,15 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 55,
+      "arquivos_lidos": 70,
       "hooks": [
         {
           "nome": "useAuth",
           "arquivo": "src/features/auth/hooks/useAuthContext.ts"
+        },
+        {
+          "nome": "useComprovantesFornecedor",
+          "arquivo": "src/hooks/useComprovantesFornecedor.ts"
         },
         {
           "nome": "useEmpresaFilter",
@@ -2440,6 +2555,10 @@
           "arquivo": "src/hooks/use-mobile.tsx"
         },
         {
+          "nome": "useOnboardingTour",
+          "arquivo": "src/components/onboarding/OnboardingTour.tsx"
+        },
+        {
           "nome": "usePedidos",
           "arquivo": "src/features/pedidos/index.ts"
         },
@@ -2450,10 +2569,23 @@
         {
           "nome": "useRealtimeSubscription",
           "arquivo": "src/hooks/useRealtimeSubscription.ts"
+        },
+        {
+          "nome": "useSolicitarPagamento",
+          "arquivo": "src/hooks/useSolicitarPagamento.ts"
+        },
+        {
+          "nome": "useSuppressFloatingFabs",
+          "arquivo": "src/lib/floating-fab-layer.ts"
+        },
+        {
+          "nome": "useSwipeGesture",
+          "arquivo": "src/hooks/useMobileGestures.ts"
         }
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2465,6 +2597,8 @@
       "tabelas": [
         "active_sessions",
         "audit_logs",
+        "comprovantes_fornecedor",
+        "cost_centers",
         "cotacoes",
         "creditos_fornecedor",
         "fornecedores",
@@ -2473,10 +2607,13 @@
         "pedido_itens",
         "pedidos",
         "profiles",
+        "qualification_history",
         "receiving_checklists",
         "solicitacoes",
+        "supplier_documents",
         "user_roles",
-        "user_tenants"
+        "user_tenants",
+        "user_tour_preferences"
       ],
       "imports_quebrados": []
     },
@@ -2487,7 +2624,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2500,6 +2637,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2523,7 +2661,7 @@
         "admin"
       ],
       "redireciona": null,
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 18,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2540,6 +2678,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2580,7 +2719,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2601,6 +2740,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2626,7 +2766,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 20,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2639,6 +2779,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2647,8 +2788,11 @@
       ],
       "tabelas": [
         "active_sessions",
+        "estoque",
+        "estoque_movimentacoes",
         "pedido_itens",
         "pedidos",
+        "produtos",
         "profiles",
         "receiving_checklists",
         "user_roles",
@@ -2663,7 +2807,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2680,6 +2824,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2703,7 +2848,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 44,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2753,6 +2898,7 @@
       "buckets": [],
       "edges": [
         "ai-demand-prediction",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2780,7 +2926,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 21,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2797,6 +2943,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -2824,7 +2971,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 47,
+      "arquivos_lidos": 49,
       "hooks": [
         {
           "nome": "useAccountLockouts",
@@ -2878,6 +3025,7 @@
       "buckets": [],
       "edges": [
         "check-sla-alerts",
+        "security-event",
         "telemetry",
         "webauthn-authenticate",
         "webauthn-register"
@@ -2941,7 +3089,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 78,
+      "arquivos_lidos": 85,
       "hooks": [
         {
           "nome": "useAccountFilters",
@@ -3004,6 +3152,10 @@
           "arquivo": "src/features/solicitacoes/hooks/useNomesDeGestor.ts"
         },
         {
+          "nome": "useOnboardingTour",
+          "arquivo": "src/components/onboarding/OnboardingTour.tsx"
+        },
+        {
           "nome": "usePersonalizacoesDoProduto",
           "arquivo": "src/hooks/usePersonalizacoesDoProduto.ts"
         },
@@ -3024,6 +3176,14 @@
           "arquivo": "src/features/solicitacoes/index.ts"
         },
         {
+          "nome": "useSuppressFloatingFabs",
+          "arquivo": "src/lib/floating-fab-layer.ts"
+        },
+        {
+          "nome": "useSwipeGesture",
+          "arquivo": "src/hooks/useMobileGestures.ts"
+        },
+        {
           "nome": "useUndoStore",
           "arquivo": "src/stores/undoStore.ts"
         },
@@ -3041,6 +3201,7 @@
       ],
       "edges": [
         "process-solicitacao-neural",
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -3070,6 +3231,7 @@
         "user_filter_preferences",
         "user_roles",
         "user_tenants",
+        "user_tour_preferences",
         "workflow_dlq"
       ],
       "imports_quebrados": []
@@ -3081,7 +3243,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 17,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3098,6 +3260,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -3130,7 +3293,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 21,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3139,6 +3302,10 @@
         {
           "nome": "useFeedbackPreferences",
           "arquivo": "src/hooks/useFeedback.ts"
+        },
+        {
+          "nome": "useFornecedoresParaConvite",
+          "arquivo": "src/hooks/useSourcingWorkflow.ts"
         },
         {
           "nome": "useSourcingEventDetails",
@@ -3151,6 +3318,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -3161,6 +3329,7 @@
         "active_sessions",
         "auction_bids",
         "categorias",
+        "fornecedor_categorias",
         "fornecedores",
         "licitacao_lances",
         "licitacao_propostas",
@@ -3186,7 +3355,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 21,
       "hooks": [
         {
           "nome": "useAuctionBids",
@@ -3207,6 +3376,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -3217,6 +3387,7 @@
         "active_sessions",
         "auction_bids",
         "categorias",
+        "fornecedor_categorias",
         "fornecedores",
         "licitacao_lances",
         "licitacao_propostas",
@@ -3242,7 +3413,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 18,
+      "arquivos_lidos": 21,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3253,12 +3424,17 @@
           "arquivo": "src/hooks/useFeedback.ts"
         },
         {
+          "nome": "useFormDirty",
+          "arquivo": "src/hooks/useFormDirty.ts"
+        },
+        {
           "nome": "useSourcingEvents",
           "arquivo": "src/hooks/useLicitacoes.ts"
         }
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -3292,7 +3468,7 @@
       "protegida": true,
       "papeis": [],
       "redireciona": null,
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3309,6 +3485,7 @@
       ],
       "buckets": [],
       "edges": [
+        "security-event",
         "telemetry"
       ],
       "rpcs": [
@@ -3455,6 +3632,7 @@
         "/cotacao/:id",
         "/dashboard-executivo",
         "/devolucoes",
+        "/documentos-fiscais",
         "/estoque",
         "/fornecedores",
         "/gerar-ordem",
@@ -3514,6 +3692,7 @@
     "useCatalogoPim": {
       "arquivo": "src/hooks/useCatalogoPim.ts",
       "urls": [
+        "/fornecedores",
         "/recompra-inteligente",
         "/solicitacoes"
       ]
@@ -3545,6 +3724,12 @@
         "/dashboard-executivo",
         "/historico-compras",
         "/solicitacoes"
+      ]
+    },
+    "useComprovantesFornecedor": {
+      "arquivo": "src/hooks/useComprovantesFornecedor.ts",
+      "urls": [
+        "/pedidos"
       ]
     },
     "useCooldown": {
@@ -3603,6 +3788,12 @@
       "arquivo": "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
       "urls": [
         "/compras"
+      ]
+    },
+    "useDevolucaoItens": {
+      "arquivo": "src/hooks/useDevolucoes.ts",
+      "urls": [
+        "/devolucoes"
       ]
     },
     "useDevolucoes": {
@@ -3728,6 +3919,12 @@
         "/solicitacoes"
       ]
     },
+    "useFormDirty": {
+      "arquivo": "src/hooks/useFormDirty.ts",
+      "urls": [
+        "/sourcing/novo"
+      ]
+    },
     "useFornecedorCategoriaIds": {
       "arquivo": "src/hooks/useFornecedorCategorias.ts",
       "urls": [
@@ -3752,6 +3949,12 @@
         "/fornecedores"
       ]
     },
+    "useFornecedoresParaConvite": {
+      "arquivo": "src/hooks/useSourcingWorkflow.ts",
+      "urls": [
+        "/sourcing/:id"
+      ]
+    },
     "useGeoRestriction": {
       "arquivo": "src/hooks/useGeoRestriction.ts",
       "urls": [
@@ -3767,6 +3970,8 @@
     "useHapticFeedback": {
       "arquivo": "src/hooks/useMobileGestures.ts",
       "urls": [
+        "/cotacao",
+        "/cotacao/:id",
         "/dashboard-executivo",
         "/fornecedores",
         "/historico-compras",
@@ -3778,12 +3983,15 @@
     "useImageCompression": {
       "arquivo": "src/hooks/useImageCompression.ts",
       "urls": [
+        "/devolucoes",
         "/solicitacoes"
       ]
     },
     "useIsMobile": {
       "arquivo": "src/hooks/use-mobile.tsx",
       "urls": [
+        "/cotacao",
+        "/cotacao/:id",
         "/dashboard-executivo",
         "/fornecedores",
         "/pagamentos",
@@ -3844,7 +4052,12 @@
     "useOnboardingTour": {
       "arquivo": "src/components/onboarding/OnboardingTour.tsx",
       "urls": [
-        "/dashboard-executivo"
+        "/cotacao",
+        "/cotacao/:id",
+        "/dashboard-executivo",
+        "/fornecedores",
+        "/pedidos",
+        "/solicitacoes"
       ]
     },
     "usePagamentos": {
@@ -4048,6 +4261,12 @@
         "/solicitacoes"
       ]
     },
+    "useSolicitarPagamento": {
+      "arquivo": "src/hooks/useSolicitarPagamento.ts",
+      "urls": [
+        "/pedidos"
+      ]
+    },
     "useSourcingEventDetails": {
       "arquivo": "src/hooks/useLicitacoes.ts",
       "urls": [
@@ -4123,10 +4342,22 @@
         "/relatorios"
       ]
     },
+    "useSuppressFloatingFabs": {
+      "arquivo": "src/lib/floating-fab-layer.ts",
+      "urls": [
+        "/pedidos",
+        "/solicitacoes"
+      ]
+    },
     "useSwipeGesture": {
       "arquivo": "src/hooks/useMobileGestures.ts",
       "urls": [
-        "/dashboard-executivo"
+        "/cotacao",
+        "/cotacao/:id",
+        "/dashboard-executivo",
+        "/fornecedores",
+        "/pedidos",
+        "/solicitacoes"
       ]
     },
     "useToast": {
