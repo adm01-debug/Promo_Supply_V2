@@ -431,9 +431,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1797355819245,
+        "updated_at": 1797361144594,
         "verify_jwt": false,
-        "version": 121
+        "version": 122
       },
       {
         "created_at": 1795210713630,
@@ -39628,7 +39628,6 @@
           "code_total_files": 2,
           "cron": [],
           "db": [
-            "public.publicar_compra_emitida",
             "public.registrar_pedido_pagamento"
           ],
           "triggers": [],
@@ -42875,9 +42874,13 @@
             {
               "file": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [
@@ -42890,7 +42893,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ee1f6485adfea67b",
+        "definition_sha": "86285f78650ea043",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -62566,6 +62569,12 @@
         "version": "20261215160000"
       },
       {
+        "name": "compra_emitida_ao_abrir_oc",
+        "statements": 5,
+        "statements_sha": "6360a206d1d47025",
+        "version": "20261215180000"
+      },
+      {
         "name": "porta_prazo_aceite_por_fornecedor",
         "statements": 5,
         "statements_sha": "f052ca8012d94fdc",
@@ -71259,8 +71268,8 @@
         "timing": "BEFORE"
       },
       {
-        "definition": "CREATE TRIGGER a2_publica_compra_emitida AFTER UPDATE OF status ON pedidos FOR EACH ROW EXECUTE FUNCTION publicar_compra_emitida()",
-        "events": "UPDATE",
+        "definition": "CREATE TRIGGER a2_publica_compra_emitida AFTER INSERT OR UPDATE OF status ON pedidos FOR EACH ROW EXECUTE FUNCTION publicar_compra_emitida()",
+        "events": "INSERT OR UPDATE",
         "function": "public.publicar_compra_emitida",
         "level": "ROW",
         "name": "a2_publica_compra_emitida",

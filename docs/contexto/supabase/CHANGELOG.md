@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 19:34 UTC
+
+- **edge functions** alterado (1): `dependency-health`
+- **functions** alterado (2): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text)`, `public.publicar_compra_emitida()`
+- **migrations** adicionado (1): `20261215180000_compra_emitida_ao_abrir_oc`
+- **triggers** alterado (1): `public.pedidos.a2_publica_compra_emitida`
+
 ## 2026-12-15 18:27 UTC
 
 - **edge functions** alterado (3): `dependency-health`, `punchout-receive`, `webauthn-authenticate`

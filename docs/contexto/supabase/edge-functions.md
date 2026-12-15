@@ -15,7 +15,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | check-expiry-alerts | check-expiry-alerts | ACTIVE | 56 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-expiry-alerts/index.ts |
 | check-sla-alerts | check-sla-alerts | ACTIVE | 59 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/check-sla-alerts/index.ts |
 | cotacao-followup-request | cotacao-followup-request | ACTIVE | 19 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/cotacao-followup-request/index.ts |
-| dependency-health | dependency-health | ACTIVE | 121 | não | file:///app/supabase/functions/dependency-health/index.ts |
+| dependency-health | dependency-health | ACTIVE | 122 | não | file:///app/supabase/functions/dependency-health/index.ts |
 | erp-credential-encrypt | erp-credential-encrypt | ACTIVE | 33 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-credential-encrypt/index.ts |
 | erp-sync | erp-sync | ACTIVE | 64 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-sync/index.ts |
 | escalate-solicitacao | escalate-solicitacao | ACTIVE | 36 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/escalate-solicitacao/index.ts |

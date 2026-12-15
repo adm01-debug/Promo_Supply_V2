@@ -139,7 +139,7 @@
 |---|---|---|---|---|---|
 | a1_guard_pedido_exclusao_por_status | BEFORE | DELETE | ROW | enabled | public.guard_pedido_exclusao_por_status |
 | a1_guard_pedido_exige_solicitacao_aprovada | BEFORE | INSERT | ROW | enabled | public.guard_pedido_exige_solicitacao_aprovada |
-| a2_publica_compra_emitida | AFTER | UPDATE | ROW | enabled | public.publicar_compra_emitida |
+| a2_publica_compra_emitida | AFTER | INSERT OR UPDATE | ROW | enabled | public.publicar_compra_emitida |
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
 | trg_assign_numero_sequencial | BEFORE | INSERT | ROW | enabled | public.assign_numero_sequencial |
 | trg_auto_create_pagamento_on_delivery | AFTER | UPDATE | ROW | enabled | public.auto_create_pagamento_on_delivery |
