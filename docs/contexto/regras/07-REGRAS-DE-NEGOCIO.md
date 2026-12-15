@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `eedd502ac8` · branch `main` · 2026-12-15 10:38 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8605be51fe` · branch `main` · 2026-12-15 10:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -425,9 +425,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `fornecedores` | `codigo` | obrigatório |
 | `fornecedores` | `created_at` | obrigatório |
 | `fornecedores` | `origem` | obrigatório |
-| `fornecedores` | `razao_social` | obrigatório |
 | `fornecedores` | `status` | obrigatório |
-| `fornecedores` | `tenant_id` | obrigatório |
 | `fornecedores` | `tipo` | obrigatório |
 | `fornecedores` | `updated_at` | obrigatório |
 | `historico_compras` | `id` | PK; default gen_random_uuid() |
@@ -572,15 +570,14 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `produtos` | `origem` | default 'manual' |
 | `produtos` | `(tabela)` | constraint produtos_origem_check CHECK (origem IN ('gifts', 'manual')) |
 | `pedidos` | `id` | PK; default gen_random_uuid() |
-| `pedidos` | `numero` | obrigatório; único |
-| `pedidos` | `fornecedor_id` | obrigatório; FK → fornecedores.id |
-| `pedidos` | `status` | default 'pendente'; CHECK status IN ('pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial', 'cancelado') |
-| `pedidos` | `tenant_id` | obrigatório |
-| `pedidos` | `valor_total` | obrigatório |
-| `pedidos` | `created_at` | obrigatório |
+| `pedidos` | `fornecedor_id` | FK → fornecedores.id |
+| `pedidos` | `created_at` | default now() |
 | `pedidos` | `currency` | obrigatório |
 | `pedidos` | `data_emissao` | obrigatório |
+| `pedidos` | `status` | obrigatório |
 | `pedidos` | `updated_at` | obrigatório |
+| `pedidos` | `valor_total` | obrigatório |
+| `pedidos` | `(tabela)` | CONSTRAINT pedidos_producao_inicio_origem_check CHECK (producao_inicio_origem IS NULL OR producao_inicio_origem IN ('aceite_fornecedor', 'pagamento_confirmado')) |
 | `pedido_itens` | `id` | PK; default gen_random_uuid() |
 | `pedido_itens` | `pedido_id` | FK → pedidos.id ON DELETE CASCADE |
 | `pedido_itens` | `produto_id` | FK → produtos.id |
@@ -667,7 +664,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webauthn_credentials` | `created_at` | default now() |
 | `webauthn_credentials` | `updated_at` | default now() |
 | `webauthn_challenges` | `id` | PK; default gen_random_uuid() |
-| … +1141 linhas — lista completa em `context.json` | | |
+| `webauthn_challenges` | `user_id` | FK → users.id ON DELETE CASCADE |
+| `webauthn_challenges` | `challenge` | obrigatório |
+| `webauthn_challenges` | `type` | obrigatório |
+| … +1138 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -908,7 +908,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `cotacoes` | `follow_up_status` | **livre (sem enum/CHECK)** |  |
 | `fornecedores` | `status` | **livre (sem enum/CHECK)** |  |
 | `contracts` | `status` | **livre (sem enum/CHECK)** | `draft` |
-| `pedidos` | `status` | `aprovado`, `cancelado`, `em_transito`, `entregue`, `enviado`, `parcial`, `pendente` | `pendente` |
+| `pedidos` | `status` | **livre (sem enum/CHECK)** |  |
 | `pedido_itens` | `status_producao` | `pendente`, `primeira_peca`, `em_producao`, `personalizando`, `concluido` | `pendente` |
 | `pagamentos` | `status` | `agendado`, `aprovado`, `atrasado`, `cancelado`, `pago`, `parcial`, `pendente` | `pendente` |
 | `password_reset_requests` | `status` | `approved`, `completed`, `expired`, `pending`, `rejected` | `pending` |

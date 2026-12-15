@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 520,
+ "migrations": 521,
  "seeds": [],
  "avisos": [
   "83 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -159,6 +159,7 @@
  "views": [
   "evento_fila_saude",
   "mv_dashboard_kpis",
+  "prazo_aceite_por_fornecedor",
   "supplier_compliance_summary",
   "v_fornecedores_ativos",
   "v_produtos_ativos",

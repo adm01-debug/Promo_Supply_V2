@@ -4,12 +4,12 @@
  "stack": {
   "linguagens": [
    "TypeScript (1319)",
-   "SQL (645)",
+   "SQL (649)",
    "Markdown (113)",
    "JavaScript (77)",
    "JSON (26)",
    "YAML (18)",
-   "Shell (11)",
+   "Shell (12)",
    "CSS (6)"
   ],
   "linguagem_principal": "TypeScript",

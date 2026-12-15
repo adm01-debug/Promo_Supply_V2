@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `eedd502ac80894f1aafcfb210b83268a3dac9766` (2026-12-15T07:25:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8605be51fe92fbeae9b0ad2470327783e3d76a81` (2026-12-15T07:32:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1319), SQL (645), Markdown (113), JavaScript (77), JSON (26), YAML (18), Shell (11), CSS (6)
+- linguagens: TypeScript (1319), SQL (649), Markdown (113), JavaScript (77), JSON (26), YAML (18), Shell (12), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2238 |
+| arquivos_total | 2243 |
 | arquivos_codigo | 1399 |
 | linhas_codigo | 258929 |
 | rotas | 63 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 110 |
 | edge_functions | 48 |
 | tabelas | 153 |
-| migrations | 520 |
+| migrations | 521 |
 | cron_jobs | 94 |
-| testes | 600 |
+| testes | 602 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 113 |
@@ -446,6 +446,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `8605be5` chore(ci): rodar todas as provas SQL de banco em vez de listar uma por uma (#1230)
 - 2026-12-15 `eedd502` chore(acompanhamento): remove gerarEtapasEnhanced orfa e libera 9 arquivos do baseline (#1238)
 - 2026-12-15 `8e15e38` feat(os): solicitacao de compra passa a levar a personalizacao do item (#1237)
 - 2026-12-15 `46bce9c` fix(triagem): recusa triagem incompleta e nao aprova mais a OC (resgate do #1219) (#1231)
@@ -460,7 +461,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `53663a4` fix(zapp): colaborador enderecado por e-mail do DP e falha do canal no log (#1215)
 - 2026-12-14 `b00baee` feat(supply): avisa colaborador e gerencia pelo Zapp Web V2 (#1213)
 - 2026-12-14 `6f174c3` fix(admin): regras SoD leem os papéis do enum do banco (#1212)
-- 2026-12-14 `2fec7a5` chore(db): resgata o DDL de baseline SECURITY DEFINER e da FK de produto_personalizacoes (#1196, #1197) (#1209)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

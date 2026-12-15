@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "eedd502ac80894f1aafcfb210b83268a3dac9766",
+  "sha": "8605be51fe92fbeae9b0ad2470327783e3d76a81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 10:38 UTC",
-  "files_total": 2239,
-  "code_files": 2045,
-  "code_lines": 329213,
+  "generated_at": "2026-12-15 10:40 UTC",
+  "files_total": 2244,
+  "code_files": 2049,
+  "code_lines": 329461,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "4837fa27e84d1cc0",
+ "facts_hash": "ca477e10da038946",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 703,
-   ".sql": 645,
+   ".sql": 649,
    ".tsx": 615,
    ".mjs": 74,
    ".py": 5,
@@ -894,7 +894,35 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
+     },
+     {
+      "name": "nome_fantasia",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
+     },
+     {
+      "name": "razao_social",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
+     },
+     {
+      "name": "prazo_medio_entrega",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
      },
      {
       "name": "api_endpoint",
@@ -995,13 +1023,6 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "nome_fantasia",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
       "name": "observacoes",
       "type": "string | null",
       "fk": "",
@@ -1017,20 +1038,6 @@
      },
      {
       "name": "origem",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "prazo_medio_entrega",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "razao_social",
       "type": "string not null",
       "fk": "",
       "generated": "",
@@ -1079,13 +1086,6 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "tenant_id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
       "name": "tipo",
       "type": "string not null",
       "fk": "",
@@ -1108,7 +1108,7 @@
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+    "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -2443,49 +2443,56 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
      },
      {
       "name": "numero",
-      "type": "text NOT NULL UNIQUE",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
      },
      {
       "name": "fornecedor_id",
-      "type": "uuid NOT NULL REFERENCES public.fornecedores(id)",
+      "type": "uuid REFERENCES public.fornecedores(id)",
       "fk": "fornecedores.id",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
-     },
-     {
-      "name": "status",
-      "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial', 'cancelado'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
-     },
-     {
-      "name": "comprador_id",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
      },
      {
       "name": "tenant_id",
-      "type": "uuid NOT NULL",
+      "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
      },
      {
-      "name": "valor_total",
-      "type": "numeric(12,2) NOT NULL",
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
+     },
+     {
+      "name": "triagem_ok_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
+     },
+     {
+      "name": "producao_inicio_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
+     },
+     {
+      "name": "producao_inicio_origem",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql"
      },
      {
       "name": "solicitacao_id",
@@ -2523,6 +2530,13 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "comprador_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "condicao_pagamento",
       "type": "string | null",
       "fk": "",
@@ -2532,13 +2546,6 @@
      {
       "name": "cotacao_id",
       "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "created_at",
-      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -2593,15 +2600,8 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "producao_inicio_em",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "producao_inicio_origem",
-      "type": "string | null",
+      "name": "status",
+      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -2615,13 +2615,6 @@
      },
      {
       "name": "transportadora",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "triagem_ok_em",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -2647,10 +2640,19 @@
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "valor_total",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [],
-    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+    "constraints": [
+     "CONSTRAINT pedidos_producao_inicio_origem_check CHECK (producao_inicio_origem IS NULL OR producao_inicio_origem IN ('aceite_fornecedor', 'pagamento_confirmado'))"
+    ],
+    "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -14698,18 +14700,18 @@
       "type": "text PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql"
      },
      {
       "name": "v",
       "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
+      "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -23962,7 +23964,7 @@
     "args": "p text",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "SELECT v FROM _fx WHERE k = p",
@@ -29243,6 +29245,7 @@
    "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
    "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
    "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
+   "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
    "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
@@ -29342,11 +29345,14 @@
    "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql",
    "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
    "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
+   "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
    "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "supabase/tests/sql/comprovante_fornecedor.test.sql",
    "supabase/tests/sql/outbox_do_kit.stub.sql",
    "supabase/tests/sql/outbox_do_kit.test.sql",
+   "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
+   "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
    "supabase/tests/sql/triagem_ok.stub.sql",
    "supabase/tests/sql/triagem_ok.test.sql",
    "src/integrations/supabase/types.ts"
@@ -35309,6 +35315,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "prazo_aceite_por_fornecedor",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "prazo_aceite_por_fornecedor",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "registrar_triagem_ok",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -35873,6 +35895,14 @@
     "objkind": "function",
     "roles": "anon, authenticated, service_role",
     "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql"
    },
    {
     "kind": "grant",
@@ -42297,8 +42327,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 520,
-   "lines": 58812,
+   "files": 521,
+   "lines": 58901,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42389,8 +42419,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 99,
-   "lines": 8220,
+   "files": 100,
+   "lines": 8231,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42481,8 +42511,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 6,
-   "lines": 1310,
+   "files": 8,
+   "lines": 1458,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42493,6 +42523,8 @@
     "supabase/tests/sql/comprovante_fornecedor.test.sql",
     "supabase/tests/sql/outbox_do_kit.stub.sql",
     "supabase/tests/sql/outbox_do_kit.test.sql",
+    "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
+    "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
     "supabase/tests/sql/triagem_ok.stub.sql",
     "supabase/tests/sql/triagem_ok.test.sql"
    ]
@@ -53738,17 +53770,7 @@
    },
    {
     "table": "fornecedores",
-    "column": "razao_social",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "fornecedores",
     "column": "status",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "fornecedores",
-    "column": "tenant_id",
     "rule": "obrigatório"
    },
    {
@@ -54473,33 +54495,13 @@
    },
    {
     "table": "pedidos",
-    "column": "numero",
-    "rule": "obrigatório; único"
-   },
-   {
-    "table": "pedidos",
     "column": "fornecedor_id",
-    "rule": "obrigatório; FK → fornecedores.id"
-   },
-   {
-    "table": "pedidos",
-    "column": "status",
-    "rule": "default 'pendente'; CHECK status IN ('pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial', 'cancelado')"
-   },
-   {
-    "table": "pedidos",
-    "column": "tenant_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "pedidos",
-    "column": "valor_total",
-    "rule": "obrigatório"
+    "rule": "FK → fornecedores.id"
    },
    {
     "table": "pedidos",
     "column": "created_at",
-    "rule": "obrigatório"
+    "rule": "default now()"
    },
    {
     "table": "pedidos",
@@ -54513,8 +54515,23 @@
    },
    {
     "table": "pedidos",
+    "column": "status",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pedidos",
     "column": "updated_at",
     "rule": "obrigatório"
+   },
+   {
+    "table": "pedidos",
+    "column": "valor_total",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pedidos",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT pedidos_producao_inicio_origem_check CHECK (producao_inicio_origem IS NULL OR producao_inicio_origem IN ('aceite_fornecedor', 'pagamento_confirmado'))"
    },
    {
     "table": "pedido_itens",
@@ -103549,7 +103566,7 @@
     "args": "p text",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
     "security_definer": false,
     "search_path": false,
     "body": "SELECT v FROM _fx WHERE k = p",
@@ -104954,17 +104971,9 @@
      "table": "pedidos",
      "column": "status",
      "enum": "",
-     "allowed": [
-      "aprovado",
-      "cancelado",
-      "em_transito",
-      "entregue",
-      "enviado",
-      "parcial",
-      "pendente"
-     ],
-     "default": "pendente",
-     "type": "text NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial', 'cancelado'))"
+     "allowed": [],
+     "default": "",
+     "type": "string not null"
     },
     {
      "table": "pedido_itens",
@@ -115769,6 +115778,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "prazo_aceite_por_fornecedor",
+    "objkind": "table",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "prazo_aceite_por_fornecedor",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "registrar_triagem_ok",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -116333,6 +116358,14 @@
     "objkind": "function",
     "roles": "anon, authenticated, service_role",
     "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql"
    },
    {
     "kind": "grant",
@@ -117921,11 +117954,6 @@
    ],
    [
     "pedidos",
-    "valor_total",
-    "numeric(12,2)"
-   ],
-   [
-    "pedidos",
     "desconto",
     "number"
    ],
@@ -117937,6 +117965,11 @@
    [
     "pedidos",
     "valor_frete",
+    "number"
+   ],
+   [
+    "pedidos",
+    "valor_total",
     "number"
    ],
    [
@@ -119448,6 +119481,7 @@
    "`cotacoes.follow_up_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`fornecedores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`contracts.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`pedidos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`approval_steps.etapa` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`spot_pedidos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`fiscal_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -164120,6 +164154,10 @@
    "path": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
    "lines": 659
   },
+  "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql": {
+   "path": "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
+   "lines": 89
+  },
   "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql": {
    "path": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
    "lines": 289
@@ -164650,6 +164688,10 @@
    "path": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
    "lines": 383
   },
+  "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql": {
+   "path": "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
+   "lines": 11
+  },
   "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql": {
    "path": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
    "lines": 211
@@ -164672,6 +164714,16 @@
   "supabase/tests/sql/outbox_do_kit.test.sql": {
    "path": "supabase/tests/sql/outbox_do_kit.test.sql",
    "lines": 331,
+   "is_test": true
+  },
+  "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql": {
+   "path": "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
+   "lines": 36,
+   "is_test": true
+  },
+  "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql": {
+   "path": "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
+   "lines": 112,
    "is_test": true
   },
   "supabase/tests/sql/triagem_ok.stub.sql": {
@@ -164930,10 +164982,25 @@
   }
  },
  "git": {
-  "sha": "eedd502ac80894f1aafcfb210b83268a3dac9766",
+  "sha": "8605be51fe92fbeae9b0ad2470327783e3d76a81",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "8605be5",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(ci): rodar todas as provas SQL de banco em vez de listar uma por uma (#1230)",
+    "files": [
+     ".github/workflows/main.yml",
+     "docs/agentes/banco.md",
+     "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
+     "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
+     "supabase/tests/sql/prazo_aceite_por_fornecedor.sh",
+     "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
+     "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql"
+    ]
+   },
    {
     "sha": "eedd502",
     "date": "2026-12-15",
@@ -165268,25 +165335,16 @@
     "files": [
      "vitest.config.ts"
     ]
-   },
-   {
-    "sha": "8e46335",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(documentos): manifestar ciencia da operacao na NF-e do fornecedor (#1178)",
-    "files": [
-     "src/pages/documentos/DocumentosFiscais.tsx",
-     "src/pages/documentos/__tests__/documentosFiscaisEstados.test.tsx",
-     "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
-     "src/pages/documentos/__tests__/importarPdfBotao.test.tsx",
-     "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
     8
+   ],
+   [
+    ".github/workflows/main.yml",
+    3
    ],
    [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
@@ -165321,10 +165379,6 @@
     2
    ],
    [
-    ".github/workflows/main.yml",
-    2
-   ],
-   [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
     2
    ],
@@ -165345,23 +165399,23 @@
     2
    ],
    [
-    "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
+    "docs/agentes/banco.md",
     1
    ],
    [
-    "supabase/functions/receive-os-sync/mapping.test.ts",
+    "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
     1
    ],
    [
-    "supabase/functions/receive-os-sync/mapping.ts",
+    "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
     1
    ],
    [
-    "src/components/pedidos/TriagemRecebimentoCard.tsx",
+    "supabase/tests/sql/prazo_aceite_por_fornecedor.sh",
     1
    ],
    [
-    "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
+    "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
     1
    ]
   ]
