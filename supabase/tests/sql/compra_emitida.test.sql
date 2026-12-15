@@ -1,5 +1,5 @@
 -- Prova da migration 20261215180000_compra_emitida_ao_abrir_oc.sql.
--- SÃ³ roda no cluster descartÃ¡vel criado por compra_emitida.sh.
+-- SÃƒÂ³ roda no cluster descartÃƒÂ¡vel criado por compra_emitida.sh.
 
 -- 1. OC que nasce JA emitida (INSERT em status enviado) publica o evento ------
 INSERT INTO public.produtos (id, codigo) VALUES
@@ -155,11 +155,16 @@ BEGIN
 END $$;
 
 -- 7. Solicitacao sem produto: contrato incompleto em itens.sku ----------------
+INSERT INTO public.solicitacoes
+  (id, tenant_id, quantidade, origem_sistema, champions_pedido_id, champions_item_id)
+VALUES
+  ('dddddddd-0000-0000-0000-000000000005', 'eeeeeeee-0000-0000-0000-000000000001', 7,
+   'promo_champions', 'ffffffff-0000-0000-0000-000000000005', 'ffffffff-0000-0000-0000-000000000006');
 INSERT INTO public.pedidos
   (id, numero, status, solicitacao_id, fornecedor_id, valor_total, data_previsao, tenant_id)
 VALUES
   ('11111111-0000-0000-0000-000000000005', 'OC-9005', 'pendente',
-   'dddddddd-0000-0000-0000-000000000003', 'bbbbbbbb-0000-0000-0000-000000000001',
+   'dddddddd-0000-0000-0000-000000000005', 'bbbbbbbb-0000-0000-0000-000000000001',
    70.00, '2026-12-30', 'eeeeeeee-0000-0000-0000-000000000001');
 UPDATE public.solicitacoes SET produto_id = NULL, produto_sku = NULL
  WHERE id = 'dddddddd-0000-0000-0000-000000000003';
