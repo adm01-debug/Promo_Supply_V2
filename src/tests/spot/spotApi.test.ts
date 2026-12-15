@@ -14,6 +14,7 @@ import {
   priceForQuantity,
   readOrdersDetails,
   parseSpotDate,
+  assignInternalReferences,
   SPOT_ORDER_STATUSES,
   resolveCategoryName,
   splitTypeCodes,
@@ -153,6 +154,19 @@ describe('pedidos por status (OrdersV1)', () => {
     expect(parseSpotDate('13/3/2026')).toBe('2026-03-13');
     expect(parseSpotDate('6/3/2026')).toBe('2026-03-06');
     expect(parseSpotDate('2026-03-06T10:00:00')).toBe('2026-03-06');
+  });
+
+  it('referencia repetida fica so com o pedido vigente, e quem perde vem antes no lote', () => {
+    const rows = assignInternalReferences([
+      ['novo', { Status: 'PROCESSED', Date: '13/3/2026', InternalReference: 'PEDIDO 1' }],
+      ['velho', { Status: 'CANCELED', Date: '14/3/2026', InternalReference: 'PEDIDO 1' }],
+      ['outro', { Status: 'CANCELED', Date: '1/3/2026', InternalReference: 'PEDIDO 2' }],
+      ['vazio', { Status: 'PROCESSING', Date: '', InternalReference: '' }],
+    ]);
+    const ref = Object.fromEntries(rows.map((r) => [r.stamp, r.internalReference]));
+    expect(ref).toEqual({ novo: 'PEDIDO 1', velho: null, outro: 'PEDIDO 2', vazio: null });
+    const primeiraComRef = rows.findIndex((r) => r.internalReference !== null);
+    expect(rows.slice(primeiraComRef).every((r) => r.internalReference !== null)).toBe(true);
   });
 
   it('data vazia ou impossivel vira null, nunca erro de gravacao', () => {
