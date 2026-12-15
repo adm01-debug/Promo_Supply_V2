@@ -3,6 +3,7 @@ import {
   avisarColaboradorPeloZapp,
   configuracaoZapp,
   corpoDoEnvio,
+  emailEntregavel,
   enviarPeloZapp,
   enviarParaGrupo,
   prioridadesZapp,
@@ -22,6 +23,27 @@ Deno.test("telefoneEntregavel: aceita E.164 e recusa o que nao e numero", () => 
   assertEquals(telefoneEntregavel(null), null);
 });
 
+Deno.test("emailEntregavel: aceita e-mail e recusa o que nao e e-mail", () => {
+  assertEquals(emailEntregavel(" Ana@PromoBrindes.com.br "), "ana@promobrindes.com.br");
+  assertEquals(emailEntregavel("ana"), null);
+  assertEquals(emailEntregavel("ana@promobrindes"), null);
+  assertEquals(emailEntregavel(""), null);
+  assertEquals(emailEntregavel(null), null);
+});
+
+Deno.test("enviarPeloZapp: e-mail invalido nao chega na rede", async () => {
+  let chamou = false;
+  const resultado = await enviarPeloZapp({ email: "sem-arroba" }, "oi", {
+    lerEnv: lerEnvDe(ENV_OK),
+    fetcher: () => {
+      chamou = true;
+      return Promise.resolve(new Response(JSON.stringify({ delivered: 1 })));
+    },
+  });
+  assertEquals(resultado, { ok: false, motivo: "email_invalido" });
+  assertEquals(chamou, false);
+});
+
 Deno.test("configuracaoZapp: sem https ou com segredo curto o canal esta desligado", () => {
   assertEquals(configuracaoZapp(lerEnvDe({})), null);
   assertEquals(configuracaoZapp(lerEnvDe({ ...ENV_OK, ZAPP_MENSAGENS_URL: "http://zapp" })), null);
@@ -29,13 +51,18 @@ Deno.test("configuracaoZapp: sem https ou com segredo curto o canal esta desliga
   assertEquals(configuracaoZapp(lerEnvDe(ENV_OK))?.segredo, ENV_OK.ZAPP_MENSAGENS_SECRET);
 });
 
-Deno.test("corpoDoEnvio: pessoa usa recipients, grupo usa group_keys", () => {
-  const pessoa = corpoDoEnvio({ telefone: "5511999990000" }, "oi", "req-1");
+Deno.test("corpoDoEnvio: colaborador vai por e-mail, grupo por group_keys", () => {
+  const pessoa = corpoDoEnvio({ email: "ana@promobrindes.com.br" }, "oi", "req-1");
   assertEquals(pessoa.audience, "collaborator");
   assertEquals(pessoa.project, "promo_supply");
   assertEquals(pessoa.action, "send");
-  assertEquals(pessoa.recipients, [{ phone: "5511999990000" }]);
+  assertEquals(pessoa.recipients, [{ email: "ana@promobrindes.com.br" }]);
   assertEquals(pessoa.group_keys, undefined);
+
+  // O telefone continua existindo como destino primitivo, mas nao e o caminho
+  // do colaborador: quem guarda telefone e o DP, no espelho do Zapp.
+  const numero = corpoDoEnvio({ telefone: "5511999990000" }, "oi", "req-3");
+  assertEquals(numero.recipients, [{ phone: "5511999990000" }]);
 
   const grupo = corpoDoEnvio({ grupoKey: "gerencia" }, "oi", "req-2");
   assertEquals(grupo.audience, "group");
@@ -116,37 +143,72 @@ Deno.test("prioridadesZapp: padrao e critical/urgent, ajustavel por env", () => 
   );
 });
 
-Deno.test("avisarColaboradorPeloZapp: prioridade baixa e colaborador sem telefone nao enviam", async () => {
+Deno.test("avisarColaboradorPeloZapp: prioridade baixa e colaborador sem e-mail nao enviam", async () => {
   let chamou = false;
   const fetcher = () => {
     chamou = true;
     return Promise.resolve(new Response(JSON.stringify({ delivered: 1 })));
   };
   // deno-lint-ignore no-explicit-any
-  const supabaseFake = (phone: string | null): any => ({
+  const supabaseFake = (email: string | null): any => ({
     from: () => ({
       select: () => ({
         eq: () => ({
-          maybeSingle: () => Promise.resolve({ data: { phone, full_name: "Ana" } }),
+          maybeSingle: () => Promise.resolve({ data: { email, full_name: "Ana" } }),
         }),
       }),
     }),
   });
 
   const baixa = await avisarColaboradorPeloZapp(
-    supabaseFake("5511999990000"),
+    supabaseFake("ana@promobrindes.com.br"),
     { user_id: "u1", type: "info", title: "t", message: "m", priority: "low" },
     { lerEnv: lerEnvDe(ENV_OK), fetcher },
   );
   assertEquals(baixa, { ok: false, motivo: "prioridade_fora_do_canal" });
 
-  const semTelefone = await avisarColaboradorPeloZapp(
+  const semEmail = await avisarColaboradorPeloZapp(
     supabaseFake(null),
     { user_id: "u1", type: "escalation", title: "t", message: "m", priority: "critical" },
     { lerEnv: lerEnvDe(ENV_OK), fetcher },
   );
-  assertEquals(semTelefone, { ok: false, motivo: "colaborador_sem_telefone" });
+  assertEquals(semEmail, { ok: false, motivo: "colaborador_sem_email" });
   assertEquals(chamou, false);
+});
+
+Deno.test("avisarColaboradorPeloZapp: telefone do Supply nao e usado mesmo quando existe", async () => {
+  const enviados: Array<Record<string, unknown>> = [];
+  // deno-lint-ignore no-explicit-any
+  const supabaseFake: any = {
+    from: () => ({
+      select: () => ({
+        eq: () => ({
+          maybeSingle: () =>
+            Promise.resolve({ data: { email: "ana@promobrindes.com.br", phone: "5511999990000", full_name: "Ana" } }),
+        }),
+      }),
+    }),
+  };
+  await avisarColaboradorPeloZapp(
+    supabaseFake,
+    { user_id: "u1", type: "escalation", title: "t", message: "m", priority: "critical" },
+    {
+      lerEnv: lerEnvDe(ENV_OK),
+      fetcher: (_url, init) => {
+        enviados.push(JSON.parse(String(init.body)));
+        return Promise.resolve(new Response(JSON.stringify({ delivered: 1 })));
+      },
+    },
+  );
+  assertEquals(enviados[0].recipients, [{ email: "ana@promobrindes.com.br" }]);
+});
+
+Deno.test("enviarPeloZapp: 400 do Zapp vira destinatario nao resolvido no espelho do DP", async () => {
+  const resultado = await enviarPeloZapp({ email: "ana@promobrindes.com.br" }, "oi", {
+    lerEnv: lerEnvDe(ENV_OK),
+    fetcher: () => Promise.resolve(new Response(JSON.stringify({ message: "nenhum destinatario resolvido" }), { status: 400 })),
+  });
+  assertEquals(resultado, { ok: false, motivo: "destinatario_nao_resolvido" });
 });
 
 Deno.test("avisarColaboradorPeloZapp: escalonamento critico chega no WhatsApp do colaborador", async () => {
@@ -156,7 +218,7 @@ Deno.test("avisarColaboradorPeloZapp: escalonamento critico chega no WhatsApp do
     from: () => ({
       select: () => ({
         eq: () => ({
-          maybeSingle: () => Promise.resolve({ data: { phone: "+55 11 99999-0000", full_name: "Ana" } }),
+          maybeSingle: () => Promise.resolve({ data: { email: "ana@promobrindes.com.br", full_name: "Ana" } }),
         }),
       }),
     }),
@@ -173,6 +235,6 @@ Deno.test("avisarColaboradorPeloZapp: escalonamento critico chega no WhatsApp do
     },
   );
   assertEquals(resultado, { ok: true, entregues: 1, duplicado: false });
-  assertEquals(enviados[0].recipients, [{ phone: "5511999990000" }]);
+  assertEquals(enviados[0].recipients, [{ email: "ana@promobrindes.com.br" }]);
   assertEquals(String(enviados[0].text).includes("Solicitacao parada"), true);
 });

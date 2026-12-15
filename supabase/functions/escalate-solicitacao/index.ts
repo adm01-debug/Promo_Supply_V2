@@ -211,16 +211,29 @@ Deno.serve(async (req) => {
 
     // Escalonamento e cobranca de gestor: alem do alerta individual, o grupo de
     // trabalho da gerencia vira a mensagem no WhatsApp da empresa (canal do
-    // Zapp). Sem `ZAPP_GRUPO_GERENCIA` configurado, so segue o alerta in-app.
+    // Zapp). Falha do canal fica no log; o alerta in-app ja foi gravado.
     if (target === "gerencia") {
       const avisoGrupo = await enviarParaGrupo(
         "GERENCIA",
         `*${titulo}*\n\n${mensagem}\n\n_${sol.titulo}_ — Promo Supply`,
-      ).catch(() => undefined);
-      logger.info("Escalonamento no grupo da gerencia", {
-        solicitacaoId: sol.id,
-        ok: avisoGrupo?.ok ?? false,
-      });
+      );
+      if (avisoGrupo.ok) {
+        logger.info("Escalonamento no grupo da gerencia", {
+          solicitacaoId: sol.id,
+          entregues: avisoGrupo.entregues,
+          duplicado: avisoGrupo.duplicado,
+        });
+      } else if (avisoGrupo.aguardando !== undefined) {
+        logger.warn("Grupo da gerencia nao configurado no Zapp", {
+          solicitacaoId: sol.id,
+          aguardando: avisoGrupo.aguardando,
+        });
+      } else {
+        logger.error("Escalonamento nao saiu no grupo da gerencia", {
+          solicitacaoId: sol.id,
+          motivo: avisoGrupo.motivo ?? null,
+        });
+      }
     }
 
     logger.info("Escalonamento processado", {
