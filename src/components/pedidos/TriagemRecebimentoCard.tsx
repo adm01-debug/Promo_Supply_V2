@@ -106,9 +106,7 @@ export function TriagemRecebimentoCard({
   const quantidades = [
     numero(dados.quantidade_aprovada) !== null ? `aprovado ${numero(dados.quantidade_aprovada)}` : null,
     numero(dados.quantidade_recebida) !== null ? `recebido ${numero(dados.quantidade_recebida)}` : null,
-    numero(dados.quantidade_reprovada) !== null && numero(dados.quantidade_reprovada)! > 0
-      ? `reprovado ${numero(dados.quantidade_reprovada)}`
-      : null,
+    (numero(dados.quantidade_reprovada) ?? 0) > 0 ? `reprovado ${numero(dados.quantidade_reprovada)}` : null,
   ].filter(Boolean) as string[];
 
   return (
