@@ -660,15 +660,18 @@
   {
    "nome": "eventos-inbox",
    "entrada": "supabase/functions/eventos-inbox/index.ts",
-   "arquivos": 2,
-   "linhas": 355,
+   "arquivos": 4,
+   "linhas": 559,
    "verify_jwt": false,
-   "metodos": [],
+   "metodos": [
+    "POST"
+   ],
    "tabelas": [],
    "rpcs": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
-    "registrar_pagamento_efetuado"
+    "registrar_pagamento_efetuado",
+    "registrar_triagem_ok"
    ],
    "env": [
     "PROMO_EVENTOS_SUPPLY",
@@ -680,6 +683,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "assinatura.ts",
+    "envelope.ts",
     "eventos.ts",
     "http.ts"
    ],
@@ -687,7 +691,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 1
+   "testes": 3
   },
   {
    "nome": "external-db-bridge",

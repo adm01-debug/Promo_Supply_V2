@@ -4489,11 +4489,22 @@
   ],
   "supabase/functions/eventos-inbox/index.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts"
+   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+   "supabase/functions/eventos-inbox/roteador.ts",
+   "supabase/functions/eventos-inbox/triagemOk.ts"
   ],
   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": [
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/eventos-inbox/roteador.ts": [
+   "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/eventos-inbox/triagemOk.ts": [
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts"
   ],
   "supabase/functions/external-db-bridge/index.ts": [
    "supabase/functions/_shared/external-bridge-allowlist.ts",

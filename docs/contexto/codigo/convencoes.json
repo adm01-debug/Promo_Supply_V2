@@ -24,7 +24,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (451)",
-   "outro (62)",
+   "outro (64)",
    "co-localizado (*.test) (61)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(supply): recebe triagem.ok do Estoki e libera o saldo do fabricado (#1216)",
    "fix(singu): trilha de falha nao se perde e leitura tolera 5xx do Singu (#1211)",
    "fix(zapp): colaborador enderecado por e-mail do DP e falha do canal no log (#1215)",
    "feat(supply): avisa colaborador e gerencia pelo Zapp Web V2 (#1213)",
-   "fix(admin): regras SoD leem os papéis do enum do banco (#1212)",
-   "chore(db): resgata o DDL de baseline SECURITY DEFINER e da FK de produto_personalizacoes (#1196, #1197) (#1209)"
+   "fix(admin): regras SoD leem os papéis do enum do banco (#1212)"
   ]
  },
  "pr_template": null,

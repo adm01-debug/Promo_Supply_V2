@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `024d9f1d17` · branch `main` · 2026-12-15 03:02 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ac5cb0bab3` · branch `main` · 2026-12-15 03:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -667,7 +667,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webauthn_credentials` | `created_at` | default now() |
 | `webauthn_credentials` | `updated_at` | default now() |
 | `webauthn_challenges` | `id` | PK; default gen_random_uuid() |
-| … +1129 linhas — lista completa em `context.json` | | |
+| … +1131 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1154,7 +1154,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `empty` | compara, escreve | `src/pages/admin/DependencyHealth.tsx`<br>`supabase/functions/dependency-health/index.ts` |
 | `status` | `encerrada` | compara, escreve | `src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
 | `status` | `encontrado` | compara, escreve | `src/components/compras/BuscaAutomatica.tsx`<br>`src/pages/cotacao/cotacaoHelpers.ts` |
-| `status` | `entregue` | compara, escreve, filtra | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/components/compras/RiskHeatMap.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>`src/components/compras/SupplierRankingPanel.tsx`<br>`src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts`<br>… +19 |
+| `status` | `entregue` | compara, escreve, filtra | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/components/compras/RiskHeatMap.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>`src/components/compras/SupplierRankingPanel.tsx`<br>`src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts`<br>… +20 |
 | `status` | `enviado` | compara | `src/components/pedidos/PedidoMobileCard.tsx` |
 | `status` | `erro` | compara | `src/components/compras/EnhancedPedidoTimeline.tsx` |
 | `status` | `error` | compara, escreve | `src/components/ui/indicators/StepAndHealth.tsx`<br>`src/pages/admin/DependencyHealth.tsx`<br>`src/pages/admin/FiscalDashboard.tsx`<br>`src/pages/admin/ScanRunsSlaCard.tsx`<br>`src/pages/admin/ScimProvisioningLog.tsx`<br>… +11 |
@@ -1254,6 +1254,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `produto` | escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/gerar-ordem/GerarOrdem.tsx` |
 | `tipo` | `saida` | compara, escreve | `src/pages/estoque/GestaoEstoque.tsx` |
 | `tipo` | `servico` | compara | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
+| `tipo` | `string` | compara | `supabase/functions/eventos-inbox/roteador.ts` |
 | `tipo` | `tecnica_preco` | compara | `src/pages/licitacoes/licitacaoScore.ts` |
 | `tipo` | `tipo_invalido` | escreve | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `tipo` | `todos` | compara | `src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/hooks/useFornecedores.ts` |
@@ -1288,8 +1289,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `bid_status` | `valid` | escreve | `src/integrations/supabase/types.ts` |
 | `tenant_status` | `active` | escreve | `src/integrations/supabase/types.ts` |
 | `estado` | `aceito` | escreve | `src/pages/devolucoes/DevolucaoAceiteSection.tsx` |
-| `estado` | `alerta` | compara | `src/pages/admin/CronHeartbeatsPanel.tsx`<br>`src/pages/admin/cronHeartbeats.ts` |
-| … +17 linhas — lista completa em `context.json` | | | |
+| … +18 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1499,6 +1499,19 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **DadosSchema** (`supabase/functions/eventos-inbox/pagamentoEfetuado.ts`, z.object):
   ```ts
   { idempotency_key: z.string().regex(/^pagamento\.efetuado:.+/), parcela: z.number().int().min(1).max(12), total_parcelas: z.number().int().min(1).max(12), valor: z.number().positive(), valor_solicitado: z.number().positive(), data_pagamento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), meio: z.string().min(1), comprovante: z.object({ bucket: z.string().min(1), mime_type: z.enum(['application/pdf', 'image/png', 'image/jpeg']), tamanho_bytes: z.number().int().positive().max(LIMITE_BYTES), sha256: z.string().regex(/^[0-9a-f]{64}$/), url_assinada: z.string().url(), url_expira_em: instante, }).passthrough(), }
+  ```
+- **instante** (`supabase/functions/eventos-inbox/triagemOk.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+  - Regras cruzadas (refine): “instante invalido”
+- **IdsSchema** (`supabase/functions/eventos-inbox/triagemOk.ts`, z.object):
+  ```ts
+  { supply_pedido_compra_id: z.string().min(1), champions_pedido_id: z.string().min(1), champions_item_id: z.string().min(1), singu_fornecedor_id: z.string().min(1).optional(), }
+  ```
+- **DadosSchema** (`supabase/functions/eventos-inbox/triagemOk.ts`, z.object):
+  ```ts
+  { aprovado_em: instante, quantidade_aprovada: z.number().positive(), quantidade_recebida: z.number().positive().optional(), lote: z.string().min(1).optional(), liberacao: z.enum(['total', 'parcial']).optional(), }
   ```
 - **requestSchema** (`supabase/functions/guided-buying-ai/index.ts`, z.object):
   ```ts
@@ -2458,6 +2471,11 @@ _nenhum item encontrado_
 | `SEGREDO` | `'segredo-de-teste'` | `supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts` |
 | `EVENTO` | `'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'` | `supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts` |
 | `TENANT` | `'11111111-2222-4333-8444-555555555555'` | `supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts` |
+| `SEGREDO` | `'segredo-de-teste'` | `supabase/functions/eventos-inbox/roteador_test.ts` |
+| `TIPO_EVENTO` | `'triagem.ok'` | `supabase/functions/eventos-inbox/triagemOk.ts` |
+| `ORIGEM` | `'estoki'` | `supabase/functions/eventos-inbox/triagemOk.ts` |
+| `SEGREDO` | `'segredo-de-teste'` | `supabase/functions/eventos-inbox/triagemOk_test.ts` |
+| `EVENTO` | `'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'` | `supabase/functions/eventos-inbox/triagemOk_test.ts` |
 | `SEFAZ_TIMEOUT_MS` | `20_000` | `supabase/functions/fiscal-orchestrator/index.ts` |
 | `SEFAZ_RETRIES` | `4` | `supabase/functions/fiscal-orchestrator/index.ts` |
 | `PASTA_RAIZ` | `"uploads"` | `supabase/functions/process-invoice-idp/filePath.ts` |
@@ -2609,6 +2627,7 @@ _nenhum item encontrado_
 | `const INTEGRATION_LOOKBACK_MS = 6 * 60 * 60 * 1000; // 6h: só alerta falhas numa janela recente` | `supabase/functions/check-sla-alerts/index.ts` |
 | `const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `supabase/functions/check-sla-alerts/index.ts` |
 | `const twoDays = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `supabase/functions/check-sla-alerts/index.ts` |
+| `const res = await handler(await post(envelope(), { ts: AGORA - 10 * 60 * 1000 }));` | `supabase/functions/eventos-inbox/triagemOk_test.ts` |
 | `.gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()),` | `supabase/functions/health-dashboard/index.ts` |
 | `export const ESPERA_DESTINO_MS = 60 * 60 * 1000;` | `supabase/functions/process-outbox/destino.ts` |
 | `exp: Math.floor(Date.now() / 1000) + 12 * 60 * 60,` | `supabase/functions/send-push-notification/webpush.ts` |
@@ -2803,8 +2822,7 @@ _nenhum item encontrado_
 | `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `delete from public.temp_file_snapshots where captured_at >= now() - interval '3 hours';` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `values (current_database(), 1, v_bytes - 200::bigint*1024*1024, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| `values (current_database(), 1, v_bytes, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| … +56 linhas — lista completa em `context.json` | |
+| … +57 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -3903,4 +3921,4 @@ _nenhum item encontrado_
 | grande: `NaN <= limite` é `false`, e sem esta guarda o upload era recusado com | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | dia 10 nao pode ser recusada como "futura" no dia 10. | `src/pages/documentos/revisaoFiscal.ts` |
 | do solicitante, nao preco negociado, e servia apenas de fallback. | `src/pages/gerar-ordem/GerarOrdem.tsx` |
-| … +203 linhas — lista completa em `context.json` | |
+| … +206 linhas — lista completa em `context.json` | |

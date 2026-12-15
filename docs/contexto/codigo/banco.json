@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 517,
+ "migrations": 518,
  "seeds": [],
  "avisos": [
   "83 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -310,6 +310,7 @@
   "registrar_historico_nota_qualificacao",
   "registrar_pagamento_efetuado",
   "registrar_pedido_pagamento",
+  "registrar_triagem_ok",
   "resolve_alert",
   "resolve_stale_system_error_alerts",
   "run_all_health_scans",
@@ -13379,6 +13380,20 @@
      "default": null,
      "ref": null
     },
+    "triagem_ok_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "triagem_resumo": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "updated_at": {
      "tipo": "timestamp with time zone",
      "nn": true,
@@ -13516,7 +13531,10 @@
     "valor_total": "number"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "triagem_ok_em",
+     "triagem_resumo"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 27,
@@ -24337,6 +24355,11 @@
   },
   {
    "nome": "registrar_pagamento_efetuado",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "registrar_triagem_ok",
    "definida": true,
    "usada_em": 1
   },

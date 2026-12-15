@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 587,
+ "total": 591,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 566
+  "unit": 568
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 62
+   "arquivos": 64
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4969,6 +4969,27 @@
    "casos": 15
   },
   {
+   "arquivo": "supabase/functions/eventos-inbox/roteador_test.ts",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/eventos-inbox/roteador.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/eventos-inbox/triagemOk_test.ts",
+   "tipo": "unit",
+   "linhas": 192,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "supabase/functions/eventos-inbox/triagemOk.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "supabase/functions/fiscal-orchestrator/index.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -5289,7 +5310,9 @@
  ],
  "sql": [
   "supabase/tests/sql/comprovante_fornecedor.stub.sql",
-  "supabase/tests/sql/comprovante_fornecedor.test.sql"
+  "supabase/tests/sql/comprovante_fornecedor.test.sql",
+  "supabase/tests/sql/triagem_ok.stub.sql",
+  "supabase/tests/sql/triagem_ok.test.sql"
  ],
  "cobertura_por_arquivo": {
   "scripts/automation.mjs": 1,
@@ -5660,7 +5683,7 @@
   "supabase/functions/_shared/logLevel.ts": 1,
   "supabase/functions/_shared/logger.ts": 1,
   "supabase/functions/_shared/notifications.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 6,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 8,
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
@@ -5684,7 +5707,9 @@
   "supabase/functions/cotacao-followup-request/followUpRules.ts": 1,
   "supabase/functions/dependency-health/audit.ts": 1,
   "supabase/functions/escalate-solicitacao/recipients.ts": 1,
-  "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": 1,
+  "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": 2,
+  "supabase/functions/eventos-inbox/roteador.ts": 1,
+  "supabase/functions/eventos-inbox/triagemOk.ts": 1,
   "supabase/functions/guided-buying-ai/contexto_fornecedores.ts": 1,
   "supabase/functions/maintain-partitions/acesso.ts": 1,
   "supabase/functions/process-invoice-idp/extraction.ts": 1,

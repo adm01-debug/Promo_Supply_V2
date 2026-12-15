@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "024d9f1d17e355d11fd86dd58c6a433f18b22e4c",
+  "sha": "ac5cb0bab328ec3e49f1bb9081080ef300ea469e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 03:02 UTC",
-  "files_total": 2210,
-  "code_files": 2018,
-  "code_lines": 323382,
+  "generated_at": "2026-12-15 03:29 UTC",
+  "files_total": 2219,
+  "code_files": 2026,
+  "code_lines": 324369,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "d86031b5f8796842",
+ "facts_hash": "5855151f19c1ee77",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,8 +285,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 689,
-   ".sql": 635,
+   ".ts": 693,
+   ".sql": 639,
    ".tsx": 612,
    ".mjs": 74,
    ".py": 5,
@@ -2487,6 +2487,27 @@
       "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
      },
      {
+      "name": "solicitacao_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+     },
+     {
+      "name": "data_entrega",
+      "type": "date",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+     },
+     {
+      "name": "moeda",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+     },
+     {
       "name": "aprovador_id",
       "type": "string | null",
       "fk": "",
@@ -2536,13 +2557,6 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "data_entrega",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
       "name": "data_previsao",
       "type": "string | null",
       "fk": "",
@@ -2558,13 +2572,6 @@
      },
      {
       "name": "endereco_entrega",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "moeda",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -2593,13 +2600,6 @@
      },
      {
       "name": "producao_inicio_origem",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "solicitacao_id",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -14698,6 +14698,70 @@
     "comment": "",
     "origin": "migration"
    },
+   "evento_inbox": {
+    "columns": [
+     {
+      "name": "evento_id",
+      "type": "uuid PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+     },
+     {
+      "name": "tipo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+     },
+     {
+      "name": "ocorrido_em",
+      "type": "timestamptz NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+     },
+     {
+      "name": "ids",
+      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+     },
+     {
+      "name": "dados",
+      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+     },
+     {
+      "name": "recebido_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+     },
+     {
+      "name": "processado_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/triagem_ok.stub.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "audit_logs_ancora": {
     "columns": [
      {
@@ -14992,70 +15056,6 @@
      {
       "name": "valor_solicitado",
       "type": "number not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     }
-    ],
-    "constraints": [],
-    "src": "src/integrations/supabase/types.ts",
-    "comment": "",
-    "origin": "types.ts"
-   },
-   "evento_inbox": {
-    "columns": [
-     {
-      "name": "dados",
-      "type": "NonNullable<Json> not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "evento_id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "ids",
-      "type": "NonNullable<Json> not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "ocorrido_em",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "origem",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "processado_em",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "recebido_em",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "tipo",
-      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -29013,6 +29013,7 @@
    "supabase/migrations/20261214190000_scanner_fk_atualiza_e_fecha_alerta_resolvido.sql",
    "supabase/migrations/20261214191000_scanner_higiene_fecha_alerta_de_tabela_consertada.sql",
    "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
+   "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -29109,8 +29110,11 @@
    "supabase/rollbacks/20261210140000_revert_remove_has_permission_morta.sql",
    "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
    "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql",
+   "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "supabase/tests/sql/comprovante_fornecedor.test.sql",
+   "supabase/tests/sql/triagem_ok.stub.sql",
+   "supabase/tests/sql/triagem_ok.test.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -35014,6 +35018,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -35515,6 +35535,14 @@
     "objkind": "functions",
     "roles": "PUBLIC",
     "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/triagem_ok.stub.sql"
    }
   ],
   "raises": [
@@ -36115,7 +36143,9 @@
    "column:solicitacoes.origem_sistema": "De onde veio a demanda (receive-os-sync): promo_design (O.S. fechada) | promo_champions (pedido aprovado). Null = solicitacao manual ou anterior a 13/12/2026.",
    "column:solicitacoes.champions_pedido_id": "Champions orders.id. Viaja ate compra.emitida (ids.champions_pedido_id) e triagem.ok.",
    "column:solicitacoes.champions_item_id": "Champions order_items.id (o mesmo valor do external_ref quando a origem e o Champions).",
-   "column:solicitacoes.produto_sku": "SKU do Promo Gifts V4 (produto ou variante) vindo do pedido (payload.produto_sku do receive-os-sync). Sai em compra.emitida como dados.itens[].sku. Null = nao veio."
+   "column:solicitacoes.produto_sku": "SKU do Promo Gifts V4 (produto ou variante) vindo do pedido (payload.produto_sku do receive-os-sync). Sai em compra.emitida como dados.itens[].sku. Null = nao veio.",
+   "column:pedidos.triagem_ok_em": "Quando o Estoki aprovou a triagem do material desta OC (triagem.ok, evento 22). RN-21/DD-48.",
+   "column:pedidos.triagem_resumo": "Ultima triagem recebida do Estoki: resultado, liberacao, quantidades e ids da triagem/lote. Prova na OC."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -36905,7 +36935,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC. Deploy com verify_jwt = false (supabase/config.toml): quem chama é o despachante do Finance, sem JWT do Supply; a autenticação é a assinatura HMAC-SHA256 do kit promo-tarefas (`x-webhook-signature` + …",
+    "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21). Deploy com verify_jwt = false (supabase/config.toml): quem chama é o despachante de cada sistema, sem JWT do Supply; a a …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -41697,8 +41727,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 186,
-   "lines": 30455,
+   "files": 190,
+   "lines": 30959,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -41893,8 +41923,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 517,
-   "lines": 57637,
+   "files": 518,
+   "lines": 57864,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -41985,8 +42015,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 96,
-   "lines": 7610,
+   "files": 97,
+   "lines": 7632,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42077,8 +42107,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 2,
-   "lines": 395,
+   "files": 4,
+   "lines": 629,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42086,7 +42116,9 @@
    "imports_modules": [],
    "file_list": [
     "supabase/tests/sql/comprovante_fornecedor.stub.sql",
-    "supabase/tests/sql/comprovante_fornecedor.test.sql"
+    "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "supabase/tests/sql/triagem_ok.stub.sql",
+    "supabase/tests/sql/triagem_ok.test.sql"
    ]
   },
   {
@@ -45748,6 +45780,9 @@
    "registrar_pagamento_efetuado": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
+   "registrar_triagem_ok": [
+    "supabase/functions/eventos-inbox/index.ts"
+   ],
    "resolve_alert": [
     "src/components/admin/telemetry/SystemAlertsView.tsx",
     "src/lib/supabaseRpc.ts",
@@ -46527,6 +46562,34 @@
     "name": "DadosSchema",
     "kind": "object",
     "body": "{ idempotency_key: z.string().regex(/^pagamento\\.efetuado:.+/), parcela: z.number().int().min(1).max(12), total_parcelas: z.number().int().min(1).max(12), valor: z.number().positive(), valor_solicitado: z.number().positive(), data_pagamento: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), meio: z.string().min(1), comprovante: z.object({ bucket: z.string().min(1), mime_type: z.enum(['application/pdf', 'image/png', 'image/jpeg']), tamanho_bytes: z.number().int().positive().max(LIMITE_BYTES), sha256: z.string().regex(/^[0-9a-f]{64}$/), url_assinada: z.string().url(), url_expira_em: instante, }).passthrough(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk.ts",
+    "name": "instante",
+    "kind": "string",
+    "body": "",
+    "refines": [
+     "instante invalido"
+    ],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk.ts",
+    "name": "IdsSchema",
+    "kind": "object",
+    "body": "{ supply_pedido_compra_id: z.string().min(1), champions_pedido_id: z.string().min(1), champions_item_id: z.string().min(1), singu_fornecedor_id: z.string().min(1).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk.ts",
+    "name": "DadosSchema",
+    "kind": "object",
+    "body": "{ aprovado_em: instante, quantidade_aprovada: z.number().positive(), quantidade_recebida: z.number().positive().optional(), lote: z.string().min(1).optional(), liberacao: z.enum(['total', 'parcial']).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -52602,6 +52665,18 @@
    {
     "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
     "text": "O banco recusou por regra de negócio (OC/parcela que não existem): 422, sem reenvio útil. */"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/roteador.ts",
+    "text": "(`/functions/v1/eventos-inbox`), e cada tipo tem seu proprio efeito de negocio. Antes so"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk.ts",
+    "text": "* Regra de negocio: RN-21 / DD-48 — o saldo do fabricado (50%) so depois da triagem aprovada."
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk.ts",
+    "text": "Recusas de negocio do banco: 422 (reenviar nao conserta). */"
    },
    {
     "file": "supabase/functions/external-db-bridge/index.ts",
@@ -59573,6 +59648,41 @@
     "rule": "obrigatório"
    },
    {
+    "table": "evento_inbox",
+    "column": "evento_id",
+    "rule": "PK"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "tipo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "origem",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "ocorrido_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "ids",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "dados",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "evento_inbox",
+    "column": "recebido_em",
+    "rule": "default now()"
+   },
+   {
     "table": "audit_logs_ancora",
     "column": "atualizado_em",
     "rule": "obrigatório"
@@ -59710,31 +59820,6 @@
    {
     "table": "comprovantes_fornecedor",
     "column": "valor_solicitado",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "evento_inbox",
-    "column": "dados",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "evento_inbox",
-    "column": "evento_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "evento_inbox",
-    "column": "ids",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "evento_inbox",
-    "column": "recebido_em",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "evento_inbox",
-    "column": "tipo",
     "rule": "obrigatório"
    },
    {
@@ -61028,6 +61113,31 @@
     "file": "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
     "name": "TENANT",
     "value": "'11111111-2222-4333-8444-555555555555'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/roteador_test.ts",
+    "name": "SEGREDO",
+    "value": "'segredo-de-teste'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk.ts",
+    "name": "TIPO_EVENTO",
+    "value": "'triagem.ok'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk.ts",
+    "name": "ORIGEM",
+    "value": "'estoki'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk_test.ts",
+    "name": "SEGREDO",
+    "value": "'segredo-de-teste'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk_test.ts",
+    "name": "EVENTO",
+    "value": "'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'"
    },
    {
     "file": "supabase/functions/fiscal-orchestrator/index.ts",
@@ -68002,6 +68112,24 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/eventos-inbox/roteador.ts",
+    "field": "tipo",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk_test.ts",
+    "field": "status",
+    "value": "entregue",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk_test.ts",
+    "field": "status",
+    "value": "entregue",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/external-db-bridge/index.ts",
     "field": "status",
     "value": "ok",
@@ -70050,6 +70178,10 @@
    {
     "file": "supabase/functions/check-sla-alerts/index.ts",
     "line": "const twoDays = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk_test.ts",
+    "line": "const res = await handler(await post(envelope(), { ts: AGORA - 10 * 60 * 1000 }));"
    },
    {
     "file": "supabase/functions/health-dashboard/index.ts",
@@ -105132,6 +105264,7 @@
       "compara:supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql",
       "compara:supabase/rollbacks/20261128190000_revert_notificacoes_tenant.sql",
       "escreve:src/pages/acompanhamento/AcompanhamentoHelpers.ts",
+      "escreve:supabase/functions/eventos-inbox/triagemOk_test.ts",
       "filtra:supabase/functions/weekly-summary-report/index.ts"
      ],
      "recebido": [
@@ -105691,6 +105824,9 @@
      ],
      "tipo_invalido": [
       "escreve:supabase/functions/_shared/promo-tarefas/eventos.ts"
+     ],
+     "string": [
+      "compara:supabase/functions/eventos-inbox/roteador.ts"
      ]
     },
     "role": {
@@ -114553,6 +114689,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -115054,6 +115206,14 @@
     "objkind": "functions",
     "roles": "PUBLIC",
     "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/triagem_ok.stub.sql"
    }
   ],
   "guards": [
@@ -116420,6 +116580,7 @@
    ],
    "storage.objects": [],
    "_fx": [],
+   "evento_inbox": [],
    "audit_logs_ancora": [
     "atualizado_em"
    ],
@@ -116428,7 +116589,6 @@
     "created_at",
     "updated_at"
    ],
-   "evento_inbox": [],
    "fk_tenant_zero_movidas": [],
    "geo_access_logs": [
     "created_at"
@@ -117759,6 +117919,13 @@
      "src/components/compras/scorecard/supplierScorecardData.ts",
      "src/hooks/useSupplierQualification.ts",
      "src/pages/portal-fornecedor/portalFornecedorData.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `registrar_triagem_ok` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/eventos-inbox/index.ts"
     ]
    },
    {
@@ -156578,18 +156745,19 @@
   },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
-   "lines": 71,
+   "lines": 107,
    "rpc": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
-    "registrar_pagamento_efetuado"
+    "registrar_pagamento_efetuado",
+    "registrar_triagem_ok"
    ],
    "env": [
     "PROMO_EVENTOS_SUPPLY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC. Deploy com verify_jwt = false (supabase/config.toml): quem chama é o despachante do Finance, sem JWT do Supply; a autenticação é a assinatura HMAC-SHA256 do kit promo-tarefas (`x-webhook-signature` + …",
+   "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21). Deploy com verify_jwt = false (supabase/config.toml): quem chama é o despachante de cada sistema, sem JWT do Supply; a a …",
    "uses_service_role": true
   },
   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": {
@@ -156690,6 +156858,120 @@
      "value": "aguardando_arquivo",
      "kind": "escreve"
     }
+   ]
+  },
+  "supabase/functions/eventos-inbox/roteador.ts": {
+   "path": "supabase/functions/eventos-inbox/roteador.ts",
+   "lines": 54,
+   "exports": [
+    "type HandlerDeEvento",
+    "function tipoDoCorpo",
+    "function semTamanho",
+    "function criarRoteadorDeEventos"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "string",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "(`/functions/v1/eventos-inbox`), e cada tipo tem seu proprio efeito de negocio. Antes so"
+   ]
+  },
+  "supabase/functions/eventos-inbox/roteador_test.ts": {
+   "path": "supabase/functions/eventos-inbox/roteador_test.ts",
+   "lines": 108,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste'"
+    }
+   ]
+  },
+  "supabase/functions/eventos-inbox/triagemOk.ts": {
+   "path": "supabase/functions/eventos-inbox/triagemOk.ts",
+   "lines": 114,
+   "exports": [
+    "const TIPO_EVENTO",
+    "const ORIGEM",
+    "const IdsSchema",
+    "const DadosSchema",
+    "const RECUSAS",
+    "interface ResultadoTriagem",
+    "interface BancoTriagem",
+    "function criarHandlerTriagemOk"
+   ],
+   "zod": [
+    {
+     "name": "instante",
+     "kind": "string",
+     "body": "",
+     "refines": [
+      "instante invalido"
+     ],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
+     "name": "IdsSchema",
+     "kind": "object",
+     "body": "{ supply_pedido_compra_id: z.string().min(1), champions_pedido_id: z.string().min(1), champions_item_id: z.string().min(1), singu_fornecedor_id: z.string().min(1).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "DadosSchema",
+     "kind": "object",
+     "body": "{ aprovado_em: instante, quantidade_aprovada: z.number().positive(), quantidade_recebida: z.number().positive().optional(), lote: z.string().min(1).optional(), liberacao: z.enum(['total', 'parcial']).optional(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "TIPO_EVENTO",
+     "value": "'triagem.ok'"
+    },
+    {
+     "name": "ORIGEM",
+     "value": "'estoki'"
+    }
+   ],
+   "rule_comments": [
+    "* Regra de negocio: RN-21 / DD-48 — o saldo do fabricado (50%) so depois da triagem aprovada.",
+    "Recusas de negocio do banco: 422 (reenviar nao conserta). */"
+   ]
+  },
+  "supabase/functions/eventos-inbox/triagemOk_test.ts": {
+   "path": "supabase/functions/eventos-inbox/triagemOk_test.ts",
+   "lines": 192,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste'"
+    },
+    {
+     "name": "EVENTO",
+     "value": "'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "entregue",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "entregue",
+     "kind": "escreve"
+    }
+   ],
+   "temporal": [
+    "const res = await handler(await post(envelope(), { ts: AGORA - 10 * 60 * 1000 }));"
    ]
   },
   "supabase/functions/external-db-bridge/index.ts": {
@@ -162333,6 +162615,10 @@
     "select 'slow_query_hotspot', severity, title, message, metadata, now() - interval '2 days'"
    ]
   },
+  "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql": {
+   "path": "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
+   "lines": 227
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -162851,6 +163137,10 @@
    "path": "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql",
    "lines": 23
   },
+  "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql": {
+   "path": "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
+   "lines": 22
+  },
   "supabase/tests/sql/comprovante_fornecedor.stub.sql": {
    "path": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "lines": 77,
@@ -162859,6 +163149,16 @@
   "supabase/tests/sql/comprovante_fornecedor.test.sql": {
    "path": "supabase/tests/sql/comprovante_fornecedor.test.sql",
    "lines": 318,
+   "is_test": true
+  },
+  "supabase/tests/sql/triagem_ok.stub.sql": {
+   "path": "supabase/tests/sql/triagem_ok.stub.sql",
+   "lines": 43,
+   "is_test": true
+  },
+  "supabase/tests/sql/triagem_ok.test.sql": {
+   "path": "supabase/tests/sql/triagem_ok.test.sql",
+   "lines": 191,
    "is_test": true
   },
   "tests-e2e/auth-navigation.spec.ts": {
@@ -163107,10 +163407,29 @@
   }
  },
  "git": {
-  "sha": "024d9f1d17e355d11fd86dd58c6a433f18b22e4c",
+  "sha": "ac5cb0bab328ec3e49f1bb9081080ef300ea469e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "ac5cb0b",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(supply): recebe triagem.ok do Estoki e libera o saldo do fabricado (#1216)",
+    "files": [
+     ".github/workflows/main.yml",
+     "supabase/functions/eventos-inbox/index.ts",
+     "supabase/functions/eventos-inbox/roteador.ts",
+     "supabase/functions/eventos-inbox/roteador_test.ts",
+     "supabase/functions/eventos-inbox/triagemOk.ts",
+     "supabase/functions/eventos-inbox/triagemOk_test.ts",
+     "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
+     "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
+     "supabase/tests/sql/triagem_ok.sh",
+     "supabase/tests/sql/triagem_ok.stub.sql",
+     "supabase/tests/sql/triagem_ok.test.sql"
+    ]
+   },
    {
     "sha": "024d9f1",
     "date": "2026-12-14",
@@ -163395,21 +163714,12 @@
     "files": [
      "docs/pendencias/_indice.md"
     ]
-   },
-   {
-    "sha": "eb7a673",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): auditoria de cobertura das 109 PRs fechadas sem merge (#1172)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
-    16
+    15
    ],
    [
     "supabase/functions/_shared/notifications.ts",
@@ -163432,6 +163742,50 @@
     2
    ],
    [
+    ".github/workflows/main.yml",
+    1
+   ],
+   [
+    "supabase/functions/eventos-inbox/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/eventos-inbox/roteador.ts",
+    1
+   ],
+   [
+    "supabase/functions/eventos-inbox/roteador_test.ts",
+    1
+   ],
+   [
+    "supabase/functions/eventos-inbox/triagemOk.ts",
+    1
+   ],
+   [
+    "supabase/functions/eventos-inbox/triagemOk_test.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/triagem_ok.sh",
+    1
+   ],
+   [
+    "supabase/tests/sql/triagem_ok.stub.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/triagem_ok.test.sql",
+    1
+   ],
+   [
     "supabase/functions/sincronizar-cadastros-singu/index.ts",
     1
    ],
@@ -163441,50 +163795,6 @@
    ],
    [
     "src/pages/admin/WorkflowAdmin.tsx",
-    1
-   ],
-   [
-    "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214180000_produto_personalizacoes_fk_acao_explicita.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261213220000_espelhos_sem_execute_para_api.sql",
-    1
-   ],
-   [
-    "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
-    1
-   ],
-   [
-    "src/features/aprovacoes/alcadaSolicitacao.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261213260000_app_role_diretor_assistente.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214191000_scanner_higiene_fecha_alerta_de_tabela_consertada.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261214190000_scanner_fk_atualiza_e_fecha_alerta_resolvido.sql",
-    1
-   ],
-   [
-    "package-lock.json",
     1
    ]
   ]
