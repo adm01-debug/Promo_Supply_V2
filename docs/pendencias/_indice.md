@@ -557,7 +557,7 @@ Varredura de privilegios de funcao e de segredos de edge em producao (`lmypcdfsr
 
 | Item | Estado medido | Evidencia |
 |---|---|---|
-| `aplicar_espelho_singu_fornecedores` com EXECUTE para `authenticated` | **FURO ABERTO** — a funcao e `SECURITY DEFINER`, escreve o espelho de fornecedores e o corpo nao checa papel. Qualquer usuario logado podia chama-la por `POST /rest/v1/rpc/...` e reescrever/inativar fornecedores | `proacl = {postgres=X,authenticated=X,service_role=X}` lido em 13/12; `20261206180000_fornecedores_espelho_singu.sql:177` concedia so `service_role`; `20261212210000_fix_espelhos_lote.sql` recriou a funcao e os privilegios padrao voltaram. Correcao proposta na migration `20261213220000_revoga_authenticated_espelho_singu.sql` (PR aberta, DDL) |
+| `aplicar_espelho_singu_fornecedores` com EXECUTE para `authenticated` | **FECHADO em 15/12/2026** — a funcao e `SECURITY DEFINER`, escreve o espelho de fornecedores e o corpo nao checa papel; qualquer usuario logado podia chama-la por `POST /rest/v1/rpc/...` e reescrever/inativar fornecedores. A correcao entrou pela PR #1199, com o arquivo `20261213220000_espelhos_sem_execute_para_api.sql` | ACL relida em 15/12/2026: `proacl = {postgres=X/postgres,service_role=X/postgres}` — **sem `anon` e sem `authenticated`**. Ledger de producao (`supabase_migrations.schema_migrations`): `version = 20261213220000`, `name = espelhos_sem_execute_para_api` — aplicada. A migration proposta em 14/12 (`20261213220000_revoga_authenticated_espelho_singu.sql`) e **duplicata obsoleta**: a branch `copilot/fix-revoga-espelho-singu-261214-0530` (tag `arquivo/20261215/`) nao tem conteudo exclusivo, a #1199 fechou o mesmo furo com outro nome de arquivo |
 | `record_failed_login`, `scan_fk_without_cascade_listar` alcancaveis por `authenticated` | baixo risco, registrado | escrevem pouco e nao tocam dado de negocio; `record_failed_login` so conta tentativa |
 | `check_login_access`, `log_login_attempt` com `anon` | correto | login roda antes de haver sessao |
 | `security_definer_drift` (13 funcoes novas de eventos/Gifts) | revisao trimestral: **todas conferem** | as 13 tem `SET search_path` (`eventos_*` usam `search_path=""`); nenhuma exposta a `anon`; so `aplicar_espelho_singu_fornecedores` estava a `authenticated` (item acima) |
@@ -796,7 +796,7 @@ nao era defeito de seguranca: era inventario velho. `public.scan_security_define
 **Auditoria das 14 (medida em producao em 14/12, `pg_proc` + `has_function_privilege`):** 13 tem ACL
 exclusiva de `postgres` + `service_role` (`anon = false`, `authenticated = false`). A decima quarta,
 `aplicar_espelho_singu_fornecedores(uuid,uuid,jsonb,boolean)`, era a unica alcancavel por `authenticated`
-— o furo ja tratado em `20261213220000_revoga_authenticated_espelho_singu.sql` (PR #1185).
+— o furo ja tratado em `20261213220000_espelhos_sem_execute_para_api.sql` (PR #1199); ACL relida em 15/12/2026 = `{postgres=X/postgres,service_role=X/postgres}`.
 
 | Grupo | Funcoes | Quem chama |
 |---|---|---|
