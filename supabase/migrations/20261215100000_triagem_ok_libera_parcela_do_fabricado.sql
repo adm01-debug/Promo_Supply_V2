@@ -1,25 +1,30 @@
 -- ============================================================================
 -- Recebe `triagem.ok` (evento 22 da Matriz, contrato v1, dono Estoki_V2) no Supply.
 --
--- Regra de negocio atendida: RN-21 / DD-48 (Anexo REGRAS-PAGAMENTO-FORNECEDOR,
+-- Regra de negocio atendida: RN-21 / DD-48 (anexo REGRAS-PAGAMENTO-FORNECEDOR,
 -- secao A3) — "fabricado: ate 50% de sinal; o saldo (50%) so depois da triagem
 -- aprovada no Estoki". O Supply monta as parcelas do fabricado 50/50 com os
 -- gatilhos `entrada` e `triagem_aprovada` (src/lib/pedidoPagamento.ts:32-35),
 -- mas nada marcava a chegada da triagem: a parcela do saldo ficava pendente
--- para sempre e a OC continuava sem prova da conferencia.
+-- para sempre e a OC ficava sem prova da conferencia.
 --
 -- O produtor ja publica (Estoki `publicar_triagem_ok`, destino `supply` ativo em
 -- `public.evento_destinos` com o segredo PROMO_EVENTOS_SUPPLY). Este arquivo e o
--- lado consumidor: registra a triagem na OC, confere que o item e o da OC e
+-- lado consumidor: registra a triagem na OC, leva o pedido a entregue/parcial e
 -- libera a parcela do saldo quando a liberacao e total.
 --
 -- Idempotencia: `evento_inbox.evento_id` (o Estoki reenvia ate 2xx) + chave de
--- negocio `triagem:<triagem_id>:v<repique>` no produtor. Evento repetido nao
--- mexe em nada e nao libera parcela duas vezes.
+-- negocio `triagem:<triagem_id>:v<n>` no produtor. Evento repetido nao mexe em
+-- nada e nao libera parcela duas vezes.
 --
 -- Nao usa `producao_inicio_origem`: o CHECK so aceita ('aceite_fornecedor',
--- 'pagamento_confirmado') — triagem nao e inicio de producao, e o material ja
--- foi produzido e recebido.
+-- 'pagamento_confirmado') — triagem nao e inicio de producao.
+--
+-- Ids: `supply_pedido_compra_id`/`champions_*` sao TEXTO no Estoki (`lotes`) e
+-- `solicitacoes.champions_item_id` e uuid aqui. Por isso a conferencia do item
+-- compara os dois apenas quando os dois sao uuid; divergencia de formato vira
+-- WARNING (nao bloqueia a triagem nem o dinheiro) — a chave da OC e o
+-- `supply_pedido_compra_id`.
 -- ============================================================================
 
 ALTER TABLE public.pedidos
@@ -29,7 +34,7 @@ ALTER TABLE public.pedidos
 COMMENT ON COLUMN public.pedidos.triagem_ok_em IS
   'Quando o Estoki aprovou a triagem do material desta OC (triagem.ok, evento 22). RN-21/DD-48.';
 COMMENT ON COLUMN public.pedidos.triagem_resumo IS
-  'Ultima triagem recebida do Estoki: resultado, liberacao, quantidades e ids da triagem/lote. Serve de prova na OC.';
+  'Ultima triagem recebida do Estoki: resultado, liberacao, quantidades e ids da triagem/lote. Prova na OC.';
 
 CREATE OR REPLACE FUNCTION public.registrar_triagem_ok(
   p_evento_id uuid,
@@ -42,7 +47,7 @@ RETURNS jsonb
 LANGUAGE plpgsql
 SECURITY DEFINER
 SET search_path = ''
-AS $$
+AS $fn$
 DECLARE
   v_pedido_id uuid;
   v_ped record;
@@ -52,11 +57,13 @@ DECLARE
   v_itens integer;
   v_liberacao text;
   v_status text;
-  v_alvo text;
   v_status_antes text;
+  v_alvo text;
   v_parcelas integer := 0;
   v_item_triagem text;
-  v_item_oc text;
+  v_item_oc uuid;
+  v_item_confere boolean := true;
+  v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
 BEGIN
   IF p_origem IS DISTINCT FROM 'estoki' THEN
     RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Estoki (veio %).', p_origem
@@ -103,36 +110,33 @@ BEGIN
   v_qtd_recebida := coalesce(nullif(btrim(coalesce(p_dados ->> 'quantidade_recebida', '')), '')::numeric, v_qtd_aprovada);
   v_liberacao := coalesce(nullif(btrim(coalesce(p_dados ->> 'liberacao', '')), ''), 'total');
 
-  -- O item da triagem tem de ser o item da OC: sem isso a quantidade aprovada
-  -- cairia na OC errada (o lote do Estoki guarda o item do Champions).
-  v_item_triagem := nullif(btrim(coalesce(p_ids ->> 'champions_item_id', '')), '');
-  IF v_item_triagem IS NOT NULL AND v_ped.solicitacao_id IS NOT NULL THEN
-    SELECT nullif(btrim(coalesce(s.champions_item_id::text, '')), '')
-      INTO v_item_oc
-      FROM public.solicitacoes s
-     WHERE s.id = v_ped.solicitacao_id;
-
-    IF v_item_oc IS NOT NULL AND v_item_oc <> v_item_triagem THEN
-      RAISE EXCEPTION 'triagem_de_outro_item: o item % nao e o item % da OC %.',
-        v_item_triagem, v_item_oc, v_ped.id
-        USING ERRCODE = 'P0002';
-    END IF;
-  END IF;
-
   SELECT count(*), coalesce(sum(i.quantidade), 0)
     INTO v_itens, v_total_pedido
     FROM public.pedido_itens i
    WHERE i.pedido_id = v_ped.id;
 
-  -- Quantidade conferida por item: o evento traz o total da triagem, nao a
-  -- quebra por item. OC de um item grava direto; OC de varios itens deixa a
-  -- quantidade para o conferente (o total do lote pode ser de um item so) e
-  -- registra o motivo no log do banco.
-  IF v_itens = 1 THEN
+  -- Item da triagem x item da OC: so reprova a atribuicao por item quando os dois
+  -- ids sao uuid e a OC tem mais de um item (com um item so nao ha como errar).
+  v_item_triagem := nullif(btrim(coalesce(p_ids ->> 'champions_item_id', '')), '');
+  IF v_item_triagem IS NOT NULL AND v_ped.solicitacao_id IS NOT NULL THEN
+    SELECT s.champions_item_id INTO v_item_oc FROM public.solicitacoes s WHERE s.id = v_ped.solicitacao_id;
+  END IF;
+  IF v_item_oc IS NOT NULL AND v_item_triagem ~* v_uuid AND v_item_oc::text IS DISTINCT FROM lower(v_item_triagem) THEN
+    v_item_confere := false;
+    IF v_itens > 1 THEN
+      RAISE WARNING 'triagem.ok da OC %: o item % do evento nao e o item % da OC (% itens); a quantidade fica com o conferente.',
+        v_ped.id, v_item_triagem, v_item_oc, v_itens;
+    END IF;
+  END IF;
+
+  -- Quantidade conferida por item: o evento traz o total da triagem, nao a quebra
+  -- por item. OC de um item confere direto; OC de varios itens deixa a quantidade
+  -- para o conferente (o total pode ser de um item so) e avisa no log do banco.
+  IF v_itens = 1 AND v_item_confere THEN
     UPDATE public.pedido_itens
        SET quantidade_recebida = greatest(coalesce(quantidade_recebida, 0), v_qtd_recebida::integer)
      WHERE pedido_id = v_ped.id;
-  ELSIF v_itens > 1 THEN
+  ELSIF v_itens > 1 AND v_item_confere THEN
     RAISE WARNING 'triagem.ok da OC %: % itens na OC e o evento traz uma quantidade so (%); quantidade_recebida fica com o conferente.',
       v_ped.id, v_itens, v_qtd_recebida;
   END IF;
@@ -187,10 +191,10 @@ BEGIN
          ))
    WHERE id = v_ped.id;
 
-  -- A parcela do saldo do fabricado (gatilho `triagem_aprovada`) sai de
-  -- pendente. So com liberacao TOTAL: triagem parcial/reprovada segue retida
-  -- (RN-34 — saldo retido enquanto ha ocorrencia de fornecedor aberta) e a OC
-  -- mostra a triagem para o comprador decidir.
+  -- A parcela do saldo do fabricado (gatilho `triagem_aprovada`) sai de pendente.
+  -- So com liberacao TOTAL: triagem parcial/reprovada segue retida (RN-34 — saldo
+  -- retido enquanto ha ocorrencia de fornecedor aberta) e a OC mostra a triagem
+  -- para o comprador decidir.
   IF v_liberacao = 'total' THEN
     WITH liberadas AS (
       UPDATE public.pagamentos
@@ -216,7 +220,7 @@ BEGIN
     'parcelas_liberadas', v_parcelas
   );
 END;
-$$;
+$fn$;
 
 COMMENT ON FUNCTION public.registrar_triagem_ok(uuid, text, timestamptz, jsonb, jsonb) IS
   'Recebe triagem.ok do Estoki: registra a triagem na OC, leva o pedido a entregue/parcial e libera a parcela triagem_aprovada quando a liberacao e total (RN-21/DD-48). Idempotente por evento_id.';
