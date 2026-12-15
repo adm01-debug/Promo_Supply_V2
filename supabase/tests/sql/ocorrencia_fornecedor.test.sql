@@ -18,6 +18,7 @@ DECLARE
   v_int    integer;
   v_oc     uuid;
   v_oc2    uuid;
+  v_ts     timestamptz;
 BEGIN
   INSERT INTO public.fornecedores (id) VALUES (v_forn);
   INSERT INTO public.solicitacoes (id, champions_pedido_id, champions_item_id, tenant_id)
@@ -91,7 +92,7 @@ BEGIN
   -- 4) triagem.ok TOTAL com ocorrencia aberta: saldo SEGUE retido (RN-34).
   --    A retencao e do gatilho da ocorrencia: o saldo do fabricado precisa estar liberado antes
   --    (OC aprovada + triagem total) para a ocorrencia aberta ter o que reter.
-  UPDATE public.pagamentos SET status = 'aprovado'
+  UPDATE public.pagamentos SET status = 'aprovado', parcela_retida_em = NULL
    WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
   INSERT INTO public.pedido_ocorrencias (tenant_id, pedido_id, origem, ocorrencia_id, motivo, aberta_em)
   VALUES (v_ten, v_ped, 'estoki', 'OCO-4', 'reprovado', now())
@@ -110,8 +111,12 @@ BEGIN
     RAISE EXCEPTION 'triagem com ocorrencia aberta: % parcela(s) aprovada(s)', v_int;
   END IF;
   SELECT status INTO v_txt FROM public.pagamentos WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
-  IF v_txt <> 'pendente' THEN
-    RAISE EXCEPTION 'triagem com ocorrencia aberta: saldo ficou % em vez de pendente', v_txt;
+  IF v_txt <> 'cancelado' THEN
+    RAISE EXCEPTION 'ocorrencia aberta deveria reter a parcela (cancelado), ficou %', v_txt;
+  END IF;
+  SELECT parcela_retida_em INTO v_ts FROM public.pagamentos WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
+  IF v_ts IS NULL THEN
+    RAISE EXCEPTION 'ocorrencia aberta nao marcou parcela_retida_em';
   END IF;
 
   -- 5) A outra OC, sem ocorrencia, libera normalmente (a guarda e por OC).

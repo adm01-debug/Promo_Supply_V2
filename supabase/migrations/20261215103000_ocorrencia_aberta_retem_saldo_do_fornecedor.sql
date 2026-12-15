@@ -337,12 +337,18 @@ COMMENT ON FUNCTION public.fechar_ocorrencia_fornecedor(uuid, text) IS
 -- 20261219120000_triagem_ok_recusa_sem_aprovar_oc (liberacao total E OC ja aprovada). Para a
 -- ocorrencia nao reverter aquela regra nem depender da ordem dos eventos, a retencao fica aqui:
 -- sempre que uma ocorrencia abre, reabre ou fecha, o gatilho recalcula a parcela.
---   - existe ocorrencia aberta na OC  -> a parcela volta de 'aprovado' para 'pendente';
---   - nao existe mais e a triagem foi total com a OC aprovada -> volta para 'aprovado'.
+--   - existe ocorrencia aberta na OC  -> a parcela vira 'cancelado' e recebe o selo
+--     `parcela_retida_em`;
+--   - nao existe mais -> perde o selo e volta a 'aprovado' se a triagem foi total com a OC
+--     aprovada; se nao, volta a 'pendente' para a regra da triagem decidir.
+--
+-- Por que 'cancelado' e nao 'pendente': a matriz `validate_pagamento_status_transition` aceita
+-- aprovado -> cancelado, e nao aprovado -> pendente. A coluna `parcela_retida_em` (adicionada
+-- aqui) e o que devolve a parcela a pendente quando ela deixa de estar retida.
 --
 -- O gatilho roda como SECURITY DEFINER com search_path fixo e so mexe na parcela
--- `triagem_aprovada` da propria OC, em status 'pendente'/'aprovado'/'atrasado'. Parcela ja paga
--- (`pago`) nunca e tocada: nao se estorna pagamento por evento.
+-- `triagem_aprovada` da propria OC. Parcela ja paga (`pago`/`parcial`) nunca e tocada: nao se
+-- estorna pagamento por evento.
 -- ---------------------------------------------------------------------------------------------
 CREATE OR REPLACE FUNCTION public.pedido_ocorrencias_segura_parcela()
 RETURNS trigger
@@ -355,11 +361,16 @@ DECLARE
   v_abertas integer;
   v_liberacao text;
   v_status text;
+  v_reabre boolean := false;
 BEGIN
   SELECT count(*) INTO v_abertas
     FROM public.pedido_ocorrencias o
    WHERE o.pedido_id = v_pedido_id
      AND o.resolvida_em IS NULL;
+
+  SELECT p.triagem_resumo ->> 'liberacao', p.status INTO v_liberacao, v_status
+    FROM public.pedidos p
+   WHERE p.id = v_pedido_id;
 
   -- Retenho a parcela CANCELANDO-a, e nao voltando para 'pendente': a matriz de transicao
   -- (`validate_pagamento_status_transition`) aceita aprovado -> cancelado, mas nao aprovado ->
@@ -368,25 +379,33 @@ BEGIN
   -- que ela deixar de estar retida, para a regra de liberacao voltar a agir.
   IF v_abertas > 0 THEN
     UPDATE public.pagamentos
-       SET status = 'cancelado'
+       SET status = 'cancelado',
+           parcela_retida_em = coalesce(parcela_retida_em, now())
      WHERE pedido_id = v_pedido_id
        AND gatilho = 'triagem_aprovada'
-       AND status = 'aprovado';
+       AND status IN ('aprovado', 'pendente', 'atrasado');
     RETURN NULL;
   END IF;
 
-  SELECT p.triagem_resumo ->> 'liberacao', p.status INTO v_liberacao, v_status
-    FROM public.pedidos p
-   WHERE p.id = v_pedido_id;
+  -- Nada aberto: o selo sai e a parcela retida volta a 'aprovado' (se a triagem foi total com a
+  -- OC aprovada) ou a 'pendente' (para a regra da triagem decidir). Com o selo presente a parcela
+  -- esta 'cancelado', e cancelado -> aprovado nao esta na matriz de transicao.
+  v_reabre := v_liberacao = 'total'
+    AND v_status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial');
 
-  IF v_liberacao = 'total'
-     AND v_status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN
-    UPDATE public.pagamentos
-       SET status = 'aprovado'
-     WHERE pedido_id = v_pedido_id
-       AND gatilho = 'triagem_aprovada'
-       AND status IN ('pendente', 'atrasado');
-  END IF;
+  UPDATE public.pagamentos
+     SET parcela_retida_em = NULL,
+         status = CASE WHEN v_reabre THEN 'aprovado' ELSE 'pendente' END
+   WHERE pedido_id = v_pedido_id
+     AND gatilho = 'triagem_aprovada'
+     AND parcela_retida_em IS NOT NULL;
+
+  UPDATE public.pagamentos
+     SET status = 'aprovado'
+   WHERE pedido_id = v_pedido_id
+     AND gatilho = 'triagem_aprovada'
+     AND v_reabre
+     AND status IN ('pendente', 'atrasado');
 
   RETURN NULL;
 END;
@@ -394,6 +413,13 @@ $fn$;
 
 COMMENT ON FUNCTION public.pedido_ocorrencias_segura_parcela() IS
   'Mantem a parcela triagem_aprovada retida enquanto houver ocorrencia de fornecedor aberta na OC e libera quando a ultima for encerrada (RN-34). Nao mexe em parcela paga.';
+
+-- Selo da retencao: parcela cancelada por ocorrencia aberta carrega a data em que foi retida, e
+-- e o que distingue a retencao da RN-34 de um cancelamento manual da parcela.
+ALTER TABLE public.pagamentos ADD COLUMN IF NOT EXISTS parcela_retida_em timestamptz;
+
+COMMENT ON COLUMN public.pagamentos.parcela_retida_em IS
+  'Quando a parcela foi retida por ocorrencia de fornecedor aberta na OC (RN-34). NULL = sem retencao.';
 
 REVOKE ALL ON FUNCTION public.pedido_ocorrencias_segura_parcela() FROM PUBLIC, anon, authenticated;
 
