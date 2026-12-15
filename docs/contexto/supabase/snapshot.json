@@ -995,7 +995,20 @@
     },
     "url": "https://lmypcdfsrgfftzhxawao.supabase.co"
   },
-  "carried": [],
+  "carried": [
+    "api.project",
+    "api.edge_functions",
+    "api.secrets",
+    "api.auth_config",
+    "api.postgrest_config",
+    "api.postgres_config",
+    "api.pooler_config",
+    "api.storage_config",
+    "api.network_restrictions",
+    "api.ssl_enforcement",
+    "api.branches",
+    "api.backups"
+  ],
   "db": {
     "columns": [
       {
@@ -73019,8 +73032,60 @@
   },
   "errors": [
     {
-      "error": "HTTP 400 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao",
+      "section": "api.project"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/functions",
+      "section": "api.edge_functions"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/secrets",
+      "section": "api.secrets"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/config/auth",
+      "section": "api.auth_config"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/postgrest",
+      "section": "api.postgrest_config"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/config/database/postgres",
+      "section": "api.postgres_config"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/config/database/pooler",
+      "section": "api.pooler_config"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/config/storage",
+      "section": "api.storage_config"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/network-restrictions",
+      "section": "api.network_restrictions"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/ssl-enforcement",
+      "section": "api.ssl_enforcement"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
       "section": "api.custom_hostname"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/branches",
+      "section": "api.branches"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/database/backups",
+      "section": "api.backups"
+    },
+    {
+      "error": "HTTP 503 em /projects/lmypcdfsrgfftzhxawao/health?services=auth,db,pooler,realtime,rest,storage",
+      "section": "api.health"
     }
   ],
   "format_version": 2
