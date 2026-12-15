@@ -388,8 +388,7 @@ BEGIN
   END IF;
 
   -- Nada aberto: o selo sai e a parcela retida volta a 'aprovado' (se a triagem foi total com a
-  -- OC aprovada) ou a 'pendente' (para a regra da triagem decidir). Com o selo presente a parcela
-  -- esta 'cancelado', e cancelado -> aprovado nao esta na matriz de transicao.
+  -- OC aprovada) ou a 'pendente' (para a regra da triagem decidir).
   v_reabre := v_liberacao = 'total'
     AND v_status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial');
 
