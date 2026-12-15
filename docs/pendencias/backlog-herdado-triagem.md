@@ -254,11 +254,12 @@ script em `src/**/*.tsx` (exclui `node_modules` e `__tests__`) procurando `<Butt
   `<DropdownMenuTrigger asChild>` / `<Link>` / `<AlertDialogTrigger>` - o comportamento vem do wrapper,
   nao do botao; 4 estao dentro de um container com `onClick`/`role="button"` (o clique sobe por bubbling e
   funciona); 1 e o esqueleto de carregamento do `ThemeToggle` (`!mounted`).
-- **Restam 0 botoes mortos** por esse criterio. Os dois "Documentos" de
-  `EnhancedPedidoTimeline.tsx:294,510` tem `documentos[].url` e nunca abrem nada - mas a origem e o dado, nao
-  o botao: `AcompanhamentoHelpers.ts:237-238` preenche `url: '#'` (placeholder). Abrir o URL seria abrir
-  `#`; o conserto real exige o anexo de verdade (OC/NF do Bling) e por isso fica registrado, nao
-  implementado.
+- **FEITO em 2026-12-19** (branch `copilot/feat-documentos-timeline-261219-1130`): os dois "Documentos" de
+  `EnhancedPedidoTimeline.tsx` agora sao `<a href>` de verdade, e o documento e o comprovante de pagamento
+  que o Finance devolveu (`comprovantes_fornecedor.arquivo_caminho`, bucket privado `comprovantes`, endereco
+  assinado por `resolveStoredFileUrl`). Comprovante sem arquivo ou sem endereco resolvido nao vira documento
+  - melhor nenhum documento do que um link que nao abre. OC em PDF e NF do Bling continuam sem arquivo no
+  Storage; quando existirem, entram pelo mesmo mapper (`src/features/pedidos/documentosDaTimeline.ts`).
 
 Ponto cego declarado: o script olha o JSX de `<Button>`, nao componentes proprios que embrulham botao nem
 `onClick` passado por `{...props}`. O que ele cobre - que e o universo do item do backlog - deu zero.

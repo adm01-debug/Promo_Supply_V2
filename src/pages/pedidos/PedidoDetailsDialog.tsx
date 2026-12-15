@@ -25,6 +25,9 @@ import { emitHubEvent } from "@/lib/hubEvents";
 import { ProductionRoutingEngine, SourcingIntelligenceBanner } from "@/components/compras/ProductionRoutingEngine";
 import { SupplierInteractionLog, type InteracaoFornecedor } from "@/components/compras/SupplierInteractionLog";
 import { EnhancedPedidoTimeline, type TimelineStep } from "@/components/compras/EnhancedPedidoTimeline";
+import { useComprovantesFornecedor } from "@/hooks/useComprovantesFornecedor";
+import { documentosDaTimeline } from "@/features/pedidos/documentosDaTimeline";
+import { resolveStoredFileUrl } from "@/lib/storageFiles";
 import { OrderPreviewModal } from "@/components/compras/OrderPreviewModal";
 import { NovaDevolucaoModal } from "@/pages/devolucoes/DevolucoesModals";
 import { PedirPagamentoBotao } from "@/components/pedidos/SolicitarPagamentoDialog";
@@ -132,6 +135,31 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
   const queryClient = useQueryClient();
   const [showRedespachoModal, setShowRedespachoModal] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  // Documentos da timeline: os comprovantes que o Finance devolveu para esta OC. O arquivo vive
+  // no bucket privado `comprovantes`, entao a timeline recebe o endereco assinado; comprovante
+  // sem arquivo (o Financeiro ainda vai reenviar) nao vira documento.
+  const { data: comprovantesDoPedido = [] } = useComprovantesFornecedor(pedido?.id);
+  const caminhosDosComprovantes = useMemo(
+    () => comprovantesDoPedido.map((c) => c.arquivo_caminho).filter((c): c is string => Boolean(c)),
+    [comprovantesDoPedido],
+  );
+  const { data: urlDosComprovantes = {} } = useQuery({
+    queryKey: ["comprovante-urls", caminhosDosComprovantes],
+    enabled: caminhosDosComprovantes.length > 0,
+    queryFn: async () => {
+      const pares = await Promise.all(
+        caminhosDosComprovantes.map(async (caminho) => {
+          const url = await resolveStoredFileUrl("comprovantes", caminho).catch(() => null);
+          return [caminho, url] as const;
+        }),
+      );
+      return Object.fromEntries(pares) as Record<string, string | null>;
+    },
+  });
+  const documentosDoEnvio = useMemo(
+    () => documentosDaTimeline(comprovantesDoPedido, urlDosComprovantes),
+    [comprovantesDoPedido, urlDosComprovantes],
+  );
   // Etapas da timeline do pedido (unifica os statusSteps locais com a linha do
   // tempo EnhancedPedidoTimeline, orfa desde a etapa 274).
   const etapasPedido = useMemo<TimelineStep[]>(() => {
@@ -150,9 +178,10 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
         status: cancelado ? "erro" : atual ? "atual" : concluido ? "concluido" : "pendente",
         data,
         descricao: atual ? "Vigilancia ativa" : concluido ? "Ciclo verificado" : "Vetor pendente",
+        documentos: step.id === "enviado" && documentosDoEnvio.length > 0 ? documentosDoEnvio : undefined,
       } as TimelineStep;
     });
-  }, [pedido]);
+  }, [pedido, documentosDoEnvio]);
 
   const handleOpenEmail = () => {
     if (!pedido?.fornecedor?.email) {
