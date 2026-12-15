@@ -11,4 +11,12 @@ ALTER TABLE public.pedidos
   DROP COLUMN IF EXISTS triagem_resumo,
   DROP COLUMN IF EXISTS triagem_ok_em;
 
-DELETE FROM public.evento_inbox WHERE tipo = 'triagem.ok';
+-- evento_inbox pertence ao RB-013 (20261210200000), nao a esta migration: apaga so as
+-- linhas deste tipo, e so se a tabela ainda existir.
+DO $rb$
+BEGIN
+  IF to_regclass('public.evento_inbox') IS NOT NULL THEN
+    DELETE FROM public.evento_inbox WHERE tipo = 'triagem.ok';
+  END IF;
+END;
+$rb$;

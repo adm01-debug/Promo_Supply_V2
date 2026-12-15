@@ -1,7 +1,9 @@
 -- Esquema MINIMO que a migration 20261215100000 (triagem.ok / RN-21) precisa e que o
--- stub do RB-013 nao tem (comprovante_fornecedor.stub.sql aplicado antes deste). Postgres
--- DESCARTAVEL e vazio: nunca rodar contra o banco de verdade.
--- Colunas copiadas de 20251220181110 (pedidos, pedido_itens) e 20251220145628 (solicitacoes).
+-- stub do RB-013 nao tem (comprovante_fornecedor.stub.sql e aplicado antes deste).
+-- Postgres DESCARTAVEL e vazio: nunca rodar contra o banco de verdade.
+-- Colunas copiadas de 20251220181110 (pedidos, pedido_itens) e 20251220145628 (solicitacoes);
+-- evento_inbox copiada do RB-013 (20261210200000).
+
 ALTER TABLE public.pedidos
   ADD COLUMN IF NOT EXISTS solicitacao_id uuid,
   ADD COLUMN IF NOT EXISTS data_entrega date,
@@ -25,6 +27,17 @@ CREATE TABLE IF NOT EXISTS public.pedido_itens (
   valor_unitario numeric(12,2),
   status_producao text,
   tenant_id uuid
+);
+
+CREATE TABLE IF NOT EXISTS public.evento_inbox (
+  evento_id uuid PRIMARY KEY,
+  tipo text NOT NULL,
+  origem text NOT NULL,
+  ocorrido_em timestamptz NOT NULL,
+  ids jsonb NOT NULL DEFAULT '{}'::jsonb,
+  dados jsonb NOT NULL DEFAULT '{}'::jsonb,
+  recebido_em timestamptz NOT NULL DEFAULT now(),
+  processado_em timestamptz
 );
 
 GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;
