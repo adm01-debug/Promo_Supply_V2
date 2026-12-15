@@ -229,21 +229,34 @@ jobs:
           fi
           bash supabase/tests/sql/comprovante_fornecedor.sh
 
-      # Prova de banco do evento 22 (`triagem.ok`): a triagem do Estoki chegando no Supply,
-      # virando prova na OC, levando o pedido a entregue/parcial e liberando o saldo do
-      # fabricado (RN-21 / DD-48). Roteiro proprio (supabase/tests/sql/triagem_ok.{sh,stub.sql,
-      # test.sql}): cluster Postgres descartavel, migration aplicada 2x, 8 blocos de assercao
-      # (total libera, parcial nao libera, repetido nao libera de novo, cancelado nao libera,
-      # origem/quantidade/OC invalidas recusam) e conferencia do rollback.
-      # Imagem sem os binarios do Postgres avisa e nao reprova, igual ao passo do RB-013.
-      - name: Prova SQL da triagem do fabricado (evento 22 / RN-21)
+      # Provas SQL de banco: sobe um cluster Postgres DESCARTAVEL por roteiro, aplica a
+      # migration duas vezes, roda os blocos de assercao e confere o rollback -- sem rede,
+      # sem secret e sem falar com o Supabase. Hoje sao quatro:
+      #   * comprovante_fornecedor.sh -- o `pagamento.efetuado` do Finance virando comprovante (RB-013);
+      #   * triagem_ok.sh -- a `triagem.ok` do Estoki liberando o saldo do fabricado (RN-21 / DD-48);
+      #   * prazo_aceite_por_fornecedor.sh -- a porta de leitura do aceite para a politica de prazo;
+      #   * outbox_do_kit.sh -- os emissores publicando em `outbox` e o despachante drenando (RB-004).
+      # O passo roda TODAS as `supabase/tests/sql/*.sh`, em vez de listar uma por uma: roteiro
+      # novo passa a rodar no mesmo PR em que nasce. Foi a falta disso que deixou
+      # `comprovante_fornecedor.sh` (10/12) e `outbox_do_kit.sh` (15/12) no disco sem CI.
+      # Imagem sem os binarios do Postgres avisa e nao reprova: a prova nao e opcional, mas
+      # derrubar todo PR do repo por mudanca de imagem de runner seria pior.
+      - name: Provas SQL de banco (comprovante, triagem, porta do prazo, outbox do kit)
         run: |
           if [ -z "$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null)" ]; then
-            echo "::warning::Prova SQL do triagem.ok nao executada: a imagem do runner nao tem os binarios do Postgres (initdb)"
-            echo "- triagem.ok SQL: nao executado (sem initdb na imagem do runner)" >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Provas SQL de banco nao executadas: a imagem do runner nao tem os binarios do Postgres (initdb)"
+            echo "- SQL de banco: nao executado (sem initdb na imagem do runner)" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          bash supabase/tests/sql/triagem_ok.sh
+          if [ -z "$(ls supabase/tests/sql/*.sh 2>/dev/null)" ]; then
+            echo "::error::nenhuma prova SQL encontrada em supabase/tests/sql/*.sh"
+            exit 1
+          fi
+          for prova in supabase/tests/sql/*.sh; do
+            echo "--- $prova"
+            bash "$prova"
+            echo "- $prova: OK" >> "$GITHUB_STEP_SUMMARY"
+          done
 
   e2e-tests:
     name: End-to-End Tests (Playwright)
