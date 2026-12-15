@@ -123,10 +123,8 @@ BEGIN
   END IF;
   IF v_item_oc IS NOT NULL AND v_item_triagem ~* v_uuid AND v_item_oc::text IS DISTINCT FROM lower(v_item_triagem) THEN
     v_item_confere := false;
-    IF v_itens > 1 THEN
-      RAISE WARNING 'triagem.ok da OC %: o item % do evento nao e o item % da OC (% itens); a quantidade fica com o conferente.',
-        v_ped.id, v_item_triagem, v_item_oc, v_itens;
-    END IF;
+    RAISE WARNING 'triagem.ok da OC %: o item % do evento nao e o item % da OC (% itens); a quantidade fica com o conferente.',
+      v_ped.id, v_item_triagem, v_item_oc, v_itens;
   END IF;
 
   -- Quantidade conferida por item: o evento traz o total da triagem, nao a quebra
@@ -195,7 +193,7 @@ BEGIN
   -- So com liberacao TOTAL: triagem parcial/reprovada segue retida (RN-34 — saldo
   -- retido enquanto ha ocorrencia de fornecedor aberta) e a OC mostra a triagem
   -- para o comprador decidir.
-  IF v_liberacao = 'total' THEN
+  IF v_liberacao = 'total' AND v_status <> 'cancelado' THEN
     WITH liberadas AS (
       UPDATE public.pagamentos
          SET status = 'aprovado'
