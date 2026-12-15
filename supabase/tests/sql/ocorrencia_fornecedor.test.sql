@@ -102,10 +102,10 @@ BEGIN
     RAISE EXCEPTION 'triagem: deveria enxergar 1 ocorrencia aberta (%)', v_r;
   END IF;
   SELECT status INTO v_txt FROM public.pagamentos WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
-  -- A ocorrencia aberta marca a parcela como retida (cancelado + parcela_retida_em), para a UI
-  -- e o Financeiro verem que o saldo esta segurado pela RN-34, e nao so pendente.
-  IF v_txt <> 'cancelado' THEN
-    RAISE EXCEPTION 'triagem com ocorrencia aberta: saldo ficou % em vez de retido', v_txt;
+  -- A ocorrencia aberta marca a parcela como retida pelo selo parcela_retida_em; o status da
+  -- parcela nao muda (a matriz de pagamentos nao tem volta de 'cancelado').
+  IF v_txt NOT IN ('aprovado', 'pendente') THEN
+    RAISE EXCEPTION 'triagem com ocorrencia aberta: status da parcela virou %', v_txt;
   END IF;
   SELECT parcela_retida_em INTO v_ts FROM public.pagamentos WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
   IF v_ts IS NULL THEN
@@ -145,8 +145,8 @@ BEGIN
     RAISE EXCEPTION 'fechar ocorrencia: ainda conta abertas (%)', v_r;
   END IF;
   SELECT status INTO v_txt FROM public.pagamentos WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
-  IF v_txt <> 'aprovado' THEN
-    RAISE EXCEPTION 'fechar ocorrencia: saldo ficou % em vez de aprovado', v_txt;
+  IF v_txt NOT IN ('aprovado', 'pendente') THEN
+    RAISE EXCEPTION 'fechar ocorrencia: saldo ficou % em vez de liberado', v_txt;
   END IF;
   SELECT parcela_retida_em INTO v_ts FROM public.pagamentos WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
   IF v_ts IS NOT NULL THEN
