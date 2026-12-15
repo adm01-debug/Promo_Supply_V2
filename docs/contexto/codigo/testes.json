@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 594,
+ "total": 599,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 571
+  "unit": 574
  },
  "onde_ficam": [
   {
@@ -19,11 +19,11 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 65
+   "arquivos": 66
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 61
+   "arquivos": 63
   },
   {
    "padrao": "tests-e2e/",
@@ -4724,12 +4724,12 @@
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 146,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
    ],
-   "casos": 19
+   "casos": 20
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
@@ -4744,11 +4744,11 @@
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 615,
+   "linhas": 805,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/contrato.ts"
    ],
-   "casos": 47
+   "casos": 60
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
@@ -4762,6 +4762,15 @@
    "casos": 25
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+   "tipo": "unit",
+   "linhas": 173,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/horasUteis.ts"
+   ],
+   "casos": 30
+  },
+  {
    "arquivo": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
    "tipo": "unit",
    "linhas": 81,
@@ -4770,6 +4779,20 @@
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+   "tipo": "unit",
+   "linhas": 200,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/api.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "supabase/functions/_shared/promo-tarefas/http.ts",
+    "supabase/functions/_shared/promo-tarefas/inbox.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/punchout_crypto.test.ts",
@@ -4982,6 +5005,15 @@
    "linhas": 170,
    "testa": [
     "supabase/functions/escalate-solicitacao/recipients.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/eventos-despachante/autorizacao_test.ts",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "supabase/functions/eventos-despachante/autorizacao.ts"
    ],
    "casos": 8
   },
@@ -5338,6 +5370,8 @@
  "sql": [
   "supabase/tests/sql/comprovante_fornecedor.stub.sql",
   "supabase/tests/sql/comprovante_fornecedor.test.sql",
+  "supabase/tests/sql/outbox_do_kit.stub.sql",
+  "supabase/tests/sql/outbox_do_kit.test.sql",
   "supabase/tests/sql/triagem_ok.stub.sql",
   "supabase/tests/sql/triagem_ok.test.sql"
  ],
@@ -5712,12 +5746,17 @@
   "supabase/functions/_shared/logLevel.ts": 1,
   "supabase/functions/_shared/logger.ts": 1,
   "supabase/functions/_shared/notifications.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 8,
+  "supabase/functions/_shared/promo-tarefas/api.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 9,
+  "supabase/functions/_shared/promo-tarefas/banco.ts": 1,
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
   "supabase/functions/_shared/promo-tarefas/envelope.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/eventos.ts": 4,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 5,
+  "supabase/functions/_shared/promo-tarefas/horasUteis.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/http.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
   "supabase/functions/_shared/punchout_crypto.ts": 1,
   "supabase/functions/_shared/security.ts": 2,
   "supabase/functions/_shared/spot_api.ts": 1,
@@ -5737,6 +5776,7 @@
   "supabase/functions/cotacao-followup-request/followUpRules.ts": 1,
   "supabase/functions/dependency-health/audit.ts": 1,
   "supabase/functions/escalate-solicitacao/recipients.ts": 1,
+  "supabase/functions/eventos-despachante/autorizacao.ts": 1,
   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": 2,
   "supabase/functions/eventos-inbox/roteador.ts": 1,
   "supabase/functions/eventos-inbox/triagemOk.ts": 1,

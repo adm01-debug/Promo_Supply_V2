@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0b8845b73b0882c2e02b95d4781e87874ca937c5",
+  "sha": "1d380961464cd3a5fe63f71e858f2b43aa066ab3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 08:52 UTC",
-  "files_total": 2224,
-  "code_files": 2031,
-  "code_lines": 325160,
+  "generated_at": "2026-12-15 10:22 UTC",
+  "files_total": 2235,
+  "code_files": 2041,
+  "code_lines": 328122,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "42634255f7e3f2c6",
+ "facts_hash": "2705429d57cf6af1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,8 +285,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 697,
-   ".sql": 639,
+   ".ts": 703,
+   ".sql": 643,
    ".tsx": 613,
    ".mjs": 74,
    ".py": 5,
@@ -301,6 +301,7 @@
     "dependency-health",
     "receive-os-sync",
     "eventos-inbox",
+    "eventos-despachante",
     "spot-api",
     "sincronizar-cadastros-singu",
     "sincronizar-produtos-gifts"
@@ -12962,7 +12963,7 @@
     ],
     "constraints": [],
     "src": "supabase/migrations/20261211160000_promo_eventos.sql",
-    "comment": "",
+    "comment": "Fila do barramento promo-tarefas. Supply publica compra.emitida (destino estoki) e pagamento.solicitado (destino finance) desde 20261215120000; a edge eventos-despachante drena pelas entregas de outbox_entregas.",
     "origin": "migration"
    },
    "outbox_entregas": {
@@ -14709,6 +14710,135 @@
     ],
     "constraints": [],
     "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "vault.secrets": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "name",
+      "type": "text UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "description",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "secret",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "cron.job": {
+    "columns": [
+     {
+      "name": "jobid",
+      "type": "bigserial PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "jobname",
+      "type": "text UNIQUE",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "schedule",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "command",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "active",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "net.http_post_enviados": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "bigserial PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "url",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "headers",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "body",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     },
+     {
+      "name": "timeout_milliseconds",
+      "type": "int",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -20433,21 +20563,15 @@
     ]
    },
    "generate_sequential_number": {
-    "args": "prefix text, table_name text",
+    "args": "p_prefixo text, p_tabela text",
     "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE next_num INTEGER; result TEXT; lock_key BIGINT; BEGIN IF table_name !~ '^[a-zA-Z_][a-zA-Z0-9_]*$' THEN RAISE EXCEPTION 'invalid table_name: %', table_name; END IF; IF prefix IS NULL OR length(prefix) = 0 OR length(prefix) > 16 THEN RAISE EXCEPTION 'invalid prefix'; END IF; lock_key := hashtextextended(table_name || '|' || prefix, 42); PERFORM pg_advisory_xact_lock(lock_key); EXECUTE format( 'SELECT COALESCE(MAX(CAST(SUBSTRING(numero FROM %L) AS INTEGER)), 0) + 1 FROM public.%I', prefix || '-(\\d+)', table_name ) INTO next_num; result := prefix || '-' || LPAD(next_num::TEXT, 6, '0'); RETURN result; END;",
-    "raises": [
-     "invalid table_name: %",
-     "invalid prefix"
-    ],
-    "tables": [
-     "next_num",
-     "public"
-    ]
+    "lang": "sql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT p_prefixo || '-' || lpad((floor(random() * 900000) + 100000)::int::text, 6, '0')",
+    "raises": [],
+    "tables": []
    },
    "is_ip_blocked": {
     "args": "_ip_address TEXT",
@@ -20657,7 +20781,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN IF NEW.status = 'entregue' AND OLD.status IS DISTINCT FROM 'entregue' AND NEW.fornecedor_id IS NOT NULL AND COALESCE(NEW.valor_total, 0) > 0 AND NOT EXISTS (SELECT 1 FROM public.pagamentos WHERE pedido_id = NEW.id) AND NOT EXISTS (SELECT 1 FROM public.integration_outbox o WHERE o.payload ->> 'idempotency_key' = 'pagamento.solicitado:' || NEW.id::text) THEN PERFORM public.registrar_pedido_pagamento( NEW.id, '[{\"percentual\": 100, \"gatilho\": \"recebimento_conferido\"}]'::jsonb, 'diaria', NULL, NULL, NULL, NULL ); END IF; RETURN NEW; END;",
@@ -22993,7 +23117,7 @@
     "args": "p_pedido_id uuid, p_parcelas jsonb, p_prioridade text, p_cost_center_id uuid, p_banco_pagador text, p_forma_pagamento text, p_solicitante uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_ped public.pedidos%ROWTYPE; v_forn record; v_emp record; v_cc jsonb; v_chave text; v_existente jsonb; v_n integer; v_item jsonb; v_pct numeric; v_soma numeric := 0; v_entrada numeric := 0; v_tem_triagem boolean := false; v_gatilho text; v_venc date; v_k integer := 0; v_valor numeric; v_acum numeric := 0; v_pag_id uuid; v_numero text; v_parcelas_evento jsonb := '[]'::jsonb; v_evento_id uuid := gen_random_uuid(); v_banco text := NULLIF(btrim(p_banco_pagador), ''); BEGIN SELECT * INTO v_ped FROM public.pedidos WHERE id = p_pedido_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Pedido de compra % não encontrado.', p_pedido_id USING ERRCODE = 'P0002'; END IF; v_chave := 'pagamento.sol …",
@@ -23172,7 +23296,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261213190000_solicitacao_produto_sku_compra_emitida.sql",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_tipo constant text := 'compra.emitida'; v_chave text := 'compra.emitida:' || NEW.id::text; v_sol record; v_cot record; v_singu text; v_itens jsonb; v_faltam text[] := '{}'; BEGIN IF NEW.status NOT IN ('enviado', 'em_transito') OR OLD.status NOT IN ('pendente', 'aprovado') THEN RETURN NEW; END IF; IF EXISTS (SELECT 1 FROM public.integration_outbox o WHERE o.payload ->> 'idempotency_key' = v_chave) THEN RETURN NEW; END IF; BEGIN SELECT s.origem_sistema, s.champions_pedido_id, s.champions_item_id, s.quantidade, NULLIF(btrim(s.produto_sku), '') AS produto_sku INTO v_sol FROM public.solicitacoes s WHERE s.id = NEW.solicitacao_id; SELECT f.singu_company_id::text INTO v_singu FROM public. …",
@@ -23798,7 +23922,7 @@
     "args": "",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
     "security_definer": false,
     "search_path": false,
     "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
@@ -23839,6 +23963,63 @@
     "body": "SELECT jsonb_strip_nulls(jsonb_build_object( 'supply_pedido_compra_id', pg_temp.u(p_oc), 'supply_pagamento_id', pg_temp.u(p_pag), 'finance_conta_pagar_id', pg_temp.u('fin_cp'), 'finance_transferencia_id', pg_temp.u('fin_tr')))",
     "raises": [],
     "tables": []
+   },
+   "create_secret": {
+    "args": "new_secret text, new_name text DEFAULT NULL, new_description text DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; BEGIN INSERT INTO vault.secrets (name, description, secret) VALUES (new_name, new_description, new_secret) ON CONFLICT (name) DO UPDATE SET secret = EXCLUDED.secret RETURNING id INTO v_id; RETURN v_id; END",
+    "raises": [],
+    "tables": [
+     "SET",
+     "v_id",
+     "vault"
+    ]
+   },
+   "schedule": {
+    "args": "p_jobname text, p_schedule text, p_command text",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id bigint; BEGIN INSERT INTO cron.job (jobname, schedule, command, active) VALUES (p_jobname, p_schedule, p_command, true) ON CONFLICT (jobname) DO UPDATE SET schedule = EXCLUDED.schedule, command = EXCLUDED.command, active = true RETURNING jobid INTO v_id; RETURN v_id; END",
+    "raises": [],
+    "tables": [
+     "SET",
+     "cron",
+     "v_id"
+    ]
+   },
+   "unschedule": {
+    "args": "p_jobid bigint",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_n int; BEGIN DELETE FROM cron.job WHERE jobid = p_jobid; GET DIAGNOSTICS v_n = ROW_COUNT; RETURN v_n > 0; END",
+    "raises": [],
+    "tables": [
+     "cron"
+    ]
+   },
+   "http_post": {
+    "args": "url text, headers jsonb DEFAULT '{}'::jsonb, body jsonb DEFAULT '{}'::jsonb, timeout_milliseconds int DEFAULT 5000",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id bigint; BEGIN INSERT INTO net.http_post_enviados (url, headers, body, timeout_milliseconds) VALUES (url, headers, body, timeout_milliseconds) RETURNING id INTO v_id; RETURN v_id; END",
+    "raises": [],
+    "tables": [
+     "net",
+     "v_id"
+    ]
    },
    "Returns": {
     "args": "",
@@ -28516,6 +28697,10 @@
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
     "src": "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql"
+   },
+   "vault.decrypted_secrets": {
+    "body": "SELECT id, name, description, secret AS decrypted_secret, created_at FROM vault.secrets",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
    }
   },
   "sources": [
@@ -29039,6 +29224,7 @@
    "supabase/migrations/20261214191000_scanner_higiene_fecha_alerta_de_tabela_consertada.sql",
    "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
    "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
+   "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -29136,8 +29322,11 @@
    "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
    "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql",
    "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
+   "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "supabase/tests/sql/comprovante_fornecedor.test.sql",
+   "supabase/tests/sql/outbox_do_kit.stub.sql",
+   "supabase/tests/sql/outbox_do_kit.test.sql",
    "supabase/tests/sql/triagem_ok.stub.sql",
    "supabase/tests/sql/triagem_ok.test.sql",
    "src/integrations/supabase/types.ts"
@@ -35059,6 +35248,46 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_despachante_autorizado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_despachante_autorizado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publicar_compra_emitida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -35522,6 +35751,30 @@
     "src": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publicar_compra_emitida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "auth.uid",
@@ -35560,6 +35813,14 @@
     "objkind": "functions",
     "roles": "PUBLIC",
     "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "auth.uid",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
    },
    {
     "kind": "grant",
@@ -35772,76 +36033,6 @@
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
    },
    {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Pedido de compra % não encontrado.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Pedido % está cancelado: não gera pedido de pagamento.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Pedido % sem valor total: não há o que pagar.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Prioridade deve ser urgente ou diaria.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Forma de pagamento inválida: %.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Informe as parcelas.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "O pedido de pagamento precisa de 1 a 12 parcelas (recebidas: %).",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Percentual de parcela inválido: %.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Gatilho de parcela inválido: %.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "As parcelas somam % por cento; precisam somar 100 por cento.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48).",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Fornecedor do pedido % não encontrado no cadastro.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Centro de custo não pertence à empresa do pedido.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
     "function": "solicitar_pagamento_pedido",
     "msg": "Sessão obrigatória para pedir pagamento.",
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
@@ -35982,16 +36173,6 @@
     "src": "supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql"
    },
    {
-    "function": "generate_sequential_number",
-    "msg": "invalid table_name: %",
-    "src": "supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql"
-   },
-   {
-    "function": "generate_sequential_number",
-    "msg": "invalid prefix",
-    "src": "supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql"
-   },
-   {
     "function": "get_pagamentos_kpis",
     "msg": "forbidden",
     "src": "supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql"
@@ -36015,6 +36196,76 @@
     "function": "resolve_alert",
     "msg": "alert not found or already resolved",
     "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido de compra % não encontrado.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % está cancelado: não gera pedido de pagamento.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % sem valor total: não há o que pagar.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Prioridade deve ser urgente ou diaria.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Forma de pagamento inválida: %.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Informe as parcelas.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "O pedido de pagamento precisa de 1 a 12 parcelas (recebidas: %).",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Percentual de parcela inválido: %.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Gatilho de parcela inválido: %.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "As parcelas somam % por cento; precisam somar 100 por cento.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48).",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Fornecedor do pedido % não encontrado no cadastro.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Centro de custo não pertence à empresa do pedido.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
    }
   ],
   "seed": [
@@ -36170,7 +36421,8 @@
    "column:solicitacoes.champions_item_id": "Champions order_items.id (o mesmo valor do external_ref quando a origem e o Champions).",
    "column:solicitacoes.produto_sku": "SKU do Promo Gifts V4 (produto ou variante) vindo do pedido (payload.produto_sku do receive-os-sync). Sai em compra.emitida como dados.itens[].sku. Null = nao veio.",
    "column:pedidos.triagem_ok_em": "Quando o Estoki aprovou a triagem do material desta OC (triagem.ok, evento 22). RN-21/DD-48.",
-   "column:pedidos.triagem_resumo": "Ultima triagem recebida do Estoki: resultado, liberacao, quantidades e ids da triagem/lote. Prova na OC."
+   "column:pedidos.triagem_resumo": "Ultima triagem recebida do Estoki: resultado, liberacao, quantidades e ids da triagem/lote. Prova na OC.",
+   "table:outbox": "Fila do barramento promo-tarefas. Supply publica compra.emitida (destino estoki) e pagamento.solicitado (destino finance) desde 20261215120000; a edge eventos-despachante drena pelas entregas de outbox_entregas."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -36941,6 +37193,27 @@
     "errors": [
      ",\n        title: titulo,\n        message: mensagem,\n        priority: target === "
     ],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
+    "name": "eventos-despachante",
+    "file": "supabase/functions/eventos-despachante/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [],
+    "env": [
+     "PROMO_EVENTOS_CRON_SECRET",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "Edge `eventos-despachante` (RB-004): entrega a outbox do kit promo-tarefas aos destinos ativos de `evento_destinos`, assinada com HMAC. Causa: as migrations do Supply publicavam em `integration_outbox` porque nao havia quem chamasse `eventos_reservar_lote` — a outbox do kit existia e ficava vazia pa …",
+    "errors": [],
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
@@ -39956,7 +40229,7 @@
   {
    "module": "scripts",
    "files": 87,
-   "lines": 31316,
+   "lines": 31344,
    "tables": [
     "a",
     "a_tabela",
@@ -40876,7 +41149,7 @@
   {
    "module": "src/hooks",
    "files": 154,
-   "lines": 25281,
+   "lines": 25282,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -41755,8 +42028,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 192,
-   "lines": 31568,
+   "files": 198,
+   "lines": 32966,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -41935,24 +42208,24 @@
     "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
     "supabase/functions/_shared/promo-tarefas/envelope.ts",
     "supabase/functions/_shared/promo-tarefas/eventos.ts",
+    "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
     "supabase/functions/_shared/promo-tarefas/http.ts",
     "supabase/functions/_shared/promo-tarefas/inbox.ts",
     "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
+    "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
     "supabase/functions/admin-usuarios/acoes.ts",
     "supabase/functions/admin-usuarios/acoes_test.ts",
     "supabase/functions/admin-usuarios/index.ts",
     "supabase/functions/ai-demand-prediction/index.ts",
     "supabase/functions/ai-negotiation/index.ts",
-    "supabase/functions/ai-supplier-risk/index.ts",
-    "supabase/functions/ai-supplier-suggestion/index.ts",
-    "supabase/functions/alert-dispatcher/dispatchStatus.test.ts",
-    "supabase/functions/alert-dispatcher/dispatchStatus.ts"
+    "supabase/functions/ai-supplier-risk/index.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 518,
-   "lines": 57864,
+   "files": 519,
+   "lines": 58523,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42043,8 +42316,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 97,
-   "lines": 7632,
+   "files": 98,
+   "lines": 8015,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42135,8 +42408,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 4,
-   "lines": 629,
+   "files": 6,
+   "lines": 1122,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42145,6 +42418,8 @@
    "file_list": [
     "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "supabase/tests/sql/outbox_do_kit.test.sql",
     "supabase/tests/sql/triagem_ok.stub.sql",
     "supabase/tests/sql/triagem_ok.test.sql"
    ]
@@ -45234,6 +45509,9 @@
    "PROMO_DESIGN_WEBHOOK_SECRET": [
     "supabase/functions/receive-os-sync/index.ts"
    ],
+   "PROMO_EVENTOS_CRON_SECRET": [
+    "supabase/functions/eventos-despachante/index.ts"
+   ],
    "PROMO_EVENTOS_SUPPLY": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
@@ -45425,6 +45703,7 @@
     "supabase/functions/dependency-health/index.ts",
     "supabase/functions/erp-sync/index.ts",
     "supabase/functions/escalate-solicitacao/index.ts",
+    "supabase/functions/eventos-despachante/index.ts",
     "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/fiscal-orchestrator/index.ts",
@@ -45483,6 +45762,7 @@
     "supabase/functions/erp-credential-encrypt/index.ts",
     "supabase/functions/erp-sync/index.ts",
     "supabase/functions/escalate-solicitacao/index.ts",
+    "supabase/functions/eventos-despachante/index.ts",
     "supabase/functions/eventos-inbox/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/fiscal-orchestrator/index.ts",
@@ -45659,6 +45939,9 @@
    ],
    "demo": [
     "scripts/supabase_snapshot/test_snapshot.py"
+   ],
+   "eventos_despachante_autorizado": [
+    "supabase/functions/eventos-despachante/index.ts"
    ],
    "eventos_finalizar": [
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
@@ -46344,12 +46627,15 @@
    "evento_publicacao_falha",
    "fk_tenant_zero_movidas",
    "historico_compras",
+   "http_post_enviados",
+   "job",
    "objects",
    "organizations",
    "outbox",
    "outbox_entregas",
    "produto_personalizacoes",
    "saved_filters",
+   "secrets",
    "sourcing_pipeline",
    "sourcing_response_answers",
    "spend_forecasts",
@@ -50197,6 +50483,50 @@
     "msg": "contrato_nao_registrado: ${tipo} v${versao}"
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "msg": "dia inválido (esperado AAAA-MM-DD): ${dia}"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "msg": "dias úteis fora da faixa 0..${MAX_DIAS}: ${n}"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "msg": "expediente inválido: ${e.inicio} a ${e.fim}"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "msg": "horas fora da faixa 0..${MAX_HORAS_SOMA}: ${horas}"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "msg": "horário inválido: ${hhmm}"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "msg": "instante inválido"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "msg": "intervalo passa de 10 anos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "msg": "prazo passa de 10 anos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "msg": "sem dia útil em 10 anos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "msg": "sem dia útil em 30 anos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "msg": "sem expediente em 10 anos"
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/http.ts",
     "msg": "objeto"
    },
@@ -50299,6 +50629,10 @@
    {
     "file": "supabase/functions/escalate-solicitacao/index.ts",
     "msg": ",\n        title: titulo,\n        message: mensagem,\n        priority: target === "
+   },
+   {
+    "file": "supabase/functions/eventos-despachante/autorizacao_test.ts",
+    "msg": "rpc fora"
    },
    {
     "file": "supabase/functions/fiscal-orchestrator/index.ts",
@@ -52561,6 +52895,14 @@
     "text": "\"patch\": { \"status\": \"doing\", \"prazo\": \"...\" } }"
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/api.ts",
+    "text": "para coluna cheia ou além do limite por pessoa do quadro (A-05), cancelar sem"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "text": "A-05: tarefas criadas FORA da coluna pedida pela regra, porque ela estava cheia. */"
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
     "text": "* Chave de negócio do evento (E015): o que decide se dois publishes são o MESMO"
    },
@@ -52583,6 +52925,18 @@
    {
     "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
     "text": "A correlação é metadado do envelope, não id de negócio: fica fora da"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "text": "orçamento, prazo de entrega e prazo de tarefa contam por aqui. Este arquivo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "text": "Local de quem recebe o prazo (cliente, filial): filtra estadual e municipal. */"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "text": "* Prazo = `inicio` + `horas` úteis. Prazo que cai no fim do expediente fica no"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/inbox.ts",
@@ -52723,6 +53077,14 @@
    {
     "file": "supabase/functions/erp-sync/index.ts",
     "text": "M-05: rate-limit 30 req/min por usuário (sync é operação pesada)."
+   },
+   {
+    "file": "supabase/functions/eventos-despachante/autorizacao.ts",
+    "text": "aceito **apenas** se for o mesmo `promo_eventos_cron` la cadastrado."
+   },
+   {
+    "file": "supabase/functions/eventos-despachante/index.ts",
+    "text": "aparece na env desta funcao. A RPC confere o token apenas contra"
    },
    {
     "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
@@ -59714,6 +60076,56 @@
     "rule": "obrigatório"
    },
    {
+    "table": "vault.secrets",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "vault.secrets",
+    "column": "name",
+    "rule": "único"
+   },
+   {
+    "table": "vault.secrets",
+    "column": "secret",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "vault.secrets",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "cron.job",
+    "column": "jobid",
+    "rule": "PK"
+   },
+   {
+    "table": "cron.job",
+    "column": "jobname",
+    "rule": "único"
+   },
+   {
+    "table": "cron.job",
+    "column": "schedule",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cron.job",
+    "column": "command",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "cron.job",
+    "column": "active",
+    "rule": "default true"
+   },
+   {
+    "table": "net.http_post_enviados",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
     "table": "evento_inbox",
     "column": "evento_id",
     "rule": "PK"
@@ -61046,6 +61458,26 @@
     "value": "'ativa'"
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "name": "MS_HORA",
+    "value": "3_600_000"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "name": "MS_DIA",
+    "value": "86_400_000"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "name": "MAX_HORAS_SOMA",
+    "value": "20_000"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+    "name": "MAX_DIAS",
+    "value": "3700"
+   },
+   {
     "file": "supabase/functions/admin-usuarios/acoes.ts",
     "name": "BAN_DURATION_DESATIVADO",
     "value": "\"876000h\""
@@ -61159,6 +61591,26 @@
     "file": "supabase/functions/erp-credential-encrypt/index.ts",
     "name": "KDF_ALGO",
     "value": "\"aesgcm\""
+   },
+   {
+    "file": "supabase/functions/eventos-despachante/autorizacao.ts",
+    "name": "SEGREDO_NORMALIZADO",
+    "value": "'conferido_no_banco:promo_eventos_cron'"
+   },
+   {
+    "file": "supabase/functions/eventos-despachante/autorizacao_test.ts",
+    "name": "SEGREDO",
+    "value": "'segredo-do-cron-externo'"
+   },
+   {
+    "file": "supabase/functions/eventos-despachante/autorizacao_test.ts",
+    "name": "CHAVE_DE_SERVICO",
+    "value": "'service-role-key-que-pode-ser-a-anon'"
+   },
+   {
+    "file": "supabase/functions/eventos-despachante/autorizacao_test.ts",
+    "name": "DO_VAULT",
+    "value": "'valor-que-esta-no-vault-do-banco'"
    },
    {
     "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
@@ -93404,6 +93856,10 @@
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+    "name": "tarefa: cada versao do dono e um fato; o atraso e um por dia"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
     "name": "chave ausente ou vazia é recusada"
    },
    {
@@ -93452,7 +93908,7 @@
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-    "name": "o registro tem os 35 contratos da espinha e dos acrescimos"
+    "name": "o registro tem os 48 contratos da espinha e dos acrescimos"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
@@ -93639,6 +94095,58 @@
     "name": "fornecedor.chave_pix.bloqueada: bloqueio sem motivo reprova"
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "tarefa.concluida v2 e tarefa.cancelada v2: o payload da ponte passa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "tarefa.concluida v2: sem prazo, sem responsavel e sem atraso tambem passa (ninguem pontua)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "tarefa.concluida v2: sem concluida_em, sem tipo ou com atraso negativo reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "tarefa.concluida v2: sem tarefa_dono_id ou com id fora do contrato reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "tarefa.concluida v1 continua aceitando o formato antigo (v1 intocada)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "tarefa.reaberta v1: passa com status_anterior done/cancelled e reprova fora disso"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "tarefa.atrasada v1: o payload da varredura diaria passa"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "tarefa.atrasada v1: sem prazo, sem dia ou com dias_uteis_atraso 0 ou fracionado reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.formalizado e pedido.cancelado vao tambem ao Fator X; SDR de origem e opcional"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "pedido.criado: item com gifts_item_id e personalizacoes passa; sem eles continua passando"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "calendario.feriado.alterado: mesmo formato do criado, do DP para os mesmos destinos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "cliente.sinalizou_fechamento: so ids e gatilho; texto, telefone ou nome reprovam"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+    "name": "frete_final.apurado: Loggi avisa o Champions do estimado x real por pedido, em numero"
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
     "name": "lerChaves: vazio nao devolve chave nenhuma (fail-closed)"
    },
@@ -93739,6 +94247,126 @@
     "name": "despachante: segredo ausente continua dando sem_segredo (texto de hoje)"
    },
    {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarDiasUteis / subtrairDiasUteis: fim de semana não conta: sexta + 1 = segunda; sábado + 1 = segunda"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarDiasUteis / subtrairDiasUteis: feriado no meio da semana é pulado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarDiasUteis / subtrairDiasUteis: feriado na sexta + na segunda: quinta + 1 = terça"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarDiasUteis / subtrairDiasUteis: virada de ano: 31/12 + 1 = 02/01 com 01/01 feriado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarDiasUteis / subtrairDiasUteis: n = 0 devolve o próprio dia, mesmo sábado ou feriado"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarDiasUteis / subtrairDiasUteis: lista de feriados vazia (ou ausente): só o fim de semana não é útil"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarDiasUteis / subtrairDiasUteis: "
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarDiasUteis / subtrairDiasUteis: recusa n negativo, quebrado ou gigante e dia mal escrito"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "diasUteisEntre: conta depois de "
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "diasUteisEntre: é o inverso da soma"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "ultimoDiaUtilAte / proximoDiaUtil: dia útil devolve ele mesmo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "ultimoDiaUtilAte / proximoDiaUtil: domingo volta para sexta e avança para segunda"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "ultimoDiaUtilAte / proximoDiaUtil: feriado na sexta + na segunda"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "ultimoDiaUtilAte / proximoDiaUtil: virada de ano"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarHorasUteis (regra do dono): 4 h úteis a partir de sexta 16:30 = segunda 10:30"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarHorasUteis (regra do dono): a partir de 20:00 conta do início do próximo dia útil"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarHorasUteis (regra do dono): atravessa noite, feriado, fim de semana e feriado de novo"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarHorasUteis (regra do dono): lista de feriados vazia: o Natal conta como dia comum"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarHorasUteis (regra do dono): a janela vale no fuso passado (Manaus −1 h, Rio Branco −2 h)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "somarHorasUteis (regra do dono): horário de verão no meio do caminho não muda a hora local (São Paulo, nov/2018)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "ajustarParaJanela: dentro do expediente de dia útil fica como está"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "ajustarParaJanela: antes da abertura vai para a abertura do mesmo dia"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "ajustarParaJanela: no fechamento, à noite e no fim de semana vai para a próxima abertura"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "ajustarParaJanela: feriado (mesmo em horário de expediente) vai para o próximo dia útil"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "ajustarParaJanela: janela e fuso próprios"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "ajustarParaJanela: abertura numa hora que não existe (entrada do horário de verão) vira um instante real"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "hora inexistente no Brasil (o código não depende de o país não ter horário de verão): 00:30 de 04/11/2018 não existiu em São Paulo: vale o deslocamento de antes do salto"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "feriadosDoLocal: sem local devolve a lista inteira (calendário da empresa)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "feriadosDoLocal: com local ficam os nacionais e os do estado/cidade"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+    "name": "feriadosDoLocal: o resultado entra direto nas contas"
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
     "name": "hoje o emissor de produção é recusado (padrão estrito)"
    },
@@ -93749,6 +94377,26 @@
    {
     "file": "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
     "name": "o dialeto do kit continua passando nos dois modos"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+    "name": "${caso.nome}: sem registrador, o erro vai para console.error (como sempre foi)"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+    "name": "${caso.nome}: com registrador injetado, ele é chamado e console.error não"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+    "name": "as falhas levam tipo, id do evento e código — o suficiente para achar o evento"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+    "name": "registradorDe: devolve o injetado; sem ele, o console.error do momento da chamada"
+   },
+   {
+    "file": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+    "name": "motivoDoErro: só nome, código e motivo em snake_case; texto livre fica de fora"
    },
    {
     "file": "supabase/functions/alert-dispatcher/dispatchStatus.test.ts",
@@ -99388,21 +100036,15 @@
     ]
    },
    "generate_sequential_number": {
-    "args": "prefix text, table_name text",
+    "args": "p_prefixo text, p_tabela text",
     "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE next_num INTEGER; result TEXT; lock_key BIGINT; BEGIN IF table_name !~ '^[a-zA-Z_][a-zA-Z0-9_]*$' THEN RAISE EXCEPTION 'invalid table_name: %', table_name; END IF; IF prefix IS NULL OR length(prefix) = 0 OR length(prefix) > 16 THEN RAISE EXCEPTION 'invalid prefix'; END IF; lock_key := hashtextextended(table_name || '|' || prefix, 42); PERFORM pg_advisory_xact_lock(lock_key); EXECUTE format( 'SELECT COALESCE(MAX(CAST(SUBSTRING(numero FROM %L) AS INTEGER)), 0) + 1 FROM public.%I', prefix || '-(\\d+)', table_name ) INTO next_num; result := prefix || '-' || LPAD(next_num::TEXT, 6, '0'); RETURN result; END;",
-    "raises": [
-     "invalid table_name: %",
-     "invalid prefix"
-    ],
-    "tables": [
-     "next_num",
-     "public"
-    ]
+    "lang": "sql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT p_prefixo || '-' || lpad((floor(random() * 900000) + 100000)::int::text, 6, '0')",
+    "raises": [],
+    "tables": []
    },
    "is_ip_blocked": {
     "args": "_ip_address TEXT",
@@ -99612,7 +100254,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN IF NEW.status = 'entregue' AND OLD.status IS DISTINCT FROM 'entregue' AND NEW.fornecedor_id IS NOT NULL AND COALESCE(NEW.valor_total, 0) > 0 AND NOT EXISTS (SELECT 1 FROM public.pagamentos WHERE pedido_id = NEW.id) AND NOT EXISTS (SELECT 1 FROM public.integration_outbox o WHERE o.payload ->> 'idempotency_key' = 'pagamento.solicitado:' || NEW.id::text) THEN PERFORM public.registrar_pedido_pagamento( NEW.id, '[{\"percentual\": 100, \"gatilho\": \"recebimento_conferido\"}]'::jsonb, 'diaria', NULL, NULL, NULL, NULL ); END IF; RETURN NEW; END;",
@@ -101948,7 +102590,7 @@
     "args": "p_pedido_id uuid, p_parcelas jsonb, p_prioridade text, p_cost_center_id uuid, p_banco_pagador text, p_forma_pagamento text, p_solicitante uuid",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_ped public.pedidos%ROWTYPE; v_forn record; v_emp record; v_cc jsonb; v_chave text; v_existente jsonb; v_n integer; v_item jsonb; v_pct numeric; v_soma numeric := 0; v_entrada numeric := 0; v_tem_triagem boolean := false; v_gatilho text; v_venc date; v_k integer := 0; v_valor numeric; v_acum numeric := 0; v_pag_id uuid; v_numero text; v_parcelas_evento jsonb := '[]'::jsonb; v_evento_id uuid := gen_random_uuid(); v_banco text := NULLIF(btrim(p_banco_pagador), ''); BEGIN SELECT * INTO v_ped FROM public.pedidos WHERE id = p_pedido_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Pedido de compra % não encontrado.', p_pedido_id USING ERRCODE = 'P0002'; END IF; v_chave := 'pagamento.sol …",
@@ -102127,7 +102769,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261213190000_solicitacao_produto_sku_compra_emitida.sql",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE c_tipo constant text := 'compra.emitida'; v_chave text := 'compra.emitida:' || NEW.id::text; v_sol record; v_cot record; v_singu text; v_itens jsonb; v_faltam text[] := '{}'; BEGIN IF NEW.status NOT IN ('enviado', 'em_transito') OR OLD.status NOT IN ('pendente', 'aprovado') THEN RETURN NEW; END IF; IF EXISTS (SELECT 1 FROM public.integration_outbox o WHERE o.payload ->> 'idempotency_key' = v_chave) THEN RETURN NEW; END IF; BEGIN SELECT s.origem_sistema, s.champions_pedido_id, s.champions_item_id, s.quantidade, NULLIF(btrim(s.produto_sku), '') AS produto_sku INTO v_sol FROM public.solicitacoes s WHERE s.id = NEW.solicitacao_id; SELECT f.singu_company_id::text INTO v_singu FROM public. …",
@@ -102753,7 +103395,7 @@
     "args": "",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
     "security_definer": false,
     "search_path": false,
     "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
@@ -102794,6 +103436,63 @@
     "body": "SELECT jsonb_strip_nulls(jsonb_build_object( 'supply_pedido_compra_id', pg_temp.u(p_oc), 'supply_pagamento_id', pg_temp.u(p_pag), 'finance_conta_pagar_id', pg_temp.u('fin_cp'), 'finance_transferencia_id', pg_temp.u('fin_tr')))",
     "raises": [],
     "tables": []
+   },
+   "create_secret": {
+    "args": "new_secret text, new_name text DEFAULT NULL, new_description text DEFAULT NULL",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id uuid; BEGIN INSERT INTO vault.secrets (name, description, secret) VALUES (new_name, new_description, new_secret) ON CONFLICT (name) DO UPDATE SET secret = EXCLUDED.secret RETURNING id INTO v_id; RETURN v_id; END",
+    "raises": [],
+    "tables": [
+     "SET",
+     "v_id",
+     "vault"
+    ]
+   },
+   "schedule": {
+    "args": "p_jobname text, p_schedule text, p_command text",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id bigint; BEGIN INSERT INTO cron.job (jobname, schedule, command, active) VALUES (p_jobname, p_schedule, p_command, true) ON CONFLICT (jobname) DO UPDATE SET schedule = EXCLUDED.schedule, command = EXCLUDED.command, active = true RETURNING jobid INTO v_id; RETURN v_id; END",
+    "raises": [],
+    "tables": [
+     "SET",
+     "cron",
+     "v_id"
+    ]
+   },
+   "unschedule": {
+    "args": "p_jobid bigint",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_n int; BEGIN DELETE FROM cron.job WHERE jobid = p_jobid; GET DIAGNOSTICS v_n = ROW_COUNT; RETURN v_n > 0; END",
+    "raises": [],
+    "tables": [
+     "cron"
+    ]
+   },
+   "http_post": {
+    "args": "url text, headers jsonb DEFAULT '{}'::jsonb, body jsonb DEFAULT '{}'::jsonb, timeout_milliseconds int DEFAULT 5000",
+    "returns": "bigint",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_id bigint; BEGIN INSERT INTO net.http_post_enviados (url, headers, body, timeout_milliseconds) VALUES (url, headers, body, timeout_milliseconds) RETURNING id INTO v_id; RETURN v_id; END",
+    "raises": [],
+    "tables": [
+     "net",
+     "v_id"
+    ]
    },
    "Returns": {
     "args": "",
@@ -103377,76 +104076,6 @@
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
    },
    {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Pedido de compra % não encontrado.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Pedido % está cancelado: não gera pedido de pagamento.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Pedido % sem valor total: não há o que pagar.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Prioridade deve ser urgente ou diaria.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Forma de pagamento inválida: %.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Informe as parcelas.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "O pedido de pagamento precisa de 1 a 12 parcelas (recebidas: %).",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Percentual de parcela inválido: %.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Gatilho de parcela inválido: %.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "As parcelas somam % por cento; precisam somar 100 por cento.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48).",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Fornecedor do pedido % não encontrado no cadastro.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
-    "function": "registrar_pedido_pagamento",
-    "msg": "Centro de custo não pertence à empresa do pedido.",
-    "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
-   },
-   {
     "function": "solicitar_pagamento_pedido",
     "msg": "Sessão obrigatória para pedir pagamento.",
     "src": "supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql"
@@ -103587,16 +104216,6 @@
     "src": "supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql"
    },
    {
-    "function": "generate_sequential_number",
-    "msg": "invalid table_name: %",
-    "src": "supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql"
-   },
-   {
-    "function": "generate_sequential_number",
-    "msg": "invalid prefix",
-    "src": "supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql"
-   },
-   {
     "function": "get_pagamentos_kpis",
     "msg": "forbidden",
     "src": "supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql"
@@ -103620,6 +104239,76 @@
     "function": "resolve_alert",
     "msg": "alert not found or already resolved",
     "src": "supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido de compra % não encontrado.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % está cancelado: não gera pedido de pagamento.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % sem valor total: não há o que pagar.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Prioridade deve ser urgente ou diaria.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Forma de pagamento inválida: %.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Informe as parcelas.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "O pedido de pagamento precisa de 1 a 12 parcelas (recebidas: %).",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Percentual de parcela inválido: %.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Gatilho de parcela inválido: %.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "As parcelas somam % por cento; precisam somar 100 por cento.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48).",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Fornecedor do pedido % não encontrado no cadastro.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_pedido_pagamento",
+    "msg": "Centro de custo não pertence à empresa do pedido.",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
    }
   ],
   "db_generated": [
@@ -103653,6 +104342,10 @@
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
     "src": "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql"
+   },
+   "vault.decrypted_secrets": {
+    "body": "SELECT id, name, description, secret AS decrypted_secret, created_at FROM vault.secrets",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
    }
   },
   "pagination": [
@@ -106850,6 +107543,13 @@
      "authenticated: public.tenant_in_my_group(tenant_id)"
     ]
    },
+   "cron.job": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "cron_heartbeats": {
     "rls": "enabled",
     "SELECT": [
@@ -107387,6 +108087,13 @@
     "DELETE": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app"
     ]
+   },
+   "net.http_post_enviados": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "notification_preferences": {
     "rls": "enabled",
@@ -108454,6 +109161,13 @@
      "public: auth.uid() = user_id"
     ]
    },
+   "vault.secrets": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "wal_rate_snapshots": {
     "rls": "enabled",
     "SELECT": [
@@ -108849,6 +109563,8 @@
    "supabase/functions/dependency-health/index.ts",
    "supabase/functions/erp-sync/index.ts",
    "supabase/functions/escalate-solicitacao/index.ts",
+   "supabase/functions/eventos-despachante/autorizacao.ts",
+   "supabase/functions/eventos-despachante/index.ts",
    "supabase/functions/eventos-inbox/index.ts",
    "supabase/functions/external-db-bridge/index.ts",
    "supabase/functions/fiscal-orchestrator/index.ts",
@@ -108937,6 +109653,7 @@
    "cleanup_old_webhook_events",
    "clear_login_lockout",
    "count_legacy_storage_urls",
+   "create_secret",
    "cron_watchdog",
    "current_tenant_id",
    "enforce_audit_integrity",
@@ -108955,7 +109672,6 @@
    "fill_tenant_id_from_profile",
    "find_approval_rule",
    "fx_convert",
-   "generate_sequential_number",
    "get_compras_dashboard_metrics",
    "get_compras_sla_metrics",
    "get_cost_center_performance_report",
@@ -108984,6 +109700,7 @@
    "handle_pedido_budget_realization",
    "has_permission",
    "has_role",
+   "http_post",
    "is_account_locked",
    "is_ip_blocked",
    "is_ip_whitelisted",
@@ -109048,6 +109765,7 @@
    "scan_unused_indexes",
    "scan_wal_generation_rate",
    "scan_xid_wraparound",
+   "schedule",
    "set_savings_goal",
    "simulate_scan_sla_loop",
    "solicitar_pagamento_pedido",
@@ -109058,6 +109776,7 @@
    "trg_pedido_entregue_transition",
    "trigger_update_saldo_on_pagamento",
    "trigger_update_saldo_on_pedido",
+   "unschedule",
    "update_budget_on_solicitacao_change",
    "update_cost_center_budget_totals",
    "update_estoque_saldo",
@@ -109082,6 +109801,7 @@
    "dependency-health",
    "receive-os-sync",
    "eventos-inbox",
+   "eventos-despachante",
    "spot-api",
    "sincronizar-cadastros-singu",
    "sincronizar-produtos-gifts"
@@ -114850,6 +115570,46 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_despachante_autorizado",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_despachante_autorizado",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publicar_compra_emitida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -115313,6 +116073,30 @@
     "src": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publicar_compra_emitida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_pedido_pagamento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "auth.uid",
@@ -115351,6 +116135,14 @@
     "objkind": "functions",
     "roles": "PUBLIC",
     "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "auth.uid",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
    },
    {
     "kind": "grant",
@@ -116202,6 +116994,10 @@
     "ativo"
    ],
    [
+    "cron.job",
+    "active"
+   ],
+   [
     "blocked_countries",
     "is_active"
    ],
@@ -116725,6 +117521,11 @@
    ],
    "storage.objects": [],
    "_fx": [],
+   "vault.secrets": [
+    "created_at"
+   ],
+   "cron.job": [],
+   "net.http_post_enviados": [],
    "evento_inbox": [],
    "audit_logs_ancora": [
     "atualizado_em"
@@ -118068,6 +118869,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `eventos_despachante_autorizado` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/eventos-despachante/index.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `tarefas_api_atualizar` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
@@ -118470,7 +119278,7 @@
    "`supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "172/177 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
+   "174/180 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -118698,7 +119506,7 @@
   },
   "scripts/check-promo-tarefas.mjs": {
    "path": "scripts/check-promo-tarefas.mjs",
-   "lines": 149,
+   "lines": 177,
    "exports": [
     "const NOME_DO_LOCK",
     "function listarArquivos",
@@ -136781,7 +137589,7 @@
   },
   "src/hooks/useSolicitarPagamento.ts": {
    "path": "src/hooks/useSolicitarPagamento.ts",
-   "lines": 78,
+   "lines": 79,
    "exports": [
     "interface SolicitarPagamentoInput",
     "interface RespostaSolicitacao",
@@ -154470,14 +155278,14 @@
   },
   "supabase/functions/_shared/promo-tarefas/api.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/api.ts",
-   "lines": 62,
+   "lines": 71,
    "exports": [
     "function criarHandlerApi"
    ],
    "rule_comments": [
-    "\"patch\": { \"status\": \"doing\", \"prazo\": \"...\" } }"
-   ],
-   "doc": "tarefas-api — leitura e mudança das tarefas por outro sistema (ex.: \"Minhas tarefas\" do Zapp, anexo de tarefas §2.4), sempre por POST assinado: { \"acao\": \"listar\", \"responsavel_id\": uuid, \"desde_seq\": 0 } { \"acao\": \"atualizar\", \"tarefa_id\": uuid, \"versao\": 3, \"autor_id\": uuid, \"patch\": { \"status\": \" …"
+    "\"patch\": { \"status\": \"doing\", \"prazo\": \"...\" } }",
+    "para coluna cheia ou além do limite por pessoa do quadro (A-05), cancelar sem"
+   ]
   },
   "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
@@ -154567,13 +155375,16 @@
   },
   "supabase/functions/_shared/promo-tarefas/banco.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/banco.ts",
-   "lines": 44,
+   "lines": 67,
    "exports": [
     "interface EventoRecebido",
     "interface ResultadoDoEvento",
     "interface ResultadoAtualizacao",
     "interface BancoTarefas",
     "function travaDoErro"
+   ],
+   "rule_comments": [
+    "A-05: tarefas criadas FORA da coluna pedida pela regra, porque ela estava cheia. */"
    ],
    "doc": "A porta das edges para o banco. As regras moram nas funções SQL da migration-modelo (`tarefas_processar_evento`, `tarefas_api_listar`, `tarefas_api_atualizar`): as implementações aqui só chamam essas funções."
   },
@@ -154594,7 +155405,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
-   "lines": 129,
+   "lines": 146,
    "is_test": true,
    "params": [
     {
@@ -154622,6 +155433,7 @@
     "entrega parcial: uma chave por remessa",
     "repagamento depois de estorno: pagamento_id novo é evento novo",
     "venda: reenvio do mesmo gatilho repete a chave",
+    "tarefa: cada versao do dono e um fato; o atraso e um por dia",
     "chave ausente ou vazia é recusada",
     "chave com espaço, longa demais ou sem campo é recusada",
     "triagem.ok e gravacao.concluida exigem o ciclo do lote retriado",
@@ -154698,7 +155510,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/contrato.test.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-   "lines": 615,
+   "lines": 805,
    "is_test": true,
    "params": [
     {
@@ -154718,11 +155530,12 @@
     "--- pedido.criado: o evento 9, que hoje chega ao Supply sem valor nem prazo ---",
     "--- entrega em remessas: RN-10 (vencimento conta da entrega completa) ---",
     "Entram aqui porque `required` neste kit significa NAO-NULO (contrato.ts:82-85):",
-    "sem este teste, um campo que o DDL permite nulo entra em `required` sem que"
+    "sem este teste, um campo que o DDL permite nulo entra em `required` sem que",
+    "required = nao-nulo: concluida_em null nao vale"
    ],
    "doc": "Contrato de evento (E013): o registro central reprova o que hoje chega errado. Teste puro — sem banco, sem rede: deno test --node-modules-dir=none edge/_shared/promo-tarefas/contrato.test.ts",
    "tests": [
-    "o registro tem os 35 contratos da espinha e dos acrescimos",
+    "o registro tem os 48 contratos da espinha e dos acrescimos",
     "cada contrato diz quem e o dono e para quem vai",
     "tipo ou versao sem contrato registrado levanta erro (nunca passa calado)",
     "pedido.criado com todos os ids e aprovado",
@@ -154768,7 +155581,20 @@
     "fornecedor.chave_pix.validada: sem quem validou reprova (quem cadastra nao valida)",
     "fornecedor.chave_pix.validada: tipo de chave fora do vocabulario do banco reprova",
     "fornecedor.chave_pix.bloqueada: bloqueio de chave que nunca foi validada passa",
-    "fornecedor.chave_pix.bloqueada: bloqueio sem motivo reprova"
+    "fornecedor.chave_pix.bloqueada: bloqueio sem motivo reprova",
+    "tarefa.concluida v2 e tarefa.cancelada v2: o payload da ponte passa",
+    "tarefa.concluida v2: sem prazo, sem responsavel e sem atraso tambem passa (ninguem pontua)",
+    "tarefa.concluida v2: sem concluida_em, sem tipo ou com atraso negativo reprova",
+    "tarefa.concluida v2: sem tarefa_dono_id ou com id fora do contrato reprova",
+    "tarefa.concluida v1 continua aceitando o formato antigo (v1 intocada)",
+    "tarefa.reaberta v1: passa com status_anterior done/cancelled e reprova fora disso",
+    "tarefa.atrasada v1: o payload da varredura diaria passa",
+    "tarefa.atrasada v1: sem prazo, sem dia ou com dias_uteis_atraso 0 ou fracionado reprova",
+    "pedido.formalizado e pedido.cancelado vao tambem ao Fator X; SDR de origem e opcional",
+    "pedido.criado: item com gifts_item_id e personalizacoes passa; sem eles continua passando",
+    "calendario.feriado.alterado: mesmo formato do criado, do DP para os mesmos destinos",
+    "cliente.sinalizou_fechamento: so ids e gatilho; texto, telefone ou nome reprovam",
+    "frete_final.apurado: Loggi avisa o Champions do estimado x real por pedido, em numero"
    ]
   },
   "supabase/functions/_shared/promo-tarefas/contrato.ts": {
@@ -154806,7 +155632,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "lines": 454,
+   "lines": 618,
    "exports": [
     "interface EventoRegistrado",
     "interface Registro",
@@ -154965,11 +155791,113 @@
    "doc": "Kit de eventos (RB-004): despachante assinado da outbox e recebedor genérico. Envelope único: { evento_id, tipo, versao, origem, ocorrido_em, ids, dados }. `ids` são os identificadores universais da Parte 2.5 (`champions_pedido_id`, `supply_pedido_compra_id`, ...). Toda entrega sai assinada (assinat …",
    "uses_service_role": true
   },
+  "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+   "lines": 173,
+   "is_test": true,
+   "tests": [
+    "somarDiasUteis / subtrairDiasUteis: fim de semana não conta: sexta + 1 = segunda; sábado + 1 = segunda",
+    "somarDiasUteis / subtrairDiasUteis: feriado no meio da semana é pulado",
+    "somarDiasUteis / subtrairDiasUteis: feriado na sexta + na segunda: quinta + 1 = terça",
+    "somarDiasUteis / subtrairDiasUteis: virada de ano: 31/12 + 1 = 02/01 com 01/01 feriado",
+    "somarDiasUteis / subtrairDiasUteis: n = 0 devolve o próprio dia, mesmo sábado ou feriado",
+    "somarDiasUteis / subtrairDiasUteis: lista de feriados vazia (ou ausente): só o fim de semana não é útil",
+    "somarDiasUteis / subtrairDiasUteis: ",
+    "somarDiasUteis / subtrairDiasUteis: recusa n negativo, quebrado ou gigante e dia mal escrito",
+    "diasUteisEntre: conta depois de ",
+    "diasUteisEntre: é o inverso da soma",
+    "ultimoDiaUtilAte / proximoDiaUtil: dia útil devolve ele mesmo",
+    "ultimoDiaUtilAte / proximoDiaUtil: domingo volta para sexta e avança para segunda",
+    "ultimoDiaUtilAte / proximoDiaUtil: feriado na sexta + na segunda",
+    "ultimoDiaUtilAte / proximoDiaUtil: virada de ano",
+    "somarHorasUteis (regra do dono): 4 h úteis a partir de sexta 16:30 = segunda 10:30",
+    "somarHorasUteis (regra do dono): a partir de 20:00 conta do início do próximo dia útil",
+    "somarHorasUteis (regra do dono): atravessa noite, feriado, fim de semana e feriado de novo",
+    "somarHorasUteis (regra do dono): lista de feriados vazia: o Natal conta como dia comum",
+    "somarHorasUteis (regra do dono): a janela vale no fuso passado (Manaus −1 h, Rio Branco −2 h)",
+    "somarHorasUteis (regra do dono): horário de verão no meio do caminho não muda a hora local (São Paulo, nov/2018)",
+    "ajustarParaJanela: dentro do expediente de dia útil fica como está",
+    "ajustarParaJanela: antes da abertura vai para a abertura do mesmo dia",
+    "ajustarParaJanela: no fechamento, à noite e no fim de semana vai para a próxima abertura",
+    "ajustarParaJanela: feriado (mesmo em horário de expediente) vai para o próximo dia útil",
+    "ajustarParaJanela: janela e fuso próprios",
+    "ajustarParaJanela: abertura numa hora que não existe (entrada do horário de verão) vira um instante real",
+    "hora inexistente no Brasil (o código não depende de o país não ter horário de verão): 00:30 de 04/11/2018 não existiu em São Paulo: vale o deslocamento de antes do salto",
+    "feriadosDoLocal: sem local devolve a lista inteira (calendário da empresa)",
+    "feriadosDoLocal: com local ficam os nacionais e os do estado/cidade",
+    "feriadosDoLocal: o resultado entra direto nas contas"
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/horasUteis.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+   "lines": 345,
+   "exports": [
+    "type FeriadoEntrada",
+    "interface LocalDoFeriado",
+    "interface Expediente",
+    "const EXPEDIENTE_PADRAO",
+    "interface OpcoesHorasUteis",
+    "const MAX_HORAS_SOMA",
+    "function horasDoDiaUtil",
+    "function feriadosDoLocal",
+    "function ehDiaUtil",
+    "function diaNoFuso",
+    "function somarHorasUteis",
+    "function horasUteisEntre",
+    "function proximoDiaUtil",
+    "function ultimoDiaUtilAte",
+    "function somarDiasUteis",
+    "function subtrairDiasUteis",
+    "function diasUteisEntre",
+    "function ajustarParaJanela",
+    "function instanteNoFuso",
+    "function msDoDiaNoFuso"
+   ],
+   "errors": [
+    "dia inválido (esperado AAAA-MM-DD): ${dia}",
+    "dias úteis fora da faixa 0..${MAX_DIAS}: ${n}",
+    "expediente inválido: ${e.inicio} a ${e.fim}",
+    "horas fora da faixa 0..${MAX_HORAS_SOMA}: ${horas}",
+    "horário inválido: ${hhmm}",
+    "instante inválido",
+    "intervalo passa de 10 anos",
+    "prazo passa de 10 anos",
+    "sem dia útil em 10 anos",
+    "sem dia útil em 30 anos",
+    "sem expediente em 10 anos"
+   ],
+   "params": [
+    {
+     "name": "MS_HORA",
+     "value": "3_600_000"
+    },
+    {
+     "name": "MS_DIA",
+     "value": "86_400_000"
+    },
+    {
+     "name": "MAX_HORAS_SOMA",
+     "value": "20_000"
+    },
+    {
+     "name": "MAX_DIAS",
+     "value": "3700"
+    }
+   ],
+   "rule_comments": [
+    "orçamento, prazo de entrega e prazo de tarefa contam por aqui. Este arquivo",
+    "Local de quem recebe o prazo (cliente, filial): filtra estadual e municipal. */",
+    "* Prazo = `inicio` + `horas` úteis. Prazo que cai no fim do expediente fica no"
+   ]
+  },
   "supabase/functions/_shared/promo-tarefas/http.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/http.ts",
-   "lines": 51,
+   "lines": 83,
    "exports": [
     "function json",
+    "type LogErro",
+    "function registradorDe",
+    "function motivoDoErro",
     "const UUID",
     "function lerPostAssinado"
    ],
@@ -155007,6 +155935,40 @@
     "hoje o emissor de produção é recusado (padrão estrito)",
     "com PROMO_EVENTOS_ASSINATURA=transicao o evento atravessa",
     "o dialeto do kit continua passando nos dois modos"
+   ]
+  },
+  "supabase/functions/_shared/promo-tarefas/registrador.test.ts": {
+   "path": "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+   "lines": 200,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste-com-mais-de-32-caracteres!!'"
+    },
+    {
+     "name": "UUID_A",
+     "value": "'22222222-2222-4222-8222-222222222222'"
+    },
+    {
+     "name": "EMAIL",
+     "value": "'maria.souza@cliente.example'"
+    },
+    {
+     "name": "CPF",
+     "value": "'123.456.789-09'"
+    }
+   ],
+   "rule_comments": [
+    "Dado pessoal de mentira: não pode aparecer em nenhuma linha de log."
+   ],
+   "doc": "Registrador de erro injetável (E083): os quatro handlers de servidor avisam pelo `logErro` do sistema; sem ele, por `console.error`, como sempre foi. O que vai para o registrador é só tipo, id do evento e código/motivo — nunca o corpo do evento nem o texto livre do erro do banco. deno test --node-mo …",
+   "tests": [
+    "${caso.nome}: sem registrador, o erro vai para console.error (como sempre foi)",
+    "${caso.nome}: com registrador injetado, ele é chamado e console.error não",
+    "as falhas levam tipo, id do evento e código — o suficiente para achar o evento",
+    "registradorDe: devolve o injetado; sem ele, o console.error do momento da chamada",
+    "motivoDoErro: só nome, código e motivo em snake_case; texto livre fica de fora"
    ]
   },
   "supabase/functions/admin-usuarios/acoes.ts": {
@@ -157006,6 +157968,64 @@
    "pagination": [
     "1"
    ]
+  },
+  "supabase/functions/eventos-despachante/autorizacao.ts": {
+   "path": "supabase/functions/eventos-despachante/autorizacao.ts",
+   "lines": 73,
+   "exports": [
+    "const SEGREDO_NORMALIZADO",
+    "interface PortaoDoDespachante",
+    "function criarPortaoDoDespachante"
+   ],
+   "params": [
+    {
+     "name": "SEGREDO_NORMALIZADO",
+     "value": "'conferido_no_banco:promo_eventos_cron'"
+    }
+   ],
+   "rule_comments": [
+    "aceito **apenas** se for o mesmo `promo_eventos_cron` la cadastrado."
+   ],
+   "doc": "Portao do `eventos-despachante`: quem pode mandar despachar. Uma unica prova legitima, por dois caminhos: * cron externo com `x-cron-secret` = `PROMO_EVENTOS_CRON_SECRET` (designio do Finance para o mesmo despachante, RB-004); * token conferido no proprio banco pela RPC `eventos_despachante_autoriza …",
+   "uses_service_role": true
+  },
+  "supabase/functions/eventos-despachante/autorizacao_test.ts": {
+   "path": "supabase/functions/eventos-despachante/autorizacao_test.ts",
+   "lines": 95,
+   "errors": [
+    "rpc fora"
+   ],
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-do-cron-externo'"
+    },
+    {
+     "name": "CHAVE_DE_SERVICO",
+     "value": "'service-role-key-que-pode-ser-a-anon'"
+    },
+    {
+     "name": "DO_VAULT",
+     "value": "'valor-que-esta-no-vault-do-banco'"
+    }
+   ]
+  },
+  "supabase/functions/eventos-despachante/index.ts": {
+   "path": "supabase/functions/eventos-despachante/index.ts",
+   "lines": 77,
+   "rpc": [
+    "eventos_despachante_autorizado"
+   ],
+   "env": [
+    "PROMO_EVENTOS_CRON_SECRET",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "aparece na env desta funcao. A RPC confere o token apenas contra"
+   ],
+   "doc": "Edge `eventos-despachante` (RB-004): entrega a outbox do kit promo-tarefas aos destinos ativos de `evento_destinos`, assinada com HMAC. Causa: as migrations do Supply publicavam em `integration_outbox` porque nao havia quem chamasse `eventos_reservar_lote` — a outbox do kit existia e ficava vazia pa …",
+   "uses_service_role": true
   },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
@@ -162883,6 +163903,10 @@
    "path": "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
    "lines": 227
   },
+  "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql": {
+   "path": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
+   "lines": 659
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -163405,6 +164429,10 @@
    "path": "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
    "lines": 22
   },
+  "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql": {
+   "path": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
+   "lines": 383
+  },
   "supabase/tests/sql/comprovante_fornecedor.stub.sql": {
    "path": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "lines": 77,
@@ -163413,6 +164441,16 @@
   "supabase/tests/sql/comprovante_fornecedor.test.sql": {
    "path": "supabase/tests/sql/comprovante_fornecedor.test.sql",
    "lines": 318,
+   "is_test": true
+  },
+  "supabase/tests/sql/outbox_do_kit.stub.sql": {
+   "path": "supabase/tests/sql/outbox_do_kit.stub.sql",
+   "lines": 162,
+   "is_test": true
+  },
+  "supabase/tests/sql/outbox_do_kit.test.sql": {
+   "path": "supabase/tests/sql/outbox_do_kit.test.sql",
+   "lines": 331,
    "is_test": true
   },
   "supabase/tests/sql/triagem_ok.stub.sql": {
@@ -163671,10 +164709,47 @@
   }
  },
  "git": {
-  "sha": "0b8845b73b0882c2e02b95d4781e87874ca937c5",
+  "sha": "1d380961464cd3a5fe63f71e858f2b43aa066ab3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1d38096",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(edges): despachante da outbox do kit -- compra e pagamento com HMAC, retry e fila morta (resgate do #1217) (#1234)",
+    "files": [
+     ".promo-tarefas.lock",
+     "deploy_edge_functions_promo_supply.sh",
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "docs/pendencias/_indice.md",
+     "docs/pendencias/job-outbox-worker.md",
+     "scripts/check-promo-tarefas.mjs",
+     "scripts/ci/scripts-operacionais.unit.mjs",
+     "src/hooks/useSolicitarPagamento.ts",
+     "supabase/config.toml",
+     "supabase/functions/_shared/promo-tarefas/api.ts",
+     "supabase/functions/_shared/promo-tarefas/banco.ts",
+     "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
+     "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+     "supabase/functions/_shared/promo-tarefas/eventos.ts",
+     "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
+     "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
+     "supabase/functions/_shared/promo-tarefas/http.ts",
+     "supabase/functions/_shared/promo-tarefas/inbox.ts",
+     "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+     "supabase/functions/eventos-despachante/autorizacao.ts",
+     "supabase/functions/eventos-despachante/autorizacao_test.ts",
+     "supabase/functions/eventos-despachante/index.ts",
+     "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
+     "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
+     "supabase/tests/sql/outbox_do_kit.sh",
+     "supabase/tests/sql/outbox_do_kit.stub.sql",
+     "supabase/tests/sql/outbox_do_kit.test.sql"
+    ]
+   },
    {
     "sha": "0b8845b",
     "date": "2026-12-15",
@@ -163972,25 +165047,16 @@
     "files": [
      "docs/pendencias/_indice.md"
     ]
-   },
-   {
-    "sha": "d175f72",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore: corrige mojibake em comentarios e strings e registra a varredura de integridade (#1177)",
-    "files": [
-     "docs/pendencias/_indice.md",
-     "supabase/functions/punchout-encrypt/index.ts",
-     "supabase/functions/receive-os-sync/mapping.test.ts",
-     "supabase/migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql",
-     "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
     12
+   ],
+   [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    2
    ],
    [
     "supabase/functions/_shared/notifications.ts",
@@ -164013,59 +165079,55 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
+    ".promo-tarefas.lock",
     1
    ],
    [
-    "supabase/functions/check-sla-alerts/index.ts",
+    "deploy_edge_functions_promo_supply.sh",
     1
    ],
    [
-    "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "docs/pendencias/job-outbox-worker.md",
     1
    ],
    [
-    "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
+    "scripts/check-promo-tarefas.mjs",
     1
    ],
    [
-    "docs/pendencias/backlog-herdado-triagem.md",
+    "scripts/ci/scripts-operacionais.unit.mjs",
     1
    ],
    [
-    "src/components/compras/EnhancedPedidoTimeline.tsx",
+    "src/hooks/useSolicitarPagamento.ts",
     1
    ],
    [
-    "src/components/compras/__tests__/documentosTimelineLink.test.tsx",
+    "supabase/config.toml",
     1
    ],
    [
-    "src/features/pedidos/documentosDaTimeline.ts",
+    "supabase/functions/_shared/promo-tarefas/api.ts",
     1
    ],
    [
-    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "supabase/functions/_shared/promo-tarefas/banco.ts",
     1
    ],
    [
-    "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts",
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
     1
    ],
    [
-    ".github/workflows/main.yml",
+    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
     1
    ],
    [
-    "supabase/functions/eventos-inbox/index.ts",
+    "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
     1
    ],
    [
-    "supabase/functions/eventos-inbox/roteador.ts",
-    1
-   ],
-   [
-    "supabase/functions/eventos-inbox/roteador_test.ts",
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
     1
    ]
   ]

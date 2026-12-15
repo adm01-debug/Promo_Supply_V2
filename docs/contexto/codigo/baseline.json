@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0b8845b73b0882c2e02b95d4781e87874ca937c5",
+  "commit": "1d380961464cd3a5fe63f71e858f2b43aa066ab3",
   "branch": "main",
-  "data_commit": "2026-12-15T05:33:40-03:00",
+  "data_commit": "2026-12-15T07:19:18-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1d38096",
+    "data": "2026-12-15",
+    "assunto": "feat(edges): despachante da outbox do kit -- compra e pagamento com HMAC, retry e fila morta (resgate do #1217) (#1234)"
+   },
    {
     "sha": "0b8845b",
     "data": "2026-12-15",
@@ -126,18 +131,17 @@
     "sha": "ef5b4c4",
     "data": "2026-12-13",
     "assunto": "fix(testes): env ficticio do Supabase no vitest — a suite volta a carregar sem .env (#1189)"
-   },
-   {
-    "sha": "8e46335",
-    "data": "2026-12-13",
-    "assunto": "feat(documentos): manifestar ciencia da operacao na NF-e do fornecedor (#1178)"
    }
   ],
-  "arquivos_mudados_7d": 458,
+  "arquivos_mudados_7d": 470,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
     "mudancas": 286
+   },
+   {
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 94
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -146,10 +150,6 @@
    {
     "pasta": "src/pages/admin",
     "mudancas": 83
-   },
-   {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 82
    },
    {
     "pasta": "src/features/layout",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/pendencias/_indice.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -199,19 +199,19 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "arquivo": "AGENTS.md",
     "mudancas": 30
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 12
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 11
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 12
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -238,6 +238,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "deploy_edge_functions_promo_supply.sh",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/pendencias/edge-singu-cron-nao-gravou.md",
     "mudancas": 8
    },
@@ -248,10 +252,6 @@
    {
     "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": "deploy_edge_functions_promo_supply.sh",
-    "mudancas": 7
    },
    {
     "arquivo": "docs/qa/baseline-orfaos-componentes.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2223,
-  "arquivos_codigo": 1391,
-  "linhas_codigo": 257093,
+  "arquivos_total": 2234,
+  "arquivos_codigo": 1397,
+  "linhas_codigo": 258520,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -324,11 +324,11 @@
   "modulos": 91,
   "componentes": 368,
   "hooks": 110,
-  "edge_functions": 47,
+  "edge_functions": 48,
   "tabelas": 153,
-  "migrations": 518,
-  "cron_jobs": 93,
-  "testes": 594,
+  "migrations": 519,
+  "cron_jobs": 94,
+  "testes": 599,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 113
@@ -368,7 +368,7 @@
   },
   "scripts/check-promo-tarefas.mjs": {
    "arquivos": 1,
-   "linhas": 149
+   "linhas": 177
   },
   "scripts/ci": {
    "arquivos": 49,
@@ -444,7 +444,7 @@
   },
   "src/hooks": {
    "arquivos": 154,
-   "linhas": 25281
+   "linhas": 25282
   },
   "src/i18n": {
    "arquivos": 3,
@@ -495,8 +495,8 @@
    "linhas": 346
   },
   "supabase/functions": {
-   "arquivos": 192,
-   "linhas": 31568
+   "arquivos": 198,
+   "linhas": 32966
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -667,7 +667,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 58
+  "arquivos_acima_500_linhas": 59
  },
  "todos": [
   {

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0b8845b73b` · branch `main` · 2026-12-15 08:52 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1d38096146` · branch `main` · 2026-12-15 10:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -45,6 +45,7 @@
 | `cost_centers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `cotacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 32 colunas | migration |
 | `creditos_fornecedor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
+| `cron.job` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `cron_heartbeats` | Health monitoring for scheduled cron edge functions. Each job upserts a row after each run. | 8 colunas | migration |
 | `cron_watchdog_seen` | Ancora de primeira observacao de cada job do pg_cron. Permite ao cron_watchdog distinguir job recem-agendado de job quebrado sem historico. | 3 colunas | migration |
 | `currencies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -84,11 +85,12 @@
 | `login_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `mfa_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `negotiation_analyses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `net.http_post_enviados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `notification_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `order_contracts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `organizations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `outbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `outbox` | Fila do barramento promo-tarefas. Supply publica compra.emitida (destino estoki) e pagamento.solicitado (destino finance) desde 20261215120000; a edge eventos-despachante drena pelas entregas de outbox_entregas. | 8 colunas | migration |
 | `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `pagamentos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 30 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -161,6 +163,7 @@
 | `user_roles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `user_tenants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `user_tour_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `vault.secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `wal_rate_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `webauthn_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `webauthn_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -421,6 +424,7 @@
 | rls | `qualification_requirements`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_documents`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/DashboardInsights.tsx`<br>`src/hooks/useFornecedores.ts`<br>`src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_qualification_scores`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/hooks/useSupplierQualification.ts`<br>`src/pages/portal-fornecedor/portalFornecedorData.ts` |
+| rpc | RPC `eventos_despachante_autorizado` chamada mas não definida nas migrations/types | `supabase/functions/eventos-despachante/index.ts` |
 | rpc | RPC `tarefas_api_atualizar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
 | rpc | RPC `tarefas_api_listar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
 | rpc | RPC `tarefas_processar_evento` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
@@ -514,7 +518,7 @@
 - `supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 172/177 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 174/180 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

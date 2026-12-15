@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0b8845b73b0882c2e02b95d4781e87874ca937c5` (2026-12-15T05:33:40-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d380961464cd3a5fe63f71e858f2b43aa066ab3` (2026-12-15T07:19:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1311), SQL (639), Markdown (113), JavaScript (77), JSON (26), YAML (18), Shell (10), CSS (6)
+- linguagens: TypeScript (1317), SQL (643), Markdown (113), JavaScript (77), JSON (26), YAML (18), Shell (11), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2223 |
-| arquivos_codigo | 1391 |
-| linhas_codigo | 257093 |
+| arquivos_total | 2234 |
+| arquivos_codigo | 1397 |
+| linhas_codigo | 258520 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -44,11 +44,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | modulos | 91 |
 | componentes | 368 |
 | hooks | 110 |
-| edge_functions | 47 |
+| edge_functions | 48 |
 | tabelas | 153 |
-| migrations | 518 |
-| cron_jobs | 93 |
-| testes | 594 |
+| migrations | 519 |
+| cron_jobs | 94 |
+| testes | 599 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 113 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (225), src/pages (107), src/features (33)
 - hooks: src/hooks (75), src/features (15), src/components (11)
 - servicos_logica: src/lib (54), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (453), outro (65), co-localizado (*.test) (61)
+- testes: co-localizado (__tests__) (453), outro (66), co-localizado (*.test) (63)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -195,6 +195,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `erp-credential-encrypt` — tabelas: user_tenants; chamada por 1 arquivo(s) do front
 - `erp-sync` — tabelas: erp_connections, erp_sync_log; chamada por 1 arquivo(s) do front
 - `escalate-solicitacao` — tabelas: approval_history, pedidos, profiles, solicitacoes, user_roles; chamada por 2 arquivo(s) do front
+- `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `external-db-bridge` — tabelas: query_telemetry; chamada por 2 arquivo(s) do front
 - `fiscal-orchestrator` — tabelas: fiscal_events; chamada por 1 arquivo(s) do front
@@ -265,6 +266,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `cron-watchdog-15min` */15 * * * * (20261122130000_corrige_cron_watchdog_nomes_mortos.sql)
 - `ensure-audit-logs-next-partition` 0 4 25 * * (20260712223300_6f689f47-2c15-468b-b667-679e47facc11.sql)
 - `ensure-telemetry-logs-next-partition` 0 4 25 * * (20260712222930_cd4547af-7aac-44d8-8ac2-48991a40dfbf.sql)
+- `eventos-despachante-1min` * * * * * → edge eventos-despachante (20261215120000_outbox_do_kit_e_despachante.sql)
 - `expirar-solicitacoes-assinatura-daily` 38 3 * * * (20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql)
 - `expiry-alerts-check` 0 10 * * * → edge check-expiry-alerts (20261121153000_religa_crons_negocio_vault.sql)
 - `lgpd_retention_daily` 15 3 * * * (20260712215341_6309002c-447e-4a28-8473-3fdc3c8fe92e.sql)
@@ -326,8 +328,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Integrações externas
 - SDKs: Supabase, i18next, react-query, zod
 - hosts mais citados: api.resend.com, ws.spotgifts.com.br, www.spotgifts.com.br, api.pwnedpasswords.com, app.invalid, erp.empresa.com, example.okta.com, fornecedor.com.br, hello-v3.vercel.app, hooks.slack.com, hub-harmony-unite.lovable.app, lmypcdfsrgfftzhxawao.supabase.co, openrouter.ai, raw.githubusercontent.com, xml.cxml.org
-- webhooks recebidos: dependency-health, eventos-inbox, punchout-receive, receive-os-sync, scim-v2, sincronizar-cadastros-singu, sincronizar-produtos-gifts, spot-api, webauthn-authenticate
-- env de integração (só nomes): CRON_SECRET, GITHUB_DISPATCH_TOKEN, OPENROUTER_API_KEY, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL
+- webhooks recebidos: dependency-health, eventos-despachante, eventos-inbox, punchout-receive, receive-os-sync, scim-v2, sincronizar-cadastros-singu, sincronizar-produtos-gifts, spot-api, webauthn-authenticate
+- env de integração (só nomes): CRON_SECRET, GITHUB_DISPATCH_TOKEN, OPENROUTER_API_KEY, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, PROMO_EVENTOS_CRON_SECRET, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL
 
 ## Permissões / papéis
 - papéis no código: admin (16), user (9), system (7), buyer (2), assistant (1), button (1), sem_papel (1), todos (1)
@@ -357,20 +359,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/pendencias/_indice.md (47)
+- docs/pendencias/_indice.md (48)
 - AGENTS.md (30)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - src/integrations/supabase/types.ts (11)
 - bun.lock (10)
 - package-lock.json (10)
 - package.json (10)
 - docs/agentes/catalogo-e-fornecedores.md (9)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (9)
+- deploy_edge_functions_promo_supply.sh (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/devolucoes/DevolucoesModals.tsx (8)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (8)
-- deploy_edge_functions_promo_supply.sh (7)
 - docs/qa/baseline-orfaos-componentes.json (7)
 
 ## Workflows
@@ -444,6 +446,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `1d38096` feat(edges): despachante da outbox do kit -- compra e pagamento com HMAC, retry e fila morta (resgate do #1217) (#1234)
 - 2026-12-15 `0b8845b` chore(db): sincronizar types.ts com o banco (triagem ok, app_role diretor/assistente) (#1214)
 - 2026-12-15 `93eeee3` feat(compras): cobra prazo do fornecedor pelo Zapp e avisa o comprador do risco (#1222)
 - 2026-12-15 `5eb7c94` docs(pendencias): fecha o furo de EXECUTE no espelho do Singu e corrige o nome da migration (#1221)
@@ -458,7 +461,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `3b33a5b` fix(seguranca): fecha EXECUTE de anon/authenticated na porta de escrita do espelho do Singu (#1199)
 - 2026-12-14 `0618109` feat(aprovacoes): papel diretor/assistente na alcada e diretor como teto (resgata #1183) (#1188)
 - 2026-12-14 `2eba073` docs(pendencias): registra onde cada parte da 1195 vive e prova a absorcao pelo trio (#1208)
-- 2026-12-14 `6112ee2` fix: scanner de higiene fecha o alerta quando a tabela ganha o gatilho de updated_at (#1203)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0b8845b73b` · branch `main` · 2026-12-15 08:52 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1d38096146` · branch `main` · 2026-12-15 10:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -667,7 +667,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webauthn_credentials` | `created_at` | default now() |
 | `webauthn_credentials` | `updated_at` | default now() |
 | `webauthn_challenges` | `id` | PK; default gen_random_uuid() |
-| … +1131 linhas — lista completa em `context.json` | | |
+| … +1141 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -845,20 +845,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `guard_pagamento_supply_so_pede` | % | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `guard_pagamento_supply_so_pede` | Parcela % já pedida ao Financeiro: só o Financeiro altera. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `guard_pagamento_supply_so_pede` | % | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Pedido de compra % não encontrado. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Pedido % está cancelado: não gera pedido de pagamento. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Pedido % sem valor total: não há o que pagar. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Prioridade deve ser urgente ou diaria. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Forma de pagamento inválida: %. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Informe as parcelas. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | O pedido de pagamento precisa de 1 a 12 parcelas (recebidas: %). | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Percentual de parcela inválido: %. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Gatilho de parcela inválido: %. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | As parcelas somam % por cento; precisam somar 100 por cento. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48). | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Fornecedor do pedido % não encontrado no cadastro. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
-| `registrar_pedido_pagamento` | Centro de custo não pertence à empresa do pedido. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `solicitar_pagamento_pedido` | Sessão obrigatória para pedir pagamento. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `solicitar_pagamento_pedido` | Pedido de compra não encontrado. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `solicitar_pagamento_pedido` | Só Compras (comprador, coordenador ou admin) pede pagamento ao Financeiro. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
@@ -887,13 +873,25 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `guard_workflow_status_legitimo` | Fluxo nao pode ser aprovado: ainda ha % etapa(s) pendente(s) | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
 | `guard_workflow_status_legitimo` | Fluxo nao pode ser aprovado: ha % etapa(s) rejeitada(s) | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
 | `guard_workflow_status_legitimo` | Fluxo nao pode ser rejeitado: nenhuma etapa foi rejeitada | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
-| `generate_sequential_number` | invalid table_name: % | `supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql` |
-| `generate_sequential_number` | invalid prefix | `supabase/rollbacks/20261207290000_revert_numeracao_sequencial_atomica.sql` |
 | `get_pagamentos_kpis` | forbidden | `supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql` |
 | `record_failed_login` | e-mail invalido | `supabase/rollbacks/20261207320000_revert_record_failed_login_so_o_proprio_email.sql` |
 | `resolve_alert` | auth required | `supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql` |
 | `resolve_alert` | admin role required | `supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql` |
 | `resolve_alert` | alert not found or already resolved | `supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql` |
+| `registrar_pedido_pagamento` | Pedido de compra % não encontrado. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | Pedido % está cancelado: não gera pedido de pagamento. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | Pedido % sem valor total: não há o que pagar. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | Prioridade deve ser urgente ou diaria. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | Forma de pagamento inválida: %. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | Informe as parcelas. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | O pedido de pagamento precisa de 1 a 12 parcelas (recebidas: %). | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | Percentual de parcela inválido: %. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | Gatilho de parcela inválido: %. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | As parcelas somam % por cento; precisam somar 100 por cento. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48). | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | Fornecedor do pedido % não encontrado no cadastro. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
+| `registrar_pedido_pagamento` | Centro de custo não pertence à empresa do pedido. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1631,6 +1629,7 @@ _nenhum item encontrado_
 | `v_produtos_ativos` | `SELECT p.id, p.organization_id, p.codigo, p.nome, p.descricao, p.unidade, p.categoria_id, c.nome AS categoria_nome, p.preco_medio, p.preco_referencia, p.ultimo_preco, p.estoque_minimo, p.codigo_unspsc, p.codigo_cnae, p.codigo_ncm, p.imagem_url, p.tags, p.fornecedor_preferencial_id, p.ativo, p.gifts_ …` |
 | `evento_fila_saude` | `select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falh …` |
 | `supplier_compliance_summary` | `select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesc …` |
+| `vault.decrypted_secrets` | `SELECT id, name, description, secret AS decrypted_secret, created_at FROM vault.secrets` |
 
 ### G.3 Funções de cálculo/decisão no código
 
@@ -2445,6 +2444,10 @@ _nenhum item encontrado_
 | `VALOR` | `'[A-Za-z0-9_.-]+'` | `supabase/functions/_shared/promo-tarefas/chaveNegocio.ts` |
 | `CABECALHO_CONTRATO` | `'x-evento-contrato'` | `supabase/functions/_shared/promo-tarefas/envelope.ts` |
 | `CHAVE_PADRAO` | `'ativa'` | `supabase/functions/_shared/promo-tarefas/envelope.ts` |
+| `MS_HORA` | `3_600_000` | `supabase/functions/_shared/promo-tarefas/horasUteis.ts` |
+| `MS_DIA` | `86_400_000` | `supabase/functions/_shared/promo-tarefas/horasUteis.ts` |
+| `MAX_HORAS_SOMA` | `20_000` | `supabase/functions/_shared/promo-tarefas/horasUteis.ts` |
+| `MAX_DIAS` | `3700` | `supabase/functions/_shared/promo-tarefas/horasUteis.ts` |
 | `BAN_DURATION_DESATIVADO` | `"876000h"` | `supabase/functions/admin-usuarios/acoes.ts` |
 | `BAN_DURATION_ATIVO` | `"none"` | `supabase/functions/admin-usuarios/acoes.ts` |
 | `POR_PAGINA` | `1000` | `supabase/functions/admin-usuarios/index.ts` |
@@ -2468,6 +2471,10 @@ _nenhum item encontrado_
 | `ENC_LABEL` | `"erpcred"` | `supabase/functions/erp-credential-encrypt/index.ts` |
 | `ENC_VERSION` | `"v1"` | `supabase/functions/erp-credential-encrypt/index.ts` |
 | `KDF_ALGO` | `"aesgcm"` | `supabase/functions/erp-credential-encrypt/index.ts` |
+| `SEGREDO_NORMALIZADO` | `'conferido_no_banco:promo_eventos_cron'` | `supabase/functions/eventos-despachante/autorizacao.ts` |
+| `SEGREDO` | `'segredo-do-cron-externo'` | `supabase/functions/eventos-despachante/autorizacao_test.ts` |
+| `CHAVE_DE_SERVICO` | `'service-role-key-que-pode-ser-a-anon'` | `supabase/functions/eventos-despachante/autorizacao_test.ts` |
+| `DO_VAULT` | `'valor-que-esta-no-vault-do-banco'` | `supabase/functions/eventos-despachante/autorizacao_test.ts` |
 | `TIPO_EVENTO` | `'pagamento.efetuado'` | `supabase/functions/eventos-inbox/pagamentoEfetuado.ts` |
 | `BUCKET_COMPROVANTES` | `'comprovantes'` | `supabase/functions/eventos-inbox/pagamentoEfetuado.ts` |
 | `LIMITE_BYTES` | `10 * 1024 * 1024` | `supabase/functions/eventos-inbox/pagamentoEfetuado.ts` |
@@ -3235,7 +3242,7 @@ _nenhum item encontrado_
 | Já existe orçamento para este centro de custo/período | `src/hooks/useBudgetManagement.ts` |
 | Resposta vazia do external-db-bridge | `src/hooks/useCatalogoPim.ts` |
 | Não foi possível atualizar a categoria:  | `src/hooks/useCategorias.ts` |
-| … +538 linhas — lista completa em `context.json` | |
+| … +550 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3274,7 +3281,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `coordinator` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 
-## K. Testes como especificação (5757 testes em 517 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5806 testes em 519 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3282,6 +3289,7 @@ _nenhum item encontrado_
 | `src/components/accessibility/__tests__/accessibilityHelpers.test.ts` | 66 | defaultSettings · has fontSize of 100 · has lineSpacing of 1.5 · has letterSpacing of 0 … |
 | `src/features/layout/components/search/__tests__/searchConfig.test.ts` | 61 | fuseOptions · isCaseSensitive is false · includeScore and includeMatches are true · threshold is 0.4 … |
 | `src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts` | 61 | getTipoLabel · maps %s → %s · returns the raw value for unknown tipo · buildWhatsAppMessage … |
+| `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 60 | o registro tem os 48 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
 | `src/lib/__tests__/dbMapping.test.ts` | 59 | dbMapping · nullToUndefined · converts null to undefined · passes through undefined … |
 | `src/stores/__tests__/undoStore.test.ts` | 58 | undoStore · initial state · starts with empty stacks · has maxActions = 10 … |
 | `src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts` | 56 | mapDbStatusToLegacy · maps %s → %s · mapLegacyStatusToDb · maps %s → %s … |
@@ -3290,7 +3298,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/hookConstants.test.ts` | 52 | solicitacoesStatusOptions · has 7 status options · covers all expected status values · every option has value, label, color … |
 | `src/stores/__tests__/buyerAlertsStore.test.ts` | 49 | buyerAlertsStore · initial state · starts with empty targets · starts with empty alerts … |
 | `src/tests/spot/spotApi.test.ts` | 48 | parseSpotDecimal · converte vírgula decimal (HandlingCosts  · aceita número e string com espaços · devolve null para vazio ou inválido … |
-| `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 47 | o registro tem os 35 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
 | `src/lib/__tests__/exportData.test.ts` | 46 | formatCurrency · formats a positive number with R$ · formats zero · returns empty string for NaN … |
 | `src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts` | 45 | alcada da solicitacao - faixas por valor · R$ 2.500,00 (borda) aprova sozinha, registra e avisa o Coordenador · valor pequeno (R$ 0,01) tambem aprova sozinho · R$ 2.500,01 passa para Assistente + Coordenador (ate R$ 5.000), que sobe ao diretor em 4 h … |
 | `src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts` | 45 | getStatusLabel · maps %s → %s · returns the raw status for unknown values · returns empty string for empty input … |
@@ -3317,6 +3324,7 @@ _nenhum item encontrado_
 | `src/stores/__tests__/dashboardLayoutStore.test.ts` | 31 | dashboardLayoutStore · initial state · has default widgets · all default widgets are visible … |
 | `src/components/onboarding/__tests__/tourStepDefinitions.test.ts` | 30 | dashboardTourSteps · has 5 steps · cotacaoTourSteps · has 3 steps … |
 | `src/components/security/__tests__/secretRotation.test.ts` | 30 | diasAteVencer · conta dias inteiros e fica negativo depois do vencimento · sem data ou com data invalida nao devolve zero · bucketDoVencimento … |
+| `supabase/functions/_shared/promo-tarefas/horasUteis.test.ts` | 30 | somarDiasUteis / subtrairDiasUteis: fim de semana não conta: sexta + 1 = segunda; sábado + 1 = segunda · somarDiasUteis / subtrairDiasUteis: feriado no meio da semana é pulado · somarDiasUteis / subtrairDiasUteis: feriado na sexta + na segunda: quinta + 1 = terça · somarDiasUteis / subtrairDiasUteis: virada de ano: 31/12 + 1 = 02/01 com 01/01 feriado … |
 | `src/pages/admin/__tests__/cronHeartbeats.test.ts` | 29 | inteiro · aceita bigint vindo como string · jobDoAlerta · extrai o job dos dois prefixos que o banco usa … |
 | `src/components/auditoria/__tests__/securityDefinerDrift.test.ts` | 28 | semSchema · tira o schema e mantem os argumentos · nao corta nada quando o ponto esta dentro dos argumentos · assinatura ausente vira travessao … |
 | `src/components/ui/__tests__/enhanced-search-helpers.test.ts` | 28 | typeLabels · covers all 5 result types · solicitacao →  · pedido →  … |
@@ -3363,6 +3371,7 @@ _nenhum item encontrado_
 | `src/components/ui/indicators/__tests__/statusConfigs.test.ts` | 20 | statusConfigs · has 13 status entries · covers all expected StatusType values · every entry has a non-empty label string … |
 | `src/lib/__tests__/unicidadeCadastro.test.ts` | 20 | unicidadeCadastro (VAL-09) · normaliza CNPJ mascarado para digitos · cita o fornecedor dono do CNPJ quando o nome e conhecido · explica o codigo de centro de custo com e sem o nome do dono … |
 | `supabase/functions/_shared/external-bridge-allowlist.test.ts` | 20 | assertBridgeRequest: select em view do PIM na allowlist é permitido · assertBridgeRequest: tabela fora da allowlist retorna 403 · assertBridgeRequest: insert em view do PIM retorna 403 (operação não permitida) · assertBridgeRequest: limit acima de MAX_SELECT_LIMIT retorna 400 … |
+| `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 20 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
 | `src/components/compras/__tests__/kpiSeries.test.ts` | 19 | valorNumero · converte numeric em string sem perder centavos · trata nulo, vazio e texto invalido como zero · ordenarPorDia … |
 | `src/components/compras/bulk-operations/__tests__/bulkOperationsTypes.test.ts` | 19 | entityConfig · has exactly 4 entity types · covers all required entity types · each entity has a non-empty label … |
 | `src/components/compras/executive/__tests__/executiveDashboardData.test.ts` | 19 | calculateChange · returns positive value when current > previous · returns negative value when current < previous · returns 0 when current equals previous … |
@@ -3372,7 +3381,6 @@ _nenhum item encontrado_
 | `src/lib/__tests__/routePrefetch.test.ts` | 19 | prefetchRouteChunk · is a function · does not throw for a known route · does not throw for an unknown route … |
 | `src/lib/__tests__/supabaseQuery.test.ts` | 19 | escapeIlike · returns empty string for empty string input · returns empty string for null-like falsy input · returns plain string unchanged … |
 | `src/pages/compliance/__tests__/budgetAudit.test.ts` | 19 | numeroOuNulo · aceita numero e numeric serializado como string · nao transforma ausencia em zero · acaoOrcamento … |
-| `supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts` | 19 | todo formato declarado no registro é legível por este módulo · os 4 formatos do plano estão declarados nos tipos certos · formato mal escrito é recusado, não compilado em silêncio · {ciclo} e {k} só aceitam número; {id} aceita uuid e código … |
 | `src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx` | 18 | BulkPlanningConsole - valor em reais so quando ha dado real · le as solicitacoes aguardando cotacao do banco, nao uma lista fixa no codigo · aplica o recorte do seletor de empresa na consulta (nao soma entre tenants) · sem valor estimado em nenhuma solicitacao, NAO renderiza valor monetario … |
 | `src/components/compras/enhanced-kpi/__tests__/colorClasses.test.ts` | 18 | colorClasses · has 11 color entries · covers all KpiColor values · every entry has bg, text, border, gradient strings … |
 | `src/lib/__tests__/safeTruncate.test.ts` | 18 | safeTruncate (frontend) · retorna a string original quando cabe no limite · respeita o limite em ASCII · nunca deixa lone high surrogate ao cortar entre surrogate pair … |
@@ -3577,8 +3585,7 @@ _nenhum item encontrado_
 | `src/pages/documentos/__tests__/revisaoDocumentoFiscalDialog.test.tsx` | 6 | RevisaoDocumentoFiscalDialog (QA J7-28) · abre com os campos lidos pela IA · validar grava os campos corrigidos com status validada · valor invalido nao grava nada e mostra o motivo … |
 | `src/pages/estoque/__tests__/gestaoEstoqueFiltros.test.tsx` | 6 | GestaoEstoque - Filtros Avancados deixam de ser botao morto (QA 253) · o botao abre o dialogo de filtros · as localizacoes do filtro saem dos itens reais do estoque · filtrar por localizacao reduz a tabela ao item daquela localizacao … |
 | `src/pages/historico/__tests__/historicoHelpers.test.ts` | 6 | COLORS · has 5 color values · all values are non-empty strings · first color uses CSS variable primary … |
-| `src/pages/qualificacao/__tests__/bloqueioFornecedor.test.tsx` | 6 | Qualificação: bloqueio de fornecedor · mostra a contagem de documentos rejeitados · exige motivo e grava motivo, data e usuário ao bloquear · exibe motivo, data e quem bloqueou, e desbloqueia zerando os três campos … |
-| … +217 linhas — lista completa em `context.json` | | |
+| … +219 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3925,4 +3932,4 @@ _nenhum item encontrado_
 | grande: `NaN <= limite` é `false`, e sem esta guarda o upload era recusado com | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | dia 10 nao pode ser recusada como "futura" no dia 10. | `src/pages/documentos/revisaoFiscal.ts` |
 | do solicitante, nao preco negociado, e servia apenas de fallback. | `src/pages/gerar-ordem/GerarOrdem.tsx` |
-| … +213 linhas — lista completa em `context.json` | |
+| … +220 linhas — lista completa em `context.json` | |

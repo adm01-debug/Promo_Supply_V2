@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1311)",
-   "SQL (639)",
+   "TypeScript (1317)",
+   "SQL (643)",
    "Markdown (113)",
    "JavaScript (77)",
    "JSON (26)",
    "YAML (18)",
-   "Shell (10)",
+   "Shell (11)",
    "CSS (6)"
   ],
   "linguagem_principal": "TypeScript",
@@ -758,6 +758,7 @@
    "OPENROUTER_API_KEY",
    "PROMO_CHAMPIONS_WEBHOOK_SECRET",
    "PROMO_DESIGN_WEBHOOK_SECRET",
+   "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_SUPPLY",
    "PSV2_ENCRYPTION_KEY",
    "PUNCHOUT_SESSION_TTL_MINUTES",
@@ -939,6 +940,7 @@
    "OPENROUTER_API_KEY",
    "PROMO_CHAMPIONS_WEBHOOK_SECRET",
    "PROMO_DESIGN_WEBHOOK_SECRET",
+   "PROMO_EVENTOS_CRON_SECRET",
    "RESEND_API_KEY",
    "SCIM_BEARER_TOKEN",
    "SEFAZ_API_TOKEN",
@@ -947,6 +949,7 @@
   ],
   "webhooks_recebidos": [
    "dependency-health",
+   "eventos-despachante",
    "eventos-inbox",
    "punchout-receive",
    "receive-os-sync",

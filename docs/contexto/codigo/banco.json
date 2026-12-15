@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 518,
+ "migrations": 519,
  "seeds": [],
  "avisos": [
   "83 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -233,6 +233,7 @@
   "current_tenant_id",
   "enforce_audit_integrity",
   "ensure_single_default_filter",
+  "eventos_despachante_autorizado",
   "eventos_finalizar",
   "eventos_publicar",
   "eventos_receber",
@@ -1597,6 +1598,12 @@
    "nome": "ensure-telemetry-logs-next-partition",
    "agenda": "0 4 25 * *",
    "migration": "20260712222930_cd4547af-7aac-44d8-8ac2-48991a40dfbf.sql"
+  },
+  {
+   "nome": "eventos-despachante-1min",
+   "agenda": "* * * * *",
+   "migration": "20261215120000_outbox_do_kit_e_despachante.sql",
+   "chama_edge": "eventos-despachante"
   },
   {
    "nome": "expirar-solicitacoes-assinatura-daily",
@@ -24206,6 +24213,11 @@
    "nome": "current_tenant_id",
    "definida": true,
    "usada_em": 3
+  },
+  {
+   "nome": "eventos_despachante_autorizado",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "eventos_finalizar",
