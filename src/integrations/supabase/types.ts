@@ -8970,6 +8970,51 @@ export type Database = {
           },
         ]
       }
+      prazo_aceite_por_fornecedor: {
+        Row: {
+          aceite_maximo_horas: number | null
+          aceite_mediano_horas: number | null
+          aceite_medio_horas: number | null
+          aceite_minimo_horas: number | null
+          amostras: number | null
+          fornecedor_id: string | null
+          fornecedor_nome: string | null
+          primeiro_aceite_em: string | null
+          tenant_id: string | null
+          ultimo_aceite_em: string | null
+        }
+        ComputedFields: never
+        Relationships: [
+          {
+            foreignKeyName: "pedidos_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pedidos_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "supplier_compliance_summary"
+            referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "pedidos_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pedidos_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       supplier_compliance_summary: {
         Row: {
           avaliacao: number | null
@@ -9452,6 +9497,10 @@ export type Database = {
       cron_intervalo_minutos: { Args: { p_schedule: string }; Returns: number }
       cron_watchdog: { Args: Record<PropertyKey, never>; Returns: undefined }
       current_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
+      eventos_despachante_autorizado: {
+        Args: { p_token: string }
+        Returns: boolean
+      }
       eventos_finalizar: {
         Args: {
           p_destino: string
@@ -9753,6 +9802,16 @@ export type Database = {
           p_pedido_id: string
           p_prioridade: string
           p_solicitante: string
+        }
+        Returns: Json
+      }
+      registrar_prazo_prometido: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
         }
         Returns: Json
       }
