@@ -1,6 +1,6 @@
 # docs:
 #   gatilho: push em main/develop e pull_request para main
-#   prova: lint, typecheck, guard de integridade e de fatos do AGENTS.md (PR e push), Vitest do front, testes Deno das edges, prova SQL do comprovante do fornecedor (RB-013) e E2E Playwright
+#   prova: lint, typecheck, guard de integridade e de fatos do AGENTS.md (PR e push), Vitest do front, testes Deno das edges, prova SQL do comprovante do fornecedor (RB-013), da triagem do fabricado (RN-21) e da outbox do kit (RB-004), e E2E Playwright
 #   falha: o check fica vermelho. A `main` TEM branch protection: o check obrigatorio e "Contratos da automacao local"; os demais o mergeador le no PR
 #   avisa: ninguem no PR; falha na main abre issue pelo notifica-falha-main.yml
 # nao-e-bug:
@@ -244,6 +244,23 @@ jobs:
             exit 0
           fi
           bash supabase/tests/sql/triagem_ok.sh
+
+      # Prova de banco da outbox do kit (RB-004): os emissores `compra.emitida` e
+      # `pagamento.solicitado` publicando em `outbox`, o despachante reservando lote, a
+      # idempotencia por chave de negocio, o backoff ate o destino morto e o rollback.
+      # Roteiro proprio (supabase/tests/sql/outbox_do_kit.{sh,stub.sql,test.sql}): cluster
+      # Postgres descartavel, sem rede e sem secret. Veio junto com a edge
+      # `eventos-despachante` no merge do #1217 e, sem este passo, uma regressao na saida
+      # dos eventos entrava na main sem ninguem ver.
+      # Imagem sem os binarios do Postgres avisa e nao reprova, igual aos passos de SQL acima.
+      - name: Prova SQL da outbox do kit (RB-004)
+        run: |
+          if [ -z "$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null)" ]; then
+            echo "::warning::Prova SQL da outbox do kit nao executada: a imagem do runner nao tem os binarios do Postgres (initdb)"
+            echo "- outbox do kit SQL: nao executado (sem initdb na imagem do runner)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          bash supabase/tests/sql/outbox_do_kit.sh
 
   e2e-tests:
     name: End-to-End Tests (Playwright)
