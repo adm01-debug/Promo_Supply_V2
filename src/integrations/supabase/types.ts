@@ -4620,6 +4620,9 @@ export type Database = {
           solicitacao_id: string | null
           status: string
           taxa_conversao: number | null
+          // Triagem do fabricado (triagem.ok do Estoki, RN-21/DD-48).
+          triagem_ok_em: string | null
+          triagem_resumo: Json | null
           tenant_id: string
           transportadora: string | null
           updated_at: string
@@ -4653,6 +4656,8 @@ export type Database = {
           taxa_conversao?: number | null
           tenant_id: string
           transportadora?: string | null
+          triagem_ok_em?: string | null
+          triagem_resumo?: Json | null
           updated_at?: string
           valor_frete?: number | null
           valor_total: number
@@ -4683,6 +4688,8 @@ export type Database = {
           taxa_conversao?: number | null
           tenant_id?: string
           transportadora?: string | null
+          triagem_ok_em?: string | null
+          triagem_resumo?: Json | null
           updated_at?: string
           valor_frete?: number | null
           valor_total?: number
