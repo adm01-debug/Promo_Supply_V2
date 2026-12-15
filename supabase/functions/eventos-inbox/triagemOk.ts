@@ -12,7 +12,11 @@
  * libera a parcela do saldo quando a liberacao e total.
  *
  * POST assinado (HMAC-SHA256, janela de 5 min) com o segredo PROMO_EVENTOS_SUPPLY — o mesmo
- * destino `supply` que o Estoki ja usa. Nada e baixado aqui (sem arquivo no evento).
+ * POST assinado (HMAC-SHA256, janela de 5 min) com o segredo do ESTOKI
+ * (`PROMO_EVENTOS_SUPPLY_ESTOKI`), separado do segredo do Finance
+ * (`PROMO_EVENTOS_SUPPLY`): com um segredo so, quem assinava `pagamento.efetuado` tambem
+ * conseguia assinar `triagem.ok`. A origem nao vem do corpo: e a constante ORIGEM,
+ * derivada de qual chave validou a assinatura. Nada e baixado aqui (sem arquivo no evento).
  */
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { json, lerPostAssinado } from '../_shared/promo-tarefas/http.ts';
