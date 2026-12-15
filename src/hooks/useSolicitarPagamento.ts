@@ -23,8 +23,9 @@ export interface RespostaSolicitacao {
 /**
  * RB-008: Compras pede o pagamento de uma OC ao Finance. A RPC
  * `solicitar_pagamento_pedido` grava uma parcela por linha em `pagamentos`
- * (status pendente) e enfileira `pagamento.solicitado` na integration_outbox.
- * O Supply não aprova nem paga.
+ * (status pendente) e publica `pagamento.solicitado` na outbox do kit
+ * (`outbox`/`outbox_entregas`, entregue assinado ao Finance pela edge
+ * `eventos-despachante`). O Supply não aprova nem paga.
  */
 export function useSolicitarPagamento() {
   const queryClient = useQueryClient();
