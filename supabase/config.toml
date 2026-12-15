@@ -42,6 +42,15 @@ verify_jwt = false
 [functions.eventos-inbox]
 verify_jwt = false
 
+# Despachante da outbox do kit (RB-004): e o que esvazia `outbox_entregas`. Quem chama
+# e o cron `eventos-despachante-1min` via public._invoke_edge_function, que manda
+# `Authorization: Bearer <edge_invoke_service_key do Vault>`. O gateway NAO pode exigir
+# JWT: o portao da propria funcao (supabase/functions/eventos-despachante/autorizacao.ts)
+# aceita esse Bearer ou `x-cron-secret` = PROMO_EVENTOS_CRON_SECRET e recusa o resto
+# com 401, sem ler o banco. verify_jwt = true faria o gateway derrubar o cron antes.
+[functions.eventos-despachante]
+verify_jwt = false
+
 # Proxy do catalogo do fornecedor (Spot). Autentica por conta propria em
 # supabase/functions/spot-api/index.ts:131-160: x-cron-key (SPOT_CRON_KEY,
 # comparado em tempo constante), service_role key e JWT de usuario com role na
