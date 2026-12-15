@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Evento 22 (triagem.ok / RN-21): prova a migration 20261215100000 em um Postgres
-# DESCARTAVEL (cluster temporario, socket em pasta temporaria, apagado ao fim).
+# Eventos 22 (triagem.ok / RN-21) e 27 (ocorrencia.aberta / RN-34): prova as migrations
+# 20261215100000 e 20261215103000 em um Postgres DESCARTAVEL (cluster temporario, socket em
+# pasta temporaria, apagado ao fim).
 # Nunca fala com o Supabase de verdade.
 #   bash supabase/tests/sql/triagem_ok.sh
 # Exige os binarios do Postgres (initdb, pg_ctl, psql): /usr/lib/postgresql/<versao>/bin ou PGBIN.
@@ -9,6 +10,8 @@ AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAIZ="$(cd "$AQUI/../../.." && pwd)"
 MIG="$RAIZ/supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql"
 ROLLBACK="$RAIZ/supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql"
+MIG_OC="$RAIZ/supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+ROLLBACK_OC="$RAIZ/supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
 
 if [ -z "${PGBIN:-}" ]; then
   for d in $(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -rV); do
@@ -72,4 +75,28 @@ psql_ -c "DO \$\$ BEGIN
   END IF;
 END \$\$;"
 psql_ -f "$MIG"
-echo "triagem.ok SQL: OK"
+
+psql_ -f "$MIG_OC"
+echo "--- reaplicando a migration de ocorrencia (idempotencia)"
+psql_ -f "$MIG_OC"
+echo "--- testes de ocorrencia"
+psql_ -f "$AQUI/ocorrencia_fornecedor.test.sql"
+echo "--- rollback da ocorrencia e nova aplicacao"
+psql_ -f "$ROLLBACK_OC"
+psql_ -c "DO \$\$ BEGIN
+  IF to_regprocedure('public.registrar_ocorrencia_aberta(uuid,text,timestamptz,jsonb,jsonb)') IS NOT NULL
+     OR to_regprocedure('public.fechar_ocorrencia_fornecedor(uuid,text)') IS NOT NULL THEN
+    RAISE EXCEPTION 'rollback nao removeu as RPCs da ocorrencia';
+  END IF;
+  IF to_regclass('public.pedido_ocorrencias') IS NOT NULL THEN
+    RAISE EXCEPTION 'rollback nao removeu pedido_ocorrencias';
+  END IF;
+  IF to_regprocedure('public.registrar_triagem_ok(uuid,text,timestamptz,jsonb,jsonb)') IS NULL THEN
+    RAISE EXCEPTION 'rollback derrubou a triagem.ok junto';
+  END IF;
+  IF public.ocorrencias_abertas_do_pedido(gen_random_uuid()) <> 0 THEN
+    RAISE EXCEPTION 'rollback nao neutralizou a guarda de ocorrencia';
+  END IF;
+END \$\$;"
+psql_ -f "$MIG_OC"
+echo "triagem.ok + ocorrencia.aberta SQL: OK"
