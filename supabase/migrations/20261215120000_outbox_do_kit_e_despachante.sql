@@ -40,10 +40,14 @@
 --   * `integration_outbox`, `process-outbox` e o job `outbox-worker-1min` continuam
 --     de pe: sem os dois emissores ela fica sem produtor, e aposenta-la e' PR
 --     propria (uma tarefa = uma PR);
---   * `pagamentos` e o retorno de `registrar_pedido_pagamento`: `evento_id` passa
---     a vir de `eventos_publicar` e fica `null` quando nao ha destino ativo. A OC
---     entregue nao trava (o gatilho nao pode falhar por destino desconfigurado);
---     o rastro vai para `evento_publicacao_falha`.
+--   * `pagamentos` e o retorno de `registrar_pedido_pagamento`: `evento_id` vem
+--     de `eventos_publicar`. SEM destino ativo nao ha pedido de pagamento: o
+--     pedido manual levanta erro e nao grava parcela (antes gravava e a tela
+--     dizia 'pedido ao Financeiro'); o gatilho de entrega nao trava a OC, so
+--     deixa o rastro em `evento_publicacao_falha`.
+--   * `compra.emitida` sai como envelope `versao = 2` e SEM preco
+--     (`valor_total`/`valor_unitario` saem do evento; a cobranca usa
+--     `pedidos.valor_total`), conforme a coordenacao de 15/12.
 --
 -- DEPOIS DE APLICAR
 --   * A edge `eventos-despachante` sobe pelo `deploy-edge-functions.yml` no merge

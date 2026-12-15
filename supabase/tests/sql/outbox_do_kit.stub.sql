@@ -103,9 +103,54 @@ BEGIN
   RETURN v_id;
 END $fn$;
 
--- Tabela de negocio que os emissores declaram com %ROWTYPE. O plpgsql resolve
--- %ROWTYPE na compilacao, entao a relation precisa existir mesmo sem uso no teste.
-CREATE TABLE IF NOT EXISTS public.pedidos (id uuid PRIMARY KEY DEFAULT gen_random_uuid());
+-- --- Negocio minimo dos emissores -------------------------------------------
+-- O plpgsql resolve %ROWTYPE/metadata na compilacao, entao as relations precisam
+-- existir. As colunas sao as que os dois emissores e o gatilho de entrega leem
+-- (conferidas em types.ts do projeto); nada aqui e' regra de negocio.
+CREATE TABLE IF NOT EXISTS public.fornecedores (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  razao_social text, cnpj text, singu_company_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.tenants (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  razao_social text, nome_fantasia text, cnpj text, empresa_codigo text
+);
+CREATE TABLE IF NOT EXISTS public.cost_centers (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  tenant_id uuid, code text, name text
+);
+CREATE TABLE IF NOT EXISTS public.solicitacoes (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  origem_sistema text, champions_pedido_id uuid, champions_item_id uuid,
+  quantidade numeric, produto_sku text
+);
+CREATE TABLE IF NOT EXISTS public.cotacoes (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  quantidade numeric, valor_unitario numeric
+);
+CREATE TABLE IF NOT EXISTS public.pedido_itens (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  pedido_id uuid, descricao text, quantidade numeric, unidade text,
+  valor_unitario numeric, created_at timestamptz DEFAULT now()
+);
+CREATE TABLE IF NOT EXISTS public.pedidos (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  numero text, status text, valor_total numeric, data_previsao date,
+  moeda text, currency text, fornecedor_id uuid, solicitacao_id uuid,
+  cotacao_id uuid, tenant_id uuid, organization_id uuid
+);
+CREATE TABLE IF NOT EXISTS public.pagamentos (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  numero text, pedido_id uuid, fornecedor_id uuid, valor numeric,
+  data_vencimento date, status text, organization_id uuid, tenant_id uuid,
+  cost_center_id uuid, forma_pagamento text, created_by uuid, parcela int,
+  gatilho text, percentual numeric, prioridade text, banco_pagador text,
+  idempotency_key text
+);
+CREATE OR REPLACE FUNCTION public.generate_sequential_number(p_prefixo text, p_tabela text)
+RETURNS text LANGUAGE sql VOLATILE AS $fn$
+  SELECT p_prefixo || '-' || lpad((floor(random() * 900000) + 100000)::int::text, 6, '0')
+$fn$;
 
 GRANT USAGE ON SCHEMA public, auth, vault, cron, net TO anon, authenticated, service_role;
 GRANT EXECUTE ON FUNCTION auth.uid() TO anon, authenticated, service_role;

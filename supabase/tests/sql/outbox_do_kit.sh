@@ -40,6 +40,10 @@ N_DEST="$(psql_ -tAc "SELECT count(*) FROM public.evento_destinos")"
 N_CRON="$(psql_ -tAc "SELECT count(*) FROM cron.job WHERE jobname = 'eventos-despachante-1min'")"
 [ "$N_CRON" = "1" ] || { echo "reaplicacao duplicou o cron (n=$N_CRON)"; exit 2; }
 
+echo "--- gatilho de status (em producao vem da 20261213180000, que este harness nao aplica)"
+psql_ -c "CREATE TRIGGER a2_publica_compra_emitida AFTER UPDATE OF status ON public.pedidos
+          FOR EACH ROW EXECUTE FUNCTION public.publicar_compra_emitida();"
+
 echo "--- testes"
 psql_ -f "$AQUI/outbox_do_kit.test.sql"
 
