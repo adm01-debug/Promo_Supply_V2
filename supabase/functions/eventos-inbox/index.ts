@@ -1,19 +1,12 @@
 // Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante
-// a OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21). Deploy
-// com verify_jwt = false (supabase/config.toml): quem chama e o despachante de cada sistema, sem
-// JWT do Supply; a autenticacao e a assinatura HMAC-SHA256 do kit promo-tarefas
+// à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21). Deploy
+// com verify_jwt = false (supabase/config.toml): quem chama é o despachante de cada sistema, sem
+// JWT do Supply; a autenticação é a assinatura HMAC-SHA256 do kit promo-tarefas
 // (`x-webhook-signature` + `x-timestamp`, janela de 5 min), com o segredo PROMO_EVENTOS_SUPPLY
-// (os dois destinos usam o mesmo; varios separados por virgula = rotacao). Sem segredo
+// (os dois destinos usam o mesmo; vários separados por vírgula = rotação). Sem segredo
 // configurado a edge recusa tudo (500).
-//
-// Tipo sem efeito proprio no Supply NAO e mais recusado: cai no recebedor generico do kit, que
-// valida contrato/envelope e grava em `evento_inbox` sem duplicar. Antes esse tipo respondia 422
-// e o evento se perdia. Os segredos somam os dois formatos: PROMO_EVENTOS_SUPPLY (destinos do
-// Supply) e as chaves de PROMO_EVENTOS_WEBHOOK_SECRETS (malha do kit, com rotacao por nome).
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 import { lerSegredos } from '../_shared/promo-tarefas/assinatura.ts';
-import { lerChaves, lerModoEnvelope, todasAsChaves } from '../_shared/promo-tarefas/envelope.ts';
-import { criarCaixaSupabase, criarHandlerRecebedor, lerModoContrato } from '../_shared/promo-tarefas/eventos.ts';
 import {
   BUCKET_COMPROVANTES,
   criarHandlerPagamentoEfetuado,
@@ -90,25 +83,10 @@ const bancoTriagem = {
   },
 };
 
-const segredos = [
-  ...lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY')),
-  ...todasAsChaves(lerChaves(Deno.env.get('PROMO_EVENTOS_WEBHOOK_SECRETS'))),
-];
-
-// Recebedor generico do kit: tipo sem efeito no Supply entra na caixa (`evento_inbox`) em vez de
-// ser devolvido como `tipo_nao_suportado`.
-const recebedorGenerico = criarHandlerRecebedor({
-  segredos,
-  caixa: criarCaixaSupabase(supabase),
-  // PROMO_EVENTOS_CONTRATO: off (padrao) | avisar (log) | exigir (422 quando viola o registo).
-  modoContrato: lerModoContrato(Deno.env.get('PROMO_EVENTOS_CONTRATO')),
-  // PROMO_EVENTOS_ENVELOPE: v1 (padrao) | v2 (exige correlacao).
-  modoEnvelope: lerModoEnvelope(Deno.env.get('PROMO_EVENTOS_ENVELOPE')),
-});
+const segredos = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY'));
 
 Deno.serve(criarRoteadorDeEventos({
   segredos,
-  generico: recebedorGenerico,
   handlers: {
     'pagamento.efetuado': criarHandlerPagamentoEfetuado({
       segredos,
