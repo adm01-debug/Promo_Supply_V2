@@ -254,6 +254,23 @@ jobs:
           fi
           bash supabase/tests/sql/triagem_ok.sh
 
+      # Prova de banco do evento 27 (`ocorrencia.aberta`) / RN-34: a divergencia que o Estoki
+      # aponta no recebimento chegando no Supply como ocorrencia aberta na OC, e o saldo do
+      # fabricado ficando retido enquanto ela estiver aberta. O roteiro
+      # (supabase/tests/sql/ocorrencia_fornecedor.test.sql, rodado pelo proprio triagem_ok.sh)
+      # prova: idempotencia por evento_id e por ocorrencia_id, triagem total NAO liberando com
+      # ocorrencia aberta, liberacao so quando a ultima e encerrada pelo comprador, ocorrencia
+      # depois do saldo pago nao mexendo no pagamento e recusas (origem, motivo, OC, tenant).
+      # Imagem sem os binarios do Postgres avisa e nao reprova, igual aos passos acima.
+      - name: Prova SQL da ocorrencia do fornecedor (evento 27 / RN-34)
+        run: |
+          if [ -z "$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null)" ]; then
+            echo "::warning::Prova SQL do ocorrencia.aberta nao executada: a imagem do runner nao tem os binarios do Postgres (initdb)"
+            echo "- ocorrencia.aberta SQL: nao executado (sem initdb na imagem do runner)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          bash supabase/tests/sql/triagem_ok.sh
+
   e2e-tests:
     name: End-to-End Tests (Playwright)
     runs-on: ubuntu-24.04
