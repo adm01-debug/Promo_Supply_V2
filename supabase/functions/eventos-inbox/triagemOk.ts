@@ -40,9 +40,11 @@ export const IdsSchema = z.object({
 export const DadosSchema = z.object({
   aprovado_em: instante,
   quantidade_aprovada: z.number().positive(),
-  quantidade_recebida: z.number().positive().optional(),
+  // Obrigatorios: ausentes o banco recusa (`triagem_incompleta`). Deixar opcional aqui
+  // fazia um evento minimo virar liberacao total e quantidade recebida = aprovada.
+  quantidade_recebida: z.number().min(0),
+  liberacao: z.enum(['total', 'parcial']),
   lote: z.string().min(1).optional(),
-  liberacao: z.enum(['total', 'parcial']).optional(),
 }).passthrough();
 
 /** Recusas de negocio do banco: 422 (reenviar nao conserta). */
@@ -82,6 +84,8 @@ export function criarHandlerTriagemOk(opts: {
 
     if (e.tipo !== TIPO_EVENTO) return json({ erro: 'tipo_nao_suportado', tipo: e.tipo }, 422);
     if (e.versao !== 1) return json({ erro: 'versao_nao_suportada', versao: e.versao }, 422);
+    // A assinatura ja provou quem mandou (o handler so recebe o segredo do Estoki), entao a
+    // origem gravada e a constante. `origem` no corpo e so sinal: divergente = 422.
     if (e.origem !== ORIGEM || !e.ocorrido_em) return json({ erro: 'origem_invalida' }, 422);
 
     const ids = IdsSchema.safeParse(normalizarIds(e.ids));
@@ -95,7 +99,7 @@ export function criarHandlerTriagemOk(opts: {
     try {
       registro = await opts.banco.registrar({
         evento_id: e.evento_id,
-        origem: e.origem,
+        origem: ORIGEM,
         ocorrido_em: e.ocorrido_em,
         ids: ids.data as Record<string, string>,
         dados: dados.data,

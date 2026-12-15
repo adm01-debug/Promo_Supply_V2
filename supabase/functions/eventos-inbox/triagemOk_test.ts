@@ -65,7 +65,7 @@ function bancoFalso(resultado: ResultadoTriagem | Error, chamadas: unknown[] = [
   return banco;
 }
 
-const OK: ResultadoTriagem = { repetido: false, pedido_id: OC, status: 'entregue', liberacao: 'total', parcelas_liberadas: 1 };
+const OK: ResultadoTriagem = { repetido: false, pedido_id: OC, status: 'aprovado', liberacao: 'total', parcelas_liberadas: 1 };
 
 Deno.test('triagem.ok total: registra na OC e libera a parcela do saldo', async () => {
   const chamadas: unknown[] = [];
@@ -77,7 +77,7 @@ Deno.test('triagem.ok total: registra na OC e libera a parcela do saldo', async 
     ok: true,
     repetido: false,
     pedido_id: OC,
-    status: 'entregue',
+    status: 'aprovado',
     liberacao: 'total',
     parcelas_liberadas: 1,
   });
@@ -86,6 +86,41 @@ Deno.test('triagem.ok total: registra na OC e libera a parcela do saldo', async 
   assertEquals(chamada.evento_id, EVENTO);
   assertEquals(chamada.origem, 'estoki');
   assertEquals(chamada.ids.supply_pedido_compra_id, OC);
+});
+
+Deno.test('segredo do Finance nao assina triagem.ok (cada emissor tem a sua chave)', async () => {
+  const chamadas: unknown[] = [];
+  const handler = criarHandlerTriagemOk({ segredos: [SEGREDO], banco: bancoFalso(OK, chamadas), agoraMs: () => AGORA });
+  const res = await handler(await post(envelope(), { segredo: 'segredo-do-finance' }));
+  assertEquals(res.status, 401);
+  assertEquals((await res.json() as { erro: string }).erro, 'assinatura_invalida');
+  assertEquals(chamadas.length, 0);
+});
+
+Deno.test('sem `liberacao`: 400 com o campo que faltou (nada e liberado por omissao)', async () => {
+  const chamadas: unknown[] = [];
+  const handler = criarHandlerTriagemOk({ segredos: [SEGREDO], banco: bancoFalso(OK, chamadas), agoraMs: () => AGORA });
+  const corpo = envelope();
+  delete (corpo.dados as Record<string, unknown>).liberacao;
+  const res = await handler(await post(corpo));
+  assertEquals(res.status, 400);
+  const saida = await res.json() as { erro: string; campo: string };
+  assertEquals(saida.erro, 'evento_invalido');
+  assertEquals(saida.campo, 'liberacao');
+  assertEquals(chamadas.length, 0);
+});
+
+Deno.test('sem `quantidade_recebida`: 400 (nao herda a quantidade aprovada)', async () => {
+  const chamadas: unknown[] = [];
+  const handler = criarHandlerTriagemOk({ segredos: [SEGREDO], banco: bancoFalso(OK, chamadas), agoraMs: () => AGORA });
+  const corpo = envelope();
+  delete (corpo.dados as Record<string, unknown>).quantidade_recebida;
+  const res = await handler(await post(corpo));
+  assertEquals(res.status, 400);
+  const saida = await res.json() as { erro: string; campo: string };
+  assertEquals(saida.erro, 'evento_invalido');
+  assertEquals(saida.campo, 'quantidade_recebida');
+  assertEquals(chamadas.length, 0);
 });
 
 Deno.test('triagem.ok repetida: responde 2xx sem liberar de novo', async () => {
