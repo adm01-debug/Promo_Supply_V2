@@ -279,3 +279,27 @@ describe('getRunbook no alerta de drift de SECURITY DEFINER', () => {
     expect(sintoma).toContain('metadata.added');
   });
 });
+
+// Triagem do fabricante: a RPC registrar_triagem_ok abre tres alert_type novos e
+// nenhum deles tinha runbook. Sem runbook, Compras recebe "investigacao manual" e
+// nao sabe que fechar o alerta nao libera parcela nenhuma no Financeiro.
+describe('getRunbook nos alertas da triagem.ok do Estoki', () => {
+  it.each(['triagem_parcial', 'triagem_retenida', 'triagem_conferir_quantidade'])(
+    '%s tem runbook proprio, nao o generico',
+    (tipo) => {
+      const r = getRunbook(tipo);
+      expect(r.title).not.toBe(getRunbook(null).title);
+      expect(r.steps.length).toBeGreaterThanOrEqual(3);
+    },
+  );
+
+  it('o runbook cita a RPC e a regra do saldo', () => {
+    const texto = [
+      getRunbook('triagem_parcial').symptom,
+      getRunbook('triagem_parcial').impact,
+      ...getRunbook('triagem_parcial').steps,
+    ].join(' ');
+    expect(texto).toContain('registrar_triagem_ok');
+    expect(texto).toContain('RN-21');
+  });
+});
