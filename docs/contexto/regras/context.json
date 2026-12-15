@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "6f174c32119f4de00b3912e743e963b9c1dd4be1",
+  "sha": "b00baee87d480676c5f1243fd4a0ee4a61982c44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 00:04 UTC",
-  "files_total": 2208,
-  "code_files": 2016,
-  "code_lines": 322807,
+  "generated_at": "2026-12-15 00:28 UTC",
+  "files_total": 2210,
+  "code_files": 2018,
+  "code_lines": 323223,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "2cb0c2a58fea1296",
+ "facts_hash": "790f0428ca69c3f2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,7 +285,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 687,
+   ".ts": 689,
    ".sql": 635,
    ".tsx": 612,
    ".mjs": 74,
@@ -41697,8 +41697,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 184,
-   "lines": 29880,
+   "files": 186,
+   "lines": 30296,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -41784,6 +41784,7 @@
     "xbz_crypto.ts: encryptSecret, decryptSecret, maskSecret",
     "xbz_pedido_map.ts: XbzPedidoRow, mapPedido, normalizePedidos",
     "xbz_portador.ts: somenteDigitos, cpfValido, normalizarPlaca, placaValida, mascararPortador, montarPortador",
+    "zappMensagens.ts: TEXTO_MAX_ZAPP, DestinoZapp, ResultadoZapp, ConfiguracaoZapp, telefoneEntregavel, configuracaoZapp",
     "api.ts: criarHandlerApi",
     "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura",
     "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro",
@@ -41792,8 +41793,7 @@
     "contrato.ts: KEYWORDS_SUPORTADAS, FORMATOS_SUPORTADOS, ResultadoContrato, chaveDoContrato, registroDo, tiposRegistrados",
     "contratos.gerado.ts: EventoRegistrado, Registro, REGISTRO, ESQUEMAS",
     "envelope.ts: CABECALHO_CONTRATO, CHAVE_PADRAO, MapaDeChaves, lerChaves, todasAsChaves, chaveNomeada",
-    "eventos.ts: Envelope, EnvelopeSchema, lerEnvelope, EntregaReservada, FilaDeSaida, ResumoDespacho",
-    "http.ts: json, UUID, lerPostAssinado"
+    "eventos.ts: Envelope, EnvelopeSchema, lerEnvelope, EntregaReservada, FilaDeSaida, ResumoDespacho"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao OpenRouter (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
@@ -41861,6 +41861,8 @@
     "supabase/functions/_shared/xbz_pedido_map.ts",
     "supabase/functions/_shared/xbz_portador.test.ts",
     "supabase/functions/_shared/xbz_portador.ts",
+    "supabase/functions/_shared/zappMensagens.test.ts",
+    "supabase/functions/_shared/zappMensagens.ts",
     "supabase/functions/_shared/promo-tarefas/api.ts",
     "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
@@ -41886,9 +41888,7 @@
     "supabase/functions/ai-supplier-risk/index.ts",
     "supabase/functions/ai-supplier-suggestion/index.ts",
     "supabase/functions/alert-dispatcher/dispatchStatus.test.ts",
-    "supabase/functions/alert-dispatcher/dispatchStatus.ts",
-    "supabase/functions/alert-dispatcher/index.ts",
-    "supabase/functions/check-approval-escalations/index.test.ts"
+    "supabase/functions/alert-dispatcher/dispatchStatus.ts"
    ]
   },
   {
@@ -43243,6 +43243,7 @@
      "src/stores/buyerAlertsStore.ts",
      "supabase/functions/_shared/destinatariosPorPapel.ts",
      "supabase/functions/_shared/notifications.ts",
+     "supabase/functions/_shared/zappMensagens.ts",
      "supabase/functions/admin-usuarios/index.ts",
      "supabase/functions/check-cotacao-followup/index.ts",
      "supabase/functions/check-expiry-alerts/destinatarios.ts",
@@ -52435,6 +52436,22 @@
     "text": "* Validação do portador (motorista/placa) para `/api/expedicaoautorizacao/Autorizar`."
    },
    {
+    "file": "supabase/functions/_shared/zappMensagens.ts",
+    "text": "* Regra do dono (14/12/2026): mensagem dirigida a colaborador da Promo sai pelo"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.ts",
+    "text": "Tempo maximo de espera pela edge do Zapp por envio. */"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.ts",
+    "text": "* Telefone entregavel: E.164 so-digitos com DDI. O Zapp usa a mesma regra"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.ts",
+    "text": "operacao de negocio e perder o aviso nao pode derrubar a operacao."
+   },
+   {
     "file": "supabase/functions/_shared/promo-tarefas/api.ts",
     "text": "\"patch\": { \"status\": \"doing\", \"prazo\": \"...\" } }"
    },
@@ -60832,6 +60849,16 @@
     "file": "supabase/functions/_shared/xbz_crypto.ts",
     "name": "ENC_VERSION",
     "value": "\"v1\""
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.ts",
+    "name": "TEXTO_MAX_ZAPP",
+    "value": "4096"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.ts",
+    "name": "ENVIO_TIMEOUT_MS",
+    "value": "10_000"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
@@ -92938,6 +92965,50 @@
    {
     "file": "supabase/functions/_shared/xbz_portador.test.ts",
     "name": "mascararPortador: oculta CPF/RG para a auditoria"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "telefoneEntregavel: aceita E.164 e recusa o que nao e numero"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "configuracaoZapp: sem https ou com segredo curto o canal esta desligado"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "corpoDoEnvio: pessoa usa recipients, grupo usa group_keys"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "enviarPeloZapp: sem configuracao devolve aguardar, nunca chama a rede"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "enviarPeloZapp: envia segredo no header e le delivered"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "enviarPeloZapp: http de erro e texto grande viram falha silenciosa"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "enviarPeloZapp: duplicate sem delivered ainda conta como nao reenviado"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "enviarParaGrupo: sem ZAPP_GRUPO_<PROPOSITO> fica aguardando"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "prioridadesZapp: padrao e critical/urgent, ajustavel por env"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "avisarColaboradorPeloZapp: prioridade baixa e colaborador sem telefone nao enviam"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "avisarColaboradorPeloZapp: escalonamento critico chega no WhatsApp do colaborador"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
@@ -153178,7 +153249,7 @@
   },
   "supabase/functions/_shared/notifications.ts": {
    "path": "supabase/functions/_shared/notifications.ts",
-   "lines": 213,
+   "lines": 220,
    "exports": [
     "interface NotificationTarget",
     "interface NotificationResult",
@@ -153956,6 +154027,74 @@
      "params": "valor: unknown",
      "body": "return /^[A-Z]{3}\\d[A-Z0-9]\\d{2}$/.test(normalizarPlaca(valor));"
     }
+   ]
+  },
+  "supabase/functions/_shared/zappMensagens.test.ts": {
+   "path": "supabase/functions/_shared/zappMensagens.test.ts",
+   "lines": 178,
+   "is_test": true,
+   "errors": [
+    "nao deveria chamar"
+   ],
+   "tests": [
+    "telefoneEntregavel: aceita E.164 e recusa o que nao e numero",
+    "configuracaoZapp: sem https ou com segredo curto o canal esta desligado",
+    "corpoDoEnvio: pessoa usa recipients, grupo usa group_keys",
+    "enviarPeloZapp: sem configuracao devolve aguardar, nunca chama a rede",
+    "enviarPeloZapp: envia segredo no header e le delivered",
+    "enviarPeloZapp: http de erro e texto grande viram falha silenciosa",
+    "enviarPeloZapp: duplicate sem delivered ainda conta como nao reenviado",
+    "enviarParaGrupo: sem ZAPP_GRUPO_<PROPOSITO> fica aguardando",
+    "prioridadesZapp: padrao e critical/urgent, ajustavel por env",
+    "avisarColaboradorPeloZapp: prioridade baixa e colaborador sem telefone nao enviam",
+    "avisarColaboradorPeloZapp: escalonamento critico chega no WhatsApp do colaborador"
+   ]
+  },
+  "supabase/functions/_shared/zappMensagens.ts": {
+   "path": "supabase/functions/_shared/zappMensagens.ts",
+   "lines": 216,
+   "exports": [
+    "const TEXTO_MAX_ZAPP",
+    "type DestinoZapp",
+    "type ResultadoZapp",
+    "interface ConfiguracaoZapp",
+    "function telefoneEntregavel",
+    "function configuracaoZapp",
+    "function corpoDoEnvio",
+    "function enviarPeloZapp",
+    "function enviarParaGrupo",
+    "function prioridadesZapp",
+    "interface AvisoParaColaborador",
+    "function avisarColaboradorPeloZapp"
+   ],
+   "tables": [
+    {
+     "table": "profiles",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "profiles": [
+     "full_name",
+     "phone",
+     "user_id"
+    ]
+   },
+   "params": [
+    {
+     "name": "TEXTO_MAX_ZAPP",
+     "value": "4096"
+    },
+    {
+     "name": "ENVIO_TIMEOUT_MS",
+     "value": "10_000"
+    }
+   ],
+   "rule_comments": [
+    "* Regra do dono (14/12/2026): mensagem dirigida a colaborador da Promo sai pelo",
+    "Tempo maximo de espera pela edge do Zapp por envio. */",
+    "* Telefone entregavel: E.164 so-digitos com DDI. O Zapp usa a mesma regra",
+    "operacao de negocio e perder o aviso nao pode derrubar a operacao."
    ]
   },
   "supabase/functions/_shared/promo-tarefas/api.ts": {
@@ -156271,7 +156410,7 @@
   },
   "supabase/functions/escalate-solicitacao/index.ts": {
    "path": "supabase/functions/escalate-solicitacao/index.ts",
-   "lines": 237,
+   "lines": 252,
    "tables": [
     {
      "table": "solicitacoes",
@@ -162929,10 +163068,23 @@
   }
  },
  "git": {
-  "sha": "6f174c32119f4de00b3912e743e963b9c1dd4be1",
+  "sha": "b00baee87d480676c5f1243fd4a0ee4a61982c44",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "b00baee",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "feat(supply): avisa colaborador e gerencia pelo Zapp Web V2 (#1213)",
+    "files": [
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "supabase/functions/_shared/notifications.ts",
+     "supabase/functions/_shared/zappMensagens.test.ts",
+     "supabase/functions/_shared/zappMensagens.ts",
+     "supabase/functions/escalate-solicitacao/index.ts"
+    ]
+   },
    {
     "sha": "6f174c3",
     "date": "2026-12-14",
@@ -163210,16 +163362,6 @@
     "files": [
      "docs/pendencias/_indice.md"
     ]
-   },
-   {
-    "sha": "b6615f0",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(sourcing): aviso ao fechar a aba com o RFx pela metade (#1169)",
-    "files": [
-     "src/pages/sourcing/RFxCreate.tsx",
-     "src/pages/sourcing/__tests__/rfxCreateAvisoSaida.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -163230,6 +163372,26 @@
    [
     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
     2
+   ],
+   [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    1
+   ],
+   [
+    "supabase/functions/_shared/notifications.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/zappMensagens.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/zappMensagens.ts",
+    1
+   ],
+   [
+    "supabase/functions/escalate-solicitacao/index.ts",
+    1
    ],
    [
     "src/pages/admin/WorkflowAdmin.tsx",
@@ -163281,26 +163443,6 @@
    ],
    [
     "bun.lock",
-    1
-   ],
-   [
-    "package.json",
-    1
-   ],
-   [
-    "vitest.config.ts",
-    1
-   ],
-   [
-    "src/pages/documentos/DocumentosFiscais.tsx",
-    1
-   ],
-   [
-    "src/pages/documentos/__tests__/documentosFiscaisEstados.test.tsx",
-    1
-   ],
-   [
-    "src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx",
     1
    ]
   ]

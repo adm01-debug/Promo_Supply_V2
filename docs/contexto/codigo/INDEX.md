@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6f174c32119f4de00b3912e743e963b9c1dd4be1` (2026-12-14T20:31:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b00baee87d480676c5f1243fd4a0ee4a61982c44` (2026-12-14T21:13:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1300), SQL (635), Markdown (113), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
+- linguagens: TypeScript (1302), SQL (635), Markdown (113), JavaScript (77), JSON (26), YAML (18), Shell (9), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2207 |
-| arquivos_codigo | 1380 |
-| linhas_codigo | 255223 |
+| arquivos_total | 2209 |
+| arquivos_codigo | 1382 |
+| linhas_codigo | 255639 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 153 |
 | migrations | 517 |
 | cron_jobs | 93 |
-| testes | 586 |
+| testes | 587 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 113 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (225), src/pages (107), src/features (33)
 - hooks: src/hooks (75), src/features (15), src/components (11)
 - servicos_logica: src/lib (54), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (451), outro (62), co-localizado (*.test) (60)
+- testes: co-localizado (__tests__) (451), outro (62), co-localizado (*.test) (61)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -359,8 +359,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_indice.md (46)
 - AGENTS.md (30)
 - docs/qa/05-PROGRESSO.md (12)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - bun.lock (10)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - package-lock.json (10)
 - package.json (10)
 - src/integrations/supabase/types.ts (10)
@@ -443,6 +443,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-14 `b00baee` feat(supply): avisa colaborador e gerencia pelo Zapp Web V2 (#1213)
 - 2026-12-14 `6f174c3` fix(admin): regras SoD leem os papéis do enum do banco (#1212)
 - 2026-12-14 `2fec7a5` chore(db): resgata o DDL de baseline SECURITY DEFINER e da FK de produto_personalizacoes (#1196, #1197) (#1209)
 - 2026-12-14 `4aef6aa` fix(cron): vigia alerta job ativo que parou de disparar (resgata #1137) (#1186)
@@ -457,7 +458,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `b4e759b` fix: sincroniza package-lock.json com o bump do #1191 e destrava o npm ci (#1206)
 - 2026-12-14 `f80470d` docs(pendencias): auditoria de 15/12 prova que nenhuma branch carrega trabalho exclusivo (#1201)
 - 2026-12-14 `4d2b748` docs(pendencias): registra que o disparo do spot-api as 06:00 cessou (#1200)
-- 2026-12-14 `5d0461e` chore(deps-dev): bump the desenvolvimento group with 5 updates (#1191)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

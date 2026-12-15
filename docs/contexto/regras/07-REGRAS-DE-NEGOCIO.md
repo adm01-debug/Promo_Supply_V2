@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `6f174c3211` · branch `main` · 2026-12-15 00:04 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b00baee87d` · branch `main` · 2026-12-15 00:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2423,6 +2423,8 @@ _nenhum item encontrado_
 | `XBZ_BODY_CHUNK` | `262_144` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_BUSCA_MIN` | `3` | `supabase/functions/_shared/xbz_client.ts` |
 | `ENC_VERSION` | `"v1"` | `supabase/functions/_shared/xbz_crypto.ts` |
+| `TEXTO_MAX_ZAPP` | `4096` | `supabase/functions/_shared/zappMensagens.ts` |
+| `ENVIO_TIMEOUT_MS` | `10_000` | `supabase/functions/_shared/zappMensagens.ts` |
 | `JANELA_SEGUNDOS` | `300` | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
 | `CABECALHO_ASSINATURA` | `'x-webhook-signature'` | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
 | `CABECALHO_TIMESTAMP` | `'x-timestamp'` | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
@@ -3249,7 +3251,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `coordinator` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 
-## K. Testes como especificação (5735 testes em 514 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5746 testes em 515 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3408,6 +3410,7 @@ _nenhum item encontrado_
 | `src/pages/admin/__tests__/punchoutSessions.test.ts` | 11 | rotuloSessao / severidadeSessao · rotula os 4 status do CHECK da tabela · status desconhecido aparece como veio e nunca vira sucesso · classifica severidade … |
 | `src/pages/cotacao/__tests__/cotacaoExpirada.test.tsx` | 11 | cotacoes expiradas - dados · adaptCotacoesFromDB marca como expirada so a cotacao com status expirada · separarCotacoesExpiradas tira a expirada das ativas, mantendo a ordem · rotuloExpiracao formata dd/mm da validade e cai em  … |
 | `src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx` | 11 | Cotacao - abre a solicitacao do link (QA J2-18/J2-19) · pede a solicitacao do link ao servidor, mesmo fora da primeira pagina · respeita o :id da rota /cotacao/:id · sem id nenhum pede para escolher, em vez de cotar a mais recente … |
+| `supabase/functions/_shared/zappMensagens.test.ts` | 11 | telefoneEntregavel: aceita E.164 e recusa o que nao e numero · configuracaoZapp: sem https ou com segredo curto o canal esta desligado · corpoDoEnvio: pessoa usa recipients, grupo usa group_keys · enviarPeloZapp: sem configuracao devolve aguardar, nunca chama a rede … |
 | `supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts` | 11 | dialeto do kit: carimbo + corpo · dialeto do corpo só passa no modo transicao · aceita hex cru, sem o prefixo sha256= · recusa corpo alterado nos dois dialetos … |
 | `supabase/functions/punchout-receive/solicitation.test.ts` | 11 | usa apenas colunas reais de solicitacoes · organization_id vem do perfil, nunca do tenant_id · status respeita solicitacoes_status_check e o guard de escrita · preenche os NOT NULL sem default … |
 | `supabase/functions/send-push-notification/contrato.test.ts` | 11 | 021: payload real do chamador interno passa · 021: priority fora do enum e recusada (antes entrava na tabela) · 021: priority ausente assume medium em vez de gravar undefined · 021: priority em maiuscula e aceita e normalizada … |
@@ -3552,8 +3555,7 @@ _nenhum item encontrado_
 | `src/pages/estoque/__tests__/gestaoEstoqueFiltros.test.tsx` | 6 | GestaoEstoque - Filtros Avancados deixam de ser botao morto (QA 253) · o botao abre o dialogo de filtros · as localizacoes do filtro saem dos itens reais do estoque · filtrar por localizacao reduz a tabela ao item daquela localizacao … |
 | `src/pages/historico/__tests__/historicoHelpers.test.ts` | 6 | COLORS · has 5 color values · all values are non-empty strings · first color uses CSS variable primary … |
 | `src/pages/qualificacao/__tests__/bloqueioFornecedor.test.tsx` | 6 | Qualificação: bloqueio de fornecedor · mostra a contagem de documentos rejeitados · exige motivo e grava motivo, data e usuário ao bloquear · exibe motivo, data e quem bloqueou, e desbloqueia zerando os três campos … |
-| `src/pages/recebimento/__tests__/receivingFormViewEntradaEstoque.test.tsx` | 6 | ReceivingFormView — entrada no estoque · mostra o painel desligado por padrao, com a explicacao do efeito · ao ligar, pede o CD e o produto do item que ainda nao tem vinculo · avisa que nada sera lancado quando nao existe CD com estoque … |
-| … +214 linhas — lista completa em `context.json` | | |
+| … +215 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3900,4 +3902,4 @@ _nenhum item encontrado_
 | grande: `NaN <= limite` é `false`, e sem esta guarda o upload era recusado com | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | dia 10 nao pode ser recusada como "futura" no dia 10. | `src/pages/documentos/revisaoFiscal.ts` |
 | do solicitante, nao preco negociado, e servia apenas de fallback. | `src/pages/gerar-ordem/GerarOrdem.tsx` |
-| … +198 linhas — lista completa em `context.json` | |
+| … +202 linhas — lista completa em `context.json` | |
