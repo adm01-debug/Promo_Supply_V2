@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "53663a48236dcd236de5830878b71fe3d4cf7356",
+  "commit": "024d9f1d17e355d11fd86dd58c6a433f18b22e4c",
   "branch": "main",
-  "data_commit": "2026-12-14T22:45:17-03:00",
+  "data_commit": "2026-12-14T22:48:33-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "024d9f1",
+    "data": "2026-12-14",
+    "assunto": "fix(singu): trilha de falha nao se perde e leitura tolera 5xx do Singu (#1211)"
+   },
    {
     "sha": "53663a4",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "d175f72",
     "data": "2026-12-13",
     "assunto": "chore: corrige mojibake em comentarios e strings e registra a varredura de integridade (#1177)"
-   },
-   {
-    "sha": "a8db52a",
-    "data": "2026-12-13",
-    "assunto": "docs(pendencias): revalida docs/prod-readiness botoes e mocks (#1176)"
    }
   ],
   "arquivos_mudados_7d": 442,
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/pages/catalogo-xbz",
-    "mudancas": 34
+    "mudancas": 32
    },
    {
     "pasta": "src/components/security",
@@ -234,15 +234,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/pendencias/edge-singu-cron-nao-gravou.md",
     "mudancas": 8
    },
    {
     "arquivo": "src/pages/devolucoes/DevolucoesModals.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2209,
   "arquivos_codigo": 1382,
-  "linhas_codigo": 255769,
+  "linhas_codigo": 255798,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -496,7 +496,7 @@
   },
   "supabase/functions": {
    "arquivos": 186,
-   "linhas": 30426
+   "linhas": 30455
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -714,7 +714,7 @@
   },
   {
    "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-   "linha": 286,
+   "linha": 330,
    "tipo": "TODO",
    "texto": "o Singu ja esta gravado: se rodar"
   },

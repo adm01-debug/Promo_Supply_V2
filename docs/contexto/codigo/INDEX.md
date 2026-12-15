@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `53663a48236dcd236de5830878b71fe3d4cf7356` (2026-12-14T22:45:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `024d9f1d17e355d11fd86dd58c6a433f18b22e4c` (2026-12-14T22:48:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2209 |
 | arquivos_codigo | 1382 |
-| linhas_codigo | 255769 |
+| linhas_codigo | 255798 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -365,9 +365,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (10)
 - src/integrations/supabase/types.ts (10)
 - docs/agentes/catalogo-e-fornecedores.md (9)
+- supabase/functions/sincronizar-cadastros-singu/index.ts (9)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/devolucoes/DevolucoesModals.tsx (8)
-- supabase/functions/sincronizar-cadastros-singu/index.ts (8)
 - deploy_edge_functions_promo_supply.sh (7)
 - docs/qa/baseline-orfaos-componentes.json (7)
 - src/components/compras/NovaSolicitacaoModal.tsx (7)
@@ -443,6 +443,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-14 `024d9f1` fix(singu): trilha de falha nao se perde e leitura tolera 5xx do Singu (#1211)
 - 2026-12-14 `53663a4` fix(zapp): colaborador enderecado por e-mail do DP e falha do canal no log (#1215)
 - 2026-12-14 `b00baee` feat(supply): avisa colaborador e gerencia pelo Zapp Web V2 (#1213)
 - 2026-12-14 `6f174c3` fix(admin): regras SoD leem os papéis do enum do banco (#1212)
@@ -457,7 +458,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `8168545` docs(pendencias): mede o delta de 12 para 19 alertas e registra a saida do bloqueio de lockfile (#1207)
 - 2026-12-14 `14b2205` docs(pendencias): mapa dos 12 alertas abertos e tres rodadas do Singu (#1205)
 - 2026-12-14 `b4e759b` fix: sincroniza package-lock.json com o bump do #1191 e destrava o npm ci (#1206)
-- 2026-12-14 `f80470d` docs(pendencias): auditoria de 15/12 prova que nenhuma branch carrega trabalho exclusivo (#1201)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

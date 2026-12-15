@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `53663a4823` · branch `main` · 2026-12-15 02:11 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `024d9f1d17` · branch `main` · 2026-12-15 03:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2483,6 +2483,7 @@ _nenhum item encontrado_
 | `CONCORRENCIA_SINGU` | `2` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `LOTE_ESCRITA` | `200` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `MAX_PAGINAS` | `20` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
+| `TENTATIVAS_SINGU` | `3` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `PAGINA_GIFTS` | `500` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
 | `LOTE_ESCRITA` | `100` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
 | `MAX_PAGINAS` | `80` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
@@ -2611,6 +2612,7 @@ _nenhum item encontrado_
 | `.gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()),` | `supabase/functions/health-dashboard/index.ts` |
 | `export const ESPERA_DESTINO_MS = 60 * 60 * 1000;` | `supabase/functions/process-outbox/destino.ts` |
 | `exp: Math.floor(Date.now() / 1000) + 12 * 60 * 60,` | `supabase/functions/send-push-notification/webpush.ts` |
+| `await new Promise((espera) => setTimeout(espera, 1500 * tentativa));` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `const SESSION_TTL_MS = 23 * 60 * 60 * 1000; // 24h com margem` | `supabase/functions/spot-api/index.ts` |
 | `export const PORTAL_SESSION_TTL_MS = 30 * 60 * 1000;` | `supabase/functions/spot-proxy/sessions.ts` |
 | `expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(),` | `supabase/functions/webauthn-authenticate/index.ts` |
@@ -2802,8 +2804,7 @@ _nenhum item encontrado_
 | `delete from public.temp_file_snapshots where captured_at >= now() - interval '3 hours';` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `values (current_database(), 1, v_bytes - 200::bigint*1024*1024, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `values (current_database(), 1, v_bytes, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| `and s.created_at < now() - interval '24 hours'` | `supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql` |
-| … +55 linhas — lista completa em `context.json` | |
+| … +56 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

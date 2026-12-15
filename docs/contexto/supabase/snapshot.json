@@ -311,9 +311,9 @@
         "name": "ai-demand-prediction",
         "slug": "ai-demand-prediction",
         "status": "ACTIVE",
-        "updated_at": 1797059072831,
+        "updated_at": 1797299636030,
         "verify_jwt": true,
-        "version": 60
+        "version": 61
       },
       {
         "created_at": 1785935824160,
@@ -323,9 +323,9 @@
         "name": "ai-negotiation",
         "slug": "ai-negotiation",
         "status": "ACTIVE",
-        "updated_at": 1797065509943,
+        "updated_at": 1797299638457,
         "verify_jwt": true,
-        "version": 61
+        "version": 62
       },
       {
         "created_at": 1785935827299,
@@ -347,9 +347,9 @@
         "name": "ai-supplier-suggestion",
         "slug": "ai-supplier-suggestion",
         "status": "ACTIVE",
-        "updated_at": 1797059077761,
+        "updated_at": 1797299642178,
         "verify_jwt": true,
-        "version": 61
+        "version": 62
       },
       {
         "created_at": 1785935866015,
@@ -359,9 +359,9 @@
         "name": "alert-dispatcher",
         "slug": "alert-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1797293681032,
+        "updated_at": 1797299644337,
         "verify_jwt": true,
-        "version": 49
+        "version": 50
       },
       {
         "created_at": 1785935869432,
@@ -371,9 +371,9 @@
         "name": "check-approval-escalations",
         "slug": "check-approval-escalations",
         "status": "ACTIVE",
-        "updated_at": 1797293684115,
+        "updated_at": 1797299646558,
         "verify_jwt": true,
-        "version": 53
+        "version": 54
       },
       {
         "created_at": 1785935872814,
@@ -383,9 +383,9 @@
         "name": "check-cotacao-followup",
         "slug": "check-cotacao-followup",
         "status": "ACTIVE",
-        "updated_at": 1797293687240,
+        "updated_at": 1797299648739,
         "verify_jwt": true,
-        "version": 53
+        "version": 54
       },
       {
         "created_at": 1785935876556,
@@ -395,9 +395,9 @@
         "name": "check-expiry-alerts",
         "slug": "check-expiry-alerts",
         "status": "ACTIVE",
-        "updated_at": 1797293690284,
+        "updated_at": 1797299650842,
         "verify_jwt": true,
-        "version": 51
+        "version": 52
       },
       {
         "created_at": 1785935879464,
@@ -407,9 +407,9 @@
         "name": "check-sla-alerts",
         "slug": "check-sla-alerts",
         "status": "ACTIVE",
-        "updated_at": 1797293693249,
+        "updated_at": 1797299652961,
         "verify_jwt": true,
-        "version": 53
+        "version": 54
       },
       {
         "created_at": 1796537212513,
@@ -419,21 +419,21 @@
         "name": "cotacao-followup-request",
         "slug": "cotacao-followup-request",
         "status": "ACTIVE",
-        "updated_at": 1797293696336,
+        "updated_at": 1797299655123,
         "verify_jwt": true,
-        "version": 14
+        "version": 15
       },
       {
         "created_at": 1785935910356,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/dependency-health/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/dependency-health/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1797293699190,
+        "updated_at": 1797301795269,
         "verify_jwt": false,
-        "version": 111
+        "version": 114
       },
       {
         "created_at": 1795210713630,
@@ -455,9 +455,9 @@
         "name": "erp-sync",
         "slug": "erp-sync",
         "status": "ACTIVE",
-        "updated_at": 1797059091065,
+        "updated_at": 1797299661116,
         "verify_jwt": true,
-        "version": 58
+        "version": 59
       },
       {
         "created_at": 1795374141517,
@@ -467,9 +467,9 @@
         "name": "escalate-solicitacao",
         "slug": "escalate-solicitacao",
         "status": "ACTIVE",
-        "updated_at": 1797293706549,
+        "updated_at": 1797299663383,
         "verify_jwt": true,
-        "version": 31
+        "version": 32
       },
       {
         "created_at": 1796985734540,
@@ -479,9 +479,9 @@
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1797293709980,
+        "updated_at": 1797303307859,
         "verify_jwt": false,
-        "version": 19
+        "version": 23
       },
       {
         "created_at": 1785935927495,
@@ -503,9 +503,9 @@
         "name": "fiscal-orchestrator",
         "slug": "fiscal-orchestrator",
         "status": "ACTIVE",
-        "updated_at": 1797059097411,
+        "updated_at": 1797299669719,
         "verify_jwt": true,
-        "version": 59
+        "version": 60
       },
       {
         "created_at": 1785935858385,
@@ -527,9 +527,9 @@
         "name": "guided-buying-ai",
         "slug": "guided-buying-ai",
         "status": "ACTIVE",
-        "updated_at": 1797059100582,
+        "updated_at": 1797299674419,
         "verify_jwt": true,
-        "version": 62
+        "version": 63
       },
       {
         "created_at": 1794580652434,
@@ -599,9 +599,9 @@
         "name": "process-solicitacao-neural",
         "slug": "process-solicitacao-neural",
         "status": "ACTIVE",
-        "updated_at": 1797059110080,
+        "updated_at": 1797299685401,
         "verify_jwt": true,
-        "version": 49
+        "version": 50
       },
       {
         "created_at": 1795005314879,
@@ -617,15 +617,15 @@
       },
       {
         "created_at": 1785935851193,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-receive/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/punchout-receive/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1797293737159,
+        "updated_at": 1797301795269,
         "verify_jwt": false,
-        "version": 99
+        "version": 102
       },
       {
         "created_at": 1785935848102,
@@ -641,15 +641,15 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1797293742661,
+        "updated_at": 1797301795269,
         "verify_jwt": false,
-        "version": 80
+        "version": 83
       },
       {
         "created_at": 1785935914012,
@@ -665,15 +665,15 @@
       },
       {
         "created_at": 1785935900512,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/scim-v2/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/scim-v2/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1797293747924,
+        "updated_at": 1797301795269,
         "verify_jwt": false,
-        "version": 105
+        "version": 108
       },
       {
         "created_at": 1796961668003,
@@ -695,45 +695,45 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1797293752669,
+        "updated_at": 1797299701167,
         "verify_jwt": true,
-        "version": 60
+        "version": 61
       },
       {
         "created_at": 1797010584152,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-cadastros-singu/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1797293755659,
+        "updated_at": 1797301795269,
         "verify_jwt": false,
-        "version": 39
+        "version": 44
       },
       {
         "created_at": 1797026436469,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-produtos-gifts/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1797293758707,
+        "updated_at": 1797301795269,
         "verify_jwt": false,
-        "version": 22
+        "version": 25
       },
       {
         "created_at": 1794580657952,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-api/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/spot-api/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1797293761587,
+        "updated_at": 1797301795269,
         "verify_jwt": false,
-        "version": 99
+        "version": 102
       },
       {
         "created_at": 1785935930982,
@@ -755,9 +755,9 @@
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1797059131495,
+        "updated_at": 1797299714247,
         "verify_jwt": false,
-        "version": 57
+        "version": 58
       },
       {
         "created_at": 1785935906684,
@@ -767,21 +767,21 @@
         "name": "telemetry",
         "slug": "telemetry",
         "status": "ACTIVE",
-        "updated_at": 1797059133342,
+        "updated_at": 1797299716568,
         "verify_jwt": false,
-        "version": 59
+        "version": 60
       },
       {
         "created_at": 1785935896372,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-authenticate/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/webauthn-authenticate/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1797293770847,
+        "updated_at": 1797301795269,
         "verify_jwt": false,
-        "version": 97
+        "version": 100
       },
       {
         "created_at": 1785935893295,
@@ -803,9 +803,9 @@
         "name": "weekly-report",
         "slug": "weekly-report",
         "status": "ACTIVE",
-        "updated_at": 1797293775687,
+        "updated_at": 1797299722641,
         "verify_jwt": true,
-        "version": 49
+        "version": 50
       },
       {
         "created_at": 1785935890032,
@@ -815,9 +815,9 @@
         "name": "weekly-summary-report",
         "slug": "weekly-summary-report",
         "status": "ACTIVE",
-        "updated_at": 1797293778553,
+        "updated_at": 1797299724804,
         "verify_jwt": true,
-        "version": 49
+        "version": 50
       },
       {
         "created_at": 1785935834498,
@@ -827,9 +827,9 @@
         "name": "workflow-engine",
         "slug": "workflow-engine",
         "status": "ACTIVE",
-        "updated_at": 1797059140924,
+        "updated_at": 1797299727154,
         "verify_jwt": true,
-        "version": 61
+        "version": 62
       },
       {
         "created_at": 1794580660511,
@@ -13399,6 +13399,32 @@
         "schema": "public",
         "table": "pedidos",
         "type": "text"
+      },
+      {
+        "comment": "Quando o Estoki aprovou a triagem do material desta OC (triagem.ok, evento 22). RN-21/DD-48.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "triagem_ok_em",
+        "nullable": true,
+        "position": 29,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Ultima triagem recebida do Estoki: resultado, liberacao, quantidades e ids da triagem/lote. Prova na OC.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "triagem_resumo",
+        "nullable": true,
+        "position": 30,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "jsonb"
       },
       {
         "comment": null,
@@ -42752,6 +42778,36 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Recebe triagem.ok do Estoki: registra a triagem na OC, leva o pedido a entregue/parcial e libera a parcela triagem_aprovada quando a liberacao e total (RN-21/DD-48). Idempotente por evento_id.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "f4f846bcd5bd4a17",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_triagem_ok",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_alert_id uuid, _note text",
         "callers": {
           "code": [
@@ -61630,6 +61686,12 @@
         "statements": 6,
         "statements_sha": "4db4ae9bc7418ab7",
         "version": "20261214192000"
+      },
+      {
+        "name": "triagem_ok_libera_parcela_do_fabricado",
+        "statements": 7,
+        "statements_sha": "03ee57738cfe1e41",
+        "version": "20261215100000"
       }
     ],
     "policies": [

@@ -45,6 +45,8 @@
 | 26 | `currency` | `character(3)` | não | `'BRL'::bpchar` |  |  |
 | 27 | `producao_inicio_em` | `timestamp with time zone` | sim |  |  | RB-013/B5: de quando conta o prazo de producao. Aceite do fornecedor; se a OC foi paga antes (entrada confirmada pelo Finance), a confirmacao do pagamento. O primeiro marco vale: quem grava use COALESCE. |
 | 28 | `producao_inicio_origem` | `text` | sim |  |  | RB-013/B5: aceite_fornecedor \| pagamento_confirmado. |
+| 29 | `triagem_ok_em` | `timestamp with time zone` | sim |  |  | Quando o Estoki aprovou a triagem do material desta OC (triagem.ok, evento 22). RN-21/DD-48. |
+| 30 | `triagem_resumo` | `jsonb` | sim |  |  | Ultima triagem recebida do Estoki: resultado, liberacao, quantidades e ids da triagem/lote. Prova na OC. |
 
 
 ## Constraints
