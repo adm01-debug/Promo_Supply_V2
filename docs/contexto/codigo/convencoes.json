@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(zapp): colaborador enderecado por e-mail do DP e falha do canal no log (#1215)",
    "feat(supply): avisa colaborador e gerencia pelo Zapp Web V2 (#1213)",
    "fix(admin): regras SoD leem os papéis do enum do banco (#1212)",
    "chore(db): resgata o DDL de baseline SECURITY DEFINER e da FK de produto_personalizacoes (#1196, #1197) (#1209)",
-   "fix(cron): vigia alerta job ativo que parou de disparar (resgata #1137) (#1186)",
-   "fix(seguranca): fecha EXECUTE de anon/authenticated na porta de escrita do espelho do Singu (#1199)"
+   "fix(cron): vigia alerta job ativo que parou de disparar (resgata #1137) (#1186)"
   ]
  },
  "pr_template": null,

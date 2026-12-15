@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b00baee87d480676c5f1243fd4a0ee4a61982c44",
+  "commit": "53663a48236dcd236de5830878b71fe3d4cf7356",
   "branch": "main",
-  "data_commit": "2026-12-14T21:13:46-03:00",
+  "data_commit": "2026-12-14T22:45:17-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "53663a4",
+    "data": "2026-12-14",
+    "assunto": "fix(zapp): colaborador enderecado por e-mail do DP e falha do canal no log (#1215)"
+   },
    {
     "sha": "b00baee",
     "data": "2026-12-14",
@@ -126,11 +131,6 @@
     "sha": "a8db52a",
     "data": "2026-12-13",
     "assunto": "docs(pendencias): revalida docs/prod-readiness botoes e mocks (#1176)"
-   },
-   {
-    "sha": "53a3ede",
-    "data": "2026-12-13",
-    "assunto": "docs(pendencias): alcada DD-135 e usada como rotulo em producao (#1175)"
    }
   ],
   "arquivos_mudados_7d": 442,
@@ -148,11 +148,11 @@
     "mudancas": 83
    },
    {
-    "pasta": "src/features/layout",
-    "mudancas": 79
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 82
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "src/features/layout",
     "mudancas": 79
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2209,
   "arquivos_codigo": 1382,
-  "linhas_codigo": 255639,
+  "linhas_codigo": 255769,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -496,7 +496,7 @@
   },
   "supabase/functions": {
    "arquivos": 186,
-   "linhas": 30296
+   "linhas": 30426
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -662,7 +662,7 @@
   }
  ],
  "qualidade": {
-  "any": 233,
+  "any": 234,
   "console_log": 104,
   "ts_ignore": 0,
   "eslint_disable": 1,

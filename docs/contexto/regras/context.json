@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b00baee87d480676c5f1243fd4a0ee4a61982c44",
+  "sha": "53663a48236dcd236de5830878b71fe3d4cf7356",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 00:28 UTC",
+  "generated_at": "2026-12-15 02:11 UTC",
   "files_total": 2210,
   "code_files": 2018,
-  "code_lines": 323223,
+  "code_lines": 323353,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "790f0428ca69c3f2",
+ "facts_hash": "81bc32f36281812b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41698,7 +41698,7 @@
   {
    "module": "supabase/functions",
    "files": 186,
-   "lines": 30296,
+   "lines": 30426,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -41784,7 +41784,7 @@
     "xbz_crypto.ts: encryptSecret, decryptSecret, maskSecret",
     "xbz_pedido_map.ts: XbzPedidoRow, mapPedido, normalizePedidos",
     "xbz_portador.ts: somenteDigitos, cpfValido, normalizarPlaca, placaValida, mascararPortador, montarPortador",
-    "zappMensagens.ts: TEXTO_MAX_ZAPP, DestinoZapp, ResultadoZapp, ConfiguracaoZapp, telefoneEntregavel, configuracaoZapp",
+    "zappMensagens.ts: TEXTO_MAX_ZAPP, DestinoZapp, ResultadoZapp, ConfiguracaoZapp, telefoneEntregavel, emailEntregavel",
     "api.ts: criarHandlerApi",
     "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura",
     "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro",
@@ -52354,6 +52354,10 @@
    {
     "file": "supabase/functions/_shared/logLevel.ts",
     "text": "M-02: o `tenantId` do corpo é apenas uma confirmação. Só é aceito se"
+   },
+   {
+    "file": "supabase/functions/_shared/notifications.ts",
+    "text": "* Resultado do WhatsApp nao pode ser engolido: se o aviso do Zapp falhou, o"
    },
    {
     "file": "supabase/functions/_shared/notifications.ts",
@@ -92972,11 +92976,19 @@
    },
    {
     "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "emailEntregavel: aceita e-mail e recusa o que nao e e-mail"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "enviarPeloZapp: e-mail invalido nao chega na rede"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
     "name": "configuracaoZapp: sem https ou com segredo curto o canal esta desligado"
    },
    {
     "file": "supabase/functions/_shared/zappMensagens.test.ts",
-    "name": "corpoDoEnvio: pessoa usa recipients, grupo usa group_keys"
+    "name": "corpoDoEnvio: colaborador vai por e-mail, grupo por group_keys"
    },
    {
     "file": "supabase/functions/_shared/zappMensagens.test.ts",
@@ -93004,7 +93016,15 @@
    },
    {
     "file": "supabase/functions/_shared/zappMensagens.test.ts",
-    "name": "avisarColaboradorPeloZapp: prioridade baixa e colaborador sem telefone nao enviam"
+    "name": "avisarColaboradorPeloZapp: prioridade baixa e colaborador sem e-mail nao enviam"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "avisarColaboradorPeloZapp: telefone do Supply nao e usado mesmo quando existe"
+   },
+   {
+    "file": "supabase/functions/_shared/zappMensagens.test.ts",
+    "name": "enviarPeloZapp: 400 do Zapp vira destinatario nao resolvido no espelho do DP"
    },
    {
     "file": "supabase/functions/_shared/zappMensagens.test.ts",
@@ -153249,7 +153269,7 @@
   },
   "supabase/functions/_shared/notifications.ts": {
    "path": "supabase/functions/_shared/notifications.ts",
-   "lines": 220,
+   "lines": 245,
    "exports": [
     "interface NotificationTarget",
     "interface NotificationResult",
@@ -153312,6 +153332,7 @@
     "SUPABASE_URL"
    ],
    "rule_comments": [
+    "* Resultado do WhatsApp nao pode ser engolido: se o aviso do Zapp falhou, o",
     "Etapa 021: mesma regra da versao unitaria -- link invalido cai, alerta fica.",
     "* Nunca lanca. Push e um canal secundario: falhar aqui nao pode derrubar a"
    ],
@@ -154031,34 +154052,40 @@
   },
   "supabase/functions/_shared/zappMensagens.test.ts": {
    "path": "supabase/functions/_shared/zappMensagens.test.ts",
-   "lines": 178,
+   "lines": 240,
    "is_test": true,
    "errors": [
-    "nao deveria chamar"
+    "nao deveria chamar",
+    "nenhum destinatario resolvido"
    ],
    "tests": [
     "telefoneEntregavel: aceita E.164 e recusa o que nao e numero",
+    "emailEntregavel: aceita e-mail e recusa o que nao e e-mail",
+    "enviarPeloZapp: e-mail invalido nao chega na rede",
     "configuracaoZapp: sem https ou com segredo curto o canal esta desligado",
-    "corpoDoEnvio: pessoa usa recipients, grupo usa group_keys",
+    "corpoDoEnvio: colaborador vai por e-mail, grupo por group_keys",
     "enviarPeloZapp: sem configuracao devolve aguardar, nunca chama a rede",
     "enviarPeloZapp: envia segredo no header e le delivered",
     "enviarPeloZapp: http de erro e texto grande viram falha silenciosa",
     "enviarPeloZapp: duplicate sem delivered ainda conta como nao reenviado",
     "enviarParaGrupo: sem ZAPP_GRUPO_<PROPOSITO> fica aguardando",
     "prioridadesZapp: padrao e critical/urgent, ajustavel por env",
-    "avisarColaboradorPeloZapp: prioridade baixa e colaborador sem telefone nao enviam",
+    "avisarColaboradorPeloZapp: prioridade baixa e colaborador sem e-mail nao enviam",
+    "avisarColaboradorPeloZapp: telefone do Supply nao e usado mesmo quando existe",
+    "enviarPeloZapp: 400 do Zapp vira destinatario nao resolvido no espelho do DP",
     "avisarColaboradorPeloZapp: escalonamento critico chega no WhatsApp do colaborador"
    ]
   },
   "supabase/functions/_shared/zappMensagens.ts": {
    "path": "supabase/functions/_shared/zappMensagens.ts",
-   "lines": 216,
+   "lines": 246,
    "exports": [
     "const TEXTO_MAX_ZAPP",
     "type DestinoZapp",
     "type ResultadoZapp",
     "interface ConfiguracaoZapp",
     "function telefoneEntregavel",
+    "function emailEntregavel",
     "function configuracaoZapp",
     "function corpoDoEnvio",
     "function enviarPeloZapp",
@@ -154075,8 +154102,8 @@
    ],
    "table_cols": {
     "profiles": [
+     "email",
      "full_name",
-     "phone",
      "user_id"
     ]
    },
@@ -156410,7 +156437,7 @@
   },
   "supabase/functions/escalate-solicitacao/index.ts": {
    "path": "supabase/functions/escalate-solicitacao/index.ts",
-   "lines": 252,
+   "lines": 265,
    "tables": [
     {
      "table": "solicitacoes",
@@ -163068,10 +163095,22 @@
   }
  },
  "git": {
-  "sha": "b00baee87d480676c5f1243fd4a0ee4a61982c44",
+  "sha": "53663a48236dcd236de5830878b71fe3d4cf7356",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "53663a4",
+    "date": "2026-12-14",
+    "author": "adm01-debug",
+    "subject": "fix(zapp): colaborador enderecado por e-mail do DP e falha do canal no log (#1215)",
+    "files": [
+     "supabase/functions/_shared/notifications.ts",
+     "supabase/functions/_shared/zappMensagens.test.ts",
+     "supabase/functions/_shared/zappMensagens.ts",
+     "supabase/functions/escalate-solicitacao/index.ts"
+    ]
+   },
    {
     "sha": "b00baee",
     "date": "2026-12-14",
@@ -163353,21 +163392,28 @@
     "files": [
      "deploy_edge_functions_promo_supply.sh"
     ]
-   },
-   {
-    "sha": "417f864",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(ledger): registrar kit de animacao orfao, hooks de formulario e limpeza de 14/12 (#1170)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
-    17
+    16
+   ],
+   [
+    "supabase/functions/_shared/notifications.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/zappMensagens.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/zappMensagens.ts",
+    2
+   ],
+   [
+    "supabase/functions/escalate-solicitacao/index.ts",
+    2
    ],
    [
     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
@@ -163375,22 +163421,6 @@
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    1
-   ],
-   [
-    "supabase/functions/_shared/notifications.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/zappMensagens.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/zappMensagens.ts",
-    1
-   ],
-   [
-    "supabase/functions/escalate-solicitacao/index.ts",
     1
    ],
    [

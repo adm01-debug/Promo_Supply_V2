@@ -4849,11 +4849,11 @@
   {
    "arquivo": "supabase/functions/_shared/zappMensagens.test.ts",
    "tipo": "unit",
-   "linhas": 178,
+   "linhas": 240,
    "testa": [
     "supabase/functions/_shared/zappMensagens.ts"
    ],
-   "casos": 11
+   "casos": 15
   },
   {
    "arquivo": "supabase/functions/admin-usuarios/acoes_test.ts",

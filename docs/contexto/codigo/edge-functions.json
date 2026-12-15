@@ -618,7 +618,7 @@
    "nome": "escalate-solicitacao",
    "entrada": "supabase/functions/escalate-solicitacao/index.ts",
    "arquivos": 2,
-   "linhas": 380,
+   "linhas": 393,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
