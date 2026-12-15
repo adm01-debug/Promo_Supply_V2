@@ -8,6 +8,8 @@ set -euo pipefail
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAIZ="$(cd "$AQUI/../../.." && pwd)"
 MIG="$RAIZ/supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql"
+MIG2="$RAIZ/supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql"
+ROLLBACK2="$RAIZ/supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
 ROLLBACK="$RAIZ/supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql"
 
 if [ -z "${PGBIN:-}" ]; then
@@ -55,11 +57,22 @@ SQL
 psql_ -f "$TMP/matrizes.sql"
 
 psql_ -f "$MIG"
-echo "--- reaplicando a migration (idempotencia)"
+psql_ -f "$MIG2"
+echo "--- reaplicando as migrations (idempotencia)"
 psql_ -f "$MIG"
+psql_ -f "$MIG2"
 echo "--- testes"
 psql_ -f "$AQUI/triagem_ok.test.sql"
-echo "--- rollback e nova aplicacao"
+echo "--- rollback da correcao (volta o corpo anterior) e prova de que nada foi apagado"
+psql_ -c "INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em)
+          VALUES (gen_random_uuid(), 'triagem.ok', 'estoki', now());" >/dev/null
+psql_ -f "$ROLLBACK2"
+psql_ -c "DO \$\$ BEGIN
+  IF position('v_alvo' in pg_get_functiondef('public.registrar_triagem_ok(uuid,text,timestamptz,jsonb,jsonb)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'rollback da correcao nao restaurou o corpo anterior';
+  END IF;
+END \$\$;"
+echo "--- rollback da feature (antigo) preserva evento_inbox"
 psql_ -f "$ROLLBACK"
 psql_ -c "DO \$\$ BEGIN
   IF to_regprocedure('public.registrar_triagem_ok(uuid,text,timestamptz,jsonb,jsonb)') IS NOT NULL THEN
@@ -70,6 +83,11 @@ psql_ -c "DO \$\$ BEGIN
                 AND column_name IN ('triagem_ok_em', 'triagem_resumo')) THEN
     RAISE EXCEPTION 'rollback nao removeu as colunas';
   END IF;
+  IF (SELECT count(*) FROM public.evento_inbox WHERE tipo = 'triagem.ok') = 0 THEN
+    RAISE EXCEPTION 'rollback apagou linhas de evento_inbox (regra: nada e apagado)';
+  END IF;
 END \$\$;"
+echo "--- reaplicando tudo depois do rollback"
 psql_ -f "$MIG"
+psql_ -f "$MIG2"
 echo "triagem.ok SQL: OK"
