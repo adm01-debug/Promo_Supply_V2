@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0810c7cddf182120eb68ee2a5a8abbdb96046b34",
+  "sha": "633f2c2be07cc95b5ae1b36f6fc52f64fa438d8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 12:44 UTC",
+  "generated_at": "2026-12-15 16:05 UTC",
   "files_total": 2259,
   "code_files": 2063,
-  "code_lines": 331814,
+  "code_lines": 331904,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ff1bdded0e73603c",
+ "facts_hash": "3bceb227e1e9fc1d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -3004,6 +3004,13 @@
      },
      {
       "name": "organization_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "parcela_retida_em",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -24361,6 +24368,17 @@
     "raises": [],
     "tables": []
    },
+   "fechar_ocorrencia_fornecedor": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "hook_password_verification_attempt": {
     "args": "",
     "returns": "?",
@@ -24406,6 +24424,17 @@
     "tables": []
    },
    "registrar_falha_arquivo_comprovante": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_ocorrencia_aberta": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -41881,7 +41910,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 10582,
+   "lines": 10672,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -104462,6 +104491,17 @@
     "raises": [],
     "tables": []
    },
+   "fechar_ocorrencia_fornecedor": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "hook_password_verification_attempt": {
     "args": "",
     "returns": "?",
@@ -104507,6 +104547,17 @@
     "tables": []
    },
    "registrar_falha_arquivo_comprovante": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_ocorrencia_aberta": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -119952,13 +120003,6 @@
      "src/components/compras/scorecard/supplierScorecardData.ts",
      "src/hooks/useSupplierQualification.ts",
      "src/pages/portal-fornecedor/portalFornecedorData.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `registrar_ocorrencia_aberta` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/eventos-inbox/index.ts"
     ]
    },
    {
@@ -140821,7 +140865,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10521,
+   "lines": 10611,
    "exports": [
     "type Json",
     "type Database",
@@ -166064,10 +166108,19 @@
   }
  },
  "git": {
-  "sha": "0810c7cddf182120eb68ee2a5a8abbdb96046b34",
+  "sha": "633f2c2be07cc95b5ae1b36f6fc52f64fa438d8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "633f2c2",
+    "date": "2026-12-15",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1240)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "0810c7c",
     "date": "2026-12-15",
@@ -166426,25 +166479,20 @@
     "files": [
      "docs/pendencias/_indice.md"
     ]
-   },
-   {
-    "sha": "14b2205",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): mapa dos 12 alertas abertos e tres rodadas do Singu (#1205)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/pendencias/_indice.md",
-    6
-   ],
-   [
     "supabase/functions/eventos-inbox/index.ts",
     5
+   ],
+   [
+    "docs/pendencias/_indice.md",
+    5
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
@@ -166457,10 +166505,6 @@
    [
     ".github/workflows/main.yml",
     3
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    2
    ],
    [
     "supabase/functions/eventos-inbox/triagemOk.ts",

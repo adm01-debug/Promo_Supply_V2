@@ -12685,6 +12685,7 @@
     "observacoes": "string | null",
     "organization_id": "string | null",
     "parcela": "number | null",
+    "parcela_retida_em": "string | null",
     "pedido_id": "string | null",
     "percentual": "number | null",
     "prioridade": "string | null",
@@ -12695,9 +12696,7 @@
     "valor_pago": "number | null"
    },
    "drift": {
-    "so_na_migration": [
-     "parcela_retida_em"
-    ],
+    "so_na_migration": [],
     "so_no_types": [
      "tenant_id"
     ]
@@ -13385,6 +13384,29 @@
     "pedido_id->pedidos"
    ],
    "criada_em": "20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+   "colunas_types": {
+    "aberta_em": "string",
+    "champions_item_id": "string | null",
+    "champions_pedido_id": "string | null",
+    "detalhes": "NonNullable<Json>",
+    "evento_id": "string | null",
+    "id": "string",
+    "motivo": "string",
+    "ocorrencia_id": "string",
+    "origem": "string",
+    "pedido_id": "string",
+    "quantidade_divergente": "number | null",
+    "recebida_em": "string",
+    "resolucao": "string | null",
+    "resolvida_em": "string | null",
+    "resolvida_por": "string | null",
+    "singu_fornecedor_id": "string | null",
+    "tenant_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
