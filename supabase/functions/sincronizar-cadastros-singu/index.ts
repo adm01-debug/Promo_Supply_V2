@@ -29,6 +29,8 @@ const CONCORRENCIA_SINGU = 2;
 const LOTE_ESCRITA = 200;
 /** Teto de seguranca: o Singu tem 754 fornecedores hoje; 20 paginas e folga. */
 const MAX_PAGINAS = 20;
+/** Tentativas por pagina quando o Singu devolve 5xx/429 (timeout do lado dele). */
+const TENTATIVAS_SINGU = 3;
 
 interface EmpresaLote {
   singu_company_id: string;
@@ -65,6 +67,7 @@ async function consultarSingu(
   singu: ChamadaSingu,
   table: string,
   from: number,
+  tentativa = 1,
 ): Promise<{ data: Record<string, unknown>[]; count: number | null }> {
   const res = await fetch(`${singu.url}/functions/v1/external-data`, {
     method: "POST",
@@ -93,6 +96,15 @@ async function consultarSingu(
 
   if (!res.ok) {
     const detalhe = await res.text();
+    // O Singu responde devagar e estoura o proprio `statement_timeout` (~23s) de
+    // vez em quando: medido em 14/12/2026, duas chamadas seguidas voltaram 500 e a
+    // rodada inteira morreu antes de qualquer escrita. 5xx/429 ai e transitorio,
+    // entao repete antes de desistir; 4xx (chave/allowlist) nao melhora repetindo.
+    const transitorio = res.status >= 500 || res.status === 429;
+    if (transitorio && tentativa < TENTATIVAS_SINGU) {
+      await new Promise((espera) => setTimeout(espera, 1500 * tentativa));
+      return consultarSingu(singu, table, from, tentativa + 1);
+    }
     throw new Error(`Singu external-data ${res.status}: ${detalhe.slice(0, 300)}`);
   }
 
@@ -150,6 +162,38 @@ Deno.serve(async (req) => {
   });
   let tenantId = "";
   let organizationId = "";
+
+  /**
+   * Grava a trilha em `audit_logs`. O insert precisa de duas tentativas porque
+   * `metadata` e jsonb e, em 14/12/2026, a trilha de falha voltou
+   * `22P02 invalid input syntax for type bytea` (string que "parece" JSON objeto
+   * dentro do jsonb) e a rodada ficou sem registro nenhum. A mensagem completa ja
+   * vai em `entity_description` (text, aceita qualquer conteudo), entao o segundo
+   * insert leva so `sucesso`/`request_id`: trilha nunca pode se perder por formato.
+   */
+  const gravarTrilhaSingu = async (trilha: {
+    entity_description: string;
+    metadata: Record<string, unknown>;
+  }): Promise<string | null> => {
+    const linha = {
+      tenant_id: tenantId,
+      organization_id: organizationId || null,
+      action_type: "update",
+      entity_type: "fornecedor",
+      entity_id: "espelho_singu",
+      entity_description: trilha.entity_description.slice(0, 1000),
+    };
+
+    const { error } = await supabase.from("audit_logs").insert({ ...linha, metadata: trilha.metadata });
+    if (!error) return null;
+
+    const { error: erroSeguro } = await supabase.from("audit_logs").insert({
+      ...linha,
+      metadata: { sucesso: trilha.metadata.sucesso, request_id: trilha.metadata.request_id },
+    });
+    if (erroSeguro) return `${error.message}; retentativa: ${erroSeguro.message}`;
+    return null;
+  };
 
   try {
     // ── Autorizacao: service role ou chave de cron no Vault ──
@@ -342,13 +386,8 @@ Deno.serve(async (req) => {
         ? `Singu respondeu ${totalSingu} empresas, mas nenhuma voltou com is_supplier=true`
         : "leitura do Singu voltou vazia";
       try {
-        const { error: erroTrilha } = await supabase.from("audit_logs").insert({
-          tenant_id: tenantId,
-          organization_id: organizationId || null,
-          action_type: "update",
-          entity_type: "fornecedor",
-          entity_id: "espelho_singu",
-          entity_description: `Espelho de fornecedores do Singu nao foi atualizado: ${motivo}`.slice(0, 1000),
+        const erroTrilha = await gravarTrilhaSingu({
+          entity_description: `Espelho de fornecedores do Singu nao foi atualizado: ${motivo}`,
           metadata: {
             sucesso: false,
             motivo: "nada_lido",
@@ -357,7 +396,7 @@ Deno.serve(async (req) => {
             request_id: requestId,
           },
         });
-        if (erroTrilha) log.warn("nao foi possivel gravar a rodada vazia em audit_logs", { error: erroTrilha.message });
+        if (erroTrilha) log.warn("nao foi possivel gravar a rodada vazia em audit_logs", { error: erroTrilha });
 
         // `alert-dispatcher` so faz fan-out de HIGH/CRITICAL; um alerta aberto por vez
         // evita que a rodada diaria vire spam enquanto o problema nao for corrigido.
@@ -391,12 +430,7 @@ Deno.serve(async (req) => {
     // `tenant_id` NOT NULL; esta rotina ainda gravava `action`/`description`, que
     // nao existem mais — a trilha de sucesso falhava em silencio (so um warn no
     // log da edge). Corrigido para o contrato atual.
-    const { error: erroAuditoria } = await supabase.from("audit_logs").insert({
-      tenant_id: tenantId,
-      organization_id: organizationId || null,
-      action_type: "update",
-      entity_type: "fornecedor",
-      entity_id: "espelho_singu",
+    const erroAuditoria = await gravarTrilhaSingu({
       entity_description:
         `Espelho de fornecedores do Singu: ${acumulado.inseridos} novos, ${acumulado.atualizados} atualizados, ${acumulado.inativados} inativados`,
       metadata: {
@@ -409,7 +443,7 @@ Deno.serve(async (req) => {
         request_id: requestId,
       },
     });
-    if (erroAuditoria) log.warn("nao foi possivel gravar audit_logs", { error: erroAuditoria.message });
+    if (erroAuditoria) log.warn("nao foi possivel gravar audit_logs", { error: erroAuditoria });
 
     return json({ ...acumulado, lidas: lote.length, total_singu: totalSingu, duracao_ms: duracaoMs }, 200, cors);
   } catch (err) {
@@ -421,16 +455,11 @@ Deno.serve(async (req) => {
     // fresco. Medido em 2026-12-12: 2 das 4 rodadas do dia voltaram 500 por
     // `statement_timeout` no Singu e `audit_logs` nao registrou nada.
     if (tenantId) {
-      const { error: erroAuditoria } = await supabase.from("audit_logs").insert({
-        tenant_id: tenantId,
-        organization_id: organizationId || null,
-        action_type: "update",
-        entity_type: "fornecedor",
-        entity_id: "espelho_singu",
-        entity_description: `Sincronizacao do Singu falhou: ${mensagem}`.slice(0, 1000),
-        metadata: { sucesso: false, erro: mensagem.slice(0, 1000), request_id: requestId },
+      const erroAuditoria = await gravarTrilhaSingu({
+        entity_description: `Sincronizacao do Singu falhou: ${mensagem}`,
+        metadata: { sucesso: false, erro: mensagem, request_id: requestId },
       });
-      if (erroAuditoria) log.warn("nao foi possivel gravar a falha em audit_logs", { error: erroAuditoria.message });
+      if (erroAuditoria) log.warn("nao foi possivel gravar a falha em audit_logs", { error: erroAuditoria });
     }
 
     return json({ error: "Sincronizacao falhou", detalhe: mensagem }, 500, cors);
