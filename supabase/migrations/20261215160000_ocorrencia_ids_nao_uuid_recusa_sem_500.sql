@@ -178,19 +178,11 @@ BEGIN
   END IF;
 
 
-  v_def := regexp_replace(
+  v_def := replace(
     v_def,
-    E'v_pedido_id := nullif\\(btrim\\(coalesce\\(p_ids ->> ''supply_pedido_compra_id'', ''''\\)\\), ''''\\)\\)::uuid;',
-    'v_pedido_id_text := nullif(btrim(coalesce(p_ids ->> ''supply_pedido_compra_id'', '''')), '''');',
-    'g'
+    'v_pedido_id := nullif(btrim(coalesce(p_ids ->> ''supply_pedido_compra_id'', '''')), '''')::uuid;',
+    'v_pedido_id_text := nullif(btrim(coalesce(p_ids ->> ''supply_pedido_compra_id'', '''')), '''');'
   );
-  v_def := regexp_replace(
-    v_def,
-    E'v_pedido_id := nullif\\(btrim\\(coalesce\\(p_ids ->> ''supply_pedido_compra_id'', ''''\\)\\), ''''\\)\\)::text;',
-    'v_pedido_id_text := nullif(btrim(coalesce(p_ids ->> ''supply_pedido_compra_id'', '''')), '''');',
-    'g'
-  );
-
   IF position('v_pedido_id_text :=' in v_def) = 0 THEN
     RAISE EXCEPTION 'nao localizei o cast de supply_pedido_compra_id em registrar_triagem_ok; nada foi alterado.';
   END IF;
