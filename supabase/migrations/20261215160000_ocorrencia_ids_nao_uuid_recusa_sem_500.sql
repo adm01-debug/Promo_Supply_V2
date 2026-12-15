@@ -168,28 +168,45 @@ BEGIN
     RAISE EXCEPTION 'registrar_triagem_ok(uuid,text,timestamptz,jsonb,jsonb) nao existe: aplique 20261215103000 antes.';
   END IF;
 
-  IF position('::uuid' in v_def) = 0 THEN
+  -- O corpo vigente ja foi corrigido por esta migration (ou ja nasceu sem o defeito).
+  IF position('v_pedido_id_text' in v_def) > 0 THEN
     RETURN;
+  END IF;
+
+  IF position('(p_ids ->> ''supply_pedido_compra_id'')' in v_def) = 0 THEN
+    RAISE EXCEPTION 'registrar_triagem_ok nao le supply_pedido_compra_id; corpo inesperado, nada foi alterado.';
+  END IF;
+
+  v_def := regexp_replace(
+    v_def,
+    E'v_pedido_id := nullif\\(btrim\\(coalesce\\(p_ids ->> ''supply_pedido_compra_id'', ''''\\)\\), ''''\\)\\)::uuid;',
+    'v_pedido_id_text := nullif(btrim(coalesce(p_ids ->> ''supply_pedido_compra_id'', '''')), '''');',
+    'g'
+  );
+  v_def := regexp_replace(
+    v_def,
+    E'v_pedido_id := nullif\\(btrim\\(coalesce\\(p_ids ->> ''supply_pedido_compra_id'', ''''\\)\\), ''''\\)\\)::text;',
+    'v_pedido_id_text := nullif(btrim(coalesce(p_ids ->> ''supply_pedido_compra_id'', '''')), '''');',
+    'g'
+  );
+
+  IF position('v_pedido_id_text :=' in v_def) = 0 THEN
+    RAISE EXCEPTION 'nao localizei o cast de supply_pedido_compra_id em registrar_triagem_ok; nada foi alterado.';
+  END IF;
+
+  v_def := replace(v_def, '  v_pedido_id uuid;', '  v_pedido_id uuid;' || chr(10) || '  v_pedido_id_text text;');
+  IF position('v_pedido_id_text text;' in v_def) = 0 THEN
+    RAISE EXCEPTION 'nao foi possivel declarar v_pedido_id_text em registrar_triagem_ok; nada foi alterado.';
   END IF;
 
   v_def := replace(
     v_def,
-    'v_pedido_id := nullif(btrim(coalesce(p_ids ->> ''supply_pedido_compra_id'', '''')), '''')::uuid;',
-    'v_pedido_id_text := nullif(btrim(coalesce(p_ids ->> ''supply_pedido_compra_id'', '''')), '''''');'
-  );
-  v_def := replace(
-    v_def,
-    'IF v_pedido_id IS NULL THEN',
-    'IF v_pedido_id_text IS NOT NULL AND lower(v_pedido_id_text) ~* ''^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'' THEN' || chr(10) ||
+    '  IF v_pedido_id IS NULL THEN',
+    '  IF v_pedido_id_text ~* ''^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'' THEN' || chr(10) ||
     '    v_pedido_id := lower(v_pedido_id_text)::uuid;' || chr(10) ||
     '  END IF;' || chr(10) ||
     '  IF v_pedido_id IS NULL THEN'
   );
-  v_def := replace(v_def, '  v_pedido_id uuid;', '  v_pedido_id uuid;' || chr(10) || '  v_pedido_id_text text;');
-
-  IF position('v_pedido_id_text text;' in v_def) = 0 THEN
-    RAISE EXCEPTION 'nao foi possivel declarar v_pedido_id_text em registrar_triagem_ok; corpo inesperado.';
-  END IF;
 
   EXECUTE v_def;
 END;
