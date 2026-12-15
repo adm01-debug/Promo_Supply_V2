@@ -4622,6 +4622,8 @@ export type Database = {
           taxa_conversao: number | null
           tenant_id: string
           transportadora: string | null
+          triagem_ok_em: string | null
+          triagem_resumo: Json | null
           updated_at: string
           valor_frete: number | null
           valor_total: number
@@ -4653,6 +4655,8 @@ export type Database = {
           taxa_conversao?: number | null
           tenant_id: string
           transportadora?: string | null
+          triagem_ok_em?: string | null
+          triagem_resumo?: Json | null
           updated_at?: string
           valor_frete?: number | null
           valor_total: number
@@ -4683,6 +4687,8 @@ export type Database = {
           taxa_conversao?: number | null
           tenant_id?: string
           transportadora?: string | null
+          triagem_ok_em?: string | null
+          triagem_resumo?: Json | null
           updated_at?: string
           valor_frete?: number | null
           valor_total?: number
@@ -9750,6 +9756,16 @@ export type Database = {
         }
         Returns: Json
       }
+      registrar_triagem_ok: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+        }
+        Returns: Json
+      }
       resolve_alert: {
         Args: { _alert_id: string; _note?: string }
         Returns: {
@@ -10109,7 +10125,14 @@ export type Database = {
       xbz_sync_watchdog: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
-      app_role: "admin" | "coordinator" | "buyer" | "finance" | "viewer"
+      app_role:
+        | "admin"
+        | "coordinator"
+        | "buyer"
+        | "finance"
+        | "viewer"
+        | "diretor"
+        | "assistente"
       audit_action_type:
         | "create"
         | "update"
@@ -10325,7 +10348,15 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "coordinator", "buyer", "finance", "viewer"],
+      app_role: [
+        "admin",
+        "coordinator",
+        "buyer",
+        "finance",
+        "viewer",
+        "diretor",
+        "assistente",
+      ],
       audit_action_type: [
         "create",
         "update",
