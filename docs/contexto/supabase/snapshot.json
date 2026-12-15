@@ -407,9 +407,9 @@
         "name": "check-sla-alerts",
         "slug": "check-sla-alerts",
         "status": "ACTIVE",
-        "updated_at": 1797299652961,
+        "updated_at": 1797319027309,
         "verify_jwt": true,
-        "version": 54
+        "version": 55
       },
       {
         "created_at": 1796537212513,

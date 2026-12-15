@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 07:44 UTC
+
+- **edge functions** alterado (1): `check-sla-alerts`
+
 ## 2026-12-15 06:30 UTC
 
 - **edge functions** alterado (1): `eventos-inbox`
