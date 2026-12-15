@@ -12,20 +12,18 @@
 --   2. cria `registrar_ocorrencia_aberta(...)`, que recebe o evento `ocorrencia.aberta@1` do
 --      Estoki, resolve a OC por supply_pedido_compra_id e abre a ocorrencia;
 --   3. cria `fechar_ocorrencia_fornecedor(...)`, pelo qual o comprador encerra a ocorrencia e,
---      se a triagem foi total e nao sobrou outra aberta, libera a parcela retida;
---   4. reescreve `registrar_triagem_ok` para NAO liberar a parcela enquanto houver ocorrencia
---      aberta na OC (antes liberava com liberacao total mesmo com ocorrencia em aberto).
+--      se a triagem foi total, a OC esta aprovada e nao sobrou outra aberta, libera a parcela retida;
+--   4. cria o gatilho `pedido_ocorrencias_segura_parcela`, que retem a parcela `triagem_aprovada`
+--      enquanto existir ocorrencia aberta na OC, qualquer que seja a ordem de chegada dos eventos.
 --
--- Ordem de chegada dos eventos nao muda o resultado do dinheiro: com liberacao parcial (o caso
--- da divergencia) o saldo nunca e liberado; e a guarda da ocorrencia cobre o caso em que o
--- Estoki manda liberacao total mas existe ocorrencia aberta. Se a ocorrencia chegar DEPOIS de um
--- saldo ja liberado, o dinheiro NAO e movido de volta por esta migration: a RPC devolve
--- `parcela_ja_liberada` e o comprador decide com o Finance (nao se estorna pagamento por evento).
+-- `registrar_triagem_ok` NAO e reescrita aqui: quem decide a liberacao da parcela pela triagem e
+-- a 20261219120000_triagem_ok_recusa_sem_aprovar_oc (liberacao total E OC ja aprovada). A retencao
+-- por ocorrencia fica no gatilho, para nao reverter aquela regra nem depender da ordem dos eventos.
 
 CREATE TABLE IF NOT EXISTS public.pedido_ocorrencias (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   tenant_id uuid NOT NULL,
-  pedido_id uuid NOT NULL REFERENCES public.pedidos(id) ON DELETE CASCADE,
+  pedido_id uuid NOT NULL REFERENCES public.pedidos(id) ON DELETE RESTRICT,
   origem text NOT NULL DEFAULT 'estoki',
   ocorrencia_id text NOT NULL,
   motivo text NOT NULL,
@@ -249,6 +247,7 @@ DECLARE
   v_oc record;
   v_abertas integer := 0;
   v_liberacao text;
+  v_status text;
   v_parcelas integer := 0;
   v_uid uuid := auth.uid();
 BEGIN
@@ -295,12 +294,16 @@ BEGIN
    WHERE o.pedido_id = v_oc.pedido_id
      AND o.resolvida_em IS NULL;
 
-  SELECT p.triagem_resumo ->> 'liberacao' INTO v_liberacao
+  SELECT p.triagem_resumo ->> 'liberacao', p.status INTO v_liberacao, v_status
     FROM public.pedidos p
    WHERE p.id = v_oc.pedido_id;
 
-  -- Sem outra ocorrencia aberta e com triagem total, o saldo do fabricado volta a sair.
-  IF v_abertas = 0 AND v_liberacao = 'total' THEN
+  -- Sem outra ocorrencia aberta, com triagem total E com a OC aprovada (mesma regra da
+  -- 20261219120000_triagem_ok_recusa_sem_aprovar_oc), o saldo do fabricado volta a sair.
+  -- OC pendente/cancelada mantem o saldo retido.
+  IF v_abertas = 0
+     AND v_liberacao = 'total'
+     AND v_status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN
     WITH liberadas AS (
       UPDATE public.pagamentos
          SET status = 'aprovado'
@@ -318,13 +321,81 @@ BEGIN
     'pedido_id', v_oc.pedido_id,
     'ocorrencias_abertas', v_abertas,
     'liberacao', v_liberacao,
+    'status_pedido', v_status,
     'parcelas_liberadas', v_parcelas
   );
 END;
 $fn$;
 
 COMMENT ON FUNCTION public.fechar_ocorrencia_fornecedor(uuid, text) IS
-  'Encerra uma ocorrencia de fornecedor e, se a OC nao tem outra aberta e a triagem foi total, libera a parcela triagem_aprovada retida (RN-34).';
+  'Encerra uma ocorrencia de fornecedor e, se a OC nao tem outra aberta, a triagem foi total e a OC esta aprovada, libera a parcela triagem_aprovada retida (RN-34).';
+
+-- ---------------------------------------------------------------------------------------------
+-- Retencao por gatilho (e nao reescrevendo registrar_triagem_ok).
+--
+-- A regra de liberacao da parcela `triagem_aprovada` pela triagem pertence a
+-- 20261219120000_triagem_ok_recusa_sem_aprovar_oc (liberacao total E OC ja aprovada). Para a
+-- ocorrencia nao reverter aquela regra nem depender da ordem dos eventos, a retencao fica aqui:
+-- sempre que uma ocorrencia abre, reabre ou fecha, o gatilho recalcula a parcela.
+--   - existe ocorrencia aberta na OC  -> a parcela volta de 'aprovado' para 'pendente';
+--   - nao existe mais e a triagem foi total com a OC aprovada -> volta para 'aprovado'.
+--
+-- O gatilho roda como SECURITY DEFINER com search_path fixo e so mexe na parcela
+-- `triagem_aprovada` da propria OC, em status 'pendente'/'aprovado'/'atrasado'. Parcela ja paga
+-- (`pago`) nunca e tocada: nao se estorna pagamento por evento.
+-- ---------------------------------------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.pedido_ocorrencias_segura_parcela()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $fn$
+DECLARE
+  v_pedido_id uuid := coalesce(NEW.pedido_id, OLD.pedido_id);
+  v_abertas integer;
+  v_liberacao text;
+  v_status text;
+BEGIN
+  SELECT count(*) INTO v_abertas
+    FROM public.pedido_ocorrencias o
+   WHERE o.pedido_id = v_pedido_id
+     AND o.resolvida_em IS NULL;
+
+  IF v_abertas > 0 THEN
+    UPDATE public.pagamentos
+       SET status = 'pendente'
+     WHERE pedido_id = v_pedido_id
+       AND gatilho = 'triagem_aprovada'
+       AND status = 'aprovado';
+    RETURN NULL;
+  END IF;
+
+  SELECT p.triagem_resumo ->> 'liberacao', p.status INTO v_liberacao, v_status
+    FROM public.pedidos p
+   WHERE p.id = v_pedido_id;
+
+  IF v_liberacao = 'total'
+     AND v_status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN
+    UPDATE public.pagamentos
+       SET status = 'aprovado'
+     WHERE pedido_id = v_pedido_id
+       AND gatilho = 'triagem_aprovada'
+       AND status IN ('pendente', 'atrasado');
+  END IF;
+
+  RETURN NULL;
+END;
+$fn$;
+
+COMMENT ON FUNCTION public.pedido_ocorrencias_segura_parcela() IS
+  'Mantem a parcela triagem_aprovada retida enquanto houver ocorrencia de fornecedor aberta na OC e libera quando a ultima for encerrada (RN-34). Nao mexe em parcela paga.';
+
+REVOKE ALL ON FUNCTION public.pedido_ocorrencias_segura_parcela() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS pedido_ocorrencias_segura_parcela ON public.pedido_ocorrencias;
+CREATE TRIGGER pedido_ocorrencias_segura_parcela
+  AFTER INSERT OR UPDATE OF resolvida_em OR DELETE ON public.pedido_ocorrencias
+  FOR EACH ROW EXECUTE FUNCTION public.pedido_ocorrencias_segura_parcela();
 
 REVOKE ALL ON FUNCTION public.ocorrencias_abertas_do_pedido(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.ocorrencias_abertas_do_pedido(uuid) TO service_role;
