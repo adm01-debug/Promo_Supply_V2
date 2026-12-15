@@ -229,6 +229,22 @@ jobs:
           fi
           bash supabase/tests/sql/comprovante_fornecedor.sh
 
+      # Prova de banco do evento 22 (`triagem.ok`): a triagem do Estoki chegando no Supply,
+      # virando prova na OC, levando o pedido a entregue/parcial e liberando o saldo do
+      # fabricado (RN-21 / DD-48). Roteiro proprio (supabase/tests/sql/triagem_ok.{sh,stub.sql,
+      # test.sql}): cluster Postgres descartavel, migration aplicada 2x, 8 blocos de assercao
+      # (total libera, parcial nao libera, repetido nao libera de novo, cancelado nao libera,
+      # origem/quantidade/OC invalidas recusam) e conferencia do rollback.
+      # Imagem sem os binarios do Postgres avisa e nao reprova, igual ao passo do RB-013.
+      - name: Prova SQL da triagem do fabricado (evento 22 / RN-21)
+        run: |
+          if [ -z "$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null)" ]; then
+            echo "::warning::Prova SQL do triagem.ok nao executada: a imagem do runner nao tem os binarios do Postgres (initdb)"
+            echo "- triagem.ok SQL: nao executado (sem initdb na imagem do runner)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          bash supabase/tests/sql/triagem_ok.sh
+
   e2e-tests:
     name: End-to-End Tests (Playwright)
     runs-on: ubuntu-24.04
