@@ -1,5 +1,5 @@
 import { verifyCronSecret, getAuthUser, buildCorsHeaders } from "../_shared/security.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
 import { detectConsecutiveFailures } from "./failures.ts";

@@ -1,6 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { z } from "https://esm.sh/zod@3.22.4";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { validateBody, errorResponse } from "../_shared/validation.ts";
@@ -46,7 +46,7 @@ serve(async (req) => {
     // CRIT-C2: resolve tenant do usuário e filtrar catálogo/fornecedores por tenant_id
     // para não vazar dados de outros tenants no prompt da IA.
     const { getTenantId } = await import("../_shared/security.ts");
-    const { createClient: createAuthClient } = await import("https://esm.sh/@supabase/supabase-js@2");
+    const { createClient: createAuthClient } = await import("https://esm.sh/@supabase/supabase-js@2.49.4");
     const authClient = createAuthClient(
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_ANON_KEY") ?? "",

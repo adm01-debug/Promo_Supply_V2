@@ -1,5 +1,5 @@
 import { buildCorsHeaders, getTenantId, verifyCronSecret } from "../_shared/security.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { insertNotification } from "../_shared/notifications.ts";

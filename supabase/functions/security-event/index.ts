@@ -1,7 +1,7 @@
 import { buildCorsHeaders, getAuthUser } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { DESCRICAO, ipDoHeader, validarEvento } from "./eventos.ts";
 
 /**

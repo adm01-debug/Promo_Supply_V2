@@ -13,7 +13,7 @@
  * Autenticacao: service role ou `x-sync-cron-key` (segredo no Vault). Nenhum
  * usuario comum dispara sincronizacao.
  */
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { EdgeLogger } from "../_shared/logger.ts";

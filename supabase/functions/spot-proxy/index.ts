@@ -7,7 +7,7 @@ import {
   type SpotSessionRow,
 } from "./sessions.ts";
 import { chaveEmpresaPedido, resolveTenantDoProjeto } from "./tenantPedido.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { getBreaker } from "../_shared/circuit_breaker.ts";
 

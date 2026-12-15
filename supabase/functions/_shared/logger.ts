@@ -3,7 +3,7 @@
  * Enforces JSON structured logging for observability and persistence.
  */
 
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { safeTruncate } from "./logLevel.ts";
 
 const MAX_LOG_MESSAGE_LEN = 45000;

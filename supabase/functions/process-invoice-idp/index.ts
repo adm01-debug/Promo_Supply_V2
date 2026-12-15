@@ -1,7 +1,7 @@
 ﻿import { buildCorsHeaders, getAuthUser } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { callAIGateway, AIGatewayCircuitOpenError } from "../_shared/ai_gateway.ts";
 import {

@@ -11,7 +11,7 @@
  * Mesmo padrao de auth/rate-limit/fallback do ai-supplier-suggestion (auth JWT
  * de usuario autenticado, rate limit por usuario, fallback deterministico).
  */
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { validateBody, errorResponse } from "../_shared/validation.ts";
