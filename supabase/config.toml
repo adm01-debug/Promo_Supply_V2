@@ -49,6 +49,10 @@ verify_jwt = false
 # (20261112171742_cron_edge_projeto_correto_vault.sql:101-116) manda so x-cron-key,
 # sem Bearer, entao verify_jwt = true derruba a sincronizacao agendada com 401
 # antes de o pedido chegar na funcao.
+
+[functions.eventos-despachante]
+verify_jwt = false
+
 [functions.spot-api]
 verify_jwt = false
 

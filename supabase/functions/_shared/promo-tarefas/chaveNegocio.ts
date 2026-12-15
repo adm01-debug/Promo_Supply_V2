@@ -20,9 +20,9 @@
  */
 import { registroDo } from './contrato.ts';
 
-/** Um `{nome}` dentro do formato. `{ciclo}`, `{k}` e `{tentativa}` só aceitam número. */
+/** Um `{nome}` dentro do formato. `{ciclo}`, `{k}`, `{tentativa}` e `{versao}` só aceitam número. */
 const PLACEHOLDER = /^\{([a-z][a-z0-9_]*)\}$/;
-const SO_NUMERO = ['ciclo', 'k', 'parcela', 'tentativa', 'remessa'];
+const SO_NUMERO = ['ciclo', 'k', 'parcela', 'tentativa', 'remessa', 'versao'];
 /** Pedaço de chave: id, uuid, número ou código. Nunca `:`, que separa os campos. */
 const VALOR = '[A-Za-z0-9_.-]+';
 const LITERAL = /^[a-z][a-z0-9_]*$/;
