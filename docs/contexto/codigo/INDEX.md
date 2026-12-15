@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ac5cb0bab328ec3e49f1bb9081080ef300ea469e` (2026-12-14T23:28:53-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0a81738ed0e08b7e1d58a0fc6da58a82b23e432b` (2026-12-15T02:46:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1306), SQL (639), Markdown (113), JavaScript (77), JSON (26), YAML (18), Shell (10), CSS (6)
+- linguagens: TypeScript (1309), SQL (639), Markdown (113), JavaScript (77), JSON (26), YAML (18), Shell (10), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2218 |
-| arquivos_codigo | 1386 |
-| linhas_codigo | 256302 |
+| arquivos_total | 2221 |
+| arquivos_codigo | 1389 |
+| linhas_codigo | 256453 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 153 |
 | migrations | 518 |
 | cron_jobs | 93 |
-| testes | 591 |
+| testes | 593 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 113 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (225), src/pages (107), src/features (33)
 - hooks: src/hooks (75), src/features (15), src/components (11)
 - servicos_logica: src/lib (54), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (451), outro (64), co-localizado (*.test) (61)
+- testes: co-localizado (__tests__) (453), outro (64), co-localizado (*.test) (61)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -79,6 +79,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | features/aprovacoes | 0 | 0 | 6 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 2 | 4 |
 | features/layout | 0 | 0 | 33 | 101 | 11 | 63 |
+| features/pedidos | 0 | 0 | 5 | 7 | 2 | 9 |
 | features/solicitacoes | 0 | 0 | 8 | 14 | 2 | 13 |
 | hooks | 0 | 0 | 79 | 89 | 8 | 72 |
 | lib | 0 | 0 | 54 | 79 | 10 | 59 |
@@ -368,9 +369,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/sincronizar-cadastros-singu/index.ts (9)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/devolucoes/DevolucoesModals.tsx (8)
+- src/pages/pedidos/PedidoDetailsDialog.tsx (8)
 - deploy_edge_functions_promo_supply.sh (7)
 - docs/qa/baseline-orfaos-componentes.json (7)
-- src/components/compras/NovaSolicitacaoModal.tsx (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -443,6 +444,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `0a81738` feat(pedidos): documentos da timeline abrem o arquivo real (#1220)
 - 2026-12-14 `ac5cb0b` feat(supply): recebe triagem.ok do Estoki e libera o saldo do fabricado (#1216)
 - 2026-12-14 `024d9f1` fix(singu): trilha de falha nao se perde e leitura tolera 5xx do Singu (#1211)
 - 2026-12-14 `53663a4` fix(zapp): colaborador enderecado por e-mail do DP e falha do canal no log (#1215)
@@ -457,7 +459,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `6c6838d` fix: um alerta por query lenta (hoje sao 6 abertos para a mesma query) (#1204)
 - 2026-12-14 `ae6a5ef` fix: scanner de FK fecha o alerta quando o defeito já foi consertado (#1202)
 - 2026-12-14 `8168545` docs(pendencias): mede o delta de 12 para 19 alertas e registra a saida do bloqueio de lockfile (#1207)
-- 2026-12-14 `14b2205` docs(pendencias): mapa dos 12 alertas abertos e tres rodadas do Singu (#1205)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -938,7 +938,7 @@
     "EnhancedPedidoTimeline"
    ],
    "export_default": null,
-   "linhas": 532,
+   "linhas": 536,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -5885,9 +5885,10 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 678,
+   "linhas": 707,
    "dominio": "pages/pedidos",
    "hooks_locais": [
+    "useComprovantesFornecedor",
     "usePedidos"
    ],
    "tabelas": [

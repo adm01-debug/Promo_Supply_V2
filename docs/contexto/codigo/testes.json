@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 591,
+ "total": 593,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 568
+  "unit": 570
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 451
+   "arquivos": 453
   },
   {
    "padrao": "outro",
@@ -639,6 +639,15 @@
     "src/components/compras/DigitalSignature.tsx"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/components/compras/__tests__/documentosTimelineLink.test.tsx",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "src/components/compras/EnhancedPedidoTimeline.tsx"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx",
@@ -4136,6 +4145,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts",
+   "tipo": "unit",
+   "linhas": 49,
+   "testa": [
+    "src/features/pedidos/documentosDaTimeline.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
    "tipo": "unit",
    "linhas": 144,
@@ -5360,6 +5378,7 @@
   "src/components/compras/DigitalSignature.tsx": 3,
   "src/components/compras/DynamicApprovalMatrix.tsx": 1,
   "src/components/compras/EnhancedBulkActionsBar.tsx": 2,
+  "src/components/compras/EnhancedPedidoTimeline.tsx": 1,
   "src/components/compras/FornecedorModal.tsx": 3,
   "src/components/compras/IAAdvisor.tsx": 1,
   "src/components/compras/KanbanBoard.tsx": 3,
@@ -5452,6 +5471,7 @@
   "src/features/layout/destinoNotificacao.ts": 1,
   "src/features/layout/transitions/config.ts": 1,
   "src/features/layout/transitions/presets.ts": 1,
+  "src/features/pedidos/documentosDaTimeline.ts": 1,
   "src/features/pedidos/exclusaoPedido.ts": 1,
   "src/features/pedidos/hooks/usePedidos.ts": 8,
   "src/features/pedidos/index.ts": 1,

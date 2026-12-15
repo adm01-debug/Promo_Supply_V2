@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ac5cb0bab328ec3e49f1bb9081080ef300ea469e",
+  "commit": "0a81738ed0e08b7e1d58a0fc6da58a82b23e432b",
   "branch": "main",
-  "data_commit": "2026-12-14T23:28:53-03:00",
+  "data_commit": "2026-12-15T02:46:37-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "0a81738",
+    "data": "2026-12-15",
+    "assunto": "feat(pedidos): documentos da timeline abrem o arquivo real (#1220)"
+   },
    {
     "sha": "ac5cb0b",
     "data": "2026-12-14",
@@ -126,18 +131,13 @@
     "sha": "d8a07c5",
     "data": "2026-12-13",
     "assunto": "feat(aprovacoes): conta cotacoes reais no rotulo da alcada DD-135 (#1181)"
-   },
-   {
-    "sha": "e849447",
-    "data": "2026-12-13",
-    "assunto": "chore: registra no ledger o drift de ACL (authenticated na funcao do espelho Singu), os segredos ausentes e a revisao da"
    }
   ],
-  "arquivos_mudados_7d": 451,
+  "arquivos_mudados_7d": 455,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 286
+    "mudancas": 287
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -184,15 +184,15 @@
     "mudancas": 30
    },
    {
+    "pasta": "src/pages/pedidos",
+    "mudancas": 29
+   },
+   {
     "pasta": "src/pages/recebimento",
     "mudancas": 29
    },
    {
     "pasta": "src/pages/catalogo-spot",
-    "mudancas": 27
-   },
-   {
-    "pasta": "src/pages/cotacao",
     "mudancas": 27
    }
   ],
@@ -246,6 +246,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "deploy_edge_functions_promo_supply.sh",
     "mudancas": 7
    },
@@ -255,14 +259,6 @@
    },
    {
     "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/cotacao/Cotacao.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "mudancas": 7
    },
    {
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "src/pages/auth/Auth.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 6
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2218,
-  "arquivos_codigo": 1386,
-  "linhas_codigo": 256302,
+  "arquivos_total": 2221,
+  "arquivos_codigo": 1389,
+  "linhas_codigo": 256453,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 518,
   "cron_jobs": 93,
-  "testes": 591,
+  "testes": 593,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 113
@@ -435,12 +435,12 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 368,
-   "linhas": 64711
+   "arquivos": 369,
+   "linhas": 64746
   },
   "src/features": {
-   "arquivos": 121,
-   "linhas": 15761
+   "arquivos": 122,
+   "linhas": 15799
   },
   "src/hooks": {
    "arquivos": 154,
@@ -463,8 +463,8 @@
    "linhas": 62
   },
   "src/pages": {
-   "arquivos": 298,
-   "linhas": 59916
+   "arquivos": 299,
+   "linhas": 59994
   },
   "src/routes": {
    "arquivos": 2,

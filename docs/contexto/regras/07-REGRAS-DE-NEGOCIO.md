@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ac5cb0bab3` · branch `main` · 2026-12-15 03:29 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0a81738ed0` · branch `main` · 2026-12-15 05:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3270,7 +3270,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `coordinator` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 
-## K. Testes como especificação (5750 testes em 515 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5757 testes em 517 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3574,7 +3574,7 @@ _nenhum item encontrado_
 | `src/pages/estoque/__tests__/gestaoEstoqueFiltros.test.tsx` | 6 | GestaoEstoque - Filtros Avancados deixam de ser botao morto (QA 253) · o botao abre o dialogo de filtros · as localizacoes do filtro saem dos itens reais do estoque · filtrar por localizacao reduz a tabela ao item daquela localizacao … |
 | `src/pages/historico/__tests__/historicoHelpers.test.ts` | 6 | COLORS · has 5 color values · all values are non-empty strings · first color uses CSS variable primary … |
 | `src/pages/qualificacao/__tests__/bloqueioFornecedor.test.tsx` | 6 | Qualificação: bloqueio de fornecedor · mostra a contagem de documentos rejeitados · exige motivo e grava motivo, data e usuário ao bloquear · exibe motivo, data e quem bloqueou, e desbloqueia zerando os três campos … |
-| … +215 linhas — lista completa em `context.json` | | |
+| … +217 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

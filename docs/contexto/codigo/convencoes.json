@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (451)",
+   "co-localizado (__tests__) (453)",
    "outro (64)",
    "co-localizado (*.test) (61)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(pedidos): documentos da timeline abrem o arquivo real (#1220)",
    "feat(supply): recebe triagem.ok do Estoki e libera o saldo do fabricado (#1216)",
    "fix(singu): trilha de falha nao se perde e leitura tolera 5xx do Singu (#1211)",
    "fix(zapp): colaborador enderecado por e-mail do DP e falha do canal no log (#1215)",
-   "feat(supply): avisa colaborador e gerencia pelo Zapp Web V2 (#1213)",
-   "fix(admin): regras SoD leem os papéis do enum do banco (#1212)"
+   "feat(supply): avisa colaborador e gerencia pelo Zapp Web V2 (#1213)"
   ]
  },
  "pr_template": null,

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ac5cb0bab328ec3e49f1bb9081080ef300ea469e",
+  "sha": "0a81738ed0e08b7e1d58a0fc6da58a82b23e432b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 03:29 UTC",
-  "files_total": 2219,
-  "code_files": 2026,
-  "code_lines": 324369,
+  "generated_at": "2026-12-15 05:50 UTC",
+  "files_total": 2222,
+  "code_files": 2029,
+  "code_lines": 324520,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "5855151f19c1ee77",
+ "facts_hash": "86112eb50f9fd74d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,9 +285,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 693,
+   ".ts": 695,
    ".sql": 639,
-   ".tsx": 612,
+   ".tsx": 613,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -38964,7 +38964,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 408,
+  "components_count": 409,
   "hooks": [
    {
     "name": "useContacts",
@@ -40195,8 +40195,8 @@
   },
   {
    "module": "src/components",
-   "files": 368,
-   "lines": 64711,
+   "files": 369,
+   "lines": 64746,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -40723,8 +40723,8 @@
   },
   {
    "module": "src/features/pedidos",
-   "files": 14,
-   "lines": 1659,
+   "files": 15,
+   "lines": 1697,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -40732,6 +40732,7 @@
     "solicitacoes"
    ],
    "exports": [
+    "documentosDaTimeline.ts: DocumentoDaTimeline, ComprovanteDaTimeline, documentosDaTimeline",
     "exclusaoPedido.ts: STATUS_PEDIDO_EXCLUIVEL, MOTIVO_EXCLUSAO_BLOQUEADA, MOTIVO_EXCLUSAO_COM_CHECKLIST, statusPermiteExcluirPedido, selecaoTemExclusaoBloqueada, mensagemExclusaoParcial",
     "statusTransitions.ts: VALID_PEDIDO_TRANSITIONS, KANBAN_TO_DB_STATUS, KANBAN_STATUS_SEM_ESCRITA, transicaoDeStatusPermitida",
     "usePedidos.ts: Pedido, PedidoItem, CreatePedidoInput, PedidoFilters, usePedidos, usePedidosKPIs"
@@ -40745,6 +40746,7 @@
    "deps": [
     "@tanstack/react-query",
     "@testing-library/react",
+    "date-fns",
     "node:fs",
     "node:path",
     "react",
@@ -40759,6 +40761,7 @@
     "src/services"
    ],
    "file_list": [
+    "src/features/pedidos/documentosDaTimeline.ts",
     "src/features/pedidos/exclusaoPedido.ts",
     "src/features/pedidos/index.ts",
     "src/features/pedidos/statusTransitions.ts",
@@ -41299,8 +41302,8 @@
   },
   {
    "module": "src/pages",
-   "files": 298,
-   "lines": 59916,
+   "files": 299,
+   "lines": 59994,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -72784,6 +72787,14 @@
     "name": "nao anuncia nada enviado por e-mail ao criar a solicitacao"
    },
    {
+    "file": "src/components/compras/__tests__/documentosTimelineLink.test.tsx",
+    "name": "EnhancedPedidoTimeline — documentos"
+   },
+   {
+    "file": "src/components/compras/__tests__/documentosTimelineLink.test.tsx",
+    "name": "abre o arquivo real do documento no bloco expandido"
+   },
+   {
     "file": "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx",
     "name": "EnhancedBulkActionsBar - nome acess\\u00edvel das a\\u00e7\\u00f5es"
    },
@@ -89314,6 +89325,26 @@
    {
     "file": "src/pages/pagamentos/__tests__/trilhaFinanceiraPainel.test.tsx",
     "name": "mostra o erro do banco em vez de tela vazia"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts",
+    "name": "documentosDaTimeline"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts",
+    "name": "ignora comprovante sem arquivo (Finance ainda vai reenviar)"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts",
+    "name": "ignora comprovante cujo endereco nao foi resolvido"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts",
+    "name": "monta o documento com a parcela e a data de pagamento"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts",
+    "name": "mantem o documento quando a data de pagamento esta invalida"
    },
    {
     "file": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
@@ -123168,7 +123199,7 @@
   },
   "src/components/compras/EnhancedPedidoTimeline.tsx": {
    "path": "src/components/compras/EnhancedPedidoTimeline.tsx",
-   "lines": 532,
+   "lines": 536,
    "exports": [
     "const EnhancedPedidoTimeline"
    ],
@@ -125275,6 +125306,15 @@
     "enviar solicitacao nao diz que mandou e-mail",
     "cria a solicitacao em signature_requests quando o formulario esta valido",
     "nao anuncia nada enviado por e-mail ao criar a solicitacao"
+   ]
+  },
+  "src/components/compras/__tests__/documentosTimelineLink.test.tsx": {
+   "path": "src/components/compras/__tests__/documentosTimelineLink.test.tsx",
+   "lines": 31,
+   "is_test": true,
+   "tests": [
+    "EnhancedPedidoTimeline — documentos",
+    "abre o arquivo real do documento no bloco expandido"
    ]
   },
   "src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx": {
@@ -132120,6 +132160,15 @@
     "preserves initial/animate/exit from base preset when overriding",
     "does not mutate the original PRESET",
     "does not add delay key when delay not in overrides"
+   ]
+  },
+  "src/features/pedidos/documentosDaTimeline.ts": {
+   "path": "src/features/pedidos/documentosDaTimeline.ts",
+   "lines": 38,
+   "exports": [
+    "interface DocumentoDaTimeline",
+    "interface ComprovanteDaTimeline",
+    "function documentosDaTimeline"
    ]
   },
   "src/features/pedidos/exclusaoPedido.ts": {
@@ -148902,7 +148951,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 678,
+   "lines": 707,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -149057,6 +149106,18 @@
    ],
    "percents": [
     "* cada terceiro pedido a barra virava 40% ambar com o rotulo ATENCAO, sem"
+   ]
+  },
+  "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts": {
+   "path": "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "documentosDaTimeline",
+    "ignora comprovante sem arquivo (Finance ainda vai reenviar)",
+    "ignora comprovante cujo endereco nao foi resolvido",
+    "monta o documento com a parcela e a data de pagamento",
+    "mantem o documento quando a data de pagamento esta invalida"
    ]
   },
   "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx": {
@@ -163407,10 +163468,24 @@
   }
  },
  "git": {
-  "sha": "ac5cb0bab328ec3e49f1bb9081080ef300ea469e",
+  "sha": "0a81738ed0e08b7e1d58a0fc6da58a82b23e432b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "0a81738",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(pedidos): documentos da timeline abrem o arquivo real (#1220)",
+    "files": [
+     "docs/pendencias/backlog-herdado-triagem.md",
+     "src/components/compras/EnhancedPedidoTimeline.tsx",
+     "src/components/compras/__tests__/documentosTimelineLink.test.tsx",
+     "src/features/pedidos/documentosDaTimeline.ts",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx",
+     "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts"
+    ]
+   },
    {
     "sha": "ac5cb0b",
     "date": "2026-12-14",
@@ -163705,21 +163780,12 @@
     "files": [
      "docs/pendencias/_indice.md"
     ]
-   },
-   {
-    "sha": "5421296",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): watchdog ja corrigido em producao e spot parado sem credencial (#1173)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
-    15
+    14
    ],
    [
     "supabase/functions/_shared/notifications.ts",
@@ -163740,6 +163806,30 @@
    [
     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
     2
+   ],
+   [
+    "docs/pendencias/backlog-herdado-triagem.md",
+    1
+   ],
+   [
+    "src/components/compras/EnhancedPedidoTimeline.tsx",
+    1
+   ],
+   [
+    "src/components/compras/__tests__/documentosTimelineLink.test.tsx",
+    1
+   ],
+   [
+    "src/features/pedidos/documentosDaTimeline.ts",
+    1
+   ],
+   [
+    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    1
+   ],
+   [
+    "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts",
+    1
    ],
    [
     ".github/workflows/main.yml",
@@ -163771,30 +163861,6 @@
    ],
    [
     "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/triagem_ok.sh",
-    1
-   ],
-   [
-    "supabase/tests/sql/triagem_ok.stub.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/triagem_ok.test.sql",
-    1
-   ],
-   [
-    "supabase/functions/sincronizar-cadastros-singu/index.ts",
-    1
-   ],
-   [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    1
-   ],
-   [
-    "src/pages/admin/WorkflowAdmin.tsx",
     1
    ]
   ]
