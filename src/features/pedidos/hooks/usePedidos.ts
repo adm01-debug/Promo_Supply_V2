@@ -121,6 +121,7 @@ async function fetchPedidosData(userId: string | undefined, tenantId: string | n
       id, numero, status, fornecedor_id, solicitacao_id, cotacao_id,
       valor_total, valor_frete, desconto, data_emissao, data_previsao, data_entrega,
       condicao_pagamento, endereco_entrega, observacoes, comprador_id,
+      triagem_ok_em, triagem_resumo,
       organization_id, tenant_id, created_at, updated_at,
       fornecedor:fornecedores(id, razao_social, nome_fantasia, email),
       solicitacao:solicitacoes(id, numero, titulo)
