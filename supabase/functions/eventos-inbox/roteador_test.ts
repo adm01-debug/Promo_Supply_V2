@@ -106,3 +106,35 @@ Deno.test('semTamanho tira content-length e host, mantem a assinatura', () => {
   assertEquals(cab.get('x-timestamp'), '1');
   assertEquals(cab.get('x-webhook-signature'), 'abc');
 });
+
+Deno.test('tipo sem efeito proprio cai no generico, com o corpo intacto', async () => {
+  const corpo = JSON.stringify({ tipo: 'colaborador.admitido', dados: { nome: 'Ana' } });
+  const generico = handlerEco();
+  const roteador = criarRoteadorDeEventos({
+    segredos: [SEGREDO],
+    handlers: { 'triagem.ok': handlerEco().handler },
+    generico: generico.handler,
+    agoraMs: () => AGORA,
+  });
+  const res = await roteador(await post(corpo));
+  assertEquals(res.status, 200);
+  assertEquals(generico.corpos, [corpo]);
+});
+
+Deno.test('tipo com efeito proprio nao passa pelo generico', async () => {
+  const triagem = handlerEco();
+  let chamouGenerico = false;
+  const roteador = criarRoteadorDeEventos({
+    segredos: [SEGREDO],
+    handlers: { 'triagem.ok': triagem.handler },
+    generico: async () => {
+      chamouGenerico = true;
+      return new Response(null, { status: 500 });
+    },
+    agoraMs: () => AGORA,
+  });
+  const res = await roteador(await post(JSON.stringify({ tipo: 'triagem.ok' })));
+  assertEquals(res.status, 200);
+  assertEquals(triagem.corpos.length, 1);
+  assertEquals(chamouGenerico, false);
+});
