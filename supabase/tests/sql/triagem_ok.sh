@@ -106,8 +106,14 @@ psql_ -c "DO \$\$ BEGIN
      OR to_regprocedure('public.fechar_ocorrencia_fornecedor(uuid,text)') IS NOT NULL THEN
     RAISE EXCEPTION 'rollback nao removeu as RPCs da ocorrencia';
   END IF;
-  IF to_regclass('public.pedido_ocorrencias') IS NOT NULL THEN
-    RAISE EXCEPTION 'rollback nao removeu pedido_ocorrencias';
+  -- A tabela de ocorrencias NAO e apagada no rollback (histórico de ocorrência real nao se perde);
+  -- o rollback a deixa somente-leitura e remove os gatilhos que mexiam na parcela.
+  IF to_regclass('public.pedido_ocorrencias') IS NULL THEN
+    RAISE EXCEPTION 'rollback apagou o historico de pedido_ocorrencias';
+  END IF;
+  IF to_regclass('public.pagamentos_estorna_retencao') IS NOT NULL
+     OR EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'pedido_ocorrencias_segura_parcela') THEN
+    RAISE EXCEPTION 'rollback nao removeu os gatilhos da ocorrencia';
   END IF;
   IF to_regprocedure('public.registrar_triagem_ok(uuid,text,timestamptz,jsonb,jsonb)') IS NULL THEN
     RAISE EXCEPTION 'rollback derrubou a triagem.ok junto';

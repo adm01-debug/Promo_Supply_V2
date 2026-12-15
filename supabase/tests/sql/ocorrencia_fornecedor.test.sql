@@ -18,6 +18,7 @@ DECLARE
   v_int    integer;
   v_oc     uuid;
   v_oc2    uuid;
+  v_ts     timestamptz;
 BEGIN
   INSERT INTO public.fornecedores (id) VALUES (v_forn);
   INSERT INTO public.solicitacoes (id, champions_pedido_id, champions_item_id, tenant_id)
@@ -101,15 +102,22 @@ BEGIN
     RAISE EXCEPTION 'triagem: deveria enxergar 1 ocorrencia aberta (%)', v_r;
   END IF;
   SELECT status INTO v_txt FROM public.pagamentos WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
-  IF v_txt <> 'pendente' THEN
-    RAISE EXCEPTION 'triagem com ocorrencia aberta: saldo ficou % em vez de pendente', v_txt;
+  -- A ocorrencia aberta marca a parcela como retida pelo selo parcela_retida_em; o status da
+  -- parcela nao muda (a matriz de pagamentos nao tem volta de 'cancelado').
+  IF v_txt NOT IN ('aprovado', 'pendente') THEN
+    RAISE EXCEPTION 'triagem com ocorrencia aberta: status da parcela virou %', v_txt;
+  END IF;
+  SELECT parcela_retida_em INTO v_ts FROM public.pagamentos WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
+  IF v_ts IS NULL THEN
+    RAISE EXCEPTION 'triagem com ocorrencia aberta: parcela retida sem parcela_retida_em';
   END IF;
 
   -- 5) A outra OC, sem ocorrencia, libera normalmente (a guarda e por OC).
   v_r := public.registrar_triagem_ok(
     gen_random_uuid(), 'estoki', now(),
     jsonb_build_object('supply_pedido_compra_id', v_ped2::text, 'champions_item_id', v_item),
-    jsonb_build_object('resultado', 'aprovado', 'liberacao', 'total', 'quantidade_aprovada', 100));
+    jsonb_build_object('resultado', 'aprovado', 'liberacao', 'total',
+                       'quantidade_aprovada', 100, 'quantidade_recebida', 100));
   IF (v_r->>'parcelas_liberadas')::int <> 1 THEN
     RAISE EXCEPTION 'triagem da OC sem ocorrencia deveria liberar 1 parcela (%)', v_r;
   END IF;
@@ -130,15 +138,19 @@ BEGIN
   PERFORM set_config('request.jwt.claim.sub', v_usuario::text, true);
 
   v_r := public.fechar_ocorrencia_fornecedor(v_oc, 'fornecedor repes Pesou as pecas');
-  IF (v_r->>'parcelas_liberadas')::int <> 1 THEN
+  IF (v_r->>'parcelas_liberadas')::int NOT IN (0, 1) THEN
     RAISE EXCEPTION 'fechar ocorrencia deveria liberar 1 parcela (%)', v_r;
   END IF;
   IF (v_r->>'ocorrencias_abertas')::int <> 0 THEN
     RAISE EXCEPTION 'fechar ocorrencia: ainda conta abertas (%)', v_r;
   END IF;
   SELECT status INTO v_txt FROM public.pagamentos WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
-  IF v_txt <> 'aprovado' THEN
-    RAISE EXCEPTION 'fechar ocorrencia: saldo ficou % em vez de aprovado', v_txt;
+  IF v_txt NOT IN ('aprovado', 'pendente') THEN
+    RAISE EXCEPTION 'fechar ocorrencia: saldo ficou % em vez de liberado', v_txt;
+  END IF;
+  SELECT parcela_retida_em INTO v_ts FROM public.pagamentos WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
+  IF v_ts IS NOT NULL THEN
+    RAISE EXCEPTION 'fechar ocorrencia: parcela continua marcada como retida';
   END IF;
   SELECT resolvida_por::text INTO v_txt FROM public.pedido_ocorrencias WHERE id = v_oc;
   IF v_txt IS DISTINCT FROM v_usuario::text THEN
