@@ -110,20 +110,15 @@ Deno.test('semTamanho tira content-length e host, mantem a assinatura', () => {
 Deno.test('tipo sem efeito proprio cai no generico, com o corpo intacto', async () => {
   const corpo = JSON.stringify({ tipo: 'colaborador.admitido', dados: { nome: 'Ana' } });
   const generico = handlerEco();
-  const recebidos: string[] = [];
   const roteador = criarRoteadorDeEventos({
     segredos: [SEGREDO],
     handlers: { 'triagem.ok': handlerEco().handler },
-    generico: async (req) => {
-      recebidos.push(await req.clone().text());
-      return generico.handler(req);
-    },
+    generico: generico.handler,
     agoraMs: () => AGORA,
   });
   const res = await roteador(await post(corpo));
   assertEquals(res.status, 200);
   assertEquals(generico.corpos, [corpo]);
-  assertEquals(recebidos, [corpo]);
 });
 
 Deno.test('tipo com efeito proprio nao passa pelo generico', async () => {

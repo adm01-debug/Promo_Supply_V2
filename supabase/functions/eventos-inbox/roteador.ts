@@ -9,8 +9,8 @@
  * O corpo e lido uma vez e reconstruido byte a byte para o handler do tipo — a assinatura
  * HMAC e sobre `<x-timestamp>.<corpo cru>`, entao o handler continua conferindo a mesma
  * assinatura que o remetente mandou. Tipo sem efeito proprio cai no recebedor generico
- * (`generico`); so quando NAO ha generico ele descobre que nao ha receptor, depois de assinar,
- * e recebe 422.
+ * (`generico`); so quando NAO ha generico ele descobre que nao ha receptor — depois de
+ * assinar — e recebe 422.
  */
 import { json, lerPostAssinado } from '../_shared/promo-tarefas/http.ts';
 
@@ -35,7 +35,7 @@ export function semTamanho(cabecalhos: Headers): Headers {
   return copia;
 }
 
-/** `generico` recebe o tipo sem efeito proprio no Supply (hoje: cada sistema da malha). */
+/** `generico` recebe o tipo que nao tem efeito proprio no Supply (hoje: todo o resto). */
 export interface OpcoesRoteador {
   handlers: Record<string, HandlerDeEvento>;
   segredos: string[];
@@ -50,7 +50,7 @@ export function criarRoteadorDeEventos(opts: OpcoesRoteador): HandlerDeEvento {
     const nova = new Request(req.url, { method: 'POST', headers: semTamanho(req.headers), body: texto });
     const tipo = tipoDoCorpo(texto);
     const handler = tipo ? opts.handlers[tipo] : undefined;
-      if (handler) return handler(nova);
+    if (handler) return handler(nova);
     if (opts.generico) return opts.generico(nova);
 
     const lido = await lerPostAssinado(nova, opts.segredos, opts.agoraMs?.());
