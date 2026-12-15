@@ -1,6 +1,7 @@
 // Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante
 // à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21); recebe
-// `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC. Deploy
+// `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC.
+// `ocorrencia.aberta` do Estoki e retém o saldo enquanto a divergência estiver aberta (RN-34). Deploy
 // com verify_jwt = false (supabase/config.toml): quem chama é o despachante de cada sistema, sem
 // JWT do Supply; a autenticação é a assinatura HMAC-SHA256 do kit promo-tarefas
 // (`x-webhook-signature` + `x-timestamp`, janela de 5 min). Cada emissor tem o seu segredo:
@@ -23,6 +24,12 @@ import {
   RECUSAS as RECUSAS_PRAZO,
   type ResultadoPrazo,
 } from './prazoIniciado.ts';
+import {
+  criarHandlerOcorrenciaAberta,
+  RECUSAS as RECUSAS_OCORRENCIA,
+  type BancoOcorrencia,
+  type ResultadoOcorrencia,
+} from './ocorrenciaAberta.ts';
 
 const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false },
@@ -92,7 +99,7 @@ const bancoTriagem = {
 
 /** Segredo do Finance (`pagamento.efetuado`) e do Promo Champions (`pedido.prazo_iniciado`). */
 const segredosFinance = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY'));
-/** Segredo do Estoki (`triagem.ok`) -- separado de proposito, ver o cabecalho. */
+/** Segredo do Estoki (`triagem.ok` e `ocorrencia.aberta`) -- separado de proposito, ver o cabecalho. */
 const segredosEstoki = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_ESTOKI'));
 
 const bancoPrazo = {
@@ -119,6 +126,23 @@ const bancoPrazo = {
   },
 };
 
+const bancoOcorrencia: BancoOcorrencia = {
+  async registrar(e) {
+    const { data, error } = await supabase.rpc('registrar_ocorrencia_aberta', {
+      p_evento_id: e.evento_id,
+      p_origem: e.origem,
+      p_ocorrido_em: e.ocorrido_em,
+      p_ids: e.ids,
+      p_dados: e.dados,
+    });
+    if (error) {
+      const codigo = RECUSAS_OCORRENCIA.find((r) => error.message?.startsWith(r));
+      if (codigo) throw new RecusaDeNegocio(codigo, error.message);
+      throw new Error(error.message);
+    }
+    return data as ResultadoOcorrencia;
+  },
+};
 
 Deno.serve(criarRoteadorDeEventos({
   // So vale para o caminho "tipo sem receptor" da resposta 422; cada handler usa o seu conjunto.
@@ -139,5 +163,6 @@ Deno.serve(criarRoteadorDeEventos({
     }),
     'triagem.ok': criarHandlerTriagemOk({ segredos: segredosEstoki, banco: bancoTriagem }),
     'pedido.prazo_iniciado': criarHandlerPrazoIniciado({ segredos: segredosFinance, banco: bancoPrazo }),
+    'ocorrencia.aberta': criarHandlerOcorrenciaAberta({ segredos: segredosEstoki, banco: bancoOcorrencia }),
   },
 }));
