@@ -4256,6 +4256,7 @@ export type Database = {
           observacoes: string | null
           organization_id: string | null
           parcela: number | null
+          parcela_retida_em: string | null
           pedido_id: string | null
           percentual: number | null
           prioridade: string | null
@@ -4289,6 +4290,7 @@ export type Database = {
           observacoes?: string | null
           organization_id?: string | null
           parcela?: number | null
+          parcela_retida_em?: string | null
           pedido_id?: string | null
           percentual?: number | null
           prioridade?: string | null
@@ -4321,6 +4323,7 @@ export type Database = {
           observacoes?: string | null
           organization_id?: string | null
           parcela?: number | null
+          parcela_retida_em?: string | null
           pedido_id?: string | null
           percentual?: number | null
           prioridade?: string | null
@@ -4592,6 +4595,75 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "unspsc_codes"
             referencedColumns: ["code"]
+          },
+        ]
+      }
+      pedido_ocorrencias: {
+        Row: {
+          aberta_em: string
+          champions_item_id: string | null
+          champions_pedido_id: string | null
+          detalhes: NonNullable<Json>
+          evento_id: string | null
+          id: string
+          motivo: string
+          ocorrencia_id: string
+          origem: string
+          pedido_id: string
+          quantidade_divergente: number | null
+          recebida_em: string
+          resolucao: string | null
+          resolvida_em: string | null
+          resolvida_por: string | null
+          singu_fornecedor_id: string | null
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          aberta_em: string
+          champions_item_id?: string | null
+          champions_pedido_id?: string | null
+          detalhes?: NonNullable<Json>
+          evento_id?: string | null
+          id?: string
+          motivo: string
+          ocorrencia_id: string
+          origem?: string
+          pedido_id: string
+          quantidade_divergente?: number | null
+          recebida_em?: string
+          resolucao?: string | null
+          resolvida_em?: string | null
+          resolvida_por?: string | null
+          singu_fornecedor_id?: string | null
+          tenant_id: string
+        }
+        Update: {
+          aberta_em?: string
+          champions_item_id?: string | null
+          champions_pedido_id?: string | null
+          detalhes?: NonNullable<Json>
+          evento_id?: string | null
+          id?: string
+          motivo?: string
+          ocorrencia_id?: string
+          origem?: string
+          pedido_id?: string
+          quantidade_divergente?: number | null
+          recebida_em?: string
+          resolucao?: string | null
+          resolvida_em?: string | null
+          resolvida_por?: string | null
+          singu_fornecedor_id?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pedido_ocorrencias_pedido_id_fkey"
+            columns: ["pedido_id"]
+            isOneToOne: false
+            referencedRelation: "pedidos"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -9548,6 +9620,10 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      fechar_ocorrencia_fornecedor: {
+        Args: { p_ocorrencia_id: string; p_resolucao?: string }
+        Returns: Json
+      }
       find_approval_rule: {
         Args: { p_categoria_id?: string; p_valor: number }
         Returns: string
@@ -9747,6 +9823,10 @@ export type Database = {
       }
       mask_sensitive_data: { Args: { data: Json }; Returns: Json }
       normalize_phone_br: { Args: { _raw: string }; Returns: string }
+      ocorrencias_abertas_do_pedido: {
+        Args: { p_pedido_id: string }
+        Returns: number
+      }
       perfil_no_meu_grupo: {
         Args: { _org_id: string; _tenant_id: string }
         Returns: boolean
@@ -9782,6 +9862,16 @@ export type Database = {
       registrar_falha_arquivo_comprovante: {
         Args: { p_comprovante_id: string; p_erro: string }
         Returns: undefined
+      }
+      registrar_ocorrencia_aberta: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+        }
+        Returns: Json
       }
       registrar_pagamento_efetuado: {
         Args: {
