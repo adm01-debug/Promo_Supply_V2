@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `71d9796289351a4b2d9d3c0b4512700ce08ccc0d` (2026-12-15T08:34:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0810c7cddf182120eb68ee2a5a8abbdb96046b34` (2026-12-15T09:44:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2258 |
 | arquivos_codigo | 1406 |
-| linhas_codigo | 259986 |
+| linhas_codigo | 259989 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -447,6 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `0810c7c` fix(eventos-inbox): ocorrencia.aberta usa o segredo do destino supply (#1241)
 - 2026-12-15 `71d9796` feat(compras): ocorrencia de fornecedor aberta pelo Estoki retem o saldo da OC (RN-34, resgate do #1223) (#1233)
 - 2026-12-15 `bececa4` chore: inventario do estado real [auto] (#1228)
 - 2026-12-15 `4d31106` chore(db): sincronizar types.ts com o banco [auto] (#1232)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `93eeee3` feat(compras): cobra prazo do fornecedor pelo Zapp e avisa o comprador do risco (#1222)
 - 2026-12-15 `5eb7c94` docs(pendencias): fecha o furo de EXECUTE no espelho do Singu e corrige o nome da migration (#1221)
 - 2026-12-15 `0a81738` feat(pedidos): documentos da timeline abrem o arquivo real (#1220)
-- 2026-12-14 `ac5cb0b` feat(supply): recebe triagem.ok do Estoki e libera o saldo do fabricado (#1216)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

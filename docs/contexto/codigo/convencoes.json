@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(eventos-inbox): ocorrencia.aberta usa o segredo do destino supply (#1241)",
    "feat(compras): ocorrencia de fornecedor aberta pelo Estoki retem o saldo da OC (RN-34, resgate do #1223) (#1233)",
    "chore: inventario do estado real [auto] (#1228)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1232)",
-   "feat(eventos): recebe pedido.prazo_iniciado do Champions e grava data_previsao na OC (#1239)",
-   "chore(ci): rodar todas as provas SQL de banco em vez de listar uma por uma (#1230)"
+   "feat(eventos): recebe pedido.prazo_iniciado do Champions e grava data_previsao na OC (#1239)"
   ]
  },
  "pr_template": null,
