@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0a81738ed0e08b7e1d58a0fc6da58a82b23e432b",
+  "commit": "93eeee334c4b51e57b3d004604bbdcbee817de0f",
   "branch": "main",
-  "data_commit": "2026-12-15T02:46:37-03:00",
+  "data_commit": "2026-12-15T04:04:00-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "93eeee3",
+    "data": "2026-12-15",
+    "assunto": "feat(compras): cobra prazo do fornecedor pelo Zapp e avisa o comprador do risco (#1222)"
+   },
+   {
+    "sha": "5eb7c94",
+    "data": "2026-12-15",
+    "assunto": "docs(pendencias): fecha o furo de EXECUTE no espelho do Singu e corrige o nome da migration (#1221)"
+   },
    {
     "sha": "0a81738",
     "data": "2026-12-15",
@@ -121,23 +131,13 @@
     "sha": "f4bd130",
     "data": "2026-12-13",
     "assunto": "chore(ledger): documenta o estado real do kit de eventos RB-004 (entrada ligada, saida nao construida) (#1184)"
-   },
-   {
-    "sha": "4508c49",
-    "data": "2026-12-13",
-    "assunto": "chore(ledger): registra alertas orfaos do scanner e revalida 11 achados antigos (#1182)"
-   },
-   {
-    "sha": "d8a07c5",
-    "data": "2026-12-13",
-    "assunto": "feat(aprovacoes): conta cotacoes reais no rotulo da alcada DD-135 (#1181)"
    }
   ],
-  "arquivos_mudados_7d": 455,
+  "arquivos_mudados_7d": 458,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 287
+    "mudancas": 286
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "docs/pendencias/_indice.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -180,16 +180,16 @@
     "mudancas": 30
    },
    {
-    "pasta": "src/pages/historico",
-    "mudancas": 30
-   },
-   {
     "pasta": "src/pages/pedidos",
     "mudancas": 29
    },
    {
     "pasta": "src/pages/recebimento",
     "mudancas": 29
+   },
+   {
+    "pasta": "src/pages/historico",
+    "mudancas": 28
    },
    {
     "pasta": "src/pages/catalogo-spot",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "arquivo": "AGENTS.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2221,
-  "arquivos_codigo": 1389,
-  "linhas_codigo": 256453,
+  "arquivos_total": 2223,
+  "arquivos_codigo": 1391,
+  "linhas_codigo": 257062,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 153,
   "migrations": 518,
   "cron_jobs": 93,
-  "testes": 593,
+  "testes": 594,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 113
@@ -495,8 +495,8 @@
    "linhas": 346
   },
   "supabase/functions": {
-   "arquivos": 190,
-   "linhas": 30959
+   "arquivos": 192,
+   "linhas": 31568
   },
   "tailwind.config.ts": {
    "arquivos": 1,

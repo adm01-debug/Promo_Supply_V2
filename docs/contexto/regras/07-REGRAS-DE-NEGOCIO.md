@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0a81738ed0` · branch `main` · 2026-12-15 05:50 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `93eeee334c` · branch `main` · 2026-12-15 07:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1058,6 +1058,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `pedidos` | compara, escreve | `src/features/layout/components/AdvancedSearch.tsx`<br>`src/features/layout/components/search/SearchResultsList.tsx` |
 | `type` | `pending` | compara | `src/components/compras/executive/ExecutiveDrillDownModal.tsx` |
 | `type` | `positive` | compara, escreve | `src/components/compras/executive/ExecutiveAIInsights.tsx` |
+| `type` | `prazo_fornecedor_cobrado` | escreve | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
+| `type` | `prazo_fornecedor_sem_canal` | escreve | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
 | `type` | `public-key` | escreve | `src/hooks/useWebAuthn.ts`<br>`supabase/functions/webauthn-authenticate/index.ts`<br>`supabase/functions/webauthn-register/index.ts` |
 | `type` | `purchase` | escreve | `src/components/ui/celebration.tsx` |
 | `type` | `record` | escreve | `src/components/ui/celebration.tsx` |
@@ -1117,7 +1119,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `applied` | compara, escreve, filtra | `src/components/compras/contract/ContractPenaltiesTab.tsx`<br>`src/components/compras/contract/contractPenaltyActions.ts`<br>`supabase/functions/generate-contract-pdf/index.ts` |
 | `status` | `approved` | compara, escreve | `src/components/security/PasswordResetRequestsPanel.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/pages/aprovacoes/aprovacoesData.ts`<br>… +1 |
 | `status` | `aprovada` | compara, escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/pedidos/hooks/usePedidos.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>… +7 |
-| `status` | `aprovado` | compara, filtra | `src/components/compras/OrderPreviewModal.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/lib/pedidoPagamento.ts`<br>`src/pages/documentos/DocumentosFiscais.tsx`<br>… +1 |
+| `status` | `aprovado` | compara, escreve, filtra | `src/components/compras/OrderPreviewModal.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/lib/pedidoPagamento.ts`<br>`src/pages/documentos/DocumentosFiscais.tsx`<br>… +2 |
 | `status` | `atencao` | compara, escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | `status` | `ativo` | compara, escreve, filtra | `src/components/compras/ContractModal.tsx`<br>`src/components/compras/DashboardInsights.tsx`<br>`src/components/compras/PriceComparator.tsx`<br>`src/components/compras/RiskHeatMap.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>… +19 |
 | `status` | `atrasado` | compara, escreve | `src/lib/pedidoPagamento.ts`<br>`src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts`<br>`src/pages/pedidos/pedidosHelpers.ts`<br>`supabase/functions/check-expiry-alerts/index.ts`<br>… +1 |
@@ -1287,9 +1289,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `reconciliation_status` | `reconciled` | compara | `src/hooks/useExecutiveDashboardData.ts` |
 | `reconciliation_status` | `unmatched` | compara | `src/pages/documentos/DocumentosFiscais.tsx` |
 | `bid_status` | `valid` | escreve | `src/integrations/supabase/types.ts` |
-| `tenant_status` | `active` | escreve | `src/integrations/supabase/types.ts` |
-| `estado` | `aceito` | escreve | `src/pages/devolucoes/DevolucaoAceiteSection.tsx` |
-| … +18 linhas — lista completa em `context.json` | | | |
+| … +20 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1395,6 +1395,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ModoContrato | off \| avisar \| exigir | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | DispatchStatus | delivered \| partial \| failed \| exhausted \| no_subscribers | `supabase/functions/alert-dispatcher/dispatchStatus.ts` |
 | ContractRenewalType | automatic \| manual | `supabase/functions/check-expiry-alerts/contractExpiry.ts` |
+| STATUS_DO_FORNECEDOR | "aprovado", "enviado", "em_transito" | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
 | EscalationTarget | gerencia \| comprador | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | ACOES_APROVACAO_VALIDAS | "created", "approved", "rejected", "escalated", "delegated", "reminder_sent", "cancelled", | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | ScimOperacao | create \| update \| deactivate \| activate \| delete | `supabase/functions/scim-v2/log.ts` |
@@ -2458,6 +2459,9 @@ _nenhum item encontrado_
 | `TENANT_B` | `"11111111-2222-3333-4444-555555555555"` | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | `INTEGRATION_FAILURE_THRESHOLD` | `3` | `supabase/functions/check-sla-alerts/index.ts` |
 | `INTEGRATION_LOOKBACK_MS` | `6 * 60 * 60 * 1000` | `supabase/functions/check-sla-alerts/index.ts` |
+| `JANELA_COBRANCA_HORAS` | `48` | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
+| `GRUPO_COMPRAS` | `"COMPRAS"` | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
+| `DIA_MS` | `86_400_000` | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
 | `FOLLOW_UP_DEDUPE_HOURS` | `24` | `supabase/functions/cotacao-followup-request/followUpRules.ts` |
 | `DISPATCH_WORKFLOW_FILE` | `"dependency-health.yml"` | `supabase/functions/dependency-health/index.ts` |
 | `FORBIDDEN_MESSAGE` | `"Forbidden: admin role required"` | `supabase/functions/dependency-health/index.ts` |
@@ -3231,7 +3235,7 @@ _nenhum item encontrado_
 | Já existe orçamento para este centro de custo/período | `src/hooks/useBudgetManagement.ts` |
 | Resposta vazia do external-db-bridge | `src/hooks/useCatalogoPim.ts` |
 | Não foi possível atualizar a categoria:  | `src/hooks/useCategorias.ts` |
-| … +537 linhas — lista completa em `context.json` | |
+| … +538 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3921,4 +3925,4 @@ _nenhum item encontrado_
 | grande: `NaN <= limite` é `false`, e sem esta guarda o upload era recusado com | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | dia 10 nao pode ser recusada como "futura" no dia 10. | `src/pages/documentos/revisaoFiscal.ts` |
 | do solicitante, nao preco negociado, e servia apenas de fallback. | `src/pages/gerar-ordem/GerarOrdem.tsx` |
-| … +206 linhas — lista completa em `context.json` | |
+| … +213 linhas — lista completa em `context.json` | |

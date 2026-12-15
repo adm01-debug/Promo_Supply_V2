@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0a81738ed0e08b7e1d58a0fc6da58a82b23e432b",
+  "sha": "93eeee334c4b51e57b3d004604bbdcbee817de0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 05:50 UTC",
-  "files_total": 2222,
-  "code_files": 2029,
-  "code_lines": 324520,
+  "generated_at": "2026-12-15 07:27 UTC",
+  "files_total": 2224,
+  "code_files": 2031,
+  "code_lines": 325129,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "86112eb50f9fd74d",
+ "facts_hash": "0e931382672f78bc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,7 +285,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 695,
+   ".ts": 697,
    ".sql": 639,
    ".tsx": 613,
    ".mjs": 74,
@@ -41730,8 +41730,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 190,
-   "lines": 30959,
+   "files": 192,
+   "lines": 31568,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -43189,6 +43189,7 @@
      "src/pages/recebimento/recebimentoChecklist.ts",
      "src/pages/relatorios/Relatorios.tsx",
      "supabase/functions/check-sla-alerts/index.ts",
+     "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
      "supabase/functions/escalate-solicitacao/recipients.ts",
      "supabase/functions/weekly-report/index.ts",
      "supabase/functions/weekly-summary-report/index.ts"
@@ -47408,6 +47409,11 @@
     "values": "automatic | manual"
    },
    {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "name": "STATUS_DO_FORNECEDOR",
+    "values": "\"aprovado\", \"enviado\", \"em_transito\""
+   },
+   {
     "file": "supabase/functions/escalate-solicitacao/recipients.ts",
     "name": "EscalationTarget",
     "values": "gerencia | comprador"
@@ -50254,6 +50260,10 @@
     "msg": "Falha ao ler user_roles: ${erroPapeis.message}"
    },
    {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
+    "msg": "tabela inesperada no teste: ${tabela}"
+   },
+   {
     "file": "supabase/functions/erp-credential-encrypt/index.ts",
     "msg": "PSV2_ENCRYPTION_KEY ausente ou muito curta (min. 32 chars)"
    },
@@ -52644,6 +52654,34 @@
    {
     "file": "supabase/functions/check-sla-alerts/index.ts",
     "text": "vencimento do outro. O tenant de cada destinatario vem do proprio perfil."
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/index.ts",
+    "text": "6. Cobranca de prazo do fornecedor (tarefa [28] da coordenacao): pedido em"
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "text": "* Tarefa [28] da coordenacao (mural 14/12 21:25): cobranca de prazo do"
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "text": "Intervalo minimo entre duas cobrancas do mesmo pedido. */"
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "text": "Proposito do grupo de trabalho que cobra prazo (`ZAPP_GRUPO_COMPRAS`). */"
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "text": "cron de SLA nao pode cair porque o canal do Zapp esta fora."
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "text": "Log por fio: `aguardando` (canal nao configurado) nao e erro, mas nao pode sumir. */"
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
+    "text": "Deno unit tests da cobranca de prazo do fornecedor (tarefa [28] da coordenacao)."
    },
    {
     "file": "supabase/functions/cotacao-followup-request/index.ts",
@@ -61053,6 +61091,21 @@
     "value": "6 * 60 * 60 * 1000"
    },
    {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "name": "JANELA_COBRANCA_HORAS",
+    "value": "48"
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "name": "GRUPO_COMPRAS",
+    "value": "\"COMPRAS\""
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "name": "DIA_MS",
+    "value": "86_400_000"
+   },
+   {
     "file": "supabase/functions/cotacao-followup-request/followUpRules.ts",
     "name": "FOLLOW_UP_DEDUPE_HOURS",
     "value": "24"
@@ -68041,6 +68094,24 @@
     "field": "role",
     "value": "admin",
     "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "field": "type",
+    "value": "prazo_fornecedor_cobrado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    "field": "type",
+    "value": "prazo_fornecedor_sem_canal",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
+    "field": "status",
+    "value": "aprovado",
+    "kind": "escreve"
    },
    {
     "file": "supabase/functions/cotacao-followup-request/index.ts",
@@ -104909,6 +104980,12 @@
      "integration_failure": [
       "escreve:supabase/functions/check-sla-alerts/index.ts"
      ],
+     "prazo_fornecedor_cobrado": [
+      "escreve:supabase/functions/check-sla-alerts/prazoFornecedor.ts"
+     ],
+     "prazo_fornecedor_sem_canal": [
+      "escreve:supabase/functions/check-sla-alerts/prazoFornecedor.ts"
+     ],
      "image_url": [
       "escreve:supabase/functions/process-invoice-idp/index.ts"
      ],
@@ -105247,6 +105324,7 @@
       "compara:src/components/pedidos/PedidoMobileCard.tsx",
       "compara:src/features/solicitacoes/fluxoAprovacao.ts",
       "compara:src/lib/pedidoPagamento.ts",
+      "escreve:supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
       "filtra:src/pages/documentos/DocumentosFiscais.tsx",
       "filtra:src/pages/recebimento/RecebimentoOffline.tsx"
      ],
@@ -156148,7 +156226,7 @@
   },
   "supabase/functions/check-sla-alerts/index.ts": {
    "path": "supabase/functions/check-sla-alerts/index.ts",
-   "lines": 343,
+   "lines": 364,
    "tables": [
     {
      "table": "pedidos",
@@ -156281,7 +156359,8 @@
    ],
    "rule_comments": [
     "minimo usado pelas helpers locais, a mesma convencao de _shared/notifications.ts.",
-    "vencimento do outro. O tenant de cada destinatario vem do proprio perfil."
+    "vencimento do outro. O tenant de cada destinatario vem do proprio perfil.",
+    "6. Cobranca de prazo do fornecedor (tarefa [28] da coordenacao): pedido em"
    ],
    "temporal": [
     "const INTEGRATION_LOOKBACK_MS = 6 * 60 * 60 * 1000; // 6h: só alerta falhas numa janela recente",
@@ -156293,6 +156372,101 @@
     "200"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/check-sla-alerts/prazoFornecedor.ts": {
+   "path": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+   "lines": 336,
+   "exports": [
+    "const JANELA_COBRANCA_HORAS",
+    "const GRUPO_COMPRAS",
+    "const STATUS_DO_FORNECEDOR",
+    "interface FornecedorDoPedido",
+    "interface PedidoEmRisco",
+    "interface Logger",
+    "interface ResultadoCobrancaPrazo",
+    "type RegistrarAviso",
+    "function diasAte",
+    "function dataBR",
+    "function prazoEmPalavras",
+    "function nomeDoFornecedor",
+    "function textoParaFornecedor",
+    "function textoParaGrupo",
+    "function mensagemParaComprador",
+    "function cobrarPrazoDosFornecedores"
+   ],
+   "tables": [
+    {
+     "table": "pedidos",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "pedidos": [
+     "comprador_id",
+     "data_previsao",
+     "id",
+     "numero",
+     "status",
+     "tenant_id"
+    ]
+   },
+   "enums": [
+    {
+     "name": "STATUS_DO_FORNECEDOR",
+     "values": "\"aprovado\", \"enviado\", \"em_transito\""
+    }
+   ],
+   "params": [
+    {
+     "name": "JANELA_COBRANCA_HORAS",
+     "value": "48"
+    },
+    {
+     "name": "GRUPO_COMPRAS",
+     "value": "\"COMPRAS\""
+    },
+    {
+     "name": "DIA_MS",
+     "value": "86_400_000"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "prazo_fornecedor_cobrado",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "prazo_fornecedor_sem_canal",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Tarefa [28] da coordenacao (mural 14/12 21:25): cobranca de prazo do",
+    "Intervalo minimo entre duas cobrancas do mesmo pedido. */",
+    "Proposito do grupo de trabalho que cobra prazo (`ZAPP_GRUPO_COMPRAS`). */",
+    "cron de SLA nao pode cair porque o canal do Zapp esta fora.",
+    "Log por fio: `aguardando` (canal nao configurado) nao e erro, mas nao pode sumir. */"
+   ]
+  },
+  "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts": {
+   "path": "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
+   "lines": 252,
+   "errors": [
+    "tabela inesperada no teste: ${tabela}"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "aprovado",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "Deno unit tests da cobranca de prazo do fornecedor (tarefa [28] da coordenacao)."
+   ],
+   "doc": "Deno unit tests da cobranca de prazo do fornecedor (tarefa [28] da coordenacao). Run: deno test --allow-env --allow-read supabase/functions/check-sla-alerts"
   },
   "supabase/functions/cotacao-followup-request/followUpRules.ts": {
    "path": "supabase/functions/cotacao-followup-request/followUpRules.ts",
@@ -163468,10 +163642,30 @@
   }
  },
  "git": {
-  "sha": "0a81738ed0e08b7e1d58a0fc6da58a82b23e432b",
+  "sha": "93eeee334c4b51e57b3d004604bbdcbee817de0f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "93eeee3",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(compras): cobra prazo do fornecedor pelo Zapp e avisa o comprador do risco (#1222)",
+    "files": [
+     "supabase/functions/check-sla-alerts/index.ts",
+     "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+     "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts"
+    ]
+   },
+   {
+    "sha": "5eb7c94",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): fecha o furo de EXECUTE no espelho do Singu e corrige o nome da migration (#1221)",
+    "files": [
+     "docs/pendencias/_indice.md"
+    ]
+   },
    {
     "sha": "0a81738",
     "date": "2026-12-15",
@@ -163762,30 +163956,12 @@
     "files": [
      "docs/pendencias/_indice.md"
     ]
-   },
-   {
-    "sha": "53a3ede",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): alcada DD-135 e usada como rotulo em producao (#1175)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
-   },
-   {
-    "sha": "7add03d",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): estado real do SPOT (sync ok, alerta das 06:00 vem de acao removida) (#1174)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
-    14
+    13
    ],
    [
     "supabase/functions/_shared/notifications.ts",
@@ -163806,6 +163982,18 @@
    [
     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
     2
+   ],
+   [
+    "supabase/functions/check-sla-alerts/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+    1
+   ],
+   [
+    "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
+    1
    ],
    [
     "docs/pendencias/backlog-herdado-triagem.md",
@@ -163849,18 +164037,6 @@
    ],
    [
     "supabase/functions/eventos-inbox/triagemOk.ts",
-    1
-   ],
-   [
-    "supabase/functions/eventos-inbox/triagemOk_test.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
     1
    ]
   ]

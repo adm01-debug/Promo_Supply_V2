@@ -426,8 +426,8 @@
   {
    "nome": "check-sla-alerts",
    "entrada": "supabase/functions/check-sla-alerts/index.ts",
-   "arquivos": 2,
-   "linhas": 401,
+   "arquivos": 3,
+   "linhas": 758,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -451,7 +451,8 @@
     "destinatariosPorPapel.ts",
     "logger.ts",
     "notifications.ts",
-    "security.ts"
+    "security.ts",
+    "zappMensagens.ts"
    ],
    "chamada_pelo_front": [
     "src/components/notifications/NotificationSettingsPanel.tsx"
@@ -459,7 +460,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "cotacao-followup-request",

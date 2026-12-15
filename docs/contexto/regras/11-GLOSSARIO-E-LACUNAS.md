@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0a81738ed0` · branch `main` · 2026-12-15 05:50 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `93eeee334c` · branch `main` · 2026-12-15 07:27 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -284,6 +284,7 @@
 | `ModoContrato` (TS) | off \| avisar \| exigir |  | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `DispatchStatus` (TS) | delivered \| partial \| failed \| exhausted \| no_subscribers |  | `supabase/functions/alert-dispatcher/dispatchStatus.ts` |
 | `ContractRenewalType` (TS) | automatic \| manual |  | `supabase/functions/check-expiry-alerts/contractExpiry.ts` |
+| `STATUS_DO_FORNECEDOR` (TS) | "aprovado", "enviado", "em_transito" |  | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
 | `EscalationTarget` (TS) | gerencia \| comprador |  | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | `ACOES_APROVACAO_VALIDAS` (TS) | "created", "approved", "rejected", "escalated", "delegated", "reminder_sent", "cancelled", |  | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | `ScimOperacao` (TS) | create \| update \| deactivate \| activate \| delete |  | `supabase/functions/scim-v2/log.ts` |
