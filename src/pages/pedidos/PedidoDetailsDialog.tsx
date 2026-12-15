@@ -32,7 +32,11 @@ import { OrderPreviewModal } from "@/components/compras/OrderPreviewModal";
 import { NovaDevolucaoModal } from "@/pages/devolucoes/DevolucoesModals";
 import { PedirPagamentoBotao } from "@/components/pedidos/SolicitarPagamentoDialog";
 import { ComprovantesPagamentoPedido } from "@/components/pedidos/ComprovantesPagamentoPedido";
+<<<<<<< HEAD
 import { TriagemRecebimentoCard } from "@/components/pedidos/TriagemRecebimentoCard";
+=======
+import { OcorrenciasFornecedorPedido } from "@/components/pedidos/OcorrenciasFornecedorPedido";
+>>>>>>> 7efe45ce6 (feat(compras): ocorrência de fornecedor aberta pelo Estoki retém o saldo da OC)
 
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   pendente: { label: 'PENDENTE', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20', icon: Clock },
@@ -670,6 +674,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                       </div>
                     </div>
                   </Card>
+                  <OcorrenciasFornecedorPedido pedidoId={pedido.id} />
                   <ComprovantesPagamentoPedido pedidoId={pedido.id} />
                   <TriagemRecebimentoCard triagemOkEm={pedido.triagem_ok_em} resumo={pedido.triagem_resumo} />
                 </TabsContent>
