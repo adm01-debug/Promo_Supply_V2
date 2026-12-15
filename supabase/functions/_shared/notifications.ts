@@ -1,8 +1,29 @@
 import { validarActionUrl } from "./actionUrl.ts";
-import { avisarColaboradorPeloZapp } from "./zappMensagens.ts";
+import { avisarColaboradorPeloZapp, type ResultadoZapp } from "./zappMensagens.ts";
 
 // deno-lint-ignore no-explicit-any
 type Db = any;
+
+/**
+ * Resultado do WhatsApp nao pode ser engolido: se o aviso do Zapp falhou, o
+ * log da edge tem de mostrar. `prioridade_fora_do_canal` e o fluxo normal
+ * (a maioria das notificacoes nao vai para o WhatsApp) e nao vira ruido.
+ */
+function registrarResultadoZapp(resultado: ResultadoZapp, notif: { user_id?: string; type?: string }) {
+  if (resultado.ok) return;
+  if (resultado.motivo === "prioridade_fora_do_canal") return;
+  const contexto = JSON.stringify({
+    user_id: notif.user_id ?? null,
+    tipo: notif.type ?? null,
+    motivo: resultado.motivo ?? null,
+    aguardando: resultado.aguardando ?? null,
+  });
+  if (resultado.aguardando !== undefined) {
+    console.info(`[notifications] whatsapp aguardando canal: ${contexto}`);
+    return;
+  }
+  console.warn(`[notifications] whatsapp do colaborador nao saiu: ${contexto}`);
+}
 
 /**
  * EDG-07: prioridades que merecem push. O resto continua so in-app.
@@ -92,9 +113,9 @@ export async function insertNotification(
     if (error) return { ok: false, error, action_url_invalido: motivoUrl };
     await maybeSendPush(supabase, notif, tenantId);
     // Alerta que exige acao imediata tambem chega no WhatsApp do colaborador
-    // (canal do Zapp). Sem ZAPP_MENSAGENS_URL/SECRET, ou sem telefone no
-    // profile, nao sai nada e a notificacao in-app continua valendo.
-    await avisarColaboradorPeloZapp(supabase, notif).catch(() => undefined);
+    // (canal do Zapp). A falha do canal e registrada no log, mas nao derruba a
+    // notificacao in-app que acabou de ser gravada.
+    registrarResultadoZapp(await avisarColaboradorPeloZapp(supabase, notif), notif);
     return { ok: true, action_url_invalido: motivoUrl };
 }
 
@@ -144,7 +165,11 @@ export async function insertNotificationsBatch(
   // preferencia e inscricao, por isso vai em paralelo sem try/catch aqui.
   await Promise.all(resolvidos.map((n) => maybeSendPush(supabase, n, n.tenant_id)));
   // Mesmo fio do push, agora para o WhatsApp do colaborador (canal do Zapp).
-  await Promise.all(resolvidos.map((n) => avisarColaboradorPeloZapp(supabase, n).catch(() => undefined)));
+  // Falha do canal aparece no log por destinatario; o insert ja foi gravado.
+  const resultadosZapp = await Promise.all(resolvidos.map((n) => avisarColaboradorPeloZapp(supabase, n)));
+  for (let i = 0; i < resultadosZapp.length; i++) {
+    registrarResultadoZapp(resultadosZapp[i], resolvidos[i]);
+  }
 
   return { inserted: resolvidos.length, skipped };
 }

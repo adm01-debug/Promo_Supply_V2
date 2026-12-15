@@ -21,7 +21,13 @@ export const TEXTO_MAX_ZAPP = 4096;
 /** Tempo maximo de espera pela edge do Zapp por envio. */
 const ENVIO_TIMEOUT_MS = 10_000;
 
+/**
+ * Colaborador e enderecado por e-mail, nunca por telefone: o telefone de
+ * colaborador e dado do Departamento Pessoal e mora no espelho
+ * `external_collaborators` do Zapp. O Zapp resolve e-mail -> JID/telefone.
+ */
 export type DestinoZapp =
+  | { email: string }
   | { telefone: string }
   | { grupoKey: string };
 
@@ -42,6 +48,17 @@ export function telefoneEntregavel(bruto: unknown): string | null {
   if (typeof bruto !== "string") return null;
   const digitos = bruto.replace(/\D/g, "");
   return /^[0-9]{12,15}$/.test(digitos) ? digitos : null;
+}
+
+/**
+ * E-mail entregavel: o formato que o Zapp usa para casar com
+ * `external_collaborators`. Sem e-mail valido nao ha identidade para resolver.
+ */
+export function emailEntregavel(bruto: unknown): string | null {
+  if (typeof bruto !== "string") return null;
+  const limpo = bruto.trim().toLowerCase();
+  if (limpo.length < 5 || limpo.length > 254) return null;
+  return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(limpo) ? limpo : null;
 }
 
 /**
@@ -72,9 +89,13 @@ export function corpoDoEnvio(
     text: texto,
     request_id: requestId,
   };
-  return "grupoKey" in destino
-    ? { ...base, audience: "group", group_keys: [destino.grupoKey] }
-    : { ...base, audience: "collaborator", recipients: [{ phone: destino.telefone }] };
+  if ("grupoKey" in destino) {
+    return { ...base, audience: "group", group_keys: [destino.grupoKey] };
+  }
+  if ("email" in destino) {
+    return { ...base, audience: "collaborator", recipients: [{ email: destino.email }] };
+  }
+  return { ...base, audience: "collaborator", recipients: [{ phone: destino.telefone }] };
 }
 
 /**
@@ -105,6 +126,9 @@ export async function enviarPeloZapp(
   if ("grupoKey" in destino && destino.grupoKey.trim().length === 0) {
     return { ok: false, motivo: "grupo_invalido" };
   }
+  if ("email" in destino && emailEntregavel(destino.email) === null) {
+    return { ok: false, motivo: "email_invalido" };
+  }
 
   const fetcher = opcoes.fetcher ?? ((url: string, init: RequestInit) => fetch(url, init));
   const requestId = opcoes.requestId ?? crypto.randomUUID();
@@ -123,6 +147,9 @@ export async function enviarPeloZapp(
     });
     if (!resposta.ok) {
       await resposta.body?.cancel().catch(() => {});
+      // 400 na rota de envio = nenhum destinatario resolvido no Zapp (e-mail sem
+      // par com telefone no espelho do DP). E falha de canal, nao do corpo.
+      if (resposta.status === 400) return { ok: false, motivo: "destinatario_nao_resolvido" };
       return { ok: false, motivo: `zapp_http_${resposta.status}` };
     }
     const dados = await resposta.json().catch(() => null) as
@@ -182,9 +209,12 @@ export interface AvisoParaColaborador {
 }
 
 /**
- * Fio entre a notificacao in-app e o WhatsApp: resolve o telefone do
- * colaborador em `profiles.phone` e envia. Sem telefone cadastrado nao ha o que
- * enviar — e-mail nunca vira numero por inferencia.
+ * Fio entre a notificacao in-app e o WhatsApp: o Supply manda o e-mail do
+ * colaborador (identidade) e o Zapp resolve o endereco de envio no espelho do
+ * Departamento Pessoal (`external_collaborators`). O Supply nao guarda nem
+ * inventa telefone de colaborador — `profiles.phone` nao e fonte deste canal.
+ * Sem par e-mail/telefone publicado pelo DP, o retorno e
+ * `destinatario_nao_resolvido` e quem chamou precisa registrar isso.
  */
 export async function avisarColaboradorPeloZapp(
   supabase: Db,
@@ -201,15 +231,15 @@ export async function avisarColaboradorPeloZapp(
 
   const { data: perfil } = await supabase
     .from("profiles")
-    .select("phone, full_name")
+    .select("email, full_name")
     .eq("user_id", aviso.user_id)
     .maybeSingle();
-  const telefone = telefoneEntregavel((perfil as { phone?: string | null } | null)?.phone);
-  if (telefone === null) return { ok: false, motivo: "colaborador_sem_telefone" };
+  const email = emailEntregavel((perfil as { email?: string | null } | null)?.email);
+  if (email === null) return { ok: false, motivo: "colaborador_sem_email" };
 
   const nome = (perfil as { full_name?: string | null } | null)?.full_name ?? "colaborador";
   const texto = `*${aviso.title}*\n\n${aviso.message}\n\n_${nome} — aviso automatico do Promo Supply._`;
-  return await enviarPeloZapp({ telefone }, texto, {
+  return await enviarPeloZapp({ email }, texto, {
     ...opcoes,
     ref: aviso.type,
   });
