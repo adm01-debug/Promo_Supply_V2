@@ -397,6 +397,20 @@ const RUNBOOKS_POR_PREFIXO: Record<string, Runbook> = {
       "Tabela em publicacao (in_publication=true) e' prioridade: ate ela ter identity valida, alteracao nela nao replica.",
     ],
   },
+  triagem_: {
+    title: "Triagem do fabricante nao liberou o saldo da OC",
+    symptom:
+      "O evento triagem.ok do Estoki chegou pela edge eventos-inbox e a RPC public.registrar_triagem_ok gravou a conferencia do fabricante na OC: triagem_parcial (liberacao='parcial'), triagem_retenida (OC ainda nao aprovada pelo Compras) ou triagem_conferir_quantidade (OC com mais de um item, entao a quantidade recebida nao e escrita no item). metadata traz pedido_id, evento_id, liberacao, quantidades, lote e estoki_triagem_id.",
+    impact:
+      "O saldo do fabricado (RN-21 / DD-48) so vai para o Financeiro com liberacao total e OC ja aprovada - nos outros casos o dinheiro fica retido. A OC nao muda de status nem ganha data_entrega por causa da triagem: quem marca recebimento continua sendo o conferente/Compras.",
+    steps: [
+      "Abrir a OC pelo metadata.pedido_id e ler o cartao 'Triagem do fabricante' na aba de pagamentos: ele mostra liberacao, quantidades, lote e a triagem do Estoki.",
+      "triagem_parcial: conferir com o fabricante a quantidade que faltou e esperar nova triagem total; o alerta fecha sozinho quando a triagem total chegar.",
+      "triagem_retenida: a OC ainda esta pendente no Compras - aprovar a OC e pedir nova triagem ao Estoki, ou liberar o restante pela conferencia de Compras.",
+      "triagem_conferir_quantidade: OC com mais de um item; conferir item por item a mao antes de mexer no pagamento.",
+      "Nao resolver o alerta sem conferir a OC: fechar aqui nao libera parcela nenhuma no Financeiro.",
+    ],
+  },
 };
 
 // Os 8 runbooks acima nasceram com chaves que nenhum scanner gera: o texto esta
