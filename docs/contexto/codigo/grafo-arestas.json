@@ -2676,10 +2676,8 @@
    "src/pages/acompanhamento/AcompanhamentoHelpers.ts"
   ],
   "src/pages/acompanhamento/AcompanhamentoHelpers.ts": [
-   "src/components/compras/EnhancedPedidoTimeline.tsx",
    "src/components/compras/PedidoTimeline.tsx",
-   "src/features/pedidos/statusTransitions.ts",
-   "src/lib/utils.ts"
+   "src/features/pedidos/statusTransitions.ts"
   ],
   "src/pages/admin-telemetria/AdminTelemetria.tsx": [
    "src/components/admin/telemetry/AppLogsView.tsx",

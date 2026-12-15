@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(acompanhamento): remove gerarEtapasEnhanced orfa e libera 9 arquivos do baseline (#1238)",
+   "feat(os): solicitacao de compra passa a levar a personalizacao do item (#1237)",
    "fix(triagem): recusa triagem incompleta e nao aprova mais a OC (resgate do #1219) (#1231)",
    "chore(ci): trava a versao do kit promo-tarefas no Quality Gate (#1235)",
-   "feat(edges): despachante da outbox do kit -- compra e pagamento com HMAC, retry e fila morta (resgate do #1217) (#1234)",
-   "chore(db): sincronizar types.ts com o banco (triagem ok, app_role diretor/assistente) (#1214)",
-   "feat(compras): cobra prazo do fornecedor pelo Zapp e avisa o comprador do risco (#1222)"
+   "feat(edges): despachante da outbox do kit -- compra e pagamento com HMAC, retry e fila morta (resgate do #1217) (#1234)"
   ]
  },
  "pr_template": null,

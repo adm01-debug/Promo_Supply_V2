@@ -5163,11 +5163,11 @@
   {
    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
    "tipo": "unit",
-   "linhas": 248,
+   "linhas": 312,
    "testa": [
     "supabase/functions/receive-os-sync/mapping.ts"
    ],
-   "casos": 26
+   "casos": 33
   },
   {
    "arquivo": "supabase/functions/run-audit/rls_test.ts",

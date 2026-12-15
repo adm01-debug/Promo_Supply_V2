@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "46bce9c75b6c9607949d99a6108bbe9a9f81e769",
+  "sha": "eedd502ac80894f1aafcfb210b83268a3dac9766",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 10:26 UTC",
+  "generated_at": "2026-12-15 10:38 UTC",
   "files_total": 2239,
   "code_files": 2045,
-  "code_lines": 329091,
+  "code_lines": 329213,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "75faa58fffd4dde9",
+ "facts_hash": "4837fa27e84d1cc0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -41674,7 +41674,7 @@
   {
    "module": "src/pages",
    "files": 299,
-   "lines": 60033,
+   "lines": 60007,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -42102,7 +42102,7 @@
   {
    "module": "supabase/functions",
    "files": 198,
-   "lines": 33014,
+   "lines": 33162,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -65725,48 +65725,6 @@
     "kind": "escreve"
    },
    {
-    "file": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-    "field": "status",
-    "value": "pendente",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-    "field": "status",
-    "value": "pendente",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-    "field": "status",
-    "value": "pendente",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-    "field": "status",
-    "value": "pendente",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-    "field": "status",
-    "value": "pendente",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-    "field": "status",
-    "value": "pendente",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-    "field": "status",
-    "value": "pendente",
-    "kind": "escreve"
-   },
-   {
     "file": "src/pages/admin/CronHeartbeatsPanel.tsx",
     "field": "estado",
     "value": "alerta",
@@ -69997,12 +69955,6 @@
     "name": "gerarEtapasPipeline",
     "params": "status: string, marcos: MarcosDoPipeline = {}",
     "body": "const todasEtapas = [ { id: 'solicitacao', nome: 'Solicitação' }, { id: 'cotacao', nome: 'Cotação' }, { id: 'pedido', nome: 'Pedido' }, { id: 'pagamento', nome: 'Pagamento' }, { id: 'transito', nome: 'Em Trânsito' }, { id: 'entregue', nome: 'Entregue' }, ]; const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, PARCIAL: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[stat …"
-   },
-   {
-    "file": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-    "name": "gerarEtapasEnhanced",
-    "params": "pedido: AcompanhamentoPedido",
-    "body": "const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, PARCIAL: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[pedido.status] ?? 0; const dataBase = new Date(pedido.createdAt); const todasEtapas: TimelineStep[] = [ { id: 'solicitacao', nome: 'Solicitação Criada', status: 'pendente', dataReal: pedido.createdAt, data: new Date(pedido.createdAt).toLocaleDateString('pt-BR'), …"
    },
    {
     "file": "src/pages/admin/AlertDetail.tsx",
@@ -94969,6 +94921,34 @@
     "name": "payload sem SKU nasce com produto_sku null"
    },
    {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "cor, local e pecas personalizadas entram na descricao"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "sem cor nem local a linha de personalizacao nao existe"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "personalizacoes[] do contrato viram uma linha por gravacao"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "personalizacoes[] com so ids nao inventa nome"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "objeto invalido em personalizacoes e ignorado, sem quebrar a entrega"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "gifts_item_id vai para as observacoes para rastreio"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "gifts_item_id fora do formato uuid nao vira lixo nas observacoes"
+   },
+   {
     "file": "supabase/functions/scim-v2/auth.test.ts",
     "name": "timingSafeEqual: iguais e diferentes"
    },
@@ -106041,7 +106021,6 @@
       "compara:supabase/functions/cotacao-followup-request/index.ts",
       "escreve:src/components/compras/BulkPlanningConsole.tsx",
       "escreve:src/components/pedidos/PedidoMobileCard.tsx",
-      "escreve:src/pages/acompanhamento/AcompanhamentoHelpers.ts",
       "escreve:src/pages/documentos/DocumentosFiscais.tsx",
       "escreve:supabase/functions/punchout-receive/solicitation.ts",
       "escreve:supabase/functions/receive-os-sync/mapping.ts",
@@ -142823,7 +142802,7 @@
   },
   "src/pages/acompanhamento/AcompanhamentoHelpers.ts": {
    "path": "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-   "lines": 263,
+   "lines": 237,
    "exports": [
     "type SLAStatus",
     "interface AcompanhamentoPedido",
@@ -142837,8 +142816,7 @@
     "type AvaliacaoStatusKanban",
     "const avaliarAlteracaoStatusKanban",
     "interface MarcosDoPipeline",
-    "const gerarEtapasPipeline",
-    "const gerarEtapasEnhanced"
+    "const gerarEtapasPipeline"
    ],
    "enums": [
     {
@@ -142881,41 +142859,6 @@
      "field": "status",
      "value": "no_prazo",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
-     "kind": "escreve"
     }
    ],
    "rule_comments": [
@@ -142931,11 +142874,6 @@
      "name": "gerarEtapasPipeline",
      "params": "status: string, marcos: MarcosDoPipeline = {}",
      "body": "const todasEtapas = [ { id: 'solicitacao', nome: 'Solicitação' }, { id: 'cotacao', nome: 'Cotação' }, { id: 'pedido', nome: 'Pedido' }, { id: 'pagamento', nome: 'Pagamento' }, { id: 'transito', nome: 'Em Trânsito' }, { id: 'entregue', nome: 'Entregue' }, ]; const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, PARCIAL: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[stat …"
-    },
-    {
-     "name": "gerarEtapasEnhanced",
-     "params": "pedido: AcompanhamentoPedido",
-     "body": "const statusOrdem: Record<string, number> = { AGUARDANDO_COTACAO: 0, EM_COTACAO: 1, FORNECEDOR_SELECIONADO: 2, PEDIDO_GERADO: 2, AGUARDANDO_PAGAMENTO: 3, PAGO: 4, EM_TRANSITO: 4, PARCIAL: 4, ENTREGUE: 5, }; const etapaAtual = statusOrdem[pedido.status] ?? 0; const dataBase = new Date(pedido.createdAt); const todasEtapas: TimelineStep[] = [ { id: 'solicitacao', nome: 'Solicitação Criada', status: 'pendente', dataReal: pedido.createdAt, data: new Date(pedido.createdAt).toLocaleDateString('pt-BR'), …"
     }
    ]
   },
@@ -159692,7 +159630,7 @@
   },
   "supabase/functions/receive-os-sync/mapping.test.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.test.ts",
-   "lines": 248,
+   "lines": 312,
    "is_test": true,
    "errors": [
     "deveria ter lancado"
@@ -159736,12 +159674,19 @@
     "id do Champions fora do formato UUID vira null em vez de derrubar o insert",
     "origem Design nunca grava id do Champions, mesmo que o payload mande",
     "SKU do Gifts vai para a coluna produto_sku (sai em compra.emitida)",
-    "payload sem SKU nasce com produto_sku null"
+    "payload sem SKU nasce com produto_sku null",
+    "cor, local e pecas personalizadas entram na descricao",
+    "sem cor nem local a linha de personalizacao nao existe",
+    "personalizacoes[] do contrato viram uma linha por gravacao",
+    "personalizacoes[] com so ids nao inventa nome",
+    "objeto invalido em personalizacoes e ignorado, sem quebrar a entrega",
+    "gifts_item_id vai para as observacoes para rastreio",
+    "gifts_item_id fora do formato uuid nao vira lixo nas observacoes"
    ]
   },
   "supabase/functions/receive-os-sync/mapping.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.ts",
-   "lines": 245,
+   "lines": 329,
    "exports": [
     "interface OsPayload",
     "interface OsEventBody",
@@ -164985,10 +164930,29 @@
   }
  },
  "git": {
-  "sha": "46bce9c75b6c9607949d99a6108bbe9a9f81e769",
+  "sha": "eedd502ac80894f1aafcfb210b83268a3dac9766",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "eedd502",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(acompanhamento): remove gerarEtapasEnhanced orfa e libera 9 arquivos do baseline (#1238)",
+    "files": [
+     "src/pages/acompanhamento/AcompanhamentoHelpers.ts"
+    ]
+   },
+   {
+    "sha": "8e15e38",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(os): solicitacao de compra passa a levar a personalizacao do item (#1237)",
+    "files": [
+     "supabase/functions/receive-os-sync/mapping.test.ts",
+     "supabase/functions/receive-os-sync/mapping.ts"
+    ]
+   },
    {
     "sha": "46bce9c",
     "date": "2026-12-15",
@@ -165317,30 +165281,12 @@
      "src/pages/documentos/__tests__/importarPdfBotao.test.tsx",
      "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx"
     ]
-   },
-   {
-    "sha": "f4bd130",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(ledger): documenta o estado real do kit de eventos RB-004 (entrada ligada, saida nao construida) (#1184)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
-   },
-   {
-    "sha": "4508c49",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore(ledger): registra alertas orfaos do scanner e revalida 11 achados antigos (#1182)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
-    10
+    8
    ],
    [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
@@ -165399,23 +165345,23 @@
     2
    ],
    [
+    "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
+    1
+   ],
+   [
+    "supabase/functions/receive-os-sync/mapping.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/receive-os-sync/mapping.ts",
+    1
+   ],
+   [
     "src/components/pedidos/TriagemRecebimentoCard.tsx",
     1
    ],
    [
     "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
-    1
-   ],
-   [
-    "src/features/pedidos/hooks/usePedidos.ts",
-    1
-   ],
-   [
-    "src/pages/admin/__tests__/alertRunbooks.test.ts",
-    1
-   ],
-   [
-    "src/pages/admin/alertRunbooks.ts",
     1
    ]
   ]
