@@ -106,3 +106,33 @@ Deno.test('semTamanho tira content-length e host, mantem a assinatura', () => {
   assertEquals(cab.get('x-timestamp'), '1');
   assertEquals(cab.get('x-webhook-signature'), 'abc');
 });
+Deno.test('tipo sem efeito proprio cai no recebedor generico do kit', async () => {
+  const pagamento = handlerEco();
+  const generico = handlerEco();
+  const roteador = criarRoteadorDeEventos({
+    segredos: [SEGREDO],
+    agoraMs: () => AGORA,
+    generico: generico.handler,
+    handlers: { 'pagamento.efetuado': pagamento.handler },
+  });
+  const corpo = '{"evento_id":"7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11","tipo":"os.fechada","versao":1,"origem":"estoki","ids":{},"dados":{}}';
+  const res = await roteador(await post(corpo));
+  assertEquals(res.status, 200);
+  assertEquals(generico.corpos, [corpo]);
+  assertEquals(pagamento.corpos.length, 0);
+});
+
+Deno.test('tipo com efeito proprio nao passa pelo generico', async () => {
+  const pagamento = handlerEco();
+  const generico = handlerEco();
+  const roteador = criarRoteadorDeEventos({
+    segredos: [SEGREDO],
+    agoraMs: () => AGORA,
+    generico: generico.handler,
+    handlers: { 'pagamento.efetuado': pagamento.handler },
+  });
+  const res = await roteador(await post('{"tipo":"pagamento.efetuado","ids":{},"dados":{}}'));
+  assertEquals(res.status, 200);
+  assertEquals(pagamento.corpos.length, 1);
+  assertEquals(generico.corpos.length, 0);
+});

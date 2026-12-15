@@ -8,8 +8,11 @@
  *
  * O corpo e lido uma vez e reconstruido byte a byte para o handler do tipo — a assinatura
  * HMAC e sobre `<x-timestamp>.<corpo cru>`, entao o handler continua conferindo a mesma
- * assinatura que o remetente mandou. Tipo sem receptor so descobre que nao ha receptor
- * depois de assinar.
+ * assinatura que o remetente mandou.
+ *
+ * Tipo sem efeito de negocio proprio aqui cai no `generico` (o recebedor do kit, que grava
+ * em `evento_inbox` sem duplicar). So quando NAO ha generico o tipo sem receptor responde
+ * 422 `tipo_nao_suportado`, e so depois de assinar.
  */
 import { json, lerPostAssinado } from '../_shared/promo-tarefas/http.ts';
 
@@ -36,6 +39,8 @@ export function semTamanho(cabecalhos: Headers): Headers {
 
 export function criarRoteadorDeEventos(opts: {
   handlers: Record<string, HandlerDeEvento>;
+  /** Recebedor generico do kit: grava o evento que nao tem efeito proprio e responde 2xx. */
+  generico?: HandlerDeEvento;
   segredos: string[];
   agoraMs?: () => number;
 }): HandlerDeEvento {
@@ -46,6 +51,7 @@ export function criarRoteadorDeEventos(opts: {
     const tipo = tipoDoCorpo(texto);
     const handler = tipo ? opts.handlers[tipo] : undefined;
     if (handler) return handler(nova);
+    if (opts.generico) return opts.generico(nova);
 
     const lido = await lerPostAssinado(nova, opts.segredos, opts.agoraMs?.());
     if ('resposta' in lido) return lido.resposta;
