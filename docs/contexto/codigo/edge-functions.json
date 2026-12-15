@@ -695,8 +695,8 @@
   {
    "nome": "eventos-inbox",
    "entrada": "supabase/functions/eventos-inbox/index.ts",
-   "arquivos": 4,
-   "linhas": 572,
+   "arquivos": 5,
+   "linhas": 732,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -706,6 +706,7 @@
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
     "registrar_pagamento_efetuado",
+    "registrar_prazo_prometido",
     "registrar_triagem_ok"
    ],
    "env": [
@@ -727,7 +728,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "external-db-bridge",

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 521,
+ "migrations": 522,
  "seeds": [],
  "avisos": [
   "83 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -312,6 +312,7 @@
   "registrar_historico_nota_qualificacao",
   "registrar_pagamento_efetuado",
   "registrar_pedido_pagamento",
+  "registrar_prazo_prometido",
   "registrar_triagem_ok",
   "resolve_alert",
   "resolve_stale_system_error_alerts",
@@ -24367,6 +24368,11 @@
   },
   {
    "nome": "registrar_pagamento_efetuado",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "registrar_prazo_prometido",
    "definida": true,
    "usada_em": 1
   },

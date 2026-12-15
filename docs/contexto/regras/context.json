@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8605be51fe92fbeae9b0ad2470327783e3d76a81",
+  "sha": "3934506c26568ce7ed369f48a9b69c0abe4bec9d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 10:40 UTC",
-  "files_total": 2244,
-  "code_files": 2049,
-  "code_lines": 329461,
+  "generated_at": "2026-12-15 11:20 UTC",
+  "files_total": 2251,
+  "code_files": 2055,
+  "code_lines": 330132,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ca477e10da038946",
+ "facts_hash": "c76bafa1a4facaf0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,8 +285,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 703,
-   ".sql": 649,
+   ".ts": 705,
+   ".sql": 653,
    ".tsx": 615,
    ".mjs": 74,
    ".py": 5,
@@ -14851,60 +14851,60 @@
       "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+      "src": "supabase/tests/sql/prazo_prometido.stub.sql"
      },
      {
       "name": "tipo",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+      "src": "supabase/tests/sql/prazo_prometido.stub.sql"
      },
      {
       "name": "origem",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+      "src": "supabase/tests/sql/prazo_prometido.stub.sql"
      },
      {
       "name": "ocorrido_em",
       "type": "timestamptz NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+      "src": "supabase/tests/sql/prazo_prometido.stub.sql"
      },
      {
       "name": "ids",
       "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+      "src": "supabase/tests/sql/prazo_prometido.stub.sql"
      },
      {
       "name": "dados",
       "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+      "src": "supabase/tests/sql/prazo_prometido.stub.sql"
      },
      {
       "name": "recebido_em",
       "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+      "src": "supabase/tests/sql/prazo_prometido.stub.sql"
      },
      {
       "name": "processado_em",
       "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/triagem_ok.stub.sql"
+      "src": "supabase/tests/sql/prazo_prometido.stub.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/sql/triagem_ok.stub.sql",
+    "src": "supabase/tests/sql/prazo_prometido.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -24052,6 +24052,20 @@
      "v_id"
     ]
    },
+   "espera_excecao": {
+    "args": "rotulo text, esperado text, comando text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/prazo_prometido.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN BEGIN EXECUTE comando; EXCEPTION WHEN OTHERS THEN IF SQLERRM NOT LIKE esperado || '%' THEN RAISE EXCEPTION '%: excecao errada (%)', rotulo, SQLERRM; END IF; RETURN; END; RAISE EXCEPTION '%: deveria recusar com %', rotulo, esperado; END",
+    "raises": [
+     "%: excecao errada (%)",
+     "%: deveria recusar com %"
+    ],
+    "tables": []
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -29245,6 +29259,7 @@
    "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
    "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
    "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
+   "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql",
    "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
    "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
@@ -29345,6 +29360,7 @@
    "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql",
    "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
    "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
+   "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql",
    "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
    "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
@@ -29353,6 +29369,8 @@
    "supabase/tests/sql/outbox_do_kit.test.sql",
    "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
    "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
+   "supabase/tests/sql/prazo_prometido.stub.sql",
+   "supabase/tests/sql/prazo_prometido.test.sql",
    "supabase/tests/sql/triagem_ok.stub.sql",
    "supabase/tests/sql/triagem_ok.test.sql",
    "src/integrations/supabase/types.ts"
@@ -35315,6 +35333,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registrar_prazo_prometido",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_prazo_prometido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "prazo_aceite_por_fornecedor",
     "objkind": "table",
     "roles": "PUBLIC, anon",
@@ -35909,6 +35943,14 @@
     "privs": "all",
     "object": "public",
     "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/prazo_prometido.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
     "roles": "anon, authenticated, service_role",
     "src": "supabase/tests/sql/triagem_ok.stub.sql"
    }
@@ -36368,6 +36410,16 @@
     "function": "registrar_triagem_ok",
     "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
     "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "function": "espera_excecao",
+    "msg": "%: excecao errada (%)",
+    "src": "supabase/tests/sql/prazo_prometido.test.sql"
+   },
+   {
+    "function": "espera_excecao",
+    "msg": "%: deveria recusar com %",
+    "src": "supabase/tests/sql/prazo_prometido.test.sql"
    }
   ],
   "seed": [
@@ -37336,7 +37388,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21). Deploy com verify_jwt = false (supabase/config.toml): quem chama é o despachante de cada sistema, sem JWT do Supply; a a …",
+    "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21); recebe `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC. Deploy com verify_jwt = false (supaba …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -42131,8 +42183,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 198,
-   "lines": 33162,
+   "files": 200,
+   "lines": 33504,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -42327,8 +42379,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 521,
-   "lines": 58901,
+   "files": 522,
+   "lines": 59038,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42419,8 +42471,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 100,
-   "lines": 8231,
+   "files": 101,
+   "lines": 8236,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42511,8 +42563,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 8,
-   "lines": 1458,
+   "files": 10,
+   "lines": 1645,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42525,6 +42577,8 @@
     "supabase/tests/sql/outbox_do_kit.test.sql",
     "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
     "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
+    "supabase/tests/sql/prazo_prometido.stub.sql",
+    "supabase/tests/sql/prazo_prometido.test.sql",
     "supabase/tests/sql/triagem_ok.stub.sql",
     "supabase/tests/sql/triagem_ok.test.sql"
    ]
@@ -46202,6 +46256,9 @@
    "registrar_pagamento_efetuado": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
+   "registrar_prazo_prometido": [
+    "supabase/functions/eventos-inbox/index.ts"
+   ],
    "registrar_triagem_ok": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
@@ -46987,6 +47044,34 @@
     "name": "DadosSchema",
     "kind": "object",
     "body": "{ idempotency_key: z.string().regex(/^pagamento\\.efetuado:.+/), parcela: z.number().int().min(1).max(12), total_parcelas: z.number().int().min(1).max(12), valor: z.number().positive(), valor_solicitado: z.number().positive(), data_pagamento: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), meio: z.string().min(1), comprovante: z.object({ bucket: z.string().min(1), mime_type: z.enum(['application/pdf', 'image/png', 'image/jpeg']), tamanho_bytes: z.number().int().positive().max(LIMITE_BYTES), sha256: z.string().regex(/^[0-9a-f]{64}$/), url_assinada: z.string().url(), url_expira_em: instante, }).passthrough(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
+    "name": "instante",
+    "kind": "string",
+    "body": "",
+    "refines": [
+     "instante invalido"
+    ],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
+    "name": "IdsSchema",
+    "kind": "object",
+    "body": "{ supply_pedido_compra_id: z.string().min(1).optional(), champions_pedido_id: z.string().min(1), gifts_orcamento_id: z.string().min(1).optional(), champions_prazo_avaliacao_id: z.string().min(1).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
+    "name": "DadosSchema",
+    "kind": "object",
+    "body": "{ contagem_iniciada_em: instante, entrega_prometida_ate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), despacho_limite_sugerido: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), prioridade: z.enum(['normal', 'prioridade', 'urgente']), dias_uteis_prometidos: z.number().int().min(0).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -53207,6 +53292,22 @@
    {
     "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
     "text": "O banco recusou por regra de negócio (OC/parcela que não existem): 422, sem reenvio útil. */"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
+    "text": "dados do prazo. O Supply so acha a OC pelo `supply_pedido_compra_id` — quando"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
+    "text": "inventa pedido para o prazo."
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
+    "text": "Recusas de negocio do banco: 422 (reenviar nao conserta). */"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
+    "text": "ninguem movimentar prazo de pedido alheio."
    },
    {
     "file": "supabase/functions/eventos-inbox/roteador.ts",
@@ -61749,6 +61850,26 @@
     "file": "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
     "name": "TENANT",
     "value": "'11111111-2222-4333-8444-555555555555'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
+    "name": "TIPO_EVENTO",
+    "value": "'pedido.prazo_iniciado'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
+    "name": "ORIGEM_ESPERADA",
+    "value": "'champions'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado_test.ts",
+    "name": "SEGREDO",
+    "value": "'segredo-de-teste'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado_test.ts",
+    "name": "EVENTO",
+    "value": "'2a1d7f4c-9e33-4b18-8d02-6c5b4a3f2e10'"
    },
    {
     "file": "supabase/functions/eventos-inbox/roteador_test.ts",
@@ -103654,6 +103775,20 @@
      "v_id"
     ]
    },
+   "espera_excecao": {
+    "args": "rotulo text, esperado text, comando text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/prazo_prometido.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN BEGIN EXECUTE comando; EXCEPTION WHEN OTHERS THEN IF SQLERRM NOT LIKE esperado || '%' THEN RAISE EXCEPTION '%: excecao errada (%)', rotulo, SQLERRM; END IF; RETURN; END; RAISE EXCEPTION '%: deveria recusar com %', rotulo, esperado; END",
+    "raises": [
+     "%: excecao errada (%)",
+     "%: deveria recusar com %"
+    ],
+    "tables": []
+   },
    "Returns": {
     "args": "",
     "returns": "?",
@@ -104478,6 +104613,16 @@
     "function": "registrar_triagem_ok",
     "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
     "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "function": "espera_excecao",
+    "msg": "%: excecao errada (%)",
+    "src": "supabase/tests/sql/prazo_prometido.test.sql"
+   },
+   {
+    "function": "espera_excecao",
+    "msg": "%: deveria recusar com %",
+    "src": "supabase/tests/sql/prazo_prometido.test.sql"
    }
   ],
   "db_generated": [
@@ -115778,6 +115923,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registrar_prazo_prometido",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_prazo_prometido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "prazo_aceite_por_fornecedor",
     "objkind": "table",
     "roles": "PUBLIC, anon",
@@ -116366,6 +116527,14 @@
     "objkind": "table",
     "roles": "PUBLIC",
     "src": "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/prazo_prometido.stub.sql"
    },
    {
     "kind": "grant",
@@ -119109,6 +119278,13 @@
     "msg": "RPC `eventos_despachante_autorizado` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/eventos-despachante/index.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `registrar_prazo_prometido` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/eventos-inbox/index.ts"
     ]
    },
    {
@@ -158267,11 +158443,12 @@
   },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
-   "lines": 112,
+   "lines": 144,
    "rpc": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
     "registrar_pagamento_efetuado",
+    "registrar_prazo_prometido",
     "registrar_triagem_ok"
    ],
    "env": [
@@ -158280,7 +158457,7 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21). Deploy com verify_jwt = false (supabase/config.toml): quem chama é o despachante de cada sistema, sem JWT do Supply; a a …",
+   "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21); recebe `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC. Deploy com verify_jwt = false (supaba …",
    "uses_service_role": true
   },
   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": {
@@ -158380,6 +158557,78 @@
      "field": "envio_status",
      "value": "aguardando_arquivo",
      "kind": "escreve"
+    }
+   ]
+  },
+  "supabase/functions/eventos-inbox/prazoIniciado.ts": {
+   "path": "supabase/functions/eventos-inbox/prazoIniciado.ts",
+   "lines": 128,
+   "exports": [
+    "const TIPO_EVENTO",
+    "const ORIGEM_ESPERADA",
+    "const IdsSchema",
+    "const DadosSchema",
+    "const RECUSAS",
+    "interface ResultadoPrazo",
+    "interface BancoPrazo",
+    "function origemEhChampions",
+    "function criarHandlerPrazoIniciado"
+   ],
+   "zod": [
+    {
+     "name": "instante",
+     "kind": "string",
+     "body": "",
+     "refines": [
+      "instante invalido"
+     ],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
+     "name": "IdsSchema",
+     "kind": "object",
+     "body": "{ supply_pedido_compra_id: z.string().min(1).optional(), champions_pedido_id: z.string().min(1), gifts_orcamento_id: z.string().min(1).optional(), champions_prazo_avaliacao_id: z.string().min(1).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "DadosSchema",
+     "kind": "object",
+     "body": "{ contagem_iniciada_em: instante, entrega_prometida_ate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), despacho_limite_sugerido: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), prioridade: z.enum(['normal', 'prioridade', 'urgente']), dias_uteis_prometidos: z.number().int().min(0).optional(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "TIPO_EVENTO",
+     "value": "'pedido.prazo_iniciado'"
+    },
+    {
+     "name": "ORIGEM_ESPERADA",
+     "value": "'champions'"
+    }
+   ],
+   "rule_comments": [
+    "dados do prazo. O Supply so acha a OC pelo `supply_pedido_compra_id` — quando",
+    "inventa pedido para o prazo.",
+    "Recusas de negocio do banco: 422 (reenviar nao conserta). */",
+    "ninguem movimentar prazo de pedido alheio."
+   ]
+  },
+  "supabase/functions/eventos-inbox/prazoIniciado_test.ts": {
+   "path": "supabase/functions/eventos-inbox/prazoIniciado_test.ts",
+   "lines": 182,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste'"
+    },
+    {
+     "name": "EVENTO",
+     "value": "'2a1d7f4c-9e33-4b18-8d02-6c5b4a3f2e10'"
     }
    ]
   },
@@ -164154,6 +164403,10 @@
    "path": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
    "lines": 659
   },
+  "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql": {
+   "path": "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql",
+   "lines": 137
+  },
   "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql": {
    "path": "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
    "lines": 89
@@ -164688,6 +164941,10 @@
    "path": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
    "lines": 383
   },
+  "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql": {
+   "path": "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql",
+   "lines": 5
+  },
   "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql": {
    "path": "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
    "lines": 11
@@ -164724,6 +164981,16 @@
   "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql": {
    "path": "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
    "lines": 112,
+   "is_test": true
+  },
+  "supabase/tests/sql/prazo_prometido.stub.sql": {
+   "path": "supabase/tests/sql/prazo_prometido.stub.sql",
+   "lines": 33,
+   "is_test": true
+  },
+  "supabase/tests/sql/prazo_prometido.test.sql": {
+   "path": "supabase/tests/sql/prazo_prometido.test.sql",
+   "lines": 154,
    "is_test": true
   },
   "supabase/tests/sql/triagem_ok.stub.sql": {
@@ -164982,10 +165249,26 @@
   }
  },
  "git": {
-  "sha": "8605be51fe92fbeae9b0ad2470327783e3d76a81",
+  "sha": "3934506c26568ce7ed369f48a9b69c0abe4bec9d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "3934506",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(eventos): recebe pedido.prazo_iniciado do Champions e grava data_previsao na OC (#1239)",
+    "files": [
+     "supabase/functions/eventos-inbox/index.ts",
+     "supabase/functions/eventos-inbox/prazoIniciado.ts",
+     "supabase/functions/eventos-inbox/prazoIniciado_test.ts",
+     "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql",
+     "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql",
+     "supabase/tests/sql/prazo_prometido.sh",
+     "supabase/tests/sql/prazo_prometido.stub.sql",
+     "supabase/tests/sql/prazo_prometido.test.sql"
+    ]
+   },
    {
     "sha": "8605be5",
     "date": "2026-12-15",
@@ -165326,15 +165609,6 @@
      "bun.lock",
      "package.json"
     ]
-   },
-   {
-    "sha": "ef5b4c4",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "fix(testes): env ficticio do Supabase no vitest — a suite volta a carregar sem .env (#1189)",
-    "files": [
-     "vitest.config.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -165343,15 +165617,15 @@
     8
    ],
    [
+    "supabase/functions/eventos-inbox/index.ts",
+    3
+   ],
+   [
     ".github/workflows/main.yml",
     3
    ],
    [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
-    2
-   ],
-   [
-    "supabase/functions/eventos-inbox/index.ts",
     2
    ],
    [
@@ -165399,23 +165673,23 @@
     2
    ],
    [
-    "docs/agentes/banco.md",
+    "supabase/functions/eventos-inbox/prazoIniciado.ts",
     1
    ],
    [
-    "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
+    "supabase/functions/eventos-inbox/prazoIniciado_test.ts",
     1
    ],
    [
-    "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
+    "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql",
     1
    ],
    [
-    "supabase/tests/sql/prazo_aceite_por_fornecedor.sh",
+    "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql",
     1
    ],
    [
-    "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
+    "supabase/tests/sql/prazo_prometido.sh",
     1
    ]
   ]

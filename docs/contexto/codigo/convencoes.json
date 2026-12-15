@@ -24,7 +24,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (454)",
-   "outro (66)",
+   "outro (67)",
    "co-localizado (*.test) (63)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(eventos): recebe pedido.prazo_iniciado do Champions e grava data_previsao na OC (#1239)",
    "chore(ci): rodar todas as provas SQL de banco em vez de listar uma por uma (#1230)",
    "chore(acompanhamento): remove gerarEtapasEnhanced orfa e libera 9 arquivos do baseline (#1238)",
    "feat(os): solicitacao de compra passa a levar a personalizacao do item (#1237)",
-   "fix(triagem): recusa triagem incompleta e nao aprova mais a OC (resgate do #1219) (#1231)",
-   "chore(ci): trava a versao do kit promo-tarefas no Quality Gate (#1235)"
+   "fix(triagem): recusa triagem incompleta e nao aprova mais a OC (resgate do #1219) (#1231)"
   ]
  },
  "pr_template": null,

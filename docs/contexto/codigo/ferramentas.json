@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1319)",
-   "SQL (649)",
+   "TypeScript (1321)",
+   "SQL (653)",
    "Markdown (113)",
    "JavaScript (77)",
    "JSON (26)",
    "YAML (18)",
-   "Shell (12)",
+   "Shell (13)",
    "CSS (6)"
   ],
   "linguagem_principal": "TypeScript",

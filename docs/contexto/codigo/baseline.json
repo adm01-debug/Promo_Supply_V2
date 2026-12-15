@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8605be51fe92fbeae9b0ad2470327783e3d76a81",
+  "commit": "3934506c26568ce7ed369f48a9b69c0abe4bec9d",
   "branch": "main",
-  "data_commit": "2026-12-15T07:32:31-03:00",
+  "data_commit": "2026-12-15T08:17:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3934506",
+    "data": "2026-12-15",
+    "assunto": "feat(eventos): recebe pedido.prazo_iniciado do Champions e grava data_previsao na OC (#1239)"
+   },
    {
     "sha": "8605be5",
     "data": "2026-12-15",
@@ -126,18 +131,13 @@
     "sha": "8168545",
     "data": "2026-12-14",
     "assunto": "docs(pendencias): mede o delta de 12 para 19 alertas e registra a saida do bloqueio de lockfile (#1207)"
-   },
-   {
-    "sha": "14b2205",
-    "data": "2026-12-14",
-    "assunto": "docs(pendencias): mapa dos 12 alertas abertos e tres rodadas do Singu (#1205)"
    }
   ],
-  "arquivos_mudados_7d": 482,
+  "arquivos_mudados_7d": 489,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 285
+    "mudancas": 284
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 79
+    "mudancas": 75
    },
    {
     "pasta": "src/components/ui",
@@ -192,8 +192,8 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/pages/documentos",
-    "mudancas": 27
+    "pasta": "src/components/pagamentos",
+    "mudancas": 26
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -286,16 +286,16 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/fornecedores/Fornecedores.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/pages/recebimento/RecebimentoOffline.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2243,
-  "arquivos_codigo": 1399,
-  "linhas_codigo": 258929,
+  "arquivos_total": 2250,
+  "arquivos_codigo": 1401,
+  "linhas_codigo": 259271,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 110,
   "edge_functions": 48,
   "tabelas": 153,
-  "migrations": 521,
+  "migrations": 522,
   "cron_jobs": 94,
-  "testes": 602,
+  "testes": 605,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 113
@@ -495,8 +495,8 @@
    "linhas": 346
   },
   "supabase/functions": {
-   "arquivos": 198,
-   "linhas": 33162
+   "arquivos": 200,
+   "linhas": 33504
   },
   "tailwind.config.ts": {
    "arquivos": 1,

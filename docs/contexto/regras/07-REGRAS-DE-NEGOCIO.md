@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8605be51fe` · branch `main` · 2026-12-15 10:40 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3934506c26` · branch `main` · 2026-12-15 11:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -896,6 +896,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_triagem_ok` | pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id. | `supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql` |
 | `registrar_triagem_ok` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql` |
 | `registrar_triagem_ok` | triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero. | `supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql` |
+| `espera_excecao` | %: excecao errada (%) | `supabase/tests/sql/prazo_prometido.test.sql` |
+| `espera_excecao` | %: deveria recusar com % | `supabase/tests/sql/prazo_prometido.test.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1502,6 +1504,19 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **DadosSchema** (`supabase/functions/eventos-inbox/pagamentoEfetuado.ts`, z.object):
   ```ts
   { idempotency_key: z.string().regex(/^pagamento\.efetuado:.+/), parcela: z.number().int().min(1).max(12), total_parcelas: z.number().int().min(1).max(12), valor: z.number().positive(), valor_solicitado: z.number().positive(), data_pagamento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), meio: z.string().min(1), comprovante: z.object({ bucket: z.string().min(1), mime_type: z.enum(['application/pdf', 'image/png', 'image/jpeg']), tamanho_bytes: z.number().int().positive().max(LIMITE_BYTES), sha256: z.string().regex(/^[0-9a-f]{64}$/), url_assinada: z.string().url(), url_expira_em: instante, }).passthrough(), }
+  ```
+- **instante** (`supabase/functions/eventos-inbox/prazoIniciado.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+  - Regras cruzadas (refine): “instante invalido”
+- **IdsSchema** (`supabase/functions/eventos-inbox/prazoIniciado.ts`, z.object):
+  ```ts
+  { supply_pedido_compra_id: z.string().min(1).optional(), champions_pedido_id: z.string().min(1), gifts_orcamento_id: z.string().min(1).optional(), champions_prazo_avaliacao_id: z.string().min(1).optional(), }
+  ```
+- **DadosSchema** (`supabase/functions/eventos-inbox/prazoIniciado.ts`, z.object):
+  ```ts
+  { contagem_iniciada_em: instante, entrega_prometida_ate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), despacho_limite_sugerido: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), prioridade: z.enum(['normal', 'prioridade', 'urgente']), dias_uteis_prometidos: z.number().int().min(0).optional(), }
   ```
 - **instante** (`supabase/functions/eventos-inbox/triagemOk.ts`, z.string, encadeia refine):
   ```ts
@@ -2482,6 +2497,10 @@ _nenhum item encontrado_
 | `SEGREDO` | `'segredo-de-teste'` | `supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts` |
 | `EVENTO` | `'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'` | `supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts` |
 | `TENANT` | `'11111111-2222-4333-8444-555555555555'` | `supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts` |
+| `TIPO_EVENTO` | `'pedido.prazo_iniciado'` | `supabase/functions/eventos-inbox/prazoIniciado.ts` |
+| `ORIGEM_ESPERADA` | `'champions'` | `supabase/functions/eventos-inbox/prazoIniciado.ts` |
+| `SEGREDO` | `'segredo-de-teste'` | `supabase/functions/eventos-inbox/prazoIniciado_test.ts` |
+| `EVENTO` | `'2a1d7f4c-9e33-4b18-8d02-6c5b4a3f2e10'` | `supabase/functions/eventos-inbox/prazoIniciado_test.ts` |
 | `SEGREDO` | `'segredo-de-teste'` | `supabase/functions/eventos-inbox/roteador_test.ts` |
 | `TIPO_EVENTO` | `'triagem.ok'` | `supabase/functions/eventos-inbox/triagemOk.ts` |
 | `ORIGEM` | `'estoki'` | `supabase/functions/eventos-inbox/triagemOk.ts` |
@@ -3932,4 +3951,4 @@ _nenhum item encontrado_
 | * Devolve a mensagem de recusa, ou `null` quando o arquivo cabe no limite. | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | grande: `NaN <= limite` é `false`, e sem esta guarda o upload era recusado com | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | dia 10 nao pode ser recusada como "futura" no dia 10. | `src/pages/documentos/revisaoFiscal.ts` |
-| … +222 linhas — lista completa em `context.json` | |
+| … +226 linhas — lista completa em `context.json` | |
