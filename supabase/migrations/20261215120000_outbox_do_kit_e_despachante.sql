@@ -19,13 +19,17 @@
 --
 -- O QUE MUDA
 --   1. `evento_destinos` recebe as duas rotas que estavam no codigo: `estoki`
---      (compra.emitida) e `finance` (pagamento.solicitado).
---   2. `public.eventos_despachante_autorizado(token)` compara o token recebido
---      com os segredos do Vault (`promo_eventos_cron`, `edge_invoke_service_key`):
---      prova quem chamou a edge sem repetir segredo em variavel de ambiente.
+--      (compra.emitida, nasce INATIVO) e `finance` (pagamento.solicitado).
+--   2. `public.eventos_despachante_autorizado(token)` aceita SO o segredo
+--      proprio do despachante (`promo_eventos_cron`) e compara por digest, em
+--      tempo constante. O `edge_invoke_service_key` do Vault foi removido da
+--      conferencia: o proprio codigo admite que ele pode ser a anon key, e a
+--      anon key vai no bundle do front -- com `verify_jwt = false` isso deixaria
+--      qualquer visitante esvaziar a outbox.
 --   3. Os tres emissores chamam `eventos_publicar(...)` com a MESMA chave de
 --      negocio (`compra.emitida:<id>`, `pagamento.solicitado:<id>`); a trava
---      "ja publicado" passa a ler `outbox (tipo, chave_unica)`.
+--      "ja publicado" le `outbox (tipo, chave_unica)` E a `integration_outbox`
+--      legada, para a transicao nao duplicar o que ja foi pedido.
 --   4. Cron `eventos-despachante-1min` chama a edge com `x-cron-secret` lido do
 --      Vault em tempo de execucao -- o segredo nunca entra em `cron.job.command`,
 --      que e' legivel por qualquer papel do schema cron.
@@ -196,7 +200,9 @@ BEGIN
     IF v_sol.champions_item_id IS NULL THEN v_faltam := v_faltam || 'itens.champions_item_id'::text; END IF;
     IF v_singu IS NULL THEN v_faltam := v_faltam || 'singu_fornecedor_id'::text; END IF;
     IF NULLIF(btrim(NEW.numero), '') IS NULL THEN v_faltam := v_faltam || 'numero'::text; END IF;
-    IF NEW.valor_total IS NULL THEN v_faltam := v_faltam || 'valor_total'::text; END IF;
+    -- O preco saiu do contrato v2: `valor_total` NAO entra em `v_faltam` porque
+    -- nao vai mais no evento, e travar a publicacao por ele bloquearia a OC sem
+    -- ganho para o Estoki (a cobranca usa `pedidos.valor_total`, nao o evento).
     IF NEW.data_previsao IS NULL THEN v_faltam := v_faltam || 'previsao_chegada'::text; END IF;
 
     IF array_length(v_faltam, 1) IS NULL THEN
@@ -208,8 +214,7 @@ BEGIN
                'sku', v_sol.produto_sku,
                'descricao', i.descricao,
                'quantidade', i.quantidade,
-               'unidade', i.unidade,
-               'valor_unitario', i.valor_unitario
+               'unidade', i.unidade
              )) ORDER BY i.created_at, i.id)
         INTO v_itens
         FROM public.pedido_itens i
@@ -218,15 +223,14 @@ BEGIN
       -- OC sem linha em pedido_itens (a maioria hoje): a quantidade comprada
       -- e' a da cotacao vencedora, ou a da solicitacao.
       IF v_itens IS NULL THEN
-        SELECT c.quantidade, c.valor_unitario INTO v_cot
+        SELECT c.quantidade INTO v_cot
           FROM public.cotacoes c WHERE c.id = NEW.cotacao_id;
         IF COALESCE(v_cot.quantidade, v_sol.quantidade) IS NOT NULL THEN
           v_itens := jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
             'champions_pedido_id', v_sol.champions_pedido_id::text,
             'champions_item_id', v_sol.champions_item_id::text,
             'sku', v_sol.produto_sku,
-            'quantidade', COALESCE(v_cot.quantidade, v_sol.quantidade),
-            'valor_unitario', v_cot.valor_unitario
+            'quantidade', COALESCE(v_cot.quantidade, v_sol.quantidade)
           )));
         END IF;
       END IF;
@@ -257,15 +261,23 @@ BEGIN
           'champions_item_id', v_sol.champions_item_id::text,
           'singu_fornecedor_id', v_singu
         ),
+      -- Contrato v2 (coordenacao 15/12): o envelope vai com `versao = 2` e SEM
+      -- preco -- valor da OC e valor unitario nao vao ao Estoki. `versao` nao e'
+      -- parametro de `eventos_publicar` (assinatura de 5 argumentos travada pela
+      -- baseline de SECDEF), entao o envelope e' marcado logo depois do insert,
+      -- na mesma transacao.
       p_dados       => jsonb_strip_nulls(jsonb_build_object(
           'numero', NEW.numero,
-          'valor_total', NEW.valor_total,
           -- data_previsao e' data local (Brasil): meia-noite de Sao Paulo.
           'previsao_chegada', to_jsonb(NEW.data_previsao::timestamp AT TIME ZONE 'America/Sao_Paulo'),
           'moeda', COALESCE(NULLIF(btrim(NEW.moeda), ''), NULLIF(btrim(NEW.currency), '')),
           'itens', v_itens
         ))
     );
+
+    UPDATE public.outbox o
+       SET versao = 2
+     WHERE o.tipo = c_tipo AND o.chave_unica = v_chave AND o.versao <> 2;
   EXCEPTION WHEN OTHERS THEN
     INSERT INTO public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo)
     VALUES (c_tipo, v_chave, 'supply', left('erro:' || SQLSTATE || ':' || SQLERRM, 500));
@@ -316,7 +328,7 @@ DECLARE
 BEGIN
   SELECT * INTO v_ped FROM public.pedidos WHERE id = p_pedido_id FOR UPDATE;
   IF NOT FOUND THEN
-    RAISE EXCEPTION 'Pedido de compra % não encontrado.', p_pedido_id USING ERRCODE = 'P0002';
+    RAISE EXCEPTION 'Pedido de compra % nÃ£o encontrado.', p_pedido_id USING ERRCODE = 'P0002';
   END IF;
 
   -- Idempotente por OC: pedir de novo devolve o que ja foi pedido.
@@ -335,15 +347,38 @@ BEGIN
     );
   END IF;
 
+  -- Transicao: ate o merge quem publicava era a `integration_outbox` legada.
+  -- Sem olhar para ela, a OC ja pedida pelo caminho antigo seria pedida de novo
+  -- (e as parcelas duplicariam no Financeiro). As parcelas voltam do lugar
+  -- definitivo, `pagamentos`.
+  IF EXISTS (SELECT 1 FROM public.integration_outbox io
+              WHERE io.payload ->> 'idempotency_key' = v_chave) THEN
+    SELECT COALESCE(jsonb_agg(jsonb_build_object(
+             'parcela', p.parcela,
+             'idempotency_key', p.idempotency_key,
+             'pagamento_id', p.id,
+             'numero', p.numero,
+             'percentual', p.percentual,
+             'valor', p.valor,
+             'gatilho', p.gatilho,
+             'vencimento', p.data_vencimento
+           ) ORDER BY p.parcela), '[]'::jsonb)
+      INTO v_parcelas_evento
+      FROM public.pagamentos p
+     WHERE p.pedido_id = v_ped.id AND p.status <> 'cancelado';
+    RETURN jsonb_build_object('evento_id', null, 'ja_solicitado', true,
+                              'parcelas', v_parcelas_evento);
+  END IF;
+
   IF v_ped.status = 'cancelado' THEN
-    RAISE EXCEPTION 'Pedido % está cancelado: não gera pedido de pagamento.', v_ped.numero USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Pedido % estÃ¡ cancelado: nÃ£o gera pedido de pagamento.', v_ped.numero USING ERRCODE = '22023';
   END IF;
   IF COALESCE(v_ped.valor_total, 0) <= 0 THEN
-    RAISE EXCEPTION 'Pedido % sem valor total: não há o que pagar.', v_ped.numero USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Pedido % sem valor total: nÃ£o hÃ¡ o que pagar.', v_ped.numero USING ERRCODE = '22023';
   END IF;
   IF EXISTS (SELECT 1 FROM public.pagamentos p
               WHERE p.pedido_id = v_ped.id AND p.status <> 'cancelado') THEN
-    RAISE EXCEPTION 'Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.', v_ped.numero
+    RAISE EXCEPTION 'Pedido % jÃ¡ tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.', v_ped.numero
       USING ERRCODE = '23505';
   END IF;
 
@@ -352,7 +387,7 @@ BEGIN
   END IF;
   IF p_forma_pagamento IS NOT NULL
      AND p_forma_pagamento NOT IN ('boleto', 'pix', 'transferencia', 'cartao', 'cheque') THEN
-    RAISE EXCEPTION 'Forma de pagamento inválida: %.', p_forma_pagamento USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Forma de pagamento invÃ¡lida: %.', p_forma_pagamento USING ERRCODE = '22023';
   END IF;
 
   IF p_parcelas IS NULL OR jsonb_typeof(p_parcelas) <> 'array' THEN
@@ -368,10 +403,10 @@ BEGIN
     v_pct := (v_item ->> 'percentual')::numeric;
     v_gatilho := v_item ->> 'gatilho';
     IF v_pct IS NULL OR v_pct <= 0 OR v_pct > 100 THEN
-      RAISE EXCEPTION 'Percentual de parcela inválido: %.', v_item ->> 'percentual' USING ERRCODE = '22023';
+      RAISE EXCEPTION 'Percentual de parcela invÃ¡lido: %.', v_item ->> 'percentual' USING ERRCODE = '22023';
     END IF;
     IF COALESCE(v_gatilho, '') NOT IN ('entrada', 'triagem_aprovada', 'recebimento_conferido', 'coleta_liberada') THEN
-      RAISE EXCEPTION 'Gatilho de parcela inválido: %.', COALESCE(v_gatilho, '(vazio)') USING ERRCODE = '22023';
+      RAISE EXCEPTION 'Gatilho de parcela invÃ¡lido: %.', COALESCE(v_gatilho, '(vazio)') USING ERRCODE = '22023';
     END IF;
     v_soma := v_soma + v_pct;
     IF v_gatilho = 'entrada' THEN v_entrada := v_entrada + v_pct; END IF;
@@ -383,13 +418,13 @@ BEGIN
   END IF;
   -- RN-21/A3: fabricado paga ate 50% de sinal; o saldo so depois da triagem.
   IF v_tem_triagem AND v_entrada > 50 THEN
-    RAISE EXCEPTION 'Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48).' USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Fabricado: o sinal vai atÃ© 50%%; o saldo sÃ³ apÃ³s a triagem aprovada (DD-48).' USING ERRCODE = '22023';
   END IF;
 
   SELECT f.id, f.razao_social, f.cnpj INTO v_forn
     FROM public.fornecedores f WHERE f.id = v_ped.fornecedor_id;
   IF NOT FOUND THEN
-    RAISE EXCEPTION 'Fornecedor do pedido % não encontrado no cadastro.', v_ped.numero USING ERRCODE = 'P0002';
+    RAISE EXCEPTION 'Fornecedor do pedido % nÃ£o encontrado no cadastro.', v_ped.numero USING ERRCODE = 'P0002';
   END IF;
 
   SELECT t.id, t.razao_social, t.nome_fantasia, t.cnpj, t.empresa_codigo INTO v_emp
@@ -400,8 +435,27 @@ BEGIN
       FROM public.cost_centers c
      WHERE c.id = p_cost_center_id AND c.tenant_id = v_ped.tenant_id;
     IF NOT FOUND THEN
-      RAISE EXCEPTION 'Centro de custo não pertence à empresa do pedido.' USING ERRCODE = '22023';
+      RAISE EXCEPTION 'Centro de custo nÃ£o pertence Ã  empresa do pedido.' USING ERRCODE = '22023';
     END IF;
+  END IF;
+
+  -- Sem destino ativo que assine `pagamento.solicitado` nao ha caminho ate o
+  -- Finance. A checagem vem ANTES de gravar qualquer parcela: `eventos_publicar`
+  -- devolveria null com as parcelas ja gravadas, a tela diria 'Pagamento pedido
+  -- ao Financeiro' e pedir de novo cairia na trava -- falso sucesso.
+  --   * pedido manual (p_solicitante nao nulo): erro visivel, nada gravado;
+  --   * gatilho de entrega (solicitante nulo): a OC continua mudando de status
+  --     (entrega nao pode falhar por causa da rota do Finance); fica o rastro em
+  --     `evento_publicacao_falha` e nenhuma parcela e' criada.
+  IF NOT EXISTS (SELECT 1 FROM public.evento_destinos d
+                  WHERE d.ativo AND 'pagamento.solicitado' = ANY (d.tipos)) THEN
+    INSERT INTO public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo)
+    VALUES ('pagamento.solicitado', v_chave, 'supply', 'sem_destino');
+    IF p_solicitante IS NOT NULL THEN
+      RAISE EXCEPTION 'Nenhum destino ativo recebe pagamento.solicitado: o pedido de pagamento do pedido % não foi registrado (nenhuma parcela gravada). Avise o TI.', v_ped.numero
+        USING ERRCODE = '22023';
+    END IF;
+    RETURN jsonb_build_object('evento_id', null, 'ja_solicitado', false, 'parcelas', '[]'::jsonb);
   END IF;
 
   -- Uma linha em pagamentos por parcela (status pendente = pedido ao Finance).
@@ -536,21 +590,27 @@ DO $prova$
 DECLARE
   v_job text;
 BEGIN
+  -- Destino existe para os dois tipos. `compra.emitida` pode estar INATIVO de
+  -- proposito (estoki sem segredo na env); o que nao pode existir e' tipo
+  -- publicado sem rota nenhuma.
   IF NOT EXISTS (SELECT 1 FROM public.evento_destinos d
-                  WHERE d.ativo AND 'compra.emitida' = ANY (d.tipos)) THEN
-    RAISE EXCEPTION 'outbox do kit: compra.emitida sem destino ativo';
+                  WHERE 'compra.emitida' = ANY (d.tipos)
+                    AND d.segredo_env = 'PROMO_EVENTOS_ESTOKI') THEN
+    RAISE EXCEPTION 'outbox do kit: compra.emitida sem destino declarado';
   END IF;
   IF NOT EXISTS (SELECT 1 FROM public.evento_destinos d
                   WHERE d.ativo AND 'pagamento.solicitado' = ANY (d.tipos)) THEN
     RAISE EXCEPTION 'outbox do kit: pagamento.solicitado sem destino ativo';
   END IF;
 
+  -- Os emissores LEEM a `integration_outbox` na trava de transicao, mas nao
+  -- podem ESCREVER nela (era o caminho que ninguem despachava).
   IF EXISTS (
     SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
      WHERE n.nspname = 'public'
        AND p.proname IN ('publicar_compra_emitida', 'registrar_pedido_pagamento',
                          'auto_create_pagamento_on_delivery')
-       AND p.prosrc LIKE '%public.integration_outbox%'
+       AND p.prosrc ~* '(insert[[:space:]]+into|update)[[:space:]]+public\.integration_outbox'
   ) THEN
     RAISE EXCEPTION 'outbox do kit: emissor ainda escreve em integration_outbox';
   END IF;
