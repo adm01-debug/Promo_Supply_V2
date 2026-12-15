@@ -112,6 +112,9 @@ FUNCTIONS=(
   "erp-credential-encrypt"
   "receive-os-sync"
   "eventos-inbox"
+  # Esvazia `outbox_entregas` do kit, chamada pelo cron `eventos-despachante-1min`.
+  # Sem esta linha o `--only` a recusa e o deploy manual nunca a republica.
+  "eventos-despachante"
   "escalate-solicitacao"
   "health-dashboard"
   "admin-usuarios"
