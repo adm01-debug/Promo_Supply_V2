@@ -49,7 +49,7 @@ catalogo, Fase 2 execucao vertical por item.
 | edge-audit | `run-audit` sem chamador | CONCLUIDO (PR #203, merge 2026-11-11) — painel Compliance RLS em /auditoria (admin) | run-audit/ + RlsCompliancePanel.tsx |
 | edge-maintain | (edge completa, sem cron.schedule) | INATIVO POR DECISAO (nao agendar - tabelas <1 MB; gate de reavaliacao scan-particoes-semanal ja roda; 20261117230000:96-100) | edge-maintain.md + 20261117230000:87-100 |
 | edge-fiscal | `fiscal-orchestrator` resposta desonesta + sem retry worker | CONCLUIDO (PR #121) — retry SEFAZ com backoff + resposta honesta (`fiscal_events`, "agendado para reprocessamento"); item desatualizado | `fiscal-orchestrator/index.ts:28-63,130-165` |
-| job-outbox-worker | cron `outbox-worker-1min` (`*/15 * * * *`) sobre outbox sem produtor | INATIVO POR DECISAO (nao desagendar: `20261121153000` recria; claim atomico + DLQ de fonte unica prontos; 96 invocacoes/dia) | job-outbox-worker.md + `20261127150000` |
+| job-outbox-worker | cron `outbox-worker-1min` (`*/15 * * * *`) sobre outbox sem produtor | INATIVO POR DECISAO (nao desagendar: `20261121153000` recria; claim atomico + DLQ de fonte unica prontos; 96 invocacoes/dia). Desde 15/12 os dois emissores publicam na outbox do kit (`20261215120000`): a tabela ficou com zero produtores e a aposentadoria virou PR propria | job-outbox-worker.md + `20261127150000` |
 | edge-bridge | (integracao completa, falta EXTERNAL_DB_URL/KEY em prod) | CONCLUIDO (refutado - nao morto; JWT+allowlist+rate limit em external-db-bridge/index.ts, deploy :100) | validate-bridge.ts |
 | edge-suggestion | `ai-supplier-suggestion` sem chamador em src | CONCLUIDO (PR #207, merge 2026-11-20) — AISupplierSuggestion consulta edge real com fallback honesto | AISupplierSuggestion.tsx |
 | edge-singu-lentidao | o Singu responde devagar (pagina de 500 em ~15 s; `/rest/v1/` em 52-91 s; `vw_companies_completo`/`company_addresses` dão 500 em qualquer select) e a rodada vivia no fio do timeout de 120 s do cron | MITIGADO no Supply / **AGUARDANDO DONO DO SINGU** | `leitura_ms` 60485 -> 11999 e `duracao_ms` 68151 -> 20783 apos #1101/#1103; medição em `net._http_response` 152789/152964 + `audit_logs.entity_id='espelho_singu'` / `edge-singu-lentidao.md` |
@@ -557,7 +557,7 @@ Varredura de privilegios de funcao e de segredos de edge em producao (`lmypcdfsr
 
 | Item | Estado medido | Evidencia |
 |---|---|---|
-| `aplicar_espelho_singu_fornecedores` com EXECUTE para `authenticated` | **FECHADO em 15/12/2026** — a funcao e `SECURITY DEFINER`, escreve o espelho de fornecedores e o corpo nao checa papel; qualquer usuario logado podia chama-la por `POST /rest/v1/rpc/...` e reescrever/inativar fornecedores. A correcao entrou pela PR #1199, com o arquivo `20261213220000_espelhos_sem_execute_para_api.sql` | ACL relida em 15/12/2026: `proacl = {postgres=X/postgres,service_role=X/postgres}` — **sem `anon` e sem `authenticated`**. Ledger de producao (`supabase_migrations.schema_migrations`): `version = 20261213220000`, `name = espelhos_sem_execute_para_api` — aplicada. A migration proposta em 14/12 (`20261213220000_revoga_authenticated_espelho_singu.sql`) e **duplicata obsoleta**: a branch `copilot/fix-revoga-espelho-singu-261214-0530` (tag `arquivo/20261215/`) nao tem conteudo exclusivo, a #1199 fechou o mesmo furo com outro nome de arquivo |
+| `aplicar_espelho_singu_fornecedores` com EXECUTE para `authenticated` | **FURO ABERTO** — a funcao e `SECURITY DEFINER`, escreve o espelho de fornecedores e o corpo nao checa papel. Qualquer usuario logado podia chama-la por `POST /rest/v1/rpc/...` e reescrever/inativar fornecedores | `proacl = {postgres=X,authenticated=X,service_role=X}` lido em 13/12; `20261206180000_fornecedores_espelho_singu.sql:177` concedia so `service_role`; `20261212210000_fix_espelhos_lote.sql` recriou a funcao e os privilegios padrao voltaram. Correcao proposta na migration `20261213220000_revoga_authenticated_espelho_singu.sql` (PR aberta, DDL) |
 | `record_failed_login`, `scan_fk_without_cascade_listar` alcancaveis por `authenticated` | baixo risco, registrado | escrevem pouco e nao tocam dado de negocio; `record_failed_login` so conta tentativa |
 | `check_login_access`, `log_login_attempt` com `anon` | correto | login roda antes de haver sessao |
 | `security_definer_drift` (13 funcoes novas de eventos/Gifts) | revisao trimestral: **todas conferem** | as 13 tem `SET search_path` (`eventos_*` usam `search_path=""`); nenhuma exposta a `anon`; so `aplicar_espelho_singu_fornecedores` estava a `authenticated` (item acima) |
@@ -606,13 +606,15 @@ Medido em producao: `evento_inbox` 0, `outbox` 0, `outbox_entregas` 0, `evento_d
 | Metade | Estado | Evidencia |
 |---|---|---|
 | Entrada (Supply **recebe** evento assinado) | **LIGADA** | edge `eventos-inbox` chama `eventos_receber` via `_shared/promo-tarefas/eventos.ts:307`; a funcao existe em producao (foi o que a migration `20261211160000_promo_eventos.sql` passou a fornecer) |
-| Saida (Supply **envia** evento para Finance/Tarefas) | **NAO CONSTRUIDA, por decisao** | `criarHandlerDespachante`/`despacharLote` existem em `_shared/promo-tarefas/eventos.ts:122-186`, mas nenhuma edge os usa; nenhum `cron.job` cita `eventos%`; `evento_destinos` esta vazia, ou seja **nem ha destino cadastrado para onde enviar**. A propria migration `20261213180000_compra_emitida_e_origem_solicitacao.sql:26` registra: "nao ha edge que chame eventos_reservar_lote nem cron" |
-| Por que nao e buraco funcional hoje | o caminho de saida que **existe e funciona** e o `integration_outbox` + edge `process-outbox` (cron `outbox-worker-1min`, `*/15`): e por ali que `solicitar_pagamento_pedido` enfileira `pagamento.solicitado` (RB-008, `20261207010000_supply_pede_pagamento_ao_finance.sql:323`) | `cron.job` tem `outbox-worker-1min` a cada 15 min; `integration_outbox` esta vazia porque nenhum pedido pediu pagamento ao Finance ainda — nao por defeito |
-| O que falta para ligar a saida do kit | 3 pecas, todas dependentes do dono: (1) linha em `evento_destinos` com URL real e o **nome** do segredo `PROMO_EVENTOS_*`; (2) edge despachante usando `criarHandlerDespachante` (o modelo esta pronto no kit); (3) `cron.job` chamando essa edge | segredo e URL do Finance/Tarefas sao dados de negocio, nao de codigo |
+| Saida (Supply **envia** evento para Finance/Tarefas) | **CONSTRUIDA** (era "nao construida, por decisao") | `supabase/functions/eventos-despachante/` usa `criarHandlerDespachante`; a migration `20261215120000_outbox_do_kit_e_despachante.sql` cadastra os destinos `estoki` (compra.emitida) e `finance` (pagamento.solicitado) e agenda `eventos-despachante-1min`. Ativa quando o dono autorizar a migration (regra 8) |
+| Por que nao era buraco funcional antes | o caminho de saida que **existia e funcionava** era o `integration_outbox` + edge `process-outbox` (cron `outbox-worker-1min`, `*/15`): e por ali que `solicitar_pagamento_pedido` enfileirava `pagamento.solicitado` (RB-008, `20261207010000_supply_pede_pagamento_ao_finance.sql:323`) | `cron.job` tem `outbox-worker-1min` a cada 15 min; `integration_outbox` esta vazia porque nenhum pedido pediu pagamento ao Finance ainda — nao por defeito |
+| O que falta para a saida do kit valer em producao | 3 itens, todos do dono: (1) autorizar a migration `20261215120000` (DDL + pg_cron); (2) o merge publicar a edge `eventos-despachante`; (3) existirem na env da edge `PROMO_EVENTOS_ESTOKI` e `PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE` — sem eles a entrega fica `erro` (`sem_segredo:<nome>`) e aparece em `evento_fila_saude` | URLs dos dois destinos ja estavam no codigo; o segredo do cron e gerado pela migration no Vault |
 
-Nao implementei a saida do kit porque ela duplicaria o `integration_outbox` que ja entrega pagamento ao
-Finance, e porque a peca que falta e decisao de negocio (qual destino, qual segredo). Fica registrado aqui
-para nenhum agente futuro tratar as tabelas vazias como defeito.
+A saida do kit foi implementada na PR #1217 depois de a medicao de 15/12 mostrar que a rota hardcoded dos
+emissores deixava os dois eventos sem HMAC, sem retry com backoff e sem rastro de destino. O `integration_outbox`
+fica sem produtor: a aposentadoria dele (drenar o que houver, provar zero produtor por 7 dias, desagendar
+`outbox-worker-1min`, so entao remover tabela e edge) e' PR propria, para nao misturar a migracao dos emissores
+com a remocao do caminho antigo.
 
 ## Auditoria de 15/12/2026: nenhuma branch rastreada carrega trabalho exclusivo (prova por diff)
 
@@ -796,7 +798,7 @@ nao era defeito de seguranca: era inventario velho. `public.scan_security_define
 **Auditoria das 14 (medida em producao em 14/12, `pg_proc` + `has_function_privilege`):** 13 tem ACL
 exclusiva de `postgres` + `service_role` (`anon = false`, `authenticated = false`). A decima quarta,
 `aplicar_espelho_singu_fornecedores(uuid,uuid,jsonb,boolean)`, era a unica alcancavel por `authenticated`
-— o furo ja tratado em `20261213220000_espelhos_sem_execute_para_api.sql` (PR #1199); ACL relida em 15/12/2026 = `{postgres=X/postgres,service_role=X/postgres}`.
+— o furo ja tratado em `20261213220000_revoga_authenticated_espelho_singu.sql` (PR #1185).
 
 | Grupo | Funcoes | Quem chama |
 |---|---|---|
