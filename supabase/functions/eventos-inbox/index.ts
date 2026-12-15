@@ -18,6 +18,11 @@ import {
 import { criarRoteadorDeEventos } from './roteador.ts';
 import { criarHandlerTriagemOk, RECUSAS as RECUSAS_TRIAGEM, type ResultadoTriagem } from './triagemOk.ts';
 import {
+  criarHandlerPrazoIniciado,
+  RECUSAS as RECUSAS_PRAZO,
+  type ResultadoPrazo,
+} from './prazoIniciado.ts';
+import {
   criarHandlerOcorrenciaAberta,
   RECUSAS as RECUSAS_OCORRENCIA,
   type BancoOcorrencia,
@@ -108,6 +113,30 @@ const bancoOcorrencia: BancoOcorrencia = {
   },
 };
 
+const bancoPrazo = {
+  async registrar(e: {
+    evento_id: string;
+    origem: string;
+    ocorrido_em: string;
+    ids: Record<string, string>;
+    dados: Record<string, unknown>;
+  }): Promise<ResultadoPrazo> {
+    const { data, error } = await supabase.rpc('registrar_prazo_prometido', {
+      p_evento_id: e.evento_id,
+      p_origem: e.origem,
+      p_ocorrido_em: e.ocorrido_em,
+      p_ids: e.ids,
+      p_dados: e.dados,
+    });
+    if (error) {
+      const codigo = RECUSAS_PRAZO.find((r) => error.message?.startsWith(r));
+      if (codigo) throw new RecusaDeNegocio(codigo, error.message);
+      throw new Error(error.message);
+    }
+    return data as ResultadoPrazo;
+  },
+};
+
 const segredos = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY'));
 
 Deno.serve(criarRoteadorDeEventos({
@@ -127,6 +156,7 @@ Deno.serve(criarRoteadorDeEventos({
       },
     }),
     'triagem.ok': criarHandlerTriagemOk({ segredos, banco: bancoTriagem }),
+    'pedido.prazo_iniciado': criarHandlerPrazoIniciado({ segredos, banco: bancoPrazo }),
     'ocorrencia.aberta': criarHandlerOcorrenciaAberta({ segredos, banco: bancoOcorrencia }),
   },
 }));
