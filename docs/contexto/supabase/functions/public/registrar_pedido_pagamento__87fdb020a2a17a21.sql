@@ -25,19 +25,21 @@ DECLARE
   v_pag_id uuid;
   v_numero text;
   v_parcelas_evento jsonb := '[]'::jsonb;
-  v_evento_id uuid := gen_random_uuid();
+  v_evento_id uuid;  -- vem de eventos_publicar (null quando nao ha destino ativo)
   v_banco text := NULLIF(btrim(p_banco_pagador), '');
 BEGIN
   SELECT * INTO v_ped FROM public.pedidos WHERE id = p_pedido_id FOR UPDATE;
   IF NOT FOUND THEN
-    RAISE EXCEPTION 'Pedido de compra % não encontrado.', p_pedido_id USING ERRCODE = 'P0002';
+    RAISE EXCEPTION 'Pedido de compra % nÃ£o encontrado.', p_pedido_id USING ERRCODE = 'P0002';
   END IF;
 
   -- Idempotente por OC: pedir de novo devolve o que ja foi pedido.
+  -- A trava passa a ser a chave de negocio na outbox do kit.
   v_chave := 'pagamento.solicitado:' || v_ped.id::text;
-  SELECT o.payload INTO v_existente
-    FROM public.integration_outbox o
-   WHERE o.payload ->> 'idempotency_key' = v_chave
+  SELECT jsonb_build_object('evento_id', o.evento_id, 'dados', o.dados)
+    INTO v_existente
+    FROM public.outbox o
+   WHERE o.tipo = 'pagamento.solicitado' AND o.chave_unica = v_chave
    LIMIT 1;
   IF v_existente IS NOT NULL THEN
     RETURN jsonb_build_object(
@@ -47,15 +49,38 @@ BEGIN
     );
   END IF;
 
+  -- Transicao: ate o merge quem publicava era a `integration_outbox` legada.
+  -- Sem olhar para ela, a OC ja pedida pelo caminho antigo seria pedida de novo
+  -- (e as parcelas duplicariam no Financeiro). As parcelas voltam do lugar
+  -- definitivo, `pagamentos`.
+  IF EXISTS (SELECT 1 FROM public.integration_outbox io
+              WHERE io.payload ->> 'idempotency_key' = v_chave) THEN
+    SELECT COALESCE(jsonb_agg(jsonb_build_object(
+             'parcela', p.parcela,
+             'idempotency_key', p.idempotency_key,
+             'pagamento_id', p.id,
+             'numero', p.numero,
+             'percentual', p.percentual,
+             'valor', p.valor,
+             'gatilho', p.gatilho,
+             'vencimento', p.data_vencimento
+           ) ORDER BY p.parcela), '[]'::jsonb)
+      INTO v_parcelas_evento
+      FROM public.pagamentos p
+     WHERE p.pedido_id = v_ped.id AND p.status <> 'cancelado';
+    RETURN jsonb_build_object('evento_id', null, 'ja_solicitado', true,
+                              'parcelas', v_parcelas_evento);
+  END IF;
+
   IF v_ped.status = 'cancelado' THEN
-    RAISE EXCEPTION 'Pedido % está cancelado: não gera pedido de pagamento.', v_ped.numero USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Pedido % estÃ¡ cancelado: nÃ£o gera pedido de pagamento.', v_ped.numero USING ERRCODE = '22023';
   END IF;
   IF COALESCE(v_ped.valor_total, 0) <= 0 THEN
-    RAISE EXCEPTION 'Pedido % sem valor total: não há o que pagar.', v_ped.numero USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Pedido % sem valor total: nÃ£o hÃ¡ o que pagar.', v_ped.numero USING ERRCODE = '22023';
   END IF;
   IF EXISTS (SELECT 1 FROM public.pagamentos p
               WHERE p.pedido_id = v_ped.id AND p.status <> 'cancelado') THEN
-    RAISE EXCEPTION 'Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.', v_ped.numero
+    RAISE EXCEPTION 'Pedido % jÃ¡ tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.', v_ped.numero
       USING ERRCODE = '23505';
   END IF;
 
@@ -64,7 +89,7 @@ BEGIN
   END IF;
   IF p_forma_pagamento IS NOT NULL
      AND p_forma_pagamento NOT IN ('boleto', 'pix', 'transferencia', 'cartao', 'cheque') THEN
-    RAISE EXCEPTION 'Forma de pagamento inválida: %.', p_forma_pagamento USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Forma de pagamento invÃ¡lida: %.', p_forma_pagamento USING ERRCODE = '22023';
   END IF;
 
   IF p_parcelas IS NULL OR jsonb_typeof(p_parcelas) <> 'array' THEN
@@ -80,10 +105,10 @@ BEGIN
     v_pct := (v_item ->> 'percentual')::numeric;
     v_gatilho := v_item ->> 'gatilho';
     IF v_pct IS NULL OR v_pct <= 0 OR v_pct > 100 THEN
-      RAISE EXCEPTION 'Percentual de parcela inválido: %.', v_item ->> 'percentual' USING ERRCODE = '22023';
+      RAISE EXCEPTION 'Percentual de parcela invÃ¡lido: %.', v_item ->> 'percentual' USING ERRCODE = '22023';
     END IF;
     IF COALESCE(v_gatilho, '') NOT IN ('entrada', 'triagem_aprovada', 'recebimento_conferido', 'coleta_liberada') THEN
-      RAISE EXCEPTION 'Gatilho de parcela inválido: %.', COALESCE(v_gatilho, '(vazio)') USING ERRCODE = '22023';
+      RAISE EXCEPTION 'Gatilho de parcela invÃ¡lido: %.', COALESCE(v_gatilho, '(vazio)') USING ERRCODE = '22023';
     END IF;
     v_soma := v_soma + v_pct;
     IF v_gatilho = 'entrada' THEN v_entrada := v_entrada + v_pct; END IF;
@@ -95,13 +120,13 @@ BEGIN
   END IF;
   -- RN-21/A3: fabricado paga ate 50% de sinal; o saldo so depois da triagem.
   IF v_tem_triagem AND v_entrada > 50 THEN
-    RAISE EXCEPTION 'Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48).' USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Fabricado: o sinal vai atÃ© 50%%; o saldo sÃ³ apÃ³s a triagem aprovada (DD-48).' USING ERRCODE = '22023';
   END IF;
 
   SELECT f.id, f.razao_social, f.cnpj INTO v_forn
     FROM public.fornecedores f WHERE f.id = v_ped.fornecedor_id;
   IF NOT FOUND THEN
-    RAISE EXCEPTION 'Fornecedor do pedido % não encontrado no cadastro.', v_ped.numero USING ERRCODE = 'P0002';
+    RAISE EXCEPTION 'Fornecedor do pedido % nÃ£o encontrado no cadastro.', v_ped.numero USING ERRCODE = 'P0002';
   END IF;
 
   SELECT t.id, t.razao_social, t.nome_fantasia, t.cnpj, t.empresa_codigo INTO v_emp
@@ -112,8 +137,27 @@ BEGIN
       FROM public.cost_centers c
      WHERE c.id = p_cost_center_id AND c.tenant_id = v_ped.tenant_id;
     IF NOT FOUND THEN
-      RAISE EXCEPTION 'Centro de custo não pertence à empresa do pedido.' USING ERRCODE = '22023';
+      RAISE EXCEPTION 'Centro de custo nÃ£o pertence Ã  empresa do pedido.' USING ERRCODE = '22023';
     END IF;
+  END IF;
+
+  -- Sem destino ativo que assine `pagamento.solicitado` nao ha caminho ate o
+  -- Finance. A checagem vem ANTES de gravar qualquer parcela: `eventos_publicar`
+  -- devolveria null com as parcelas ja gravadas, a tela diria 'Pagamento pedido
+  -- ao Financeiro' e pedir de novo cairia na trava -- falso sucesso.
+  --   * pedido manual (p_solicitante nao nulo): erro visivel, nada gravado;
+  --   * gatilho de entrega (solicitante nulo): a OC continua mudando de status
+  --     (entrega nao pode falhar por causa da rota do Finance); fica o rastro em
+  --     `evento_publicacao_falha` e nenhuma parcela e' criada.
+  IF NOT EXISTS (SELECT 1 FROM public.evento_destinos d
+                  WHERE d.ativo AND 'pagamento.solicitado' = ANY (d.tipos)) THEN
+    INSERT INTO public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo)
+    VALUES ('pagamento.solicitado', v_chave, 'supply', 'sem_destino');
+    IF p_solicitante IS NOT NULL THEN
+      RAISE EXCEPTION 'Nenhum destino ativo recebe pagamento.solicitado: o pedido de pagamento do pedido % não foi registrado (nenhuma parcela gravada). Avise o TI.', v_ped.numero
+        USING ERRCODE = '22023';
+    END IF;
+    RETURN jsonb_build_object('evento_id', null, 'ja_solicitado', false, 'parcelas', '[]'::jsonb);
   END IF;
 
   -- Uma linha em pagamentos por parcela (status pendente = pedido ao Finance).
@@ -154,46 +198,42 @@ BEGIN
     );
   END LOOP;
 
-  INSERT INTO public.integration_outbox (tenant_id, target, endpoint, payload, created_by)
-  VALUES (
-    v_ped.tenant_id,
-    'finance',
-    'env:FINANCE_INBOX_URL',
-    jsonb_build_object(
-      'evento_id', v_evento_id,
-      'tipo', 'pagamento.solicitado',
-      'versao', 1,
-      'origem', 'supply',
-      'ocorrido_em', now(),
-      'ids', jsonb_build_object('supply_pedido_compra_id', v_ped.id::text),
-      'idempotency_key', v_chave,
-      'dados', jsonb_build_object(
-        'compra', jsonb_build_object(
-          'id', v_ped.id, 'numero', v_ped.numero,
-          'valor_total', v_ped.valor_total,
-          'moeda', COALESCE(v_ped.moeda, v_ped.currency)
-        ),
-        -- Favorecido por referencia ao cadastro: chave PIX/conta saem do
-        -- cadastro validado do fornecedor, nunca deste evento (A10).
-        'favorecido', jsonb_build_object(
-          'tipo', 'fornecedor', 'fornecedor_id', v_forn.id,
-          'cnpj', v_forn.cnpj, 'razao_social', v_forn.razao_social
-        ),
-        'empresa_pagadora', jsonb_build_object(
-          'tenant_id', v_ped.tenant_id, 'cnpj', v_emp.cnpj,
-          'razao_social', COALESCE(v_emp.razao_social, v_emp.nome_fantasia),
-          'empresa_codigo', v_emp.empresa_codigo
-        ),
-        'banco_pagador', v_banco,
-        'centro_custo', v_cc,
-        'prioridade', p_prioridade,
-        'forma_pagamento', p_forma_pagamento,
-        -- Quem pede nao aprova: o Finance recusa aprovacao deste usuario.
-        'solicitante_id', p_solicitante,
-        'parcelas', v_parcelas_evento
-      )
-    ),
-    p_solicitante
+  -- Mesma publicacao, agora pela outbox do kit: a rota do Finance deixa de
+  -- ser `env:FINANCE_INBOX_URL` hardcoded e vira a linha `finance` de
+  -- `evento_destinos`. `eventos_publicar` devolve null quando nenhum destino
+  -- ativo assina `pagamento.solicitado`; nesse caso o rastro fica em
+  -- `evento_publicacao_falha` e este RPC responde `evento_id: null` -- nao
+  -- bloqueia a OC entregue, que e' quem chama pelo gatilho.
+  v_evento_id := public.eventos_publicar(
+    p_tipo        => 'pagamento.solicitado',
+    p_origem      => 'supply',
+    p_chave_unica => v_chave,
+    p_ids         => jsonb_build_object('supply_pedido_compra_id', v_ped.id::text),
+    p_dados       => jsonb_build_object(
+      'compra', jsonb_build_object(
+        'id', v_ped.id, 'numero', v_ped.numero,
+        'valor_total', v_ped.valor_total,
+        'moeda', COALESCE(v_ped.moeda, v_ped.currency)
+      ),
+      -- Favorecido por referencia ao cadastro: chave PIX/conta saem do
+      -- cadastro validado do fornecedor, nunca deste evento (A10).
+      'favorecido', jsonb_build_object(
+        'tipo', 'fornecedor', 'fornecedor_id', v_forn.id,
+        'cnpj', v_forn.cnpj, 'razao_social', v_forn.razao_social
+      ),
+      'empresa_pagadora', jsonb_build_object(
+        'tenant_id', v_ped.tenant_id, 'cnpj', v_emp.cnpj,
+        'razao_social', COALESCE(v_emp.razao_social, v_emp.nome_fantasia),
+        'empresa_codigo', v_emp.empresa_codigo
+      ),
+      'banco_pagador', v_banco,
+      'centro_custo', v_cc,
+      'prioridade', p_prioridade,
+      'forma_pagamento', p_forma_pagamento,
+      -- Quem pede nao aprova: o Finance recusa aprovacao deste usuario.
+      'solicitante_id', p_solicitante,
+      'parcelas', v_parcelas_evento
+    )
   );
 
   RETURN jsonb_build_object('evento_id', v_evento_id, 'ja_solicitado', false, 'parcelas', v_parcelas_evento);

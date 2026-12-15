@@ -55,6 +55,42 @@ SELECT tenant_id,
   GROUP BY tenant_id, (date_trunc('day'::text, created_at)::date);
 ```
 
+## public.prazo_aceite_por_fornecedor (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true |
+| depende de | public.fornecedores, public.pedidos |
+| populada | n/a |
+| comentário | Porta de leitura do Supply para a politica de prazo (fase 3): aceite do fornecedor medido de triagem_ok_em ate producao_inicio_em (origem aceite_fornecedor), em horas corridas, por fornecedor e tenant. amostras=0 nao aparece; o consumidor usa o tempo padrao e marca estimativa. Dias uteis sao convertidos pelo motor da politica com o calendario do DP. |
+
+
+```sql
+WITH aceites AS (
+         SELECT p.fornecedor_id,
+            p.tenant_id,
+            p.producao_inicio_em AS aceite_em,
+            EXTRACT(epoch FROM p.producao_inicio_em - COALESCE(p.triagem_ok_em, p.created_at)) / 3600.0 AS horas
+           FROM pedidos p
+          WHERE p.producao_inicio_em IS NOT NULL AND p.producao_inicio_origem = 'aceite_fornecedor'::text AND p.fornecedor_id IS NOT NULL AND p.producao_inicio_em >= COALESCE(p.triagem_ok_em, p.created_at)
+        )
+ SELECT a.fornecedor_id,
+    COALESCE(f.nome_fantasia, f.razao_social) AS fornecedor_nome,
+    a.tenant_id,
+    count(*) AS amostras,
+    round(avg(a.horas), 2) AS aceite_medio_horas,
+    round(percentile_cont(0.5::double precision) WITHIN GROUP (ORDER BY (a.horas::double precision))::numeric, 2) AS aceite_mediano_horas,
+    round(min(a.horas), 2) AS aceite_minimo_horas,
+    round(max(a.horas), 2) AS aceite_maximo_horas,
+    min(a.aceite_em) AS primeiro_aceite_em,
+    max(a.aceite_em) AS ultimo_aceite_em
+   FROM aceites a
+     LEFT JOIN fornecedores f ON f.id = a.fornecedor_id
+  GROUP BY a.fornecedor_id, (COALESCE(f.nome_fantasia, f.razao_social)), a.tenant_id;
+```
+
 ## public.supplier_compliance_summary (view)
 
 | campo | valor |

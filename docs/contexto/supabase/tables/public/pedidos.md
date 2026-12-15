@@ -10,7 +10,7 @@
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.mv_dashboard_kpis |
+| usada por views | public.mv_dashboard_kpis, public.prazo_aceite_por_fornecedor |
 
 
 ## Colunas

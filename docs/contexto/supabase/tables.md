@@ -73,7 +73,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.notifications](tables/public/notifications.md) | table | sim | 6 | 14 | sim |  |
 | [public.order_contracts](tables/public/order_contracts.md) | table | sim | 2 | 5 | não |  |
 | [public.organizations](tables/public/organizations.md) | table | sim | 1 | 9 | não |  |
-| [public.outbox](tables/public/outbox.md) | table | sim | 0 | 8 | não |  |
+| [public.outbox](tables/public/outbox.md) | table | sim | 0 | 8 | não | Fila do barramento promo-tarefas. Supply publica compra.emitida (destino estoki) e pagamento.solicitado (destino finance) desde 20261215120000; a edge eventos-despachante drena pelas entregas de outbox_entregas. |
 | [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 0 | 8 | não |  |
 | [public.pagamentos](tables/public/pagamentos.md) | table | sim | 4 | 30 | sim |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 4 | 14 | não |  |

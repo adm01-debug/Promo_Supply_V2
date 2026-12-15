@@ -2,6 +2,20 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 11:15 UTC
+
+- **colunas** adicionado (10): `public.prazo_aceite_por_fornecedor.aceite_maximo_horas`, `public.prazo_aceite_por_fornecedor.aceite_mediano_horas`, `public.prazo_aceite_por_fornecedor.aceite_medio_horas`, `public.prazo_aceite_por_fornecedor.aceite_minimo_horas`, `public.prazo_aceite_por_fornecedor.amostras`, `public.prazo_aceite_por_fornecedor.fornecedor_id`, `public.prazo_aceite_por_fornecedor.fornecedor_nome`, `public.prazo_aceite_por_fornecedor.primeiro_aceite_em`, `public.prazo_aceite_por_fornecedor.tenant_id`, `public.prazo_aceite_por_fornecedor.ultimo_aceite_em`
+- **cron jobs** adicionado (1): `174:eventos-despachante-1min`
+- **edge functions** adicionado (1): `eventos-despachante`
+- **edge functions** alterado (20): `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-suggestion`, `dependency-health`, `erp-sync`, `eventos-inbox`, `fiscal-orchestrator`, `guided-buying-ai`, `process-solicitacao-neural`, `punchout-receive`, `receive-os-sync`, `scim-v2`, `send-push-notification`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `system-simulation`, `telemetry`, `webauthn-authenticate`, `workflow-engine`
+- **functions** adicionado (1): `public.eventos_despachante_autorizado(p_token text)`
+- **functions** alterado (7): `public.auto_create_pagamento_on_delivery()`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text)`, `public.eventos_reenfileirar(p_evento_id uuid, p_destino text)`, `public.generate_sequential_number(prefix text, table_name text)`, `public.publicar_compra_emitida()`, `public.registrar_pedido_pagamento(p_pedido_id uuid, p_parcelas jsonb, p_prioridade text, p_cost_center_id uuid, p_banco_pagador text, p_forma_pagamento text, p_solicitante uuid)`, `public.registrar_triagem_ok(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`
+- **grants** adicionado (2): `public.prazo_aceite_por_fornecedor:authenticated`, `public.prazo_aceite_por_fornecedor:service_role`
+- **migrations** adicionado (3): `20261215120000_outbox_do_kit_e_despachante`, `20261216120000_porta_prazo_aceite_por_fornecedor`, `20261219120000_triagem_ok_recusa_sem_aprovar_oc`
+- **tabelas** alterado (1): `public.outbox`
+- **vault secrets (nomes)** adicionado (1): `promo_eventos_cron`
+- **views** adicionado (1): `public.prazo_aceite_por_fornecedor`
+
 ## 2026-12-15 07:44 UTC
 
 - **edge functions** alterado (1): `check-sla-alerts`

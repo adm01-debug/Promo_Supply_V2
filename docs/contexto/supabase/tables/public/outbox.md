@@ -1,5 +1,7 @@
 # public.outbox
 
+> Fila do barramento promo-tarefas. Supply publica compra.emitida (destino estoki) e pagamento.solicitado (destino finance) desde 20261215120000; a edge eventos-despachante drena pelas entregas de outbox_entregas.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

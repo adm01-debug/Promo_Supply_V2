@@ -311,9 +311,9 @@
         "name": "ai-demand-prediction",
         "slug": "ai-demand-prediction",
         "status": "ACTIVE",
-        "updated_at": 1797299636030,
+        "updated_at": 1797330012722,
         "verify_jwt": true,
-        "version": 61
+        "version": 62
       },
       {
         "created_at": 1785935824160,
@@ -323,9 +323,9 @@
         "name": "ai-negotiation",
         "slug": "ai-negotiation",
         "status": "ACTIVE",
-        "updated_at": 1797299638457,
+        "updated_at": 1797330015514,
         "verify_jwt": true,
-        "version": 62
+        "version": 63
       },
       {
         "created_at": 1785935827299,
@@ -347,9 +347,9 @@
         "name": "ai-supplier-suggestion",
         "slug": "ai-supplier-suggestion",
         "status": "ACTIVE",
-        "updated_at": 1797299642178,
+        "updated_at": 1797330020024,
         "verify_jwt": true,
-        "version": 62
+        "version": 63
       },
       {
         "created_at": 1785935866015,
@@ -431,9 +431,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1797301795269,
+        "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 114
+        "version": 116
       },
       {
         "created_at": 1795210713630,
@@ -455,9 +455,9 @@
         "name": "erp-sync",
         "slug": "erp-sync",
         "status": "ACTIVE",
-        "updated_at": 1797299661116,
+        "updated_at": 1797330037600,
         "verify_jwt": true,
-        "version": 59
+        "version": 60
       },
       {
         "created_at": 1795374141517,
@@ -472,6 +472,18 @@
         "version": 32
       },
       {
+        "created_at": 1797330000090,
+        "entrypoint_path": "file:///app/supabase/functions/eventos-despachante/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "eventos-despachante",
+        "slug": "eventos-despachante",
+        "status": "ACTIVE",
+        "updated_at": 1797330338845,
+        "verify_jwt": false,
+        "version": 3
+      },
+      {
         "created_at": 1796985734540,
         "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
@@ -479,9 +491,9 @@
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1797313635678,
+        "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 24
+        "version": 29
       },
       {
         "created_at": 1785935927495,
@@ -503,9 +515,9 @@
         "name": "fiscal-orchestrator",
         "slug": "fiscal-orchestrator",
         "status": "ACTIVE",
-        "updated_at": 1797299669719,
+        "updated_at": 1797330051881,
         "verify_jwt": true,
-        "version": 60
+        "version": 61
       },
       {
         "created_at": 1785935858385,
@@ -527,9 +539,9 @@
         "name": "guided-buying-ai",
         "slug": "guided-buying-ai",
         "status": "ACTIVE",
-        "updated_at": 1797299674419,
+        "updated_at": 1797330057163,
         "verify_jwt": true,
-        "version": 63
+        "version": 64
       },
       {
         "created_at": 1794580652434,
@@ -599,9 +611,9 @@
         "name": "process-solicitacao-neural",
         "slug": "process-solicitacao-neural",
         "status": "ACTIVE",
-        "updated_at": 1797299685401,
+        "updated_at": 1797330068643,
         "verify_jwt": true,
-        "version": 50
+        "version": 51
       },
       {
         "created_at": 1795005314879,
@@ -623,9 +635,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1797301795269,
+        "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 102
+        "version": 104
       },
       {
         "created_at": 1785935848102,
@@ -647,9 +659,9 @@
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1797301795269,
+        "updated_at": 1797330789968,
         "verify_jwt": false,
-        "version": 83
+        "version": 87
       },
       {
         "created_at": 1785935914012,
@@ -671,9 +683,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1797301795269,
+        "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 108
+        "version": 110
       },
       {
         "created_at": 1796961668003,
@@ -695,9 +707,9 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1797299701167,
+        "updated_at": 1797330087017,
         "verify_jwt": true,
-        "version": 61
+        "version": 62
       },
       {
         "created_at": 1797010584152,
@@ -707,9 +719,9 @@
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1797301795269,
+        "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 44
+        "version": 46
       },
       {
         "created_at": 1797026436469,
@@ -719,9 +731,9 @@
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1797301795269,
+        "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 25
+        "version": 27
       },
       {
         "created_at": 1794580657952,
@@ -731,9 +743,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1797301795269,
+        "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 102
+        "version": 104
       },
       {
         "created_at": 1785935930982,
@@ -755,9 +767,9 @@
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1797299714247,
+        "updated_at": 1797330099490,
         "verify_jwt": false,
-        "version": 58
+        "version": 59
       },
       {
         "created_at": 1785935906684,
@@ -767,9 +779,9 @@
         "name": "telemetry",
         "slug": "telemetry",
         "status": "ACTIVE",
-        "updated_at": 1797299716568,
+        "updated_at": 1797330102780,
         "verify_jwt": false,
-        "version": 60
+        "version": 61
       },
       {
         "created_at": 1785935896372,
@@ -779,9 +791,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1797301795269,
+        "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 100
+        "version": 102
       },
       {
         "created_at": 1785935893295,
@@ -827,9 +839,9 @@
         "name": "workflow-engine",
         "slug": "workflow-engine",
         "status": "ACTIVE",
-        "updated_at": 1797299727154,
+        "updated_at": 1797330114114,
         "verify_jwt": true,
-        "version": 62
+        "version": 63
       },
       {
         "created_at": 1794580660511,
@@ -13671,6 +13683,136 @@
         "position": 6,
         "schema": "public",
         "table": "permissions",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fornecedor_id",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "prazo_aceite_por_fornecedor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fornecedor_nome",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "prazo_aceite_por_fornecedor",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_id",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "prazo_aceite_por_fornecedor",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "amostras",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "prazo_aceite_por_fornecedor",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aceite_medio_horas",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "prazo_aceite_por_fornecedor",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aceite_mediano_horas",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "prazo_aceite_por_fornecedor",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aceite_minimo_horas",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "prazo_aceite_por_fornecedor",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aceite_maximo_horas",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "prazo_aceite_por_fornecedor",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "primeiro_aceite_em",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "prazo_aceite_por_fornecedor",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_aceite_em",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "prazo_aceite_por_fornecedor",
         "type": "timestamp with time zone"
       },
       {
@@ -35777,6 +35919,15 @@
           "jobname": "sincronizar-produtos-gifts",
           "schedule": "0 6 * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "\n  SELECT net.http_post(\n    url     := 'https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/eventos-despachante',\n    headers := jsonb_build_object(\n      'Content-Type',  'application/json',\n      'x-cron-secret', (\n        SELECT decrypted_secret FROM vault.decrypted_secrets\n         WHERE name = 'promo_eventos_cron' LIMIT 1\n      )\n    ),\n    body    := '{}'::jsonb,\n    timeout_milliseconds := 60000\n  );\n  ",
+          "database": "postgres",
+          "jobid": 174,
+          "jobname": "eventos-despachante-1min",
+          "schedule": "* * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -37229,7 +37380,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "4fa045ed3f98492a",
+        "definition_sha": "4fa6970c7d7d2b3f",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -39042,6 +39193,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_token text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/eventos-despachante/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c9fcd11befab2db3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_despachante_autorizado",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_evento_id uuid, p_destino text, p_ok boolean, p_erro text",
         "callers": {
           "code": [
@@ -39087,11 +39277,18 @@
             {
               "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.publicar_compra_emitida",
+            "public.registrar_pedido_pagamento"
+          ],
           "triggers": [],
           "views": []
         },
@@ -39165,9 +39362,13 @@
             {
               "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -39698,9 +39899,13 @@
             {
               "file": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 17,
+          "code_total_files": 18,
           "cron": [],
           "db": [
             "public.assign_numero_sequencial",
@@ -42214,9 +42419,13 @@
             {
               "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -42229,7 +42438,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "987ba3c9ff1daa38",
+        "definition_sha": "ee1f6485adfea67b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -42746,9 +42955,13 @@
             {
               "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.auto_create_pagamento_on_delivery",
@@ -42762,7 +42975,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c158fe5c9e3311a3",
+        "definition_sha": "43f4834e962f6ba6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -42784,20 +42997,24 @@
             {
               "file": "supabase/functions/eventos-inbox/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "Recebe triagem.ok do Estoki: registra a triagem na OC, leva o pedido a entregue/parcial e libera a parcela triagem_aprovada quando a liberacao e total (RN-21/DD-48). Idempotente por evento_id.",
+        "comment": "Recebe triagem.ok do Estoki (RN-21/DD-48): exige liberacao e quantidade_recebida explicitas, recusa item divergente (triagem_de_outro_item), registra a triagem na OC e libera a parcela triagem_aprovada apenas com liberacao total em OC ja aprovada. Nunca muda status da OC. O que fica retido abre alerta em system_alerts. Idempotente por evento_id.",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "f4f846bcd5bd4a17",
+        "definition_sha": "e64d0576161db71c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -47875,6 +48092,18 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "permissions"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "prazo_aceite_por_fornecedor"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "prazo_aceite_por_fornecedor"
         },
         {
           "grantee": "authenticated",
@@ -61697,6 +61926,24 @@
         "statements": 7,
         "statements_sha": "03ee57738cfe1e41",
         "version": "20261215100000"
+      },
+      {
+        "name": "outbox_do_kit_e_despachante",
+        "statements": 15,
+        "statements_sha": "e9836f8e08b8934a",
+        "version": "20261215120000"
+      },
+      {
+        "name": "porta_prazo_aceite_por_fornecedor",
+        "statements": 5,
+        "statements_sha": "f052ca8012d94fdc",
+        "version": "20261216120000"
+      },
+      {
+        "name": "triagem_ok_recusa_sem_aprovar_oc",
+        "statements": 5,
+        "statements_sha": "aa7cb5b08fd02586",
+        "version": "20261219120000"
       }
     ],
     "policies": [
@@ -67897,7 +68144,7 @@
         "schema": "public"
       },
       {
-        "comment": null,
+        "comment": "Fila do barramento promo-tarefas. Supply publica compra.emitida (destino estoki) e pagamento.solicitado (destino finance) desde 20261215120000; a edge eventos-despachante drena pelas entregas de outbox_entregas.",
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
@@ -71947,6 +72194,11 @@
         "name": "gifts_url"
       },
       {
+        "created_at": "2026-12-15T10:19:56.560673+00:00",
+        "description": "Cron do eventos-despachante: x-cron-secret da edge (lido pelo job e pela RPC de autorizacao)",
+        "name": "promo_eventos_cron"
+      },
+      {
         "created_at": "2026-12-11T22:48:42.957618+00:00",
         "description": "Service key do Singu V2",
         "name": "singu_service_key"
@@ -72003,6 +72255,23 @@
         "populated": true,
         "schema": "public",
         "security_invoker": false
+      },
+      {
+        "comment": "Porta de leitura do Supply para a politica de prazo (fase 3): aceite do fornecedor medido de triagem_ok_em ate producao_inicio_em (origem aceite_fornecedor), em horas corridas, por fornecedor e tenant. amostras=0 nao aparece; o consumidor usa o tempo padrao e marca estimativa. Dias uteis sao convertidos pelo motor da politica com o calendario do DP.",
+        "definition": " WITH aceites AS (\n         SELECT p.fornecedor_id,\n            p.tenant_id,\n            p.producao_inicio_em AS aceite_em,\n            EXTRACT(epoch FROM p.producao_inicio_em - COALESCE(p.triagem_ok_em, p.created_at)) / 3600.0 AS horas\n           FROM pedidos p\n          WHERE p.producao_inicio_em IS NOT NULL AND p.producao_inicio_origem = 'aceite_fornecedor'::text AND p.fornecedor_id IS NOT NULL AND p.producao_inicio_em >= COALESCE(p.triagem_ok_em, p.created_at)\n        )\n SELECT a.fornecedor_id,\n    COALESCE(f.nome_fantasia, f.razao_social) AS fornecedor_nome,\n    a.tenant_id,\n    count(*) AS amostras,\n    round(avg(a.horas), 2) AS aceite_medio_horas,\n    round(percentile_cont(0.5::double precision) WITHIN GROUP (ORDER BY (a.horas::double precision))::numeric, 2) AS aceite_mediano_horas,\n    round(min(a.horas), 2) AS aceite_minimo_horas,\n    round(max(a.horas), 2) AS aceite_maximo_horas,\n    min(a.aceite_em) AS primeiro_aceite_em,\n    max(a.aceite_em) AS ultimo_aceite_em\n   FROM aceites a\n     LEFT JOIN fornecedores f ON f.id = a.fornecedor_id\n  GROUP BY a.fornecedor_id, (COALESCE(f.nome_fantasia, f.razao_social)), a.tenant_id;",
+        "depends_on": [
+          "public.fornecedores",
+          "public.pedidos"
+        ],
+        "kind": "view",
+        "name": "prazo_aceite_por_fornecedor",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
       },
       {
         "comment": null,

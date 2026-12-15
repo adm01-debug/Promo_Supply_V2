@@ -522,3 +522,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261214191000 | [scanner_higiene_fecha_alerta_de_tabela_consertada](migrations/20261214191000_scanner_higiene_fecha_alerta_de_tabela_consertada.sql) | 5 |
 | 20261214192000 | [scanner_lenta_um_alerta_por_query](migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql) | 6 |
 | 20261215100000 | [triagem_ok_libera_parcela_do_fabricado](migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql) | 7 |
+| 20261215120000 | [outbox_do_kit_e_despachante](migrations/20261215120000_outbox_do_kit_e_despachante.sql) | 15 |
+| 20261216120000 | [porta_prazo_aceite_por_fornecedor](migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql) | 5 |
+| 20261219120000 | [triagem_ok_recusa_sem_aprovar_oc](migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql) | 5 |

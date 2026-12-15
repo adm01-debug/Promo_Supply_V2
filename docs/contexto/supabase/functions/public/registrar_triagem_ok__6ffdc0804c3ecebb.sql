@@ -14,12 +14,13 @@ DECLARE
   v_liberacao text;
   v_status text;
   v_status_antes text;
-  v_alvo text;
   v_parcelas integer := 0;
   v_item_triagem text;
   v_item_oc uuid;
-  v_item_confere boolean := true;
   v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+  v_conferencia boolean := false;
+  v_motivo text;
+  c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial'];
 BEGIN
   IF p_origem IS DISTINCT FROM 'estoki' THEN
     RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Estoki (veio %).', p_origem
@@ -32,7 +33,34 @@ BEGIN
       USING ERRCODE = 'P0002';
   END IF;
 
-  -- Primeira trava de idempotencia: o mesmo evento_id nao processa duas vezes.
+  -- Campos obrigatorios: ausente nao vira padrao (achado 1).
+  v_liberacao := nullif(btrim(coalesce(p_dados ->> 'liberacao', '')), '');
+  IF v_liberacao IS NULL THEN
+    RAISE EXCEPTION 'triagem_incompleta: o evento nao trouxe `liberacao` (total|parcial); nada foi registrado nem liberado.'
+      USING ERRCODE = '22023';
+  END IF;
+  IF v_liberacao NOT IN ('total', 'parcial') THEN
+    RAISE EXCEPTION 'triagem_incompleta: `liberacao` = % nao e total nem parcial.', v_liberacao
+      USING ERRCODE = '22023';
+  END IF;
+
+  v_qtd_aprovada := nullif(btrim(coalesce(p_dados ->> 'quantidade_aprovada', '')), '')::numeric;
+  IF v_qtd_aprovada IS NULL OR v_qtd_aprovada <= 0 THEN
+    RAISE EXCEPTION 'triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.'
+      USING ERRCODE = '22023';
+  END IF;
+
+  v_qtd_recebida := nullif(btrim(coalesce(p_dados ->> 'quantidade_recebida', '')), '')::numeric;
+  IF v_qtd_recebida IS NULL THEN
+    RAISE EXCEPTION 'triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado.'
+      USING ERRCODE = '22023';
+  END IF;
+  IF v_qtd_recebida < 0 THEN
+    RAISE EXCEPTION 'triagem_incompleta: `quantidade_recebida` = % e negativo.', v_qtd_recebida
+      USING ERRCODE = '22023';
+  END IF;
+
+  -- Idempotencia: o mesmo evento_id nao processa duas vezes.
   INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
   VALUES (
     p_evento_id, 'triagem.ok', p_origem, p_ocorrido_em,
@@ -58,73 +86,41 @@ BEGIN
       USING ERRCODE = 'P0002';
   END IF;
 
-  v_qtd_aprovada := coalesce(nullif(btrim(coalesce(p_dados ->> 'quantidade_aprovada', '')), '')::numeric, 0);
-  IF v_qtd_aprovada <= 0 THEN
-    RAISE EXCEPTION 'triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.'
-      USING ERRCODE = '22023';
-  END IF;
-  v_qtd_recebida := coalesce(nullif(btrim(coalesce(p_dados ->> 'quantidade_recebida', '')), '')::numeric, v_qtd_aprovada);
-  v_liberacao := coalesce(nullif(btrim(coalesce(p_dados ->> 'liberacao', '')), ''), 'total');
-
   SELECT count(*), coalesce(sum(i.quantidade), 0)
     INTO v_itens, v_total_pedido
     FROM public.pedido_itens i
    WHERE i.pedido_id = v_ped.id;
 
-  -- Item da triagem x item da OC: so reprova a atribuicao por item quando os dois
-  -- ids sao uuid e a OC tem mais de um item (com um item so nao ha como errar).
+  -- Achado 2: item divergente nao segue. A OC tem um item so (quando ha mais de um
+  -- a comparacao por item nao se aplica) e o `champions_item_id` do evento e' outro
+  -- uuid: o fato nao pertence a esta OC.
   v_item_triagem := nullif(btrim(coalesce(p_ids ->> 'champions_item_id', '')), '');
   IF v_item_triagem IS NOT NULL AND v_ped.solicitacao_id IS NOT NULL THEN
     SELECT s.champions_item_id INTO v_item_oc FROM public.solicitacoes s WHERE s.id = v_ped.solicitacao_id;
   END IF;
-  IF v_item_oc IS NOT NULL AND v_item_triagem ~* v_uuid AND v_item_oc::text IS DISTINCT FROM lower(v_item_triagem) THEN
-    v_item_confere := false;
-    RAISE WARNING 'triagem.ok da OC %: o item % do evento nao e o item % da OC (% itens); a quantidade fica com o conferente.',
-      v_ped.id, v_item_triagem, v_item_oc, v_itens;
+  IF v_item_oc IS NOT NULL AND v_item_triagem ~* v_uuid
+     AND v_item_oc::text IS DISTINCT FROM lower(v_item_triagem)
+     AND v_itens <= 1 THEN
+    RAISE EXCEPTION 'triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado.',
+      v_item_triagem, v_item_oc, v_ped.id
+      USING ERRCODE = '22023';
   END IF;
 
-  -- Quantidade conferida por item: o evento traz o total da triagem, nao a quebra
-  -- por item. OC de um item confere direto; OC de varios itens deixa a quantidade
-  -- para o conferente (o total pode ser de um item so) e avisa no log do banco.
-  IF v_itens = 1 AND v_item_confere THEN
+  -- Quantidade conferida por item: OC de um item confere direto; OC de varios itens
+  -- fica com o conferente (o evento traz o total, nao a quebra por item) -- achado 5
+  -- pede que isso apareca na tela, nao so no log.
+  IF v_itens = 1 THEN
     UPDATE public.pedido_itens
        SET quantidade_recebida = greatest(coalesce(quantidade_recebida, 0), v_qtd_recebida::integer)
      WHERE pedido_id = v_ped.id;
-  ELSIF v_itens > 1 AND v_item_confere THEN
-    RAISE WARNING 'triagem.ok da OC %: % itens na OC e o evento traz uma quantidade so (%); quantidade_recebida fica com o conferente.',
-      v_ped.id, v_itens, v_qtd_recebida;
+  ELSIF v_itens > 1 THEN
+    v_conferencia := true;
   END IF;
 
-  -- O material chegou e foi conferido. `validate_pedido_status_transition` nao
-  -- permite pular degrau, entao sobe um passo por vez, so para frente.
+  -- Achado 3: nenhuma transicao de status. A OC so aparece como recebida quando o
+  -- conferente/Compras marca; `data_entrega` tambem fica intocada.
   v_status := v_ped.status;
   v_status_antes := v_status;
-  v_alvo := CASE WHEN v_total_pedido > 0 AND v_qtd_recebida < v_total_pedido THEN 'parcial' ELSE 'entregue' END;
-
-  IF v_status IN ('pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN
-    IF v_status = 'pendente' THEN
-      UPDATE public.pedidos SET status = 'aprovado' WHERE id = v_ped.id;
-      v_status := 'aprovado';
-    END IF;
-    IF v_status = 'aprovado' THEN
-      UPDATE public.pedidos SET status = 'em_transito' WHERE id = v_ped.id;
-      v_status := 'em_transito';
-    END IF;
-    IF v_status = 'enviado' THEN
-      UPDATE public.pedidos SET status = 'em_transito' WHERE id = v_ped.id;
-      v_status := 'em_transito';
-    END IF;
-    IF v_status <> v_alvo
-       AND ((v_status = 'em_transito' AND v_alvo IN ('entregue', 'parcial'))
-         OR (v_status = 'entregue' AND v_alvo = 'parcial')
-         OR (v_status = 'parcial' AND v_alvo = 'entregue')) THEN
-      UPDATE public.pedidos
-         SET status = v_alvo,
-             data_entrega = CASE WHEN v_alvo = 'entregue' THEN coalesce(data_entrega, p_ocorrido_em::date) ELSE data_entrega END
-       WHERE id = v_ped.id;
-      v_status := v_alvo;
-    END IF;
-  END IF;
 
   UPDATE public.pedidos
      SET triagem_ok_em = coalesce(triagem_ok_em, p_ocorrido_em),
@@ -145,11 +141,8 @@ BEGIN
          ))
    WHERE id = v_ped.id;
 
-  -- A parcela do saldo do fabricado (gatilho `triagem_aprovada`) sai de pendente.
-  -- So com liberacao TOTAL: triagem parcial/reprovada segue retida (RN-34 — saldo
-  -- retido enquanto ha ocorrencia de fornecedor aberta) e a OC mostra a triagem
-  -- para o comprador decidir.
-  IF v_liberacao = 'total' AND v_status <> 'cancelado' THEN
+  -- Achado 4: saldo do fabricado so com liberacao TOTAL e OC ja aprovada.
+  IF v_liberacao = 'total' AND v_status = ANY (c_ja_aprovada) THEN
     WITH liberadas AS (
       UPDATE public.pagamentos
          SET status = 'aprovado'
@@ -163,6 +156,55 @@ BEGIN
 
   UPDATE public.evento_inbox SET processado_em = now() WHERE evento_id = p_evento_id;
 
+  -- Achado 5: o que ficou retido/ambiguo vira alerta na tela de Compras.
+  v_motivo := CASE
+    WHEN v_liberacao <> 'total' THEN 'triagem_parcial'
+    WHEN v_status NOT IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN 'triagem_retenida'
+    WHEN v_conferencia THEN 'triagem_conferir_quantidade'
+    ELSE NULL
+  END;
+
+  IF v_motivo IS NOT NULL THEN
+    IF NOT EXISTS (
+      SELECT 1 FROM public.system_alerts a
+       WHERE a.resolved_at IS NULL
+         AND a.source = 'supply'
+         AND a.alert_type = v_motivo
+         AND a.metadata ->> 'pedido_id' = v_ped.id::text
+    ) THEN
+      INSERT INTO public.system_alerts (tenant_id, alert_type, severity, title, description, message, source, metadata)
+      VALUES (
+        v_ped.tenant_id,
+        v_motivo,
+        CASE v_motivo WHEN 'triagem_retenida' THEN 'HIGH' ELSE 'MEDIUM' END,
+        'Triagem do fabricado exige acao: OC ' || coalesce((SELECT p.numero FROM public.pedidos p WHERE p.id = v_ped.id), v_ped.id::text),
+        CASE v_motivo
+          WHEN 'triagem_parcial' THEN 'A triagem veio parcial: o saldo do fabricado segue retido (RN-34). Confira a repescagem com o fornecedor.'
+          WHEN 'triagem_retenida' THEN 'A triagem chegou, mas a OC ainda nao esta aprovada: o saldo do fabricado segue retido ate a aprovacao.'
+          ELSE 'A OC tem mais de um item e a triagem traz uma quantidade so: informe a quantidade recebida por item no Recebimento.'
+        END,
+        'triagem.ok recebida em ' || coalesce(p_ocorrido_em::text, now()::text) || ' (liberacao ' || v_liberacao || ').',
+        'supply',
+        jsonb_build_object(
+          'pedido_id', v_ped.id,
+          'evento_id', p_evento_id,
+          'liberacao', v_liberacao,
+          'quantidade_aprovada', v_qtd_aprovada,
+          'quantidade_recebida', v_qtd_recebida,
+          'status_pedido', v_status
+        )
+      );
+    END IF;
+  ELSE
+    -- Triagem total em OC aprovada: fecha o que estava aberto por este caminho.
+    UPDATE public.system_alerts a
+       SET resolved_at = now()
+     WHERE a.resolved_at IS NULL
+       AND a.source = 'supply'
+       AND a.alert_type IN ('triagem_parcial', 'triagem_retenida', 'triagem_conferir_quantidade')
+       AND a.metadata ->> 'pedido_id' = v_ped.id::text;
+  END IF;
+
   RETURN jsonb_build_object(
     'repetido', false,
     'pedido_id', v_ped.id,
@@ -171,7 +213,8 @@ BEGIN
     'liberacao', v_liberacao,
     'quantidade_aprovada', v_qtd_aprovada,
     'quantidade_recebida', v_qtd_recebida,
-    'parcelas_liberadas', v_parcelas
+    'parcelas_liberadas', v_parcelas,
+    'alerta', v_motivo
   );
 END;
 $function$

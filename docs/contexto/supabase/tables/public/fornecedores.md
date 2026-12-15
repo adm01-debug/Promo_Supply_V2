@@ -10,7 +10,7 @@
 | realtime (publication) | sim |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.supplier_compliance_summary, public.v_fornecedores_ativos |
+| usada por views | public.prazo_aceite_por_fornecedor, public.supplier_compliance_summary, public.v_fornecedores_ativos |
 
 
 ## Colunas
