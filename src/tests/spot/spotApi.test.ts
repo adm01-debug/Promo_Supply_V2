@@ -13,6 +13,8 @@ import {
   parseSpotDecimal,
   priceForQuantity,
   readOrdersDetails,
+  parseSpotDate,
+  SPOT_ORDER_STATUSES,
   resolveCategoryName,
   splitTypeCodes,
   spotProductImageUrl,
@@ -138,6 +140,26 @@ describe('readOrdersDetails', () => {
   });
 });
 
+describe('pedidos por status (OrdersV1)', () => {
+  it('nao usa ALL: a API responde lista vazia sem erro', () => {
+    expect(SPOT_ORDER_STATUSES).not.toContain('ALL');
+    expect(new Set(SPOT_ORDER_STATUSES).size).toBe(8);
+    const edge = readFileSync(resolve(__dirname, '../../../supabase/functions/spot-api/index.ts'), 'utf8');
+    expect(edge).not.toMatch(/status:\s*["']ALL["']/i);
+    expect(edge).toContain('SPOT_ORDER_STATUSES.map');
+  });
+
+  it('le a data no formato dia/mes/ano da SPOT', () => {
+    expect(parseSpotDate('13/3/2026')).toBe('2026-03-13');
+    expect(parseSpotDate('6/3/2026')).toBe('2026-03-06');
+    expect(parseSpotDate('2026-03-06T10:00:00')).toBe('2026-03-06');
+  });
+
+  it('data vazia ou impossivel vira null, nunca erro de gravacao', () => {
+    for (const v of ['', null, undefined, '31/2/2026', 'a confirmar']) expect(parseSpotDate(v)).toBeNull();
+  });
+});
+
 describe('utilitários', () => {
   it('gera referências internas únicas', () => {
     const a = buildInternalReference();
@@ -197,7 +219,7 @@ describe('spot-api: acoes do cron', () => {
 
   it('getOrders envia o parametro Status - a API SPOT responde ErrorCode 2 sem ele', () => {
     const bloco = fonte.match(/callSpot<Record<string, unknown>>\(db, logger, "OrdersV1"[\s\S]{0,200}?\);/);
-    expect(bloco?.[0] ?? '').toMatch(/Status/);
+    expect(bloco?.[0] ?? '').toMatch(/query: { status,/);
   });
 
   it('readOrdersDetails desembrulha OrderV1Result do OrderV1', () => {

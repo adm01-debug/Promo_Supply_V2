@@ -240,6 +240,35 @@ export function readOrdersDetails(payload: unknown): Array<Record<string, unknow
   return Array.isArray(details) ? (details as Array<Record<string, unknown>>) : [];
 }
 
+/**
+ * Status aceitos por OrdersV1 (manual SPOT, p. 43 e 47). Nao existe `ALL`: a API responde
+ * ErrorCode null com lista VAZIA, sem erro (medido em 2026-12-15: ALL = 0, soma dos status = 30).
+ */
+export const SPOT_ORDER_STATUSES = [
+  "WAITING_ART_WORK",
+  "PROCESSING",
+  "WAITING_STOCK",
+  "PROCESSED",
+  "PENDING_MOCKUP_APPROVAL",
+  "INVOICED",
+  "SHIPPED",
+  "CANCELED",
+] as const;
+
+/** Teto de pedidos por consulta, segundo o manual. */
+export const SPOT_ORDERS_PAGE = 100;
+
+/** Data da SPOT (`13/3/2026`, dia/mes/ano) em ISO. Vazio ou formato desconhecido = null. */
+export function parseSpotDate(value: unknown): string | null {
+  const text = String(value ?? "").trim();
+  const br = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  const [y, m, d] = br ? [br[3], br[2], br[1]] : (text.match(/^(\d{4})-(\d{2})-(\d{2})/) ?? []).slice(1);
+  if (!y || !m || !d) return null;
+  const iso = `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+  const date = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso ? null : iso;
+}
+
 /** Referência interna única para OrderV1 — evita o erro 70 (duplicidade). */
 export function buildInternalReference(prefix = "PS"): string {
   return `${prefix}-${Date.now().toString(36).toUpperCase()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
