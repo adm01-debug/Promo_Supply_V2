@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d380961464cd3a5fe63f71e858f2b43aa066ab3` (2026-12-15T07:19:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46bce9c75b6c9607949d99a6108bbe9a9f81e769` (2026-12-15T07:19:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1317), SQL (643), Markdown (113), JavaScript (77), JSON (26), YAML (18), Shell (11), CSS (6)
+- linguagens: TypeScript (1319), SQL (645), Markdown (113), JavaScript (77), JSON (26), YAML (18), Shell (11), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2234 |
-| arquivos_codigo | 1397 |
-| linhas_codigo | 258520 |
+| arquivos_total | 2238 |
+| arquivos_codigo | 1399 |
+| linhas_codigo | 258807 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 51 |
 | modulos | 91 |
-| componentes | 368 |
+| componentes | 369 |
 | hooks | 110 |
 | edge_functions | 48 |
 | tabelas | 153 |
-| migrations | 519 |
+| migrations | 520 |
 | cron_jobs | 94 |
-| testes | 599 |
+| testes | 600 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 113 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
-- componentes: src/components (225), src/pages (107), src/features (33)
+- componentes: src/components (226), src/pages (107), src/features (33)
 - hooks: src/hooks (75), src/features (15), src/components (11)
 - servicos_logica: src/lib (54), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (453), outro (66), co-localizado (*.test) (63)
+- testes: co-localizado (__tests__) (454), outro (66), co-localizado (*.test) (63)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -368,12 +368,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (10)
 - package.json (10)
 - docs/agentes/catalogo-e-fornecedores.md (9)
+- src/pages/pedidos/PedidoDetailsDialog.tsx (9)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (9)
 - deploy_edge_functions_promo_supply.sh (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
-- src/pages/devolucoes/DevolucoesModals.tsx (8)
-- src/pages/pedidos/PedidoDetailsDialog.tsx (8)
 - docs/qa/baseline-orfaos-componentes.json (7)
+- src/components/compras/NovaSolicitacaoModal.tsx (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -446,6 +446,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `46bce9c` fix(triagem): recusa triagem incompleta e nao aprova mais a OC (resgate do #1219) (#1231)
+- 2026-12-15 `c9acf16` chore(ci): trava a versao do kit promo-tarefas no Quality Gate (#1235)
 - 2026-12-15 `1d38096` feat(edges): despachante da outbox do kit -- compra e pagamento com HMAC, retry e fila morta (resgate do #1217) (#1234)
 - 2026-12-15 `0b8845b` chore(db): sincronizar types.ts com o banco (triagem ok, app_role diretor/assistente) (#1214)
 - 2026-12-15 `93eeee3` feat(compras): cobra prazo do fornecedor pelo Zapp e avisa o comprador do risco (#1222)
@@ -459,8 +461,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `2fec7a5` chore(db): resgata o DDL de baseline SECURITY DEFINER e da FK de produto_personalizacoes (#1196, #1197) (#1209)
 - 2026-12-14 `4aef6aa` fix(cron): vigia alerta job ativo que parou de disparar (resgata #1137) (#1186)
 - 2026-12-14 `3b33a5b` fix(seguranca): fecha EXECUTE de anon/authenticated na porta de escrita do espelho do Singu (#1199)
-- 2026-12-14 `0618109` feat(aprovacoes): papel diretor/assistente na alcada e diretor como teto (resgata #1183) (#1188)
-- 2026-12-14 `2eba073` docs(pendencias): registra onde cada parte da 1195 vive e prova a absorcao pelo trio (#1208)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

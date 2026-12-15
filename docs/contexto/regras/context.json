@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1d380961464cd3a5fe63f71e858f2b43aa066ab3",
+  "sha": "46bce9c75b6c9607949d99a6108bbe9a9f81e769",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 10:22 UTC",
-  "files_total": 2235,
-  "code_files": 2041,
-  "code_lines": 328122,
+  "generated_at": "2026-12-15 10:26 UTC",
+  "files_total": 2239,
+  "code_files": 2045,
+  "code_lines": 329091,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "2705429d57cf6af1",
+ "facts_hash": "75faa58fffd4dde9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,8 +286,8 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 703,
-   ".sql": 643,
-   ".tsx": 613,
+   ".sql": 645,
+   ".tsx": 615,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -23918,6 +23918,35 @@
      "user_roles"
     ]
    },
+   "registrar_triagem_ok": {
+    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_pedido_id uuid; v_ped record; v_qtd_aprovada numeric; v_qtd_recebida numeric; v_total_pedido numeric; v_itens integer; v_liberacao text; v_status text; v_status_antes text; v_alvo text; v_parcelas integer := 0; v_item_triagem text; v_item_oc uuid; v_item_confere boolean := true; v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Estoki (veio %).', p_origem USING ERRCODE = '22023'; END IF; v_pedido_id := nullif(btrim(coalesce(p_ids ->> 'supply_pedido_compra_id', '')), '')::uuid; IF v_pedido_id IS NULL THEN RAISE EXCEPTION 'pedido_desconhecido: o …",
+    "raises": [
+     "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
+     "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
+     "pedido_desconhecido: a OC % nao existe no Supply.",
+     "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero."
+    ],
+    "tables": [
+     "evento_inbox",
+     "liberadas",
+     "lower",
+     "pagamentos",
+     "pedido_itens",
+     "pedidos",
+     "solicitacoes",
+     "v_item_oc",
+     "v_itens",
+     "v_parcelas",
+     "v_ped",
+     "v_status"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -24198,17 +24227,6 @@
     "tables": []
    },
    "registrar_pagamento_efetuado": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "registrar_triagem_ok": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -29225,6 +29243,7 @@
    "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
    "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
    "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
+   "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -29323,6 +29342,7 @@
    "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql",
    "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
    "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
+   "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "supabase/tests/sql/comprovante_fornecedor.test.sql",
    "supabase/tests/sql/outbox_do_kit.stub.sql",
@@ -35288,6 +35308,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -35773,6 +35809,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
    },
    {
     "kind": "grant",
@@ -36266,6 +36318,26 @@
     "function": "registrar_pedido_pagamento",
     "msg": "Centro de custo não pertence à empresa do pedido.",
     "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
    }
   ],
   "seed": [
@@ -37228,6 +37300,7 @@
     "tables": [],
     "env": [
      "PROMO_EVENTOS_SUPPLY",
+     "PROMO_EVENTOS_SUPPLY_ESTOKI",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -39262,7 +39335,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 409,
+  "components_count": 411,
   "hooks": [
    {
     "name": "useContacts",
@@ -40493,8 +40566,8 @@
   },
   {
    "module": "src/components",
-   "files": 369,
-   "lines": 64746,
+   "files": 371,
+   "lines": 64945,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -41022,7 +41095,7 @@
   {
    "module": "src/features/pedidos",
    "files": 15,
-   "lines": 1697,
+   "lines": 1698,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -41601,7 +41674,7 @@
   {
    "module": "src/pages",
    "files": 299,
-   "lines": 59994,
+   "lines": 60033,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -42029,7 +42102,7 @@
   {
    "module": "supabase/functions",
    "files": 198,
-   "lines": 32966,
+   "lines": 33014,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -42224,8 +42297,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 519,
-   "lines": 58523,
+   "files": 520,
+   "lines": 58812,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42316,8 +42389,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 98,
-   "lines": 8015,
+   "files": 99,
+   "lines": 8220,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42409,7 +42482,7 @@
   {
    "module": "supabase/tests",
    "files": 6,
-   "lines": 1122,
+   "lines": 1310,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -44879,6 +44952,8 @@
     "status",
     "tenant_id",
     "transportadora",
+    "triagem_ok_em",
+    "triagem_resumo",
     "updated_at",
     "valor_frete",
     "valor_total"
@@ -45513,6 +45588,9 @@
     "supabase/functions/eventos-despachante/index.ts"
    ],
    "PROMO_EVENTOS_SUPPLY": [
+    "supabase/functions/eventos-inbox/index.ts"
+   ],
+   "PROMO_EVENTOS_SUPPLY_ESTOKI": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
    "PSV2_ENCRYPTION_KEY": [
@@ -46904,7 +46982,7 @@
     "file": "supabase/functions/eventos-inbox/triagemOk.ts",
     "name": "DadosSchema",
     "kind": "object",
-    "body": "{ aprovado_em: instante, quantidade_aprovada: z.number().positive(), quantidade_recebida: z.number().positive().optional(), lote: z.string().min(1).optional(), liberacao: z.enum(['total', 'parcial']).optional(), }",
+    "body": "{ aprovado_em: instante, quantidade_aprovada: z.number().positive(), /* Obrigatorios: ausentes o banco recusa (`triagem_incompleta`). Deixar opcional aqui */ /* fazia um evento minimo virar liberacao total e quantidade recebida = aprovada. */ quantidade_recebida: z.number().min(0), liberacao: z.enum(['total', 'parcial']), lote: z.string().min(1).optional(), }",
     "refines": [],
     "chain": []
    },
@@ -51627,6 +51705,10 @@
     "text": "Prazo e Valor */}"
    },
    {
+    "file": "src/components/pedidos/TriagemRecebimentoCard.tsx",
+    "text": "recusa nao pode existir apenas no log do Postgres: Compras precisa ver, na propria OC, se o saldo"
+   },
+   {
     "file": "src/components/security/BlockedIPsPanel.tsx",
     "text": "Basic IP validation"
    },
@@ -53101,6 +53183,10 @@
    {
     "file": "supabase/functions/eventos-inbox/triagemOk.ts",
     "text": "* Regra de negocio: RN-21 / DD-48 — o saldo do fabricado (50%) so depois da triagem aprovada."
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk.ts",
+    "text": "fazia um evento minimo virar liberacao total e quantidade recebida = aprovada."
    },
    {
     "file": "supabase/functions/eventos-inbox/triagemOk.ts",
@@ -63719,6 +63805,18 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/pedidos/TriagemRecebimentoCard.tsx",
+    "field": "situacao",
+    "value": "liberado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/pedidos/TriagemRecebimentoCard.tsx",
+    "field": "situacao",
+    "value": "retido",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/security/MFASettings.tsx",
     "field": "step",
     "value": "enroll",
@@ -68671,13 +68769,13 @@
    {
     "file": "supabase/functions/eventos-inbox/triagemOk_test.ts",
     "field": "status",
-    "value": "entregue",
+    "value": "aprovado",
     "kind": "escreve"
    },
    {
     "file": "supabase/functions/eventos-inbox/triagemOk_test.ts",
     "field": "status",
-    "value": "entregue",
+    "value": "aprovado",
     "kind": "escreve"
    },
    {
@@ -76213,6 +76311,30 @@
    {
     "file": "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx",
     "name": "OC cancelada nao oferece o botao"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
+    "name": "TriagemRecebimentoCard"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
+    "name": "nao renderiza nada quando o fabricante ainda nao triou"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
+    "name": "triagem total aparece como saldo liberado"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
+    "name": "triagem parcial mostra saldo retido e as quantidades"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
+    "name": "peca reprovada vence o rotulo de liberado"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
+    "name": "resultado divergente do Estoki tambem bloqueia o rotulo de liberado"
    },
    {
     "file": "src/components/security/__tests__/AccountLockoutsPanel.test.tsx",
@@ -85877,6 +85999,18 @@
    {
     "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
     "name": "o sintoma diz de onde vem o alerta e como ele se repete"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "getRunbook nos alertas da triagem.ok do Estoki"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "%s tem runbook proprio, nao o generico"
+   },
+   {
+    "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
+    "name": "o runbook cita a RPC e a regra do saldo"
    },
    {
     "file": "src/pages/admin/__tests__/cambio.test.ts",
@@ -103391,6 +103525,35 @@
      "user_roles"
     ]
    },
+   "registrar_triagem_ok": {
+    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_pedido_id uuid; v_ped record; v_qtd_aprovada numeric; v_qtd_recebida numeric; v_total_pedido numeric; v_itens integer; v_liberacao text; v_status text; v_status_antes text; v_alvo text; v_parcelas integer := 0; v_item_triagem text; v_item_oc uuid; v_item_confere boolean := true; v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Estoki (veio %).', p_origem USING ERRCODE = '22023'; END IF; v_pedido_id := nullif(btrim(coalesce(p_ids ->> 'supply_pedido_compra_id', '')), '')::uuid; IF v_pedido_id IS NULL THEN RAISE EXCEPTION 'pedido_desconhecido: o …",
+    "raises": [
+     "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
+     "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
+     "pedido_desconhecido: a OC % nao existe no Supply.",
+     "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero."
+    ],
+    "tables": [
+     "evento_inbox",
+     "liberadas",
+     "lower",
+     "pagamentos",
+     "pedido_itens",
+     "pedidos",
+     "solicitacoes",
+     "v_item_oc",
+     "v_itens",
+     "v_parcelas",
+     "v_ped",
+     "v_status"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -103671,17 +103834,6 @@
     "tables": []
    },
    "registrar_pagamento_efetuado": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "registrar_triagem_ok": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -104309,6 +104461,26 @@
     "function": "registrar_pedido_pagamento",
     "msg": "Centro de custo não pertence à empresa do pedido.",
     "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
    }
   ],
   "db_generated": [
@@ -105744,6 +105916,12 @@
      "ADULTERADO": [
       "compara:src/components/auditoria/AuditIntegrityPanel.tsx"
      ],
+     "liberado": [
+      "compara:src/components/pedidos/TriagemRecebimentoCard.tsx"
+     ],
+     "retido": [
+      "compara:src/components/pedidos/TriagemRecebimentoCard.tsx"
+     ],
      "fluxo_aberto": [
       "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
       "compara:src/pages/kanban/KanbanWorkflow.tsx",
@@ -106054,6 +106232,7 @@
       "compara:src/features/solicitacoes/fluxoAprovacao.ts",
       "compara:src/lib/pedidoPagamento.ts",
       "escreve:supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
+      "escreve:supabase/functions/eventos-inbox/triagemOk_test.ts",
       "filtra:src/pages/documentos/DocumentosFiscais.tsx",
       "filtra:src/pages/recebimento/RecebimentoOffline.tsx"
      ],
@@ -106102,7 +106281,6 @@
       "compara:supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql",
       "compara:supabase/rollbacks/20261128190000_revert_notificacoes_tenant.sql",
       "escreve:src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-      "escreve:supabase/functions/eventos-inbox/triagemOk_test.ts",
       "filtra:supabase/functions/weekly-summary-report/index.ts"
      ],
      "recebido": [
@@ -109722,6 +109900,7 @@
    "record_failed_login",
    "refresh_mv_dashboard_kpis",
    "registrar_pedido_pagamento",
+   "registrar_triagem_ok",
    "resolve_alert",
    "resolve_stale_system_error_alerts",
    "run_all_health_scans",
@@ -115610,6 +115789,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -116095,6 +116290,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
    },
    {
     "kind": "grant",
@@ -118083,6 +118294,20 @@
     "msg": "valor `ADULTERADO` para `situacao` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/auditoria/AuditIntegrityPanel.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `liberado` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/pedidos/TriagemRecebimentoCard.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `retido` para `situacao` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/pedidos/TriagemRecebimentoCard.tsx"
     ]
    },
    {
@@ -129624,6 +129849,29 @@
     }
    ]
   },
+  "src/components/pedidos/TriagemRecebimentoCard.tsx": {
+   "path": "src/components/pedidos/TriagemRecebimentoCard.tsx",
+   "lines": 141,
+   "exports": [
+    "interface TriagemResumo",
+    "function TriagemRecebimentoCard"
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "liberado",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "retido",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "recusa nao pode existir apenas no log do Postgres: Compras precisa ver, na propria OC, se o saldo"
+   ]
+  },
   "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx": {
    "path": "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
    "lines": 88,
@@ -129661,6 +129909,19 @@
     "comprador ve o botao e o dialogo abre com o padrao fabricado 50/50",
     "financeiro e leitor nao pedem pagamento (quem paga nao pede)",
     "OC cancelada nao oferece o botao"
+   ]
+  },
+  "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx": {
+   "path": "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "TriagemRecebimentoCard",
+    "nao renderiza nada quando o fabricante ainda nao triou",
+    "triagem total aparece como saldo liberado",
+    "triagem parcial mostra saldo retido e as quantidades",
+    "peca reprovada vence o rotulo de liberado",
+    "resultado divergente do Estoki tambem bloqueia o rotulo de liberado"
    ]
   },
   "src/components/pwa/PWAInstallPrompt.tsx": {
@@ -133133,7 +133394,7 @@
   },
   "src/features/pedidos/hooks/usePedidos.ts": {
    "path": "src/features/pedidos/hooks/usePedidos.ts",
-   "lines": 535,
+   "lines": 536,
    "exports": [
     "type Pedido",
     "type PedidoItem",
@@ -133202,6 +133463,8 @@
      "solicitacao_id",
      "status",
      "tenant_id",
+     "triagem_ok_em",
+     "triagem_resumo",
      "updated_at",
      "valor_frete",
      "valor_total"
@@ -144051,7 +144314,7 @@
   },
   "src/pages/admin/alertRunbooks.ts": {
    "path": "src/pages/admin/alertRunbooks.ts",
-   "lines": 438,
+   "lines": 452,
    "exports": [
     "type Runbook",
     "function getRunbook"
@@ -144748,7 +145011,7 @@
   },
   "src/pages/admin/__tests__/alertRunbooks.test.ts": {
    "path": "src/pages/admin/__tests__/alertRunbooks.test.ts",
-   "lines": 282,
+   "lines": 305,
    "is_test": true,
    "errors": [
     ");\n    expect(result.title).toBe("
@@ -144794,7 +145057,10 @@
     "getRunbook no alerta de drift de SECURITY DEFINER",
     "tem runbook proprio, nao o genérico",
     "os passos citam o baseline e a funcao que gera o alerta",
-    "o sintoma diz de onde vem o alerta e como ele se repete"
+    "o sintoma diz de onde vem o alerta e como ele se repete",
+    "getRunbook nos alertas da triagem.ok do Estoki",
+    "%s tem runbook proprio, nao o generico",
+    "o runbook cita a RPC e a regra do saldo"
    ]
   },
   "src/pages/admin/__tests__/cambio.test.ts": {
@@ -149866,7 +150132,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 707,
+   "lines": 709,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -158029,7 +158295,7 @@
   },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
-   "lines": 107,
+   "lines": 112,
    "rpc": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
@@ -158038,6 +158304,7 @@
    ],
    "env": [
     "PROMO_EVENTOS_SUPPLY",
+    "PROMO_EVENTOS_SUPPLY_ESTOKI",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -158176,7 +158443,7 @@
   },
   "supabase/functions/eventos-inbox/triagemOk.ts": {
    "path": "supabase/functions/eventos-inbox/triagemOk.ts",
-   "lines": 114,
+   "lines": 122,
    "exports": [
     "const TIPO_EVENTO",
     "const ORIGEM",
@@ -158209,7 +158476,7 @@
     {
      "name": "DadosSchema",
      "kind": "object",
-     "body": "{ aprovado_em: instante, quantidade_aprovada: z.number().positive(), quantidade_recebida: z.number().positive().optional(), lote: z.string().min(1).optional(), liberacao: z.enum(['total', 'parcial']).optional(), }",
+     "body": "{ aprovado_em: instante, quantidade_aprovada: z.number().positive(), /* Obrigatorios: ausentes o banco recusa (`triagem_incompleta`). Deixar opcional aqui */ /* fazia um evento minimo virar liberacao total e quantidade recebida = aprovada. */ quantidade_recebida: z.number().min(0), liberacao: z.enum(['total', 'parcial']), lote: z.string().min(1).optional(), }",
      "refines": [],
      "chain": []
     }
@@ -158226,12 +158493,13 @@
    ],
    "rule_comments": [
     "* Regra de negocio: RN-21 / DD-48 — o saldo do fabricado (50%) so depois da triagem aprovada.",
+    "fazia um evento minimo virar liberacao total e quantidade recebida = aprovada.",
     "Recusas de negocio do banco: 422 (reenviar nao conserta). */"
    ]
   },
   "supabase/functions/eventos-inbox/triagemOk_test.ts": {
    "path": "supabase/functions/eventos-inbox/triagemOk_test.ts",
-   "lines": 192,
+   "lines": 227,
    "params": [
     {
      "name": "SEGREDO",
@@ -158245,12 +158513,12 @@
    "status_values": [
     {
      "field": "status",
-     "value": "entregue",
+     "value": "aprovado",
      "kind": "escreve"
     },
     {
      "field": "status",
-     "value": "entregue",
+     "value": "aprovado",
      "kind": "escreve"
     }
    ],
@@ -163907,6 +164175,10 @@
    "path": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
    "lines": 659
   },
+  "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql": {
+   "path": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
+   "lines": 289
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -164427,11 +164699,15 @@
   },
   "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql": {
    "path": "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
-   "lines": 22
+   "lines": 16
   },
   "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql": {
    "path": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
    "lines": 383
+  },
+  "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql": {
+   "path": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
+   "lines": 211
   },
   "supabase/tests/sql/comprovante_fornecedor.stub.sql": {
    "path": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
@@ -164455,12 +164731,12 @@
   },
   "supabase/tests/sql/triagem_ok.stub.sql": {
    "path": "supabase/tests/sql/triagem_ok.stub.sql",
-   "lines": 43,
+   "lines": 63,
    "is_test": true
   },
   "supabase/tests/sql/triagem_ok.test.sql": {
    "path": "supabase/tests/sql/triagem_ok.test.sql",
-   "lines": 191,
+   "lines": 359,
    "is_test": true
   },
   "tests-e2e/auth-navigation.spec.ts": {
@@ -164709,10 +164985,43 @@
   }
  },
  "git": {
-  "sha": "1d380961464cd3a5fe63f71e858f2b43aa066ab3",
+  "sha": "46bce9c75b6c9607949d99a6108bbe9a9f81e769",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "46bce9c",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(triagem): recusa triagem incompleta e nao aprova mais a OC (resgate do #1219) (#1231)",
+    "files": [
+     "src/components/pedidos/TriagemRecebimentoCard.tsx",
+     "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
+     "src/features/pedidos/hooks/usePedidos.ts",
+     "src/pages/admin/__tests__/alertRunbooks.test.ts",
+     "src/pages/admin/alertRunbooks.ts",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx",
+     "supabase/functions/eventos-inbox/index.ts",
+     "supabase/functions/eventos-inbox/triagemOk.ts",
+     "supabase/functions/eventos-inbox/triagemOk_test.ts",
+     "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
+     "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
+     "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
+     "supabase/tests/sql/triagem_ok.sh",
+     "supabase/tests/sql/triagem_ok.stub.sql",
+     "supabase/tests/sql/triagem_ok.test.sql"
+    ]
+   },
+   {
+    "sha": "c9acf16",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "chore(ci): trava a versao do kit promo-tarefas no Quality Gate (#1235)",
+    "files": [
+     ".github/workflows/main.yml",
+     "docs/ci/README.md"
+    ]
+   },
    {
     "sha": "1d38096",
     "date": "2026-12-15",
@@ -165026,33 +165335,48 @@
     "files": [
      "docs/pendencias/_indice.md"
     ]
-   },
-   {
-    "sha": "d8a07c5",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "feat(aprovacoes): conta cotacoes reais no rotulo da alcada DD-135 (#1181)",
-    "files": [
-     "docs/pendencias/_indice.md",
-     "src/components/compras/PendingApprovalsList.tsx",
-     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-     "src/components/compras/pending-approvals/pendingApprovalsData.ts"
-    ]
-   },
-   {
-    "sha": "e849447",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "chore: registra no ledger o drift de ACL (authenticated na funcao do espelho Singu), os segredos ausentes e a revisao das 13 funcoes definer (#1180)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
-    12
+    10
+   ],
+   [
+    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    2
+   ],
+   [
+    "supabase/functions/eventos-inbox/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/eventos-inbox/triagemOk.ts",
+    2
+   ],
+   [
+    "supabase/functions/eventos-inbox/triagemOk_test.ts",
+    2
+   ],
+   [
+    "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
+    2
+   ],
+   [
+    "supabase/tests/sql/triagem_ok.sh",
+    2
+   ],
+   [
+    "supabase/tests/sql/triagem_ok.stub.sql",
+    2
+   ],
+   [
+    "supabase/tests/sql/triagem_ok.test.sql",
+    2
+   ],
+   [
+    ".github/workflows/main.yml",
+    2
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -165075,59 +165399,23 @@
     2
    ],
    [
-    "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
-    2
-   ],
-   [
-    ".promo-tarefas.lock",
+    "src/components/pedidos/TriagemRecebimentoCard.tsx",
     1
    ],
    [
-    "deploy_edge_functions_promo_supply.sh",
+    "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
     1
    ],
    [
-    "docs/pendencias/job-outbox-worker.md",
+    "src/features/pedidos/hooks/usePedidos.ts",
     1
    ],
    [
-    "scripts/check-promo-tarefas.mjs",
+    "src/pages/admin/__tests__/alertRunbooks.test.ts",
     1
    ],
    [
-    "scripts/ci/scripts-operacionais.unit.mjs",
-    1
-   ],
-   [
-    "src/hooks/useSolicitarPagamento.ts",
-    1
-   ],
-   [
-    "supabase/config.toml",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/api.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/banco.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+    "src/pages/admin/alertRunbooks.ts",
     1
    ]
   ]

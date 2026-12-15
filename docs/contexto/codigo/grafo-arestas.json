@@ -1385,6 +1385,11 @@
    "src/lib/pedidoPagamento.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/pedidos/TriagemRecebimentoCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/lib/utils.ts"
+  ],
   "src/components/pwa/PWAInstallPrompt.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3864,6 +3869,7 @@
    "src/components/compras/SupplierInteractionLog.tsx",
    "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
    "src/components/pedidos/SolicitarPagamentoDialog.tsx",
+   "src/components/pedidos/TriagemRecebimentoCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",

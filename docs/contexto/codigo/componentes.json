@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 368,
+ "total": 369,
  "orfaos": 9,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -2463,6 +2463,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/pedidos/TriagemRecebimentoCard.tsx",
+   "exports": [
+    "TriagemRecebimentoCard",
+    "TriagemResumo"
+   ],
+   "export_default": null,
+   "linhas": 141,
+   "dominio": "components/pedidos",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/PrefetchLink.tsx",
    "exports": [
     "PrefetchLink"
@@ -2895,7 +2910,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 198,
+   "usado_por": 199,
    "orfao": false
   },
   {
@@ -2964,7 +2979,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 187,
+   "usado_por": 188,
    "orfao": false
   },
   {
@@ -5885,7 +5900,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 707,
+   "linhas": 709,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useComprovantesFornecedor",

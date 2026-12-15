@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 599,
+ "total": 600,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 574
+  "unit": 575
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 453
+   "arquivos": 454
   },
   {
    "padrao": "outro",
@@ -1281,6 +1281,15 @@
     "src/components/pedidos/SolicitarPagamentoDialog.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [
+    "src/components/pedidos/TriagemRecebimentoCard.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/security/__tests__/AccountLockoutsPanel.test.tsx",
@@ -3157,11 +3166,11 @@
   {
    "arquivo": "src/pages/admin/__tests__/alertRunbooks.test.ts",
    "tipo": "unit",
-   "linhas": 282,
+   "linhas": 305,
    "testa": [
     "src/pages/admin/alertRunbooks.ts"
    ],
-   "casos": 34
+   "casos": 36
   },
   {
    "arquivo": "src/pages/admin/__tests__/cambio.test.ts",
@@ -5040,13 +5049,13 @@
   {
    "arquivo": "supabase/functions/eventos-inbox/triagemOk_test.ts",
    "tipo": "unit",
-   "linhas": 192,
+   "linhas": 227,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
     "supabase/functions/eventos-inbox/triagemOk.ts"
    ],
-   "casos": 11
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/fiscal-orchestrator/index.test.ts",
@@ -5479,6 +5488,7 @@
   "src/components/pedidos/ComprovantesPagamentoPedido.tsx": 1,
   "src/components/pedidos/PedidoMobileCard.tsx": 1,
   "src/components/pedidos/SolicitarPagamentoDialog.tsx": 1,
+  "src/components/pedidos/TriagemRecebimentoCard.tsx": 1,
   "src/components/security/AccountLockoutsPanel.tsx": 1,
   "src/components/security/MFASettings.tsx": 1,
   "src/components/security/PasskeyManager.tsx": 2,

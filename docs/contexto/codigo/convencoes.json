@@ -8,7 +8,7 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (225)",
+   "src/components (226)",
    "src/pages (107)",
    "src/features (33)"
   ],
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (453)",
+   "co-localizado (__tests__) (454)",
    "outro (66)",
    "co-localizado (*.test) (63)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (368)"
+  ".tsx (369)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(triagem): recusa triagem incompleta e nao aprova mais a OC (resgate do #1219) (#1231)",
+   "chore(ci): trava a versao do kit promo-tarefas no Quality Gate (#1235)",
    "feat(edges): despachante da outbox do kit -- compra e pagamento com HMAC, retry e fila morta (resgate do #1217) (#1234)",
    "chore(db): sincronizar types.ts com o banco (triagem ok, app_role diretor/assistente) (#1214)",
-   "feat(compras): cobra prazo do fornecedor pelo Zapp e avisa o comprador do risco (#1222)",
-   "docs(pendencias): fecha o furo de EXECUTE no espelho do Singu e corrige o nome da migration (#1221)",
-   "feat(pedidos): documentos da timeline abrem o arquivo real (#1220)"
+   "feat(compras): cobra prazo do fornecedor pelo Zapp e avisa o comprador do risco (#1222)"
   ]
  },
  "pr_template": null,

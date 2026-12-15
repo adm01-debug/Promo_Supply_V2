@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1317)",
-   "SQL (643)",
+   "TypeScript (1319)",
+   "SQL (645)",
    "Markdown (113)",
    "JavaScript (77)",
    "JSON (26)",
@@ -420,6 +420,7 @@
     "contents: read"
    ],
    "scripts_usados": [
+    "scripts/check-promo-tarefas.mjs",
     "scripts/ci/check-agents-md-integrity.mjs",
     "scripts/rls-audit.ts"
    ],
@@ -760,6 +761,7 @@
    "PROMO_DESIGN_WEBHOOK_SECRET",
    "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_SUPPLY",
+   "PROMO_EVENTOS_SUPPLY_ESTOKI",
    "PSV2_ENCRYPTION_KEY",
    "PUNCHOUT_SESSION_TTL_MINUTES",
    "RESEND_API_KEY",

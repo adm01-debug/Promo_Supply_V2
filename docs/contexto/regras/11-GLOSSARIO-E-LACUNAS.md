@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1d38096146` · branch `main` · 2026-12-15 10:22 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `46bce9c75b` · branch `main` · 2026-12-15 10:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -320,6 +320,8 @@
 | Tipo | Problema | Onde |
 |---|---|---|
 | status | valor `ADULTERADO` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/auditoria/AuditIntegrityPanel.tsx` |
+| status | valor `liberado` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/pedidos/TriagemRecebimentoCard.tsx` |
+| status | valor `retido` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/pedidos/TriagemRecebimentoCard.tsx` |
 | status | valor `fluxo_aberto` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`compara:src/pages/kanban/KanbanWorkflow.tsx`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
 | status | valor `sem_permissao` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`compara:src/pages/kanban/KanbanWorkflow.tsx`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
 | status | valor `decidida` para `situacao` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`escreve:src/features/aprovacoes/decidirSolicitacao.ts` |
