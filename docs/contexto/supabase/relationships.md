@@ -156,6 +156,7 @@
 | public.pedido_itens | produto_id | public.produtos | id | RESTRICT | CASCADE |
 | public.pedido_itens | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.pedido_itens | unspsc_code | public.unspsc_codes | code | RESTRICT | CASCADE |
+| public.pedido_ocorrencias | pedido_id | public.pedidos | id | RESTRICT | NO ACTION |
 | public.pedidos | aprovador_id | auth.users | id | RESTRICT | CASCADE |
 | public.pedidos | comprador_id | auth.users | id | RESTRICT | CASCADE |
 | public.pedidos | cotacao_id | public.cotacoes | id | RESTRICT | CASCADE |

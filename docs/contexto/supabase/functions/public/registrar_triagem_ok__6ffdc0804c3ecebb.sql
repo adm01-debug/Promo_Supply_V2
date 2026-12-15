@@ -20,6 +20,7 @@ DECLARE
   v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
   v_conferencia boolean := false;
   v_motivo text;
+  v_ocorrencias_abertas integer := 0;
   c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial'];
 BEGIN
   IF p_origem IS DISTINCT FROM 'estoki' THEN
@@ -141,8 +142,12 @@ BEGIN
          ))
    WHERE id = v_ped.id;
 
+  -- RN-34: ocorrencia de fornecedor aberta na OC segura a parcela mesmo com liberacao total em
+  -- OC aprovada (o comprador encerra em fechar_ocorrencia_fornecedor).
+  v_ocorrencias_abertas := public.ocorrencias_abertas_do_pedido(v_ped.id);
+
   -- Achado 4: saldo do fabricado so com liberacao TOTAL e OC ja aprovada.
-  IF v_liberacao = 'total' AND v_status = ANY (c_ja_aprovada) THEN
+  IF v_liberacao = 'total' AND v_status = ANY (c_ja_aprovada) AND v_ocorrencias_abertas = 0 THEN
     WITH liberadas AS (
       UPDATE public.pagamentos
          SET status = 'aprovado'
@@ -214,6 +219,7 @@ BEGIN
     'quantidade_aprovada', v_qtd_aprovada,
     'quantidade_recebida', v_qtd_recebida,
     'parcelas_liberadas', v_parcelas,
+    'ocorrencias_abertas', v_ocorrencias_abertas,
     'alerta', v_motivo
   );
 END;

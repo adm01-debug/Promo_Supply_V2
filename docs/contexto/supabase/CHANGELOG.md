@@ -2,6 +2,22 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 12:21 UTC
+
+- **colunas** adicionado (18): `public.pagamentos.parcela_retida_em`, `public.pedido_ocorrencias.aberta_em`, `public.pedido_ocorrencias.champions_item_id`, `public.pedido_ocorrencias.champions_pedido_id`, `public.pedido_ocorrencias.detalhes`, `public.pedido_ocorrencias.evento_id`, `public.pedido_ocorrencias.id`, `public.pedido_ocorrencias.motivo`, `public.pedido_ocorrencias.ocorrencia_id`, `public.pedido_ocorrencias.origem`, `public.pedido_ocorrencias.pedido_id`, `public.pedido_ocorrencias.quantidade_divergente`, `public.pedido_ocorrencias.recebida_em`, `public.pedido_ocorrencias.resolucao`, `public.pedido_ocorrencias.resolvida_em`, `public.pedido_ocorrencias.resolvida_por`, `public.pedido_ocorrencias.singu_fornecedor_id`, `public.pedido_ocorrencias.tenant_id`
+- **config: storage_config** alterado (1): `storage_config`
+- **constraints** adicionado (6): `public.pedido_ocorrencias.pedido_ocorrencias_idempotente`, `public.pedido_ocorrencias.pedido_ocorrencias_motivo_nao_vazio`, `public.pedido_ocorrencias.pedido_ocorrencias_pedido_id_fkey`, `public.pedido_ocorrencias.pedido_ocorrencias_pkey`, `public.pedido_ocorrencias.pedido_ocorrencias_quantidade_positiva`, `public.pedido_ocorrencias.pedido_ocorrencias_resolucao_coerente`
+- **edge functions** alterado (48): `admin-usuarios`, `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-approval-escalations`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `cotacao-followup-request`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `eventos-despachante`, `eventos-inbox`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `health-dashboard`, `maintain-partitions`, `migrate-storage-paths`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `security-event`, `send-push-notification`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `spot-proxy`, `system-simulation` … (+8)
+- **functions** adicionado (5): `public.fechar_ocorrencia_fornecedor(p_ocorrencia_id uuid, p_resolucao text)`, `public.ocorrencias_abertas_do_pedido(p_pedido_id uuid)`, `public.pedido_ocorrencias_segura_parcela()`, `public.registrar_ocorrencia_aberta(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.registrar_prazo_prometido(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`
+- **functions** alterado (3): `public.has_role(_user_id uuid, _role app_role)`, `public.registrar_triagem_ok(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.tenant_in_my_group(_tenant_id uuid)`
+- **grants** adicionado (2): `public.pedido_ocorrencias:authenticated`, `public.pedido_ocorrencias:service_role`
+- **indexes** adicionado (4): `public.idx_pedido_ocorrencias_abertas`, `public.idx_pedido_ocorrencias_tenant_recentes`, `public.pedido_ocorrencias_idempotente`, `public.pedido_ocorrencias_pkey`
+- **lints** adicionado (2): `fk_without_index:public.pedido_ocorrencias.pedido_ocorrencias_pedido_id_fkey`, `policy_auth_fn_not_wrapped:public.pedido_ocorrencias.pedido_ocorrencias_leitura`
+- **migrations** adicionado (2): `20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor`, `20261215140000_recebe_prazo_prometido_do_champions`
+- **policies (RLS)** adicionado (2): `public.pedido_ocorrencias.pedido_ocorrencias_leitura`, `public.pedido_ocorrencias.pedido_ocorrencias_tenant`
+- **tabelas** adicionado (1): `public.pedido_ocorrencias`
+- **triggers** adicionado (1): `public.pedido_ocorrencias.pedido_ocorrencias_segura_parcela`
+
 ## 2026-12-15 11:15 UTC
 
 - **colunas** adicionado (10): `public.prazo_aceite_por_fornecedor.aceite_maximo_horas`, `public.prazo_aceite_por_fornecedor.aceite_mediano_horas`, `public.prazo_aceite_por_fornecedor.aceite_medio_horas`, `public.prazo_aceite_por_fornecedor.aceite_minimo_horas`, `public.prazo_aceite_por_fornecedor.amostras`, `public.prazo_aceite_por_fornecedor.fornecedor_id`, `public.prazo_aceite_por_fornecedor.fornecedor_nome`, `public.prazo_aceite_por_fornecedor.primeiro_aceite_em`, `public.prazo_aceite_por_fornecedor.tenant_id`, `public.prazo_aceite_por_fornecedor.ultimo_aceite_em`

@@ -306,6 +306,10 @@ Uso e tamanho em `stats.md`.
 | public.pedido_itens | idx_pedido_itens_tenant | btree | tenant_id | não | sim |  |
 | public.pedido_itens | idx_pedido_itens_unspsc | btree | unspsc_code | não | sim |  |
 | public.pedido_itens | pedido_itens_pkey | btree | id | sim | sim |  |
+| public.pedido_ocorrencias | idx_pedido_ocorrencias_abertas | btree | pedido_id | não | sim | `(resolvida_em IS NULL)` |
+| public.pedido_ocorrencias | idx_pedido_ocorrencias_tenant_recentes | btree | tenant_id, aberta_em | não | sim |  |
+| public.pedido_ocorrencias | pedido_ocorrencias_idempotente | btree | tenant_id, origem, ocorrencia_id | sim | sim |  |
+| public.pedido_ocorrencias | pedido_ocorrencias_pkey | btree | id | sim | sim |  |
 | public.pedidos | idx_pedidos_aprovador_id | btree | aprovador_id | não | sim |  |
 | public.pedidos | idx_pedidos_comprador_id | btree | comprador_id | não | sim |  |
 | public.pedidos | idx_pedidos_cotacao_id | btree | cotacao_id | não | sim |  |

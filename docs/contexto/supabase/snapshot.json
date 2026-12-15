@@ -301,7 +301,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033772184,
         "verify_jwt": true,
-        "version": 10
+        "version": 13
       },
       {
         "created_at": 1785935820451,
@@ -313,7 +313,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330012722,
         "verify_jwt": true,
-        "version": 62
+        "version": 65
       },
       {
         "created_at": 1785935824160,
@@ -325,7 +325,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330015514,
         "verify_jwt": true,
-        "version": 63
+        "version": 66
       },
       {
         "created_at": 1785935827299,
@@ -337,7 +337,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033778797,
         "verify_jwt": true,
-        "version": 49
+        "version": 52
       },
       {
         "created_at": 1785935830982,
@@ -349,7 +349,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330020024,
         "verify_jwt": true,
-        "version": 63
+        "version": 66
       },
       {
         "created_at": 1785935866015,
@@ -361,7 +361,7 @@
         "status": "ACTIVE",
         "updated_at": 1797299644337,
         "verify_jwt": true,
-        "version": 50
+        "version": 53
       },
       {
         "created_at": 1785935869432,
@@ -373,7 +373,7 @@
         "status": "ACTIVE",
         "updated_at": 1797299646558,
         "verify_jwt": true,
-        "version": 54
+        "version": 57
       },
       {
         "created_at": 1785935872814,
@@ -385,7 +385,7 @@
         "status": "ACTIVE",
         "updated_at": 1797299648739,
         "verify_jwt": true,
-        "version": 54
+        "version": 57
       },
       {
         "created_at": 1785935876556,
@@ -397,7 +397,7 @@
         "status": "ACTIVE",
         "updated_at": 1797299650842,
         "verify_jwt": true,
-        "version": 52
+        "version": 55
       },
       {
         "created_at": 1785935879464,
@@ -409,7 +409,7 @@
         "status": "ACTIVE",
         "updated_at": 1797319027309,
         "verify_jwt": true,
-        "version": 55
+        "version": 58
       },
       {
         "created_at": 1796537212513,
@@ -421,7 +421,7 @@
         "status": "ACTIVE",
         "updated_at": 1797299655123,
         "verify_jwt": true,
-        "version": 15
+        "version": 18
       },
       {
         "created_at": 1785935910356,
@@ -433,7 +433,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 116
+        "version": 119
       },
       {
         "created_at": 1795210713630,
@@ -445,7 +445,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033797700,
         "verify_jwt": true,
-        "version": 29
+        "version": 32
       },
       {
         "created_at": 1785935841869,
@@ -457,7 +457,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330037600,
         "verify_jwt": true,
-        "version": 60
+        "version": 63
       },
       {
         "created_at": 1795374141517,
@@ -469,7 +469,7 @@
         "status": "ACTIVE",
         "updated_at": 1797299663383,
         "verify_jwt": true,
-        "version": 32
+        "version": 35
       },
       {
         "created_at": 1797330000090,
@@ -481,19 +481,19 @@
         "status": "ACTIVE",
         "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 3
+        "version": 6
       },
       {
         "created_at": 1796985734540,
-        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1797330338845,
+        "updated_at": 1797334731371,
         "verify_jwt": false,
-        "version": 29
+        "version": 37
       },
       {
         "created_at": 1785935927495,
@@ -505,7 +505,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033806186,
         "verify_jwt": true,
-        "version": 48
+        "version": 51
       },
       {
         "created_at": 1785935838150,
@@ -517,7 +517,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330051881,
         "verify_jwt": true,
-        "version": 61
+        "version": 64
       },
       {
         "created_at": 1785935858385,
@@ -529,7 +529,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033809790,
         "verify_jwt": true,
-        "version": 46
+        "version": 49
       },
       {
         "created_at": 1785935862710,
@@ -541,7 +541,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330057163,
         "verify_jwt": true,
-        "version": 64
+        "version": 67
       },
       {
         "created_at": 1794580652434,
@@ -553,7 +553,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033813947,
         "verify_jwt": true,
-        "version": 36
+        "version": 39
       },
       {
         "created_at": 1794580655103,
@@ -565,7 +565,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033815967,
         "verify_jwt": true,
-        "version": 48
+        "version": 51
       },
       {
         "created_at": 1785935923731,
@@ -577,7 +577,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033818117,
         "verify_jwt": true,
-        "version": 42
+        "version": 45
       },
       {
         "created_at": 1785935855305,
@@ -589,7 +589,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033820186,
         "verify_jwt": true,
-        "version": 49
+        "version": 52
       },
       {
         "created_at": 1785935883056,
@@ -601,7 +601,7 @@
         "status": "ACTIVE",
         "updated_at": 1797190114398,
         "verify_jwt": false,
-        "version": 43
+        "version": 46
       },
       {
         "created_at": 1795183975258,
@@ -613,7 +613,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330068643,
         "verify_jwt": true,
-        "version": 51
+        "version": 54
       },
       {
         "created_at": 1795005314879,
@@ -625,7 +625,7 @@
         "status": "ACTIVE",
         "updated_at": 1797293734097,
         "verify_jwt": true,
-        "version": 41
+        "version": 44
       },
       {
         "created_at": 1785935851193,
@@ -637,7 +637,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 104
+        "version": 107
       },
       {
         "created_at": 1785935848102,
@@ -649,7 +649,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033832039,
         "verify_jwt": true,
-        "version": 42
+        "version": 45
       },
       {
         "created_at": 1795462093958,
@@ -661,7 +661,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330789968,
         "verify_jwt": false,
-        "version": 87
+        "version": 90
       },
       {
         "created_at": 1785935914012,
@@ -673,7 +673,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033836213,
         "verify_jwt": false,
-        "version": 47
+        "version": 50
       },
       {
         "created_at": 1785935900512,
@@ -685,7 +685,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 110
+        "version": 113
       },
       {
         "created_at": 1796961668003,
@@ -697,7 +697,7 @@
         "status": "ACTIVE",
         "updated_at": 1796961930025,
         "verify_jwt": true,
-        "version": 9
+        "version": 12
       },
       {
         "created_at": 1785935903898,
@@ -709,7 +709,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330087017,
         "verify_jwt": true,
-        "version": 62
+        "version": 65
       },
       {
         "created_at": 1797010584152,
@@ -721,7 +721,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 46
+        "version": 49
       },
       {
         "created_at": 1797026436469,
@@ -733,7 +733,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 27
+        "version": 30
       },
       {
         "created_at": 1794580657952,
@@ -745,7 +745,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 104
+        "version": 107
       },
       {
         "created_at": 1785935930982,
@@ -757,7 +757,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033850230,
         "verify_jwt": true,
-        "version": 48
+        "version": 51
       },
       {
         "created_at": 1785935919139,
@@ -769,7 +769,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330099490,
         "verify_jwt": false,
-        "version": 59
+        "version": 62
       },
       {
         "created_at": 1785935906684,
@@ -781,7 +781,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330102780,
         "verify_jwt": false,
-        "version": 61
+        "version": 64
       },
       {
         "created_at": 1785935896372,
@@ -793,7 +793,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330338845,
         "verify_jwt": false,
-        "version": 102
+        "version": 105
       },
       {
         "created_at": 1785935893295,
@@ -805,7 +805,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033858587,
         "verify_jwt": false,
-        "version": 42
+        "version": 45
       },
       {
         "created_at": 1785935886703,
@@ -817,7 +817,7 @@
         "status": "ACTIVE",
         "updated_at": 1797299722641,
         "verify_jwt": true,
-        "version": 50
+        "version": 53
       },
       {
         "created_at": 1785935890032,
@@ -829,7 +829,7 @@
         "status": "ACTIVE",
         "updated_at": 1797299724804,
         "verify_jwt": true,
-        "version": 50
+        "version": 53
       },
       {
         "created_at": 1785935834498,
@@ -841,7 +841,7 @@
         "status": "ACTIVE",
         "updated_at": 1797330114114,
         "verify_jwt": true,
-        "version": 63
+        "version": 66
       },
       {
         "created_at": 1794580660511,
@@ -853,7 +853,7 @@
         "status": "ACTIVE",
         "updated_at": 1796862398830,
         "verify_jwt": true,
-        "version": 57
+        "version": 60
       },
       {
         "created_at": 1794580663042,
@@ -865,7 +865,7 @@
         "status": "ACTIVE",
         "updated_at": 1796868692711,
         "verify_jwt": true,
-        "version": 58
+        "version": 61
       }
     ],
     "enabled": true,
@@ -928,6 +928,7 @@
       "OPENROUTER_API_KEY",
       "PROMO_CHAMPIONS_WEBHOOK_SECRET",
       "PROMO_DESIGN_WEBHOOK_SECRET",
+      "PROMO_EVENTOS_ESTOKI",
       "PROMO_EVENTOS_SUPPLY",
       "PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE",
       "PSV2_ENCRYPTION_KEY",
@@ -990,7 +991,7 @@
         }
       },
       "fileSizeLimit": 52428800,
-      "migrationVersion": "s3-multipart-uploads-parts-index"
+      "migrationVersion": "inline-path-helper-functions"
     },
     "url": "https://lmypcdfsrgfftzhxawao.supabase.co"
   },
@@ -12503,6 +12504,19 @@
         "type": "text"
       },
       {
+        "comment": "Quando a parcela foi retida por ocorrencia de fornecedor aberta na OC (RN-34). NULL = sem retencao. O status da parcela nao muda.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "parcela_retida_em",
+        "nullable": true,
+        "position": 31,
+        "schema": "public",
+        "table": "pagamentos",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -13047,6 +13061,227 @@
         "schema": "public",
         "table": "pedido_itens",
         "type": "numeric(8,4)"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pedido_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "'estoki'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "text"
+      },
+      {
+        "comment": "Id da ocorrencia no Estoki (dados.ocorrencia_id do evento ocorrencia.aberta@1). Junto com tenant+origem forma a chave de idempotencia.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ocorrencia_id",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade_divergente",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "numeric(12,3)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "champions_item_id",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_fornecedor_id",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "champions_pedido_id",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "text"
+      },
+      {
+        "comment": "Payload do evento ocorrencia.aberta@1 como o Estoki mandou, para o comprador ver o que foi apontado.",
+        "default": "'{}'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "detalhes",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aberta_em",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "recebida_em",
+        "nullable": false,
+        "position": 13,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Quando o comprador encerrou a ocorrencia (fechar_ocorrencia_fornecedor). NULL = aberta, saldo retido.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolvida_em",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolvida_por",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resolucao",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evento_id",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -30598,6 +30833,113 @@
       },
       {
         "columns": [
+          "tenant_id",
+          "origem",
+          "ocorrencia_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (tenant_id, origem, ocorrencia_id)",
+        "name": "pedido_ocorrencias_idempotente",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "motivo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (btrim(motivo) <> ''::text)",
+        "name": "pedido_ocorrencias_motivo_nao_vazio",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "pedido_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE RESTRICT",
+        "name": "pedido_ocorrencias_pedido_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "pedidos",
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "pedido_ocorrencias_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "quantidade_divergente"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (quantidade_divergente IS NULL OR quantidade_divergente > 0::numeric)",
+        "name": "pedido_ocorrencias_quantidade_positiva",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "resolvida_em",
+          "resolucao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (resolvida_em IS NOT NULL OR resolucao IS NULL)",
+        "name": "pedido_ocorrencias_resolucao_coerente",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "aprovador_id"
         ],
         "deferrable": false,
@@ -39541,6 +39883,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_ocorrencia_id uuid, p_resolucao text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Encerra uma ocorrencia de fornecedor e, se a OC nao tem outra aberta, a triagem foi total e a OC esta aprovada, libera a parcela triagem_aprovada retida (RN-34).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "2e5dcb8cfcee260c",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fechar_ocorrencia_fornecedor",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -41481,13 +41858,14 @@
               "hits": 14
             }
           ],
-          "code_total_files": 102,
+          "code_total_files": 103,
           "cron": [],
           "db": [
             "public.admin_scan_runs_sla_status",
             "public.aprovador_pode_decidir_etapa",
             "public.clear_login_lockout",
             "public.count_legacy_storage_urls",
+            "public.fechar_ocorrencia_fornecedor",
             "public.get_db_health_snapshot",
             "public.get_pagamentos_kpis",
             "public.guard_solicitacao_escrita",
@@ -42321,6 +42699,80 @@
         "volatility": "immutable"
       },
       {
+        "args": "p_pedido_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.registrar_triagem_ok"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Quantas ocorrencias de fornecedor seguem abertas nesta OC. A parcela triagem_aprovada so libera com 0 (RN-34).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "46ba583b4bc79b4b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "ocorrencias_abertas_do_pedido",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.pedido_ocorrencias.pedido_ocorrencias_segura_parcela"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "e890edf189790176",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "pedido_ocorrencias_segura_parcela",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_tenant_id uuid, _org_id uuid",
         "callers": {
           "code": [
@@ -42914,6 +43366,45 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Recebe ocorrencia.aberta do Estoki e registra a ocorrencia de fornecedor na OC; enquanto ela estiver aberta a parcela triagem_aprovada fica retida (RN-34). Idempotente por evento_id e por (tenant, origem, ocorrencia_id).",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "5cf0c8c50c1560e3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_ocorrencia_aberta",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/eventos-inbox/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
               "hits": 4
             }
@@ -42997,6 +43488,41 @@
             {
               "file": "supabase/functions/eventos-inbox/index.ts",
               "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Grava na OC a data de entrega prometida ao cliente que o Champions publica em pedido.prazo_iniciado v1. Alimenta pedidos.data_previsao (indicadores de atraso do Supply). Idempotente por evento_id; prazo nao retrocede.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "7e2d13745d1da617",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_prazo_prometido",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/eventos-inbox/index.ts",
+              "hits": 1
             },
             {
               "file": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
@@ -43014,7 +43540,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "e64d0576161db71c",
+        "definition_sha": "8223f933715b1e4e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -45228,11 +45754,12 @@
               "hits": 1
             }
           ],
-          "code_total_files": 39,
+          "code_total_files": 40,
           "cron": [],
           "db": [
             "public.assinar_documento",
             "public.check_budget_availability",
+            "public.fechar_ocorrencia_fornecedor",
             "public.find_approval_rule",
             "public.get_cost_center_performance_report",
             "public.get_dashboard_kpis",
@@ -48056,6 +48583,18 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "pedido_itens"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "pedido_ocorrencias"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "pedido_ocorrencias"
         },
         {
           "grantee": "authenticated",
@@ -53380,6 +53919,65 @@
       },
       {
         "columns": [
+          "pedido_id"
+        ],
+        "definition": "CREATE INDEX idx_pedido_ocorrencias_abertas ON public.pedido_ocorrencias USING btree (pedido_id) WHERE (resolvida_em IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_pedido_ocorrencias_abertas",
+        "predicate": "(resolvida_em IS NULL)",
+        "schema": "public",
+        "table": "pedido_ocorrencias"
+      },
+      {
+        "columns": [
+          "tenant_id",
+          "aberta_em"
+        ],
+        "definition": "CREATE INDEX idx_pedido_ocorrencias_tenant_recentes ON public.pedido_ocorrencias USING btree (tenant_id, aberta_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_pedido_ocorrencias_tenant_recentes",
+        "predicate": null,
+        "schema": "public",
+        "table": "pedido_ocorrencias"
+      },
+      {
+        "columns": [
+          "tenant_id",
+          "origem",
+          "ocorrencia_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX pedido_ocorrencias_idempotente ON public.pedido_ocorrencias USING btree (tenant_id, origem, ocorrencia_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pedido_ocorrencias_idempotente",
+        "predicate": null,
+        "schema": "public",
+        "table": "pedido_ocorrencias"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX pedido_ocorrencias_pkey ON public.pedido_ocorrencias USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pedido_ocorrencias_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "pedido_ocorrencias"
+      },
+      {
+        "columns": [
           "aprovador_id"
         ],
         "definition": "CREATE INDEX idx_pedidos_aprovador_id ON public.pedidos USING btree (aprovador_id)",
@@ -57403,6 +58001,12 @@
       },
       {
         "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['pedido_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.pedido_ocorrencias.pedido_ocorrencias_pedido_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "fk_without_index",
         "detail": "FK sem índice nas colunas ['organization_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
         "object": "public.produto_personalizacoes.produto_personalizacoes_organization_id_fkey",
         "severity": "BAIXA"
@@ -58293,6 +58897,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.pedido_itens.Role-restricted order items access",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.pedido_ocorrencias.pedido_ocorrencias_leitura",
         "severity": "BAIXA"
       },
       {
@@ -61928,10 +62538,22 @@
         "version": "20261215100000"
       },
       {
+        "name": "ocorrencia_aberta_retem_saldo_do_fornecedor",
+        "statements": 35,
+        "statements_sha": "0df484276a40c004",
+        "version": "20261215103000"
+      },
+      {
         "name": "outbox_do_kit_e_despachante",
         "statements": 15,
         "statements_sha": "e9836f8e08b8934a",
         "version": "20261215120000"
+      },
+      {
+        "name": "recebe_prazo_prometido_do_champions",
+        "statements": 4,
+        "statements_sha": "c21bcbefe05053c7",
+        "version": "20261215140000"
       },
       {
         "name": "porta_prazo_aceite_por_fornecedor",
@@ -64320,6 +64942,30 @@
         ],
         "schema": "public",
         "table": "pedido_itens",
+        "using": "tenant_in_my_group(tenant_id)",
+        "with_check": "tenant_in_my_group(tenant_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "pedido_ocorrencias_leitura",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "using": "(has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role) OR has_role(auth.uid(), 'admin'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "pedido_ocorrencias_tenant",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "pedido_ocorrencias",
         "using": "tenant_in_my_group(tenant_id)",
         "with_check": "tenant_in_my_group(tenant_id)"
       },
@@ -68234,6 +68880,21 @@
         "schema": "public"
       },
       {
+        "comment": "Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "pedido_ocorrencias",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -70553,6 +71214,17 @@
         "status": "enabled",
         "table": "pedido_itens",
         "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER pedido_ocorrencias_segura_parcela AFTER INSERT OR DELETE OR UPDATE OF resolvida_em ON pedido_ocorrencias FOR EACH ROW EXECUTE FUNCTION pedido_ocorrencias_segura_parcela()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.pedido_ocorrencias_segura_parcela",
+        "level": "ROW",
+        "name": "pedido_ocorrencias_segura_parcela",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pedido_ocorrencias",
+        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER a1_guard_pedido_exclusao_por_status BEFORE DELETE ON pedidos FOR EACH ROW EXECUTE FUNCTION guard_pedido_exclusao_por_status()",

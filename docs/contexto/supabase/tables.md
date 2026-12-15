@@ -75,10 +75,11 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.organizations](tables/public/organizations.md) | table | sim | 1 | 9 | não |  |
 | [public.outbox](tables/public/outbox.md) | table | sim | 0 | 8 | não | Fila do barramento promo-tarefas. Supply publica compra.emitida (destino estoki) e pagamento.solicitado (destino finance) desde 20261215120000; a edge eventos-despachante drena pelas entregas de outbox_entregas. |
 | [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 0 | 8 | não |  |
-| [public.pagamentos](tables/public/pagamentos.md) | table | sim | 4 | 30 | sim |  |
+| [public.pagamentos](tables/public/pagamentos.md) | table | sim | 4 | 31 | sim |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 4 | 14 | não |  |
 | [public.payment_history](tables/public/payment_history.md) | table | sim | 2 | 9 | não |  |
 | [public.pedido_itens](tables/public/pedido_itens.md) | table | sim | 3 | 19 | não |  |
+| [public.pedido_ocorrencias](tables/public/pedido_ocorrencias.md) | table | sim | 2 | 17 | não | Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34). |
 | [public.pedidos](tables/public/pedidos.md) | table | sim | 3 | 30 | sim |  |
 | [public.penalty_escalation_config](tables/public/penalty_escalation_config.md) | table | sim | 3 | 13 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 6 | não |  |
