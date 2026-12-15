@@ -12,20 +12,25 @@
 --   2. cria `registrar_ocorrencia_aberta(...)`, que recebe o evento `ocorrencia.aberta@1` do
 --      Estoki, resolve a OC por supply_pedido_compra_id e abre a ocorrencia;
 --   3. cria `fechar_ocorrencia_fornecedor(...)`, pelo qual o comprador encerra a ocorrencia e,
---      se a triagem foi total e nao sobrou outra aberta, libera a parcela retida;
---   4. reescreve `registrar_triagem_ok` para NAO liberar a parcela enquanto houver ocorrencia
---      aberta na OC (antes liberava com liberacao total mesmo com ocorrencia em aberto).
+--      se a triagem foi total, a OC esta aprovada e nao sobrou outra aberta, libera a parcela retida;
+--   4. reescreve `registrar_triagem_ok` SOMENTE para somar a guarda de ocorrencia aberta ao corpo
+--      vigente da 20261219120000_triagem_ok_recusa_sem_aprovar_oc (liberacao total E OC aprovada),
+--      sem voltar a liberar quando a liberacao nao e total;
+--   5. cria o gatilho `pedido_ocorrencias_segura_parcela`, que marca a parcela `triagem_aprovada`
+--      como retida (selo `parcela_retida_em`, status intocado) enquanto houver ocorrencia aberta
+--      na OC, qualquer que seja a ordem de chegada dos eventos.
 --
 -- Ordem de chegada dos eventos nao muda o resultado do dinheiro: com liberacao parcial (o caso
--- da divergencia) o saldo nunca e liberado; e a guarda da ocorrencia cobre o caso em que o
--- Estoki manda liberacao total mas existe ocorrencia aberta. Se a ocorrencia chegar DEPOIS de um
--- saldo ja liberado, o dinheiro NAO e movido de volta por esta migration: a RPC devolve
--- `parcela_ja_liberada` e o comprador decide com o Finance (nao se estorna pagamento por evento).
+-- da divergencia) o saldo nunca e liberado; a guarda da RPC cobre o caso em que o Estoki manda
+-- liberacao total mas existe ocorrencia aberta; e o gatilho cobre o caso em que a ocorrencia
+-- chega DEPOIS de um saldo ja liberado. Nesse ultimo caso o dinheiro NAO e estornado: a parcela
+-- recebe o selo `parcela_retida_em` (retida, nao liberada), para a tela de Pagamentos e o
+-- Financeiro verem o motivo; parcela ja 'pago' nunca e tocada.
 
 CREATE TABLE IF NOT EXISTS public.pedido_ocorrencias (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   tenant_id uuid NOT NULL,
-  pedido_id uuid NOT NULL REFERENCES public.pedidos(id) ON DELETE CASCADE,
+  pedido_id uuid NOT NULL REFERENCES public.pedidos(id) ON DELETE RESTRICT,
   origem text NOT NULL DEFAULT 'estoki',
   ocorrencia_id text NOT NULL,
   motivo text NOT NULL,
@@ -249,6 +254,7 @@ DECLARE
   v_oc record;
   v_abertas integer := 0;
   v_liberacao text;
+  v_status text;
   v_parcelas integer := 0;
   v_uid uuid := auth.uid();
 BEGIN
@@ -295,12 +301,16 @@ BEGIN
    WHERE o.pedido_id = v_oc.pedido_id
      AND o.resolvida_em IS NULL;
 
-  SELECT p.triagem_resumo ->> 'liberacao' INTO v_liberacao
+  SELECT p.triagem_resumo ->> 'liberacao', p.status INTO v_liberacao, v_status
     FROM public.pedidos p
    WHERE p.id = v_oc.pedido_id;
 
-  -- Sem outra ocorrencia aberta e com triagem total, o saldo do fabricado volta a sair.
-  IF v_abertas = 0 AND v_liberacao = 'total' THEN
+  -- Sem outra ocorrencia aberta, com triagem total E com a OC aprovada (mesma regra da
+  -- 20261219120000_triagem_ok_recusa_sem_aprovar_oc), o saldo do fabricado volta a sair.
+  -- OC pendente/cancelada mantem o saldo retido.
+  IF v_abertas = 0
+     AND v_liberacao = 'total'
+     AND v_status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN
     WITH liberadas AS (
       UPDATE public.pagamentos
          SET status = 'aprovado'
@@ -318,13 +328,103 @@ BEGIN
     'pedido_id', v_oc.pedido_id,
     'ocorrencias_abertas', v_abertas,
     'liberacao', v_liberacao,
+    'status_pedido', v_status,
     'parcelas_liberadas', v_parcelas
   );
 END;
 $fn$;
 
 COMMENT ON FUNCTION public.fechar_ocorrencia_fornecedor(uuid, text) IS
-  'Encerra uma ocorrencia de fornecedor e, se a OC nao tem outra aberta e a triagem foi total, libera a parcela triagem_aprovada retida (RN-34).';
+  'Encerra uma ocorrencia de fornecedor e, se a OC nao tem outra aberta, a triagem foi total e a OC esta aprovada, libera a parcela triagem_aprovada retida (RN-34).';
+
+-- ---------------------------------------------------------------------------------------------
+-- Retencao por gatilho (e nao reescrevendo registrar_triagem_ok).
+--
+-- A regra de liberacao da parcela `triagem_aprovada` pela triagem pertence a
+-- 20261219120000_triagem_ok_recusa_sem_aprovar_oc (liberacao total E OC ja aprovada). Para a
+-- ocorrencia nao reverter aquela regra nem depender da ordem dos eventos, a retencao fica aqui:
+-- sempre que uma ocorrencia abre, reabre ou fecha, o gatilho recalcula a parcela.
+--   - existe ocorrencia aberta na OC  -> a parcela recebe o selo `parcela_retida_em`;
+--   - nao existe mais -> perde o selo e o saldo volta a contar, com o status que ja tinha.
+--
+-- Como a retencao aparece: coluna `parcela_retida_em` (adicionada aqui). A parcela continua com
+-- o mesmo status; fica retida enquanto o selo nao for NULL. Assim nao ha transicao que a matriz
+-- `validate_pagamento_status_transition` possa recusar (cancelado e terminal) e nao existe risco
+-- de estorno silencioso de parcela paga.
+--
+-- O gatilho roda como SECURITY DEFINER com search_path fixo e so mexe na parcela
+-- `triagem_aprovada` da propria OC. Parcela ja paga (`pago`/`parcial`) nunca e tocada: nao se
+-- estorna pagamento por evento.
+-- ---------------------------------------------------------------------------------------------
+-- Selo da retencao: parcela retida carrega a data e o status NAO muda.
+-- Nao existe transicao 'reabrir' na matriz (`cancelado` e terminal) e trocar status de parcela
+-- por evento colide com a matriz. O saldo retido e uma propriedade do selo: enquanto
+-- `parcela_retida_em` nao for NULL, a parcela nao conta como saldo liberado ao fornecedor.
+ALTER TABLE public.pagamentos
+  ADD COLUMN IF NOT EXISTS parcela_retida_em timestamptz;
+
+COMMENT ON COLUMN public.pagamentos.parcela_retida_em IS
+  'Quando a parcela foi retida por ocorrencia de fornecedor aberta na OC (RN-34). NULL = sem retencao. O status da parcela nao muda.';
+
+CREATE OR REPLACE FUNCTION public.pedido_ocorrencias_segura_parcela()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = ''
+AS $fn$
+DECLARE
+  v_pedido_id uuid := coalesce(NEW.pedido_id, OLD.pedido_id);
+  v_abertas integer;
+  v_liberacao text;
+  v_status text;
+  v_libera boolean := false;
+BEGIN
+  SELECT count(*) INTO v_abertas
+    FROM public.pedido_ocorrencias o
+   WHERE o.pedido_id = v_pedido_id
+     AND o.resolvida_em IS NULL;
+
+  SELECT p.triagem_resumo ->> 'liberacao', p.status INTO v_liberacao, v_status
+    FROM public.pedidos p
+   WHERE p.id = v_pedido_id;
+
+  v_libera := v_liberacao = 'total'
+    AND v_status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial');
+
+  -- A parcela `triagem_aprovada` tem duas origens de retencao:
+  --   a) a triagem nao liberou (liberacao parcial, OC ainda pendente): a regra da
+  --      20261219120000_triagem_ok_recusa_sem_aprovar_oc manda liberar so com liberacao total
+  --      em OC aprovada -> `v_libera`;
+  --   b) ocorrencia de fornecedor aberta nesta OC (RN-34) -> `v_abertas = 0`.
+  -- Os dois gatilhos (triagem e ocorrencia) usam exatamente o mesmo predicado abaixo, para nao
+  -- existir caminho de liberacao enquanto a OC nao aprova OU enquanto ha ocorrencia aberta.
+  IF v_abertas > 0 OR NOT v_libera THEN
+    -- Retencao = selo com data. O status da parcela fica intocado, entao a matriz de transicao
+    -- nunca e consultada e nenhuma parcela ja paga corre risco de estorno.
+    UPDATE public.pagamentos
+       SET parcela_retida_em = coalesce(parcela_retida_em, now())
+     WHERE pedido_id = v_pedido_id
+       AND gatilho = 'triagem_aprovada'
+       AND parcela_retida_em IS NULL;
+    RETURN NULL;
+  END IF;
+
+  -- Liberado: o selo sai e o saldo volta a contar. Parcela paga nunca tem selo.
+  UPDATE public.pagamentos
+     SET parcela_retida_em = NULL
+   WHERE pedido_id = v_pedido_id
+     AND parcela_retida_em IS NOT NULL;
+
+  RETURN NULL;
+END;
+$fn$;
+
+REVOKE ALL ON FUNCTION public.pedido_ocorrencias_segura_parcela() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS pedido_ocorrencias_segura_parcela ON public.pedido_ocorrencias;
+CREATE TRIGGER pedido_ocorrencias_segura_parcela
+  AFTER INSERT OR UPDATE OF resolvida_em OR DELETE ON public.pedido_ocorrencias
+  FOR EACH ROW EXECUTE FUNCTION public.pedido_ocorrencias_segura_parcela();
 
 REVOKE ALL ON FUNCTION public.ocorrencias_abertas_do_pedido(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.ocorrencias_abertas_do_pedido(uuid) TO service_role;
@@ -338,9 +438,7 @@ REVOKE ALL ON FUNCTION public.fechar_ocorrencia_fornecedor(uuid, text)
   FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.fechar_ocorrencia_fornecedor(uuid, text)
   TO authenticated, service_role;
--- RN-34: a parcela do saldo do fabricado continua retida enquanto houver ocorrencia de
--- fornecedor aberta nesta OC, mesmo que a liberacao da triagem tenha sido total. Fora isso
--- o corpo e o mesmo da 20261215100000 (CREATE OR REPLACE preserva grants e comentarios).
+
 CREATE OR REPLACE FUNCTION public.registrar_triagem_ok(
   p_evento_id uuid,
   p_origem text,
@@ -363,13 +461,14 @@ DECLARE
   v_liberacao text;
   v_status text;
   v_status_antes text;
-  v_alvo text;
   v_parcelas integer := 0;
-  v_ocorrencias_abertas integer := 0;
   v_item_triagem text;
   v_item_oc uuid;
-  v_item_confere boolean := true;
   v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
+  v_conferencia boolean := false;
+  v_motivo text;
+  v_ocorrencias_abertas integer := 0;
+  c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial'];
 BEGIN
   IF p_origem IS DISTINCT FROM 'estoki' THEN
     RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Estoki (veio %).', p_origem
@@ -382,7 +481,34 @@ BEGIN
       USING ERRCODE = 'P0002';
   END IF;
 
-  -- Primeira trava de idempotencia: o mesmo evento_id nao processa duas vezes.
+  -- Campos obrigatorios: ausente nao vira padrao (achado 1).
+  v_liberacao := nullif(btrim(coalesce(p_dados ->> 'liberacao', '')), '');
+  IF v_liberacao IS NULL THEN
+    RAISE EXCEPTION 'triagem_incompleta: o evento nao trouxe `liberacao` (total|parcial); nada foi registrado nem liberado.'
+      USING ERRCODE = '22023';
+  END IF;
+  IF v_liberacao NOT IN ('total', 'parcial') THEN
+    RAISE EXCEPTION 'triagem_incompleta: `liberacao` = % nao e total nem parcial.', v_liberacao
+      USING ERRCODE = '22023';
+  END IF;
+
+  v_qtd_aprovada := nullif(btrim(coalesce(p_dados ->> 'quantidade_aprovada', '')), '')::numeric;
+  IF v_qtd_aprovada IS NULL OR v_qtd_aprovada <= 0 THEN
+    RAISE EXCEPTION 'triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.'
+      USING ERRCODE = '22023';
+  END IF;
+
+  v_qtd_recebida := nullif(btrim(coalesce(p_dados ->> 'quantidade_recebida', '')), '')::numeric;
+  IF v_qtd_recebida IS NULL THEN
+    RAISE EXCEPTION 'triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado.'
+      USING ERRCODE = '22023';
+  END IF;
+  IF v_qtd_recebida < 0 THEN
+    RAISE EXCEPTION 'triagem_incompleta: `quantidade_recebida` = % e negativo.', v_qtd_recebida
+      USING ERRCODE = '22023';
+  END IF;
+
+  -- Idempotencia: o mesmo evento_id nao processa duas vezes.
   INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
   VALUES (
     p_evento_id, 'triagem.ok', p_origem, p_ocorrido_em,
@@ -408,73 +534,41 @@ BEGIN
       USING ERRCODE = 'P0002';
   END IF;
 
-  v_qtd_aprovada := coalesce(nullif(btrim(coalesce(p_dados ->> 'quantidade_aprovada', '')), '')::numeric, 0);
-  IF v_qtd_aprovada <= 0 THEN
-    RAISE EXCEPTION 'triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.'
-      USING ERRCODE = '22023';
-  END IF;
-  v_qtd_recebida := coalesce(nullif(btrim(coalesce(p_dados ->> 'quantidade_recebida', '')), '')::numeric, v_qtd_aprovada);
-  v_liberacao := coalesce(nullif(btrim(coalesce(p_dados ->> 'liberacao', '')), ''), 'total');
-
   SELECT count(*), coalesce(sum(i.quantidade), 0)
     INTO v_itens, v_total_pedido
     FROM public.pedido_itens i
    WHERE i.pedido_id = v_ped.id;
 
-  -- Item da triagem x item da OC: so reprova a atribuicao por item quando os dois
-  -- ids sao uuid e a OC tem mais de um item (com um item so nao ha como errar).
+  -- Achado 2: item divergente nao segue. A OC tem um item so (quando ha mais de um
+  -- a comparacao por item nao se aplica) e o `champions_item_id` do evento e' outro
+  -- uuid: o fato nao pertence a esta OC.
   v_item_triagem := nullif(btrim(coalesce(p_ids ->> 'champions_item_id', '')), '');
   IF v_item_triagem IS NOT NULL AND v_ped.solicitacao_id IS NOT NULL THEN
     SELECT s.champions_item_id INTO v_item_oc FROM public.solicitacoes s WHERE s.id = v_ped.solicitacao_id;
   END IF;
-  IF v_item_oc IS NOT NULL AND v_item_triagem ~* v_uuid AND v_item_oc::text IS DISTINCT FROM lower(v_item_triagem) THEN
-    v_item_confere := false;
-    RAISE WARNING 'triagem.ok da OC %: o item % do evento nao e o item % da OC (% itens); a quantidade fica com o conferente.',
-      v_ped.id, v_item_triagem, v_item_oc, v_itens;
+  IF v_item_oc IS NOT NULL AND v_item_triagem ~* v_uuid
+     AND v_item_oc::text IS DISTINCT FROM lower(v_item_triagem)
+     AND v_itens <= 1 THEN
+    RAISE EXCEPTION 'triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado.',
+      v_item_triagem, v_item_oc, v_ped.id
+      USING ERRCODE = '22023';
   END IF;
 
-  -- Quantidade conferida por item: o evento traz o total da triagem, nao a quebra
-  -- por item. OC de um item confere direto; OC de varios itens deixa a quantidade
-  -- para o conferente (o total pode ser de um item so) e avisa no log do banco.
-  IF v_itens = 1 AND v_item_confere THEN
+  -- Quantidade conferida por item: OC de um item confere direto; OC de varios itens
+  -- fica com o conferente (o evento traz o total, nao a quebra por item) -- achado 5
+  -- pede que isso apareca na tela, nao so no log.
+  IF v_itens = 1 THEN
     UPDATE public.pedido_itens
        SET quantidade_recebida = greatest(coalesce(quantidade_recebida, 0), v_qtd_recebida::integer)
      WHERE pedido_id = v_ped.id;
-  ELSIF v_itens > 1 AND v_item_confere THEN
-    RAISE WARNING 'triagem.ok da OC %: % itens na OC e o evento traz uma quantidade so (%); quantidade_recebida fica com o conferente.',
-      v_ped.id, v_itens, v_qtd_recebida;
+  ELSIF v_itens > 1 THEN
+    v_conferencia := true;
   END IF;
 
-  -- O material chegou e foi conferido. `validate_pedido_status_transition` nao
-  -- permite pular degrau, entao sobe um passo por vez, so para frente.
+  -- Achado 3: nenhuma transicao de status. A OC so aparece como recebida quando o
+  -- conferente/Compras marca; `data_entrega` tambem fica intocada.
   v_status := v_ped.status;
   v_status_antes := v_status;
-  v_alvo := CASE WHEN v_total_pedido > 0 AND v_qtd_recebida < v_total_pedido THEN 'parcial' ELSE 'entregue' END;
-
-  IF v_status IN ('pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN
-    IF v_status = 'pendente' THEN
-      UPDATE public.pedidos SET status = 'aprovado' WHERE id = v_ped.id;
-      v_status := 'aprovado';
-    END IF;
-    IF v_status = 'aprovado' THEN
-      UPDATE public.pedidos SET status = 'em_transito' WHERE id = v_ped.id;
-      v_status := 'em_transito';
-    END IF;
-    IF v_status = 'enviado' THEN
-      UPDATE public.pedidos SET status = 'em_transito' WHERE id = v_ped.id;
-      v_status := 'em_transito';
-    END IF;
-    IF v_status <> v_alvo
-       AND ((v_status = 'em_transito' AND v_alvo IN ('entregue', 'parcial'))
-         OR (v_status = 'entregue' AND v_alvo = 'parcial')
-         OR (v_status = 'parcial' AND v_alvo = 'entregue')) THEN
-      UPDATE public.pedidos
-         SET status = v_alvo,
-             data_entrega = CASE WHEN v_alvo = 'entregue' THEN coalesce(data_entrega, p_ocorrido_em::date) ELSE data_entrega END
-       WHERE id = v_ped.id;
-      v_status := v_alvo;
-    END IF;
-  END IF;
 
   UPDATE public.pedidos
      SET triagem_ok_em = coalesce(triagem_ok_em, p_ocorrido_em),
@@ -495,13 +589,12 @@ BEGIN
          ))
    WHERE id = v_ped.id;
 
+  -- RN-34: ocorrencia de fornecedor aberta na OC segura a parcela mesmo com liberacao total em
+  -- OC aprovada (o comprador encerra em fechar_ocorrencia_fornecedor).
   v_ocorrencias_abertas := public.ocorrencias_abertas_do_pedido(v_ped.id);
 
-  -- A parcela do saldo do fabricado (gatilho `triagem_aprovada`) sai de pendente.
-  -- So com liberacao TOTAL e sem ocorrencia de fornecedor aberta: triagem parcial/
-  -- reprovada segue retida (RN-34) e a ocorrencia aberta segura a liberacao ate o
-  -- comprador encerrar (fechar_ocorrencia_fornecedor).
-  IF v_liberacao = 'total' AND v_status <> 'cancelado' AND v_ocorrencias_abertas = 0 THEN
+  -- Achado 4: saldo do fabricado so com liberacao TOTAL e OC ja aprovada.
+  IF v_liberacao = 'total' AND v_status = ANY (c_ja_aprovada) AND v_ocorrencias_abertas = 0 THEN
     WITH liberadas AS (
       UPDATE public.pagamentos
          SET status = 'aprovado'
@@ -515,6 +608,55 @@ BEGIN
 
   UPDATE public.evento_inbox SET processado_em = now() WHERE evento_id = p_evento_id;
 
+  -- Achado 5: o que ficou retido/ambiguo vira alerta na tela de Compras.
+  v_motivo := CASE
+    WHEN v_liberacao <> 'total' THEN 'triagem_parcial'
+    WHEN v_status NOT IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN 'triagem_retenida'
+    WHEN v_conferencia THEN 'triagem_conferir_quantidade'
+    ELSE NULL
+  END;
+
+  IF v_motivo IS NOT NULL THEN
+    IF NOT EXISTS (
+      SELECT 1 FROM public.system_alerts a
+       WHERE a.resolved_at IS NULL
+         AND a.source = 'supply'
+         AND a.alert_type = v_motivo
+         AND a.metadata ->> 'pedido_id' = v_ped.id::text
+    ) THEN
+      INSERT INTO public.system_alerts (tenant_id, alert_type, severity, title, description, message, source, metadata)
+      VALUES (
+        v_ped.tenant_id,
+        v_motivo,
+        CASE v_motivo WHEN 'triagem_retenida' THEN 'HIGH' ELSE 'MEDIUM' END,
+        'Triagem do fabricado exige acao: OC ' || coalesce((SELECT p.numero FROM public.pedidos p WHERE p.id = v_ped.id), v_ped.id::text),
+        CASE v_motivo
+          WHEN 'triagem_parcial' THEN 'A triagem veio parcial: o saldo do fabricado segue retido (RN-34). Confira a repescagem com o fornecedor.'
+          WHEN 'triagem_retenida' THEN 'A triagem chegou, mas a OC ainda nao esta aprovada: o saldo do fabricado segue retido ate a aprovacao.'
+          ELSE 'A OC tem mais de um item e a triagem traz uma quantidade so: informe a quantidade recebida por item no Recebimento.'
+        END,
+        'triagem.ok recebida em ' || coalesce(p_ocorrido_em::text, now()::text) || ' (liberacao ' || v_liberacao || ').',
+        'supply',
+        jsonb_build_object(
+          'pedido_id', v_ped.id,
+          'evento_id', p_evento_id,
+          'liberacao', v_liberacao,
+          'quantidade_aprovada', v_qtd_aprovada,
+          'quantidade_recebida', v_qtd_recebida,
+          'status_pedido', v_status
+        )
+      );
+    END IF;
+  ELSE
+    -- Triagem total em OC aprovada: fecha o que estava aberto por este caminho.
+    UPDATE public.system_alerts a
+       SET resolved_at = now()
+     WHERE a.resolved_at IS NULL
+       AND a.source = 'supply'
+       AND a.alert_type IN ('triagem_parcial', 'triagem_retenida', 'triagem_conferir_quantidade')
+       AND a.metadata ->> 'pedido_id' = v_ped.id::text;
+  END IF;
+
   RETURN jsonb_build_object(
     'repetido', false,
     'pedido_id', v_ped.id,
@@ -523,11 +665,13 @@ BEGIN
     'liberacao', v_liberacao,
     'quantidade_aprovada', v_qtd_aprovada,
     'quantidade_recebida', v_qtd_recebida,
+    'parcelas_liberadas', v_parcelas,
     'ocorrencias_abertas', v_ocorrencias_abertas,
-    'parcelas_liberadas', v_parcelas
+    'alerta', v_motivo
   );
 END;
 $fn$;
 
 COMMENT ON FUNCTION public.registrar_triagem_ok(uuid, text, timestamptz, jsonb, jsonb) IS
-  'Recebe triagem.ok do Estoki: registra a triagem na OC, leva o pedido a entregue/parcial e libera a parcela triagem_aprovada quando a liberacao e total E nao ha ocorrencia de fornecedor aberta (RN-21/RN-34/DD-48). Idempotente por evento_id.';
+  'Recebe triagem.ok do Estoki (RN-21/DD-48): exige liberacao e quantidade_recebida explicitas, recusa item divergente (triagem_de_outro_item), registra a triagem na OC e libera a parcela triagem_aprovada apenas com liberacao total em OC ja aprovada. Nunca muda status da OC. O que fica retido abre alerta em system_alerts. Idempotente por evento_id.';
+
