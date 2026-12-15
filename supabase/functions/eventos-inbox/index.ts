@@ -6,7 +6,7 @@
 // (os dois destinos usam o mesmo; vários separados por vírgula = rotação). Sem segredo
 // configurado a edge recusa tudo (500).
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
-import { lerSegredos } from '../_shared/promo-tarefas/assinatura.ts';
+import { lerModoAssinatura, lerSegredos } from '../_shared/promo-tarefas/assinatura.ts';
 import {
   BUCKET_COMPROVANTES,
   criarHandlerPagamentoEfetuado,
@@ -14,6 +14,12 @@ import {
   type BancoComprovantes,
   type ResultadoRegistro,
 } from './pagamentoEfetuado.ts';
+import { lerChaves, lerModoEnvelope, todasAsChaves } from '../_shared/promo-tarefas/envelope.ts';
+import {
+  criarCaixaSupabase,
+  criarHandlerRecebedor,
+  lerModoContrato,
+} from '../_shared/promo-tarefas/eventos.ts';
 import { criarRoteadorDeEventos } from './roteador.ts';
 import { criarHandlerTriagemOk, RECUSAS as RECUSAS_TRIAGEM, type ResultadoTriagem } from './triagemOk.ts';
 
@@ -84,9 +90,27 @@ const bancoTriagem = {
 };
 
 const segredos = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY'));
+// Chaves do recebedor genérico: PROMO_EVENTOS_SUPPLY (destinos deste sistema) +
+// PROMO_EVENTOS_WEBHOOK_SECRETS (rotação/nomes do kit), como o recebedor genérico do kit lê.
+const segredosDoGenerico = [
+  ...segredos,
+  ...todasAsChaves(lerChaves(Deno.env.get('PROMO_EVENTOS_WEBHOOK_SECRETS'))),
+];
+
+// Recebedor genérico do kit (contrato/envelope normalizados, caixa de entrada em `evento_inbox`)
+// usado para TODO tipo que não tem efeito de negócio próprio aqui. Antes o roteador respondia 422
+// `tipo_nao_suportado` para qualquer tipo novo, o que fazia o despachante do emitente desistir.
+const recebedorGenerico = criarHandlerRecebedor({
+  segredos: segredosDoGenerico,
+  caixa: criarCaixaSupabase(supabase),
+  modoContrato: lerModoContrato(Deno.env.get('PROMO_EVENTOS_CONTRATO')),
+  modoEnvelope: lerModoEnvelope(Deno.env.get('PROMO_EVENTOS_ENVELOPE')),
+  modoAssinatura: lerModoAssinatura(Deno.env.get('PROMO_EVENTOS_ASSINATURA')),
+});
 
 Deno.serve(criarRoteadorDeEventos({
   segredos,
+  generico: recebedorGenerico,
   handlers: {
     'pagamento.efetuado': criarHandlerPagamentoEfetuado({
       segredos,

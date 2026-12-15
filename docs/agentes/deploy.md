@@ -42,7 +42,7 @@ Ler quando for confirmar um deploy, mexer em env var do front, domínio ou publi
   Rodar o script **não** publica tudo por si só se você passar `--only`; publique a função que você mexeu
   (ou deixe o workflow publicar no push) e diga na PR qual foi.
 - **`--no-verify-jwt` tem fonte única: `supabase/config.toml`.** Ele declara `verify_jwt = false` para `scim-v2`,
-  `punchout-receive`, `webauthn-authenticate`, `dependency-health`, `receive-os-sync` (etapas 024/025) e `eventos-inbox` (RB-013: autentica por HMAC do kit promo-tarefas), e o
+  `punchout-receive`, `webauthn-authenticate`, `dependency-health`, `receive-os-sync` (etapas 024/025) e `eventos-inbox` (RB-013: autentica por HMAC do kit promo-tarefas; tipo sem efeito proprio cai na caixa generica do kit) e `eventos-despachante` (drena a caixa para os destinos; exige `PROMO_EVENTOS_CRON_SECRET` e o segredo de cada destino), e o
   script espelha a mesma lista em `NO_JWT_FUNCTIONS` (`deploy_edge_functions_promo_supply.sh:112`): quem não
   está lá sobe com JWT. Guarda de CI: `scripts/ci/scripts-operacionais.unit.mjs` fixa o conjunto exato de
   `--no-verify-jwt`. Mexeu em verificação de JWT: mude `config.toml` e o script no mesmo PR.

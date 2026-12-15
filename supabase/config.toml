@@ -42,6 +42,12 @@ verify_jwt = false
 [functions.eventos-inbox]
 verify_jwt = false
 
+# Despachante da outbox do kit promo-tarefas: entrega a fila aos destinos de cada evento,
+# assinada por destino. Chamado pelo cron com x-cron-secret (PROMO_EVENTOS_CRON_SECRET),
+# entao o gateway nao pode exigir JWT.
+[functions.eventos-despachante]
+verify_jwt = false
+
 # Proxy do catalogo do fornecedor (Spot). Autentica por conta propria em
 # supabase/functions/spot-api/index.ts:131-160: x-cron-key (SPOT_CRON_KEY,
 # comparado em tempo constante), service_role key e JWT de usuario com role na
