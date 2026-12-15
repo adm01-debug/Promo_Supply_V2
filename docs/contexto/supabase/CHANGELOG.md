@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 06:30 UTC
+
+- **edge functions** alterado (1): `eventos-inbox`
+
 ## 2026-12-15 03:42 UTC
 
 - **functions** alterado (1): `public.registrar_triagem_ok(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`
