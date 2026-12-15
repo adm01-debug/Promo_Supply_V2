@@ -1364,6 +1364,14 @@
    "src/lib/storageFiles.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/pedidos/OcorrenciasFornecedorPedido.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/features/auth/index.ts",
+   "src/hooks/usePedidoOcorrencias.ts"
+  ],
   "src/components/pedidos/PedidoMobileCard.tsx": [
    "src/components/mobile/SwipeableListItem.tsx",
    "src/components/ui/badge.tsx",
@@ -2421,6 +2429,11 @@
   "src/hooks/usePasswordResetRequests.ts": [
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/usePedidoOcorrencias.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/feedbackToast.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/usePerformanceMonitor.ts": [
    "src/lib/performance.ts"
@@ -3866,6 +3879,7 @@
    "src/components/compras/ProductionRoutingEngine.tsx",
    "src/components/compras/SupplierInteractionLog.tsx",
    "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
+   "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
    "src/components/pedidos/SolicitarPagamentoDialog.tsx",
    "src/components/pedidos/TriagemRecebimentoCard.tsx",
    "src/components/ui/badge.tsx",
@@ -4505,10 +4519,17 @@
   ],
   "supabase/functions/eventos-inbox/index.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
    "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
    "supabase/functions/eventos-inbox/prazoIniciado.ts",
    "supabase/functions/eventos-inbox/roteador.ts",
    "supabase/functions/eventos-inbox/triagemOk.ts"
+  ],
+  "supabase/functions/eventos-inbox/ocorrenciaAberta.ts": [
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts"
   ],
   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": [
    "supabase/functions/_shared/promo-tarefas/eventos.ts",

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 806,
- "arestas": 3565,
+ "nos": 809,
+ "arestas": 3580,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,27 +10,27 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 204
+   "importado_por": 205
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 199
+   "importado_por": 200
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 190
+   "importado_por": 191
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 188
+   "importado_por": 189
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
-   "importado_por": 121
+   "importado_por": 122
   },
   {
    "arquivo": "src/features/auth/index.ts",
-   "importado_por": 117
+   "importado_por": 118
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -38,7 +38,7 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 87
+   "importado_por": 88
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 32
+   "importado_por": 33
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -141,15 +141,15 @@
    "importado_por": 16
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "importado_por": 16
+  },
+  {
    "arquivo": "src/hooks/useFornecedores.ts",
    "importado_por": 15
   },
   {
    "arquivo": "src/hooks/usePagamentos.ts",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "importado_por": 15
   },
   {

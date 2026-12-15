@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 110,
+ "total": 111,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -335,7 +335,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 112,
+   "usado_por": 113,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -365,8 +365,8 @@
     "src/components/compras/sla-analysis/useSupplierSlaData.ts",
     "src/components/pagamentos/PagamentoDetailModal.tsx",
     "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
-    "src/components/pedidos/SolicitarPagamentoDialog.tsx",
-    "src/components/security/ActiveSessionsPanel.tsx"
+    "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
+    "src/components/pedidos/SolicitarPagamentoDialog.tsx"
    ],
    "coberto_por_testes": 5
   },
@@ -1974,6 +1974,30 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/security/PasswordResetRequestsPanel.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/usePedidoOcorrencias.ts",
+   "hooks_exportados": [
+    "usePedidoOcorrencias"
+   ],
+   "linhas": 80,
+   "dominio": "hooks",
+   "tabelas": [
+    "pedido_ocorrencias"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/pedidos/OcorrenciasFornecedorPedido.tsx"
    ],
    "coberto_por_testes": 1
   },

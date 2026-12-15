@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4d3110612d022b890d637cf308ea48be01dd2be7",
+  "sha": "71d9796289351a4b2d9d3c0b4512700ce08ccc0d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 11:37 UTC",
-  "files_total": 2251,
-  "code_files": 2055,
-  "code_lines": 330191,
+  "generated_at": "2026-12-15 11:41 UTC",
+  "files_total": 2259,
+  "code_files": 2063,
+  "code_lines": 331811,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "21ed2ae9699f7ab7",
+ "facts_hash": "aa20f4be33c955f5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,9 +285,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 705,
-   ".sql": 653,
-   ".tsx": 615,
+   ".ts": 708,
+   ".sql": 656,
+   ".tsx": 617,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -13094,6 +13094,138 @@
     "comment": "",
     "origin": "migration"
    },
+   "pedido_ocorrencias": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "pedido_id",
+      "type": "uuid NOT NULL REFERENCES public.pedidos(id) ON DELETE RESTRICT",
+      "fk": "pedidos.id ON DELETE RESTRICT",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "origem",
+      "type": "text NOT NULL DEFAULT 'estoki'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "ocorrencia_id",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "quantidade_divergente",
+      "type": "numeric(12,3)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "champions_item_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "singu_fornecedor_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "champions_pedido_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "detalhes",
+      "type": "jsonb NOT NULL DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "aberta_em",
+      "type": "timestamptz NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "recebida_em",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "resolvida_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "resolvida_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "resolucao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     },
+     {
+      "name": "evento_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT pedido_ocorrencias_idempotente UNIQUE (tenant_id, origem, ocorrencia_id)",
+     "CONSTRAINT pedido_ocorrencias_motivo_nao_vazio CHECK (btrim(motivo) <> '')",
+     "CONSTRAINT pedido_ocorrencias_quantidade_positiva CHECK (quantidade_divergente IS NULL OR quantidade_divergente > 0)",
+     "CONSTRAINT pedido_ocorrencias_resolucao_coerente CHECK (resolvida_em IS NOT NULL OR resolucao IS NULL)"
+    ],
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+    "comment": "Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34).",
+    "origin": "migration"
+   },
    "telemetry_logs_202605": {
     "columns": [],
     "constraints": [
@@ -18608,6 +18740,26 @@
     "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
    },
    {
+    "name": "pedido_ocorrencias_tenant",
+    "table": "pedido_ocorrencias",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.tenant_in_my_group(tenant_id)",
+    "check": "public.tenant_in_my_group(tenant_id)",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "name": "pedido_ocorrencias_leitura",
+    "table": "pedido_ocorrencias",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'buyer') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance') OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
     "name": "tenant_isolation_notifications",
     "table": "notifications",
     "cmd": "ALL",
@@ -23316,6 +23468,17 @@
      "v_singu",
      "v_sol"
     ]
+   },
+   "ocorrencias_abertas_do_pedido": {
+    "args": "p_pedido_id uuid",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT 0;",
+    "raises": [],
+    "tables": []
    },
    "execute_read_query": {
     "args": "p_sql text",
@@ -28027,6 +28190,22 @@
     "src": "supabase/migrations/20261211160000_promo_eventos.sql"
    },
    {
+    "name": "idx_pedido_ocorrencias_abertas",
+    "table": "pedido_ocorrencias",
+    "columns": "pedido_id",
+    "unique": false,
+    "where": "WHERE resolvida_em IS NULL",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "name": "idx_pedido_ocorrencias_tenant_recentes",
+    "table": "pedido_ocorrencias",
+    "columns": "tenant_id, aberta_em DESC",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
     "name": "idx_spot_produtos_type_legacy",
     "table": "spot_produtos",
     "columns": "type_code_legacy",
@@ -29284,6 +29463,7 @@
    "supabase/migrations/20261214191000_scanner_higiene_fecha_alerta_de_tabela_consertada.sql",
    "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
    "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
+   "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
    "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
    "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql",
    "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
@@ -29385,12 +29565,14 @@
    "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql",
    "supabase/rollbacks/20261210200000_revert_pagamento_efetuado_comprovante_fornecedor.sql",
    "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
+   "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
    "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
    "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql",
    "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
    "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "supabase/tests/sql/comprovante_fornecedor.test.sql",
+   "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
    "supabase/tests/sql/outbox_do_kit.stub.sql",
    "supabase/tests/sql/outbox_do_kit.test.sql",
    "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
@@ -29538,6 +29720,7 @@
    "outbox": "enabled",
    "outbox_entregas": "enabled",
    "evento_publicacao_falha": "enabled",
+   "pedido_ocorrencias": "enabled",
    "spot_produtos": "enabled",
    "spot_skus": "enabled",
    "spot_customization_options": "enabled",
@@ -35319,6 +35502,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pedido_ocorrencias",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pedido_ocorrencias",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "pedido_ocorrencias",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pedido_ocorrencias_segura_parcela",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ocorrencias_abertas_do_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ocorrencias_abertas_do_pedido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_ocorrencia_aberta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_ocorrencia_aberta",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fechar_ocorrencia_fornecedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fechar_ocorrencia_fornecedor",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_despachante_autorizado",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -35867,6 +36130,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pedido_ocorrencias",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pedido_ocorrencias",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
    },
    {
     "kind": "revoke",
@@ -36602,6 +36881,11 @@
    "column:solicitacoes.produto_sku": "SKU do Promo Gifts V4 (produto ou variante) vindo do pedido (payload.produto_sku do receive-os-sync). Sai em compra.emitida como dados.itens[].sku. Null = nao veio.",
    "column:pedidos.triagem_ok_em": "Quando o Estoki aprovou a triagem do material desta OC (triagem.ok, evento 22). RN-21/DD-48.",
    "column:pedidos.triagem_resumo": "Ultima triagem recebida do Estoki: resultado, liberacao, quantidades e ids da triagem/lote. Prova na OC.",
+   "table:pedido_ocorrencias": "Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34).",
+   "column:pedido_ocorrencias.ocorrencia_id": "Id da ocorrencia no Estoki (dados.ocorrencia_id do evento ocorrencia.aberta@1). Junto com tenant+origem forma a chave de idempotencia.",
+   "column:pedido_ocorrencias.detalhes": "Payload do evento ocorrencia.aberta@1 como o Estoki mandou, para o comprador ver o que foi apontado.",
+   "column:pedido_ocorrencias.resolvida_em": "Quando o comprador encerrou a ocorrencia (fechar_ocorrencia_fornecedor). NULL = aberta, saldo retido.",
+   "column:pagamentos.parcela_retida_em": "Quando a parcela foi retida por ocorrencia de fornecedor aberta na OC (RN-34). NULL = sem retencao. O status da parcela nao muda.",
    "table:outbox": "Fila do barramento promo-tarefas. Supply publica compra.emitida (destino estoki) e pagamento.solicitado (destino finance) desde 20261215120000; a edge eventos-despachante drena pelas entregas de outbox_entregas."
   },
   "types_file": "src/integrations/supabase/types.ts",
@@ -37414,7 +37698,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21); recebe `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC. Deploy com verify_jwt = false (supaba …",
+    "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21); recebe `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC. `ocorrencia.aberta` do Estoki e retém …",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -39443,7 +39727,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 411,
+  "components_count": 412,
   "hooks": [
    {
     "name": "useContacts",
@@ -39816,6 +40100,10 @@
    {
     "name": "usePasswordResetRequests",
     "file": "src/hooks/usePasswordResetRequests.ts"
+   },
+   {
+    "name": "usePedidoOcorrencias",
+    "file": "src/hooks/usePedidoOcorrencias.ts"
    },
    {
     "name": "usePerformanceMonitor",
@@ -40674,8 +40962,8 @@
   },
   {
    "module": "src/components",
-   "files": 371,
-   "lines": 64945,
+   "files": 372,
+   "lines": 65060,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -41329,8 +41617,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 154,
-   "lines": 25282,
+   "files": 156,
+   "lines": 25481,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -41372,6 +41660,7 @@
     "password_reset_requests",
     "payment_history",
     "pedido_itens",
+    "pedido_ocorrencias",
     "pedidos",
     "permissions",
     "produto_fornecedores",
@@ -41532,6 +41821,7 @@
     "src/hooks/useOfflineSync.ts",
     "src/hooks/usePagamentos.ts",
     "src/hooks/usePasswordResetRequests.ts",
+    "src/hooks/usePedidoOcorrencias.ts",
     "src/hooks/usePerformanceMonitor.ts",
     "src/hooks/usePermissions.ts",
     "src/hooks/usePersonalizacoesDoProduto.ts",
@@ -41559,8 +41849,7 @@
     "src/hooks/useWebAuthn.ts",
     "src/hooks/useWorkflowDLQ.ts",
     "src/hooks/useXbzAuditoria.ts",
-    "src/hooks/useXbzIntegration.ts",
-    "src/hooks/__tests__/approvalAprovadores.test.ts"
+    "src/hooks/useXbzIntegration.ts"
    ]
   },
   {
@@ -41782,7 +42071,7 @@
   {
    "module": "src/pages",
    "files": 299,
-   "lines": 60007,
+   "lines": 60009,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -42209,8 +42498,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 200,
-   "lines": 33504,
+   "files": 202,
+   "lines": 33844,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -42405,8 +42694,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 522,
-   "lines": 59038,
+   "files": 523,
+   "lines": 59716,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42497,8 +42786,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 101,
-   "lines": 8236,
+   "files": 102,
+   "lines": 8270,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42589,8 +42878,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 10,
-   "lines": 1645,
+   "files": 11,
+   "lines": 1897,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42599,6 +42888,7 @@
    "file_list": [
     "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
     "supabase/tests/sql/outbox_do_kit.stub.sql",
     "supabase/tests/sql/outbox_do_kit.test.sql",
     "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
@@ -43638,6 +43928,11 @@
     ],
     "ref": [
      "src/pages/recebimento/pedidoComplementar.ts"
+    ]
+   },
+   "pedido_ocorrencias": {
+    "ref": [
+     "src/hooks/usePedidoOcorrencias.ts"
     ]
    },
    "pedidos": {
@@ -46279,6 +46574,9 @@
    "registrar_falha_arquivo_comprovante": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
+   "registrar_ocorrencia_aberta": [
+    "supabase/functions/eventos-inbox/index.ts"
+   ],
    "registrar_pagamento_efetuado": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
@@ -47034,6 +47332,34 @@
     "name": "EnvelopeSchema",
     "kind": "object",
     "body": "{ evento_id: z.string().regex(UUID), tipo: z.string().regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.union([z.null(), z.string().refine((s) => !Number.isNaN(Date.parse(s)))])), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+    "name": "instante",
+    "kind": "string",
+    "body": "",
+    "refines": [
+     "instante invalido"
+    ],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+    "name": "IdsSchema",
+    "kind": "object",
+    "body": "{ supply_pedido_compra_id: z.string().min(1), champions_item_id: z.string().min(1), singu_fornecedor_id: z.string().min(1).optional(), champions_pedido_id: z.string().min(1).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+    "name": "DadosSchema",
+    "kind": "object",
+    "body": "{ ocorrencia_id: z.string().min(1), quantidade_divergente: z.number(), motivo: z.string().min(1), aberta_em: instante.optional(), }",
     "refines": [],
     "chain": []
    },
@@ -49576,6 +49902,10 @@
     "msg": "Usuário não autenticado"
    },
    {
+    "file": "src/hooks/usePedidoOcorrencias.ts",
+    "msg": "Não foi possível encerrar a ocorrência: "
+   },
+   {
     "file": "src/hooks/useRealPushNotifications.ts",
     "msg": "Não foi possível salvar as preferências."
    },
@@ -51386,6 +51716,10 @@
     "value": "coordinator"
    },
    {
+    "file": "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
+    "value": "coordinator"
+   },
+   {
     "file": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
     "value": "coordinator"
    },
@@ -51496,6 +51830,22 @@
    {
     "file": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
     "value": "coordinator"
+   },
+   {
+    "file": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+    "value": "buyer"
+   },
+   {
+    "file": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+    "value": "coordinator"
+   },
+   {
+    "file": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+    "value": "finance"
    }
   ],
   "comments": [
@@ -53310,6 +53660,14 @@
    {
     "file": "supabase/functions/eventos-despachante/index.ts",
     "text": "aparece na env desta funcao. A RPC confere o token apenas contra"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+    "text": "* Regra de negocio: RN-34 — enquanto houver ocorrencia de fornecedor aberta na OC, a parcela do"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+    "text": "Recusas de negocio do banco: 422 (reenviar nao conserta). */"
    },
    {
     "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
@@ -59621,6 +59979,71 @@
     "rule": "default now()"
    },
    {
+    "table": "pedido_ocorrencias",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "tenant_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "pedido_id",
+    "rule": "obrigatório; FK → pedidos.id ON DELETE RESTRICT"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "origem",
+    "rule": "default 'estoki'"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "ocorrencia_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "motivo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "detalhes",
+    "rule": "default '{}'::jsonb"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "aberta_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "recebida_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT pedido_ocorrencias_idempotente UNIQUE (tenant_id, origem, ocorrencia_id)"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT pedido_ocorrencias_motivo_nao_vazio CHECK (btrim(motivo) <> '')"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT pedido_ocorrencias_quantidade_positiva CHECK (quantidade_divergente IS NULL OR quantidade_divergente > 0)"
+   },
+   {
+    "table": "pedido_ocorrencias",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT pedido_ocorrencias_resolucao_coerente CHECK (resolvida_em IS NOT NULL OR resolucao IS NULL)"
+   },
+   {
     "table": "telemetry_logs_202605",
     "column": "(tabela)",
     "rule": "LIKE public.telemetry_logs INCLUDING ALL"
@@ -61841,6 +62264,31 @@
     "file": "supabase/functions/eventos-despachante/autorizacao_test.ts",
     "name": "DO_VAULT",
     "value": "'valor-que-esta-no-vault-do-banco'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+    "name": "TIPO_EVENTO",
+    "value": "'ocorrencia.aberta'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+    "name": "ORIGEM",
+    "value": "'estoki'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
+    "name": "SEGREDO",
+    "value": "'segredo-de-teste'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
+    "name": "EVENTO",
+    "value": "'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
+    "name": "OCORRENCIA",
+    "value": "'e21a7c34-0000-4000-8000-000000000077'"
    },
    {
     "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
@@ -70943,6 +71391,10 @@
    {
     "file": "supabase/functions/check-sla-alerts/index.ts",
     "line": "const twoDays = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
+    "line": "const res = await handler(await post(envelope(), { ts: AGORA - 10 * 60 * 1000 }));"
    },
    {
     "file": "supabase/functions/eventos-inbox/triagemOk_test.ts",
@@ -80967,6 +81419,38 @@
    {
     "file": "src/hooks/__tests__/usePasswordResetRequests.sendLink.test.tsx",
     "name": "o hook nao volta a gerar credencial propria (reset_token / randomUUID)"
+   },
+   {
+    "file": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+    "name": "RN-34 · usePedidoOcorrencias"
+   },
+   {
+    "file": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+    "name": "lê as ocorrências da OC, mais recentes primeiro"
+   },
+   {
+    "file": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+    "name": "não consulta sem pedido"
+   },
+   {
+    "file": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+    "name": "envia erro de leitura em vez de lista vazia silenciosa"
+   },
+   {
+    "file": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+    "name": "encerra a ocorrência com a resolução e avisa que o saldo foi liberado"
+   },
+   {
+    "file": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+    "name": "mantém o saldo retido quando ainda há outra ocorrência aberta"
+   },
+   {
+    "file": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+    "name": "ocorrência já encerrada não altera nada"
+   },
+   {
+    "file": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+    "name": "erro do banco vira aviso de erro e não deixa a linha travada"
    },
    {
     "file": "src/hooks/__tests__/usePermissions.test.tsx",
@@ -98357,6 +98841,26 @@
     "src": "supabase/migrations/20261206300000_produtos_espelho_gifts.sql"
    },
    {
+    "name": "pedido_ocorrencias_tenant",
+    "table": "pedido_ocorrencias",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.tenant_in_my_group(tenant_id)",
+    "check": "public.tenant_in_my_group(tenant_id)",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "name": "pedido_ocorrencias_leitura",
+    "table": "pedido_ocorrencias",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'buyer') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance') OR public.has_role(auth.uid(), 'admin')",
+    "check": "",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
     "name": "tenant_isolation_notifications",
     "table": "notifications",
     "cmd": "ALL",
@@ -103065,6 +103569,17 @@
      "v_singu",
      "v_sol"
     ]
+   },
+   "ocorrencias_abertas_do_pedido": {
+    "args": "p_pedido_id uuid",
+    "returns": "integer",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT 0;",
+    "raises": [],
+    "tables": []
    },
    "execute_read_query": {
     "args": "p_sql text",
@@ -108612,6 +109127,22 @@
     "DELETE": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app",
      "authenticated: tenant_id = public.current_tenant_id()",
+     "authenticated: public.tenant_in_my_group(tenant_id)"
+    ]
+   },
+   "pedido_ocorrencias": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.tenant_in_my_group(tenant_id)",
+     "authenticated: public.has_role(auth.uid(), 'buyer') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance') "
+    ],
+    "INSERT": [
+     "authenticated: public.tenant_in_my_group(tenant_id)"
+    ],
+    "UPDATE": [
+     "authenticated: public.tenant_in_my_group(tenant_id)"
+    ],
+    "DELETE": [
      "authenticated: public.tenant_in_my_group(tenant_id)"
     ]
    },
@@ -115935,6 +116466,86 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pedido_ocorrencias",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pedido_ocorrencias",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "pedido_ocorrencias",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pedido_ocorrencias_segura_parcela",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "ocorrencias_abertas_do_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "ocorrencias_abertas_do_pedido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_ocorrencia_aberta",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_ocorrencia_aberta",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "fechar_ocorrencia_fornecedor",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "fechar_ocorrencia_fornecedor",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_despachante_autorizado",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -116483,6 +117094,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20261210150000_revert_secdef_revisa_funcoes_alerta_xbz.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pedido_ocorrencias",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pedido_ocorrencias",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
    },
    {
     "kind": "revoke",
@@ -117354,6 +117981,7 @@
    "xbz_carrinho_log",
    "signature_requests",
    "signature_records",
+   "pedido_ocorrencias",
    "xbz_produtos",
    "xbz_produto_fiscal",
    "approval_hierarchy",
@@ -117903,6 +118531,7 @@
    "evento_publicacao_falha": [
     "criado_em"
    ],
+   "pedido_ocorrencias": [],
    "telemetry_logs_202605": [],
    "telemetry_logs_202606": [],
    "telemetry_logs_202607": [],
@@ -119327,6 +119956,13 @@
    },
    {
     "kind": "rpc",
+    "msg": "RPC `registrar_ocorrencia_aberta` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/eventos-inbox/index.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
     "msg": "RPC `tarefas_api_atualizar` chamada mas não definida nas migrations/types",
     "where": [
      "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
@@ -119730,7 +120366,7 @@
    "`supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "174/180 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
+   "174/181 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -129965,6 +130601,16 @@
     "coordinator"
    ]
   },
+  "src/components/pedidos/OcorrenciasFornecedorPedido.tsx": {
+   "path": "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
+   "lines": 115,
+   "exports": [
+    "function OcorrenciasFornecedorPedido"
+   ],
+   "role_checks": [
+    "coordinator"
+   ]
+  },
   "src/components/pedidos/PedidoMobileCard.tsx": {
    "path": "src/components/pedidos/PedidoMobileCard.tsx",
    "lines": 278,
@@ -137359,6 +138005,26 @@
     "100"
    ]
   },
+  "src/hooks/usePedidoOcorrencias.ts": {
+   "path": "src/hooks/usePedidoOcorrencias.ts",
+   "lines": 80,
+   "exports": [
+    "interface OcorrenciaFornecedor",
+    "function usePedidoOcorrencias"
+   ],
+   "tables": [
+    {
+     "table": "pedido_ocorrencias",
+     "op": "ref"
+    }
+   ],
+   "errors": [
+    "Não foi possível encerrar a ocorrência: "
+   ],
+   "hooks": [
+    "usePedidoOcorrencias"
+   ]
+  },
   "src/hooks/usePerformanceMonitor.ts": {
    "path": "src/hooks/usePerformanceMonitor.ts",
    "lines": 25,
@@ -139671,6 +140337,21 @@
     "envia o link do Supabase e marca o pedido como atendido, sem gravar reset_token",
     "quando o GoTrue recusa, o pedido nao e marcado como atendido",
     "o hook nao volta a gerar credencial propria (reset_token / randomUUID)"
+   ]
+  },
+  "src/hooks/__tests__/usePedidoOcorrencias.test.tsx": {
+   "path": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+   "lines": 119,
+   "is_test": true,
+   "tests": [
+    "RN-34 · usePedidoOcorrencias",
+    "lê as ocorrências da OC, mais recentes primeiro",
+    "não consulta sem pedido",
+    "envia erro de leitura em vez de lista vazia silenciosa",
+    "encerra a ocorrência com a resolução e avisa que o saldo foi liberado",
+    "mantém o saldo retido quando ainda há outra ocorrência aberta",
+    "ocorrência já encerrada não altera nada",
+    "erro do banco vira aviso de erro e não deixa a linha travada"
    ]
   },
   "src/hooks/__tests__/usePermissions.test.tsx": {
@@ -150318,7 +150999,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 709,
+   "lines": 711,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -158481,10 +159162,11 @@
   },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
-   "lines": 144,
+   "lines": 169,
    "rpc": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
+    "registrar_ocorrencia_aberta",
     "registrar_pagamento_efetuado",
     "registrar_prazo_prometido",
     "registrar_triagem_ok"
@@ -158495,8 +159177,84 @@
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
-   "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21); recebe `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC. Deploy com verify_jwt = false (supaba …",
+   "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21); recebe `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC. `ocorrencia.aberta` do Estoki e retém …",
    "uses_service_role": true
+  },
+  "supabase/functions/eventos-inbox/ocorrenciaAberta.ts": {
+   "path": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+   "lines": 116,
+   "exports": [
+    "const TIPO_EVENTO",
+    "const ORIGEM",
+    "const IdsSchema",
+    "const DadosSchema",
+    "const RECUSAS",
+    "interface ResultadoOcorrencia",
+    "interface BancoOcorrencia",
+    "function criarHandlerOcorrenciaAberta"
+   ],
+   "zod": [
+    {
+     "name": "instante",
+     "kind": "string",
+     "body": "",
+     "refines": [
+      "instante invalido"
+     ],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
+     "name": "IdsSchema",
+     "kind": "object",
+     "body": "{ supply_pedido_compra_id: z.string().min(1), champions_item_id: z.string().min(1), singu_fornecedor_id: z.string().min(1).optional(), champions_pedido_id: z.string().min(1).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "DadosSchema",
+     "kind": "object",
+     "body": "{ ocorrencia_id: z.string().min(1), quantidade_divergente: z.number(), motivo: z.string().min(1), aberta_em: instante.optional(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "TIPO_EVENTO",
+     "value": "'ocorrencia.aberta'"
+    },
+    {
+     "name": "ORIGEM",
+     "value": "'estoki'"
+    }
+   ],
+   "rule_comments": [
+    "* Regra de negocio: RN-34 — enquanto houver ocorrencia de fornecedor aberta na OC, a parcela do",
+    "Recusas de negocio do banco: 422 (reenviar nao conserta). */"
+   ]
+  },
+  "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts": {
+   "path": "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
+   "lines": 199,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste'"
+    },
+    {
+     "name": "EVENTO",
+     "value": "'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'"
+    },
+    {
+     "name": "OCORRENCIA",
+     "value": "'e21a7c34-0000-4000-8000-000000000077'"
+    }
+   ],
+   "temporal": [
+    "const res = await handler(await post(envelope(), { ts: AGORA - 10 * 60 * 1000 }));"
+   ]
   },
   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": {
    "path": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
@@ -164437,6 +165195,16 @@
    "path": "supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
    "lines": 227
   },
+  "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql": {
+   "path": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+   "lines": 678,
+   "role_checks": [
+    "admin",
+    "buyer",
+    "coordinator",
+    "finance"
+   ]
+  },
   "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql": {
    "path": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
    "lines": 659
@@ -164975,6 +165743,10 @@
    "path": "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
    "lines": 16
   },
+  "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql": {
+   "path": "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+   "lines": 34
+  },
   "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql": {
    "path": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
    "lines": 383
@@ -164999,6 +165771,11 @@
   "supabase/tests/sql/comprovante_fornecedor.test.sql": {
    "path": "supabase/tests/sql/comprovante_fornecedor.test.sql",
    "lines": 318,
+   "is_test": true
+  },
+  "supabase/tests/sql/ocorrencia_fornecedor.test.sql": {
+   "path": "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
+   "lines": 252,
    "is_test": true
   },
   "supabase/tests/sql/outbox_do_kit.stub.sql": {
@@ -165287,10 +166064,40 @@
   }
  },
  "git": {
-  "sha": "4d3110612d022b890d637cf308ea48be01dd2be7",
+  "sha": "71d9796289351a4b2d9d3c0b4512700ce08ccc0d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "71d9796",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "feat(compras): ocorrencia de fornecedor aberta pelo Estoki retem o saldo da OC (RN-34, resgate do #1223) (#1233)",
+    "files": [
+     "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
+     "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+     "src/hooks/usePedidoOcorrencias.ts",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx",
+     "supabase/functions/eventos-inbox/index.ts",
+     "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+     "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
+     "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+     "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+     "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
+     "supabase/tests/sql/triagem_ok.sh"
+    ]
+   },
+   {
+    "sha": "bececa4",
+    "date": "2026-12-15",
+    "author": "github-actions[bot]",
+    "subject": "chore: inventario do estado real [auto] (#1228)",
+    "files": [
+     "inventario/estado/banco.json",
+     "inventario/estado/edges.json",
+     "inventario/estado/rotas.json"
+    ]
+   },
    {
     "sha": "4d31106",
     "date": "2026-12-15",
@@ -165628,33 +166435,23 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "f80470d",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): auditoria de 15/12 prova que nenhuma branch carrega trabalho exclusivo (#1201)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
-   },
-   {
-    "sha": "4d2b748",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra que o disparo do spot-api as 06:00 cessou (#1200)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
-    8
+    6
    ],
    [
     "supabase/functions/eventos-inbox/index.ts",
+    4
+   ],
+   [
+    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    3
+   ],
+   [
+    "supabase/tests/sql/triagem_ok.sh",
     3
    ],
    [
@@ -165663,10 +166460,6 @@
    ],
    [
     "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "src/pages/pedidos/PedidoDetailsDialog.tsx",
     2
    ],
    [
@@ -165679,10 +166472,6 @@
    ],
    [
     "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
-    2
-   ],
-   [
-    "supabase/tests/sql/triagem_ok.sh",
     2
    ],
    [
@@ -165714,19 +166503,19 @@
     2
    ],
    [
-    "supabase/functions/eventos-inbox/prazoIniciado.ts",
+    "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
     1
    ],
    [
-    "supabase/functions/eventos-inbox/prazoIniciado_test.ts",
+    "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql",
+    "src/hooks/usePedidoOcorrencias.ts",
     1
    ],
    [
-    "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql",
+    "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
     1
    ]
   ]

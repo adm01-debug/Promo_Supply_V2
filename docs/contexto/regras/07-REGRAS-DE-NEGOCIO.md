@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4d3110612d` · branch `main` · 2026-12-15 11:37 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `71d9796289` · branch `main` · 2026-12-15 11:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -290,6 +290,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `signature_requests` | assinatura_leitura_autenticada_requests | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `signature_records` | assinatura_leitura_registros | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
 | `produto_personalizacoes` | Authenticated users can view personalizacoes | SELECT | authenticated | permissive | `auth.uid() IS NOT NULL` |  |
+| `pedido_ocorrencias` | pedido_ocorrencias_tenant | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
+| `pedido_ocorrencias` | pedido_ocorrencias_leitura | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'buyer') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance') OR public.has_role(auth.uid(), 'admin')` |  |
 | `notifications` | tenant_isolation_notifications | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `category_strategies` | tenant_isolation | ALL | authenticated | permissive | `organization_id = public.get_my_organization()` |  |
 | `sso_configurations` | SSO configurations isolated by tenant | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
@@ -667,7 +669,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webauthn_challenges` | `user_id` | FK → users.id ON DELETE CASCADE |
 | `webauthn_challenges` | `challenge` | obrigatório |
 | `webauthn_challenges` | `type` | obrigatório |
-| … +1138 linhas — lista completa em `context.json` | | |
+| … +1151 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1487,6 +1489,19 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **EnvelopeSchema** (`supabase/functions/_shared/promo-tarefas/eventos.ts`, z.object):
   ```ts
   { evento_id: z.string().regex(UUID), tipo: z.string().regex(TIPO), dados: z.unknown() .transform((v) => v ?? {}) .pipe(z.record(z.unknown())), ids: z.unknown() .transform((v) => v ?? {}) .pipe( z.record(z.string()).superRefine((ids, ctx) => { for (const chave of Object.keys(ids)) { if (!NOME_ID.test(chave)) ctx.addIssue({ code: z.ZodIssueCode.custom, message: chave }); } }), ), ocorrido_em: z.unknown() .transform((v) => v ?? null) .pipe(z.union([z.null(), z.string().refine((s) => !Number.isNaN(Date.parse(s)))])), versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)), origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)), correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)), }
+  ```
+- **instante** (`supabase/functions/eventos-inbox/ocorrenciaAberta.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+  - Regras cruzadas (refine): “instante invalido”
+- **IdsSchema** (`supabase/functions/eventos-inbox/ocorrenciaAberta.ts`, z.object):
+  ```ts
+  { supply_pedido_compra_id: z.string().min(1), champions_item_id: z.string().min(1), singu_fornecedor_id: z.string().min(1).optional(), champions_pedido_id: z.string().min(1).optional(), }
+  ```
+- **DadosSchema** (`supabase/functions/eventos-inbox/ocorrenciaAberta.ts`, z.object):
+  ```ts
+  { ocorrencia_id: z.string().min(1), quantidade_divergente: z.number(), motivo: z.string().min(1), aberta_em: instante.optional(), }
   ```
 - **uuid** (`supabase/functions/eventos-inbox/pagamentoEfetuado.ts`, z.string):
   ```ts
@@ -2491,6 +2506,11 @@ _nenhum item encontrado_
 | `SEGREDO` | `'segredo-do-cron-externo'` | `supabase/functions/eventos-despachante/autorizacao_test.ts` |
 | `CHAVE_DE_SERVICO` | `'service-role-key-que-pode-ser-a-anon'` | `supabase/functions/eventos-despachante/autorizacao_test.ts` |
 | `DO_VAULT` | `'valor-que-esta-no-vault-do-banco'` | `supabase/functions/eventos-despachante/autorizacao_test.ts` |
+| `TIPO_EVENTO` | `'ocorrencia.aberta'` | `supabase/functions/eventos-inbox/ocorrenciaAberta.ts` |
+| `ORIGEM` | `'estoki'` | `supabase/functions/eventos-inbox/ocorrenciaAberta.ts` |
+| `SEGREDO` | `'segredo-de-teste'` | `supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts` |
+| `EVENTO` | `'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'` | `supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts` |
+| `OCORRENCIA` | `'e21a7c34-0000-4000-8000-000000000077'` | `supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts` |
 | `TIPO_EVENTO` | `'pagamento.efetuado'` | `supabase/functions/eventos-inbox/pagamentoEfetuado.ts` |
 | `BUCKET_COMPROVANTES` | `'comprovantes'` | `supabase/functions/eventos-inbox/pagamentoEfetuado.ts` |
 | `LIMITE_BYTES` | `10 * 1024 * 1024` | `supabase/functions/eventos-inbox/pagamentoEfetuado.ts` |
@@ -2658,6 +2678,7 @@ _nenhum item encontrado_
 | `const INTEGRATION_LOOKBACK_MS = 6 * 60 * 60 * 1000; // 6h: só alerta falhas numa janela recente` | `supabase/functions/check-sla-alerts/index.ts` |
 | `const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `supabase/functions/check-sla-alerts/index.ts` |
 | `const twoDays = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `supabase/functions/check-sla-alerts/index.ts` |
+| `const res = await handler(await post(envelope(), { ts: AGORA - 10 * 60 * 1000 }));` | `supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts` |
 | `const res = await handler(await post(envelope(), { ts: AGORA - 10 * 60 * 1000 }));` | `supabase/functions/eventos-inbox/triagemOk_test.ts` |
 | `.gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()),` | `supabase/functions/health-dashboard/index.ts` |
 | `export const ESPERA_DESTINO_MS = 60 * 60 * 1000;` | `supabase/functions/process-outbox/destino.ts` |
@@ -2852,8 +2873,7 @@ _nenhum item encontrado_
 | `AND s.captured_at <= now() - interval '10 minutes'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `delete from public.temp_file_snapshots where captured_at >= now() - interval '3 hours';` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| `values (current_database(), 1, v_bytes - 200::bigint*1024*1024, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| … +57 linhas — lista completa em `context.json` | |
+| … +58 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -3262,7 +3282,7 @@ _nenhum item encontrado_
 | Já existe orçamento para este centro de custo/período | `src/hooks/useBudgetManagement.ts` |
 | Resposta vazia do external-db-bridge | `src/hooks/useCatalogoPim.ts` |
 | Não foi possível atualizar a categoria:  | `src/hooks/useCategorias.ts` |
-| … +550 linhas — lista completa em `context.json` | |
+| … +551 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3272,6 +3292,7 @@ _nenhum item encontrado_
 | `coordinator` | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | `granted` | `src/components/notifications/NotificationSettingsPanel.tsx` |
 | `coordinator` | `src/components/pedidos/ComprovantesPagamentoPedido.tsx` |
+| `coordinator` | `src/components/pedidos/OcorrenciasFornecedorPedido.tsx` |
 | `coordinator` | `src/components/pedidos/SolicitarPagamentoDialog.tsx` |
 | `admin` | `src/components/security/PermissionMatrix.tsx` |
 | `admin` | `src/features/auth/hooks/useAuth.tsx` |
@@ -3300,8 +3321,12 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `buyer` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
 | `coordinator` | `supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql` |
+| `admin` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
+| `buyer` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
+| `coordinator` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
+| `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 
-## K. Testes como especificação (5822 testes em 520 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5830 testes em 521 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3521,6 +3546,7 @@ _nenhum item encontrado_
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.solicitante.test.ts` | 8 | filtro  · a consulta filtra por solicitante_id e nao por status · sem o recorte a consulta nao filtra solicitante_id · status e solicitante coexistem quando os dois vem preenchidos … |
 | `src/hooks/__tests__/useAccountLockout.test.tsx` | 8 | useAccountLockout — normalizacao do e-mail e limpeza pela sessao · manda o e-mail normalizado para as RPCs de checagem e de tentativa falha · limpa o bloqueio do e-mail da sessao autenticada, e nao o do formulario · mantem o estado bloqueado quando o servidor recusa a limpeza … |
 | `src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx` | 8 | useApprovalWorkflow.createWorkflow — delegacao resolvida em lote (QA-217) · 5 aprovadores + gestor: as 6 consultas saem na MESMA rodada, nao em fila · aprovador repetido na regra nao e consultado duas vezes · gestor que tambem esta na regra e consultado uma vez so … |
+| `src/hooks/__tests__/usePedidoOcorrencias.test.tsx` | 8 | RN-34 · usePedidoOcorrencias · lê as ocorrências da OC, mais recentes primeiro · não consulta sem pedido · envia erro de leitura em vez de lista vazia silenciosa … |
 | `src/hooks/__tests__/useXbzAuditoria.test.ts` | 8 | fetchHistoricoStatusXbz · le so o pedido pedido, do mais novo ao mais antigo · propaga o erro do banco em vez de devolver lista vazia · fetchCarrinhoLogXbz … |
 | `src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts` | 8 | QA-073/074 — falha de alçada fica recuperável · sem regra e sem gestor, o item vai para a DLQ em vez de sumir · o aviso diz a consequencia, nao so o motivo tecnico · o retry pela DLQ nao reenfileira o mesmo item (fromDLQ respeitado) … |
 | `src/lib/__tests__/devolucaoRastreio.test.ts` | 8 | validarRastreioDevolucao · campos vazios viram null e nao geram erro (todos opcionais) · normaliza: trim na NF, espacos da transportadora e rastreio em maiuscula sem espaco · rejeita NF com caractere invalido ou acima de 30 caracteres … |
@@ -3604,8 +3630,7 @@ _nenhum item encontrado_
 | `src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx` | 6 | DocumentosFiscais - manifestacao do destinatario (fiscal-orchestrator) · mostra  · nao mostra  · clicar em  … |
 | `src/pages/documentos/__tests__/persistenciaFiscal.test.ts` | 6 | persistencia de documento fiscal e idempotente (QA 130) · nota nova e inserida · XML reimportado atualiza a nota existente em vez de duplicar · PDF reimportado nao grava nada e nao rebaixa um documento ja revisado … |
 | `src/pages/documentos/__tests__/revisaoDocumentoFiscalDialog.test.tsx` | 6 | RevisaoDocumentoFiscalDialog (QA J7-28) · abre com os campos lidos pela IA · validar grava os campos corrigidos com status validada · valor invalido nao grava nada e mostra o motivo … |
-| `src/pages/estoque/__tests__/gestaoEstoqueFiltros.test.tsx` | 6 | GestaoEstoque - Filtros Avancados deixam de ser botao morto (QA 253) · o botao abre o dialogo de filtros · as localizacoes do filtro saem dos itens reais do estoque · filtrar por localizacao reduz a tabela ao item daquela localizacao … |
-| … +220 linhas — lista completa em `context.json` | | |
+| … +221 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -3952,4 +3977,4 @@ _nenhum item encontrado_
 | * Devolve a mensagem de recusa, ou `null` quando o arquivo cabe no limite. | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | grande: `NaN <= limite` é `false`, e sem esta guarda o upload era recusado com | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | dia 10 nao pode ser recusada como "futura" no dia 10. | `src/pages/documentos/revisaoFiscal.ts` |
-| … +226 linhas — lista completa em `context.json` | |
+| … +228 linhas — lista completa em `context.json` | |

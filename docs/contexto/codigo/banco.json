@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 522,
+ "migrations": 523,
  "seeds": [],
  "avisos": [
   "83 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -243,6 +243,7 @@
   "eventos_reprocessar_entrada",
   "eventos_reservar_lote",
   "expirar_solicitacoes_assinatura",
+  "fechar_ocorrencia_fornecedor",
   "fill_tenant_id_from_profile",
   "fill_tenant_id_from_supplier",
   "find_approval_rule",
@@ -297,6 +298,8 @@
   "normalize_cnpj_digits",
   "normalize_email_lowercase",
   "normalize_phone_br",
+  "ocorrencias_abertas_do_pedido",
+  "pedido_ocorrencias_segura_parcela",
   "perfil_no_meu_grupo",
   "pg_activity_watchdog",
   "publicar_compra_emitida",
@@ -310,6 +313,7 @@
   "registrar_falha_arquivo_comprovante",
   "registrar_historico_documento_qualificacao",
   "registrar_historico_nota_qualificacao",
+  "registrar_ocorrencia_aberta",
   "registrar_pagamento_efetuado",
   "registrar_pedido_pagamento",
   "registrar_prazo_prometido",
@@ -862,6 +866,13 @@
    "evento": "insert or update or delete",
    "tabela": "pedido_itens",
    "funcao": "guard_pedido_item_congelado"
+  },
+  {
+   "nome": "pedido_ocorrencias_segura_parcela",
+   "quando": "after",
+   "evento": "insert or update of resolvida_em or delete",
+   "tabela": "pedido_ocorrencias",
+   "funcao": "pedido_ocorrencias_segura_parcela"
   },
   {
    "nome": "a1_guard_pedido_exclusao_por_status",
@@ -12506,6 +12517,13 @@
      "default": null,
      "ref": null
     },
+    "parcela_retida_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "pedido_id": {
      "tipo": "uuid",
      "nn": false,
@@ -12677,7 +12695,9 @@
     "valor_pago": "number | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "parcela_retida_em"
+    ],
     "so_no_types": [
      "tenant_id"
     ]
@@ -13208,6 +13228,167 @@
    "usada_em_edges": [],
    "triggers": [
     "a1_guard_pedido_item_congelado"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "pedido_ocorrencias": {
+   "colunas": {
+    "aberta_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "champions_item_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "champions_pedido_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "detalhes": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
+    "evento_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ocorrencia_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'estoki'",
+     "ref": null
+    },
+    "pedido_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "pedidos"
+    },
+    "quantidade_divergente": {
+     "tipo": "numeric(12,3)",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "recebida_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "resolucao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolvida_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resolvida_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "singu_fornecedor_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "pedido_ocorrencias_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "pedido_ocorrencias_tenant",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_pedido_ocorrencias_abertas",
+     "colunas": "pedido_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_pedido_ocorrencias_tenant_recentes",
+     "colunas": "tenant_id, aberta_em DESC",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "pedido_id->pedidos"
+   ],
+   "criada_em": "20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "pedido_ocorrencias_segura_parcela"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -24363,6 +24544,11 @@
   },
   {
    "nome": "registrar_falha_arquivo_comprovante",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "registrar_ocorrencia_aberta",
    "definida": true,
    "usada_em": 1
   },

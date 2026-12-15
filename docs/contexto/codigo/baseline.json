@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4d3110612d022b890d637cf308ea48be01dd2be7",
+  "commit": "71d9796289351a4b2d9d3c0b4512700ce08ccc0d",
   "branch": "main",
-  "data_commit": "2026-12-15T08:33:50-03:00",
+  "data_commit": "2026-12-15T08:34:38-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "71d9796",
+    "data": "2026-12-15",
+    "assunto": "feat(compras): ocorrencia de fornecedor aberta pelo Estoki retem o saldo da OC (RN-34, resgate do #1223) (#1233)"
+   },
+   {
+    "sha": "bececa4",
+    "data": "2026-12-15",
+    "assunto": "chore: inventario do estado real [auto] (#1228)"
+   },
    {
     "sha": "4d31106",
     "data": "2026-12-15",
@@ -121,19 +131,9 @@
     "sha": "6112ee2",
     "data": "2026-12-14",
     "assunto": "fix: scanner de higiene fecha o alerta quando a tabela ganha o gatilho de updated_at (#1203)"
-   },
-   {
-    "sha": "6c6838d",
-    "data": "2026-12-14",
-    "assunto": "fix: um alerta por query lenta (hoje sao 6 abertos para a mesma query) (#1204)"
-   },
-   {
-    "sha": "ae6a5ef",
-    "data": "2026-12-14",
-    "assunto": "fix: scanner de FK fecha o alerta quando o defeito já foi consertado (#1202)"
    }
   ],
-  "arquivos_mudados_7d": 489,
+  "arquivos_mudados_7d": 497,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 85
+    "mudancas": 86
    },
    {
     "pasta": "src/pages/admin",
@@ -168,11 +168,11 @@
     "mudancas": 48
    },
    {
-    "pasta": "src/pages/catalogo-xbz",
-    "mudancas": 32
+    "pasta": "src/components/security",
+    "mudancas": 31
    },
    {
-    "pasta": "src/components/security",
+    "pasta": "src/pages/pedidos",
     "mudancas": 31
    },
    {
@@ -180,7 +180,7 @@
     "mudancas": 30
    },
    {
-    "pasta": "src/pages/pedidos",
+    "pasta": "src/pages/catalogo-xbz",
     "mudancas": 30
    },
    {
@@ -230,11 +230,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
-    "mudancas": 9
+    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "mudancas": 10
    },
    {
-    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
     "mudancas": 9
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 285
+    "commits": 284
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 8
+    "commits": 9
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2250,
-  "arquivos_codigo": 1401,
-  "linhas_codigo": 259330,
+  "arquivos_total": 2258,
+  "arquivos_codigo": 1406,
+  "linhas_codigo": 259986,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 51,
   "modulos": 91,
-  "componentes": 369,
-  "hooks": 110,
+  "componentes": 370,
+  "hooks": 111,
   "edge_functions": 48,
-  "tabelas": 153,
-  "migrations": 522,
+  "tabelas": 154,
+  "migrations": 523,
   "cron_jobs": 94,
-  "testes": 605,
+  "testes": 608,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 113
@@ -435,16 +435,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 371,
-   "linhas": 64945
+   "arquivos": 372,
+   "linhas": 65060
   },
   "src/features": {
    "arquivos": 122,
    "linhas": 15800
   },
   "src/hooks": {
-   "arquivos": 154,
-   "linhas": 25282
+   "arquivos": 156,
+   "linhas": 25481
   },
   "src/i18n": {
    "arquivos": 3,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 299,
-   "linhas": 60007
+   "linhas": 60009
   },
   "src/routes": {
    "arquivos": 2,
@@ -495,8 +495,8 @@
    "linhas": 346
   },
   "supabase/functions": {
-   "arquivos": 200,
-   "linhas": 33504
+   "arquivos": 202,
+   "linhas": 33844
   },
   "tailwind.config.ts": {
    "arquivos": 1,
