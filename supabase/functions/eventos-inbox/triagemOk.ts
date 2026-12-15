@@ -12,7 +12,11 @@
  * libera a parcela do saldo quando a liberacao e total.
  *
  * POST assinado (HMAC-SHA256, janela de 5 min) com o segredo PROMO_EVENTOS_SUPPLY — o mesmo
- * destino `supply` que o Estoki ja usa. Nada e baixado aqui (sem arquivo no evento).
+ * POST assinado (HMAC-SHA256, janela de 5 min) com o segredo do ESTOKI
+ * (`PROMO_EVENTOS_SUPPLY_ESTOKI`), separado do segredo do Finance
+ * (`PROMO_EVENTOS_SUPPLY`): com um segredo so, quem assinava `pagamento.efetuado` tambem
+ * conseguia assinar `triagem.ok`. A origem nao vem do corpo: e a constante ORIGEM,
+ * derivada de qual chave validou a assinatura. Nada e baixado aqui (sem arquivo no evento).
  */
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { json, lerPostAssinado } from '../_shared/promo-tarefas/http.ts';
@@ -36,9 +40,11 @@ export const IdsSchema = z.object({
 export const DadosSchema = z.object({
   aprovado_em: instante,
   quantidade_aprovada: z.number().positive(),
-  quantidade_recebida: z.number().positive().optional(),
+  // Obrigatorios: ausentes o banco recusa (`triagem_incompleta`). Deixar opcional aqui
+  // fazia um evento minimo virar liberacao total e quantidade recebida = aprovada.
+  quantidade_recebida: z.number().min(0),
+  liberacao: z.enum(['total', 'parcial']),
   lote: z.string().min(1).optional(),
-  liberacao: z.enum(['total', 'parcial']).optional(),
 }).passthrough();
 
 /** Recusas de negocio do banco: 422 (reenviar nao conserta). */
@@ -78,6 +84,8 @@ export function criarHandlerTriagemOk(opts: {
 
     if (e.tipo !== TIPO_EVENTO) return json({ erro: 'tipo_nao_suportado', tipo: e.tipo }, 422);
     if (e.versao !== 1) return json({ erro: 'versao_nao_suportada', versao: e.versao }, 422);
+    // A assinatura ja provou quem mandou (o handler so recebe o segredo do Estoki), entao a
+    // origem gravada e a constante. `origem` no corpo e so sinal: divergente = 422.
     if (e.origem !== ORIGEM || !e.ocorrido_em) return json({ erro: 'origem_invalida' }, 422);
 
     const ids = IdsSchema.safeParse(normalizarIds(e.ids));
@@ -91,7 +99,7 @@ export function criarHandlerTriagemOk(opts: {
     try {
       registro = await opts.banco.registrar({
         evento_id: e.evento_id,
-        origem: e.origem,
+        origem: ORIGEM,
         ocorrido_em: e.ocorrido_em,
         ids: ids.data as Record<string, string>,
         dados: dados.data,

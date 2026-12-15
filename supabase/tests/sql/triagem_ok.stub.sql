@@ -41,3 +41,23 @@ CREATE TABLE IF NOT EXISTS public.evento_inbox (
 );
 
 GRANT ALL ON ALL TABLES IN SCHEMA public TO anon, authenticated, service_role;
+
+-- system_alerts: colunas reais (20260214120000_observability_center.sql e afins).
+CREATE TABLE IF NOT EXISTS public.system_alerts (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  tenant_id uuid,
+  alert_type text NOT NULL,
+  severity text NOT NULL DEFAULT 'MEDIUM',
+  title text,
+  description text,
+  message text,
+  source text,
+  metadata jsonb NOT NULL DEFAULT '{}'::jsonb,
+  resolved_at timestamptz,
+  resolved_by uuid,
+  dispatched_at timestamptz,
+  dispatch_status text,
+  dispatch_error text,
+  dispatch_lease_until timestamptz
+);

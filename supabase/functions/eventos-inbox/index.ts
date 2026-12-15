@@ -2,9 +2,10 @@
 // à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21). Deploy
 // com verify_jwt = false (supabase/config.toml): quem chama é o despachante de cada sistema, sem
 // JWT do Supply; a autenticação é a assinatura HMAC-SHA256 do kit promo-tarefas
-// (`x-webhook-signature` + `x-timestamp`, janela de 5 min), com o segredo PROMO_EVENTOS_SUPPLY
-// (os dois destinos usam o mesmo; vários separados por vírgula = rotação). Sem segredo
-// configurado a edge recusa tudo (500).
+// (`x-webhook-signature` + `x-timestamp`, janela de 5 min). Cada emissor tem o seu segredo:
+// PROMO_EVENTOS_SUPPLY (Finance, `pagamento.efetuado`) e PROMO_EVENTOS_SUPPLY_ESTOKI (Estoki,
+// `triagem.ok`); varios separados por virgula = rotacao. Segredo ausente = aquele tipo recusa
+// tudo (500). Compartilhar um segredo so deixava o Finance assinar triagem e vice-versa.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 import { lerSegredos } from '../_shared/promo-tarefas/assinatura.ts';
 import {
@@ -83,13 +84,17 @@ const bancoTriagem = {
   },
 };
 
-const segredos = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY'));
+/** Segredo do Finance (`pagamento.efetuado`). */
+const segredosFinance = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY'));
+/** Segredo do Estoki (`triagem.ok`) -- separado de proposito, ver o cabecalho. */
+const segredosEstoki = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_ESTOKI'));
 
 Deno.serve(criarRoteadorDeEventos({
-  segredos,
+  // So vale para o caminho "tipo sem receptor" da resposta 422; cada handler usa o seu conjunto.
+  segredos: [...new Set([...segredosFinance, ...segredosEstoki])],
   handlers: {
     'pagamento.efetuado': criarHandlerPagamentoEfetuado({
-      segredos,
+      segredos: segredosFinance,
       banco,
       armazem: {
         async guardar(caminho, bytes, mime) {
@@ -101,6 +106,6 @@ Deno.serve(criarRoteadorDeEventos({
         },
       },
     }),
-    'triagem.ok': criarHandlerTriagemOk({ segredos, banco: bancoTriagem }),
+    'triagem.ok': criarHandlerTriagemOk({ segredos: segredosEstoki, banco: bancoTriagem }),
   },
 }));
