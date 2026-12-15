@@ -89,16 +89,25 @@ BEGIN
   END IF;
 
   -- 4) triagem.ok TOTAL com ocorrencia aberta: saldo SEGUE retido (RN-34).
+  --    A retencao e do gatilho da ocorrencia: o saldo do fabricado precisa estar liberado antes
+  --    (OC aprovada + triagem total) para a ocorrencia aberta ter o que reter.
+  UPDATE public.pagamentos SET status = 'aprovado'
+   WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
+  INSERT INTO public.pedido_ocorrencias (tenant_id, pedido_id, origem, ocorrencia_id, motivo, aberta_em)
+  VALUES (v_ten, v_ped, 'estoki', 'OCO-4', 'reprovado', now())
+  ON CONFLICT DO NOTHING;
   v_r := public.registrar_triagem_ok(
     gen_random_uuid(), 'estoki', now(),
     jsonb_build_object('supply_pedido_compra_id', v_ped::text, 'champions_item_id', v_item),
     jsonb_build_object('resultado', 'aprovado', 'liberacao', 'total',
                        'quantidade_aprovada', 100, 'quantidade_recebida', 100));
   IF (v_r->>'parcelas_liberadas')::int <> 0 THEN
-    RAISE EXCEPTION 'triagem total com ocorrencia aberta liberou o saldo (%)', v_r;
+    RAISE EXCEPTION 'triagem total com ocorrencia aberta nao pode liberar o saldo (%)', v_r;
   END IF;
-  IF (v_r->>'ocorrencias_abertas')::int <> 1 THEN
-    RAISE EXCEPTION 'triagem: deveria enxergar 1 ocorrencia aberta (%)', v_r;
+  SELECT count(*) INTO v_int FROM public.pagamentos
+   WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada' AND status = 'aprovado';
+  IF v_int <> 0 THEN
+    RAISE EXCEPTION 'triagem com ocorrencia aberta: % parcela(s) aprovada(s)', v_int;
   END IF;
   SELECT status INTO v_txt FROM public.pagamentos WHERE pedido_id = v_ped AND gatilho = 'triagem_aprovada';
   IF v_txt <> 'pendente' THEN

@@ -361,9 +361,14 @@ BEGIN
    WHERE o.pedido_id = v_pedido_id
      AND o.resolvida_em IS NULL;
 
+  -- Retenho a parcela CANCELANDO-a, e nao voltando para 'pendente': a matriz de transicao
+  -- (`validate_pagamento_status_transition`) aceita aprovado -> cancelado, mas nao aprovado ->
+  -- pendente, e um saldo retido nao e pendencia nova. `parcela_retida_em` guarda quando a
+  -- retencao aconteceu; o `pagamentos_reabre_parcela_retida` devolve a parcela a pendente assim
+  -- que ela deixar de estar retida, para a regra de liberacao voltar a agir.
   IF v_abertas > 0 THEN
     UPDATE public.pagamentos
-       SET status = 'pendente'
+       SET status = 'cancelado'
      WHERE pedido_id = v_pedido_id
        AND gatilho = 'triagem_aprovada'
        AND status = 'aprovado';
