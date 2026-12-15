@@ -8,6 +8,7 @@ import {
   carregarDestinatariosPorPapel,
   destinatariosDoTenant,
 } from "../_shared/destinatariosPorPapel.ts";
+import { cobrarPrazoDosFornecedores } from "./prazoFornecedor.ts";
 
 /** Papeis que recebem aviso de pagamento vencido. */
 const PAPEIS_PAGAMENTO = ["admin", "finance"] as const;
@@ -26,6 +27,12 @@ interface AlertResult {
   integration_failures_detected: number;
   notifications_sent: number;
   notifications_skipped: number;
+  prazo_pedidos_em_risco: number;
+  prazo_cobrancas: number;
+  prazo_grupos: number;
+  prazo_fornecedores: number;
+  prazo_sem_comprador: number;
+  prazo_sem_contato: number;
 }
 
 async function insertIfNotDuplicate(
@@ -136,6 +143,12 @@ Deno.serve(async (req) => {
       integration_failures_detected: 0,
       notifications_sent: 0,
       notifications_skipped: 0,
+      prazo_pedidos_em_risco: 0,
+      prazo_cobrancas: 0,
+      prazo_grupos: 0,
+      prazo_fornecedores: 0,
+      prazo_sem_comprador: 0,
+      prazo_sem_contato: 0,
     };
 
     // 1. Check for orders with SLA warnings (2 days or less)
@@ -317,6 +330,14 @@ Deno.serve(async (req) => {
       }
       logger.warn('Integration failures detected', { failures: integrationFailures });
     }
+
+    // 6. Cobranca de prazo do fornecedor (tarefa [28] da coordenacao): pedido em
+    // risco vira aviso ao comprador, mensagem no grupo de compras e, quando o
+    // cadastro do fornecedor tem telefone, cobranca direta pelo Zapp. A
+    // notificacao ao comprador e a trava: o mesmo pedido nao e cobrado duas
+    // vezes dentro da janela.
+    const prazo = await cobrarPrazoDosFornecedores({ supabase, logger, agora: now });
+    Object.assign(result, prazo);
 
     logger.info('Alert check complete', { result });
 
