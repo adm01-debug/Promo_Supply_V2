@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `93eeee334c4b51e57b3d004604bbdcbee817de0f` (2026-12-15T04:04:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0b8845b73b0882c2e02b95d4781e87874ca937c5` (2026-12-15T05:33:40-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2223 |
 | arquivos_codigo | 1391 |
-| linhas_codigo | 257062 |
+| linhas_codigo | 257093 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -343,7 +343,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 1 — ex.: external-data
 - tabelas_sem_rls: 1 — ex.: zz_prova_sem_pk_20261206
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 48 — ex.: active_sessions, approval_delegations, approval_history
+- tabelas_com_drift_migration_vs_types: 47 — ex.: active_sessions, approval_delegations, approval_history
 - rpcs_sem_definicao: 3 — ex.: tarefas_api_atualizar, tarefas_api_listar, tarefas_processar_evento
 - componentes_orfaos: 9 — ex.: src/components/animations/MotionComponents.tsx, src/components/atoms/PreloadLink.tsx, src/components/molecules/EliteFormField.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
@@ -361,10 +361,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - AGENTS.md (30)
 - docs/qa/05-PROGRESSO.md (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
+- src/integrations/supabase/types.ts (11)
 - bun.lock (10)
 - package-lock.json (10)
 - package.json (10)
-- src/integrations/supabase/types.ts (10)
 - docs/agentes/catalogo-e-fornecedores.md (9)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (9)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
@@ -444,6 +444,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `0b8845b` chore(db): sincronizar types.ts com o banco (triagem ok, app_role diretor/assistente) (#1214)
 - 2026-12-15 `93eeee3` feat(compras): cobra prazo do fornecedor pelo Zapp e avisa o comprador do risco (#1222)
 - 2026-12-15 `5eb7c94` docs(pendencias): fecha o furo de EXECUTE no espelho do Singu e corrige o nome da migration (#1221)
 - 2026-12-15 `0a81738` feat(pedidos): documentos da timeline abrem o arquivo real (#1220)
@@ -458,7 +459,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-14 `0618109` feat(aprovacoes): papel diretor/assistente na alcada e diretor como teto (resgata #1183) (#1188)
 - 2026-12-14 `2eba073` docs(pendencias): registra onde cada parte da 1195 vive e prova a absorcao pelo trio (#1208)
 - 2026-12-14 `6112ee2` fix: scanner de higiene fecha o alerta quando a tabela ganha o gatilho de updated_at (#1203)
-- 2026-12-14 `6c6838d` fix: um alerta por query lenta (hoje sao 6 abertos para a mesma query) (#1204)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

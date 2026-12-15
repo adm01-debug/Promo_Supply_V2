@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `93eeee334c` · branch `main` · 2026-12-15 07:27 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0b8845b73b` · branch `main` · 2026-12-15 08:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -94,7 +94,7 @@
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `payment_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `pedido_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
-| `pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
+| `pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 30 colunas | migration |
 | `penalty_escalation_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `produto_fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -421,7 +421,6 @@
 | rls | `qualification_requirements`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_documents`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/DashboardInsights.tsx`<br>`src/hooks/useFornecedores.ts`<br>`src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_qualification_scores`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/hooks/useSupplierQualification.ts`<br>`src/pages/portal-fornecedor/portalFornecedorData.ts` |
-| rpc | RPC `registrar_triagem_ok` chamada mas não definida nas migrations/types | `supabase/functions/eventos-inbox/index.ts` |
 | rpc | RPC `tarefas_api_atualizar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
 | rpc | RPC `tarefas_api_listar` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
 | rpc | RPC `tarefas_processar_evento` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |

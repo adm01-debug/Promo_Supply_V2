@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): sincronizar types.ts com o banco (triagem ok, app_role diretor/assistente) (#1214)",
    "feat(compras): cobra prazo do fornecedor pelo Zapp e avisa o comprador do risco (#1222)",
    "docs(pendencias): fecha o furo de EXECUTE no espelho do Singu e corrige o nome da migration (#1221)",
    "feat(pedidos): documentos da timeline abrem o arquivo real (#1220)",
-   "feat(supply): recebe triagem.ok do Estoki e libera o saldo do fabricado (#1216)",
-   "fix(singu): trilha de falha nao se perde e leitura tolera 5xx do Singu (#1211)"
+   "feat(supply): recebe triagem.ok do Estoki e libera o saldo do fabricado (#1216)"
   ]
  },
  "pr_template": null,

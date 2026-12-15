@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "93eeee334c4b51e57b3d004604bbdcbee817de0f",
+  "sha": "0b8845b73b0882c2e02b95d4781e87874ca937c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 07:27 UTC",
+  "generated_at": "2026-12-15 08:52 UTC",
   "files_total": 2224,
   "code_files": 2031,
-  "code_lines": 325129,
+  "code_lines": 325160,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "0e931382672f78bc",
+ "facts_hash": "42634255f7e3f2c6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -2615,6 +2615,20 @@
      {
       "name": "transportadora",
       "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "triagem_ok_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "triagem_resumo",
+      "type": "Json | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -24013,6 +24027,17 @@
     "raises": [],
     "tables": []
    },
+   "registrar_triagem_ok": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "scan_cache_hit_ratio": {
     "args": "",
     "returns": "?",
@@ -41113,7 +41138,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 10492,
+   "lines": 10523,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -102957,6 +102982,17 @@
     "raises": [],
     "tables": []
    },
+   "registrar_triagem_ok": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "scan_cache_hit_ratio": {
     "args": "",
     "returns": "?",
@@ -118028,13 +118064,6 @@
      "src/components/compras/scorecard/supplierScorecardData.ts",
      "src/hooks/useSupplierQualification.ts",
      "src/pages/portal-fornecedor/portalFornecedorData.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `registrar_triagem_ok` chamada mas não definida nas migrations/types",
-    "where": [
-     "supabase/functions/eventos-inbox/index.ts"
     ]
    },
    {
@@ -138813,7 +138842,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10431,
+   "lines": 10462,
    "exports": [
     "type Json",
     "type Database",
@@ -163642,10 +163671,19 @@
   }
  },
  "git": {
-  "sha": "93eeee334c4b51e57b3d004604bbdcbee817de0f",
+  "sha": "0b8845b73b0882c2e02b95d4781e87874ca937c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "0b8845b",
+    "date": "2026-12-15",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco (triagem ok, app_role diretor/assistente) (#1214)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "93eeee3",
     "date": "2026-12-15",
@@ -163947,21 +163985,12 @@
      "supabase/migrations/20261209200000_corrige_mojibake_sourcing_event_lots.sql",
      "supabase/migrations/20261213002000_fill_tenant_sem_coluna_organization_id.sql"
     ]
-   },
-   {
-    "sha": "a8db52a",
-    "date": "2026-12-13",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): revalida docs/prod-readiness botoes e mocks (#1176)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/pendencias/_indice.md",
-    13
+    12
    ],
    [
     "supabase/functions/_shared/notifications.ts",
@@ -163982,6 +164011,10 @@
    [
     "src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts",
     2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    1
    ],
    [
     "supabase/functions/check-sla-alerts/index.ts",
@@ -164033,10 +164066,6 @@
    ],
    [
     "supabase/functions/eventos-inbox/roteador_test.ts",
-    1
-   ],
-   [
-    "supabase/functions/eventos-inbox/triagemOk.ts",
     1
    ]
   ]

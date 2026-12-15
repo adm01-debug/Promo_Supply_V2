@@ -13526,15 +13526,14 @@
     "taxa_conversao": "number | null",
     "tenant_id": "string",
     "transportadora": "string | null",
+    "triagem_ok_em": "string | null",
+    "triagem_resumo": "Json | null",
     "updated_at": "string",
     "valor_frete": "number | null",
     "valor_total": "number"
    },
    "drift": {
-    "so_na_migration": [
-     "triagem_ok_em",
-     "triagem_resumo"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 27,
