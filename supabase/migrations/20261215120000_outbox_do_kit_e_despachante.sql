@@ -72,13 +72,19 @@
 -- 1. Rotas da malha ----------------------------------------------------------
 -- As duas URLs estavam escritas dentro do codigo dos emissores. Aqui elas viram
 -- linha de `evento_destinos`: o despachante le daqui, com o segredo por nome.
+-- `estoki` nasce INATIVO: a edge do Supply nao tem `PROMO_EVENTOS_ESTOKI` na env
+-- (medido em 15/12/2026), e destino ativo sem segredo gasta as 7 tentativas
+-- (`sem_segredo:estoki`) e mata cada `compra.emitida` em ~1h20. Ativa-se DEPOIS
+-- de cadastrar o segredo:
+--   UPDATE public.evento_destinos SET ativo = true WHERE nome = 'estoki';
+-- `finance` nasce ativo: `PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE` ja esta na env.
 INSERT INTO public.evento_destinos (nome, url, tipos, segredo_env, ativo)
 VALUES
   ('estoki',
    'https://ookjbflsnoefnsixrspc.supabase.co/functions/v1/eventos-inbox',
    ARRAY['compra.emitida']::text[],
    'PROMO_EVENTOS_ESTOKI',
-   true),
+   false),
   ('finance',
    'https://bwwbeyolnnzppeuhgkcd.supabase.co/functions/v1/eventos-inbox',
    ARRAY['pagamento.solicitado']::text[],
@@ -102,10 +108,14 @@ BEGIN
 END $vault$;
 
 -- 3. Autorizacao da edge ----------------------------------------------------
--- `public._invoke_edge_function` e os outros crons mandam o
--- `edge_invoke_service_key` do Vault, cujo valor pode nao ser igual a
--- `SUPABASE_SERVICE_ROLE_KEY` da edge (anon key, chave rotacionada). A edge
--- confere o token recebido aqui, contra o Vault, e recusa todo o resto.
+-- SO o segredo proprio do despachante (`promo_eventos_cron`, gerado no passo 2)
+-- autoriza. O `edge_invoke_service_key` do Vault NAO serve: o proprio codigo
+-- admite que ele pode ser a anon key, que vai no bundle do front -- aceita-la
+-- deixaria qualquer visitante esvaziar a outbox de Supply com `verify_jwt =
+-- false`. O cron do banco manda `x-cron-secret` lido do Vault; a edge confere
+-- aqui e recusa todo o resto.
+-- Comparacao em tempo constante (md5 dos dois lados + igualdade): o `=` direto
+-- vaza, pelo tempo de resposta, quantos caracteres iniciais bateram.
 CREATE OR REPLACE FUNCTION public.eventos_despachante_autorizado(p_token text)
 RETURNS boolean
 LANGUAGE plpgsql
@@ -113,18 +123,24 @@ SECURITY DEFINER
 SET search_path = ''
 AS $fn$
 DECLARE
-  v_iguais int;
+  v_segredo text;
 BEGIN
   -- Token curto e' tentativa, nao credencial.
   IF p_token IS NULL OR length(p_token) < 16 THEN
     RETURN false;
   END IF;
 
-  SELECT count(*) INTO v_iguais
+  SELECT d.decrypted_secret INTO v_segredo
     FROM vault.decrypted_secrets d
-   WHERE d.name IN ('promo_eventos_cron', 'edge_invoke_service_key')
-     AND d.decrypted_secret = p_token;
-  RETURN v_iguais > 0;
+   WHERE d.name = 'promo_eventos_cron';
+
+  IF v_segredo IS NULL THEN
+    RETURN false;
+  END IF;
+
+  -- md5 e' builtin: nao depende de pgcrypto estar no search_path. Os dois lados
+  -- viram digest de tamanho fixo antes do `=`, entao o tempo nao revela prefixo.
+  RETURN md5(v_segredo) = md5(p_token);
 END;
 $fn$;
 
@@ -154,9 +170,14 @@ BEGIN
   END IF;
 
   -- Ja publicado (ex.: OC que voltou e foi emitida de novo): nada novo.
-  -- A trava passa a ser a chave de negocio na outbox do kit.
+  -- A trava passa a ser a chave de negocio na outbox do kit, e olha TAMBEM a
+  -- `integration_outbox` legada: durante a transicao (cron `outbox-worker-1min`
+  -- ainda ativo) a OC publicada pelo caminho velho nao pode ser publicada de
+  -- novo, senao o Estoki recebe o mesmo fato 2x.
   IF EXISTS (SELECT 1 FROM public.outbox o
-              WHERE o.tipo = c_tipo AND o.chave_unica = v_chave) THEN
+              WHERE o.tipo = c_tipo AND o.chave_unica = v_chave)
+     OR EXISTS (SELECT 1 FROM public.integration_outbox io
+                 WHERE io.payload ->> 'idempotency_key' = v_chave) THEN
     RETURN NEW;
   END IF;
 
