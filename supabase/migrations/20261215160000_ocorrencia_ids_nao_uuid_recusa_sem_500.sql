@@ -173,8 +173,13 @@ BEGIN
     RETURN;
   END IF;
 
-  IF position('(p_ids ->> ''supply_pedido_compra_id'')' in v_def) = 0 THEN
+  IF position('supply_pedido_compra_id' in v_def) = 0 THEN
     RAISE EXCEPTION 'registrar_triagem_ok nao le supply_pedido_compra_id; corpo inesperado, nada foi alterado.';
+  END IF;
+
+  -- Ancora: o texto exato do cast dentro do corpo (independe de quem citou o corpo).
+  IF strpos('v_pedido_id := nullif(btrim(coalesce(p_ids ->> ''supply_pedido_compra_id'', '''')), '''')::', v_def) = 0 THEN
+    RAISE EXCEPTION 'nao localizei o cast de supply_pedido_compra_id em registrar_triagem_ok; nada foi alterado.';
   END IF;
 
   v_def := regexp_replace(
@@ -191,7 +196,7 @@ BEGIN
   );
 
   IF position('v_pedido_id_text :=' in v_def) = 0 THEN
-    RAISE EXCEPTION 'nao localizei o cast de supply_pedido_compra_id em registrar_triagem_ok; nada foi alterado.';
+    RAISE EXCEPTION 'o replace do cast nao pegou em registrar_triagem_ok; nada foi alterado.';
   END IF;
 
   v_def := replace(v_def, '  v_pedido_id uuid;', '  v_pedido_id uuid;' || chr(10) || '  v_pedido_id_text text;');
