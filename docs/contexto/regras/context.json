@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "35685352e5a4af7dbf68f7a0745437a022545a08",
+  "sha": "ecbb91f1d78f7335be41d685fdb1d62ee743bff2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 19:10 UTC",
+  "generated_at": "2026-12-15 23:48 UTC",
   "files_total": 2266,
   "code_files": 2069,
-  "code_lines": 332734,
+  "code_lines": 332797,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "593ac158a127252f",
+ "facts_hash": "a261e915c8a6028d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42503,7 +42503,7 @@
   {
    "module": "src/tests",
    "files": 12,
-   "lines": 1380,
+   "lines": 1402,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -42566,7 +42566,7 @@
   {
    "module": "supabase/functions",
    "files": 202,
-   "lines": 33847,
+   "lines": 33888,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -48275,6 +48275,11 @@
     "file": "supabase/functions/_shared/logger.ts",
     "name": "LogLevel",
     "values": "info | warn | error | debug"
+   },
+   {
+    "file": "supabase/functions/_shared/spot_api.ts",
+    "name": "SPOT_ORDER_STATUSES",
+    "values": "\"WAITING_ART_WORK\", \"PROCESSING\", \"WAITING_STOCK\", \"PROCESSED\", \"PENDING_MOCKUP_APPROVAL\", \"INVOICED\", \"SHIPPED\", \"CANCELED\","
    },
    {
     "file": "supabase/functions/_shared/xbz_auth.ts",
@@ -62101,6 +62106,11 @@
     "value": "2"
    },
    {
+    "file": "supabase/functions/_shared/spot_api.ts",
+    "name": "SPOT_ORDERS_PAGE",
+    "value": "100"
+   },
+   {
     "file": "supabase/functions/_shared/webauthn_verify.ts",
     "name": "CBOR_MAX_DEPTH",
     "value": "16"
@@ -69710,12 +69720,6 @@
     "file": "supabase/functions/spot-api/index.ts",
     "field": "status",
     "value": "PROCESSING",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/spot-api/index.ts",
-    "field": "status",
-    "value": "ALL",
     "kind": "escreve"
    },
    {
@@ -93860,6 +93864,22 @@
    },
    {
     "file": "src/tests/spot/spotApi.test.ts",
+    "name": "pedidos por status (OrdersV1)"
+   },
+   {
+    "file": "src/tests/spot/spotApi.test.ts",
+    "name": "nao usa ALL: a API responde lista vazia sem erro"
+   },
+   {
+    "file": "src/tests/spot/spotApi.test.ts",
+    "name": "le a data no formato dia/mes/ano da SPOT"
+   },
+   {
+    "file": "src/tests/spot/spotApi.test.ts",
+    "name": "data vazia ou impossivel vira null, nunca erro de gravacao"
+   },
+   {
+    "file": "src/tests/spot/spotApi.test.ts",
     "name": "utilitários"
    },
    {
@@ -107529,9 +107549,6 @@
      "PROCESSING": [
       "escreve:supabase/functions/spot-api/index.ts"
      ],
-     "ALL": [
-      "escreve:supabase/functions/spot-api/index.ts"
-     ],
      "finalizada": [
       "compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql",
       "compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql",
@@ -119802,20 +119819,6 @@
     "where": [
      "escreve:supabase/functions/spot-api/index.ts",
      "filtra:supabase/functions/spot-api/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/spot-api/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `ALL` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/spot-api/index.ts"
     ]
    },
    {
@@ -154748,7 +154751,7 @@
   },
   "src/tests/spot/spotApi.test.ts": {
    "path": "src/tests/spot/spotApi.test.ts",
-   "lines": 263,
+   "lines": 285,
    "is_test": true,
    "errors": [
     "nao achei ",
@@ -154783,6 +154786,10 @@
     "readOrdersDetails",
     "lê a chave OrdersDetails (com S)",
     "aceita a grafia legada e payloads inválidos",
+    "pedidos por status (OrdersV1)",
+    "nao usa ALL: a API responde lista vazia sem erro",
+    "le a data no formato dia/mes/ano da SPOT",
+    "data vazia ou impossivel vira null, nunca erro de gravacao",
     "utilitários",
     "gera referências internas únicas",
     "monta URL de imagem a partir do SKU",
@@ -155949,7 +155956,7 @@
   },
   "supabase/functions/_shared/spot_api.ts": {
    "path": "supabase/functions/_shared/spot_api.ts",
-   "lines": 268,
+   "lines": 297,
    "exports": [
     "const SPOT_DAILY_LIMITS",
     "const SPOT_QUOTA_RESERVE",
@@ -155967,6 +155974,9 @@
     "function extractPriceTiers",
     "function priceForQuantity",
     "function readOrdersDetails",
+    "const SPOT_ORDER_STATUSES",
+    "const SPOT_ORDERS_PAGE",
+    "function parseSpotDate",
     "function buildInternalReference",
     "function spotProductImageUrl",
     "function chunk"
@@ -155974,10 +155984,20 @@
    "errors": [
     "chunk size must be > 0"
    ],
+   "enums": [
+    {
+     "name": "SPOT_ORDER_STATUSES",
+     "values": "\"WAITING_ART_WORK\", \"PROCESSING\", \"WAITING_STOCK\", \"PROCESSED\", \"PENDING_MOCKUP_APPROVAL\", \"INVOICED\", \"SHIPPED\", \"CANCELED\","
+    }
+   ],
    "params": [
     {
      "name": "SPOT_QUOTA_RESERVE",
      "value": "2"
+    },
+    {
+     "name": "SPOT_ORDERS_PAGE",
+     "value": "100"
     }
    ],
    "doc": "Helpers puros da integração com a API oficial SPOT / Stricker (https://ws.spotgifts.com.br/api/v1SSL/). Este módulo NÃO importa nada do runtime Deno de propósito: assim ele pode ser coberto por testes unitários com Vitest (ver src/tests/spot/spotApi.test.ts). Referência: API_SPOT_STRICKER_v2_1 — dad …",
@@ -161534,7 +161554,7 @@
   },
   "supabase/functions/spot-api/index.ts": {
    "path": "supabase/functions/spot-api/index.ts",
-   "lines": 598,
+   "lines": 610,
    "tables": [
     {
      "table": "tenants",
@@ -161667,11 +161687,6 @@
     {
      "field": "status",
      "value": "PROCESSING",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "ALL",
      "kind": "escreve"
     },
     {
@@ -166200,10 +166215,21 @@
   }
  },
  "git": {
-  "sha": "35685352e5a4af7dbf68f7a0745437a022545a08",
+  "sha": "ecbb91f1d78f7335be41d685fdb1d62ee743bff2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "ecbb91f",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(spot): espelho de pedidos da SPOT deixa de vir sempre vazio (#1245)",
+    "files": [
+     "src/tests/spot/spotApi.test.ts",
+     "supabase/functions/_shared/spot_api.ts",
+     "supabase/functions/spot-api/index.ts"
+    ]
+   },
    {
     "sha": "3568535",
     "date": "2026-12-15",
@@ -166568,15 +166594,6 @@
     "files": [
      "supabase/migrations/20261214191000_scanner_higiene_fecha_alerta_de_tabela_consertada.sql"
     ]
-   },
-   {
-    "sha": "6c6838d",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: um alerta por query lenta (hoje sao 6 abertos para a mesma query) (#1204)",
-    "files": [
-     "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -166645,19 +166662,19 @@
     2
    ],
    [
+    "src/tests/spot/spotApi.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/spot_api.ts",
+    1
+   ],
+   [
+    "supabase/functions/spot-api/index.ts",
+    1
+   ],
+   [
     "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/compra_emitida.sh",
-    1
-   ],
-   [
-    "supabase/tests/sql/compra_emitida.stub.sql",
     1
    ]
   ]

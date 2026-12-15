@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `35685352e5` · branch `main` · 2026-12-15 19:10 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ecbb91f1d7` · branch `main` · 2026-12-15 23:48 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -276,6 +276,7 @@
 | `ALLOWED_OPERATIONS` (TS) | "select" |  | `supabase/functions/_shared/external-bridge-allowlist.ts` |
 | `CanonicalLogLevel` (TS) | info \| warn \| error \| debug |  | `supabase/functions/_shared/logLevel.ts` |
 | `LogLevel` (TS) | info \| warn \| error \| debug |  | `supabase/functions/_shared/logger.ts` |
+| `SPOT_ORDER_STATUSES` (TS) | "WAITING_ART_WORK", "PROCESSING", "WAITING_STOCK", "PROCESSED", "PENDING_MOCKUP_APPROVAL", "INVOICED", "SHIPPED", "CANCELED", |  | `supabase/functions/_shared/spot_api.ts` |
 | `Role` (TS) | admin \| coordinator \| buyer \| approver \| viewer |  | `supabase/functions/_shared/xbz_auth.ts` |
 | `XBZ_PERMISSION_FLAGS` (TS) | "WebHabilitarAcessoPortal", "WebExibePreco", "WebExibeQuantidade", "WebIgnoraRestricoes", "WebConsultaProdutos", "WebConsultaPedidos", "WebExibePrecosPedidos", "WebCarrinhoInserir", "WebCarrinhoVisualizar", "WebPedidoEnviar", |  | `supabase/functions/_shared/xbz_client.ts` |
 | `MotivoAssinatura` (TS) | sem_segredo \| sem_assinatura \| carimbo_invalido \| fora_da_janela \| assinatura_invalida |  | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
@@ -390,8 +391,6 @@
 | status | valor `PENDENTE` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/types/legacyTypes.ts` |
 | status | valor `attempt` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts` |
 | status | valor `quota_blocked` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts`<br>`filtra:supabase/functions/spot-api/index.ts` |
-| status | valor `PROCESSING` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts` |
-| status | valor `ALL` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts` |
 | status | valor `finalizada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>`compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql` |
 | status | valor `succeeded` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260711183343_43dc2b31-4f1c-4e2d-bea9-1da967fe29e5.sql` |
 | status | valor `blocked` para `qualification_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/scorecard/supplierScorecardData.ts`<br>`compara:src/pages/portal-fornecedor/PortalFornecedor.tsx` |

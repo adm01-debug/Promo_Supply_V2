@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(spot): espelho de pedidos da SPOT deixa de vir sempre vazio (#1245)",
    "fix(compra-emitida): publicar ao abrir a OC e mandar o SKU do item (#1244)",
    "fix(eventos-inbox): id nao-uuid vira recusa de negocio em vez de 500 eterno (#1243)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1240)",
-   "fix(eventos-inbox): ocorrencia.aberta usa o segredo do destino supply (#1241)",
-   "feat(compras): ocorrencia de fornecedor aberta pelo Estoki retem o saldo da OC (RN-34, resgate do #1223) (#1233)"
+   "fix(eventos-inbox): ocorrencia.aberta usa o segredo do destino supply (#1241)"
   ]
  },
  "pr_template": null,

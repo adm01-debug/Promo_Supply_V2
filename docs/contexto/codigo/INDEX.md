@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `35685352e5a4af7dbf68f7a0745437a022545a08` (2026-12-15T15:58:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ecbb91f1d78f7335be41d685fdb1d62ee743bff2` (2026-12-15T20:24:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2265 |
 | arquivos_codigo | 1406 |
-| linhas_codigo | 260079 |
+| linhas_codigo | 260142 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -447,6 +447,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-15 `ecbb91f` fix(spot): espelho de pedidos da SPOT deixa de vir sempre vazio (#1245)
 - 2026-12-15 `3568535` fix(compra-emitida): publicar ao abrir a OC e mandar o SKU do item (#1244)
 - 2026-12-15 `7c86f00` fix(eventos-inbox): id nao-uuid vira recusa de negocio em vez de 500 eterno (#1243)
 - 2026-12-15 `633f2c2` chore(db): sincronizar types.ts com o banco [auto] (#1240)
@@ -461,7 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `46bce9c` fix(triagem): recusa triagem incompleta e nao aprova mais a OC (resgate do #1219) (#1231)
 - 2026-12-15 `c9acf16` chore(ci): trava a versao do kit promo-tarefas no Quality Gate (#1235)
 - 2026-12-15 `1d38096` feat(edges): despachante da outbox do kit -- compra e pagamento com HMAC, retry e fila morta (resgate do #1217) (#1234)
-- 2026-12-15 `0b8845b` chore(db): sincronizar types.ts com o banco (triagem ok, app_role diretor/assistente) (#1214)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
