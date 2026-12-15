@@ -220,14 +220,21 @@ jobs:
       # Node de scripts/, e a varredura de shell saiu quando scripts/db-audit/ deixou de existir.
       # Imagem sem os binarios do Postgres avisa e nao reprova: a prova nao e opcional, mas
       # derrubar todo PR do repo por mudanca de imagem de runner seria pior.
-      - name: Prova SQL do comprovante do fornecedor (RB-013)
+      # As provas SQL de `supabase/tests/sql/` sobem cluster Postgres descartavel cada uma;
+      # o passo roda TODAS as que existem (`*.sh`), para nenhuma nascer no disco sem CI --
+      # foi o que aconteceu com outbox_do_kit.sh (15/12) e prazo_aceite_por_fornecedor.sh (16/12).
+      - name: Provas SQL de banco (RB-013, outbox do kit, porta do prazo)
         run: |
           if [ -z "$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null)" ]; then
-            echo "::warning::Prova SQL do RB-013 nao executada: a imagem do runner nao tem os binarios do Postgres (initdb)"
-            echo "- RB-013 SQL: nao executado (sem initdb na imagem do runner)" >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Provas SQL de banco nao executadas: a imagem do runner nao tem os binarios do Postgres (initdb)"
+            echo "- SQL de banco: nao executado (sem initdb na imagem do runner)" >> "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          bash supabase/tests/sql/comprovante_fornecedor.sh
+          for prova in supabase/tests/sql/*.sh; do
+            echo "--- $prova"
+            bash "$prova"
+            echo "$prova: OK" >> "$GITHUB_STEP_SUMMARY"
+          done
 
   e2e-tests:
     name: End-to-End Tests (Playwright)
