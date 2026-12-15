@@ -20,7 +20,7 @@ import {
   type ModoEnvelope,
 } from './envelope.ts';
 import type { ModoAssinatura } from './assinatura.ts';
-import { json, lerPostAssinado, UUID } from './http.ts';
+import { json, lerPostAssinado, type LogErro, motivoDoErro, registradorDe, UUID } from './http.ts';
 
 export interface Envelope {
   evento_id: string;
@@ -188,7 +188,7 @@ export function criarHandlerDespachante(opts: {
   fila: FilaDeSaida;
   segredoDe: (nomeEnv: string) => string | undefined;
   fetch?: typeof fetch;
-  logErro?: (...args: unknown[]) => void;
+  logErro?: LogErro;
 }): (req: Request) => Promise<Response> {
   return async (req) => {
     if (req.method !== 'POST') return json({ erro: 'metodo_nao_permitido' }, 405);
@@ -197,7 +197,7 @@ export function criarHandlerDespachante(opts: {
     try {
       return json({ ok: true, ...(await despacharLote({ fila: opts.fila, segredoDe: opts.segredoDe, fetch: opts.fetch })) });
     } catch (erro) {
-      (opts.logErro ?? console.error)('eventos-despachante: falha', erro);
+      registradorDe(opts.logErro)('eventos-despachante: falha', motivoDoErro(erro));
       return json({ erro: 'falha_interna' }, 500);
     }
   };
@@ -230,7 +230,7 @@ export function criarHandlerRecebedor(opts: {
   /** 'transicao' aceita também quem assina só o corpo, sem carimbo; padrão 'estrito'. */
   modoAssinatura?: ModoAssinatura;
   agoraMs?: () => number;
-  logErro?: (...args: unknown[]) => void;
+  logErro?: LogErro;
 }): (req: Request) => Promise<Response> {
   return async (req) => {
     const lido = await lerPostAssinado(req, opts.segredos, opts.agoraMs?.(), opts.modoAssinatura);
@@ -248,7 +248,7 @@ export function criarHandlerRecebedor(opts: {
     // conferência do contrato e entra em `ids` só na hora de gravar.
     const modo = opts.modoContrato ?? 'off';
     if (modo !== 'off') {
-      const log = opts.logErro ?? console.error;
+      const log = registradorDe(opts.logErro);
       const e = r.envelope;
       let conferencia: { ok: boolean; erros: string[] } | null = null;
       try {
@@ -270,7 +270,7 @@ export function criarHandlerRecebedor(opts: {
       const novo = await opts.caixa.receber(r.envelope);
       return json({ ok: true, repetido: !novo });
     } catch (erro) {
-      (opts.logErro ?? console.error)('eventos-inbox: falha', r.envelope.evento_id, erro);
+      registradorDe(opts.logErro)('eventos-inbox: falha', r.envelope.tipo, r.envelope.evento_id, motivoDoErro(erro));
       return json({ erro: 'falha_ao_receber' }, 500);
     }
   };

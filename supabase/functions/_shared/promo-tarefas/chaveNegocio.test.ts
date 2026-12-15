@@ -99,6 +99,23 @@ Deno.test('venda: reenvio do mesmo gatilho repete a chave', () => {
   assertEquals(conferirChaveNegocio('pedido.criado', 1, chaveVenda('4471')), null);
 });
 
+Deno.test('tarefa: cada versao do dono e um fato; o atraso e um por dia', () => {
+  const ID = PEDIDO;
+  for (const tipo of ['tarefa.concluida', 'tarefa.cancelada']) {
+    assertEquals(formatoDaChave(tipo, 2), 'tarefa:{id}:v{versao}');
+    assertEquals(conferirChaveNegocio(tipo, 2, `tarefa:${ID}:v7`), null);
+    // sem a versao, concluir de novo depois de reabrir seria engolido
+    assertEquals(conferirChaveNegocio(tipo, 2, `tarefa:${ID}`), 'chave_fora_do_formato:tarefa:{id}:v{versao}');
+    assertEquals(conferirChaveNegocio(tipo, 2, `tarefa:${ID}:vsete`), 'chave_fora_do_formato:tarefa:{id}:v{versao}');
+  }
+  assertEquals(conferirChaveNegocio('tarefa.reaberta', 1, `tarefa:${ID}:v8`), null);
+  assertEquals(formatoDaChave('tarefa.atrasada', 1), 'tarefa:{id}:atraso:{dia}');
+  assertEquals(conferirChaveNegocio('tarefa.atrasada', 1, `tarefa:${ID}:atraso:2026-12-28`), null);
+  assertEquals(conferirChaveNegocio('tarefa.atrasada', 1, `tarefa:${ID}:atraso`), 'chave_fora_do_formato:tarefa:{id}:atraso:{dia}');
+  // a v1 de tarefa.concluida continua sem formato declarado
+  assertEquals(formatoDaChave('tarefa.concluida', 1), undefined);
+});
+
 // --- recusas ------------------------------------------------------------------
 
 Deno.test('chave ausente ou vazia é recusada', () => {

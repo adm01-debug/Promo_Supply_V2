@@ -15,9 +15,9 @@ function erro(r: { erros: string[] }): string {
   return r.erros.join(' | ');
 }
 
-Deno.test('o registro tem os 35 contratos da espinha e dos acrescimos', () => {
+Deno.test('o registro tem os 48 contratos da espinha e dos acrescimos', () => {
   const tipos = tiposRegistrados();
-  assertEquals(tipos.length, 35);
+  assertEquals(tipos.length, 48);   // 35 v1 + concluida v2, cancelada v2, reaberta v1, atrasada v1, compra.emitida v2, singu.carteira.transferida v1, tarefa.aviso v1, tarefa.solicitada v1
   for (
     const t of [
       'orcamento.criado', 'pedido.criado', 'os.aberta', 'os.fechada', 'compra.emitida',
@@ -35,6 +35,8 @@ Deno.test('o registro tem os 35 contratos da espinha e dos acrescimos', () => {
       // cadastro de pessoa do DP V3 (evento 39) e chave PIX do fornecedor no Singu
       'colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado',
       'fornecedor.chave_pix.validada', 'fornecedor.chave_pix.bloqueada',
+      // ponte tarefa -> Task_Gifts_V2 (pontos) e Zapp, direto do dono (0.15.0)
+      'tarefa.reaberta', 'tarefa.atrasada',
     ]
   ) {
     assert(tipos.includes(t), `faltou ${t} no registro`);
@@ -611,4 +613,192 @@ Deno.test('fornecedor.chave_pix.bloqueada: bloqueio sem motivo reprova', () => {
   });
   assertEquals(r.ok, false);
   assert(erro(r).includes('motivo_bloqueio'), erro(r));
+});
+
+// -----------------------------------------------------------------------------
+// Ponte tarefa -> Task_Gifts_V2 (pontos) e Zapp, direto do sistema dono (0.15.0).
+// Payloads transcritos de sql/promo_tarefas_modelo.sql (tarefas_publicar_ponte e
+// tarefas_varrer_atrasos), que usa jsonb_strip_nulls: opcional sem valor vem AUSENTE.
+// O mesmo produtor roda contra Postgres em edge/testes/ponte.test.ts.
+// -----------------------------------------------------------------------------
+const TAREFA_IDS = { tarefa_dono_id: UUID_A, dp_colaborador_id: UUID_B };
+const TAREFA_BASE = { sistema_dono: 'finance', versao_dono: 3, titulo: 'Pagar fornecedor', tipo: 'pagar_fornecedor' };
+const TAREFA_CONCLUIDA = {
+  ids: TAREFA_IDS,
+  dados: {
+    ...TAREFA_BASE, concluida_em: AGORA, prazo: '2026-12-10T20:00:00Z',
+    responsavel_colaborador_id: UUID_B, atraso_horas_uteis: 8, regra_id: UUID_A,
+  },
+};
+
+Deno.test('tarefa.concluida v2 e tarefa.cancelada v2: o payload da ponte passa', () => {
+  assertEquals(registroDo('tarefa.concluida', 2)?.destinos, ['Task_Gifts_V2', 'Zapp_Web_V2']);
+  const c = validarContrato('tarefa.concluida', 2, TAREFA_CONCLUIDA);
+  assertEquals(c.ok, true, erro(c));
+  const x = validarContrato('tarefa.cancelada', 2, {
+    ids: TAREFA_IDS,
+    dados: { ...TAREFA_CONCLUIDA.dados, motivo_cancelamento: 'fornecedor desistiu' },
+  });
+  assertEquals(x.ok, true, erro(x));
+});
+
+Deno.test('tarefa.concluida v2: sem prazo, sem responsavel e sem atraso tambem passa (ninguem pontua)', () => {
+  const r = validarContrato('tarefa.concluida', 2, {
+    ids: { tarefa_dono_id: UUID_A },
+    dados: { ...TAREFA_BASE, concluida_em: AGORA },
+  });
+  assertEquals(r.ok, true, erro(r));
+});
+
+Deno.test('tarefa.concluida v2: sem concluida_em, sem tipo ou com atraso negativo reprova', () => {
+  for (const campo of ['concluida_em', 'tipo', 'sistema_dono', 'versao_dono', 'titulo']) {
+    const dados: Record<string, unknown> = { ...TAREFA_CONCLUIDA.dados };
+    delete dados[campo];
+    const r = validarContrato('tarefa.concluida', 2, { ids: TAREFA_IDS, dados });
+    assertEquals(r.ok, false, campo);
+    assert(erro(r).includes(campo), erro(r));
+  }
+  const neg = validarContrato('tarefa.concluida', 2, { ids: TAREFA_IDS, dados: { ...TAREFA_CONCLUIDA.dados, atraso_horas_uteis: -1 } });
+  assertEquals(neg.ok, false);
+  assert(erro(neg).includes('atraso_horas_uteis'), erro(neg));
+  // required = nao-nulo: concluida_em null nao vale
+  const nulo = validarContrato('tarefa.cancelada', 2, { ids: TAREFA_IDS, dados: { ...TAREFA_CONCLUIDA.dados, concluida_em: null } });
+  assertEquals(nulo.ok, false);
+});
+
+Deno.test('tarefa.concluida v2: sem tarefa_dono_id ou com id fora do contrato reprova', () => {
+  const sem = validarContrato('tarefa.concluida', 2, { ids: { dp_colaborador_id: UUID_B }, dados: TAREFA_CONCLUIDA.dados });
+  assertEquals(sem.ok, false);
+  assert(erro(sem).includes('tarefa_dono_id'), erro(sem));
+  const fora = validarContrato('tarefa.concluida', 2, { ids: { ...TAREFA_IDS, champions_pedido_id: UUID_A }, dados: TAREFA_CONCLUIDA.dados });
+  assertEquals(fora.ok, false);
+  assert(erro(fora).includes('champions_pedido_id'), erro(fora));
+});
+
+Deno.test('tarefa.concluida v1 continua aceitando o formato antigo (v1 intocada)', () => {
+  const r = validarContrato('tarefa.concluida', 1, {
+    ids: { tarefa_dono_id: 'T-1', champions_pedido_id: UUID_A },
+    dados: { sistema_dono: 'finance', versao_dono: 1, titulo: 'Pagar fornecedor' },
+  });
+  assertEquals(r.ok, true, erro(r));
+});
+
+Deno.test('tarefa.reaberta v1: passa com status_anterior done/cancelled e reprova fora disso', () => {
+  const dados = { ...TAREFA_BASE, reaberta_em: AGORA, status_anterior: 'done', responsavel_colaborador_id: UUID_B };
+  const ok = validarContrato('tarefa.reaberta', 1, { ids: TAREFA_IDS, dados });
+  assertEquals(ok.ok, true, erro(ok));
+  const ruim = validarContrato('tarefa.reaberta', 1, { ids: TAREFA_IDS, dados: { ...dados, status_anterior: 'doing' } });
+  assertEquals(ruim.ok, false);
+  assert(erro(ruim).includes('status_anterior'), erro(ruim));
+  const semData = validarContrato('tarefa.reaberta', 1, { ids: TAREFA_IDS, dados: { ...dados, reaberta_em: undefined } });
+  assertEquals(semData.ok, false);
+  assert(erro(semData).includes('reaberta_em'), erro(semData));
+});
+
+const TAREFA_ATRASADA = {
+  ids: TAREFA_IDS,
+  dados: {
+    ...TAREFA_BASE, prazo: '2026-12-24T20:00:00Z', dia: '2026-12-28T03:00:00Z',
+    dias_uteis_atraso: 1, atraso_horas_uteis: 1.25, responsavel_colaborador_id: UUID_B,
+  },
+};
+
+Deno.test('tarefa.atrasada v1: o payload da varredura diaria passa', () => {
+  assertEquals(registroDo('tarefa.atrasada', 1)?.chave_negocio, 'tarefa:{id}:atraso:{dia}');
+  const r = validarContrato('tarefa.atrasada', 1, TAREFA_ATRASADA);
+  assertEquals(r.ok, true, erro(r));
+});
+
+Deno.test('tarefa.atrasada v1: sem prazo, sem dia ou com dias_uteis_atraso 0 ou fracionado reprova', () => {
+  for (const campo of ['prazo', 'dia', 'dias_uteis_atraso', 'atraso_horas_uteis']) {
+    const dados: Record<string, unknown> = { ...TAREFA_ATRASADA.dados };
+    delete dados[campo];
+    const r = validarContrato('tarefa.atrasada', 1, { ids: TAREFA_IDS, dados });
+    assertEquals(r.ok, false, campo);
+    assert(erro(r).includes(campo), erro(r));
+  }
+  for (const dias of [0, 1.5]) {
+    const r = validarContrato('tarefa.atrasada', 1, { ids: TAREFA_IDS, dados: { ...TAREFA_ATRASADA.dados, dias_uteis_atraso: dias } });
+    assertEquals(r.ok, false, String(dias));
+    assert(erro(r).includes('dias_uteis_atraso'), erro(r));
+  }
+  const data = validarContrato('tarefa.atrasada', 1, { ids: TAREFA_IDS, dados: { ...TAREFA_ATRASADA.dados, dia: '28/12/2026' } });
+  assertEquals(data.ok, false);
+});
+
+// --- 0.19.7: Fator X nos pedidos, item estruturado, feriado alterado e sinal de fechamento ---
+Deno.test('pedido.formalizado e pedido.cancelado vao tambem ao Fator X; SDR de origem e opcional', () => {
+  for (const tipo of ['pedido.formalizado', 'pedido.cancelado']) {
+    assert(registroDo(tipo, 1)!.destinos.includes('Fator_X_V2'), tipo);
+  }
+  const base = {
+    ids: { champions_pedido_id: UUID_A, singu_empresa_id: UUID_A, singu_contato_id: UUID_B, dp_colaborador_id: UUID_A },
+    dados: { numero: 'PED-1001', formalizado_em: AGORA, meio: 'email_link' },
+  };
+  assertEquals(validarContrato('pedido.formalizado', 1, base).ok, true);
+  const comSdr = validarContrato('pedido.formalizado', 1, { ...base, ids: { ...base.ids, dp_sdr_colaborador_id: UUID_B } });
+  assertEquals(comSdr.ok, true, erro(comSdr));
+});
+
+Deno.test('pedido.criado: item com gifts_item_id e personalizacoes passa; sem eles continua passando', () => {
+  assertEquals(validarContrato('pedido.criado', 1, PEDIDO_CRIADO).ok, true);
+  const item = {
+    ...PEDIDO_CRIADO.dados.item, gifts_item_id: UUID_A, gifts_variante_id: UUID_B,
+    personalizacoes: [{ gifts_tecnica_id: UUID_A, gifts_area_id: UUID_A, quantidade: 100 }],
+  };
+  const r = validarContrato('pedido.criado', 1, { ...PEDIDO_CRIADO, dados: { ...PEDIDO_CRIADO.dados, item } });
+  assertEquals(r.ok, true, erro(r));
+  const texto = validarContrato('pedido.criado', 1, {
+    ...PEDIDO_CRIADO, dados: { ...PEDIDO_CRIADO.dados, item: { ...item, personalizacoes: ['laser + silk'] } },
+  });
+  assertEquals(texto.ok, false);
+});
+
+Deno.test('calendario.feriado.alterado: mesmo formato do criado, do DP para os mesmos destinos', () => {
+  assertEquals(registroDo('calendario.feriado.alterado', 1)!.destinos, registroDo('calendario.feriado.criado', 1)!.destinos);
+  const ok = validarContrato('calendario.feriado.alterado', 1, {
+    ids: { dp_feriado_id: UUID_A }, dados: { data: '2026-12-25', nome: 'Natal', origem: 'nacional' },
+  });
+  assertEquals(ok.ok, true, erro(ok));
+  assertEquals(validarContrato('calendario.feriado.alterado', 1, { ids: {}, dados: { data: '2026-12-25' } }).ok, false);
+});
+
+Deno.test('cliente.sinalizou_fechamento: so ids e gatilho; texto, telefone ou nome reprovam', () => {
+  const sinal = {
+    ids: { zapp_mensagem_id: UUID_A, zapp_conversa_id: UUID_B, zapp_conexao_id: UUID_A },
+    dados: { gatilho: 'quero_fechar', recebido_em: AGORA },
+  };
+  const r = validarContrato('cliente.sinalizou_fechamento', 1, sinal);
+  assertEquals(r.ok, true, erro(r));
+  assertEquals(registroDo('cliente.sinalizou_fechamento', 1)!.destinos, ['Promo_Champions_V2.1']);
+  for (const extra of ['texto', 'telefone', 'nome']) {
+    const ruim = validarContrato('cliente.sinalizou_fechamento', 1, { ...sinal, dados: { ...sinal.dados, [extra]: 'x' } });
+    assertEquals(ruim.ok, false, extra);
+  }
+  const semConexao = validarContrato('cliente.sinalizou_fechamento', 1, {
+    ...sinal, ids: { zapp_mensagem_id: UUID_A, zapp_conversa_id: UUID_B },
+  });
+  assertEquals(semConexao.ok, false);
+});
+
+// --- 0.19.9: frete final (politica de frete ao cliente) ---
+Deno.test('frete_final.apurado: Loggi avisa o Champions do estimado x real por pedido, em numero', () => {
+  assertEquals(registroDo('frete_final.apurado', 1)!.dono, 'Loggi_Flow_V2');
+  assertEquals(registroDo('frete_final.apurado', 1)!.destinos, ['Promo_Champions_V2.1']);
+  const frete = {
+    ids: { champions_pedido_id: UUID_A },
+    dados: { frete_estimado: 180, frete_real: 152.4, diferenca: -27.6, apurado_em: AGORA },
+  };
+  const r = validarContrato('frete_final.apurado', 1, frete);
+  assertEquals(r.ok, true, erro(r));
+  const semPedido = validarContrato('frete_final.apurado', 1, { ...frete, ids: { loggi_entrega_id: UUID_B } });
+  assertEquals(semPedido.ok, false);
+  const semDiferenca = validarContrato('frete_final.apurado', 1, {
+    ...frete, dados: { frete_estimado: 180, frete_real: 152.4, apurado_em: AGORA },
+  });
+  assertEquals(semDiferenca.ok, false);
+  const texto = validarContrato('frete_final.apurado', 1, { ...frete, dados: { ...frete.dados, frete_real: 'R$ 152,40' } });
+  assertEquals(texto.ok, false);
+  const idSolto = validarContrato('frete_final.apurado', 1, { ...frete, ids: { ...frete.ids, endereco: 'x' } });
+  assertEquals(idSolto.ok, false);
 });
