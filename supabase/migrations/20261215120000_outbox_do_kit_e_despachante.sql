@@ -522,12 +522,18 @@ BEGIN
     RAISE EXCEPTION 'outbox do kit: emissor ainda escreve em integration_outbox';
   END IF;
 
+  -- Dois publicam (compra e pagamento); o terceiro e' o gatilho de entrega, que
+  -- so consulta a outbox antes de chamar o registrador.
   IF (SELECT count(*) FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
        WHERE n.nspname = 'public'
-         AND p.proname IN ('publicar_compra_emitida', 'registrar_pedido_pagamento',
-                           'auto_create_pagamento_on_delivery')
-         AND p.prosrc LIKE '%eventos_publicar%') <> 3 THEN
+         AND p.proname IN ('publicar_compra_emitida', 'registrar_pedido_pagamento')
+         AND p.prosrc LIKE '%eventos_publicar%') <> 2 THEN
     RAISE EXCEPTION 'outbox do kit: emissor que nao publica pelo kit';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+                  WHERE n.nspname = 'public' AND p.proname = 'auto_create_pagamento_on_delivery'
+                    AND p.prosrc LIKE '%public.outbox%') THEN
+    RAISE EXCEPTION 'outbox do kit: gatilho de entrega nao consulta a outbox';
   END IF;
 
   SELECT j.command INTO v_job FROM cron.job j WHERE j.jobname = 'eventos-despachante-1min';
