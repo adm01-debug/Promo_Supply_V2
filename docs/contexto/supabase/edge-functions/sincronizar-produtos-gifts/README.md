@@ -4,7 +4,7 @@
 |---|---|
 | nome | sincronizar-produtos-gifts |
 | status | ACTIVE |
-| versão | 30 |
+| versão | 31 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts |
 | import_map |  |

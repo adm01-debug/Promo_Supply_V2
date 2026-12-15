@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-15 13:15 UTC
+
+- **edge functions** alterado (48): `admin-usuarios`, `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-approval-escalations`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `cotacao-followup-request`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `eventos-despachante`, `eventos-inbox`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `health-dashboard`, `maintain-partitions`, `migrate-storage-paths`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `security-event`, `send-push-notification`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `spot-proxy`, `system-simulation` … (+8)
+
 ## 2026-12-15 12:21 UTC
 
 - **colunas** adicionado (18): `public.pagamentos.parcela_retida_em`, `public.pedido_ocorrencias.aberta_em`, `public.pedido_ocorrencias.champions_item_id`, `public.pedido_ocorrencias.champions_pedido_id`, `public.pedido_ocorrencias.detalhes`, `public.pedido_ocorrencias.evento_id`, `public.pedido_ocorrencias.id`, `public.pedido_ocorrencias.motivo`, `public.pedido_ocorrencias.ocorrencia_id`, `public.pedido_ocorrencias.origem`, `public.pedido_ocorrencias.pedido_id`, `public.pedido_ocorrencias.quantidade_divergente`, `public.pedido_ocorrencias.recebida_em`, `public.pedido_ocorrencias.resolucao`, `public.pedido_ocorrencias.resolvida_em`, `public.pedido_ocorrencias.resolvida_por`, `public.pedido_ocorrencias.singu_fornecedor_id`, `public.pedido_ocorrencias.tenant_id`
