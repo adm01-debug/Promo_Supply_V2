@@ -163,6 +163,9 @@ Deno.serve(criarRoteadorDeEventos({
     }),
     'triagem.ok': criarHandlerTriagemOk({ segredos: segredosEstoki, banco: bancoTriagem }),
     'pedido.prazo_iniciado': criarHandlerPrazoIniciado({ segredos: segredosFinance, banco: bancoPrazo }),
-    'ocorrencia.aberta': criarHandlerOcorrenciaAberta({ segredos: segredosEstoki, banco: bancoOcorrencia }),
+    // destino `supply` do Estoki (o mesmo de `pedido.prazo_iniciado`), como diz ocorrenciaAberta.ts:
+    // usar segredosEstoki aqui fazia o evento morrer em 401 sem a variavel PROMO_EVENTOS_SUPPLY_ESTOKI.
+    'ocorrencia.aberta': criarHandlerOcorrenciaAberta({ segredos: segredosFinance, banco: bancoOcorrencia }),
   },
 }));
+
