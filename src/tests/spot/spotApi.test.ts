@@ -345,7 +345,7 @@ describe('upsertBatchedSpotPedidos', () => {
     expect(db.store.get('A')!.internal_reference).toBe('REF-1');
     expect(db.store.get('B')!.internal_reference).toBeNull();
     expect(db.store.get('C')!.internal_reference).toBe('REF-2');
-    expect(logger.warns.at(-1)).toContain('1 pedido(s) ficaram sem');
+    expect(logger.warns[logger.warns.length - 1]).toContain('1 pedido(s) ficaram sem');
   });
 
   it('conflito de spot_order_id que nao seja de referencia continua estourando', async () => {
