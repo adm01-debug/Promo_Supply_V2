@@ -1,9 +1,9 @@
 import React, { useState, useEffect, createContext, useContext, useCallback } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { 
-  Eye, 
-  EyeOff, 
-  Volume2, 
+import {
+  Eye,
+  EyeOff,
+  Volume2,
   ZoomIn,
   ZoomOut,
   Type,
