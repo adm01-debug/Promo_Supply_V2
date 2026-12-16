@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(pagamentos): comprovante de parcela pendente deixa de ser recusado (#1251)",
    "fix(secdef): revoga authenticated de registrar_prazo_prometido e fecha o drift (#1249)",
    "fix(cron): resgata em migration o reparo que tirou o uuid literal dos jobs de sincronizacao (#1247)",
    "fix(spot): pedido refeito com a mesma referência deixa de travar o espelho (#1246)",
-   "fix(spot): espelho de pedidos da SPOT deixa de vir sempre vazio (#1245)",
-   "fix(compra-emitida): publicar ao abrir a OC e mandar o SKU do item (#1244)"
+   "fix(spot): espelho de pedidos da SPOT deixa de vir sempre vazio (#1245)"
   ]
  },
  "pr_template": null,

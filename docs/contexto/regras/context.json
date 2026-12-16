@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "145c05799bc49c37fcb37c4778370de55f73cd7a",
+  "sha": "0d760115b518b8e2d388121c3717c9b259acfba7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-16 13:16 UTC",
-  "files_total": 2271,
-  "code_files": 2074,
-  "code_lines": 333044,
+  "generated_at": "2026-12-16 21:06 UTC",
+  "files_total": 2275,
+  "code_files": 2077,
+  "code_lines": 333380,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "97140771448edb3b",
+ "facts_hash": "7f92931244a2e172",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 708,
-   ".sql": 667,
+   ".sql": 670,
    ".tsx": 617,
    ".mjs": 74,
    ".py": 5,
@@ -24119,6 +24119,32 @@
      "v_status"
     ]
    },
+   "registrar_pagamento_efetuado": {
+    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE c_prefixo constant text := 'pagamento.efetuado:'; v_ped record; v_pag record; v_comp record; v_id uuid; v_chave text := p_dados ->> 'idempotency_key'; v_parcela_chave text; BEGIN INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) VALUES (p_evento_id, 'pagamento.efetuado', p_origem, p_ocorrido_em, COALESCE(p_ids, '{}'::jsonb), COALESCE(p_dados, '{}'::jsonb)) ON CONFLICT (evento_id) DO NOTHING; IF NOT FOUND THEN SELECT c.* INTO v_comp FROM public.comprovantes_fornecedor c WHERE c.evento_id = p_evento_id; RETURN jsonb_build_object( 'repetido', true, 'comprovante_id', v_comp.id, 'pedido_id', v_comp.pedido_id, 'tenant_id', v_comp.tenant_id, 'envio_status', …",
+    "raises": [
+     "pedido_desconhecido: OC % nao existe no Supply.",
+     "parcela_desconhecida: idempotency_key fora do padrao pagamento.efetuado:<parcela>.",
+     "parcela_desconhecida: a OC % nao tem a parcela %.",
+     "pagamento_divergente: supply_pagamento_id nao e o da parcela %.",
+     "pagamento_divergente: parcela do evento difere da parcela % da OC."
+    ],
+    "tables": [
+     "comprovantes_fornecedor",
+     "evento_inbox",
+     "pagamentos",
+     "pedidos",
+     "v_comp",
+     "v_id",
+     "v_pag",
+     "v_ped"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -24144,24 +24170,24 @@
     ]
    },
    "dados": {
-    "args": "p_oc text, p_parcela int, p_total int, p_valor numeric DEFAULT 987.65",
+    "args": "p_parcela int",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "src": "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT jsonb_build_object( 'idempotency_key', 'pagamento.efetuado:' || pg_temp.u(p_oc) || ':' || p_parcela, 'parcela', p_parcela, 'total_parcelas', p_total, 'valor', p_valor, 'valor_solicitado', 1000, 'moeda', 'BRL', 'data_pagamento', '2031-01-09', 'meio', 'pix')",
+    "body": "SELECT jsonb_build_object( 'idempotency_key', 'pagamento.efetuado:' || pg_temp.u('oc1') || ':' || p_parcela, 'parcela', p_parcela, 'total_parcelas', 3, 'valor', 1000, 'valor_solicitado', 1000, 'moeda', 'BRL', 'data_pagamento', '2031-01-09', 'meio', 'pix')",
     "raises": [],
     "tables": []
    },
    "ids": {
-    "args": "p_oc text, p_pag text DEFAULT NULL",
+    "args": "",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "src": "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT jsonb_strip_nulls(jsonb_build_object( 'supply_pedido_compra_id', pg_temp.u(p_oc), 'supply_pagamento_id', pg_temp.u(p_pag), 'finance_conta_pagar_id', pg_temp.u('fin_cp'), 'finance_transferencia_id', pg_temp.u('fin_tr')))",
+    "body": "SELECT jsonb_build_object('supply_pedido_compra_id', pg_temp.u('oc1'), 'finance_conta_pagar_id', pg_temp.u('fin_cp'), 'finance_transferencia_id', pg_temp.u('fin_tr'))",
     "raises": [],
     "tables": []
    },
@@ -24435,17 +24461,6 @@
     "tables": []
    },
    "registrar_ocorrencia_aberta": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "registrar_pagamento_efetuado": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -29510,6 +29525,7 @@
    "supabase/migrations/20261216100100_baseline_secdef_aceita_6_funcoes_auditadas.sql",
    "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
    "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
+   "supabase/migrations/20261219130000_comprovante_de_parcela_pendente.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -29615,10 +29631,12 @@
    "supabase/rollbacks/20261216100000_revert_revoga_authenticated_registrar_prazo_prometido.sql",
    "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
    "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
+   "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql",
    "supabase/tests/sql/compra_emitida.stub.sql",
    "supabase/tests/sql/compra_emitida.test.sql",
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "supabase/tests/sql/comprovante_fornecedor.test.sql",
+   "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
    "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
    "supabase/tests/sql/ocorrencia_ids_nao_uuid.test.sql",
    "supabase/tests/sql/outbox_do_kit.stub.sql",
@@ -36325,6 +36343,22 @@
    },
    {
     "kind": "grant",
+    "privs": "all",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/comprovante_parcela_pendente.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_temp",
+    "objkind": "functions",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/comprovante_parcela_pendente.test.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "execute",
     "object": "auth.uid",
     "objkind": "function",
@@ -36811,6 +36845,31 @@
     "function": "registrar_triagem_ok",
     "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
     "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pedido_desconhecido: OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "parcela_desconhecida: idempotency_key fora do padrao pagamento.efetuado:<parcela>.",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "parcela_desconhecida: a OC % nao tem a parcela %.",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pagamento_divergente: supply_pagamento_id nao e o da parcela %.",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pagamento_divergente: parcela do evento difere da parcela % da OC.",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
    },
    {
     "function": "espera_excecao",
@@ -42790,8 +42849,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 528,
-   "lines": 60326,
+   "files": 529,
+   "lines": 60468,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42882,8 +42941,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 105,
-   "lines": 8316,
+   "files": 106,
+   "lines": 8430,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42974,8 +43033,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 14,
-   "lines": 2281,
+   "files": 15,
+   "lines": 2361,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42986,6 +43045,7 @@
     "supabase/tests/sql/compra_emitida.test.sql",
     "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
     "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
     "supabase/tests/sql/ocorrencia_ids_nao_uuid.test.sql",
     "supabase/tests/sql/outbox_do_kit.stub.sql",
@@ -104342,6 +104402,32 @@
      "v_status"
     ]
    },
+   "registrar_pagamento_efetuado": {
+    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE c_prefixo constant text := 'pagamento.efetuado:'; v_ped record; v_pag record; v_comp record; v_id uuid; v_chave text := p_dados ->> 'idempotency_key'; v_parcela_chave text; BEGIN INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) VALUES (p_evento_id, 'pagamento.efetuado', p_origem, p_ocorrido_em, COALESCE(p_ids, '{}'::jsonb), COALESCE(p_dados, '{}'::jsonb)) ON CONFLICT (evento_id) DO NOTHING; IF NOT FOUND THEN SELECT c.* INTO v_comp FROM public.comprovantes_fornecedor c WHERE c.evento_id = p_evento_id; RETURN jsonb_build_object( 'repetido', true, 'comprovante_id', v_comp.id, 'pedido_id', v_comp.pedido_id, 'tenant_id', v_comp.tenant_id, 'envio_status', …",
+    "raises": [
+     "pedido_desconhecido: OC % nao existe no Supply.",
+     "parcela_desconhecida: idempotency_key fora do padrao pagamento.efetuado:<parcela>.",
+     "parcela_desconhecida: a OC % nao tem a parcela %.",
+     "pagamento_divergente: supply_pagamento_id nao e o da parcela %.",
+     "pagamento_divergente: parcela do evento difere da parcela % da OC."
+    ],
+    "tables": [
+     "comprovantes_fornecedor",
+     "evento_inbox",
+     "pagamentos",
+     "pedidos",
+     "v_comp",
+     "v_id",
+     "v_pag",
+     "v_ped"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -104367,24 +104453,24 @@
     ]
    },
    "dados": {
-    "args": "p_oc text, p_parcela int, p_total int, p_valor numeric DEFAULT 987.65",
+    "args": "p_parcela int",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "src": "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT jsonb_build_object( 'idempotency_key', 'pagamento.efetuado:' || pg_temp.u(p_oc) || ':' || p_parcela, 'parcela', p_parcela, 'total_parcelas', p_total, 'valor', p_valor, 'valor_solicitado', 1000, 'moeda', 'BRL', 'data_pagamento', '2031-01-09', 'meio', 'pix')",
+    "body": "SELECT jsonb_build_object( 'idempotency_key', 'pagamento.efetuado:' || pg_temp.u('oc1') || ':' || p_parcela, 'parcela', p_parcela, 'total_parcelas', 3, 'valor', 1000, 'valor_solicitado', 1000, 'moeda', 'BRL', 'data_pagamento', '2031-01-09', 'meio', 'pix')",
     "raises": [],
     "tables": []
    },
    "ids": {
-    "args": "p_oc text, p_pag text DEFAULT NULL",
+    "args": "",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/sql/comprovante_fornecedor.test.sql",
+    "src": "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT jsonb_strip_nulls(jsonb_build_object( 'supply_pedido_compra_id', pg_temp.u(p_oc), 'supply_pagamento_id', pg_temp.u(p_pag), 'finance_conta_pagar_id', pg_temp.u('fin_cp'), 'finance_transferencia_id', pg_temp.u('fin_tr')))",
+    "body": "SELECT jsonb_build_object('supply_pedido_compra_id', pg_temp.u('oc1'), 'finance_conta_pagar_id', pg_temp.u('fin_cp'), 'finance_transferencia_id', pg_temp.u('fin_tr'))",
     "raises": [],
     "tables": []
    },
@@ -104658,17 +104744,6 @@
     "tables": []
    },
    "registrar_ocorrencia_aberta": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "registrar_pagamento_efetuado": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -105327,6 +105402,31 @@
     "function": "registrar_triagem_ok",
     "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
     "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pedido_desconhecido: OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "parcela_desconhecida: idempotency_key fora do padrao pagamento.efetuado:<parcela>.",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "parcela_desconhecida: a OC % nao tem a parcela %.",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pagamento_divergente: supply_pagamento_id nao e o da parcela %.",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pagamento_divergente: parcela do evento difere da parcela % da OC.",
+    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
    },
    {
     "function": "espera_excecao",
@@ -117386,6 +117486,22 @@
     "objkind": "functions",
     "roles": "PUBLIC",
     "src": "supabase/tests/sql/comprovante_fornecedor.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "_fx",
+    "objkind": "table",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/comprovante_parcela_pendente.test.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "pg_temp",
+    "objkind": "functions",
+    "roles": "PUBLIC",
+    "src": "supabase/tests/sql/comprovante_parcela_pendente.test.sql"
    },
    {
     "kind": "grant",
@@ -165435,6 +165551,10 @@
    "path": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
    "lines": 289
   },
+  "supabase/migrations/20261219130000_comprovante_de_parcela_pendente.sql": {
+   "path": "supabase/migrations/20261219130000_comprovante_de_parcela_pendente.sql",
+   "lines": 142
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -165989,6 +166109,10 @@
    "path": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
    "lines": 211
   },
+  "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql": {
+   "path": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql",
+   "lines": 114
+  },
   "supabase/tests/sql/compra_emitida.stub.sql": {
    "path": "supabase/tests/sql/compra_emitida.stub.sql",
    "lines": 111,
@@ -166007,6 +166131,11 @@
   "supabase/tests/sql/comprovante_fornecedor.test.sql": {
    "path": "supabase/tests/sql/comprovante_fornecedor.test.sql",
    "lines": 318,
+   "is_test": true
+  },
+  "supabase/tests/sql/comprovante_parcela_pendente.test.sql": {
+   "path": "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
+   "lines": 80,
    "is_test": true
   },
   "supabase/tests/sql/ocorrencia_fornecedor.test.sql": {
@@ -166305,10 +166434,22 @@
   }
  },
  "git": {
-  "sha": "145c05799bc49c37fcb37c4778370de55f73cd7a",
+  "sha": "0d760115b518b8e2d388121c3717c9b259acfba7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "0d76011",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(pagamentos): comprovante de parcela pendente deixa de ser recusado (#1251)",
+    "files": [
+     "supabase/migrations/20261219130000_comprovante_de_parcela_pendente.sql",
+     "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql",
+     "supabase/tests/sql/comprovante_parcela_pendente.sh",
+     "supabase/tests/sql/comprovante_parcela_pendente.test.sql"
+    ]
+   },
    {
     "sha": "145c057",
     "date": "2026-12-16",
@@ -166677,15 +166818,6 @@
     "files": [
      "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql"
     ]
-   },
-   {
-    "sha": "3b33a5b",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): fecha EXECUTE de anon/authenticated na porta de escrita do espelho do Singu (#1199)",
-    "files": [
-     "supabase/migrations/20261213220000_espelhos_sem_execute_para_api.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -166766,7 +166898,7 @@
     2
    ],
    [
-    "supabase/migrations/20261216100000_revoga_authenticated_registrar_prazo_prometido.sql",
+    "supabase/migrations/20261219130000_comprovante_de_parcela_pendente.sql",
     1
    ]
   ]

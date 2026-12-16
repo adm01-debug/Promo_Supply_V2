@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `145c05799b` · branch `main` · 2026-12-16 13:16 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0d760115b5` · branch `main` · 2026-12-16 21:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -898,6 +898,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_triagem_ok` | pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id. | `supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql` |
 | `registrar_triagem_ok` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql` |
 | `registrar_triagem_ok` | triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero. | `supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql` |
+| `registrar_pagamento_efetuado` | pedido_desconhecido: OC % nao existe no Supply. | `supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql` |
+| `registrar_pagamento_efetuado` | parcela_desconhecida: idempotency_key fora do padrao pagamento.efetuado:<parcela>. | `supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql` |
+| `registrar_pagamento_efetuado` | parcela_desconhecida: a OC % nao tem a parcela %. | `supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql` |
+| `registrar_pagamento_efetuado` | pagamento_divergente: supply_pagamento_id nao e o da parcela %. | `supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql` |
+| `registrar_pagamento_efetuado` | pagamento_divergente: parcela do evento difere da parcela % da OC. | `supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql` |
 | `espera_excecao` | %: excecao errada (%) | `supabase/tests/sql/prazo_prometido.test.sql` |
 | `espera_excecao` | %: deveria recusar com % | `supabase/tests/sql/prazo_prometido.test.sql` |
 

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "145c05799bc49c37fcb37c4778370de55f73cd7a",
+  "commit": "0d760115b518b8e2d388121c3717c9b259acfba7",
   "branch": "main",
-  "data_commit": "2026-12-16T10:08:21-03:00",
+  "data_commit": "2026-12-16T18:02:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "0d76011",
+    "data": "2026-12-16",
+    "assunto": "fix(pagamentos): comprovante de parcela pendente deixa de ser recusado (#1251)"
+   },
    {
     "sha": "145c057",
     "data": "2026-12-16",
@@ -126,14 +131,9 @@
     "sha": "024d9f1",
     "data": "2026-12-14",
     "assunto": "fix(singu): trilha de falha nao se perde e leitura tolera 5xx do Singu (#1211)"
-   },
-   {
-    "sha": "53663a4",
-    "data": "2026-12-14",
-    "assunto": "fix(zapp): colaborador enderecado por e-mail do DP e falha do canal no log (#1215)"
    }
   ],
-  "arquivos_mudados_7d": 470,
+  "arquivos_mudados_7d": 464,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 82
+    "mudancas": 81
    },
    {
     "pasta": "src/features/layout",
@@ -188,11 +188,11 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/components/pagamentos",
-    "mudancas": 26
+    "pasta": "supabase/tests/sql",
+    "mudancas": 27
    },
    {
-    "pasta": "src/pages/catalogo-spot",
+    "pasta": "src/components/pagamentos",
     "mudancas": 26
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2270,
+  "arquivos_total": 2274,
   "arquivos_codigo": 1406,
   "linhas_codigo": 260179,
   "rotas": 63,
@@ -326,9 +326,9 @@
   "hooks": 111,
   "edge_functions": 48,
   "tabelas": 154,
-  "migrations": 528,
+  "migrations": 529,
   "cron_jobs": 94,
-  "testes": 611,
+  "testes": 612,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 113

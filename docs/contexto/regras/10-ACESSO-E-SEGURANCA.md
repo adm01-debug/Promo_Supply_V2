@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `145c05799b` · branch `main` · 2026-12-16 13:16 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0d760115b5` · branch `main` · 2026-12-16 21:06 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -562,8 +562,8 @@ Middleware matcher (Next.js): nenhum
 
 | Ação | Para/De | Privilégios | Objetos |
 |---|---|---|---|
-| grant | PUBLIC | all | `_fx`, `_fx` |
-| grant | PUBLIC | execute | `pg_temp` |
+| grant | PUBLIC | all | `_fx`, `_fx`, `_fx` |
+| grant | PUBLIC | execute | `pg_temp`, `pg_temp` |
 | grant | anon | update, delete, truncate | `budget_audit_logs`, `financial_audit_logs` |
 | grant | anon, authenticated | execute | `has_role`, `has_permission`, `get_user_role`, `is_ip_blocked`, `log_login_attempt` |
 | grant | anon, authenticated | select, insert | `audit_logs_legacy_20260712`, `telemetry_logs_legacy_20260712` |
