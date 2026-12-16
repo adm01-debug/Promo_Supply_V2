@@ -128,3 +128,14 @@ BEGIN
 END;
 $fn$;
 
+
+-- Prova do que esta migration deixou no banco.
+DO $prova$
+BEGIN
+  IF position('SET status = ''aprovado'' WHERE id = v_pag.id AND status = ''pendente'''
+              IN pg_get_functiondef('public.registrar_pagamento_efetuado(uuid,text,timestamptz,jsonb,jsonb)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'registrar_pagamento_efetuado ficou sem o passo pendente -> aprovado';
+  END IF;
+  RAISE NOTICE 'comprovante de parcela pendente: funcao atualizada.';
+END
+$prova$;
