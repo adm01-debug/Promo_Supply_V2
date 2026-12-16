@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "ecbb91f1d78f7335be41d685fdb1d62ee743bff2",
+  "sha": "fd69eb2b7dbde5885cff101b2ef767fde0cd6d03",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-15 23:48 UTC",
+  "generated_at": "2026-12-16 00:14 UTC",
   "files_total": 2266,
   "code_files": 2069,
-  "code_lines": 332797,
+  "code_lines": 332834,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "a261e915c8a6028d",
+ "facts_hash": "f8b266d890564f88",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42503,7 +42503,7 @@
   {
    "module": "src/tests",
    "files": 12,
-   "lines": 1402,
+   "lines": 1416,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -42566,7 +42566,7 @@
   {
    "module": "supabase/functions",
    "files": 202,
-   "lines": 33888,
+   "lines": 33911,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -70925,6 +70925,12 @@
     "body": "let selected: number | null = null; for (const tier of tiers) { if (quantity >= tier.minQty) selected = tier.price; } return selected ?? (tiers.length > 0 ? tiers[0].price : null);"
    },
    {
+    "file": "supabase/functions/_shared/spot_api.ts",
+    "name": "rank",
+    "params": "[stamp, order]: readonly [string, Record<string, unknown>]",
+    "body": ""
+   },
+   {
     "file": "supabase/functions/_shared/validation.ts",
     "name": "validateMethod",
     "params": "req: Request, methods: string[]",
@@ -93873,6 +93879,10 @@
    {
     "file": "src/tests/spot/spotApi.test.ts",
     "name": "le a data no formato dia/mes/ano da SPOT"
+   },
+   {
+    "file": "src/tests/spot/spotApi.test.ts",
+    "name": "referencia repetida fica so com o pedido vigente, e quem perde vem antes no lote"
    },
    {
     "file": "src/tests/spot/spotApi.test.ts",
@@ -154751,7 +154761,7 @@
   },
   "src/tests/spot/spotApi.test.ts": {
    "path": "src/tests/spot/spotApi.test.ts",
-   "lines": 285,
+   "lines": 299,
    "is_test": true,
    "errors": [
     "nao achei ",
@@ -154789,6 +154799,7 @@
     "pedidos por status (OrdersV1)",
     "nao usa ALL: a API responde lista vazia sem erro",
     "le a data no formato dia/mes/ano da SPOT",
+    "referencia repetida fica so com o pedido vigente, e quem perde vem antes no lote",
     "data vazia ou impossivel vira null, nunca erro de gravacao",
     "utilitários",
     "gera referências internas únicas",
@@ -155956,7 +155967,7 @@
   },
   "supabase/functions/_shared/spot_api.ts": {
    "path": "supabase/functions/_shared/spot_api.ts",
-   "lines": 297,
+   "lines": 318,
    "exports": [
     "const SPOT_DAILY_LIMITS",
     "const SPOT_QUOTA_RESERVE",
@@ -155977,6 +155988,7 @@
     "const SPOT_ORDER_STATUSES",
     "const SPOT_ORDERS_PAGE",
     "function parseSpotDate",
+    "function assignInternalReferences",
     "function buildInternalReference",
     "function spotProductImageUrl",
     "function chunk"
@@ -156011,6 +156023,11 @@
      "name": "priceForQuantity",
      "params": "tiers: ReadonlyArray<{ minQty: number; price: number }>, quantity: number,",
      "body": "let selected: number | null = null; for (const tier of tiers) { if (quantity >= tier.minQty) selected = tier.price; } return selected ?? (tiers.length > 0 ? tiers[0].price : null);"
+    },
+    {
+     "name": "rank",
+     "params": "[stamp, order]: readonly [string, Record<string, unknown>]",
+     "body": ""
     }
    ]
   },
@@ -161554,7 +161571,7 @@
   },
   "supabase/functions/spot-api/index.ts": {
    "path": "supabase/functions/spot-api/index.ts",
-   "lines": 610,
+   "lines": 612,
    "tables": [
     {
      "table": "tenants",
@@ -166215,10 +166232,21 @@
   }
  },
  "git": {
-  "sha": "ecbb91f1d78f7335be41d685fdb1d62ee743bff2",
+  "sha": "fd69eb2b7dbde5885cff101b2ef767fde0cd6d03",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "fd69eb2",
+    "date": "2026-12-15",
+    "author": "adm01-debug",
+    "subject": "fix(spot): pedido refeito com a mesma referência deixa de travar o espelho (#1246)",
+    "files": [
+     "src/tests/spot/spotApi.test.ts",
+     "supabase/functions/_shared/spot_api.ts",
+     "supabase/functions/spot-api/index.ts"
+    ]
+   },
    {
     "sha": "ecbb91f",
     "date": "2026-12-15",
@@ -166585,15 +166613,6 @@
     "files": [
      "docs/pendencias/_indice.md"
     ]
-   },
-   {
-    "sha": "6112ee2",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix: scanner de higiene fecha o alerta quando a tabela ganha o gatilho de updated_at (#1203)",
-    "files": [
-     "supabase/migrations/20261214191000_scanner_higiene_fecha_alerta_de_tabela_consertada.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -166620,6 +166639,18 @@
    [
     ".github/workflows/main.yml",
     3
+   ],
+   [
+    "src/tests/spot/spotApi.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/_shared/spot_api.ts",
+    2
+   ],
+   [
+    "supabase/functions/spot-api/index.ts",
+    2
    ],
    [
     "supabase/functions/eventos-inbox/triagemOk.ts",
@@ -166660,18 +166691,6 @@
    [
     "supabase/functions/escalate-solicitacao/index.ts",
     2
-   ],
-   [
-    "src/tests/spot/spotApi.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/spot_api.ts",
-    1
-   ],
-   [
-    "supabase/functions/spot-api/index.ts",
-    1
    ],
    [
     "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",

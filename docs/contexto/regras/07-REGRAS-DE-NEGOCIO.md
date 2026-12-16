@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ecbb91f1d7` · branch `main` · 2026-12-15 23:48 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `fd69eb2b7d` · branch `main` · 2026-12-16 00:14 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2153,6 +2153,10 @@ _nenhum item encontrado_
   ```
   let selected: number | null = null; for (const tier of tiers) { if (quantity >= tier.minQty) selected = tier.price; } return selected ?? (tiers.length > 0 ? tiers[0].price : null);
   ```
+- **rank([stamp, order]: readonly [string, Record<string, unknown>])** — `supabase/functions/_shared/spot_api.ts`
+  ```
+  
+  ```
 - **validateMethod(req: Request, methods: string[])** — `supabase/functions/_shared/validation.ts`
   ```
   if (!methods.includes(req.method)) { throw new Error(`Method ${req.method} not allowed. Use: ${methods.join(', ')}`); }
@@ -3328,7 +3332,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 
-## K. Testes como especificação (5834 testes em 521 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5835 testes em 521 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3342,8 +3346,8 @@ _nenhum item encontrado_
 | `src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts` | 56 | mapDbStatusToLegacy · maps %s → %s · mapLegacyStatusToDb · maps %s → %s … |
 | `src/lib/__tests__/clearFiltersShortcut.test.ts` | 55 | DEFAULT_CLEAR_FILTERS_SHORTCUT · uses key  · requires ctrl · requires shift … |
 | `src/stores/__tests__/kpiTargetsStore.test.ts` | 53 | kpiTargetsStore · initial state · has 8 default targets · all default targets are enabled … |
+| `src/tests/spot/spotApi.test.ts` | 53 | parseSpotDecimal · converte vírgula decimal (HandlingCosts  · aceita número e string com espaços · devolve null para vazio ou inválido … |
 | `src/hooks/__tests__/hookConstants.test.ts` | 52 | solicitacoesStatusOptions · has 7 status options · covers all expected status values · every option has value, label, color … |
-| `src/tests/spot/spotApi.test.ts` | 52 | parseSpotDecimal · converte vírgula decimal (HandlingCosts  · aceita número e string com espaços · devolve null para vazio ou inválido … |
 | `src/stores/__tests__/buyerAlertsStore.test.ts` | 49 | buyerAlertsStore · initial state · starts with empty targets · starts with empty alerts … |
 | `src/lib/__tests__/exportData.test.ts` | 46 | formatCurrency · formats a positive number with R$ · formats zero · returns empty string for NaN … |
 | `src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts` | 45 | alcada da solicitacao - faixas por valor · R$ 2.500,00 (borda) aprova sozinha, registra e avisa o Coordenador · valor pequeno (R$ 0,01) tambem aprova sozinho · R$ 2.500,01 passa para Assistente + Coordenador (ate R$ 5.000), que sobe ao diretor em 4 h … |
