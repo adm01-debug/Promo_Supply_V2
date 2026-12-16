@@ -300,6 +300,101 @@ export function spotProductImageUrl(sku: string, baseUrl = "https://ws.spotgifts
   return `${baseUrl}/${sku.trim().replace("-", "_")}.jpg`;
 }
 
+/**
+ * Grava um lote de pedidos em `spot_pedidos` quando a tabela tem DOIS unicos:
+ * `spot_order_id` (a chave do upsert) e `idx_spot_pedidos_internal_ref`, em
+ * `internal_reference` quando nao nula.
+ *
+ * `assignInternalReferences` evita referencia repetida DENTRO do lote, mas a
+ * disputa e com o que ja esta no banco: a SPOT aceita pedido cancelado e refeito
+ * com a MESMA referencia, e quando o novo vem antes do cancelado no lote o
+ * Postgres bate no indice e derruba o lote inteiro (23505 -> SYSTEM_ERROR
+ * `[spot-api] Falha ao gravar lote em spot_pedidos`).
+ *
+ * Quando a unica colisao e a referencia, quem chegou por ultimo sem a referencia
+ * vigente e o perdedor da disputa: grava com `internal_reference = null`, o que
+ * libera o valor para o dono real e nao descarta o pedido. Qualquer outro erro
+ * (inclusive 23505 em `spot_order_id`) continua estourando: nada de engolir
+ * falha de gravacao.
+ */
+export async function upsertBatchedSpotPedidos<T extends Record<string, unknown>>(params: {
+  db: SpotUpsertClient;
+  logger: SpotUpsertLogger;
+  table: string;
+  rows: readonly T[];
+  onConflict?: string;
+  batchSize?: number;
+}): Promise<{ saved: number; withoutReference: number }> {
+  const { logger, table, rows, onConflict = "spot_order_id", batchSize = 500 } = params;
+  // O client do Supabase tem tipagem de tabelas conhecidas; aqui so usamos
+  // `.from().upsert()`, entao a superficie estreita entra por cast.
+  const db = params.db as SpotUpsertClient;
+  let saved = 0;
+  let withoutReference = 0;
+  const isReferenceCollision = (error: { code?: string; message?: string }) =>
+    error.code === "23505" && /internal_ref/.test(error.message ?? "");
+
+  for (const batch of chunk(rows, batchSize)) {
+    const { error } = await db.from(table).upsert(batch, { onConflict });
+    if (!error) {
+      saved += batch.length;
+      continue;
+    }
+    if (!isReferenceCollision(error)) {
+      logger.error(`Falha ao gravar lote em ${table}`, { error: error.message });
+      throw new SpotUpsertError(`Falha ao gravar ${table}: ${error.message}`);
+    }
+    for (const row of batch) {
+      const { error: rowError } = await db.from(table).upsert(row, { onConflict });
+      if (!rowError) {
+        saved += 1;
+        continue;
+      }
+      if (!isReferenceCollision(rowError)) {
+        logger.error(`Falha ao gravar lote em ${table}`, { error: rowError.message });
+        throw new SpotUpsertError(`Falha ao gravar ${table}: ${rowError.message}`);
+      }
+      const { error: semRefError } = await db
+        .from(table)
+        .upsert({ ...row, internal_reference: null }, { onConflict });
+      if (semRefError) {
+        logger.error(`Falha ao gravar lote em ${table}`, { error: semRefError.message });
+        throw new SpotUpsertError(`Falha ao gravar ${table}: ${semRefError.message}`);
+      }
+      withoutReference += 1;
+      saved += 1;
+    }
+  }
+  if (withoutReference > 0) {
+    logger.warn(`${table}: referencia interna repetida na SPOT, ${withoutReference} pedido(s) ficaram sem`, {
+      internal_reference: null,
+    });
+  }
+  return { saved, withoutReference };
+}
+
+export class SpotUpsertError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "SpotUpsertError";
+  }
+}
+
+/** Superficie minima do client Supabase usada pelo upsert em lote. */
+export interface SpotUpsertClient {
+  from(table: string): {
+    upsert: (
+      values: any,
+      options?: { onConflict?: string },
+    ) => PromiseLike<{ error: { code?: string; message?: string } | null }>;
+  };
+}
+
+export interface SpotUpsertLogger {
+  error(message: string, context?: Record<string, unknown>): void;
+  warn(message: string, context?: Record<string, unknown>): void;
+}
+
 /** Divide um array grande em lotes, sem usar spread (datasets de 35k+ registros). */
 export function chunk<T>(items: readonly T[], size: number): T[][] {
   if (size <= 0) throw new Error("chunk size must be > 0");
