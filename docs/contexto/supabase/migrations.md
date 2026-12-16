@@ -527,5 +527,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261215140000 | [recebe_prazo_prometido_do_champions](migrations/20261215140000_recebe_prazo_prometido_do_champions.sql) | 4 |
 | 20261215160000 | [ocorrencia_ids_nao_uuid_recusa_sem_500](migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql) | 4 |
 | 20261215180000 | [compra_emitida_ao_abrir_oc](migrations/20261215180000_compra_emitida_ao_abrir_oc.sql) | 5 |
+| 20261216090000 | [cron_comando_estatico_sem_uuid_literal](migrations/20261216090000_cron_comando_estatico_sem_uuid_literal.sql) | 2 |
+| 20261216100000 | [revoga_authenticated_registrar_prazo_prometido](migrations/20261216100000_revoga_authenticated_registrar_prazo_prometido.sql) | 3 |
+| 20261216100100 | [baseline_secdef_aceita_6_funcoes_auditadas](migrations/20261216100100_baseline_secdef_aceita_6_funcoes_auditadas.sql) | 2 |
 | 20261216120000 | [porta_prazo_aceite_por_fornecedor](migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql) | 5 |
 | 20261219120000 | [triagem_ok_recusa_sem_aprovar_oc](migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql) | 5 |
