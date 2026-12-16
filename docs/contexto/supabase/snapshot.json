@@ -301,7 +301,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033772184,
         "verify_jwt": true,
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1785935820451,
@@ -313,7 +313,7 @@
         "status": "ACTIVE",
         "updated_at": 1797379170641,
         "verify_jwt": true,
-        "version": 69
+        "version": 70
       },
       {
         "created_at": 1785935824160,
@@ -325,7 +325,7 @@
         "status": "ACTIVE",
         "updated_at": 1797379172949,
         "verify_jwt": true,
-        "version": 70
+        "version": 71
       },
       {
         "created_at": 1785935827299,
@@ -337,7 +337,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377147859,
         "verify_jwt": true,
-        "version": 55
+        "version": 56
       },
       {
         "created_at": 1785935830982,
@@ -349,7 +349,7 @@
         "status": "ACTIVE",
         "updated_at": 1797379176732,
         "verify_jwt": true,
-        "version": 70
+        "version": 71
       },
       {
         "created_at": 1785935866015,
@@ -361,7 +361,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377153562,
         "verify_jwt": true,
-        "version": 56
+        "version": 57
       },
       {
         "created_at": 1785935869432,
@@ -373,7 +373,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377156325,
         "verify_jwt": true,
-        "version": 60
+        "version": 61
       },
       {
         "created_at": 1785935872814,
@@ -385,7 +385,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377158738,
         "verify_jwt": true,
-        "version": 60
+        "version": 61
       },
       {
         "created_at": 1785935876556,
@@ -397,7 +397,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377161769,
         "verify_jwt": true,
-        "version": 58
+        "version": 59
       },
       {
         "created_at": 1785935879464,
@@ -409,7 +409,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377164337,
         "verify_jwt": true,
-        "version": 61
+        "version": 62
       },
       {
         "created_at": 1796537212513,
@@ -421,7 +421,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377167176,
         "verify_jwt": true,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785935910356,
@@ -431,9 +431,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1797424736497,
+        "updated_at": 1797454997586,
         "verify_jwt": false,
-        "version": 127
+        "version": 129
       },
       {
         "created_at": 1795210713630,
@@ -445,7 +445,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377172675,
         "verify_jwt": true,
-        "version": 35
+        "version": 36
       },
       {
         "created_at": 1785935841869,
@@ -457,7 +457,7 @@
         "status": "ACTIVE",
         "updated_at": 1797379192527,
         "verify_jwt": true,
-        "version": 67
+        "version": 68
       },
       {
         "created_at": 1795374141517,
@@ -469,7 +469,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377178444,
         "verify_jwt": true,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1797330000090,
@@ -481,7 +481,7 @@
         "status": "ACTIVE",
         "updated_at": 1797424736497,
         "verify_jwt": false,
-        "version": 12
+        "version": 13
       },
       {
         "created_at": 1796985734540,
@@ -493,7 +493,7 @@
         "status": "ACTIVE",
         "updated_at": 1797424736497,
         "verify_jwt": false,
-        "version": 45
+        "version": 46
       },
       {
         "created_at": 1785935927495,
@@ -505,7 +505,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377187072,
         "verify_jwt": true,
-        "version": 54
+        "version": 55
       },
       {
         "created_at": 1785935838150,
@@ -517,7 +517,7 @@
         "status": "ACTIVE",
         "updated_at": 1797379204197,
         "verify_jwt": true,
-        "version": 68
+        "version": 69
       },
       {
         "created_at": 1785935858385,
@@ -529,7 +529,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377192472,
         "verify_jwt": true,
-        "version": 52
+        "version": 53
       },
       {
         "created_at": 1785935862710,
@@ -541,7 +541,7 @@
         "status": "ACTIVE",
         "updated_at": 1797379208171,
         "verify_jwt": true,
-        "version": 71
+        "version": 72
       },
       {
         "created_at": 1794580652434,
@@ -553,7 +553,7 @@
         "status": "ACTIVE",
         "updated_at": 1797033813947,
         "verify_jwt": true,
-        "version": 41
+        "version": 42
       },
       {
         "created_at": 1794580655103,
@@ -565,7 +565,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377199932,
         "verify_jwt": true,
-        "version": 54
+        "version": 55
       },
       {
         "created_at": 1785935923731,
@@ -577,7 +577,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377202692,
         "verify_jwt": true,
-        "version": 48
+        "version": 49
       },
       {
         "created_at": 1785935855305,
@@ -589,7 +589,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377205508,
         "verify_jwt": true,
-        "version": 55
+        "version": 56
       },
       {
         "created_at": 1785935883056,
@@ -601,7 +601,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377208601,
         "verify_jwt": false,
-        "version": 49
+        "version": 50
       },
       {
         "created_at": 1795183975258,
@@ -613,7 +613,7 @@
         "status": "ACTIVE",
         "updated_at": 1797379219817,
         "verify_jwt": true,
-        "version": 58
+        "version": 59
       },
       {
         "created_at": 1795005314879,
@@ -625,7 +625,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377214379,
         "verify_jwt": true,
-        "version": 47
+        "version": 48
       },
       {
         "created_at": 1785935851193,
@@ -635,9 +635,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1797424736497,
+        "updated_at": 1797454997586,
         "verify_jwt": false,
-        "version": 115
+        "version": 117
       },
       {
         "created_at": 1785935848102,
@@ -649,7 +649,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377220706,
         "verify_jwt": true,
-        "version": 48
+        "version": 49
       },
       {
         "created_at": 1795462093958,
@@ -661,7 +661,7 @@
         "status": "ACTIVE",
         "updated_at": 1797424736497,
         "verify_jwt": false,
-        "version": 96
+        "version": 97
       },
       {
         "created_at": 1785935914012,
@@ -673,7 +673,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377227645,
         "verify_jwt": false,
-        "version": 53
+        "version": 54
       },
       {
         "created_at": 1785935900512,
@@ -683,9 +683,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1797424736497,
+        "updated_at": 1797454997586,
         "verify_jwt": false,
-        "version": 120
+        "version": 122
       },
       {
         "created_at": 1796961668003,
@@ -697,7 +697,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377234345,
         "verify_jwt": true,
-        "version": 15
+        "version": 16
       },
       {
         "created_at": 1785935903898,
@@ -709,7 +709,7 @@
         "status": "ACTIVE",
         "updated_at": 1797379236403,
         "verify_jwt": true,
-        "version": 69
+        "version": 70
       },
       {
         "created_at": 1797010584152,
@@ -721,7 +721,7 @@
         "status": "ACTIVE",
         "updated_at": 1797424736497,
         "verify_jwt": false,
-        "version": 56
+        "version": 57
       },
       {
         "created_at": 1797026436469,
@@ -731,9 +731,9 @@
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1797424736497,
+        "updated_at": 1797454997586,
         "verify_jwt": false,
-        "version": 37
+        "version": 39
       },
       {
         "created_at": 1794580657952,
@@ -743,9 +743,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1797424736497,
+        "updated_at": 1797454997586,
         "verify_jwt": false,
-        "version": 115
+        "version": 117
       },
       {
         "created_at": 1785935930982,
@@ -757,7 +757,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377247861,
         "verify_jwt": true,
-        "version": 54
+        "version": 55
       },
       {
         "created_at": 1785935919139,
@@ -769,7 +769,7 @@
         "status": "ACTIVE",
         "updated_at": 1797379247293,
         "verify_jwt": false,
-        "version": 66
+        "version": 67
       },
       {
         "created_at": 1785935906684,
@@ -781,7 +781,7 @@
         "status": "ACTIVE",
         "updated_at": 1797379249644,
         "verify_jwt": false,
-        "version": 68
+        "version": 69
       },
       {
         "created_at": 1785935896372,
@@ -791,9 +791,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1797424736497,
+        "updated_at": 1797454997586,
         "verify_jwt": false,
-        "version": 113
+        "version": 115
       },
       {
         "created_at": 1785935893295,
@@ -805,7 +805,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377258310,
         "verify_jwt": false,
-        "version": 48
+        "version": 49
       },
       {
         "created_at": 1785935886703,
@@ -817,7 +817,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377260927,
         "verify_jwt": true,
-        "version": 56
+        "version": 57
       },
       {
         "created_at": 1785935890032,
@@ -829,7 +829,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377263465,
         "verify_jwt": true,
-        "version": 56
+        "version": 57
       },
       {
         "created_at": 1785935834498,
@@ -841,7 +841,7 @@
         "status": "ACTIVE",
         "updated_at": 1797379259079,
         "verify_jwt": true,
-        "version": 70
+        "version": 71
       },
       {
         "created_at": 1794580660511,
@@ -853,7 +853,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377269120,
         "verify_jwt": true,
-        "version": 63
+        "version": 64
       },
       {
         "created_at": 1794580663042,
@@ -865,7 +865,7 @@
         "status": "ACTIVE",
         "updated_at": 1797377271743,
         "verify_jwt": true,
-        "version": 64
+        "version": 65
       }
     ],
     "enabled": true,
@@ -929,7 +929,9 @@
       "PROMO_CHAMPIONS_WEBHOOK_SECRET",
       "PROMO_DESIGN_WEBHOOK_SECRET",
       "PROMO_EVENTOS_ESTOKI",
+      "PROMO_EVENTOS_LOGGI",
       "PROMO_EVENTOS_SUPPLY",
+      "PROMO_EVENTOS_SUPPLY_ESTOKI",
       "PROMO_EVENTOS_WEBHOOK_SECRET_FINANCE",
       "PSV2_ENCRYPTION_KEY",
       "SCIM_BEARER_TOKEN",
@@ -43438,9 +43440,13 @@
             {
               "file": "supabase/migrations/20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261219130000_comprovante_de_parcela_pendente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -43451,7 +43457,7 @@
           "search_path=public, pg_catalog, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "65d8bd9415cf4546",
+        "definition_sha": "23e9e25e7205f1ed",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -62647,6 +62653,12 @@
         "statements": 5,
         "statements_sha": "aa7cb5b08fd02586",
         "version": "20261219120000"
+      },
+      {
+        "name": "comprovante_de_parcela_pendente",
+        "statements": 2,
+        "statements_sha": "ff06b7b9d30494e2",
+        "version": "20261219130000"
       }
     ],
     "policies": [

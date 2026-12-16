@@ -532,3 +532,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261216100100 | [baseline_secdef_aceita_6_funcoes_auditadas](migrations/20261216100100_baseline_secdef_aceita_6_funcoes_auditadas.sql) | 2 |
 | 20261216120000 | [porta_prazo_aceite_por_fornecedor](migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql) | 5 |
 | 20261219120000 | [triagem_ok_recusa_sem_aprovar_oc](migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql) | 5 |
+| 20261219130000 | [comprovante_de_parcela_pendente](migrations/20261219130000_comprovante_de_parcela_pendente.sql) | 2 |

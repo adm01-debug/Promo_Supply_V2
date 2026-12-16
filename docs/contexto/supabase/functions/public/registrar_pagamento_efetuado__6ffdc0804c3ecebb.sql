@@ -82,6 +82,13 @@ BEGIN
   END IF;
 
   -- A parcela vira paga com o que o Finance efetivamente transferiu.
+  -- A matriz de transicoes (`validate_pagamento_status_transition`) nao aceita pendente -> pago,
+  -- e a parcela de entrada nasce `pendente` e ninguem a aprova no Supply antes de o Financeiro
+  -- pagar. Sem este passo o UPDATE abaixo levantava "Transicao de status invalida", o
+  -- comprovante era recusado e o evento morria na fila. O Financeiro ja pagou: a parcela passa
+  -- por `aprovado` na mesma transacao.
+  UPDATE public.pagamentos SET status = 'aprovado' WHERE id = v_pag.id AND status = 'pendente';
+
   UPDATE public.pagamentos
      SET status = 'pago',
          valor_pago = (p_dados ->> 'valor')::numeric,
