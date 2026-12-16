@@ -991,7 +991,7 @@
         }
       },
       "fileSizeLimit": 52428800,
-      "migrationVersion": "inline-path-helper-functions"
+      "migrationVersion": "restore-storage-rls"
     },
     "url": "https://lmypcdfsrgfftzhxawao.supabase.co"
   },
