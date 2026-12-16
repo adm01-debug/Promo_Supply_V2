@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "fd69eb2b7dbde5885cff101b2ef767fde0cd6d03",
+  "sha": "ac96ef92ecfcaa023ef168fdeb6b4af99b4c79a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-16 00:14 UTC",
-  "files_total": 2266,
-  "code_files": 2069,
-  "code_lines": 332834,
+  "generated_at": "2026-12-16 12:46 UTC",
+  "files_total": 2268,
+  "code_files": 2071,
+  "code_lines": 332919,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f8b266d890564f88",
+ "facts_hash": "f04c0801686e1d8b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 708,
-   ".sql": 662,
+   ".sql": 664,
    ".tsx": 617,
    ".mjs": 74,
    ".py": 5,
@@ -29505,6 +29505,7 @@
    "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql",
    "supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql",
    "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",
+   "supabase/migrations/20261216090000_cron_comando_estatico_sem_uuid_literal.sql",
    "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
    "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
@@ -29608,6 +29609,7 @@
    "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
    "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql",
    "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql",
+   "supabase/rollbacks/20261216090000_revert_cron_comando_estatico_sem_uuid_literal.sql",
    "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
    "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/tests/sql/compra_emitida.stub.sql",
@@ -42761,8 +42763,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 525,
-   "lines": 60138,
+   "files": 526,
+   "lines": 60211,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -42853,8 +42855,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 103,
-   "lines": 8294,
+   "files": 104,
+   "lines": 8306,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -165362,6 +165364,10 @@
    "path": "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",
    "lines": 216
   },
+  "supabase/migrations/20261216090000_cron_comando_estatico_sem_uuid_literal.sql": {
+   "path": "supabase/migrations/20261216090000_cron_comando_estatico_sem_uuid_literal.sql",
+   "lines": 73
+  },
   "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql": {
    "path": "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
    "lines": 89
@@ -165908,6 +165914,10 @@
    "path": "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql",
    "lines": 24
   },
+  "supabase/rollbacks/20261216090000_revert_cron_comando_estatico_sem_uuid_literal.sql": {
+   "path": "supabase/rollbacks/20261216090000_revert_cron_comando_estatico_sem_uuid_literal.sql",
+   "lines": 12
+  },
   "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql": {
    "path": "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
    "lines": 11
@@ -166232,10 +166242,20 @@
   }
  },
  "git": {
-  "sha": "fd69eb2b7dbde5885cff101b2ef767fde0cd6d03",
+  "sha": "ac96ef92ecfcaa023ef168fdeb6b4af99b4c79a9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "ac96ef9",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(cron): resgata em migration o reparo que tirou o uuid literal dos jobs de sincronizacao (#1247)",
+    "files": [
+     "supabase/migrations/20261216090000_cron_comando_estatico_sem_uuid_literal.sql",
+     "supabase/rollbacks/20261216090000_revert_cron_comando_estatico_sem_uuid_literal.sql"
+    ]
+   },
    {
     "sha": "fd69eb2",
     "date": "2026-12-15",
@@ -166604,15 +166624,6 @@
      "src/features/aprovacoes/alcadaSolicitacao.ts",
      "supabase/migrations/20261213260000_app_role_diretor_assistente.sql"
     ]
-   },
-   {
-    "sha": "2eba073",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): registra onde cada parte da 1195 vive e prova a absorcao pelo trio (#1208)",
-    "files": [
-     "docs/pendencias/_indice.md"
-    ]
    }
   ],
   "hot_files": [
@@ -166625,10 +166636,6 @@
     4
    ],
    [
-    "docs/pendencias/_indice.md",
-    4
-   ],
-   [
     "src/integrations/supabase/types.ts",
     3
    ],
@@ -166638,6 +166645,10 @@
    ],
    [
     ".github/workflows/main.yml",
+    3
+   ],
+   [
+    "docs/pendencias/_indice.md",
     3
    ],
    [
@@ -166693,7 +166704,7 @@
     2
    ],
    [
-    "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",
+    "supabase/migrations/20261216090000_cron_comando_estatico_sem_uuid_literal.sql",
     1
    ]
   ]
