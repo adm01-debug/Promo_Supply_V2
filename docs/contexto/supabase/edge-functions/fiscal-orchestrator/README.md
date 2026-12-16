@@ -4,7 +4,7 @@
 |---|---|
 | nome | fiscal-orchestrator |
 | status | ACTIVE |
-| versão | 65 |
+| versão | 67 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/fiscal-orchestrator/index.ts |
 | import_map |  |

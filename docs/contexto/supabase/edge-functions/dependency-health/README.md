@@ -4,9 +4,9 @@
 |---|---|
 | nome | dependency-health |
 | status | ACTIVE |
-| versão | 122 |
+| versão | 125 |
 | verify_jwt | não |
-| entrypoint | file:///app/supabase/functions/dependency-health/index.ts |
+| entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/dependency-health/index.ts |
 | import_map |  |
 | URL | https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/dependency-health |
 | fonte no repo | `supabase/functions/dependency-health/` |
