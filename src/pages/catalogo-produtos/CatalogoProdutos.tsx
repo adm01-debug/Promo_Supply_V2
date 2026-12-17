@@ -3,7 +3,7 @@ import { EliteImage } from "@/components/atoms/EliteImage";
 import {
   Package, Search, Tag, Building2, DollarSign,
   TrendingUp, TrendingDown, Grid3X3, List, ImageIcon, Eye,
-  ChevronLeft, ChevronRight
+  ChevronLeft, ChevronRight, RefreshCw, AlertTriangle
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -35,6 +35,7 @@ import { ProductSupplierManager } from "@/components/compras/ProductSupplierMana
 import { ProdutoPersonalizacoes } from "@/components/compras/ProdutoPersonalizacoes";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/ui/page-header";
+import { estadoDoEspelho, rotuloDaIdade, idadeEmHoras, rotuloDaOrigem } from "./espelhoDoGifts";
 
 const formatCurrency = (v: number | null) =>
   v != null ? v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "—";
@@ -87,6 +88,10 @@ const CatalogoProdutos = () => {
     setDetailsOpen(true);
   };
 
+  // `resumo` vem de `catalogo_produtos_resumo`, que calcula sobre o catalogo
+  // INTEIRO: a pagina de 20 produtos nao serviria para medir a idade da copia.
+  const espelho = estadoDoEspelho(resumo, new Date());
+
   const priceVariation = (p: Produto) => {
     if (!p.preco_referencia || !p.ultimo_preco || p.preco_referencia === 0) return null;
     return ((p.ultimo_preco - p.preco_referencia) / p.preco_referencia) * 100;
@@ -104,6 +109,28 @@ const CatalogoProdutos = () => {
         Cadastro e edição de produtos são feitos no PIM (Promo Gifts V4). Esta tela é
         somente leitura; o vínculo com fornecedores segue editável em "Detalhes".
       </Card>
+
+      {/* Idade da cópia local. O cron `sincronizar-produtos-gifts` roda uma vez por
+          dia; se parar, o comprador cotaria sobre custo velho sem nenhum aviso. */}
+      {espelho.situacao !== "sem-espelho" && (
+        <Card
+          className={cn(
+            "p-3 text-sm flex items-start gap-2",
+            espelho.situacao === "em-dia"
+              ? "text-muted-foreground"
+              : "border-amber-500/40 bg-amber-500/5 text-amber-700 dark:text-amber-400",
+          )}
+          data-testid="espelho-do-gifts"
+        >
+          {espelho.situacao === "em-dia"
+            ? <RefreshCw className="h-4 w-4 mt-0.5 shrink-0" />
+            : <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />}
+          <div>
+            <p>{espelho.texto}</p>
+            {espelho.detalhe && <p className="text-xs opacity-80">{espelho.detalhe}</p>}
+          </div>
+        </Card>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card className="p-4">
@@ -373,6 +400,22 @@ const CatalogoProdutos = () => {
                   <Badge variant={selected.ativo ? "default" : "secondary"}>
                     {selected.ativo ? "Ativo" : "Inativo"}
                   </Badge>
+                </div>
+                {/* De onde veio esta linha e quando. Produto do PIM com copia
+                    velha e custo velho, e so aqui da para saber. */}
+                <div className="space-y-1">
+                  <p className="text-muted-foreground">Origem</p>
+                  <Badge variant={selected.origem === "gifts" ? "default" : "outline"}>
+                    {rotuloDaOrigem(selected.origem)}
+                  </Badge>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-muted-foreground">Cópia atualizada</p>
+                  <p data-testid="produto-sincronizado-em">
+                    {selected.origem === "gifts"
+                      ? rotuloDaIdade(idadeEmHoras(selected.gifts_sincronizado_em, new Date()))
+                      : "—"}
+                  </p>
                 </div>
                 <div className="space-y-1 md:col-span-2">
                   <p className="text-muted-foreground">Descrição</p>
