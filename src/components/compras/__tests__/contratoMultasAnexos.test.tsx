@@ -271,4 +271,29 @@ describe('ContractDetailsModal - anexos (CRUD-10)', () => {
     await montar();
     expect(screen.queryByRole('button', { name: /Excluir documento/ })).not.toBeInTheDocument();
   });
+
+  it('sem papel de gestao nao ha como anexar: o upload subia o arquivo para nada', async () => {
+    h.papelPermitido.valor = false;
+    await montar();
+    expect(screen.queryByRole('button', { name: /Anexar documento/ })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Anexar documento ao contrato')).not.toBeInTheDocument();
+    expect(screen.getByTestId('anexo-contrato-somente-leitura').textContent).toContain('financeiro');
+    expect(h.upload).not.toHaveBeenCalled();
+  });
+
+  it('insert recusado pela RLS (42501) diz o motivo em vez de erro generico', async () => {
+    h.respostas['contract_documents:insert'] = {
+      data: null,
+      error: { code: '42501', message: 'new row violates row-level security policy' },
+    };
+    await montar();
+    fireEvent.change(screen.getByLabelText('Anexar documento ao contrato'), {
+      target: { files: [new File(['x'], 'novo.pdf', { type: 'application/pdf' })] },
+    });
+    await waitFor(() =>
+      expect(h.toast.error).toHaveBeenCalledWith('Sem permissão para anexar documentos deste contrato.'),
+    );
+    expect(h.toast.error).not.toHaveBeenCalledWith('Erro ao enviar documento');
+    expect(h.remover).toHaveBeenCalledTimes(1);
+  });
 });
