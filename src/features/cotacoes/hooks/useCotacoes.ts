@@ -305,6 +305,49 @@ export function useCotacoes(filters?: CotacaoFilters) {
     }
   }, [cotacoes, invalidate]);
 
+  /**
+   * Marca a proposta como 'analisando'. `validate_cotacao_status_transition` so
+   * admite 'pendente' -> 'analisando', e nao ha volta para 'pendente': por isso
+   * a tela confirma antes e bloqueia o botao fora de 'pendente'.
+   *
+   * Este status existia no CHECK, no trigger, no indice `idx_cotacoes_dashboard`
+   * e no badge da barra lateral (`STATUS_COTACAO_PENDENTE`), mas nenhuma tela
+   * conseguia grava-lo: a cotacao em estudo ficava indistinguivel da intocada.
+   */
+  const marcarEmAnalise = useCallback(async (id: string) => {
+    try {
+      const cotacao = cotacoes.find(c => c.id === id);
+      logger.info('Marcando cotação em análise', { cotacaoId: id, solicitacaoId: cotacao?.solicitacao_id });
+      const { data: marcadas, error } = await supabase.from('cotacoes').update({
+        status: 'analisando',
+      }).eq('id', id).select('id');
+      if (error) {
+        logger.error('Erro ao marcar cotação em análise', { error, cotacaoId: id });
+        throw error;
+      }
+      if (!marcadas || marcadas.length === 0) {
+        logger.error('Cotacao nao marcada em analise: 0 linhas afetadas', { cotacaoId: id });
+        toast.error('Nada foi gravado: cotação inexistente ou sem permissão.');
+        return false;
+      }
+      await auditHelpers.logUpdate(
+        'cotacao',
+        id,
+        `Cotação entrou em análise na solicitação ${cotacao?.solicitacao?.numero ?? 's/n'}`,
+        { status: 'pendente' },
+        { status: 'analisando' },
+      );
+      toast.success('Proposta marcada como em análise.');
+      invalidate();
+      return true;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      logger.error('Erro fatal ao marcar cotação em análise', { error: msg, cotacaoId: id });
+      toast.error('Erro ao marcar em análise: ' + msg);
+      return false;
+    }
+  }, [cotacoes, invalidate]);
+
   /** Volta a cotacao recusada para 'pendente' — a unica saida que o trigger admite. */
   const reopenCotacao = useCallback(async (id: string) => {
     try {
@@ -371,6 +414,6 @@ export function useCotacoes(filters?: CotacaoFilters) {
 
   return {
     cotacoes, totalCount, loading: isLoading, error: error?.message || null,
-    refetch, createCotacao, updateCotacao, selectCotacao, rejectCotacao, reopenCotacao, deleteCotacao,
+    refetch, createCotacao, updateCotacao, selectCotacao, rejectCotacao, reopenCotacao, marcarEmAnalise, deleteCotacao,
   };
 }

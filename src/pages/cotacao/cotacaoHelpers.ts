@@ -184,6 +184,9 @@ export const STATUS_COTACAO_EXPIRADA = 'expirada';
 /** Status gravado quando o comprador recusa a proposta. */
 export const STATUS_COTACAO_REJEITADA = 'rejeitada';
 
+/** Status de quem esta sendo estudado; so se chega nele a partir de 'pendente'. */
+export const STATUS_COTACAO_ANALISANDO = 'analisando';
+
 /**
  * Rotulo de cada valor do CHECK `cotacoes_status_check`
  * (`pendente | analisando | aprovada | rejeitada | expirada`). Sem este mapa a
@@ -212,6 +215,30 @@ const STATUS_QUE_ADMITEM_RECUSA = ['pendente', 'analisando'];
 /** Mesma matriz: de 'rejeitada' o unico destino e 'pendente' (reabrir). */
 export function podeReabrirCotacao(statusCotacao?: string | null): boolean {
   return statusCotacao === STATUS_COTACAO_REJEITADA;
+}
+
+/**
+ * Na mesma matriz, 'analisando' so tem UMA entrada: 'pendente' -> 'analisando'
+ * (`supabase/migrations/20261125170000_matriz_transicoes_alinhada.sql`). De
+ * 'analisando' nao se volta para 'pendente', entao marcar analise e um caminho
+ * so de ida -- por isso a tela confirma antes.
+ */
+const STATUS_QUE_ADMITEM_ANALISE = ['pendente'];
+
+export function motivoBloqueioAnalise(
+  cotacao: { selecionada?: boolean; statusCotacao?: string | null },
+  statusSolicitacao?: string | null,
+  numerosDePedido: string[] = [],
+): string | null {
+  const congelada = motivoBloqueioCotacao(cotacao, statusSolicitacao, numerosDePedido);
+  if (congelada) return congelada;
+  const status = cotacao.statusCotacao ?? 'pendente';
+  if (!STATUS_QUE_ADMITEM_ANALISE.includes(status)) {
+    return status === STATUS_COTACAO_ANALISANDO
+      ? 'Esta proposta já está em análise.'
+      : `Cotação ${rotuloStatusCotacao(status).toLowerCase()}: o banco só admite entrar em análise a partir de pendente.`;
+  }
+  return null;
 }
 
 /** Caracteres minimos do motivo da recusa: o motivo vira historico da compra. */
