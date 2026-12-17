@@ -33,6 +33,8 @@ interface FornecedorCardData {
   whatsapp: string;
   apiIntegrada: boolean;
   rating: number;
+  /** Status real da linha (`fornecedores_status_check`). O cartao mostra o selo. */
+  status: 'ativo' | 'inativo' | 'bloqueado' | 'pendente';
 }
 
 interface FornecedorMobileCardProps {
