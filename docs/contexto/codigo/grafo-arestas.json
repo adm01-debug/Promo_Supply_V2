@@ -1390,6 +1390,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/pedidos/ComprovantesPagamentoPedido.tsx": [
+   "src/components/pedidos/diferencaDoComprovante.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1399,6 +1400,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/pedidos/OcorrenciasFornecedorPedido.tsx": [
+   "src/components/pedidos/detalhesDaOcorrencia.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -1430,6 +1432,9 @@
   "src/components/pedidos/TriagemRecebimentoCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/lib/utils.ts"
+  ],
+  "src/components/pedidos/diferencaDoComprovante.ts": [
    "src/lib/utils.ts"
   ],
   "src/components/pwa/PWAInstallPrompt.tsx": [

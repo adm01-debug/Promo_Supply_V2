@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce984720c38a73bd7f114294cce0ca48950783ba` (2026-12-17T08:07:20Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `356fb9ca0ca5570efb705a6beddbf65b32e11dca` (2026-12-17T08:58:22Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1383), SQL (703), Markdown (114), JavaScript (77), JSON (26), Shell (23), YAML (18), CSS (6)
+- linguagens: TypeScript (1388), SQL (711), Markdown (114), JavaScript (77), JSON (26), Shell (25), YAML (18), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2373 |
-| arquivos_codigo | 1463 |
-| linhas_codigo | 269351 |
+| arquivos_total | 2388 |
+| arquivos_codigo | 1468 |
+| linhas_codigo | 270071 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 112 |
 | edge_functions | 48 |
 | tabelas | 154 |
-| migrations | 537 |
+| migrations | 539 |
 | cron_jobs | 94 |
-| testes | 668 |
+| testes | 675 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 114 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (226), src/pages (111), src/features (33)
 - hooks: src/hooks (79), src/features (15), src/components (9)
 - servicos_logica: src/lib (54), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (494), outro (68), co-localizado (*.test) (63)
+- testes: co-localizado (__tests__) (497), outro (68), co-localizado (*.test) (63)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -74,7 +74,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/compras | 0 | 1 | 119 | 107 | 11 | 70 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 10 | 13 | 2 | 9 |
-| components/pedidos | 0 | 0 | 5 | 15 | 2 | 12 |
+| components/pedidos | 0 | 0 | 7 | 15 | 2 | 12 |
 | components/security | 0 | 0 | 19 | 10 | 4 | 21 |
 | components/ui | 0 | 0 | 57 | 9 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 6 | 0 | 1 | 3 |
@@ -362,7 +362,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/pendencias/_indice.md (47)
+- docs/pendencias/_indice.md (46)
 - AGENTS.md (30)
 - src/integrations/supabase/types.ts (13)
 - docs/qa/05-PROGRESSO.md (12)
@@ -449,6 +449,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `356fb9c` fix(cambio): devolver EXECUTE de fx_convert ao front logado (#1286)
+- 2026-12-17 `b030250` feat(pedidos): mostrar o que o Estoki apontou na ocorrencia do fornecedor (#1285)
+- 2026-12-17 `90513a8` fix(pedidos): mostrar quanto o Financeiro pagou a menos no comprovante (#1284)
+- 2026-12-17 `c9d71bf` fix(qualificacao): requisito so aceita tipo de fornecedor real (#1283)
 - 2026-12-17 `ce98472` feat(catalogo): mostrar idade da copia do Promo Gifts V4 (#1282)
 - 2026-12-17 `4632f82` fix(contratos): anexar documento só aparece para quem a RLS deixa gravar (#1281)
 - 2026-12-17 `4a769e0` feat(pedidos): previsão de produção por item do pedido (#1280)
@@ -460,10 +464,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `8bb9f3e` feat(cotações): o comprador pode recusar a proposta — e reabrir a recusada (#1273)
 - 2026-12-17 `2a669e9` fix(segurança): o formulário de rotação de segredo usa a faixa de dias que o banco aceita (#1271)
 - 2026-12-17 `48e2f7e` fix(menu): badge de cotacoes conta os status que existem no banco (#1272)
-- 2026-12-17 `5cc509b` feat(sourcing): aba de questionario tecnico do RFx, com cadastro e edicao (#1270)
-- 2026-12-17 `ab3a416` feat(solicitacoes): anexo da solicitacao visivel para quem vai cotar (#1268)
-- 2026-12-17 `4507a10` fix(telemetria): confirmacao e corpo explicito antes de gastar em producao (#1267)
-- 2026-12-17 `7e81fa4` fix(catalogo): pagina e busca no servidor; o total vem do banco (#1266)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

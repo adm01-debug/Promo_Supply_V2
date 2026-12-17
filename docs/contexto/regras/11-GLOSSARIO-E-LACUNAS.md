@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ce984720c3` · branch `main` · 2026-12-17 08:50 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `356fb9ca0c` · branch `main` · 2026-12-17 09:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -111,7 +111,7 @@
 | `punchout_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `push_subscriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `qualification_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
-| `qualification_requirements` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
+| `qualification_requirements` | Catalogo de requisitos de qualificacao de fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. | 11 colunas | migration |
 | `query_telemetry` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `receiving_checklists` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
@@ -150,8 +150,8 @@
 | `sso_configurations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `storage.objects` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `supplier_bonifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
-| `supplier_documents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | types.ts |
-| `supplier_qualification_scores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | types.ts |
+| `supplier_documents` | Documentos de qualificacao enviados pelo fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. | 17 colunas | migration |
+| `supplier_qualification_scores` | Nota consolidada de qualificacao do fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. | 19 colunas | migration |
 | `system_alerts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `table_size_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `telemetry_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
@@ -220,6 +220,7 @@
 | `SortOption` (TS) | prazo \| valor \| data |  | `src/components/compras/pending-approvals/pendingApprovalsData.ts` |
 | `FilterStatus` (TS) | all \| urgente \| escalado \| normal |  | `src/components/compras/pending-approvals/pendingApprovalsData.ts` |
 | `SlaPeriod` (TS) | 3m \| 6m \| 12m |  | `src/components/compras/sla-analysis/useSupplierSlaData.ts` |
+| `SituacaoDoValor` (TS) | igual \| a_menor \| a_maior |  | `src/components/pedidos/diferencaDoComprovante.ts` |
 | `RolePermissionRole` (TS) | admin \| buyer \| coordinator \| finance \| viewer |  | `src/components/security/permissionChanges.ts` |
 | `BucketVencimento` (TS) | vencido \| vence_1d \| vence_7d \| vence_30d \| ok \| sem_prazo |  | `src/components/security/secretRotation.ts` |
 | `CelebrationType` (TS) | success \| achievement \| milestone \| streak \| level-up \| purchase \| savings \| record \| first-time |  | `src/components/ui/celebration-particles.tsx` |
@@ -306,8 +307,7 @@
 | `ModoEnvelope` (TS) | v1 \| v2 |  | `supabase/functions/_shared/promo-tarefas/envelope.ts` |
 | `ModoContrato` (TS) | off \| avisar \| exigir |  | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `DispatchStatus` (TS) | delivered \| partial \| failed \| exhausted \| no_subscribers |  | `supabase/functions/alert-dispatcher/dispatchStatus.ts` |
-| `ContractRenewalType` (TS) | automatic \| manual |  | `supabase/functions/check-expiry-alerts/contractExpiry.ts` |
-| … +5 linhas — lista completa em `context.json` | | | |
+| … +6 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -538,11 +538,11 @@
 - `xbz_api_cache.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `outbox_entregas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `comprovantes_fornecedor.envio_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 173/189 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 170/189 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

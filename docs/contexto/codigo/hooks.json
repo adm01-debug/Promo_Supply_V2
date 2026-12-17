@@ -1127,7 +1127,7 @@
    "hooks_exportados": [
     "useComprovantesFornecedor"
    ],
-   "linhas": 77,
+   "linhas": 80,
    "dominio": "hooks",
    "tabelas": [
     "comprovantes_fornecedor"
@@ -1938,7 +1938,7 @@
    "hooks_exportados": [
     "usePedidoOcorrencias"
    ],
-   "linhas": 80,
+   "linhas": 89,
    "dominio": "hooks",
    "tabelas": [
     "pedido_ocorrencias"

@@ -2452,7 +2452,7 @@
     "ComprovantesPagamentoPedido"
    ],
    "export_default": null,
-   "linhas": 91,
+   "linhas": 111,
    "dominio": "components/pedidos",
    "hooks_locais": [
     "useAuth",
@@ -2469,7 +2469,7 @@
     "OcorrenciasFornecedorPedido"
    ],
    "export_default": null,
-   "linhas": 115,
+   "linhas": 143,
    "dominio": "components/pedidos",
    "hooks_locais": [
     "useAuth",
@@ -6019,7 +6019,7 @@
     "QualificacaoFornecedores"
    ],
    "export_default": "QualificacaoFornecedores",
-   "linhas": 490,
+   "linhas": 521,
    "dominio": "pages/qualificacao",
    "hooks_locais": [
     "useAuth",

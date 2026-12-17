@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (494)",
+   "co-localizado (__tests__) (497)",
    "outro (68)",
    "co-localizado (*.test) (63)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(catalogo): mostrar idade da copia do Promo Gifts V4 (#1282)",
-   "fix(contratos): anexar documento só aparece para quem a RLS deixa gravar (#1281)",
-   "feat(pedidos): previsão de produção por item do pedido (#1280)",
-   "feat(qualificacao): tela cadastra, abre e recusa com motivo o documento do fornecedor (#1279)",
-   "fix(cron): as 4 edges de cron sem batimento passam a gravar em cron_heartbeats (#1278)"
+   "fix(cambio): devolver EXECUTE de fx_convert ao front logado (#1286)",
+   "feat(pedidos): mostrar o que o Estoki apontou na ocorrencia do fornecedor (#1285)",
+   "fix(pedidos): mostrar quanto o Financeiro pagou a menos no comprovante (#1284)",
+   "fix(qualificacao): requisito so aceita tipo de fornecedor real (#1283)",
+   "feat(catalogo): mostrar idade da copia do Promo Gifts V4 (#1282)"
   ]
  },
  "pr_template": null,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ce984720c3` · branch `main` · 2026-12-17 08:50 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `356fb9ca0c` · branch `main` · 2026-12-17 09:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -156,7 +156,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `exchange_rates` | Authenticated can read exchange_rates | SELECT | authenticated | permissive | `true` |  |
 | `profiles` | Users can view profiles in their tenant | SELECT | authenticated | permissive | `tenant_id = public.current_tenant_id()` |  |
 | `currencies` | currencies_authenticated_read | SELECT | authenticated | permissive | `true` |  |
-| `exchange_rates` | exchange_rates_authenticated_read | SELECT | authenticated | permissive | `true` |  |
 | `budget_audit_logs` | admin_view_budget_audit_logs | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `dependency_health` | authenticated_read_dependency_health | SELECT | authenticated | permissive | `auth.uid() IS NOT NULL` |  |
 | `dependency_health_history` | authenticated_read_dependency_health_history | SELECT | authenticated | permissive | `auth.uid() IS NOT NULL` |  |
@@ -360,6 +359,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `workflow_tasks` | workflow_tasks_escrita_gestao | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` |
 | `storage.objects` | storage_tenant_dono_select | SELECT | authenticated | permissive | `bucket_id = ANY (ARRAY['documentos','comprovantes']) AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1]):: …` |  |
 | `storage.objects` | storage_tenant_gestor_select | SELECT | authenticated | permissive | `(((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((bucket_id = 'comprovantes') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'finance')))) AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9 …` |  |
+| `exchange_rates` | exchange_rates_authenticated_read | SELECT | authenticated | permissive | `true` |  |
 | `produtos` | tenant_isolation_produtos | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `produtos` | produtos_select | SELECT | authenticated | permissive | `true` |  |
 | `sessoes` | Users can view their own sessions | SELECT | public | permissive | `auth.uid() = user_id` |  |
@@ -676,7 +676,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `account_lockouts` | `created_at` | default now() |
 | `account_lockouts` | `updated_at` | default now() |
 | `user_tour_preferences` | `id` | PK; default gen_random_uuid() |
-| … +1110 linhas — lista completa em `context.json` | | |
+| … +1105 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -974,9 +974,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `workflow_tasks` | `status` | `cancelled`, `completed`, `pending`, `rejected` | `pending` |
 | `integration_outbox` | `status` | `dead`, `delivered`, `pending`, `retrying` | `pending` |
 | `comprovantes_fornecedor` | `envio_status` | **livre (sem enum/CHECK)** |  |
-| `etapas` | `status` | **livre (sem enum/CHECK)** | `pending` |
-| `supplier_documents` | `status` | **livre (sem enum/CHECK)** |  |
+| `supplier_documents` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `supplier_qualification_scores` | `qualification_status` | **livre (sem enum/CHECK)** |  |
+| `etapas` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `workflow_dlq` | `status` | **livre (sem enum/CHECK)** |  |
 
 ### E.2 Mapas de transição declarados no código
@@ -1106,6 +1106,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `weekly_report` | escreve | `supabase/functions/weekly-report/index.ts`<br>`supabase/functions/weekly-summary-report/index.ts` |
 | `type` | `window` | escreve | `public/push-handler.js` |
 | `situacao` | `ADULTERADO` | compara | `src/components/auditoria/AuditIntegrityPanel.tsx` |
+| `situacao` | `a_maior` | escreve | `src/components/pedidos/diferencaDoComprovante.ts` |
+| `situacao` | `a_menor` | escreve | `src/components/pedidos/diferencaDoComprovante.ts` |
 | `situacao` | `atrasado` | escreve | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
 | `situacao` | `atualizado` | compara, escreve | `src/pages/documentos/DocumentosFiscais.tsx`<br>`src/pages/documentos/persistenciaFiscal.ts` |
 | `situacao` | `criado` | escreve | `src/pages/documentos/persistenciaFiscal.ts` |
@@ -1115,6 +1117,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `situacao` | `fluxo_aberto` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/pages/kanban/KanbanWorkflow.tsx` |
 | `situacao` | `ignorada` | escreve | `src/pages/admin/manutencaoParticoes.ts` |
 | `situacao` | `ignorado` | compara, escreve | `src/pages/documentos/DocumentosFiscais.tsx`<br>`src/pages/documentos/persistenciaFiscal.ts` |
+| `situacao` | `igual` | compara, escreve | `src/components/pedidos/diferencaDoComprovante.ts` |
 | `situacao` | `liberado` | compara | `src/components/pedidos/TriagemRecebimentoCard.tsx` |
 | `situacao` | `nunca` | escreve | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
 | `situacao` | `ok` | compara, escreve | `src/pages/admin/ManutencaoParticoesCard.tsx`<br>`src/pages/admin/manutencaoParticoes.ts` |
@@ -1303,10 +1306,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `envio_status` | `enviado` | compara | `src/components/pedidos/ComprovantesPagamentoPedido.tsx` |
 | `envio_status` | `pendente_envio` | compara | `src/components/pedidos/ComprovantesPagamentoPedido.tsx` |
 | `step` | `enroll` | compara | `src/components/security/MFASettings.tsx` |
-| `reconciliation_status` | `aprovado` | compara | `src/pages/acompanhamento/Acompanhamento.tsx` |
-| `reconciliation_status` | `matched` | compara | `src/pages/documentos/DocumentosFiscais.tsx` |
-| `reconciliation_status` | `pendente` | compara | `src/pages/acompanhamento/Acompanhamento.tsx` |
-| … +26 linhas — lista completa em `context.json` | | | |
+| … +29 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1336,6 +1336,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SortOption | prazo \| valor \| data | `src/components/compras/pending-approvals/pendingApprovalsData.ts` |
 | FilterStatus | all \| urgente \| escalado \| normal | `src/components/compras/pending-approvals/pendingApprovalsData.ts` |
 | SlaPeriod | 3m \| 6m \| 12m | `src/components/compras/sla-analysis/useSupplierSlaData.ts` |
+| SituacaoDoValor | igual \| a_menor \| a_maior | `src/components/pedidos/diferencaDoComprovante.ts` |
 | RolePermissionRole | admin \| buyer \| coordinator \| finance \| viewer | `src/components/security/permissionChanges.ts` |
 | BucketVencimento | vencido \| vence_1d \| vence_7d \| vence_30d \| ok \| sem_prazo | `src/components/security/secretRotation.ts` |
 | CelebrationType | success \| achievement \| milestone \| streak \| level-up \| purchase \| savings \| record \| first-time | `src/components/ui/celebration-particles.tsx` |
@@ -1818,6 +1819,14 @@ _nenhum item encontrado_
 - **alterarParcela(i: number, mudanca: Partial<ParcelaPedida>)** — `src/components/pedidos/SolicitarPagamentoDialog.tsx`
   ```
   
+  ```
+- **valorLegivel(valor: unknown)** — `src/components/pedidos/detalhesDaOcorrencia.ts`
+  ```
+  if (valor === null || valor === undefined) return null; if (typeof valor === 'boolean') return valor ? 'sim' : 'não'; if (typeof valor === 'number') return Number.isFinite(valor) ? valor.toLocaleString('pt-BR') : null; if (typeof valor === 'string') return valor.trim() === '' ? null : valor.trim(); if (Array.isArray(valor)) { const itens = valor.map(valorLegivel).filter((v): v is string => v !== null); return itens.length ? itens.join(', ') : null; } if (typeof valor === 'object') { const partes …
+  ```
+- **parcelasComDiferenca(comprovantes: Array<{ valor?: number | null; valor_solicitado?: number | null }>,)** — `src/components/pedidos/diferencaDoComprovante.ts`
+  ```
+  return comprovantes.filter( (c) => diferencaDoComprovante(c.valor, c.valor_solicitado).situacao !== 'igual', ).length;
   ```
 - **invalidar()** — `src/components/security/SecretRotationPanel.tsx`
   ```
@@ -2393,6 +2402,7 @@ _nenhum item encontrado_
 | `META_ECONOMIA_PCT_PADRAO` | `15` | `src/components/compras/executive/ExecutiveAIInsights.tsx` |
 | `CENTAVOS_DE_TOLERANCIA` | `0.5` | `src/components/pagamentos/threeWayMatch.ts` |
 | `SEM_VALOR` | `"__nenhum__"` | `src/components/pedidos/SolicitarPagamentoDialog.tsx` |
+| `TOLERANCIA` | `0.005` | `src/components/pedidos/diferencaDoComprovante.ts` |
 | `POLL_MS` | `15_000` | `src/components/security/RateLimitDashboard.tsx` |
 | `DIAS_ROTACAO_PADRAO` | `90` | `src/components/security/secretRotation.ts` |
 | `DIAS_ROTACAO_MINIMO` | `7` | `src/components/security/secretRotation.ts` |
@@ -3438,7 +3448,7 @@ _nenhum item encontrado_
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `admin` | `supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql` |
 
-## K. Testes como especificação (6237 testes em 560 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6277 testes em 563 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3554,6 +3564,8 @@ _nenhum item encontrado_
 | `src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts` | 17 | valorEspelho · converte numeric que o PostgREST serializa como string · nao inventa zero quando o valor nao existe · statusEspelhoLinha … |
 | `src/pages/cotacao/__tests__/followUpManual.test.ts` | 17 | podeDispararFollowUp · exige cotacao registrada · libera cotacao pendente sem follow-up e usa o numero como referencia · sem numero usa o id como referencia … |
 | `src/pages/fornecedores/__tests__/statusFornecedor.test.ts` | 17 | STATUS_FORNECEDOR · é exatamente o CHECK da tabela · todo status tem rótulo, classe e ação de menu · reconhece só os valores do CHECK … |
+| `src/pages/qualificacao/__tests__/documentoQualificacao.test.ts` | 17 | documentoQualificacao - envio e parecer · o caminho entra sob o prefixo qualificacao, que e o que a policy alcanca · tira acento e caractere que o storage recusa do nome do arquivo · exige fornecedor, requisito e arquivo … |
+| `src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx` | 17 | Qualificação: documento sai do papel (envio, parecer e abertura) · a aba mostra o requisito que o documento comprova · quem pode gerir ve o botao de enviar documento · quem nao pode gerir nao ve enviar nem dar parecer … |
 | `supabase/functions/_shared/logLevel.test.ts` | 17 | normalizeLevel: matriz de entradas inválidas mapeia para DEFAULT_LEVEL · normalizeLevel: níveis canônicos aceitam variações case/whitespace · normalizeLevel: alias  · property: normalizeLevel é total e idempotente sobre 500 inputs aleatórios … |
 | `supabase/functions/_shared/notifications.test.ts` | 17 | insertNotification resolve tenant por user_id, nao pela PK · insertNotification nao consulta profiles quando tenant_id vem na origem · insertNotification devolve sem_tenant quando o perfil nao tem tenant · insertNotificationsBatch resolve tenants por user_id … |
 | `src/components/compras/__tests__/followUpReal.test.tsx` | 16 | descreverFollowUp · sem registro nao afirma envio · com registro usa o status e o atraso reais · sem atraso nao inventa  … |
@@ -3612,8 +3624,6 @@ _nenhum item encontrado_
 | `src/pages/admin/__tests__/punchoutSessions.test.ts` | 11 | rotuloSessao / severidadeSessao · rotula os 4 status do CHECK da tabela · status desconhecido aparece como veio e nunca vira sucesso · classifica severidade … |
 | `src/pages/cotacao/__tests__/cotacaoExpirada.test.tsx` | 11 | cotacoes expiradas - dados · adaptCotacoesFromDB marca como expirada so a cotacao com status expirada · separarCotacoesExpiradas tira a expirada das ativas, mantendo a ordem · rotuloExpiracao formata dd/mm da validade e cai em  … |
 | `src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx` | 11 | Cotacao - abre a solicitacao do link (QA J2-18/J2-19) · pede a solicitacao do link ao servidor, mesmo fora da primeira pagina · respeita o :id da rota /cotacao/:id · sem id nenhum pede para escolher, em vez de cotar a mais recente … |
-| `src/pages/qualificacao/__tests__/documentoQualificacao.test.ts` | 11 | documentoQualificacao - envio e parecer · o caminho entra sob o prefixo qualificacao, que e o que a policy alcanca · tira acento e caractere que o storage recusa do nome do arquivo · exige fornecedor, requisito e arquivo … |
-| `src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx` | 11 | Qualificação: documento sai do papel (envio, parecer e abertura) · a aba mostra o requisito que o documento comprova · quem pode gerir ve o botao de enviar documento · quem nao pode gerir nao ve enviar nem dar parecer … |
 | `supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts` | 11 | dialeto do kit: carimbo + corpo · dialeto do corpo só passa no modo transicao · aceita hex cru, sem o prefixo sha256= · recusa corpo alterado nos dois dialetos … |
 | `supabase/functions/punchout-receive/solicitation.test.ts` | 11 | usa apenas colunas reais de solicitacoes · organization_id vem do perfil, nunca do tenant_id · status respeita solicitacoes_status_check e o guard de escrita · preenche os NOT NULL sem default … |
 | `supabase/functions/send-push-notification/contrato.test.ts` | 11 | 021: payload real do chamador interno passa · 021: priority fora do enum e recusada (antes entrava na tabela) · 021: priority ausente assume medium em vez de gravar undefined · 021: priority em maiuscula e aceita e normalizada … |
@@ -3644,6 +3654,8 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/digitalSignaturePersistida.test.tsx` | 9 | DigitalSignature ? persistencia real · nao afirma validade juridica em lugar nenhum da tela · explica que a solicitacao e a assinatura ficam gravadas no sistema · nao exibe contagem de pendencias no botao do header … |
 | `src/components/compras/bulk-operations/__tests__/bulkUndo.test.ts` | 9 | montarSnapshotDeStatus · change-status com destino escolhido guarda o status anterior · change-status sem destino nao gera snapshot (nada mudou) · as cinco acoes de atalho tambem passam a ter desfazer … |
 | `src/components/pagamentos/__tests__/threeWayMatch.test.ts` | 9 | compararThreeWayMatch · valores iguais e mesmo fornecedor reconciliam · diferenca de 1 centavo ja e divergencia · diferenca abaixo de 1 centavo nao e divergencia (arredondamento) … |
+| `src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx` | 9 | RB-013 · comprovantes de pagamento na OC · sem pagamento confirmado mostra o estado vazio · comprador ve o comprovante, o aviso de enviar e marca como enviado uma vez · enviado nao oferece o botao; aguardando arquivo mostra o motivo e nao oferece envio … |
+| `src/components/pedidos/__tests__/detalhesDaOcorrencia.test.ts` | 9 | detalhes da ocorrencia do Estoki · nao repete o que a linha ja mostra em coluna propria · traduz as chaves conhecidas e deduz rotulo para as demais · ordena por chave: o jsonb nao preserva a ordem do payload … |
 | `src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx` | 9 | PedidoMobileCard - mesmo vocabulario de prazo da lista do desktop · prazo vencido le ATRASADO, como a coluna Saude do SLA do desktop · prazo de hoje le CRITICO e sem previsao le SEM PRAZO · PedidoMobileCard - cartao acessivel pelo teclado (etapa 235) … |
 | `src/features/auth/__tests__/activeSession.test.ts` | 9 | registerActiveSession (QA 038) · grava o token curto que o trigger sanitize_session_token nao trunca e guarda o id · atualiza a linha existente em vez de criar outra sessao · cria linha nova quando a guardada nao pertence mais ao usuario … |
 | `src/features/auth/__tests__/useAuth.mfa.test.tsx` | 9 | useAuth: segundo fator no login · usuario sem fator entra normalmente (nada de passo extra) · usuario com fator verificado nao conclui o login sem o codigo · codigo errado mantem a sessao retida: revalidar com aal1 nao libera o app … |
@@ -3667,6 +3679,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/historicoDoFornecedor.test.ts` | 8 | historicoDoFornecedor · conta e tira media so das cotacoes do fornecedor pedido · acusa preco acima da media historica · acusa preco abaixo da media historica … |
 | `src/components/compras/__tests__/matrizAlcadaListasReais.test.tsx` | 8 | DynamicApprovalMatrix mostra pessoas e categorias reais · resolve aprovador, escalação e categoria pelos dados do banco · id sem perfil aparece como nao encontrado, nao como uuid cru · categoria ausente e dita removida; regra sem categoria vale para todas … |
 | `src/components/compras/__tests__/orcamentoNaoChecado.test.ts` | 8 | motivoParaNaoEnviarSolicitacao (QA J1-07) · recusa quando a consulta de saldo nao devolveu resposta · recusa quando o centro de custo nao tem saldo · libera quando o orcamento respondeu que ha saldo … |
+| `src/components/pedidos/__tests__/diferencaDoComprovante.test.ts` | 8 | diferenca entre o pago e o solicitado no comprovante · valores iguais nao geram aviso · pagamento a menor diz quanto falta e quanto foi pedido · pagamento a maior tambem e sinalizado … |
 | `src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts` | 8 | decidirSolicitacao (QA J3-24) · com fluxo de aprovacao aberto, NAO decide pela tela · sem fluxo aberto, decide E grava a trilha com origem, usuario e valor · rejeicao grava acao  … |
 | `src/features/auth/__tests__/limparCachesPrivados.test.ts` | 8 | limparCachesPrivados (etapa 019) · apaga supabase-storage-cache, onde ficam nota fiscal e contrato baixados · nao apaga asset publico nem o shell da SPA (apagar so deixaria o app lento) · apaga tambem o supabase-rest-cache legado de dispositivos antigos … |
 | `src/features/layout/__tests__/AppSidebar.ativo.test.ts` | 8 | AppSidebar / isItemActive (AUT-10) · marca o Dashboard em /compras · marca o Dashboard tambem na raiz, antes do redirect · sobrevive ao href antigo  … |
@@ -3705,6 +3718,7 @@ _nenhum item encontrado_
 | `src/components/compras/executive/__tests__/KraljicMatrix.test.tsx` | 7 | Matriz de Kraljic sem dados fixos · sem linhas no banco mostra estado vazio e nenhuma categoria inventada · admin ve o CTA de cadastro; quem nao escreve so ve a orientacao · mostra a categoria real no quadrante do banco … |
 | `src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx` | 7 | PagamentoMobileCard — teclado (UX-05 / etapa 233) · com onView, o cartao e um botao focavel e rotulado · Enter abre o pagamento · Espaco abre o pagamento (e nao rola a pagina) … |
 | `src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts` | 7 | QA-084/124 — abatimento por crédito confere linhas afetadas · o UPDATE do credito pede .select( · o UPDATE do pagamento pede .select( · 0 linhas no pagamento cai no MESMO caminho de estorno do credito … |
+| `src/components/pedidos/__tests__/ocorrenciasFornecedorPedido.test.tsx` | 7 | RN-34 · o que o Estoki apontou na ocorrencia · sem ocorrencia mostra o estado vazio · mostra o payload do Estoki alem do motivo, sem repetir o que ja esta na linha · mostra o item divergente e o pedido no sistema de origem … |
 | `src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx` | 7 | useCotacoes - recusar e reabrir proposta · grava status rejeitada, desmarca a vencedora e guarda o motivo · sem motivo nao chega a gravar · 0 linhas afetadas (RLS) nao vira sucesso … |
 | `src/features/pedidos/hooks/__tests__/transicaoDeStatus.test.ts` | 7 | transicaoDeStatusPermitida · usa a matriz do banco, sem copia propria · recusa pular etapas do fluxo de compra · aceita o caminho normal do pedido … |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts` | 7 | busca de solicitacoes no servidor (etapa 213) · procura por titulo, numero, descricao e departamento · sem termo de busca nao monta o or · escapa curingas do termo para nao virar coringa do ilike … |
@@ -3738,11 +3752,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx` | 6 | KanbanBoard — entrega só pelo Recebimento · não grava nada quando o card é arrastado para a coluna de entrega · marca a coluna como somente leitura na interface · continua gravando nas outras colunas … |
 | `src/components/compras/__tests__/orcamentoTravaNoUpdate.test.ts` | 6 | mensagemDeFalhaAoGravarValor · mostra o motivo do saldo quando o gatilho recusa com P0001 · aceita o erro vindo do PostgrestError (objeto, nao Error) · cai no texto genérico para falha que nao e de orcamento … |
 | `src/components/compras/__tests__/pendingApprovalsEstados.test.tsx` | 6 | PendingApprovalsList - falha e carga nao viram  · mostra o erro da consulta em vez de  · o botao de nova tentativa refaz as duas buscas da tela · enquanto carrega, nao afirma que nao ha nada pendente … |
-| `src/components/compras/__tests__/solicitacaoCardBotoesDestino.test.tsx` | 6 | SolicitacaoCard - todo botao de acao leva a um destino · ENTREGUE: View Details e um link para /pedidos com a solicitacao · FORNECEDOR_SELECIONADO: View abre a cotacao da solicitacao · AGUARDANDO_PAGAMENTO: View abre a cotacao da solicitacao … |
-| `src/components/fornecedores/__tests__/CategoriasDialog.test.tsx` | 6 | CategoriasDialog · cria categoria pelo formulario e limpa o campo · renomeia pela linha (Enter grava) · arquivada aparece marcada e o botao oferece reativar; ativa oferece arquivar … |
-| `src/components/molecules/__tests__/EliteFormField.test.tsx` | 6 | EliteFormField · renderiza label associado ao input · mostra a descricao quando nao ha erro · mostra o erro e esconde a descricao … |
-| `src/components/pagamentos/__tests__/abatimentoCreditoConcorrente.test.ts` | 6 | QA J7-19/J7-20 — abatimento de crédito concorrente · relê pagamento e crédito antes de calcular o abatimento · o novo valor pago sai do valor lido, não da prop · o UPDATE do crédito só passa se o saldo continuar o mesmo … |
-| … +260 linhas — lista completa em `context.json` | | |
+| … +263 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
