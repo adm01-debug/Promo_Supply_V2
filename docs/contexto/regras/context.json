@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "59361c56555a548a1bbceb700eefaf7f2d81f0fc",
+  "sha": "8ec7328ae6c18ccf686fba521a752356d1dac284",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-17 09:18 UTC",
-  "files_total": 2396,
-  "code_files": 2187,
-  "code_lines": 347633,
+  "generated_at": "2026-12-17 09:41 UTC",
+  "files_total": 2401,
+  "code_files": 2191,
+  "code_lines": 348138,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "69747e6102950fd6",
+ "facts_hash": "c854949432e74479",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 746,
-   ".sql": 711,
+   ".sql": 715,
    ".tsx": 648,
    ".mjs": 74,
    ".py": 5,
@@ -15234,6 +15234,363 @@
     "comment": "Registro de auditoria das linhas tiradas do tenant zero por migration (tabela, id, tenant_destino, migration). RLS sem policy de proposito: so service_role; e historico de migration, nao dado de uso.",
     "origin": "migration"
    },
+   "qualification_requirements": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "name",
+      "type": "text NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "description",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "category",
+      "type": "text NOT NULL DEFAULT 'geral'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "is_mandatory",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "validity_days",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "applies_to_types",
+      "type": "text[] DEFAULT ARRAY['nacional','internacional','local']",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "weight",
+      "type": "integer NOT NULL DEFAULT 10",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "is_active",
+      "type": "boolean NOT NULL DEFAULT true",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT qualification_requirements_applies_to_types_check CHECK ( applies_to_types IS NULL OR ( coalesce(array_length(applies_to_types, 1), 0) >= 1 AND applies_to_types <@ ARRAY['nacional','internacional','local'] ) )"
+    ],
+    "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
+    "comment": "Catalogo de requisitos de qualificacao de fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
+    "origin": "migration"
+   },
+   "supplier_documents": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "fornecedor_id",
+      "type": "uuid NOT NULL REFERENCES public.fornecedores(id)",
+      "fk": "fornecedores.id",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "requirement_id",
+      "type": "uuid NOT NULL REFERENCES public.qualification_requirements(id) ON DELETE CASCADE",
+      "fk": "qualification_requirements.id ON DELETE CASCADE",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'pending'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "expiry_date",
+      "type": "date",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "file_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "file_size",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "file_type",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "file_url",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "issue_date",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "rejection_reason",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "reviewed_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "reviewed_by",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tenant_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "uploaded_by",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [
+     "CONSTRAINT supplier_documents_fornecedor_id_requirement_id_key UNIQUE (fornecedor_id, requirement_id)"
+    ],
+    "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
+    "comment": "Documentos de qualificacao enviados pelo fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
+    "origin": "migration"
+   },
+   "supplier_qualification_scores": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "fornecedor_id",
+      "type": "uuid NOT NULL UNIQUE REFERENCES public.fornecedores(id)",
+      "fk": "fornecedores.id",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "overall_score",
+      "type": "numeric NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "document_score",
+      "type": "numeric NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "compliance_score",
+      "type": "numeric NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "expiry_score",
+      "type": "numeric NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "qualification_status",
+      "type": "text NOT NULL DEFAULT 'pending'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "next_expiry_date",
+      "type": "date",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "documents_pending",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "documents_approved",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "documents_expired",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "documents_rejected",
+      "type": "integer NOT NULL DEFAULT 0",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "last_calculated_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql"
+     },
+     {
+      "name": "blocked_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "blocked_by",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "blocked_reason",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tenant_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
+    "comment": "Nota consolidada de qualificacao do fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
+    "origin": "migration"
+   },
    "vault.secrets": {
     "columns": [
      {
@@ -15361,359 +15718,6 @@
     "constraints": [],
     "src": "supabase/tests/sql/outbox_do_kit.stub.sql",
     "comment": "",
-    "origin": "migration"
-   },
-   "qualification_requirements": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "name",
-      "type": "text NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "description",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "category",
-      "type": "text NOT NULL DEFAULT 'geral'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "is_mandatory",
-      "type": "boolean NOT NULL DEFAULT true",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "validity_days",
-      "type": "integer",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "applies_to_types",
-      "type": "text[] DEFAULT ARRAY['nacional'::text, 'internacional'::text, 'fabricante'::text, 'distribuidor'::text]",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "weight",
-      "type": "integer NOT NULL DEFAULT 10",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "is_active",
-      "type": "boolean NOT NULL DEFAULT true",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql",
-    "comment": "Catalogo de requisitos de qualificacao de fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
-    "origin": "migration"
-   },
-   "supplier_documents": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "fornecedor_id",
-      "type": "uuid NOT NULL REFERENCES public.fornecedores(id)",
-      "fk": "fornecedores.id",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "requirement_id",
-      "type": "uuid NOT NULL REFERENCES public.qualification_requirements(id) ON DELETE CASCADE",
-      "fk": "qualification_requirements.id ON DELETE CASCADE",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "status",
-      "type": "text NOT NULL DEFAULT 'pending'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "expiry_date",
-      "type": "date",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "file_name",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "file_size",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "file_type",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "file_url",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "issue_date",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "rejection_reason",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "reviewed_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "reviewed_by",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "tenant_id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "updated_at",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "uploaded_by",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql",
-    "comment": "Documentos de qualificacao enviados pelo fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
-    "origin": "migration"
-   },
-   "supplier_qualification_scores": {
-    "columns": [
-     {
-      "name": "fornecedor_id",
-      "type": "uuid PRIMARY KEY REFERENCES public.fornecedores(id)",
-      "fk": "fornecedores.id",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "overall_score",
-      "type": "numeric",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "document_score",
-      "type": "numeric",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "compliance_score",
-      "type": "numeric",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "expiry_score",
-      "type": "numeric",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "qualification_status",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "next_expiry_date",
-      "type": "date",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "documents_pending",
-      "type": "integer",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "documents_approved",
-      "type": "integer",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "documents_expired",
-      "type": "integer",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "documents_rejected",
-      "type": "integer",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "last_calculated_at",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql"
-     },
-     {
-      "name": "blocked_at",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "blocked_by",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "blocked_reason",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "created_at",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "tenant_id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "updated_at",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql",
-    "comment": "Nota consolidada de qualificacao do fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio.",
     "origin": "migration"
    },
    "vinculo_usuario_tenant": {
@@ -23776,6 +23780,25 @@
     "raises": [],
     "tables": []
    },
+   "calculate_supplier_qualification_score": {
+    "args": "p_fornecedor_id uuid",
+    "returns": "numeric",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_total_weight INTEGER := 0; v_achieved_weight INTEGER := 0; v_document_score NUMERIC := 0; v_compliance_score NUMERIC := 0; v_expiry_score NUMERIC := 0; v_overall_score NUMERIC := 0; v_docs_pending INTEGER := 0; v_docs_approved INTEGER := 0; v_docs_expired INTEGER := 0; v_docs_rejected INTEGER := 0; v_supplier_type TEXT; BEGIN SELECT tipo INTO v_supplier_type FROM public.fornecedores WHERE id = p_fornecedor_id; SELECT COALESCE(SUM(weight), 0) INTO v_total_weight FROM public.qualification_requirements WHERE is_active = true AND is_mandatory = true AND v_supplier_type = ANY(applies_to_types); SELECT COALESCE(SUM(qr.weight), 0) INTO v_achieved_weight FROM public.supplier_documents sd J …",
+    "raises": [],
+    "tables": [
+     "fornecedores",
+     "qualification_requirements",
+     "supplier_documents",
+     "v_achieved_weight",
+     "v_docs_pending",
+     "v_supplier_type",
+     "v_total_weight"
+    ]
+   },
    "execute_read_query": {
     "args": "p_sql text",
     "returns": "jsonb",
@@ -24576,25 +24599,6 @@
      "%: deveria recusar com %"
     ],
     "tables": []
-   },
-   "calculate_supplier_qualification_score": {
-    "args": "p_fornecedor_id uuid",
-    "returns": "numeric",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_total_weight INTEGER := 0; v_achieved_weight INTEGER := 0; v_document_score NUMERIC := 0; v_compliance_score NUMERIC := 0; v_expiry_score NUMERIC := 0; v_overall_score NUMERIC := 0; v_docs_pending INTEGER := 0; v_docs_approved INTEGER := 0; v_docs_expired INTEGER := 0; v_docs_rejected INTEGER := 0; v_supplier_type TEXT; BEGIN SELECT tipo INTO v_supplier_type FROM public.fornecedores WHERE id = p_fornecedor_id; SELECT COALESCE(SUM(weight), 0) INTO v_total_weight FROM public.qualification_requirements WHERE is_active = true AND is_mandatory = true AND v_supplier_type = ANY(applies_to_types); SELECT COALESCE(SUM(qr.weight), 0) INTO v_achieved_weight FROM public.supplier_documents sd J …",
-    "raises": [],
-    "tables": [
-     "fornecedores",
-     "qualification_requirements",
-     "supplier_documents",
-     "v_achieved_weight",
-     "v_docs_pending",
-     "v_supplier_type",
-     "v_total_weight"
-    ]
    },
    "email": {
     "args": "",
@@ -29899,6 +29903,7 @@
    "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql",
    "supabase/migrations/20261220170000_requisito_qualificacao_so_aceita_tipo_real.sql",
    "supabase/migrations/20261220180000_fx_convert_volta_ao_front.sql",
+   "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -30015,6 +30020,7 @@
    "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql",
    "supabase/rollbacks/20261220170000_revert_requisito_qualificacao_so_aceita_tipo_real.sql",
    "supabase/rollbacks/20261220180000_revert_fx_convert_volta_ao_front.sql",
+   "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -30032,6 +30038,8 @@
    "supabase/tests/sql/fk_sem_indice.test.sql",
    "supabase/tests/sql/fx_convert_execute.stub.sql",
    "supabase/tests/sql/fx_convert_execute.test.sql",
+   "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
+   "supabase/tests/sql/nota_qualificacao_requisito_valido.test.sql",
    "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
    "supabase/tests/sql/ocorrencia_ids_nao_uuid.test.sql",
    "supabase/tests/sql/outbox_do_kit.stub.sql",
@@ -36409,6 +36417,22 @@
    {
     "kind": "revoke",
     "privs": "execute",
+    "object": "calculate_supplier_qualification_score",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "calculate_supplier_qualification_score",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -37021,6 +37045,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261220180000_revert_fx_convert_volta_ao_front.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "calculate_supplier_qualification_score",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "calculate_supplier_qualification_score",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql"
    },
    {
     "kind": "grant",
@@ -43792,8 +43832,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 539,
-   "lines": 61931,
+   "files": 540,
+   "lines": 62137,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43884,8 +43924,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 116,
-   "lines": 8629,
+   "files": 117,
+   "lines": 8748,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43976,8 +44016,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 36,
-   "lines": 4303,
+   "files": 38,
+   "lines": 4483,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -44001,6 +44041,8 @@
     "supabase/tests/sql/fk_sem_indice.test.sql",
     "supabase/tests/sql/fx_convert_execute.stub.sql",
     "supabase/tests/sql/fx_convert_execute.test.sql",
+    "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
+    "supabase/tests/sql/nota_qualificacao_requisito_valido.test.sql",
     "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
     "supabase/tests/sql/ocorrencia_ids_nao_uuid.test.sql",
     "supabase/tests/sql/outbox_do_kit.stub.sql",
@@ -62182,6 +62224,176 @@
     "rule": "obrigatório"
    },
    {
+    "table": "qualification_requirements",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "qualification_requirements",
+    "column": "name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "qualification_requirements",
+    "column": "category",
+    "rule": "default 'geral'"
+   },
+   {
+    "table": "qualification_requirements",
+    "column": "is_mandatory",
+    "rule": "default true"
+   },
+   {
+    "table": "qualification_requirements",
+    "column": "applies_to_types",
+    "rule": "default ARRAY['nacional'"
+   },
+   {
+    "table": "qualification_requirements",
+    "column": "weight",
+    "rule": "default 10"
+   },
+   {
+    "table": "qualification_requirements",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "qualification_requirements",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "qualification_requirements",
+    "column": "is_active",
+    "rule": "default true"
+   },
+   {
+    "table": "qualification_requirements",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT qualification_requirements_applies_to_types_check CHECK ( applies_to_types IS NULL OR ( coalesce(array_length(applies_to_types, 1), 0) >= 1 AND applies_to_types <@ ARRAY['nacional','internacional','local'] ) )"
+   },
+   {
+    "table": "supplier_documents",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "supplier_documents",
+    "column": "fornecedor_id",
+    "rule": "obrigatório; FK → fornecedores.id"
+   },
+   {
+    "table": "supplier_documents",
+    "column": "requirement_id",
+    "rule": "obrigatório; FK → qualification_requirements.id ON DELETE CASCADE"
+   },
+   {
+    "table": "supplier_documents",
+    "column": "status",
+    "rule": "default 'pending'"
+   },
+   {
+    "table": "supplier_documents",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "supplier_documents",
+    "column": "file_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "supplier_documents",
+    "column": "file_url",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "supplier_documents",
+    "column": "tenant_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "supplier_documents",
+    "column": "updated_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "supplier_documents",
+    "column": "(tabela)",
+    "rule": "CONSTRAINT supplier_documents_fornecedor_id_requirement_id_key UNIQUE (fornecedor_id, requirement_id)"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "fornecedor_id",
+    "rule": "obrigatório; único; FK → fornecedores.id"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "overall_score",
+    "rule": "default 0"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "document_score",
+    "rule": "default 0"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "compliance_score",
+    "rule": "default 0"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "expiry_score",
+    "rule": "default 0"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "qualification_status",
+    "rule": "default 'pending'"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "documents_pending",
+    "rule": "default 0"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "documents_approved",
+    "rule": "default 0"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "documents_expired",
+    "rule": "default 0"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "documents_rejected",
+    "rule": "default 0"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "supplier_qualification_scores",
+    "column": "tenant_id",
+    "rule": "obrigatório"
+   },
+   {
     "table": "vault.secrets",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -62230,121 +62442,6 @@
     "table": "net.http_post_enviados",
     "column": "id",
     "rule": "PK"
-   },
-   {
-    "table": "qualification_requirements",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "qualification_requirements",
-    "column": "name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "qualification_requirements",
-    "column": "category",
-    "rule": "default 'geral'"
-   },
-   {
-    "table": "qualification_requirements",
-    "column": "is_mandatory",
-    "rule": "default true"
-   },
-   {
-    "table": "qualification_requirements",
-    "column": "applies_to_types",
-    "rule": "default ARRAY['nacional'::text"
-   },
-   {
-    "table": "qualification_requirements",
-    "column": "weight",
-    "rule": "default 10"
-   },
-   {
-    "table": "qualification_requirements",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "qualification_requirements",
-    "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "qualification_requirements",
-    "column": "is_active",
-    "rule": "default true"
-   },
-   {
-    "table": "supplier_documents",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "supplier_documents",
-    "column": "fornecedor_id",
-    "rule": "obrigatório; FK → fornecedores.id"
-   },
-   {
-    "table": "supplier_documents",
-    "column": "requirement_id",
-    "rule": "obrigatório; FK → qualification_requirements.id ON DELETE CASCADE"
-   },
-   {
-    "table": "supplier_documents",
-    "column": "status",
-    "rule": "default 'pending'"
-   },
-   {
-    "table": "supplier_documents",
-    "column": "created_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "supplier_documents",
-    "column": "file_name",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "supplier_documents",
-    "column": "file_url",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "supplier_documents",
-    "column": "tenant_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "supplier_documents",
-    "column": "updated_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "supplier_qualification_scores",
-    "column": "fornecedor_id",
-    "rule": "PK; FK → fornecedores.id"
-   },
-   {
-    "table": "supplier_qualification_scores",
-    "column": "created_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "supplier_qualification_scores",
-    "column": "id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "supplier_qualification_scores",
-    "column": "tenant_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "supplier_qualification_scores",
-    "column": "updated_at",
-    "rule": "obrigatório"
    },
    {
     "table": "vinculo_usuario_tenant",
@@ -107377,6 +107474,25 @@
     "raises": [],
     "tables": []
    },
+   "calculate_supplier_qualification_score": {
+    "args": "p_fornecedor_id uuid",
+    "returns": "numeric",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_total_weight INTEGER := 0; v_achieved_weight INTEGER := 0; v_document_score NUMERIC := 0; v_compliance_score NUMERIC := 0; v_expiry_score NUMERIC := 0; v_overall_score NUMERIC := 0; v_docs_pending INTEGER := 0; v_docs_approved INTEGER := 0; v_docs_expired INTEGER := 0; v_docs_rejected INTEGER := 0; v_supplier_type TEXT; BEGIN SELECT tipo INTO v_supplier_type FROM public.fornecedores WHERE id = p_fornecedor_id; SELECT COALESCE(SUM(weight), 0) INTO v_total_weight FROM public.qualification_requirements WHERE is_active = true AND is_mandatory = true AND v_supplier_type = ANY(applies_to_types); SELECT COALESCE(SUM(qr.weight), 0) INTO v_achieved_weight FROM public.supplier_documents sd J …",
+    "raises": [],
+    "tables": [
+     "fornecedores",
+     "qualification_requirements",
+     "supplier_documents",
+     "v_achieved_weight",
+     "v_docs_pending",
+     "v_supplier_type",
+     "v_total_weight"
+    ]
+   },
    "execute_read_query": {
     "args": "p_sql text",
     "returns": "jsonb",
@@ -108177,25 +108293,6 @@
      "%: deveria recusar com %"
     ],
     "tables": []
-   },
-   "calculate_supplier_qualification_score": {
-    "args": "p_fornecedor_id uuid",
-    "returns": "numeric",
-    "lang": "plpgsql",
-    "src": "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "DECLARE v_total_weight INTEGER := 0; v_achieved_weight INTEGER := 0; v_document_score NUMERIC := 0; v_compliance_score NUMERIC := 0; v_expiry_score NUMERIC := 0; v_overall_score NUMERIC := 0; v_docs_pending INTEGER := 0; v_docs_approved INTEGER := 0; v_docs_expired INTEGER := 0; v_docs_rejected INTEGER := 0; v_supplier_type TEXT; BEGIN SELECT tipo INTO v_supplier_type FROM public.fornecedores WHERE id = p_fornecedor_id; SELECT COALESCE(SUM(weight), 0) INTO v_total_weight FROM public.qualification_requirements WHERE is_active = true AND is_mandatory = true AND v_supplier_type = ANY(applies_to_types); SELECT COALESCE(SUM(qr.weight), 0) INTO v_achieved_weight FROM public.supplier_documents sd J …",
-    "raises": [],
-    "tables": [
-     "fornecedores",
-     "qualification_requirements",
-     "supplier_documents",
-     "v_achieved_weight",
-     "v_docs_pending",
-     "v_supplier_type",
-     "v_total_weight"
-    ]
    },
    "email": {
     "args": "",
@@ -110133,8 +110230,8 @@
      "column": "qualification_status",
      "enum": "",
      "allowed": [],
-     "default": "",
-     "type": "text"
+     "default": "pending",
+     "type": "text NOT NULL DEFAULT 'pending'"
     },
     {
      "table": "etapas",
@@ -120950,6 +121047,22 @@
    {
     "kind": "revoke",
     "privs": "execute",
+    "object": "calculate_supplier_qualification_score",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "calculate_supplier_qualification_score",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -121562,6 +121675,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261220180000_revert_fx_convert_volta_ao_front.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "calculate_supplier_qualification_score",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "calculate_supplier_qualification_score",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql"
    },
    {
     "kind": "grant",
@@ -122665,12 +122794,12 @@
     "ativo"
    ],
    [
-    "cron.job",
-    "active"
-   ],
-   [
     "qualification_requirements",
     "is_active"
+   ],
+   [
+    "cron.job",
+    "active"
    ],
    [
     "blocked_countries",
@@ -123205,11 +123334,6 @@
     "atualizado_em"
    ],
    "fk_tenant_zero_movidas": [],
-   "vault.secrets": [
-    "created_at"
-   ],
-   "cron.job": [],
-   "net.http_post_enviados": [],
    "qualification_requirements": [
     "created_at",
     "updated_at"
@@ -123222,6 +123346,11 @@
     "created_at",
     "updated_at"
    ],
+   "vault.secrets": [
+    "created_at"
+   ],
+   "cron.job": [],
+   "net.http_post_enviados": [],
    "vinculo_usuario_tenant": [],
    "sessoes": [],
    "delegacoes": [],
@@ -171978,6 +172107,10 @@
     "fx_convert"
    ]
   },
+  "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql": {
+   "path": "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
+   "lines": 206
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -172576,6 +172709,10 @@
    "path": "supabase/rollbacks/20261220180000_revert_fx_convert_volta_ao_front.sql",
    "lines": 12
   },
+  "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql": {
+   "path": "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql",
+   "lines": 119
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -172667,6 +172804,16 @@
   "supabase/tests/sql/fx_convert_execute.test.sql": {
    "path": "supabase/tests/sql/fx_convert_execute.test.sql",
    "lines": 46,
+   "is_test": true
+  },
+  "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql": {
+   "path": "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
+   "lines": 99,
+   "is_test": true
+  },
+  "supabase/tests/sql/nota_qualificacao_requisito_valido.test.sql": {
+   "path": "supabase/tests/sql/nota_qualificacao_requisito_valido.test.sql",
+   "lines": 81,
    "is_test": true
   },
   "supabase/tests/sql/ocorrencia_fornecedor.test.sql": {
@@ -173010,10 +173157,23 @@
   }
  },
  "git": {
-  "sha": "59361c56555a548a1bbceb700eefaf7f2d81f0fc",
+  "sha": "8ec7328ae6c18ccf686fba521a752356d1dac284",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "8ec7328",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(qualificacao): nota so conta requisito que vale para o fornecedor (#1289)",
+    "files": [
+     "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
+     "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql",
+     "supabase/tests/sql/nota_qualificacao_requisito_valido.sh",
+     "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
+     "supabase/tests/sql/nota_qualificacao_requisito_valido.test.sql"
+    ]
+   },
    {
     "sha": "59361c5",
     "date": "2026-12-17",
@@ -173431,25 +173591,9 @@
      "src/pages/admin/__tests__/historicoSaudeBanco.test.ts",
      "src/pages/admin/historicoSaudeBanco.ts"
     ]
-   },
-   {
-    "sha": "12b049d",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(catalogo): tecnicas de gravacao do produto na tela de catalogo (#1257)",
-    "files": [
-     "src/components/compras/ProdutoPersonalizacoes.tsx",
-     "src/components/compras/__tests__/produtoPersonalizacoes.test.tsx",
-     "src/hooks/useProdutoPersonalizacoes.ts",
-     "src/pages/catalogo-produtos/CatalogoProdutos.tsx"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
-    3
-   ],
    [
     "src/components/compras/SolicitacaoCard.tsx",
     2
@@ -173491,8 +173635,32 @@
     2
    ],
    [
+    "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+    2
+   ],
+   [
     "src/pages/admin/HealthDashboard.tsx",
     2
+   ],
+   [
+    "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/nota_qualificacao_requisito_valido.sh",
+    1
+   ],
+   [
+    "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/nota_qualificacao_requisito_valido.test.sql",
+    1
    ],
    [
     "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx",
@@ -173504,26 +173672,6 @@
    ],
    [
     "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
-    1
-   ],
-   [
-    "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
-    1
-   ],
-   [
-    "src/pages/solicitacoes/origemDaSolicitacao.ts",
-    1
-   ],
-   [
-    "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    1
-   ],
-   [
-    "src/types/legacyTypes.ts",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
     1
    ]
   ]

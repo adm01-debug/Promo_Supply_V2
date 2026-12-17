@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `59361c5655` · branch `main` · 2026-12-17 09:18 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8ec7328ae6` · branch `main` · 2026-12-17 09:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -676,7 +676,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `account_lockouts` | `created_at` | default now() |
 | `account_lockouts` | `updated_at` | default now() |
 | `user_tour_preferences` | `id` | PK; default gen_random_uuid() |
-| … +1105 linhas — lista completa em `context.json` | | |
+| … +1116 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -975,7 +975,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `integration_outbox` | `status` | `dead`, `delivered`, `pending`, `retrying` | `pending` |
 | `comprovantes_fornecedor` | `envio_status` | **livre (sem enum/CHECK)** |  |
 | `supplier_documents` | `status` | **livre (sem enum/CHECK)** | `pending` |
-| `supplier_qualification_scores` | `qualification_status` | **livre (sem enum/CHECK)** |  |
+| `supplier_qualification_scores` | `qualification_status` | **livre (sem enum/CHECK)** | `pending` |
 | `etapas` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `workflow_dlq` | `status` | **livre (sem enum/CHECK)** |  |
 

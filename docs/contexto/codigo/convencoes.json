@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(qualificacao): nota so conta requisito que vale para o fornecedor (#1289)",
    "feat(solicitacoes): dizer de onde a demanda veio e com que referencia (#1288)",
    "fix(cotacao): proposta em moeda estrangeira deixa de ser lida como real (#1287)",
    "fix(cambio): devolver EXECUTE de fx_convert ao front logado (#1286)",
-   "feat(pedidos): mostrar o que o Estoki apontou na ocorrencia do fornecedor (#1285)",
-   "fix(pedidos): mostrar quanto o Financeiro pagou a menos no comprovante (#1284)"
+   "feat(pedidos): mostrar o que o Estoki apontou na ocorrencia do fornecedor (#1285)"
   ]
  },
  "pr_template": null,

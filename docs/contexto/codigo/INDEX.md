@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `59361c56555a548a1bbceb700eefaf7f2d81f0fc` (2026-12-17T09:04:01Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8ec7328ae6c18ccf686fba521a752356d1dac284` (2026-12-17T09:25:33Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1395), SQL (711), Markdown (114), JavaScript (77), JSON (26), Shell (25), YAML (18), CSS (6)
+- linguagens: TypeScript (1395), SQL (715), Markdown (114), JavaScript (77), JSON (26), Shell (26), YAML (18), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2395 |
+| arquivos_total | 2400 |
 | arquivos_codigo | 1475 |
 | linhas_codigo | 270828 |
 | rotas | 63 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 112 |
 | edge_functions | 48 |
 | tabelas | 154 |
-| migrations | 539 |
+| migrations | 540 |
 | cron_jobs | 94 |
-| testes | 680 |
+| testes | 682 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 114 |
@@ -449,6 +449,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `8ec7328` fix(qualificacao): nota so conta requisito que vale para o fornecedor (#1289)
 - 2026-12-17 `59361c5` feat(solicitacoes): dizer de onde a demanda veio e com que referencia (#1288)
 - 2026-12-17 `bc28a0a` fix(cotacao): proposta em moeda estrangeira deixa de ser lida como real (#1287)
 - 2026-12-17 `356fb9c` fix(cambio): devolver EXECUTE de fx_convert ao front logado (#1286)
@@ -463,7 +464,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `b483df0` feat(estoque): tela registra acerto de inventario sem mentir no extrato (#1277)
 - 2026-12-17 `3398ffb` fix(fornecedores): status visivel e desbloqueio deixa de ser um clique (#1276)
 - 2026-12-17 `498e532` feat(usuarios): tela oferece os papeis Diretor e Assistente que o banco aceita (#1275)
-- 2026-12-17 `8bb9f3e` feat(cotações): o comprador pode recusar a proposta — e reabrir a recusada (#1273)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
