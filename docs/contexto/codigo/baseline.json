@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8ec7328ae6c18ccf686fba521a752356d1dac284",
+  "commit": "131901a4a5d96feea514435db0bd46fda2296f3a",
   "branch": "main",
-  "data_commit": "2026-12-17T09:25:33Z",
+  "data_commit": "2026-12-17T09:47:03Z",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "131901a",
+    "data": "2026-12-17",
+    "assunto": "feat(qualificacao): cadastrar, editar e aposentar requisito pela tela (#1290)"
+   },
    {
     "sha": "8ec7328",
     "data": "2026-12-17",
@@ -126,18 +131,13 @@
     "sha": "0c210b7",
     "data": "2026-12-17",
     "assunto": "security(db): revoga anon nas sequences de public e fecha o privilegio padrao (#1263)"
-   },
-   {
-    "sha": "abf98be",
-    "data": "2026-12-17",
-    "assunto": "fix(sourcing): so fornecedor ativo entra na lista de convite de RFx (#1265)"
    }
   ],
-  "arquivos_mudados_7d": 595,
+  "arquivos_mudados_7d": 599,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 277
+    "mudancas": 278
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 90
+    "mudancas": 88
    },
    {
     "pasta": "src/pages/admin",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2400,
-  "arquivos_codigo": 1475,
-  "linhas_codigo": 270828,
+  "arquivos_total": 2404,
+  "arquivos_codigo": 1479,
+  "linhas_codigo": 271870,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 51,
   "modulos": 93,
-  "componentes": 373,
+  "componentes": 374,
   "hooks": 112,
   "edge_functions": 48,
   "tabelas": 154,
   "migrations": 540,
   "cron_jobs": 94,
-  "testes": 682,
+  "testes": 684,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 114
@@ -435,8 +435,8 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 387,
-   "linhas": 66912
+   "arquivos": 388,
+   "linhas": 67151
   },
   "src/features": {
    "arquivos": 127,
@@ -444,7 +444,7 @@
   },
   "src/hooks": {
    "arquivos": 163,
-   "linhas": 26437
+   "linhas": 26505
   },
   "src/i18n": {
    "arquivos": 3,
@@ -463,8 +463,8 @@
    "linhas": 62
   },
   "src/pages": {
-   "arquivos": 340,
-   "linhas": 66967
+   "arquivos": 343,
+   "linhas": 67702
   },
   "src/routes": {
    "arquivos": 2,

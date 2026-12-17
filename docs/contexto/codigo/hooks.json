@@ -2576,7 +2576,7 @@
    "hooks_exportados": [
     "useSupplierQualification"
    ],
-   "linhas": 236,
+   "linhas": 304,
    "dominio": "hooks",
    "tabelas": [
     "fornecedores",

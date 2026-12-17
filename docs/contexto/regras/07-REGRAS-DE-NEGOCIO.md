@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `8ec7328ae6` · branch `main` · 2026-12-17 09:41 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `131901a4a5` · branch `main` · 2026-12-17 10:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1602,6 +1602,11 @@ _nenhum item encontrado_
 | `cotacao-frete` | type=number, step=0.01, min=0 | `src/components/compras/CotacaoManualModal.tsx` |
 | `cotacao-validade` | type=date | `src/components/compras/CotacaoManualModal.tsx` |
 | `signerEmail` | type=email | `src/components/compras/DigitalSignature.tsx` |
+| `requisito-nome` | max | `src/components/compras/EditarRequisitoQualificacao.tsx` |
+| `requisito-descricao` | max | `src/components/compras/EditarRequisitoQualificacao.tsx` |
+| `requisito-categoria` | max | `src/components/compras/EditarRequisitoQualificacao.tsx` |
+| `requisito-peso` | type=number, min=PESO_MINIMO, max=PESO_MAXIMO | `src/components/compras/EditarRequisitoQualificacao.tsx` |
+| `requisito-validade` | type=number, min=1, max=VALIDADE_MAXIMA_DIAS | `src/components/compras/EditarRequisitoQualificacao.tsx` |
 | `doc-qualificacao-arquivo` | accept=EXTENSOES_ACEITAS | `src/components/compras/EnviarDocumentoQualificacao.tsx` |
 | `doc-qualificacao-emissao` | type=date | `src/components/compras/EnviarDocumentoQualificacao.tsx` |
 | `doc-qualificacao-validade` | type=date | `src/components/compras/EnviarDocumentoQualificacao.tsx` |
@@ -2545,6 +2550,14 @@ _nenhum item encontrado_
 | `EXTENSOES_ACEITAS` | `'.pdf,.png,.jpg,.jpeg,.webp'` | `src/pages/qualificacao/documentoQualificacao.ts` |
 | `MOTIVO_RECUSA_MINIMO` | `10` | `src/pages/qualificacao/documentoQualificacao.ts` |
 | `MOTIVO_RECUSA_MAXIMO` | `500` | `src/pages/qualificacao/documentoQualificacao.ts` |
+| `NOME_MINIMO` | `3` | `src/pages/qualificacao/requisitoQualificacao.ts` |
+| `NOME_MAXIMO` | `120` | `src/pages/qualificacao/requisitoQualificacao.ts` |
+| `DESCRICAO_MAXIMA` | `500` | `src/pages/qualificacao/requisitoQualificacao.ts` |
+| `CATEGORIA_MAXIMA` | `60` | `src/pages/qualificacao/requisitoQualificacao.ts` |
+| `PESO_MINIMO` | `1` | `src/pages/qualificacao/requisitoQualificacao.ts` |
+| `PESO_MAXIMO` | `100` | `src/pages/qualificacao/requisitoQualificacao.ts` |
+| `VALIDADE_MAXIMA_DIAS` | `3650` | `src/pages/qualificacao/requisitoQualificacao.ts` |
+| `CATEGORIA_PADRAO` | `'geral'` | `src/pages/qualificacao/requisitoQualificacao.ts` |
 | `NOTA_MINIMA` | `1` | `src/pages/recebimento/recebimentoChecklist.ts` |
 | `NOTA_MAXIMA` | `5` | `src/pages/recebimento/recebimentoChecklist.ts` |
 | `MAX_ENTRIES_FILA` | `200` | `src/pages/recebimento/recebimentoHelpers.ts` |
@@ -2677,15 +2690,7 @@ _nenhum item encontrado_
 | `REQUEST_TIMEOUT_MS` | `120_000` | `supabase/functions/spot-api/index.ts` |
 | `UPSERT_BATCH` | `500` | `supabase/functions/spot-api/index.ts` |
 | `SESSION_TTL_MS` | `23 * 60 * 60 * 1000` | `supabase/functions/spot-api/index.ts` |
-| `SESSION_TAG` | `"spot-api-token"` | `supabase/functions/spot-api/index.ts` |
-| `SPOT_BASE` | `"https://www.spotgifts.com.br"` | `supabase/functions/spot-proxy/index.ts` |
-| `LANG` | `"pt"` | `supabase/functions/spot-proxy/index.ts` |
-| `SPOT_REQUEST_TIMEOUT_MS` | `15000` | `supabase/functions/spot-proxy/index.ts` |
-| `PORTAL_SESSION_TAG` | `"spot-portal-cookie"` | `supabase/functions/spot-proxy/sessions.ts` |
-| `PORTAL_SESSION_TTL_MS` | `30 * 60 * 1000` | `supabase/functions/spot-proxy/sessions.ts` |
-| `MIN` | `60_000` | `supabase/functions/spot-proxy/sessions_test.ts` |
-| `GERAR_PEDIDOS_DEDUP_SECONDS` | `30` | `supabase/functions/xbz-proxy/index.ts` |
-| … +1 linhas — lista completa em `context.json` | | |
+| … +9 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3404,7 +3409,7 @@ _nenhum item encontrado_
 | Regra de alcada encontrada, mas sem aprovador designado. A solicitacao ficou pendente em Aprovacoes ate a regra ser corrigida. | `src/hooks/useApprovalWorkflow.ts` |
 | Rejeição não gravada: você não tem permissão para rejeitar esta etapa. | `src/hooks/useApprovalWorkflow.ts` |
 | Segregação de funções: a solicitação não pode ser aprovada por quem a criou. | `src/hooks/useApprovalWorkflow.ts` |
-| … +574 linhas — lista completa em `context.json` | |
+| … +578 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3450,7 +3455,7 @@ _nenhum item encontrado_
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `admin` | `supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql` |
 
-## K. Testes como especificação (6319 testes em 568 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6353 testes em 570 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3520,6 +3525,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useToastReducer.test.ts` | 24 | reducer — ADD_TOAST · adds a toast to empty state · places new toast at the beginning · respects TOAST_LIMIT of 1 — oldest toast is dropped … |
 | `src/lib/__tests__/creditoFornecedor.test.ts` | 24 | calcularAbatimentoCredito · acumula o valor utilizado em vez de substituir · marca o credito como utilizado quando o saldo zera · nunca deixa o saldo negativo … |
 | `src/pages/portal-fornecedor/__tests__/portalFornecedorData.test.ts` | 24 | statusPedido · has 5 status keys · covers all expected status keys · every entry has a non-empty label … |
+| `src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts` | 24 | erroDoRequisito · aceita o formulário preenchido · cobra nome com pelo menos 3 caracteres · recusa nome repetido, porque o banco não tem UNIQUE e o peso dobraria … |
 | `src/components/compras/__tests__/kanbanTypeGuards.test.ts` | 23 | isKanbanStatus · returns true for all valid statuses · returns false for unknown string · returns false for null … |
 | `src/components/compras/price-comparator/__tests__/priceComparatorHelpers.test.ts` | 23 | generateQuotesFromSuppliers · passes product name and quantity through · returns one quote per supplier · quotes are sorted by totalPrice ascending when prices exist … |
 | `src/features/sourcing/__tests__/questionario.test.ts` | 23 | tipos de pergunta · cobre exatamente o enum question_type do banco · so escolha unica e multipla usam lista de opcoes · tipo desconhecido aparece cru, nao como vazio … |
@@ -3646,6 +3652,7 @@ _nenhum item encontrado_
 | `src/pages/catalogo-xbz/__tests__/xbzNetworkTrend.test.ts` | 10 | pushTrendSample · ignora leituras duplicadas (mesmo total) · reinicia a janela quando os contadores são zerados · respeita o tamanho máximo da janela … |
 | `src/pages/cotacao/__tests__/cotacaoComparadores.test.ts` | 10 | fetchRegisteredQuotes · usa o mesmo recorte do hook: solicitacao + organizacao do usuario · seleciona status e validade para a tela distinguir a cotacao expirada pelo cron · sem organizacao nao consulta o banco, como o hook desabilitado … |
 | `src/pages/historico/__tests__/drilldownFilter.test.ts` | 10 | filterDrilldownByMonth · traz so as compras do mes clicado do produto selecionado · traz so as compras do mes clicado do fornecedor selecionado · mes sem compra devolve lista vazia … |
+| `src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx` | 10 | aba Requisitos: cadastro e desativação · mostra quanto a nota cobra por tipo, contando só requisito ativo · esconde o requisito desativado até pedirem para mostrar · cadastra requisito novo com os campos normalizados … |
 | `src/pages/recebimento/__tests__/recebimentoSync.test.tsx` | 10 | J6-19 - dois conferentes no mesmo pedido · nao apaga a quantidade que o outro recebedor acabou de gravar · grava quando a quantidade no banco e a mesma que a tela abriu · J6-16 - sync offline do recebimento … |
 | `src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts` | 10 | origem da solicitacao · traduz os dois valores que a receive-os-sync grava · origem nula e solicitacao digitada aqui · origem nova que a tela ainda nao conhece aparece crua, nao some … |
 | `src/tests/integration/contract-validation.test.ts` | 10 | Edge Function Contract Tests · Negotiation Workflow · should pass with valid data · should reject payload without cotacoes … |
@@ -3752,9 +3759,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/contractFornecedorId.test.tsx` | 6 | ContractModal grava o fornecedor do cadastro · oferece so os fornecedores ativos, com id real e sem sufixo de status · sem fornecedor escolhido nao salva e avisa · salva supplier_id com o id do cadastro e supplier_name como copia congelada … |
 | `src/components/compras/__tests__/digitalSignatureFachada.test.tsx` | 6 | DigitalSignature — fachada removida · nao afirma validade juridica em lugar nenhum da tela · nao exibe contagem de pendencias no botao do header · nao lista nenhuma solicitacao inventada … |
 | `src/components/compras/__tests__/formulariosRotulos2.test.tsx` | 6 | Campos de formulario com nome acessivel (etapa 238) · o modal de rejeicao associa o rotulo ao motivo · o modal de detalhes associa o rotulo ao comentario · o cadastro de fornecedor nomeia os campos, inclusive os dois selects e os ramos … |
-| `src/components/compras/__tests__/fornecedorModalRamos.test.tsx` | 6 | FornecedorModal — ramos de atuacao · adiciona um ramo pelo menu e mostra a etiqueta · remover e readicionar o MESMO ramo volta a funcionar (era o defeito) · o ramo ja adicionado sai da lista de opcoes … |
-| `src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx` | 6 | KanbanBoard — entrega só pelo Recebimento · não grava nada quando o card é arrastado para a coluna de entrega · marca a coluna como somente leitura na interface · continua gravando nas outras colunas … |
-| … +268 linhas — lista completa em `context.json` | | |
+| … +270 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4000,6 +4005,7 @@ _nenhum item encontrado_
 | Limit to maxItems | `src/hooks/useRecentlyViewed.ts` |
 | Fetch rate limit logs (admin only) | `src/hooks/useSecurityLogs.ts` |
 | Apenas `valid`/`winning` entram no ranking — `rejected`/`withdrawn` nao sao oferta viva. | `src/hooks/useSourcingWorkflow.ts` |
+| para quem nao pode escrever, e o toast de sucesso seria mentira. | `src/hooks/useSupplierQualification.ts` |
 | quando o papel nao pode escrever, e o toast de sucesso seria mentira. | `src/hooks/useSupplierQualification.ts` |
 | sem erro quando o papel nao pode escrever, e o toast de sucesso seria mentira. | `src/hooks/useSupplierQualification.ts` |
 | Linha do tempo de um pedido XBZ, lida de `xbz_pedido_status_history` (somente leitura). */ | `src/hooks/useXbzAuditoria.ts` |
@@ -4101,5 +4107,4 @@ _nenhum item encontrado_
 | deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu. | `src/pages/cotacao/Cotacao.tsx` |
 | rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
 | a oferta era parcial (saldo/lote minimo) e o comparativo passava | `src/pages/cotacao/Cotacao.tsx` |
-| insert voltou erro/permissao negada (createCotacao -> null). | `src/pages/cotacao/Cotacao.tsx` |
-| … +252 linhas — lista completa em `context.json` | |
+| … +256 linhas — lista completa em `context.json` | |

@@ -419,6 +419,19 @@
    "src/lib/tenant.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/compras/EditarRequisitoQualificacao.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/lib/feedbackToast.ts",
+   "src/pages/qualificacao/documentoQualificacao.ts",
+   "src/pages/qualificacao/requisitoQualificacao.ts"
+  ],
   "src/components/compras/EnhancedBulkActionsBar.tsx": [
    "src/components/compras/BulkOperationsPreview.tsx",
    "src/components/ui/badge.tsx",
@@ -2578,7 +2591,8 @@
    "src/lib/feedbackToast.ts",
    "src/lib/qualificacaoBloqueio.ts",
    "src/lib/storageFiles.ts",
-   "src/pages/qualificacao/documentoQualificacao.ts"
+   "src/pages/qualificacao/documentoQualificacao.ts",
+   "src/pages/qualificacao/requisitoQualificacao.ts"
   ],
   "src/hooks/useSupplierSlaConfig.ts": [
    "src/features/auth/index.ts",
@@ -4071,6 +4085,7 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/pages/qualificacao/QualificacaoFornecedores.tsx": [
+   "src/components/compras/EditarRequisitoQualificacao.tsx",
    "src/components/compras/EnviarDocumentoQualificacao.tsx",
    "src/components/compras/QualificationHistoryTimeline.tsx",
    "src/components/ui/badge.tsx",
@@ -4087,6 +4102,10 @@
    "src/hooks/useSupplierQualification.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/qualificacaoBloqueio.ts",
+   "src/pages/qualificacao/documentoQualificacao.ts",
+   "src/pages/qualificacao/requisitoQualificacao.ts"
+  ],
+  "src/pages/qualificacao/requisitoQualificacao.ts": [
    "src/pages/qualificacao/documentoQualificacao.ts"
   ],
   "src/pages/recebimento/RecebimentoOffline.tsx": [

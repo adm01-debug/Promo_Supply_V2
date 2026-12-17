@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8ec7328ae6c18ccf686fba521a752356d1dac284",
+  "sha": "131901a4a5d96feea514435db0bd46fda2296f3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-17 09:41 UTC",
-  "files_total": 2401,
-  "code_files": 2191,
-  "code_lines": 348138,
+  "generated_at": "2026-12-17 10:04 UTC",
+  "files_total": 2405,
+  "code_files": 2195,
+  "code_lines": 349180,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c854949432e74479",
+ "facts_hash": "1c66ccc464762a04",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,9 +285,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 746,
+   ".ts": 748,
    ".sql": 715,
-   ".tsx": 648,
+   ".tsx": 650,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -40819,7 +40819,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 427,
+  "components_count": 428,
   "hooks": [
    {
     "name": "useContacts",
@@ -42066,8 +42066,8 @@
   },
   {
    "module": "src/components",
-   "files": 387,
-   "lines": 66912,
+   "files": 388,
+   "lines": 67151,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -42258,6 +42258,7 @@
     "src/components/compras/DigitalSignature.tsx",
     "src/components/compras/DraggableDashboard.tsx",
     "src/components/compras/DynamicApprovalMatrix.tsx",
+    "src/components/compras/EditarRequisitoQualificacao.tsx",
     "src/components/compras/EnhancedBulkActionsBar.tsx",
     "src/components/compras/EnhancedKpiCard.tsx",
     "src/components/compras/EnhancedPedidoTimeline.tsx",
@@ -42284,8 +42285,7 @@
     "src/components/compras/PriceHistoryModal.tsx",
     "src/components/compras/ProductSupplierManager.tsx",
     "src/components/compras/ProductionRoutingEngine.tsx",
-    "src/components/compras/ProdutoPersonalizacoes.tsx",
-    "src/components/compras/PurchaseClimateWidget.tsx"
+    "src/components/compras/ProdutoPersonalizacoes.tsx"
    ]
   },
   {
@@ -42748,7 +42748,7 @@
   {
    "module": "src/hooks",
    "files": 163,
-   "lines": 26437,
+   "lines": 26505,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -43203,8 +43203,8 @@
   },
   {
    "module": "src/pages",
-   "files": 340,
-   "lines": 66967,
+   "files": 343,
+   "lines": 67702,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -45306,6 +45306,12 @@
    "qualification_requirements": {
     "select": [
      "src/hooks/useSupplierQualification.ts"
+    ],
+    "update": [
+     "src/hooks/useSupplierQualification.ts"
+    ],
+    "insert": [
+     "src/hooks/useSupplierQualification.ts"
     ]
    },
    "quebrada": {
@@ -46691,7 +46697,7 @@
     "id"
    ],
    "qualification_requirements": [
-    "is_active"
+    "id"
    ],
    "query_telemetry": [
     "created_at"
@@ -48827,6 +48833,31 @@
     "file": "src/components/compras/DigitalSignature.tsx",
     "field": "signerEmail",
     "rules": "type=email"
+   },
+   {
+    "file": "src/components/compras/EditarRequisitoQualificacao.tsx",
+    "field": "requisito-nome",
+    "rules": "max"
+   },
+   {
+    "file": "src/components/compras/EditarRequisitoQualificacao.tsx",
+    "field": "requisito-descricao",
+    "rules": "max"
+   },
+   {
+    "file": "src/components/compras/EditarRequisitoQualificacao.tsx",
+    "field": "requisito-categoria",
+    "rules": "max"
+   },
+   {
+    "file": "src/components/compras/EditarRequisitoQualificacao.tsx",
+    "field": "requisito-peso",
+    "rules": "type=number, min=PESO_MINIMO, max=PESO_MAXIMO"
+   },
+   {
+    "file": "src/components/compras/EditarRequisitoQualificacao.tsx",
+    "field": "requisito-validade",
+    "rules": "type=number, min=1, max=VALIDADE_MAXIMA_DIAS"
    },
    {
     "file": "src/components/compras/EnviarDocumentoQualificacao.tsx",
@@ -51431,6 +51462,10 @@
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
+    "msg": "Erro ao alterar requisito: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
     "msg": "Erro ao atualizar documento: ${e.message}"
    },
    {
@@ -51443,11 +51478,23 @@
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
+    "msg": "Erro ao salvar requisito: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
     "msg": "Falha ao enviar o arquivo: ${erroUpload.message}"
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
     "msg": "Sem permissao para alterar o bloqueio"
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
+    "msg": "Sem permissao para alterar requisito"
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
+    "msg": "Sem permissao para cadastrar requisito"
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
@@ -54127,6 +54174,10 @@
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
+    "text": "para quem nao pode escrever, e o toast de sucesso seria mentira."
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
     "text": "quando o papel nao pode escrever, e o toast de sucesso seria mentira."
    },
    {
@@ -54746,8 +54797,20 @@
     "text": "supplier documents\"): quem nao pode escrever nem ve os botoes."
    },
    {
+    "file": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
+    "text": "manage requirements\"): quem nao pode escrever nem ve os botoes."
+   },
+   {
     "file": "src/pages/qualificacao/documentoQualificacao.ts",
     "text": "Minimo do motivo da recusa; mesma faixa usada no bloqueio de fornecedor. */"
+   },
+   {
+    "file": "src/pages/qualificacao/requisitoQualificacao.ts",
+    "text": "* O banco nao tem CHECK de peso nem de nome, entao a validacao de peso >= 1 e"
+   },
+   {
+    "file": "src/pages/qualificacao/requisitoQualificacao.ts",
+    "text": "Linha do banco, no minimo que esta tela precisa. */"
    },
    {
     "file": "src/pages/recebimento/RecebimentoOffline.tsx",
@@ -63424,6 +63487,46 @@
     "file": "src/pages/qualificacao/documentoQualificacao.ts",
     "name": "MOTIVO_RECUSA_MAXIMO",
     "value": "500"
+   },
+   {
+    "file": "src/pages/qualificacao/requisitoQualificacao.ts",
+    "name": "NOME_MINIMO",
+    "value": "3"
+   },
+   {
+    "file": "src/pages/qualificacao/requisitoQualificacao.ts",
+    "name": "NOME_MAXIMO",
+    "value": "120"
+   },
+   {
+    "file": "src/pages/qualificacao/requisitoQualificacao.ts",
+    "name": "DESCRICAO_MAXIMA",
+    "value": "500"
+   },
+   {
+    "file": "src/pages/qualificacao/requisitoQualificacao.ts",
+    "name": "CATEGORIA_MAXIMA",
+    "value": "60"
+   },
+   {
+    "file": "src/pages/qualificacao/requisitoQualificacao.ts",
+    "name": "PESO_MINIMO",
+    "value": "1"
+   },
+   {
+    "file": "src/pages/qualificacao/requisitoQualificacao.ts",
+    "name": "PESO_MAXIMO",
+    "value": "100"
+   },
+   {
+    "file": "src/pages/qualificacao/requisitoQualificacao.ts",
+    "name": "VALIDADE_MAXIMA_DIAS",
+    "value": "3650"
+   },
+   {
+    "file": "src/pages/qualificacao/requisitoQualificacao.ts",
+    "name": "CATEGORIA_PADRAO",
+    "value": "'geral'"
    },
    {
     "file": "src/pages/recebimento/recebimentoChecklist.ts",
@@ -94710,6 +94813,142 @@
    {
     "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
     "name": "requisito so com tipo inexistente tambem avisa que nao vale para ninguem"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "erroDoRequisito"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "aceita o formulário preenchido"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "cobra nome com pelo menos 3 caracteres"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "recusa nome repetido, porque o banco não tem UNIQUE e o peso dobraria"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "não acusa repetição contra o próprio requisito em edição"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "recusa categoria em branco, que é NOT NULL no banco"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "aceita validade vazia (coluna fica NULL)"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "recusa validade acima do teto"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "recusa requisito sem tipo: não entraria na nota de ninguém"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "recusa tipo fora do CHECK de applies_to_types"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "paraOBanco"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "normaliza texto, troca descrição vazia por NULL e validade vazia por NULL"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "grava os tipos sempre na mesma ordem, não na ordem do clique"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "paraOFormulario"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "abre a edição já preenchida, com nulos virando campo vazio"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "usa a categoria padrão quando a linha vem sem categoria"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "pesoPorTipo"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "soma só requisito ativo, obrigatório e do tipo — igual ao denominador da nota"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "requisito com applies_to_types nulo não pesa para ninguém"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "efeitoDaDesativacao"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "diz quantos pontos saem e que os documentos continuam guardados"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "avisa quando o requisito não pesa na nota"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "aplicacaoCurta"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "name": "traduz os tipos e avisa quando não sobra nenhum válido"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    "name": "aba Requisitos: cadastro e desativação"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    "name": "mostra quanto a nota cobra por tipo, contando só requisito ativo"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    "name": "esconde o requisito desativado até pedirem para mostrar"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    "name": "cadastra requisito novo com os campos normalizados"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    "name": "recusa o cadastro sem gravar quando o nome é curto demais"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    "name": "abre a edição já preenchida e grava só o que mudou"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    "name": "mostra no formulário quanto a nota passa a cobrar com o peso novo"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    "name": "desativa pedindo confirmação, e diz o que sai da nota"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    "name": "reativa o requisito desativado"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    "name": "comprador não vê botão de cadastro nem de desativação (espelha a RLS)"
    },
    {
     "file": "src/pages/recebimento/__tests__/entradaEstoque.test.ts",
@@ -129937,6 +130176,35 @@
     "200"
    ]
   },
+  "src/components/compras/EditarRequisitoQualificacao.tsx": {
+   "path": "src/components/compras/EditarRequisitoQualificacao.tsx",
+   "lines": 239,
+   "exports": [
+    "const EditarRequisitoQualificacao"
+   ],
+   "html_constraints": [
+    {
+     "field": "requisito-nome",
+     "rules": "max"
+    },
+    {
+     "field": "requisito-descricao",
+     "rules": "max"
+    },
+    {
+     "field": "requisito-categoria",
+     "rules": "max"
+    },
+    {
+     "field": "requisito-peso",
+     "rules": "type=number, min=PESO_MINIMO, max=PESO_MAXIMO"
+    },
+    {
+     "field": "requisito-validade",
+     "rules": "type=number, min=1, max=VALIDADE_MAXIMA_DIAS"
+    }
+   ]
+  },
   "src/components/compras/EnhancedBulkActionsBar.tsx": {
    "path": "src/components/compras/EnhancedBulkActionsBar.tsx",
    "lines": 259,
@@ -144559,7 +144827,7 @@
   },
   "src/hooks/useSupplierQualification.ts": {
    "path": "src/hooks/useSupplierQualification.ts",
-   "lines": 236,
+   "lines": 304,
    "exports": [
     "const useSupplierQualification"
    ],
@@ -144581,6 +144849,18 @@
      "op": "select"
     },
     {
+     "table": "qualification_requirements",
+     "op": "select,update"
+    },
+    {
+     "table": "qualification_requirements",
+     "op": "insert,select"
+    },
+    {
+     "table": "qualification_requirements",
+     "op": "select,update"
+    },
+    {
      "table": "supplier_documents",
      "op": "select,update"
     },
@@ -144598,9 +144878,6 @@
     }
    ],
    "table_cols": {
-    "qualification_requirements": [
-     "is_active"
-    ],
     "fornecedores": [
      "codigo",
      "id",
@@ -144608,6 +144885,9 @@
      "razao_social",
      "status",
      "tipo"
+    ],
+    "qualification_requirements": [
+     "id"
     ],
     "supplier_documents": [
      "id"
@@ -144627,11 +144907,15 @@
    ],
    "errors": [
     "A recusa precisa de motivo",
+    "Erro ao alterar requisito: ${e.message}",
     "Erro ao atualizar documento: ${e.message}",
     "Erro ao bloquear fornecedor: ${e.message}",
     "Erro ao desbloquear fornecedor: ${e.message}",
+    "Erro ao salvar requisito: ${e.message}",
     "Falha ao enviar o arquivo: ${erroUpload.message}",
     "Sem permissao para alterar o bloqueio",
+    "Sem permissao para alterar requisito",
+    "Sem permissao para cadastrar requisito",
     "Sem permissao para dar parecer neste documento",
     "Sessao expirada",
     "Seu cadastro nao tem empresa definida; o arquivo nao pode ser enviado"
@@ -144659,6 +144943,7 @@
     }
    ],
    "rule_comments": [
+    "para quem nao pode escrever, e o toast de sucesso seria mentira.",
     "quando o papel nao pode escrever, e o toast de sucesso seria mentira.",
     "sem erro quando o papel nao pode escrever, e o toast de sucesso seria mentira."
    ],
@@ -158040,7 +158325,7 @@
   },
   "src/pages/qualificacao/QualificacaoFornecedores.tsx": {
    "path": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
-   "lines": 521,
+   "lines": 670,
    "exports": [
     "default QualificacaoFornecedores"
    ],
@@ -158089,7 +158374,8 @@
     "coordinator"
    ],
    "rule_comments": [
-    "supplier documents\"): quem nao pode escrever nem ve os botoes."
+    "supplier documents\"): quem nao pode escrever nem ve os botoes.",
+    "manage requirements\"): quem nao pode escrever nem ve os botoes."
    ]
   },
   "src/pages/qualificacao/documentoQualificacao.ts": {
@@ -158149,6 +158435,68 @@
    ],
    "rule_comments": [
     "Minimo do motivo da recusa; mesma faixa usada no bloqueio de fornecedor. */"
+   ]
+  },
+  "src/pages/qualificacao/requisitoQualificacao.ts": {
+   "path": "src/pages/qualificacao/requisitoQualificacao.ts",
+   "lines": 204,
+   "exports": [
+    "const NOME_MINIMO",
+    "const NOME_MAXIMO",
+    "const DESCRICAO_MAXIMA",
+    "const CATEGORIA_MAXIMA",
+    "const PESO_MINIMO",
+    "const PESO_MAXIMO",
+    "const VALIDADE_MAXIMA_DIAS",
+    "const CATEGORIA_PADRAO",
+    "const TIPOS_VALIDOS",
+    "interface FormularioRequisito",
+    "const REQUISITO_NOVO",
+    "interface RequisitoDoBanco",
+    "function paraOFormulario",
+    "function erroDoRequisito",
+    "function paraOBanco",
+    "function pesoPorTipo",
+    "function efeitoDaDesativacao",
+    "function aplicacaoCurta"
+   ],
+   "params": [
+    {
+     "name": "NOME_MINIMO",
+     "value": "3"
+    },
+    {
+     "name": "NOME_MAXIMO",
+     "value": "120"
+    },
+    {
+     "name": "DESCRICAO_MAXIMA",
+     "value": "500"
+    },
+    {
+     "name": "CATEGORIA_MAXIMA",
+     "value": "60"
+    },
+    {
+     "name": "PESO_MINIMO",
+     "value": "1"
+    },
+    {
+     "name": "PESO_MAXIMO",
+     "value": "100"
+    },
+    {
+     "name": "VALIDADE_MAXIMA_DIAS",
+     "value": "3650"
+    },
+    {
+     "name": "CATEGORIA_PADRAO",
+     "value": "'geral'"
+    }
+   ],
+   "rule_comments": [
+    "* O banco nao tem CHECK de peso nem de nome, entao a validacao de peso >= 1 e",
+    "Linha do banco, no minimo que esta tela precisa. */"
    ]
   },
   "src/pages/qualificacao/__tests__/bloqueioFornecedor.test.tsx": {
@@ -158214,6 +158562,67 @@
     "tipo que nao existe em fornecedores_tipo_check e denunciado na tela",
     "requisito sem nenhum tipo valido avisa que nao entra na nota de ninguem",
     "requisito so com tipo inexistente tambem avisa que nao vale para ninguem"
+   ]
+  },
+  "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts": {
+   "path": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+   "lines": 165,
+   "is_test": true,
+   "rule_comments": [
+    "gerador: se o campo vier ausente o formulario nao pode abrir em branco."
+   ],
+   "calc_fns": [
+    {
+     "name": "valido",
+     "params": "extra: Partial<FormularioRequisito> = {}",
+     "body": "...REQUISITO_NOVO, name: 'Certidão Federal', ...extra,"
+    }
+   ],
+   "tests": [
+    "erroDoRequisito",
+    "aceita o formulário preenchido",
+    "cobra nome com pelo menos 3 caracteres",
+    "recusa nome repetido, porque o banco não tem UNIQUE e o peso dobraria",
+    "não acusa repetição contra o próprio requisito em edição",
+    "recusa categoria em branco, que é NOT NULL no banco",
+    "aceita validade vazia (coluna fica NULL)",
+    "recusa validade acima do teto",
+    "recusa requisito sem tipo: não entraria na nota de ninguém",
+    "recusa tipo fora do CHECK de applies_to_types",
+    "paraOBanco",
+    "normaliza texto, troca descrição vazia por NULL e validade vazia por NULL",
+    "grava os tipos sempre na mesma ordem, não na ordem do clique",
+    "paraOFormulario",
+    "abre a edição já preenchida, com nulos virando campo vazio",
+    "usa a categoria padrão quando a linha vem sem categoria",
+    "pesoPorTipo",
+    "soma só requisito ativo, obrigatório e do tipo — igual ao denominador da nota",
+    "requisito com applies_to_types nulo não pesa para ninguém",
+    "efeitoDaDesativacao",
+    "diz quantos pontos saem e que os documentos continuam guardados",
+    "avisa quando o requisito não pesa na nota",
+    "aplicacaoCurta",
+    "traduz os tipos e avisa quando não sobra nenhum válido"
+   ]
+  },
+  "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx": {
+   "path": "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+   "lines": 217,
+   "is_test": true,
+   "temporal": [
+    "const aba = await screen.findByRole('tab', { name: /Requisitos/ }, { timeout: 4000 });"
+   ],
+   "tests": [
+    "aba Requisitos: cadastro e desativação",
+    "mostra quanto a nota cobra por tipo, contando só requisito ativo",
+    "esconde o requisito desativado até pedirem para mostrar",
+    "cadastra requisito novo com os campos normalizados",
+    "recusa o cadastro sem gravar quando o nome é curto demais",
+    "abre a edição já preenchida e grava só o que mudou",
+    "mostra no formulário quanto a nota passa a cobrar com o peso novo",
+    "desativa pedindo confirmação, e diz o que sai da nota",
+    "reativa o requisito desativado",
+    "comprador não vê botão de cadastro nem de desativação (espelha a RLS)"
    ]
   },
   "src/pages/recebimento/RecebimentoOffline.tsx": {
@@ -173157,10 +173566,24 @@
   }
  },
  "git": {
-  "sha": "8ec7328ae6c18ccf686fba521a752356d1dac284",
+  "sha": "131901a4a5d96feea514435db0bd46fda2296f3a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "131901a",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(qualificacao): cadastrar, editar e aposentar requisito pela tela (#1290)",
+    "files": [
+     "src/components/compras/EditarRequisitoQualificacao.tsx",
+     "src/hooks/useSupplierQualification.ts",
+     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
+     "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+     "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+     "src/pages/qualificacao/requisitoQualificacao.ts"
+    ]
+   },
    {
     "sha": "8ec7328",
     "date": "2026-12-17",
@@ -173578,22 +174001,17 @@
      "supabase/tests/sql/fila_eventos_admin.stub.sql",
      "supabase/tests/sql/fila_eventos_admin.test.sql"
     ]
-   },
-   {
-    "sha": "6d44139",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(admin): historico de saude do banco na tela de saude (#1262)",
-    "files": [
-     "src/pages/admin/HealthDashboard.tsx",
-     "src/pages/admin/HistoricoSaudeBancoPanel.tsx",
-     "src/pages/admin/__tests__/HistoricoSaudeBancoPanel.test.tsx",
-     "src/pages/admin/__tests__/historicoSaudeBanco.test.ts",
-     "src/pages/admin/historicoSaudeBanco.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/qualificacao/QualificacaoFornecedores.tsx",
+    3
+   ],
+   [
+    "src/hooks/useSupplierQualification.ts",
+    2
+   ],
    [
     "src/components/compras/SolicitacaoCard.tsx",
     2
@@ -173612,10 +174030,6 @@
    ],
    [
     "src/pages/cotacao/cotacaoHelpers.ts",
-    2
-   ],
-   [
-    "src/pages/qualificacao/QualificacaoFornecedores.tsx",
     2
    ],
    [
@@ -173639,8 +174053,20 @@
     2
    ],
    [
-    "src/pages/admin/HealthDashboard.tsx",
-    2
+    "src/components/compras/EditarRequisitoQualificacao.tsx",
+    1
+   ],
+   [
+    "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    1
+   ],
+   [
+    "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    1
+   ],
+   [
+    "src/pages/qualificacao/requisitoQualificacao.ts",
+    1
    ],
    [
     "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
@@ -173656,22 +174082,6 @@
    ],
    [
     "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/nota_qualificacao_requisito_valido.test.sql",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx",
-    1
-   ],
-   [
-    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    1
-   ],
-   [
-    "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
     1
    ]
   ]
