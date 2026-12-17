@@ -1,6 +1,6 @@
 # Varredura de órfãos em `src/` — módulos criados e nunca ligados (17/12/2026)
 
-- **Estado:** CONCLUIDO (3 itens de feature perdida ligados; 14 órfãos classificados sem tocar)
+- **Estado:** CONCLUIDO (3 features perdidas ligadas; 7 órfãos removidos; 9 classificados e mantidos)
 - **Data:** 2026-12-17
 - **Camadas:** UI (páginas, componentes, hooks)
 - **Base:** `0d76011` (`main`)
@@ -77,19 +77,19 @@ Nada em `useKeyboardShortcuts.ts`, `lib/clearFiltersShortcut.ts` ou
 
 | Arquivo | Cat. | Evidência |
 |---|---|---|
-| `src/components/ui/sidebar.tsx` (638L) | B | Sidebar do shadcn, 0 importadores. A viva é `features/layout/components/AppSidebar.tsx`, montada em `MainLayout.tsx:111,133`. |
+| `src/components/ui/sidebar.tsx` (638L) | B | Sidebar do shadcn, 0 importadores. A viva é `features/layout/components/AppSidebar.tsx`, montada em `MainLayout.tsx:111,133`. **Removido na #1256.** |
 | `src/components/ui/chart.tsx` (466L) | B | Chart do shadcn; só `__tests__/chartColors.test.ts` importa. 33 arquivos vivos usam `recharts` direto. |
 | `src/components/animations/MotionComponents.tsx` (328L) | B | 20 wrappers de `framer-motion`, 0 importadores. 107 arquivos vivos usam `framer-motion` direto. |
 | `src/components/animations/motionVariants.ts` | B | Ilha: só `MotionComponents.tsx` (órfão) e o próprio teste. |
 | `src/components/ui/indicators/ProgressAndTrend.tsx` | B | `ProgressStatus`/`TrendIndicator`, só o teste importa. Vivos: `components/ui/progress` e o `TrendIndicator` local de `PipelineChart.tsx:81`. |
 | `src/components/molecules/EliteFormField.tsx` | B | Só o próprio teste. As telas usam `ui/input` + `ui/label` direto. |
 | `src/components/compras/MainLayout.tsx` (1L) | B | Re-export puro de `@/features/layout/components/MainLayout`, que é importado direto. |
-| `src/components/ui/form.tsx` (130L) | C | `Form` do shadcn sobre `react-hook-form`. **Nenhum arquivo vivo usa `react-hook-form`**: o grep só acha `ui/form.tsx` e `useFormDataProtection.ts`, ambos órfãos. |
-| `src/components/ui/kbd.tsx` (23L) | C | Primitivo do shadcn, 0 importadores em todo o `src/`. |
-| `src/components/atoms/PreloadLink.tsx` | C | Stub: o comentário `:20` diz "Logic to trigger route pre-fetching can be added here" e a prop `prefetchPath` nunca é lida. |
-| `src/components/organisms/Organism.tsx` | C | Raiz de uma ilha de scaffolding atomic design. |
-| `src/components/molecules/Molecule.tsx` | C | Ilha (só `Organism.tsx`). |
-| `src/components/atoms/Atom.tsx` | C | Ilha (só `Molecule.tsx`). |
+| `src/components/ui/form.tsx` (130L) | C | `Form` do shadcn sobre `react-hook-form`. **Nenhum arquivo vivo usa `react-hook-form`**: o grep só acha `ui/form.tsx` e `useFormDataProtection.ts`, ambos órfãos. **Removido na #1256.** |
+| `src/components/ui/kbd.tsx` (23L) | C | Primitivo do shadcn, 0 importadores em todo o `src/`. **Removido na #1256.** |
+| `src/components/atoms/PreloadLink.tsx` | C | Stub: o comentário `:20` diz "Logic to trigger route pre-fetching can be added here" e a prop `prefetchPath` nunca é lida. **Removido na #1256.** |
+| `src/components/organisms/Organism.tsx` | C | Raiz de uma ilha de scaffolding atomic design. **Removido na #1256.** |
+| `src/components/molecules/Molecule.tsx` | C | Ilha (só `Organism.tsx`). **Removido na #1256.** |
+| `src/components/atoms/Atom.tsx` | C | Ilha (só `Molecule.tsx`). **Removido na #1256.** |
 | `src/hooks/useBulkOperations.ts` | D | **Decisão do dono** em `hk-dead-mortos.md` (26/11/2026): DESCARTADO, "NÃO remover". `Pedidos.tsx:130` e `Solicitacoes.tsx:260` fazem o mesmo inline. |
 | `src/hooks/useFormDataProtection.ts` | D | Mesma decisão. Também duplicata de `useUnsavedChangesWarning` (vivo em `NovaSolicitacaoModal.tsx:190`) e `useFormDirty` (vivo em `RFxCreate.tsx:245`); depende de `FormProvider`, que nenhum arquivo vivo monta — nunca funcionaria. |
 | `src/vite-env.d.ts` · `src/lib/types/browser-extensions.d.ts` | D | Declarações de tipo. |
@@ -97,6 +97,33 @@ Nada em `useKeyboardShortcuts.ts`, `lib/clearFiltersShortcut.ts` ou
 `hk-dead-mortos.md` está **desatualizado em dois pontos**: `useFormDirty` e
 `useUnsavedChangesWarning` já têm chamador vivo (`RFxCreate.tsx:245`,
 `NovaSolicitacaoModal.tsx:190`), ao contrário do que a evidência de 26/11 registra.
+
+## Remoção dos 7 órfãos sem teste (#1256)
+
+Dos 16 órfãos, 7 saíram do repo — 906 linhas. Critério, os três juntos: **zero
+importadores** pelo caminho real do import, **nenhum teste próprio** e **ausência
+provada do bundle**.
+
+Prova de que a remoção não muda um byte do que é publicado — `npx vite build`
+(dist 6.3M) e grep por uma string única de cada arquivo em `dist/assets/`:
+
+```
+[font-mono text-[10px] font-medium text-muted-foreground opacity-100] -> NAO ESTA NO BUNDLE   (kbd.tsx)
+[grid gap-6 p-6 border rounded-xl bg-background/50]                   -> NAO ESTA NO BUNDLE   (Organism.tsx)
+[atom-container]                                                      -> NAO ESTA NO BUNDLE   (Atom.tsx)
+[Logic to trigger route]                                              -> NAO ESTA NO BUNDLE   (PreloadLink.tsx)
+[group/sidebar-wrapper]                                               -> NAO ESTA NO BUNDLE   (sidebar.tsx)
+```
+
+Re-scan do grafo depois da remoção: `srcFiles` 1103 -> 1096, `orphansReal` 16 -> 9,
+`reachable` **inalterado em 617** — nenhum arquivo vivo perdeu alcance. Suíte
+completa: 467 arquivos, 4575 passed, 0 failed, igual ao baseline do `origin/main`.
+
+**Ficaram de propósito**, e seguem órfãos: `ui/chart.tsx`, `MotionComponents.tsx`,
+`motionVariants.ts`, `ProgressAndTrend.tsx` e `EliteFormField.tsx` têm **teste escrito
+à mão**, sinal de investimento deliberado; `compras/MainLayout.tsx` é re-export de 1
+linha; `useBulkOperations.ts` e `useFormDataProtection.ts` são decisão do dono em
+`hk-dead-mortos.md` ("NÃO remover"); os dois `.d.ts` são declaração de tipo.
 
 ## Imports mortos: 115 arquivos, quase tudo ícone
 
