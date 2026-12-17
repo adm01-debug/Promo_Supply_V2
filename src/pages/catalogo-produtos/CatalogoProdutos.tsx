@@ -1,8 +1,9 @@
-import { useState, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { EliteImage } from "@/components/atoms/EliteImage";
 import {
   Package, Search, Tag, Building2, DollarSign,
-  TrendingUp, TrendingDown, Grid3X3, List, ImageIcon, Eye
+  TrendingUp, TrendingDown, Grid3X3, List, ImageIcon, Eye,
+  ChevronLeft, ChevronRight
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -22,6 +23,14 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { useProdutos, type Produto } from "@/hooks/useProdutos";
+import {
+  POR_PAGINA_PADRAO,
+  numeroOuTraco,
+  paginaValida,
+  precoMedioLegivel,
+  textoDaPagina,
+  totalDePaginas,
+} from "@/hooks/catalogoPaginacao";
 import { ProductSupplierManager } from "@/components/compras/ProductSupplierManager";
 import { ProdutoPersonalizacoes } from "@/components/compras/ProdutoPersonalizacoes";
 import { useTranslation } from "react-i18next";
@@ -31,7 +40,6 @@ const formatCurrency = (v: number | null) =>
   v != null ? v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "—";
 
 const CatalogoProdutos = () => {
-  const { produtos, isLoading, categorias } = useProdutos();
   const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
@@ -39,25 +47,40 @@ const CatalogoProdutos = () => {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [selected, setSelected] = useState<Produto | null>(null);
 
-  const filtered = useMemo(() => {
-    return produtos.filter((p) => {
-      const matchesSearch =
-        p.nome.toLowerCase().includes(search.toLowerCase()) ||
-        p.codigo.toLowerCase().includes(search.toLowerCase()) ||
-        (p.descricao || "").toLowerCase().includes(search.toLowerCase());
-      const matchesCategory = categoryFilter === "all" || p.categoria_id === categoryFilter;
-      return matchesSearch && matchesCategory;
-    });
-  }, [produtos, search, categoryFilter]);
+  const [pagina, setPagina] = useState(1);
 
-  const stats = useMemo(() => ({
-    total: produtos.length,
-    active: produtos.filter((p) => p.ativo).length,
-    withRef: produtos.filter((p) => (p.preco_referencia || 0) > 0).length,
-    avgPrice: produtos.length > 0
-      ? produtos.reduce((s, p) => s + (p.preco_medio || 0), 0) / produtos.filter(p => (p.preco_medio || 0) > 0).length || 0
-      : 0,
-  }), [produtos]);
+  // A busca vai ao servidor: espera o usuario parar de digitar para nao disparar
+  // uma consulta por tecla.
+  const [buscaAplicada, setBuscaAplicada] = useState("");
+  // Trocar de filtro volta para a primeira pagina: senao a pessoa fica numa
+  // pagina que o novo filtro nem tem.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      setBuscaAplicada(search);
+      setPagina(1);
+    }, 300);
+    return () => clearTimeout(id);
+  }, [search]);
+
+  const {
+    produtos,
+    isLoading,
+    isFetching,
+    categorias,
+    totalFiltrado,
+    resumo,
+  } = useProdutos({
+    busca: buscaAplicada,
+    categoriaId: categoryFilter,
+    pagina,
+    porPagina: POR_PAGINA_PADRAO,
+  });
+
+  // A pagina ja vem filtrada e recortada pelo servidor.
+  const filtered = produtos;
+  const ultimaPagina = totalDePaginas(totalFiltrado, POR_PAGINA_PADRAO);
+  const irPara = (destino: number) =>
+    setPagina(paginaValida(destino, totalFiltrado, POR_PAGINA_PADRAO));
 
   const openDetails = (p: Produto) => {
     setSelected(p);
@@ -87,7 +110,7 @@ const CatalogoProdutos = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">Total</p>
-              <p className="text-2xl font-bold">{stats.total}</p>
+              <p className="text-2xl font-bold">{numeroOuTraco(resumo?.total)}</p>
             </div>
             <Package className="h-5 w-5 text-muted-foreground" />
           </div>
@@ -96,7 +119,7 @@ const CatalogoProdutos = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">Ativos</p>
-              <p className="text-2xl font-bold">{stats.active}</p>
+              <p className="text-2xl font-bold">{numeroOuTraco(resumo?.ativos)}</p>
             </div>
             <Tag className="h-5 w-5 text-muted-foreground" />
           </div>
@@ -105,7 +128,7 @@ const CatalogoProdutos = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">Com preço ref.</p>
-              <p className="text-2xl font-bold">{stats.withRef}</p>
+              <p className="text-2xl font-bold">{numeroOuTraco(resumo?.com_referencia)}</p>
             </div>
             <DollarSign className="h-5 w-5 text-muted-foreground" />
           </div>
@@ -114,7 +137,7 @@ const CatalogoProdutos = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">Preço médio</p>
-              <p className="text-2xl font-bold">{formatCurrency(stats.avgPrice)}</p>
+              <p className="text-2xl font-bold">{precoMedioLegivel(resumo?.preco_medio)}</p>
             </div>
             <Building2 className="h-5 w-5 text-muted-foreground" />
           </div>
@@ -133,7 +156,13 @@ const CatalogoProdutos = () => {
               aria-label="Buscar produtos"
             />
           </div>
-          <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+          <Select
+            value={categoryFilter}
+            onValueChange={(v) => {
+              setCategoryFilter(v);
+              setPagina(1);
+            }}
+          >
             <SelectTrigger className="w-full md:w-56" aria-label="Filtrar por categoria">
               <SelectValue placeholder="Categoria" />
             </SelectTrigger>
@@ -279,6 +308,43 @@ const CatalogoProdutos = () => {
               </TableBody>
             </Table>
           </ScrollArea>
+        </Card>
+      )}
+
+      {/* Rodape honesto: antes a tela dizia que o total era o tamanho da pagina.
+          O total vem de `catalogo_produtos_resumo` e o recorte do `count` do
+          PostgREST, entao a pessoa ve quanto existe e onde esta. */}
+      {!isLoading && totalFiltrado > 0 && (
+        <Card className="p-3" data-testid="catalogo-paginacao">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <p className="text-sm text-muted-foreground" aria-live="polite">
+              {textoDaPagina(pagina, POR_PAGINA_PADRAO, totalFiltrado, filtered.length)}
+              {isFetching && <span className="ml-2 opacity-60">atualizando…</span>}
+            </p>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => irPara(pagina - 1)}
+                disabled={pagina <= 1 || isFetching}
+                aria-label="Página anterior"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <span className="text-sm tabular-nums">
+                {pagina} / {ultimaPagina}
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => irPara(pagina + 1)}
+                disabled={pagina >= ultimaPagina || isFetching}
+                aria-label="Próxima página"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
         </Card>
       )}
 
