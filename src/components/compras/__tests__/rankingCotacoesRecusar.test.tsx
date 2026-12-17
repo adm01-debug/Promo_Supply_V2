@@ -31,6 +31,7 @@ describe('RankingCotacoes - recusar proposta', () => {
         cotacoes={cotacoes}
         quantidade={1}
         onSelecionar={() => undefined}
+        selecionado={null}
         acoes={{ onEditar: () => undefined, onExcluir: () => undefined, motivoBloqueio: () => null }}
       />,
     );
@@ -45,6 +46,7 @@ describe('RankingCotacoes - recusar proposta', () => {
         cotacoes={cotacoes}
         quantidade={1}
         onSelecionar={() => undefined}
+        selecionado={null}
         acoes={{
           onEditar: () => undefined,
           onExcluir: () => undefined,
@@ -64,6 +66,7 @@ describe('RankingCotacoes - recusar proposta', () => {
         cotacoes={[cot('a', 'Fornecedor A', 100)]}
         quantidade={1}
         onSelecionar={() => undefined}
+        selecionado={null}
         acoes={{
           onEditar: () => undefined,
           onExcluir: () => undefined,
@@ -85,6 +88,7 @@ describe('RankingCotacoes - recusar proposta', () => {
         cotacoes={[cot('a', 'Fornecedor A', 100)]}
         quantidade={1}
         onSelecionar={() => undefined}
+        selecionado={null}
         acoes={{
           onEditar: () => undefined,
           onExcluir: () => undefined,

@@ -22,6 +22,8 @@ interface CotacaoRow {
   fornecedor_id?: string | null;
   validade_proposta?: string | null;
   observacoes?: string | null;
+  /** Motivo da recusa, gravado por `rejectCotacao`. */
+  justificativa_selecao?: string | null;
   fornecedor?: { nome_fantasia?: string | null; razao_social?: string | null } | null;
   valor_unitario?: number | null;
   quantidade?: number | null;

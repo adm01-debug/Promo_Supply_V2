@@ -89,7 +89,7 @@ describe('CotacoesRejeitadasPanel', () => {
   });
 
   it('Reabrir chama o handler com a cotacao da linha', async () => {
-    const onReabrir = vi.fn(async () => true);
+    const onReabrir = vi.fn(async (_cotacao: CotacaoAPI) => true);
     render(
       <CotacoesRejeitadasPanel
         rejeitadas={[cot({ id: 'a' }), cot({ id: 'b', fornecedor: 'Fornecedor B' })]}
