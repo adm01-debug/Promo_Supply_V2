@@ -44,6 +44,12 @@ describe('RN-34 · usePedidoOcorrencias', () => {
     expect(h.from).toHaveBeenCalledWith('pedido_ocorrencias');
     expect(q.eq).toHaveBeenCalledWith('pedido_id', 'ped1');
     expect(q.order).toHaveBeenCalledWith('aberta_em', { ascending: false });
+    // O payload do Estoki e a identificacao do item divergente precisam vir na consulta:
+    // sem eles a tela volta a mostrar so "divergencia no recebimento", sem o que foi apontado.
+    const colunas = q.select.mock.calls[0][0] as string;
+    ['detalhes', 'champions_item_id', 'champions_pedido_id', 'singu_fornecedor_id'].forEach((c) =>
+      expect(colunas).toContain(c),
+    );
   });
 
   it('não consulta sem pedido', () => {
