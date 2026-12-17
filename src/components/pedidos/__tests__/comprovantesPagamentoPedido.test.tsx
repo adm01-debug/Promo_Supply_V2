@@ -29,7 +29,7 @@ vi.mock('@/lib/logger', () => ({ logger: { error: vi.fn(), warn: vi.fn(), info: 
 import { ComprovantesPagamentoPedido } from '../ComprovantesPagamentoPedido';
 
 const linha = (o: Record<string, unknown>) => ({
-  id: 'c1', parcela: 1, total_parcelas: 2, valor: 987.65, data_pagamento: '2026-12-15',
+  id: 'c1', parcela: 1, total_parcelas: 2, valor: 987.65, valor_solicitado: 987.65, data_pagamento: '2026-12-15',
   envio_status: 'pendente_envio', enviado_em: null, arquivo_caminho: 't1/finance/oc/ev.pdf', arquivo_erro: null, ...o,
 });
 
@@ -75,6 +75,49 @@ describe('RB-013 · comprovantes de pagamento na OC', () => {
     expect(screen.getByText('Aguardando o arquivo do Financeiro')).toBeInTheDocument();
     expect(screen.getByText(/sha256_diferente/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Marcar como enviado/ })).toBeNull();
+  });
+
+  it('pagamento a menor aparece na parcela e no rodape', async () => {
+    // O contrato de pagamento.efetuado carrega os dois valores e o proprio teste do Deno usa
+    // 987.65 pago contra 1000 pedidos (supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts:41-42).
+    h.linhas = [linha({ valor: 987.65, valor_solicitado: 1000 })];
+    montar();
+    const aviso = await screen.findByTestId('comprovante-diferenca-c1');
+    expect(aviso).toHaveTextContent('Pago R$ 12,35 a MENOS que os R$ 1.000,00 pedidos nesta parcela.');
+    expect(screen.getByTestId('comprovantes-com-diferenca')).toHaveTextContent(
+      '1 parcela foi paga em valor diferente do pedido nesta OC',
+    );
+  });
+
+  it('pagamento a maior tambem aparece, e o rodape conta as parcelas divergentes', async () => {
+    h.linhas = [
+      linha({ id: 'c1', valor: 1100, valor_solicitado: 1000 }),
+      linha({ id: 'c2', parcela: 2, valor: 900, valor_solicitado: 1000 }),
+    ];
+    montar();
+    expect(await screen.findByTestId('comprovante-diferenca-c1')).toHaveTextContent(
+      'Pago R$ 100,00 a MAIS que os R$ 1.000,00 pedidos nesta parcela.',
+    );
+    expect(screen.getByTestId('comprovante-diferenca-c2')).toHaveTextContent('a MENOS');
+    expect(screen.getByTestId('comprovantes-com-diferenca')).toHaveTextContent(
+      '2 parcelas foram pagas em valor diferente do pedido nesta OC',
+    );
+  });
+
+  it('pago igual ao pedido nao polui a tela com aviso de diferenca', async () => {
+    h.linhas = [linha({ valor: 1000, valor_solicitado: 1000 })];
+    montar();
+    expect(await screen.findByText(/Parcela 1\/2/)).toBeInTheDocument();
+    expect(screen.queryByTestId('comprovante-diferenca-c1')).toBeNull();
+    expect(screen.queryByTestId('comprovantes-com-diferenca')).toBeNull();
+  });
+
+  it('o aviso de diferenca aparece para quem nao envia (financeiro e leitor)', async () => {
+    h.papeis = ['finance', 'viewer'];
+    h.linhas = [linha({ valor: 500, valor_solicitado: 1000 })];
+    montar();
+    expect(await screen.findByTestId('comprovante-diferenca-c1')).toHaveTextContent('R$ 500,00 a MENOS');
+    expect(screen.getByTestId('comprovantes-com-diferenca')).toBeInTheDocument();
   });
 
   it('financeiro e leitor veem o comprovante mas nao marcam envio (quem envia e o Compras)', async () => {

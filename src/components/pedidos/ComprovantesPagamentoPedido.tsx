@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { format } from "date-fns/format";
 import { parseISO } from "date-fns/parseISO";
-import { FileCheck2, Loader2, Send } from "lucide-react";
+import { AlertTriangle, FileCheck2, Loader2, Send } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -9,6 +9,7 @@ import { useAuth } from "@/features/auth";
 import { useComprovantesFornecedor, type ComprovanteFornecedor } from "@/hooks/useComprovantesFornecedor";
 import { resolveStoredFileUrl } from "@/lib/storageFiles";
 import { formatCurrency } from "@/lib/utils";
+import { diferencaDoComprovante, parcelasComDiferenca } from "./diferencaDoComprovante";
 
 const ROTULO: Record<ComprovanteFornecedor["envio_status"], string> = {
   aguardando_arquivo: "Aguardando o arquivo do Financeiro",
@@ -53,12 +54,23 @@ export function ComprovantesPagamentoPedido({ pedidoId }: { pedidoId: string }) 
         <p className="text-sm text-muted-foreground">Nenhum pagamento confirmado pelo Financeiro para esta OC ainda.</p>
       )}
       <ul className="space-y-4">
-        {(data ?? []).map((c) => (
+        {(data ?? []).map((c) => {
+          const diferenca = diferencaDoComprovante(c.valor, c.valor_solicitado);
+          return (
           <li key={c.id} className="flex flex-wrap items-center justify-between gap-3" data-testid="comprovante-linha">
             <div className="space-y-1">
               <p className="text-sm font-semibold text-white">
                 Parcela {c.parcela}/{c.total_parcelas} · {formatCurrency(c.valor)}
               </p>
+              {diferenca.texto && (
+                <p
+                  className="text-xs font-semibold text-amber-300 flex items-center gap-1"
+                  data-testid={`comprovante-diferenca-${c.id}`}
+                >
+                  <AlertTriangle className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  {diferenca.texto}
+                </p>
+              )}
               <p className="text-xs text-muted-foreground">
                 Pago em {format(parseISO(c.data_pagamento), "dd/MM/yyyy")}
                 {c.envio_status === "enviado" && c.enviado_em && ` · enviado ao fornecedor em ${format(parseISO(c.enviado_em), "dd/MM/yyyy HH:mm")}`}
@@ -78,8 +90,16 @@ export function ComprovantesPagamentoPedido({ pedidoId }: { pedidoId: string }) 
               )}
             </div>
           </li>
-        ))}
+          );
+        })}
       </ul>
+      {parcelasComDiferenca(data ?? []) > 0 && (
+        <p className="mt-6 text-xs text-amber-300" data-testid="comprovantes-com-diferenca">
+          {parcelasComDiferenca(data ?? []) === 1
+            ? "1 parcela foi paga em valor diferente do pedido nesta OC. Confira com o Financeiro antes de cobrar o fornecedor."
+            : `${parcelasComDiferenca(data ?? [])} parcelas foram pagas em valor diferente do pedido nesta OC. Confira com o Financeiro antes de cobrar o fornecedor.`}
+        </p>
+      )}
       {podeEnviar && (data ?? []).some((c) => c.envio_status === "pendente_envio") && (
         <p className="mt-6 text-xs text-muted-foreground">
           Envie o comprovante pelo Zapp, no canal do cadastro do fornecedor, uma única vez, e marque como enviado.
