@@ -1,5 +1,6 @@
 import { Eye, BarChart3, FileText, Check, Trash2, Edit, CheckCircle, XCircle, Archive, Copy, Clock, AlertTriangle, ChevronRight, GitBranch, MessageSquare } from "lucide-react";
 import type { EventoAprovacao, FluxoAprovacao, StatusEtapaAprovacao } from "@/features/solicitacoes/fluxoAprovacao";
+import { SolicitacaoAnexos } from "@/components/compras/SolicitacaoAnexos";
 import { StatusTimeline } from "@/components/compras/StatusTimeline";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
@@ -422,6 +423,10 @@ export const SolicitacaoCard = ({
             </Button>
           )}
         </div>
+
+        {/* A arte que o solicitante anexa fica em documentos/.../solicitacoes/<id>/
+            e, ate a migration 20261220140000, nao abria para quem ia cotar. */}
+        <SolicitacaoAnexos solicitacaoId={solicitacao.id} />
       </div>
     </Card>
   );

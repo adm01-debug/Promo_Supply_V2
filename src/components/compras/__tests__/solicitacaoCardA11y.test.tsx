@@ -2,6 +2,11 @@ import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { SolicitacaoCard } from "@/components/compras/SolicitacaoCard";
+// O cartao passou a mostrar os anexos da solicitacao (SolicitacaoAnexos, que usa
+// TanStack Query). Esta suite renderiza o cartao de proposito sem
+// QueryClientProvider: o painel entra mudo para o teste seguir medindo so o que
+// mede. Mesma convencao de src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx.
+vi.mock("@/components/compras/SolicitacaoAnexos", () => ({ SolicitacaoAnexos: () => null }));
 import type { Solicitacao } from "@/types/legacyTypes";
 
 vi.mock("@/lib/feedbackToast", () => ({
