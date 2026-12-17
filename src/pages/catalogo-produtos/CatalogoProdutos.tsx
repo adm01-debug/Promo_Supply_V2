@@ -23,6 +23,7 @@ import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { useProdutos, type Produto } from "@/hooks/useProdutos";
 import { ProductSupplierManager } from "@/components/compras/ProductSupplierManager";
+import { ProdutoPersonalizacoes } from "@/components/compras/ProdutoPersonalizacoes";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/ui/page-header";
 
@@ -312,6 +313,8 @@ const CatalogoProdutos = () => {
                   <p>{selected.descricao || "—"}</p>
                 </div>
               </div>
+              <Separator />
+              <ProdutoPersonalizacoes produtoId={selected.id} />
               <Separator />
               <ProductSupplierManager
                 produtoId={selected.id}
