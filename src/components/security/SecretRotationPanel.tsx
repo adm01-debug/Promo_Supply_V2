@@ -18,7 +18,8 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { toast } from '@/lib/feedbackToast';
 import { supabase } from '@/integrations/supabase/client';
 import {
-  avisosSegredo, bucketDoVencimento, diasAteVencer, filtrarSegredos, FORMULARIO_VAZIO,
+  avisosSegredo, bucketDoVencimento, diasAteVencer, DIAS_ROTACAO_MAXIMO, DIAS_ROTACAO_MINIMO,
+  filtrarSegredos, FORMULARIO_VAZIO,
   notificadosNaUltimaChecagem, ordenarSegredos, proximoVencimento, resumoSegredos,
   ROTULO_BUCKET, validarSegredo,
   type BucketVencimento, type ExecucaoAviso, type FormularioSegredo, type SecretRotationRow,
@@ -427,10 +428,14 @@ export const SecretRotationPanel = () => {
                 <Input
                   id="secret-dias"
                   type="number"
-                  min={1}
+                  min={DIAS_ROTACAO_MINIMO}
+                  max={DIAS_ROTACAO_MAXIMO}
                   value={form.rotation_days}
                   onChange={(e) => setForm({ ...form, rotation_days: e.target.value })}
                 />
+                <p className="mt-1 text-xs text-muted-foreground">
+                  De {DIAS_ROTACAO_MINIMO} a {DIAS_ROTACAO_MAXIMO} dias — é a faixa que o banco aceita.
+                </p>
               </div>
               <div>
                 <Label htmlFor="secret-ultima">Última rotação</Label>

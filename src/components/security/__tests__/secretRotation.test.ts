@@ -9,6 +9,9 @@ import {
   proximoVencimento,
   resumoSegredos,
   validarSegredo,
+  DIAS_ROTACAO_MAXIMO,
+  DIAS_ROTACAO_MINIMO,
+  DIAS_ROTACAO_PADRAO,
   FORMULARIO_VAZIO,
   type SecretRotationRow,
 } from '../secretRotation';
@@ -104,12 +107,31 @@ describe('validarSegredo', () => {
 
   it('recusa periodicidade zero, negativa e absurda', () => {
     expect(validarSegredo({ ...base, rotation_days: '0' }, AGORA)).toContain(
-      'A periodicidade deve ser de pelo menos 1 dia.',
+      'A periodicidade deve ser de pelo menos 7 dias.',
     );
     expect(validarSegredo({ ...base, rotation_days: '-5' }, AGORA)).toHaveLength(1);
     expect(validarSegredo({ ...base, rotation_days: '4000' }, AGORA)).toContain(
-      'A periodicidade não pode passar de 3650 dias.',
+      'A periodicidade não pode passar de 730 dias.',
     );
+  });
+
+  // O CHECK do banco e rotation_days >= 7 AND rotation_days <= 730: o que a tela
+  // aceitava fora disso so falhava no INSERT, com erro cru do Postgres.
+  it('usa a mesma faixa do CHECK do banco nas bordas', () => {
+    expect(validarSegredo({ ...base, rotation_days: '6' }, AGORA)).toContain(
+      'A periodicidade deve ser de pelo menos 7 dias.',
+    );
+    expect(validarSegredo({ ...base, rotation_days: String(DIAS_ROTACAO_MINIMO) }, AGORA)).toEqual([]);
+    expect(validarSegredo({ ...base, rotation_days: String(DIAS_ROTACAO_MAXIMO) }, AGORA)).toEqual([]);
+    expect(validarSegredo({ ...base, rotation_days: '731' }, AGORA)).toContain(
+      'A periodicidade não pode passar de 730 dias.',
+    );
+  });
+
+  it('o padrao do formulario cabe na faixa do banco', () => {
+    expect(DIAS_ROTACAO_PADRAO).toBeGreaterThanOrEqual(DIAS_ROTACAO_MINIMO);
+    expect(DIAS_ROTACAO_PADRAO).toBeLessThanOrEqual(DIAS_ROTACAO_MAXIMO);
+    expect(validarSegredo({ ...base, rotation_days: FORMULARIO_VAZIO.rotation_days }, AGORA)).toEqual([]);
   });
 });
 
