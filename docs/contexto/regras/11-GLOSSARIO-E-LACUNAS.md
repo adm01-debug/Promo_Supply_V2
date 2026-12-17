@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `7dc571b11e` · branch `main` · 2026-12-17 08:03 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ce984720c3` · branch `main` · 2026-12-17 08:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -171,6 +171,7 @@
 | `user_tenants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `user_tour_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `vault.secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `vinculo_usuario_tenant` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `wal_rate_snapshots` | SEM PRODUTOR desde 10/12/2026: scan_wal_generation_rate() foi dropada na migration 20261210020500 (abria alerta a cada chamada, sem dedupe). Tabela em 0 linhas; o cron cleanup-wal-rate-snapshots-daily roda sobre tabela vazia. Nao recrie o scanner sem guarda de repeticao. | 6 colunas | migration |
 | `webauthn_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `webauthn_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -267,6 +268,7 @@
 | `FiltroEvento` (TS) | todos \| falha \| pendente |  | `src/pages/admin/webhookEvents.ts` |
 | `SeverityFilter` (TS) | all \| slow \| very_slow \| error |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
 | `TimeFilter` (TS) | 1h \| 6h \| 24h \| 7d \| custom |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
+| `SituacaoDoEspelho` (TS) | sem-espelho \| nunca \| atrasado \| em-dia |  | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
 | `CacheFreshness` (TS) | fresh \| stale \| missing |  | `src/pages/catalogo-spot/useSpotCatalog.ts` |
 | `FiltroResultadoLog` (TS) | todos \| sucesso \| erro |  | `src/pages/catalogo-xbz/xbzAuditoria.ts` |
 | `FiltroPagamentoEspelho` (TS) | todos \| pago \| pendente |  | `src/pages/catalogo-xbz/xbzEspelho.ts` |
@@ -283,6 +285,7 @@
 | `STATUS_FORNECEDOR` (TS) | 'ativo', 'inativo', 'bloqueado', 'pendente' |  | `src/pages/fornecedores/statusFornecedor.ts` |
 | `AcaoTrilha` (TS) | INSERT \| UPDATE \| DELETE \| OUTRA |  | `src/pages/pagamentos/trilhaFinanceira.ts` |
 | `SaudeDoPrazoStatus` (TS) | entregue \| atrasado \| critico \| atencao \| no_prazo \| sem_prazo |  | `src/pages/pedidos/pedidosHelpers.ts` |
+| `ETAPAS_PRODUCAO` (TS) | 'pendente', 'primeira_peca', 'em_producao', 'personalizando', 'concluido', |  | `src/pages/pedidos/previsaoProducaoItem.ts` |
 | `TIPOS_ACEITOS` (TS) | 'application/pdf', 'image/png', 'image/jpeg', 'image/webp', |  | `src/pages/qualificacao/documentoQualificacao.ts` |
 | `CriterioChecklist` (TS) | quantity_score \| packaging_score \| conformity_score \| documentation_score |  | `src/pages/recebimento/recebimentoChecklist.ts` |
 | `AuditActionType` (TS) | create \| update \| delete \| view \| export \| login \| logout \| approve \| reject \| cancel \| block |  | `src/services/auditTypes.ts` |
@@ -304,10 +307,7 @@
 | `ModoContrato` (TS) | off \| avisar \| exigir |  | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | `DispatchStatus` (TS) | delivered \| partial \| failed \| exhausted \| no_subscribers |  | `supabase/functions/alert-dispatcher/dispatchStatus.ts` |
 | `ContractRenewalType` (TS) | automatic \| manual |  | `supabase/functions/check-expiry-alerts/contractExpiry.ts` |
-| `STATUS_DO_FORNECEDOR` (TS) | "aprovado", "enviado", "em_transito" |  | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
-| `EscalationTarget` (TS) | gerencia \| comprador |  | `supabase/functions/escalate-solicitacao/recipients.ts` |
-| `ACOES_APROVACAO_VALIDAS` (TS) | "created", "approved", "rejected", "escalated", "delegated", "reminder_sent", "cancelled", |  | `supabase/functions/escalate-solicitacao/recipients.ts` |
-| … +2 linhas — lista completa em `context.json` | | | |
+| … +5 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -542,7 +542,7 @@
 - `supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 172/188 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 173/189 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

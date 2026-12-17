@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7dc571b11e5bff647ce20663232aa1a93a22b747` (2026-12-17T07:45:25Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce984720c38a73bd7f114294cce0ca48950783ba` (2026-12-17T08:07:20Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1377), SQL (699), Markdown (114), JavaScript (77), JSON (26), Shell (22), YAML (18), CSS (6)
+- linguagens: TypeScript (1383), SQL (703), Markdown (114), JavaScript (77), JSON (26), Shell (23), YAML (18), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2362 |
-| arquivos_codigo | 1457 |
-| linhas_codigo | 268267 |
+| arquivos_total | 2373 |
+| arquivos_codigo | 1463 |
+| linhas_codigo | 269351 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 112 |
 | edge_functions | 48 |
 | tabelas | 154 |
-| migrations | 536 |
+| migrations | 537 |
 | cron_jobs | 94 |
-| testes | 662 |
+| testes | 668 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 114 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (226), src/pages (111), src/features (33)
 - hooks: src/hooks (79), src/features (15), src/components (9)
 - servicos_logica: src/lib (54), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (490), outro (68), co-localizado (*.test) (63)
+- testes: co-localizado (__tests__) (494), outro (68), co-localizado (*.test) (63)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -88,7 +88,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/admin | 13 | 14 | 39 | 20 | 14 | 42 |
 | pages/admin-telemetria | 1 | 1 | 3 | 3 | 2 | 3 |
 | pages/auth | 0 | 2 | 3 | 6 | 4 | 6 |
-| pages/catalogo-produtos | 1 | 1 | 1 | 4 | 2 | 8 |
+| pages/catalogo-produtos | 1 | 1 | 2 | 4 | 2 | 8 |
 | pages/catalogo-spot | 0 | 0 | 8 | 10 | 4 | 2 |
 | pages/catalogo-xbz | 0 | 0 | 17 | 8 | 4 | 7 |
 | pages/configuracoes | 1 | 1 | 2 | 12 | 2 | 14 |
@@ -101,6 +101,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/historico | 0 | 0 | 8 | 13 | 2 | 10 |
 | pages/kanban | 1 | 1 | 1 | 3 | 2 | 7 |
 | pages/legal | 0 | 2 | 1 | 0 | 0 | 0 |
+| pages/pedidos | 0 | 0 | 5 | 25 | 2 | 24 |
 | pages/perfil | 0 | 1 | 1 | 3 | 3 | 4 |
 | pages/portal-fornecedor | 1 | 1 | 2 | 4 | 2 | 9 |
 | pages/recebimento | 0 | 0 | 7 | 3 | 2 | 10 |
@@ -334,7 +335,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): CRON_SECRET, GITHUB_DISPATCH_TOKEN, OPENROUTER_API_KEY, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, PROMO_EVENTOS_CRON_SECRET, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL
 
 ## Permissões / papéis
-- papéis no código: admin (16), user (9), system (7), buyer (3), assistant (1), button (1), sem_papel (1), todos (1)
+- papéis no código: admin (17), user (9), system (7), buyer (3), assistant (1), button (1), sem_papel (1), todos (1)
 - enums de papel: app_role: admin|coordinator|buyer|finance|viewer|supplier|diretor|assistente
 - guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 56 · públicas: /__dev/visual-comparador, /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha, /privacidade, /termos
 - feature flags: ENABLE_ANALYTICS, ENABLE_DEBUG
@@ -371,9 +372,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (10)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (10)
 - docs/agentes/catalogo-e-fornecedores.md (9)
+- src/pages/pedidos/PedidoDetailsDialog.tsx (9)
 - deploy_edge_functions_promo_supply.sh (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
-- src/pages/pedidos/PedidoDetailsDialog.tsx (8)
 - src/pages/devolucoes/DevolucoesModals.tsx (7)
 - .github/workflows/main.yml (6)
 
@@ -448,6 +449,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `ce98472` feat(catalogo): mostrar idade da copia do Promo Gifts V4 (#1282)
+- 2026-12-17 `4632f82` fix(contratos): anexar documento só aparece para quem a RLS deixa gravar (#1281)
+- 2026-12-17 `4a769e0` feat(pedidos): previsão de produção por item do pedido (#1280)
 - 2026-12-17 `7dc571b` feat(qualificacao): tela cadastra, abre e recusa com motivo o documento do fornecedor (#1279)
 - 2026-12-17 `97871be` fix(cron): as 4 edges de cron sem batimento passam a gravar em cron_heartbeats (#1278)
 - 2026-12-17 `b483df0` feat(estoque): tela registra acerto de inventario sem mentir no extrato (#1277)
@@ -460,9 +464,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `ab3a416` feat(solicitacoes): anexo da solicitacao visivel para quem vai cotar (#1268)
 - 2026-12-17 `4507a10` fix(telemetria): confirmacao e corpo explicito antes de gastar em producao (#1267)
 - 2026-12-17 `7e81fa4` fix(catalogo): pagina e busca no servidor; o total vem do banco (#1266)
-- 2026-12-17 `fb09daf` feat(fornecedores): tela para o prazo de aceite por fornecedor (#1264)
-- 2026-12-17 `0c210b7` security(db): revoga anon nas sequences de public e fecha o privilegio padrao (#1263)
-- 2026-12-17 `abf98be` fix(sourcing): so fornecedor ativo entra na lista de convite de RFx (#1265)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (490)",
+   "co-localizado (__tests__) (494)",
    "outro (68)",
    "co-localizado (*.test) (63)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(catalogo): mostrar idade da copia do Promo Gifts V4 (#1282)",
+   "fix(contratos): anexar documento só aparece para quem a RLS deixa gravar (#1281)",
+   "feat(pedidos): previsão de produção por item do pedido (#1280)",
    "feat(qualificacao): tela cadastra, abre e recusa com motivo o documento do fornecedor (#1279)",
-   "fix(cron): as 4 edges de cron sem batimento passam a gravar em cron_heartbeats (#1278)",
-   "feat(estoque): tela registra acerto de inventario sem mentir no extrato (#1277)",
-   "fix(fornecedores): status visivel e desbloqueio deixa de ser um clique (#1276)",
-   "feat(usuarios): tela oferece os papeis Diretor e Assistente que o banco aceita (#1275)"
+   "fix(cron): as 4 edges de cron sem batimento passam a gravar em cron_heartbeats (#1278)"
   ]
  },
  "pr_template": null,

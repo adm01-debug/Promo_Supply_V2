@@ -627,7 +627,7 @@
     "ContractDetailsModal"
    ],
    "export_default": null,
-   "linhas": 606,
+   "linhas": 632,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -5006,7 +5006,7 @@
     "CatalogoProdutos"
    ],
    "export_default": "CatalogoProdutos",
-   "linhas": 403,
+   "linhas": 446,
    "dominio": "pages/catalogo-produtos",
    "hooks_locais": [
     "useProdutos"
@@ -5925,9 +5925,10 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 711,
+   "linhas": 808,
    "dominio": "pages/pedidos",
    "hooks_locais": [
+    "useAuth",
     "useComprovantesFornecedor",
     "usePedidos"
    ],

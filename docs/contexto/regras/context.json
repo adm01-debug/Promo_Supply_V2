@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "7dc571b11e5bff647ce20663232aa1a93a22b747",
+  "sha": "ce984720c38a73bd7f114294cce0ca48950783ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-17 08:03 UTC",
-  "files_total": 2363,
-  "code_files": 2157,
-  "code_lines": 344123,
+  "generated_at": "2026-12-17 08:50 UTC",
+  "files_total": 2374,
+  "code_files": 2167,
+  "code_lines": 345573,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "e07a9dcb36e7ea57",
+ "facts_hash": "d8e17c7ee0bd272a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,9 +285,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 734,
-   ".sql": 699,
-   ".tsx": 642,
+   ".ts": 738,
+   ".sql": 703,
+   ".tsx": 644,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -15363,6 +15363,30 @@
     "comment": "",
     "origin": "migration"
    },
+   "vinculo_usuario_tenant": {
+    "columns": [
+     {
+      "name": "user_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql"
+     }
+    ],
+    "constraints": [
+     "PRIMARY KEY (user_id, tenant_id)"
+    ],
+    "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "sessoes": {
     "columns": [
      {
@@ -17662,16 +17686,6 @@
     "src": "supabase/migrations/20260522202821_45a255f6-b00b-40b9-a864-5f9e6abfca85.sql"
    },
    {
-    "name": "tenant_isolation_produtos",
-    "table": "produtos",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "tenant_id = (auth.jwt() ->> 'tenant_id')::uuid",
-    "check": "",
-    "src": "supabase/migrations/20260523172611_af1bdfd9-5517-42da-a418-341ebd3cc94e.sql"
-   },
-   {
     "name": "unspsc_codes_authenticated_read",
     "table": "unspsc_codes",
     "cmd": "SELECT",
@@ -19670,6 +19684,26 @@
     "using": "(((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((bucket_id = 'comprovantes') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'finance')))) AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9 …",
     "check": "",
     "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
+   },
+   {
+    "name": "tenant_isolation_produtos",
+    "table": "produtos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.tenant_in_my_group(tenant_id)",
+    "check": "public.tenant_in_my_group(tenant_id)",
+    "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql"
+   },
+   {
+    "name": "produtos_select",
+    "table": "produtos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql"
    },
    {
     "name": "Users can view their own sessions",
@@ -21737,16 +21771,16 @@
     ]
    },
    "tenant_in_my_group": {
-    "args": "_tenant_id uuid",
+    "args": "p_tenant uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/sql/fila_eventos_admin.stub.sql",
+    "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT _tenant_id IS NOT DISTINCT FROM public.current_tenant_id()",
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.vinculo_usuario_tenant v WHERE v.user_id = auth.uid() AND v.tenant_id = p_tenant );",
     "raises": [],
     "tables": [
-     "current_tenant_id"
+     "vinculo_usuario_tenant"
     ]
    },
    "grant_tenant_access_on_insert": {
@@ -24398,6 +24432,19 @@
      "v_id",
      "v_pag",
      "v_ped"
+    ]
+   },
+   "catalogo_produtos_resumo": {
+    "args": "p_organization_id uuid",
+    "returns": "TABLE (\n  total           bigint,\n  ativos          bigint,\n  com_referencia  bigint,\n  preco_medio     numeric\n)",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT count(*) AS total, count(*) FILTER (WHERE p.ativo) AS ativos, count(*) FILTER (WHERE coalesce(p.preco_referencia, 0) > 0) AS com_referencia, avg(p.preco_medio) FILTER (WHERE coalesce(p.preco_medio, 0) > 0) AS preco_medio FROM public.produtos p WHERE p.organization_id = p_organization_id;",
+    "raises": [],
+    "tables": [
+     "produtos"
     ]
    },
    "uid": {
@@ -28812,6 +28859,14 @@
     "unique": false,
     "where": "",
     "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "idx_produtos_org_nome",
+    "table": "produtos",
+    "columns": "organization_id, nome",
+    "unique": false,
+    "where": "",
+    "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql"
    }
   ],
   "cron_jobs": [
@@ -29833,6 +29888,7 @@
    "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql",
    "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql",
    "supabase/migrations/20261220150000_documento_qualificacao_visivel_para_comprador.sql",
+   "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -29946,6 +30002,7 @@
    "supabase/rollbacks/20261220130000_revert_resumo_do_catalogo_de_produtos.sql",
    "supabase/rollbacks/20261220140000_revert_anexos_da_solicitacao_visiveis.sql",
    "supabase/rollbacks/20261220150000_revert_documento_qualificacao_visivel_para_comprador.sql",
+   "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -29969,6 +30026,8 @@
    "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
    "supabase/tests/sql/prazo_prometido.stub.sql",
    "supabase/tests/sql/prazo_prometido.test.sql",
+   "supabase/tests/sql/resumo_catalogo_espelho.stub.sql",
+   "supabase/tests/sql/resumo_catalogo_espelho.test.sql",
    "supabase/tests/sql/revoga_anon_sequences.stub.sql",
    "supabase/tests/sql/revoga_anon_sequences.test.sql",
    "supabase/tests/sql/rls_auth_subselect.captura.sql",
@@ -36277,6 +36336,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -36844,6 +36935,38 @@
     "src": "supabase/rollbacks/20261220120000_revert_revoga_anon_em_sequences_do_public.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "auth.uid",
@@ -36986,6 +37109,14 @@
     "objkind": "tables",
     "roles": "service_role",
     "src": "supabase/tests/sql/prazo_prometido.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "produtos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql"
    },
    {
     "kind": "grant",
@@ -41815,7 +41946,7 @@
   {
    "module": "src/components",
    "files": 380,
-   "lines": 66150,
+   "lines": 66201,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -42496,7 +42627,7 @@
   {
    "module": "src/hooks",
    "files": 163,
-   "lines": 26408,
+   "lines": 26419,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -42951,8 +43082,8 @@
   },
   {
    "module": "src/pages",
-   "files": 329,
-   "lines": 65205,
+   "files": 335,
+   "lines": 66227,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -43580,8 +43711,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 536,
-   "lines": 61590,
+   "files": 537,
+   "lines": 61724,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43672,8 +43803,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 113,
-   "lines": 8563,
+   "files": 114,
+   "lines": 8599,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43764,8 +43895,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 30,
-   "lines": 3761,
+   "files": 32,
+   "lines": 3957,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43795,6 +43926,8 @@
     "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
     "supabase/tests/sql/prazo_prometido.stub.sql",
     "supabase/tests/sql/prazo_prometido.test.sql",
+    "supabase/tests/sql/resumo_catalogo_espelho.stub.sql",
+    "supabase/tests/sql/resumo_catalogo_espelho.test.sql",
     "supabase/tests/sql/revoga_anon_sequences.stub.sql",
     "supabase/tests/sql/revoga_anon_sequences.test.sql",
     "supabase/tests/sql/rls_auth_subselect.captura.sql",
@@ -48170,6 +48303,7 @@
    "travas",
    "unspsc_codes",
    "user_organizations",
+   "vinculo_usuario_tenant",
    "wal_rate_snapshots",
    "workflow_audit_log",
    "workflow_dlq",
@@ -49179,6 +49313,11 @@
     "values": "1h | 6h | 24h | 7d | custom"
    },
    {
+    "file": "src/pages/catalogo-produtos/espelhoDoGifts.ts",
+    "name": "SituacaoDoEspelho",
+    "values": "sem-espelho | nunca | atrasado | em-dia"
+   },
+   {
     "file": "src/pages/catalogo-spot/useSpotCatalog.ts",
     "name": "CacheFreshness",
     "values": "fresh | stale | missing"
@@ -49257,6 +49396,11 @@
     "file": "src/pages/pedidos/pedidosHelpers.ts",
     "name": "SaudeDoPrazoStatus",
     "values": "entregue | atrasado | critico | atencao | no_prazo | sem_prazo"
+   },
+   {
+    "file": "src/pages/pedidos/previsaoProducaoItem.ts",
+    "name": "ETAPAS_PRODUCAO",
+    "values": "'pendente', 'primeira_peca', 'em_producao', 'personalizando', 'concluido',"
    },
    {
     "file": "src/pages/qualificacao/documentoQualificacao.ts",
@@ -49868,7 +50012,15 @@
    },
    {
     "file": "src/components/compras/ContractDetailsModal.tsx",
+    "msg": "Sem permissão para anexar documentos deste contrato."
+   },
+   {
+    "file": "src/components/compras/ContractDetailsModal.tsx",
     "msg": "Sem permissão para excluir este documento."
+   },
+   {
+    "file": "src/components/compras/ContractDetailsModal.tsx",
+    "msg": "Somente administração, coordenação e financeiro anexam documentos do contrato."
    },
    {
     "file": "src/components/compras/ContractModal.tsx",
@@ -51880,11 +52032,19 @@
    },
    {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "msg": "Erro ao atualizar a previsão: "
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "msg": "Erro ao atualizar produção: "
    },
    {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "msg": "Fornecedor sem e-mail cadastrado no cadastro."
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "msg": "Sem permissão para alterar o item"
    },
    {
     "file": "src/pages/portal-fornecedor/PortalFornecedor.tsx",
@@ -52954,6 +53114,10 @@
    },
    {
     "file": "src/pages/pagamentos/Pagamentos.tsx",
+    "value": "coordinator"
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "value": "coordinator"
    },
    {
@@ -54103,6 +54267,10 @@
     "text": "nao abre o app: a sessao continua em aal1 e, no limite de tentativas, cai em"
    },
    {
+    "file": "src/pages/catalogo-produtos/espelhoDoGifts.ts",
+    "text": "* Resume o que a tela deve dizer sobre o espelho."
+   },
+   {
     "file": "src/pages/catalogo-spot/CatalogoSpot.tsx",
     "text": "de novo. A regra fica em `proximaQuantidadeCarrinho`, testada em separado."
    },
@@ -54393,6 +54561,14 @@
    {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "text": "hoje. Pedido sem previsao nao tem prazo a exibir."
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "text": "mundo e o clique de quem nao pode escrever voltava 0 linha com toast de sucesso."
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "text": "quando o papel nao pode escrever, e o toast de sucesso seria mentira."
    },
    {
     "file": "src/pages/pedidos/Pedidos.tsx",
@@ -61951,6 +62127,21 @@
     "rule": "PK"
    },
    {
+    "table": "vinculo_usuario_tenant",
+    "column": "user_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "vinculo_usuario_tenant",
+    "column": "tenant_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "vinculo_usuario_tenant",
+    "column": "(tabela)",
+    "rule": "PRIMARY KEY (user_id, tenant_id)"
+   },
+   {
     "table": "sessoes",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -62828,6 +63019,11 @@
     "value": "3"
    },
    {
+    "file": "src/pages/catalogo-produtos/espelhoDoGifts.ts",
+    "name": "HORAS_LIMITE_DO_ESPELHO",
+    "value": "30"
+   },
+   {
     "file": "src/pages/catalogo-spot/SpotCatalogTab.tsx",
     "name": "STOCK_STALE_MINUTES",
     "value": "45"
@@ -63016,6 +63212,11 @@
     "file": "src/pages/pedidos/Pedidos.tsx",
     "name": "PEDIDOS_PAGE_SIZE",
     "value": "50"
+   },
+   {
+    "file": "src/pages/pedidos/previsaoProducaoItem.ts",
+    "name": "PREVISAO_MAXIMA_DIAS",
+    "value": "730"
    },
    {
     "file": "src/pages/qualificacao/documentoQualificacao.ts",
@@ -68177,6 +68378,48 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+    "field": "situacao",
+    "value": "sem-espelho",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+    "field": "situacao",
+    "value": "em-dia",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+    "field": "situacao",
+    "value": "em-dia",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/espelhoDoGifts.ts",
+    "field": "situacao",
+    "value": "sem-espelho",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/espelhoDoGifts.ts",
+    "field": "situacao",
+    "value": "nunca",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/espelhoDoGifts.ts",
+    "field": "situacao",
+    "value": "atrasado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/espelhoDoGifts.ts",
+    "field": "situacao",
+    "value": "em-dia",
+    "kind": "escreve"
+   },
+   {
     "file": "src/pages/catalogo-spot/useSpotCatalog.ts",
     "field": "status",
     "value": "success",
@@ -72163,6 +72406,12 @@
     "body": "diasRestantes: number; totalDays: number; entregue: boolean"
    },
    {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "name": "invalidarItens",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: ['pedido-itens-extended', pedido?.id] }); queryClient.invalidateQueries({ queryKey: ['dashboard-solicitacoes'] }); queryClient.invalidateQueries({ queryKey: ['dashboard-pedidos'] });"
+   },
+   {
     "file": "src/pages/recebimento/entradaEstoque.ts",
     "name": "itensElegiveis",
     "params": "itens: ItemConferido[], produtoPorItem: Record<string, string> = {}",
@@ -75133,6 +75382,14 @@
    {
     "file": "src/components/compras/__tests__/contratoMultasAnexos.test.tsx",
     "name": "sem papel de gestao nao ha botao de excluir documento"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoMultasAnexos.test.tsx",
+    "name": "sem papel de gestao nao ha como anexar: o upload subia o arquivo para nada"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoMultasAnexos.test.tsx",
+    "name": "insert recusado pela RLS (42501) diz o motivo em vez de erro generico"
    },
    {
     "file": "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx",
@@ -89955,6 +90212,38 @@
     "name": "boundary: 99.9 is warning, 100.0 is success"
    },
    {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
+    "name": "catalogo mostra a idade da copia do Promo Gifts V4"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
+    "name": "espelho em dia: diz ha quanto tempo a copia foi atualizada"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
+    "name": "cron parado: avisa em destaque que custo e estoque podem estar velhos"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
+    "name": "produto esquecido para tras aparece como segunda linha"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
+    "name": "catalogo sem produto do PIM nao ganha aviso nenhum"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
+    "name": "resumo ainda nao carregado nao inventa aviso"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
+    "name": "o detalhe do produto diz a origem e quando a copia dele foi atualizada"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
+    "name": "produto de cadastro local nao finge ter copia do PIM"
+   },
+   {
     "file": "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
     "name": "catalogo de produtos pagina no servidor"
    },
@@ -89981,6 +90270,70 @@
    {
     "file": "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
     "name": "a busca vai como argumento para o servidor, nao filtra no cliente"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "idadeEmHoras"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "sem data nao inventa idade"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "conta horas inteiras e nunca negativo"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "rotuloDaIdade"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "traduz a idade sem obrigar o usuario a fazer conta"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "estadoDoEspelho"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "organizacao sem produto do PIM nao e cobrada de espelho atrasado"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "cron do dia ja rodou: espelho em dia"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "passou de ${HORAS_LIMITE_DO_ESPELHO}h: a sincronizacao diaria nao rodou"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "no limite exato ainda nao acusa atraso: a execucao do dia pode estar na fila"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "produto do PIM sem data de sincronizacao e avisado como risco, nao como em dia"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "espelho novo no geral mas com produto esquecido para tras mostra o detalhe"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "sem produto esquecido nao inventa segunda linha"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "um produto so fala no singular"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "rotuloDaOrigem"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+    "name": "separa a copia do PIM do cadastro local"
    },
    {
     "file": "src/pages/catalogo-spot/__tests__/SpotPedidosEspelhoPanel.test.tsx",
@@ -93453,6 +93806,158 @@
    {
     "file": "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx",
     "name": "anuncia a direcao da ordenacao no cabecalho da coluna"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "previsaoParaInput"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "sem previsao devolve campo vazio, nao a data de hoje"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "data invalida nao vira NaN no campo"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "usa o dia local, nao o dia UTC"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "inputParaPrevisao"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "grava meia-noite LOCAL: o dia volta igual ao digitado"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "valor fora do formato nao vira data"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "erroDaPrevisao"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "campo vazio e valido: limpar a previsao e permitido"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "data no formato errado e barrada"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "data passada e aceita: o comprador registra previsao vencida para o atraso aparecer"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "passar de ${PREVISAO_MAXIMA_DIAS} dias e erro de digitacao"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "no limite exato ainda e valido"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "previsaoAtrasada"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "sem previsao nao ha atraso a mostrar"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "previsao vencida com item ainda em producao e atraso"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "item concluido nunca aparece atrasado"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "previsao para hoje so vence quando o dia virar"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "diasAtePrevisao"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "conta dia cheio para frente e para tras"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "rotuloDaPrevisao"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "sem previsao nao inventa rotulo"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "diz o atraso em dias, no singular e no plural"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "avisa quando vence hoje e quanto falta"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+    "name": "item concluido mostra Concluido no lugar do atraso"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "previsao de producao por item"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "o item mostra o campo de previsao de producao"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "sem previsao gravada nao inventa data nem rotulo"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "previsao gravada aparece no campo com o dia certo"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "previsao vencida com item em producao vira aviso de atraso"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "item concluido com previsao vencida nao e cobrado de atraso"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "gravar a data manda meia-noite local para data_previsao_producao"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "limpar o campo grava null e avisa que a previsao saiu"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "data absurda e barrada antes de ir ao banco"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "quando a RLS recusa, o usuario ve erro e nao um sucesso falso"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "finance le a previsao, mas nao edita nem clica nas etapas"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "finance sem previsao ve "
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+    "name": "comprador continua podendo marcar a etapa de producao"
    },
    {
     "file": "src/pages/perfil/__tests__/MeuPerfil.test.tsx",
@@ -100323,16 +100828,6 @@
     "src": "supabase/migrations/20260522202821_45a255f6-b00b-40b9-a864-5f9e6abfca85.sql"
    },
    {
-    "name": "tenant_isolation_produtos",
-    "table": "produtos",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "tenant_id = (auth.jwt() ->> 'tenant_id')::uuid",
-    "check": "",
-    "src": "supabase/migrations/20260523172611_af1bdfd9-5517-42da-a418-341ebd3cc94e.sql"
-   },
-   {
     "name": "unspsc_codes_authenticated_read",
     "table": "unspsc_codes",
     "cmd": "SELECT",
@@ -102331,6 +102826,26 @@
     "using": "(((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((bucket_id = 'comprovantes') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'finance')))) AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9 …",
     "check": "",
     "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
+   },
+   {
+    "name": "tenant_isolation_produtos",
+    "table": "produtos",
+    "cmd": "ALL",
+    "roles": "authenticated",
+    "mode": "restrictive",
+    "using": "public.tenant_in_my_group(tenant_id)",
+    "check": "public.tenant_in_my_group(tenant_id)",
+    "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql"
+   },
+   {
+    "name": "produtos_select",
+    "table": "produtos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql"
    },
    {
     "name": "Users can view their own sessions",
@@ -104398,16 +104913,16 @@
     ]
    },
    "tenant_in_my_group": {
-    "args": "_tenant_id uuid",
+    "args": "p_tenant uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/sql/fila_eventos_admin.stub.sql",
+    "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT _tenant_id IS NOT DISTINCT FROM public.current_tenant_id()",
+    "body": "SELECT EXISTS ( SELECT 1 FROM public.vinculo_usuario_tenant v WHERE v.user_id = auth.uid() AND v.tenant_id = p_tenant );",
     "raises": [],
     "tables": [
-     "current_tenant_id"
+     "vinculo_usuario_tenant"
     ]
    },
    "grant_tenant_access_on_insert": {
@@ -107061,6 +107576,19 @@
      "v_ped"
     ]
    },
+   "catalogo_produtos_resumo": {
+    "args": "p_organization_id uuid",
+    "returns": "TABLE (\n  total           bigint,\n  ativos          bigint,\n  com_referencia  bigint,\n  preco_medio     numeric\n)",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "SELECT count(*) AS total, count(*) FILTER (WHERE p.ativo) AS ativos, count(*) FILTER (WHERE coalesce(p.preco_referencia, 0) > 0) AS com_referencia, avg(p.preco_medio) FILTER (WHERE coalesce(p.preco_medio, 0) > 0) AS preco_medio FROM public.produtos p WHERE p.organization_id = p_organization_id;",
+    "raises": [],
+    "tables": [
+     "produtos"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -109575,6 +110103,20 @@
      "ignorada": [
       "escreve:src/pages/admin/manutencaoParticoes.ts"
      ],
+     "sem-espelho": [
+      "compara:src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+      "escreve:src/pages/catalogo-produtos/espelhoDoGifts.ts"
+     ],
+     "em-dia": [
+      "compara:src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+      "escreve:src/pages/catalogo-produtos/espelhoDoGifts.ts"
+     ],
+     "nunca": [
+      "escreve:src/pages/catalogo-produtos/espelhoDoGifts.ts"
+     ],
+     "atrasado": [
+      "escreve:src/pages/catalogo-produtos/espelhoDoGifts.ts"
+     ],
      "atualizado": [
       "compara:src/pages/documentos/DocumentosFiscais.tsx",
       "escreve:src/pages/documentos/persistenciaFiscal.ts"
@@ -110757,8 +111299,7 @@
    ]
   ],
   "jwt_claims": [
-   "role",
-   "tenant_id"
+   "role"
   ],
   "policy_fns": [
    "current_tenant_id",
@@ -112201,21 +112742,25 @@
    "produtos": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: tenant_id = (auth.jwt() ->> 'tenant_id')::uuid",
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
-     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR "
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
+     "authenticated: public.tenant_in_my_group(tenant_id)",
+     "authenticated: true"
     ],
     "INSERT": [
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
-     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR "
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
+     "authenticated: public.tenant_in_my_group(tenant_id)"
     ],
     "UPDATE": [
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
-     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR "
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
+     "authenticated: public.tenant_in_my_group(tenant_id)"
     ],
     "DELETE": [
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
-     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR "
+     "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
+     "authenticated: public.tenant_in_my_group(tenant_id)"
     ]
    },
    "profiles": {
@@ -113062,6 +113607,13 @@
     ]
    },
    "vault.secrets": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "vinculo_usuario_tenant": {
     "rls": "não encontrado",
     "SELECT": [],
     "INSERT": [],
@@ -119863,6 +120415,38 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -120430,6 +121014,38 @@
     "src": "supabase/rollbacks/20261220120000_revert_revoga_anon_em_sequences_do_public.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "auth.uid",
@@ -120572,6 +121188,14 @@
     "objkind": "tables",
     "roles": "service_role",
     "src": "supabase/tests/sql/prazo_prometido.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "produtos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql"
    },
    {
     "kind": "grant",
@@ -121420,6 +122044,7 @@
    "workflow_tasks",
    "integration_outbox",
    "comprovantes_fornecedor",
+   "vinculo_usuario_tenant",
    "delegacoes",
    "travas",
    "supplier_documents",
@@ -122043,6 +122668,7 @@
    ],
    "cron.job": [],
    "net.http_post_enviados": [],
+   "vinculo_usuario_tenant": [],
    "sessoes": [],
    "delegacoes": [],
    "regras": [],
@@ -123834,7 +124460,7 @@
    "`supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "172/188 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
+   "173/189 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -127964,7 +128590,7 @@
   },
   "src/components/compras/ContractDetailsModal.tsx": {
    "path": "src/components/compras/ContractDetailsModal.tsx",
-   "lines": 606,
+   "lines": 632,
    "exports": [
     "function ContractDetailsModal"
    ],
@@ -128030,7 +128656,9 @@
     "Erro ao gerar PDF do contrato",
     "O navegador bloqueou a janela do PDF. Libere o pop-up para este site e gere de novo.",
     "Organização não identificada. Faça login novamente.",
-    "Sem permissão para excluir este documento."
+    "Sem permissão para anexar documentos deste contrato.",
+    "Sem permissão para excluir este documento.",
+    "Somente administração, coordenação e financeiro anexam documentos do contrato."
    ],
    "status_values": [
     {
@@ -130708,7 +131336,7 @@
   },
   "src/components/compras/__tests__/contratoMultasAnexos.test.tsx": {
    "path": "src/components/compras/__tests__/contratoMultasAnexos.test.tsx",
-   "lines": 275,
+   "lines": 300,
    "is_test": true,
    "rule_comments": [
     "pedido da multa filtra os pagamentos"
@@ -130729,7 +131357,9 @@
     "excluir documento apaga o registro e depois o arquivo do bucket",
     "RLS que nega o delete do registro (0 linhas) nao remove o arquivo",
     "registro excluido mas arquivo mantido pelo storage avisa o usuario",
-    "sem papel de gestao nao ha botao de excluir documento"
+    "sem papel de gestao nao ha botao de excluir documento",
+    "sem papel de gestao nao ha como anexar: o upload subia o arquivo para nada",
+    "insert recusado pela RLS (42501) diz o motivo em vez de erro generico"
    ]
   },
   "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx": {
@@ -142156,7 +142786,7 @@
   },
   "src/hooks/useProdutos.ts": {
    "path": "src/hooks/useProdutos.ts",
-   "lines": 172,
+   "lines": 183,
    "exports": [
     "interface Produto",
     "interface ResumoDoCatalogo",
@@ -151346,9 +151976,26 @@
   },
   "src/pages/catalogo-produtos/CatalogoProdutos.tsx": {
    "path": "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
-   "lines": 403,
+   "lines": 446,
    "exports": [
     "default CatalogoProdutos"
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "sem-espelho",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "em-dia",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "em-dia",
+     "kind": "compara"
+    }
    ],
    "calc_fns": [
     {
@@ -151361,6 +152008,73 @@
      "params": "p: Produto",
      "body": "if (!p.preco_referencia || !p.ultimo_preco || p.preco_referencia === 0) return null; return ((p.ultimo_preco - p.preco_referencia) / p.preco_referencia) * 100;"
     }
+   ]
+  },
+  "src/pages/catalogo-produtos/espelhoDoGifts.ts": {
+   "path": "src/pages/catalogo-produtos/espelhoDoGifts.ts",
+   "lines": 127,
+   "exports": [
+    "const HORAS_LIMITE_DO_ESPELHO",
+    "type SituacaoDoEspelho",
+    "interface ResumoDoEspelho",
+    "interface EstadoDoEspelho",
+    "function idadeEmHoras",
+    "function rotuloDaIdade",
+    "function estadoDoEspelho",
+    "function rotuloDaOrigem"
+   ],
+   "enums": [
+    {
+     "name": "SituacaoDoEspelho",
+     "values": "sem-espelho | nunca | atrasado | em-dia"
+    }
+   ],
+   "params": [
+    {
+     "name": "HORAS_LIMITE_DO_ESPELHO",
+     "value": "30"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "sem-espelho",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "nunca",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "atrasado",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "em-dia",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Resume o que a tela deve dizer sobre o espelho."
+   ]
+  },
+  "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx": {
+   "path": "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
+   "lines": 138,
+   "is_test": true,
+   "doc": "O catalogo de compras e uma copia local do PIM (Promo Gifts V4), mantida por um cron diario. `produtos.gifts_sincronizado_em` e `produtos.origem` existem desde 06/12/2026 e NENHUMA tela as lia: se o cron parasse, o comprador seguia cotando sobre custo velho sem aviso. Aqui provamos o aviso.",
+   "tests": [
+    "catalogo mostra a idade da copia do Promo Gifts V4",
+    "espelho em dia: diz ha quanto tempo a copia foi atualizada",
+    "cron parado: avisa em destaque que custo e estoque podem estar velhos",
+    "produto esquecido para tras aparece como segunda linha",
+    "catalogo sem produto do PIM nao ganha aviso nenhum",
+    "resumo ainda nao carregado nao inventa aviso",
+    "o detalhe do produto diz a origem e quando a copia dele foi atualizada",
+    "produto de cadastro local nao finge ter copia do PIM"
    ]
   },
   "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx": {
@@ -151386,6 +152100,29 @@
     "avancar de pagina pede a pagina seguinte ao servidor",
     "na primeira pagina o botao de voltar fica desabilitado",
     "a busca vai como argumento para o servidor, nao filtra no cliente"
+   ]
+  },
+  "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts": {
+   "path": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+   "lines": 122,
+   "is_test": true,
+   "tests": [
+    "idadeEmHoras",
+    "sem data nao inventa idade",
+    "conta horas inteiras e nunca negativo",
+    "rotuloDaIdade",
+    "traduz a idade sem obrigar o usuario a fazer conta",
+    "estadoDoEspelho",
+    "organizacao sem produto do PIM nao e cobrada de espelho atrasado",
+    "cron do dia ja rodou: espelho em dia",
+    "passou de ${HORAS_LIMITE_DO_ESPELHO}h: a sincronizacao diaria nao rodou",
+    "no limite exato ainda nao acusa atraso: a execucao do dia pode estar na fila",
+    "produto do PIM sem data de sincronizacao e avisado como risco, nao como em dia",
+    "espelho novo no geral mas com produto esquecido para tras mostra o detalhe",
+    "sem produto esquecido nao inventa segunda linha",
+    "um produto so fala no singular",
+    "rotuloDaOrigem",
+    "separa a copia do PIM do cadastro local"
    ]
   },
   "src/pages/catalogo-spot/CatalogoSpot.tsx": {
@@ -155823,7 +156560,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 711,
+   "lines": 808,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -155833,7 +156570,11 @@
    "tables": [
     {
      "table": "pedido_itens",
-     "op": "update"
+     "op": "select,update"
+    },
+    {
+     "table": "pedido_itens",
+     "op": "select,update"
     },
     {
      "table": "pedido_itens",
@@ -155875,8 +156616,10 @@
     ]
    },
    "errors": [
+    "Erro ao atualizar a previsão: ",
     "Erro ao atualizar produção: ",
-    "Fornecedor sem e-mail cadastrado no cadastro."
+    "Fornecedor sem e-mail cadastrado no cadastro.",
+    "Sem permissão para alterar o item"
    ],
    "status_values": [
     {
@@ -155895,18 +156638,28 @@
      "kind": "filtra"
     }
    ],
+   "role_checks": [
+    "coordinator"
+   ],
    "rule_comments": [
     "O SLAStatus e o unico com dado real no dominio (prazo de entrega do pedido).",
     "* Monta o historico apenas com o que esta gravado: o follow-up do agendador na",
     "Prazo de entrega: data_entrega so e preenchida quando o pedido chega (ver",
     "usePedidos.updateStatus). Ate la, o prazo util e data_previsao comparada com",
-    "hoje. Pedido sem previsao nao tem prazo a exibir."
+    "hoje. Pedido sem previsao nao tem prazo a exibir.",
+    "mundo e o clique de quem nao pode escrever voltava 0 linha com toast de sucesso.",
+    "quando o papel nao pode escrever, e o toast de sucesso seria mentira."
    ],
    "calc_fns": [
     {
      "name": "calcularPrazo",
      "params": "pedido: Pedido,",
      "body": "diasRestantes: number; totalDays: number; entregue: boolean"
+    },
+    {
+     "name": "invalidarItens",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: ['pedido-itens-extended', pedido?.id] }); queryClient.invalidateQueries({ queryKey: ['dashboard-solicitacoes'] }); queryClient.invalidateQueries({ queryKey: ['dashboard-pedidos'] });"
     }
    ],
    "pagination": [
@@ -155983,6 +156736,33 @@
     "* cada terceiro pedido a barra virava 40% ambar com o rotulo ATENCAO, sem"
    ]
   },
+  "src/pages/pedidos/previsaoProducaoItem.ts": {
+   "path": "src/pages/pedidos/previsaoProducaoItem.ts",
+   "lines": 110,
+   "exports": [
+    "const ETAPAS_PRODUCAO",
+    "type EtapaProducao",
+    "const PREVISAO_MAXIMA_DIAS",
+    "function previsaoParaInput",
+    "function inputParaPrevisao",
+    "function erroDaPrevisao",
+    "function previsaoAtrasada",
+    "function diasAtePrevisao",
+    "function rotuloDaPrevisao"
+   ],
+   "enums": [
+    {
+     "name": "ETAPAS_PRODUCAO",
+     "values": "'pendente', 'primeira_peca', 'em_producao', 'personalizando', 'concluido',"
+    }
+   ],
+   "params": [
+    {
+     "name": "PREVISAO_MAXIMA_DIAS",
+     "value": "730"
+    }
+   ]
+  },
   "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts": {
    "path": "src/pages/pedidos/__tests__/documentosDaTimeline.test.ts",
    "lines": 49,
@@ -155997,7 +156777,7 @@
   },
   "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx": {
    "path": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
-   "lines": 144,
+   "lines": 149,
    "is_test": true,
    "tests": [
     "acao de excluir na lista de pedidos",
@@ -156108,6 +156888,61 @@
     "comeca pela data de emissao decrescente",
     "ordena por volume total ao clicar no cabecalho e inverte no segundo clique",
     "anuncia a direcao da ordenacao no cabecalho da coluna"
+   ]
+  },
+  "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts": {
+   "path": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+   "lines": 124,
+   "is_test": true,
+   "tests": [
+    "previsaoParaInput",
+    "sem previsao devolve campo vazio, nao a data de hoje",
+    "data invalida nao vira NaN no campo",
+    "usa o dia local, nao o dia UTC",
+    "inputParaPrevisao",
+    "grava meia-noite LOCAL: o dia volta igual ao digitado",
+    "valor fora do formato nao vira data",
+    "erroDaPrevisao",
+    "campo vazio e valido: limpar a previsao e permitido",
+    "data no formato errado e barrada",
+    "data passada e aceita: o comprador registra previsao vencida para o atraso aparecer",
+    "passar de ${PREVISAO_MAXIMA_DIAS} dias e erro de digitacao",
+    "no limite exato ainda e valido",
+    "previsaoAtrasada",
+    "sem previsao nao ha atraso a mostrar",
+    "previsao vencida com item ainda em producao e atraso",
+    "item concluido nunca aparece atrasado",
+    "previsao para hoje so vence quando o dia virar",
+    "diasAtePrevisao",
+    "conta dia cheio para frente e para tras",
+    "rotuloDaPrevisao",
+    "sem previsao nao inventa rotulo",
+    "diz o atraso em dias, no singular e no plural",
+    "avisa quando vence hoje e quanto falta",
+    "item concluido mostra Concluido no lugar do atraso"
+   ]
+  },
+  "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx": {
+   "path": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+   "lines": 256,
+   "is_test": true,
+   "errors": [
+    "tabela inesperada: ${tabela}"
+   ],
+   "tests": [
+    "previsao de producao por item",
+    "o item mostra o campo de previsao de producao",
+    "sem previsao gravada nao inventa data nem rotulo",
+    "previsao gravada aparece no campo com o dia certo",
+    "previsao vencida com item em producao vira aviso de atraso",
+    "item concluido com previsao vencida nao e cobrado de atraso",
+    "gravar a data manda meia-noite local para data_previsao_producao",
+    "limpar o campo grava null e avisa que a previsao saiu",
+    "data absurda e barrada antes de ir ao banco",
+    "quando a RLS recusa, o usuario ve erro e nao um sucesso falso",
+    "finance le a previsao, mas nao edita nem clica nas etapas",
+    "finance sem previsao ve ",
+    "comprador continua podendo marcar a etapa de producao"
    ]
   },
   "src/pages/perfil/MeuPerfil.tsx": {
@@ -170321,6 +171156,10 @@
    "path": "supabase/migrations/20261220150000_documento_qualificacao_visivel_para_comprador.sql",
    "lines": 118
   },
+  "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql": {
+   "path": "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql",
+   "lines": 134
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -170907,6 +171746,10 @@
    "path": "supabase/rollbacks/20261220150000_revert_documento_qualificacao_visivel_para_comprador.sql",
    "lines": 6
   },
+  "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql": {
+   "path": "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql",
+   "lines": 36
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -171028,6 +171871,16 @@
   "supabase/tests/sql/prazo_prometido.test.sql": {
    "path": "supabase/tests/sql/prazo_prometido.test.sql",
    "lines": 154,
+   "is_test": true
+  },
+  "supabase/tests/sql/resumo_catalogo_espelho.stub.sql": {
+   "path": "supabase/tests/sql/resumo_catalogo_espelho.stub.sql",
+   "lines": 83,
+   "is_test": true
+  },
+  "supabase/tests/sql/resumo_catalogo_espelho.test.sql": {
+   "path": "supabase/tests/sql/resumo_catalogo_espelho.test.sql",
+   "lines": 113,
    "is_test": true
   },
   "supabase/tests/sql/revoga_anon_sequences.stub.sql": {
@@ -171311,10 +172164,51 @@
   }
  },
  "git": {
-  "sha": "7dc571b11e5bff647ce20663232aa1a93a22b747",
+  "sha": "ce984720c38a73bd7f114294cce0ca48950783ba",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "ce98472",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(catalogo): mostrar idade da copia do Promo Gifts V4 (#1282)",
+    "files": [
+     "src/hooks/useProdutos.ts",
+     "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+     "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
+     "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+     "src/pages/catalogo-produtos/espelhoDoGifts.ts",
+     "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql",
+     "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql",
+     "supabase/tests/sql/resumo_catalogo_espelho.sh",
+     "supabase/tests/sql/resumo_catalogo_espelho.stub.sql",
+     "supabase/tests/sql/resumo_catalogo_espelho.test.sql"
+    ]
+   },
+   {
+    "sha": "4632f82",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(contratos): anexar documento só aparece para quem a RLS deixa gravar (#1281)",
+    "files": [
+     "src/components/compras/ContractDetailsModal.tsx",
+     "src/components/compras/__tests__/contratoMultasAnexos.test.tsx"
+    ]
+   },
+   {
+    "sha": "4a769e0",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(pedidos): previsão de produção por item do pedido (#1280)",
+    "files": [
+     "src/pages/pedidos/PedidoDetailsDialog.tsx",
+     "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
+     "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+     "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+     "src/pages/pedidos/previsaoProducaoItem.ts"
+    ]
+   },
    {
     "sha": "7dc571b",
     "date": "2026-12-17",
@@ -171682,43 +172576,15 @@
      "supabase/tests/sql/comprovante_parcela_pendente.sh",
      "supabase/tests/sql/comprovante_parcela_pendente.test.sql"
     ]
-   },
-   {
-    "sha": "145c057",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(secdef): revoga authenticated de registrar_prazo_prometido e fecha o drift (#1249)",
-    "files": [
-     "supabase/migrations/20261216100000_revoga_authenticated_registrar_prazo_prometido.sql",
-     "supabase/migrations/20261216100100_baseline_secdef_aceita_6_funcoes_auditadas.sql",
-     "supabase/rollbacks/20261216100000_revert_revoga_authenticated_registrar_prazo_prometido.sql"
-    ]
-   },
-   {
-    "sha": "ac96ef9",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(cron): resgata em migration o reparo que tirou o uuid literal dos jobs de sincronizacao (#1247)",
-    "files": [
-     "supabase/migrations/20261216090000_cron_comando_estatico_sem_uuid_literal.sql",
-     "supabase/rollbacks/20261216090000_revert_cron_comando_estatico_sem_uuid_literal.sql"
-    ]
-   },
-   {
-    "sha": "fd69eb2",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(spot): pedido refeito com a mesma referência deixa de travar o espelho (#1246)",
-    "files": [
-     "src/tests/spot/spotApi.test.ts",
-     "supabase/functions/_shared/spot_api.ts",
-     "supabase/functions/spot-api/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+    3
+   ],
+   [
+    "src/hooks/useProdutos.ts",
     2
    ],
    [
@@ -171750,51 +172616,47 @@
     2
    ],
    [
-    "src/components/compras/EnviarDocumentoQualificacao.tsx",
+    "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
     1
    ],
    [
-    "src/hooks/useSupplierQualification.ts",
+    "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
     1
    ],
    [
-    "src/pages/qualificacao/QualificacaoFornecedores.tsx",
+    "src/pages/catalogo-produtos/espelhoDoGifts.ts",
     1
    ],
    [
-    "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql",
     1
    ],
    [
-    "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql",
     1
    ],
    [
-    "src/pages/qualificacao/documentoQualificacao.ts",
+    "supabase/tests/sql/resumo_catalogo_espelho.sh",
     1
    ],
    [
-    "supabase/migrations/20261220150000_documento_qualificacao_visivel_para_comprador.sql",
+    "supabase/tests/sql/resumo_catalogo_espelho.stub.sql",
     1
    ],
    [
-    "supabase/rollbacks/20261220150000_revert_documento_qualificacao_visivel_para_comprador.sql",
+    "supabase/tests/sql/resumo_catalogo_espelho.test.sql",
     1
    ],
    [
-    "supabase/tests/sql/documento_qualificacao.sh",
+    "src/components/compras/ContractDetailsModal.tsx",
     1
    ],
    [
-    "supabase/tests/sql/documento_qualificacao.stub.sql",
+    "src/components/compras/__tests__/contratoMultasAnexos.test.tsx",
     1
    ],
    [
-    "supabase/tests/sql/documento_qualificacao.test.sql",
-    1
-   ],
-   [
-    "src/lib/__tests__/cronEdgeBatimento.test.ts",
+    "src/pages/pedidos/PedidoDetailsDialog.tsx",
     1
    ]
   ]

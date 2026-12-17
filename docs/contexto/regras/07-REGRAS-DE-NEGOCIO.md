@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `7dc571b11e` · branch `main` · 2026-12-17 08:03 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ce984720c3` · branch `main` · 2026-12-17 08:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -160,7 +160,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `budget_audit_logs` | admin_view_budget_audit_logs | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin')` |  |
 | `dependency_health` | authenticated_read_dependency_health | SELECT | authenticated | permissive | `auth.uid() IS NOT NULL` |  |
 | `dependency_health_history` | authenticated_read_dependency_health_history | SELECT | authenticated | permissive | `auth.uid() IS NOT NULL` |  |
-| `produtos` | tenant_isolation_produtos | SELECT | authenticated | permissive | `tenant_id = (auth.jwt() ->> 'tenant_id')::uuid` |  |
 | `unspsc_codes` | unspsc_codes_authenticated_read | SELECT | authenticated | permissive | `auth.uid() IS NOT NULL` |  |
 | `estoque` | Estoque: ver da própria organização | SELECT | authenticated | permissive | `organization_id = (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())` |  |
 | `estoque_movimentacoes` | Movimentações: ver da própria organização | SELECT | authenticated | permissive | `organization_id = (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())` |  |
@@ -361,6 +360,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `workflow_tasks` | workflow_tasks_escrita_gestao | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` |
 | `storage.objects` | storage_tenant_dono_select | SELECT | authenticated | permissive | `bucket_id = ANY (ARRAY['documentos','comprovantes']) AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1]):: …` |  |
 | `storage.objects` | storage_tenant_gestor_select | SELECT | authenticated | permissive | `(((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((bucket_id = 'comprovantes') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'finance')))) AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9 …` |  |
+| `produtos` | tenant_isolation_produtos | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
+| `produtos` | produtos_select | SELECT | authenticated | permissive | `true` |  |
 | `sessoes` | Users can view their own sessions | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `sessoes` | Users can create their own sessions | INSERT | public | permissive |  | `auth.uid() = user_id` |
 | `delegacoes` | Users can view delegations they are part of | SELECT | public | permissive | `(auth.uid() = delegante_id) OR (auth.uid() = delegado_id) OR has_role(auth.uid(), 'admin'::app_role)` |  |
@@ -675,7 +676,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `account_lockouts` | `created_at` | default now() |
 | `account_lockouts` | `updated_at` | default now() |
 | `user_tour_preferences` | `id` | PK; default gen_random_uuid() |
-| … +1107 linhas — lista completa em `context.json` | | |
+| … +1110 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1105,16 +1106,20 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `weekly_report` | escreve | `supabase/functions/weekly-report/index.ts`<br>`supabase/functions/weekly-summary-report/index.ts` |
 | `type` | `window` | escreve | `public/push-handler.js` |
 | `situacao` | `ADULTERADO` | compara | `src/components/auditoria/AuditIntegrityPanel.tsx` |
+| `situacao` | `atrasado` | escreve | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
 | `situacao` | `atualizado` | compara, escreve | `src/pages/documentos/DocumentosFiscais.tsx`<br>`src/pages/documentos/persistenciaFiscal.ts` |
 | `situacao` | `criado` | escreve | `src/pages/documentos/persistenciaFiscal.ts` |
 | `situacao` | `decidida` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts` |
+| `situacao` | `em-dia` | compara, escreve | `src/pages/catalogo-produtos/CatalogoProdutos.tsx`<br>`src/pages/catalogo-produtos/espelhoDoGifts.ts` |
 | `situacao` | `erro` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/pages/admin/ManutencaoParticoesCard.tsx`<br>`src/pages/admin/manutencaoParticoes.ts`<br>`src/pages/kanban/KanbanWorkflow.tsx` |
 | `situacao` | `fluxo_aberto` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/pages/kanban/KanbanWorkflow.tsx` |
 | `situacao` | `ignorada` | escreve | `src/pages/admin/manutencaoParticoes.ts` |
 | `situacao` | `ignorado` | compara, escreve | `src/pages/documentos/DocumentosFiscais.tsx`<br>`src/pages/documentos/persistenciaFiscal.ts` |
 | `situacao` | `liberado` | compara | `src/components/pedidos/TriagemRecebimentoCard.tsx` |
+| `situacao` | `nunca` | escreve | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
 | `situacao` | `ok` | compara, escreve | `src/pages/admin/ManutencaoParticoesCard.tsx`<br>`src/pages/admin/manutencaoParticoes.ts` |
 | `situacao` | `retido` | compara | `src/components/pedidos/TriagemRecebimentoCard.tsx` |
+| `situacao` | `sem-espelho` | compara, escreve | `src/pages/catalogo-produtos/CatalogoProdutos.tsx`<br>`src/pages/catalogo-produtos/espelhoDoGifts.ts` |
 | `situacao` | `sem_permissao` | compara, escreve | `src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/pages/kanban/KanbanWorkflow.tsx` |
 | `overall_status` | `COMPLIANT` | escreve | `src/services/rlsAuditService.ts` |
 | `overall_status` | `NON_COMPLIANT` | compara | `src/components/auditoria/RlsCompliancePanel.tsx` |
@@ -1301,11 +1306,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `reconciliation_status` | `aprovado` | compara | `src/pages/acompanhamento/Acompanhamento.tsx` |
 | `reconciliation_status` | `matched` | compara | `src/pages/documentos/DocumentosFiscais.tsx` |
 | `reconciliation_status` | `pendente` | compara | `src/pages/acompanhamento/Acompanhamento.tsx` |
-| `reconciliation_status` | `pending` | compara | `src/pages/documentos/DocumentosFiscais.tsx` |
-| `reconciliation_status` | `reconciled` | compara | `src/hooks/useExecutiveDashboardData.ts` |
-| `reconciliation_status` | `unmatched` | compara | `src/pages/documentos/DocumentosFiscais.tsx` |
-| `state` | `open` | compara | `supabase/functions/_shared/circuit_breaker.ts` |
-| … +22 linhas — lista completa em `context.json` | | | |
+| … +26 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1383,6 +1384,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | FiltroEvento | todos \| falha \| pendente | `src/pages/admin/webhookEvents.ts` |
 | SeverityFilter | all \| slow \| very_slow \| error | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
 | TimeFilter | 1h \| 6h \| 24h \| 7d \| custom | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
+| SituacaoDoEspelho | sem-espelho \| nunca \| atrasado \| em-dia | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
 | CacheFreshness | fresh \| stale \| missing | `src/pages/catalogo-spot/useSpotCatalog.ts` |
 | FiltroResultadoLog | todos \| sucesso \| erro | `src/pages/catalogo-xbz/xbzAuditoria.ts` |
 | FiltroPagamentoEspelho | todos \| pago \| pendente | `src/pages/catalogo-xbz/xbzEspelho.ts` |
@@ -1399,6 +1401,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | STATUS_FORNECEDOR | 'ativo', 'inativo', 'bloqueado', 'pendente' | `src/pages/fornecedores/statusFornecedor.ts` |
 | AcaoTrilha | INSERT \| UPDATE \| DELETE \| OUTRA | `src/pages/pagamentos/trilhaFinanceira.ts` |
 | SaudeDoPrazoStatus | entregue \| atrasado \| critico \| atencao \| no_prazo \| sem_prazo | `src/pages/pedidos/pedidosHelpers.ts` |
+| ETAPAS_PRODUCAO | 'pendente', 'primeira_peca', 'em_producao', 'personalizando', 'concluido', | `src/pages/pedidos/previsaoProducaoItem.ts` |
 | TIPOS_ACEITOS | 'application/pdf', 'image/png', 'image/jpeg', 'image/webp', | `src/pages/qualificacao/documentoQualificacao.ts` |
 | CriterioChecklist | quantity_score \| packaging_score \| conformity_score \| documentation_score | `src/pages/recebimento/recebimentoChecklist.ts` |
 | AuditActionType | create \| update \| delete \| view \| export \| login \| logout \| approve \| reject \| cancel \| block | `src/services/auditTypes.ts` |
@@ -2164,6 +2167,10 @@ _nenhum item encontrado_
   ```
   diasRestantes: number; totalDays: number; entregue: boolean
   ```
+- **invalidarItens()** — `src/pages/pedidos/PedidoDetailsDialog.tsx`
+  ```
+  queryClient.invalidateQueries({ queryKey: ['pedido-itens-extended', pedido?.id] }); queryClient.invalidateQueries({ queryKey: ['dashboard-solicitacoes'] }); queryClient.invalidateQueries({ queryKey: ['dashboard-pedidos'] });
+  ```
 - **itensElegiveis(itens: ItemConferido[], produtoPorItem: Record<string, string> = {})** — `src/pages/recebimento/entradaEstoque.ts`
   ```
   produto_id: string
@@ -2483,6 +2490,7 @@ _nenhum item encontrado_
 | `LIMITE_HISTORICO_APROVACOES` | `100` | `src/pages/aprovacoes/aprovacoesData.ts` |
 | `LIMITE_ETAPAS_APROVACAO` | `500` | `src/pages/aprovacoes/aprovacoesData.ts` |
 | `MAX_TENTATIVAS` | `3` | `src/pages/auth/MfaDesafio.tsx` |
+| `HORAS_LIMITE_DO_ESPELHO` | `30` | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
 | `STOCK_STALE_MINUTES` | `45` | `src/pages/catalogo-spot/SpotCatalogTab.tsx` |
 | `LIMITE` | `200` | `src/pages/catalogo-spot/SpotPedidosEspelhoPanel.tsx` |
 | `SPOT_QUOTA_CATALOGO_DIA` | `22` | `src/pages/catalogo-spot/useSpotCatalog.ts` |
@@ -2521,6 +2529,7 @@ _nenhum item encontrado_
 | `PESO_TECNICA_EM_TECNICA_E_PRECO` | `0.6` | `src/pages/licitacoes/licitacaoScore.ts` |
 | `TETO_TRILHA` | `500` | `src/pages/pagamentos/TrilhaFinanceiraPanel.tsx` |
 | `PEDIDOS_PAGE_SIZE` | `50` | `src/pages/pedidos/Pedidos.tsx` |
+| `PREVISAO_MAXIMA_DIAS` | `730` | `src/pages/pedidos/previsaoProducaoItem.ts` |
 | `TAMANHO_MAXIMO_BYTES` | `10 * 1024 * 1024` | `src/pages/qualificacao/documentoQualificacao.ts` |
 | `EXTENSOES_ACEITAS` | `'.pdf,.png,.jpg,.jpeg,.webp'` | `src/pages/qualificacao/documentoQualificacao.ts` |
 | `MOTIVO_RECUSA_MINIMO` | `10` | `src/pages/qualificacao/documentoQualificacao.ts` |
@@ -3202,7 +3211,9 @@ _nenhum item encontrado_
 | Erro ao gerar PDF do contrato | `src/components/compras/ContractDetailsModal.tsx` |
 | O navegador bloqueou a janela do PDF. Libere o pop-up para este site e gere de novo. | `src/components/compras/ContractDetailsModal.tsx` |
 | Organização não identificada. Faça login novamente. | `src/components/compras/ContractDetailsModal.tsx` |
+| Sem permissão para anexar documentos deste contrato. | `src/components/compras/ContractDetailsModal.tsx` |
 | Sem permissão para excluir este documento. | `src/components/compras/ContractDetailsModal.tsx` |
+| Somente administração, coordenação e financeiro anexam documentos do contrato. | `src/components/compras/ContractDetailsModal.tsx` |
 | Preencha todos os campos obrigatórios | `src/components/compras/ContractModal.tsx` |
 | Informe o prazo de entrega em dias inteiros maior que zero. | `src/components/compras/CotacaoManualModal.tsx` |
 | Informe um valor unitario maior que zero. | `src/components/compras/CotacaoManualModal.tsx` |
@@ -3381,9 +3392,7 @@ _nenhum item encontrado_
 | Regra de alcada encontrada, mas sem aprovador designado. A solicitacao ficou pendente em Aprovacoes ate a regra ser corrigida. | `src/hooks/useApprovalWorkflow.ts` |
 | Rejeição não gravada: você não tem permissão para rejeitar esta etapa. | `src/hooks/useApprovalWorkflow.ts` |
 | Segregação de funções: a solicitação não pode ser aprovada por quem a criou. | `src/hooks/useApprovalWorkflow.ts` |
-| Erro ao atualizar orçamento | `src/hooks/useBudgetManagement.ts` |
-| Erro ao criar orçamento | `src/hooks/useBudgetManagement.ts` |
-| … +570 linhas — lista completa em `context.json` | |
+| … +574 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3410,6 +3419,7 @@ _nenhum item encontrado_
 | `coordinator` | `src/pages/cotacao/Cotacao.tsx` |
 | `finance` | `src/pages/documentos/DocumentosFiscais.tsx` |
 | `coordinator` | `src/pages/pagamentos/Pagamentos.tsx` |
+| `coordinator` | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | `coordinator` | `src/pages/qualificacao/QualificacaoFornecedores.tsx` |
 | `admin` | `supabase/functions/admin-usuarios/index.ts` |
 | `user` | `supabase/functions/guided-buying-ai/index.ts` |
@@ -3428,7 +3438,7 @@ _nenhum item encontrado_
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `admin` | `supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql` |
 
-## K. Testes como especificação (6173 testes em 556 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6237 testes em 560 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3487,6 +3497,7 @@ _nenhum item encontrado_
 | `src/services/__tests__/auditServiceConstants.test.ts` | 27 | actionTypeLabels · has exactly 11 action types · covers all 11 expected action types · every label is a non-empty string … |
 | `src/components/compras/scorecard/__tests__/supplierScorecardData.test.ts` | 26 | getScoreColor · returns  · returns  · returns  … |
 | `src/features/auth/types/__tests__/authRoles.test.ts` | 25 | roleLabels · covers all 8 roles · has exactly 8 entries · all labels are non-empty strings … |
+| `src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts` | 25 | previsaoParaInput · sem previsao devolve campo vazio, nao a data de hoje · data invalida nao vira NaN no campo · usa o dia local, nao o dia UTC … |
 | `src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx` | 25 | RFxDetails — botoes decorativos (J11-10) · nao oferece mais acao sem backend: convites, chat e cobranca por WhatsApp · o comparativo mostra as propostas que o evento ja carregou · comparativo sem proposta nenhuma mostra estado vazio, nao tabela em branco … |
 | `src/pages/sourcing/__tests__/rfxCreateLancamento.test.ts` | 25 | validarRFx · aceita o lançamento completo e válido · cobra título e data de fechamento · recusa data de fechamento no passado … |
 | `src/types/__tests__/legacyTypes.test.ts` | 25 | getTipoLabel · returns  · returns  · returns  … |
@@ -3532,6 +3543,7 @@ _nenhum item encontrado_
 | `src/pages/admin/__tests__/historicoSaudeBanco.test.ts` | 19 | bytesLegiveis · escolhe a unidade e mantem o sinal da queda · crescimentoPorTabela · compara a coleta mais antiga com a mais nova e ordena pelo maior crescimento … |
 | `src/pages/compliance/__tests__/budgetAudit.test.ts` | 19 | numeroOuNulo · aceita numero e numeric serializado como string · nao transforma ausencia em zero · acaoOrcamento … |
 | `src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx` | 18 | BulkPlanningConsole - valor em reais so quando ha dado real · le as solicitacoes aguardando cotacao do banco, nao uma lista fixa no codigo · aplica o recorte do seletor de empresa na consulta (nao soma entre tenants) · sem valor estimado em nenhuma solicitacao, NAO renderiza valor monetario … |
+| `src/components/compras/__tests__/contratoMultasAnexos.test.tsx` | 18 | ContractDetailsModal - multas (CRUD-05) · aplicar ao pagamento grava status, applied_to_payment e pagamento_id so em multa aberta · dispensar exige motivo e grava status waived com o motivo na descricao · lanca multa manual com tipo manual, status pending e tenant … |
 | `src/components/compras/enhanced-kpi/__tests__/colorClasses.test.ts` | 18 | colorClasses · has 11 color entries · covers all KpiColor values · every entry has bg, text, border, gradient strings … |
 | `src/lib/__tests__/safeTruncate.test.ts` | 18 | safeTruncate (frontend) · retorna a string original quando cabe no limite · respeita o limite em ASCII · nunca deixa lone high surrogate ao cortar entre surrogate pair … |
 | `src/pages/cotacao/__tests__/cotacaoRecusa.test.ts` | 18 | rotuloStatusCotacao · cobre todos os valores do CHECK · sem status assume pendente e nao quebra com valor desconhecido · podeReabrirCotacao … |
@@ -3544,12 +3556,12 @@ _nenhum item encontrado_
 | `src/pages/fornecedores/__tests__/statusFornecedor.test.ts` | 17 | STATUS_FORNECEDOR · é exatamente o CHECK da tabela · todo status tem rótulo, classe e ação de menu · reconhece só os valores do CHECK … |
 | `supabase/functions/_shared/logLevel.test.ts` | 17 | normalizeLevel: matriz de entradas inválidas mapeia para DEFAULT_LEVEL · normalizeLevel: níveis canônicos aceitam variações case/whitespace · normalizeLevel: alias  · property: normalizeLevel é total e idempotente sobre 500 inputs aleatórios … |
 | `supabase/functions/_shared/notifications.test.ts` | 17 | insertNotification resolve tenant por user_id, nao pela PK · insertNotification nao consulta profiles quando tenant_id vem na origem · insertNotification devolve sem_tenant quando o perfil nao tem tenant · insertNotificationsBatch resolve tenants por user_id … |
-| `src/components/compras/__tests__/contratoMultasAnexos.test.tsx` | 16 | ContractDetailsModal - multas (CRUD-05) · aplicar ao pagamento grava status, applied_to_payment e pagamento_id so em multa aberta · dispensar exige motivo e grava status waived com o motivo na descricao · lanca multa manual com tipo manual, status pending e tenant … |
 | `src/components/compras/__tests__/followUpReal.test.tsx` | 16 | descreverFollowUp · sem registro nao afirma envio · com registro usa o status e o atraso reais · sem atraso nao inventa  … |
 | `src/components/compras/__tests__/prazoAceiteFornecedor.test.ts` | 16 | horasLegiveis · fala em minutos, horas e dias conforme o tamanho · sem medida mostra travessao, nao zero · nivelPorHoras … |
 | `src/features/layout/transitions/__tests__/presets.test.ts` | 16 | PRESETS · has exactly 12 entries · covers all TransitionName values · every preset has initial, animate, exit, and transition … |
 | `src/features/solicitacoes/__tests__/anexos.test.ts` | 16 | buscarAnexosDaSolicitacao · chama a RPC com o id da solicitacao · devolve as linhas da RPC · erro da RPC vira excecao, nao lista vazia … |
 | `src/lib/__tests__/safeDisplay.test.ts` | 16 | safeDisplay · retorna string original quando cabe no limite · trunca com ellipsis padrão respeitando o limite total · aceita ellipsis customizado … |
+| `src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts` | 16 | idadeEmHoras · sem data nao inventa idade · conta horas inteiras e nunca negativo · rotuloDaIdade … |
 | `src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx` | 16 | import de XML fiscal recusa arquivo que nao e NF-e (QA J7-26) · XML sem nNF nao grava nada e explica o que faltou · arquivo qualquer renomeado para .xml nao entra no acervo · XML sem chave de 44 digitos e sem valor total nao entra como validada … |
 | `scripts/lib/seguranca-processo.test.mjs` | 15 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · resolverExecutavel pula diretorio homonimo e arquivo sem permissao de execucao, como o shell · resolverExecutavel devolve caminho absoluto mesmo com entrada relativa no PATH … |
 | `src/features/auth/__tests__/ProtectedRoute.test.tsx` | 15 | ProtectedRoute · falha de leitura dos dados da conta nao e  · com erro de leitura, nao diz que a conta esta sem empresa vinculada · oferece tentar de novo em vez de so Sair … |
@@ -3578,6 +3590,7 @@ _nenhum item encontrado_
 | `src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts` | 13 | agruparProdutosPim · junta as variantes em um produto com o menor preco e o estoque somado · produto sem estoque em nenhuma variante sai como sem estoque · uma variante com estoque basta para o produto estar em estoque … |
 | `src/pages/devolucoes/__tests__/devolucaoAceite.test.ts` | 13 | triagem do aceite da devolução (J8-25) · sem triagem, o crédito é o valor pedido · aceite parcial de 1 de 2 peças derruba o crédito pela metade · item recusado zera a parte dele … |
 | `src/pages/pedidos/__tests__/pedidosHelpers.test.ts` | 13 | prazoConsumido · mede o quanto da janela emissao -> previsao ja passou · devolve o piso de 5% quando o prazo acabou de comecar · nao mede nada sem as duas datas ou com janela invalida … |
+| `src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx` | 13 | previsao de producao por item · o item mostra o campo de previsao de producao · sem previsao gravada nao inventa data nem rotulo · previsao gravada aparece no campo com o dia certo … |
 | `src/hooks/__tests__/useLicitacoes.exclusao.test.tsx` | 12 | contarDependentesLicitacao · conta propostas e lances e le status/vencedor · falha fechado quando uma contagem devolve erro · falha fechado quando a contagem vem nula sem erro … |
 | `src/lib/__tests__/helloWeb.test.ts` | 12 | helloBaseUrl · usa o endereco de producao quando VITE_HELLO_URL nao esta definida · buildHelloChamadaUrl · monta a rota da central com o telefone normalizado … |
 | `src/lib/__tests__/negotiationOutreach.test.ts` | 12 | normalizarTelefone · prefixa 55 em celular de 11 digitos · nao duplica o 55 quando ja veio com pais · rejeita telefone curto demais … |
@@ -3671,6 +3684,7 @@ _nenhum item encontrado_
 | `src/pages/admin/__tests__/FilaEventosPanel.test.tsx` | 8 | painel da fila de eventos de integracao · le a fila pelas RPCs de admin, nao pela tabela (RLS sem policy) · mostra o resumo por destino e marca destino com entrega morta como parada · fila vazia nao vira numero inventado … |
 | `src/pages/admin/__tests__/dbHealthSnapshot.test.ts` | 8 | dbHealthSnapshot · percentualConexoes soma ativas, ociosas e idle in transaction · limiares de conexao: 70% atencao, 85% critico · wraparound: 50% atencao, 75% critico, nulo nao alerta … |
 | `src/pages/admin/__tests__/erpSaudeConexoes.test.ts` | 8 | saudeDasConexoes · devolve lista vazia quando nao ha conexao · conexao desligada fica down, mesmo com sync recente · conexao ligada que nunca sincronizou fica degradada … |
+| `src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx` | 8 | catalogo mostra a idade da copia do Promo Gifts V4 · espelho em dia: diz ha quanto tempo a copia foi atualizada · cron parado: avisa em destaque que custo e estoque podem estar velhos · produto esquecido para tras aparece como segunda linha … |
 | `src/pages/catalogo-spot/__tests__/proximaQuantidadeCarrinho.test.ts` | 8 | proximaQuantidadeCarrinho (QA-165 / L03) · soma e subtrai um a um · quantidade ausente conta como 1 (o portal nem sempre informa) · nao desce abaixo de 1 — para zerar existe o botao de remover … |
 | `src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts` | 8 | motivoBloqueioCotacao · libera cotacao nao selecionada em solicitacao ainda em cotacao · bloqueia a cotacao selecionada (preco congelado) · bloqueia toda cotacao quando a solicitacao ja virou pedido … |
 | `src/pages/devolucoes/__tests__/DevolucaoRastreioSection.test.tsx` | 8 | DevolucaoRastreioSection · exibe NF, transportadora e rastreio gravados · mostra traco quando nada foi informado e orienta o preenchimento · nao oferece edicao antes da aprovacao … |
@@ -3728,11 +3742,7 @@ _nenhum item encontrado_
 | `src/components/fornecedores/__tests__/CategoriasDialog.test.tsx` | 6 | CategoriasDialog · cria categoria pelo formulario e limpa o campo · renomeia pela linha (Enter grava) · arquivada aparece marcada e o botao oferece reativar; ativa oferece arquivar … |
 | `src/components/molecules/__tests__/EliteFormField.test.tsx` | 6 | EliteFormField · renderiza label associado ao input · mostra a descricao quando nao ha erro · mostra o erro e esconde a descricao … |
 | `src/components/pagamentos/__tests__/abatimentoCreditoConcorrente.test.ts` | 6 | QA J7-19/J7-20 — abatimento de crédito concorrente · relê pagamento e crédito antes de calcular o abatimento · o novo valor pago sai do valor lido, não da prop · o UPDATE do crédito só passa se o saldo continuar o mesmo … |
-| `src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx` | 6 | TriagemRecebimentoCard · nao renderiza nada quando o fabricante ainda nao triou · triagem total aparece como saldo liberado · triagem parcial mostra saldo retido e as quantidades … |
-| `src/components/security/__tests__/secretRotacaoFaixaDoBanco.test.tsx` | 6 | SecretRotationPanel — faixa de rotation_days · o campo anuncia a faixa que o banco aceita · 1 dia nao vira INSERT e a tela diz o porque · 731 dias tambem para antes do banco … |
-| `src/components/ui/indicators/__tests__/ProgressStatus.test.tsx` | 6 | ProgressStatus · mostra a porcentagem inteira de uma fracao normal · total zero nao vira NaN% · total zero com current maior tambem nao vira Infinity% … |
-| `src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx` | 6 | usePedidos - exclusao so em pedido pendente ou cancelado · bulkDelete manda o filtro de status junto com os ids · bulkDelete sem nenhuma linha removida falha e explica o motivo · bulkDelete parcial avisa quantos ficaram de fora e nao comemora … |
-| … +256 linhas — lista completa em `context.json` | | |
+| … +260 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4049,6 +4059,7 @@ _nenhum item encontrado_
 | Validation schemas | `src/pages/auth/Auth.tsx` |
 | do header, nao do cliente) e barra apenas bloqueio DELIBERADO -- o | `src/pages/auth/Auth.tsx` |
 | nao abre o app: a sessao continua em aal1 e, no limite de tentativas, cai em | `src/pages/auth/MfaDesafio.tsx` |
+| * Resume o que a tela deve dizer sobre o espelho. | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
 | de novo. A regra fica em `proximaQuantidadeCarrinho`, testada em separado. | `src/pages/catalogo-spot/CatalogoSpot.tsx` |
 | QA J10-13: a quantidade vem da tela — o minimo de compra do fornecedor e respeitado. */ | `src/pages/catalogo-spot/SpotCatalogTab.tsx` |
 | Quantidade digitada por produto (referencia -> texto). O padrao e o minimo do | `src/pages/catalogo-spot/SpotCatalogTab.tsx` |
@@ -4079,5 +4090,4 @@ _nenhum item encontrado_
 | rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
 | a oferta era parcial (saldo/lote minimo) e o comparativo passava | `src/pages/cotacao/Cotacao.tsx` |
 | insert voltou erro/permissao negada (createCotacao -> null). | `src/pages/cotacao/Cotacao.tsx` |
-| risco/prazo: so calcula o que os dados das cotacoes permitem afirmar. | `src/pages/cotacao/cotacaoHelpers.ts` |
-| … +248 linhas — lista completa em `context.json` | |
+| … +251 linhas — lista completa em `context.json` | |

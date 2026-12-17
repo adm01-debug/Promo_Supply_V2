@@ -24,7 +24,7 @@
 | 4 | `category` | `text` | não | `'geral'::text` |  |  |
 | 5 | `is_mandatory` | `boolean` | não | `true` |  |  |
 | 6 | `validity_days` | `integer` | sim |  |  |  |
-| 7 | `applies_to_types` | `text[]` | sim | `ARRAY['nacional'::text, 'internacional'::text, 'fabricante'::text, 'distribuidor'::text]` |  |  |
+| 7 | `applies_to_types` | `text[]` | sim | `ARRAY['nacional'::text, 'internacional'::text, 'local'::text]` |  | Tipos de fornecedor a que o requisito se aplica. So os tres valores de fornecedores_tipo_check: nacional, internacional, local (local = DISTRIBUIDORA na tela). NULL nao casa com tipo nenhum em calculate_supplier_qualification_score (v_supplier_type = ANY(applies_to_types)), entao requisito com NULL nao entra na nota de ninguem. |
 | 8 | `weight` | `integer` | não | `10` |  |  |
 | 9 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 10 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
@@ -35,6 +35,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| qualification_requirements_applies_to_types_check | CHECK | `CHECK (applies_to_types IS NULL OR COALESCE(array_length(applies_to_types, 1), 0) >= 1 AND applies_to_types <@ ARRAY['nacional'::text, 'internacional'::text, 'local'::text])` |  |  | sim |
 | qualification_requirements_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 
 

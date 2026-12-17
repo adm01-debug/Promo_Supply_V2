@@ -479,9 +479,9 @@
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1797424736497,
+        "updated_at": 1797494348046,
         "verify_jwt": false,
-        "version": 13
+        "version": 16
       },
       {
         "created_at": 1796985734540,
@@ -719,9 +719,9 @@
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1797424736497,
+        "updated_at": 1797494348046,
         "verify_jwt": false,
-        "version": 57
+        "version": 60
       },
       {
         "created_at": 1797026436469,
@@ -731,9 +731,9 @@
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1797471136077,
+        "updated_at": 1797494348046,
         "verify_jwt": false,
-        "version": 40
+        "version": 43
       },
       {
         "created_at": 1794580657952,
@@ -863,9 +863,9 @@
         "name": "xbz-sync-pedidos",
         "slug": "xbz-sync-pedidos",
         "status": "ACTIVE",
-        "updated_at": 1797377271743,
+        "updated_at": 1797493954753,
         "verify_jwt": true,
-        "version": 65
+        "version": 66
       }
     ],
     "enabled": true,
@@ -15587,8 +15587,8 @@
         "type": "integer"
       },
       {
-        "comment": null,
-        "default": "ARRAY['nacional'::text, 'internacional'::text, 'fabricante'::text, 'distribuidor'::text]",
+        "comment": "Tipos de fornecedor a que o requisito se aplica. So os tres valores de fornecedores_tipo_check: nacional, internacional, local (local = DISTRIBUIDORA na tela). NULL nao casa com tipo nenhum em calculate_supplier_qualification_score (v_supplier_type = ANY(applies_to_types)), entao requisito com NULL nao entra na nota de ninguem.",
+        "default": "ARRAY['nacional'::text, 'internacional'::text, 'local'::text]",
         "generated": null,
         "identity": null,
         "is_enum": false,
@@ -31887,6 +31887,23 @@
       },
       {
         "columns": [
+          "applies_to_types"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (applies_to_types IS NULL OR COALESCE(array_length(applies_to_types, 1), 0) >= 1 AND applies_to_types <@ ARRAY['nacional'::text, 'internacional'::text, 'local'::text])",
+        "name": "qualification_requirements_applies_to_types_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "qualification_requirements",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -38201,19 +38218,28 @@
       {
         "args": "p_organization_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "Totais do catalogo de produtos (total, ativos, com preco de referencia, preco medio) sobre todas as linhas visiveis pela RLS. Existe porque a tela pagina no servidor e a pagina nao serve para contar; o PostgREST corta em max_rows = 1000.",
+        "comment": "Totais do catalogo de produtos (total, ativos, com preco de referencia, preco medio) e a idade do espelho do Promo Gifts V4 (quantos vieram do PIM, sincronizacao mais nova e mais antiga), sobre todas as linhas visiveis pela RLS. Existe porque a tela pagina no servidor e a pagina nao serve para contar; o PostgREST corta em max_rows = 1000.",
         "config": [
           "search_path=public, pg_catalog, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "12d861e39d50ee9c",
+        "definition_sha": "a2a9a604cde0753d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -38222,7 +38248,7 @@
         "leakproof": false,
         "name": "catalogo_produtos_resumo",
         "owner": "postgres",
-        "returns": "TABLE(total bigint, ativos bigint, com_referencia bigint, preco_medio numeric)",
+        "returns": "TABLE(total bigint, ativos bigint, com_referencia bigint, preco_medio numeric, do_gifts bigint, espelho_mais_recente timestamp with time zone, espelho_mais_antigo timestamp with time zone)",
         "schema": "public",
         "security_definer": false,
         "strict": false,
@@ -42068,7 +42094,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 107,
+          "code_total_files": 109,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -45672,6 +45698,45 @@
         "volatility": "stable"
       },
       {
+        "args": "p_solicitacao_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/features/solicitacoes/anexos.ts",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Lista os anexos (bucket documentos, prefixo .../solicitacoes/<id>/) de uma solicitação. SECURITY DEFINER porque storage.objects não é exposto ao PostgREST; o corpo exige sessão e que a empresa da solicitação seja uma das do chamador. Não devolve URL: o front assina pelo storage, que ainda aplica as policies.",
+        "config": [
+          "search_path=public, storage, pg_catalog, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "eca6431175a0f1b8",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "solicitacao_anexos",
+        "owner": "postgres",
+        "returns": "TABLE(caminho text, nome text, tamanho_bytes bigint, enviado_em timestamp with time zone)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_solicitacao_id uuid, p_status text",
         "callers": {
           "code": [
@@ -46004,7 +46069,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 41,
+          "code_total_files": 42,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
@@ -46933,12 +46998,21 @@
             {
               "file": "supabase/migrations/20261206020000_savings_goal_por_empresa.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261220150000_documento_qualificacao_visivel_para_comprador.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 7,
           "cron": [],
           "db": [
-            "public.set_savings_goal"
+            "public.set_savings_goal",
+            "public.solicitacao_anexos"
           ],
           "triggers": [],
           "views": []
@@ -61341,6 +61415,30 @@
         "statements": 8,
         "statements_sha": "a6cd622413ab56c0",
         "version": "20261220130000"
+      },
+      {
+        "name": "anexos_da_solicitacao_visiveis",
+        "statements": 10,
+        "statements_sha": "bde074bb9791a819",
+        "version": "20261220140000"
+      },
+      {
+        "name": "documento_qualificacao_visivel_para_comprador",
+        "statements": 4,
+        "statements_sha": "f956c2793372f474",
+        "version": "20261220150000"
+      },
+      {
+        "name": "resumo_do_catalogo_com_espelho_gifts",
+        "statements": 8,
+        "statements_sha": "6b74af6adfe9d67f",
+        "version": "20261220160000"
+      },
+      {
+        "name": "requisito_qualificacao_so_aceita_tipo_real",
+        "statements": 6,
+        "statements_sha": "9576f549bad321d0",
+        "version": "20261220170000"
       }
     ],
     "policies": [
@@ -65976,6 +66074,30 @@
         "schema": "storage",
         "table": "objects",
         "using": "((bucket_id = ANY (ARRAY['documentos'::text, 'comprovantes'::text])) AND has_role(auth.uid(), 'admin'::app_role) AND\nCASE\n    WHEN ((storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) THEN user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1])::uuid)\n    ELSE false\nEND)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "storage_tenant_comprador_select_qualificacao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'documentos'::text) AND ((storage.foldername(name))[3] = 'qualificacao'::text) AND has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role) AND\nCASE\n    WHEN ((storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) THEN user_belongs_to_tenant(( SELECT auth.uid() AS uid), ((storage.foldername(name))[1])::uuid)\n    ELSE false\nEND)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "storage_tenant_comprador_select_solicitacoes",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'documentos'::text) AND ((storage.foldername(name))[3] = 'solicitacoes'::text) AND has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role) AND\nCASE\n    WHEN ((storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) THEN user_belongs_to_tenant(( SELECT auth.uid() AS uid), ((storage.foldername(name))[1])::uuid)\n    ELSE false\nEND)",
         "with_check": null
       },
       {

@@ -538,3 +538,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261220110000 | [fk_sem_indice_e_comentarios](migrations/20261220110000_fk_sem_indice_e_comentarios.sql) | 14 |
 | 20261220120000 | [revoga_anon_em_sequences_do_public](migrations/20261220120000_revoga_anon_em_sequences_do_public.sql) | 10 |
 | 20261220130000 | [resumo_do_catalogo_de_produtos](migrations/20261220130000_resumo_do_catalogo_de_produtos.sql) | 8 |
+| 20261220140000 | [anexos_da_solicitacao_visiveis](migrations/20261220140000_anexos_da_solicitacao_visiveis.sql) | 10 |
+| 20261220150000 | [documento_qualificacao_visivel_para_comprador](migrations/20261220150000_documento_qualificacao_visivel_para_comprador.sql) | 4 |
+| 20261220160000 | [resumo_do_catalogo_com_espelho_gifts](migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql) | 8 |
+| 20261220170000 | [requisito_qualificacao_so_aceita_tipo_real](migrations/20261220170000_requisito_qualificacao_so_aceita_tipo_real.sql) | 6 |

@@ -3202,7 +3202,8 @@
    "src/components/ui/table.tsx",
    "src/hooks/catalogoPaginacao.ts",
    "src/hooks/useProdutos.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/pages/catalogo-produtos/espelhoDoGifts.ts"
   ],
   "src/pages/catalogo-spot/CatalogoSpot.tsx": [
    "src/components/ui/badge.tsx",
@@ -3975,6 +3976,7 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/indicators/MiscIndicators.tsx",
    "src/components/ui/tabs.tsx",
+   "src/features/auth/index.ts",
    "src/features/pedidos/documentosDaTimeline.ts",
    "src/features/pedidos/index.ts",
    "src/hooks/useComprovantesFornecedor.ts",
@@ -3984,7 +3986,8 @@
    "src/lib/hubEvents.ts",
    "src/lib/storageFiles.ts",
    "src/lib/utils.ts",
-   "src/pages/devolucoes/DevolucoesModals.tsx"
+   "src/pages/devolucoes/DevolucoesModals.tsx",
+   "src/pages/pedidos/previsaoProducaoItem.ts"
   ],
   "src/pages/pedidos/Pedidos.tsx": [
    "src/components/atoms/EliteButton.tsx",

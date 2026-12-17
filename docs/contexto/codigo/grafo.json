@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 825,
- "arestas": 3677,
+ "nos": 827,
+ "arestas": 3680,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,11 +26,11 @@
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
-   "importado_por": 128
+   "importado_por": 129
   },
   {
    "arquivo": "src/features/auth/index.ts",
-   "importado_por": 121
+   "importado_por": 122
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -236,7 +236,7 @@
   {
    "modulo": "features/auth",
    "depende_de": 3,
-   "importado_por": 34
+   "importado_por": 35
   },
   {
    "modulo": "features/layout",
@@ -245,7 +245,7 @@
   },
   {
    "modulo": "pages/pedidos",
-   "depende_de": 14,
+   "depende_de": 15,
    "importado_por": 3
   },
   {

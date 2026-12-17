@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 662,
+ "total": 668,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 613
+  "unit": 617
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 490
+   "arquivos": 494
   },
   {
    "padrao": "outro",
@@ -537,12 +537,12 @@
   {
    "arquivo": "src/components/compras/__tests__/contratoMultasAnexos.test.tsx",
    "tipo": "unit",
-   "linhas": 275,
+   "linhas": 300,
    "testa": [
     "src/components/compras/ContractDetailsModal.tsx",
     "src/types/contract.ts"
    ],
-   "casos": 14
+   "casos": 16
   },
   {
    "arquivo": "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx",
@@ -3691,6 +3691,15 @@
    "casos": 19
   },
   {
+   "arquivo": "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
+   "tipo": "unit",
+   "linhas": 138,
+   "testa": [
+    "src/pages/catalogo-produtos/CatalogoProdutos.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
    "tipo": "unit",
    "linhas": 149,
@@ -3698,6 +3707,15 @@
     "src/pages/catalogo-produtos/CatalogoProdutos.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "src/pages/catalogo-produtos/espelhoDoGifts.ts"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts",
@@ -4446,7 +4464,7 @@
   {
    "arquivo": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
    "tipo": "unit",
-   "linhas": 144,
+   "linhas": 149,
    "testa": [
     "src/pages/pedidos/Pedidos.tsx"
    ],
@@ -4515,6 +4533,27 @@
     "src/pages/pedidos/Pedidos.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
+   "tipo": "unit",
+   "linhas": 124,
+   "testa": [
+    "src/pages/pedidos/previsaoProducaoItem.ts"
+   ],
+   "casos": 19
+  },
+  {
+   "arquivo": "src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx",
+   "tipo": "unit",
+   "linhas": 256,
+   "testa": [
+    "src/features/pedidos/index.ts",
+    "src/lib/feedbackToast.ts",
+    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "src/pages/pedidos/previsaoProducaoItem.ts"
+   ],
+   "casos": 12
   },
   {
    "arquivo": "src/pages/perfil/__tests__/MeuPerfil.test.tsx",
@@ -5749,6 +5788,8 @@
   "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
   "supabase/tests/sql/prazo_prometido.stub.sql",
   "supabase/tests/sql/prazo_prometido.test.sql",
+  "supabase/tests/sql/resumo_catalogo_espelho.stub.sql",
+  "supabase/tests/sql/resumo_catalogo_espelho.test.sql",
   "supabase/tests/sql/revoga_anon_sequences.stub.sql",
   "supabase/tests/sql/revoga_anon_sequences.test.sql",
   "supabase/tests/sql/rls_auth_subselect.captura.sql",
@@ -5908,7 +5949,7 @@
   "src/features/pedidos/documentosDaTimeline.ts": 1,
   "src/features/pedidos/exclusaoPedido.ts": 1,
   "src/features/pedidos/hooks/usePedidos.ts": 8,
-  "src/features/pedidos/index.ts": 1,
+  "src/features/pedidos/index.ts": 2,
   "src/features/pedidos/statusTransitions.ts": 2,
   "src/features/solicitacoes/anexos.ts": 2,
   "src/features/solicitacoes/fluxoAprovacao.ts": 1,
@@ -5979,7 +6020,7 @@
   "src/lib/devolucaoFotos.ts": 1,
   "src/lib/devolucaoRastreio.ts": 1,
   "src/lib/exportData.ts": 3,
-  "src/lib/feedbackToast.ts": 14,
+  "src/lib/feedbackToast.ts": 15,
   "src/lib/filterClearReporter.ts": 1,
   "src/lib/haptics.ts": 1,
   "src/lib/helloWeb.ts": 1,
@@ -6057,7 +6098,8 @@
   "src/pages/auth/Auth.tsx": 4,
   "src/pages/auth/MfaDesafio.tsx": 1,
   "src/pages/buyer/buyerDashboardHelpers.tsx": 1,
-  "src/pages/catalogo-produtos/CatalogoProdutos.tsx": 1,
+  "src/pages/catalogo-produtos/CatalogoProdutos.tsx": 2,
+  "src/pages/catalogo-produtos/espelhoDoGifts.ts": 1,
   "src/pages/catalogo-spot/CatalogoSpot.tsx": 1,
   "src/pages/catalogo-spot/SpotCatalogTab.tsx": 3,
   "src/pages/catalogo-spot/SpotPedidosEspelhoPanel.tsx": 1,
@@ -6108,9 +6150,10 @@
   "src/pages/pagamentos/Pagamentos.tsx": 4,
   "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx": 1,
   "src/pages/pagamentos/trilhaFinanceira.ts": 1,
-  "src/pages/pedidos/PedidoDetailsDialog.tsx": 1,
+  "src/pages/pedidos/PedidoDetailsDialog.tsx": 2,
   "src/pages/pedidos/Pedidos.tsx": 5,
   "src/pages/pedidos/pedidosHelpers.ts": 1,
+  "src/pages/pedidos/previsaoProducaoItem.ts": 2,
   "src/pages/perfil/MeuPerfil.tsx": 1,
   "src/pages/portal-fornecedor/PortalFornecedor.tsx": 1,
   "src/pages/portal-fornecedor/portalFornecedorData.ts": 1,

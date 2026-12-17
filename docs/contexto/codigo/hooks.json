@@ -292,7 +292,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 115,
+   "usado_por": 116,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -2127,7 +2127,7 @@
    "hooks_exportados": [
     "useProdutos"
    ],
-   "linhas": 172,
+   "linhas": 183,
    "dominio": "hooks",
    "tabelas": [
     "categorias",

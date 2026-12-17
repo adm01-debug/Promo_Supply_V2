@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 08:50 UTC
+
+- **colunas** alterado (1): `public.qualification_requirements.applies_to_types`
+- **constraints** adicionado (1): `public.qualification_requirements.qualification_requirements_applies_to_types_check`
+- **edge functions** alterado (4): `eventos-despachante`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `xbz-sync-pedidos`
+- **functions** adicionado (1): `public.solicitacao_anexos(p_solicitacao_id uuid)`
+- **functions** alterado (4): `public.catalogo_produtos_resumo(p_organization_id uuid)`, `public.has_role(_user_id uuid, _role app_role)`, `public.tenant_in_my_group(_tenant_id uuid)`, `public.user_belongs_to_tenant(_user_id uuid, _tenant_id uuid)`
+- **migrations** adicionado (4): `20261220140000_anexos_da_solicitacao_visiveis`, `20261220150000_documento_qualificacao_visivel_para_comprador`, `20261220160000_resumo_do_catalogo_com_espelho_gifts`, `20261220170000_requisito_qualificacao_so_aceita_tipo_real`
+- **policies (RLS)** adicionado (2): `storage.objects.storage_tenant_comprador_select_qualificacao`, `storage.objects.storage_tenant_comprador_select_solicitacoes`
+
 ## 2026-12-17 06:49 UTC
 
 - **functions** adicionado (5): `public.admin_fila_eventos_reenfileirar(p_evento_id uuid, p_destino text)`, `public.admin_fila_eventos_saude()`, `public.admin_fila_eventos_travadas(p_limite integer)`, `public.admin_outbox_reenfileirar(p_id uuid)`, `public.catalogo_produtos_resumo(p_organization_id uuid)`

@@ -19,7 +19,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | erp-credential-encrypt | erp-credential-encrypt | ACTIVE | 36 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-credential-encrypt/index.ts |
 | erp-sync | erp-sync | ACTIVE | 68 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-sync/index.ts |
 | escalate-solicitacao | escalate-solicitacao | ACTIVE | 39 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/escalate-solicitacao/index.ts |
-| eventos-despachante | eventos-despachante | ACTIVE | 13 | não | file:///app/supabase/functions/eventos-despachante/index.ts |
+| eventos-despachante | eventos-despachante | ACTIVE | 16 | não | file:///app/supabase/functions/eventos-despachante/index.ts |
 | eventos-inbox | eventos-inbox | ACTIVE | 46 | não | file:///app/supabase/functions/eventos-inbox/index.ts |
 | external-db-bridge | external-db-bridge | ACTIVE | 55 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/external-db-bridge/index.ts |
 | fiscal-orchestrator | fiscal-orchestrator | ACTIVE | 69 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/fiscal-orchestrator/index.ts |
@@ -39,8 +39,8 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | scim-v2 | scim-v2 | ACTIVE | 123 | não | file:///app/supabase/functions/scim-v2/index.ts |
 | security-event | security-event | ACTIVE | 16 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/security-event/index.ts |
 | send-push-notification | send-push-notification | ACTIVE | 70 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/send-push-notification/index.ts |
-| sincronizar-cadastros-singu | sincronizar-cadastros-singu | ACTIVE | 57 | não | file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts |
-| sincronizar-produtos-gifts | sincronizar-produtos-gifts | ACTIVE | 40 | não | file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts |
+| sincronizar-cadastros-singu | sincronizar-cadastros-singu | ACTIVE | 60 | não | file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts |
+| sincronizar-produtos-gifts | sincronizar-produtos-gifts | ACTIVE | 43 | não | file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts |
 | spot-api | spot-api | ACTIVE | 118 | não | file:///app/supabase/functions/spot-api/index.ts |
 | spot-proxy | spot-proxy | ACTIVE | 55 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-proxy/index.ts |
 | system-simulation | system-simulation | ACTIVE | 67 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts |
@@ -51,7 +51,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | weekly-summary-report | weekly-summary-report | ACTIVE | 57 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/weekly-summary-report/index.ts |
 | workflow-engine | workflow-engine | ACTIVE | 71 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/workflow-engine/index.ts |
 | xbz-proxy | xbz-proxy | ACTIVE | 64 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/xbz-proxy/index.ts |
-| xbz-sync-pedidos | xbz-sync-pedidos | ACTIVE | 65 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/xbz-sync-pedidos/index.ts |
+| xbz-sync-pedidos | xbz-sync-pedidos | ACTIVE | 66 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/xbz-sync-pedidos/index.ts |
 
 
 ## Secrets (apenas nomes)
