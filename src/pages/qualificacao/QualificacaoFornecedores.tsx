@@ -17,9 +17,12 @@ import {
 } from '@/lib/qualificacaoBloqueio';
 import { useSupplierQualification } from '@/hooks/useSupplierQualification';
 import { QualificationHistoryTimeline } from '@/components/compras/QualificationHistoryTimeline';
+import { EnviarDocumentoQualificacao } from '@/components/compras/EnviarDocumentoQualificacao';
+import { erroDoMotivoDeRecusa, MOTIVO_RECUSA_MAXIMO } from './documentoQualificacao';
+import { toast } from '@/lib/feedbackToast';
 import { 
   ShieldCheck, FileCheck, AlertTriangle, Clock, CheckCircle2, XCircle, 
-  FileText, Award, TrendingUp, Filter, Ban, Unlock
+  FileText, Award, TrendingUp, Filter, Ban, Unlock, ExternalLink
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -40,11 +43,17 @@ const docStatusConfig: Record<string, { label: string; variant: 'default' | 'sec
 const QualificacaoFornecedores = () => {
   const {
     requirements, scores, documents, suppliers, loading, updateDocumentStatus,
+    enviarDocumento, abrirDocumento,
     nomesBloqueadores, bloquearFornecedor, desbloquearFornecedor,
   } = useSupplierQualification();
   const { hasRole } = useAuth();
   // Espelha a RLS de supplier_qualification_scores (escrita so para admin e coordenador).
   const podeBloquear = hasRole(['admin', 'coordinator']);
+  // Espelha a RLS de supplier_documents ("Admin coordinator buyer can manage
+  // supplier documents"): quem nao pode escrever nem ve os botoes.
+  const podeGerirDocumentos = hasRole(['admin', 'coordinator', 'buyer']);
+  const [alvoRecusa, setAlvoRecusa] = useState<{ docId: string; arquivo: string } | null>(null);
+  const [motivoRecusa, setMotivoRecusa] = useState('');
   const [alvoBloqueio, setAlvoBloqueio] = useState<{ scoreId: string; nome: string } | null>(null);
   const [motivo, setMotivo] = useState('');
   const [selectedSupplier, setSelectedSupplier] = useState<string>('all');
@@ -53,6 +62,40 @@ const QualificacaoFornecedores = () => {
   const filteredScores = selectedSupplier === 'all' 
     ? scores 
     : scores.filter(s => s.fornecedor_id === selectedSupplier);
+
+  // A aba Documentos ignorava o filtro de fornecedor do topo da tela: escolher um
+  // fornecedor nao mudava nada aqui.
+  const documentosFiltrados = selectedSupplier === 'all'
+    ? documents
+    : documents.filter(d => d.fornecedor_id === selectedSupplier);
+
+  const nomeDoRequisito = (requirementId: string) =>
+    requirements.find(r => r.id === requirementId)?.name ?? 'Requisito removido';
+
+  const handleAbrirArquivo = async (fileUrl: string) => {
+    try {
+      const url = await abrirDocumento(fileUrl);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } catch (e) {
+      toast.error(`Nao foi possivel abrir o documento: ${(e as Error).message}`);
+    }
+  };
+
+  const handleConfirmarRecusa = async () => {
+    if (!alvoRecusa) return;
+    const erro = erroDoMotivoDeRecusa(motivoRecusa);
+    if (erro) {
+      toast.error(erro);
+      return;
+    }
+    await updateDocumentStatus.mutateAsync({
+      docId: alvoRecusa.docId,
+      status: 'rejected',
+      notes: motivoRecusa.trim(),
+    });
+    setAlvoRecusa(null);
+    setMotivoRecusa('');
+  };
 
   const getSupplierName = (fornecedorId: string) => {
     const s = suppliers.find(f => f.id === fornecedorId);
@@ -250,14 +293,26 @@ const QualificacaoFornecedores = () => {
           </TabsContent>
 
           <TabsContent value="documents" className="space-y-4 mt-4">
-            {documents.length === 0 ? (
+            {podeGerirDocumentos && (
+              <div className="flex justify-end">
+                <EnviarDocumentoQualificacao
+                  requisitos={requirements}
+                  fornecedores={suppliers}
+                  documentos={documents}
+                  fornecedorInicial={selectedSupplier !== 'all' ? selectedSupplier : undefined}
+                  enviando={enviarDocumento.isPending}
+                  onEnviar={(envio) => enviarDocumento.mutateAsync(envio)}
+                />
+              </div>
+            )}
+            {documentosFiltrados.length === 0 ? (
               <Card className="p-8 text-center text-muted-foreground">
                 <FileText className="w-12 h-12 mx-auto mb-3 opacity-30" />
                 <p>Nenhum documento cadastrado</p>
               </Card>
             ) : (
               <div className="grid gap-3">
-                {documents.map((doc) => {
+                {documentosFiltrados.map((doc) => {
                   const ds = docStatusConfig[doc.status] || docStatusConfig["pending"];
                   return (
                     <Card key={doc.id} className="p-4">
@@ -268,13 +323,33 @@ const QualificacaoFornecedores = () => {
                             <p className="font-medium text-foreground truncate">{doc.file_name}</p>
                             <p className="text-xs text-muted-foreground">
                               {getSupplierName(doc.fornecedor_id)}
+                              {' • '}{nomeDoRequisito(doc.requirement_id)}
+                              {doc.issue_date && ` • Emissão: ${new Date(doc.issue_date).toLocaleDateString('pt-BR')}`}
                               {doc.expiry_date && ` • Validade: ${new Date(doc.expiry_date).toLocaleDateString('pt-BR')}`}
                             </p>
+                            {doc.status === 'rejected' && (
+                              <p className="text-xs text-destructive mt-1">
+                                {doc.rejection_reason
+                                  ? `Motivo: ${doc.rejection_reason}`
+                                  : 'Recusado sem motivo registrado.'}
+                              </p>
+                            )}
                           </div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           <Badge variant={ds.variant}>{ds.label}</Badge>
-                          {doc.status === 'pending' && (
+                          {doc.file_url && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="gap-1"
+                              aria-label={`Abrir ${doc.file_name}`}
+                              onClick={() => handleAbrirArquivo(doc.file_url)}
+                            >
+                              <ExternalLink className="w-4 h-4" /> Abrir
+                            </Button>
+                          )}
+                          {doc.status === 'pending' && podeGerirDocumentos && (
                             <div className="flex gap-1">
                               <Button
                                 size="sm"
@@ -288,7 +363,7 @@ const QualificacaoFornecedores = () => {
                                 size="sm"
                                 variant="outline"
                                 className="text-destructive border-red-300 hover:bg-destructive/5"
-                                onClick={() => updateDocumentStatus.mutate({ docId: doc.id, status: 'rejected' })}
+                                onClick={() => setAlvoRecusa({ docId: doc.id, arquivo: doc.file_name })}
                               >
                                 Rejeitar
                               </Button>
@@ -364,6 +439,44 @@ const QualificacaoFornecedores = () => {
                 onClick={confirmarBloqueio}
               >
                 Confirmar bloqueio
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog
+          open={!!alvoRecusa}
+          onOpenChange={(aberto) => {
+            if (!aberto) { setAlvoRecusa(null); setMotivoRecusa(''); }
+          }}
+        >
+          <DialogContent data-testid="confirmacao-recusa-documento">
+            <DialogHeader>
+              <DialogTitle>Recusar documento</DialogTitle>
+              <DialogDescription>
+                {alvoRecusa?.arquivo} — o motivo fica gravado em `rejection_reason` e aparece no histórico do fornecedor.
+              </DialogDescription>
+            </DialogHeader>
+            <Textarea
+              value={motivoRecusa}
+              onChange={(e) => setMotivoRecusa(e.target.value)}
+              placeholder="Motivo da recusa (obrigatório)"
+              maxLength={MOTIVO_RECUSA_MAXIMO}
+              aria-label="Motivo da recusa"
+            />
+            {motivoRecusa.length > 0 && erroDoMotivoDeRecusa(motivoRecusa) && (
+              <p className="text-xs text-destructive">{erroDoMotivoDeRecusa(motivoRecusa)}</p>
+            )}
+            <DialogFooter>
+              <Button variant="outline" onClick={() => { setAlvoRecusa(null); setMotivoRecusa(''); }}>
+                Cancelar
+              </Button>
+              <Button
+                variant="destructive"
+                disabled={!!erroDoMotivoDeRecusa(motivoRecusa) || updateDocumentStatus.isPending}
+                onClick={handleConfirmarRecusa}
+              >
+                Confirmar recusa
               </Button>
             </DialogFooter>
           </DialogContent>
