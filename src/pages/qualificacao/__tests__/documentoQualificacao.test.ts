@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   TAMANHO_MAXIMO_BYTES,
+  aplicacaoDoRequisito,
   caminhoDoDocumento,
   erroDoEnvio,
   erroDoMotivoDeRecusa,
@@ -97,5 +98,45 @@ describe('documentoQualificacao - envio e parecer', () => {
     expect(jaTemDocumento(docs, 'f1', 'r1')).toBe(true);
     expect(jaTemDocumento(docs, 'f1', 'r2')).toBe(false);
     expect(jaTemDocumento(docs, 'f2', 'r1')).toBe(false);
+  });
+});
+
+/**
+ * `calculate_supplier_qualification_score` soma o peso do requisito so quando
+ * `v_supplier_type = ANY(applies_to_types)`. Ate 17/12/2026 o DEFAULT da coluna
+ * trazia 'fabricante' e 'distribuidor' — que `fornecedores_tipo_check` nao
+ * aceita — e nao trazia 'local', que e o DISTRIBUIDOR na tela. Resultado: o
+ * distribuidor nunca somava peso nenhum e nunca se qualificava.
+ */
+describe('aplicacaoDoRequisito', () => {
+  it('traduz os tres tipos reais para o rotulo da tela de fornecedores', () => {
+    const r = aplicacaoDoRequisito(['nacional', 'internacional', 'local']);
+    expect(r.rotulos).toEqual(['Fabricante', 'Importadora', 'Distribuidora']);
+    expect(r.desconhecidos).toEqual([]);
+    expect(r.valeParaAlguem).toBe(true);
+  });
+
+  it('separa o tipo que nao existe em fornecedores_tipo_check', () => {
+    const r = aplicacaoDoRequisito(['nacional', 'fabricante', 'distribuidor']);
+    expect(r.rotulos).toEqual(['Fabricante']);
+    expect(r.desconhecidos).toEqual(['fabricante', 'distribuidor']);
+    expect(r.valeParaAlguem).toBe(true);
+  });
+
+  it('so tipo inexistente = nao vale para ninguem', () => {
+    const r = aplicacaoDoRequisito(['fabricante', 'distribuidor']);
+    expect(r.rotulos).toEqual([]);
+    expect(r.valeParaAlguem).toBe(false);
+  });
+
+  it('NULL, vazio e string em branco nao valem para ninguem', () => {
+    expect(aplicacaoDoRequisito(null).valeParaAlguem).toBe(false);
+    expect(aplicacaoDoRequisito(undefined).valeParaAlguem).toBe(false);
+    expect(aplicacaoDoRequisito([]).valeParaAlguem).toBe(false);
+    expect(aplicacaoDoRequisito(['  ']).valeParaAlguem).toBe(false);
+  });
+
+  it('os rotulos saem na ordem em que o banco gravou, sem inventar tipo', () => {
+    expect(aplicacaoDoRequisito(['local', 'nacional']).rotulos).toEqual(['Distribuidora', 'Fabricante']);
   });
 });

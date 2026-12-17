@@ -18,7 +18,9 @@ import {
 import { useSupplierQualification } from '@/hooks/useSupplierQualification';
 import { QualificationHistoryTimeline } from '@/components/compras/QualificationHistoryTimeline';
 import { EnviarDocumentoQualificacao } from '@/components/compras/EnviarDocumentoQualificacao';
-import { erroDoMotivoDeRecusa, MOTIVO_RECUSA_MAXIMO } from './documentoQualificacao';
+import {
+  aplicacaoDoRequisito, erroDoMotivoDeRecusa, MOTIVO_RECUSA_MAXIMO,
+} from './documentoQualificacao';
 import { toast } from '@/lib/feedbackToast';
 import { 
   ShieldCheck, FileCheck, AlertTriangle, Clock, CheckCircle2, XCircle, 
@@ -396,6 +398,35 @@ const QualificacaoFornecedores = () => {
                           <Badge variant="outline" className="text-[10px]">{req.category}</Badge>
                         </div>
                         {req.description && <p className="text-xs text-muted-foreground mt-1">{req.description}</p>}
+                        {/* A quem o requisito se aplica. A nota so soma o peso quando
+                            o tipo do fornecedor esta nesta lista, entao requisito sem
+                            tipo valido nao vale para ninguem — e isso nao aparecia. */}
+                        {(() => {
+                          const aplicacao = aplicacaoDoRequisito(req.applies_to_types);
+                          return (
+                            <div
+                              className="flex flex-wrap items-center gap-1 mt-2"
+                              data-testid={`aplicacao-requisito-${req.id}`}
+                            >
+                              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                                Aplica-se a:
+                              </span>
+                              {aplicacao.rotulos.map((rotulo) => (
+                                <Badge key={rotulo} variant="secondary" className="text-[10px]">{rotulo}</Badge>
+                              ))}
+                              {aplicacao.desconhecidos.map((tipo) => (
+                                <Badge key={tipo} variant="destructive" className="text-[10px]">
+                                  {tipo} (tipo inexistente)
+                                </Badge>
+                              ))}
+                              {!aplicacao.valeParaAlguem && (
+                                <span className="text-[11px] text-destructive font-medium">
+                                  nenhum fornecedor — este requisito não entra na nota de ninguém
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })()}
                       </div>
                       <div className="text-right text-sm">
                         <p className="font-semibold text-foreground">Peso: {req.weight}</p>

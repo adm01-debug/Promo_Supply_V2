@@ -143,3 +143,44 @@ export function jaTemDocumento(
     d => d.fornecedor_id === fornecedorId && d.requirement_id === requirementId,
   );
 }
+
+/**
+ * Tipos de fornecedor que `fornecedores_tipo_check` aceita, com o rotulo que a
+ * tela de fornecedores usa (`Fornecedores.tsx:87-90` traduz internacional ->
+ * IMPORTADORA, local -> DISTRIBUIDORA, o resto -> FABRICANTE).
+ */
+export const TIPOS_DE_FORNECEDOR = {
+  nacional: 'Fabricante',
+  internacional: 'Importadora',
+  local: 'Distribuidora',
+} as const;
+
+export type TipoDeFornecedor = keyof typeof TIPOS_DE_FORNECEDOR;
+
+/**
+ * A quem o requisito de qualificacao se aplica, em portugues.
+ *
+ * `calculate_supplier_qualification_score` soma o peso do requisito so quando
+ * `v_supplier_type = ANY(applies_to_types)`. Logo:
+ *   - NULL ou vazio nao casa com tipo nenhum: o requisito nao entra na nota de
+ *     ninguem, por mais obrigatorio que esteja marcado;
+ *   - valor que nao e tipo de fornecedor (ate 17/12/2026 o DEFAULT da coluna
+ *     trazia 'fabricante' e 'distribuidor', que `fornecedores_tipo_check` nao
+ *     aceita) tambem nao casa com nada.
+ * Sem mostrar isso na tela, o requisito parecia valer e nao valia.
+ */
+export function aplicacaoDoRequisito(tipos: string[] | null | undefined): {
+  rotulos: string[];
+  desconhecidos: string[];
+  valeParaAlguem: boolean;
+} {
+  const lista = (tipos ?? []).filter((t) => typeof t === 'string' && t.trim() !== '');
+  const rotulos: string[] = [];
+  const desconhecidos: string[] = [];
+  for (const tipo of lista) {
+    const rotulo = (TIPOS_DE_FORNECEDOR as Record<string, string | undefined>)[tipo];
+    if (rotulo) rotulos.push(rotulo);
+    else desconhecidos.push(tipo);
+  }
+  return { rotulos, desconhecidos, valeParaAlguem: rotulos.length > 0 };
+}
