@@ -475,8 +475,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 119,
-   "testes": 80,
-   "linhas": 30587,
+   "testes": 82,
+   "linhas": 30630,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -808,7 +808,9 @@
     "hooks",
     "integrations/supabase",
     "lib",
+    "pages/cotacao",
     "pages/qualificacao",
+    "pages/solicitacoes",
     "schemas",
     "stores",
     "types"
@@ -2170,7 +2172,7 @@
    "modulo": "features/cotacoes",
    "arquivos": 3,
    "testes": 3,
-   "linhas": 421,
+   "linhas": 422,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2713,7 +2715,7 @@
    "modulo": "features/solicitacoes",
    "arquivos": 9,
    "testes": 15,
-   "linhas": 1067,
+   "linhas": 1068,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5202,9 +5204,9 @@
   },
   {
    "modulo": "pages/cotacao",
-   "arquivos": 5,
-   "testes": 10,
-   "linhas": 1658,
+   "arquivos": 6,
+   "testes": 12,
+   "linhas": 1777,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5295,6 +5297,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/compras",
     "lib",
     "routes"
    ],
@@ -7294,9 +7297,9 @@
   },
   {
    "modulo": "pages/solicitacoes",
-   "arquivos": 2,
-   "testes": 4,
-   "linhas": 905,
+   "arquivos": 3,
+   "testes": 5,
+   "linhas": 1010,
    "itens_menu": [
     "Solicitações"
    ],
@@ -7396,6 +7399,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/compras",
     "lib",
     "routes"
    ],
@@ -8310,7 +8314,7 @@
    "modulo": "types",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 222,
+   "linhas": 228,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

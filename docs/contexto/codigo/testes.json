@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 675,
+ "total": 680,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 620
+  "unit": 625
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 497
+   "arquivos": 502
   },
   {
    "padrao": "outro",
@@ -883,6 +883,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
+   "tipo": "unit",
+   "linhas": 59,
+   "testa": [
+    "src/components/compras/RankingCotacoes.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx",
    "tipo": "unit",
    "linhas": 103,
@@ -936,6 +945,17 @@
     "src/types/legacyTypes.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/components/compras/SolicitacaoCard.tsx",
+    "src/pages/solicitacoes/origemDaSolicitacao.ts",
+    "src/types/legacyTypes.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
@@ -3973,6 +3993,15 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx",
+   "tipo": "unit",
+   "linhas": 137,
+   "testa": [
+    "src/pages/cotacao/Cotacao.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
    "tipo": "unit",
    "linhas": 47,
@@ -4004,11 +4033,11 @@
   {
    "arquivo": "src/pages/cotacao/__tests__/cotacaoHelpers.test.ts",
    "tipo": "unit",
-   "linhas": 325,
+   "linhas": 334,
    "testa": [
     "src/pages/cotacao/cotacaoHelpers.ts"
    ],
-   "casos": 34
+   "casos": 35
   },
   {
    "arquivo": "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
@@ -4062,6 +4091,15 @@
    "linhas": 31,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [
+    "src/pages/cotacao/moedaDaCotacao.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "src/pages/dashboard/__tests__/ComprasDashboard.vencimento.test.tsx",
@@ -4732,6 +4770,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/pages/solicitacoes/origemDaSolicitacao.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
    "tipo": "unit",
    "linhas": 157,
@@ -4743,12 +4790,12 @@
   {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
    "tipo": "unit",
-   "linhas": 362,
+   "linhas": 388,
    "testa": [
     "src/features/solicitacoes/index.ts",
     "src/pages/solicitacoes/solicitacoesHelpers.ts"
    ],
-   "casos": 47
+   "casos": 49
   },
   {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
@@ -5888,10 +5935,10 @@
   "src/components/compras/PriceComparator.tsx": 1,
   "src/components/compras/ProductionRoutingEngine.tsx": 1,
   "src/components/compras/ProdutoPersonalizacoes.tsx": 1,
-  "src/components/compras/RankingCotacoes.tsx": 2,
+  "src/components/compras/RankingCotacoes.tsx": 3,
   "src/components/compras/RiskHeatMap.tsx": 1,
   "src/components/compras/SolicitacaoAnexos.tsx": 1,
-  "src/components/compras/SolicitacaoCard.tsx": 4,
+  "src/components/compras/SolicitacaoCard.tsx": 5,
   "src/components/compras/StrategicQuoteTable.tsx": 1,
   "src/components/compras/SupplierBonificationsPanel.tsx": 1,
   "src/components/compras/SupplierEcosystemSection.tsx": 1,
@@ -6150,11 +6197,12 @@
   "src/pages/compliance/complianceHelpers.ts": 1,
   "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx": 3,
   "src/pages/contratos/Contratos.tsx": 1,
-  "src/pages/cotacao/Cotacao.tsx": 3,
+  "src/pages/cotacao/Cotacao.tsx": 4,
   "src/pages/cotacao/CotacoesExpiradasPanel.tsx": 1,
   "src/pages/cotacao/CotacoesRejeitadasPanel.tsx": 1,
   "src/pages/cotacao/cotacaoHelpers.ts": 6,
   "src/pages/cotacao/followUpManual.ts": 1,
+  "src/pages/cotacao/moedaDaCotacao.ts": 1,
   "src/pages/dashboard/ComprasDashboard.tsx": 1,
   "src/pages/devolucoes/DevolucaoRastreioSection.tsx": 1,
   "src/pages/devolucoes/DevolucoesModals.tsx": 1,
@@ -6204,6 +6252,7 @@
   "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts": 1,
   "src/pages/seguranca/Seguranca.tsx": 1,
   "src/pages/solicitacoes/Solicitacoes.tsx": 2,
+  "src/pages/solicitacoes/origemDaSolicitacao.ts": 2,
   "src/pages/solicitacoes/solicitacoesHelpers.ts": 2,
   "src/pages/sourcing/AuctionRoom.tsx": 1,
   "src/pages/sourcing/QuestionarioRFxTab.tsx": 1,
@@ -6219,7 +6268,7 @@
   "src/stores/slaSettingsStore.ts": 1,
   "src/stores/undoStore.ts": 1,
   "src/types/contract.ts": 4,
-  "src/types/legacyTypes.ts": 6,
+  "src/types/legacyTypes.ts": 7,
   "supabase/functions/_shared/actionUrl.ts": 1,
   "supabase/functions/_shared/contracts.ts": 8,
   "supabase/functions/_shared/destinatariosPorPapel.ts": 1,

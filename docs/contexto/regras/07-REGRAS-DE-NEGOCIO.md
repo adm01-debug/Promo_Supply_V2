@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `356fb9ca0c` · branch `main` · 2026-12-17 09:12 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `59361c5655` · branch `main` · 2026-12-17 09:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2529,6 +2529,7 @@ _nenhum item encontrado_
 | `MOTIVO_RECUSA_MINIMO` | `10` | `src/pages/cotacao/cotacaoHelpers.ts` |
 | `DIAS_VALIDADE_RENOVACAO` | `7` | `src/pages/cotacao/cotacaoHelpers.ts` |
 | `FOLLOW_UP_DEDUPE_HOURS` | `24` | `src/pages/cotacao/followUpManual.ts` |
+| `MOEDA_PADRAO` | `'BRL'` | `src/pages/cotacao/moedaDaCotacao.ts` |
 | `TOLERANCIA_VALOR_CONCILIACAO` | `0.01` | `src/pages/documentos/conciliacaoFiscal.ts` |
 | `TAMANHO_MAXIMO_NOTA_BYTES` | `10 * 1024 * 1024` | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | `MEGABYTE` | `1024 * 1024` | `src/pages/documentos/limiteArquivoFiscal.ts` |
@@ -2548,6 +2549,7 @@ _nenhum item encontrado_
 | `NOTA_MAXIMA` | `5` | `src/pages/recebimento/recebimentoChecklist.ts` |
 | `MAX_ENTRIES_FILA` | `200` | `src/pages/recebimento/recebimentoHelpers.ts` |
 | `SOLICITACOES_PAGE_SIZE` | `100` | `src/pages/solicitacoes/Solicitacoes.tsx` |
+| `ORIGEM_MANUAL` | `'Manual'` | `src/pages/solicitacoes/origemDaSolicitacao.ts` |
 | `SEM_GESTOR` | `'Sem gestor'` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
 | `GESTOR_SEM_NOME` | `'Gestor nao identificado'` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
 | `DIAS_DE_FOLGA_TOTAL` | `90` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
@@ -2683,7 +2685,7 @@ _nenhum item encontrado_
 | `PORTAL_SESSION_TTL_MS` | `30 * 60 * 1000` | `supabase/functions/spot-proxy/sessions.ts` |
 | `MIN` | `60_000` | `supabase/functions/spot-proxy/sessions_test.ts` |
 | `GERAR_PEDIDOS_DEDUP_SECONDS` | `30` | `supabase/functions/xbz-proxy/index.ts` |
-| `JOB_CRON` | `"xbz-sync-pedidos-30min"` | `supabase/functions/xbz-sync-pedidos/index.ts` |
+| … +1 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3448,7 +3450,7 @@ _nenhum item encontrado_
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `admin` | `supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql` |
 
-## K. Testes como especificação (6277 testes em 563 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6319 testes em 568 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3458,8 +3460,8 @@ _nenhum item encontrado_
 | `src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts` | 61 | getTipoLabel · maps %s → %s · returns the raw value for unknown tipo · buildWhatsAppMessage … |
 | `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 60 | o registro tem os 48 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
 | `src/lib/__tests__/dbMapping.test.ts` | 59 | dbMapping · nullToUndefined · converts null to undefined · passes through undefined … |
+| `src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts` | 58 | mapDbStatusToLegacy · maps %s → %s · mapLegacyStatusToDb · maps %s → %s … |
 | `src/stores/__tests__/undoStore.test.ts` | 58 | undoStore · initial state · starts with empty stacks · has maxActions = 10 … |
-| `src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts` | 56 | mapDbStatusToLegacy · maps %s → %s · mapLegacyStatusToDb · maps %s → %s … |
 | `src/lib/__tests__/clearFiltersShortcut.test.ts` | 55 | DEFAULT_CLEAR_FILTERS_SHORTCUT · uses key  · requires ctrl · requires shift … |
 | `src/stores/__tests__/kpiTargetsStore.test.ts` | 53 | kpiTargetsStore · initial state · has 8 default targets · all default targets are enabled … |
 | `src/tests/spot/spotApi.test.ts` | 53 | parseSpotDecimal · converte vírgula decimal (HandlingCosts  · aceita número e string com espaços · devolve null para vazio ou inválido … |
@@ -3470,8 +3472,8 @@ _nenhum item encontrado_
 | `src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts` | 45 | getStatusLabel · maps %s → %s · returns the raw status for unknown values · returns empty string for empty input … |
 | `src/pages/admin/__tests__/alertRunbooks.test.ts` | 41 | getRunbook · returns generic runbook for null · returns generic runbook for undefined · returns generic runbook for empty string … |
 | `src/components/animations/__tests__/motionVariants.test.ts` | 39 | fadeInVariants · has hidden state with opacity 0 and y offset · has visible state with opacity 1 and y 0 · scaleVariants … |
+| `src/pages/cotacao/__tests__/cotacaoHelpers.test.ts` | 38 | adaptFornecedoresToLegacy · maps a basic fornecedor row correctly · returns empty array for empty input · falls back to razao_social when nome_fantasia is null … |
 | `src/features/solicitacoes/schemas/__tests__/solicitacao.schemas.test.ts` | 37 | SolicitacaoStatusSchema · has exactly 7 valid status values · rejects unknown status · rejects empty string … |
-| `src/pages/cotacao/__tests__/cotacaoHelpers.test.ts` | 37 | adaptFornecedoresToLegacy · maps a basic fornecedor row correctly · returns empty array for empty input · falls back to razao_social when nome_fantasia is null … |
 | `src/pages/devolucoes/__tests__/devolucoesData.test.ts` | 37 | STATUS_MAP · has exactly 10 status keys · covers all expected status keys · every entry has a non-empty label string … |
 | `src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts` | 37 | fornecedorHelpers · adaptToLegacy · maps id correctly · uses nome_fantasia when present … |
 | `src/pages/pagamentos/__tests__/trilhaFinanceira.test.ts` | 37 | objetoDoSnapshot · aceita objeto · recusa null, array, numero e string · acaoDaLinha … |
@@ -3589,6 +3591,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/haptics.test.ts` | 14 | haptics · light() calls navigator.vibrate(10) · medium() calls navigator.vibrate(25) · success() calls navigator.vibrate([10, 50, 10]) … |
 | `src/lib/__tests__/zappWeb.test.ts` | 14 | zappBaseUrl · usa o endereco de producao quando VITE_ZAPP_URL nao esta definida · buildZappConversaUrl · monta a rota da inbox com o telefone normalizado … |
 | `src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts` | 14 | iteracoesValidas · prende em 1..100 e cai no padrao quando nao e numero · corpoDaSimulacao · manda corpo explicito, para a edge nao usar os proprios 100x3 … |
+| `src/pages/cotacao/__tests__/moedaDaCotacao.test.ts` | 14 | moeda da cotacao · prefere currency (NOT NULL, com FK para currencies) sobre a coluna legada moeda · cai para moeda quando currency vem vazia (linha antiga ou select parcial) · sem nenhuma das duas vale o padrao do banco … |
 | `src/pages/recebimento/__tests__/entradaEstoque.test.ts` | 14 | itensElegiveis · deixa de fora item sem produto e item com quantidade zero · usa o produto escolhido na tela quando o item do pedido nao tem vinculo · somarPorProduto … |
 | `src/components/compras/__tests__/dadosReaisScorecardPrevisaoRisco.test.tsx` | 13 | scorecard de fornecedores: sem nota inventada · fornecedor sem entrega, sem avaliacao e sem qualificacao fica  · nao existem mais metricas comunicacao/flexibilidade/preco nem tendencia · usa a avaliacao real do cadastro quando e o unico dado, e ordena sem-avaliacao por ultimo … |
 | `src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx` | 13 | SupplierIntelligenceConsole — nenhuma métrica inventada · não renderiza eixo de  · declara no subtítulo a conta que o código executa e diz que previsão de preço não existe · não promete mais do que garante: sem  … |
@@ -3644,6 +3647,7 @@ _nenhum item encontrado_
 | `src/pages/cotacao/__tests__/cotacaoComparadores.test.ts` | 10 | fetchRegisteredQuotes · usa o mesmo recorte do hook: solicitacao + organizacao do usuario · seleciona status e validade para a tela distinguir a cotacao expirada pelo cron · sem organizacao nao consulta o banco, como o hook desabilitado … |
 | `src/pages/historico/__tests__/drilldownFilter.test.ts` | 10 | filterDrilldownByMonth · traz so as compras do mes clicado do produto selecionado · traz so as compras do mes clicado do fornecedor selecionado · mes sem compra devolve lista vazia … |
 | `src/pages/recebimento/__tests__/recebimentoSync.test.tsx` | 10 | J6-19 - dois conferentes no mesmo pedido · nao apaga a quantidade que o outro recebedor acabou de gravar · grava quando a quantidade no banco e a mesma que a tela abriu · J6-16 - sync offline do recebimento … |
+| `src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts` | 10 | origem da solicitacao · traduz os dois valores que a receive-os-sync grava · origem nula e solicitacao digitada aqui · origem nova que a tela ainda nao conhece aparece crua, nao some … |
 | `src/tests/integration/contract-validation.test.ts` | 10 | Edge Function Contract Tests · Negotiation Workflow · should pass with valid data · should reject payload without cotacoes … |
 | `src/tests/integration/supabase-db.test.ts` | 10 | Supabase: schema versionado nas migrations (sem rede) · as tabelas do fluxo existem em supabase/migrations · approval_workflows declara as colunas esperadas · approval_steps declara as colunas esperadas … |
 | `src/tests/security/leilao-reverso-trava-no-banco.test.ts` | 10 | leilão reverso: regras no banco (20261204013000) · cobra valor_lance > 0 por CHECK na tabela · instala o gatilho de lance nas três portas de escrita de licitacao_lances · recusa lance que não melhora o melhor atual, sem confiar no cache de licitacoes … |
@@ -3750,9 +3754,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/formulariosRotulos2.test.tsx` | 6 | Campos de formulario com nome acessivel (etapa 238) · o modal de rejeicao associa o rotulo ao motivo · o modal de detalhes associa o rotulo ao comentario · o cadastro de fornecedor nomeia os campos, inclusive os dois selects e os ramos … |
 | `src/components/compras/__tests__/fornecedorModalRamos.test.tsx` | 6 | FornecedorModal — ramos de atuacao · adiciona um ramo pelo menu e mostra a etiqueta · remover e readicionar o MESMO ramo volta a funcionar (era o defeito) · o ramo ja adicionado sai da lista de opcoes … |
 | `src/components/compras/__tests__/kanbanEntregaBloqueada.test.tsx` | 6 | KanbanBoard — entrega só pelo Recebimento · não grava nada quando o card é arrastado para a coluna de entrega · marca a coluna como somente leitura na interface · continua gravando nas outras colunas … |
-| `src/components/compras/__tests__/orcamentoTravaNoUpdate.test.ts` | 6 | mensagemDeFalhaAoGravarValor · mostra o motivo do saldo quando o gatilho recusa com P0001 · aceita o erro vindo do PostgrestError (objeto, nao Error) · cai no texto genérico para falha que nao e de orcamento … |
-| `src/components/compras/__tests__/pendingApprovalsEstados.test.tsx` | 6 | PendingApprovalsList - falha e carga nao viram  · mostra o erro da consulta em vez de  · o botao de nova tentativa refaz as duas buscas da tela · enquanto carrega, nao afirma que nao ha nada pendente … |
-| … +263 linhas — lista completa em `context.json` | | |
+| … +268 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4100,4 +4102,4 @@ _nenhum item encontrado_
 | rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
 | a oferta era parcial (saldo/lote minimo) e o comparativo passava | `src/pages/cotacao/Cotacao.tsx` |
 | insert voltou erro/permissao negada (createCotacao -> null). | `src/pages/cotacao/Cotacao.tsx` |
-| … +251 linhas — lista completa em `context.json` | |
+| … +252 linhas — lista completa em `context.json` | |

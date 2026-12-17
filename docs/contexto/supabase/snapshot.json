@@ -38185,9 +38185,13 @@
             {
               "file": "supabase/migrations/20261128194000_supplier_qualification_scores_tenant.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261220170000_requisito_qualificacao_so_aceita_tipo_real.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.trigger_recalculate_qualification_score"
@@ -40413,21 +40417,25 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261220180000_fx_convert_volta_ao_front.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Converte _amount de _from para _to pela ultima taxa de exchange_rates ate _date. EXECUTE para authenticated porque a tela /admin/cambio a chama do navegador (src/pages/admin/CambioCotacoes.tsx); exchange_rates ja e legivel por authenticated (policy exchange_rates_authenticated_read). anon nao executa.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
         "definition_sha": "f968b6dd7cf284b0",
-        "execute_api_roles": "service_role",
+        "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -61439,6 +61447,12 @@
         "statements": 6,
         "statements_sha": "9576f549bad321d0",
         "version": "20261220170000"
+      },
+      {
+        "name": "fx_convert_volta_ao_front",
+        "statements": 5,
+        "statements_sha": "dea9670b3217a85e",
+        "version": "20261220180000"
       }
     ],
     "policies": [

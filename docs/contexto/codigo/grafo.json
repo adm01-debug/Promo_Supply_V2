@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 829,
- "arestas": 3683,
+ "nos": 831,
+ "arestas": 3688,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -161,8 +161,8 @@
    "importado_por": 15
   },
   {
-   "arquivo": "src/hooks/useApprovalWorkflow.ts",
-   "importado_por": 14
+   "arquivo": "src/types/legacyTypes.ts",
+   "importado_por": 15
   }
  ],
  "ciclos": {
@@ -230,7 +230,7 @@
   },
   {
    "modulo": "components/compras",
-   "depende_de": 17,
+   "depende_de": 19,
    "importado_por": 21
   },
   {
@@ -249,19 +249,19 @@
    "importado_por": 3
   },
   {
+   "modulo": "pages/solicitacoes",
+   "depende_de": 13,
+   "importado_por": 3
+  },
+  {
    "modulo": "components/atoms",
    "depende_de": 2,
    "importado_por": 13
   },
   {
-   "modulo": "pages/solicitacoes",
-   "depende_de": 13,
-   "importado_por": 2
-  },
-  {
    "modulo": "pages/cotacao",
    "depende_de": 12,
-   "importado_por": 2
+   "importado_por": 3
   },
   {
    "modulo": "features/solicitacoes",

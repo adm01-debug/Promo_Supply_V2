@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "356fb9ca0ca5570efb705a6beddbf65b32e11dca",
+  "sha": "59361c56555a548a1bbceb700eefaf7f2d81f0fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-17 09:12 UTC",
-  "files_total": 2389,
-  "code_files": 2180,
-  "code_lines": 346876,
+  "generated_at": "2026-12-17 09:18 UTC",
+  "files_total": 2396,
+  "code_files": 2187,
+  "code_lines": 347633,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f9308e7dd62d7919",
+ "facts_hash": "69747e6102950fd6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,9 +285,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 742,
+   ".ts": 746,
    ".sql": 711,
-   ".tsx": 645,
+   ".tsx": 648,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -40779,7 +40779,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 425,
+  "components_count": 427,
   "hooks": [
    {
     "name": "useContacts",
@@ -42026,8 +42026,8 @@
   },
   {
    "module": "src/components",
-   "files": 385,
-   "lines": 66722,
+   "files": 387,
+   "lines": 66912,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -42349,7 +42349,7 @@
   {
    "module": "src/features/cotacoes",
    "files": 6,
-   "lines": 935,
+   "lines": 936,
    "tables": [
     "cotacoes",
     "pedidos",
@@ -42617,7 +42617,7 @@
   {
    "module": "src/features/solicitacoes",
    "files": 24,
-   "lines": 2678,
+   "lines": 2679,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -43163,8 +43163,8 @@
   },
   {
    "module": "src/pages",
-   "files": 335,
-   "lines": 66408,
+   "files": 340,
+   "lines": 66967,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -43574,7 +43574,7 @@
   {
    "module": "src/types",
    "files": 3,
-   "lines": 346,
+   "lines": 352,
    "tables": [],
    "exports": [
     "contract.ts: Contract, PenaltyClause, ContractPenalty, ContractItem, ContractDocument, ContractHistory",
@@ -46219,12 +46219,14 @@
     "avaliador_id",
     "condicao_pagamento",
     "created_at",
+    "currency",
     "desconto_percentual",
     "follow_up_status",
     "fornecedor_id",
     "id",
     "justificativa_selecao",
     "last_follow_up_at",
+    "moeda",
     "numero",
     "observacoes",
     "organization_id",
@@ -46237,6 +46239,7 @@
     "selecionada",
     "solicitacao_id",
     "status",
+    "taxa_conversao",
     "tenant_id",
     "updated_at",
     "validade_proposta",
@@ -46732,6 +46735,8 @@
     "aprovador_id",
     "categoria_id",
     "centro_custo",
+    "champions_item_id",
+    "champions_pedido_id",
     "cost_center_id",
     "created_at",
     "data_necessidade",
@@ -46743,8 +46748,10 @@
     "justificativa",
     "numero",
     "organization_id",
+    "origem_sistema",
     "prioridade",
     "produto_id",
+    "produto_sku",
     "quantidade",
     "solicitante_id",
     "status",
@@ -54767,6 +54774,10 @@
    {
     "file": "src/pages/solicitacoes/Solicitacoes.tsx",
     "text": "QA J1-24: a regra de escopo vive em `indicadoresDaLista` (solicitacoesHelpers),"
+   },
+   {
+    "file": "src/pages/solicitacoes/origemDaSolicitacao.ts",
+    "text": "Mesma regra, versao curta para etiqueta. */"
    },
    {
     "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
@@ -63238,6 +63249,11 @@
     "value": "24"
    },
    {
+    "file": "src/pages/cotacao/moedaDaCotacao.ts",
+    "name": "MOEDA_PADRAO",
+    "value": "'BRL'"
+   },
+   {
     "file": "src/pages/documentos/conciliacaoFiscal.ts",
     "name": "TOLERANCIA_VALOR_CONCILIACAO",
     "value": "0.01"
@@ -63331,6 +63347,11 @@
     "file": "src/pages/solicitacoes/Solicitacoes.tsx",
     "name": "SOLICITACOES_PAGE_SIZE",
     "value": "100"
+   },
+   {
+    "file": "src/pages/solicitacoes/origemDaSolicitacao.ts",
+    "name": "ORIGEM_MANUAL",
+    "value": "'Manual'"
    },
    {
     "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
@@ -76534,6 +76555,26 @@
     "name": "normaliza jsonb do PIM sem quebrar com formato inesperado"
    },
    {
+    "file": "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
+    "name": "RankingCotacoes - moeda da proposta"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
+    "name": "proposta em real continua em real e sem marca"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
+    "name": "sem moeda no view-model vale o padrao do banco (BRL), sem marca"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
+    "name": "proposta em dolar aparece em dolar e diz que nao ha conversao"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
+    "name": "comparativo com moedas diferentes marca so a linha estrangeira"
+   },
+   {
     "file": "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx",
     "name": "RankingCotacoes - recusar proposta"
    },
@@ -76652,6 +76693,26 @@
    {
     "file": "src/components/compras/__tests__/solicitacaoCardBotoesDestino.test.tsx",
     "name": "%s: nenhum botao de acao do status fica sem handler"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx",
+    "name": "SolicitacaoCard - origem da demanda"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx",
+    "name": "solicitacao digitada aqui aparece como Manual"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx",
+    "name": "pedido vindo do Champions mostra a origem, o SKU e os ids de rastreio"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx",
+    "name": "O.S. do Promo Design mostra a origem e a referencia da O.S."
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx",
+    "name": "origem nova sem rotulo aparece crua em vez de sumir"
    },
    {
     "file": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
@@ -91486,6 +91547,26 @@
     "name": "mostra o estado vazio quando a busca nao encontra nada"
    },
    {
+    "file": "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx",
+    "name": "aviso de moeda na tela de cotacao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx",
+    "name": "tudo em real nao mostra aviso"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx",
+    "name": "proposta em dolar junto com real avisa que o comparativo nao converte"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx",
+    "name": "todas em euro avisam sem falar em mistura"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx",
+    "name": "currency vazia cai na coluna legada moeda"
+   },
+   {
     "file": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
     "name": "motivoBloqueioCotacao"
    },
@@ -91708,6 +91789,10 @@
    {
     "file": "src/pages/cotacao/__tests__/cotacaoHelpers.test.ts",
     "name": "maps selecionada flag"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoHelpers.test.ts",
+    "name": "leva a moeda da proposta para a tela (currency, com a legada moeda de reserva)"
    },
    {
     "file": "src/pages/cotacao/__tests__/cotacaoHelpers.test.ts",
@@ -91988,6 +92073,62 @@
    {
     "file": "src/pages/cotacao/__tests__/followUpManualLigacao.test.ts",
     "name": "edge grava notificacao e carimba o follow-up"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "moeda da cotacao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "prefere currency (NOT NULL, com FK para currencies) sobre a coluna legada moeda"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "cai para moeda quando currency vem vazia (linha antiga ou select parcial)"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "sem nenhuma das duas vale o padrao do banco"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "valor fora do formato ISO nao vira moeda"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "diz se a proposta e estrangeira"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "formata na moeda da proposta, nao sempre em real"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "codigo ISO desconhecido o Intl formata com o proprio codigo"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "codigo invalido cai no formato manual em vez de estourar"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "so em real: nenhum aviso"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "moeda misturada avisa que o comparativo soma como se fosse tudo real"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "todas na mesma moeda estrangeira avisa sem falar em mistura"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "mais de uma estrangeira sai em ordem alfabetica"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+    "name": "lista vazia nao avisa nada"
    },
    {
     "file": "src/pages/dashboard/__tests__/ComprasDashboard.vencimento.test.tsx",
@@ -95126,6 +95267,46 @@
     "name": "mostra os KPIs reais para admin"
    },
    {
+    "file": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+    "name": "origem da solicitacao"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+    "name": "traduz os dois valores que a receive-os-sync grava"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+    "name": "origem nula e solicitacao digitada aqui"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+    "name": "origem nova que a tela ainda nao conhece aparece crua, nao some"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+    "name": "diz se a demanda veio de fora"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+    "name": "lista SKU primeiro e depois os ids de rastreio"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+    "name": "external_ref so aparece quando difere do item do Champions"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+    "name": "origem do Promo Design traz so a referencia da O.S."
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+    "name": "nada preenchido nao gera lista"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+    "name": "espaco em volta do valor nao vai para a tela"
+   },
+   {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
     "name": "Solicitacoes - falha de carga nao vira lista vazia (QA 250)"
    },
@@ -95176,6 +95357,14 @@
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
     "name": "maps id correctly"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "leva a origem, o SKU e as referencias externas para o cartao"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "solicitacao manual nao inventa origem nem referencia"
    },
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
@@ -130600,7 +130789,7 @@
   },
   "src/components/compras/RankingCotacoes.tsx": {
    "path": "src/components/compras/RankingCotacoes.tsx",
-   "lines": 482,
+   "lines": 498,
    "exports": [
     "const RankingCotacoes"
    ],
@@ -130763,7 +130952,7 @@
   },
   "src/components/compras/SolicitacaoCard.tsx": {
    "path": "src/components/compras/SolicitacaoCard.tsx",
-   "lines": 445,
+   "lines": 472,
    "exports": [
     "const SolicitacaoCard"
    ],
@@ -132299,6 +132488,19 @@
     "normaliza jsonb do PIM sem quebrar com formato inesperado"
    ]
   },
+  "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx": {
+   "path": "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "doc": "`cotacoes.currency` (NOT NULL, FK para currencies) nunca chegava a tela: o comparativo imprimia tudo com `formatCurrency`, que e BRL fixo. Uma proposta em USD 1.000 aparecia como \"R$ 1.000,00\". Aqui provamos que o ranking mostra a moeda da proposta e marca a linha que nao esta em real.",
+   "tests": [
+    "RankingCotacoes - moeda da proposta",
+    "proposta em real continua em real e sem marca",
+    "sem moeda no view-model vale o padrao do banco (BRL), sem marca",
+    "proposta em dolar aparece em dolar e diz que nao ha conversao",
+    "comparativo com moedas diferentes marca so a linha estrangeira"
+   ]
+  },
   "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx": {
    "path": "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx",
    "lines": 103,
@@ -132370,6 +132572,19 @@
     "AGUARDANDO_PAGAMENTO: View abre a cotacao da solicitacao",
     "%s: nao renderiza botao secundario sem destino",
     "%s: nenhum botao de acao do status fica sem handler"
+   ]
+  },
+  "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx": {
+   "path": "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx",
+   "lines": 88,
+   "is_test": true,
+   "doc": "`solicitacoes.origem_sistema`, `produto_sku`, `champions_pedido_id`, `champions_item_id` e `external_ref` sao gravadas pela edge receive-os-sync e nao tinham nenhuma referencia em `src/`. Aqui provamos que o cartao diz de onde a demanda veio e com que referencia.",
+   "tests": [
+    "SolicitacaoCard - origem da demanda",
+    "solicitacao digitada aqui aparece como Manual",
+    "pedido vindo do Champions mostra a origem, o SKU e os ids de rastreio",
+    "O.S. do Promo Design mostra a origem e a referencia da O.S.",
+    "origem nova sem rotulo aparece crua em vez de sumir"
    ]
   },
   "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx": {
@@ -137754,7 +137969,7 @@
   },
   "src/features/cotacoes/hooks/useCotacoes.ts": {
    "path": "src/features/cotacoes/hooks/useCotacoes.ts",
-   "lines": 376,
+   "lines": 377,
    "exports": [
     "type Cotacao",
     "interface CreateCotacaoInput",
@@ -137804,12 +138019,14 @@
     "cotacoes": [
      "condicao_pagamento",
      "created_at",
+     "currency",
      "desconto_percentual",
      "follow_up_status",
      "fornecedor_id",
      "id",
      "justificativa_selecao",
      "last_follow_up_at",
+     "moeda",
      "numero",
      "observacoes",
      "organization_id",
@@ -137822,6 +138039,7 @@
      "selecionada",
      "solicitacao_id",
      "status",
+     "taxa_conversao",
      "tenant_id",
      "updated_at",
      "validade_proposta",
@@ -139642,7 +139860,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 579,
+   "lines": 580,
    "exports": [
     "type CostCenter",
     "type Solicitacao",
@@ -139708,17 +139926,22 @@
      "aprovador_id",
      "categoria_id",
      "centro_custo",
+     "champions_item_id",
+     "champions_pedido_id",
      "cost_center_id",
      "created_at",
      "data_necessidade",
      "departamento",
      "descricao",
+     "external_ref",
      "fornecedor_id",
      "id",
      "justificativa",
      "numero",
      "organization_id",
+     "origem_sistema",
      "prioridade",
+     "produto_sku",
      "quantidade",
      "solicitante_id",
      "status",
@@ -153940,7 +154163,7 @@
   },
   "src/pages/cotacao/Cotacao.tsx": {
    "path": "src/pages/cotacao/Cotacao.tsx",
-   "lines": 871,
+   "lines": 888,
    "exports": [
     "interface ResumoFollowUpCotacao",
     "function resumoFollowUpDaCotacao"
@@ -153994,7 +154217,7 @@
   },
   "src/pages/cotacao/cotacaoHelpers.ts": {
    "path": "src/pages/cotacao/cotacaoHelpers.ts",
-   "lines": 452,
+   "lines": 464,
    "exports": [
     "interface QuoteAnalysis",
     "function buildQuoteAnalysis",
@@ -154029,9 +154252,11 @@
    "table_cols": {
     "cotacoes": [
      "condicao_pagamento",
+     "currency",
      "fornecedor_id",
      "id",
      "justificativa_selecao",
+     "moeda",
      "numero",
      "organization_id",
      "prazo_entrega",
@@ -154144,6 +154369,38 @@
     "criou notificacao e nao pode carimbar envio que nao aconteceu."
    ]
   },
+  "src/pages/cotacao/moedaDaCotacao.ts": {
+   "path": "src/pages/cotacao/moedaDaCotacao.ts",
+   "lines": 90,
+   "exports": [
+    "const MOEDA_PADRAO",
+    "interface LinhaComMoeda",
+    "function moedaDaCotacao",
+    "function emMoedaEstrangeira",
+    "function formatarNaMoeda",
+    "interface AvisoDeMoeda",
+    "function avisoDeMoedaDasCotacoes"
+   ],
+   "params": [
+    {
+     "name": "MOEDA_PADRAO",
+     "value": "'BRL'"
+    }
+   ]
+  },
+  "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx": {
+   "path": "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx",
+   "lines": 137,
+   "is_test": true,
+   "doc": "`cotacoes.currency` e `cotacoes.moeda` existem em producao desde 20260507204452 e nenhuma tela as lia: o comparativo soma e ordena os valores com `formatCurrency` (BRL fixo). Aqui provamos o aviso que aparece antes do comparativo quando ha proposta em outra moeda.",
+   "tests": [
+    "aviso de moeda na tela de cotacao",
+    "tudo em real nao mostra aviso",
+    "proposta em dolar junto com real avisa que o comparativo nao converte",
+    "todas em euro avisam sem falar em mistura",
+    "currency vazia cai na coluna legada moeda"
+   ]
+  },
   "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts": {
    "path": "src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts",
    "lines": 47,
@@ -154199,7 +154456,7 @@
   },
   "src/pages/cotacao/__tests__/cotacaoHelpers.test.ts": {
    "path": "src/pages/cotacao/__tests__/cotacaoHelpers.test.ts",
-   "lines": 325,
+   "lines": 334,
    "is_test": true,
    "tests": [
     "adaptFornecedoresToLegacy",
@@ -154229,6 +154486,7 @@
     "uses ",
     "maps condicao_pagamento when present",
     "maps selecionada flag",
+    "leva a moeda da proposta para a tela (currency, com a legada moeda de reserva)",
     "defaults numeric fields to 0 when null",
     "maps score fields",
     "maps multiple rows",
@@ -154367,6 +154625,27 @@
    ],
    "side_effects": [
     "invoke("
+   ]
+  },
+  "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts": {
+   "path": "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+   "lines": 91,
+   "is_test": true,
+   "tests": [
+    "moeda da cotacao",
+    "prefere currency (NOT NULL, com FK para currencies) sobre a coluna legada moeda",
+    "cai para moeda quando currency vem vazia (linha antiga ou select parcial)",
+    "sem nenhuma das duas vale o padrao do banco",
+    "valor fora do formato ISO nao vira moeda",
+    "diz se a proposta e estrangeira",
+    "formata na moeda da proposta, nao sempre em real",
+    "codigo ISO desconhecido o Intl formata com o proprio codigo",
+    "codigo invalido cai no formato manual em vez de estourar",
+    "so em real: nenhum aviso",
+    "moeda misturada avisa que o comparativo soma como se fosse tudo real",
+    "todas na mesma moeda estrangeira avisa sem falar em mistura",
+    "mais de uma estrangeira sai em ordem alfabetica",
+    "lista vazia nao avisa nada"
    ]
   },
   "src/pages/dashboard/ComprasDashboard.tsx": {
@@ -158771,9 +159050,33 @@
     "// ao SQL com `gte/lte` apagaria 97% da lista."
    ]
   },
+  "src/pages/solicitacoes/origemDaSolicitacao.ts": {
+   "path": "src/pages/solicitacoes/origemDaSolicitacao.ts",
+   "lines": 101,
+   "exports": [
+    "const ORIGENS",
+    "const ORIGENS_CURTAS",
+    "const ORIGEM_MANUAL",
+    "interface LinhaComOrigem",
+    "function rotuloDaOrigem",
+    "function rotuloCurtoDaOrigem",
+    "function veioDeFora",
+    "interface ReferenciaExterna",
+    "function referenciasDaOrigem"
+   ],
+   "params": [
+    {
+     "name": "ORIGEM_MANUAL",
+     "value": "'Manual'"
+    }
+   ],
+   "rule_comments": [
+    "Mesma regra, versao curta para etiqueta. */"
+   ]
+  },
   "src/pages/solicitacoes/solicitacoesHelpers.ts": {
    "path": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-   "lines": 220,
+   "lines": 224,
    "exports": [
     "const mapDbStatusToLegacy",
     "const mapLegacyStatusToDb",
@@ -158825,6 +159128,23 @@
     "/** Janela de urgencia: ate 90 dias de folga cai de 100% para 0% do eixo. */"
    ]
   },
+  "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts": {
+   "path": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "tests": [
+    "origem da solicitacao",
+    "traduz os dois valores que a receive-os-sync grava",
+    "origem nula e solicitacao digitada aqui",
+    "origem nova que a tela ainda nao conhece aparece crua, nao some",
+    "diz se a demanda veio de fora",
+    "lista SKU primeiro e depois os ids de rastreio",
+    "external_ref so aparece quando difere do item do Champions",
+    "origem do Promo Design traz so a referencia da O.S.",
+    "nada preenchido nao gera lista",
+    "espaco em volta do valor nao vai para a tela"
+   ]
+  },
   "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
    "lines": 157,
@@ -158843,7 +159163,7 @@
   },
   "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
-   "lines": 362,
+   "lines": 388,
    "is_test": true,
    "tables": [
     {
@@ -158859,6 +159179,8 @@
     "defaults to pendente for unknown legacy status",
     "adaptToLegacyFormat",
     "maps id correctly",
+    "leva a origem, o SKU e as referencias externas para o cartao",
+    "solicitacao manual nao inventa origem nem referencia",
     "uses numero as itemNumber",
     "uses first 8 chars of id as itemNumber when numero is null",
     "maps departamento to empresa",
@@ -161043,7 +161365,7 @@
   },
   "src/types/legacyTypes.ts": {
    "path": "src/types/legacyTypes.ts",
-   "lines": 120,
+   "lines": 126,
    "exports": [
     "interface LegacySolicitacao",
     "interface LegacyCotacao",
@@ -172688,10 +173010,43 @@
   }
  },
  "git": {
-  "sha": "356fb9ca0ca5570efb705a6beddbf65b32e11dca",
+  "sha": "59361c56555a548a1bbceb700eefaf7f2d81f0fc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "59361c5",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(solicitacoes): dizer de onde a demanda veio e com que referencia (#1288)",
+    "files": [
+     "src/components/compras/SolicitacaoCard.tsx",
+     "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
+     "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+     "src/pages/solicitacoes/origemDaSolicitacao.ts",
+     "src/pages/solicitacoes/solicitacoesHelpers.ts",
+     "src/types/legacyTypes.ts"
+    ]
+   },
+   {
+    "sha": "bc28a0a",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(cotacao): proposta em moeda estrangeira deixa de ser lida como real (#1287)",
+    "files": [
+     "src/components/compras/RankingCotacoes.tsx",
+     "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
+     "src/features/cotacoes/hooks/useCotacoes.ts",
+     "src/pages/cotacao/Cotacao.tsx",
+     "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx",
+     "src/pages/cotacao/__tests__/cotacaoHelpers.test.ts",
+     "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
+     "src/pages/cotacao/cotacaoHelpers.ts",
+     "src/pages/cotacao/moedaDaCotacao.ts"
+    ]
+   },
    {
     "sha": "356fb9c",
     "date": "2026-12-17",
@@ -173088,39 +173443,32 @@
      "src/hooks/useProdutoPersonalizacoes.ts",
      "src/pages/catalogo-produtos/CatalogoProdutos.tsx"
     ]
-   },
-   {
-    "sha": "dfeb597",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "chore(ui): remove 7 arquivos orfaos que nenhuma linha do app alcanca (#1256)",
-    "files": [
-     "docs/pendencias/_indice.md",
-     "docs/pendencias/orfaos-src-2026-12-17.md",
-     "src/components/atoms/Atom.tsx",
-     "src/components/atoms/PreloadLink.tsx",
-     "src/components/molecules/Molecule.tsx",
-     "src/components/organisms/Organism.tsx",
-     "src/components/ui/form.tsx",
-     "src/components/ui/kbd.tsx",
-     "src/components/ui/sidebar.tsx"
-    ]
-   },
-   {
-    "sha": "0c1dae6",
-    "date": "2026-12-16",
-    "author": "adm01-debug",
-    "subject": "fix(pedidos): monta o estado vazio que estava importado e nunca usado (#1252)",
-    "files": [
-     "src/pages/pedidos/Pedidos.tsx",
-     "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
     3
+   ],
+   [
+    "src/components/compras/SolicitacaoCard.tsx",
+    2
+   ],
+   [
+    "src/components/compras/RankingCotacoes.tsx",
+    2
+   ],
+   [
+    "src/features/cotacoes/hooks/useCotacoes.ts",
+    2
+   ],
+   [
+    "src/pages/cotacao/Cotacao.tsx",
+    2
+   ],
+   [
+    "src/pages/cotacao/cotacaoHelpers.ts",
+    2
    ],
    [
     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
@@ -173147,55 +173495,35 @@
     2
    ],
    [
-    "supabase/migrations/20261220180000_fx_convert_volta_ao_front.sql",
+    "src/components/compras/__tests__/solicitacaoCardOrigem.test.tsx",
     1
    ],
    [
-    "supabase/rollbacks/20261220180000_revert_fx_convert_volta_ao_front.sql",
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     1
    ],
    [
-    "supabase/tests/sql/fx_convert_execute.sh",
+    "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
     1
    ],
    [
-    "supabase/tests/sql/fx_convert_execute.stub.sql",
+    "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
     1
    ],
    [
-    "supabase/tests/sql/fx_convert_execute.test.sql",
+    "src/pages/solicitacoes/origemDaSolicitacao.ts",
     1
    ],
    [
-    "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
+    "src/pages/solicitacoes/solicitacoesHelpers.ts",
     1
    ],
    [
-    "src/components/pedidos/__tests__/detalhesDaOcorrencia.test.ts",
+    "src/types/legacyTypes.ts",
     1
    ],
    [
-    "src/components/pedidos/__tests__/ocorrenciasFornecedorPedido.test.tsx",
-    1
-   ],
-   [
-    "src/components/pedidos/detalhesDaOcorrencia.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/usePedidoOcorrencias.ts",
-    1
-   ],
-   [
-    "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
-    1
-   ],
-   [
-    "src/components/pedidos/__tests__/comprovantesPagamentoPedido.test.tsx",
+    "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
     1
    ]
   ]

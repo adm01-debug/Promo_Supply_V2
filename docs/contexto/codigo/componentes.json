@@ -1508,7 +1508,7 @@
     "RankingCotacoes"
    ],
    "export_default": null,
-   "linhas": 482,
+   "linhas": 498,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1640,7 +1640,7 @@
     "SolicitacaoCard"
    ],
    "export_default": null,
-   "linhas": 445,
+   "linhas": 472,
    "dominio": "components/compras",
    "hooks_locais": [
     "useHapticFeedback"
@@ -5370,7 +5370,7 @@
     "ResumoFollowUpCotacao"
    ],
    "export_default": "Cotacao",
-   "linhas": 871,
+   "linhas": 888,
    "dominio": "pages/cotacao",
    "hooks_locais": [
     "useAuth",

@@ -738,7 +738,8 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/slider.tsx",
    "src/components/ui/textarea.tsx",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/pages/cotacao/moedaDaCotacao.ts"
   ],
   "src/components/compras/RiskHeatMap.tsx": [
    "src/components/ui/badge.tsx",
@@ -802,6 +803,7 @@
    "src/features/solicitacoes/fluxoAprovacao.ts",
    "src/hooks/useMobileGestures.ts",
    "src/lib/utils.ts",
+   "src/pages/solicitacoes/origemDaSolicitacao.ts",
    "src/types/legacyTypes.ts"
   ],
   "src/components/compras/SolicitacaoKanban.tsx": [
@@ -3517,7 +3519,8 @@
    "src/pages/cotacao/CotacoesExpiradasPanel.tsx",
    "src/pages/cotacao/CotacoesRejeitadasPanel.tsx",
    "src/pages/cotacao/cotacaoHelpers.ts",
-   "src/pages/cotacao/followUpManual.ts"
+   "src/pages/cotacao/followUpManual.ts",
+   "src/pages/cotacao/moedaDaCotacao.ts"
   ],
   "src/pages/cotacao/CotacoesExpiradasPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -3537,7 +3540,8 @@
   "src/pages/cotacao/cotacaoHelpers.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/dbMapping.ts",
-   "src/lib/utils.ts"
+   "src/lib/utils.ts",
+   "src/pages/cotacao/moedaDaCotacao.ts"
   ],
   "src/pages/dashboard/ComprasDashboard.tsx": [
    "src/components/atoms/EliteButton.tsx",
@@ -4264,6 +4268,7 @@
   "src/pages/solicitacoes/solicitacoesHelpers.ts": [
    "src/features/solicitacoes/index.ts",
    "src/lib/dbMapping.ts",
+   "src/pages/solicitacoes/origemDaSolicitacao.ts",
    "src/types/legacyTypes.ts"
   ],
   "src/pages/sourcing/AuctionRoom.tsx": [
