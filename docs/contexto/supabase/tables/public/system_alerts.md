@@ -64,8 +64,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(auth.uid(), 'admin'::app_role) AND (((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR (tenant_id IS NULL)))` |
-| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) AND (((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR (tenant_id IS NULL)))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR (tenant_id IS NULL)))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) AND (((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR (tenant_id IS NULL)))` |
 
 ### `Users view tenant alerts via verified mapping`
 
@@ -74,7 +74,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR ((tenant_id IS NULL) AND has_role(auth.uid(), 'admin'::app_role)))` |
+| USING | `(((tenant_id IS NOT NULL) AND tenant_in_my_group(tenant_id)) OR ((tenant_id IS NULL) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)))` |
 | WITH CHECK |  |
 
 

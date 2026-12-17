@@ -1,5 +1,7 @@
 # public.evento_publicacao_falha
 
+> Evento publicado que nao achou destino ativo (motivo sem_destino) ou falhou ao ser enfileirado. RLS sem policy de proposito: so service_role; a contagem aparece na coluna sem_destino de evento_fila_saude e no painel Fila de eventos.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

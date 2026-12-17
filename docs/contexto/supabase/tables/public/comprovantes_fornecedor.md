@@ -76,6 +76,7 @@
 | comprovantes_fornecedor_pedido_idx | btree | pedido_id | não | sim |  | `CREATE INDEX comprovantes_fornecedor_pedido_idx ON public.comprovantes_fornecedor USING btree (pedido_id)` |
 | comprovantes_fornecedor_pendentes_idx | btree | tenant_id | não | sim | `(envio_status = 'pendente_envio'::text)` | `CREATE INDEX comprovantes_fornecedor_pendentes_idx ON public.comprovantes_fornecedor USING btree (tenant_id) WHERE (envio_status = 'pendente_envio'::text)` |
 | comprovantes_fornecedor_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX comprovantes_fornecedor_pkey ON public.comprovantes_fornecedor USING btree (id)` |
+| idx_comprovantes_fornecedor_pagamento | btree | pagamento_id | não | sim |  | `CREATE INDEX idx_comprovantes_fornecedor_pagamento ON public.comprovantes_fornecedor USING btree (pagamento_id)` |
 
 
 ## Policies (RLS)
@@ -87,7 +88,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'finance'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'finance'::app_role))` |
 | WITH CHECK |  |
 
 ### `comprovantes_fornecedor_marcar_enviado`
@@ -97,8 +98,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'admin'::app_role))` |
-| WITH CHECK | `(has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'admin'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
 
 ### `tenant_isolation_comprovantes_fornecedor`
 

@@ -1,36 +1,36 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 809,
- "arestas": 3580,
+ "nos": 810,
+ "arestas": 3603,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 254
+   "importado_por": 249
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 205
+   "importado_por": 207
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 200
+   "importado_por": 204
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 191
+   "importado_por": 195
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 189
+   "importado_por": 192
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
-   "importado_por": 122
+   "importado_por": 124
   },
   {
    "arquivo": "src/features/auth/index.ts",
-   "importado_por": 118
+   "importado_por": 119
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -38,18 +38,18 @@
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 88
+   "importado_por": 90
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 76
-  },
-  {
-   "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 72
+   "importado_por": 77
   },
   {
    "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 73
+  },
+  {
+   "arquivo": "src/components/ui/label.tsx",
    "importado_por": 71
   },
   {
@@ -58,7 +58,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 61
+   "importado_por": 63
   },
   {
    "arquivo": "supabase/functions/_shared/security.ts",
@@ -66,7 +66,7 @@
   },
   {
    "arquivo": "src/components/ui/alert.tsx",
-   "importado_por": 40
+   "importado_por": 42
   },
   {
    "arquivo": "supabase/functions/_shared/http.ts",
@@ -89,11 +89,11 @@
    "importado_por": 31
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/integrations/supabase/types.ts",
    "importado_por": 31
   },
   {
-   "arquivo": "src/integrations/supabase/types.ts",
+   "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 30
   },
   {
@@ -102,7 +102,7 @@
   },
   {
    "arquivo": "src/components/ui/separator.tsx",
-   "importado_por": 23
+   "importado_por": 22
   },
   {
    "arquivo": "src/components/ui/switch.tsx",
@@ -117,6 +117,10 @@
    "importado_por": 19
   },
   {
+   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "importado_por": 17
+  },
+  {
    "arquivo": "src/hooks/usePurchaseHistory.ts",
    "importado_por": 17
   },
@@ -126,10 +130,6 @@
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 16
-  },
-  {
-   "arquivo": "src/components/ui/dropdown-menu.tsx",
    "importado_por": 16
   },
   {
@@ -195,15 +195,10 @@
  "orfaos": [
   "public/push-handler.js",
   "src/components/animations/MotionComponents.tsx",
-  "src/components/atoms/PreloadLink.tsx",
   "src/components/compras/MainLayout.tsx",
   "src/components/molecules/EliteFormField.tsx",
-  "src/components/organisms/Organism.tsx",
   "src/components/ui/chart.tsx",
-  "src/components/ui/form.tsx",
   "src/components/ui/indicators/ProgressAndTrend.tsx",
-  "src/components/ui/kbd.tsx",
-  "src/components/ui/sidebar.tsx",
   "src/hooks/useBulkOperations.ts",
   "src/hooks/useFormDataProtection.ts"
  ],
@@ -216,12 +211,12 @@
   {
    "modulo": "components/ui",
    "depende_de": 2,
-   "importado_por": 61
+   "importado_por": 62
   },
   {
    "modulo": "hooks",
    "depende_de": 12,
-   "importado_por": 45
+   "importado_por": 46
   },
   {
    "modulo": "integrations/supabase",
@@ -256,15 +251,15 @@
   {
    "modulo": "components/atoms",
    "depende_de": 2,
-   "importado_por": 14
-  },
-  {
-   "modulo": "pages/cotacao",
-   "depende_de": 12,
-   "importado_por": 2
+   "importado_por": 13
   },
   {
    "modulo": "pages/solicitacoes",
+   "depende_de": 13,
+   "importado_por": 2
+  },
+  {
+   "modulo": "pages/cotacao",
    "depende_de": 12,
    "importado_por": 2
   },
@@ -274,19 +269,19 @@
    "importado_por": 6
   },
   {
-   "modulo": "components/organisms",
-   "depende_de": 2,
-   "importado_por": 10
-  },
-  {
    "modulo": "pages/acompanhamento",
-   "depende_de": 9,
+   "depende_de": 10,
    "importado_por": 3
   },
   {
    "modulo": "pages/pagamentos",
    "depende_de": 10,
    "importado_por": 2
+  },
+  {
+   "modulo": "components/organisms",
+   "depende_de": 1,
+   "importado_por": 10
   },
   {
    "modulo": "features/empresas",

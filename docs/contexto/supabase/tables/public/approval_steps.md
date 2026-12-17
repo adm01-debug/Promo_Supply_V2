@@ -77,7 +77,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
 
 ### `Users can view assigned steps or admin`
 
@@ -86,7 +86,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((auth.uid() = aprovador_id) OR (auth.uid() = aprovador_efetivo_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
+| USING | `((( SELECT auth.uid() AS uid) = aprovador_id) OR (( SELECT auth.uid() AS uid) = aprovador_efetivo_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
 | WITH CHECK |  |
 
 ### `approval_steps_aprovador_decide_etapa`
@@ -96,8 +96,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((status = 'pending'::text) AND ((auth.uid() = aprovador_id) OR (auth.uid() = aprovador_efetivo_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)))` |
-| WITH CHECK | `((status = ANY (ARRAY['approved'::text, 'rejected'::text])) AND aprovador_pode_decidir_etapa(workflow_id, etapa, status, aprovador_id, aprovador_efetivo_id, auth.uid()))` |
+| USING | `((status = 'pending'::text) AND ((( SELECT auth.uid() AS uid) = aprovador_id) OR (( SELECT auth.uid() AS uid) = aprovador_efetivo_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)))` |
+| WITH CHECK | `((status = ANY (ARRAY['approved'::text, 'rejected'::text])) AND aprovador_pode_decidir_etapa(workflow_id, etapa, status, aprovador_id, aprovador_efetivo_id, ( SELECT auth.uid() AS uid)))` |
 
 ### `approval_steps_escrita_admin_coord`
 
@@ -106,8 +106,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
-| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
 
 ### `approval_steps_insert_workflow_proprio`
 
@@ -117,7 +117,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(EXISTS ( SELECT 1    FROM (approval_workflows w      JOIN solicitacoes s ON ((s.id = w.solicitacao_id)))   WHERE ((w.id = approval_steps.workflow_id) AND (s.solicitante_id = auth.uid()))))` |
+| WITH CHECK | `(EXISTS ( SELECT 1    FROM (approval_workflows w      JOIN solicitacoes s ON ((s.id = w.solicitacao_id)))   WHERE ((w.id = approval_steps.workflow_id) AND (s.solicitante_id = ( SELECT auth.uid() AS uid)))))` |
 
 ### `approval_steps_select_grupo`
 

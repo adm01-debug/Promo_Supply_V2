@@ -116,7 +116,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `has_role(auth.uid(), 'admin'::app_role)` |
+| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | WITH CHECK |  |
 
 ### `Tenant isolation for solicitacoes`
@@ -126,7 +126,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `(organization_id IN ( SELECT user_organizations.organization_id    FROM user_organizations   WHERE (user_organizations.user_id = auth.uid())))` |
+| USING | `(organization_id IN ( SELECT user_organizations.organization_id    FROM user_organizations   WHERE (user_organizations.user_id = ( SELECT auth.uid() AS uid))))` |
 | WITH CHECK |  |
 
 ### `Users can create requests`
@@ -137,7 +137,7 @@
 | tipo | PERMISSIVE |
 | roles | public |
 | USING |  |
-| WITH CHECK | `(auth.uid() = solicitante_id)` |
+| WITH CHECK | `(( SELECT auth.uid() AS uid) = solicitante_id)` |
 
 ### `Users can view their own requests`
 
@@ -146,7 +146,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `((auth.uid() = solicitante_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
+| USING | `((( SELECT auth.uid() AS uid) = solicitante_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
 | WITH CHECK |  |
 
 ### `solicitacoes_select_grupo`
@@ -166,8 +166,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
-| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
 
 ### `solicitacoes_update_comprador_gera_ordem`
 
@@ -176,8 +176,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(auth.uid(), 'buyer'::app_role) AND (status = 'aprovada'::text))` |
-| WITH CHECK | `(has_role(auth.uid(), 'buyer'::app_role) AND (status = 'em_andamento'::text))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role) AND (status = 'aprovada'::text))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role) AND (status = 'em_andamento'::text))` |
 
 ### `solicitacoes_update_proprias_nao_aprovadas`
 
@@ -186,8 +186,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((solicitante_id = auth.uid()) AND (status = ANY (ARRAY['pendente'::text, 'rejeitada'::text])))` |
-| WITH CHECK | `((solicitante_id = auth.uid()) AND (status = ANY (ARRAY['pendente'::text, 'cancelada'::text])))` |
+| USING | `((solicitante_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['pendente'::text, 'rejeitada'::text])))` |
+| WITH CHECK | `((solicitante_id = ( SELECT auth.uid() AS uid)) AND (status = ANY (ARRAY['pendente'::text, 'cancelada'::text])))` |
 
 ### `tenant_isolation_solicitacoes`
 

@@ -72,8 +72,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((auth.uid() IS NOT NULL) AND (status = ANY (ARRAY['pending'::text, 'expired'::text])))` |
-| WITH CHECK | `((auth.uid() IS NOT NULL) AND (status = ANY (ARRAY['pending'::text, 'rejected'::text])) AND (signed_at IS NULL))` |
+| USING | `((( SELECT auth.uid() AS uid) IS NOT NULL) AND (status = ANY (ARRAY['pending'::text, 'expired'::text])))` |
+| WITH CHECK | `((( SELECT auth.uid() AS uid) IS NOT NULL) AND (status = ANY (ARRAY['pending'::text, 'rejected'::text])) AND (signed_at IS NULL))` |
 
 ### `assinatura_cria_solicitacao`
 
@@ -83,7 +83,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `((auth.uid() IS NOT NULL) AND (requested_by = auth.uid()) AND (status = 'pending'::text) AND (signed_at IS NULL))` |
+| WITH CHECK | `((( SELECT auth.uid() AS uid) IS NOT NULL) AND (requested_by = ( SELECT auth.uid() AS uid)) AND (status = 'pending'::text) AND (signed_at IS NULL))` |
 
 ### `assinatura_leitura_autenticada_requests`
 
@@ -92,7 +92,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `(auth.uid() IS NOT NULL)` |
+| USING | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
 | WITH CHECK |  |
 
 ### `tenant_isolation_signature_requests`

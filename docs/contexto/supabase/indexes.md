@@ -21,6 +21,7 @@ Uso e tamanho em `stats.md`.
 | public.approval_delegations | approval_delegations_no_overlap | gist | delegante_id, tenant_id | não | sim | `(ativo = true)` |
 | public.approval_delegations | approval_delegations_pkey | btree | id | sim | sim |  |
 | public.approval_delegations | idx_approval_delegations_delegado_id | btree | delegado_id | não | sim |  |
+| public.approval_delegations | idx_approval_delegations_delegante | btree | delegante_id | não | sim |  |
 | public.approval_delegations | idx_approval_delegations_org | btree | organization_id | não | sim |  |
 | public.approval_delegations | idx_approval_delegations_tenant_id | btree | tenant_id | não | sim |  |
 | public.approval_history | approval_history_pkey | btree | id | sim | sim |  |
@@ -92,6 +93,7 @@ Uso e tamanho em `stats.md`.
 | public.comprovantes_fornecedor | comprovantes_fornecedor_pedido_idx | btree | pedido_id | não | sim |  |
 | public.comprovantes_fornecedor | comprovantes_fornecedor_pendentes_idx | btree | tenant_id | não | sim | `(envio_status = 'pendente_envio'::text)` |
 | public.comprovantes_fornecedor | comprovantes_fornecedor_pkey | btree | id | sim | sim |  |
+| public.comprovantes_fornecedor | idx_comprovantes_fornecedor_pagamento | btree | pagamento_id | não | sim |  |
 | public.contact_notes | contact_notes_pkey | btree | id | sim | sim |  |
 | public.contact_notes | idx_contact_notes_author_id | btree | author_id | não | sim |  |
 | public.contact_notes | idx_contact_notes_contact_id | btree | contact_id | não | sim |  |
@@ -275,6 +277,7 @@ Uso e tamanho em `stats.md`.
 | public.outbox | outbox_pkey | btree | evento_id | sim | sim |  |
 | public.outbox | outbox_tipo_chave_idx | btree | tipo, chave_unica | sim | sim | `(chave_unica IS NOT NULL)` |
 | public.outbox | outbox_tipo_idx | btree | tipo, ocorrido_em | não | sim |  |
+| public.outbox_entregas | idx_outbox_entregas_destino | btree | destino | não | sim |  |
 | public.outbox_entregas | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  |
 | public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.pagamentos | idx_pagamentos_aprovador_id | btree | aprovador_id | não | sim |  |
@@ -307,6 +310,7 @@ Uso e tamanho em `stats.md`.
 | public.pedido_itens | idx_pedido_itens_unspsc | btree | unspsc_code | não | sim |  |
 | public.pedido_itens | pedido_itens_pkey | btree | id | sim | sim |  |
 | public.pedido_ocorrencias | idx_pedido_ocorrencias_abertas | btree | pedido_id | não | sim | `(resolvida_em IS NULL)` |
+| public.pedido_ocorrencias | idx_pedido_ocorrencias_pedido | btree | pedido_id | não | sim |  |
 | public.pedido_ocorrencias | idx_pedido_ocorrencias_tenant_recentes | btree | tenant_id, aberta_em | não | sim |  |
 | public.pedido_ocorrencias | pedido_ocorrencias_idempotente | btree | tenant_id, origem, ocorrencia_id | sim | sim |  |
 | public.pedido_ocorrencias | pedido_ocorrencias_pkey | btree | id | sim | sim |  |
@@ -331,6 +335,7 @@ Uso e tamanho em `stats.md`.
 | public.produto_fornecedores | idx_produto_fornecedores_fornecedor_id | btree | fornecedor_id | não | sim |  |
 | public.produto_fornecedores | produto_fornecedores_pkey | btree | id | sim | sim |  |
 | public.produto_fornecedores | produto_fornecedores_produto_id_fornecedor_id_key | btree | produto_id, fornecedor_id | sim | sim |  |
+| public.produto_personalizacoes | idx_produto_personalizacoes_organization | btree | organization_id | não | sim |  |
 | public.produto_personalizacoes | idx_produto_personalizacoes_produto | btree | produto_id | não | sim |  |
 | public.produto_personalizacoes | produto_personalizacoes_pkey | btree | id | sim | sim |  |
 | public.produto_personalizacoes | uq_produto_personalizacoes_tecnica | btree | produto_id, gifts_technique_id | sim | sim | `(gifts_technique_id IS NOT NULL)` |
@@ -338,6 +343,7 @@ Uso e tamanho em `stats.md`.
 | public.produtos | idx_produtos_cnae | btree | codigo_cnae | não | sim |  |
 | public.produtos | idx_produtos_fornecedor_preferencial_id | btree | fornecedor_preferencial_id | não | sim |  |
 | public.produtos | idx_produtos_org_ativo_nome | btree | organization_id, ativo, nome | não | sim |  |
+| public.produtos | idx_produtos_org_nome | btree | organization_id, nome | não | sim |  |
 | public.produtos | idx_produtos_unspsc | btree | codigo_unspsc | não | sim |  |
 | public.produtos | produtos_pkey | btree | id | sim | sim |  |
 | public.produtos | uq_produtos_organization_gifts | btree | organization_id, gifts_product_id | sim | sim | `(gifts_product_id IS NOT NULL)` |

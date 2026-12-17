@@ -200,49 +200,6 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/components/ui/form.tsx",
-   "hooks_exportados": [
-    "useFormField"
-   ],
-   "linhas": 130,
-   "dominio": "components/ui",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useContext",
-    "useFormContext",
-    "useId"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/components/ui/sidebar.tsx",
-   "hooks_exportados": [
-    "useSidebar"
-   ],
-   "linhas": 638,
-   "dominio": "components/ui",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useContext",
-    "useEffect",
-    "useIsMobile",
-    "useMemo",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/components/ui/undo-toast.tsx",
    "hooks_exportados": [
     "useUndoToast"
@@ -335,7 +292,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 113,
+   "usado_por": 114,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -701,14 +658,13 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 9,
    "usado_por_arquivos": [
     "src/components/fornecedores/FornecedorMobileCard.tsx",
     "src/components/mobile/BottomNavigation.tsx",
     "src/components/mobile/MobileRefreshWrapper.tsx",
     "src/components/mobile/SwipeableListItem.tsx",
     "src/components/onboarding/OnboardingTour.tsx",
-    "src/components/ui/sidebar.tsx",
     "src/features/layout/components/MainLayout.tsx",
     "src/pages/fornecedores/Fornecedores.tsx",
     "src/pages/pagamentos/Pagamentos.tsx",
@@ -2145,6 +2101,28 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useProdutoPersonalizacoes.ts",
+   "hooks_exportados": [
+    "useProdutoPersonalizacoes"
+   ],
+   "linhas": 44,
+   "dominio": "hooks",
+   "tabelas": [
+    "produto_personalizacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/ProdutoPersonalizacoes.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useProdutos.ts",
    "hooks_exportados": [
     "useProdutos"
@@ -2319,6 +2297,33 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useSavedFilters.ts",
+   "hooks_exportados": [
+    "useSavedFilters"
+   ],
+   "linhas": 181,
+   "dominio": "hooks",
+   "tabelas": [
+    "saved_filters"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMemo",
+    "useQuery",
+    "useQueryClient",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/filtros/SavedFiltersMenu.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useScrollRestoration.ts",
    "hooks_exportados": [
     "useScrollRestoration"
@@ -2487,7 +2492,7 @@
     "useFornecedoresParaConvite",
     "useSourcingWorkflow"
    ],
-   "linhas": 456,
+   "linhas": 460,
    "dominio": "hooks",
    "tabelas": [
     "auction_bids",
@@ -2514,7 +2519,7 @@
     "src/pages/sourcing/RFxDetails.tsx",
     "src/pages/sourcing/RegistrarPropostaDialog.tsx"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/hooks/useSpotIntegration.ts",

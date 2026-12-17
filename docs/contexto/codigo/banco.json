@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 529,
+ "migrations": 533,
  "seeds": [],
  "avisos": [
-  "83 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "84 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -171,6 +171,10 @@
   "_invoke_sincronizar_singu",
   "_invoke_spot_sync",
   "_invoke_xbz_sync",
+  "admin_fila_eventos_reenfileirar",
+  "admin_fila_eventos_saude",
+  "admin_fila_eventos_travadas",
+  "admin_outbox_reenfileirar",
   "admin_scan_runs_sla_status",
   "alert_on_outbox_dead",
   "alert_subscribers_for",
@@ -2551,6 +2555,11 @@
     {
      "nome": "idx_approval_delegations_delegado_id",
      "colunas": "delegado_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_approval_delegations_delegante",
+     "colunas": "delegante_id",
      "unico": false
     },
     {
@@ -4948,6 +4957,11 @@
      "nome": "comprovantes_fornecedor_pendentes_idx",
      "colunas": "tenant_id",
      "unico": false
+    },
+    {
+     "nome": "idx_comprovantes_fornecedor_pagamento",
+     "colunas": "pagamento_id",
+     "unico": false
     }
    ],
    "fks": [
@@ -7231,11 +7245,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "department_budgets": {
    "colunas": {
@@ -10627,7 +10641,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "process-outbox"
    ],
@@ -12331,6 +12345,11 @@
    "policies": [],
    "indices": [
     {
+     "nome": "idx_outbox_entregas_destino",
+     "colunas": "destino",
+     "unico": false
+    },
+    {
      "nome": "outbox_entregas_vez_idx",
      "colunas": "proxima_tentativa_em",
      "unico": false
@@ -13375,6 +13394,11 @@
      "unico": false
     },
     {
+     "nome": "idx_pedido_ocorrencias_pedido",
+     "colunas": "pedido_id",
+     "unico": false
+    },
+    {
      "nome": "idx_pedido_ocorrencias_tenant_recentes",
      "colunas": "tenant_id, aberta_em DESC",
      "unico": false
@@ -14287,6 +14311,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_produto_personalizacoes_organization",
+     "colunas": "organization_id",
+     "unico": false
+    },
+    {
      "nome": "idx_produto_personalizacoes_produto",
      "colunas": "produto_id",
      "unico": false
@@ -14326,13 +14355,13 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_update_produto_personalizacoes_updated_at"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "produtos": {
    "colunas": {
@@ -16385,14 +16414,14 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trigger_saved_filters_updated_at",
     "trigger_single_default_filter"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "savings_tracker": {
    "colunas": {
@@ -20788,11 +20817,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "telemetry_logs": {
    "colunas": {
@@ -21022,11 +21051,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "tenants": {
    "colunas": {

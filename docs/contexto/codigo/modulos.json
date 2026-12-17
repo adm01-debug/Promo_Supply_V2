@@ -72,6 +72,7 @@
     "usePriceHistoryAnalysis",
     "usePriceVariance",
     "useProdutoFornecedores",
+    "useProdutoPersonalizacoes",
     "useProdutos",
     "usePullToRefresh",
     "usePurchaseHistory",
@@ -80,6 +81,7 @@
     "useSLASettings",
     "useSalvarEstrategia",
     "useSalvarFornecedorCategorias",
+    "useSavedFilters",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
     "useSolicitarPagamento",
@@ -149,10 +151,12 @@
     "pedido_ocorrencias",
     "pedidos",
     "produto_fornecedores",
+    "produto_personalizacoes",
     "produtos",
     "profiles",
     "qualification_history",
     "receiving_checklists",
+    "saved_filters",
     "signature_records",
     "signature_requests",
     "solicitacoes",
@@ -370,13 +374,13 @@
   },
   {
    "modulo": "components/atoms",
-   "arquivos": 4,
+   "arquivos": 2,
    "testes": 1,
-   "linhas": 196,
+   "linhas": 131,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 4,
+   "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -394,7 +398,6 @@
    },
    "importado_por_outros_modulos": [
     "components/compras",
-    "components/molecules",
     "pages",
     "pages/acompanhamento",
     "pages/catalogo-produtos",
@@ -413,8 +416,7 @@
     "lib"
    ],
    "pacotes_externos": [
-    "framer-motion",
-    "react-router-dom"
+    "framer-motion"
    ]
   },
   {
@@ -472,15 +474,15 @@
   },
   {
    "modulo": "components/compras",
-   "arquivos": 114,
-   "testes": 75,
-   "linhas": 29766,
+   "arquivos": 115,
+   "testes": 76,
+   "linhas": 29894,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
    ],
    "rotas_http": [],
-   "componentes": 93,
+   "componentes": 94,
    "hooks_locais": [
     "useAccessibility",
     "useAccountFilters",
@@ -555,6 +557,7 @@
     "usePriceHistoryAnalysis",
     "usePriceVariance",
     "useProdutoFornecedores",
+    "useProdutoPersonalizacoes",
     "useProdutos",
     "usePullToRefresh",
     "usePurchaseHistory",
@@ -565,6 +568,7 @@
     "useSLASettings",
     "useSalvarEstrategia",
     "useSalvarFornecedorCategorias",
+    "useSavedFilters",
     "useScrollRestoration",
     "useSessionIdleTimeout",
     "useSidebarBadges",
@@ -653,11 +657,13 @@
     "pedidos",
     "penalty_escalation_config",
     "produto_fornecedores",
+    "produto_personalizacoes",
     "produtos",
     "profiles",
     "push_subscriptions",
     "qualification_history",
     "receiving_checklists",
+    "saved_filters",
     "signature_records",
     "signature_requests",
     "solicitacoes",
@@ -893,6 +899,66 @@
     "components/ui"
    ],
    "pacotes_externos": []
+  },
+  {
+   "modulo": "components/filtros",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 175,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useSavedFilters"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "security-event",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "saved_filters",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/acompanhamento",
+    "pages/solicitacoes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks"
+   ],
+   "pacotes_externos": [
+    "lucide-react"
+   ]
   },
   {
    "modulo": "components/fornecedores",
@@ -1132,13 +1198,13 @@
   },
   {
    "modulo": "components/molecules",
-   "arquivos": 2,
+   "arquivos": 1,
    "testes": 1,
-   "linhas": 112,
+   "linhas": 90,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 1,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -1154,11 +1220,8 @@
     "tabelas": [],
     "rpcs": []
    },
-   "importado_por_outros_modulos": [
-    "components/organisms"
-   ],
+   "importado_por_outros_modulos": [],
    "depende_de_modulos": [
-    "components/atoms",
     "components/ui",
     "lib"
    ],
@@ -1354,13 +1417,13 @@
   },
   {
    "modulo": "components/organisms",
-   "arquivos": 3,
+   "arquivos": 2,
    "testes": 0,
-   "linhas": 120,
+   "linhas": 92,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 3,
+   "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
@@ -1389,7 +1452,6 @@
     "pages/solicitacoes"
    ],
    "depende_de_modulos": [
-    "components/molecules",
     "lib"
    ],
    "pacotes_externos": [
@@ -1790,22 +1852,19 @@
   },
   {
    "modulo": "components/ui",
-   "arquivos": 60,
+   "arquivos": 57,
    "testes": 7,
-   "linhas": 7508,
+   "linhas": 6717,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 57,
+   "componentes": 54,
    "hooks_locais": [
     "useCelebration",
     "useChartTheme",
-    "useFormField",
     "useHapticFeedback",
-    "useIsMobile",
     "useLongPress",
     "usePullToRefresh",
-    "useSidebar",
     "useSwipeGesture",
     "useToast",
     "useTriggerCelebration",
@@ -1815,8 +1874,6 @@
     "useCelebration",
     "useTriggerCelebration",
     "useChartTheme",
-    "useFormField",
-    "useSidebar",
     "useUndoToast"
    ],
    "edges": [
@@ -1848,6 +1905,7 @@
     "components/compras",
     "components/feedback",
     "components/filters",
+    "components/filtros",
     "components/fornecedores",
     "components/licitacoes",
     "components/mobile",
@@ -1935,7 +1993,6 @@
     "lucide-react",
     "next-themes",
     "react-day-picker",
-    "react-hook-form",
     "react-router-dom",
     "recharts",
     "sonner",
@@ -2343,6 +2400,7 @@
     "usePriceHistoryAnalysis",
     "usePriceVariance",
     "useProdutoFornecedores",
+    "useProdutoPersonalizacoes",
     "useProdutos",
     "usePullToRefresh",
     "usePurchaseHistory",
@@ -2353,6 +2411,7 @@
     "useSLASettings",
     "useSalvarEstrategia",
     "useSalvarFornecedorCategorias",
+    "useSavedFilters",
     "useScrollRestoration",
     "useSessionIdleTimeout",
     "useSidebarBadges",
@@ -2436,11 +2495,13 @@
     "pedido_ocorrencias",
     "pedidos",
     "produto_fornecedores",
+    "produto_personalizacoes",
     "produtos",
     "profiles",
     "push_subscriptions",
     "qualification_history",
     "receiving_checklists",
+    "saved_filters",
     "signature_records",
     "signature_requests",
     "solicitacoes",
@@ -2756,9 +2817,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 80,
+   "arquivos": 82,
    "testes": 0,
-   "linhas": 15301,
+   "linhas": 15530,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2821,6 +2882,7 @@
     "usePrefetch",
     "usePriceVariance",
     "useProdutoFornecedores",
+    "useProdutoPersonalizacoes",
     "useProdutos",
     "usePullToRefresh",
     "usePurchaseHistory",
@@ -2832,6 +2894,7 @@
     "useSalvarFornecedorCategorias",
     "useSalvarProjeto",
     "useSalvarSaving",
+    "useSavedFilters",
     "useSavingsTracker",
     "useSessionIdleTimeout",
     "useSidebarBadges",
@@ -2932,6 +2995,7 @@
     "usePrefetch",
     "usePriceVariance",
     "useProdutoFornecedores",
+    "useProdutoPersonalizacoes",
     "useProdutos",
     "usePurchaseHistory",
     "useRealPushNotifications",
@@ -2939,6 +3003,7 @@
     "useRecentlyViewed",
     "useTrackPageView",
     "useRenderProfiler",
+    "useSavedFilters",
     "useScrollRestoration",
     "useSecurityLogs",
     "useSessionIdleTimeout",
@@ -3021,6 +3086,7 @@
     "pedidos",
     "permissions",
     "produto_fornecedores",
+    "produto_personalizacoes",
     "produtos",
     "profiles",
     "push_subscriptions",
@@ -3028,6 +3094,7 @@
     "qualification_requirements",
     "rate_limit_logs",
     "role_permissions",
+    "saved_filters",
     "savings_tracker",
     "security_logs",
     "solicitacoes",
@@ -3148,6 +3215,7 @@
      "pedidos",
      "permissions",
      "produto_fornecedores",
+     "produto_personalizacoes",
      "produtos",
      "profiles",
      "push_subscriptions",
@@ -3155,6 +3223,7 @@
      "qualification_requirements",
      "rate_limit_logs",
      "role_permissions",
+     "saved_filters",
      "savings_tracker",
      "security_logs",
      "solicitacoes",
@@ -3196,6 +3265,7 @@
     "components",
     "components/admin",
     "components/compras",
+    "components/filtros",
     "components/fornecedores",
     "components/licitacoes",
     "components/mobile",
@@ -3267,7 +3337,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 76,
+   "testes": 77,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3541,6 +3611,7 @@
     "usePriceHistoryAnalysis",
     "usePriceVariance",
     "useProdutoFornecedores",
+    "useProdutoPersonalizacoes",
     "useProdutos",
     "usePullToRefresh",
     "usePurchaseHistory",
@@ -3549,6 +3620,7 @@
     "useSLASettings",
     "useSalvarEstrategia",
     "useSalvarFornecedorCategorias",
+    "useSavedFilters",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
     "useSolicitarPagamento",
@@ -3620,10 +3692,12 @@
     "pedido_ocorrencias",
     "pedidos",
     "produto_fornecedores",
+    "produto_personalizacoes",
     "produtos",
     "profiles",
     "qualification_history",
     "receiving_checklists",
+    "saved_filters",
     "signature_records",
     "signature_requests",
     "solicitacoes",
@@ -3902,7 +3976,7 @@
    "modulo": "pages/acompanhamento",
    "arquivos": 2,
    "testes": 6,
-   "linhas": 1027,
+   "linhas": 1045,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3914,21 +3988,30 @@
     "useFeedback",
     "useFeedbackPreferences",
     "useRealtimeSubscription",
+    "useSavedFilters",
     "useUndoStore"
    ],
    "hooks_definidos": [],
    "edges": [
+    "security-event",
     "telemetry"
    ],
    "tabelas": [
+    "active_sessions",
     "fiscal_documents",
     "fiscal_events",
     "fornecedores",
     "pedidos",
+    "profiles",
+    "saved_filters",
     "solicitacoes",
-    "user_filter_preferences"
+    "user_filter_preferences",
+    "user_roles",
+    "user_tenants"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "current_tenant_id"
+   ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
@@ -3939,7 +4022,9 @@
     "ENABLE_ANALYTICS",
     "ENABLE_DEBUG"
    ],
-   "papeis": [],
+   "papeis": [
+    "admin"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [
@@ -3959,6 +4044,7 @@
    "depende_de_modulos": [
     "components/atoms",
     "components/compras",
+    "components/filtros",
     "components/organisms",
     "components/ui",
     "features/layout",
@@ -3976,9 +4062,9 @@
   },
   {
    "modulo": "pages/admin",
-   "arquivos": 35,
-   "testes": 27,
-   "linhas": 10701,
+   "arquivos": 39,
+   "testes": 31,
+   "linhas": 11644,
    "itens_menu": [
     "Câmbio",
     "Dep. Health",
@@ -4011,7 +4097,7 @@
     "/admin/workflows"
    ],
    "rotas_http": [],
-   "componentes": 24,
+   "componentes": 26,
    "hooks_locais": [
     "useAlterarStatusProjeto",
     "useAuth",
@@ -4061,12 +4147,14 @@
     "creditos_fornecedor",
     "cron_heartbeats",
     "currencies",
+    "deadlock_snapshots",
     "erp_connections",
     "erp_sync_log",
     "exchange_rates",
     "fiscal_events",
     "fornecedores",
     "health_scan_runs",
+    "integration_outbox",
     "pagamentos",
     "pedidos",
     "profiles",
@@ -4080,6 +4168,8 @@
     "sso_configurations",
     "supplier_documents",
     "system_alerts",
+    "table_size_snapshots",
+    "temp_file_snapshots",
     "user_roles",
     "user_tenants",
     "v_system_health_overview",
@@ -4140,11 +4230,13 @@
      "audit_logs",
      "cron_heartbeats",
      "currencies",
+     "deadlock_snapshots",
      "erp_connections",
      "erp_sync_log",
      "exchange_rates",
      "fiscal_events",
      "health_scan_runs",
+     "integration_outbox",
      "profiles",
      "punchout_catalogs",
      "punchout_sessions",
@@ -4152,6 +4244,8 @@
      "solicitacoes",
      "sso_configurations",
      "system_alerts",
+     "table_size_snapshots",
+     "temp_file_snapshots",
      "user_roles",
      "v_system_health_overview",
      "webhook_events",
@@ -4599,7 +4693,7 @@
    "modulo": "pages/catalogo-produtos",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 334,
+   "linhas": 337,
    "itens_menu": [
     "Catálogo"
    ],
@@ -4611,6 +4705,7 @@
    "hooks_locais": [
     "useAuth",
     "useProdutoFornecedores",
+    "useProdutoPersonalizacoes",
     "useProdutos"
    ],
    "hooks_definidos": [],
@@ -4622,6 +4717,7 @@
     "active_sessions",
     "categorias",
     "produto_fornecedores",
+    "produto_personalizacoes",
     "produtos",
     "profiles",
     "user_roles",
@@ -7153,7 +7249,7 @@
    "modulo": "pages/solicitacoes",
    "arquivos": 2,
    "testes": 4,
-   "linhas": 891,
+   "linhas": 905,
    "itens_menu": [
     "Solicitações"
    ],
@@ -7187,6 +7283,7 @@
     "useProdutos",
     "usePullToRefresh",
     "useRealtimeSubscription",
+    "useSavedFilters",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
     "useSuppressFloatingFabs",
@@ -7215,6 +7312,7 @@
     "cotacoes",
     "produtos",
     "profiles",
+    "saved_filters",
     "solicitacoes",
     "sourcing_projects",
     "user_filter_preferences",
@@ -7257,6 +7355,7 @@
    "depende_de_modulos": [
     "components/atoms",
     "components/compras",
+    "components/filtros",
     "components/onboarding",
     "components/organisms",
     "components/ui",
@@ -7278,7 +7377,7 @@
    "modulo": "pages/sourcing",
    "arquivos": 5,
    "testes": 5,
-   "linhas": 2387,
+   "linhas": 2393,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7531,6 +7630,7 @@
     "usePriceHistoryAnalysis",
     "usePriceVariance",
     "useProdutoFornecedores",
+    "useProdutoPersonalizacoes",
     "useProdutos",
     "usePullToRefresh",
     "usePurchaseHistory",
@@ -7544,6 +7644,7 @@
     "useSalvarFornecedorCategorias",
     "useSalvarProjeto",
     "useSalvarSaving",
+    "useSavedFilters",
     "useSavingsTracker",
     "useScrollRestoration",
     "useSecurityLogs",
@@ -7649,6 +7750,7 @@
     "currencies",
     "dashboard_filter_favorites",
     "dashboard_layouts",
+    "deadlock_snapshots",
     "department_budgets",
     "devolucao_itens",
     "devolucoes",
@@ -7665,6 +7767,7 @@
     "geo_access_logs",
     "geo_settings",
     "health_scan_runs",
+    "integration_outbox",
     "ip_whitelist",
     "licitacao_lances",
     "licitacao_propostas",
@@ -7684,6 +7787,7 @@
     "penalty_escalation_config",
     "permissions",
     "produto_fornecedores",
+    "produto_personalizacoes",
     "produtos",
     "profiles",
     "punchout_catalogs",
@@ -7696,6 +7800,7 @@
     "receiving_checklists",
     "repurchase_suggestions",
     "role_permissions",
+    "saved_filters",
     "savings_tracker",
     "scim_provisioning_log",
     "secret_rotation_schedule",
@@ -7721,7 +7826,9 @@
     "supplier_documents",
     "supplier_qualification_scores",
     "system_alerts",
+    "table_size_snapshots",
     "telemetry_logs",
+    "temp_file_snapshots",
     "tenants",
     "user_filter_preferences",
     "user_roles",

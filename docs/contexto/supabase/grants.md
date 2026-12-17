@@ -347,20 +347,15 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 
 | sequence | role | privilégios |
 |---|---|---|
-| public.audit_logs_sequencia_seq | anon | USAGE, SELECT, UPDATE |
 | public.audit_logs_sequencia_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.audit_logs_sequencia_seq | service_role | USAGE, SELECT, UPDATE |
-| public.checkpoint_snapshots_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.checkpoint_snapshots_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.checkpoint_snapshots_id_seq | service_role | USAGE, SELECT, UPDATE |
-| public.deadlock_snapshots_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.deadlock_snapshots_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.deadlock_snapshots_id_seq | service_role | USAGE, SELECT, UPDATE |
 | public.evento_publicacao_falha_id_seq | service_role | USAGE, SELECT, UPDATE |
-| public.temp_file_snapshots_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.temp_file_snapshots_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.temp_file_snapshots_id_seq | service_role | USAGE, SELECT, UPDATE |
-| public.wal_rate_snapshots_id_seq | anon | USAGE, SELECT, UPDATE |
 | public.wal_rate_snapshots_id_seq | authenticated | USAGE, SELECT, UPDATE |
 | public.wal_rate_snapshots_id_seq | service_role | USAGE, SELECT, UPDATE |
 
@@ -386,7 +381,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | graphql_public | supabase_admin | sequences | postgres=rwU/supabase_admin, anon=rwU/supabase_admin, authenticated=rwU/supabase_admin, service_role=rwU/supabase_admin |
 | graphql_public | supabase_admin | tables | postgres=arwdDxtm/supabase_admin, anon=arwdDxtm/supabase_admin, authenticated=arwdDxtm/supabase_admin, service_role=arwdDxtm/supabase_admin |
 | public | postgres | functions | postgres=X/postgres, authenticated=X/postgres, service_role=X/postgres |
-| public | postgres | sequences | postgres=rwU/postgres, anon=rwU/postgres, authenticated=rwU/postgres, service_role=rwU/postgres |
+| public | postgres | sequences | postgres=rwU/postgres, authenticated=rwU/postgres, service_role=rwU/postgres |
 | public | postgres | tables | postgres=arwdDxtm/postgres, authenticated=arwdDxtm/postgres, service_role=arwdDxtm/postgres |
 | public | supabase_admin | functions | postgres=X/supabase_admin, anon=X/supabase_admin, authenticated=X/supabase_admin, service_role=X/supabase_admin |
 | public | supabase_admin | sequences | postgres=rwU/supabase_admin, anon=rwU/supabase_admin, authenticated=rwU/supabase_admin, service_role=rwU/supabase_admin |

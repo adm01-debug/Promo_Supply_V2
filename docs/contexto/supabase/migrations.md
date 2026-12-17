@@ -533,3 +533,8 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261216120000 | [porta_prazo_aceite_por_fornecedor](migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql) | 5 |
 | 20261219120000 | [triagem_ok_recusa_sem_aprovar_oc](migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql) | 5 |
 | 20261219130000 | [comprovante_de_parcela_pendente](migrations/20261219130000_comprovante_de_parcela_pendente.sql) | 2 |
+| 20261220090000 | [fila_eventos_visivel_para_admin](migrations/20261220090000_fila_eventos_visivel_para_admin.sql) | 20 |
+| 20261220100000 | [rls_auth_uid_em_subselect](migrations/20261220100000_rls_auth_uid_em_subselect.sql) | 8 |
+| 20261220110000 | [fk_sem_indice_e_comentarios](migrations/20261220110000_fk_sem_indice_e_comentarios.sql) | 14 |
+| 20261220120000 | [revoga_anon_em_sequences_do_public](migrations/20261220120000_revoga_anon_em_sequences_do_public.sql) | 10 |
+| 20261220130000 | [resumo_do_catalogo_de_produtos](migrations/20261220130000_resumo_do_catalogo_de_produtos.sql) | 8 |

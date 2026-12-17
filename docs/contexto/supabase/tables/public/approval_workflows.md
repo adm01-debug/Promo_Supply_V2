@@ -78,7 +78,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
 
 ### `Admins and coordinators can delete workflows`
 
@@ -87,7 +87,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)) AND (organization_id IN ( SELECT p.current_organization_id    FROM profiles p   WHERE (p.user_id = auth.uid()))))` |
+| USING | `((has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)) AND (organization_id IN ( SELECT p.current_organization_id    FROM profiles p   WHERE (p.user_id = ( SELECT auth.uid() AS uid)))))` |
 | WITH CHECK |  |
 
 ### `Admins and coordinators can update workflows`
@@ -97,7 +97,7 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
 | WITH CHECK |  |
 
 ### `Role-restricted workflow access`
@@ -107,7 +107,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'finance'::app_role))` |
 | WITH CHECK |  |
 
 ### `Users can view their organization workflows`
@@ -117,7 +117,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `(organization_id IN ( SELECT profiles.current_organization_id    FROM profiles   WHERE (profiles.user_id = auth.uid())))` |
+| USING | `(organization_id IN ( SELECT profiles.current_organization_id    FROM profiles   WHERE (profiles.user_id = ( SELECT auth.uid() AS uid))))` |
 | WITH CHECK |  |
 
 ### `approval_workflows_insert_solicitacao_propria`
@@ -128,7 +128,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (EXISTS ( SELECT 1    FROM solicitacoes s   WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = auth.uid())))))` |
+| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (EXISTS ( SELECT 1    FROM solicitacoes s   WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = ( SELECT auth.uid() AS uid))))))` |
 
 ### `approval_workflows_update_envolvido`
 
@@ -137,8 +137,8 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR (EXISTS ( SELECT 1    FROM approval_steps st   WHERE ((st.workflow_id = approval_workflows.id) AND ((auth.uid() = st.aprovador_id) OR (auth.uid() = st.aprovador_efetivo_id))))) OR (EXISTS ( SELECT 1    FROM solicitacoes s   WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = auth.uid()))))))` |
-| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR (EXISTS ( SELECT 1    FROM approval_steps st   WHERE ((st.workflow_id = approval_workflows.id) AND ((auth.uid() = st.aprovador_id) OR (auth.uid() = st.aprovador_efetivo_id))))) OR (EXISTS ( SELECT 1    FROM solicitacoes s   WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = auth.uid()))))))` |
+| USING | `(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role) OR (EXISTS ( SELECT 1    FROM approval_steps st   WHERE ((st.workflow_id = approval_workflows.id) AND ((( SELECT auth.uid() AS uid) = st.aprovador_id) OR (( SELECT auth.uid() AS uid) = st.aprovador_efetivo_id))))) OR (EXISTS ( SELECT 1    FROM solicitacoes s   WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = ( SELECT auth.uid() AS uid)))))))` |
+| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role) OR (EXISTS ( SELECT 1    FROM approval_steps st   WHERE ((st.workflow_id = approval_workflows.id) AND ((( SELECT auth.uid() AS uid) = st.aprovador_id) OR (( SELECT auth.uid() AS uid) = st.aprovador_efetivo_id))))) OR (EXISTS ( SELECT 1    FROM solicitacoes s   WHERE ((s.id = approval_workflows.solicitacao_id) AND (s.solicitante_id = ( SELECT auth.uid() AS uid)))))))` |
 
 ### `tenant_isolation_approval_workflows`
 

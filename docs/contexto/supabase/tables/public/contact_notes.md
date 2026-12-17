@@ -57,7 +57,7 @@
 | tipo | PERMISSIVE |
 | roles | public |
 | USING |  |
-| WITH CHECK | `((auth.uid() IS NOT NULL) AND (auth.uid() = author_id))` |
+| WITH CHECK | `((( SELECT auth.uid() AS uid) IS NOT NULL) AND (( SELECT auth.uid() AS uid) = author_id))` |
 
 ### `Author and privileged roles can view contact notes`
 
@@ -66,7 +66,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((auth.uid() = author_id) OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
+| USING | `((( SELECT auth.uid() AS uid) = author_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
 | WITH CHECK |  |
 
 ### `Users can delete their own notes or admins`
@@ -76,7 +76,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `((auth.uid() = author_id) OR has_role(auth.uid(), 'admin'::app_role))` |
+| USING | `((( SELECT auth.uid() AS uid) = author_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
 | WITH CHECK |  |
 
 ### `Users can update their own notes`
@@ -86,7 +86,7 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `(auth.uid() = author_id)` |
+| USING | `(( SELECT auth.uid() AS uid) = author_id)` |
 | WITH CHECK |  |
 
 ### `tenant_isolation_contact_notes`

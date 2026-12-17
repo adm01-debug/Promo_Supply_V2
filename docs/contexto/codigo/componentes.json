@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 370,
- "orfaos": 9,
+ "total": 367,
+ "orfaos": 4,
  "nomes_duplicados": {
   "AnimatedCounter": [
    "src/components/animations/MotionComponents.tsx",
@@ -276,20 +276,6 @@
    "orfao": true
   },
   {
-   "arquivo": "src/components/atoms/Atom.tsx",
-   "exports": [
-    "Atom"
-   ],
-   "export_default": null,
-   "linhas": 22,
-   "dominio": "components/atoms",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
    "arquivo": "src/components/atoms/EliteButton.tsx",
    "exports": [
     "EliteButton"
@@ -316,20 +302,6 @@
    "edges": [],
    "usado_por": 2,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/atoms/PreloadLink.tsx",
-   "exports": [
-    "PreloadLink"
-   ],
-   "export_default": null,
-   "linhas": 43,
-   "dominio": "components/atoms",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/auditoria/AuditIntegrityPanel.tsx",
@@ -1449,6 +1421,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/compras/ProdutoPersonalizacoes.tsx",
+   "exports": [
+    "ProdutoPersonalizacoes"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "dominio": "components/compras",
+   "hooks_locais": [
+    "useProdutoPersonalizacoes"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/compras/PurchaseClimateWidget.tsx",
    "exports": [
     "PurchaseClimateWidget"
@@ -1954,6 +1942,23 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/filtros/SavedFiltersMenu.tsx",
+   "exports": [
+    "SavedFiltersMenu",
+    "SavedFiltersMenuProps"
+   ],
+   "export_default": null,
+   "linhas": 175,
+   "dominio": "components/filtros",
+   "hooks_locais": [
+    "useSavedFilters"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/fornecedores/CategoriasDialog.tsx",
    "exports": [
     "CategoriasDialog"
@@ -2088,20 +2093,6 @@
    "edges": [],
    "usado_por": 0,
    "orfao": true
-  },
-  {
-   "arquivo": "src/components/molecules/Molecule.tsx",
-   "exports": [
-    "Molecule"
-   ],
-   "export_default": null,
-   "linhas": 22,
-   "dominio": "components/molecules",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
   },
   {
    "arquivo": "src/components/navigation/BackToTop.tsx",
@@ -2256,20 +2247,6 @@
    "edges": [],
    "usado_por": 11,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/organisms/Organism.tsx",
-   "exports": [
-    "Organism"
-   ],
-   "export_default": null,
-   "linhas": 28,
-   "dominio": "components/organisms",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/pagamentos/AvisoConferenciaDocumentos.tsx",
@@ -2896,7 +2873,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 40,
+   "usado_por": 42,
    "orfao": false
   },
   {
@@ -2927,7 +2904,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 200,
+   "usado_por": 204,
    "orfao": false
   },
   {
@@ -2962,7 +2939,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 205,
+   "usado_por": 207,
    "orfao": false
   },
   {
@@ -2996,7 +2973,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 189,
+   "usado_por": 192,
    "orfao": false
   },
   {
@@ -3114,7 +3091,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 76,
+   "usado_por": 77,
    "orfao": false
   },
   {
@@ -3165,7 +3142,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -3226,28 +3203,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/form.tsx",
-   "exports": [
-    "Form",
-    "FormControl",
-    "FormDescription",
-    "FormField",
-    "FormItem",
-    "FormLabel",
-    "FormMessage"
-   ],
-   "export_default": null,
-   "linhas": 130,
-   "dominio": "components/ui",
-   "hooks_locais": [
-    "useFormField"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/illustrated-empty-state.tsx",
@@ -3403,21 +3358,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/ui/kbd.tsx",
-   "exports": [
-    "Kbd",
-    "KbdProps"
-   ],
-   "export_default": null,
-   "linhas": 23,
-   "dominio": "components/ui",
-   "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/ui/label.tsx",
    "exports": [
     "Label"
@@ -3428,7 +3368,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 72,
+   "usado_por": 71,
    "orfao": false
   },
   {
@@ -3543,7 +3483,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -3566,47 +3506,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 5,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/ui/sidebar.tsx",
-   "exports": [
-    "Sidebar",
-    "SidebarContent",
-    "SidebarFooter",
-    "SidebarGroup",
-    "SidebarGroupAction",
-    "SidebarGroupContent",
-    "SidebarGroupLabel",
-    "SidebarHeader",
-    "SidebarInput",
-    "SidebarInset",
-    "SidebarMenu",
-    "SidebarMenuAction",
-    "SidebarMenuBadge",
-    "SidebarMenuButton",
-    "SidebarMenuItem",
-    "SidebarMenuSkeleton",
-    "SidebarMenuSub",
-    "SidebarMenuSubButton",
-    "SidebarMenuSubItem",
-    "SidebarProvider",
-    "SidebarRail",
-    "SidebarSeparator",
-    "SidebarTrigger"
-   ],
-   "export_default": null,
-   "linhas": 638,
-   "dominio": "components/ui",
-   "hooks_locais": [
-    "useIsMobile",
-    "useSidebar"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
@@ -3619,7 +3520,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 61,
+   "usado_por": 63,
    "orfao": false
   },
   {
@@ -3763,7 +3664,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 71,
+   "usado_por": 73,
    "orfao": false
   },
   {
@@ -3848,7 +3749,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 28,
+   "usado_por": 27,
    "orfao": false
   },
   {
@@ -4411,7 +4312,7 @@
     "Acompanhamento"
    ],
    "export_default": "Acompanhamento",
-   "linhas": 790,
+   "linhas": 808,
    "dominio": "pages/acompanhamento",
    "hooks_locais": [
     "useAccountFilters",
@@ -4590,6 +4491,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/admin/FilaEventosPanel.tsx",
+   "exports": [
+    "FilaEventosPanel"
+   ],
+   "export_default": "FilaEventosPanel",
+   "linhas": 368,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [
+    "integration_outbox"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/admin/FiscalDashboard.tsx",
    "exports": [
     "FiscalDashboard"
@@ -4611,13 +4528,31 @@
     "HealthDashboard"
    ],
    "export_default": "HealthDashboard",
-   "linhas": 898,
+   "linhas": 904,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [
     "health_scan_runs",
     "system_alerts",
     "v_system_health_overview"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/admin/HistoricoSaudeBancoPanel.tsx",
+   "exports": [
+    "HistoricoSaudeBancoPanel"
+   ],
+   "export_default": "HistoricoSaudeBancoPanel",
+   "linhas": 221,
+   "dominio": "pages/admin",
+   "hooks_locais": [],
+   "tabelas": [
+    "deadlock_snapshots",
+    "table_size_snapshots",
+    "temp_file_snapshots"
    ],
    "edges": [],
    "usado_por": 1,
@@ -5013,7 +4948,7 @@
     "CatalogoProdutos"
    ],
    "export_default": "CatalogoProdutos",
-   "linhas": 334,
+   "linhas": 337,
    "dominio": "pages/catalogo-produtos",
    "hooks_locais": [
     "useProdutos"
@@ -6167,7 +6102,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 671,
+   "linhas": 685,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",
@@ -6225,7 +6160,7 @@
     "ResultadoCriacaoRFx"
    ],
    "export_default": "RFxCreate",
-   "linhas": 797,
+   "linhas": 803,
    "dominio": "pages/sourcing",
    "hooks_locais": [
     "useAuth",

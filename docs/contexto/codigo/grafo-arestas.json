@@ -121,9 +121,6 @@
    "src/components/animations/motionVariants.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/atoms/Atom.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/atoms/EliteButton.tsx": [
    "src/components/ui/button.tsx",
    "src/lib/haptics.ts",
@@ -132,9 +129,6 @@
   "src/components/atoms/EliteImage.tsx": [
    "src/components/ui/skeleton.tsx",
    "src/lib/utils.ts"
-  ],
-  "src/components/atoms/PreloadLink.tsx": [
-   "src/lib/haptics.ts"
   ],
   "src/components/auditoria/AuditIntegrityPanel.tsx": [
    "src/components/ui/alert.tsx",
@@ -695,6 +689,12 @@
    "src/lib/paginatedFetch.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/compras/ProdutoPersonalizacoes.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useProdutoPersonalizacoes.ts"
+  ],
   "src/components/compras/PurchaseClimateWidget.tsx": [
    "src/components/compras/sla-analysis/slaAnalysisData.ts",
    "src/components/ui/badge.tsx",
@@ -1166,6 +1166,14 @@
    "src/components/ui/checkbox.tsx",
    "src/components/ui/label.tsx"
   ],
+  "src/components/filtros/SavedFiltersMenu.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/input.tsx",
+   "src/hooks/useSavedFilters.ts"
+  ],
   "src/components/fornecedores/CategoriasDialog.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
@@ -1217,10 +1225,6 @@
    "src/components/ui/label.tsx",
    "src/lib/utils.ts"
   ],
-  "src/components/molecules/Molecule.tsx": [
-   "src/components/atoms/Atom.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/navigation/BackToTop.tsx": [
    "src/components/ui/button.tsx",
    "src/lib/haptics.ts",
@@ -1269,10 +1273,6 @@
    "src/components/onboarding/OnboardingTour.tsx"
   ],
   "src/components/organisms/EliteCardGrid.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/organisms/Organism.tsx": [
-   "src/components/molecules/Molecule.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/pagamentos/AvisoConferenciaDocumentos.tsx": [
@@ -1673,10 +1673,6 @@
   "src/components/ui/floating-input.tsx": [
    "src/lib/utils.ts"
   ],
-  "src/components/ui/form.tsx": [
-   "src/components/ui/label.tsx",
-   "src/lib/utils.ts"
-  ],
   "src/components/ui/illustrated-empty-state.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/empty-state-illustrations.tsx",
@@ -1707,9 +1703,6 @@
   ],
   "src/components/ui/interactive-card.tsx": [
    "src/components/ui/card.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/kbd.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/ui/label.tsx": [
@@ -1743,16 +1736,6 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/sheet.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/ui/sidebar.tsx": [
-   "src/components/ui/button.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/separator.tsx",
-   "src/components/ui/sheet.tsx",
-   "src/components/ui/skeleton.tsx",
-   "src/components/ui/tooltip.tsx",
-   "src/hooks/use-mobile.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/ui/skeleton.tsx": [
@@ -2459,6 +2442,9 @@
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts"
   ],
+  "src/hooks/useProdutoPersonalizacoes.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/useProdutos.ts": [
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts"
@@ -2484,6 +2470,13 @@
    "src/lib/logger.ts"
   ],
   "src/hooks/useRenderProfiler.ts": [
+   "src/lib/logger.ts"
+  ],
+  "src/hooks/useSavedFilters.ts": [
+   "src/features/auth/index.ts",
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/lib/feedbackToast.ts",
    "src/lib/logger.ts"
   ],
   "src/hooks/useSecurityLogs.ts": [
@@ -2668,6 +2661,7 @@
    "src/components/atoms/EliteButton.tsx",
    "src/components/compras/KanbanBoard.tsx",
    "src/components/compras/PedidoTimeline.tsx",
+   "src/components/filtros/SavedFiltersMenu.tsx",
    "src/components/organisms/EliteCardGrid.tsx",
    "src/components/organisms/ElitePageWrapper.tsx",
    "src/components/ui/badge.tsx",
@@ -2815,6 +2809,18 @@
    "src/lib/utils.ts",
    "src/pages/admin/erpSaudeConexoes.ts"
   ],
+  "src/pages/admin/FilaEventosPanel.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/feedbackToast.ts",
+   "src/lib/logger.ts",
+   "src/pages/admin/filaEventos.ts"
+  ],
   "src/pages/admin/FiscalDashboard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -2835,8 +2841,21 @@
    "src/pages/admin/AlertSubscriptionsPanel.tsx",
    "src/pages/admin/CronHeartbeatsPanel.tsx",
    "src/pages/admin/DbHealthPanel.tsx",
+   "src/pages/admin/FilaEventosPanel.tsx",
+   "src/pages/admin/HistoricoSaudeBancoPanel.tsx",
    "src/pages/admin/ScanRunsSlaCard.tsx",
    "src/pages/admin/WebhookEventsPanel.tsx"
+  ],
+  "src/pages/admin/HistoricoSaudeBancoPanel.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/utils.ts",
+   "src/pages/admin/historicoSaudeBanco.ts"
   ],
   "src/pages/admin/LoginLockoutsPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -3118,6 +3137,7 @@
   "src/pages/catalogo-produtos/CatalogoProdutos.tsx": [
    "src/components/atoms/EliteImage.tsx",
    "src/components/compras/ProductSupplierManager.tsx",
+   "src/components/compras/ProdutoPersonalizacoes.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4136,6 +4156,7 @@
    "src/components/compras/SolicitacaoCard.tsx",
    "src/components/compras/SolicitacaoKanban.tsx",
    "src/components/compras/executive/ExecutiveMetricCard.tsx",
+   "src/components/filtros/SavedFiltersMenu.tsx",
    "src/components/onboarding/OnboardingTour.tsx",
    "src/components/organisms/EliteCardGrid.tsx",
    "src/components/organisms/ElitePageWrapper.tsx",

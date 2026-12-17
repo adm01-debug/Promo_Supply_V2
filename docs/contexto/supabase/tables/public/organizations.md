@@ -81,7 +81,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `((id = get_user_grupo_id()) OR (id IN ( SELECT uo.organization_id    FROM user_organizations uo   WHERE (uo.user_id = auth.uid()))))` |
+| USING | `((id = get_user_grupo_id()) OR (id IN ( SELECT uo.organization_id    FROM user_organizations uo   WHERE (uo.user_id = ( SELECT auth.uid() AS uid)))))` |
 | WITH CHECK |  |
 
 

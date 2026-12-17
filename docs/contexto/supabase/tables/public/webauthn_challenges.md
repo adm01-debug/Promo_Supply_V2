@@ -51,7 +51,7 @@
 | tipo | PERMISSIVE |
 | roles | public |
 | USING |  |
-| WITH CHECK | `(((auth.uid() IS NOT NULL) AND ((user_id IS NULL) OR (user_id = auth.uid()))) OR ((auth.email() IS NOT NULL) AND ((email IS NULL) OR (email = auth.email()))))` |
+| WITH CHECK | `(((( SELECT auth.uid() AS uid) IS NOT NULL) AND ((user_id IS NULL) OR (user_id = ( SELECT auth.uid() AS uid)))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND ((email IS NULL) OR (email = ( SELECT auth.email() AS email)))))` |
 
 ### `Users can delete their own challenges`
 
@@ -60,7 +60,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `(((auth.uid() IS NOT NULL) AND (user_id = auth.uid())) OR ((auth.email() IS NOT NULL) AND (email = auth.email())))` |
+| USING | `(((( SELECT auth.uid() AS uid) IS NOT NULL) AND (user_id = ( SELECT auth.uid() AS uid))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND (email = ( SELECT auth.email() AS email))))` |
 | WITH CHECK |  |
 
 ### `Users can view their own challenges`
@@ -70,7 +70,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `(((auth.uid() IS NOT NULL) AND (user_id = auth.uid())) OR ((auth.email() IS NOT NULL) AND (email = auth.email())))` |
+| USING | `(((( SELECT auth.uid() AS uid) IS NOT NULL) AND (user_id = ( SELECT auth.uid() AS uid))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND (email = ( SELECT auth.email() AS email))))` |
 | WITH CHECK |  |
 
 

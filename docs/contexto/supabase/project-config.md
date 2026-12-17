@@ -25,7 +25,7 @@
       "is_default": true,
       "name": "main",
       "persistent": false,
-      "status": "CREATING_PROJECT"
+      "status": "FUNCTIONS_DEPLOYED"
     }
   ],
   "custom_hostname": null,

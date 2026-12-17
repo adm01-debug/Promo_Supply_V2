@@ -1,6 +1,6 @@
 # public.audit_logs_ancora
 
-> Ancora da cadeia de hash de audit_logs: ultimo registro apagado pela retencao legal de 5 anos. ISO 27001 A.8.15.
+> Linha unica (id = true) com a ponta da cadeia de hash de public.audit_logs: ultima sequencia e seu registro_hash (migration 20261126170000). RLS sem policy de proposito: so o trigger audit_logs_encadear_hash(), que e SECURITY DEFINER, a mantem; nenhum papel da API escreve aqui.
 
 | propriedade | valor |
 |---|---|

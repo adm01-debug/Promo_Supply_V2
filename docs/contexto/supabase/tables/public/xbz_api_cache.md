@@ -1,5 +1,7 @@
 # public.xbz_api_cache
 
+> Cache de resposta da API da XBZ por chave, para nao repetir chamada dentro da janela. RLS sem policy de proposito: so service_role (edge xbz).
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

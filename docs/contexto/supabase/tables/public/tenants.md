@@ -153,7 +153,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `user_belongs_to_tenant(auth.uid(), id)` |
+| USING | `user_belongs_to_tenant(( SELECT auth.uid() AS uid), id)` |
 | WITH CHECK |  |
 
 

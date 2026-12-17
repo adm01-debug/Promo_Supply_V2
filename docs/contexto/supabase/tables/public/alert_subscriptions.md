@@ -60,8 +60,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `((auth.uid() = user_id) AND has_role(auth.uid(), 'admin'::app_role))` |
-| WITH CHECK | `((auth.uid() = user_id) AND has_role(auth.uid(), 'admin'::app_role))` |
+| USING | `((( SELECT auth.uid() AS uid) = user_id) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
+| WITH CHECK | `((( SELECT auth.uid() AS uid) = user_id) AND has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
 
 
 ## Triggers

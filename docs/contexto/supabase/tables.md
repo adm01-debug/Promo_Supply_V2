@@ -15,14 +15,14 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.approval_workflows](tables/public/approval_workflows.md) | table | sim | 8 | 17 | sim |  |
 | [public.auction_bids](tables/public/auction_bids.md) | table | sim | 3 | 11 | sim |  |
 | [public.audit_logs](tables/public/audit_logs.md) | table | sim | 3 | 19 | não |  |
-| [public.audit_logs_ancora](tables/public/audit_logs_ancora.md) | table | sim | 0 | 4 | não | Ancora da cadeia de hash de audit_logs: ultimo registro apagado pela retencao legal de 5 anos. ISO 27001 A.8.15. |
+| [public.audit_logs_ancora](tables/public/audit_logs_ancora.md) | table | sim | 0 | 4 | não | Linha unica (id = true) com a ponta da cadeia de hash de public.audit_logs: ultima sequencia e seu registro_hash (migration 20261126170000). RLS sem policy de proposito: so o trigger audit_logs_encadear_hash(), que e SECURITY DEFINER, a mantem; nenhum papel da API escreve aqui. |
 | [public.blocked_countries](tables/public/blocked_countries.md) | table | sim | 2 | 7 | não | Paises bloqueados no acesso. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.blocked_ips](tables/public/blocked_ips.md) | table | sim | 2 | 8 | não |  |
 | [public.budget_audit_logs](tables/public/budget_audit_logs.md) | table | sim | 1 | 7 | não |  |
 | [public.budget_transactions](tables/public/budget_transactions.md) | table | sim | 2 | 10 | não |  |
 | [public.categorias](tables/public/categorias.md) | table | sim | 5 | 10 | não |  |
 | [public.category_strategies](tables/public/category_strategies.md) | table | sim | 4 | 12 | não |  |
-| [public.checkpoint_snapshots](tables/public/checkpoint_snapshots.md) | table | sim | 1 | 12 | não |  |
+| [public.checkpoint_snapshots](tables/public/checkpoint_snapshots.md) | table | sim | 1 | 12 | não | SEM PRODUTOR desde 10/12/2026: scan_checkpoint_health() foi dropada na migration 20261210020500 (abria alerta a cada chamada, sem dedupe). Tabela em 0 linhas; o cron cleanup-checkpoint-snapshots roda sobre tabela vazia. Nao recrie o scanner sem guarda de repeticao. |
 | [public.comprovantes_fornecedor](tables/public/comprovantes_fornecedor.md) | table | sim | 3 | 29 | não |  |
 | [public.contact_notes](tables/public/contact_notes.md) | table | sim | 5 | 8 | sim |  |
 | [public.contract_documents](tables/public/contract_documents.md) | table | sim | 4 | 9 | não |  |
@@ -34,7 +34,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.cotacoes](tables/public/cotacoes.md) | table | sim | 3 | 32 | sim |  |
 | [public.creditos_fornecedor](tables/public/creditos_fornecedor.md) | table | sim | 2 | 16 | sim |  |
 | [public.cron_heartbeats](tables/public/cron_heartbeats.md) | table | sim | 2 | 8 | não | Health monitoring for scheduled cron edge functions. Each job upserts a row after each run. |
-| [public.cron_watchdog_seen](tables/public/cron_watchdog_seen.md) | table | sim | 0 | 3 | não | Ancora de primeira observacao de cada job do pg_cron. Permite ao cron_watchdog distinguir job recem-agendado de job quebrado sem historico. |
+| [public.cron_watchdog_seen](tables/public/cron_watchdog_seen.md) | table | sim | 0 | 3 | não | Primeira vez que cron_watchdog() viu cada job do pg_cron (jobid, jobname, first_seen), para nao acusar de atrasado um job recem-criado. RLS sem policy de proposito: so service_role; o que o watchdog conclui aparece no painel Rotinas (cron_heartbeats + system_alerts). |
 | [public.currencies](tables/public/currencies.md) | table | sim | 1 | 6 | não |  |
 | [public.dashboard_filter_favorites](tables/public/dashboard_filter_favorites.md) | table | sim | 4 | 11 | não |  |
 | [public.dashboard_layouts](tables/public/dashboard_layouts.md) | table | sim | 3 | 6 | não |  |
@@ -48,14 +48,14 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.erp_sync_log](tables/public/erp_sync_log.md) | table | sim | 3 | 13 | não |  |
 | [public.estoque](tables/public/estoque.md) | table | sim | 4 | 12 | não |  |
 | [public.estoque_movimentacoes](tables/public/estoque_movimentacoes.md) | table | sim | 2 | 11 | não |  |
-| [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não |  |
-| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não |  |
-| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 7 | não |  |
+| [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não | Destinos do barramento promo-tarefas (nome, url, segredo_env). RLS sem policy de proposito: so service_role (edge eventos-despachante) le e escreve; a tela do admin ve pela RPC admin_fila_eventos_saude. |
+| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não | Eventos recebidos de outros sistemas, por evento_id, para o consumo ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-inbox) escreve. |
+| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 7 | não | Evento publicado que nao achou destino ativo (motivo sem_destino) ou falhou ao ser enfileirado. RLS sem policy de proposito: so service_role; a contagem aparece na coluna sem_destino de evento_fila_saude e no painel Fila de eventos. |
 | [public.exchange_rates](tables/public/exchange_rates.md) | table | sim | 3 | 7 | não |  |
 | [public.financial_audit_logs](tables/public/financial_audit_logs.md) | table | sim | 1 | 9 | não |  |
 | [public.fiscal_documents](tables/public/fiscal_documents.md) | table | sim | 3 | 28 | não |  |
 | [public.fiscal_events](tables/public/fiscal_events.md) | table | sim | 3 | 16 | não |  |
-| [public.fk_tenant_zero_movidas](tables/public/fk_tenant_zero_movidas.md) | table | sim | 0 | 5 | não | Trilha das linhas reatribuidas do tenant zero para o unico tenant real em 20261208200000. Leitura so por service_role; existe para permitir a reversao exata. |
+| [public.fk_tenant_zero_movidas](tables/public/fk_tenant_zero_movidas.md) | table | sim | 0 | 5 | não | Registro de auditoria das linhas tiradas do tenant zero por migration (tabela, id, tenant_destino, migration). RLS sem policy de proposito: so service_role; e historico de migration, nao dado de uso. |
 | [public.fornecedor_categorias](tables/public/fornecedor_categorias.md) | table | sim | 3 | 5 | não |  |
 | [public.fornecedores](tables/public/fornecedores.md) | table | sim | 3 | 31 | sim |  |
 | [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 1 | 8 | não | Log de acesso por IP/pais para a guarda de geolocalizacao. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
@@ -73,8 +73,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.notifications](tables/public/notifications.md) | table | sim | 6 | 14 | sim |  |
 | [public.order_contracts](tables/public/order_contracts.md) | table | sim | 2 | 5 | não |  |
 | [public.organizations](tables/public/organizations.md) | table | sim | 1 | 9 | não |  |
-| [public.outbox](tables/public/outbox.md) | table | sim | 0 | 8 | não | Fila do barramento promo-tarefas. Supply publica compra.emitida (destino estoki) e pagamento.solicitado (destino finance) desde 20261215120000; a edge eventos-despachante drena pelas entregas de outbox_entregas. |
-| [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 0 | 8 | não |  |
+| [public.outbox](tables/public/outbox.md) | table | sim | 0 | 8 | não | Evento publicado pelo barramento promo-tarefas, por evento_id, com chave_unica para a publicacao ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-publicador e eventos-despachante); o admin ve a fila pelas RPCs admin_fila_eventos_*. |
+| [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 0 | 8 | não | Uma linha por (evento, destino) com status, tentativas e ultimo erro: e a fila que a edge eventos-despachante drena. RLS sem policy de proposito: so service_role; admin ve e reenfileira pelas RPCs admin_fila_eventos_*. |
 | [public.pagamentos](tables/public/pagamentos.md) | table | sim | 4 | 31 | sim |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 4 | 14 | não |  |
 | [public.payment_history](tables/public/payment_history.md) | table | sim | 2 | 9 | não |  |
@@ -133,7 +133,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_roles](tables/public/user_roles.md) | table | sim | 2 | 4 | não |  |
 | [public.user_tenants](tables/public/user_tenants.md) | table | sim | 4 | 5 | não |  |
 | [public.user_tour_preferences](tables/public/user_tour_preferences.md) | table | sim | 4 | 9 | não |  |
-| [public.wal_rate_snapshots](tables/public/wal_rate_snapshots.md) | table | sim | 1 | 6 | não |  |
+| [public.wal_rate_snapshots](tables/public/wal_rate_snapshots.md) | table | sim | 1 | 6 | não | SEM PRODUTOR desde 10/12/2026: scan_wal_generation_rate() foi dropada na migration 20261210020500 (abria alerta a cada chamada, sem dedupe). Tabela em 0 linhas; o cron cleanup-wal-rate-snapshots-daily roda sobre tabela vazia. Nao recrie o scanner sem guarda de repeticao. |
 | [public.webauthn_challenges](tables/public/webauthn_challenges.md) | table | sim | 3 | 7 | não |  |
 | [public.webauthn_credentials](tables/public/webauthn_credentials.md) | table | sim | 4 | 12 | não |  |
 | [public.webhook_events](tables/public/webhook_events.md) | table | sim | 1 | 9 | não |  |
@@ -146,7 +146,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.workflow_nodes](tables/public/workflow_nodes.md) | table | sim | 3 | 9 | não |  |
 | [public.workflow_sod_rules](tables/public/workflow_sod_rules.md) | table | sim | 3 | 8 | não |  |
 | [public.workflow_templates](tables/public/workflow_templates.md) | table | sim | 3 | 10 | não |  |
-| [public.xbz_api_cache](tables/public/xbz_api_cache.md) | table | sim | 0 | 5 | não |  |
+| [public.xbz_api_cache](tables/public/xbz_api_cache.md) | table | sim | 0 | 5 | não | Cache de resposta da API da XBZ por chave, para nao repetir chamada dentro da janela. RLS sem policy de proposito: so service_role (edge xbz). |
 | [public.xbz_carrinho_log](tables/public/xbz_carrinho_log.md) | table | sim | 1 | 9 | não |  |
 | [public.xbz_credentials](tables/public/xbz_credentials.md) | table | sim | 1 | 18 | não |  |
 | [public.xbz_pedido_status_history](tables/public/xbz_pedido_status_history.md) | table | sim | 1 | 8 | não |  |

@@ -61,7 +61,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (criado_por = auth.uid()))` |
+| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (criado_por = ( SELECT auth.uid() AS uid)))` |
 
 ### `workflow_dlq_select_grupo`
 

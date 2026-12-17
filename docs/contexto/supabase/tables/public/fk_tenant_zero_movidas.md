@@ -1,6 +1,6 @@
 # public.fk_tenant_zero_movidas
 
-> Trilha das linhas reatribuidas do tenant zero para o unico tenant real em 20261208200000. Leitura so por service_role; existe para permitir a reversao exata.
+> Registro de auditoria das linhas tiradas do tenant zero por migration (tabela, id, tenant_destino, migration). RLS sem policy de proposito: so service_role; e historico de migration, nao dado de uso.
 
 | propriedade | valor |
 |---|---|

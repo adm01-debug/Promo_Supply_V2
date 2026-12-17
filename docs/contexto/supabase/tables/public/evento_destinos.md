@@ -1,5 +1,7 @@
 # public.evento_destinos
 
+> Destinos do barramento promo-tarefas (nome, url, segredo_env). RLS sem policy de proposito: so service_role (edge eventos-despachante) le e escreve; a tela do admin ve pela RPC admin_fila_eventos_saude.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

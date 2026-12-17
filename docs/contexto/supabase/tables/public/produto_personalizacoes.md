@@ -51,6 +51,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_produto_personalizacoes_organization | btree | organization_id | não | sim |  | `CREATE INDEX idx_produto_personalizacoes_organization ON public.produto_personalizacoes USING btree (organization_id)` |
 | idx_produto_personalizacoes_produto | btree | produto_id | não | sim |  | `CREATE INDEX idx_produto_personalizacoes_produto ON public.produto_personalizacoes USING btree (produto_id)` |
 | produto_personalizacoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX produto_personalizacoes_pkey ON public.produto_personalizacoes USING btree (id)` |
 | uq_produto_personalizacoes_tecnica | btree | produto_id, gifts_technique_id | sim | sim | `(gifts_technique_id IS NOT NULL)` | `CREATE UNIQUE INDEX uq_produto_personalizacoes_tecnica ON public.produto_personalizacoes USING btree (produto_id, gifts_technique_id) WHERE (gifts_technique_id IS NOT NULL)` |
@@ -65,7 +66,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(auth.uid() IS NOT NULL)` |
+| USING | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |
 | WITH CHECK |  |
 
 

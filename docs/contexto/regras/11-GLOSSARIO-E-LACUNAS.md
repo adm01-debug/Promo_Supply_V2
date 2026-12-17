@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0c1dae6780` · branch `main` · 2026-12-17 04:11 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0c210b74fb` · branch `main` · 2026-12-17 06:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -20,13 +20,13 @@
 | `approval_steps` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `approval_workflows` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `auction_bids` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
+| `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `audit_logs_202605` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
 | `audit_logs_202606` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
 | `audit_logs_202607` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
 | `audit_logs_202608` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
 | `audit_logs_202609` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
-| `audit_logs_ancora` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | types.ts |
+| `audit_logs_ancora` | Linha unica (id = true) com a ponta da cadeia de hash de public.audit_logs: ultima sequencia e seu registro_hash (migration 20261126170000). RLS sem policy de proposito: so o trigger audit_logs_encadear_hash(), que e SECURITY DEFINER, a mantem; nenhum papel da API escreve aqui. | 4 colunas | migration |
 | `audit_logs_legacy_20260712` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
 | `blocked_countries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `blocked_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -34,8 +34,8 @@
 | `budget_transactions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `categorias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `category_strategies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `checkpoint_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
-| `comprovantes_fornecedor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | types.ts |
+| `checkpoint_snapshots` | SEM PRODUTOR desde 10/12/2026: scan_checkpoint_health() foi dropada na migration 20261210020500 (abria alerta a cada chamada, sem dedupe). Tabela em 0 linhas; o cron cleanup-checkpoint-snapshots roda sobre tabela vazia. Nao recrie o scanner sem guarda de repeticao. | 12 colunas | migration |
+| `comprovantes_fornecedor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
 | `contact_notes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `contract_documents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `contract_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -47,11 +47,12 @@
 | `creditos_fornecedor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `cron.job` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `cron_heartbeats` | Health monitoring for scheduled cron edge functions. Each job upserts a row after each run. | 8 colunas | migration |
-| `cron_watchdog_seen` | Ancora de primeira observacao de cada job do pg_cron. Permite ao cron_watchdog distinguir job recem-agendado de job quebrado sem historico. | 3 colunas | migration |
+| `cron_watchdog_seen` | Primeira vez que cron_watchdog() viu cada job do pg_cron (jobid, jobname, first_seen), para nao acusar de atrasado um job recem-criado. RLS sem policy de proposito: so service_role; o que o watchdog conclui aparece no painel Rotinas (cron_heartbeats + system_alerts). | 3 colunas | migration |
 | `currencies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `dashboard_filter_favorites` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `dashboard_layouts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `deadlock_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `delegacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `department_budgets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `dependency_health` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `dependency_health_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -63,14 +64,15 @@
 | `erp_sync_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `estoque` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `estoque_movimentacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
-| `evento_destinos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
-| `evento_publicacao_falha` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
+| `etapas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
+| `evento_destinos` | Destinos do barramento promo-tarefas (nome, url, segredo_env). RLS sem policy de proposito: so service_role (edge eventos-despachante) le e escreve; a tela do admin ve pela RPC admin_fila_eventos_saude. | 8 colunas | migration |
+| `evento_inbox` | Eventos recebidos de outros sistemas, por evento_id, para o consumo ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-inbox) escreve. | 8 colunas | migration |
+| `evento_publicacao_falha` | Evento publicado que nao achou destino ativo (motivo sem_destino) ou falhou ao ser enfileirado. RLS sem policy de proposito: so service_role; a contagem aparece na coluna sem_destino de evento_fila_saude e no painel Fila de eventos. | 7 colunas | migration |
 | `exchange_rates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `financial_audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `fiscal_documents` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
 | `fiscal_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
-| `fk_tenant_zero_movidas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | types.ts |
+| `fk_tenant_zero_movidas` | Registro de auditoria das linhas tiradas do tenant zero por migration (tabela, id, tenant_destino, migration). RLS sem policy de proposito: so service_role; e historico de migration, nao dado de uso. | 5 colunas | migration |
 | `fornecedor_categorias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
 | `geo_access_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
@@ -84,14 +86,15 @@
 | `licitacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 27 colunas | migration |
 | `login_attempts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `mfa_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `mistas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `negotiation_analyses` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `net.http_post_enviados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `notification_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `notifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `order_contracts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `organizations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `outbox` | Fila do barramento promo-tarefas. Supply publica compra.emitida (destino estoki) e pagamento.solicitado (destino finance) desde 20261215120000; a edge eventos-despachante drena pelas entregas de outbox_entregas. | 8 colunas | migration |
-| `outbox_entregas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `outbox` | Evento publicado pelo barramento promo-tarefas, por evento_id, com chave_unica para a publicacao ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-publicador e eventos-despachante); o admin ve a fila pelas RPCs admin_fila_eventos_*. | 8 colunas | migration |
+| `outbox_entregas` | Uma linha por (evento, destino) com status, tentativas e ultimo erro: e a fila que a edge eventos-despachante drena. RLS sem policy de proposito: so service_role; admin ve e reenfileira pelas RPCs admin_fila_eventos_*. | 8 colunas | migration |
 | `pagamentos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `payment_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -112,6 +115,7 @@
 | `query_telemetry` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `receiving_checklists` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
+| `regras` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `repurchase_suggestions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `role_permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `saved_filters` | Filtros salvos por usuários para diferentes entidades | 8 colunas | migration |
@@ -120,6 +124,7 @@
 | `secret_rotation_schedule` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `security_definer_baseline` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `security_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
+| `sessoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `signature_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `signature_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `solicitacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 38 colunas | migration |
@@ -158,6 +163,7 @@
 | `telemetry_logs_legacy_20260712` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
 | `temp_file_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `tenants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `travas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `unspsc_codes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `user_filter_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `user_organizations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -165,7 +171,7 @@
 | `user_tenants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `user_tour_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `vault.secrets` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `wal_rate_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `wal_rate_snapshots` | SEM PRODUTOR desde 10/12/2026: scan_wal_generation_rate() foi dropada na migration 20261210020500 (abria alerta a cada chamada, sem dedupe). Tabela em 0 linhas; o cron cleanup-wal-rate-snapshots-daily roda sobre tabela vazia. Nao recrie o scanner sem guarda de repeticao. | 6 colunas | migration |
 | `webauthn_challenges` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `webauthn_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `webhook_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -179,7 +185,8 @@
 | `workflow_sod_rules` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `workflow_tasks` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `workflow_templates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
-| `xbz_api_cache` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
+| `workflows` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
+| `xbz_api_cache` | Cache de resposta da API da XBZ por chave, para nao repetir chamada dentro da janela. RLS sem policy de proposito: so service_role (edge xbz). | 6 colunas | migration |
 | `xbz_carrinho_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `xbz_cores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `xbz_credentials` | _(sem COMMENT ON TABLE — significado não documentado)_ | 18 colunas | migration |
@@ -248,6 +255,8 @@
 | `EstadoRotina` (TS) | ok \| atencao \| alerta |  | `src/pages/admin/cronHeartbeats.ts` |
 | `Nivel` (TS) | ok \| atencao \| critico |  | `src/pages/admin/dbHealthSnapshot.ts` |
 | `StatusSaudeConexao` (TS) | healthy \| degraded \| down \| checking |  | `src/pages/admin/erpSaudeConexoes.ts` |
+| `EstadoDestino` (TS) | ok \| atencao \| alerta |  | `src/pages/admin/filaEventos.ts` |
+| `Nivel` (TS) | ok \| atencao \| critico |  | `src/pages/admin/historicoSaudeBanco.ts` |
 | `SituacaoParticao` (TS) | ok \| ignorada \| erro |  | `src/pages/admin/manutencaoParticoes.ts` |
 | `SeveridadeSessao` (TS) | ok \| falha \| aberta \| neutra |  | `src/pages/admin/punchoutSessions.ts` |
 | `PAPEIS_ATRIBUIVEIS` (TS) | 'admin', 'coordinator', 'buyer', 'finance', 'viewer' |  | `src/pages/admin/usuariosAdmin.ts` |
@@ -352,6 +361,7 @@
 | status | valor `applied` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/contract/ContractPenaltiesTab.tsx`<br>`compara:src/components/compras/contract/contractPenaltyActions.ts`<br>`compara:supabase/functions/generate-contract-pdf/index.ts`<br>`escreve:src/components/compras/contract/contractPenaltyActions.ts` |
 | status | valor `contested` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/contract/contractPenaltyActions.ts` |
 | status | valor `scheduled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts`<br>`escreve:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
+| status | valor `cancelado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/pagamentos/PagamentoFinancialDashboard.tsx`<br>`compara:src/components/pedidos/PedidoMobileCard.tsx`<br>`compara:src/components/pedidos/SolicitarPagamentoDialog.tsx`<br>`compara:src/lib/pedidoPagamento.ts` |
 | status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx`<br>`escreve:src/components/ui/indicators/MiscIndicators.tsx` |
 | status | valor `connecting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx` |
 | status | valor `read` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/layout/components/chat/MessageBubble.tsx`<br>`escreve:src/features/layout/components/SupplierChat.tsx` |
@@ -373,6 +383,7 @@
 | status | valor `sucess` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/acompanhamento/Acompanhamento.tsx` |
 | status | valor `empty` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/DependencyHealth.tsx`<br>`escreve:src/pages/admin/DependencyHealth.tsx`<br>`escreve:supabase/functions/dependency-health/index.ts` |
 | status | valor `queued` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/DependencyHealth.tsx`<br>`escreve:supabase/functions/dependency-health/index.ts` |
+| status | valor `morto` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/FilaEventosPanel.tsx`<br>`compara:supabase/functions/_shared/promo-tarefas/eventos.ts` |
 | status | valor `authorized` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/FiscalDashboard.tsx` |
 | status | valor `denied` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/FiscalDashboard.tsx` |
 | status | valor `suppressed_dedup` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/HealthDashboard.tsx`<br>`escreve:supabase/functions/alert-dispatcher/index.ts` |
@@ -397,12 +408,10 @@
 | status | valor `qualified` para `qualification_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/qualificacao/QualificacaoFornecedores.tsx` |
 | status | valor `disqualified` para `qualification_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/qualificacao/QualificacaoFornecedores.tsx` |
 | status | valor `enroll` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/security/MFASettings.tsx` |
-| status | valor `expanded` para `state` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/ui/sidebar.tsx` |
-| status | valor `collapsed` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/sidebar.tsx` |
-| status | valor `open` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/circuit_breaker.ts` |
 | status | valor `reconciled` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useExecutiveDashboardData.ts` |
 | status | valor `matched` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx` |
 | status | valor `unmatched` para `reconciliation_status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/documentos/DocumentosFiscais.tsx` |
+| status | valor `open` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/circuit_breaker.ts` |
 | status | valor `ativos` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/usuariosAdmin.ts` |
 | status | valor `inativos` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/usuariosAdmin.ts` |
 | status | valor `carregando` para `estado` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/Licitacoes.tsx`<br>`escreve:src/pages/licitacoes/Licitacoes.tsx` |
@@ -422,6 +431,7 @@
 | rls | `exchange_rates`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/pages/admin/CambioCotacoes.tsx` |
 | rls | `exchange_rates`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/pages/admin/CambioCotacoes.tsx` |
 | rls | `geo_access_logs`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/security/GeoAccessLogsPanel.tsx` |
+| rls | `integration_outbox`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/pages/admin/FilaEventosPanel.tsx` |
 | rls | `qualification_history`: acessada do front (2 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/QualificationHistoryTimeline.tsx`<br>`src/hooks/useFornecedores.ts` |
 | rls | `qualification_requirements`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_documents`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/DashboardInsights.tsx`<br>`src/hooks/useFornecedores.ts`<br>`src/hooks/useSupplierQualification.ts` |
@@ -486,6 +496,7 @@
 - `fornecedores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `contracts.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `pedidos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `pagamentos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `approval_steps.etapa` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `spot_pedidos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `fiscal_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -516,11 +527,13 @@
 - `xbz_carrinho_log.response_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `spot_api_sync_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `xbz_api_cache.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `outbox_entregas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `comprovantes_fornecedor.envio_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 174/181 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 172/188 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

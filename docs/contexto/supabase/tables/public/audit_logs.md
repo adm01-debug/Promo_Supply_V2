@@ -71,7 +71,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_role(auth.uid(), 'admin'::app_role)` |
+| USING | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |
 | WITH CHECK |  |
 
 ### `authenticated_insert_audit_logs`
@@ -82,7 +82,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (auth.uid() IS NOT NULL))` |
+| WITH CHECK | `(tenant_in_my_group(tenant_id) AND (( SELECT auth.uid() AS uid) IS NOT NULL))` |
 
 ### `tenant_isolation_audit_logs`
 

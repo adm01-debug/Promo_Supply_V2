@@ -426,6 +426,8 @@
     "useCallback",
     "useContext",
     "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
     "useMemo",
     "useMutation",
     "useQuery",
@@ -434,15 +436,21 @@
     "useState"
    ],
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "useFeedback",
+    "useFeedbackPreferences"
    ],
    "tabelas": [
     "active_sessions",
     "alert_subscriptions",
     "cron_heartbeats",
+    "deadlock_snapshots",
     "health_scan_runs",
+    "integration_outbox",
     "profiles",
     "system_alerts",
+    "table_size_snapshots",
+    "temp_file_snapshots",
     "user_roles",
     "user_tenants",
     "v_system_health_overview",
@@ -470,7 +478,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 47
   },
   {
    "protegida": true,
@@ -1282,6 +1290,7 @@
     "useMotionValue",
     "useNavigate",
     "useProdutoFornecedores",
+    "useProdutoPersonalizacoes",
     "useProdutos",
     "useQuery",
     "useRef",
@@ -1292,12 +1301,14 @@
    "hooks_locais": [
     "useAuth",
     "useProdutoFornecedores",
+    "useProdutoPersonalizacoes",
     "useProdutos"
    ],
    "tabelas": [
     "active_sessions",
     "categorias",
     "produto_fornecedores",
+    "produto_personalizacoes",
     "produtos",
     "profiles",
     "user_roles",
@@ -1318,7 +1329,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 36
   },
   {
    "protegida": true,
@@ -2579,6 +2590,7 @@
     "useRealtimeSubscription",
     "useReducer",
     "useRef",
+    "useSavedFilters",
     "useSearchParams",
     "useSensor",
     "useSensors",
@@ -2618,6 +2630,7 @@
     "useProdutos",
     "usePullToRefresh",
     "useRealtimeSubscription",
+    "useSavedFilters",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
     "useSuppressFloatingFabs",
@@ -2639,6 +2652,7 @@
     "cotacoes",
     "produtos",
     "profiles",
+    "saved_filters",
     "solicitacoes",
     "sourcing_projects",
     "user_filter_preferences",
@@ -2668,7 +2682,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 133
+   "arquivos_puxados": 135
   },
   {
    "protegida": true,

@@ -54,6 +54,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_pedido_ocorrencias_abertas | btree | pedido_id | não | sim | `(resolvida_em IS NULL)` | `CREATE INDEX idx_pedido_ocorrencias_abertas ON public.pedido_ocorrencias USING btree (pedido_id) WHERE (resolvida_em IS NULL)` |
+| idx_pedido_ocorrencias_pedido | btree | pedido_id | não | sim |  | `CREATE INDEX idx_pedido_ocorrencias_pedido ON public.pedido_ocorrencias USING btree (pedido_id)` |
 | idx_pedido_ocorrencias_tenant_recentes | btree | tenant_id, aberta_em | não | sim |  | `CREATE INDEX idx_pedido_ocorrencias_tenant_recentes ON public.pedido_ocorrencias USING btree (tenant_id, aberta_em DESC)` |
 | pedido_ocorrencias_idempotente | btree | tenant_id, origem, ocorrencia_id | sim | sim |  | `CREATE UNIQUE INDEX pedido_ocorrencias_idempotente ON public.pedido_ocorrencias USING btree (tenant_id, origem, ocorrencia_id)` |
 | pedido_ocorrencias_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX pedido_ocorrencias_pkey ON public.pedido_ocorrencias USING btree (id)` |
@@ -68,7 +69,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(auth.uid(), 'buyer'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role) OR has_role(auth.uid(), 'admin'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'finance'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
 | WITH CHECK |  |
 
 ### `pedido_ocorrencias_tenant`

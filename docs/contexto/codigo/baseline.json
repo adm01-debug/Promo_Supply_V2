@@ -2,11 +2,56 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0c1dae6780b29853ae549e56f4c997cd91c9104b",
+  "commit": "0c210b74fbc80aa34f0fa940efeaa3ff6e55222a",
   "branch": "main",
-  "data_commit": "2026-12-17T02:04:29Z",
+  "data_commit": "2026-12-17T05:10:42Z",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "0c210b7",
+    "data": "2026-12-17",
+    "assunto": "security(db): revoga anon nas sequences de public e fecha o privilegio padrao (#1263)"
+   },
+   {
+    "sha": "abf98be",
+    "data": "2026-12-17",
+    "assunto": "fix(sourcing): so fornecedor ativo entra na lista de convite de RFx (#1265)"
+   },
+   {
+    "sha": "3365ffe",
+    "data": "2026-12-17",
+    "assunto": "perf(rls): embrulha auth.* em subselect nas policies de public (#1259)"
+   },
+   {
+    "sha": "df7d99e",
+    "data": "2026-12-17",
+    "assunto": "feat(filtros): tela para os filtros salvos do usuario (#1261)"
+   },
+   {
+    "sha": "0d4311c",
+    "data": "2026-12-17",
+    "assunto": "perf(db): indices nas FKs sem indice e comentario nas 9 tabelas service_role-only (#1260)"
+   },
+   {
+    "sha": "36b5f16",
+    "data": "2026-12-17",
+    "assunto": "feat(admin): tela e retry da fila de eventos de integracao (+ lint ALTA da view) (#1258)"
+   },
+   {
+    "sha": "6d44139",
+    "data": "2026-12-17",
+    "assunto": "feat(admin): historico de saude do banco na tela de saude (#1262)"
+   },
+   {
+    "sha": "12b049d",
+    "data": "2026-12-17",
+    "assunto": "feat(catalogo): tecnicas de gravacao do produto na tela de catalogo (#1257)"
+   },
+   {
+    "sha": "dfeb597",
+    "data": "2026-12-17",
+    "assunto": "chore(ui): remove 7 arquivos orfaos que nenhuma linha do app alcanca (#1256)"
+   },
    {
     "sha": "0c1dae6",
     "data": "2026-12-17",
@@ -86,54 +131,9 @@
     "sha": "4d31106",
     "data": "2026-12-15",
     "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1232)"
-   },
-   {
-    "sha": "3934506",
-    "data": "2026-12-15",
-    "assunto": "feat(eventos): recebe pedido.prazo_iniciado do Champions e grava data_previsao na OC (#1239)"
-   },
-   {
-    "sha": "8605be5",
-    "data": "2026-12-15",
-    "assunto": "chore(ci): rodar todas as provas SQL de banco em vez de listar uma por uma (#1230)"
-   },
-   {
-    "sha": "eedd502",
-    "data": "2026-12-15",
-    "assunto": "chore(acompanhamento): remove gerarEtapasEnhanced orfa e libera 9 arquivos do baseline (#1238)"
-   },
-   {
-    "sha": "8e15e38",
-    "data": "2026-12-15",
-    "assunto": "feat(os): solicitacao de compra passa a levar a personalizacao do item (#1237)"
-   },
-   {
-    "sha": "46bce9c",
-    "data": "2026-12-15",
-    "assunto": "fix(triagem): recusa triagem incompleta e nao aprova mais a OC (resgate do #1219) (#1231)"
-   },
-   {
-    "sha": "c9acf16",
-    "data": "2026-12-15",
-    "assunto": "chore(ci): trava a versao do kit promo-tarefas no Quality Gate (#1235)"
-   },
-   {
-    "sha": "1d38096",
-    "data": "2026-12-15",
-    "assunto": "feat(edges): despachante da outbox do kit -- compra e pagamento com HMAC, retry e fila morta (resgate do #1217) (#1234)"
-   },
-   {
-    "sha": "0b8845b",
-    "data": "2026-12-15",
-    "assunto": "chore(db): sincronizar types.ts com o banco (triagem ok, app_role diretor/assistente) (#1214)"
-   },
-   {
-    "sha": "93eeee3",
-    "data": "2026-12-15",
-    "assunto": "feat(compras): cobra prazo do fornecedor pelo Zapp e avisa o comprador do risco (#1222)"
    }
   ],
-  "arquivos_mudados_7d": 438,
+  "arquivos_mudados_7d": 474,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -144,39 +144,43 @@
     "mudancas": 96
    },
    {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 86
+    "pasta": "src/pages/admin",
+    "mudancas": 89
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 81
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 87
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 74
+    "mudancas": 77
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 74
+    "mudancas": 72
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 60
+    "mudancas": 59
    },
    {
     "pasta": "docs/pendencias/_indice.md",
-    "mudancas": 49
+    "mudancas": 50
+   },
+   {
+    "pasta": "supabase/tests/sql",
+    "mudancas": 40
    },
    {
     "pasta": "src/pages/pedidos",
-    "mudancas": 32
-   },
-   {
-    "pasta": "src/components/security",
     "mudancas": 31
    },
    {
     "pasta": "AGENTS.md",
+    "mudancas": 30
+   },
+   {
+    "pasta": "src/components/security",
     "mudancas": 30
    },
    {
@@ -188,10 +192,6 @@
     "mudancas": 27
    },
    {
-    "pasta": "supabase/tests/sql",
-    "mudancas": 27
-   },
-   {
     "pasta": "src/components/pagamentos",
     "mudancas": 26
    }
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "arquivo": "AGENTS.md",
@@ -282,10 +282,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/pedidos/Pedidos.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/ci/README.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/qa/orfaos-classificacao.md",
     "mudancas": 5
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2278,
-  "arquivos_codigo": 1409,
-  "linhas_codigo": 260817,
+  "arquivos_total": 2307,
+  "arquivos_codigo": 1417,
+  "linhas_codigo": 262454,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 51,
-  "modulos": 91,
-  "componentes": 370,
+  "modulos": 92,
+  "componentes": 367,
   "hooks": 111,
   "edge_functions": 48,
   "tabelas": 154,
-  "migrations": 529,
+  "migrations": 533,
   "cron_jobs": 94,
-  "testes": 615,
+  "testes": 631,
   "workflows": 16,
   "scripts": 55,
   "docs_md": 114
@@ -435,16 +435,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 372,
-   "linhas": 65060
+   "arquivos": 369,
+   "linhas": 64792
   },
   "src/features": {
    "arquivos": 122,
    "linhas": 15800
   },
   "src/hooks": {
-   "arquivos": 156,
-   "linhas": 25481
+   "arquivos": 159,
+   "linhas": 25835
   },
   "src/i18n": {
    "arquivos": 3,
@@ -463,8 +463,8 @@
    "linhas": 62
   },
   "src/pages": {
-   "arquivos": 302,
-   "linhas": 60647
+   "arquivos": 310,
+   "linhas": 62198
   },
   "src/routes": {
    "arquivos": 2,
@@ -597,12 +597,12 @@
    "linhas": 937
   },
   {
-   "arquivo": "scripts/maintenance/run.mjs",
-   "linhas": 899
+   "arquivo": "src/pages/admin/HealthDashboard.tsx",
+   "linhas": 904
   },
   {
-   "arquivo": "src/pages/admin/HealthDashboard.tsx",
-   "linhas": 898
+   "arquivo": "scripts/maintenance/run.mjs",
+   "linhas": 899
   },
   {
    "arquivo": "src/pages/admin/WorkflowAdmin.tsx",
@@ -617,20 +617,20 @@
    "linhas": 824
   },
   {
+   "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
+   "linhas": 808
+  },
+  {
+   "arquivo": "src/pages/sourcing/RFxCreate.tsx",
+   "linhas": 803
+  },
+  {
    "arquivo": "src/hooks/useDevolucoes.ts",
    "linhas": 798
   },
   {
    "arquivo": "src/pages/recebimento/RecebimentoOffline.tsx",
    "linhas": 798
-  },
-  {
-   "arquivo": "src/pages/sourcing/RFxCreate.tsx",
-   "linhas": 797
-  },
-  {
-   "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
-   "linhas": 790
   },
   {
    "arquivo": "src/components/compras/DigitalSignature.tsx",
@@ -667,7 +667,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 59
+  "arquivos_acima_500_linhas": 58
  },
  "todos": [
   {
@@ -801,14 +801,9 @@
   ],
   "componentes_orfaos": [
    "src/components/animations/MotionComponents.tsx",
-   "src/components/atoms/PreloadLink.tsx",
    "src/components/molecules/EliteFormField.tsx",
-   "src/components/organisms/Organism.tsx",
    "src/components/ui/chart.tsx",
-   "src/components/ui/form.tsx",
-   "src/components/ui/indicators/ProgressAndTrend.tsx",
-   "src/components/ui/kbd.tsx",
-   "src/components/ui/sidebar.tsx"
+   "src/components/ui/indicators/ProgressAndTrend.tsx"
   ],
   "componentes_com_nome_duplicado": [
    "AnimatedCounter",

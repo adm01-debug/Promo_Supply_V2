@@ -62,7 +62,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `(organization_id IN ( SELECT user_organizations.organization_id    FROM user_organizations   WHERE (user_organizations.user_id = auth.uid())))` |
+| USING | `(organization_id IN ( SELECT user_organizations.organization_id    FROM user_organizations   WHERE (user_organizations.user_id = ( SELECT auth.uid() AS uid))))` |
 | WITH CHECK |  |
 
 ### `category_strategies_escrita_admin_coord`
@@ -72,8 +72,8 @@
 | comando | ALL |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
-| WITH CHECK | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
+| WITH CHECK | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role))` |
 
 ### `tenant_isolation`
 
@@ -82,7 +82,7 @@
 | comando | ALL |
 | tipo | RESTRICTIVE |
 | roles | authenticated |
-| USING | `((organization_id = get_my_organization()) OR (EXISTS ( SELECT 1    FROM user_organizations uo   WHERE ((uo.organization_id = category_strategies.organization_id) AND (uo.user_id = auth.uid())))))` |
+| USING | `((organization_id = get_my_organization()) OR (EXISTS ( SELECT 1    FROM user_organizations uo   WHERE ((uo.organization_id = category_strategies.organization_id) AND (uo.user_id = ( SELECT auth.uid() AS uid))))))` |
 | WITH CHECK | `(organization_id = get_my_organization())` |
 
 ### `tenant_isolation_category_strategies`

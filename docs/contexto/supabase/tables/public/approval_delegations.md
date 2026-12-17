@@ -58,6 +58,7 @@
 | approval_delegations_no_overlap | gist | delegante_id, tenant_id | não | sim | `(ativo = true)` | `CREATE INDEX approval_delegations_no_overlap ON public.approval_delegations USING gist (delegante_id, tenant_id, tstzrange(data_inicio, data_fim, '[)'::text)) WHERE (ativo = true)` |
 | approval_delegations_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX approval_delegations_pkey ON public.approval_delegations USING btree (id)` |
 | idx_approval_delegations_delegado_id | btree | delegado_id | não | sim |  | `CREATE INDEX idx_approval_delegations_delegado_id ON public.approval_delegations USING btree (delegado_id)` |
+| idx_approval_delegations_delegante | btree | delegante_id | não | sim |  | `CREATE INDEX idx_approval_delegations_delegante ON public.approval_delegations USING btree (delegante_id)` |
 | idx_approval_delegations_org | btree | organization_id | não | sim |  | `CREATE INDEX idx_approval_delegations_org ON public.approval_delegations USING btree (organization_id)` |
 | idx_approval_delegations_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_approval_delegations_tenant_id ON public.approval_delegations USING btree (tenant_id)` |
 
@@ -72,7 +73,7 @@
 | tipo | PERMISSIVE |
 | roles | public |
 | USING |  |
-| WITH CHECK | `((auth.uid() = delegante_id) OR has_role(auth.uid(), 'admin'::app_role))` |
+| WITH CHECK | `((( SELECT auth.uid() AS uid) = delegante_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
 
 ### `Users can delete their own delegations`
 
@@ -81,7 +82,7 @@
 | comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `((auth.uid() = delegante_id) OR has_role(auth.uid(), 'admin'::app_role))` |
+| USING | `((( SELECT auth.uid() AS uid) = delegante_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
 | WITH CHECK |  |
 
 ### `Users can update their own delegations`
@@ -91,7 +92,7 @@
 | comando | UPDATE |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `((auth.uid() = delegante_id) OR has_role(auth.uid(), 'admin'::app_role))` |
+| USING | `((( SELECT auth.uid() AS uid) = delegante_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
 | WITH CHECK |  |
 
 ### `Users can view delegations they are part of`
@@ -101,7 +102,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `((auth.uid() = delegante_id) OR (auth.uid() = delegado_id) OR has_role(auth.uid(), 'admin'::app_role))` |
+| USING | `((( SELECT auth.uid() AS uid) = delegante_id) OR (( SELECT auth.uid() AS uid) = delegado_id) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |
 | WITH CHECK |  |
 
 ### `Users can view their organization delegations`
@@ -111,7 +112,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | public |
-| USING | `(organization_id IN ( SELECT profiles.current_organization_id    FROM profiles   WHERE (profiles.user_id = auth.uid())))` |
+| USING | `(organization_id IN ( SELECT profiles.current_organization_id    FROM profiles   WHERE (profiles.user_id = ( SELECT auth.uid() AS uid))))` |
 | WITH CHECK |  |
 
 ### `tenant_isolation_approval_delegations`

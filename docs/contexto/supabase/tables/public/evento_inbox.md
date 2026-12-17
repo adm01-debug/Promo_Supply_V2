@@ -1,5 +1,7 @@
 # public.evento_inbox
 
+> Eventos recebidos de outros sistemas, por evento_id, para o consumo ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-inbox) escreve.
+
 | propriedade | valor |
 |---|---|
 | tipo | table |

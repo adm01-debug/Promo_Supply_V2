@@ -54,7 +54,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role))` |
+| USING | `(has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'finance'::app_role))` |
 | WITH CHECK |  |
 
 ### `Users can create own contract history entries`
@@ -65,7 +65,7 @@
 | tipo | PERMISSIVE |
 | roles | authenticated |
 | USING |  |
-| WITH CHECK | `((auth.uid() IS NOT NULL) AND ((performed_by IS NULL) OR (performed_by = auth.uid())))` |
+| WITH CHECK | `((( SELECT auth.uid() AS uid) IS NOT NULL) AND ((performed_by IS NULL) OR (performed_by = ( SELECT auth.uid() AS uid))))` |
 
 ### `tenant_isolation_contract_history`
 

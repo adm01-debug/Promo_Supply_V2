@@ -6,8 +6,8 @@
 | campo | valor |
 |---|---|
 | owner | postgres |
-| security_invoker | não |
-| opções |  |
+| security_invoker | sim |
+| opções | security_invoker=on |
 | depende de | public.evento_destinos, public.evento_publicacao_falha, public.outbox, public.outbox_entregas |
 | populada | n/a |
 | comentário |  |
