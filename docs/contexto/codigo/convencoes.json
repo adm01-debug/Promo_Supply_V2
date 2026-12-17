@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (455)",
+   "co-localizado (__tests__) (458)",
    "outro (68)",
    "co-localizado (*.test) (63)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(pagamentos): comprovante de parcela pendente deixa de ser recusado (#1251)",
-   "fix(secdef): revoga authenticated de registrar_prazo_prometido e fecha o drift (#1249)",
-   "fix(cron): resgata em migration o reparo que tirou o uuid literal dos jobs de sincronizacao (#1247)",
-   "fix(spot): pedido refeito com a mesma referência deixa de travar o espelho (#1246)",
-   "fix(spot): espelho de pedidos da SPOT deixa de vir sempre vazio (#1245)"
+   "fix(pedidos): monta o estado vazio que estava importado e nunca usado (#1252)",
+   "docs(pendencias): registra a varredura de orfaos em src/ de 17/12/2026 (#1255)",
+   "feat(solicitacoes): liga o fluxo de limpar filtros que estava importado e morto (#1254)",
+   "feat(acompanhamento): liga o fluxo de limpar filtros que estava importado e morto (#1253)",
+   "fix(pagamentos): comprovante de parcela pendente deixa de ser recusado (#1251)"
   ]
  },
  "pr_template": null,

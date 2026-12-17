@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0d760115b518b8e2d388121c3717c9b259acfba7` (2026-12-16T18:02:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0c1dae6780b29853ae549e56f4c997cd91c9104b` (2026-12-17T02:04:29Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1326), SQL (670), Markdown (113), JavaScript (77), JSON (26), YAML (18), Shell (15), CSS (6)
+- linguagens: TypeScript (1329), SQL (670), Markdown (114), JavaScript (77), JSON (26), YAML (18), Shell (15), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2274 |
-| arquivos_codigo | 1406 |
-| linhas_codigo | 260179 |
+| arquivos_total | 2278 |
+| arquivos_codigo | 1409 |
+| linhas_codigo | 260817 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 154 |
 | migrations | 529 |
 | cron_jobs | 94 |
-| testes | 612 |
+| testes | 615 |
 | workflows | 16 |
 | scripts | 55 |
-| docs_md | 113 |
+| docs_md | 114 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
 - componentes: src/components (227), src/pages (107), src/features (33)
 - hooks: src/hooks (76), src/features (15), src/components (11)
 - servicos_logica: src/lib (54), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (455), outro (68), co-localizado (*.test) (63)
+- testes: co-localizado (__tests__) (458), outro (68), co-localizado (*.test) (63)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -104,7 +104,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/portal-fornecedor | 1 | 1 | 2 | 4 | 2 | 9 |
 | pages/recebimento | 0 | 0 | 7 | 3 | 2 | 10 |
 | pages/seguranca | 0 | 1 | 1 | 13 | 5 | 25 |
-| pages/solicitacoes | 1 | 1 | 2 | 30 | 4 | 18 |
+| pages/solicitacoes | 1 | 1 | 2 | 31 | 4 | 18 |
 | pages/sourcing | 0 | 0 | 5 | 12 | 2 | 19 |
 | routes | 27 | 31 | 2 | 140 | 32 | 121 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
@@ -360,11 +360,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/pendencias/_indice.md (48)
+- docs/pendencias/_indice.md (49)
 - AGENTS.md (30)
 - src/integrations/supabase/types.ts (13)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - bun.lock (10)
 - package-lock.json (10)
 - package.json (10)
@@ -443,10 +443,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
-- subpastas de docs/: docs/pendencias (17), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
+- subpastas de docs/: docs/pendencias (18), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1)
 
 
 ## Últimos commits
+- 2026-12-17 `0c1dae6` fix(pedidos): monta o estado vazio que estava importado e nunca usado (#1252)
+- 2026-12-17 `5a566e3` docs(pendencias): registra a varredura de orfaos em src/ de 17/12/2026 (#1255)
+- 2026-12-17 `37669ff` feat(solicitacoes): liga o fluxo de limpar filtros que estava importado e morto (#1254)
+- 2026-12-17 `0f54831` feat(acompanhamento): liga o fluxo de limpar filtros que estava importado e morto (#1253)
 - 2026-12-16 `0d76011` fix(pagamentos): comprovante de parcela pendente deixa de ser recusado (#1251)
 - 2026-12-16 `145c057` fix(secdef): revoga authenticated de registrar_prazo_prometido e fecha o drift (#1249)
 - 2026-12-16 `ac96ef9` fix(cron): resgata em migration o reparo que tirou o uuid literal dos jobs de sincronizacao (#1247)
@@ -458,10 +462,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-15 `0810c7c` fix(eventos-inbox): ocorrencia.aberta usa o segredo do destino supply (#1241)
 - 2026-12-15 `71d9796` feat(compras): ocorrencia de fornecedor aberta pelo Estoki retem o saldo da OC (RN-34, resgate do #1223) (#1233)
 - 2026-12-15 `bececa4` chore: inventario do estado real [auto] (#1228)
-- 2026-12-15 `4d31106` chore(db): sincronizar types.ts com o banco [auto] (#1232)
-- 2026-12-15 `3934506` feat(eventos): recebe pedido.prazo_iniciado do Champions e grava data_previsao na OC (#1239)
-- 2026-12-15 `8605be5` chore(ci): rodar todas as provas SQL de banco em vez de listar uma por uma (#1230)
-- 2026-12-15 `eedd502` chore(acompanhamento): remove gerarEtapasEnhanced orfa e libera 9 arquivos do baseline (#1238)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0d760115b518b8e2d388121c3717c9b259acfba7",
+  "sha": "0c1dae6780b29853ae549e56f4c997cd91c9104b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-16 21:06 UTC",
-  "files_total": 2275,
-  "code_files": 2077,
-  "code_lines": 333380,
+  "generated_at": "2026-12-17 04:11 UTC",
+  "files_total": 2279,
+  "code_files": 2080,
+  "code_lines": 334018,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7f92931244a2e172",
+ "facts_hash": "388a7657aaea8a03",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -287,7 +287,7 @@
   "languages": {
    ".ts": 708,
    ".sql": 670,
-   ".tsx": 617,
+   ".tsx": 620,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -42225,8 +42225,8 @@
   },
   {
    "module": "src/pages",
-   "files": 299,
-   "lines": 60009,
+   "files": 302,
+   "lines": 60647,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -42385,6 +42385,7 @@
     "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
     "src/pages/acompanhamento/__tests__/acompanhamentoA11y.test.tsx",
     "src/pages/acompanhamento/__tests__/acompanhamentoEstados.test.tsx",
+    "src/pages/acompanhamento/__tests__/acompanhamentoLimparFiltros.test.tsx",
     "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
     "src/pages/acompanhamento/__tests__/statusKanban.test.ts",
     "src/pages/admin/AlertDetail.tsx",
@@ -42457,8 +42458,7 @@
     "src/pages/aprovacoes/aprovacoesData.ts",
     "src/pages/aprovacoes/__tests__/Aprovacoes.erro.test.tsx",
     "src/pages/aprovacoes/__tests__/aprovacoesData.test.ts",
-    "src/pages/auditoria/Auditoria.tsx",
-    "src/pages/auth/Auth.tsx"
+    "src/pages/auditoria/Auditoria.tsx"
    ]
   },
   {
@@ -86194,6 +86194,26 @@
     "name": "sem erro e sem pedidos, o estado vazio legitimo continua igual"
    },
    {
+    "file": "src/pages/acompanhamento/__tests__/acompanhamentoLimparFiltros.test.tsx",
+    "name": "Acompanhamento - limpar filtros passa pelo fluxo com confirmacao"
+   },
+   {
+    "file": "src/pages/acompanhamento/__tests__/acompanhamentoLimparFiltros.test.tsx",
+    "name": "monta o hook com o escopo da tela e expoe o dialogo de confirmacao"
+   },
+   {
+    "file": "src/pages/acompanhamento/__tests__/acompanhamentoLimparFiltros.test.tsx",
+    "name": "descreve busca, status e SLA — o hook nao responde mais "
+   },
+   {
+    "file": "src/pages/acompanhamento/__tests__/acompanhamentoLimparFiltros.test.tsx",
+    "name": "o botao LIMPAR FILTROS chama requestClear em vez de zerar direto"
+   },
+   {
+    "file": "src/pages/acompanhamento/__tests__/acompanhamentoLimparFiltros.test.tsx",
+    "name": "performClear zera os tres filtros e applySnapshot os devolve"
+   },
+   {
     "file": "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts",
     "name": "Kanban de acompanhamento — o pedido avanca e o card nao volta"
    },
@@ -90894,6 +90914,26 @@
     "name": "abre o detalhe pela linha com Enter ou Espa\\u00e7o, sem depender do bot\\u00e3o s\\u00f3-\\u00edcone"
    },
    {
+    "file": "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx",
+    "name": "Pedidos - estado vazio"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx",
+    "name": "sem pedido e sem filtro aponta o caminho da cotacao"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx",
+    "name": "com filtro ativo o texto muda e oferece limpar os filtros"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx",
+    "name": "limpar filtros devolve a lista completa"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx",
+    "name": "falha de carga nao mostra o estado vazio"
+   },
+   {
     "file": "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx",
     "name": "Pedidos - falha de carga nao vira lista vazia (QA 250)"
    },
@@ -92100,6 +92140,30 @@
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
     "name": "valor nulo nao vira NaN no volume estimado"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
+    "name": "Solicitacoes - limpar filtros"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
+    "name": "monta o hook com o escopo da tela e renderiza o dialogo de confirmacao"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
+    "name": "sem filtro ativo o botao nao aparece"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
+    "name": "com status filtrado o botao aparece e chama requestClear sem zerar nada"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
+    "name": "performClear zera os filtros e applySnapshot os devolve"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
+    "name": "descreve os quatro grupos de filtro para o relatorio da limpeza"
    },
    {
     "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
@@ -143835,7 +143899,7 @@
   },
   "src/pages/acompanhamento/Acompanhamento.tsx": {
    "path": "src/pages/acompanhamento/Acompanhamento.tsx",
-   "lines": 754,
+   "lines": 790,
    "exports": [
     "default Acompanhamento"
    ],
@@ -144185,6 +144249,18 @@
     "erro só nas tabelas de apoio (fornecedores) tambem nao passa por lista vazia",
     "erro sem message nao imprime [object Object]",
     "sem erro e sem pedidos, o estado vazio legitimo continua igual"
+   ]
+  },
+  "src/pages/acompanhamento/__tests__/acompanhamentoLimparFiltros.test.tsx": {
+   "path": "src/pages/acompanhamento/__tests__/acompanhamentoLimparFiltros.test.tsx",
+   "lines": 158,
+   "is_test": true,
+   "tests": [
+    "Acompanhamento - limpar filtros passa pelo fluxo com confirmacao",
+    "monta o hook com o escopo da tela e expoe o dialogo de confirmacao",
+    "descreve busca, status e SLA — o hook nao responde mais ",
+    "o botao LIMPAR FILTROS chama requestClear em vez de zerar direto",
+    "performClear zera os tres filtros e applySnapshot os devolve"
    ]
   },
   "src/pages/acompanhamento/__tests__/kanbanAvancaPedido.test.ts": {
@@ -151382,9 +151458,12 @@
   },
   "src/pages/pedidos/Pedidos.tsx": {
    "path": "src/pages/pedidos/Pedidos.tsx",
-   "lines": 537,
+   "lines": 567,
    "exports": [
     "default Pedidos"
+   ],
+   "navigates": [
+    "/cotacao"
    ],
    "params": [
     {
@@ -151502,6 +151581,18 @@
     "abre o detalhe do pedido ao clicar no bot\\u00e3o da linha",
     "preserva o clique na linha inteira para quem usa mouse",
     "abre o detalhe pela linha com Enter ou Espa\\u00e7o, sem depender do bot\\u00e3o s\\u00f3-\\u00edcone"
+   ]
+  },
+  "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx": {
+   "path": "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx",
+   "lines": 147,
+   "is_test": true,
+   "tests": [
+    "Pedidos - estado vazio",
+    "sem pedido e sem filtro aponta o caminho da cotacao",
+    "com filtro ativo o texto muda e oferece limpar os filtros",
+    "limpar filtros devolve a lista completa",
+    "falha de carga nao mostra o estado vazio"
    ]
   },
   "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx": {
@@ -152780,7 +152871,7 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 605,
+   "lines": 671,
    "exports": [
     "default Solicitacoes"
    ],
@@ -152956,6 +153047,19 @@
     "filtro do servidor que devolve menos de uma pagina nao declara escopo",
     "conta como pendente so AGUARDANDO_COTACAO e EM_COTACAO",
     "valor nulo nao vira NaN no volume estimado"
+   ]
+  },
+  "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx": {
+   "path": "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
+   "lines": 201,
+   "is_test": true,
+   "tests": [
+    "Solicitacoes - limpar filtros",
+    "monta o hook com o escopo da tela e renderiza o dialogo de confirmacao",
+    "sem filtro ativo o botao nao aparece",
+    "com status filtrado o botao aparece e chama requestClear sem zerar nada",
+    "performClear zera os filtros e applySnapshot os devolve",
+    "descreve os quatro grupos de filtro para o relatorio da limpeza"
    ]
   },
   "src/pages/sourcing/AuctionRoom.tsx": {
@@ -166434,10 +166538,50 @@
   }
  },
  "git": {
-  "sha": "0d760115b518b8e2d388121c3717c9b259acfba7",
+  "sha": "0c1dae6780b29853ae549e56f4c997cd91c9104b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "0c1dae6",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "fix(pedidos): monta o estado vazio que estava importado e nunca usado (#1252)",
+    "files": [
+     "src/pages/pedidos/Pedidos.tsx",
+     "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx"
+    ]
+   },
+   {
+    "sha": "5a566e3",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): registra a varredura de orfaos em src/ de 17/12/2026 (#1255)",
+    "files": [
+     "docs/pendencias/_indice.md",
+     "docs/pendencias/orfaos-src-2026-12-17.md"
+    ]
+   },
+   {
+    "sha": "37669ff",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(solicitacoes): liga o fluxo de limpar filtros que estava importado e morto (#1254)",
+    "files": [
+     "src/pages/solicitacoes/Solicitacoes.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx"
+    ]
+   },
+   {
+    "sha": "0f54831",
+    "date": "2026-12-16",
+    "author": "adm01-debug",
+    "subject": "feat(acompanhamento): liga o fluxo de limpar filtros que estava importado e morto (#1253)",
+    "files": [
+     "src/pages/acompanhamento/Acompanhamento.tsx",
+     "src/pages/acompanhamento/__tests__/acompanhamentoLimparFiltros.test.tsx"
+    ]
+   },
    {
     "sha": "0d76011",
     "date": "2026-12-16",
@@ -166776,48 +166920,6 @@
      "supabase/functions/_shared/zappMensagens.ts",
      "supabase/functions/escalate-solicitacao/index.ts"
     ]
-   },
-   {
-    "sha": "b00baee",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "feat(supply): avisa colaborador e gerencia pelo Zapp Web V2 (#1213)",
-    "files": [
-     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-     "supabase/functions/_shared/notifications.ts",
-     "supabase/functions/_shared/zappMensagens.test.ts",
-     "supabase/functions/_shared/zappMensagens.ts",
-     "supabase/functions/escalate-solicitacao/index.ts"
-    ]
-   },
-   {
-    "sha": "6f174c3",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(admin): regras SoD leem os papéis do enum do banco (#1212)",
-    "files": [
-     "src/pages/admin/WorkflowAdmin.tsx"
-    ]
-   },
-   {
-    "sha": "2fec7a5",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "chore(db): resgata o DDL de baseline SECURITY DEFINER e da FK de produto_personalizacoes (#1196, #1197) (#1209)",
-    "files": [
-     "docs/pendencias/_indice.md",
-     "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
-     "supabase/migrations/20261214180000_produto_personalizacoes_fk_acao_explicita.sql"
-    ]
-   },
-   {
-    "sha": "4aef6aa",
-    "date": "2026-12-14",
-    "author": "adm01-debug",
-    "subject": "fix(cron): vigia alerta job ativo que parou de disparar (resgata #1137) (#1186)",
-    "files": [
-     "supabase/migrations/20261213250000_cron_watchdog_job_ativo_sem_execucao.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -166830,6 +166932,10 @@
     4
    ],
    [
+    "docs/pendencias/_indice.md",
+    3
+   ],
+   [
     "src/integrations/supabase/types.ts",
     3
    ],
@@ -166839,10 +166945,6 @@
    ],
    [
     ".github/workflows/main.yml",
-    3
-   ],
-   [
-    "docs/pendencias/_indice.md",
     3
    ],
    [
@@ -166878,27 +166980,27 @@
     2
    ],
    [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    2
+    "src/pages/pedidos/Pedidos.tsx",
+    1
    ],
    [
-    "supabase/functions/_shared/notifications.ts",
-    2
+    "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx",
+    1
    ],
    [
-    "supabase/functions/_shared/zappMensagens.test.ts",
-    2
+    "docs/pendencias/orfaos-src-2026-12-17.md",
+    1
    ],
    [
-    "supabase/functions/_shared/zappMensagens.ts",
-    2
+    "src/pages/solicitacoes/Solicitacoes.tsx",
+    1
    ],
    [
-    "supabase/functions/escalate-solicitacao/index.ts",
-    2
+    "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
+    1
    ],
    [
-    "supabase/migrations/20261219130000_comprovante_de_parcela_pendente.sql",
+    "src/pages/acompanhamento/Acompanhamento.tsx",
     1
    ]
   ]

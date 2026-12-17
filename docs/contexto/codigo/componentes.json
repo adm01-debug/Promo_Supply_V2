@@ -4411,10 +4411,11 @@
     "Acompanhamento"
    ],
    "export_default": "Acompanhamento",
-   "linhas": 754,
+   "linhas": 790,
    "dominio": "pages/acompanhamento",
    "hooks_locais": [
     "useAccountFilters",
+    "useClearFiltersFlow",
     "useRealtimeSubscription"
    ],
    "tabelas": [
@@ -5938,7 +5939,7 @@
     "Pedidos"
    ],
    "export_default": "Pedidos",
-   "linhas": 537,
+   "linhas": 567,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useEmpresaFilter",
@@ -6166,11 +6167,12 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 605,
+   "linhas": 671,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",
     "useAuth",
+    "useClearFiltersFlow",
     "useEmpresaFilter",
     "useFluxosAprovacao",
     "useNomesDeGestor",

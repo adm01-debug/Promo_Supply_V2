@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0d760115b5` · branch `main` · 2026-12-16 21:06 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0c1dae6780` · branch `main` · 2026-12-17 04:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3337,7 +3337,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 
-## K. Testes como especificação (5835 testes em 521 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (5851 testes em 524 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3641,7 +3641,7 @@ _nenhum item encontrado_
 | `src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx` | 6 | DocumentosFiscais - manifestacao do destinatario (fiscal-orchestrator) · mostra  · nao mostra  · clicar em  … |
 | `src/pages/documentos/__tests__/persistenciaFiscal.test.ts` | 6 | persistencia de documento fiscal e idempotente (QA 130) · nota nova e inserida · XML reimportado atualiza a nota existente em vez de duplicar · PDF reimportado nao grava nada e nao rebaixa um documento ja revisado … |
 | `src/pages/documentos/__tests__/revisaoDocumentoFiscalDialog.test.tsx` | 6 | RevisaoDocumentoFiscalDialog (QA J7-28) · abre com os campos lidos pela IA · validar grava os campos corrigidos com status validada · valor invalido nao grava nada e mostra o motivo … |
-| … +221 linhas — lista completa em `context.json` | | |
+| … +224 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
