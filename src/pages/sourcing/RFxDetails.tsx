@@ -30,6 +30,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { useSourcingEventDetails } from "@/hooks/useLicitacoes";
+import { QuestionarioRFxTab } from "@/pages/sourcing/QuestionarioRFxTab";
 import {
   podeTransicionar,
   TRANSICOES_SOURCING,
@@ -166,6 +167,7 @@ const RFxDetails = memo(() => {
                   Respostas
                   <Badge variant="secondary" className="ml-2">{event.responses?.length || 0}</Badge>
                 </TabsTrigger>
+                <TabsTrigger value="questionario" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2">Questionário</TabsTrigger>
                 <TabsTrigger value="comparativo" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2">Comparativo</TabsTrigger>
               </TabsList>
 
@@ -329,6 +331,12 @@ const RFxDetails = memo(() => {
                     </Card>
                   )}
                 </div>
+              </TabsContent>
+
+              {/* `sourcing_event_questions` tinha RLS de escrita e nenhuma tela:
+                  o questionario tecnico so nascia por SQL direto no banco. */}
+              <TabsContent value="questionario" className="mt-6">
+                <QuestionarioRFxTab eventId={id || null} />
               </TabsContent>
 
               <TabsContent value="comparativo" className="mt-6">
