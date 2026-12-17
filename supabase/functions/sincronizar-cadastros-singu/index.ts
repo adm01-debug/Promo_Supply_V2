@@ -17,6 +17,16 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
+import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
+
+/**
+ * Nome do batimento em `public.cron_heartbeats`. E o jobname do pg_cron
+ * (job 169 `sincronizar-fornecedores-singu`), NAO o nome desta edge:
+ * `cron_watchdog()` casa por `j.jobname = h.job_name OR j.command ILIKE ...`,
+ * e o comando do job (`_invoke_sincronizar_singu`) nao contem nenhum dos dois.
+ * Com o nome da edge o batimento existiria sem nunca ser cruzado com o run.
+ */
+const JOB_CRON = "sincronizar-fornecedores-singu";
 
 const SELF_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SELF_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -420,6 +430,9 @@ Deno.serve(async (req) => {
       } catch (e) {
         log.warn("falha ao registrar rodada sem leitura", { error: (e as Error).message });
       }
+      // Rodada sem leitura congela o espelho: entra como erro para o vigia abrir
+      // alerta, em vez de passar por sucesso.
+      await recordCronHeartbeat(supabase, JOB_CRON, "Nada lido do Singu; espelho inalterado.");
       return json({ ...acumulado, lidas: 0, total_singu: totalSingu, aviso: "Nada lido do Singu; espelho inalterado." }, 200, cors);
     }
 
@@ -444,11 +457,13 @@ Deno.serve(async (req) => {
       },
     });
     if (erroAuditoria) log.warn("nao foi possivel gravar audit_logs", { error: erroAuditoria });
+    await recordCronHeartbeat(supabase, JOB_CRON);
 
     return json({ ...acumulado, lidas: lote.length, total_singu: totalSingu, duracao_ms: duracaoMs }, 200, cors);
   } catch (err) {
     const mensagem = err instanceof Error ? err.message : String(err);
     log.error("sincronizacao falhou", { error: mensagem });
+    await recordCronHeartbeat(supabase, JOB_CRON, mensagem);
 
     // Falha tambem vira trilha. `net._http_response` guarda poucas horas e
     // ninguem olha; sem esta linha a rodada 500 deixava o espelho parecendo

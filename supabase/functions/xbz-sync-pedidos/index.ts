@@ -18,6 +18,15 @@ import { EdgeLogger } from "../_shared/logger.ts";
 import { authenticate, loadCredentials, requireRole, serviceClient } from "../_shared/xbz_auth.ts";
 import { XbzError, xbzConsultaPedidos } from "../_shared/xbz_client.ts";
 import { normalizePedidos } from "../_shared/xbz_pedido_map.ts";
+import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
+
+/**
+ * Nome do batimento em `public.cron_heartbeats`. E o jobname do pg_cron
+ * (job 112 `xbz-sync-pedidos-30min`), NAO o nome desta edge: `cron_watchdog()`
+ * casa por `j.jobname = h.job_name OR j.command ILIKE ...` e o comando do job
+ * (`_invoke_xbz_sync`) nao contem nenhum dos dois nomes.
+ */
+const JOB_CRON = "xbz-sync-pedidos-30min";
 
 interface SyncSummary {
   tenantId: string;
@@ -243,11 +252,19 @@ Deno.serve(async (req) => {
       }
     }
 
+    // So a rodada do cron escreve o batimento: chamada de usuario nao pode
+    // fazer o vigia achar que o job das 30 min rodou.
+    if (isCron) {
+      const falhas = results.filter((r) => r.error).map((r) => `${r.tenantId}: ${r.error}`);
+      await recordCronHeartbeat(admin, JOB_CRON, falhas.length ? falhas.join("; ") : undefined);
+    }
+
     return new Response(JSON.stringify({ results, requestId }), { headers });
   } catch (err) {
     const status = err instanceof XbzError ? err.status : 500;
     const message = err instanceof Error ? err.message : "Erro desconhecido";
     logger.error("xbz-sync-pedidos falhou", { message });
+    if (isCron) await recordCronHeartbeat(admin, JOB_CRON, message);
     return new Response(JSON.stringify({ error: message, requestId }), { status, headers });
   }
 });
