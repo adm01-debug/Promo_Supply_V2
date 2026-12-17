@@ -8,8 +8,8 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (224)",
-   "src/pages (110)",
+   "src/components (226)",
+   "src/pages (111)",
    "src/features (33)"
   ],
   "hooks": [
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (475)",
+   "co-localizado (__tests__) (490)",
    "outro (68)",
    "co-localizado (*.test) (63)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (370)"
+  ".tsx (373)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(sourcing): aba de questionario tecnico do RFx, com cadastro e edicao (#1270)",
-   "feat(solicitacoes): anexo da solicitacao visivel para quem vai cotar (#1268)",
-   "fix(telemetria): confirmacao e corpo explicito antes de gastar em producao (#1267)",
-   "fix(catalogo): pagina e busca no servidor; o total vem do banco (#1266)",
-   "feat(fornecedores): tela para o prazo de aceite por fornecedor (#1264)"
+   "feat(qualificacao): tela cadastra, abre e recusa com motivo o documento do fornecedor (#1279)",
+   "fix(cron): as 4 edges de cron sem batimento passam a gravar em cron_heartbeats (#1278)",
+   "feat(estoque): tela registra acerto de inventario sem mentir no extrato (#1277)",
+   "fix(fornecedores): status visivel e desbloqueio deixa de ser um clique (#1276)",
+   "feat(usuarios): tela oferece os papeis Diretor e Assistente que o banco aceita (#1275)"
   ]
  },
  "pr_template": null,

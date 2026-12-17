@@ -770,7 +770,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 112,
+   "usado_por": 114,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -805,6 +805,7 @@
     "pages/pedidos",
     "pages/perfil",
     "pages/portal-fornecedor",
+    "pages/qualificacao",
     "pages/recebimento",
     "pages/recompra",
     "pages/relatorio-negociacoes",
@@ -1712,7 +1713,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/compras",
     "components/pagamentos",
@@ -1945,7 +1946,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 249,
+   "usado_por": 251,
    "usado_por_modulos": [
     "components/accessibility",
     "components/admin",

@@ -666,7 +666,7 @@
    "nome": "eventos-despachante",
    "entrada": "supabase/functions/eventos-despachante/index.ts",
    "arquivos": 2,
-   "linhas": 150,
+   "linhas": 169,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -684,6 +684,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "cronHealth.ts",
     "eventos.ts"
    ],
    "chamada_pelo_front": [],
@@ -1417,7 +1418,7 @@
    "nome": "sincronizar-cadastros-singu",
    "entrada": "supabase/functions/sincronizar-cadastros-singu/index.ts",
    "arquivos": 1,
-   "linhas": 468,
+   "linhas": 483,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1444,6 +1445,7 @@
    ],
    "hosts_externos": [],
    "usa_shared": [
+    "cronHealth.ts",
     "http.ts",
     "logger.ts",
     "security.ts"
@@ -1458,7 +1460,7 @@
    "nome": "sincronizar-produtos-gifts",
    "entrada": "supabase/functions/sincronizar-produtos-gifts/index.ts",
    "arquivos": 1,
-   "linhas": 507,
+   "linhas": 523,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1481,6 +1483,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "cronHealth.ts",
     "http.ts",
     "logger.ts",
     "security.ts"
@@ -1881,7 +1884,7 @@
    "nome": "xbz-sync-pedidos",
    "entrada": "supabase/functions/xbz-sync-pedidos/index.ts",
    "arquivos": 1,
-   "linhas": 254,
+   "linhas": 271,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1902,6 +1905,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "cronHealth.ts",
     "http.ts",
     "logger.ts",
     "security.ts",

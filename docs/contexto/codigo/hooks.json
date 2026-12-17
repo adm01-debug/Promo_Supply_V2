@@ -325,14 +325,14 @@
     "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
     "src/components/pedidos/SolicitarPagamentoDialog.tsx"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 6
   },
   {
    "arquivo": "src/features/cotacoes/hooks/useCotacoes.ts",
    "hooks_exportados": [
     "useCotacoes"
    ],
-   "linhas": 296,
+   "linhas": 376,
    "dominio": "features/cotacoes",
    "tabelas": [
     "cotacoes",
@@ -355,7 +355,7 @@
    "usado_por_arquivos": [
     "src/features/cotacoes/index.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/features/cotacoes/hooks/useCotacoesComPedido.ts",
@@ -2432,7 +2432,7 @@
    "hooks_exportados": [
     "useSidebarBadges"
    ],
-   "linhas": 55,
+   "linhas": 65,
    "dominio": "hooks",
    "tabelas": [
     "approval_workflows",
@@ -2452,7 +2452,7 @@
     "src/features/layout/components/AppSidebar.tsx",
     "src/features/layout/components/CommandPalette.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useSolicitarPagamento.ts",
@@ -2576,7 +2576,7 @@
    "hooks_exportados": [
     "useSupplierQualification"
    ],
-   "linhas": 147,
+   "linhas": 236,
    "dominio": "hooks",
    "tabelas": [
     "fornecedores",

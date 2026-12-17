@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "5cc509b9d4b80a3c97dbcecbca2ab1d1a169c6de",
+  "sha": "7dc571b11e5bff647ce20663232aa1a93a22b747",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-17 07:37 UTC",
-  "files_total": 2337,
-  "code_files": 2132,
-  "code_lines": 340671,
+  "generated_at": "2026-12-17 08:03 UTC",
+  "files_total": 2363,
+  "code_files": 2157,
+  "code_lines": 344123,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "9f9fc8081c03de14",
+ "facts_hash": "e07a9dcb36e7ea57",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,9 +285,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 725,
-   ".sql": 695,
-   ".tsx": 630,
+   ".ts": 734,
+   ".sql": 699,
+   ".tsx": 642,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -8603,14 +8603,14 @@
       "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+      "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
      },
      {
       "name": "tenant_id",
       "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+      "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
      },
      {
       "name": "is_default",
@@ -8634,8 +8634,10 @@
       "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [],
-    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+    "constraints": [
+     "PRIMARY KEY (user_id, tenant_id)"
+    ],
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -14707,46 +14709,46 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+      "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
      },
      {
       "name": "bucket_id",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+      "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
      },
      {
       "name": "name",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+      "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
      },
      {
       "name": "owner",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+      "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
      },
      {
       "name": "metadata",
       "type": "jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+      "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
      },
      {
       "name": "created_at",
       "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+      "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -19657,7 +19659,7 @@
     "mode": "permissive",
     "using": "bucket_id = ANY (ARRAY['documentos','comprovantes']) AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1]):: …",
     "check": "",
-    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
    },
    {
     "name": "storage_tenant_gestor_select",
@@ -19667,7 +19669,7 @@
     "mode": "permissive",
     "using": "(((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((bucket_id = 'comprovantes') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'finance')))) AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9 …",
     "check": "",
-    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
    },
    {
     "name": "Users can view their own sessions",
@@ -21624,7 +21626,7 @@
     "args": "p_user uuid, p_tenant uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT EXISTS (SELECT 1 FROM public.user_tenants t WHERE t.user_id = p_user AND t.tenant_id = p_tenant);",
@@ -24413,7 +24415,7 @@
     "args": "name text",
     "returns": "text[]",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql",
     "security_definer": false,
     "search_path": false,
     "body": "DECLARE _parts text[]; BEGIN SELECT string_to_array(name, '/') INTO _parts; RETURN _parts[1:array_length(_parts,1)-1]; END",
@@ -29830,6 +29832,7 @@
    "supabase/migrations/20261220120000_revoga_anon_em_sequences_do_public.sql",
    "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql",
    "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql",
+   "supabase/migrations/20261220150000_documento_qualificacao_visivel_para_comprador.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -29942,6 +29945,7 @@
    "supabase/rollbacks/20261220120000_revert_revoga_anon_em_sequences_do_public.sql",
    "supabase/rollbacks/20261220130000_revert_resumo_do_catalogo_de_produtos.sql",
    "supabase/rollbacks/20261220140000_revert_anexos_da_solicitacao_visiveis.sql",
+   "supabase/rollbacks/20261220150000_revert_documento_qualificacao_visivel_para_comprador.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -29951,6 +29955,8 @@
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "supabase/tests/sql/comprovante_fornecedor.test.sql",
    "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
+   "supabase/tests/sql/documento_qualificacao.stub.sql",
+   "supabase/tests/sql/documento_qualificacao.test.sql",
    "supabase/tests/sql/fila_eventos_admin.stub.sql",
    "supabase/tests/sql/fila_eventos_admin.test.sql",
    "supabase/tests/sql/fk_sem_indice.stub.sql",
@@ -36939,6 +36945,30 @@
     "object": "auth.uid",
     "objkind": "function",
     "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "storage.foldername",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "storage.objects",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "auth.uid",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
     "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
    },
    {
@@ -40537,7 +40567,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 415,
+  "components_count": 420,
   "hooks": [
    {
     "name": "useContacts",
@@ -41784,8 +41814,8 @@
   },
   {
    "module": "src/components",
-   "files": 375,
-   "lines": 65576,
+   "files": 380,
+   "lines": 66150,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -41979,6 +42009,7 @@
     "src/components/compras/EnhancedBulkActionsBar.tsx",
     "src/components/compras/EnhancedKpiCard.tsx",
     "src/components/compras/EnhancedPedidoTimeline.tsx",
+    "src/components/compras/EnviarDocumentoQualificacao.tsx",
     "src/components/compras/ExecutiveDashboard.tsx",
     "src/components/compras/FilterFavoritesManager.tsx",
     "src/components/compras/FiltrosAvancados.tsx",
@@ -42002,8 +42033,7 @@
     "src/components/compras/ProductSupplierManager.tsx",
     "src/components/compras/ProductionRoutingEngine.tsx",
     "src/components/compras/ProdutoPersonalizacoes.tsx",
-    "src/components/compras/PurchaseClimateWidget.tsx",
-    "src/components/compras/QualificationHistoryTimeline.tsx"
+    "src/components/compras/PurchaseClimateWidget.tsx"
    ]
   },
   {
@@ -42049,7 +42079,7 @@
   {
    "module": "src/features/auth",
    "files": 16,
-   "lines": 2061,
+   "lines": 2090,
    "tables": [
     "active_sessions",
     "profiles",
@@ -42065,7 +42095,9 @@
     "auth.schemas.ts: UserProfileSchema, UserProfile, RegimeTributarioSchema, RegimeTributario, TenantSchema, Tenant",
     "authRoles.ts: AppRole, roleLabels, roleColors"
    ],
-   "docs": [],
+   "docs": [
+    "authRoles.ts: `diretor` e `assistente` entraram no enum `app_role` pela migration `20261213260000_app_role_diretor_assistente.sql` e sao os papeis da alcada de solicitacao revisada pelo dono em 13/12/2026 (`src/features/aprovacoes/alcadaSolicitacao.ts`). `supplier` e o contrario: existe no front e NAO esta no enu …"
+   ],
    "deps": [
     "@supabase/supabase-js",
     "@testing-library/react",
@@ -42104,8 +42136,8 @@
   },
   {
    "module": "src/features/cotacoes",
-   "files": 5,
-   "lines": 682,
+   "files": 6,
+   "lines": 935,
    "tables": [
     "cotacoes",
     "pedidos",
@@ -42116,7 +42148,8 @@
     "useCotacoesComPedido.ts: useCotacoesComPedido"
    ],
    "docs": [
-    "useCotacoes.escrita.test.tsx: TST-06 (etapa 282): o caminho de ESCRITA de useCotacoes nunca era exercitado. O RLS filtra a linha em silencio (0 linhas, sem erro), entao updateCotacao, selectCotacao e deleteCotacao comemoravam sucesso sem gravar nada - e no caso da selecao a solicitacao ficava com a vencedora antiga desmarcada e …"
+    "useCotacoes.escrita.test.tsx: TST-06 (etapa 282): o caminho de ESCRITA de useCotacoes nunca era exercitado. O RLS filtra a linha em silencio (0 linhas, sem erro), entao updateCotacao, selectCotacao e deleteCotacao comemoravam sucesso sem gravar nada - e no caso da selecao a solicitacao ficava com a vencedora antiga desmarcada e …",
+    "useCotacoes.recusa.test.tsx: Recusa de proposta: o front so escrevia 'aprovada' em cotacoes.status, entao 'rejeitada' (valor do CHECK, com transicao pronta no trigger) nao tinha caminho nenhum. Aqui provamos o payload gravado, a trava de 0 linhas (RLS filtra em silencio) e a volta para 'pendente'."
    ],
    "deps": [
     "@tanstack/react-query",
@@ -42136,6 +42169,7 @@
     "src/features/cotacoes/hooks/useCotacoes.ts",
     "src/features/cotacoes/hooks/useCotacoesComPedido.ts",
     "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
+    "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
     "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx"
    ]
   },
@@ -42461,8 +42495,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 162,
-   "lines": 26235,
+   "files": 163,
+   "lines": 26408,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -42753,8 +42787,8 @@
   },
   {
    "module": "src/lib",
-   "files": 109,
-   "lines": 10703,
+   "files": 110,
+   "lines": 10792,
    "tables": [
     "profiles"
    ],
@@ -42890,6 +42924,7 @@
     "src/lib/__tests__/categoriasCadastro.test.ts",
     "src/lib/__tests__/clearFiltersShortcut.test.ts",
     "src/lib/__tests__/creditoFornecedor.test.ts",
+    "src/lib/__tests__/cronEdgeBatimento.test.ts",
     "src/lib/__tests__/dbMapping.test.ts",
     "src/lib/__tests__/deliveryType.test.ts",
     "src/lib/__tests__/devolucaoFotos.test.ts",
@@ -42911,14 +42946,13 @@
     "src/lib/__tests__/kraljic.test.ts",
     "src/lib/__tests__/logger.fuzz.test.ts",
     "src/lib/__tests__/logger.test.ts",
-    "src/lib/__tests__/negotiationOutreach.test.ts",
-    "src/lib/__tests__/orcamentoLiberaComprometido.test.ts"
+    "src/lib/__tests__/negotiationOutreach.test.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 316,
-   "lines": 63254,
+   "files": 329,
+   "lines": 65205,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -43151,11 +43185,11 @@
     "src/pages/admin/__tests__/historicoSaudeBanco.test.ts",
     "src/pages/admin/__tests__/loginLockouts.test.ts",
     "src/pages/admin/__tests__/manutencaoParticoes.test.ts",
+    "src/pages/admin/__tests__/papeisDaAlcada.test.ts",
     "src/pages/admin/__tests__/punchoutSessions.test.ts",
     "src/pages/admin/__tests__/scimProvisioningLog.test.ts",
     "src/pages/admin/__tests__/usuariosAdmin.test.ts",
-    "src/pages/admin/__tests__/webhookEvents.test.ts",
-    "src/pages/admin-telemetria/AdminTelemetria.tsx"
+    "src/pages/admin/__tests__/webhookEvents.test.ts"
    ]
   },
   {
@@ -43351,7 +43385,7 @@
   {
    "module": "supabase/functions",
    "files": 202,
-   "lines": 33911,
+   "lines": 33978,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -43546,8 +43580,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 535,
-   "lines": 61472,
+   "files": 536,
+   "lines": 61590,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43638,8 +43672,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 112,
-   "lines": 8557,
+   "files": 113,
+   "lines": 8563,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43730,8 +43764,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 28,
-   "lines": 3569,
+   "files": 30,
+   "lines": 3761,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43747,6 +43781,8 @@
     "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "supabase/tests/sql/comprovante_fornecedor.test.sql",
     "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
+    "supabase/tests/sql/documento_qualificacao.stub.sql",
+    "supabase/tests/sql/documento_qualificacao.test.sql",
     "supabase/tests/sql/fila_eventos_admin.stub.sql",
     "supabase/tests/sql/fila_eventos_admin.test.sql",
     "supabase/tests/sql/fk_sem_indice.stub.sql",
@@ -45414,6 +45450,9 @@
      "src/hooks/useSupplierQualification.ts"
     ],
     "update": [
+     "src/hooks/useSupplierQualification.ts"
+    ],
+    "insert": [
      "src/hooks/useSupplierQualification.ts"
     ]
    },
@@ -47772,6 +47811,7 @@
     "src/components/compras/ContractDetailsModal.tsx",
     "src/components/compras/NovaSolicitacaoModal.tsx",
     "src/hooks/useDevolucoes.ts",
+    "src/hooks/useSupplierQualification.ts",
     "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql"
    ],
    "fiscal-documents": [
@@ -48517,6 +48557,21 @@
     "rules": "type=email"
    },
    {
+    "file": "src/components/compras/EnviarDocumentoQualificacao.tsx",
+    "field": "doc-qualificacao-arquivo",
+    "rules": "accept=EXTENSOES_ACEITAS"
+   },
+   {
+    "file": "src/components/compras/EnviarDocumentoQualificacao.tsx",
+    "field": "doc-qualificacao-emissao",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/compras/EnviarDocumentoQualificacao.tsx",
+    "field": "doc-qualificacao-validade",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/compras/FiltrosAvancados.tsx",
     "field": "campo-filtrosavancados-start-date",
     "rules": "type=date"
@@ -48679,7 +48734,7 @@
    {
     "file": "src/components/security/SecretRotationPanel.tsx",
     "field": "secret-dias",
-    "rules": "type=number, min=1"
+    "rules": "type=number, min=DIAS_ROTACAO_MINIMO, max=DIAS_ROTACAO_MAXIMO"
    },
    {
     "file": "src/components/security/SecretRotationPanel.tsx",
@@ -48921,7 +48976,7 @@
    {
     "file": "src/features/auth/types/authRoles.ts",
     "name": "AppRole",
-    "values": "admin | coordinator | buyer | finance | viewer | supplier"
+    "values": "admin | diretor | coordinator | assistente | buyer | finance | viewer | supplier"
    },
    {
     "file": "src/features/layout/components/search/searchConfig.ts",
@@ -48967,6 +49022,11 @@
     "file": "src/hooks/useFeedback.ts",
     "name": "FeedbackType",
     "values": "success | error | warning | info | notification | click | approval | rejection"
+   },
+   {
+    "file": "src/hooks/useSidebarBadges.ts",
+    "name": "STATUS_COTACAO_PENDENTE",
+    "values": "'pendente', 'analisando'"
    },
    {
     "file": "src/hooks/useSourcingPipeline.ts",
@@ -49096,7 +49156,7 @@
    {
     "file": "src/pages/admin/usuariosAdmin.ts",
     "name": "PAPEIS_ATRIBUIVEIS",
-    "values": "'admin', 'coordinator', 'buyer', 'finance', 'viewer'"
+    "values": "'admin', 'diretor', 'coordinator', 'assistente', 'buyer', 'finance', 'viewer'"
    },
    {
     "file": "src/pages/admin/webhookEvents.ts",
@@ -49179,6 +49239,16 @@
     "values": "atualizar | ignorar"
    },
    {
+    "file": "src/pages/estoque/movimentacaoEstoque.ts",
+    "name": "TIPOS_MANUAIS",
+    "values": "'entrada', 'saida', 'ajuste'"
+   },
+   {
+    "file": "src/pages/fornecedores/statusFornecedor.ts",
+    "name": "STATUS_FORNECEDOR",
+    "values": "'ativo', 'inativo', 'bloqueado', 'pendente'"
+   },
+   {
     "file": "src/pages/pagamentos/trilhaFinanceira.ts",
     "name": "AcaoTrilha",
     "values": "INSERT | UPDATE | DELETE | OUTRA"
@@ -49187,6 +49257,11 @@
     "file": "src/pages/pedidos/pedidosHelpers.ts",
     "name": "SaudeDoPrazoStatus",
     "values": "entregue | atrasado | critico | atencao | no_prazo | sem_prazo"
+   },
+   {
+    "file": "src/pages/qualificacao/documentoQualificacao.ts",
+    "name": "TIPOS_ACEITOS",
+    "values": "'application/pdf', 'image/png', 'image/jpeg', 'image/webp',"
    },
    {
     "file": "src/pages/recebimento/recebimentoChecklist.ts",
@@ -49900,6 +49975,10 @@
     "msg": "Preencha todos os campos obrigatórios"
    },
    {
+    "file": "src/components/compras/EnviarDocumentoQualificacao.tsx",
+    "msg": "Este fornecedor já tem documento para este requisito. Dê o parecer no que existe ou peça a substituição."
+   },
+   {
     "file": "src/components/compras/ExecutiveDashboard.tsx",
     "msg": "\n            data-testid="
    },
@@ -50285,7 +50364,19 @@
    },
    {
     "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "msg": "Erro ao reabrir: "
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "msg": "Erro ao recusar: "
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
     "msg": "Erro ao selecionar: "
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "msg": "Informe o motivo da recusa: ele fica no histórico da compra."
    },
    {
     "file": "src/features/cotacoes/hooks/useCotacoes.ts",
@@ -51041,7 +51132,11 @@
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
-    "msg": "Erro ao atualizar documento"
+    "msg": "A recusa precisa de motivo"
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
+    "msg": "Erro ao atualizar documento: ${e.message}"
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
@@ -51053,11 +51148,23 @@
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
+    "msg": "Falha ao enviar o arquivo: ${erroUpload.message}"
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
     "msg": "Sem permissao para alterar o bloqueio"
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
+    "msg": "Sem permissao para dar parecer neste documento"
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
     "msg": "Sessao expirada"
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
+    "msg": "Seu cadastro nao tem empresa definida; o arquivo nao pode ser enviado"
    },
    {
     "file": "src/hooks/useWebAuthn.ts",
@@ -51693,10 +51800,6 @@
    },
    {
     "file": "src/pages/estoque/GestaoEstoque.tsx",
-    "msg": "Quantidade deve ser maior que zero"
-   },
-   {
-    "file": "src/pages/estoque/GestaoEstoque.tsx",
     "msg": "Selecione um produto"
    },
    {
@@ -51794,6 +51897,10 @@
    {
     "file": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
     "msg": "\n                              className="
+   },
+   {
+    "file": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
+    "msg": "Nao foi possivel abrir o documento: ${(e as Error).message}"
    },
    {
     "file": "src/pages/recebimento/RecebimentoOffline.tsx",
@@ -53713,6 +53820,10 @@
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
+    "text": "quando o papel nao pode escrever, e o toast de sucesso seria mentira."
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
     "text": "sem erro quando o papel nao pode escrever, e o toast de sucesso seria mentira."
    },
    {
@@ -53961,6 +54072,10 @@
    },
    {
     "file": "src/pages/admin/usuariosAdmin.ts",
+    "text": "regra existe no banco e nao tem a quem atribuir."
+   },
+   {
+    "file": "src/pages/admin/usuariosAdmin.ts",
     "text": "* Traduz \"usuario deve ficar com o papel X\" em operacoes minimas sobre as linhas"
    },
    {
@@ -54097,6 +54212,10 @@
    },
    {
     "file": "src/pages/cotacao/Cotacao.tsx",
+    "text": "rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou."
+   },
+   {
+    "file": "src/pages/cotacao/Cotacao.tsx",
     "text": "a oferta era parcial (saldo/lote minimo) e o comparativo passava"
    },
    {
@@ -54110,6 +54229,10 @@
    {
     "file": "src/pages/cotacao/cotacaoHelpers.ts",
     "text": "* Por que a cotacao nao pode ser editada nem excluida, ou `null` se pode. O preco"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoHelpers.ts",
+    "text": "* Por que a cotacao nao pode ser recusada, ou `null` se pode. Soma o bloqueio"
    },
    {
     "file": "src/pages/cotacao/followUpManual.ts",
@@ -54154,6 +54277,10 @@
    {
     "file": "src/pages/documentos/revisaoFiscal.ts",
     "text": "dia 10 nao pode ser recusada como \"futura\" no dia 10."
+   },
+   {
+    "file": "src/pages/fornecedores/statusFornecedor.ts",
+    "text": "* Sair de 'bloqueado' e decisao de negocio, nao clique de lista: bloqueio existe"
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -54294,6 +54421,14 @@
    {
     "file": "src/pages/pedidos/pedidosHelpers.ts",
     "text": "% do prazo consumido entre a emissao e a previsao; 0 quando nao da para medir. */"
+   },
+   {
+    "file": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
+    "text": "supplier documents\"): quem nao pode escrever nem ve os botoes."
+   },
+   {
+    "file": "src/pages/qualificacao/documentoQualificacao.ts",
+    "text": "Minimo do motivo da recusa; mesma faixa usada no bloqueio de fornecedor. */"
    },
    {
     "file": "src/pages/recebimento/RecebimentoOffline.tsx",
@@ -55070,6 +55205,10 @@
    {
     "file": "supabase/functions/xbz-sync-pedidos/index.ts",
     "text": "consulta agora volta cheia nao pode depender so' de `last_synced_at` gravado"
+   },
+   {
+    "file": "supabase/functions/xbz-sync-pedidos/index.ts",
+    "text": "So a rodada do cron escreve o batimento: chamada de usuario nao pode"
    },
    {
     "file": "tests-e2e/global-setup.ts",
@@ -58937,6 +59076,11 @@
     "rule": "obrigatório"
    },
    {
+    "table": "user_tenants",
+    "column": "(tabela)",
+    "rule": "PRIMARY KEY (user_id, tenant_id)"
+   },
+   {
     "table": "unspsc_codes",
     "column": "code",
     "rule": "PK"
@@ -62209,6 +62353,16 @@
     "value": "90"
    },
    {
+    "file": "src/components/security/secretRotation.ts",
+    "name": "DIAS_ROTACAO_MINIMO",
+    "value": "7"
+   },
+   {
+    "file": "src/components/security/secretRotation.ts",
+    "name": "DIAS_ROTACAO_MAXIMO",
+    "value": "730"
+   },
+   {
     "file": "src/features/layout/components/Breadcrumbs.tsx",
     "name": "MAX_VISIBLE",
     "value": "3"
@@ -62795,6 +62949,16 @@
    },
    {
     "file": "src/pages/cotacao/cotacaoHelpers.ts",
+    "name": "STATUS_COTACAO_REJEITADA",
+    "value": "'rejeitada'"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoHelpers.ts",
+    "name": "MOTIVO_RECUSA_MINIMO",
+    "value": "10"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoHelpers.ts",
     "name": "DIAS_VALIDADE_RENOVACAO",
     "value": "7"
    },
@@ -62824,6 +62988,11 @@
     "value": "\"23505\""
    },
    {
+    "file": "src/pages/fornecedores/statusFornecedor.ts",
+    "name": "STATUS_FILTRO_TODOS",
+    "value": "'todos'"
+   },
+   {
     "file": "src/pages/kanban/KanbanWorkflow.tsx",
     "name": "PAGINA",
     "value": "1000"
@@ -62847,6 +63016,26 @@
     "file": "src/pages/pedidos/Pedidos.tsx",
     "name": "PEDIDOS_PAGE_SIZE",
     "value": "50"
+   },
+   {
+    "file": "src/pages/qualificacao/documentoQualificacao.ts",
+    "name": "TAMANHO_MAXIMO_BYTES",
+    "value": "10 * 1024 * 1024"
+   },
+   {
+    "file": "src/pages/qualificacao/documentoQualificacao.ts",
+    "name": "EXTENSOES_ACEITAS",
+    "value": "'.pdf,.png,.jpg,.jpeg,.webp'"
+   },
+   {
+    "file": "src/pages/qualificacao/documentoQualificacao.ts",
+    "name": "MOTIVO_RECUSA_MINIMO",
+    "value": "10"
+   },
+   {
+    "file": "src/pages/qualificacao/documentoQualificacao.ts",
+    "name": "MOTIVO_RECUSA_MAXIMO",
+    "value": "500"
    },
    {
     "file": "src/pages/recebimento/recebimentoChecklist.ts",
@@ -63219,6 +63408,11 @@
     "value": "'valor-que-esta-no-vault-do-banco'"
    },
    {
+    "file": "supabase/functions/eventos-despachante/index.ts",
+    "name": "JOB_CRON",
+    "value": "'eventos-despachante-1min'"
+   },
+   {
     "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
     "name": "TIPO_EVENTO",
     "value": "'ocorrencia.aberta'"
@@ -63430,6 +63624,11 @@
    },
    {
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "name": "JOB_CRON",
+    "value": "\"sincronizar-fornecedores-singu\""
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "name": "PAGINA_SINGU",
     "value": "500"
    },
@@ -63452,6 +63651,11 @@
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "name": "TENTATIVAS_SINGU",
     "value": "3"
+   },
+   {
+    "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    "name": "JOB_CRON",
+    "value": "\"sincronizar-produtos-gifts\""
    },
    {
     "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
@@ -63527,6 +63731,11 @@
     "file": "supabase/functions/xbz-proxy/index.ts",
     "name": "GERAR_PEDIDOS_DEDUP_SECONDS",
     "value": "30"
+   },
+   {
+    "file": "supabase/functions/xbz-sync-pedidos/index.ts",
+    "name": "JOB_CRON",
+    "value": "\"xbz-sync-pedidos-30min\""
    }
   ],
   "transition_maps": [
@@ -65101,6 +65310,12 @@
    },
    {
     "file": "src/components/fornecedores/FornecedorMobileCard.tsx",
+    "field": "status",
+    "value": "ativo",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/fornecedores/FornecedorMobileCard.tsx",
     "field": "type",
     "value": "spring",
     "kind": "escreve"
@@ -65811,6 +66026,30 @@
     "file": "src/features/cotacoes/hooks/useCotacoes.ts",
     "field": "status",
     "value": "aprovada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "field": "status",
+    "value": "rejeitada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "field": "status",
+    "value": "rejeitada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "field": "status",
+    "value": "pendente",
     "kind": "escreve"
    },
    {
@@ -66890,12 +67129,6 @@
    {
     "file": "src/hooks/useSidebarBadges.ts",
     "field": "status",
-    "value": "pendente",
-    "kind": "filtra"
-   },
-   {
-    "file": "src/hooks/useSidebarBadges.ts",
-    "field": "status",
     "value": "pending",
     "kind": "filtra"
    },
@@ -66946,6 +67179,24 @@
     "field": "status",
     "value": "ativo",
     "kind": "filtra"
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
+    "field": "status",
+    "value": "pending",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
+    "field": "status",
+    "value": "rejected",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useSupplierQualification.ts",
+    "field": "status",
+    "value": "rejected",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
@@ -68354,7 +68605,19 @@
    {
     "file": "src/pages/estoque/GestaoEstoque.tsx",
     "field": "tipo",
+    "value": "entrada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/estoque/GestaoEstoque.tsx",
+    "field": "tipo",
     "value": "saida",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/estoque/GestaoEstoque.tsx",
+    "field": "tipo",
+    "value": "ajuste",
     "kind": "escreve"
    },
    {
@@ -68370,9 +68633,57 @@
     "kind": "compara"
    },
    {
-    "file": "src/pages/fornecedores/Fornecedores.tsx",
-    "field": "status",
-    "value": "ativo",
+    "file": "src/pages/estoque/GestaoEstoque.tsx",
+    "field": "tipo",
+    "value": "ajuste",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/estoque/GestaoEstoque.tsx",
+    "field": "tipo",
+    "value": "ajuste",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/estoque/GestaoEstoque.tsx",
+    "field": "tipo",
+    "value": "ajuste",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/estoque/GestaoEstoque.tsx",
+    "field": "tipo",
+    "value": "ajuste",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/estoque/movimentacaoEstoque.ts",
+    "field": "tipo",
+    "value": "ajuste",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/estoque/movimentacaoEstoque.ts",
+    "field": "tipo",
+    "value": "ajuste",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/estoque/movimentacaoEstoque.ts",
+    "field": "tipo",
+    "value": "saida",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/estoque/movimentacaoEstoque.ts",
+    "field": "tipo",
+    "value": "entrada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/estoque/movimentacaoEstoque.ts",
+    "field": "tipo",
+    "value": "ajuste",
     "kind": "compara"
    },
    {
@@ -68397,12 +68708,6 @@
     "file": "src/pages/fornecedores/Fornecedores.tsx",
     "field": "tipo",
     "value": "DISTRIBUIDORA",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/fornecedores/Fornecedores.tsx",
-    "field": "status",
-    "value": "ativo",
     "kind": "compara"
    },
    {
@@ -68428,6 +68733,12 @@
     "field": "tipo",
     "value": "local",
     "kind": "compara"
+   },
+   {
+    "file": "src/pages/fornecedores/statusFornecedor.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "filtra"
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -68906,13 +69217,13 @@
    {
     "file": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
     "field": "status",
-    "value": "approved",
+    "value": "rejected",
     "kind": "escreve"
    },
    {
     "file": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
     "field": "status",
-    "value": "rejected",
+    "value": "approved",
     "kind": "escreve"
    },
    {
@@ -68936,7 +69247,25 @@
    {
     "file": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
     "field": "status",
+    "value": "rejected",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
+    "field": "status",
     "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/qualificacao/documentoQualificacao.ts",
+    "field": "status",
+    "value": "rejected",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/qualificacao/documentoQualificacao.ts",
+    "field": "status",
+    "value": "rejected",
     "kind": "compara"
    },
    {
@@ -71738,6 +72067,12 @@
     "body": "const teto = Number(tetoCadastrado ?? 0); if (!saldo) return { apurado: false, temOrcamento: false, teto, disponivel: null as number | null }; const temOrcamento = saldo.has_budget !== false && Number(saldo.budget_total ?? 0) > 0; return { apurado: true, temOrcamento, teto: temOrcamento ? Number(saldo.budget_total ?? 0) : teto, disponivel: temOrcamento ? Number(saldo.budget_available ?? 0) : null, };"
    },
    {
+    "file": "src/pages/cotacao/cotacaoHelpers.ts",
+    "name": "podeReabrirCotacao",
+    "params": "statusCotacao?: string | null",
+    "body": "return statusCotacao === STATUS_COTACAO_REJEITADA;"
+   },
+   {
     "file": "src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx",
     "name": "validar",
     "params": "",
@@ -71760,6 +72095,12 @@
     "name": "valorMonetarioDigitado",
     "params": "texto: string",
     "body": "const limpo = texto.replace(/\\s|R\\$/g, \"\"); if (!limpo) return null; const normalizado = limpo.includes(\",\") ? limpo.replace(/\\./g, \"\").replace(\",\", \".\") : limpo; if (!/^\\d+(\\.\\d{1,2})?$/.test(normalizado)) return null; const valor = Number.parseFloat(normalizado); if (!Number.isFinite(valor) || valor <= 0) return null; return Math.round(valor * 100) / 100;"
+   },
+   {
+    "file": "src/pages/estoque/movimentacaoEstoque.ts",
+    "name": "saldoDepoisDaMovimentacao",
+    "params": "saldoAtual: number, tipo: TipoMovimentacaoManual, quantidade: number,",
+    "body": "if (!Number.isFinite(quantidade)) return saldoAtual; if (tipo === 'saida') return saldoAtual - Math.abs(quantidade); if (tipo === 'entrada') return saldoAtual + Math.abs(quantidade); return saldoAtual + quantidade;"
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -75826,6 +76167,26 @@
     "name": "normaliza jsonb do PIM sem quebrar com formato inesperado"
    },
    {
+    "file": "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx",
+    "name": "RankingCotacoes - recusar proposta"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx",
+    "name": "sem onRecusar o botao nao aparece (somente leitura do fluxo antigo)"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx",
+    "name": "chama onRecusar com o id da linha"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx",
+    "name": "bloqueio proprio da recusa desabilita so o Recusar"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx",
+    "name": "sem motivoBloqueioRecusa cai no bloqueio geral de Editar/Excluir"
+   },
+   {
     "file": "src/components/compras/__tests__/rascunhoSolicitacao.test.ts",
     "name": "NovaSolicitacaoModal - rascunho protegido"
    },
@@ -78250,6 +78611,42 @@
     "name": "devolve grupos vazios quando nao ha alteracoes"
    },
    {
+    "file": "src/components/security/__tests__/permissionMatrixPapeis.test.tsx",
+    "name": "PermissionMatrix - papéis configuráveis"
+   },
+   {
+    "file": "src/components/security/__tests__/permissionMatrixPapeis.test.tsx",
+    "name": "traz uma coluna para cada papel do enum app_role"
+   },
+   {
+    "file": "src/components/security/__tests__/permissionMatrixPapeis.test.tsx",
+    "name": "não oferece Fornecedor, que não é valor do enum no banco"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotacaoFaixaDoBanco.test.tsx",
+    "name": "SecretRotationPanel — faixa de rotation_days"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotacaoFaixaDoBanco.test.tsx",
+    "name": "o campo anuncia a faixa que o banco aceita"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotacaoFaixaDoBanco.test.tsx",
+    "name": "1 dia nao vira INSERT e a tela diz o porque"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotacaoFaixaDoBanco.test.tsx",
+    "name": "731 dias tambem para antes do banco"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotacaoFaixaDoBanco.test.tsx",
+    "name": "7 dias, a borda de baixo do CHECK, grava"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotacaoFaixaDoBanco.test.tsx",
+    "name": "730 dias, a borda de cima do CHECK, grava"
+   },
+   {
     "file": "src/components/security/__tests__/secretRotation.test.ts",
     "name": "diasAteVencer"
    },
@@ -78312,6 +78709,14 @@
    {
     "file": "src/components/security/__tests__/secretRotation.test.ts",
     "name": "recusa periodicidade zero, negativa e absurda"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "usa a mesma faixa do CHECK do banco nas bordas"
+   },
+   {
+    "file": "src/components/security/__tests__/secretRotation.test.ts",
+    "name": "o padrao do formulario cabe na faixa do banco"
    },
    {
     "file": "src/components/security/__tests__/secretRotation.test.ts",
@@ -79379,11 +79784,11 @@
    },
    {
     "file": "src/features/auth/types/__tests__/authRoles.test.ts",
-    "name": "covers all 6 roles"
+    "name": "covers all 8 roles"
    },
    {
     "file": "src/features/auth/types/__tests__/authRoles.test.ts",
-    "name": "has exactly 6 entries"
+    "name": "has exactly 8 entries"
    },
    {
     "file": "src/features/auth/types/__tests__/authRoles.test.ts",
@@ -79415,15 +79820,23 @@
    },
    {
     "file": "src/features/auth/types/__tests__/authRoles.test.ts",
+    "name": "diretor label is "
+   },
+   {
+    "file": "src/features/auth/types/__tests__/authRoles.test.ts",
+    "name": "assistente label is "
+   },
+   {
+    "file": "src/features/auth/types/__tests__/authRoles.test.ts",
     "name": "roleColors"
    },
    {
     "file": "src/features/auth/types/__tests__/authRoles.test.ts",
-    "name": "covers all 6 roles"
+    "name": "covers all 8 roles"
    },
    {
     "file": "src/features/auth/types/__tests__/authRoles.test.ts",
-    "name": "has exactly 6 entries"
+    "name": "has exactly 8 entries"
    },
    {
     "file": "src/features/auth/types/__tests__/authRoles.test.ts",
@@ -79452,6 +79865,14 @@
    {
     "file": "src/features/auth/types/__tests__/authRoles.test.ts",
     "name": "supplier color contains "
+   },
+   {
+    "file": "src/features/auth/types/__tests__/authRoles.test.ts",
+    "name": "diretor color contains "
+   },
+   {
+    "file": "src/features/auth/types/__tests__/authRoles.test.ts",
+    "name": "assistente color contains "
    },
    {
     "file": "src/features/auth/types/__tests__/authRoles.test.ts",
@@ -79500,6 +79921,34 @@
    {
     "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
     "name": "createCotacao com erro do banco retorna null e nao anuncia sucesso"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
+    "name": "useCotacoes - recusar e reabrir proposta"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
+    "name": "grava status rejeitada, desmarca a vencedora e guarda o motivo"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
+    "name": "sem motivo nao chega a gravar"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
+    "name": "0 linhas afetadas (RLS) nao vira sucesso"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
+    "name": "erro do banco volta como false, sem anunciar sucesso"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
+    "name": "reabrir devolve a cotacao para pendente"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
+    "name": "reabrir com 0 linhas afetadas nao vira sucesso"
    },
    {
     "file": "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx",
@@ -83138,6 +83587,22 @@
     "name": "sem erro continua devolvendo as contagens"
    },
    {
+    "file": "src/hooks/__tests__/useSidebarBadges.statusValido.test.tsx",
+    "name": "useSidebarBadges - status de cotacao que existem no banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useSidebarBadges.statusValido.test.tsx",
+    "name": "so filtra status aceitos pelo CHECK da tabela"
+   },
+   {
+    "file": "src/hooks/__tests__/useSidebarBadges.statusValido.test.tsx",
+    "name": "conta a cotacao em analise, nao so a pendente"
+   },
+   {
+    "file": "src/hooks/__tests__/useSidebarBadges.statusValido.test.tsx",
+    "name": "a constante exportada nao escapa do CHECK"
+   },
+   {
     "file": "src/hooks/__tests__/useSolicitarPagamento.test.tsx",
     "name": "RB-008 · useSolicitarPagamento"
    },
@@ -84120,6 +84585,26 @@
    {
     "file": "src/lib/__tests__/creditoFornecedor.test.ts",
     "name": "lista vazia devolve os dois lados vazios"
+   },
+   {
+    "file": "src/lib/__tests__/cronEdgeBatimento.test.ts",
+    "name": "cron que chama edge grava batimento em cron_heartbeats"
+   },
+   {
+    "file": "src/lib/__tests__/cronEdgeBatimento.test.ts",
+    "name": "as tres sincronizacoes registram sucesso e erro em chamadas separadas"
+   },
+   {
+    "file": "src/lib/__tests__/cronEdgeBatimento.test.ts",
+    "name": "o despachante decide sucesso ou erro pela resposta, numa chamada so"
+   },
+   {
+    "file": "src/lib/__tests__/cronEdgeBatimento.test.ts",
+    "name": "nas duas copias de catalogo, rodada sem leitura conta como erro"
+   },
+   {
+    "file": "src/lib/__tests__/cronEdgeBatimento.test.ts",
+    "name": "o xbz so grava batimento na rodada do cron"
    },
    {
     "file": "src/lib/__tests__/dbMapping.test.ts",
@@ -88602,6 +89087,26 @@
     "name": "nao diz mais que o botao Resolver esta quebrado"
    },
    {
+    "file": "src/pages/admin/__tests__/papeisDaAlcada.test.ts",
+    "name": "PAPEIS_ATRIBUIVEIS x enum app_role"
+   },
+   {
+    "file": "src/pages/admin/__tests__/papeisDaAlcada.test.ts",
+    "name": "oferece exatamente os valores do enum do banco"
+   },
+   {
+    "file": "src/pages/admin/__tests__/papeisDaAlcada.test.ts",
+    "name": "inclui os dois papeis que a alçada exige"
+   },
+   {
+    "file": "src/pages/admin/__tests__/papeisDaAlcada.test.ts",
+    "name": "não oferece supplier, que não existe no enum do banco"
+   },
+   {
+    "file": "src/pages/admin/__tests__/papeisDaAlcada.test.ts",
+    "name": "todo papel atribuível tem rótulo e cor para a tela mostrar"
+   },
+   {
     "file": "src/pages/admin/__tests__/punchoutSessions.test.ts",
     "name": "rotuloSessao / severidadeSessao"
    },
@@ -90682,6 +91187,78 @@
     "name": "a linha do formulario diz que a oferta e parcial e sobre quanto o total sera calculado"
    },
    {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "rotuloStatusCotacao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "cobre todos os valores do CHECK"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "sem status assume pendente e nao quebra com valor desconhecido"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "podeReabrirCotacao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "so a recusada reabre — e a unica saida que o trigger admite"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "erroDoMotivoDeRecusa"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "exige motivo e cobra tamanho minimo"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "nao conta espaco em volta como motivo"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "motivoBloqueioRecusa"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "libera a pendente e a em analise"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "barra os estados de onde o trigger nao deixa sair"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "o congelamento do pedido vem antes da regra de status"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "separarCotacoesRejeitadas"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "tira a recusada da comparacao e guarda a parte"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "sem recusada devolve tudo como ativa"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "adaptCotacoesFromDB"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "marca rejeitada e traz o motivo gravado"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+    "name": "pendente nao vira rejeitada"
+   },
+   {
     "file": "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx",
     "name": "Cotacao - abre a solicitacao do link (QA J2-18/J2-19)"
    },
@@ -90724,6 +91301,34 @@
    {
     "file": "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx",
     "name": "avisa quando ha mais solicitacoes do que a pagina mostra"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx",
+    "name": "CotacoesRejeitadasPanel"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx",
+    "name": "sem recusada nao ocupa espaco na tela"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx",
+    "name": "mostra o motivo gravado da recusa"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx",
+    "name": "diz quando a recusa veio sem motivo, em vez de mostrar vazio"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx",
+    "name": "fechado, conta as recusadas e nao lista nenhuma"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx",
+    "name": "quem nao pode mexer em cotacao so ve, sem botao de reabrir"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx",
+    "name": "Reabrir chama o handler com a cotacao da linha"
    },
    {
     "file": "src/pages/cotacao/__tests__/followUpManual.test.ts",
@@ -91434,6 +92039,34 @@
     "name": "aceita a nota emitida hoje"
    },
    {
+    "file": "src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx",
+    "name": "GestaoEstoque - acerto de inventario pela tela (tipo "
+   },
+   {
+    "file": "src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx",
+    "name": "o formulario oferece Ajuste junto de Entrada e Saida"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx",
+    "name": "ajuste de falta grava quantidade negativa com tipo "
+   },
+   {
+    "file": "src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx",
+    "name": "mostra para onde o saldo vai antes de gravar o ajuste"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx",
+    "name": "ajuste sem motivo nao grava nada"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx",
+    "name": "entrada continua gravando como movimentacao manual, nao como ajuste"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx",
+    "name": "saida com quantidade zerada continua barrada"
+   },
+   {
     "file": "src/pages/estoque/__tests__/gestaoEstoqueFiltros.test.tsx",
     "name": "GestaoEstoque - Filtros Avancados deixam de ser botao morto (QA 253)"
    },
@@ -91456,6 +92089,42 @@
    {
     "file": "src/pages/estoque/__tests__/gestaoEstoqueFiltros.test.tsx",
     "name": "conta os filtros ativos e limpar devolve a lista completa"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
+    "name": "movimentacaoEstoque - acerto de inventario (tipo "
+   },
+   {
+    "file": "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
+    "name": "os tipos manuais cabem no CHECK da tabela"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
+    "name": "separa ajuste de inventario de entrada/saida na referencia"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
+    "name": "entrada e saida continuam exigindo quantidade positiva"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
+    "name": "ajuste aceita quantidade negativa, que e como se registra falta"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
+    "name": "ajuste recusa quantidade zero e ajuste sem motivo"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
+    "name": "recusa quantidade que nao e numero"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
+    "name": "o saldo previsto segue o mesmo calculo do gatilho update_estoque_saldo"
+   },
+   {
+    "file": "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
+    "name": "a previa so aparece no ajuste e diz para onde o saldo vai"
    },
    {
     "file": "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
@@ -91604,6 +92273,102 @@
    {
     "file": "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
     "name": "returns Liso + Personalizado for AMBOS"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx",
+    "name": "Fornecedores - status da linha"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx",
+    "name": "mostra o status na lista"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx",
+    "name": "começa sem filtrar status, para não esconder linha que já aparecia"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx",
+    "name": "o menu oferece bloquear e marcar como pendente, não só desativar"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx",
+    "name": "bloquear grava o status bloqueado direto"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx",
+    "name": "tirar o bloqueio pede confirmação antes de gravar"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx",
+    "name": "cancelar a confirmação não grava nada"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "STATUS_FORNECEDOR"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "é exatamente o CHECK da tabela"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "todo status tem rótulo, classe e ação de menu"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "reconhece só os valores do CHECK"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "rotuloStatusFornecedor"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "traduz os 4 valores"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "sem status assume pendente e não engole valor desconhecido"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "destinosDeStatus"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "oferece os outros 3 status, nunca o atual"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "inclui bloquear e marcar como pendente, que a tela não oferecia"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "exigeConfirmacao"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "sair de bloqueado pede confirmação"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "bloquear e as demais trocas gravam direto"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "avisoDeDesbloqueio"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "diz o nome e o que volta a acontecer"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "statusParaConsulta"
+   },
+   {
+    "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+    "name": "os demais vão como estão"
    },
    {
     "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",
@@ -92844,6 +93609,94 @@
    {
     "file": "src/pages/qualificacao/__tests__/bloqueioFornecedor.test.tsx",
     "name": "avisa erro (e não sucesso) quando a RLS barra a escrita sem erro (0 linhas)"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "name": "documentoQualificacao - envio e parecer"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "name": "o caminho entra sob o prefixo qualificacao, que e o que a policy alcanca"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "name": "tira acento e caractere que o storage recusa do nome do arquivo"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "name": "exige fornecedor, requisito e arquivo"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "name": "barra arquivo vazio e arquivo acima do limite do bucket"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "name": "aceita PDF e imagem, recusa o resto"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "name": "validade anterior a emissao e erro"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "name": "a recusa exige motivo com tamanho util"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "name": "lista so o requisito obrigatorio sem documento do fornecedor escolhido"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "name": "documento recusado conta como requisito ainda pendente"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+    "name": "avisa do par duplicado antes do 23505 da UNIQUE"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "name": "Qualificação: documento sai do papel (envio, parecer e abertura)"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "name": "a aba mostra o requisito que o documento comprova"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "name": "quem pode gerir ve o botao de enviar documento"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "name": "quem nao pode gerir nao ve enviar nem dar parecer"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "name": "recusar exige motivo e grava rejection_reason, reviewed_at e reviewed_by"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "name": "aprovar limpa o motivo antigo e registra quem aprovou"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "name": "documento recusado mostra o motivo na lista"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "name": "abrir usa URL assinada, nao o caminho cru"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "name": "enviar grava o arquivo no prefixo qualificacao e cadastra a linha"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "name": "se o cadastro falhar depois do upload, o arquivo e apagado"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+    "name": "nao deixa cadastrar dois documentos para o mesmo requisito"
    },
    {
     "file": "src/pages/recebimento/__tests__/entradaEstoque.test.ts",
@@ -101467,7 +102320,7 @@
     "mode": "permissive",
     "using": "bucket_id = ANY (ARRAY['documentos','comprovantes']) AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1]):: …",
     "check": "",
-    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
    },
    {
     "name": "storage_tenant_gestor_select",
@@ -101477,7 +102330,7 @@
     "mode": "permissive",
     "using": "(((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((bucket_id = 'comprovantes') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'finance')))) AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9 …",
     "check": "",
-    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
    },
    {
     "name": "Users can view their own sessions",
@@ -103434,7 +104287,7 @@
     "args": "p_user uuid, p_tenant uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql",
     "security_definer": true,
     "search_path": true,
     "body": "SELECT EXISTS (SELECT 1 FROM public.user_tenants t WHERE t.user_id = p_user AND t.tenant_id = p_tenant);",
@@ -106223,7 +107076,7 @@
     "args": "name text",
     "returns": "text[]",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql",
     "security_definer": false,
     "search_path": false,
     "body": "DECLARE _parts text[]; BEGIN SELECT string_to_array(name, '/') INTO _parts; RETURN _parts[1:array_length(_parts,1)-1]; END",
@@ -108813,6 +109666,7 @@
       "compara:supabase/functions/cotacao-followup-request/index.ts",
       "escreve:src/components/compras/BulkPlanningConsole.tsx",
       "escreve:src/components/pedidos/PedidoMobileCard.tsx",
+      "escreve:src/features/cotacoes/hooks/useCotacoes.ts",
       "escreve:src/pages/documentos/DocumentosFiscais.tsx",
       "escreve:supabase/functions/punchout-receive/solicitation.ts",
       "escreve:supabase/functions/receive-os-sync/mapping.ts",
@@ -108880,8 +109734,8 @@
       "compara:src/components/compras/scorecard/supplierScorecardData.ts",
       "compara:src/hooks/useDevolucoes.ts",
       "compara:src/hooks/useExecutiveDashboardData.ts",
-      "compara:src/pages/fornecedores/Fornecedores.tsx",
       "compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx",
+      "escreve:src/components/fornecedores/FornecedorMobileCard.tsx",
       "escreve:src/components/pagamentos/PagamentoDetailModal.tsx",
       "escreve:src/pages/fornecedores/fornecedorHelpers.ts",
       "escreve:supabase/functions/check-expiry-alerts/contractExpiry_test.ts",
@@ -108899,6 +109753,7 @@
       "filtra:src/hooks/useSourcingWorkflow.ts",
       "filtra:src/hooks/useSupplierQualification.ts",
       "filtra:src/pages/dashboard/ComprasDashboard.tsx",
+      "filtra:src/pages/fornecedores/statusFornecedor.ts",
       "filtra:src/pages/gerar-ordem/GerarOrdem.tsx",
       "filtra:src/pages/portal-fornecedor/PortalFornecedor.tsx",
       "filtra:src/pages/relatorios/Relatorios.tsx",
@@ -108928,6 +109783,7 @@
       "escreve:src/hooks/useApprovalWorkflow.ts",
       "escreve:src/hooks/usePasswordResetRequests.ts",
       "escreve:src/hooks/usePurchaseHistory.ts",
+      "escreve:src/hooks/useSupplierQualification.ts",
       "escreve:src/pages/historico/HistoricoHelpers.tsx",
       "escreve:supabase/functions/fiscal-orchestrator/index.ts",
       "filtra:src/components/compras/CriticalAlertsBar.tsx",
@@ -108950,13 +109806,17 @@
      ],
      "rejected": [
       "compara:src/features/solicitacoes/fluxoAprovacao.ts",
+      "compara:src/hooks/useSupplierQualification.ts",
       "compara:src/pages/aprovacoes/aprovacoesData.ts",
+      "compara:src/pages/qualificacao/QualificacaoFornecedores.tsx",
+      "compara:src/pages/qualificacao/documentoQualificacao.ts",
       "compara:src/pages/recebimento/ReceivingChecklistCard.tsx",
       "compara:supabase/functions/spot-proxy/index.ts",
       "escreve:src/components/compras/DigitalSignature.tsx",
       "escreve:src/hooks/useApprovalWorkflow.ts",
       "escreve:src/hooks/usePasswordResetRequests.ts",
-      "escreve:src/pages/qualificacao/QualificacaoFornecedores.tsx"
+      "escreve:src/pages/qualificacao/QualificacaoFornecedores.tsx",
+      "escreve:src/pages/qualificacao/documentoQualificacao.ts"
      ],
      "expired": [
       "compara:src/components/compras/DigitalSignature.tsx",
@@ -109237,6 +110097,17 @@
      "down": [
       "compara:src/components/ui/indicators/StepAndHealth.tsx"
      ],
+     "rejeitada": [
+      "compara:src/features/solicitacoes/fluxoAprovacao.ts",
+      "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
+      "compara:src/hooks/useApprovalWorkflow.ts",
+      "compara:src/pages/documentos/DocumentosFiscais.tsx",
+      "compara:src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx",
+      "escreve:src/features/cotacoes/hooks/useCotacoes.ts",
+      "escreve:src/hooks/useApprovalWorkflow.ts",
+      "escreve:src/pages/devolucoes/DevolucoesModals.tsx",
+      "escreve:src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx"
+     ],
      "expirada": [
       "compara:src/features/cotacoes/hooks/useCotacoes.ts",
       "compara:src/pages/cotacao/Cotacao.tsx",
@@ -109256,16 +110127,6 @@
      ],
      "rejeitado": [
       "compara:src/features/solicitacoes/fluxoAprovacao.ts"
-     ],
-     "rejeitada": [
-      "compara:src/features/solicitacoes/fluxoAprovacao.ts",
-      "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
-      "compara:src/hooks/useApprovalWorkflow.ts",
-      "compara:src/pages/documentos/DocumentosFiscais.tsx",
-      "compara:src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx",
-      "escreve:src/hooks/useApprovalWorkflow.ts",
-      "escreve:src/pages/devolucoes/DevolucoesModals.tsx",
-      "escreve:src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx"
      ],
      "pulado": [
       "compara:src/features/solicitacoes/fluxoAprovacao.ts"
@@ -109559,6 +110420,7 @@
      ],
      "entrada": [
       "compara:src/pages/estoque/GestaoEstoque.tsx",
+      "compara:src/pages/estoque/movimentacaoEstoque.ts",
       "escreve:src/hooks/useDevolucoes.ts",
       "escreve:src/hooks/useEstoque.ts",
       "escreve:src/pages/estoque/GestaoEstoque.tsx",
@@ -109596,6 +110458,12 @@
      ],
      "saida": [
       "compara:src/pages/estoque/GestaoEstoque.tsx",
+      "compara:src/pages/estoque/movimentacaoEstoque.ts",
+      "escreve:src/pages/estoque/GestaoEstoque.tsx"
+     ],
+     "ajuste": [
+      "compara:src/pages/estoque/GestaoEstoque.tsx",
+      "compara:src/pages/estoque/movimentacaoEstoque.ts",
       "escreve:src/pages/estoque/GestaoEstoque.tsx"
      ],
      "DISTRIBUIDORA": [
@@ -112574,6 +113442,7 @@
    "scripts/rls-audit.ts",
    "scripts/supabase_snapshot/snapshot.py",
    "scripts/supabase_snapshot/test_snapshot.py",
+   "src/components/security/__tests__/secretRotacaoFaixaDoBanco.test.tsx",
    "src/components/security/__tests__/secretRotation.test.ts",
    "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
    "src/hooks/useApprovalWorkflow.ts",
@@ -119662,6 +120531,30 @@
     "object": "auth.uid",
     "objkind": "function",
     "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "storage.foldername",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "storage.objects",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "auth.uid",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
     "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
    },
    {
@@ -121814,16 +122707,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `ativo` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/compras/RiskHeatMap.tsx",
-     "compara:src/components/compras/scorecard/supplierScorecardData.ts",
-     "compara:src/hooks/useDevolucoes.ts",
-     "compara:src/hooks/useExecutiveDashboardData.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `delayed` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/compras/DeliveryCalendar.tsx",
@@ -122386,13 +123269,6 @@
     "msg": "valor `succeeded` para `last_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/admin/dbHealthSnapshot.ts"
-    ]
-   },
-   {
-    "kind": "status",
-    "msg": "valor `bloqueado` para `supplier_status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/pages/compliance/complianceHelpers.ts"
     ]
    },
    {
@@ -127899,6 +128775,30 @@
     }
    ]
   },
+  "src/components/compras/EnviarDocumentoQualificacao.tsx": {
+   "path": "src/components/compras/EnviarDocumentoQualificacao.tsx",
+   "lines": 212,
+   "exports": [
+    "const EnviarDocumentoQualificacao"
+   ],
+   "errors": [
+    "Este fornecedor já tem documento para este requisito. Dê o parecer no que existe ou peça a substituição."
+   ],
+   "html_constraints": [
+    {
+     "field": "doc-qualificacao-arquivo",
+     "rules": "accept=EXTENSOES_ACEITAS"
+    },
+    {
+     "field": "doc-qualificacao-emissao",
+     "rules": "type=date"
+    },
+    {
+     "field": "doc-qualificacao-validade",
+     "rules": "type=date"
+    }
+   ]
+  },
   "src/components/compras/ExecutiveDashboard.tsx": {
    "path": "src/components/compras/ExecutiveDashboard.tsx",
    "lines": 402,
@@ -128719,7 +129619,7 @@
   },
   "src/components/compras/RankingCotacoes.tsx": {
    "path": "src/components/compras/RankingCotacoes.tsx",
-   "lines": 461,
+   "lines": 482,
    "exports": [
     "const RankingCotacoes"
    ],
@@ -130414,6 +131314,19 @@
     "técnica sem preço no PIM diz que falta o preço em vez de mostrar zero",
     "erro de leitura aparece na tela",
     "normaliza jsonb do PIM sem quebrar com formato inesperado"
+   ]
+  },
+  "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx": {
+   "path": "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx",
+   "lines": 103,
+   "is_test": true,
+   "doc": "O comparativo so oferecia Editar e Excluir: nao havia como recusar a proposta, embora 'rejeitada' seja valor do CHECK de cotacoes e o trigger admita pendente/analisando -> rejeitada. Aqui provamos o botao, o bloqueio proprio da recusa e que a linha certa e recusada.",
+   "tests": [
+    "RankingCotacoes - recusar proposta",
+    "sem onRecusar o botao nao aparece (somente leitura do fluxo antigo)",
+    "chama onRecusar com o id da linha",
+    "bloqueio proprio da recusa desabilita so o Recusar",
+    "sem motivoBloqueioRecusa cai no bloqueio geral de Editar/Excluir"
    ]
   },
   "src/components/compras/__tests__/rascunhoSolicitacao.test.ts": {
@@ -132425,7 +133338,7 @@
   },
   "src/components/fornecedores/FornecedorMobileCard.tsx": {
    "path": "src/components/fornecedores/FornecedorMobileCard.tsx",
-   "lines": 311,
+   "lines": 315,
    "exports": [
     "function FornecedorMobileCard"
    ],
@@ -132436,10 +133349,22 @@
      "kind": "escreve"
     },
     {
+     "field": "status",
+     "value": "ativo",
+     "kind": "escreve"
+    },
+    {
      "field": "type",
      "value": "spring",
      "kind": "escreve"
     }
+   ]
+  },
+  "src/components/fornecedores/FornecedorStatusBadge.tsx": {
+   "path": "src/components/fornecedores/FornecedorStatusBadge.tsx",
+   "lines": 36,
+   "exports": [
+    "function FornecedorStatusBadge"
    ]
   },
   "src/components/fornecedores/__tests__/CategoriasDialog.test.tsx": {
@@ -133792,7 +134717,7 @@
   },
   "src/components/security/PermissionMatrix.tsx": {
    "path": "src/components/security/PermissionMatrix.tsx",
-   "lines": 214,
+   "lines": 218,
    "exports": [
     "const PermissionMatrix"
    ],
@@ -133854,7 +134779,7 @@
   },
   "src/components/security/SecretRotationPanel.tsx": {
    "path": "src/components/security/SecretRotationPanel.tsx",
-   "lines": 521,
+   "lines": 526,
    "exports": [
     "const fetchSegredos",
     "const fetchResponsaveis",
@@ -133919,7 +134844,7 @@
    "html_constraints": [
     {
      "field": "secret-dias",
-     "rules": "type=number, min=1"
+     "rules": "type=number, min=DIAS_ROTACAO_MINIMO, max=DIAS_ROTACAO_MAXIMO"
     },
     {
      "field": "secret-ultima",
@@ -133963,11 +134888,13 @@
   },
   "src/components/security/secretRotation.ts": {
    "path": "src/components/security/secretRotation.ts",
-   "lines": 200,
+   "lines": 212,
    "exports": [
     "interface SecretRotationRow",
     "type BucketVencimento",
     "const DIAS_ROTACAO_PADRAO",
+    "const DIAS_ROTACAO_MINIMO",
+    "const DIAS_ROTACAO_MAXIMO",
     "function inteiro",
     "function diasAteVencer",
     "function bucketDoVencimento",
@@ -133994,6 +134921,14 @@
     {
      "name": "DIAS_ROTACAO_PADRAO",
      "value": "90"
+    },
+    {
+     "name": "DIAS_ROTACAO_MINIMO",
+     "value": "7"
+    },
+    {
+     "name": "DIAS_ROTACAO_MAXIMO",
+     "value": "730"
     }
    ],
    "rule_comments": [
@@ -134078,9 +135013,36 @@
     "devolve grupos vazios quando nao ha alteracoes"
    ]
   },
+  "src/components/security/__tests__/permissionMatrixPapeis.test.tsx": {
+   "path": "src/components/security/__tests__/permissionMatrixPapeis.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "rule_comments": [
+    "role_permissions: a permissao desses papeis so podia ser dada por SQL."
+   ],
+   "tests": [
+    "PermissionMatrix - papéis configuráveis",
+    "traz uma coluna para cada papel do enum app_role",
+    "não oferece Fornecedor, que não é valor do enum no banco"
+   ]
+  },
+  "src/components/security/__tests__/secretRotacaoFaixaDoBanco.test.tsx": {
+   "path": "src/components/security/__tests__/secretRotacaoFaixaDoBanco.test.tsx",
+   "lines": 101,
+   "is_test": true,
+   "tests": [
+    "SecretRotationPanel — faixa de rotation_days",
+    "o campo anuncia a faixa que o banco aceita",
+    "1 dia nao vira INSERT e a tela diz o porque",
+    "731 dias tambem para antes do banco",
+    "7 dias, a borda de baixo do CHECK, grava",
+    "730 dias, a borda de cima do CHECK, grava"
+   ],
+   "uses_service_role": true
+  },
   "src/components/security/__tests__/secretRotation.test.ts": {
    "path": "src/components/security/__tests__/secretRotation.test.ts",
-   "lines": 199,
+   "lines": 221,
    "is_test": true,
    "tests": [
     "diasAteVencer",
@@ -134099,6 +135061,8 @@
     "exige a data da ultima rotacao, porque o prazo sai dela",
     "recusa data futura e data invalida",
     "recusa periodicidade zero, negativa e absurda",
+    "usa a mesma faixa do CHECK do banco nas bordas",
+    "o padrao do formulario cabe na faixa do banco",
     "avisosSegredo",
     "sem responsavel o banco nao tem a quem notificar",
     "resumoSegredos",
@@ -135639,7 +136603,7 @@
   },
   "src/features/auth/types/authRoles.ts": {
    "path": "src/features/auth/types/authRoles.ts",
-   "lines": 22,
+   "lines": 32,
    "exports": [
     "type AppRole",
     "const roleLabels",
@@ -135648,18 +136612,19 @@
    "enums": [
     {
      "name": "AppRole",
-     "values": "admin | coordinator | buyer | finance | viewer | supplier"
+     "values": "admin | diretor | coordinator | assistente | buyer | finance | viewer | supplier"
     }
-   ]
+   ],
+   "doc": "`diretor` e `assistente` entraram no enum `app_role` pela migration `20261213260000_app_role_diretor_assistente.sql` e sao os papeis da alcada de solicitacao revisada pelo dono em 13/12/2026 (`src/features/aprovacoes/alcadaSolicitacao.ts`). `supplier` e o contrario: existe no front e NAO esta no enu …"
   },
   "src/features/auth/types/__tests__/authRoles.test.ts": {
    "path": "src/features/auth/types/__tests__/authRoles.test.ts",
-   "lines": 100,
+   "lines": 119,
    "is_test": true,
    "tests": [
     "roleLabels",
-    "covers all 6 roles",
-    "has exactly 6 entries",
+    "covers all 8 roles",
+    "has exactly 8 entries",
     "all labels are non-empty strings",
     "admin label is ",
     "coordinator label is ",
@@ -135667,9 +136632,11 @@
     "finance label is ",
     "viewer label is ",
     "supplier label is ",
+    "diretor label is ",
+    "assistente label is ",
     "roleColors",
-    "covers all 6 roles",
-    "has exactly 6 entries",
+    "covers all 8 roles",
+    "has exactly 8 entries",
     "all color values are non-empty strings",
     "admin color contains ",
     "coordinator color contains ",
@@ -135677,6 +136644,8 @@
     "finance color contains ",
     "viewer color contains ",
     "supplier color contains ",
+    "diretor color contains ",
+    "assistente color contains ",
     "every color value contains at least two CSS class segments"
    ]
   },
@@ -135686,7 +136655,7 @@
   },
   "src/features/cotacoes/hooks/useCotacoes.ts": {
    "path": "src/features/cotacoes/hooks/useCotacoes.ts",
-   "lines": 296,
+   "lines": 376,
    "exports": [
     "type Cotacao",
     "interface CreateCotacaoInput",
@@ -135718,6 +136687,14 @@
     {
      "table": "solicitacoes",
      "op": "select"
+    },
+    {
+     "table": "cotacoes",
+     "op": "select,update"
+    },
+    {
+     "table": "cotacoes",
+     "op": "select,update"
     },
     {
      "table": "cotacoes",
@@ -135765,7 +136742,10 @@
     "Cotação expirada: renove a validade com o fornecedor antes de selecionar.",
     "Erro ao adicionar cotação: ",
     "Erro ao atualizar: ",
+    "Erro ao reabrir: ",
+    "Erro ao recusar: ",
     "Erro ao selecionar: ",
+    "Informe o motivo da recusa: ele fica no histórico da compra.",
     "Nada foi excluído: cotação inexistente ou sem permissão.",
     "Nada foi gravado: cotação inexistente ou sem permissão.",
     "Você precisa estar logado em uma organização"
@@ -135774,6 +136754,26 @@
     {
      "field": "status",
      "value": "aprovada",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "rejeitada",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "rejeitada",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
      "kind": "escreve"
     },
     {
@@ -135832,6 +136832,21 @@
     "selectCotacao com workflow de alcada pendente nao anuncia aprovacao da solicitacao",
     "createCotacao grava o total calculado e o escopo da organizacao",
     "createCotacao com erro do banco retorna null e nao anuncia sucesso"
+   ]
+  },
+  "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx": {
+   "path": "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
+   "lines": 173,
+   "is_test": true,
+   "doc": "Recusa de proposta: o front so escrevia 'aprovada' em cotacoes.status, entao 'rejeitada' (valor do CHECK, com transicao pronta no trigger) nao tinha caminho nenhum. Aqui provamos o payload gravado, a trava de 0 linhas (RLS filtra em silencio) e a volta para 'pendente'.",
+   "tests": [
+    "useCotacoes - recusar e reabrir proposta",
+    "grava status rejeitada, desmarca a vencedora e guarda o motivo",
+    "sem motivo nao chega a gravar",
+    "0 linhas afetadas (RLS) nao vira sucesso",
+    "erro do banco volta como false, sem anunciar sucesso",
+    "reabrir devolve a cotacao para pendente",
+    "reabrir com 0 linhas afetadas nao vira sucesso"
    ]
   },
   "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx": {
@@ -141679,9 +142694,10 @@
   },
   "src/hooks/useSidebarBadges.ts": {
    "path": "src/hooks/useSidebarBadges.ts",
-   "lines": 55,
+   "lines": 65,
    "exports": [
     "interface SidebarBadges",
+    "const STATUS_COTACAO_PENDENTE",
     "function useSidebarBadges"
    ],
    "tables": [
@@ -141724,12 +142740,13 @@
      "status"
     ]
    },
-   "status_values": [
+   "enums": [
     {
-     "field": "status",
-     "value": "pendente",
-     "kind": "filtra"
-    },
+     "name": "STATUS_COTACAO_PENDENTE",
+     "values": "'pendente', 'analisando'"
+    }
+   ],
+   "status_values": [
     {
      "field": "status",
      "value": "pendente",
@@ -142091,7 +143108,7 @@
   },
   "src/hooks/useSupplierQualification.ts": {
    "path": "src/hooks/useSupplierQualification.ts",
-   "lines": 147,
+   "lines": 236,
    "exports": [
     "const useSupplierQualification"
    ],
@@ -142114,7 +143131,11 @@
     },
     {
      "table": "supplier_documents",
-     "op": "update"
+     "op": "select,update"
+    },
+    {
+     "table": "supplier_documents",
+     "op": "insert,select"
     },
     {
      "table": "profiles",
@@ -142150,14 +143171,36 @@
      "id"
     ]
    },
+   "storage": [
+    "documentos"
+   ],
    "errors": [
-    "Erro ao atualizar documento",
+    "A recusa precisa de motivo",
+    "Erro ao atualizar documento: ${e.message}",
     "Erro ao bloquear fornecedor: ${e.message}",
     "Erro ao desbloquear fornecedor: ${e.message}",
+    "Falha ao enviar o arquivo: ${erroUpload.message}",
     "Sem permissao para alterar o bloqueio",
-    "Sessao expirada"
+    "Sem permissao para dar parecer neste documento",
+    "Sessao expirada",
+    "Seu cadastro nao tem empresa definida; o arquivo nao pode ser enviado"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "pending",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "ativo",
@@ -142165,6 +143208,7 @@
     }
    ],
    "rule_comments": [
+    "quando o papel nao pode escrever, e o toast de sucesso seria mentira.",
     "sem erro quando o papel nao pode escrever, e o toast de sucesso seria mentira."
    ],
    "hooks": [
@@ -143545,6 +144589,17 @@
     "useSidebarBadges - falha de contagem (HK-09)",
     "propaga o erro em vez de anunciar zero pendencia",
     "sem erro continua devolvendo as contagens"
+   ]
+  },
+  "src/hooks/__tests__/useSidebarBadges.statusValido.test.tsx": {
+   "path": "src/hooks/__tests__/useSidebarBadges.statusValido.test.tsx",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "useSidebarBadges - status de cotacao que existem no banco",
+    "so filtra status aceitos pelo CHECK da tabela",
+    "conta a cotacao em analise, nao so a pendente",
+    "a constante exportada nao escapa do CHECK"
    ]
   },
   "src/hooks/__tests__/useSolicitarPagamento.test.tsx": {
@@ -145324,6 +146379,18 @@
     "separarCreditosPorValidade (QA J8-28)",
     "separa sem apagar nada: total de entrada = total de saida",
     "lista vazia devolve os dois lados vazios"
+   ]
+  },
+  "src/lib/__tests__/cronEdgeBatimento.test.ts": {
+   "path": "src/lib/__tests__/cronEdgeBatimento.test.ts",
+   "lines": 89,
+   "is_test": true,
+   "tests": [
+    "cron que chama edge grava batimento em cron_heartbeats",
+    "as tres sincronizacoes registram sucesso e erro em chamadas separadas",
+    "o despachante decide sucesso ou erro pela resposta, numa chamada so",
+    "nas duas copias de catalogo, rodada sem leitura conta como erro",
+    "o xbz so grava batimento na rodada do cron"
    ]
   },
   "src/lib/__tests__/dbMapping.test.ts": {
@@ -148804,7 +149871,7 @@
   },
   "src/pages/admin/usuariosAdmin.ts": {
    "path": "src/pages/admin/usuariosAdmin.ts",
-   "lines": 238,
+   "lines": 244,
    "exports": [
     "const PAPEIS_ATRIBUIVEIS",
     "type PapelAtribuivel",
@@ -148892,7 +149959,7 @@
    "enums": [
     {
      "name": "PAPEIS_ATRIBUIVEIS",
-     "values": "'admin', 'coordinator', 'buyer', 'finance', 'viewer'"
+     "values": "'admin', 'diretor', 'coordinator', 'assistente', 'buyer', 'finance', 'viewer'"
     }
    ],
    "status_values": [
@@ -148913,6 +149980,7 @@
     }
    ],
    "rule_comments": [
+    "regra existe no banco e nao tem a quem atribuir.",
     "* Traduz \"usuario deve ficar com o papel X\" em operacoes minimas sobre as linhas"
    ],
    "calc_fns": [
@@ -149429,6 +150497,21 @@
     "corpo fora do formato vira lista vazia",
     "runbook stale_alerts",
     "nao diz mais que o botao Resolver esta quebrado"
+   ]
+  },
+  "src/pages/admin/__tests__/papeisDaAlcada.test.ts": {
+   "path": "src/pages/admin/__tests__/papeisDaAlcada.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "rule_comments": [
+    "app_role. A tela de usuarios so oferecia 5 papeis: a regra existia no banco e"
+   ],
+   "tests": [
+    "PAPEIS_ATRIBUIVEIS x enum app_role",
+    "oferece exatamente os valores do enum do banco",
+    "inclui os dois papeis que a alçada exige",
+    "não oferece supplier, que não existe no enum do banco",
+    "todo papel atribuível tem rótulo e cor para a tela mostrar"
    ]
   },
   "src/pages/admin/__tests__/punchoutSessions.test.ts": {
@@ -151651,7 +152734,7 @@
   },
   "src/pages/cotacao/Cotacao.tsx": {
    "path": "src/pages/cotacao/Cotacao.tsx",
-   "lines": 765,
+   "lines": 871,
    "exports": [
     "interface ResumoFollowUpCotacao",
     "function resumoFollowUpDaCotacao"
@@ -151675,6 +152758,7 @@
    ],
    "rule_comments": [
     "deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu.",
+    "rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou.",
     "a oferta era parcial (saldo/lote minimo) e o comparativo passava",
     "insert voltou erro/permissao negada (createCotacao -> null)."
    ],
@@ -151695,9 +152779,16 @@
     }
    ]
   },
+  "src/pages/cotacao/CotacoesRejeitadasPanel.tsx": {
+   "path": "src/pages/cotacao/CotacoesRejeitadasPanel.tsx",
+   "lines": 112,
+   "exports": [
+    "function CotacoesRejeitadasPanel"
+   ]
+  },
   "src/pages/cotacao/cotacaoHelpers.ts": {
    "path": "src/pages/cotacao/cotacaoHelpers.ts",
-   "lines": 361,
+   "lines": 452,
    "exports": [
     "interface QuoteAnalysis",
     "function buildQuoteAnalysis",
@@ -151705,9 +152796,17 @@
     "interface LegacyFornecedor",
     "function adaptFornecedoresToLegacy",
     "const STATUS_COTACAO_EXPIRADA",
+    "const STATUS_COTACAO_REJEITADA",
+    "const ROTULO_STATUS_COTACAO",
+    "function rotuloStatusCotacao",
+    "function podeReabrirCotacao",
+    "const MOTIVO_RECUSA_MINIMO",
+    "function erroDoMotivoDeRecusa",
     "function motivoBloqueioCotacao",
     "const DIAS_VALIDADE_RENOVACAO",
     "function separarCotacoesExpiradas",
+    "function separarCotacoesRejeitadas",
+    "function motivoBloqueioRecusa",
     "function validadeSugeridaRenovacao",
     "function rotuloExpiracao",
     "function montarRenovacaoDeCotacao",
@@ -151726,6 +152825,7 @@
      "condicao_pagamento",
      "fornecedor_id",
      "id",
+     "justificativa_selecao",
      "numero",
      "organization_id",
      "prazo_entrega",
@@ -151747,6 +152847,14 @@
     {
      "name": "STATUS_COTACAO_EXPIRADA",
      "value": "'expirada'"
+    },
+    {
+     "name": "STATUS_COTACAO_REJEITADA",
+     "value": "'rejeitada'"
+    },
+    {
+     "name": "MOTIVO_RECUSA_MINIMO",
+     "value": "10"
     },
     {
      "name": "DIAS_VALIDADE_RENOVACAO",
@@ -151787,7 +152895,15 @@
    ],
    "rule_comments": [
     "risco/prazo: so calcula o que os dados das cotacoes permitem afirmar.",
-    "* Por que a cotacao nao pode ser editada nem excluida, ou `null` se pode. O preco"
+    "* Por que a cotacao nao pode ser editada nem excluida, ou `null` se pode. O preco",
+    "* Por que a cotacao nao pode ser recusada, ou `null` se pode. Soma o bloqueio"
+   ],
+   "calc_fns": [
+    {
+     "name": "podeReabrirCotacao",
+     "params": "statusCotacao?: string | null",
+     "body": "return statusCotacao === STATUS_COTACAO_REJEITADA;"
+    }
    ]
   },
   "src/pages/cotacao/followUpManual.ts": {
@@ -151932,6 +153048,31 @@
     "a linha do formulario diz que a oferta e parcial e sobre quanto o total sera calculado"
    ]
   },
+  "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts": {
+   "path": "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+   "lines": 141,
+   "is_test": true,
+   "tests": [
+    "rotuloStatusCotacao",
+    "cobre todos os valores do CHECK",
+    "sem status assume pendente e nao quebra com valor desconhecido",
+    "podeReabrirCotacao",
+    "so a recusada reabre — e a unica saida que o trigger admite",
+    "erroDoMotivoDeRecusa",
+    "exige motivo e cobra tamanho minimo",
+    "nao conta espaco em volta como motivo",
+    "motivoBloqueioRecusa",
+    "libera a pendente e a em analise",
+    "barra os estados de onde o trigger nao deixa sair",
+    "o congelamento do pedido vem antes da regra de status",
+    "separarCotacoesRejeitadas",
+    "tira a recusada da comparacao e guarda a parte",
+    "sem recusada devolve tudo como ativa",
+    "adaptCotacoesFromDB",
+    "marca rejeitada e traz o motivo gravado",
+    "pendente nao vira rejeitada"
+   ]
+  },
   "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx": {
    "path": "src/pages/cotacao/__tests__/cotacaoSolicitacaoDoLink.test.tsx",
    "lines": 223,
@@ -151962,6 +153103,20 @@
     "estado vazio da escolha fala portugues",
     "busca no servidor acha a solicitacao fora das 100 mais recentes",
     "avisa quando ha mais solicitacoes do que a pagina mostra"
+   ]
+  },
+  "src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx": {
+   "path": "src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "CotacoesRejeitadasPanel",
+    "sem recusada nao ocupa espaco na tela",
+    "mostra o motivo gravado da recusa",
+    "diz quando a recusa veio sem motivo, em vez de mostrar vazio",
+    "fechado, conta as recusadas e nao lista nenhuma",
+    "quem nao pode mexer em cotacao so ve, sem botao de reabrir",
+    "Reabrir chama o handler com a cotacao da linha"
    ]
   },
   "src/pages/cotacao/__tests__/followUpManual.test.ts": {
@@ -152971,12 +154126,11 @@
   },
   "src/pages/estoque/GestaoEstoque.tsx": {
    "path": "src/pages/estoque/GestaoEstoque.tsx",
-   "lines": 518,
+   "lines": 550,
    "exports": [
     "default GestaoEstoque"
    ],
    "errors": [
-    "Quantidade deve ser maior que zero",
     "Selecione um produto"
    ],
    "html_constraints": [
@@ -153002,7 +154156,17 @@
     },
     {
      "field": "tipo",
+     "value": "entrada",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
      "value": "saida",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "ajuste",
      "kind": "escreve"
     },
     {
@@ -153014,7 +154178,93 @@
      "field": "tipo",
      "value": "saida",
      "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "ajuste",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "ajuste",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "ajuste",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "ajuste",
+     "kind": "compara"
     }
+   ]
+  },
+  "src/pages/estoque/movimentacaoEstoque.ts": {
+   "path": "src/pages/estoque/movimentacaoEstoque.ts",
+   "lines": 74,
+   "exports": [
+    "const TIPOS_MANUAIS",
+    "type TipoMovimentacaoManual",
+    "function referenciaDoTipo",
+    "function erroDaMovimentacao",
+    "function saldoDepoisDaMovimentacao",
+    "function previaDoAjuste"
+   ],
+   "enums": [
+    {
+     "name": "TIPOS_MANUAIS",
+     "values": "'entrada', 'saida', 'ajuste'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "ajuste",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "ajuste",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "saida",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "entrada",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "ajuste",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "saldoDepoisDaMovimentacao",
+     "params": "saldoAtual: number, tipo: TipoMovimentacaoManual, quantidade: number,",
+     "body": "if (!Number.isFinite(quantidade)) return saldoAtual; if (tipo === 'saida') return saldoAtual - Math.abs(quantidade); if (tipo === 'entrada') return saldoAtual + Math.abs(quantidade); return saldoAtual + quantidade;"
+    }
+   ]
+  },
+  "src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx": {
+   "path": "src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx",
+   "lines": 139,
+   "is_test": true,
+   "tests": [
+    "GestaoEstoque - acerto de inventario pela tela (tipo ",
+    "o formulario oferece Ajuste junto de Entrada e Saida",
+    "ajuste de falta grava quantidade negativa com tipo ",
+    "mostra para onde o saldo vai antes de gravar o ajuste",
+    "ajuste sem motivo nao grava nada",
+    "entrada continua gravando como movimentacao manual, nao como ajuste",
+    "saida com quantidade zerada continua barrada"
    ]
   },
   "src/pages/estoque/__tests__/gestaoEstoqueFiltros.test.tsx": {
@@ -153030,19 +154280,30 @@
     "conta os filtros ativos e limpar devolve a lista completa"
    ]
   },
+  "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts": {
+   "path": "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
+   "lines": 58,
+   "is_test": true,
+   "tests": [
+    "movimentacaoEstoque - acerto de inventario (tipo ",
+    "os tipos manuais cabem no CHECK da tabela",
+    "separa ajuste de inventario de entrada/saida na referencia",
+    "entrada e saida continuam exigindo quantidade positiva",
+    "ajuste aceita quantidade negativa, que e como se registra falta",
+    "ajuste recusa quantidade zero e ajuste sem motivo",
+    "recusa quantidade que nao e numero",
+    "o saldo previsto segue o mesmo calculo do gatilho update_estoque_saldo",
+    "a previa so aparece no ajuste e diz para onde o saldo vai"
+   ]
+  },
   "src/pages/fornecedores/Fornecedores.tsx": {
    "path": "src/pages/fornecedores/Fornecedores.tsx",
-   "lines": 467,
+   "lines": 540,
    "exports": [
     "default Fornecedores"
    ],
    "status_values": [
     {
-     "field": "status",
-     "value": "ativo",
-     "kind": "compara"
-    },
-    {
      "field": "tipo",
      "value": "IMPORTADORA",
      "kind": "compara"
@@ -153060,11 +154321,6 @@
     {
      "field": "tipo",
      "value": "DISTRIBUIDORA",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "ativo",
      "kind": "compara"
     }
    ]
@@ -153109,6 +154365,46 @@
     }
    ]
   },
+  "src/pages/fornecedores/statusFornecedor.ts": {
+   "path": "src/pages/fornecedores/statusFornecedor.ts",
+   "lines": 79,
+   "exports": [
+    "const STATUS_FORNECEDOR",
+    "type StatusFornecedor",
+    "const ROTULO_STATUS_FORNECEDOR",
+    "const CLASSE_STATUS_FORNECEDOR",
+    "const ACAO_PARA_STATUS",
+    "function ehStatusFornecedor",
+    "function rotuloStatusFornecedor",
+    "function destinosDeStatus",
+    "function exigeConfirmacao",
+    "function avisoDeDesbloqueio",
+    "const STATUS_FILTRO_TODOS",
+    "function statusParaConsulta"
+   ],
+   "enums": [
+    {
+     "name": "STATUS_FORNECEDOR",
+     "values": "'ativo', 'inativo', 'bloqueado', 'pendente'"
+    }
+   ],
+   "params": [
+    {
+     "name": "STATUS_FILTRO_TODOS",
+     "value": "'todos'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "* Sair de 'bloqueado' e decisao de negocio, nao clique de lista: bloqueio existe"
+   ]
+  },
   "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts": {
    "path": "src/pages/fornecedores/__tests__/fornecedorHelpers.test.ts",
    "lines": 216,
@@ -153151,6 +154447,45 @@
     "returns Liso for LISO",
     "returns Personalizado for PERSONALIZADO",
     "returns Liso + Personalizado for AMBOS"
+   ]
+  },
+  "src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx": {
+   "path": "src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx",
+   "lines": 137,
+   "is_test": true,
+   "doc": "O menu da linha so alternava ativo <-> inativo: um fornecedor BLOQUEADO virava 'ativo' num clique, sem aviso, e nao havia como bloquear nem marcar como pendente pela tela. O status tambem nao aparecia em lugar nenhum, e o filtro de status que o hook ja aceitava nunca era usado.",
+   "tests": [
+    "Fornecedores - status da linha",
+    "mostra o status na lista",
+    "começa sem filtrar status, para não esconder linha que já aparecia",
+    "o menu oferece bloquear e marcar como pendente, não só desativar",
+    "bloquear grava o status bloqueado direto",
+    "tirar o bloqueio pede confirmação antes de gravar",
+    "cancelar a confirmação não grava nada"
+   ]
+  },
+  "src/pages/fornecedores/__tests__/statusFornecedor.test.ts": {
+   "path": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "STATUS_FORNECEDOR",
+    "é exatamente o CHECK da tabela",
+    "todo status tem rótulo, classe e ação de menu",
+    "reconhece só os valores do CHECK",
+    "rotuloStatusFornecedor",
+    "traduz os 4 valores",
+    "sem status assume pendente e não engole valor desconhecido",
+    "destinosDeStatus",
+    "oferece os outros 3 status, nunca o atual",
+    "inclui bloquear e marcar como pendente, que a tela não oferecia",
+    "exigeConfirmacao",
+    "sair de bloqueado pede confirmação",
+    "bloquear e as demais trocas gravam direto",
+    "avisoDeDesbloqueio",
+    "diz o nome e o que volta a acontecer",
+    "statusParaConsulta",
+    "os demais vão como estão"
    ]
   },
   "src/pages/gerar-ordem/GerarOrdem.tsx": {
@@ -154993,22 +156328,23 @@
   },
   "src/pages/qualificacao/QualificacaoFornecedores.tsx": {
    "path": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
-   "lines": 377,
+   "lines": 490,
    "exports": [
     "default QualificacaoFornecedores"
    ],
    "errors": [
-    "\n                              className="
+    "\n                              className=",
+    "Nao foi possivel abrir o documento: ${(e as Error).message}"
    ],
    "status_values": [
     {
      "field": "status",
-     "value": "approved",
+     "value": "rejected",
      "kind": "escreve"
     },
     {
      "field": "status",
-     "value": "rejected",
+     "value": "approved",
      "kind": "escreve"
     },
     {
@@ -155028,12 +156364,76 @@
     },
     {
      "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "pending",
      "kind": "compara"
     }
    ],
    "role_checks": [
     "coordinator"
+   ],
+   "rule_comments": [
+    "supplier documents\"): quem nao pode escrever nem ve os botoes."
+   ]
+  },
+  "src/pages/qualificacao/documentoQualificacao.ts": {
+   "path": "src/pages/qualificacao/documentoQualificacao.ts",
+   "lines": 146,
+   "exports": [
+    "const TAMANHO_MAXIMO_BYTES",
+    "const TIPOS_ACEITOS",
+    "const EXTENSOES_ACEITAS",
+    "const MOTIVO_RECUSA_MINIMO",
+    "const MOTIVO_RECUSA_MAXIMO",
+    "function sanitizarNomeDoArquivo",
+    "function caminhoDoDocumento",
+    "function erroDoEnvio",
+    "function erroDoMotivoDeRecusa",
+    "function requisitosPendentes",
+    "function jaTemDocumento"
+   ],
+   "enums": [
+    {
+     "name": "TIPOS_ACEITOS",
+     "values": "'application/pdf', 'image/png', 'image/jpeg', 'image/webp',"
+    }
+   ],
+   "params": [
+    {
+     "name": "TAMANHO_MAXIMO_BYTES",
+     "value": "10 * 1024 * 1024"
+    },
+    {
+     "name": "EXTENSOES_ACEITAS",
+     "value": "'.pdf,.png,.jpg,.jpeg,.webp'"
+    },
+    {
+     "name": "MOTIVO_RECUSA_MINIMO",
+     "value": "10"
+    },
+    {
+     "name": "MOTIVO_RECUSA_MAXIMO",
+     "value": "500"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "rejected",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Minimo do motivo da recusa; mesma faixa usada no bloqueio de fornecedor. */"
    ]
   },
   "src/pages/qualificacao/__tests__/bloqueioFornecedor.test.tsx": {
@@ -155047,6 +156447,45 @@
     "exibe motivo, data e quem bloqueou, e desbloqueia zerando os três campos",
     "não oferece bloquear a quem a RLS não deixa escrever (comprador)",
     "avisa erro (e não sucesso) quando a RLS barra a escrita sem erro (0 linhas)"
+   ]
+  },
+  "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts": {
+   "path": "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+   "lines": 102,
+   "is_test": true,
+   "tests": [
+    "documentoQualificacao - envio e parecer",
+    "o caminho entra sob o prefixo qualificacao, que e o que a policy alcanca",
+    "tira acento e caractere que o storage recusa do nome do arquivo",
+    "exige fornecedor, requisito e arquivo",
+    "barra arquivo vazio e arquivo acima do limite do bucket",
+    "aceita PDF e imagem, recusa o resto",
+    "validade anterior a emissao e erro",
+    "a recusa exige motivo com tamanho util",
+    "lista so o requisito obrigatorio sem documento do fornecedor escolhido",
+    "documento recusado conta como requisito ainda pendente",
+    "avisa do par duplicado antes do 23505 da UNIQUE"
+   ]
+  },
+  "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx": {
+   "path": "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+   "lines": 283,
+   "is_test": true,
+   "temporal": [
+    "const aba = await screen.findByRole('tab', { name: /Documentos/ }, { timeout: 4000 });"
+   ],
+   "tests": [
+    "Qualificação: documento sai do papel (envio, parecer e abertura)",
+    "a aba mostra o requisito que o documento comprova",
+    "quem pode gerir ve o botao de enviar documento",
+    "quem nao pode gerir nao ve enviar nem dar parecer",
+    "recusar exige motivo e grava rejection_reason, reviewed_at e reviewed_by",
+    "aprovar limpa o motivo antigo e registra quem aprovou",
+    "documento recusado mostra o motivo na lista",
+    "abrir usa URL assinada, nao o caminho cru",
+    "enviar grava o arquivo no prefixo qualificacao e cadastra a linha",
+    "se o cadastro falhar depois do upload, o arquivo e apagado",
+    "nao deixa cadastrar dois documentos para o mesmo requisito"
    ]
   },
   "src/pages/recebimento/RecebimentoOffline.tsx": {
@@ -162729,7 +164168,7 @@
   },
   "supabase/functions/eventos-despachante/index.ts": {
    "path": "supabase/functions/eventos-despachante/index.ts",
-   "lines": 77,
+   "lines": 96,
    "rpc": [
     "eventos_despachante_autorizado"
    ],
@@ -162737,6 +164176,12 @@
     "PROMO_EVENTOS_CRON_SECRET",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "JOB_CRON",
+     "value": "'eventos-despachante-1min'"
+    }
    ],
    "rule_comments": [
     "aparece na env desta funcao. A RPC confere o token apenas contra"
@@ -164882,7 +166327,7 @@
   },
   "supabase/functions/sincronizar-cadastros-singu/index.ts": {
    "path": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-   "lines": 468,
+   "lines": 483,
    "tables": [
     {
      "table": "audit_logs",
@@ -164928,6 +166373,10 @@
    ],
    "params": [
     {
+     "name": "JOB_CRON",
+     "value": "\"sincronizar-fornecedores-singu\""
+    },
+    {
      "name": "PAGINA_SINGU",
      "value": "500"
     },
@@ -164970,7 +166419,7 @@
   },
   "supabase/functions/sincronizar-produtos-gifts/index.ts": {
    "path": "supabase/functions/sincronizar-produtos-gifts/index.ts",
-   "lines": 507,
+   "lines": 523,
    "rpc": [
     "aplicar_espelho_gifts_produtos",
     "ler_segredos_gifts",
@@ -164988,6 +166437,10 @@
     "aplicar_espelho_gifts_produtos: ${error.message}"
    ],
    "params": [
+    {
+     "name": "JOB_CRON",
+     "value": "\"sincronizar-produtos-gifts\""
+    },
     {
      "name": "PAGINA_GIFTS",
      "value": "500"
@@ -166011,7 +167464,7 @@
   },
   "supabase/functions/xbz-sync-pedidos/index.ts": {
    "path": "supabase/functions/xbz-sync-pedidos/index.ts",
-   "lines": 254,
+   "lines": 271,
    "tables": [
     {
      "table": "xbz_pedidos",
@@ -166063,11 +167516,18 @@
     "scan_pagamento_xbz_pendente",
     "verify_xbz_cron_key"
    ],
+   "params": [
+    {
+     "name": "JOB_CRON",
+     "value": "\"xbz-sync-pedidos-30min\""
+    }
+   ],
    "rule_comments": [
     "a regra e' de estado e vive no banco (`registrar_alerta_pagamento_xbz`,",
     "nascer daqui. A regra passou a ser de ESTADO (`pago` sem debito",
     "Pagamento confirmado sem debito efetivado: a regra e' de estado e vive no",
-    "consulta agora volta cheia nao pode depender so' de `last_synced_at` gravado"
+    "consulta agora volta cheia nao pode depender so' de `last_synced_at` gravado",
+    "So a rodada do cron escreve o batimento: chamada de usuario nao pode"
    ]
   },
   "supabase/migrations/20241231000000_saved_filters.sql": {
@@ -168857,6 +170317,10 @@
     "documentos"
    ]
   },
+  "supabase/migrations/20261220150000_documento_qualificacao_visivel_para_comprador.sql": {
+   "path": "supabase/migrations/20261220150000_documento_qualificacao_visivel_para_comprador.sql",
+   "lines": 118
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -169439,6 +170903,10 @@
    "path": "supabase/rollbacks/20261220140000_revert_anexos_da_solicitacao_visiveis.sql",
    "lines": 7
   },
+  "supabase/rollbacks/20261220150000_revert_documento_qualificacao_visivel_para_comprador.sql": {
+   "path": "supabase/rollbacks/20261220150000_revert_documento_qualificacao_visivel_para_comprador.sql",
+   "lines": 6
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -169482,6 +170950,16 @@
   "supabase/tests/sql/comprovante_parcela_pendente.test.sql": {
    "path": "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
    "lines": 80,
+   "is_test": true
+  },
+  "supabase/tests/sql/documento_qualificacao.stub.sql": {
+   "path": "supabase/tests/sql/documento_qualificacao.stub.sql",
+   "lines": 120,
+   "is_test": true
+  },
+  "supabase/tests/sql/documento_qualificacao.test.sql": {
+   "path": "supabase/tests/sql/documento_qualificacao.test.sql",
+   "lines": 72,
    "is_test": true
   },
   "supabase/tests/sql/fila_eventos_admin.stub.sql": {
@@ -169833,10 +171311,121 @@
   }
  },
  "git": {
-  "sha": "5cc509b9d4b80a3c97dbcecbca2ab1d1a169c6de",
+  "sha": "7dc571b11e5bff647ce20663232aa1a93a22b747",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "7dc571b",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(qualificacao): tela cadastra, abre e recusa com motivo o documento do fornecedor (#1279)",
+    "files": [
+     "src/components/compras/EnviarDocumentoQualificacao.tsx",
+     "src/hooks/useSupplierQualification.ts",
+     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
+     "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
+     "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
+     "src/pages/qualificacao/documentoQualificacao.ts",
+     "supabase/migrations/20261220150000_documento_qualificacao_visivel_para_comprador.sql",
+     "supabase/rollbacks/20261220150000_revert_documento_qualificacao_visivel_para_comprador.sql",
+     "supabase/tests/sql/documento_qualificacao.sh",
+     "supabase/tests/sql/documento_qualificacao.stub.sql",
+     "supabase/tests/sql/documento_qualificacao.test.sql"
+    ]
+   },
+   {
+    "sha": "97871be",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(cron): as 4 edges de cron sem batimento passam a gravar em cron_heartbeats (#1278)",
+    "files": [
+     "src/lib/__tests__/cronEdgeBatimento.test.ts",
+     "supabase/functions/eventos-despachante/index.ts",
+     "supabase/functions/sincronizar-cadastros-singu/index.ts",
+     "supabase/functions/sincronizar-produtos-gifts/index.ts",
+     "supabase/functions/xbz-sync-pedidos/index.ts"
+    ]
+   },
+   {
+    "sha": "b483df0",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(estoque): tela registra acerto de inventario sem mentir no extrato (#1277)",
+    "files": [
+     "src/pages/estoque/GestaoEstoque.tsx",
+     "src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx",
+     "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
+     "src/pages/estoque/movimentacaoEstoque.ts"
+    ]
+   },
+   {
+    "sha": "3398ffb",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(fornecedores): status visivel e desbloqueio deixa de ser um clique (#1276)",
+    "files": [
+     "src/components/fornecedores/FornecedorMobileCard.tsx",
+     "src/components/fornecedores/FornecedorStatusBadge.tsx",
+     "src/pages/fornecedores/Fornecedores.tsx",
+     "src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx",
+     "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
+     "src/pages/fornecedores/statusFornecedor.ts"
+    ]
+   },
+   {
+    "sha": "498e532",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(usuarios): tela oferece os papeis Diretor e Assistente que o banco aceita (#1275)",
+    "files": [
+     "src/components/security/PermissionMatrix.tsx",
+     "src/components/security/__tests__/permissionMatrixPapeis.test.tsx",
+     "src/features/auth/types/__tests__/authRoles.test.ts",
+     "src/features/auth/types/authRoles.ts",
+     "src/pages/admin/__tests__/papeisDaAlcada.test.ts",
+     "src/pages/admin/usuariosAdmin.ts"
+    ]
+   },
+   {
+    "sha": "8bb9f3e",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(cotações): o comprador pode recusar a proposta — e reabrir a recusada (#1273)",
+    "files": [
+     "src/components/compras/RankingCotacoes.tsx",
+     "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx",
+     "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
+     "src/features/cotacoes/hooks/useCotacoes.ts",
+     "src/pages/cotacao/Cotacao.tsx",
+     "src/pages/cotacao/CotacoesRejeitadasPanel.tsx",
+     "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
+     "src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx",
+     "src/pages/cotacao/cotacaoHelpers.ts"
+    ]
+   },
+   {
+    "sha": "2a669e9",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(segurança): o formulário de rotação de segredo usa a faixa de dias que o banco aceita (#1271)",
+    "files": [
+     "src/components/security/SecretRotationPanel.tsx",
+     "src/components/security/__tests__/secretRotacaoFaixaDoBanco.test.tsx",
+     "src/components/security/__tests__/secretRotation.test.ts",
+     "src/components/security/secretRotation.ts"
+    ]
+   },
+   {
+    "sha": "48e2f7e",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(menu): badge de cotacoes conta os status que existem no banco (#1272)",
+    "files": [
+     "src/hooks/__tests__/useSidebarBadges.statusValido.test.tsx",
+     "src/hooks/useSidebarBadges.ts"
+    ]
+   },
    {
     "sha": "5cc509b",
     "date": "2026-12-17",
@@ -170125,98 +171714,6 @@
      "supabase/functions/_shared/spot_api.ts",
      "supabase/functions/spot-api/index.ts"
     ]
-   },
-   {
-    "sha": "ecbb91f",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(spot): espelho de pedidos da SPOT deixa de vir sempre vazio (#1245)",
-    "files": [
-     "src/tests/spot/spotApi.test.ts",
-     "supabase/functions/_shared/spot_api.ts",
-     "supabase/functions/spot-api/index.ts"
-    ]
-   },
-   {
-    "sha": "3568535",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(compra-emitida): publicar ao abrir a OC e mandar o SKU do item (#1244)",
-    "files": [
-     "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",
-     "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql",
-     "supabase/tests/sql/compra_emitida.sh",
-     "supabase/tests/sql/compra_emitida.stub.sql",
-     "supabase/tests/sql/compra_emitida.test.sql"
-    ]
-   },
-   {
-    "sha": "7c86f00",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(eventos-inbox): id nao-uuid vira recusa de negocio em vez de 500 eterno (#1243)",
-    "files": [
-     "supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql",
-     "supabase/tests/sql/ocorrencia_ids_nao_uuid.test.sql",
-     "supabase/tests/sql/triagem_ok.sh"
-    ]
-   },
-   {
-    "sha": "633f2c2",
-    "date": "2026-12-15",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1240)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "0810c7c",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(eventos-inbox): ocorrencia.aberta usa o segredo do destino supply (#1241)",
-    "files": [
-     "supabase/functions/eventos-inbox/index.ts"
-    ]
-   },
-   {
-    "sha": "71d9796",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(compras): ocorrencia de fornecedor aberta pelo Estoki retem o saldo da OC (RN-34, resgate do #1223) (#1233)",
-    "files": [
-     "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
-     "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
-     "src/hooks/usePedidoOcorrencias.ts",
-     "src/pages/pedidos/PedidoDetailsDialog.tsx",
-     "supabase/functions/eventos-inbox/index.ts",
-     "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
-     "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
-     "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
-     "supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
-     "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
-     "supabase/tests/sql/triagem_ok.sh"
-    ]
-   },
-   {
-    "sha": "bececa4",
-    "date": "2026-12-15",
-    "author": "github-actions[bot]",
-    "subject": "chore: inventario do estado real [auto] (#1228)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json",
-     "inventario/estado/rotas.json"
-    ]
-   },
-   {
-    "sha": "4d31106",
-    "date": "2026-12-15",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1232)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -170253,51 +171750,51 @@
     2
    ],
    [
-    "src/tests/spot/spotApi.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/_shared/spot_api.ts",
-    2
-   ],
-   [
-    "supabase/functions/spot-api/index.ts",
-    2
-   ],
-   [
-    "supabase/tests/sql/triagem_ok.sh",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    2
-   ],
-   [
-    "supabase/functions/eventos-inbox/index.ts",
-    2
-   ],
-   [
-    "src/features/sourcing/__tests__/questionario.test.ts",
+    "src/components/compras/EnviarDocumentoQualificacao.tsx",
     1
    ],
    [
-    "src/features/sourcing/questionario.ts",
+    "src/hooks/useSupplierQualification.ts",
     1
    ],
    [
-    "src/hooks/useQuestionarioRFx.ts",
+    "src/pages/qualificacao/QualificacaoFornecedores.tsx",
     1
    ],
    [
-    "src/pages/sourcing/QuestionarioRFxTab.tsx",
+    "src/pages/qualificacao/__tests__/documentoQualificacao.test.ts",
     1
    ],
    [
-    "src/pages/sourcing/RFxDetails.tsx",
+    "src/pages/qualificacao/__tests__/documentoQualificacaoTela.test.tsx",
     1
    ],
    [
-    "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
+    "src/pages/qualificacao/documentoQualificacao.ts",
+    1
+   ],
+   [
+    "supabase/migrations/20261220150000_documento_qualificacao_visivel_para_comprador.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261220150000_revert_documento_qualificacao_visivel_para_comprador.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/documento_qualificacao.sh",
+    1
+   ],
+   [
+    "supabase/tests/sql/documento_qualificacao.stub.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/documento_qualificacao.test.sql",
+    1
+   ],
+   [
+    "src/lib/__tests__/cronEdgeBatimento.test.ts",
     1
    ]
   ]

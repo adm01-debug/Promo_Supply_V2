@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 370,
+ "total": 373,
  "orfaos": 4,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -919,6 +919,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/compras/EnviarDocumentoQualificacao.tsx",
+   "exports": [
+    "EnviarDocumentoQualificacao"
+   ],
+   "export_default": null,
+   "linhas": 212,
+   "dominio": "components/compras",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/compras/executive/CategoryStrategyDialog.tsx",
    "exports": [
     "CategoryStrategyDialog"
@@ -1494,7 +1508,7 @@
     "RankingCotacoes"
    ],
    "export_default": null,
-   "linhas": 461,
+   "linhas": 482,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -2010,7 +2024,7 @@
     "FornecedorMobileCard"
    ],
    "export_default": null,
-   "linhas": 311,
+   "linhas": 315,
    "dominio": "components/fornecedores",
    "hooks_locais": [
     "useIsMobile"
@@ -2018,6 +2032,20 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/fornecedores/FornecedorStatusBadge.tsx",
+   "exports": [
+    "FornecedorStatusBadge"
+   ],
+   "export_default": null,
+   "linhas": 36,
+   "dominio": "components/fornecedores",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -2753,7 +2781,7 @@
     "PermissionMatrix"
    ],
    "export_default": null,
-   "linhas": 214,
+   "linhas": 218,
    "dominio": "components/security",
    "hooks_locais": [
     "useAuth",
@@ -2788,7 +2816,7 @@
     "SecretRotationPanel"
    ],
    "export_default": "SecretRotationPanel",
-   "linhas": 521,
+   "linhas": 526,
    "dominio": "components/security",
    "hooks_locais": [],
    "tabelas": [
@@ -2887,7 +2915,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "orfao": false
   },
   {
@@ -2934,7 +2962,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 206,
+   "usado_por": 208,
    "orfao": false
   },
   {
@@ -2969,7 +2997,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 210,
+   "usado_por": 212,
    "orfao": false
   },
   {
@@ -3003,7 +3031,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 194,
+   "usado_por": 195,
    "orfao": false
   },
   {
@@ -3121,7 +3149,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 78,
+   "usado_por": 79,
    "orfao": false
   },
   {
@@ -3370,7 +3398,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 97,
+   "usado_por": 98,
    "orfao": false
   },
   {
@@ -3398,7 +3426,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 73,
+   "usado_por": 74,
    "orfao": false
   },
   {
@@ -3499,7 +3527,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 69,
+   "usado_por": 70,
    "orfao": false
   },
   {
@@ -3726,7 +3754,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 34,
+   "usado_por": 35,
    "orfao": false
   },
   {
@@ -5342,7 +5370,7 @@
     "ResumoFollowUpCotacao"
    ],
    "export_default": "Cotacao",
-   "linhas": 765,
+   "linhas": 871,
    "dominio": "pages/cotacao",
    "hooks_locais": [
     "useAuth",
@@ -5363,6 +5391,20 @@
    "arquivo": "src/pages/cotacao/CotacoesExpiradasPanel.tsx",
    "exports": [
     "CotacoesExpiradasPanel"
+   ],
+   "export_default": null,
+   "linhas": 112,
+   "dominio": "pages/cotacao",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/cotacao/CotacoesRejeitadasPanel.tsx",
+   "exports": [
+    "CotacoesRejeitadasPanel"
    ],
    "export_default": null,
    "linhas": 112,
@@ -5541,7 +5583,7 @@
     "GestaoEstoque"
    ],
    "export_default": "GestaoEstoque",
-   "linhas": 518,
+   "linhas": 550,
    "dominio": "pages/estoque",
    "hooks_locais": [
     "useEstoque",
@@ -5559,7 +5601,7 @@
     "Fornecedores"
    ],
    "export_default": "Fornecedores",
-   "linhas": 467,
+   "linhas": 540,
    "dominio": "pages/fornecedores",
    "hooks_locais": [
     "useCategorias",
@@ -5976,7 +6018,7 @@
     "QualificacaoFornecedores"
    ],
    "export_default": "QualificacaoFornecedores",
-   "linhas": 377,
+   "linhas": 490,
    "dominio": "pages/qualificacao",
    "hooks_locais": [
     "useAuth",

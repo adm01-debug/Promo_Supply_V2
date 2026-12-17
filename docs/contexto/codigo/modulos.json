@@ -474,15 +474,15 @@
   },
   {
    "modulo": "components/compras",
-   "arquivos": 118,
-   "testes": 79,
-   "linhas": 30328,
+   "arquivos": 119,
+   "testes": 80,
+   "linhas": 30561,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
    ],
    "rotas_http": [],
-   "componentes": 96,
+   "componentes": 97,
    "hooks_locais": [
     "useAccessibility",
     "useAccountFilters",
@@ -808,6 +808,7 @@
     "hooks",
     "integrations/supabase",
     "lib",
+    "pages/qualificacao",
     "schemas",
     "stores",
     "types"
@@ -964,13 +965,13 @@
   },
   {
    "modulo": "components/fornecedores",
-   "arquivos": 2,
+   "arquivos": 3,
    "testes": 1,
-   "linhas": 515,
+   "linhas": 555,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useAuth",
     "useCategorias",
@@ -1022,7 +1023,8 @@
     "components/mobile",
     "components/ui",
     "hooks",
-    "lib"
+    "lib",
+    "pages/fornecedores"
    ],
    "pacotes_externos": [
     "framer-motion",
@@ -1677,8 +1679,8 @@
   {
    "modulo": "components/security",
    "arquivos": 19,
-   "testes": 7,
-   "linhas": 4277,
+   "testes": 9,
+   "linhas": 4298,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2062,7 +2064,7 @@
    "modulo": "features/auth",
    "arquivos": 8,
    "testes": 8,
-   "linhas": 846,
+   "linhas": 856,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2166,8 +2168,8 @@
   {
    "modulo": "features/cotacoes",
    "arquivos": 3,
-   "testes": 2,
-   "linhas": 341,
+   "testes": 3,
+   "linhas": 421,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2852,7 +2854,7 @@
    "modulo": "hooks",
    "arquivos": 84,
    "testes": 0,
-   "linhas": 15808,
+   "linhas": 15907,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3356,6 +3358,7 @@
     "lib",
     "pages/aprovacoes",
     "pages/catalogo-xbz",
+    "pages/qualificacao",
     "services",
     "stores"
    ],
@@ -3373,7 +3376,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 78,
+   "testes": 79,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3936,7 +3939,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 54,
+   "testes": 55,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -4099,8 +4102,8 @@
   {
    "modulo": "pages/admin",
    "arquivos": 39,
-   "testes": 31,
-   "linhas": 11644,
+   "testes": 32,
+   "linhas": 11650,
    "itens_menu": [
     "Câmbio",
     "Dep. Health",
@@ -5198,13 +5201,13 @@
   },
   {
    "modulo": "pages/cotacao",
-   "arquivos": 4,
-   "testes": 8,
-   "linhas": 1349,
+   "arquivos": 5,
+   "testes": 10,
+   "linhas": 1658,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [
     "useApprovalHistory",
     "useApprovalRules",
@@ -5701,9 +5704,9 @@
   },
   {
    "modulo": "pages/estoque",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 518,
+   "arquivos": 2,
+   "testes": 3,
+   "linhas": 624,
    "itens_menu": [
     "Estoque"
    ],
@@ -5771,9 +5774,9 @@
   },
   {
    "modulo": "pages/fornecedores",
-   "arquivos": 3,
-   "testes": 1,
-   "linhas": 653,
+   "arquivos": 4,
+   "testes": 3,
+   "linhas": 805,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5855,6 +5858,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/fornecedores",
     "lib",
     "routes"
    ],
@@ -6779,9 +6783,9 @@
   },
   {
    "modulo": "pages/qualificacao",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 377,
+   "arquivos": 2,
+   "testes": 3,
+   "linhas": 636,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6812,7 +6816,9 @@
    "rpcs": [
     "current_tenant_id"
    ],
-   "buckets": [],
+   "buckets": [
+    "documentos"
+   ],
    "canais_realtime": [],
    "env": [
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -6831,6 +6837,8 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/compras",
+    "hooks",
     "routes"
    ],
    "depende_de_modulos": [
