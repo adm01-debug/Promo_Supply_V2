@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-17 10:11 UTC
+
+- **functions** alterado (1): `public.calculate_supplier_qualification_score(p_fornecedor_id uuid)`
+- **migrations** adicionado (1): `20261220190000_nota_qualificacao_so_conta_requisito_valido`
+
 ## 2026-12-17 09:16 UTC
 
 - **functions** alterado (2): `public.calculate_supplier_qualification_score(p_fornecedor_id uuid)`, `public.fx_convert(_amount numeric, _from character, _to character, _date date)`

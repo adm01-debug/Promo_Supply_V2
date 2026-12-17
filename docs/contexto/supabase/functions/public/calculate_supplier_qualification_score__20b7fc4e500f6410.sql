@@ -21,23 +21,31 @@ DECLARE
 BEGIN
   -- Get supplier type
   SELECT tipo INTO v_supplier_type FROM public.fornecedores WHERE id = p_fornecedor_id;
-  
+
   -- Calculate total possible weight from applicable requirements
   SELECT COALESCE(SUM(weight), 0) INTO v_total_weight
   FROM public.qualification_requirements
-  WHERE is_active = true 
+  WHERE is_active = true
   AND is_mandatory = true
   AND v_supplier_type = ANY(applies_to_types);
-  
-  -- Calculate achieved weight from approved documents
+
+  -- Calculate achieved weight: os MESMOS requisitos do total acima que ja tem
+  -- documento aprovado e valido. Varrer os requisitos (e nao os documentos)
+  -- garante achieved <= total: requisito desativado ou de outro tipo nao entra
+  -- no numerador, como nunca deveria ter entrado.
   SELECT COALESCE(SUM(qr.weight), 0) INTO v_achieved_weight
-  FROM public.supplier_documents sd
-  JOIN public.qualification_requirements qr ON qr.id = sd.requirement_id
-  WHERE sd.fornecedor_id = p_fornecedor_id
-  AND sd.status = 'approved'
-  AND (sd.expiry_date IS NULL OR sd.expiry_date > CURRENT_DATE)
-  AND qr.is_mandatory = true;
-  
+  FROM public.qualification_requirements qr
+  WHERE qr.is_active = true
+  AND qr.is_mandatory = true
+  AND v_supplier_type = ANY(qr.applies_to_types)
+  AND EXISTS (
+    SELECT 1 FROM public.supplier_documents sd
+    WHERE sd.requirement_id = qr.id
+    AND sd.fornecedor_id = p_fornecedor_id
+    AND sd.status = 'approved'
+    AND (sd.expiry_date IS NULL OR sd.expiry_date > CURRENT_DATE)
+  );
+
   -- Count documents by status
   SELECT 
     COUNT(*) FILTER (WHERE status = 'pending'),
@@ -47,34 +55,34 @@ BEGIN
   INTO v_docs_pending, v_docs_approved, v_docs_expired, v_docs_rejected
   FROM public.supplier_documents
   WHERE fornecedor_id = p_fornecedor_id;
-  
+
   -- Get next expiry date
   SELECT MIN(expiry_date) INTO v_next_expiry
   FROM public.supplier_documents
   WHERE fornecedor_id = p_fornecedor_id
   AND status = 'approved'
   AND expiry_date > CURRENT_DATE;
-  
+
   -- Calculate scores
   IF v_total_weight > 0 THEN
     v_document_score := (v_achieved_weight::NUMERIC / v_total_weight) * 100;
   END IF;
-  
+
   -- Compliance score (penalize pending and rejected)
   IF (v_docs_pending + v_docs_approved + v_docs_expired + v_docs_rejected) > 0 THEN
     v_compliance_score := (v_docs_approved::NUMERIC / (v_docs_pending + v_docs_approved + v_docs_expired + v_docs_rejected)) * 100;
   END IF;
-  
+
   -- Expiry score (penalize expired documents)
   IF (v_docs_approved + v_docs_expired) > 0 THEN
     v_expiry_score := (v_docs_approved::NUMERIC / (v_docs_approved + v_docs_expired)) * 100;
   ELSE
     v_expiry_score := 100;
   END IF;
-  
+
   -- Overall score (weighted average)
   v_overall_score := (v_document_score * 0.5) + (v_compliance_score * 0.3) + (v_expiry_score * 0.2);
-  
+
   -- Determine status
   IF v_docs_expired > 0 OR v_docs_rejected > 0 THEN
     v_status := 'disqualified';
@@ -87,7 +95,7 @@ BEGIN
   ELSE
     v_status := 'disqualified';
   END IF;
-  
+
   -- Upsert score record
   INSERT INTO public.supplier_qualification_scores (
     fornecedor_id, overall_score, document_score, compliance_score, expiry_score,
@@ -111,7 +119,7 @@ BEGIN
     documents_rejected = EXCLUDED.documents_rejected,
     last_calculated_at = now(),
     updated_at = now();
-  
+
   RETURN v_overall_score;
 END;
 $function$

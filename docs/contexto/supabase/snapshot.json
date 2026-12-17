@@ -38189,9 +38189,13 @@
             {
               "file": "supabase/migrations/20261220170000_requisito_qualificacao_so_aceita_tipo_real.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.trigger_recalculate_qualification_score"
@@ -38199,12 +38203,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Recalcula a nota de qualificacao do fornecedor. O numerador da nota de documentos varre os MESMOS requisitos do denominador (is_active, is_mandatory e applies_to_types) e pergunta por documento aprovado valido, para que achieved <= total por construcao: antes de 20261220190000 requisito desativado ou de outro tipo contava a favor e a nota passava de 100.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e93cb48ec67fc320",
+        "definition_sha": "a0b76a5e8bf90d42",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -61453,6 +61457,12 @@
         "statements": 5,
         "statements_sha": "dea9670b3217a85e",
         "version": "20261220180000"
+      },
+      {
+        "name": "nota_qualificacao_so_conta_requisito_valido",
+        "statements": 5,
+        "statements_sha": "d3d1bfed074ffceb",
+        "version": "20261220190000"
       }
     ],
     "policies": [
