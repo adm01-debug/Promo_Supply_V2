@@ -32,6 +32,9 @@ type CotacaoRow = {
   valor_frete?: number | null;
   condicao_pagamento?: string | null;
   valor_total?: number | null;
+  /** Moeda da proposta: `currency` e a oficial (FK), `moeda` e a legada. */
+  currency?: string | null;
+  moeda?: string | null;
   selecionada?: boolean | null;
   score_preco?: number | null;
   score_prazo?: number | null;
@@ -221,6 +224,12 @@ describe('adaptCotacoesFromDB', () => {
   it('maps selecionada flag', () => {
     const [selected] = adaptCotacoesFromDB([makeCotacaoRow({ selecionada: true })]);
     expect(selected.selecionada).toBe(true);
+  });
+
+  it('leva a moeda da proposta para a tela (currency, com a legada moeda de reserva)', () => {
+    expect(adaptCotacoesFromDB([makeCotacaoRow()])[0].moeda).toBe('BRL');
+    expect(adaptCotacoesFromDB([makeCotacaoRow({ currency: 'USD' })])[0].moeda).toBe('USD');
+    expect(adaptCotacoesFromDB([makeCotacaoRow({ currency: null, moeda: 'EUR' })])[0].moeda).toBe('EUR');
   });
 
   it('defaults numeric fields to 0 when null', () => {

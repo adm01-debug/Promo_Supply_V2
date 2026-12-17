@@ -1,7 +1,8 @@
 import { useState, useMemo, useCallback } from "react";
 import { Trophy, Check, AlertTriangle, Truck, Settings2, Sparkles, MessageSquare, ArrowUpRight, ArrowDownRight, TrendingDown, Clock, Pencil, Trash2, ThumbsDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn, formatCurrency } from '@/lib/utils';
+import { cn } from '@/lib/utils';
+import { MOEDA_PADRAO, formatarNaMoeda } from '@/pages/cotacao/moedaDaCotacao';
 import {
   Popover,
   PopoverContent,
@@ -31,6 +32,8 @@ interface Cotacao {
   freteInfo: string;
   condicaoPagamento: string;
   total: number;
+  /** Codigo ISO da moeda da proposta; ausente = MOEDA_PADRAO (BRL). */
+  moeda?: string;
   alerta?: string;
   score_preco?: number;
   score_prazo?: number;
@@ -310,11 +313,24 @@ export const RankingCotacoes = ({ cotacoes, quantidade, onSelecionar, selecionad
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
                     <div className="space-y-1">
                       <p className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Unit Cost</p>
-                      <p className="font-bold text-zinc-200">{formatCurrency(cotacao.valorUnitario)}</p>
+                      <p className="font-bold text-zinc-200">
+                        {formatarNaMoeda(cotacao.valorUnitario, cotacao.moeda ?? MOEDA_PADRAO)}
+                      </p>
                     </div>
                     <div className="space-y-1">
                       <p className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Total Volume</p>
-                      <p className="font-black text-white text-base tracking-tighter">{formatCurrency(cotacao.total)}</p>
+                      <p className="font-black text-white text-base tracking-tighter">
+                        {formatarNaMoeda(cotacao.total, cotacao.moeda ?? MOEDA_PADRAO)}
+                      </p>
+                      {(cotacao.moeda ?? MOEDA_PADRAO) !== MOEDA_PADRAO && (
+                        <Badge
+                          variant="outline"
+                          className="text-[9px] font-black uppercase tracking-widest border-amber-500/30 text-amber-300 bg-amber-500/5"
+                          data-testid={`cotacao-moeda-${cotacao.id}`}
+                        >
+                          Em {cotacao.moeda} · sem conversão
+                        </Badge>
+                      )}
                     </div>
                     <div className="space-y-1">
                       <p className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Lead Time</p>

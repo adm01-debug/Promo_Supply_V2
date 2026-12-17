@@ -69,6 +69,7 @@ async function fetchCotacoesData(userId: string | undefined, organizationId: str
       valor_unitario, quantidade, valor_total, valor_frete, desconto_percentual,
       prazo_entrega, validade_proposta, condicao_pagamento, observacoes,
       selecionada, justificativa_selecao, score_total, score_preco, score_prazo, score_qualidade,
+      currency, moeda, taxa_conversao,
       organization_id, tenant_id, created_at, updated_at,
       last_follow_up_at, follow_up_status,
       fornecedor:fornecedores(id, razao_social, nome_fantasia),
