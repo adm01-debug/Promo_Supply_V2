@@ -437,7 +437,11 @@ export function useFornecedoresParaConvite(categoryId: string | null) {
   return useQuery<FornecedorConvidavel[]>({
     queryKey: ['fornecedores-by-category', categoryId],
     queryFn: async () => {
-      let query = supabase.from('fornecedores').select('id, razao_social, nome_fantasia, email');
+      let query = supabase
+        .from('fornecedores')
+        .select('id, razao_social, nome_fantasia, email')
+        // Mesmo filtro de RFxCreate: so fornecedor 'ativo' entra na lista de convite.
+        .eq('status', 'ativo');
       if (categoryId) {
         const { data: catSuppliers } = await supabase
           .from('fornecedor_categorias')
