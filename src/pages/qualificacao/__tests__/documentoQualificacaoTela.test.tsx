@@ -16,11 +16,15 @@ const estado = vi.hoisted(() => ({
   toastErro: vi.fn(),
   toastOk: vi.fn(),
   urlAssinada: vi.fn(() => Promise.resolve('https://exemplo/assinada')),
+  // `applies_to_types` decide se o requisito entra na nota de alguem:
+  // calculate_supplier_qualification_score so soma o peso quando o tipo do
+  // fornecedor esta no array. Por isso os testes variam este campo.
+  requisitos: [] as Record<string, unknown>[],
 }));
 
-const REQUISITOS = [
-  { id: 'req-1', name: 'Certidão Federal', category: 'fiscal', is_mandatory: true, weight: 3, description: null, validity_days: 90, is_active: true },
-  { id: 'req-2', name: 'ISO 9001', category: 'qualidade', is_mandatory: true, weight: 2, description: null, validity_days: null, is_active: true },
+const REQUISITOS_PADRAO = [
+  { id: 'req-1', name: 'Certidão Federal', category: 'fiscal', is_mandatory: true, weight: 3, description: null, validity_days: 90, is_active: true, applies_to_types: ['nacional', 'internacional', 'local'] },
+  { id: 'req-2', name: 'ISO 9001', category: 'qualidade', is_mandatory: true, weight: 2, description: null, validity_days: null, is_active: true, applies_to_types: ['nacional'] },
 ];
 
 vi.mock('@/integrations/supabase/client', () => {
@@ -45,7 +49,7 @@ vi.mock('@/integrations/supabase/client', () => {
         ).then(ok, err);
       }
       const dados =
-        tabela === 'qualification_requirements' ? REQUISITOS
+        tabela === 'qualification_requirements' ? estado.requisitos
           : tabela === 'supplier_documents' ? estado.documentos
             : tabela === 'fornecedores'
               ? [{ id: 'forn-1', razao_social: 'Gráfica Alfa', nome_fantasia: 'Alfa', codigo: 'A1', tipo: 'x', status: 'ativo' }]
@@ -132,6 +136,7 @@ const irParaDocumentos = async () => {
 describe('Qualificação: documento sai do papel (envio, parecer e abertura)', () => {
   beforeEach(() => {
     estado.papeis = ['admin'];
+    estado.requisitos = REQUISITOS_PADRAO.map((r) => ({ ...r }));
     estado.documentos = [{ ...docPendente }];
     estado.atualizacoes = [];
     estado.insercoes = [];
@@ -278,5 +283,68 @@ describe('Qualificação: documento sai do papel (envio, parecer e abertura)', (
     await waitFor(() => expect(estado.toastErro).toHaveBeenCalledWith(expect.stringMatching(/já tem documento/)));
     expect(estado.uploads).toHaveLength(0);
     expect(estado.insercoes).toHaveLength(0);
+  });
+});
+
+/**
+ * A nota de qualificacao so soma o peso do requisito quando o tipo do fornecedor
+ * esta em `applies_to_types`. Ate 17/12/2026 o DEFAULT da coluna trazia
+ * 'fabricante' e 'distribuidor', que `fornecedores_tipo_check` nao aceita, e
+ * deixava de fora 'local' — o distribuidor nunca se qualificava. A tela nao
+ * mostrava nada disso.
+ */
+describe('Qualificação: a aba de requisitos diz a quem cada requisito se aplica', () => {
+  beforeEach(() => {
+    estado.papeis = ['admin'];
+    estado.requisitos = REQUISITOS_PADRAO.map((r) => ({ ...r }));
+    estado.documentos = [];
+    estado.atualizacoes = [];
+    estado.insercoes = [];
+  });
+
+  const irParaRequisitos = async () => {
+    renderizar();
+    const aba = await screen.findByRole('tab', { name: /Requisitos/ }, { timeout: 4000 });
+    fireEvent.mouseDown(aba, { button: 0, ctrlKey: false });
+    fireEvent.click(aba);
+    await screen.findByRole('tabpanel');
+  };
+
+  it('traduz os tipos do banco para o rotulo da tela de fornecedores', async () => {
+    await irParaRequisitos();
+    const linha = screen.getByTestId('aplicacao-requisito-req-1');
+    expect(linha.textContent).toContain('Fabricante');
+    expect(linha.textContent).toContain('Importadora');
+    expect(linha.textContent).toContain('Distribuidora');
+  });
+
+  it('requisito que vale so para um tipo nao finge valer para os outros', async () => {
+    await irParaRequisitos();
+    const linha = screen.getByTestId('aplicacao-requisito-req-2');
+    expect(linha.textContent).toContain('Fabricante');
+    expect(linha.textContent).not.toContain('Distribuidora');
+  });
+
+  it('tipo que nao existe em fornecedores_tipo_check e denunciado na tela', async () => {
+    estado.requisitos = [{ ...REQUISITOS_PADRAO[0], applies_to_types: ['nacional', 'distribuidor'] }];
+    await irParaRequisitos();
+    const linha = screen.getByTestId('aplicacao-requisito-req-1');
+    expect(linha.textContent).toContain('distribuidor (tipo inexistente)');
+    expect(linha.textContent).toContain('Fabricante');
+  });
+
+  it('requisito sem nenhum tipo valido avisa que nao entra na nota de ninguem', async () => {
+    estado.requisitos = [{ ...REQUISITOS_PADRAO[0], applies_to_types: null }];
+    await irParaRequisitos();
+    expect(screen.getByTestId('aplicacao-requisito-req-1').textContent)
+      .toContain('não entra na nota de ninguém');
+  });
+
+  it('requisito so com tipo inexistente tambem avisa que nao vale para ninguem', async () => {
+    estado.requisitos = [{ ...REQUISITOS_PADRAO[0], applies_to_types: ['fabricante', 'distribuidor'] }];
+    await irParaRequisitos();
+    const linha = screen.getByTestId('aplicacao-requisito-req-1');
+    expect(linha.textContent).toContain('não entra na nota de ninguém');
+    expect(linha.textContent).toContain('fabricante (tipo inexistente)');
   });
 });
