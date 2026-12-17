@@ -13,7 +13,8 @@ import {
   Info,
   ArrowRight,
   TrendingUp,
-  Filter
+  Filter,
+  AlertTriangle
 } from "lucide-react";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -45,6 +46,7 @@ import { useAuth } from "@/features/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
 import { adaptCotacoesFromDB, adaptFornecedoresToLegacy, buildQuoteAnalysis, erroDoMotivoDeRecusa, fetchRegisteredQuotes, montarRenovacaoDeCotacao, motivoBloqueioCotacao, motivoBloqueioRecusa, separarCotacoesExpiradas, separarCotacoesRejeitadas, unirCotacoesPorId, type CotacaoAPI } from "./cotacaoHelpers";
+import { avisoDeMoedaDasCotacoes } from "./moedaDaCotacao";
 import { CotacoesRejeitadasPanel } from "./CotacoesRejeitadasPanel";
 import { CotacoesExpiradasPanel } from "./CotacoesExpiradasPanel";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
@@ -130,6 +132,10 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   // Proposta recusada pelo comprador tambem sai da comparacao, do ranking e da
   // analise; fica no painel de recusadas, com o motivo.
   const { ativas: cotacoesAtivas, rejeitadas: cotacoesRejeitadas } = useMemo(() => separarCotacoesRejeitadas(naoExpiradas), [naoExpiradas]);
+  // Proposta em outra moeda: o total, o ranking e os graficos abaixo somam os
+  // valores como se todos fossem reais (formatCurrency e BRL fixo), entao o aviso
+  // vem antes do comparativo.
+  const avisoDeMoeda = useMemo(() => avisoDeMoedaDasCotacoes(cotacoesAtivas), [cotacoesAtivas]);
   const cotacoesDbAtivas = useMemo(() => cotacoes.filter(c => c.status !== 'expirada'), [cotacoes]);
   const followUp = useMemo(() => resumoFollowUpDaCotacao(cotacoesDbAtivas[0]), [cotacoesDbAtivas]);
   const podeRenovar = hasRole(['admin', 'coordinator', 'buyer']);
@@ -462,6 +468,17 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
               </motion.div>
             )}
           </AnimatePresence>
+
+          {avisoDeMoeda.texto && (
+            <div
+              className="flex items-start gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-5"
+              data-testid="aviso-moeda-cotacoes"
+              role="status"
+            >
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+              <p className="text-sm font-semibold text-amber-200">{avisoDeMoeda.texto}</p>
+            </div>
+          )}
 
           <StrategicQuoteTable cotacoes={cotacoesAtivas} quantidade={solicitacao.quantidade} onSelecionar={handleSelecionar} />
 

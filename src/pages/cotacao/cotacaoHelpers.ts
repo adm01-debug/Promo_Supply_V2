@@ -1,6 +1,7 @@
 import { nullishStr, nullishNum, nullishBool } from "@/lib/dbMapping";
 import { supabase } from "@/integrations/supabase/client";
 import { formatCurrency } from "@/lib/utils";
+import { moedaDaCotacao, type LinhaComMoeda } from "./moedaDaCotacao";
 
 interface FornecedorRow {
   id: string;
@@ -31,6 +32,10 @@ interface CotacaoRow {
   valor_frete?: number | null;
   condicao_pagamento?: string | null;
   valor_total?: number | null;
+  /** Moeda da proposta: `currency` e a oficial (FK para currencies), `moeda` e a legada. */
+  currency?: string | null;
+  moeda?: string | null;
+  taxa_conversao?: number | string | null;
   selecionada?: boolean | null;
   score_preco?: number | null;
   score_prazo?: number | null;
@@ -106,6 +111,11 @@ export interface CotacaoAPI {
   freteInfo: string;
   condicaoPagamento: string;
   total: number;
+  /**
+   * Codigo ISO da moeda da proposta (3 letras). Os dois adaptadores de banco
+   * sempre preenchem; ausente em view-model montado a mao, e ai vale MOEDA_PADRAO.
+   */
+  moeda?: string;
   alerta?: string;
   selecionada?: boolean;
   score_preco?: number;
@@ -366,6 +376,7 @@ export function adaptCotacoesFromDB(cotacoes: CotacaoRow[]): CotacaoAPI[] {
       freteInfo: valorFrete > 0 ? `+${formatCurrency(valorFrete)}` : 'Incluso',
       condicaoPagamento: nullishStr(c.condicao_pagamento, 'À vista'),
       total: nullishNum(c.valor_total),
+      moeda: moedaDaCotacao(c),
       selecionada: nullishBool(c.selecionada),
       score_preco: nullishNum(c.score_preco),
       score_prazo: nullishNum(c.score_prazo),
@@ -407,7 +418,7 @@ export async function fetchRegisteredQuotes(
   if (!organizationId) return [];
   const { data, error } = await supabase
     .from('cotacoes')
-    .select('id, numero, status, justificativa_selecao, validade_proposta, fornecedor_id, valor_unitario, quantidade, valor_frete, prazo_entrega, condicao_pagamento, valor_total, selecionada, score_preco, score_prazo, score_qualidade, score_total, fornecedor:fornecedores(nome_fantasia, razao_social)')
+    .select('id, numero, status, justificativa_selecao, validade_proposta, fornecedor_id, valor_unitario, quantidade, valor_frete, prazo_entrega, condicao_pagamento, valor_total, currency, moeda, selecionada, score_preco, score_prazo, score_qualidade, score_total, fornecedor:fornecedores(nome_fantasia, razao_social)')
     .eq('solicitacao_id', solicitacaoId)
     .eq('organization_id', organizationId)
     .not('valor_unitario', 'is', null);
@@ -441,6 +452,7 @@ export async function fetchRegisteredQuotes(
       freteInfo: frete > 0 ? `+${formatCurrency(frete)}` : 'Incluso',
       condicaoPagamento: nullishStr(c.condicao_pagamento, ''),
       total: nullishNum(c.valor_total) ?? valorUnitario * quantidade + frete,
+      moeda: moedaDaCotacao(c as LinhaComMoeda),
       selecionada: nullishBool(c.selecionada) ?? false,
       score_preco: nullishNum(c.score_preco) ?? undefined,
       score_prazo: nullishNum(c.score_prazo) ?? undefined,
