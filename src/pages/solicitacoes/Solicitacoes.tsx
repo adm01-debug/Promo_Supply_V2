@@ -1,6 +1,7 @@
 ﻿import { useState, useCallback, useMemo, useEffect, useRef, useReducer } from "react";
 import { useAccountFilters } from "@/hooks/useAccountFilters";
 import { useClearFiltersFlow } from "@/hooks/useClearFiltersFlow";
+import { SavedFiltersMenu } from "@/components/filtros/SavedFiltersMenu";
 import { 
   ClipboardList,
   LayoutGrid,
@@ -527,6 +528,19 @@ const Solicitacoes = () => {
                    Meus Itens
                  </Button>
                  <FiltrosAvancados filters={advancedFilters} onFiltersChange={setAdvancedFilters} onApply={() => {}} />
+                 <SavedFiltersMenu
+                   entityType="solicitacoes"
+                   className="h-12 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest bg-white/[0.03] border-white/10 text-zinc-400"
+                   takeSnapshot={() => ({ searchTerm, statusFilter, tipoFilter, advancedFilters })}
+                   applySnapshot={(snap) => {
+                     setSearchTerm(typeof snap.searchTerm === "string" ? snap.searchTerm : "");
+                     setStatusFilter(typeof snap.statusFilter === "string" ? snap.statusFilter : "todas");
+                     setTipoFilter(typeof snap.tipoFilter === "string" ? snap.tipoFilter : "todos");
+                     setAdvancedFilters((snap.advancedFilters as AdvancedFilters | undefined) ?? initialFilters);
+                     remontarBusca();
+                   }}
+                   aplicarPadraoAoAbrir={!acct.loading && !temFiltroAtivo}
+                 />
                  {temFiltroAtivo && (
                    <Button
                      variant="ghost"
