@@ -45,7 +45,7 @@ import { useCotacoes, useCotacoesComPedido } from "@/features/cotacoes";
 import { useAuth } from "@/features/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
-import { adaptCotacoesFromDB, adaptFornecedoresToLegacy, buildQuoteAnalysis, erroDoMotivoDeRecusa, fetchRegisteredQuotes, montarRenovacaoDeCotacao, motivoBloqueioCotacao, motivoBloqueioRecusa, separarCotacoesExpiradas, separarCotacoesRejeitadas, unirCotacoesPorId, type CotacaoAPI } from "./cotacaoHelpers";
+import { adaptCotacoesFromDB, adaptFornecedoresToLegacy, buildQuoteAnalysis, erroDoMotivoDeRecusa, fetchRegisteredQuotes, montarRenovacaoDeCotacao, motivoBloqueioAnalise, motivoBloqueioCotacao, motivoBloqueioRecusa, separarCotacoesExpiradas, separarCotacoesRejeitadas, unirCotacoesPorId, type CotacaoAPI } from "./cotacaoHelpers";
 import { avisoDeMoedaDasCotacoes } from "./moedaDaCotacao";
 import { CotacoesRejeitadasPanel } from "./CotacoesRejeitadasPanel";
 import { CotacoesExpiradasPanel } from "./CotacoesExpiradasPanel";
@@ -93,7 +93,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   // (100 linhas mais recentes) nao achava solicitacao antiga aberta por link.
   const { solicitacoes, loading: loadingSolicitacoes, error: erroSolicitacoes, refetch: recarregarSolicitacao } = useSolicitacoes({ id: solicitacaoId });
   const { fornecedores } = useFornecedores();
-  const { cotacoes, createCotacao, updateCotacao, deleteCotacao, selectCotacao, rejectCotacao, reopenCotacao, refetch: recarregarCotacoes } = useCotacoes({
+  const { cotacoes, createCotacao, updateCotacao, deleteCotacao, selectCotacao, rejectCotacao, reopenCotacao, marcarEmAnalise, refetch: recarregarCotacoes } = useCotacoes({
     solicitacao_id: solicitacaoId,
   });
   const { organizationId, hasRole } = useAuth();
@@ -113,6 +113,8 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   // O modal so le a cotacao na montagem; trocar a key a cada abertura remonta com o formulario certo.
   const [chaveDoModal, setChaveDoModal] = useState(0);
   const [cotacaoParaExcluirId, setCotacaoParaExcluirId] = useState<string | null>(null);
+  const [cotacaoParaAnalisarId, setCotacaoParaAnalisarId] = useState<string | null>(null);
+  const [marcandoAnalise, setMarcandoAnalise] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
   const [mostrarRejeitadas, setMostrarRejeitadas] = useState(false);
   const [cotacaoParaRecusarId, setCotacaoParaRecusarId] = useState<string | null>(null);
@@ -231,6 +233,38 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
     });
     return Boolean(criada);
   }, [createCotacao, solicitacaoId]);
+
+  const motivoBloqueioDaAnalise = useCallback((id: string) => {
+    const doBanco = cotacoes.find(c => c.id === id);
+    if (!doBanco) return 'Cotação ainda não carregada do banco: recarregue a tela.';
+    if (verificandoPedidos) return 'Verificando se há pedido ligado à cotação…';
+    if (erroPedidos) return erroPedidos;
+    return motivoBloqueioAnalise(
+      {
+        selecionada: Boolean(doBanco.selecionada) || fornecedorSelecionado === id,
+        statusCotacao: doBanco.status,
+      },
+      solicitacao?.status,
+      pedidosPorCotacao[id],
+    );
+  }, [cotacoes, fornecedorSelecionado, solicitacao?.status, pedidosPorCotacao, verificandoPedidos, erroPedidos]);
+
+  const handleConfirmarAnalise = useCallback(async () => {
+    if (!cotacaoParaAnalisarId || marcandoAnalise) return;
+    const bloqueio = motivoBloqueioDaAnalise(cotacaoParaAnalisarId);
+    if (bloqueio) {
+      toast.error(bloqueio);
+      setCotacaoParaAnalisarId(null);
+      return;
+    }
+    setMarcandoAnalise(true);
+    try {
+      // marcarEmAnalise ja avisa erro/permissao; so fecha quando o banco gravou.
+      if (await marcarEmAnalise(cotacaoParaAnalisarId)) setCotacaoParaAnalisarId(null);
+    } finally {
+      setMarcandoAnalise(false);
+    }
+  }, [cotacaoParaAnalisarId, marcandoAnalise, motivoBloqueioDaAnalise, marcarEmAnalise]);
 
   const motivoBloqueioDaRecusa = useCallback((id: string) => {
     const doBanco = cotacoes.find(c => c.id === id);
@@ -508,8 +542,10 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                         onEditar: abrirModalManual,
                         onExcluir: setCotacaoParaExcluirId,
                         onRecusar: abrirRecusa,
+                        onAnalisar: setCotacaoParaAnalisarId,
                         motivoBloqueio: motivoBloqueioDaCotacao,
                         motivoBloqueioRecusa: motivoBloqueioDaRecusa,
+                        motivoBloqueioAnalise: motivoBloqueioDaAnalise,
                       } : undefined}
                     />
                   ) : (
@@ -718,6 +754,32 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
               onClick={(e) => { e.preventDefault(); void handleConfirmarExclusao(); }}
             >
               {excluindo ? 'Excluindo...' : 'Excluir'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      {/* 'analisando' e caminho so de ida: o trigger nao admite voltar para
+          'pendente'. Por isso confirma antes de gravar. */}
+      <AlertDialog open={cotacaoParaAnalisarId !== null} onOpenChange={(aberto) => { if (!aberto && !marcandoAnalise) setCotacaoParaAnalisarId(null); }}>
+        <AlertDialogContent data-testid="confirmacao-analise-cotacao">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Marcar proposta como em análise?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {(() => {
+                const c = allCotacoes.find(x => x.id === cotacaoParaAnalisarId);
+                return c ? `A cotação de ${c.fornecedor} passa a aparecer como "Em análise" para todo mundo. ` : '';
+              })()}
+              Ela continua podendo ser escolhida ou recusada, mas não volta a "Pendente".
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={marcandoAnalise}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={marcandoAnalise}
+              data-testid="confirmar-analise-cotacao"
+              onClick={(e) => { e.preventDefault(); void handleConfirmarAnalise(); }}
+            >
+              {marcandoAnalise ? 'Marcando...' : 'Marcar em análise'}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
