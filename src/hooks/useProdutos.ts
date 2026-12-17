@@ -25,6 +25,10 @@ export interface Produto {
   imagem_url: string | null;
   tags: string[] | null;
   fornecedor_preferencial_id: string | null;
+  /** 'gifts' = copia do PIM (Promo Gifts V4); 'manual' = cadastro local. */
+  origem: string | null;
+  /** Quando esta linha foi copiada do PIM. `null` em produto manual. */
+  gifts_sincronizado_em: string | null;
   created_at: string;
   updated_at: string;
   // Joined
@@ -38,6 +42,12 @@ export interface ResumoDoCatalogo {
   ativos: number;
   com_referencia: number;
   preco_medio: number | null;
+  /** Quantos produtos vieram do PIM (`origem = 'gifts'`). */
+  do_gifts: number | null;
+  /** Sincronizacao mais NOVA do espelho do Promo Gifts V4. */
+  espelho_mais_recente: string | null;
+  /** Sincronizacao mais ANTIGA: o produto que ficou para tras. */
+  espelho_mais_antigo: string | null;
 }
 
 export interface OpcoesDoCatalogo {
@@ -61,7 +71,8 @@ const COLUNAS_DO_PRODUTO = `
           id, codigo, nome, descricao, unidade, categoria_id,
           preco_medio, preco_referencia, ultimo_preco, estoque_minimo,
           codigo_unspsc, codigo_cnae, codigo_ncm, ativo, imagem_url, tags,
-          fornecedor_preferencial_id, created_at, updated_at,
+          fornecedor_preferencial_id, origem, gifts_sincronizado_em,
+          created_at, updated_at,
           categorias(nome),
           fornecedores!produtos_fornecedor_preferencial_id_fkey(razao_social)
         `;
