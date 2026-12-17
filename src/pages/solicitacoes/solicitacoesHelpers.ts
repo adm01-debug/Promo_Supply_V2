@@ -1,6 +1,7 @@
 import type { Solicitacao } from "@/features/solicitacoes";
 import type { Solicitacao as MockSolicitacao } from "@/types/legacyTypes";
 import { nullishStr, nullishNum } from "@/lib/dbMapping";
+import { referenciasDaOrigem } from "./origemDaSolicitacao";
 
 // Map DB status to legacy status for UI compatibility
 export const mapDbStatusToLegacy = (status: Solicitacao['status']): MockSolicitacao['status'] => {
@@ -90,6 +91,9 @@ export const adaptToLegacyFormat = (
   prazoEntrega: nullishStr(sol.data_necessidade, sol.created_at),
   valorTotal: nullishNum(sol.valor_estimado),
   triagemMotivo: sol.triagem_motivo ?? null,
+  origemSistema: sol.origem_sistema ?? null,
+  produtoSku: sol.produto_sku ?? null,
+  referenciasExternas: referenciasDaOrigem(sol),
   createdAt: sol.created_at,
   organizationName: sol.organization?.name,
   costCenterName: sol.cost_center?.name,

@@ -10,6 +10,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn, formatCurrency } from '@/lib/utils';
 import type { Solicitacao } from "@/types/legacyTypes";
 import { getTipoLabel, getStatusColor } from "@/types/legacyTypes";
+import { rotuloCurtoDaOrigem, veioDeFora } from "@/pages/solicitacoes/origemDaSolicitacao";
 import { SwipeableListItem, type SwipeAction } from "@/components/mobile/SwipeableListItem";
 import { useHapticFeedback } from "@/hooks/useMobileGestures";
 import { differenceInDays } from "date-fns/differenceInDays";
@@ -313,9 +314,35 @@ export const SolicitacaoCard = ({
               </div>
             )}
             
+            {(solicitacao.referenciasExternas ?? []).length > 0 && (
+              <dl
+                className="flex flex-wrap gap-x-5 gap-y-1"
+                data-testid={`solicitacao-referencias-${solicitacao.id}`}
+              >
+                {(solicitacao.referenciasExternas ?? []).map((r) => (
+                  <div key={r.chave} className="text-[10px]">
+                    <dt className="inline font-medium text-zinc-500">{r.rotulo}: </dt>
+                    <dd className="inline font-mono text-zinc-300">{r.valor}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
             <div className="flex flex-wrap items-center gap-4 text-[10px] font-black uppercase tracking-widest text-zinc-500">
               <span className="text-zinc-300">{solicitacao.quantidade} UNITS</span>
               <Badge variant="outline" className="text-[9px] border-white/10 text-zinc-400">{getTipoLabel(solicitacao.tipo)}</Badge>
+              <Badge
+                variant="outline"
+                className={cn(
+                  "text-[9px]",
+                  veioDeFora(solicitacao.origemSistema)
+                    ? "border-sky-400/30 bg-sky-500/5 text-sky-300"
+                    : "border-white/10 text-zinc-400",
+                )}
+                data-testid={`solicitacao-origem-${solicitacao.id}`}
+              >
+                {rotuloCurtoDaOrigem(solicitacao.origemSistema)}
+              </Badge>
               <span className="hidden md:inline">BY: {solicitacao.vendedor}</span>
                <span className="hidden sm:inline">DUE: {new Date(solicitacao.prazoEntrega).toLocaleDateString('pt-BR')}</span>
                {solicitacao.costCenterName && (
