@@ -258,6 +258,86 @@ export function useCotacoes(filters?: CotacaoFilters) {
     }
   }, [cotacoes, invalidate]);
 
+  /**
+   * Recusa a proposta. `validate_cotacao_status_transition` so admite
+   * 'pendente'/'analisando' -> 'rejeitada', e de 'rejeitada' o unico destino e
+   * 'pendente': por isso a tela bloqueia o botao fora desses estados em vez de
+   * deixar o trigger estourar.
+   */
+  const rejectCotacao = useCallback(async (id: string, motivo: string) => {
+    const texto = motivo.trim();
+    if (!texto) {
+      toast.error('Informe o motivo da recusa: ele fica no histórico da compra.');
+      return false;
+    }
+    try {
+      const cotacao = cotacoes.find(c => c.id === id);
+      logger.info('Recusando cotação', { cotacaoId: id, solicitacaoId: cotacao?.solicitacao_id });
+      const { data: recusadas, error } = await supabase.from('cotacoes').update({
+        status: 'rejeitada',
+        selecionada: false,
+        justificativa_selecao: texto,
+      }).eq('id', id).select('id');
+      if (error) {
+        logger.error('Erro ao recusar cotação', { error, cotacaoId: id });
+        throw error;
+      }
+      if (!recusadas || recusadas.length === 0) {
+        logger.error('Cotacao nao recusada: 0 linhas afetadas', { cotacaoId: id });
+        toast.error('Nada foi gravado: cotação inexistente ou sem permissão.');
+        return false;
+      }
+      await auditHelpers.logReject(
+        'cotacao',
+        id,
+        `Cotação recusada na solicitação ${cotacao?.solicitacao?.numero ?? 's/n'}`,
+        { cotacao_id: id, motivo: texto },
+      );
+      toast.success('Proposta recusada. O motivo ficou no histórico.');
+      invalidate();
+      return true;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      logger.error('Erro fatal ao recusar cotação', { error: msg, cotacaoId: id });
+      toast.error('Erro ao recusar: ' + msg);
+      return false;
+    }
+  }, [cotacoes, invalidate]);
+
+  /** Volta a cotacao recusada para 'pendente' — a unica saida que o trigger admite. */
+  const reopenCotacao = useCallback(async (id: string) => {
+    try {
+      logger.info('Reabrindo cotação recusada', { cotacaoId: id });
+      const { data: reabertas, error } = await supabase.from('cotacoes').update({
+        status: 'pendente',
+      }).eq('id', id).select('id');
+      if (error) {
+        logger.error('Erro ao reabrir cotação', { error, cotacaoId: id });
+        throw error;
+      }
+      if (!reabertas || reabertas.length === 0) {
+        logger.error('Cotacao nao reaberta: 0 linhas afetadas', { cotacaoId: id });
+        toast.error('Nada foi gravado: cotação inexistente ou sem permissão.');
+        return false;
+      }
+      await auditHelpers.logUpdate(
+        'cotacao',
+        id,
+        'Cotação recusada voltou para pendente',
+        { status: 'rejeitada' },
+        { status: 'pendente' },
+      );
+      toast.success('Cotação reaberta: voltou para a comparação.');
+      invalidate();
+      return true;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      logger.error('Erro fatal ao reabrir cotação', { error: msg, cotacaoId: id });
+      toast.error('Erro ao reabrir: ' + msg);
+      return false;
+    }
+  }, [invalidate]);
+
   const deleteCotacao = useCallback(async (id: string) => {
     try {
       const { data: excluidas, error } = await supabase.from('cotacoes').delete().eq('id', id).select('id');
@@ -290,6 +370,6 @@ export function useCotacoes(filters?: CotacaoFilters) {
 
   return {
     cotacoes, totalCount, loading: isLoading, error: error?.message || null,
-    refetch, createCotacao, updateCotacao, selectCotacao, deleteCotacao,
+    refetch, createCotacao, updateCotacao, selectCotacao, rejectCotacao, reopenCotacao, deleteCotacao,
   };
 }
