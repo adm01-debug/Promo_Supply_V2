@@ -14,6 +14,13 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { TelemetryCharts } from "@/components/admin/telemetry/TelemetryCharts";
 import { AppLogsView } from "@/components/admin/telemetry/AppLogsView";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { SystemAlertsView } from "@/components/admin/telemetry/SystemAlertsView";
 import { AlertCircle } from "lucide-react";
 import { toast } from "@/lib/feedbackToast";
@@ -22,6 +29,10 @@ import {
   type TelemetryRow, type SeverityFilter, type TimeFilter,
   formatDuration, formatTime, getTimeThreshold, computeStats, exportCSV, exportPDF,
 } from "./telemetriaHelpers";
+import {
+  CENARIOS_DA_SIMULACAO, ITERACOES_MAXIMO, ITERACOES_PADRAO, type IdDeCenario,
+  corpoDaSimulacao, iteracoesValidas, rotuloDoBotao, textoDaConfirmacao,
+} from "./simulacaoHelpers";
 
 /** Bloco `summary` que a edge `system-simulation` devolve (simulation-engine.ts:33-45). */
 export type ResumoDaSimulacao = {
@@ -60,6 +71,14 @@ export default function AdminTelemetriaPage() {
   const [customDateTo, setCustomDateTo] = useState<Date | undefined>();
   const [simulationLoading, setSimulationLoading] = useState(false);
   const [simulationResult, setSimulationResult] = useState<ResumoDaSimulacao | null>(null);
+  // Simulação e limpeza mexem em producao (chamada paga de IA / DELETE sem volta):
+  // nenhuma das duas dispara direto no clique.
+  const [confirmandoSimulacao, setConfirmandoSimulacao] = useState(false);
+  const [confirmandoLimpeza, setConfirmandoLimpeza] = useState(false);
+  const [iteracoes, setIteracoes] = useState(ITERACOES_PADRAO);
+  const [cenariosEscolhidos, setCenariosEscolhidos] = useState<IdDeCenario[]>(
+    CENARIOS_DA_SIMULACAO.map((c) => c.id),
+  );
 
   const { data: rows = [], isLoading, refetch, isRefetching } = useQuery<TelemetryRow[]>({
     queryKey: ["query-telemetry", severityFilter, timeFilter, customDateFrom?.toISOString(), customDateTo?.toISOString()],
@@ -76,18 +95,33 @@ export default function AdminTelemetriaPage() {
   });
 
   const handleCleanup = async () => {
+    setConfirmandoLimpeza(false);
     const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
     const { error } = await supabase.from("query_telemetry").delete().lt("created_at", threshold);
     if (error) toast.error("Erro ao limpar dados antigos");
     else { toast.success("Dados com mais de 7 dias removidos"); refetch(); }
   };
 
+  const alternarCenario = (id: IdDeCenario) =>
+    setCenariosEscolhidos((atuais) =>
+      atuais.includes(id) ? atuais.filter((c) => c !== id) : [...atuais, id],
+    );
+
   const handleRunSimulation = async () => {
+    setConfirmandoSimulacao(false);
+    if (cenariosEscolhidos.length === 0) {
+      toast.error("Escolha ao menos um cenário para simular.");
+      return;
+    }
     try {
       setSimulationLoading(true);
       toast.info("Iniciando simulação de estresse de webhooks e Edge Functions...");
-      
-      const { data, error } = await supabase.functions.invoke('system-simulation');
+
+      // Corpo explícito: sem ele a edge usa os próprios padrões (100 iterações
+      // nos 3 cenários = 300 chamadas, 100 pagas). system-simulation/index.ts:23-25.
+      const { data, error } = await supabase.functions.invoke('system-simulation', {
+        body: corpoDaSimulacao(iteracoes, cenariosEscolhidos),
+      });
       
       if (error) throw error;
       
@@ -127,14 +161,15 @@ export default function AdminTelemetriaPage() {
             <Button 
               variant="default" 
               size="sm" 
-              onClick={handleRunSimulation} 
+              onClick={() => setConfirmandoSimulacao(true)}
               disabled={simulationLoading}
+              data-testid="abrir-confirmacao-simulacao"
               className="bg-violet-600 hover:bg-violet-500 text-white border-none shadow-lg shadow-violet-500/20"
             >
               <Play className={`h-3.5 w-3.5 mr-1.5 ${simulationLoading ? "animate-pulse" : ""}`} />
-              {simulationLoading ? "Simulando..." : "Simulação 10/10"}
+              {simulationLoading ? "Simulando..." : rotuloDoBotao(iteracoes, cenariosEscolhidos)}
             </Button>
-            <Button variant="outline" size="sm" onClick={handleCleanup}><Trash2 className="h-3.5 w-3.5 mr-1.5" />Limpar +7d</Button>
+            <Button variant="outline" size="sm" onClick={() => setConfirmandoLimpeza(true)} data-testid="abrir-confirmacao-limpeza"><Trash2 className="h-3.5 w-3.5 mr-1.5" />Limpar +7d</Button>
             <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isRefetching}><RefreshCw className={`h-3.5 w-3.5 mr-1.5 ${isRefetching ? "animate-spin" : ""}`} />Atualizar</Button>
           </div>
         </div>
@@ -312,6 +347,77 @@ export default function AdminTelemetriaPage() {
             <SystemAlertsView />
           </TabsContent>
         </Tabs>
+
+        <AlertDialog open={confirmandoSimulacao} onOpenChange={setConfirmandoSimulacao}>
+          <AlertDialogContent data-testid="confirmacao-simulacao">
+            <AlertDialogHeader>
+              <AlertDialogTitle>Rodar a simulação de estresse em produção?</AlertDialogTitle>
+              <AlertDialogDescription>
+                {textoDaConfirmacao(iteracoes, cenariosEscolhidos)}
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+
+            <div className="space-y-4">
+              <div className="space-y-1.5">
+                <Label htmlFor="simulacao-iteracoes">Iterações por cenário</Label>
+                <Input
+                  id="simulacao-iteracoes"
+                  type="number"
+                  min={1}
+                  max={ITERACOES_MAXIMO}
+                  value={iteracoes}
+                  onChange={(e) => setIteracoes(iteracoesValidas(e.target.value))}
+                  className="w-32"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <p className="text-sm font-medium leading-none">Cenários</p>
+                {CENARIOS_DA_SIMULACAO.map((cenario) => (
+                  <div key={cenario.id} className="flex items-center gap-2">
+                    <Checkbox
+                      id={`cenario-${cenario.id}`}
+                      checked={cenariosEscolhidos.includes(cenario.id)}
+                      onCheckedChange={() => alternarCenario(cenario.id)}
+                    />
+                    <Label htmlFor={`cenario-${cenario.id}`} className="font-normal">
+                      {cenario.rotulo}{" "}
+                      <span className="text-muted-foreground text-xs">
+                        ({cenario.edge}{cenario.pago ? " — pago" : ""})
+                      </span>
+                    </Label>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+              <AlertDialogAction
+                disabled={cenariosEscolhidos.length === 0}
+                onClick={() => void handleRunSimulation()}
+              >
+                Rodar agora
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+
+        <AlertDialog open={confirmandoLimpeza} onOpenChange={setConfirmandoLimpeza}>
+          <AlertDialogContent data-testid="confirmacao-limpeza">
+            <AlertDialogHeader>
+              <AlertDialogTitle>Apagar a telemetria com mais de 7 dias?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Isto apaga de vez as linhas de <code>query_telemetry</code> anteriores aos últimos
+                7 dias, em produção, sem volta. Os gráficos e o CSV perdem esse histórico. Confirma?
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Cancelar</AlertDialogCancel>
+              <AlertDialogAction onClick={() => void handleCleanup()}>Apagar</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </div>
     
   );
