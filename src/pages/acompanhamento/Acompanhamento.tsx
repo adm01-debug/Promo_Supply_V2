@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useAccountFilters } from "@/hooks/useAccountFilters";
 import { useClearFiltersFlow } from "@/hooks/useClearFiltersFlow";
+import { SavedFiltersMenu } from "@/components/filtros/SavedFiltersMenu";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { 
@@ -770,6 +771,23 @@ const Acompanhamento = () => {
                 ))}
               </div>
             </div>
+            <SavedFiltersMenu
+              entityType="acompanhamento"
+              className="h-9 w-full text-[10px] font-black uppercase tracking-widest"
+              takeSnapshot={() => ({ searchTerm, filtroStatus, filtroSLA })}
+              applySnapshot={(snap) => {
+                setSearchTerm(typeof snap.searchTerm === 'string' ? snap.searchTerm : '');
+                setFiltroStatus(typeof snap.filtroStatus === 'string' ? snap.filtroStatus : 'todos');
+                setFiltroSLA(
+                  typeof snap.filtroSLA === 'string'
+                    ? (snap.filtroSLA as typeof filtroSLA)
+                    : 'todos',
+                );
+              }}
+              aplicarPadraoAoAbrir={
+                !acct.loading && searchTerm.trim() === '' && filtroStatus === 'todos' && filtroSLA === 'todos'
+              }
+            />
             {(searchTerm.trim() !== '' || filtroStatus !== 'todos' || filtroSLA !== 'todos') && (
               <EliteButton variant="ghost" size="sm"
                 onClick={() => { setFiltrosAbertos(false); requestClear(); }}

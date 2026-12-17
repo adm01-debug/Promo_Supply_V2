@@ -54,6 +54,12 @@ vi.mock("@/components/compras/BulkPlanningConsole", () => ({
   BulkPlanningConsole: () => null,
 }));
 
+// O menu de filtros salvos le `saved_filters` com useQuery: mesma razao do mock
+// acima -- aqui nao ha QueryClientProvider.
+vi.mock("@/components/filtros/SavedFiltersMenu", () => ({
+  SavedFiltersMenu: () => null,
+}));
+
 // `initialFilters` precisa ser o real: `temFiltroAtivo` compara valorMin/valorMax
 // com ele. So o componente e trocado por um no-op.
 vi.mock("@/components/compras/FiltrosAvancados", async (original) => ({

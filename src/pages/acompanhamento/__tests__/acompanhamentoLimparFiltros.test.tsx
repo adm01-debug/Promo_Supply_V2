@@ -64,6 +64,10 @@ vi.mock("@/hooks/useRealtimeSubscription", () => ({
   useRealtimeSubscription: () => undefined,
 }));
 
+// O menu de filtros salvos le `saved_filters` com useQuery; aqui nao ha
+// QueryClientProvider (mesma razao dos mocks acima) e o que se mede e o fluxo de
+// limpar filtros DA PAGINA.
+vi.mock("@/components/filtros/SavedFiltersMenu", () => ({ SavedFiltersMenu: () => null }));
 vi.mock("@/components/compras/KanbanBoard", () => ({ KanbanBoard: () => null }));
 vi.mock("@/components/compras/PedidoTimeline", () => ({ PedidoTimeline: () => null }));
 
