@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { 
   Boxes, Search, Plus, ArrowUpRight, ArrowDownLeft, 
   History, AlertTriangle, MapPin, Package, Filter,
-  TrendingUp, TrendingDown, ClipboardList
+  TrendingUp, TrendingDown, ClipboardList, Scale
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -22,6 +22,10 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Progress } from "@/components/ui/progress";
 import { cn, formatDateTime } from "@/lib/utils";
 import { toast } from "@/lib/feedbackToast";
+import {
+  erroDaMovimentacao, previaDoAjuste, referenciaDoTipo,
+  type TipoMovimentacaoManual,
+} from "./movimentacaoEstoque";
 
 /** Os 5 valores do CHECK `estoque_movimentacoes_tipo_check` no banco. */
 const TIPO_MOV: Record<string, { rotulo: string; classe: string }> = {
@@ -52,7 +56,7 @@ const GestaoEstoque = () => {
   });
 
   const [movData, setMovData] = useState({
-    tipo: "entrada" as "entrada" | "saida",
+    tipo: "entrada" as TipoMovimentacaoManual,
     quantidade: 0,
     motivo: "",
   });
@@ -102,8 +106,9 @@ const GestaoEstoque = () => {
 
   const handleMovimentar = async () => {
     if (!selectedItem) return;
-    if (movData.quantidade <= 0) {
-      toast.error("Quantidade deve ser maior que zero");
+    const erro = erroDaMovimentacao(movData);
+    if (erro) {
+      toast.error(erro);
       return;
     }
     await movimentar.mutateAsync({
@@ -111,7 +116,7 @@ const GestaoEstoque = () => {
       tipo: movData.tipo,
       quantidade: movData.quantidade,
       motivo: movData.motivo,
-      referencia_tipo: "ajuste_manual",
+      referencia_tipo: referenciaDoTipo(movData.tipo),
       referencia_id: null
     });
     setMovimentacaoOpen(false);
@@ -283,6 +288,9 @@ const GestaoEstoque = () => {
                             title="Movimentação manual"
                             onClick={() => {
                               setSelectedItem(item);
+                              // Sem isso o formulario abria com o tipo e a quantidade do item
+                              // anterior — um ajuste de -5 em um item virava -5 no proximo.
+                              setMovData({ tipo: "entrada", quantidade: 0, motivo: "" });
                               setMovimentacaoOpen(true);
                             }}
                           >
@@ -435,6 +443,13 @@ const GestaoEstoque = () => {
               >
                 <ArrowDownLeft className="h-4 w-4" /> Saída
               </Button>
+              <Button
+                variant={movData.tipo === 'ajuste' ? 'default' : 'outline'}
+                className="flex-1 gap-2"
+                onClick={() => setMovData(prev => ({ ...prev, tipo: 'ajuste' }))}
+              >
+                <Scale className="h-4 w-4" /> Ajuste
+              </Button>
             </div>
             <div className="space-y-2">
               <Label htmlFor="campo-gestaoestoque-quantidade">Quantidade</Label>
@@ -443,13 +458,30 @@ const GestaoEstoque = () => {
                 value={movData.quantidade}
                 onChange={(e) => setMovData(prev => ({ ...prev, quantidade: Number(e.target.value) }))}
               />
+              {movData.tipo === 'ajuste' && (
+                <p className="text-xs text-muted-foreground">
+                  Sobra na contagem: valor positivo. Falta: valor negativo.
+                </p>
+              )}
+              {previaDoAjuste(Number(selectedItem?.quantidade_atual ?? 0), movData.tipo, movData.quantidade) && (
+                <p className="text-xs font-medium text-warning" data-testid="previa-do-ajuste">
+                  {previaDoAjuste(Number(selectedItem?.quantidade_atual ?? 0), movData.tipo, movData.quantidade)}
+                </p>
+              )}
             </div>
             <div className="space-y-2">
-              <Label htmlFor="campo-gestaoestoque-motivo-observacao">Motivo / Observação</Label>
+              <Label htmlFor="campo-gestaoestoque-motivo-observacao">
+                {movData.tipo === 'ajuste' ? 'Motivo do ajuste' : 'Motivo / Observação'}
+              </Label>
               <Input id="campo-gestaoestoque-motivo-observacao" 
                 value={movData.motivo}
                 onChange={(e) => setMovData(prev => ({ ...prev, motivo: e.target.value }))}
               />
+              {movData.tipo === 'ajuste' && (
+                <p className="text-xs text-muted-foreground">
+                  Obrigatório no ajuste: é o que explica a diferença no extrato do item.
+                </p>
+              )}
             </div>
           </div>
           <DialogFooter>
