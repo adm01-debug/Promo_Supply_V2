@@ -19,6 +19,11 @@ vi.mock('@/features/pedidos', () => ({
     kpis: { total: 1, pendentes: 1, emTransito: 0, entregues: 0, valorTotal: 100 },
   }),
 }));
+// PedidoDetailsDialog le o papel da sessao para decidir quem escreve em
+// pedido_itens; sem o mock o hook exige AuthProvider e a tela cai no ErrorBoundary.
+vi.mock('@/features/auth', () => ({
+  useAuth: () => ({ user: { id: 'u1' }, hasRole: () => true }),
+}));
 vi.mock('@/hooks/useFornecedores', () => ({ useFornecedores: () => ({ fornecedores: [] }) }));
 vi.mock('@/features/empresas/hooks/useEmpresaFilter', () => ({ useEmpresaFilter: () => ({ empresaIds: [] }) }));
 vi.mock('@/hooks/use-mobile', () => ({ useIsMobile: () => false }));

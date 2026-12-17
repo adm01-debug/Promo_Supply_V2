@@ -20,7 +20,7 @@ import { type Pedido } from "@/features/pedidos";
 import { toast } from "@/lib/feedbackToast";
 import type { Database } from "@/integrations/supabase/types";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn, formatCurrency } from "@/lib/utils";
+import { cn, formatCurrency, formatDate } from "@/lib/utils";
 import { emitHubEvent } from "@/lib/hubEvents";
 import { ProductionRoutingEngine, SourcingIntelligenceBanner } from "@/components/compras/ProductionRoutingEngine";
 import { SupplierInteractionLog, type InteracaoFornecedor } from "@/components/compras/SupplierInteractionLog";
@@ -34,6 +34,10 @@ import { PedirPagamentoBotao } from "@/components/pedidos/SolicitarPagamentoDial
 import { ComprovantesPagamentoPedido } from "@/components/pedidos/ComprovantesPagamentoPedido";
 import { TriagemRecebimentoCard } from "@/components/pedidos/TriagemRecebimentoCard";
 import { OcorrenciasFornecedorPedido } from "@/components/pedidos/OcorrenciasFornecedorPedido";
+import { useAuth } from "@/features/auth";
+import {
+  erroDaPrevisao, inputParaPrevisao, previsaoAtrasada, previsaoParaInput, rotuloDaPrevisao,
+} from "./previsaoProducaoItem";
 
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   pendente: { label: 'PENDENTE', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20', icon: Clock },
@@ -135,6 +139,11 @@ interface Props {
 export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
   const { updateStatus } = usePedidos();
   const queryClient = useQueryClient();
+  const { hasRole } = useAuth();
+  // Espelha a RLS de pedido_itens: "Buyers coordinators admins can manage order
+  // items" escreve; finance so le. Antes a trilha de etapas aparecia para todo
+  // mundo e o clique de quem nao pode escrever voltava 0 linha com toast de sucesso.
+  const podeGerirItens = hasRole(['admin', 'coordinator', 'buyer']);
   const [showRedespachoModal, setShowRedespachoModal] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
   // Documentos da timeline: os comprovantes que o Finance devolveu para esta OC. O arquivo vive
@@ -220,21 +229,57 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
     }
   };
 
+  const invalidarItens = () => {
+    queryClient.invalidateQueries({ queryKey: ['pedido-itens-extended', pedido?.id] });
+    queryClient.invalidateQueries({ queryKey: ['dashboard-solicitacoes'] });
+    queryClient.invalidateQueries({ queryKey: ['dashboard-pedidos'] });
+  };
+
   const handleUpdateItemProdStatus = async (itemId: string, newStatus: string) => {
     try {
-      const { error } = await supabase
+      // `.select('id')` confere que a linha mudou: a RLS devolve 0 linhas sem erro
+      // quando o papel nao pode escrever, e o toast de sucesso seria mentira.
+      const { data, error } = await supabase
         .from('pedido_itens')
         .update({ status_producao: newStatus as Database['public']['Enums']['status_producao_enum'] })
-        .eq('id', itemId);
-      
+        .eq('id', itemId)
+        .select('id');
+
       if (error) throw error;
-      
-      queryClient.invalidateQueries({ queryKey: ['pedido-itens-extended', pedido?.id] });
-      queryClient.invalidateQueries({ queryKey: ['dashboard-solicitacoes'] });
-      queryClient.invalidateQueries({ queryKey: ['dashboard-pedidos'] });
+      if (!data || data.length === 0) throw new Error('Sem permissão para alterar o item');
+
+      invalidarItens();
       toast.success('Estado de produção atualizado');
     } catch (err: unknown) {
       toast.error('Erro ao atualizar produção: ' + (err as Error).message);
+    }
+  };
+
+  /**
+   * Grava a previsao de producao do item. Campo livre no guard de congelamento
+   * fiscal de propósito (20261203010000:223), para o acompanhamento escrever
+   * depois do pedido fechado. Valor vazio limpa a previsao.
+   */
+  const handleUpdateItemPrevisao = async (itemId: string, valor: string) => {
+    const erro = erroDaPrevisao(valor, new Date());
+    if (erro) {
+      toast.error(erro);
+      return;
+    }
+    try {
+      const { data, error } = await supabase
+        .from('pedido_itens')
+        .update({ data_previsao_producao: valor.trim() ? inputParaPrevisao(valor) : null })
+        .eq('id', itemId)
+        .select('id');
+
+      if (error) throw error;
+      if (!data || data.length === 0) throw new Error('Sem permissão para alterar o item');
+
+      invalidarItens();
+      toast.success(valor.trim() ? 'Previsão de produção atualizada' : 'Previsão de produção removida');
+    } catch (err: unknown) {
+      toast.error('Erro ao atualizar a previsão: ' + (err as Error).message);
     }
   };
 
@@ -543,6 +588,9 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                     {itens.map((item) => {
                       const tipo = item.produto?.tipo_produto || 'fabricado';
                       const statusProd = item.status_producao || 'pendente';
+                      const previsao = item.data_previsao_producao as string | null;
+                      const atrasado = previsaoAtrasada(previsao, statusProd, new Date());
+                      const rotuloPrevisao = rotuloDaPrevisao(previsao, statusProd, new Date());
                       
                       const tipoConfig = {
                         importado: { icon: ShoppingBag, label: 'PRONTA ENTREGA (IMPORT)', color: 'text-sky-400', bg: 'bg-sky-500/10' },
@@ -605,6 +653,33 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                                 {prodSteps.map((step, idx) => {
                                   const isActive = statusProd === step.id;
                                   const isPast = prodSteps.findIndex(s => s.id === statusProd) > idx;
+                                  // Quem nao escreve em pedido_itens (finance) ve a trilha, nao clica
+                                  // nela: o clique voltava 0 linha da RLS com toast de sucesso.
+                                  const marcador = (
+                                    <>
+                                      <div className={cn(
+                                        "w-5 h-5 rounded-full border-2 transition-all flex items-center justify-center",
+                                        podeGerirItens && "hover:scale-125",
+                                        isActive ? "bg-violet-500 border-white scale-125 shadow-[0_0_15px_rgba(139,92,246,0.5)]" : 
+                                        isPast ? "bg-emerald-500 border-emerald-500/50" : "bg-zinc-800 border-white/10"
+                                      )}>
+                                        {isPast && <CheckCircle2 className="w-2.5 h-2.5 text-white" />}
+                                      </div>
+                                      <span className={cn(
+                                        "absolute -bottom-8 text-[7px] font-black whitespace-nowrap uppercase tracking-tighter transition-all",
+                                        isActive ? "opacity-100 translate-y-0 text-white" : "opacity-0 translate-y-1 group-hover/step:opacity-100 group-hover/step:translate-y-0 text-zinc-600"
+                                      )}>
+                                        {step.label}
+                                      </span>
+                                    </>
+                                  );
+                                  if (!podeGerirItens) {
+                                    return (
+                                      <div key={step.id} className="relative z-10 flex flex-col items-center group/step">
+                                        {marcador}
+                                      </div>
+                                    );
+                                  }
                                   return (
                                     <div 
                                       key={step.id} 
@@ -620,22 +695,44 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                                         }
                                       }}
                                     >
-                                      <div className={cn(
-                                        "w-5 h-5 rounded-full border-2 transition-all hover:scale-125 flex items-center justify-center",
-                                        isActive ? "bg-violet-500 border-white scale-125 shadow-[0_0_15px_rgba(139,92,246,0.5)]" : 
-                                        isPast ? "bg-emerald-500 border-emerald-500/50" : "bg-zinc-800 border-white/10"
-                                      )}>
-                                        {isPast && <CheckCircle2 className="w-2.5 h-2.5 text-white" />}
-                                      </div>
-                                      <span className={cn(
-                                        "absolute -bottom-8 text-[7px] font-black whitespace-nowrap uppercase tracking-tighter transition-all",
-                                        isActive ? "opacity-100 translate-y-0 text-white" : "opacity-0 translate-y-1 group-hover/step:opacity-100 group-hover/step:translate-y-0 text-zinc-600"
-                                      )}>
-                                        {step.label}
-                                      </span>
+                                      {marcador}
                                     </div>
                                   );
                                 })}
+                              </div>
+                              <div
+                                className="mt-12 flex flex-wrap items-center gap-3"
+                                data-testid={`previsao-producao-${item.id}`}
+                              >
+                                <span className="text-[9px] font-black uppercase tracking-[0.2em] text-zinc-600">
+                                  Previsão de produção
+                                </span>
+                                {podeGerirItens ? (
+                                  <input
+                                    type="date"
+                                    className="h-8 rounded-lg border border-white/10 bg-white/[0.03] px-2 text-xs font-bold text-white"
+                                    aria-label={`Previsão de produção de ${item.descricao}`}
+                                    value={previsaoParaInput(previsao)}
+                                    onChange={(e) => handleUpdateItemPrevisao(item.id, e.target.value)}
+                                  />
+                                ) : (
+                                  <span className="text-xs font-bold text-white">
+                                    {previsao ? formatDate(previsao) : 'Sem previsão'}
+                                  </span>
+                                )}
+                                {rotuloPrevisao && (
+                                  <Badge
+                                    variant="outline"
+                                    className={cn(
+                                      "px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest",
+                                      atrasado
+                                        ? "border-red-500/40 text-red-400 bg-destructive/10"
+                                        : "border-white/10 text-zinc-400",
+                                    )}
+                                  >
+                                    {rotuloPrevisao}
+                                  </Badge>
+                                )}
                               </div>
                             </div>
                           </div>
