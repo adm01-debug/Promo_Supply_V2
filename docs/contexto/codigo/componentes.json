@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 367,
+ "total": 370,
  "orfaos": 4,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -1350,6 +1350,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/compras/PrazoAceiteFornecedorPanel.tsx",
+   "exports": [
+    "PrazoAceiteFornecedorPanel"
+   ],
+   "export_default": "PrazoAceiteFornecedorPanel",
+   "linhas": 163,
+   "dominio": "components/compras",
+   "hooks_locais": [],
+   "tabelas": [
+    "prazo_aceite_por_fornecedor"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/compras/PriceComparator.tsx",
    "exports": [
     "PriceComparator"
@@ -1591,12 +1607,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/compras/SolicitacaoAnexos.tsx",
+   "exports": [
+    "SolicitacaoAnexos"
+   ],
+   "export_default": "SolicitacaoAnexos",
+   "linhas": 131,
+   "dominio": "components/compras",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/compras/SolicitacaoCard.tsx",
    "exports": [
     "SolicitacaoCard"
    ],
    "export_default": null,
-   "linhas": 440,
+   "linhas": 445,
    "dominio": "components/compras",
    "hooks_locais": [
     "useHapticFeedback"
@@ -2857,7 +2887,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -2873,7 +2903,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "orfao": false
   },
   {
@@ -2904,7 +2934,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 204,
+   "usado_por": 206,
    "orfao": false
   },
   {
@@ -2939,7 +2969,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 207,
+   "usado_por": 210,
    "orfao": false
   },
   {
@@ -2973,7 +3003,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 192,
+   "usado_por": 194,
    "orfao": false
   },
   {
@@ -3046,7 +3076,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 13,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -3091,7 +3121,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 77,
+   "usado_por": 78,
    "orfao": false
   },
   {
@@ -3340,7 +3370,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 95,
+   "usado_por": 97,
    "orfao": false
   },
   {
@@ -3368,7 +3398,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 71,
+   "usado_por": 73,
    "orfao": false
   },
   {
@@ -3469,7 +3499,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 68,
+   "usado_por": 69,
    "orfao": false
   },
   {
@@ -3520,7 +3550,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 63,
+   "usado_por": 64,
    "orfao": false
   },
   {
@@ -3664,7 +3694,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 73,
+   "usado_por": 74,
    "orfao": false
   },
   {
@@ -3696,7 +3726,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 33,
+   "usado_por": 34,
    "orfao": false
   },
   {
@@ -4337,7 +4367,7 @@
     "ResumoDaSimulacao"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 319,
+   "linhas": 425,
    "dominio": "pages/admin-telemetria",
    "hooks_locais": [],
    "tabelas": [
@@ -4948,7 +4978,7 @@
     "CatalogoProdutos"
    ],
    "export_default": "CatalogoProdutos",
-   "linhas": 337,
+   "linhas": 403,
    "dominio": "pages/catalogo-produtos",
    "hooks_locais": [
     "useProdutos"
@@ -5551,7 +5581,7 @@
     "SupplierPerformance"
    ],
    "export_default": "SupplierPerformance",
-   "linhas": 99,
+   "linhas": 109,
    "dominio": "pages/fornecedores",
    "hooks_locais": [],
    "tabelas": [],
@@ -6138,6 +6168,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/sourcing/QuestionarioRFxTab.tsx",
+   "exports": [
+    "QuestionarioRFxTab"
+   ],
+   "export_default": "QuestionarioRFxTab",
+   "linhas": 277,
+   "dominio": "pages/sourcing",
+   "hooks_locais": [
+    "useQuestionarioRFx"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/sourcing/RegistrarPropostaDialog.tsx",
    "exports": [
     "RegistrarPropostaDialog"
@@ -6186,7 +6232,7 @@
     "RFxDetails"
    ],
    "export_default": "RFxDetails",
-   "linhas": 767,
+   "linhas": 775,
    "dominio": "pages/sourcing",
    "hooks_locais": [
     "useFornecedoresParaConvite",

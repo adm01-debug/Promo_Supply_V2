@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0c210b74fbc80aa34f0fa940efeaa3ff6e55222a",
+  "sha": "5cc509b9d4b80a3c97dbcecbca2ab1d1a169c6de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-17 06:49 UTC",
-  "files_total": 2308,
-  "code_files": 2105,
-  "code_lines": 337281,
+  "generated_at": "2026-12-17 07:37 UTC",
+  "files_total": 2337,
+  "code_files": 2132,
+  "code_lines": 340671,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "669ade6bf566d531",
+ "facts_hash": "9f9fc8081c03de14",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,9 +285,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 714,
-   ".sql": 687,
-   ".tsx": 622,
+   ".ts": 725,
+   ".sql": 695,
+   ".tsx": 630,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -383,275 +383,275 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
       "name": "numero",
-      "type": "TEXT NOT NULL UNIQUE",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "titulo",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "descricao",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "tipo",
-      "type": "TEXT NOT NULL DEFAULT 'material' CHECK (tipo IN ('material', 'servico', 'equipamento', 'urgente', 'contrato'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "status",
-      "type": "TEXT NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'em_cotacao', 'aprovada', 'rejeitada', 'em_andamento', 'concluida', 'cancelada'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "prioridade",
-      "type": "TEXT NOT NULL DEFAULT 'media' CHECK (prioridade IN ('baixa', 'media', 'alta', 'urgente'))",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "valor_estimado",
-      "type": "NUMERIC(12,2)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "valor_aprovado",
-      "type": "NUMERIC(12,2)",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "quantidade",
-      "type": "INTEGER NOT NULL DEFAULT 1",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "unidade",
-      "type": "TEXT DEFAULT 'un'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "data_necessidade",
-      "type": "DATE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "data_aprovacao",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "data_conclusao",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "solicitante_id",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "aprovador_id",
-      "type": "UUID REFERENCES auth.users(id)",
-      "fk": "users.id",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "fornecedor_id",
-      "type": "UUID REFERENCES public.fornecedores(id)",
-      "fk": "fornecedores.id",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "categoria_id",
-      "type": "UUID REFERENCES public.categorias(id)",
-      "fk": "categorias.id",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "departamento",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "centro_custo",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "justificativa",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "observacoes",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "anexos",
-      "type": "JSONB DEFAULT '[]'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
-     },
-     {
-      "name": "organization_id",
-      "type": "UUID REFERENCES public.organizations(id)",
-      "fk": "organizations.id",
-      "generated": "",
-      "src": "supabase/migrations/20260507204629_613f960b-b35e-4038-be10-871affc0a828.sql"
-     },
-     {
-      "name": "cost_center_id",
-      "type": "UUID REFERENCES public.cost_centers(id)",
-      "fk": "cost_centers.id",
-      "generated": "",
-      "src": "supabase/migrations/20260512134300_9bc27bcd-84ba-46ee-8d21-50516ab9937f.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
       "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) not null",
-      "fk": "tenants.id",
-      "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
-     },
-     {
-      "name": "produto_id",
-      "type": "UUID REFERENCES public.produtos(id) ON DELETE SET NULL",
-      "fk": "produtos.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/migrations/20260517185548_61b0689c-f08c-42a6-bbb2-c36a188ac536.sql"
-     },
-     {
-      "name": "pim_product_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261121160000_pim_refs_compras.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
-      "name": "pim_variant_id",
+      "name": "solicitante_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261121160000_pim_refs_compras.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
-      "name": "external_ref",
-      "type": "TEXT",
+      "name": "anexos",
+      "type": "Json | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261125140000_integracao_promo_design.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "triagem_motivo",
-      "type": "text",
+      "name": "aprovador_id",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "triagem_em",
-      "type": "timestamptz",
+      "name": "categoria_id",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261203050000_triagem_pedidos_champions_sem_valor.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "origem_sistema",
-      "type": "text",
+      "name": "centro_custo",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261213180000_compra_emitida_e_origem_solicitacao.sql"
-     },
-     {
-      "name": "champions_pedido_id",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20261213180000_compra_emitida_e_origem_solicitacao.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "champions_item_id",
-      "type": "uuid",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261213180000_compra_emitida_e_origem_solicitacao.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "champions_pedido_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "cost_center_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "data_aprovacao",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "data_conclusao",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "data_necessidade",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "departamento",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "descricao",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "external_ref",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "fornecedor_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "justificativa",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "observacoes",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "organization_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "origem_sistema",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "pim_product_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "pim_variant_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "prioridade",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "produto_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "produto_sku",
-      "type": "text",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261213190000_solicitacao_produto_sku_compra_emitida.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "quantidade",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "status",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tipo",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "titulo",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "triagem_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "triagem_motivo",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "unidade",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "valor_aprovado",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "valor_estimado",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
      "constraint solicitacoes_origem_sistema_check CHECK (origem_sistema IS NULL OR origem_sistema IN ('promo_design', 'promo_champions'))"
     ],
-    "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -11198,63 +11198,63 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "bigserial PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
       "name": "schema_name",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
       "name": "function_name",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
       "name": "function_signature",
-      "type": "text NOT NULL UNIQUE",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
       "name": "approved_by",
-      "type": "text",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
       "name": "approved_at",
       "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
       "name": "justification",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
       "name": "created_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
+      "type": "string not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql"
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -14703,22 +14703,50 @@
    "storage.objects": {
     "columns": [
      {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+     },
+     {
       "name": "bucket_id",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      },
      {
       "name": "name",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql"
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+     },
+     {
+      "name": "owner",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+     },
+     {
+      "name": "metadata",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/sql/comprovante_fornecedor.stub.sql",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -18712,16 +18740,6 @@
     "src": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql"
    },
    {
-    "name": "storage_tenant_dono_select",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id IN ('documentos', 'comprovantes') AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1])::uuid) ELS …",
-    "check": "",
-    "src": "supabase/migrations/20261113180001_storage_policies_por_bucket.sql"
-   },
-   {
     "name": "storage_tenant_dono_insert",
     "table": "storage.objects",
     "cmd": "INSERT",
@@ -18738,16 +18756,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "bucket_id IN ('documentos', 'comprovantes') AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1])::uuid) ELS …",
-    "check": "",
-    "src": "supabase/migrations/20261113180001_storage_policies_por_bucket.sql"
-   },
-   {
-    "name": "storage_tenant_gestor_select",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "( (bucket_id = 'documentos' AND (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role))) OR (bucket_id = 'comprovantes' AND (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'finance'::public.app_role) …",
     "check": "",
     "src": "supabase/migrations/20261113180001_storage_policies_por_bucket.sql"
    },
@@ -19640,6 +19648,26 @@
     "using": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
     "check": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
     "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "storage_tenant_dono_select",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = ANY (ARRAY['documentos','comprovantes']) AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1]):: …",
+    "check": "",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+   },
+   {
+    "name": "storage_tenant_gestor_select",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((bucket_id = 'comprovantes') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'finance')))) AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9 …",
+    "check": "",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
    },
    {
     "name": "Users can view their own sessions",
@@ -21593,16 +21621,15 @@
     ]
    },
    "user_belongs_to_tenant": {
-    "args": "_user_id uuid, _tenant_id uuid",
+    "args": "p_user uuid, p_tenant uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT CASE WHEN _user_id IS DISTINCT FROM auth.uid() AND COALESCE(NULLIF(current_setting('role', true), ''), 'none') NOT IN ('none', 'postgres', 'service_role', 'supabase_admin') THEN false ELSE EXISTS ( SELECT 1 FROM public.user_tenants WHERE user_id = _user_id AND tenant_id = _tenant_id ) END",
+    "body": "SELECT EXISTS (SELECT 1 FROM public.user_tenants t WHERE t.user_id = p_user AND t.tenant_id = p_tenant);",
     "raises": [],
     "tables": [
-     "auth",
      "user_tenants"
     ]
    },
@@ -24381,6 +24408,19 @@
     "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
     "raises": [],
     "tables": []
+   },
+   "foldername": {
+    "args": "name text",
+    "returns": "text[]",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE _parts text[]; BEGIN SELECT string_to_array(name, '/') INTO _parts; RETURN _parts[1:array_length(_parts,1)-1]; END",
+    "raises": [],
+    "tables": [
+     "_parts"
+    ]
    },
    "u": {
     "args": "p text",
@@ -28508,6 +28548,14 @@
     "src": "supabase/migrations/20261220110000_fk_sem_indice_e_comentarios.sql"
    },
    {
+    "name": "idx_produtos_org_nome",
+    "table": "produtos",
+    "columns": "organization_id, nome",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql"
+   },
+   {
     "name": "idx_spot_produtos_type_legacy",
     "table": "spot_produtos",
     "columns": "type_code_legacy",
@@ -29780,6 +29828,8 @@
    "supabase/migrations/20261220100000_rls_auth_uid_em_subselect.sql",
    "supabase/migrations/20261220110000_fk_sem_indice_e_comentarios.sql",
    "supabase/migrations/20261220120000_revoga_anon_em_sequences_do_public.sql",
+   "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql",
+   "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -29890,6 +29940,12 @@
    "supabase/rollbacks/20261220100000_revert_rls_auth_uid_em_subselect.sql",
    "supabase/rollbacks/20261220110000_revert_fk_sem_indice_e_comentarios.sql",
    "supabase/rollbacks/20261220120000_revert_revoga_anon_em_sequences_do_public.sql",
+   "supabase/rollbacks/20261220130000_revert_resumo_do_catalogo_de_produtos.sql",
+   "supabase/rollbacks/20261220140000_revert_anexos_da_solicitacao_visiveis.sql",
+   "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+   "supabase/tests/sql/anexos_da_solicitacao.test.sql",
+   "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
+   "supabase/tests/sql/catalogo_produtos_resumo.test.sql",
    "supabase/tests/sql/compra_emitida.stub.sql",
    "supabase/tests/sql/compra_emitida.test.sql",
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
@@ -36159,6 +36215,62 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "solicitacao_anexos",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "solicitacao_anexos",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "solicitacao_anexos",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -36724,6 +36836,46 @@
     "objkind": "sequence",
     "roles": "anon",
     "src": "supabase/rollbacks/20261220120000_revert_revoga_anon_em_sequences_do_public.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "auth.uid",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "storage.foldername",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "solicitacoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "storage.objects",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "produtos",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/tests/sql/catalogo_produtos_resumo.stub.sql"
    },
    {
     "kind": "grant",
@@ -40385,7 +40537,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 409,
+  "components_count": 415,
   "hooks": [
    {
     "name": "useContacts",
@@ -40798,6 +40950,10 @@
    {
     "name": "usePurchaseHistory",
     "file": "src/hooks/usePurchaseHistory.ts"
+   },
+   {
+    "name": "useQuestionarioRFx",
+    "file": "src/hooks/useQuestionarioRFx.ts"
    },
    {
     "name": "useRealPushNotifications",
@@ -41628,8 +41784,8 @@
   },
   {
    "module": "src/components",
-   "files": 369,
-   "lines": 64792,
+   "files": 375,
+   "lines": 65576,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -41654,6 +41810,7 @@
     "pedido_itens",
     "pedidos",
     "penalty_escalation_config",
+    "prazo_aceite_por_fornecedor",
     "produto_fornecedores",
     "produtos",
     "profiles",
@@ -41718,9 +41875,9 @@
     "PrefetchLink.tsx: Componente Link com prefetch automático de DADOS (React Query) e do CHUNK JS da rota destino, no hover/focus do usuário.",
     "securityDefinerDrift.ts: Regras puras do inventario de funcoes com permissao elevada (SECURITY DEFINER). A tabela public.security_definer_baseline guarda o que foi aprovado; a funcao public.scan_security_definer_drift() compara com o schema, grava a execucao em health_scan_runs e abre alerta em system_alerts quando divergem …",
     "ProductSupplierManager.tsx: Fornecedores de um produto: SOMENTE LEITURA. O dialogo \"Vincular Fornecedor\" gravava `preco_custo` e `codigo_no_fornecedor` em `produto_fornecedores`, e a lixeira da linha apagava o vinculo -- as duas coisas contra `docs/agentes/catalogo-e-fornecedores.md:19` (\"compras escreve **nada** de produto\") …",
+    "SolicitacaoAnexos.tsx: Lista os anexos de uma solicitação e abre cada um. Até a migration `20261220140000` o anexo subia e nunca mais era visto: nenhuma tela lia o prefixo `documentos/.../solicitacoes/<id>/` e o papel `buyer` nem tinha SELECT em `storage.objects` para ele. Quem ia cotar não via a arte. Carrega sob demanda …",
     "kpiSeries.ts: Regras puras da serie diaria de compras devolvida pela RPC get_dashboard_kpis (materialized view public.mv_dashboard_kpis, recalculada pelo cron job 19 as 04:20). numeric do Postgres chega como string no PostgREST quando passa da precisao do double, por isso todo valor passa por valorNumero antes de …",
-    "supplierRiskInput.ts: Entrada da analise de risco de fornecedor (edge `ai-supplier-risk`): so dado real do pedido e do cadastro. Onde nao ha base, vai `null`/ausente, nunca um valor otimista.",
-    "comparadorUsaCatalogoPim.test.tsx: PR 2.2 do plano de integracao PIM: o comparador de precos lia `produtos` e `produto_fornecedores` locais como se fossem o catalogo. O catalogo canonico e o PIM (Promo Gifts V4) e a tabela local tem 12 linhas residuais. O que este teste protege: 1. o produto escolhido vem do PIM, nao de `produtos` lo …"
+    "supplierRiskInput.ts: Entrada da analise de risco de fornecedor (edge `ai-supplier-risk`): so dado real do pedido e do cadastro. Onde nao ha base, vai `null`/ausente, nunca um valor otimista."
    ],
    "deps": [
     "@dnd-kit/core",
@@ -41839,14 +41996,14 @@
     "src/components/compras/PenaltyEscalationConfigPanel.tsx",
     "src/components/compras/PendingApprovalsList.tsx",
     "src/components/compras/PipelineChart.tsx",
+    "src/components/compras/PrazoAceiteFornecedorPanel.tsx",
     "src/components/compras/PriceComparator.tsx",
     "src/components/compras/PriceHistoryModal.tsx",
     "src/components/compras/ProductSupplierManager.tsx",
     "src/components/compras/ProductionRoutingEngine.tsx",
     "src/components/compras/ProdutoPersonalizacoes.tsx",
     "src/components/compras/PurchaseClimateWidget.tsx",
-    "src/components/compras/QualificationHistoryTimeline.tsx",
-    "src/components/compras/RankingCotacoes.tsx"
+    "src/components/compras/QualificationHistoryTimeline.tsx"
    ]
   },
   {
@@ -42213,8 +42370,8 @@
   },
   {
    "module": "src/features/solicitacoes",
-   "files": 22,
-   "lines": 2508,
+   "files": 24,
+   "lines": 2678,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -42225,6 +42382,7 @@
     "solicitacoes"
    ],
    "exports": [
+    "anexos.ts: AnexoDaSolicitacao, buscarAnexosDaSolicitacao, nomeLegivelDoAnexo, tamanhoLegivel, envioLegivel, resumoDosAnexos",
     "fluxoAprovacao.ts: StatusEtapaAprovacao, PessoaDoQuadro, WorkflowAprovacaoRow, EtapaAprovacaoRow, HistoricoAprovacaoRow, EtapaAprovacao",
     "pessoasDaEmpresa.ts: PessoaDaEmpresa, ProfileRow, EmpresaOpcao, EmpresaRow, nomeDaPessoa, montarPessoas",
     "useFluxosAprovacao.ts: useFluxosAprovacao",
@@ -42257,9 +42415,11 @@
     "src/services"
    ],
    "file_list": [
+    "src/features/solicitacoes/anexos.ts",
     "src/features/solicitacoes/fluxoAprovacao.ts",
     "src/features/solicitacoes/index.ts",
     "src/features/solicitacoes/pessoasDaEmpresa.ts",
+    "src/features/solicitacoes/__tests__/anexos.test.ts",
     "src/features/solicitacoes/__tests__/fluxoAprovacao.test.ts",
     "src/features/solicitacoes/__tests__/pessoasDaEmpresa.test.ts",
     "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
@@ -42282,9 +42442,27 @@
    ]
   },
   {
+   "module": "src/features/sourcing",
+   "files": 2,
+   "lines": 267,
+   "tables": [],
+   "exports": [
+    "questionario.ts: TipoDePergunta, TIPOS_DE_PERGUNTA, rotuloDoTipo, tipoTemOpcoes, PerguntaEmEdicao, PERGUNTA_VAZIA"
+   ],
+   "docs": [],
+   "deps": [
+    "vitest"
+   ],
+   "imports_modules": [],
+   "file_list": [
+    "src/features/sourcing/questionario.ts",
+    "src/features/sourcing/__tests__/questionario.test.ts"
+   ]
+  },
+  {
    "module": "src/hooks",
-   "files": 159,
-   "lines": 25835,
+   "files": 162,
+   "lines": 26235,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -42363,6 +42541,7 @@
    "exports": [
     "approvalAprovadores.ts: resolverAprovadoresRegra",
     "approvalWorkflowTypes.ts: ApprovalRule, ApprovalDelegation, ApprovalWorkflow, ApprovalWorkflowRelations, ApprovalWorkflowWithRelations, ApprovalStep",
+    "catalogoPaginacao.ts: POR_PAGINA_PADRAO, TETO_POSTGREST, termoDeBusca, totalDePaginas, paginaValida, intervaloDaPagina",
     "criticalAlertsSeverity.ts: SEVERIDADES_QUE_EXIGEM_ACAO, SeveridadeQueExigeAcao, exigeAcao",
     "executiveDashboardDerive.ts: MONTH_LABELS, WINDOW_MONTHS, PedidoRow, SolicitacaoRow, MonthlyPoint, ComparisonPoint",
     "use-mobile.tsx: useIsMobile",
@@ -42399,16 +42578,15 @@
     "useFornecedorCategorias.ts: useFornecedorCategoriaIds, useSalvarFornecedorCategorias",
     "useFornecedores.ts: Fornecedor, CreateFornecedorInput, FornecedorFilters, useFornecedores, useFornecedoresKPIs",
     "useFuseSearch.ts: FuseSearchItem, FuseSearchResult, normalizeText, useFuseSearch, useMultiCollectionSearch, createSearchIndex",
-    "useGeoRestriction.ts: AllowedCountry, GeoSettings, COMMON_COUNTRIES, useGeoRestriction",
-    "useGlobalUndo.ts: useGlobalUndo, useUndoableAction"
+    "useGeoRestriction.ts: AllowedCountry, GeoSettings, COMMON_COUNTRIES, useGeoRestriction"
    ],
    "docs": [
+    "catalogoPaginacao.ts: Funcoes puras da paginacao do catalogo de produtos. Ficam fora de `useProdutos.ts` porque aquele arquivo importa o cliente do Supabase: aqui da para testar sem mock nenhum. Contexto: o PostgREST deste projeto corta toda resposta em `max_rows = 1000` (docs/contexto/supabase/project-config.md) e `publ …",
     "criticalAlertsSeverity.ts: Severidade de public.system_alerts: o CHECK do banco (system_alerts_severity_canonica_check) so exige MAIUSCULA, e a escada usada pelo painel de saude e EMERGENCY > CRITICAL > HIGH > MEDIUM > LOW > INFO (src/pages/admin/HealthDashboard.tsx:309). Daquela escada, estes tres sao os que pedem acao de al …",
     "executiveDashboardDerive.ts: Cálculos puros do painel executivo, todos a partir de pedidos/solicitações reais. Sem multiplicador, sem baseline inventado: quando não há base, o resultado é null e a tela mostra traço em vez de um número.",
     "useCatalogoPim.ts: useCatalogoPim Hook para leitura do catálogo de produtos e faixas de preço de personalização diretamente do PIM (Promo Gifts V4) via edge function external-db-bridge. Nenhum dado de catálogo é armazenado no Promo Supply V2 — a fonte canônica é o banco do Promo Gifts V4, acessado via views públicas: …",
     "useImageCompression.ts: Hook for image compression with progress and status tracking",
-    "useOfflineSync.ts: Hook para sincronização offline Gerencia o estado de conexão e sincronização de dados pendentes",
-    "usePersonalizacoesDoProduto.ts: Personalizacao disponivel para um produto: SOMENTE LEITURA do PIM. O catalogo e a forma de personalizar cada brinde nascem no Promo Gifts V4 e chegam aqui pela view `v_compras_precos_faixa` (via `external-db-bridge`). Nada de copia local: duas verdades sobre preco de personalizacao e o que o AGENTS. …"
+    "useOfflineSync.ts: Hook para sincronização offline Gerencia o estado de conexão e sincronização de dados pendentes"
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -42431,6 +42609,7 @@
     "src/features/cotacoes",
     "src/features/empresas",
     "src/features/solicitacoes",
+    "src/features/sourcing",
     "src/integrations",
     "src/lib",
     "src/pages",
@@ -42440,6 +42619,7 @@
    "file_list": [
     "src/hooks/approvalAprovadores.ts",
     "src/hooks/approvalWorkflowTypes.ts",
+    "src/hooks/catalogoPaginacao.ts",
     "src/hooks/criticalAlertsSeverity.ts",
     "src/hooks/executiveDashboardDerive.ts",
     "src/hooks/use-mobile.tsx",
@@ -42499,6 +42679,7 @@
     "src/hooks/useProdutoPersonalizacoes.ts",
     "src/hooks/useProdutos.ts",
     "src/hooks/usePurchaseHistory.ts",
+    "src/hooks/useQuestionarioRFx.ts",
     "src/hooks/useRealPushNotifications.ts",
     "src/hooks/useRealtimeSubscription.ts",
     "src/hooks/useRecentlyViewed.ts",
@@ -42515,9 +42696,7 @@
     "src/hooks/useSupplierQualification.ts",
     "src/hooks/useSupplierSlaConfig.ts",
     "src/hooks/useTourPreferences.ts",
-    "src/hooks/useUnsavedChangesWarning.ts",
-    "src/hooks/useWebAuthn.ts",
-    "src/hooks/useWorkflowDLQ.ts"
+    "src/hooks/useUnsavedChangesWarning.ts"
    ]
   },
   {
@@ -42738,8 +42917,8 @@
   },
   {
    "module": "src/pages",
-   "files": 310,
-   "lines": 62198,
+   "files": 316,
+   "lines": 63254,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -42888,6 +43067,7 @@
     "src/features/layout",
     "src/features/pedidos",
     "src/features/solicitacoes",
+    "src/features/sourcing",
     "src/hooks",
     "src/integrations",
     "src/lib",
@@ -43366,8 +43546,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 533,
-   "lines": 61186,
+   "files": 535,
+   "lines": 61472,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43458,8 +43638,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 110,
-   "lines": 8541,
+   "files": 112,
+   "lines": 8557,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43550,14 +43730,18 @@
   },
   {
    "module": "supabase/tests",
-   "files": 24,
-   "lines": 3158,
+   "files": 28,
+   "lines": 3569,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
+    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
+    "supabase/tests/sql/catalogo_produtos_resumo.test.sql",
     "supabase/tests/sql/compra_emitida.stub.sql",
     "supabase/tests/sql/compra_emitida.test.sql",
     "supabase/tests/sql/comprovante_fornecedor.stub.sql",
@@ -44705,6 +44889,11 @@
      "src/hooks/usePermissions.ts"
     ]
    },
+   "prazo_aceite_por_fornecedor": {
+    "select": [
+     "src/components/compras/PrazoAceiteFornecedorPanel.tsx"
+    ]
+   },
    "produto_fornecedores": {
     "select": [
      "src/components/compras/PriceComparator.tsx",
@@ -45082,7 +45271,17 @@
    },
    "sourcing_event_questions": {
     "select": [
-     "src/hooks/useLicitacoes.ts"
+     "src/hooks/useLicitacoes.ts",
+     "src/hooks/useQuestionarioRFx.ts"
+    ],
+    "insert": [
+     "src/hooks/useQuestionarioRFx.ts"
+    ],
+    "update": [
+     "src/hooks/useQuestionarioRFx.ts"
+    ],
+    "delete": [
+     "src/hooks/useQuestionarioRFx.ts"
     ]
    },
    "sourcing_events": {
@@ -46104,6 +46303,17 @@
    "penalty_escalation_config": [
     "id"
    ],
+   "prazo_aceite_por_fornecedor": [
+    "aceite_maximo_horas",
+    "aceite_mediano_horas",
+    "aceite_medio_horas",
+    "aceite_minimo_horas",
+    "amostras",
+    "fornecedor_id",
+    "fornecedor_nome",
+    "primeiro_aceite_em",
+    "ultimo_aceite_em"
+   ],
    "produto_fornecedores": [
     "organization_id",
     "produto_id"
@@ -46128,24 +46338,13 @@
     "ativo",
     "categoria_id",
     "codigo",
-    "codigo_cnae",
-    "codigo_ncm",
-    "codigo_unspsc",
-    "created_at",
     "descricao",
-    "estoque_minimo",
-    "fornecedor_preferencial_id",
     "id",
-    "imagem_url",
     "nome",
     "organization_id",
-    "preco_medio",
     "preco_referencia",
-    "tags",
     "tenant_id",
-    "ultimo_preco",
-    "unidade",
-    "updated_at"
+    "unidade"
    ],
    "profiles": [
     "created_at",
@@ -46312,7 +46511,16 @@
     "event_id"
    ],
    "sourcing_event_questions": [
-    "event_id"
+    "ajuda",
+    "created_at",
+    "event_id",
+    "id",
+    "obrigatoria",
+    "opcoes",
+    "ordem",
+    "pergunta",
+    "peso",
+    "type"
    ],
    "sourcing_events": [
     "id",
@@ -47522,7 +47730,9 @@
     "src/hooks/useSpotIntegration.ts"
    ],
    "system-simulation": [
-    "src/pages/admin-telemetria/AdminTelemetria.tsx"
+    "src/pages/admin-telemetria/AdminTelemetria.tsx",
+    "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx",
+    "src/pages/admin-telemetria/simulacaoHelpers.ts"
    ],
    "telemetry": [
     "src/lib/logger.ts"
@@ -47561,7 +47771,8 @@
    "documentos": [
     "src/components/compras/ContractDetailsModal.tsx",
     "src/components/compras/NovaSolicitacaoModal.tsx",
-    "src/hooks/useDevolucoes.ts"
+    "src/hooks/useDevolucoes.ts",
+    "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql"
    ],
    "fiscal-documents": [
     "src/pages/documentos/DocumentosFiscais.tsx",
@@ -48521,6 +48732,11 @@
     "rules": "type=date"
    },
    {
+    "file": "src/pages/admin-telemetria/AdminTelemetria.tsx",
+    "field": "simulacao-iteracoes",
+    "rules": "type=number, min=1, max=ITERACOES_MAXIMO"
+   },
+   {
     "file": "src/pages/catalogo-xbz/XbzCredenciaisDialog.tsx",
     "field": "xbz-pass",
     "rules": "type=password"
@@ -48616,6 +48832,11 @@
     "rules": "min"
    },
    {
+    "file": "src/pages/sourcing/QuestionarioRFxTab.tsx",
+    "field": "pergunta-peso",
+    "rules": "type=number, min=0, max=PESO_MAXIMO, step=0.01"
+   },
+   {
     "file": "src/pages/sourcing/RFxCreate.tsx",
     "field": "campo-rfxcreate-estimativa-de-budget",
     "rules": "type=number"
@@ -48636,6 +48857,11 @@
     "file": "src/components/auditoria/securityDefinerDrift.ts",
     "name": "GravidadeDrift",
     "values": "ok | medio | alto"
+   },
+   {
+    "file": "src/components/compras/prazoAceiteFornecedor.ts",
+    "name": "Nivel",
+    "values": "ok | atencao | critico"
    },
    {
     "file": "src/components/compras/enhanced-kpi/EnhancedKpiHelpers.tsx",
@@ -48711,6 +48937,11 @@
     "file": "src/features/solicitacoes/fluxoAprovacao.ts",
     "name": "StatusEtapaAprovacao",
     "values": "concluida | atual | pendente | rejeitada | pulada"
+   },
+   {
+    "file": "src/features/sourcing/questionario.ts",
+    "name": "TipoDePergunta",
+    "values": "text | number | single_choice | multi_choice | file | date"
    },
    {
     "file": "src/hooks/criticalAlertsSeverity.ts",
@@ -49725,6 +49956,10 @@
     "msg": "Nenhuma regra de alcada aplicavel: cadastre a regra em Solicitacoes > Matriz de Aprovacao"
    },
    {
+    "file": "src/components/compras/PrazoAceiteFornecedorPanel.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
     "file": "src/components/compras/PriceComparator.tsx",
     "msg": "Erro na comparação"
    },
@@ -49751,6 +49986,10 @@
    {
     "file": "src/components/compras/SavingsGoalPanel.tsx",
     "msg": "Não foi possível salvar a meta: ${err.message}"
+   },
+   {
+    "file": "src/components/compras/SolicitacaoAnexos.tsx",
+    "msg": "Não foi possível abrir o anexo."
    },
    {
     "file": "src/components/compras/SourcingHistoryConsole.tsx",
@@ -50689,6 +50928,10 @@
     "msg": "Não foi possível encerrar a ocorrência: "
    },
    {
+    "file": "src/hooks/useQuestionarioRFx.ts",
+    "msg": "RFx sem identificador"
+   },
+   {
     "file": "src/hooks/useRealPushNotifications.ts",
     "msg": "Não foi possível salvar as preferências."
    },
@@ -51202,6 +51445,10 @@
    },
    {
     "file": "src/pages/admin-telemetria/AdminTelemetria.tsx",
+    "msg": "Escolha ao menos um cenário para simular."
+   },
+   {
+    "file": "src/pages/admin-telemetria/AdminTelemetria.tsx",
     "msg": "Falha ao executar simulação de sistema."
    },
    {
@@ -51603,6 +51850,10 @@
    {
     "file": "src/pages/sourcing/AuctionRoom.tsx",
     "msg": " className="
+   },
+   {
+    "file": "src/pages/sourcing/QuestionarioRFxTab.tsx",
+    "msg": "Não foi possível remover a pergunta."
    },
    {
     "file": "src/pages/sourcing/RFxCreate.tsx",
@@ -52813,6 +53064,10 @@
     "text": "Risco geopolitico saiu: o cadastro nao tem pais de origem do fornecedor, e a regra"
    },
    {
+    "file": "src/components/compras/SolicitacaoAnexos.tsx",
+    "text": "Falha de leitura nao pode aparecer como \"nenhum anexo\": a tela"
+   },
+   {
     "file": "src/components/compras/SolicitacaoCard.tsx",
     "text": "`approval_history` nao pode aparecer como \"nenhum fluxo iniciado\" -- a tela"
    },
@@ -52843,6 +53098,10 @@
    {
     "file": "src/components/compras/SupplierInteractionLog.tsx",
     "text": "* Mostra apenas interacoes registradas de verdade (follow-up do agendador em"
+   },
+   {
+    "file": "src/components/compras/prazoAceiteFornecedor.ts",
+    "text": "* Regras puras do prazo de aceite por fornecedor."
    },
    {
     "file": "src/components/compras/bulk-operations/bulkUndo.ts",
@@ -53205,6 +53464,10 @@
     "text": "decidiu. Decisão de alçada vai item por item pela mesma regra das outras"
    },
    {
+    "file": "src/features/sourcing/questionario.ts",
+    "text": "* Este módulo tem a regra; a tela e o hook ficam ao lado."
+   },
+   {
     "file": "src/hooks/approvalAprovadores.ts",
     "text": "`user_id`. Ler so `user_id` fazia a regra existir e o workflow nascer com"
    },
@@ -53395,6 +53658,10 @@
    {
     "file": "src/hooks/useProdutoPersonalizacoes.ts",
     "text": "`sincronizar-produtos-gifts`. Somente leitura: cadastro e preço de personalização"
+   },
+   {
+    "file": "src/hooks/useProdutos.ts",
+    "text": "sem `range`), que e o que os consumidores que usam apenas `categorias`"
    },
    {
     "file": "src/hooks/useProdutos.ts",
@@ -54107,6 +54374,10 @@
    {
     "file": "src/pages/sourcing/AuctionRoom.tsx",
     "text": "Aceita \"1.234,56\" e \"1234.56\"; vazio/NaN cai na validacao do hook (maior que zero)."
+   },
+   {
+    "file": "src/pages/sourcing/QuestionarioRFxTab.tsx",
+    "text": "Falha de leitura nao pode virar \"nenhuma pergunta\": a tela afirmaria"
    },
    {
     "file": "src/pages/sourcing/RFxCreate.tsx",
@@ -54858,12 +55129,32 @@
    {
     "table": "solicitacoes",
     "column": "id",
-    "rule": "PK; default gen_random_uuid()"
+    "rule": "PK"
    },
    {
     "table": "solicitacoes",
-    "column": "numero",
-    "rule": "obrigatório; único"
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "solicitacoes",
+    "column": "prioridade",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "solicitacoes",
+    "column": "quantidade",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "solicitacoes",
+    "column": "status",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "solicitacoes",
+    "column": "tipo",
+    "rule": "obrigatório"
    },
    {
     "table": "solicitacoes",
@@ -54872,83 +55163,8 @@
    },
    {
     "table": "solicitacoes",
-    "column": "tipo",
-    "rule": "default 'material'; CHECK tipo IN ('material', 'servico', 'equipamento', 'urgente', 'contrato')"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "status",
-    "rule": "default 'pendente'; CHECK status IN ('pendente', 'em_cotacao', 'aprovada', 'rejeitada', 'em_andamento', 'concluida', 'cancelada')"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "prioridade",
-    "rule": "default 'media'; CHECK prioridade IN ('baixa', 'media', 'alta', 'urgente')"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "quantidade",
-    "rule": "default 1"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "unidade",
-    "rule": "default 'un'"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "solicitante_id",
-    "rule": "FK → users.id"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "aprovador_id",
-    "rule": "FK → users.id"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "fornecedor_id",
-    "rule": "FK → fornecedores.id"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "categoria_id",
-    "rule": "FK → categorias.id"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "anexos",
-    "rule": "default '[]'::jsonb"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "created_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "solicitacoes",
     "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "organization_id",
-    "rule": "FK → organizations.id"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "cost_center_id",
-    "rule": "FK → cost_centers.id"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "tenant_id",
-    "rule": "obrigatório; FK → tenants.id"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "produto_id",
-    "rule": "FK → produtos.id ON DELETE SET NULL"
+    "rule": "obrigatório"
    },
    {
     "table": "solicitacoes",
@@ -59933,7 +60149,7 @@
    {
     "table": "security_definer_baseline",
     "column": "id",
-    "rule": "PK; default gen_random_uuid()"
+    "rule": "PK"
    },
    {
     "table": "security_definer_baseline",
@@ -59948,7 +60164,12 @@
    {
     "table": "security_definer_baseline",
     "column": "function_signature",
-    "rule": "obrigatório; único"
+    "rule": "obrigatório"
+   },
+   {
+    "table": "security_definer_baseline",
+    "column": "approved_by",
+    "rule": "obrigatório"
    },
    {
     "table": "security_definer_baseline",
@@ -59958,7 +60179,7 @@
    {
     "table": "security_definer_baseline",
     "column": "created_at",
-    "rule": "default now()"
+    "rule": "obrigatório"
    },
    {
     "table": "secret_rotation_schedule",
@@ -61307,6 +61528,11 @@
    },
    {
     "table": "storage.objects",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "storage.objects",
     "column": "bucket_id",
     "rule": "obrigatório"
    },
@@ -61314,6 +61540,11 @@
     "table": "storage.objects",
     "column": "name",
     "rule": "obrigatório"
+   },
+   {
+    "table": "storage.objects",
+    "column": "created_at",
+    "rule": "default now()"
    },
    {
     "table": "_fx",
@@ -61938,6 +62169,21 @@
     "value": "7"
    },
    {
+    "file": "src/components/compras/prazoAceiteFornecedor.ts",
+    "name": "AMOSTRAS_MINIMAS",
+    "value": "5"
+   },
+   {
+    "file": "src/components/compras/prazoAceiteFornecedor.ts",
+    "name": "HORAS_ATENCAO",
+    "value": "24"
+   },
+   {
+    "file": "src/components/compras/prazoAceiteFornecedor.ts",
+    "name": "HORAS_CRITICO",
+    "value": "72"
+   },
+   {
     "file": "src/components/compras/executive/ExecutiveAIInsights.tsx",
     "name": "META_ECONOMIA_PCT_PADRAO",
     "value": "15"
@@ -61991,6 +62237,21 @@
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "name": "SEM_PERMISSAO",
     "value": "'sem permissão para alterar esta(s) solicitação(ões)'"
+   },
+   {
+    "file": "src/features/sourcing/questionario.ts",
+    "name": "PESO_MAXIMO",
+    "value": "999.99"
+   },
+   {
+    "file": "src/hooks/catalogoPaginacao.ts",
+    "name": "POR_PAGINA_PADRAO",
+    "value": "48"
+   },
+   {
+    "file": "src/hooks/catalogoPaginacao.ts",
+    "name": "TETO_POSTGREST",
+    "value": "1000"
    },
    {
     "file": "src/hooks/executiveDashboardDerive.ts",
@@ -62366,6 +62627,16 @@
     "file": "src/pages/admin/scimProvisioningLog.ts",
     "name": "FILTRO_TODOS",
     "value": "'todos'"
+   },
+   {
+    "file": "src/pages/admin-telemetria/simulacaoHelpers.ts",
+    "name": "ITERACOES_PADRAO",
+    "value": "10"
+   },
+   {
+    "file": "src/pages/admin-telemetria/simulacaoHelpers.ts",
+    "name": "ITERACOES_MAXIMO",
+    "value": "100"
    },
    {
     "file": "src/pages/aprovacoes/aprovacoesData.ts",
@@ -66003,6 +66274,12 @@
     "field": "situacao",
     "value": "decidida",
     "kind": "compara"
+   },
+   {
+    "file": "src/features/sourcing/questionario.ts",
+    "field": "type",
+    "value": "text",
+    "kind": "escreve"
    },
    {
     "file": "src/hooks/approvalWorkflowTypes.ts",
@@ -71059,6 +71336,30 @@
     "body": "if (decisao.modo !== 'aprovacao' || !decisao.escalonamento) { return { escalar: false, paraPapel: null, venceEm: null }; } const { paraPapel, aposHoras } = decisao.escalonamento; const venceEm = new Date(abertaEm.getTime() + aposHoras * 3_600_000); return { escalar: !jaRespondida && agora.getTime() >= venceEm.getTime(), paraPapel, venceEm };"
    },
    {
+    "file": "src/features/sourcing/questionario.ts",
+    "name": "pesoValido",
+    "params": "valor: unknown",
+    "body": "const n = typeof valor === 'number' ? valor : Number.parseFloat(String(valor ?? '')); if (!Number.isFinite(n) || n < 0) return 0; return Math.min(PESO_MAXIMO, Math.round(n * 100) / 100);"
+   },
+   {
+    "file": "src/hooks/catalogoPaginacao.ts",
+    "name": "totalDePaginas",
+    "params": "total: number, porPagina: number",
+    "body": "if (porPagina <= 0) return 1; return Math.max(1, Math.ceil(Math.max(0, total) / porPagina));"
+   },
+   {
+    "file": "src/hooks/catalogoPaginacao.ts",
+    "name": "paginaValida",
+    "params": "pagina: number, total: number, porPagina: number",
+    "body": "const ultima = totalDePaginas(total, porPagina); if (!Number.isFinite(pagina)) return 1; return Math.min(Math.max(1, Math.trunc(pagina)), ultima);"
+   },
+   {
+    "file": "src/hooks/catalogoPaginacao.ts",
+    "name": "precoMedioLegivel",
+    "params": "valor: number | null | undefined",
+    "body": ""
+   },
+   {
     "file": "src/hooks/executiveDashboardDerive.ts",
     "name": "calcularTailSpend",
     "params": "pedidos: PedidoRow[]",
@@ -71117,6 +71418,12 @@
     "name": "usePriceVariance",
     "params": "limite = 500",
     "body": "const { tenantId, organizationId } = useAuth(); let tenant: string | null = null; try { tenant = resolverTenantId(tenantId, organizationId); } catch { tenant = null; } return useQuery({ queryKey: ['price-variance', tenant], enabled: !!tenant, staleTime: 1000 * 60 * 5, queryFn: async (): Promise<PriceVarianceItem[]> => { if (!tenant) return []; const { data, error } = await supabase .from('cotacoes') .select('valor_unitario, solicitacao:solicitacoes(produto:produtos(nome))') .eq('tenant_id', tena …"
+   },
+   {
+    "file": "src/hooks/useQuestionarioRFx.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: chaveDoQuestionario(eventId) });"
    },
    {
     "file": "src/hooks/useSourcingWorkflow.ts",
@@ -71363,6 +71670,12 @@
     "name": "validarPerfil",
     "params": "form: PerfilForm",
     "body": "valores: PerfilValores; erros: Partial<Record<keyof PerfilForm, string>>"
+   },
+   {
+    "file": "src/pages/admin-telemetria/simulacaoHelpers.ts",
+    "name": "iteracoesValidas",
+    "params": "valor: unknown",
+    "body": "const n = typeof valor === \"number\" ? valor : Number.parseInt(String(valor ?? \"\"), 10); if (!Number.isFinite(n)) return ITERACOES_PADRAO; return Math.min(ITERACOES_MAXIMO, Math.max(1, Math.trunc(n)));"
    },
    {
     "file": "src/pages/admin-telemetria/telemetriaHelpers.ts",
@@ -75401,6 +75714,90 @@
     "name": "digitar texto livre sem nunca ter escolhido produto do catalogo nao limpa nada"
    },
    {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "horasLegiveis"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "fala em minutos, horas e dias conforme o tamanho"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "sem medida mostra travessao, nao zero"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "nivelPorHoras"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "24 h e atencao, 72 h e critico"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "fornecedoresPorPrazo"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "ordena do mais lento para o mais rapido pela MEDIANA, nao pela media"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "fornecedor sem mediana vai para o fim: nao da para cobrar quem nao tem medida"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "marca amostra pequena demais para virar cobranca"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "linha sem fornecedor_id e descartada (sem chave nao ha quem apontar)"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "fornecedor sem nome cadastrado nao vira linha em branco"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "lista vazia ou ausente devolve vazio"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "resumoPrazos"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "a mediana geral ignora quem tem amostra pequena demais"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "conta quantos confiaveis passam do limite de atencao"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+    "name": "sem ninguem confiavel, a mediana geral e nula em vez de zero"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedorPanel.test.tsx",
+    "name": "PrazoAceiteFornecedorPanel"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedorPanel.test.tsx",
+    "name": "le a view de prazo de aceite"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedorPanel.test.tsx",
+    "name": "mostra o mais lento primeiro e marca quem tem amostra pequena demais"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedorPanel.test.tsx",
+    "name": "sem aceite registrado explica por que nao ha medida"
+   },
+   {
+    "file": "src/components/compras/__tests__/prazoAceiteFornecedorPanel.test.tsx",
+    "name": "erro de leitura aparece como erro"
+   },
+   {
     "file": "src/components/compras/__tests__/produtoPersonalizacoes.test.tsx",
     "name": "técnicas de gravação do produto (espelho do PIM)"
    },
@@ -75459,6 +75856,34 @@
    {
     "file": "src/components/compras/__tests__/riskHeatMapSemGeopolitico.test.tsx",
     "name": "a categoria do fornecedor nao muda a nota geral (antes Eletronicos ganhava 60 fixo)"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoAnexos.test.tsx",
+    "name": "SolicitacaoAnexos"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoAnexos.test.tsx",
+    "name": "nao consulta nada antes de abrir: um cartao por solicitacao nao vira N consultas"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoAnexos.test.tsx",
+    "name": "ao abrir, lista os anexos com nome sem carimbo, tamanho e data"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoAnexos.test.tsx",
+    "name": "abrir o anexo assina a URL do bucket documentos e abre em outra aba"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoAnexos.test.tsx",
+    "name": "solicitacao sem anexo diz que nao ha, em vez de lista em branco"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoAnexos.test.tsx",
+    "name": "falha de leitura nao vira "
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoAnexos.test.tsx",
+    "name": "fechar esconde a lista"
    },
    {
     "file": "src/components/compras/__tests__/solicitacaoCardA11y.test.tsx",
@@ -80065,6 +80490,70 @@
     "name": "cria a ordem quando a solicitacao esta aprovada"
    },
    {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "buscarAnexosDaSolicitacao"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "chama a RPC com o id da solicitacao"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "devolve as linhas da RPC"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "erro da RPC vira excecao, nao lista vazia"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "data nula com erro nulo vira lista vazia"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "nomeLegivelDoAnexo"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "tira o carimbo de Date.now() que o upload prefixa"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "nome sem carimbo fica como esta"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "tamanhoLegivel"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "converte bytes para unidade legivel"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "metadado ausente vira traco, nao "
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "envioLegivel"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "formata a data em pt-BR"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "valor invalido vira traco, nao "
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "resumoDosAnexos"
+   },
+   {
+    "file": "src/features/solicitacoes/__tests__/anexos.test.ts",
+    "name": "concorda em numero"
+   },
+   {
     "file": "src/features/solicitacoes/__tests__/fluxoAprovacao.test.ts",
     "name": "statusDaEtapa"
    },
@@ -80553,6 +81042,98 @@
     "name": "rejects invalid prioridade"
    },
    {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "tipos de pergunta"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "cobre exatamente o enum question_type do banco"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "so escolha unica e multipla usam lista de opcoes"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "tipo desconhecido aparece cru, nao como vazio"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "pesoValido"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "respeita numeric(5,2): 0..999.99 com 2 casas"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "opcoes"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "uma por linha, sem vazia nem repetida"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "volta do banco para o formulario"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "erroDaPergunta"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "aceita pergunta valida"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "recusa texto curto demais ou longo demais"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "escolha sem 2 opcoes nao grava"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "tipo sem opcoes nao aceita lista: evita jsonb que ninguem le"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "linhaParaOBanco"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "monta a linha com tenant, ordem e opcoes do tipo certo"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "tipo sem opcoes grava null, nao lista vazia"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "ajuda em branco vira null, nao string vazia"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "proximaOrdem"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "comeca em 1 e segue a maior existente"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "somaDosPesos e resumo"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "soma com 2 casas"
+   },
+   {
+    "file": "src/features/sourcing/__tests__/questionario.test.ts",
+    "name": "resumo conta pergunta, obrigatoria e peso"
+   },
+   {
     "file": "src/hooks/__tests__/approvalAprovadores.test.ts",
     "name": "resolverAprovadoresRegra"
    },
@@ -80571,6 +81152,94 @@
    {
     "file": "src/hooks/__tests__/approvalAprovadores.test.ts",
     "name": "mantem a ordem das etapas"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "termoDeBusca"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "tira o que quebra a sintaxe do filtro "
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "normaliza espaco e aceita vazio"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "limita o tamanho do termo"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "totalDePaginas"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "conta as paginas do catalogo real"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "catalogo vazio ainda e uma pagina"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "porPagina invalido nao divide por zero"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "paginaValida"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "prende a pagina dentro do que existe"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "intervaloDaPagina"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "devolve o recorte base 0 inclusivo que o PostgREST espera"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "nunca pede mais do que o max_rows do PostgREST"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "aguenta argumento zoado"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "textoDaPagina"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "diz onde a pessoa esta dentro do total de verdade"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "ultima pagina incompleta nao inventa linha"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "sem resultado diz sem resultado"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "numeroOuTraco e precoMedioLegivel"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "ausencia de dado vira travessao, nunca zero"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "zero de verdade aparece como zero"
+   },
+   {
+    "file": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+    "name": "formata em pt-BR"
    },
    {
     "file": "src/hooks/__tests__/criticalAlertsSeverity.test.ts",
@@ -88241,6 +88910,90 @@
     "name": "summary incompleto nao quebra o card: details vira lista vazia e contadores viram 0"
    },
    {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx",
+    "name": "AdminTelemetria: confirmacao antes de gastar em producao"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx",
+    "name": "o clique no botao NAO dispara a simulacao: abre a confirmacao"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx",
+    "name": "a confirmacao diz quantas chamadas e quantas sao pagas"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx",
+    "name": "so apos confirmar a edge e chamada, e com corpo explicito"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx",
+    "name": "desmarcar o cenario pago tira a chamada de IA do disparo"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx",
+    "name": "cancelar a confirmacao nao dispara nada"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx",
+    "name": "o DELETE da telemetria tambem pede confirmacao antes de apagar"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "iteracoesValidas"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "prende em 1..100 e cai no padrao quando nao e numero"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "corpoDaSimulacao"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "manda corpo explicito, para a edge nao usar os proprios 100x3"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "nunca deixa passar um numero de iteracoes acima do teto"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "custoDaSimulacao"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "conta as chamadas e separa as pagas (so negotiation chama modelo)"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "reproduz o custo do comportamento antigo: clique sem corpo = 300 chamadas, 100 pagas"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "textoDaConfirmacao"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "diz em numeros quanto o clique gasta e avisa das chamadas pagas"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "sem cenario pago, nao promete custo de IA"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "sem cenario nenhum, pede que escolha um"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "rotuloDoBotao"
+   },
+   {
+    "file": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+    "name": "mostra o que sera disparado, nao um "
+   },
+   {
     "file": "src/pages/admin-telemetria/__tests__/telemetriaHelpers.test.ts",
     "name": "formatDuration"
    },
@@ -88695,6 +89448,34 @@
    {
     "file": "src/pages/buyer/__tests__/buyerDashboardHelpers.test.ts",
     "name": "boundary: 99.9 is warning, 100.0 is success"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
+    "name": "catalogo de produtos pagina no servidor"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
+    "name": "o card Total mostra o numero do banco, nao o tamanho da pagina"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
+    "name": "os outros tres cards tambem vem do resumo do banco"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
+    "name": "o rodape diz o recorte dentro do total"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
+    "name": "avancar de pagina pede a pagina seguinte ao servidor"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
+    "name": "na primeira pagina o botao de voltar fica desabilitado"
+   },
+   {
+    "file": "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
+    "name": "a busca vai como argumento para o servidor, nao filtra no cliente"
    },
    {
     "file": "src/pages/catalogo-spot/__tests__/SpotPedidosEspelhoPanel.test.tsx",
@@ -93193,6 +93974,42 @@
     "name": "evento sem lotes pede o total direto"
    },
    {
+    "file": "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
+    "name": "QuestionarioRFxTab"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
+    "name": "RFx sem pergunta diz isso, em vez de aba em branco"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
+    "name": "lista a pergunta com tipo, obrigatoriedade, peso e numero de opcoes"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
+    "name": "falha de leitura nao vira "
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
+    "name": "grava uma pergunta nova com o que foi digitado"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
+    "name": "pergunta invalida nao chega ao banco: avisa e nao grava"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
+    "name": "editar abre o formulario ja preenchido e grava por update"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
+    "name": "remover pede confirmacao antes de apagar"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
+    "name": "tipo sem opcoes nao mostra o campo de opcoes"
+   },
+   {
     "file": "src/pages/sourcing/__tests__/rfxCreateAvisoSaida.test.tsx",
     "name": "RFxCreate - aviso de saida com rascunho"
    },
@@ -97141,6 +97958,10 @@
     "call": "invoke("
    },
    {
+    "file": "src/pages/admin-telemetria/simulacaoHelpers.ts",
+    "call": "invoke("
+   },
+   {
     "file": "src/pages/catalogo-spot/useSpotCatalog.ts",
     "call": "invoke("
    },
@@ -99729,16 +100550,6 @@
     "src": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql"
    },
    {
-    "name": "storage_tenant_dono_select",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "bucket_id IN ('documentos', 'comprovantes') AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1])::uuid) ELS …",
-    "check": "",
-    "src": "supabase/migrations/20261113180001_storage_policies_por_bucket.sql"
-   },
-   {
     "name": "storage_tenant_dono_insert",
     "table": "storage.objects",
     "cmd": "INSERT",
@@ -99755,16 +100566,6 @@
     "roles": "authenticated",
     "mode": "permissive",
     "using": "bucket_id IN ('documentos', 'comprovantes') AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1])::uuid) ELS …",
-    "check": "",
-    "src": "supabase/migrations/20261113180001_storage_policies_por_bucket.sql"
-   },
-   {
-    "name": "storage_tenant_gestor_select",
-    "table": "storage.objects",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "( (bucket_id = 'documentos' AND (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordinator'::public.app_role))) OR (bucket_id = 'comprovantes' AND (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'finance'::public.app_role) …",
     "check": "",
     "src": "supabase/migrations/20261113180001_storage_policies_por_bucket.sql"
    },
@@ -100657,6 +101458,26 @@
     "using": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
     "check": "tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
     "src": "supabase/rollbacks/20261210000000_revert_remove_tabelas_scaffolding_mortas.sql"
+   },
+   {
+    "name": "storage_tenant_dono_select",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "bucket_id = ANY (ARRAY['documentos','comprovantes']) AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1]):: …",
+    "check": "",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+   },
+   {
+    "name": "storage_tenant_gestor_select",
+    "table": "storage.objects",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "(((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((bucket_id = 'comprovantes') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'finance')))) AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9 …",
+    "check": "",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
    },
    {
     "name": "Users can view their own sessions",
@@ -102610,16 +103431,15 @@
     ]
    },
    "user_belongs_to_tenant": {
-    "args": "_user_id uuid, _tenant_id uuid",
+    "args": "p_user uuid, p_tenant uuid",
     "returns": "boolean",
     "lang": "sql",
-    "src": "supabase/migrations/20261112223649_security_papel_empresa_kpis.sql",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT CASE WHEN _user_id IS DISTINCT FROM auth.uid() AND COALESCE(NULLIF(current_setting('role', true), ''), 'none') NOT IN ('none', 'postgres', 'service_role', 'supabase_admin') THEN false ELSE EXISTS ( SELECT 1 FROM public.user_tenants WHERE user_id = _user_id AND tenant_id = _tenant_id ) END",
+    "body": "SELECT EXISTS (SELECT 1 FROM public.user_tenants t WHERE t.user_id = p_user AND t.tenant_id = p_tenant);",
     "raises": [],
     "tables": [
-     "auth",
      "user_tenants"
     ]
    },
@@ -105399,6 +106219,19 @@
     "raises": [],
     "tables": []
    },
+   "foldername": {
+    "args": "name text",
+    "returns": "text[]",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE _parts text[]; BEGIN SELECT string_to_array(name, '/') INTO _parts; RETURN _parts[1:array_length(_parts,1)-1]; END",
+    "raises": [],
+    "tables": [
+     "_parts"
+    ]
+   },
    "u": {
     "args": "p text",
     "returns": "uuid",
@@ -106486,6 +107319,10 @@
     "limit": "200"
    },
    {
+    "file": "src/components/compras/PrazoAceiteFornecedorPanel.tsx",
+    "limit": "500"
+   },
+   {
     "file": "src/components/compras/QualificationHistoryTimeline.tsx",
     "limit": "50"
    },
@@ -106876,17 +107713,9 @@
      "table": "solicitacoes",
      "column": "status",
      "enum": "",
-     "allowed": [
-      "aprovada",
-      "cancelada",
-      "concluida",
-      "em_andamento",
-      "em_cotacao",
-      "pendente",
-      "rejeitada"
-     ],
-     "default": "pendente",
-     "type": "TEXT NOT NULL DEFAULT 'pendente' CHECK (status IN ('pendente', 'em_cotacao', 'aprovada', 'rejeitada', 'em_andamento', 'concluida', 'cancelada'))"
+     "allowed": [],
+     "default": "",
+     "type": "string not null"
     },
     {
      "table": "cotacoes",
@@ -107636,6 +108465,7 @@
       "escreve:src/features/layout/components/SupplierChat.tsx",
       "escreve:src/features/layout/components/chat/ChatArea.tsx",
       "escreve:src/features/layout/components/chat/MessageBubble.tsx",
+      "escreve:src/features/sourcing/questionario.ts",
       "escreve:supabase/functions/process-invoice-idp/index.ts"
      ],
      "file": [
@@ -109065,6 +109895,7 @@
   "policy_fns": [
    "current_tenant_id",
    "email",
+   "foldername",
    "get_my_organization",
    "get_user_grupo_id",
    "has_role",
@@ -111127,11 +111958,11 @@
    "storage.objects": {
     "rls": "enabled",
     "SELECT": [
-     "authenticated: bucket_id IN ('documentos', 'comprovantes') AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.fol",
-     "authenticated: ( (bucket_id = 'documentos' AND (public.has_role(auth.uid(), 'admin'::public.app_role) OR public.has_role(auth.uid(), 'coordi",
      "authenticated: bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (storage.foldername(name))[2] = (auth.uid())",
      "authenticated: bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (public.has_role(auth.uid(), 'admin'::public",
-     "anon, authenticated: bucket_id = 'product-images' and name like 'products/%'"
+     "anon, authenticated: bucket_id = 'product-images' and name like 'products/%'",
+     "authenticated: bucket_id = ANY (ARRAY['documentos','comprovantes']) AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (st",
+     "authenticated: (((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((buc"
     ],
     "INSERT": [
      "authenticated: bucket_id IN ('documentos', 'comprovantes') AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.fol",
@@ -118107,6 +118938,62 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "catalogo_produtos_resumo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "solicitacao_anexos",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "solicitacao_anexos",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "solicitacao_anexos",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -118672,6 +119559,46 @@
     "objkind": "sequence",
     "roles": "anon",
     "src": "supabase/rollbacks/20261220120000_revert_revoga_anon_em_sequences_do_public.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "auth.uid",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "storage.foldername",
+    "objkind": "function",
+    "roles": "anon, authenticated, service_role",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "solicitacoes",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "storage.objects",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "produtos",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/tests/sql/catalogo_produtos_resumo.stub.sql"
    },
    {
     "kind": "grant",
@@ -120200,7 +121127,9 @@
    "workflow_tasks": [
     "created_at"
    ],
-   "storage.objects": [],
+   "storage.objects": [
+    "created_at"
+   ],
    "_fx": [],
    "integration_outbox": [
     "created_at",
@@ -120363,13 +121292,13 @@
   "money_cols": [
    [
     "solicitacoes",
-    "valor_estimado",
-    "NUMERIC(12,2)"
+    "valor_aprovado",
+    "number"
    ],
    [
     "solicitacoes",
-    "valor_aprovado",
-    "NUMERIC(12,2)"
+    "valor_estimado",
+    "number"
    ],
    [
     "cotacoes",
@@ -120918,10 +121847,28 @@
    },
    {
     "kind": "status",
+    "msg": "valor `em_cotacao` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/compras/NovaSolicitacaoModal.tsx",
+     "filtra:src/pages/negociacao-ia/NegociacaoIA.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `overdue` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/compras/PendingApprovalsList.tsx",
      "escreve:src/components/compras/pending-approvals/pendingApprovalsData.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `cancelada` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/compras/PurchaseClimateWidget.tsx",
+     "compara:src/lib/kanbanSla.ts",
+     "compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx",
+     "compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql"
     ]
    },
    {
@@ -121264,6 +122211,15 @@
    },
    {
     "kind": "status",
+    "msg": "valor `em_andamento` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx",
+     "escreve:src/pages/gerar-ordem/GerarOrdem.tsx",
+     "escreve:src/pages/licitacoes/LicitacaoDetailDialog.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `publicada` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx",
@@ -121464,7 +122420,25 @@
    },
    {
     "kind": "status",
+    "msg": "valor `cancelada` para `v_old_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql",
+     "compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql",
+     "compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `finalizada` para `v_old_status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql",
+     "compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql",
+     "compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `cancelada` para `v_new_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql",
      "compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql",
@@ -121942,6 +122916,7 @@
   ],
   "gaps": [
    "Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.",
+   "`solicitacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`cotacoes.follow_up_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`fornecedores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`contracts.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -127431,6 +128406,39 @@
     "const PipelineChart"
    ]
   },
+  "src/components/compras/PrazoAceiteFornecedorPanel.tsx": {
+   "path": "src/components/compras/PrazoAceiteFornecedorPanel.tsx",
+   "lines": 163,
+   "exports": [
+    "const fetchPrazoAceite",
+    "function PrazoAceiteFornecedorPanel"
+   ],
+   "tables": [
+    {
+     "table": "prazo_aceite_por_fornecedor",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "prazo_aceite_por_fornecedor": [
+     "aceite_maximo_horas",
+     "aceite_mediano_horas",
+     "aceite_medio_horas",
+     "aceite_minimo_horas",
+     "amostras",
+     "fornecedor_id",
+     "fornecedor_nome",
+     "primeiro_aceite_em",
+     "ultimo_aceite_em"
+    ]
+   },
+   "errors": [
+    ";\nimport { Badge } from "
+   ],
+   "pagination": [
+    "500"
+   ]
+  },
   "src/components/compras/PriceComparator.tsx": {
    "path": "src/components/compras/PriceComparator.tsx",
    "lines": 769,
@@ -127858,9 +128866,23 @@
     }
    ]
   },
+  "src/components/compras/SolicitacaoAnexos.tsx": {
+   "path": "src/components/compras/SolicitacaoAnexos.tsx",
+   "lines": 131,
+   "exports": [
+    "const SolicitacaoAnexos"
+   ],
+   "errors": [
+    "Não foi possível abrir o anexo."
+   ],
+   "rule_comments": [
+    "Falha de leitura nao pode aparecer como \"nenhum anexo\": a tela"
+   ],
+   "doc": "Lista os anexos de uma solicitação e abre cada um. Até a migration `20261220140000` o anexo subia e nunca mais era visto: nenhuma tela lia o prefixo `documentos/.../solicitacoes/<id>/` e o papel `buyer` nem tinha SELECT em `storage.objects` para ele. Quem ia cotar não via a arte. Carrega sob demanda …"
+  },
   "src/components/compras/SolicitacaoCard.tsx": {
    "path": "src/components/compras/SolicitacaoCard.tsx",
-   "lines": 440,
+   "lines": 445,
    "exports": [
     "const SolicitacaoCard"
    ],
@@ -128527,6 +129549,46 @@
      "params": "valor: number | string | null | undefined",
      "body": "if (typeof valor === 'number') return Number.isFinite(valor) ? valor : 0; if (typeof valor === 'string') { const n = Number(valor); return Number.isFinite(n) ? n : 0; } return 0;"
     }
+   ]
+  },
+  "src/components/compras/prazoAceiteFornecedor.ts": {
+   "path": "src/components/compras/prazoAceiteFornecedor.ts",
+   "lines": 135,
+   "exports": [
+    "const AMOSTRAS_MINIMAS",
+    "const HORAS_ATENCAO",
+    "const HORAS_CRITICO",
+    "type Nivel",
+    "interface LinhaPrazoAceite",
+    "interface FornecedorPrazo",
+    "const horasLegiveis",
+    "const nivelPorHoras",
+    "const fornecedoresPorPrazo",
+    "interface ResumoPrazo",
+    "const resumoPrazos"
+   ],
+   "enums": [
+    {
+     "name": "Nivel",
+     "values": "ok | atencao | critico"
+    }
+   ],
+   "params": [
+    {
+     "name": "AMOSTRAS_MINIMAS",
+     "value": "5"
+    },
+    {
+     "name": "HORAS_ATENCAO",
+     "value": "24"
+    },
+    {
+     "name": "HORAS_CRITICO",
+     "value": "72"
+    }
+   ],
+   "rule_comments": [
+    "* Regras puras do prazo de aceite por fornecedor."
    ]
   },
   "src/components/compras/supplierRiskInput.ts": {
@@ -129302,6 +130364,44 @@
     "digitar texto livre sem nunca ter escolhido produto do catalogo nao limpa nada"
    ]
   },
+  "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts": {
+   "path": "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+   "lines": 126,
+   "is_test": true,
+   "rule_comments": [
+    "200 h, mas com 1 amostra so: nao pode mexer na mediana geral."
+   ],
+   "tests": [
+    "horasLegiveis",
+    "fala em minutos, horas e dias conforme o tamanho",
+    "sem medida mostra travessao, nao zero",
+    "nivelPorHoras",
+    "24 h e atencao, 72 h e critico",
+    "fornecedoresPorPrazo",
+    "ordena do mais lento para o mais rapido pela MEDIANA, nao pela media",
+    "fornecedor sem mediana vai para o fim: nao da para cobrar quem nao tem medida",
+    "marca amostra pequena demais para virar cobranca",
+    "linha sem fornecedor_id e descartada (sem chave nao ha quem apontar)",
+    "fornecedor sem nome cadastrado nao vira linha em branco",
+    "lista vazia ou ausente devolve vazio",
+    "resumoPrazos",
+    "a mediana geral ignora quem tem amostra pequena demais",
+    "conta quantos confiaveis passam do limite de atencao",
+    "sem ninguem confiavel, a mediana geral e nula em vez de zero"
+   ]
+  },
+  "src/components/compras/__tests__/prazoAceiteFornecedorPanel.test.tsx": {
+   "path": "src/components/compras/__tests__/prazoAceiteFornecedorPanel.test.tsx",
+   "lines": 104,
+   "is_test": true,
+   "tests": [
+    "PrazoAceiteFornecedorPanel",
+    "le a view de prazo de aceite",
+    "mostra o mais lento primeiro e marca quem tem amostra pequena demais",
+    "sem aceite registrado explica por que nao ha medida",
+    "erro de leitura aparece como erro"
+   ]
+  },
   "src/components/compras/__tests__/produtoPersonalizacoes.test.tsx": {
    "path": "src/components/compras/__tests__/produtoPersonalizacoes.test.tsx",
    "lines": 125,
@@ -129338,9 +130438,23 @@
     "a categoria do fornecedor nao muda a nota geral (antes Eletronicos ganhava 60 fixo)"
    ]
   },
+  "src/components/compras/__tests__/solicitacaoAnexos.test.tsx": {
+   "path": "src/components/compras/__tests__/solicitacaoAnexos.test.tsx",
+   "lines": 100,
+   "is_test": true,
+   "tests": [
+    "SolicitacaoAnexos",
+    "nao consulta nada antes de abrir: um cartao por solicitacao nao vira N consultas",
+    "ao abrir, lista os anexos com nome sem carimbo, tamanho e data",
+    "abrir o anexo assina a URL do bucket documentos e abre em outra aba",
+    "solicitacao sem anexo diz que nao ha, em vez de lista em branco",
+    "falha de leitura nao vira ",
+    "fechar esconde a lista"
+   ]
+  },
   "src/components/compras/__tests__/solicitacaoCardA11y.test.tsx": {
    "path": "src/components/compras/__tests__/solicitacaoCardA11y.test.tsx",
-   "lines": 49,
+   "lines": 54,
    "is_test": true,
    "tests": [
     "SolicitacaoCard - nome acess\\u00edvel dos controles",
@@ -129351,7 +130465,7 @@
   },
   "src/components/compras/__tests__/solicitacaoCardBotoesDestino.test.tsx": {
    "path": "src/components/compras/__tests__/solicitacaoCardBotoesDestino.test.tsx",
-   "lines": 67,
+   "lines": 72,
    "is_test": true,
    "tests": [
     "SolicitacaoCard - todo botao de acao leva a um destino",
@@ -129364,7 +130478,7 @@
   },
   "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx": {
    "path": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
-   "lines": 65,
+   "lines": 70,
    "is_test": true,
    "tests": [
     "SolicitacaoCard - acoes do swipe (QA J1-29)",
@@ -129375,7 +130489,7 @@
   },
   "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx": {
    "path": "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx",
-   "lines": 51,
+   "lines": 56,
    "is_test": true,
    "tests": [
     "SolicitacaoCard - triagem de pedido sem valor",
@@ -136112,6 +137226,18 @@
     "cria a ordem quando a solicitacao esta aprovada"
    ]
   },
+  "src/features/solicitacoes/anexos.ts": {
+   "path": "src/features/solicitacoes/anexos.ts",
+   "lines": 78,
+   "exports": [
+    "interface AnexoDaSolicitacao",
+    "function buscarAnexosDaSolicitacao",
+    "function nomeLegivelDoAnexo",
+    "function tamanhoLegivel",
+    "function envioLegivel",
+    "function resumoDosAnexos"
+   ]
+  },
   "src/features/solicitacoes/fluxoAprovacao.ts": {
    "path": "src/features/solicitacoes/fluxoAprovacao.ts",
    "lines": 153,
@@ -136207,6 +137333,29 @@
     "const montarEmpresas"
    ],
    "doc": "Opcoes de \"Entidade Solicitante\" e \"Gestor Responsavel\" do formulario de solicitacao, montadas a partir do que existe no banco. Antes destas funcoes o formulario oferecia listas fixas (\"Promo Supply\", \"Joao Silva\", ...) e gravava o nome escolhido no lugar do vinculo real."
+  },
+  "src/features/solicitacoes/__tests__/anexos.test.ts": {
+   "path": "src/features/solicitacoes/__tests__/anexos.test.ts",
+   "lines": 92,
+   "is_test": true,
+   "tests": [
+    "buscarAnexosDaSolicitacao",
+    "chama a RPC com o id da solicitacao",
+    "devolve as linhas da RPC",
+    "erro da RPC vira excecao, nao lista vazia",
+    "data nula com erro nulo vira lista vazia",
+    "nomeLegivelDoAnexo",
+    "tira o carimbo de Date.now() que o upload prefixa",
+    "nome sem carimbo fica como esta",
+    "tamanhoLegivel",
+    "converte bytes para unidade legivel",
+    "metadado ausente vira traco, nao ",
+    "envioLegivel",
+    "formata a data em pt-BR",
+    "valor invalido vira traco, nao ",
+    "resumoDosAnexos",
+    "concorda em numero"
+   ]
   },
   "src/features/solicitacoes/__tests__/fluxoAprovacao.test.ts": {
    "path": "src/features/solicitacoes/__tests__/fluxoAprovacao.test.ts",
@@ -136818,6 +137967,86 @@
     "rejects invalid prioridade"
    ]
   },
+  "src/features/sourcing/questionario.ts": {
+   "path": "src/features/sourcing/questionario.ts",
+   "lines": 144,
+   "exports": [
+    "type TipoDePergunta",
+    "const TIPOS_DE_PERGUNTA",
+    "function rotuloDoTipo",
+    "function tipoTemOpcoes",
+    "interface PerguntaEmEdicao",
+    "const PERGUNTA_VAZIA",
+    "const PESO_MAXIMO",
+    "function pesoValido",
+    "function opcoesDoTexto",
+    "function textoDasOpcoes",
+    "function erroDaPergunta",
+    "function linhaParaOBanco",
+    "function proximaOrdem",
+    "function somaDosPesos",
+    "function resumoDoQuestionario"
+   ],
+   "enums": [
+    {
+     "name": "TipoDePergunta",
+     "values": "text | number | single_choice | multi_choice | file | date"
+    }
+   ],
+   "params": [
+    {
+     "name": "PESO_MAXIMO",
+     "value": "999.99"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "text",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "* Este módulo tem a regra; a tela e o hook ficam ao lado."
+   ],
+   "calc_fns": [
+    {
+     "name": "pesoValido",
+     "params": "valor: unknown",
+     "body": "const n = typeof valor === 'number' ? valor : Number.parseFloat(String(valor ?? '')); if (!Number.isFinite(n) || n < 0) return 0; return Math.min(PESO_MAXIMO, Math.round(n * 100) / 100);"
+    }
+   ]
+  },
+  "src/features/sourcing/__tests__/questionario.test.ts": {
+   "path": "src/features/sourcing/__tests__/questionario.test.ts",
+   "lines": 123,
+   "is_test": true,
+   "tests": [
+    "tipos de pergunta",
+    "cobre exatamente o enum question_type do banco",
+    "so escolha unica e multipla usam lista de opcoes",
+    "tipo desconhecido aparece cru, nao como vazio",
+    "pesoValido",
+    "respeita numeric(5,2): 0..999.99 com 2 casas",
+    "opcoes",
+    "uma por linha, sem vazia nem repetida",
+    "volta do banco para o formulario",
+    "erroDaPergunta",
+    "aceita pergunta valida",
+    "recusa texto curto demais ou longo demais",
+    "escolha sem 2 opcoes nao grava",
+    "tipo sem opcoes nao aceita lista: evita jsonb que ninguem le",
+    "linhaParaOBanco",
+    "monta a linha com tenant, ordem e opcoes do tipo certo",
+    "tipo sem opcoes grava null, nao lista vazia",
+    "ajuda em branco vira null, nao string vazia",
+    "proximaOrdem",
+    "comeca em 1 e segue a maior existente",
+    "somaDosPesos e resumo",
+    "soma com 2 casas",
+    "resumo conta pergunta, obrigatoria e peso"
+   ]
+  },
   "src/hooks/approvalAprovadores.ts": {
    "path": "src/hooks/approvalAprovadores.ts",
    "lines": 19,
@@ -136854,6 +138083,49 @@
    ],
    "rule_comments": [
     "Por que a solicitacao entrou na fila sem regra de alcada nem gestor de CC. */"
+   ]
+  },
+  "src/hooks/catalogoPaginacao.ts": {
+   "path": "src/hooks/catalogoPaginacao.ts",
+   "lines": 82,
+   "exports": [
+    "const POR_PAGINA_PADRAO",
+    "const TETO_POSTGREST",
+    "const termoDeBusca",
+    "const totalDePaginas",
+    "const paginaValida",
+    "const intervaloDaPagina",
+    "const textoDaPagina",
+    "const numeroOuTraco",
+    "const precoMedioLegivel"
+   ],
+   "params": [
+    {
+     "name": "POR_PAGINA_PADRAO",
+     "value": "48"
+    },
+    {
+     "name": "TETO_POSTGREST",
+     "value": "1000"
+    }
+   ],
+   "doc": "Funcoes puras da paginacao do catalogo de produtos. Ficam fora de `useProdutos.ts` porque aquele arquivo importa o cliente do Supabase: aqui da para testar sem mock nenhum. Contexto: o PostgREST deste projeto corta toda resposta em `max_rows = 1000` (docs/contexto/supabase/project-config.md) e `publ …",
+   "calc_fns": [
+    {
+     "name": "totalDePaginas",
+     "params": "total: number, porPagina: number",
+     "body": "if (porPagina <= 0) return 1; return Math.max(1, Math.ceil(Math.max(0, total) / porPagina));"
+    },
+    {
+     "name": "paginaValida",
+     "params": "pagina: number, total: number, porPagina: number",
+     "body": "const ultima = totalDePaginas(total, porPagina); if (!Number.isFinite(pagina)) return 1; return Math.min(Math.max(1, Math.trunc(pagina)), ultima);"
+    },
+    {
+     "name": "precoMedioLegivel",
+     "params": "valor: number | null | undefined",
+     "body": ""
+    }
    ]
   },
   "src/hooks/criticalAlertsSeverity.ts": {
@@ -139869,9 +141141,11 @@
   },
   "src/hooks/useProdutos.ts": {
    "path": "src/hooks/useProdutos.ts",
-   "lines": 76,
+   "lines": 172,
    "exports": [
     "interface Produto",
+    "interface ResumoDoCatalogo",
+    "interface OpcoesDoCatalogo",
     "function useProdutos"
    ],
    "tables": [
@@ -139886,26 +141160,7 @@
    ],
    "table_cols": {
     "produtos": [
-     "ativo",
-     "categoria_id",
-     "codigo",
-     "codigo_cnae",
-     "codigo_ncm",
-     "codigo_unspsc",
-     "created_at",
-     "descricao",
-     "estoque_minimo",
-     "fornecedor_preferencial_id",
-     "id",
-     "imagem_url",
-     "nome",
-     "organization_id",
-     "preco_medio",
-     "preco_referencia",
-     "tags",
-     "ultimo_preco",
-     "unidade",
-     "updated_at"
+     "organization_id"
     ],
     "categorias": [
      "ativo",
@@ -139915,6 +141170,7 @@
     ]
    },
    "rule_comments": [
+    "sem `range`), que e o que os consumidores que usam apenas `categorias`",
     "Leitura apenas: o cadastro/edição de produto vive no PIM (Promo Gifts V4)."
    ],
    "hooks": [
@@ -140035,6 +141291,61 @@
    ],
    "temporal": [
     "const diff = (new Date(r.deliveryDate!).getTime() - new Date(r.purchaseDate).getTime()) / (1000 * 60 * 60 * 24);"
+   ]
+  },
+  "src/hooks/useQuestionarioRFx.ts": {
+   "path": "src/hooks/useQuestionarioRFx.ts",
+   "lines": 100,
+   "exports": [
+    "interface PerguntaDoRFx",
+    "const chaveDoQuestionario",
+    "function useQuestionarioRFx"
+   ],
+   "tables": [
+    {
+     "table": "sourcing_event_questions",
+     "op": "select"
+    },
+    {
+     "table": "sourcing_event_questions",
+     "op": "insert"
+    },
+    {
+     "table": "sourcing_event_questions",
+     "op": "update"
+    },
+    {
+     "table": "sourcing_event_questions",
+     "op": "delete"
+    }
+   ],
+   "table_cols": {
+    "sourcing_event_questions": [
+     "ajuda",
+     "created_at",
+     "event_id",
+     "id",
+     "obrigatoria",
+     "opcoes",
+     "ordem",
+     "pergunta",
+     "peso",
+     "type"
+    ]
+   },
+   "errors": [
+    "RFx sem identificador"
+   ],
+   "doc": "CRUD do questionário técnico de um RFx (`public.sourcing_event_questions`). A tabela tem RLS de escrita para admin/coordinator/buyer/finance dentro do grupo (`sourcing_event_questions_escrita_ordem`, PERMISSIVE ALL) e a restritiva de empresa por cima (`tenant_isolation_sourcing_event_questions`): nã …",
+   "hooks": [
+    "useQuestionarioRFx"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: chaveDoQuestionario(eventId) });"
+    }
    ]
   },
   "src/hooks/useRealPushNotifications.ts": {
@@ -141209,6 +142520,36 @@
     "le id de regra gravada por SQL/backfill",
     "descarta entrada sem identificador e lista ausente",
     "mantem a ordem das etapas"
+   ]
+  },
+  "src/hooks/__tests__/catalogoPaginacao.test.ts": {
+   "path": "src/hooks/__tests__/catalogoPaginacao.test.ts",
+   "lines": 122,
+   "is_test": true,
+   "doc": "A tela de catalogo lia `produtos` sem `.range()` contra um PostgREST com `max_rows = 1000`, e `public.produtos` tem ~8.1k linhas: a grade mostrava 1000 produtos e o card dizia que 1000 era o total. Estas funcoes sustentam a paginacao no servidor que corrigiu isso.",
+   "tests": [
+    "termoDeBusca",
+    "tira o que quebra a sintaxe do filtro ",
+    "normaliza espaco e aceita vazio",
+    "limita o tamanho do termo",
+    "totalDePaginas",
+    "conta as paginas do catalogo real",
+    "catalogo vazio ainda e uma pagina",
+    "porPagina invalido nao divide por zero",
+    "paginaValida",
+    "prende a pagina dentro do que existe",
+    "intervaloDaPagina",
+    "devolve o recorte base 0 inclusivo que o PostgREST espera",
+    "nunca pede mais do que o max_rows do PostgREST",
+    "aguenta argumento zoado",
+    "textoDaPagina",
+    "diz onde a pessoa esta dentro do total de verdade",
+    "ultima pagina incompleta nao inventa linha",
+    "sem resultado diz sem resultado",
+    "numeroOuTraco e precoMedioLegivel",
+    "ausencia de dado vira travessao, nunca zero",
+    "zero de verdade aparece como zero",
+    "formata em pt-BR"
    ]
   },
   "src/hooks/__tests__/criticalAlertsSeverity.test.ts": {
@@ -148192,7 +149533,7 @@
   },
   "src/pages/admin-telemetria/AdminTelemetria.tsx": {
    "path": "src/pages/admin-telemetria/AdminTelemetria.tsx",
-   "lines": 319,
+   "lines": 425,
    "exports": [
     "type ResumoDaSimulacao",
     "const resumoDaSimulacao",
@@ -148218,8 +149559,15 @@
    ],
    "errors": [
     "Erro ao limpar dados antigos",
+    "Escolha ao menos um cenário para simular.",
     "Falha ao executar simulação de sistema.",
     "Resposta da simulação sem o bloco "
+   ],
+   "html_constraints": [
+    {
+     "field": "simulacao-iteracoes",
+     "rules": "type=number, min=1, max=ITERACOES_MAXIMO"
+    }
    ],
    "status_values": [
     {
@@ -148236,6 +149584,46 @@
    ],
    "pagination": [
     "500"
+   ]
+  },
+  "src/pages/admin-telemetria/simulacaoHelpers.ts": {
+   "path": "src/pages/admin-telemetria/simulacaoHelpers.ts",
+   "lines": 102,
+   "exports": [
+    "interface CenarioDaSimulacao",
+    "const CENARIOS_DA_SIMULACAO",
+    "type IdDeCenario",
+    "const ITERACOES_PADRAO",
+    "const ITERACOES_MAXIMO",
+    "function iteracoesValidas",
+    "function corpoDaSimulacao",
+    "interface CustoDaSimulacao",
+    "function custoDaSimulacao",
+    "function textoDaConfirmacao",
+    "function rotuloDoBotao"
+   ],
+   "invokes": [
+    "system-simulation"
+   ],
+   "params": [
+    {
+     "name": "ITERACOES_PADRAO",
+     "value": "10"
+    },
+    {
+     "name": "ITERACOES_MAXIMO",
+     "value": "100"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "iteracoesValidas",
+     "params": "valor: unknown",
+     "body": "const n = typeof valor === \"number\" ? valor : Number.parseInt(String(valor ?? \"\"), 10); if (!Number.isFinite(n)) return ITERACOES_PADRAO; return Math.min(ITERACOES_MAXIMO, Math.max(1, Math.trunc(n)));"
+    }
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/pages/admin-telemetria/telemetriaHelpers.ts": {
@@ -148284,6 +149672,47 @@
     "resposta no formato antigo (contadores no topo) falha em vez de virar undefined na tela",
     "resposta vazia ou nula falha explicitamente",
     "summary incompleto nao quebra o card: details vira lista vazia e contadores viram 0"
+   ]
+  },
+  "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx": {
+   "path": "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx",
+   "lines": 109,
+   "is_test": true,
+   "invokes": [
+    "system-simulation"
+   ],
+   "tests": [
+    "AdminTelemetria: confirmacao antes de gastar em producao",
+    "o clique no botao NAO dispara a simulacao: abre a confirmacao",
+    "a confirmacao diz quantas chamadas e quantas sao pagas",
+    "so apos confirmar a edge e chamada, e com corpo explicito",
+    "desmarcar o cenario pago tira a chamada de IA do disparo",
+    "cancelar a confirmacao nao dispara nada",
+    "o DELETE da telemetria tambem pede confirmacao antes de apagar"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
+  "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts": {
+   "path": "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+   "lines": 83,
+   "is_test": true,
+   "tests": [
+    "iteracoesValidas",
+    "prende em 1..100 e cai no padrao quando nao e numero",
+    "corpoDaSimulacao",
+    "manda corpo explicito, para a edge nao usar os proprios 100x3",
+    "nunca deixa passar um numero de iteracoes acima do teto",
+    "custoDaSimulacao",
+    "conta as chamadas e separa as pagas (so negotiation chama modelo)",
+    "reproduz o custo do comportamento antigo: clique sem corpo = 300 chamadas, 100 pagas",
+    "textoDaConfirmacao",
+    "diz em numeros quanto o clique gasta e avisa das chamadas pagas",
+    "sem cenario pago, nao promete custo de IA",
+    "sem cenario nenhum, pede que escolha um",
+    "rotuloDoBotao",
+    "mostra o que sera disparado, nao um "
    ]
   },
   "src/pages/admin-telemetria/__tests__/telemetriaHelpers.test.ts": {
@@ -148834,7 +150263,7 @@
   },
   "src/pages/catalogo-produtos/CatalogoProdutos.tsx": {
    "path": "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
-   "lines": 337,
+   "lines": 403,
    "exports": [
     "default CatalogoProdutos"
    ],
@@ -148849,6 +150278,31 @@
      "params": "p: Produto",
      "body": "if (!p.preco_referencia || !p.ultimo_preco || p.preco_referencia === 0) return null; return ((p.ultimo_preco - p.preco_referencia) / p.preco_referencia) * 100;"
     }
+   ]
+  },
+  "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx": {
+   "path": "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
+   "lines": 149,
+   "is_test": true,
+   "params": [
+    {
+     "name": "TOTAL_NO_BANCO",
+     "value": "8100"
+    },
+    {
+     "name": "POR_PAGINA",
+     "value": "48"
+    }
+   ],
+   "doc": "Antes desta correcao a tela lia `produtos` sem `.range()` contra um PostgREST com `max_rows = 1000`, e `public.produtos` tem ~8.1k linhas: a grade mostrava 1000 produtos, a busca so achava produto do primeiro milhar (filtro era no cliente) e o card \"Total\" exibia 1000 como se fosse o catalogo inteir …",
+   "tests": [
+    "catalogo de produtos pagina no servidor",
+    "o card Total mostra o numero do banco, nao o tamanho da pagina",
+    "os outros tres cards tambem vem do resumo do banco",
+    "o rodape diz o recorte dentro do total",
+    "avancar de pagina pede a pagina seguinte ao servidor",
+    "na primeira pagina o botao de voltar fica desabilitado",
+    "a busca vai como argumento para o servidor, nao filtra no cliente"
    ]
   },
   "src/pages/catalogo-spot/CatalogoSpot.tsx": {
@@ -151617,7 +153071,7 @@
   },
   "src/pages/fornecedores/SupplierPerformance.tsx": {
    "path": "src/pages/fornecedores/SupplierPerformance.tsx",
-   "lines": 99,
+   "lines": 109,
    "exports": [
     "default SupplierPerformance"
    ]
@@ -154773,6 +156227,26 @@
     "const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));"
    ]
   },
+  "src/pages/sourcing/QuestionarioRFxTab.tsx": {
+   "path": "src/pages/sourcing/QuestionarioRFxTab.tsx",
+   "lines": 277,
+   "exports": [
+    "const QuestionarioRFxTab"
+   ],
+   "errors": [
+    "Não foi possível remover a pergunta."
+   ],
+   "html_constraints": [
+    {
+     "field": "pergunta-peso",
+     "rules": "type=number, min=0, max=PESO_MAXIMO, step=0.01"
+    }
+   ],
+   "rule_comments": [
+    "Falha de leitura nao pode virar \"nenhuma pergunta\": a tela afirmaria"
+   ],
+   "doc": "Aba \"Questionário\" do RFx. Até aqui `sourcing_event_questions` era uma tabela sem tela: `useLicitacoes.ts:411` buscava as perguntas, `:437` as devolvia em `questions`, e nenhum `.tsx` lia esse campo — o questionário técnico só podia nascer por SQL direto no banco. A RLS de escrita já existia (admin/ …"
+  },
   "src/pages/sourcing/RFxCreate.tsx": {
    "path": "src/pages/sourcing/RFxCreate.tsx",
    "lines": 803,
@@ -154907,7 +156381,7 @@
   },
   "src/pages/sourcing/RFxDetails.tsx": {
    "path": "src/pages/sourcing/RFxDetails.tsx",
-   "lines": 767,
+   "lines": 775,
    "exports": [
     "default RFxDetails"
    ],
@@ -155150,6 +156624,22 @@
     "convidar fornecedor sem email nao chama a mutation",
     "exige preco em todos os lotes e manda itens, total e convite para a mutation",
     "evento sem lotes pede o total direto"
+   ]
+  },
+  "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx": {
+   "path": "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
+   "lines": 146,
+   "is_test": true,
+   "tests": [
+    "QuestionarioRFxTab",
+    "RFx sem pergunta diz isso, em vez de aba em branco",
+    "lista a pergunta com tipo, obrigatoriedade, peso e numero de opcoes",
+    "falha de leitura nao vira ",
+    "grava uma pergunta nova com o que foi digitado",
+    "pergunta invalida nao chega ao banco: avisa e nao grava",
+    "editar abre o formulario ja preenchido e grava por update",
+    "remover pede confirmacao antes de apagar",
+    "tipo sem opcoes nao mostra o campo de opcoes"
    ]
   },
   "src/pages/sourcing/__tests__/rfxCreateAvisoSaida.test.tsx": {
@@ -167356,6 +168846,17 @@
    "path": "supabase/migrations/20261220120000_revoga_anon_em_sequences_do_public.sql",
    "lines": 171
   },
+  "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql": {
+   "path": "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql",
+   "lines": 105
+  },
+  "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql": {
+   "path": "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql",
+   "lines": 181,
+   "storage": [
+    "documentos"
+   ]
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -167930,6 +169431,34 @@
    "path": "supabase/rollbacks/20261220120000_revert_revoga_anon_em_sequences_do_public.sql",
    "lines": 38
   },
+  "supabase/rollbacks/20261220130000_revert_resumo_do_catalogo_de_produtos.sql": {
+   "path": "supabase/rollbacks/20261220130000_revert_resumo_do_catalogo_de_produtos.sql",
+   "lines": 9
+  },
+  "supabase/rollbacks/20261220140000_revert_anexos_da_solicitacao_visiveis.sql": {
+   "path": "supabase/rollbacks/20261220140000_revert_anexos_da_solicitacao_visiveis.sql",
+   "lines": 7
+  },
+  "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
+   "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+   "lines": 142,
+   "is_test": true
+  },
+  "supabase/tests/sql/anexos_da_solicitacao.test.sql": {
+   "path": "supabase/tests/sql/anexos_da_solicitacao.test.sql",
+   "lines": 123,
+   "is_test": true
+  },
+  "supabase/tests/sql/catalogo_produtos_resumo.stub.sql": {
+   "path": "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
+   "lines": 54,
+   "is_test": true
+  },
+  "supabase/tests/sql/catalogo_produtos_resumo.test.sql": {
+   "path": "supabase/tests/sql/catalogo_produtos_resumo.test.sql",
+   "lines": 92,
+   "is_test": true
+  },
   "supabase/tests/sql/compra_emitida.stub.sql": {
    "path": "supabase/tests/sql/compra_emitida.stub.sql",
    "lines": 111,
@@ -168304,10 +169833,89 @@
   }
  },
  "git": {
-  "sha": "0c210b74fbc80aa34f0fa940efeaa3ff6e55222a",
+  "sha": "5cc509b9d4b80a3c97dbcecbca2ab1d1a169c6de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "5cc509b",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(sourcing): aba de questionario tecnico do RFx, com cadastro e edicao (#1270)",
+    "files": [
+     "src/features/sourcing/__tests__/questionario.test.ts",
+     "src/features/sourcing/questionario.ts",
+     "src/hooks/useQuestionarioRFx.ts",
+     "src/pages/sourcing/QuestionarioRFxTab.tsx",
+     "src/pages/sourcing/RFxDetails.tsx",
+     "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx"
+    ]
+   },
+   {
+    "sha": "ab3a416",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(solicitacoes): anexo da solicitacao visivel para quem vai cotar (#1268)",
+    "files": [
+     "src/components/compras/SolicitacaoAnexos.tsx",
+     "src/components/compras/SolicitacaoCard.tsx",
+     "src/components/compras/__tests__/solicitacaoAnexos.test.tsx",
+     "src/components/compras/__tests__/solicitacaoCardA11y.test.tsx",
+     "src/components/compras/__tests__/solicitacaoCardBotoesDestino.test.tsx",
+     "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+     "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx",
+     "src/features/solicitacoes/__tests__/anexos.test.ts",
+     "src/features/solicitacoes/anexos.ts",
+     "supabase/migrations/20261220140000_anexos_da_solicitacao_visiveis.sql",
+     "supabase/rollbacks/20261220140000_revert_anexos_da_solicitacao_visiveis.sql",
+     "supabase/tests/sql/anexos_da_solicitacao.sh",
+     "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+     "supabase/tests/sql/anexos_da_solicitacao.test.sql"
+    ]
+   },
+   {
+    "sha": "4507a10",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(telemetria): confirmacao e corpo explicito antes de gastar em producao (#1267)",
+    "files": [
+     "src/pages/admin-telemetria/AdminTelemetria.tsx",
+     "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx",
+     "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
+     "src/pages/admin-telemetria/simulacaoHelpers.ts"
+    ]
+   },
+   {
+    "sha": "7e81fa4",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(catalogo): pagina e busca no servidor; o total vem do banco (#1266)",
+    "files": [
+     "src/hooks/__tests__/catalogoPaginacao.test.ts",
+     "src/hooks/catalogoPaginacao.ts",
+     "src/hooks/useProdutos.ts",
+     "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+     "src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx",
+     "supabase/migrations/20261220130000_resumo_do_catalogo_de_produtos.sql",
+     "supabase/rollbacks/20261220130000_revert_resumo_do_catalogo_de_produtos.sql",
+     "supabase/tests/sql/catalogo_produtos_resumo.sh",
+     "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
+     "supabase/tests/sql/catalogo_produtos_resumo.test.sql"
+    ]
+   },
+   {
+    "sha": "fb09daf",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(fornecedores): tela para o prazo de aceite por fornecedor (#1264)",
+    "files": [
+     "src/components/compras/PrazoAceiteFornecedorPanel.tsx",
+     "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
+     "src/components/compras/__tests__/prazoAceiteFornecedorPanel.test.tsx",
+     "src/components/compras/prazoAceiteFornecedor.ts",
+     "src/pages/fornecedores/SupplierPerformance.tsx"
+    ]
+   },
    {
     "sha": "0c210b7",
     "date": "2026-12-17",
@@ -168609,89 +170217,12 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "3934506",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(eventos): recebe pedido.prazo_iniciado do Champions e grava data_previsao na OC (#1239)",
-    "files": [
-     "supabase/functions/eventos-inbox/index.ts",
-     "supabase/functions/eventos-inbox/prazoIniciado.ts",
-     "supabase/functions/eventos-inbox/prazoIniciado_test.ts",
-     "supabase/migrations/20261215140000_recebe_prazo_prometido_do_champions.sql",
-     "supabase/rollbacks/20261215140000_revert_recebe_prazo_prometido_do_champions.sql",
-     "supabase/tests/sql/prazo_prometido.sh",
-     "supabase/tests/sql/prazo_prometido.stub.sql",
-     "supabase/tests/sql/prazo_prometido.test.sql"
-    ]
-   },
-   {
-    "sha": "8605be5",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(ci): rodar todas as provas SQL de banco em vez de listar uma por uma (#1230)",
-    "files": [
-     ".github/workflows/main.yml",
-     "docs/agentes/banco.md",
-     "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
-     "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
-     "supabase/tests/sql/prazo_aceite_por_fornecedor.sh",
-     "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
-     "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql"
-    ]
-   },
-   {
-    "sha": "eedd502",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "chore(acompanhamento): remove gerarEtapasEnhanced orfa e libera 9 arquivos do baseline (#1238)",
-    "files": [
-     "src/pages/acompanhamento/AcompanhamentoHelpers.ts"
-    ]
-   },
-   {
-    "sha": "8e15e38",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "feat(os): solicitacao de compra passa a levar a personalizacao do item (#1237)",
-    "files": [
-     "supabase/functions/receive-os-sync/mapping.test.ts",
-     "supabase/functions/receive-os-sync/mapping.ts"
-    ]
-   },
-   {
-    "sha": "46bce9c",
-    "date": "2026-12-15",
-    "author": "adm01-debug",
-    "subject": "fix(triagem): recusa triagem incompleta e nao aprova mais a OC (resgate do #1219) (#1231)",
-    "files": [
-     "src/components/pedidos/TriagemRecebimentoCard.tsx",
-     "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
-     "src/features/pedidos/hooks/usePedidos.ts",
-     "src/pages/admin/__tests__/alertRunbooks.test.ts",
-     "src/pages/admin/alertRunbooks.ts",
-     "src/pages/pedidos/PedidoDetailsDialog.tsx",
-     "supabase/functions/eventos-inbox/index.ts",
-     "supabase/functions/eventos-inbox/triagemOk.ts",
-     "supabase/functions/eventos-inbox/triagemOk_test.ts",
-     "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
-     "supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql",
-     "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
-     "supabase/tests/sql/triagem_ok.sh",
-     "supabase/tests/sql/triagem_ok.stub.sql",
-     "supabase/tests/sql/triagem_ok.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/functions/eventos-inbox/index.ts",
-    4
-   ],
-   [
-    "supabase/tests/sql/triagem_ok.sh",
-    3
+    "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
+    2
    ],
    [
     "src/pages/acompanhamento/Acompanhamento.tsx",
@@ -168734,35 +170265,39 @@
     2
    ],
    [
+    "supabase/tests/sql/triagem_ok.sh",
+    2
+   ],
+   [
     "src/integrations/supabase/types.ts",
     2
    ],
    [
-    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "supabase/functions/eventos-inbox/index.ts",
     2
    ],
    [
-    "supabase/migrations/20261220120000_revoga_anon_em_sequences_do_public.sql",
+    "src/features/sourcing/__tests__/questionario.test.ts",
     1
    ],
    [
-    "supabase/rollbacks/20261220120000_revert_revoga_anon_em_sequences_do_public.sql",
+    "src/features/sourcing/questionario.ts",
     1
    ],
    [
-    "supabase/tests/sql/revoga_anon_sequences.sh",
+    "src/hooks/useQuestionarioRFx.ts",
     1
    ],
    [
-    "supabase/tests/sql/revoga_anon_sequences.stub.sql",
+    "src/pages/sourcing/QuestionarioRFxTab.tsx",
     1
    ],
    [
-    "supabase/tests/sql/revoga_anon_sequences.test.sql",
+    "src/pages/sourcing/RFxDetails.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useFornecedoresParaConvite.statusAtivo.test.tsx",
+    "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx",
     1
    ]
   ]

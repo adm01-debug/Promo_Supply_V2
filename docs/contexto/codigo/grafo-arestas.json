@@ -643,6 +643,17 @@
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/compras/PrazoAceiteFornecedorPanel.tsx": [
+   "src/components/compras/prazoAceiteFornecedor.ts",
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/table.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/utils.ts"
+  ],
   "src/components/compras/PriceComparator.tsx": [
    "src/components/compras/StrategicQuoteTable.tsx",
    "src/components/compras/price-comparator/priceComparatorHelpers.ts",
@@ -763,7 +774,15 @@
    "src/lib/feedbackToast.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/compras/SolicitacaoAnexos.tsx": [
+   "src/components/ui/button.tsx",
+   "src/features/solicitacoes/anexos.ts",
+   "src/lib/feedbackToast.ts",
+   "src/lib/logger.ts",
+   "src/lib/storageFiles.ts"
+  ],
   "src/components/compras/SolicitacaoCard.tsx": [
+   "src/components/compras/SolicitacaoAnexos.tsx",
    "src/components/compras/StatusTimeline.tsx",
    "src/components/mobile/SwipeableListItem.tsx",
    "src/components/ui/badge.tsx",
@@ -2142,6 +2161,9 @@
   "src/features/pedidos/statusTransitions.ts": [
    "src/lib/statusTransitionsBanco.ts"
   ],
+  "src/features/solicitacoes/anexos.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
   "src/features/solicitacoes/hooks/useFluxosAprovacao.ts": [
    "src/features/solicitacoes/fluxoAprovacao.ts",
    "src/integrations/supabase/client.ts"
@@ -2447,11 +2469,18 @@
   ],
   "src/hooks/useProdutos.ts": [
    "src/features/auth/index.ts",
+   "src/hooks/catalogoPaginacao.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/usePurchaseHistory.ts": [
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useQuestionarioRFx.ts": [
+   "src/features/auth/index.ts",
+   "src/features/sourcing/questionario.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/tenant.ts"
   ],
   "src/hooks/useRealPushNotifications.ts": [
    "src/features/auth/index.ts",
@@ -2690,10 +2719,14 @@
    "src/components/admin/telemetry/AppLogsView.tsx",
    "src/components/admin/telemetry/SystemAlertsView.tsx",
    "src/components/admin/telemetry/TelemetryCharts.tsx",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/calendar.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
    "src/components/ui/popover.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/skeleton.tsx",
@@ -2701,6 +2734,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
+   "src/pages/admin-telemetria/simulacaoHelpers.ts",
    "src/pages/admin-telemetria/telemetriaHelpers.ts"
   ],
   "src/pages/admin-telemetria/telemetriaHelpers.ts": [
@@ -3149,6 +3183,7 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
+   "src/hooks/catalogoPaginacao.ts",
    "src/hooks/useProdutos.ts",
    "src/lib/utils.ts"
   ],
@@ -3653,6 +3688,7 @@
    "src/pages/fornecedores/fornecedorHelpers.ts"
   ],
   "src/pages/fornecedores/SupplierPerformance.tsx": [
+   "src/components/compras/PrazoAceiteFornecedorPanel.tsx",
    "src/components/compras/RiskHeatMap.tsx",
    "src/components/compras/SupplierAlertsPanel.tsx",
    "src/components/compras/SupplierRankingPanel.tsx",
@@ -4201,6 +4237,22 @@
    "src/hooks/useSourcingWorkflow.ts",
    "src/lib/utils.ts"
   ],
+  "src/pages/sourcing/QuestionarioRFxTab.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/features/sourcing/questionario.ts",
+   "src/hooks/useQuestionarioRFx.ts",
+   "src/lib/feedbackToast.ts",
+   "src/lib/logger.ts"
+  ],
   "src/pages/sourcing/RFxCreate.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4230,6 +4282,7 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useLicitacoes.ts",
    "src/hooks/useSourcingWorkflow.ts",
+   "src/pages/sourcing/QuestionarioRFxTab.tsx",
    "src/pages/sourcing/RegistrarPropostaDialog.tsx"
   ],
   "src/pages/sourcing/RegistrarPropostaDialog.tsx": [

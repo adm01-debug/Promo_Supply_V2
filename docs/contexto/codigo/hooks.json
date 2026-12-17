@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 111,
+ "total": 112,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -292,7 +292,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 114,
+   "usado_por": 115,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -2127,7 +2127,7 @@
    "hooks_exportados": [
     "useProdutos"
    ],
-   "linhas": 76,
+   "linhas": 172,
    "dominio": "hooks",
    "tabelas": [
     "categorias",
@@ -2186,6 +2186,31 @@
     "src/pages/historico/drilldownFilter.ts"
    ],
    "coberto_por_testes": 7
+  },
+  {
+   "arquivo": "src/hooks/useQuestionarioRFx.ts",
+   "hooks_exportados": [
+    "useQuestionarioRFx"
+   ],
+   "linhas": 100,
+   "dominio": "hooks",
+   "tabelas": [
+    "sourcing_event_questions"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/sourcing/QuestionarioRFxTab.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useRealPushNotifications.ts",

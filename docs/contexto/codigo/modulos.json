@@ -474,15 +474,15 @@
   },
   {
    "modulo": "components/compras",
-   "arquivos": 115,
-   "testes": 76,
-   "linhas": 29894,
+   "arquivos": 118,
+   "testes": 79,
+   "linhas": 30328,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
    ],
    "rotas_http": [],
-   "componentes": 94,
+   "componentes": 96,
    "hooks_locais": [
     "useAccessibility",
     "useAccountFilters",
@@ -656,6 +656,7 @@
     "pedido_ocorrencias",
     "pedidos",
     "penalty_escalation_config",
+    "prazo_aceite_por_fornecedor",
     "produto_fornecedores",
     "produto_personalizacoes",
     "produtos",
@@ -747,6 +748,7 @@
      "pedido_itens",
      "pedidos",
      "penalty_escalation_config",
+     "prazo_aceite_por_fornecedor",
      "produto_fornecedores",
      "produtos",
      "profiles",
@@ -2706,9 +2708,9 @@
   },
   {
    "modulo": "features/solicitacoes",
-   "arquivos": 8,
-   "testes": 14,
-   "linhas": 989,
+   "arquivos": 9,
+   "testes": 15,
+   "linhas": 1067,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2816,10 +2818,41 @@
    ]
   },
   {
+   "modulo": "features/sourcing",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 144,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "hooks",
+    "pages/sourcing"
+   ],
+   "depende_de_modulos": [],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "hooks",
-   "arquivos": 82,
+   "arquivos": 84,
    "testes": 0,
-   "linhas": 15530,
+   "linhas": 15808,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2886,6 +2919,7 @@
     "useProdutos",
     "usePullToRefresh",
     "usePurchaseHistory",
+    "useQuestionarioRFx",
     "useRealPushNotifications",
     "useRealtimeSubscription",
     "useRecentlyViewed",
@@ -2998,6 +3032,7 @@
     "useProdutoPersonalizacoes",
     "useProdutos",
     "usePurchaseHistory",
+    "useQuestionarioRFx",
     "useRealPushNotifications",
     "useRealtimeSubscription",
     "useRecentlyViewed",
@@ -3316,6 +3351,7 @@
     "features/auth",
     "features/empresas",
     "features/solicitacoes",
+    "features/sourcing",
     "integrations/supabase",
     "lib",
     "pages/aprovacoes",
@@ -3337,7 +3373,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 77,
+   "testes": 78,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -4298,9 +4334,9 @@
   },
   {
    "modulo": "pages/admin-telemetria",
-   "arquivos": 2,
-   "testes": 2,
-   "linhas": 472,
+   "arquivos": 3,
+   "testes": 4,
+   "linhas": 680,
    "itens_menu": [
     "Telemetria"
    ],
@@ -4692,8 +4728,8 @@
   {
    "modulo": "pages/catalogo-produtos",
    "arquivos": 1,
-   "testes": 0,
-   "linhas": 337,
+   "testes": 1,
+   "linhas": 403,
    "itens_menu": [
     "Catálogo"
    ],
@@ -5737,7 +5773,7 @@
    "modulo": "pages/fornecedores",
    "arquivos": 3,
    "testes": 1,
-   "linhas": 643,
+   "linhas": 653,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5783,6 +5819,7 @@
     "fornecedores",
     "pagamentos",
     "pedidos",
+    "prazo_aceite_por_fornecedor",
     "produto_fornecedores",
     "produtos",
     "profiles",
@@ -7375,13 +7412,13 @@
   },
   {
    "modulo": "pages/sourcing",
-   "arquivos": 5,
-   "testes": 5,
-   "linhas": 2393,
+   "arquivos": 6,
+   "testes": 6,
+   "linhas": 2678,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 5,
+   "componentes": 6,
    "hooks_locais": [
     "useAuctionBids",
     "useAuth",
@@ -7392,6 +7429,7 @@
     "useLicitacaoLances",
     "useLicitacaoPropostas",
     "useLicitacoes",
+    "useQuestionarioRFx",
     "useSourcingEventDetails",
     "useSourcingEvents",
     "useSourcingWorkflow"
@@ -7458,6 +7496,7 @@
    "depende_de_modulos": [
     "components/ui",
     "features/auth",
+    "features/sourcing",
     "hooks",
     "integrations/supabase",
     "lib"
@@ -7634,6 +7673,7 @@
     "useProdutos",
     "usePullToRefresh",
     "usePurchaseHistory",
+    "useQuestionarioRFx",
     "useRealPushNotifications",
     "useRealtimeSubscription",
     "useRecentlyViewed",
@@ -7786,6 +7826,7 @@
     "pedidos",
     "penalty_escalation_config",
     "permissions",
+    "prazo_aceite_por_fornecedor",
     "produto_fornecedores",
     "produto_personalizacoes",
     "produtos",

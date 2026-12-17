@@ -8,12 +8,12 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (222)",
-   "src/pages (109)",
+   "src/components (224)",
+   "src/pages (110)",
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (78)",
+   "src/hooks (79)",
    "src/features (15)",
    "src/components (9)"
   ],
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (465)",
+   "co-localizado (__tests__) (475)",
    "outro (68)",
    "co-localizado (*.test) (63)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (367)"
+  ".tsx (370)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "security(db): revoga anon nas sequences de public e fecha o privilegio padrao (#1263)",
-   "fix(sourcing): so fornecedor ativo entra na lista de convite de RFx (#1265)",
-   "perf(rls): embrulha auth.* em subselect nas policies de public (#1259)",
-   "feat(filtros): tela para os filtros salvos do usuario (#1261)",
-   "perf(db): indices nas FKs sem indice e comentario nas 9 tabelas service_role-only (#1260)"
+   "feat(sourcing): aba de questionario tecnico do RFx, com cadastro e edicao (#1270)",
+   "feat(solicitacoes): anexo da solicitacao visivel para quem vai cotar (#1268)",
+   "fix(telemetria): confirmacao e corpo explicito antes de gastar em producao (#1267)",
+   "fix(catalogo): pagina e busca no servidor; o total vem do banco (#1266)",
+   "feat(fornecedores): tela para o prazo de aceite por fornecedor (#1264)"
   ]
  },
  "pr_template": null,

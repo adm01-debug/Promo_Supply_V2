@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 533,
+ "migrations": 535,
  "seeds": [],
  "avisos": [
   "84 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -208,6 +208,7 @@
   "auto_update_supplier_score_on_delivery",
   "calc_checklist_overall_score",
   "calculate_cotacao_scores",
+  "catalogo_produtos_resumo",
   "check_budget_availability",
   "check_login_access",
   "check_rate_limit",
@@ -355,6 +356,7 @@
   "signature_requests_touch",
   "simulate_scan_sla_loop",
   "sla_minutos_do_job",
+  "solicitacao_anexos",
   "solicitacao_retem_orcamento",
   "solicitar_pagamento_pedido",
   "somente_digitos",
@@ -14598,6 +14600,11 @@
      "unico": false
     },
     {
+     "nome": "idx_produtos_org_nome",
+     "colunas": "organization_id, nome",
+     "unico": false
+    },
+    {
      "nome": "idx_produtos_unspsc",
      "colunas": "codigo_unspsc",
      "unico": false
@@ -18476,7 +18483,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -19905,6 +19912,12 @@
     {
      "nome": "storage_tenant_admin_delete",
      "comando": "delete",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "storage_tenant_comprador_select_solicitacoes",
+     "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
     },

@@ -876,7 +876,7 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [],
-   "arquivos_puxados": 24
+   "arquivos_puxados": 29
   },
   {
    "protegida": true,
@@ -1329,7 +1329,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 36
+   "arquivos_puxados": 37
   },
   {
    "protegida": true,
@@ -1853,7 +1853,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 35
   },
   {
    "protegida": true,
@@ -2682,7 +2682,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 135
+   "arquivos_puxados": 138
   },
   {
    "protegida": true,
