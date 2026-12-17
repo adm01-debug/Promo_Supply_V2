@@ -1,5 +1,5 @@
 import { useState, useMemo, useCallback } from "react";
-import { Trophy, Check, AlertTriangle, Truck, Settings2, Sparkles, MessageSquare, ArrowUpRight, ArrowDownRight, TrendingDown, Clock, Pencil, Trash2 } from "lucide-react";
+import { Trophy, Check, AlertTriangle, Truck, Settings2, Sparkles, MessageSquare, ArrowUpRight, ArrowDownRight, TrendingDown, Clock, Pencil, Trash2, ThumbsDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn, formatCurrency } from '@/lib/utils';
 import {
@@ -47,6 +47,10 @@ interface RankingCotacoesProps {
   acoes?: {
     onEditar: (id: string) => void;
     onExcluir: (id: string) => void;
+    /** Abre a recusa da proposta. Sem ele o botao Recusar nao aparece. */
+    onRecusar?: (id: string) => void;
+    /** Por que nao da para recusar, ou null. Cai no mesmo bloqueio de Editar quando ausente. */
+    motivoBloqueioRecusa?: (id: string) => string | null;
     /** Motivo que impede editar/excluir a cotacao, ou `null` se pode. */
     motivoBloqueio: (id: string) => string | null;
   };
@@ -384,6 +388,23 @@ export const RankingCotacoes = ({ cotacoes, quantidade, onSelecionar, selecionad
                             <Pencil className="w-3.5 h-3.5 mr-1.5" />
                             Editar
                           </Button>
+                          {acoes.onRecusar && (() => {
+                            const bloqueioRecusa = acoes.motivoBloqueioRecusa?.(cotacao.id) ?? bloqueio;
+                            return (
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                disabled={Boolean(bloqueioRecusa)}
+                                title={bloqueioRecusa ?? 'Recusar proposta'}
+                                aria-label={`Recusar cotação de ${cotacao.fornecedor}`}
+                                onClick={() => acoes.onRecusar?.(cotacao.id)}
+                                className="h-9 px-3 rounded-xl border-amber-500/30 bg-amber-500/5 text-amber-300 hover:bg-amber-500/10 text-[10px] font-black uppercase tracking-widest"
+                              >
+                                <ThumbsDown className="w-3.5 h-3.5 mr-1.5" />
+                                Recusar
+                              </Button>
+                            );
+                          })()}
                           <Button
                             variant="outline"
                             size="sm"
