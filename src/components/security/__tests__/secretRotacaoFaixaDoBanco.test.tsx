@@ -7,7 +7,7 @@ import React from 'react';
 // O formulario aceitava 1 dia (min={1}) e o erro so aparecia depois, cru do
 // Postgres, com o INSERT ja recusado. Aqui provamos que a tela barra antes.
 
-const insert = vi.fn(() => Promise.resolve({ error: null }));
+const insert = vi.fn((_payload: unknown) => Promise.resolve({ error: null }));
 
 vi.mock('@/lib/feedbackToast', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock('@/integrations/supabase/client', () => ({
