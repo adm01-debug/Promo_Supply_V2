@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/features/auth";
 import { usePedidoOcorrencias, type OcorrenciaFornecedor } from "@/hooks/usePedidoOcorrencias";
+import { camposDaOcorrencia, referenciasDaOcorrencia } from "./detalhesDaOcorrencia";
 
 function LinhaOcorrencia({
   ocorrencia,
@@ -22,6 +23,8 @@ function LinhaOcorrencia({
 }) {
   const [resolucao, setResolucao] = useState("");
   const aberta = ocorrencia.resolvida_em === null;
+  const referencias = referenciasDaOcorrencia(ocorrencia);
+  const campos = camposDaOcorrencia(ocorrencia.detalhes);
 
   return (
     <li className="space-y-3 rounded-2xl border border-white/5 bg-white/[0.02] p-4" data-testid="ocorrencia-linha">
@@ -44,6 +47,31 @@ function LinhaOcorrencia({
           {aberta ? "Aberta · saldo retido" : "Encerrada"}
         </Badge>
       </div>
+
+      {referencias.length > 0 && (
+        <dl className="flex flex-wrap gap-x-6 gap-y-1" data-testid={`ocorrencia-referencias-${ocorrencia.id}`}>
+          {referencias.map((r) => (
+            <div key={r.chave} className="text-xs">
+              <dt className="inline text-muted-foreground">{r.rotulo}: </dt>
+              <dd className="inline font-mono text-zinc-300">{r.valor}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {campos.length > 0 && (
+        <div className="space-y-1" data-testid={`ocorrencia-detalhes-${ocorrencia.id}`}>
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">O que o Estoki apontou</p>
+          <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+            {campos.map((c) => (
+              <div key={c.chave} className="text-xs">
+                <dt className="inline text-muted-foreground">{c.rotulo}: </dt>
+                <dd className="inline text-zinc-200">{c.valor}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
 
       {aberta && podeEncerrar && (
         <div className="space-y-2">
