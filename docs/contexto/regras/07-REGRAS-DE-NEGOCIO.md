@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `131901a4a5` · branch `main` · 2026-12-17 10:04 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e7678b477d` · branch `main` · 2026-12-17 13:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1141,6 +1141,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `aceito` | escreve | `src/pages/recompra/RecompraInteligente.tsx` |
 | `status` | `active` | compara, escreve, filtra | `src/components/compras/ContractDetailsModal.tsx`<br>`src/hooks/useExecutiveDashboardData.ts`<br>`src/pages/contratos/Contratos.tsx`<br>`src/pages/portal-fornecedor/PortalFornecedor.tsx`<br>`supabase/functions/check-expiry-alerts/contractExpiry_test.ts`<br>… +2 |
 | `status` | `agendado` | compara | `src/components/pagamentos/PagamentoMobileCard.tsx`<br>`src/lib/pedidoPagamento.ts`<br>`src/pages/pagamentos/Pagamentos.tsx` |
+| `status` | `analisando` | escreve | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | `status` | `applied` | compara, escreve, filtra | `src/components/compras/contract/ContractPenaltiesTab.tsx`<br>`src/components/compras/contract/contractPenaltyActions.ts`<br>`supabase/functions/generate-contract-pdf/index.ts` |
 | `status` | `approved` | compara, escreve | `src/components/security/PasswordResetRequestsPanel.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/pages/aprovacoes/aprovacoesData.ts`<br>… +1 |
 | `status` | `aprovada` | compara, escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/pedidos/hooks/usePedidos.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>… +7 |
@@ -1305,8 +1306,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `envio_status` | `aguardando_arquivo` | compara, escreve | `src/components/pedidos/ComprovantesPagamentoPedido.tsx`<br>`supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts` |
 | `envio_status` | `enviado` | compara | `src/components/pedidos/ComprovantesPagamentoPedido.tsx` |
 | `envio_status` | `pendente_envio` | compara | `src/components/pedidos/ComprovantesPagamentoPedido.tsx` |
-| `step` | `enroll` | compara | `src/components/security/MFASettings.tsx` |
-| … +29 linhas — lista completa em `context.json` | | | |
+| … +30 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2531,6 +2531,7 @@ _nenhum item encontrado_
 | `LIMITE_LANCAMENTOS` | `100` | `src/pages/configuracoes/ExtratoCentroCustoDialog.tsx` |
 | `STATUS_COTACAO_EXPIRADA` | `'expirada'` | `src/pages/cotacao/cotacaoHelpers.ts` |
 | `STATUS_COTACAO_REJEITADA` | `'rejeitada'` | `src/pages/cotacao/cotacaoHelpers.ts` |
+| `STATUS_COTACAO_ANALISANDO` | `'analisando'` | `src/pages/cotacao/cotacaoHelpers.ts` |
 | `MOTIVO_RECUSA_MINIMO` | `10` | `src/pages/cotacao/cotacaoHelpers.ts` |
 | `DIAS_VALIDADE_RENOVACAO` | `7` | `src/pages/cotacao/cotacaoHelpers.ts` |
 | `FOLLOW_UP_DEDUPE_HOURS` | `24` | `src/pages/cotacao/followUpManual.ts` |
@@ -2689,8 +2690,7 @@ _nenhum item encontrado_
 | `LANG` | `"PT"` | `supabase/functions/spot-api/index.ts` |
 | `REQUEST_TIMEOUT_MS` | `120_000` | `supabase/functions/spot-api/index.ts` |
 | `UPSERT_BATCH` | `500` | `supabase/functions/spot-api/index.ts` |
-| `SESSION_TTL_MS` | `23 * 60 * 60 * 1000` | `supabase/functions/spot-api/index.ts` |
-| … +9 linhas — lista completa em `context.json` | | |
+| … +10 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3354,6 +3354,7 @@ _nenhum item encontrado_
 | Cotação expirada: renove a validade com o fornecedor antes de selecionar. | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Erro ao adicionar cotação:  | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Erro ao atualizar:  | `src/features/cotacoes/hooks/useCotacoes.ts` |
+| Erro ao marcar em análise:  | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Erro ao reabrir:  | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Erro ao recusar:  | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Erro ao selecionar:  | `src/features/cotacoes/hooks/useCotacoes.ts` |
@@ -3408,8 +3409,7 @@ _nenhum item encontrado_
 | Etapa rejeitada, mas a solicitação não foi marcada como rejeitada: você não tem permissão para alterar esta solicitação. | `src/hooks/useApprovalWorkflow.ts` |
 | Regra de alcada encontrada, mas sem aprovador designado. A solicitacao ficou pendente em Aprovacoes ate a regra ser corrigida. | `src/hooks/useApprovalWorkflow.ts` |
 | Rejeição não gravada: você não tem permissão para rejeitar esta etapa. | `src/hooks/useApprovalWorkflow.ts` |
-| Segregação de funções: a solicitação não pode ser aprovada por quem a criou. | `src/hooks/useApprovalWorkflow.ts` |
-| … +578 linhas — lista completa em `context.json` | |
+| … +579 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3455,7 +3455,7 @@ _nenhum item encontrado_
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `admin` | `supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql` |
 
-## K. Testes como especificação (6353 testes em 570 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6375 testes em 573 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3679,6 +3679,7 @@ _nenhum item encontrado_
 | `src/lib/__tests__/realtime.test.ts` | 9 | padrao antigo (controle) · supabase.channel com nome fixo quebra na segunda montagem · abrirCanalPostgres · nao reaproveita canal ja inscrito ao montar duas vezes … |
 | `src/pages/admin/__tests__/CambioCotacoes.test.tsx` | 9 | CambioCotacoes · estado vazio: sem moedas avisa e bloqueia o cadastro · estado vazio de cotacoes explica que nao ha conversao · lista cotacoes com data e taxa formatadas … |
 | `src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts` | 9 | valorHistoricoLabel · traduz o codigo de pagamento gravado como texto · junta as linhas do status logistico e nao inventa valor para vazio · rotulos … |
+| `src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts` | 9 | motivoBloqueioAnalise · libera a cotação pendente e solta · trata status ausente como pendente · avisa que já está em análise em vez de repetir a gravação … |
 | `src/pages/dashboard/__tests__/ComprasDashboard.vencimento.test.tsx` | 9 | ComprasDashboard — vencimento das urgências · roda no fuso do Brasil (pré-condição do teste) · data_necessidade  · ComprasDashboard — distribuição de SLA … |
 | `src/pages/estoque/__tests__/movimentacaoEstoque.test.ts` | 9 | movimentacaoEstoque - acerto de inventario (tipo  · os tipos manuais cabem no CHECK da tabela · separa ajuste de inventario de entrada/saida na referencia · entrada e saida continuam exigindo quantidade positiva … |
 | `src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx` | 9 | Pedidos - falha de carga nao vira lista vazia (QA 250) · mostra o erro da consulta e o botao de nova tentativa no lugar da lista · o botao de nova tentativa chama o refetch do hook · sem erro a lista renderiza normalmente … |
@@ -3746,6 +3747,7 @@ _nenhum item encontrado_
 | `src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx` | 7 | AdminTelemetria: confirmacao antes de gastar em producao · o clique no botao NAO dispara a simulacao: abre a confirmacao · a confirmacao diz quantas chamadas e quantas sao pagas · so apos confirmar a edge e chamada, e com corpo explicito … |
 | `src/pages/catalogo-produtos/__tests__/catalogoPaginado.test.tsx` | 7 | catalogo de produtos pagina no servidor · o card Total mostra o numero do banco, nao o tamanho da pagina · os outros tres cards tambem vem do resumo do banco · o rodape diz o recorte dentro do total … |
 | `src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx` | 7 | ConfiguracoesCentroCusto · codigo unico por empresa · barra o codigo ja usado na mesma empresa e diz qual centro de custo o usa · nao barra o mesmo codigo quando ele pertence a outra empresa do grupo · a edicao nao se auto-bloqueia pelo proprio codigo e filtra pelo tenant do registro … |
+| `src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx` | 7 | marcar cotacao em analise pela tela · nao grava antes de confirmar · a confirmacao diz que nao volta para pendente · confirmar grava com o id da cotacao e fecha … |
 | `src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx` | 7 | CotacoesRejeitadasPanel · sem recusada nao ocupa espaco na tela · mostra o motivo gravado da recusa · diz quando a recusa veio sem motivo, em vez de mostrar vazio … |
 | `src/pages/documentos/__tests__/limiteArquivoFiscal.test.ts` | 7 | limite de tamanho da nota fiscal (J7-24) · aceita arquivo exatamente no limite da edge · recusa um byte acima do limite · recusa PDF de 40 MB e diz o tamanho e o limite … |
 | `src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx` | 7 | GestaoEstoque - acerto de inventario pela tela (tipo  · o formulario oferece Ajuste junto de Entrada e Saida · ajuste de falta grava quantidade negativa com tipo  · mostra para onde o saldo vai antes de gravar o ajuste … |
@@ -3757,9 +3759,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/cors-allowlist.test.ts` | 7 | sem ALLOWED_ORIGINS nenhuma origem remota recebe Allow-Origin · sem ALLOWED_ORIGINS o dev local continua passando · ALLOWED_ORIGINS exata: origem da lista passa, outra e bloqueada · curinga *.dominio casa subdominio e NAO casa sufixo sem o ponto … |
 | `supabase/functions/_shared/security.timing.test.ts` | 7 | timingSafeEqualStr: iguais, diferentes e comprimentos distintos · verifyCronSecret aceita so o CRON_SECRET exato · verifyCronSecret sem CRON_SECRET aceita a service role key exata · verifyCronSecret sem nenhum segredo configurado e fail-closed … |
 | `src/components/compras/__tests__/contractFornecedorId.test.tsx` | 6 | ContractModal grava o fornecedor do cadastro · oferece so os fornecedores ativos, com id real e sem sufixo de status · sem fornecedor escolhido nao salva e avisa · salva supplier_id com o id do cadastro e supplier_name como copia congelada … |
-| `src/components/compras/__tests__/digitalSignatureFachada.test.tsx` | 6 | DigitalSignature — fachada removida · nao afirma validade juridica em lugar nenhum da tela · nao exibe contagem de pendencias no botao do header · nao lista nenhuma solicitacao inventada … |
-| `src/components/compras/__tests__/formulariosRotulos2.test.tsx` | 6 | Campos de formulario com nome acessivel (etapa 238) · o modal de rejeicao associa o rotulo ao motivo · o modal de detalhes associa o rotulo ao comentario · o cadastro de fornecedor nomeia os campos, inclusive os dois selects e os ramos … |
-| … +270 linhas — lista completa em `context.json` | | |
+| … +273 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4105,6 +4105,6 @@ _nenhum item encontrado_
 | Campos de valor que importam para o negocio, na ordem em que a tela mostra. */ | `src/pages/compliance/budgetAudit.ts` |
 | campo que nao mudou nao entra -- a tela nao deve inventar linha de mudanca. | `src/pages/compliance/budgetAudit.ts` |
 | deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu. | `src/pages/cotacao/Cotacao.tsx` |
+| marcarEmAnalise ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
 | rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
-| a oferta era parcial (saldo/lote minimo) e o comparativo passava | `src/pages/cotacao/Cotacao.tsx` |
-| … +256 linhas — lista completa em `context.json` | |
+| … +257 linhas — lista completa em `context.json` | |

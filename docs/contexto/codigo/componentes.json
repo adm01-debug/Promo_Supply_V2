@@ -1522,7 +1522,7 @@
     "RankingCotacoes"
    ],
    "export_default": null,
-   "linhas": 498,
+   "linhas": 534,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -5384,7 +5384,7 @@
     "ResumoFollowUpCotacao"
    ],
    "export_default": "Cotacao",
-   "linhas": 888,
+   "linhas": 950,
    "dominio": "pages/cotacao",
    "hooks_locais": [
     "useAuth",

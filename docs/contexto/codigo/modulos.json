@@ -475,8 +475,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 120,
-   "testes": 82,
-   "linhas": 30869,
+   "testes": 83,
+   "linhas": 30905,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -2172,7 +2172,7 @@
    "modulo": "features/cotacoes",
    "arquivos": 3,
    "testes": 3,
-   "linhas": 422,
+   "linhas": 465,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5205,8 +5205,8 @@
   {
    "modulo": "pages/cotacao",
    "arquivos": 6,
-   "testes": 12,
-   "linhas": 1777,
+   "testes": 14,
+   "linhas": 1866,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

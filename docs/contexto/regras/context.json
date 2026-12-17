@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "131901a4a5d96feea514435db0bd46fda2296f3a",
+  "sha": "e7678b477dca1c7e265ee2cc1b4f8b71995fb61e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-17 10:04 UTC",
-  "files_total": 2405,
-  "code_files": 2195,
-  "code_lines": 349180,
+  "generated_at": "2026-12-17 13:30 UTC",
+  "files_total": 2408,
+  "code_files": 2198,
+  "code_lines": 349693,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "1c66ccc464762a04",
+ "facts_hash": "7f305ada7d6ee3df",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -285,9 +285,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 748,
+   ".ts": 749,
    ".sql": 715,
-   ".tsx": 650,
+   ".tsx": 652,
    ".mjs": 74,
    ".py": 5,
    ".js": 3
@@ -40819,7 +40819,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 428,
+  "components_count": 429,
   "hooks": [
    {
     "name": "useContacts",
@@ -42066,8 +42066,8 @@
   },
   {
    "module": "src/components",
-   "files": 388,
-   "lines": 67151,
+   "files": 389,
+   "lines": 67299,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -42389,7 +42389,7 @@
   {
    "module": "src/features/cotacoes",
    "files": 6,
-   "lines": 936,
+   "lines": 979,
    "tables": [
     "cotacoes",
     "pedidos",
@@ -43203,8 +43203,8 @@
   },
   {
    "module": "src/pages",
-   "files": 343,
-   "lines": 67702,
+   "files": 345,
+   "lines": 68024,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -50690,6 +50690,10 @@
    },
    {
     "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "msg": "Erro ao marcar em análise: "
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
     "msg": "Erro ao reabrir: "
    },
    {
@@ -54571,6 +54575,10 @@
    {
     "file": "src/pages/cotacao/Cotacao.tsx",
     "text": "deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu."
+   },
+   {
+    "file": "src/pages/cotacao/Cotacao.tsx",
+    "text": "marcarEmAnalise ja avisa erro/permissao; so fecha quando o banco gravou."
    },
    {
     "file": "src/pages/cotacao/Cotacao.tsx",
@@ -63395,6 +63403,11 @@
    },
    {
     "file": "src/pages/cotacao/cotacaoHelpers.ts",
+    "name": "STATUS_COTACAO_ANALISANDO",
+    "value": "'analisando'"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoHelpers.ts",
     "name": "MOTIVO_RECUSA_MINIMO",
     "value": "10"
    },
@@ -66552,6 +66565,24 @@
     "file": "src/features/cotacoes/hooks/useCotacoes.ts",
     "field": "status",
     "value": "rejeitada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "field": "status",
+    "value": "analisando",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "field": "status",
+    "value": "analisando",
     "kind": "escreve"
    },
    {
@@ -76753,6 +76784,30 @@
    {
     "file": "src/components/compras/__tests__/produtoPersonalizacoes.test.tsx",
     "name": "normaliza jsonb do PIM sem quebrar com formato inesperado"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx",
+    "name": "RankingCotacoes - marcar em análise"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx",
+    "name": "sem onAnalisar o botão não aparece"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx",
+    "name": "chama onAnalisar com o id da linha"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx",
+    "name": "bloqueio próprio da análise desabilita só esse botão e explica o porquê"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx",
+    "name": "sem motivoBloqueioAnalise cai no bloqueio geral de Editar/Excluir"
+   },
+   {
+    "file": "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx",
+    "name": "mostra o selo "
    },
    {
     "file": "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
@@ -91837,6 +91892,70 @@
    {
     "file": "src/pages/cotacao/__tests__/cotacaoComparadores.test.ts",
     "name": "busca as cotacoes registradas com a organizacao da sessao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+    "name": "motivoBloqueioAnalise"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+    "name": "libera a cotação pendente e solta"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+    "name": "trata status ausente como pendente"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+    "name": "avisa que já está em análise em vez de repetir a gravação"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+    "name": "bloqueia a partir de %s, que o trigger não admite"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+    "name": "o congelamento da cotação vence o status: pedido ligado bloqueia antes"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+    "name": "cotação já selecionada como vencedora não entra em análise"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+    "name": "STATUS_COTACAO_ANALISANDO"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+    "name": "é exatamente o valor do CHECK cotacoes_status_check"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
+    "name": "marcar cotacao em analise pela tela"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
+    "name": "nao grava antes de confirmar"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
+    "name": "a confirmacao diz que nao volta para pendente"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
+    "name": "confirmar grava com o id da cotacao e fecha"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
+    "name": "se o banco recusar, a confirmacao fica aberta"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
+    "name": "cotacao ja em analise tem o gatilho bloqueado, sem chamar o banco"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
+    "name": "cotacao aprovada explica que o banco so admite entrar em analise de pendente"
    },
    {
     "file": "src/pages/cotacao/__tests__/cotacaoExpirada.test.tsx",
@@ -111462,6 +111581,9 @@
       "escreve:src/hooks/useApprovalWorkflow.ts",
       "escreve:src/pages/devolucoes/DevolucoesModals.tsx",
       "escreve:src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx"
+     ],
+     "analisando": [
+      "escreve:src/features/cotacoes/hooks/useCotacoes.ts"
      ],
      "expirada": [
       "compara:src/features/cotacoes/hooks/useCotacoes.ts",
@@ -131186,7 +131308,7 @@
   },
   "src/components/compras/RankingCotacoes.tsx": {
    "path": "src/components/compras/RankingCotacoes.tsx",
-   "lines": 498,
+   "lines": 534,
    "exports": [
     "const RankingCotacoes"
    ],
@@ -132883,6 +133005,20 @@
     "técnica sem preço no PIM diz que falta o preço em vez de mostrar zero",
     "erro de leitura aparece na tela",
     "normaliza jsonb do PIM sem quebrar com formato inesperado"
+   ]
+  },
+  "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx": {
+   "path": "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx",
+   "lines": 112,
+   "is_test": true,
+   "doc": "'analisando' e valor do CHECK `cotacoes_status_check`, origem valida no trigger `validate_cotacao_status_transition`, coluna do indice `idx_cotacoes_dashboard` e metade de `STATUS_COTACAO_PENDENTE` no badge da barra lateral -- mas nenhuma tela gravava nem mostrava esse status. Aqui provamos o botao, …",
+   "tests": [
+    "RankingCotacoes - marcar em análise",
+    "sem onAnalisar o botão não aparece",
+    "chama onAnalisar com o id da linha",
+    "bloqueio próprio da análise desabilita só esse botão e explica o porquê",
+    "sem motivoBloqueioAnalise cai no bloqueio geral de Editar/Excluir",
+    "mostra o selo "
    ]
   },
   "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx": {
@@ -138366,7 +138502,7 @@
   },
   "src/features/cotacoes/hooks/useCotacoes.ts": {
    "path": "src/features/cotacoes/hooks/useCotacoes.ts",
-   "lines": 377,
+   "lines": 420,
    "exports": [
     "type Cotacao",
     "interface CreateCotacaoInput",
@@ -138398,6 +138534,10 @@
     {
      "table": "solicitacoes",
      "op": "select"
+    },
+    {
+     "table": "cotacoes",
+     "op": "select,update"
     },
     {
      "table": "cotacoes",
@@ -138456,6 +138596,7 @@
     "Cotação expirada: renove a validade com o fornecedor antes de selecionar.",
     "Erro ao adicionar cotação: ",
     "Erro ao atualizar: ",
+    "Erro ao marcar em análise: ",
     "Erro ao reabrir: ",
     "Erro ao recusar: ",
     "Erro ao selecionar: ",
@@ -138473,6 +138614,21 @@
     {
      "field": "status",
      "value": "rejeitada",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "analisando",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "analisando",
      "kind": "escreve"
     },
     {
@@ -154577,7 +154733,7 @@
   },
   "src/pages/cotacao/Cotacao.tsx": {
    "path": "src/pages/cotacao/Cotacao.tsx",
-   "lines": 888,
+   "lines": 950,
    "exports": [
     "interface ResumoFollowUpCotacao",
     "function resumoFollowUpDaCotacao"
@@ -154601,6 +154757,7 @@
    ],
    "rule_comments": [
     "deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu.",
+    "marcarEmAnalise ja avisa erro/permissao; so fecha quando o banco gravou.",
     "rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou.",
     "a oferta era parcial (saldo/lote minimo) e o comparativo passava",
     "insert voltou erro/permissao negada (createCotacao -> null)."
@@ -154631,7 +154788,7 @@
   },
   "src/pages/cotacao/cotacaoHelpers.ts": {
    "path": "src/pages/cotacao/cotacaoHelpers.ts",
-   "lines": 464,
+   "lines": 491,
    "exports": [
     "interface QuoteAnalysis",
     "function buildQuoteAnalysis",
@@ -154640,9 +154797,11 @@
     "function adaptFornecedoresToLegacy",
     "const STATUS_COTACAO_EXPIRADA",
     "const STATUS_COTACAO_REJEITADA",
+    "const STATUS_COTACAO_ANALISANDO",
     "const ROTULO_STATUS_COTACAO",
     "function rotuloStatusCotacao",
     "function podeReabrirCotacao",
+    "function motivoBloqueioAnalise",
     "const MOTIVO_RECUSA_MINIMO",
     "function erroDoMotivoDeRecusa",
     "function motivoBloqueioCotacao",
@@ -154696,6 +154855,10 @@
     {
      "name": "STATUS_COTACAO_REJEITADA",
      "value": "'rejeitada'"
+    },
+    {
+     "name": "STATUS_COTACAO_ANALISANDO",
+     "value": "'analisando'"
     },
     {
      "name": "MOTIVO_RECUSA_MINIMO",
@@ -154848,6 +155011,38 @@
     "Cotacao.tsx",
     "entrega as cotacoes vigentes (hook + busca, sem expiradas) aos dois comparadores",
     "busca as cotacoes registradas com a organizacao da sessao"
+   ]
+  },
+  "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts": {
+   "path": "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+   "lines": 49,
+   "is_test": true,
+   "doc": "`motivoBloqueioAnalise` espelha a matriz de `validate_cotacao_status_transition`: 'analisando' tem uma unica entrada, 'pendente' -> 'analisando'. Sem este bloqueio a tela deixaria o trigger estourar com \"Transição de status de cotação inválida\".",
+   "tests": [
+    "motivoBloqueioAnalise",
+    "libera a cotação pendente e solta",
+    "trata status ausente como pendente",
+    "avisa que já está em análise em vez de repetir a gravação",
+    "bloqueia a partir de %s, que o trigger não admite",
+    "o congelamento da cotação vence o status: pedido ligado bloqueia antes",
+    "cotação já selecionada como vencedora não entra em análise",
+    "STATUS_COTACAO_ANALISANDO",
+    "é exatamente o valor do CHECK cotacoes_status_check"
+   ]
+  },
+  "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx": {
+   "path": "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
+   "lines": 184,
+   "is_test": true,
+   "doc": "'analisando' e valor do CHECK `cotacoes_status_check` e destino valido de 'pendente' em `validate_cotacao_status_transition`, mas nenhuma tela o gravava. Aqui provamos a confirmacao e a gravacao a partir da tela: o `RankingCotacoes` entra como dublê que so expoe o `onAnalisar`, porque o botao em si …",
+   "tests": [
+    "marcar cotacao em analise pela tela",
+    "nao grava antes de confirmar",
+    "a confirmacao diz que nao volta para pendente",
+    "confirmar grava com o id da cotacao e fecha",
+    "se o banco recusar, a confirmacao fica aberta",
+    "cotacao ja em analise tem o gatilho bloqueado, sem chamar o banco",
+    "cotacao aprovada explica que o banco so admite entrar em analise de pendente"
    ]
   },
   "src/pages/cotacao/__tests__/cotacaoExpirada.test.tsx": {
@@ -173566,10 +173761,25 @@
   }
  },
  "git": {
-  "sha": "131901a4a5d96feea514435db0bd46fda2296f3a",
+  "sha": "e7678b477dca1c7e265ee2cc1b4f8b71995fb61e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "e7678b4",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "feat(cotacao): marcar proposta como em analise pela tela (#1291)",
+    "files": [
+     "src/components/compras/RankingCotacoes.tsx",
+     "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx",
+     "src/features/cotacoes/hooks/useCotacoes.ts",
+     "src/pages/cotacao/Cotacao.tsx",
+     "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+     "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
+     "src/pages/cotacao/cotacaoHelpers.ts"
+    ]
+   },
    {
     "sha": "131901a",
     "date": "2026-12-17",
@@ -173983,27 +174193,25 @@
      "supabase/tests/sql/fk_sem_indice.stub.sql",
      "supabase/tests/sql/fk_sem_indice.test.sql"
     ]
-   },
-   {
-    "sha": "36b5f16",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(admin): tela e retry da fila de eventos de integracao (+ lint ALTA da view) (#1258)",
-    "files": [
-     "src/pages/admin/FilaEventosPanel.tsx",
-     "src/pages/admin/HealthDashboard.tsx",
-     "src/pages/admin/__tests__/FilaEventosPanel.test.tsx",
-     "src/pages/admin/__tests__/filaEventos.test.ts",
-     "src/pages/admin/filaEventos.ts",
-     "supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql",
-     "supabase/rollbacks/20261220090000_revert_fila_eventos_visivel_para_admin.sql",
-     "supabase/tests/sql/fila_eventos_admin.sh",
-     "supabase/tests/sql/fila_eventos_admin.stub.sql",
-     "supabase/tests/sql/fila_eventos_admin.test.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/compras/RankingCotacoes.tsx",
+    3
+   ],
+   [
+    "src/features/cotacoes/hooks/useCotacoes.ts",
+    3
+   ],
+   [
+    "src/pages/cotacao/Cotacao.tsx",
+    3
+   ],
+   [
+    "src/pages/cotacao/cotacaoHelpers.ts",
+    3
+   ],
    [
     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
     3
@@ -174014,22 +174222,6 @@
    ],
    [
     "src/components/compras/SolicitacaoCard.tsx",
-    2
-   ],
-   [
-    "src/components/compras/RankingCotacoes.tsx",
-    2
-   ],
-   [
-    "src/features/cotacoes/hooks/useCotacoes.ts",
-    2
-   ],
-   [
-    "src/pages/cotacao/Cotacao.tsx",
-    2
-   ],
-   [
-    "src/pages/cotacao/cotacaoHelpers.ts",
     2
    ],
    [
@@ -174053,6 +174245,18 @@
     2
    ],
    [
+    "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx",
+    1
+   ],
+   [
+    "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+    1
+   ],
+   [
+    "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
+    1
+   ],
+   [
     "src/components/compras/EditarRequisitoQualificacao.tsx",
     1
    ],
@@ -174070,18 +174274,6 @@
    ],
    [
     "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/nota_qualificacao_requisito_valido.sh",
-    1
-   ],
-   [
-    "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
     1
    ]
   ]
