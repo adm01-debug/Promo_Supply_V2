@@ -27,7 +27,7 @@ import { saudeDoPrazo } from "@/pages/pedidos/pedidosHelpers";
 import { selecaoTemExclusaoBloqueada } from "@/features/pedidos/exclusaoPedido";
 import { format } from "date-fns/format";
 import { usePedidos, usePedidosKPIs, type Pedido } from "@/features/pedidos";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { idsDoMesmoCaminho } from "@/features/layout/destinoNotificacao";
 import { useEmpresaFilter } from "@/features/empresas/hooks/useEmpresaFilter";
 import { useFornecedores } from "@/hooks/useFornecedores";
@@ -66,6 +66,7 @@ const Pedidos = () => {
   // produção apontam para um pedido específico. O filtro no banco evita que o
   // pedido deixe de aparecer por estar fora da primeira página.
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   // Ao voltar de outra tela o navegador restaura o estado do centro de notificacoes,
   // e `action_url` dos pedidos pode vir absoluta (`https://host/pedidos?id=`). Sem
   // `idsDoMesmoCaminho` o `get('id')` de uma URL absoluta devolvia o id errado e o
@@ -167,6 +168,18 @@ const Pedidos = () => {
   const handleSelectAll = useCallback(() => {
     setSelectedIds(selectedIds.length === filteredPedidos.length ? [] : filteredPedidos.map(p => p.id));
   }, [selectedIds.length, filteredPedidos]);
+
+  // A lista vazia tinha corpo de tabela sem nenhuma linha: nada dizia ao usuario se
+  // o recorte nao casou ou se nao ha pedido nenhum. `IllustratedEmptyState` ja estava
+  // importado e nunca era montado.
+  const temFiltroAtivo = search.trim() !== "" || statusFilter !== "all" || fornecedorFilter !== "all";
+
+  const limparFiltrosPedidos = useCallback(() => {
+    setSearch("");
+    setStatusFilter("all");
+    setFornecedorFilter("all");
+    setPage(PRIMEIRA_PAGINA);
+  }, []);
 
   const handleSelectOne = useCallback((id: string) => {
     setSelectedIds(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
@@ -361,7 +374,24 @@ const Pedidos = () => {
 
           <Card className="rounded-[2.5rem] border-white/5 bg-white/[0.03] backdrop-blur-3xl overflow-hidden shadow-2xl" data-tour="pedidos-tabela">
             <CardContent className="p-0">
-              {isMobile ? (
+              {filteredPedidos.length === 0 ? (
+                <div className="p-6" data-testid="pedidos-vazio">
+                  <IllustratedEmptyState
+                    type="orders"
+                    title={temFiltroAtivo ? "Nenhum pedido neste recorte" : "Nenhum pedido em andamento"}
+                    description={
+                      temFiltroAtivo
+                        ? "Nenhum pedido corresponde a busca e aos filtros aplicados. Limpe os filtros para ver a lista completa."
+                        : "Seus pedidos aparecerao aqui depois que uma cotacao for aprovada e o pedido for gerado."
+                    }
+                    action={
+                      temFiltroAtivo
+                        ? { label: "Limpar filtros", onClick: limparFiltrosPedidos, variant: "outline" }
+                        : { label: "Ver cotacoes", onClick: () => navigate("/cotacao") }
+                    }
+                  />
+                </div>
+              ) : isMobile ? (
                 <div className="p-5 space-y-5">
                   {filteredPedidos.map((pedido) => (
                     <PedidoMobileCard key={pedido.id} pedido={pedido} onView={handleViewDetails} />
