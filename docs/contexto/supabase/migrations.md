@@ -545,3 +545,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261220170000 | [requisito_qualificacao_so_aceita_tipo_real](migrations/20261220170000_requisito_qualificacao_so_aceita_tipo_real.sql) | 6 |
 | 20261220180000 | [fx_convert_volta_ao_front](migrations/20261220180000_fx_convert_volta_ao_front.sql) | 5 |
 | 20261220190000 | [nota_qualificacao_so_conta_requisito_valido](migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql) | 5 |
+| 20261221090000 | [triagem_total_valida_quantidade_e_reprovada](migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql) | 5 |

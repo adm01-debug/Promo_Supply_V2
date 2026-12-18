@@ -10,6 +10,7 @@ DECLARE
   v_ped record;
   v_qtd_aprovada numeric;
   v_qtd_recebida numeric;
+  v_qtd_reprovada numeric;
   v_total_pedido numeric;
   v_itens integer;
   v_liberacao text;
@@ -20,6 +21,7 @@ DECLARE
   v_item_oc uuid;
   v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$';
   v_conferencia boolean := false;
+  v_total_consistente boolean := false;
   v_motivo text;
   v_ocorrencias_abertas integer := 0;
   c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial'];
@@ -64,6 +66,8 @@ BEGIN
     RAISE EXCEPTION 'triagem_incompleta: `quantidade_recebida` = % e negativo.', v_qtd_recebida
       USING ERRCODE = '22023';
   END IF;
+
+  v_qtd_reprovada := coalesce(nullif(btrim(coalesce(p_dados ->> 'quantidade_reprovada', '')), '')::numeric, 0);
 
   -- Idempotencia: o mesmo evento_id nao processa duas vezes.
   INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
@@ -122,6 +126,15 @@ BEGIN
     v_conferencia := true;
   END IF;
 
+  -- Achado 1+2 (PR #1219, nao corrigido na #1231): liberacao='total' so e'
+  -- consistente numa OC de 1 item, sem reprovada e com recebida/aprovada
+  -- cobrindo o total da OC. Multi-item (v_conferencia=true) nunca e' consistente
+  -- aqui porque o evento traz so um total agregado, sem a quebra por item.
+  v_total_consistente := v_itens = 1
+    AND v_qtd_reprovada = 0
+    AND v_qtd_recebida >= v_total_pedido
+    AND v_qtd_aprovada >= v_total_pedido;
+
   -- Achado 3: nenhuma transicao de status. A OC so aparece como recebida quando o
   -- conferente/Compras marca; `data_entrega` tambem fica intocada.
   v_status := v_ped.status;
@@ -150,8 +163,10 @@ BEGIN
   -- OC aprovada (o comprador encerra em fechar_ocorrencia_fornecedor).
   v_ocorrencias_abertas := public.ocorrencias_abertas_do_pedido(v_ped.id);
 
-  -- Achado 4: saldo do fabricado so com liberacao TOTAL e OC ja aprovada.
-  IF v_liberacao = 'total' AND v_status = ANY (c_ja_aprovada) AND v_ocorrencias_abertas = 0 THEN
+  -- Achado 4 + fix de 21/12: saldo do fabricado so com liberacao TOTAL, OC ja
+  -- aprovada, sem ocorrencia aberta E com a quantidade/reprovada batendo
+  -- (v_total_consistente) -- nunca so porque o Estoki disse "total".
+  IF v_liberacao = 'total' AND v_status = ANY (c_ja_aprovada) AND v_ocorrencias_abertas = 0 AND v_total_consistente THEN
     WITH liberadas AS (
       UPDATE public.pagamentos
          SET status = 'aprovado'
@@ -170,6 +185,7 @@ BEGIN
     WHEN v_liberacao <> 'total' THEN 'triagem_parcial'
     WHEN v_status NOT IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN 'triagem_retenida'
     WHEN v_conferencia THEN 'triagem_conferir_quantidade'
+    WHEN NOT v_total_consistente THEN 'triagem_total_inconsistente'
     ELSE NULL
   END;
 
@@ -185,11 +201,12 @@ BEGIN
       VALUES (
         v_ped.tenant_id,
         v_motivo,
-        CASE v_motivo WHEN 'triagem_retenida' THEN 'HIGH' ELSE 'MEDIUM' END,
+        CASE v_motivo WHEN 'triagem_retenida' THEN 'HIGH' WHEN 'triagem_total_inconsistente' THEN 'HIGH' ELSE 'MEDIUM' END,
         'Triagem do fabricado exige acao: OC ' || coalesce((SELECT p.numero FROM public.pedidos p WHERE p.id = v_ped.id), v_ped.id::text),
         CASE v_motivo
           WHEN 'triagem_parcial' THEN 'A triagem veio parcial: o saldo do fabricado segue retido (RN-34). Confira a repescagem com o fornecedor.'
           WHEN 'triagem_retenida' THEN 'A triagem chegou, mas a OC ainda nao esta aprovada: o saldo do fabricado segue retido ate a aprovacao.'
+          WHEN 'triagem_total_inconsistente' THEN 'A triagem veio como total, mas a quantidade recebida/aprovada nao cobre o total da OC ou ha item reprovado: o saldo do fabricado segue retido ate a conferencia.'
           ELSE 'A OC tem mais de um item e a triagem traz uma quantidade so: informe a quantidade recebida por item no Recebimento.'
         END,
         'triagem.ok recebida em ' || coalesce(p_ocorrido_em::text, now()::text) || ' (liberacao ' || v_liberacao || ').',
@@ -200,17 +217,19 @@ BEGIN
           'liberacao', v_liberacao,
           'quantidade_aprovada', v_qtd_aprovada,
           'quantidade_recebida', v_qtd_recebida,
+          'quantidade_reprovada', v_qtd_reprovada,
+          'total_pedido', v_total_pedido,
           'status_pedido', v_status
         )
       );
     END IF;
   ELSE
-    -- Triagem total em OC aprovada: fecha o que estava aberto por este caminho.
+    -- Triagem total consistente em OC aprovada: fecha o que estava aberto por este caminho.
     UPDATE public.system_alerts a
        SET resolved_at = now()
      WHERE a.resolved_at IS NULL
        AND a.source = 'supply'
-       AND a.alert_type IN ('triagem_parcial', 'triagem_retenida', 'triagem_conferir_quantidade')
+       AND a.alert_type IN ('triagem_parcial', 'triagem_retenida', 'triagem_conferir_quantidade', 'triagem_total_inconsistente')
        AND a.metadata ->> 'pedido_id' = v_ped.id::text;
   END IF;
 

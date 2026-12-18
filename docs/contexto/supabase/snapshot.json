@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "CREATING_PROJECT"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -43043,9 +43043,13 @@
             {
               "file": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.registrar_triagem_ok"
@@ -43897,20 +43901,24 @@
             {
               "file": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "Recebe triagem.ok do Estoki (RN-21/DD-48): exige liberacao e quantidade_recebida explicitas, recusa item divergente (triagem_de_outro_item), registra a triagem na OC e libera a parcela triagem_aprovada apenas com liberacao total em OC ja aprovada. Nunca muda status da OC. O que fica retido abre alerta em system_alerts. Idempotente por evento_id.",
+        "comment": "Recebe triagem.ok do Estoki. Desde 20261221090000: liberacao=total so libera o saldo (pagamentos.gatilho=triagem_aprovada) quando a OC tem 1 item, quantidade_reprovada=0 e quantidade_recebida/aprovada cobrem o total da OC (v_total_consistente); antes disso o campo liberacao do Estoki era aceito sem conferencia e podia liberar pagamento com quantidade divergente, item reprovado ou OC multi-item sem conferencia por item (achado da revisao da PR #1219, nunca corrigido quando o conteudo foi resgatado na #1231).",
         "config": [
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "c6bc2d5e7fa3aaf7",
+        "definition_sha": "a234818414bc5e44",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -61581,6 +61589,12 @@
         "statements": 5,
         "statements_sha": "d3d1bfed074ffceb",
         "version": "20261220190000"
+      },
+      {
+        "name": "triagem_total_valida_quantidade_e_reprovada",
+        "statements": 5,
+        "statements_sha": "28d48cefa04581dd",
+        "version": "20261221090000"
       }
     ],
     "policies": [

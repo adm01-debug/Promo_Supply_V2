@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-18 09:39 UTC
+
+- **functions** alterado (2): `public.ocorrencias_abertas_do_pedido(p_pedido_id uuid)`, `public.registrar_triagem_ok(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`
+- **migrations** adicionado (1): `20261221090000_triagem_total_valida_quantidade_e_reprovada`
+
 ## 2026-12-18 01:16 UTC
 
 - **colunas** adicionado (4): `public.stale_alert_tolerancia.alert_type`, `public.stale_alert_tolerancia.horas`, `public.stale_alert_tolerancia.motivo`, `public.stale_alert_tolerancia.updated_at`
