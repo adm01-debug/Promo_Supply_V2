@@ -120,11 +120,14 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   e apodrecia de todo jeito. Seja o número qual for, reexecutar um arquivo antigo à mão continua sendo
   perigoso. Destrutivo, segredos e rotação: só com o dono.
 - `src/integrations/supabase/types.ts` é gerado pelo `types-sync.yml` — nunca editar à mão.## Serviços- **Deploy** — ler `docs/agentes/deploy.md` ao confirmar deploy ou mexer em env/domínio. Front na **Vercel**  (projeto `promo-supply-v2`, team `juca1`): merge em `main` = produção. **Edge: o workflow  `deploy-edge-functions.yml` publica** no push da `main` que toque `supabase/functions/**` (e no dispatch manual,
-  por função, lista ou todas); o script `deploy_edge_functions_promo_supply.sh` publica à mão as **41** funções
-  da lista `FUNCTIONS=(`. São **43** pastas em `supabase/functions/`, das quais 41 são função (`_shared` e
-  `tests` não têm `index.ts`), então a lista do script cobre **todas** — medido em 02/12/2026, junto com as
-  **41 funções ACTIVE** no projeto pela Management API: repo, script e produção estão em paridade. As 6 entradas
-  `[functions.*]` de `supabase/config.toml` são só as isenções de `verify_jwt`, não um catálogo de deploy.
+  por função, lista ou todas); o script `deploy_edge_functions_promo_supply.sh` publica à mão as funções
+  da lista `FUNCTIONS=(`. Quantas pastas há em `supabase/functions/`, quantas são função (`index.ts`) e
+  quantos blocos `[functions.*]` o `config.toml` declara sai de `npm run contagens` — **não escreva o número
+  aqui** (mesma razão da seção Banco: número à mão apodrece; os que estavam aqui diziam 41/43/6 e a medição de
+  17/12/2026 deu 48/50/10). `scripts/ci/deploy-edge-no-jwt.unit.mjs` reprova no CI quando a lista do script
+  diverge do `config.toml` ou das pastas do repo — era o que fazia o script sair 2 em **toda** invocação,
+  inclusive `--only`, desde o commit que o criou. Os blocos `[functions.*]` do `config.toml` são só as isenções
+  de `verify_jwt`, não um catálogo de deploy.
   Nunca segredo de servidor na Vercel; `VITE_*` é público.
 - **Serviços externos** — ler `docs/agentes/servicos-externos.md` ao mexer em edge que fale com fora (XBZ,
   Spot Gifts, AI Gateway da Lovable, SEFAZ, Resend/Slack, `external-db-bridge`, punchout, `erp-sync`, SCIM,

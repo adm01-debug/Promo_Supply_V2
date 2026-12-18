@@ -1049,6 +1049,22 @@
       "reason": "Legado de scripts registrados apenas nos workflows; referências literais: .github/workflows/guards.yml, .github/workflows/main.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "deploy-edge-no-jwt",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/deploy-edge-no-jwt.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/deploy-edge-no-jwt.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/guards.yml (glob scripts/ci/*.unit.mjs). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-930d8ebb92208d91",
       "kind": "legacy",
       "files": [

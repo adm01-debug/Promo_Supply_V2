@@ -29,6 +29,8 @@ import { fileURLToPath } from 'node:url';
 
 export const MIGRATIONS_DIR = 'supabase/migrations';
 export const WORKFLOWS_DIR = '.github/workflows';
+export const FUNCTIONS_DIR = 'supabase/functions';
+export const CONFIG_TOML = 'supabase/config.toml';
 
 /** Arquivos `.sql` de um diretorio, ordenados; [] quando o diretorio nao existe. */
 export function arquivosSql(dir) {
@@ -40,6 +42,23 @@ export function arquivosSql(dir) {
 export function arquivosDeWorkflow(dir) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir).filter((f) => f.endsWith('.yml') || f.endsWith('.yaml')).sort();
+}
+
+/**
+ * Pastas de `supabase/functions/`: quantas existem e quantas sao funcao de
+ * verdade (tem `index.ts`). `_shared` e `tests` sao pasta sem `index.ts`.
+ */
+export function pastasDeEdge(dir) {
+  if (!existsSync(dir)) return { pastas: 0, funcoes: 0 };
+  const pastas = readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory());
+  const funcoes = pastas.filter((d) => existsSync(join(dir, d.name, 'index.ts')));
+  return { pastas: pastas.length, funcoes: funcoes.length };
+}
+
+/** Quantos blocos `[functions.*]` o `supabase/config.toml` declara. */
+export function blocosDeConfigToml(arquivo) {
+  if (!existsSync(arquivo)) return 0;
+  return [...readFileSync(arquivo, 'utf8').matchAll(/^\[functions\.[a-z0-9-]+\]/gm)].length;
 }
 
 /**
@@ -66,9 +85,13 @@ export function contagens(raiz = '.') {
   const migrations = arquivosSql(join(raiz, MIGRATIONS_DIR));
   const workflows = arquivosDeWorkflow(join(raiz, WORKFLOWS_DIR));
   const textos = migrations.map((f) => readFileSync(join(raiz, MIGRATIONS_DIR, f), 'utf8'));
+  const edge = pastasDeEdge(join(raiz, FUNCTIONS_DIR));
   return {
     migrations: migrations.length,
     workflows: workflows.length,
+    edgePastas: edge.pastas,
+    edgeFuncoes: edge.funcoes,
+    configTomlBlocos: blocosDeConfigToml(join(raiz, CONFIG_TOML)),
     ...padroesPerigosos(textos),
   };
 }
@@ -78,6 +101,8 @@ export function formatar(c) {
   return [
     `migrations (${MIGRATIONS_DIR}/*.sql): ${c.migrations}`,
     `workflows (${WORKFLOWS_DIR}/*.yml): ${c.workflows}`,
+    `pastas em ${FUNCTIONS_DIR}/: ${c.edgePastas} (${c.edgeFuncoes} com index.ts = funcao)`,
+    `blocos [functions.*] em ${CONFIG_TOML}: ${c.configTomlBlocos}`,
     `CREATE TABLE sem IF NOT EXISTS (ocorrencias): ${c.createTableSemIfNotExists}`,
     `DELETE FROM (ocorrencias): ${c.deleteFrom}`,
     `DROP TABLE (ocorrencias): ${c.dropTable}`,

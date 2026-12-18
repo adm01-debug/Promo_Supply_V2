@@ -22,7 +22,9 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { arquivosSql, arquivosDeWorkflow, contagens, padroesPerigosos } from './contagens-repo.mjs';
+import {
+  arquivosSql, arquivosDeWorkflow, blocosDeConfigToml, contagens, padroesPerigosos, pastasDeEdge,
+} from './contagens-repo.mjs';
 
 // Nao se importa `check-agents-md-integrity.mjs` aqui: ele e um script com codigo de topo
 // (roda e pode chamar `process.exit()`), o que mataria a suite no meio. O comportamento do
@@ -54,6 +56,11 @@ test('conta migrations, workflows e as ocorrencias dos padroes perigosos', () =>
     '.github/workflows/main.yml': 'name: a\n',
     '.github/workflows/outro.yaml': 'name: b\n',
     '.github/workflows/leiame.md': 'nao e workflow\n',
+    // Edge: 3 pastas, 2 com index.ts (a terceira e pasta de apoio, como `_shared`).
+    'supabase/functions/uma/index.ts': 'export default 1;\n',
+    'supabase/functions/outra/index.ts': 'export default 2;\n',
+    'supabase/functions/_shared/x.ts': 'export const x = 1;\n',
+    'supabase/config.toml': '[functions.uma]\nverify_jwt = false\n\n[functions.outra]\nverify_jwt = true\n',
   });
   try {
     assert.deepEqual(arquivosSql(path.join(dir, 'supabase/migrations')), [
@@ -62,9 +69,14 @@ test('conta migrations, workflows e as ocorrencias dos padroes perigosos', () =>
       '20260103_c.sql',
     ]);
     assert.deepEqual(arquivosDeWorkflow(path.join(dir, '.github/workflows')), ['main.yml', 'outro.yaml']);
+    assert.deepEqual(pastasDeEdge(path.join(dir, 'supabase/functions')), { pastas: 3, funcoes: 2 });
+    assert.equal(blocosDeConfigToml(path.join(dir, 'supabase/config.toml')), 2);
     assert.deepEqual(contagens(dir), {
       migrations: 3,
       workflows: 2,
+      edgePastas: 3,
+      edgeFuncoes: 2,
+      configTomlBlocos: 2,
       // `alfa` e `gama` (esta com dois espacos); `beta` tem IF NOT EXISTS e nao conta.
       createTableSemIfNotExists: 2,
       deleteFrom: 2,
@@ -81,6 +93,9 @@ test('diretorio inexistente conta zero em vez de estourar', () => {
     assert.deepEqual(contagens(dir), {
       migrations: 0,
       workflows: 0,
+      edgePastas: 0,
+      edgeFuncoes: 0,
+      configTomlBlocos: 0,
       createTableSemIfNotExists: 0,
       deleteFrom: 0,
       dropTable: 0,
@@ -90,6 +105,8 @@ test('diretorio inexistente conta zero em vez de estourar', () => {
       deleteFrom: 0,
       dropTable: 0,
     });
+    assert.deepEqual(pastasDeEdge(path.join(dir, 'nao-existe')), { pastas: 0, funcoes: 0 });
+    assert.equal(blocosDeConfigToml(path.join(dir, 'nao-existe.toml')), 0);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
