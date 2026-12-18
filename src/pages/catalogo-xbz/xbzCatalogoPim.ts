@@ -22,6 +22,8 @@
  *     dois são IGUAIS em 10.680 dos 10.705 casos em que ambos existem
  */
 
+import { escapeIlike } from '@/lib/supabaseQuery';
+
 /** Código do fornecedor XBZ no PIM. */
 export const XBZ_SUPPLIER_CODE = 'XBZ';
 
@@ -44,10 +46,7 @@ export interface XbzPimRow {
   xbz_stock_reliability_text?: string | null;
 }
 
-/**
- * Produto do catálogo XBZ como a tela consome. Mesmos campos de
- * `XbzProdutoView` (xbzHelpers.ts), para a aba não precisar de outro formato.
- */
+/** Produto do catálogo XBZ como a tela consome. */
 export interface XbzProdutoPim {
   /** `IdProduto` da XBZ. 0 quando o PIM não tem o id — aí não dá para comprar. */
   id: number;
@@ -163,7 +162,9 @@ export async function lerCatalogoXbzNoPim(
 
   for (const coluna of colunasDeBusca) {
     const filtros = { ...base };
-    if (coluna) filtros[coluna] = { operator: 'ilike', value: `%${termo}%` };
+    // O termo cru deixava `%` e `_` do usuario valerem como curinga no ilike:
+    // digitar `%` abria o catalogo inteiro do fornecedor. Mesmo escape que o SPOT.
+    if (coluna) filtros[coluna] = { operator: 'ilike', value: `%${escapeIlike(termo)}%` };
 
     for (let offset = 0; offset < XBZ_PIM_LIMITE; offset += XBZ_PIM_PAGINA) {
       const pagina = await invocar('v_compras_catalogo', {

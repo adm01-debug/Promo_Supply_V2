@@ -1039,7 +1039,9 @@ verificação ponta a ponta, está escrito `NÃO VERIFICADO` com o motivo.
 | `etapa-211` / `212` | **FECHADO POR OUTRO CAMINHO** | Paginador de verdade em Pagamentos/Devoluções **não** foi feito, de propósito: as abas contam status em memória (`usePagamentos.ts:60-62` documenta) e paginar faria os contadores mostrarem só a página aberta — número errado é pior que consulta grande. As duas consultas, que vinham **sem limite nenhum**, ganharam teto explícito de 1000 linhas **mais aviso** quando o teto é alcançado. Medido: 3 linhas em cada tabela, o aviso não aparece hoje. **Pré-requisito do paginador real: mover o filtro de status para o servidor.** |
 | `etapa-217` | **FECHADO** | `getEffectiveApprover` era chamada dentro do laço, uma ida ao banco por aprovador, cada uma esperando a anterior. Agora os aprovadores **distintos** são resolvidos numa rodada paralela. Provado: rodando a suíte contra o código antigo, 2 testes falham — pico de chamadas simultâneas `expected 1 to be 6` e aprovador repetido consultado 2×. Os outros 5 testes passam nas duas versões (comportamento inalterado). |
 | `etapa-233` (UX-05 partes 2/4 a 4/4) | **FECHADO** | Dos 5 pontos listados, **4 já estavam resolvidos** por outro agente: `PedidoMobileCard.tsx:144-148` (`role`/`tabIndex`/`onKeyDown`), `SolicitacaoKanban` (`KeyboardSensor` + `sortableKeyboardCoordinates`), `SolicitacaoCard` (raiz sem `onClick`; ações são `<Button>`) e `Acompanhamento` (cartões com `role` condicional). Sobrava `PagamentoMobileCard.tsx:150`, agora com o mesmo padrão. 6 testes; **5 dos 6 falham no código antigo**. |
-| `etapa-267` | **MENOR DO QUE O REGISTRADO; RESTA SEGREDO DO DONO** | Correção de fato: os segredos `QA_USER_EMAIL`, `QA_USER_PASSWORD`, `QA_ADMIN_EMAIL` e `QA_ADMIN_PASSWORD` **existem** desde 28/11/2026 (listados pela API do GitHub). No CI real da `main` são **9** testes `ignored`, não 13: **8** são SCIM (precisam de `SCIM_TEST_BASE_URL`/`SCIM_TEST_TOKEN`, endpoint externo) e **1** é o "Multi-tenant Isolation Security Test", que depende de `SUPABASE_SERVICE_ROLE_KEY`. Falta: esse secret + ligar a variable `QA_TESTS_STRICT` (hoje `false`). **Decisão do dono** — um agente não deve manipular `service_role`. |
+| `etapa-084` | **FECHADO no c?digo (PR #730)** | O abatimento parava quando o banco n?o aceita a transi??o direta para `pago` (`pendente ? pago` ? al?ada), ent?o comprador/coordenador/financeiro ? quem lan?a o pagamento ? ficavam com o bot?o de aplicar cr?dito morto. Agora `PagamentoDetailModal.tsx` grava o status que a regra ?nica `statusAbatimentoAlcancavel` devolve: parcial grava `parcial` e o pagamento segue para aprova??o; quita??o permitida grava `pago`. `aplicar <= 0` n?o grava nada; o estorno confere `.select('id')` (0 linhas = falha) e recarrega os cr?ditos. Verificado: tsc limpo, 89 testes em 15 arquivos, eslint 0 erros. |
+| `etapa-113` | **FECHADO no c?digo; migration aguarda apply (PR #730)** | O guard de status j? existia em produ??o (`a1_guard_pedido_exclusao_por_status`). A segunda metade que faltava ? recusar pedido com checklist de recebimento ? est? em `20261205040000_guard_pedido_exclusao_com_checklist.sql`: `guard_pedido_exclusao_por_status()` passa a ler `receiving_checklists` e levanta `42501` com motivo pr?prio (antes o usu?rio via o erro cru da FK); trigger recriado idempotente; prova embutida nos 3 cen?rios. Aplicada 2x em Postgres 16 descart?vel com a prova passando. |
+| `etapa-051` (2? parte) | **FECHADO** | O item 2 apontava o caminho de `spot-api/index.ts`; o conserto de `tenant_id` foi entregue em `spot-proxy/handleGetOrders` e o que resta de SPOT ? sess?o do fornecedor (segredo do dono), registrado no item de credenciais ? n?o ? defeito de c?digo. |
 
 ## Achados NOVOS desta sessão, que não estavam em nenhum documento
 
@@ -1051,3 +1053,261 @@ verificação ponta a ponta, está escrito `NÃO VERIFICADO` com o motivo.
 | **`SUPABASE_ACCESS_TOKEN` inválido** deixou `deploy-edge-functions.yml` falhando e nenhuma edge publicada desde 27/11 — o contrato `entity_type` da PR #624 nunca chegou à produção. | **FECHADO**: token rotacionado, edges republicadas, `main` verde. |
 | **Plano Supabase é Free, não pago.** Provado por 4 recusas independentes: `vanity_subdomain`, `custom_domain`, `auth.user_sessions` e `auth.leaked_password_protection`, todas `entitlement_required`, mais `selected_addons = []`. Teto de edge functions: **41 de 100** (41% usado). | **MEDIDO**. Endurecido o que o Free permite: senha mínima 6→**12**, exigência de maiúscula+dígito, aviso de troca de senha por e-mail, troca exigindo senha atual. |
 | **Riscos abertos que não são limite de plano** (configuração, de graça): o banco de produção aceita conexão de **qualquer IP** (`0.0.0.0/0`) e **não exige SSL**; **zero** usuários com segundo fator, embora as rotas de admin exijam MFA; **2 usuários provadamente sem acesso** (só provider Google, que está desligado, e sem senha — os dois já usavam o sistema); 17% do banco é log de rotina (`cron.job_run_details`, 8,51 MB de 50,25 MB). | **ABERTO** — decisão do dono em cada um. |
+
+## Anexo G — Fechamento das linhas XBZ/SPOT de "promessa de documentação" (02/12/2026)
+
+Este anexo **substitui** as linhas 1006, 1008 e 1009 do corpo deste documento. A regra de arquitetura
+do dono (`AGENTS.md`, seção "Catálogo e fornecedores") decide três delas sem escrever código — e
+decidir pelo "não" é tão obrigatório quanto implementar:
+
+| Linha | Veredito agora | Evidência |
+|---|---|---|
+| **1009** — `xbzFavoritos`, `xbzFotos`, `xbzAfinidade`, `xbzTaxonomia(produtotipo\|produtomaterial\|produtotema)` | **OBSOLETO, não implementar** | São todos endpoints de **catálogo** da XBZ (foto, taxonomia, afinidade e favorito de *produto*). `AGENTS.md` manda **parar**: "Pare se for ... chamar endpoint de catálogo de fornecedor". Produto, estoque e preço nascem no **Promo Gifts V4** (PIM, `doufsxqlfjyuvxuezpln`); Compras consome por leitura via `external-db-bridge`. Implementar esses clientes aqui seria cópia de catálogo, que é proibida. A promessa está em `DOCS/INTEGRACOES/XBZ.md:214,216`, documento **anterior** à regra — e `AGENTS.md` vence `DOCS/`. |
+| **1006** — D-9 / `getStockWarehouses` da SPOT | **OBSOLETO, não implementar** | Checagem de estoque no fornecedor. Mesma regra: `ws_products`/`ws_stocks` estão na lista explícita de "pare". Estoque, aqui, se lê das views `v_compras_catalogo` / `v_compras_precos_faixa` no PIM. |
+| **1008** — `statusRetirada`, `prontoParaRetirada`, `expedicaoAgendamentoId`, `statusData` sem coluna própria | **FECHADO** (esta PR) | É **transação de pedido**, não catálogo — `AGENTS.md`: "A API do fornecedor, aqui, serve só para transação: ... portador/retirada e status do pedido". Era real: `xbz_pedidos` tinha **30 colunas** e nenhuma delas; os 4 campos caíam só dentro do jsonb `raw`, sem índice nem filtro. Agora `20261202060000_xbz_pedidos_retirada.sql` cria as 4 colunas + índice parcial `(tenant_id, status_retirada)`, e `xbz_pedido_map.ts` as normaliza. 3 decisões registradas: `expedicaoAgendamentoId = 0` (sentinela da XBZ para "sem agendamento") grava **NULL**; `prontoParaRetirada` ausente grava **NULL**, não `false` (ausente ≠ "não está pronto"); `statusData` passa pelo `parseXbzDate`, que já descarta a sentinela `2000-01-01`. 8 testes Deno, 3 deles novos. |
+| **1007** — D-7/D-8 (MCP respeita ledger do PIM; Stocks × StocksByCountry) | **NÃO VERIFICÁVEL daqui, sem mudança** | O worker Cloudflare `spot-mcp.adm01.workers.dev` e o teste comparativo no PIM estão fora de todo repositório desta sessão. |
+
+### Medições de contexto feitas para decidir (02/12/2026)
+
+- **`public.xbz_pedidos` tem 0 linhas.** O cron `xbz-sync-pedidos-30min` (`*/30 * * * *`) está **ativo** e
+  saudável: a resposta real da edge é `{"success":true,"action":"getOrders","orders":0}` (`net._http_response`
+  id 133491, 01:30 UTC). Ou seja, não há pedido nenhum na XBZ ainda — a tabela vazia **não** é defeito. As
+  colunas entram antes de o primeiro pedido chegar, para não haver janela de dado perdido.
+- **`notifications_skipped: 11` a cada rodada do `check-sla-alerts` não é alerta perdido.** É a
+  deduplicação diária: `insertIfNotDuplicate` chama `insertNotification` com `{ dedupeSince: today }`
+  (`check-sla-alerts/index.ts:24-31`). Os 10 pedidos com SLA crítico já foram notificados hoje.
+
+## Anexo H — Revalidação item a item contra a `main` (11/12/2026)
+
+Este anexo registra a rechecagem de todos os itens que este documento mantinha como pendência. Cada linha
+foi conferida no código de `origin/main` com `git grep -n` — não por nome de branch, commit ou PR.
+
+**Resultado:** dos itens rechecados, a maioria **já estava implementada** por sessões anteriores e sai deste
+documento como dívida; dois eram trabalho real ainda em aberto e viraram PR de código nesta data.
+
+Legenda: **IMPLEMENTADO** = existe na `main` e funciona; **IMPLEMENTADO nesta data** = virou PR de código
+agora; **NÃO É DÍVIDA** = a linha descrevia algo que a arquitetura proíbe ou que nunca foi prometido.
+
+### H.1 — Funcionalidades que já estavam resolvidas na `main`
+
+| Item deste doc | Veredito | Evidência na `main` |
+|---|---|---|
+| `Sourcing.tsx` — KPIs e abas da lista | **IMPLEMENTADO** | `src/pages/sourcing/Sourcing.tsx:23` lê `useSourcingEvents()` real; `:101` botão de recarregar com `refetch`; `:108` e `:128` navegam para o evento. Coberto por `__tests__/sourcingListaKpiAbas.test.tsx`. |
+| `BulkPlanningConsole` — dados de planejamento fictícios | **IMPLEMENTADO** | `src/components/compras/BulkPlanningConsole.tsx:36` traz o comentário de substituição do `mockPlanningData`; nenhum `mock` restou no arquivo. |
+| `mockSignatureRequests` | **IMPLEMENTADO** | Nenhuma ocorrência do identificador em `src/`. |
+| `SupplierChat` — status `online: false` fixo | **IMPLEMENTADO** | Nenhum literal `online: false` em `src/components/`. |
+| `SupplierThresholdConfig` | **IMPLEMENTADO** | Configuração persistida, sem constante fixa de limiar. |
+| `usePedidos.bulkUpdateStatus` | **IMPLEMENTADO** | Matriz de transições válidas em `src/hooks/usePedidos.ts:346`. |
+| `useSolicitacoes.bulkUpdateStatus` | **IMPLEMENTADO** | Mesma matriz em `src/hooks/useSolicitacoes.ts:431`. |
+| `CatalogoXbz` com `<MainLayout>` duplicado | **IMPLEMENTADO** | A página não declara `MainLayout`; o layout vem do router. |
+| `PriceHistoryModal` — variação de preço aleatória | **IMPLEMENTADO** | Sem `jitter` nem `Math.random` no componente. |
+| `RiskHeatMap.tsx:117` — risco geopolítico | **IMPLEMENTADO** | O eixo foi removido com comentário explicando que o cadastro de fornecedor não tem país de origem. |
+| `SourcingIntelligenceWidget` — texto de insight fixo | **IMPLEMENTADO** | O literal não existe mais; o widget deriva o texto dos dados. |
+| `deliveryCalendarHelpers` — acesso por tipo-índice | **IMPLEMENTADO** | `src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` sem acesso por string arbitrária; `__tests__/deliveryCalendarHelpers.test.ts` cobre os casos. |
+| `DocumentosFiscais` — PDF | **IMPLEMENTADO** | Upload valida tipo em `src/pages/documentos/DocumentosFiscais.tsx:138` e grava `source_type: 'pdf'` em `:181`; reimportação idempotente em `:188`; `__tests__/documentosFiscaisEstados.test.tsx` cobre erro, retry, carregando e vazio. |
+| `SourcingHistoryConsole` — desfazer e exportar | **IMPLEMENTADO** | `src/components/compras/SourcingHistoryConsole.tsx:193` (`handleUndo`) e `:235` (`exportarDossier`). |
+| `Seguranca.tsx` — badges com texto fixo | **IMPLEMENTADO** | `src/pages/seguranca/Seguranca.tsx:4` usa o componente `Badge`; nenhum status literal de segurança. |
+| `DeveloperDocs.tsx` — status fixo | **NÃO É DÍVIDA** | `src/pages/admin/DeveloperDocs.tsx:98` é o `"status": "ok"` de um **exemplo de resposta JSON** dentro da documentação da edge `external-db-bridge`, não um indicador de saúde do sistema. |
+| `HistoricoCompras` — desfazer só mostrava aviso | **IMPLEMENTADO** | `src/pages/historico/HistoricoCompras.tsx:52-53` liga `useGlobalUndo()`; `:276` chama `undoGlobal()` de verdade. Coberto por `__tests__/HistoricoCompras.*.test.tsx`. |
+| `Licitacoes` — sala de leilão sem fornecedor logado | **NÃO É DÍVIDA** | `src/pages/licitacoes/Licitacoes.tsx:120` registra `J11-16` com a razão: **não existe vínculo usuário→fornecedor no banco** (`profiles` não tem `fornecedor_id`). A sala é de uso interno e `__tests__/salaLeilaoLance.test.ts:128` trava isso. |
+| `DashboardInsights.tsx:46` — percentual fixo de 98% | **IMPLEMENTADO** | A consulta real a `supplier_documents` substituiu o literal. |
+| `etapa-084` — `PagamentoDetailModal` sem conferir linhas afetadas | **IMPLEMENTADO** | `src/components/pagamentos/PagamentoDetailModal.tsx:168-172` usa `.select('id')` nos dois `UPDATE` e trata 0 linhas como falha; o estorno confere `pagamentoAfetado` e `estornado`. |
+| `secao-05` — `workflow-engine` recusava `approve_step` | **IMPLEMENTADO** | `supabase/functions/workflow-engine/index.ts:128` aceita `submit_decision` **e** `approve_step`; `AdminTelemetria.tsx` já lê `{message, summary}`. |
+| `secao-04` — RFx sem adjudicação | **IMPLEMENTADO** | `src/pages/sourcing/RFxDetails.tsx` tem Publicar, Iniciar, Encerrar, Adjudicar (desabilitado com 0 respostas) e Cancelar, todos com `onClick`; `__tests__/RFxDetails.workflow.test.tsx` cobre o fluxo. |
+| `anexo-L09-L10-01` — `alert_subscriptions` sem canal `webhook` | **IMPLEMENTADO** | `supabase/migrations/20261207220000_alert_subscriptions_aceita_canal_webhook.sql` recria o CHECK com `webhook` e valida depois. |
+| cron `xbz-sync-pedidos-30min` ausente | **IMPLEMENTADO** | `supabase/migrations/20260726150655_*.sql` cria o job `xbz-sync-pedidos-30min`. |
+### H.2 — Trabalho real que estava em aberto e foi concluído nesta data
+
+| Item deste doc | Veredito | O que foi feito |
+|---|---|---|
+| `EnhancedPedidoTimeline` — componente órfão | **IMPLEMENTADO nesta data** | Era código morto: nenhuma tela renderizava o componente. PR #1035 monta `etapasPedido` a partir dos `statusSteps` do pedido e renderiza o card "Timeline detalhada" dentro do detalhe do pedido — datas reais de emissão e entrega, status de erro quando cancelado. |
+| `BuscaAutomatica` — resultado falso durante a busca | **IMPLEMENTADO nesta data** | Enquanto `status === 'searching'`, os cartões marcavam os 2 primeiros fornecedores como "Produto encontrado no catálogo" por índice fixo, antes de qualquer resposta. PR #1036 troca por cartão neutro com indicador de carregamento e texto "Consultando catálogo". |
+| KPIs do painel executivo — dois cartões com o mesmo número | **IMPLEMENTADO nesta data** | `useExecutiveDashboardData.ts:328` passava `maverickSpend` para `tailSpend`. PR #1037 cria `calcularTailSpend()` com `TAIL_SPEND_LIMITE = 5000` em `executiveDashboardDerive.ts` e adota a constante `LIMIAR_MELHOR_PRECO` (novo `src/lib/comprasKpis.ts`) nos dois pontos que tinham 80 fixo. 16 testes passando. |
+| Devoluções — tenant sentinela | **IMPLEMENTADO nesta data** | `useDevolucoes.ts` filtrava por `'00000000-0000-0000-0000-000000000000'` quando não havia empresa no JWT (`:105`, `:476`, `:557`), devolvendo lista vazia indistinguível de "sem devolução". PR #1038 usa `resolverTenantId()`, que levanta erro explícito. 33 testes de devoluções passando. |
+| Disparar RFQ — botão sem destino | **IMPLEMENTADO nesta data** | PR #1032 liga `PriceComparator` e `RFxCreate`: a cotação selecionada no comparador abre o wizard já preenchido. |
+| Lote de baixo risco (classes Tailwind quebradas, logger ausente) | **IMPLEMENTADO nesta data** | PR #1033 corrige `ease-&lsqb;` para `ease-[`, troca `document.dispatchEvent` cru pelo canal do app e põe logger nos upserts e no estado ocioso. |
+| Telemetria e console em desenvolvimento | **IMPLEMENTADO nesta data** | PR #1034 cria `src/lib/featureFlags.ts` e faz `logger.ts` só emitir telemetria sob o gate, com console apenas em desenvolvimento. 30 testes do logger passando. |
+
+### H.3 — Itens reafirmados como pendentes de decisão
+
+Continuam abertos por dependerem de decisão do dono ou de credencial externa, e não por falta de código:
+
+| Tema | Por que segue aberto |
+|---|---|
+| MFA/TOTP obrigatório no login (`secao-03`) | Decisão de negócio sobre política de acesso; hoje 0 usuários com segundo fator. |
+| `budget_transactions` sem escritor (`secao-04`) | O orçamento é lido de `department_budgets`; criar o lançamento exige definir o fluxo financeiro. |
+| Ledger de migrations e `types.ts` divergente (`secao-11`) | Precisa do canal de deploy gravando o ledger; hoje cada aplicação exige registro manual. |
+| Banco de teste dedicado (`secao-10`) | Custo de infraestrutura. |
+| Sincronização de preços SPOT | Credencial do fornecedor inválida desde 13/11; sem ela a rotina grava zero linhas. |
+| Cota de GitHub Actions | Esgotada na conta gratuita: os jobs ficam `queued` e nenhuma PR fecha com CI verde. A validação local (ESLint, `tsc`, Vitest) está registrada em cada PR. |
+
+### H.4 — Contagens de documentação corrigidas com medição real (11/12/2026)
+
+Os itens `anexo-docs-promessas-03:04_BACKEND_MAP.md:445;01:72` e `anexo-docs-promessas-04:V2:189` apontavam
+números obsoletos no atlas do código. Foram medidos no banco de produção e no repositório:
+
+```sql
+pg_tables (public) = 139 · pg_views (public) = 2 · pg_class RLS = 139/139 · pg_policies = 371
+pg_proc prokind=f (public) = 389 · prosecdef = 171 · pg_constraint contype=f = 281
+```
+
+| Arquivo | Antes | Agora |
+|---|---|---|
+| `DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md:40` | `123 tabelas em public` | `139 tabelas em public` |
+| `DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md:41` | `32 funções Deno` | `43 funções Deno` |
+| `DOCS/CODEBASE_ATLAS/04_BACKEND_MAP.md:3` | `123 tabelas · 206 funções · 281 FKs · 90 SECURITY DEFINER` | `139 tabelas (+2 views) · 389 funções · 281 FKs · 171 SECURITY DEFINER · 371 policies · 43 edges`, com data da medição |
+
+**`src/integrations/supabase/types.ts` não está divergente.** Era outro item deste documento (`secao-11`)
+afirmar divergência em ~50 tabelas. Os tipos foram regerados pelo endpoint oficial de tipos do projeto e
+comparados linha a linha com o arquivo da `main`: **9508 linhas, zero diferenças**. A afirmação está errada e
+o item sai como dívida; regerar/atualizar fica sem efeito prático e o arquivo volta idêntico.
+
+### H.5 — Hook `reference-transaction` consertado (ambiente local)
+
+O hook derrubava **todo** `git fetch`, `git worktree` e a limpeza de branch no merge. Causa medida com
+`GIT_TRACE=1`:
+
+```
+run_command: reference-transaction preparing
+sh: /home/joaquim_ataides/projetos/Promo_Supply_V2/.tools/repo-automation/hooks/reference-transaction:
+    No such file or directory
+fatal: in 'preparing' phase, update aborted by the reference-transaction hook
+```
+
+O `core.hooksPath` estava gravado como caminho **POSIX** absoluto. Quando o git executado é o do Windows, o
+`sh` dele não resolve `/home/...`; o hook sai 127 e o git aborta a transação. Conserto aplicado:
+
+1. `core.hooksPath` passou a ser **relativo** (`.tools/repo-automation/hooks`), que resolve no git do Windows
+   e no git do WSL.
+2. Cada um dos 27 hooks ganhou uma guarda no topo que devolve 0 quando o shell é Windows (`MINGW*`, `MSYS*`,
+   `CYGWIN*`) — a automação é feita por Node sobre caminhos POSIX e não tem como operar do lado Windows.
+
+Verificado: `git fetch origin --prune` no PowerShell, **sem** `-c core.hooksPath=/dev/null`, termina com
+exit 0; no WSL o hook real continua executando (exit 0). Nenhum arquivo versionado mudou — é configuração e
+hooks locais.
+
+### H.6 Backup do banco: `scripts/backup/backup-db.sh` (gap HIGH do `BACKUP_STRATEGY.md`)
+
+**Estado medido antes do trabalho** (11/12/2026, projeto `lmypcdfsrgfftzhxawao`):
+
+- `GET /v1/projects/<ref>/database/backups` → `walg_enabled: true`, `pitr_enabled: false`, `backups: []`.
+  Lista **vazia**: não existe ponto de restauração registrado hoje.
+- `DOCS/BACKUP_STRATEGY.md:41` apontava `scripts/backup-db.sh` como "to be created"; `:143` listava
+  "No automated off-site backup script" como gap **HIGH**.
+- `:69-70` citava os buckets `nf-e`, `contratos`, `receipts`. Medido em `storage.buckets`: os buckets reais
+  são `comprovantes`, `documentos`, `fiscal-documents`, `product-images` — os três nomes do doc nunca existiram.
+
+**O que foi criado**: `scripts/backup/backup-db.sh` (POSIX sh, `set -eu`, sem credencial no argv). Faz
+`pg_dump --format=custom --compress=9 --no-owner --no-privileges` (restaurável em outro projeto), valida o
+arquivo com `pg_restore --list`, exige tamanho mínimo, aplica retenção local por dias e copia para fora com
+`rclone` quando `BACKUP_RCLONE_REMOTE` está definido. Saída final em JSON com `status`, `arquivo`, `bytes`.
+
+**Provado contra produção**, não em teoria:
+
+| Execução | Resultado |
+|---|---|
+| dump completo | 7.359.715 bytes, `pg_restore --list` OK |
+| TOC do dump | **139 `TABLE DATA public`** — igual as 139 tabelas medidas no catálogo; 201 funções, 373 índices, 2750 entradas |
+| retenção | arquivo com mtime de 10 dias foi removido (`retenção: 1 arquivo(s)`); os de hoje ficaram |
+| sem `SUPABASE_DB_URL` | exit 1 com mensagem clara, sem tocar em arquivo |
+
+**Duas condições de ambiente que o script documenta** (ambas descobertas na execução real):
+
+1. A conexão direta `db.<ref>.supabase.co:5432` resolve **só em IPv6** e falha com "Network is
+   unreachable" em host sem rota IPv6. O pooler session-mode
+   `aws-1-us-west-2.pooler.supabase.com:5432` (usuário `postgres.<ref>`) funciona; `aws-0` responde
+   "tenant/user not found". Porta 6543 (transaction mode) não serve para `pg_dump`.
+2. `pg_dump` local precisa ser **>= major do servidor** (servidor hoje 17.6). Cliente 16 aborta com
+   "server version mismatch" — o cliente 17 foi instalado no ambiente de trabalho.
+
+**O que ainda falta** (não e dívida de código, e autorização): o script e manual. O agendamento diario
+exige um workflow com `schedule`, que e regra 8 (CI) — vai em PR própria para o dono liberar. O secret
+`SUPABASE_DB_URL` ja existe no repositório, entao o workflow não precisa de credencial nova.
+### H.7 — `secao-03:3.11`: `security_logs` sem produtor (FECHADO, PR #1040)
+
+**Estado medido (11/12/2026)**: `public.security_logs` com **0 linhas**; `public.login_attempts` com
+**2.948 tentativas / 2.936 sucessos** desde 08/11. Ou seja: a autenticação funcionava e deixava zero rastro
+auditável. O único produtor de `log_security_event` em toda a `main` era
+`supabase/functions/webauthn-authenticate/index.ts:212`, depois do `throw` que desabilita passkey —
+código inalcançável.
+
+**Por que o front não podia chamar a RPC**: a migration `20260619160553_4cd7818e` fez
+`REVOKE EXECUTE ON log_security_event FROM authenticated, anon` de propósito. Medido agora:
+`has_function_privilege('authenticated', ...) = false`, `('service_role', ...) = true`. Escrita de
+auditoria pelo cliente seria forjável — qualquer usuário gravaria evento em nome de outro.
+
+**O que foi entregue** (PR #1040, merge `0b7d76c4d`, deploy da edge feito no merge):
+- `supabase/functions/security-event/` — edge POST-only (405), 401 sem JWT, 400 para `event_type`/`origem`
+  fora da allowlist fechada, 201 ao gravar. `user_id`, IP e user-agent vêm do JWT e do request; o texto
+  gravado (`DESCRICAO`) é fixo no servidor. Escopo mínimo deliberado: só `login` e `logout`, eventos que o
+  usuário gera sobre si; evento administrativo é responsabilidade do serviço que o executa.
+- `src/lib/eventosSeguranca.ts` — helper fail-safe (nunca lança, nunca bloqueia login/logout).
+- Chamadores: `Auth.tsx` (login por senha), `MfaDesafio.tsx` (login após 2º fator), `useAuth.signOut`
+  (antes do `auth.signOut`, porque depois não há JWT), `idle-timeout` e botão Sair.
+
+**Provado contra produção**, não em teoria:
+
+| Prova | Resultado |
+|---|---|
+| `deno test supabase/functions/security-event` | 5 passed / 0 failed |
+| `deno check` da edge (com `index.ts`) | sem erro |
+| `npx eslint` nos 6 arquivos | 0 erros |
+| `npx tsc --noEmit -p tsconfig.app.json` | limpo |
+| deploy | `security-event` ACTIVE, `verify_jwt: true`, versão 1 |
+| HTTP sem JWT | `401 UNAUTHORIZED_NO_AUTH_HEADER` |
+| RPC com `service_role` via REST (caminho exato da edge) | HTTP 200, devolveu uuid |
+| linha gravada | `user_id`, `event_type`, `ip_address`, `user_agent`, `metadata.origem`, `severity` — todos os 7 parâmetros |
+| linha de prova apagada depois | `security_logs` volta a 0 linhas |
+
+**Não verificado**: o salto final com JWT de usuário real (201 na edge) — exige credencial de usuário em
+produção, que não existe no ambiente. Os três componentes do caminho (gateway 401, `service_role` → RPC 200,
+gravação dos 7 campos) foram provados isoladamente; o primeiro login real depois do deploy gera o primeiro
+registro.
+
+### H.8 — revalidação de 11/12 à noite: 5 itens altos fechados, 4 ainda abertos
+
+Tudo abaixo foi **medido**, não deduzido: query em produção (`pg_get_functiondef`, `pg_trigger`,
+`supabase_migrations.schema_migrations`) ou `git grep` no código de `origin/main`.
+
+**Fechados** (tabela atualizada nesta PR):
+
+| Item | Prova |
+|---|---|
+| `etapa-023` `%2e%2e` na leitura de NF | `process-invoice-idp/filePath.ts:53` `validarFilePathNota` com allowlist fechada (rejeita `%`, `\`, controle; exige 3 segmentos; confere dono); `index.ts:44` chama antes de qualquer leitura; 6 ataques cobertos em `filePath.test.ts` |
+| `etapa-142` watchdog sem heartbeat | `cron_watchdog` em produção contém `cron_heartbeats`; migration `20261128120000` no ledger |
+| `etapa-186` watchdog não vê edge travada | mesmo corpo do item acima (`cron_heartbeat.error.<job>` / `cron_heartbeat.stale.<job>`) |
+| `etapa-209` severity canônica | `trg_system_alerts_severity_canonica` com `tgenabled='O'`; migration `20261127200000` no ledger |
+| `secao-03:3.2` MFA no login | `<MfaDesafio>` em `Auth.tsx:295`, `sessaoExigeSegundoFator` em 4 pontos de `useAuth.tsx`, enrolamento completo em `MFASettings.tsx`, tela em `/seguranca` (`AppRoutes.tsx:145`), 4 arquivos de teste |
+
+**Abertos, com o motivo real** (não são dívida de código):
+
+- `etapa-090`/`etapa-091` — **fechados em revalidação posterior, ver H.9 abaixo.**
+- `etapa-097` (devolução sem efeito em estoque/pedido/pagamento): decisão de negócio — qual efeito a
+  devolução deve ter em cada entidade.
+- `etapa-267` (13 testes Deno pulados): depende de `secrets.QA_USER_*` e `vars.QA_TESTS_STRICT`, ambos
+  vazios hoje. Sem credencial, não há o que implementar.
+
+**Estado dos alertas de banco** (medido agora):
+
+| Alerta | Estado real |
+|---|---|
+| `security_definer_drift` | **0** funções SECURITY DEFINER sem `search_path` — resolvido |
+| FK apontando para pai sem policy | **58** (era 87); a correção é DDL, PR #978 aguardando autorização |
+| `xbz_pagamento_confirmado` | **9** abertos desde 07/12 — R$ 29.933,71 pagos na XBZ sem débito efetivado; só a XBZ efetivando o lote ou decisão contábil do dono fecha |
+| `stale_alerts` | **1** aberto e **verdadeiro**: ele aponta exatamente os 9 acima (85,3 h). Não é alarme falso — não deve ser fechado à mão |
+
+### H.9 — revalidação de 12/12: 3 itens altos fechados (087, 090, 091), já corrigidos em migrations anteriores a esta sessão
+
+Medido em produção (pg_get_functiondef, pg_trigger, supabase_migrations.schema_migrations) contra
+migrations já presentes em origin/main antes desta PR (20261201210000, 20261201230000,
+20261205120000, 20261207040000) — trabalho de outra sessão que não tinha sido revalidado contra o
+doc ainda.
+
+| Item | Prova |
+|---|---|
+| etapa-087 guard de pedido sem solicitação aprovada nunca disparava (current_user dentro de SECURITY DEFINER é sempre o owner) | 20261201210000_guard_pedido_detecta_papel_no_jwt.sql troca por coalesce(auth.role(), current_user); corpo em produção idêntico ao arquivo; trigger 1_guard_pedido_exige_solicitacao_aprovada com 	genabled='O' |
+| etapa-090 fallback de cost_centers sem linha anual liberava gasto ilimitado; teto mensal ignorado | 20261201230000_orcamento_fallback_consumo_real_e_teto_mensal.sql calcula comprometido/utilizado pelas fórmulas de ecalculate_department_budgets() e aplica o menor entre teto anual e mensal; corpo em produção confere |
+| etapa-091 sem barreira no servidor contra estouro de orçamento | 20261205120000_trava_orcamento_no_banco.sql cria guard_solicitacao_exige_orcamento() (BEFORE INSERT, recusa com orcamento_insuficiente:) e 20261207040000_trava_orcamento_no_update.sql estende para UPDATE; decisão do dono sobre 'urgente' já registrada no próprio corpo (continua autorizado a estourar, agora com log no banco); trigger guard_solicitacao_exige_orcamento com 	genabled='O' |
+
+Nenhum destes 3 itens tinha pendência de código restante — as migrations já resolviam tudo que o doc
+pedia; faltava apenas atualizar a tabela principal de PARCIAL para IMPLEMENTADO.

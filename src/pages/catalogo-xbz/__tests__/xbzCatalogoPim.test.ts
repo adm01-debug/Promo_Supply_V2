@@ -134,16 +134,18 @@ describe('lerCatalogoXbzNoPim (etapa 166)', () => {
     expect(colunas).toEqual(['name', 'supplier_reference']);
   });
 
-  it('o termo vai como filtro estruturado ilike, nunca interpolado', async () => {
+  it('o termo vai como filtro estruturado ilike, com curinga escapado', async () => {
     const valores: unknown[] = [];
     await lerCatalogoXbzNoPim('cane%ta', async (_t, o) => {
       const f = (o.filters ?? {}) as Record<string, { operator?: string; value?: unknown }>;
       for (const k of ['name', 'supplier_reference']) if (f[k]) valores.push(f[k]);
       return [];
     });
+    // `%` digitado pelo comprador tem de ser literal, nao curinga: sem o escape
+    // o filtro virava `%cane%ta%` e trazia qualquer produto com "cane" e "ta".
     expect(valores).toEqual([
-      { operator: 'ilike', value: '%cane%ta%' },
-      { operator: 'ilike', value: '%cane%ta%' },
+      { operator: 'ilike', value: '%cane\\%ta%' },
+      { operator: 'ilike', value: '%cane\\%ta%' },
     ]);
   });
 

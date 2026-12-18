@@ -65,6 +65,9 @@ export async function fetchAllRows<T = Record<string, unknown>>(
   }
 
   if (truncado) {
+    // Marcador nao-enumeravel: nao aparece em map/filter/spread, so quem
+    // consultar resultadoFoiLimitado() enxerga.
+    Object.defineProperty(allData, "__recorte", { value: true, enumerable: false });
     // Etapa 216: o chamador recebe um RECORTE. Sem este aviso, uma tela de
     // relatorio apresentaria o recorte como se fosse o total.
     logger.warn('fetchAllRows atingiu o teto de linhas: o resultado e um recorte', {

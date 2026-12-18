@@ -100,14 +100,25 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   real. O passo `Security RLS Audit` do CI roda de verdade (`bun run scripts/rls-audit.ts --strict`, job
   `quality-gate` de `main.yml`): com `--strict` a auditoria **sai 1** quando falta `SUPABASE_DB_URL`
   (`scripts/rls-audit.ts:247,273`), e o job está verde — logo o secret existe e a RLS é auditada no CI.
-- **O ledger de migration foi reconciliado pela #448 (mergeada em 25/11/2026 10:46); o estado pós-merge não foi
-  conferido por query** — medido em 25/11/2026, antes dela: `supabase_migrations.schema_migrations` com 14 linhas
-  para 336 arquivos. A #448 entrega `supabase/migrations/20261127000000_reconcilia_ledger_migrations.sql`, que
-  registra no ledger as 322 versões já aplicadas; **NÃO VERIFICADO** se esse arquivo já rodou no banco oficial.
-  O canal oficial de apply é o workflow `aplicar-migration-prod.yml` (dispatch manual, 1 arquivo, transação
-  única), que **não grava no ledger**. Enquanto ledger e banco divergirem, `supabase db push` tentaria reexecutar
-  arquivos destrutivos (397 migrations hoje: 94 `CREATE TABLE` sem `IF NOT EXISTS`, 51 `DELETE FROM`, 8 `DROP
-  TABLE`). Ordem obrigatória: arquivo → PR → merge → deploy do código → apply, e **pergunte ao dono qual é o  caminho do apply** antes do primeiro DDL. Destrutivo, segredos e rotação: só com o dono.
+- **O apply de migration acontece no MERGE para a `main`, pelo GitHub App do Supabase — não por dispatch.**
+  Medido em 02/12/2026: mergear a #652 criou `public.guard_pedido_item_congelado` e o gatilho
+  `a1_guard_pedido_item_congelado` em produção e gravou a versão `20261203010000` em
+  `supabase_migrations.schema_migrations`, com o check **`Supabase Preview` em `success`** no commit de merge
+  (`2f9c052f`) e o `aplicar-migration-prod.yml` que eu havia despachado ainda **na fila** — logo não foi ele.
+  O ledger está em **paridade**: medido em 03/12/2026, **401 linhas** para os **401 arquivos** de `supabase/migrations/` na `main`
+  (`git ls-tree -r origin/main`), contra as 14 linhas para 336 arquivos medidas em 25/11/2026. A #448
+  reconciliou e o App mantém, inclusive os merges de 03/12 (#663, #678, #690, #691): o merge é que aplica e grava.
+  `aplicar-migration-prod.yml` (dispatch manual, 1 arquivo, transação única) continua existindo para rodar um
+  arquivo fora do fluxo e **não grava no ledger**; prefira o merge, que grava. Não contorne nenhum dos dois com
+  SQL solto pela Management API: o apply tem de ficar auditável.
+  Ordem obrigatória: arquivo → PR → merge (= apply) → **confira por query** que o objeto existe no banco.
+  Como o merge aplica sozinho, migration **tem de ser idempotente** (`CREATE OR REPLACE`, `IF NOT EXISTS`,
+  `DROP ... IF EXISTS`) e terminar com um bloco `DO` que prove o que criou. Quantas migrations existem, e
+  quantas ocorrências de `CREATE TABLE` sem `IF NOT EXISTS`, `DELETE FROM` e `DROP TABLE` ainda há em
+  `supabase/migrations/*.sql`, sai de `npm run contagens` (`scripts/ci/contagens-repo.mjs`) — **não escreva
+  o número aqui**: contagem à mão neste arquivo é o que fazia toda PR de migration colidir em `AGENTS.md`,
+  e apodrecia de todo jeito. Seja o número qual for, reexecutar um arquivo antigo à mão continua sendo
+  perigoso. Destrutivo, segredos e rotação: só com o dono.
 - `src/integrations/supabase/types.ts` é gerado pelo `types-sync.yml` — nunca editar à mão.## Serviços- **Deploy** — ler `docs/agentes/deploy.md` ao confirmar deploy ou mexer em env/domínio. Front na **Vercel**  (projeto `promo-supply-v2`, team `juca1`): merge em `main` = produção. **Edge: o workflow  `deploy-edge-functions.yml` publica** no push da `main` que toque `supabase/functions/**` (e no dispatch manual,
   por função, lista ou todas); o script `deploy_edge_functions_promo_supply.sh` publica à mão as funções
   da lista `FUNCTIONS=(`. Quantas pastas há em `supabase/functions/`, quantas são função (`index.ts`) e
