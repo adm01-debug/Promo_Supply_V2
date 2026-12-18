@@ -1,13 +1,20 @@
--- Prova SQL de 20261215100000 + 20261219120000 (recebimento de `triagem.ok`, evento 22 / RN-21).
+-- Prova SQL de 20261215100000 + 20261219120000 + 20261221090000 (recebimento de
+-- `triagem.ok`, evento 22 / RN-21).
 -- Roda num Postgres DESCARTAVEL (harness triagem_ok.sh): nunca contra o banco de verdade.
 -- Tudo dentro de uma transacao fechada com ROLLBACK, para nao deixar lixo.
 --
--- Contrato provado aqui (CORRIGIR de 15/12 sobre a PR #1216):
+-- Contrato provado aqui (CORRIGIR de 15/12 sobre a PR #1216; 20261221090000 corrige
+-- achado da revisao da PR #1219 nunca endereçado quando o conteudo foi resgatado na #1231):
 --   - `liberacao` e `quantidade_recebida` sao obrigatorios: ausencia recusa (22023);
 --   - item divergente recusa (`triagem_de_outro_item`, 22023);
 --   - a triagem NAO muda status nem `data_entrega` da OC;
---   - a parcela `triagem_aprovada` so e liberada com liberacao total em OC ja aprovada;
---   - o que fica retido/ambiguo abre `system_alerts` e a triagem total posterior fecha.
+--   - a parcela `triagem_aprovada` so e liberada com liberacao total em OC ja aprovada,
+--     SEM ocorrencia aberta E com quantidade/reprovada consistentes (v_total_consistente);
+--   - OC com mais de um item NUNCA libera sozinha (so com conferencia manual);
+--   - quantidade_reprovada > 0 ou quantidade abaixo do total da OC bloqueia a
+--     liberacao e abre `triagem_total_inconsistente` em vez de liberar as cegas;
+--   - o que fica retido/ambiguo abre `system_alerts` e a triagem total consistente
+--     posterior fecha (inclusive `triagem_total_inconsistente`).
 
 BEGIN;
 
@@ -25,6 +32,8 @@ DECLARE
   v_p4     uuid := gen_random_uuid();  -- OC aprovada (caminho feliz)
   v_p5     uuid := gen_random_uuid();  -- OC aprovada com 2 itens
   v_p6     uuid := gen_random_uuid();  -- OC com item divergente
+  v_p7     uuid := gen_random_uuid();  -- OC aprovada, 1 item, com reprovada > 0
+  v_p8     uuid := gen_random_uuid();  -- OC aprovada, 1 item, quantidade abaixo do total
   v_ev     uuid;
   v_r      jsonb;
   v_txt    text;
@@ -75,6 +84,18 @@ BEGIN
   INSERT INTO public.pedido_itens (pedido_id, quantidade, tenant_id) VALUES (v_p6, 100, v_ten);
   INSERT INTO public.pagamentos (numero, pedido_id, fornecedor_id, valor, status, tenant_id, gatilho, parcela, percentual)
     VALUES ('PAG-6', v_p6, v_forn, 500, 'pendente', v_ten, 'triagem_aprovada', 2, 50);
+
+  INSERT INTO public.pedidos (id, numero, fornecedor_id, status, solicitacao_id, tenant_id, valor_total)
+    VALUES (v_p7, 'OC-7', v_forn, 'aprovado', v_sol, v_ten, 1000);
+  INSERT INTO public.pedido_itens (pedido_id, quantidade, tenant_id) VALUES (v_p7, 100, v_ten);
+  INSERT INTO public.pagamentos (numero, pedido_id, fornecedor_id, valor, status, tenant_id, gatilho, parcela, percentual)
+    VALUES ('PAG-7', v_p7, v_forn, 500, 'pendente', v_ten, 'triagem_aprovada', 2, 50);
+
+  INSERT INTO public.pedidos (id, numero, fornecedor_id, status, solicitacao_id, tenant_id, valor_total)
+    VALUES (v_p8, 'OC-8', v_forn, 'aprovado', v_sol, v_ten, 1000);
+  INSERT INTO public.pedido_itens (pedido_id, quantidade, tenant_id) VALUES (v_p8, 100, v_ten);
+  INSERT INTO public.pagamentos (numero, pedido_id, fornecedor_id, valor, status, tenant_id, gatilho, parcela, percentual)
+    VALUES ('PAG-8', v_p8, v_forn, 500, 'pendente', v_ten, 'triagem_aprovada', 2, 50);
 
   -- 1) CAMPOS OBRIGATORIOS: sem `liberacao` recusa e nao grava nada.
   v_ev := gen_random_uuid();
@@ -322,6 +343,65 @@ BEGIN
   SELECT count(*) INTO v_n FROM public.pedido_itens WHERE pedido_id = v_p5 AND quantidade_recebida IS NOT NULL;
   IF v_n <> 0 THEN
     RAISE EXCEPTION 'multi-item: a triagem escreveu quantidade_recebida em % item(ns)', v_n;
+  END IF;
+  -- 20261221090000: multi-item NUNCA libera saldo sozinho, mesmo com liberacao total
+  -- em OC ja aprovada (antes desta migration o saldo saia liberado aqui).
+  IF (v_r->>'parcelas_liberadas')::int <> 0 THEN
+    RAISE EXCEPTION 'multi-item: liberou parcela sem conferencia por item (%)', v_r->>'parcelas_liberadas';
+  END IF;
+  SELECT status INTO v_txt FROM public.pagamentos WHERE pedido_id = v_p5 AND gatilho = 'triagem_aprovada';
+  IF v_txt <> 'pendente' THEN
+    RAISE EXCEPTION 'multi-item: saldo ficou % em vez de pendente', v_txt;
+  END IF;
+
+  -- 11b) REPROVADA > 0: liberacao total em OC de 1 item nao libera e abre
+  -- triagem_total_inconsistente (20261221090000, achado 2 da revisao do #1219).
+  v_ev := gen_random_uuid();
+  v_r := public.registrar_triagem_ok(
+    v_ev, 'estoki', now(),
+    jsonb_build_object('supply_pedido_compra_id', v_p7::text, 'champions_item_id', v_item),
+    jsonb_build_object('resultado', 'aprovado_parcial', 'liberacao', 'total',
+                       'quantidade_aprovada', 90, 'quantidade_recebida', 100, 'quantidade_reprovada', 10));
+  IF (v_r->>'parcelas_liberadas')::int <> 0 THEN
+    RAISE EXCEPTION 'reprovada: liberou parcela com item reprovado (%)', v_r->>'parcelas_liberadas';
+  END IF;
+  IF v_r->>'alerta' IS DISTINCT FROM 'triagem_total_inconsistente' THEN
+    RAISE EXCEPTION 'reprovada: alerta esperado triagem_total_inconsistente, veio %', v_r->>'alerta';
+  END IF;
+  SELECT status INTO v_txt FROM public.pagamentos WHERE pedido_id = v_p7 AND gatilho = 'triagem_aprovada';
+  IF v_txt <> 'pendente' THEN
+    RAISE EXCEPTION 'reprovada: saldo ficou % em vez de pendente', v_txt;
+  END IF;
+
+  -- resolucao: uma triagem total consistente depois (sem reprovada, cobrindo o
+  -- total) libera o saldo e fecha o alerta triagem_total_inconsistente.
+  v_r := public.registrar_triagem_ok(
+    gen_random_uuid(), 'estoki', now(),
+    jsonb_build_object('supply_pedido_compra_id', v_p7::text, 'champions_item_id', v_item),
+    jsonb_build_object('resultado', 'aprovado', 'liberacao', 'total',
+                       'quantidade_aprovada', 100, 'quantidade_recebida', 100, 'quantidade_reprovada', 0));
+  IF (v_r->>'parcelas_liberadas')::int <> 1 THEN
+    RAISE EXCEPTION 'reprovada->consistente: esperava 1 parcela liberada, veio %', v_r->>'parcelas_liberadas';
+  END IF;
+  SELECT count(*) INTO v_n FROM public.system_alerts
+   WHERE resolved_at IS NULL AND metadata->>'pedido_id' = v_p7::text;
+  IF v_n <> 0 THEN
+    RAISE EXCEPTION 'reprovada->consistente: deixou % alerta(s) aberto(s)', v_n;
+  END IF;
+
+  -- 11c) QUANTIDADE ABAIXO DO TOTAL: liberacao total com quantidade_recebida/
+  -- aprovada menor que o total da OC (100) tambem nao libera (achado 1 da #1219).
+  v_ev := gen_random_uuid();
+  v_r := public.registrar_triagem_ok(
+    v_ev, 'estoki', now(),
+    jsonb_build_object('supply_pedido_compra_id', v_p8::text, 'champions_item_id', v_item),
+    jsonb_build_object('resultado', 'aprovado', 'liberacao', 'total',
+                       'quantidade_aprovada', 60, 'quantidade_recebida', 60));
+  IF (v_r->>'parcelas_liberadas')::int <> 0 THEN
+    RAISE EXCEPTION 'quantidade abaixo do total: liberou parcela (%)', v_r->>'parcelas_liberadas';
+  END IF;
+  IF v_r->>'alerta' IS DISTINCT FROM 'triagem_total_inconsistente' THEN
+    RAISE EXCEPTION 'quantidade abaixo do total: alerta esperado triagem_total_inconsistente, veio %', v_r->>'alerta';
   END IF;
 
   -- 12) ORIGEM diferente de estoki recusa.
