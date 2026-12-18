@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1295)",
    "fix(auth): tela de passkey para de avisar verificacao pendente (#1294)",
    "chore(recupera): registra os 8 commits de claude_juca07 já superados por main (#1292)",
    "fix(spot,alertas): janela por tipo no stale_alerts, upsert e sessao do spot estaveis (#1250)",
-   "fix(ci): deploy manual de edge volta a rodar e a divergência reprova no CI (#1269)",
-   "feat(cotacao): marcar proposta como em analise pela tela (#1291)"
+   "fix(ci): deploy manual de edge volta a rodar e a divergência reprova no CI (#1269)"
   ]
  },
  "pr_template": null,

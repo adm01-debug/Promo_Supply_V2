@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "299a3bb1e6d422b82cb2c1fd26161786e9051f2b",
+  "sha": "2d268d56aaa43a553b620c1bf36255728756065a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-18 02:58 UTC",
+  "generated_at": "2026-12-18 08:44 UTC",
   "files_total": 2411,
   "code_files": 2201,
-  "code_lines": 350289,
+  "code_lines": 350291,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f36e5fb800804152",
+ "facts_hash": "979c890c8c0f410c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -43059,7 +43059,7 @@
   {
    "module": "src/lib",
    "files": 110,
-   "lines": 10792,
+   "lines": 10794,
    "tables": [
     "profiles"
    ],
@@ -148234,7 +148234,7 @@
   },
   "src/lib/zappWeb.ts": {
    "path": "src/lib/zappWeb.ts",
-   "lines": 58,
+   "lines": 60,
    "exports": [
     "const zappBaseUrl",
     "const buildZappConversaUrl"
@@ -173879,10 +173879,20 @@
   }
  },
  "git": {
-  "sha": "299a3bb1e6d422b82cb2c1fd26161786e9051f2b",
+  "sha": "2d268d56aaa43a553b620c1bf36255728756065a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "2d268d5",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1295)",
+    "files": [
+     "src/lib/__tests__/zappWeb.test.ts",
+     "src/lib/zappWeb.ts"
+    ]
+   },
    {
     "sha": "299a3bb",
     "date": "2026-12-17",
@@ -174291,19 +174301,6 @@
      "src/components/compras/prazoAceiteFornecedor.ts",
      "src/pages/fornecedores/SupplierPerformance.tsx"
     ]
-   },
-   {
-    "sha": "0c210b7",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "security(db): revoga anon nas sequences de public e fecha o privilegio padrao (#1263)",
-    "files": [
-     "supabase/migrations/20261220120000_revoga_anon_em_sequences_do_public.sql",
-     "supabase/rollbacks/20261220120000_revert_revoga_anon_em_sequences_do_public.sql",
-     "supabase/tests/sql/revoga_anon_sequences.sh",
-     "supabase/tests/sql/revoga_anon_sequences.stub.sql",
-     "supabase/tests/sql/revoga_anon_sequences.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -174356,6 +174353,14 @@
     2
    ],
    [
+    "src/lib/__tests__/zappWeb.test.ts",
+    1
+   ],
+   [
+    "src/lib/zappWeb.ts",
+    1
+   ],
+   [
     "src/components/security/PasskeyManager.tsx",
     1
    ],
@@ -174377,14 +174382,6 @@
    ],
    [
     "supabase/functions/spot-api/index.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
     1
    ]
   ]

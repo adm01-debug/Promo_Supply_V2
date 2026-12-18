@@ -892,6 +892,10 @@
     "arquivos": 1
    },
    {
+    "host": "app.zappweb.app.br",
+    "arquivos": 1
+   },
+   {
     "host": "erp.empresa.com",
     "arquivos": 1
    },
@@ -929,10 +933,6 @@
    },
    {
     "host": "xml.cxml.org",
-    "arquivos": 1
-   },
-   {
-    "host": "zapp-web-v2.vercel.app",
     "arquivos": 1
    }
   ],
