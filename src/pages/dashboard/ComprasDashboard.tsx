@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense, useCallback, memo, useEffect, useMemo } from "react";
+import { lazy, Suspense, useCallback, memo, useEffect, useMemo } from "react";
 import { 
   ClipboardList, 
   Clock, 
@@ -10,11 +10,10 @@ import {
   X,
   Calendar
 } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Card } from "@/components/ui/card";
 import { InteractiveCard } from "@/components/ui/interactive-card";
-import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/label";
 import {
   Select,
@@ -31,7 +30,6 @@ import { PurchaseClimateWidget } from "@/components/compras/PurchaseClimateWidge
 import { DraggableDashboard } from "@/components/compras/DraggableDashboard";
 import { useDashboardKPIs, type DashboardKPIsExtended, type PipelineData } from "@/hooks/useDashboardKPIs";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
-import { FilterFavoritesManager } from "@/components/compras/FilterFavoritesManager";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useRealtimeSubscription } from "@/hooks/useRealtimeSubscription";
 import { useDashboardLayoutStore } from "@/stores/dashboardLayoutStore";
@@ -39,7 +37,6 @@ import { useAccountFilters } from "@/hooks/useAccountFilters";
 import { motion, AnimatePresence } from "framer-motion";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
-import { performanceMonitor } from "@/lib/performance";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { formatCurrency } from "@/lib/utils";
 import { formatDateBR } from "@/lib/dateUtils";
@@ -57,6 +54,7 @@ const RiskHeatMap = lazy(() => import("@/components/compras/RiskHeatMap").then(m
 const DashboardInsights = lazy(() => import("@/components/compras/DashboardInsights").then(m => ({ default: m.DashboardInsights })));
 const ActiveSourcingWidget = lazy(() => import("@/components/compras/ActiveSourcingWidget").then(m => ({ default: m.ActiveSourcingWidget })));
 const SourcingIntelligenceWidget = lazy(() => import("@/components/compras/SourcingIntelligenceWidget").then(m => ({ default: m.SourcingIntelligenceWidget })));
+const KpiSeriesPanel = lazy(() => import("@/components/compras/KpiSeriesPanel").then(m => ({ default: m.KpiSeriesPanel })));
 
 interface UrgentDashboardItem {
   id: string;
@@ -66,6 +64,8 @@ interface UrgentDashboardItem {
   data_necessidade?: string | null;
   urgencia?: string | null;
   comprador?: string | null;
+  compradorId?: string | null;
+  tenantId?: string | null;
 }
 
 // Mesmos valores do filtro "Período" (get_compras_dashboard_metrics p_period)
@@ -94,7 +94,7 @@ const gridClassesFor = (size: string) => GRID_CLASSES[size] ?? 'col-span-1';
 
 const ComprasDashboard = () => {
   const { t } = useTranslation();
-  const { loadFromDb, saveToDb } = useDashboardLayoutStore();
+  const { loadFromDb } = useDashboardLayoutStore();
   const filterDefaults = useMemo(() => ({
     category: 'all',
     supplier: 'all',
@@ -110,6 +110,28 @@ const ComprasDashboard = () => {
 
   const navigate = useNavigate();
   const { kpis, pipeline, urgentItems, loading: kpisLoading } = useDashboardKPIs(currentFilters) as { kpis: DashboardKPIsExtended; pipeline: PipelineData; urgentItems: UrgentDashboardItem[]; loading: boolean };
+
+  // O "Notificar" precisava do comprador de cada solicitacao; a RPC do
+  // dashboard devolve so o item. Busca dono e tenant em lote, para o card.
+  const urgentIds = useMemo(() => urgentItems.map((item) => item.id).filter(Boolean), [urgentItems]);
+  const { data: compradores = {} } = useQuery({
+    queryKey: ['dashboard-urgent-compradores', urgentIds],
+    enabled: urgentIds.length > 0,
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('get_solicitacoes_compradores', { p_ids: urgentIds });
+      if (error) throw error;
+      const mapa: Record<string, { compradorId: string | null; compradorNome: string | null; tenantId: string | null }> = {};
+      for (const row of (data ?? []) as Array<{ solicitacao_id: string; comprador_id: string | null; comprador_nome: string | null; tenant_id: string | null }>) {
+        mapa[row.solicitacao_id] = {
+          compradorId: row.comprador_id,
+          compradorNome: row.comprador_nome,
+          tenantId: row.tenant_id,
+        };
+      }
+      return mapa;
+    },
+  });
   const loading = kpisLoading || accountFiltersLoading;
 
   useEffect(() => {
@@ -243,15 +265,20 @@ const ComprasDashboard = () => {
               </EliteButton>
             </div>
             {urgentItems.length > 0 ? (
-              <UrgentItemsList items={urgentItems.map((item) => ({
-                id: item.numero || item.id.substring(0, 8),
-                dbId: item.id,
-                produto: item.titulo || "Item sem título",
-                fornecedor: item.status || "Análise Pendente",
-                vencimento: item.data_necessidade ? formatDateBR(item.data_necessidade) : 'TBD',
-                urgencia: (item.urgencia || 'alto') as 'alto' | 'critico' | 'medio',
-                comprador: item.comprador ?? undefined
-              }))} />
+              <UrgentItemsList items={urgentItems.map((item) => {
+                const dono = compradores[item.id];
+                return {
+                  id: item.numero || item.id.substring(0, 8),
+                  dbId: item.id,
+                  produto: item.titulo || "Item sem título",
+                  fornecedor: item.status || "Análise Pendente",
+                  vencimento: item.data_necessidade ? formatDateBR(item.data_necessidade) : 'TBD',
+                  urgencia: (item.urgencia || 'alto') as 'alto' | 'critico' | 'medio',
+                  comprador: item.comprador ?? dono?.compradorNome ?? undefined,
+                  compradorId: dono?.compradorId ?? undefined,
+                  tenantId: dono?.tenantId ?? undefined,
+                };
+              })} />
             ) : (
               <p className="text-sm text-muted-foreground text-center py-12">Nenhum item urgente detectado.</p>
             )}
@@ -279,9 +306,10 @@ const ComprasDashboard = () => {
       case 'dashboard-insights': return <LazyPanel><DashboardInsights /></LazyPanel>;
       case 'active-sourcing': return <LazyPanel><ActiveSourcingWidget /></LazyPanel>;
       case 'sourcing-intelligence': return <LazyPanel><SourcingIntelligenceWidget /></LazyPanel>;
+      case 'kpi-serie-diaria': return <LazyPanel><KpiSeriesPanel /></LazyPanel>;
       default: return null;
     }
-  }, [loading, kpis, pipeline, urgentItems, t, navigate, currentFilters.period]);
+  }, [loading, kpis, pipeline, urgentItems, t, navigate, currentFilters.period, compradores]);
 
   return (
     <ModuleErrorBoundary module="dashboard">
@@ -314,9 +342,9 @@ const ComprasDashboard = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6 pt-2">
             <div className="flex flex-col gap-2">
-              <Label className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Período</Label>
+              <Label htmlFor="campo-comprasdashboard-periodo" className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Período</Label>
               <Select value={currentFilters.period} onValueChange={(v) => patchFilters({ period: v })}>
-                <SelectTrigger className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
+                <SelectTrigger id="campo-comprasdashboard-periodo" className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
                   <Calendar className="w-4 h-4 mr-2 text-primary" />
                   <SelectValue placeholder="Período" />
                 </SelectTrigger>
@@ -330,9 +358,9 @@ const ComprasDashboard = () => {
             </div>
 
             <div className="flex flex-col gap-2">
-              <Label className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Categoria</Label>
+              <Label htmlFor="campo-comprasdashboard-categoria" className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Categoria</Label>
               <Select value={currentFilters.category} onValueChange={(v) => patchFilters({ category: v })}>
-                <SelectTrigger className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
+                <SelectTrigger id="campo-comprasdashboard-categoria" className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
                   <Filter className="w-4 h-4 mr-2 text-primary" />
                   <SelectValue placeholder="Todas" />
                 </SelectTrigger>
@@ -346,9 +374,9 @@ const ComprasDashboard = () => {
             </div>
 
             <div className="flex flex-col gap-2">
-              <Label className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Fornecedor</Label>
+              <Label htmlFor="campo-comprasdashboard-fornecedor" className="text-[10px] font-black uppercase text-muted-foreground tracking-widest ml-1">Fornecedor</Label>
               <Select value={currentFilters.supplier} onValueChange={(v) => patchFilters({ supplier: v })}>
-                <SelectTrigger className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
+                <SelectTrigger id="campo-comprasdashboard-fornecedor" className="bg-background/40 h-12 border-border/50 rounded-xl hover:bg-background/60 transition-all">
                   <Filter className="w-4 h-4 mr-2 text-primary" />
                   <SelectValue placeholder="Todos" />
                 </SelectTrigger>

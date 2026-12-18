@@ -8,6 +8,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
 import { logger } from "@/lib/logger";
 import { useFornecedores } from "@/hooks/useFornecedores";
+import { ConfidenceMeter } from "@/components/ui/indicators/MiscIndicators";
 
 interface Suggestion {
   supplierId?: string | null;
@@ -159,7 +160,10 @@ export const AISupplierSuggestion = () => {
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="text-[10px] font-black text-violet-400">{s.score ?? 0}% Match</p>
+                          {/* Antes era so o texto "NN% Match". A barra mostra a mesma
+                              nota com a cor da faixa, entao da pra ver de relance
+                              quem passou de 80 (recomendado) e quem esta abaixo de 40. */}
+                          <ConfidenceMeter value={s.score ?? 0} label="Match" size="sm" className="w-24" />
                         </div>
                       </div>
                     ))}

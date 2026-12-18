@@ -13,11 +13,11 @@ Nomes de variável abaixo; **valores só em `supabase secrets` / secret do GitHu
 | **SEFAZ / fiscal** | `fiscal-orchestrator`, `process-invoice-idp` | SEFAZ | `SEFAZ_API_TOKEN`, `SEFAZ_WEBHOOK_URL` |
 | **E-mail e Slack** | `alert-dispatcher`, `weekly-report`, `weekly-summary-report`, `check-*` | Resend e Slack | `RESEND_API_KEY`, `ALERT_EMAIL_FROM`, `SLACK_WEBHOOK_URL`, `APP_URL` |
 | **Punchout (e-procurement)** | `punchout-setup`, `punchout-receive` | cXML do cliente | sessão/credencial vêm do banco; `punchout-receive` roda **sem verificação de JWT** |
-| **ERP do cliente** | `erp-sync` | endpoint lido da tabela `erp_connections` (`erp-sync/index.ts:60`), log em `erp_sync_log` (`:79`) | sem env própria |
+| **ERP do cliente** | `erp-sync` | REST/JSON genérico — qualquer ERP que exponha endpoint REST/JSON (Bling, Omie, Tiny, Sankhya, Senior ou middleware próprio); endpoint e mapeamento de campos de cada conexão ficam em `erp_connections.settings.endpoints[entity]`/`settings.fields[entity]` (`_shared/erp_connector.ts:5-13`). **Implementada de verdade desde `_shared/erp_connector.ts`** (commit `eeb20ff5`, PR #819): `erp-sync/index.ts:81-137` chama `fetchEntity`, grava `erp_sync_log` com `status='success'`/`'failed'` real (`:104-113`) e responde **200**/**422** (`:127`) — não mais 501 fixo. Sem endpoint configurado na conexão, a sincronização falha com mensagem explícita em vez de fingir sucesso | credenciais cifradas com `PSV2_ENCRYPTION_KEY` (`_shared/erp_connector.ts:24-26`) |
 | **Provedor de identidade** | `scim-v2` | SCIM 2.0 | `SCIM_TEST_BASE_URL`, `SCIM_TEST_TOKEN` (só teste de conformidade) |
 | **Passkeys / WebAuthn** | `webauthn-register`, `webauthn-authenticate` | o navegador (sem terceiro) | `SUPABASE_URL`, `SUPABASE_ANON_KEY`. **`ESTADO_ATUAL.md` aponta falha crítica de bypass de autenticação aqui**, hoje não explorável porque ninguém registrou passkey — leia antes de mexer |
 | **GitHub (dispatch)** | `dependency-health`, `run-audit` | API do GitHub | `GITHUB_DISPATCH_TOKEN`, `GITHUB_REPO_RAW_BASE` |
-| **Bitrix24** | — | CRM Bitrix24 | `VITE_BITRIX_WEBHOOK_URL` em `.env.example:11` e **zero leituras no código**: integração declarada, nunca implementada. Não trate como existente |
+| **Bitrix24** | — | CRM Bitrix24 | nenhuma: `VITE_BITRIX_WEBHOOK_URL` tinha zero leituras no código e foi removida de `.env.example` em 09/12/2026 — integração nunca existiu. Não trate como existente |
 
 ## Padrões compartilhados (`supabase/functions/_shared/`)
 

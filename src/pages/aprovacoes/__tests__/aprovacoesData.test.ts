@@ -8,6 +8,7 @@ import {
   gargalos,
   historicoDaLista,
   inicioDaJanela,
+  janelaAnteriorCoberta,
   resumirAprovacoes,
   serieMensal,
   tempoMedioDecisaoHoras,
@@ -33,6 +34,18 @@ describe('inicioDaJanela', () => {
     expect(inicioDaJanela('inexistente', AGORA).getMonth()).toBe(11);
   });
 
+  it('dentroDaJanela com fim recorta o periodo anterior, com o fim exclusivo', () => {
+    const inicio = inicioDaJanela('3m', AGORA);
+    const inicioAnterior = inicioDaJanela('3m', inicio);
+    // dentro do periodo anterior: entre -6m e -3m
+    expect(dentroDaJanela(horasAtras(24 * 120), inicioAnterior, inicio)).toBe(true);
+    // ja no periodo atual: o fim e exclusivo, entao nao conta como anterior
+    expect(dentroDaJanela(horasAtras(1), inicioAnterior, inicio)).toBe(false);
+    expect(dentroDaJanela(inicio.toISOString(), inicioAnterior, inicio)).toBe(false);
+    // mais antigo que o periodo anterior
+    expect(dentroDaJanela(horasAtras(24 * 300), inicioAnterior, inicio)).toBe(false);
+  });
+
   it('dentroDaJanela recusa data vazia, invalida e anterior ao corte', () => {
     const inicio = inicioDaJanela('3m', AGORA);
     expect(dentroDaJanela(horasAtras(1), inicio)).toBe(true);
@@ -56,6 +69,40 @@ describe('tempoMedioDecisaoHoras', () => {
 
   it('devolve null quando nao ha decisao', () => {
     expect(tempoMedioDecisaoHoras([step({ status: 'pending', created_at: horasAtras(1) })], inicioDaJanela('3m', AGORA))).toBeNull();
+  });
+});
+
+describe('resumirAprovacoes com fim (periodo anterior)', () => {
+  it('conta so o que decidiu dentro da faixa e ignora o periodo atual', () => {
+    const inicio = inicioDaJanela('3m', AGORA);
+    const inicioAnterior = inicioDaJanela('3m', inicio);
+    const lista = [
+      history({ created_at: horasAtras(24 * 120), acao: 'approved' }), // anterior
+      history({ created_at: horasAtras(24 * 120), acao: 'rejected' }), // anterior
+      history({ created_at: horasAtras(2), acao: 'approved' }), // atual: fora
+    ];
+    const anterior = resumirAprovacoes(lista, 0, [], inicioAnterior, inicio);
+    expect(anterior.aprovadas).toBe(1);
+    expect(anterior.rejeitadas).toBe(1);
+    expect(anterior.taxaAprovacao).toBe(50);
+
+    const atual = resumirAprovacoes(lista, 0, [], inicio);
+    expect(atual.aprovadas).toBe(1);
+    expect(atual.taxaAprovacao).toBe(100);
+  });
+
+  it('sem amostra anterior devolve taxa e tempo nulos, que e o que apaga a variacao na tela', () => {
+    const inicio = inicioDaJanela('3m', AGORA);
+    const inicioAnterior = inicioDaJanela('3m', inicio);
+    const anterior = resumirAprovacoes(
+      [history({ created_at: horasAtras(2), acao: 'approved' })],
+      0,
+      [step({ status: 'approved', created_at: horasAtras(4), decidido_em: horasAtras(2) })],
+      inicioAnterior,
+      inicio,
+    );
+    expect(anterior.taxaAprovacao).toBeNull();
+    expect(anterior.tempoMedioHoras).toBeNull();
   });
 });
 
@@ -156,6 +203,44 @@ describe('historicoDaLista', () => {
     expect(item[0]).toMatchObject({ id: 'abc', solicitacao: '12345678', valor: 1500, acao: 'approved', por: 'Ana' });
     expect(item[1]).toMatchObject({ solicitacao: 'N/A', valor: 0, por: 'Sistema' });
     expect(historicoDaLista([])).toEqual([]);
+  });
+});
+
+describe('janelaAnteriorCoberta', () => {
+  const inicio = inicioDaJanela('3m', AGORA);
+  const inicioAnterior = inicioDaJanela('3m', inicio);
+  const umaEtapa = [step({ status: 'approved', created_at: horasAtras(1) })];
+
+  it('cobre quando nenhuma das duas leituras bateu no teto', () => {
+    const linhas = [history({ created_at: horasAtras(1), acao: 'approved' })];
+    expect(janelaAnteriorCoberta(linhas, umaEtapa, inicioAnterior, 100, 500)).toBe(true);
+  });
+
+  it('nao cobre quando as etapas bateram no teto', () => {
+    // o corte das etapas e por created_at e o filtro por decidido_em: campos
+    // diferentes, entao bater no teto ja tira a prova de cobertura.
+    const etapas = Array.from({ length: 3 }, () =>
+      step({ status: 'approved', created_at: horasAtras(1) }),
+    );
+    expect(janelaAnteriorCoberta([], etapas, inicioAnterior, 100, 3)).toBe(false);
+  });
+
+  it('historico truncado so cobre se a linha mais antiga carregada for anterior a janela', () => {
+    // teto 2 atingido com as duas linhas dentro do periodo ATUAL: o periodo
+    // anterior ficou fora do corte, logo nao da para comparar.
+    const soAtual = [
+      history({ created_at: horasAtras(24), acao: 'approved' }),
+      history({ created_at: horasAtras(48), acao: 'rejected' }),
+    ];
+    expect(janelaAnteriorCoberta(soAtual, umaEtapa, inicioAnterior, 2, 500)).toBe(false);
+
+    // mesma quantidade, mas a mais antiga e anterior ao inicio da janela anterior:
+    // tudo do periodo anterior esta carregado.
+    const atravessaAJanela = [
+      history({ created_at: horasAtras(24), acao: 'approved' }),
+      history({ created_at: horasAtras(24 * 220), acao: 'approved' }),
+    ];
+    expect(janelaAnteriorCoberta(atravessaAJanela, umaEtapa, inicioAnterior, 2, 500)).toBe(true);
   });
 });
 

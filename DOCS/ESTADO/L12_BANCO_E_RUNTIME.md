@@ -177,6 +177,13 @@ Isso caracteriza um sistema em **estágio de piloto/demonstração**, não em op
 | **Workflow engine** | `workflow_instances`, `workflow_tasks`, `workflow_nodes`, `workflow_edges`, `workflow_approvals`, `workflow_logs`, `workflow_audit_log` (7/7) | Motor nunca executou |
 | **XBZ (integração)** | `xbz_produtos`, `xbz_pedidos`, `xbz_cores`, `xbz_credentials`, `xbz_carrinho_log`, `xbz_produto_fiscal`, `xbz_pedido_status_history` (7/7) | **Sem credencial cadastrada** → integração nunca conectou |
 | **SPOT (integração)** | `spot_produtos`, `spot_estoque`, `spot_pedidos`, `spot_skus`, `spot_sessions`, `spot_customization_options`, `spot_api_sync_log` (7/7) | Idem, nunca sincronizou |
+
+> **Atualização 2026-12-10:** medição acima é de 2026-08-16. Hoje `xbz_produtos`, `xbz_cores`,
+> `xbz_produto_fiscal`, `spot_produtos`, `spot_estoque`, `spot_skus` e `spot_customization_options` não
+> existem mais em `public` (confirmado por `SELECT` em `information_schema.tables`) — removidas na migração
+> de catálogo para o Promo Gifts V4 (ver `docs/agentes/catalogo-e-fornecedores.md`). As demais tabelas das
+> duas linhas (`xbz_pedidos`, `xbz_credentials`, `xbz_carrinho_log`, `xbz_pedido_status_history`,
+> `spot_pedidos`, `spot_sessions`, `spot_api_sync_log`) continuam existindo.
 | **ERP** | `erp_connections`, `erp_field_mappings`, `erp_sync_log` (3/3) | Nenhuma conexão configurada |
 | **Contratos** | `contract_items`, `contract_documents`, `contract_history`, `contract_penalties`, `order_contracts` (5/6 — só `contracts` tem 5) | Cabeçalho sem corpo |
 | **Notificações / Push** | `notifications`, `push_subscriptions`, `alert_subscriptions` (3/3) | Nunca notificou ninguém |

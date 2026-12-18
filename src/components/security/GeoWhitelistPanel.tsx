@@ -255,9 +255,9 @@ export const GeoWhitelistPanel = () => {
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Selecione o País</Label>
+              <Label htmlFor="campo-geowhitelistpanel-selecione-o-pais">Selecione o País</Label>
               <Select value={selectedCountry} onValueChange={setSelectedCountry}>
-                <SelectTrigger>
+                <SelectTrigger id="campo-geowhitelistpanel-selecione-o-pais">
                   <SelectValue placeholder="Escolha um país" />
                 </SelectTrigger>
                 <SelectContent>

@@ -61,6 +61,33 @@ export function statusAbatimentoAlcancavel(
   return (TRANSICOES_PAGAMENTO_BANCO[statusAtual] || []).includes(alvo) ? alvo : null;
 }
 
+/**
+ * QA J8-28: `data_validade` no passado significa credito vencido. O banco deixa
+ * a linha `ativo` para sempre (nenhum job marca `expirado`), entao a validade
+ * tem de ser respeitada na hora de oferecer o abate. Sem validade = nao expira.
+ */
+export function creditoVencido(dataValidade: string | null | undefined, hoje: string): boolean {
+  if (!dataValidade) return false;
+  return dataValidade.slice(0, 10) < hoje.slice(0, 10);
+}
+
+/**
+ * Separa o que ainda pode abater do que ja venceu. Nada e apagado nem gravado:
+ * o vencido so deixa de ser oferecido e o operador ve o motivo.
+ */
+export function separarCreditosPorValidade<T extends { data_validade?: string | null }>(
+  creditos: T[],
+  hoje: string,
+): { utilizaveis: T[]; vencidos: T[] } {
+  const utilizaveis: T[] = [];
+  const vencidos: T[] = [];
+  for (const credito of creditos) {
+    if (creditoVencido(credito.data_validade, hoje)) vencidos.push(credito);
+    else utilizaveis.push(credito);
+  }
+  return { utilizaveis, vencidos };
+}
+
 /** Explicacao para o operador quando `statusAbatimentoAlcancavel` devolve null. */
 export function mensagemAbatimentoBloqueado(alvo: 'pago' | 'parcial'): string {
   if (alvo === 'parcial') {

@@ -5,15 +5,25 @@ import React from 'react';
 import { useFornecedores } from '../useFornecedores';
 import { toast } from '@/lib/feedbackToast';
 
-// Etapa QA 119 (VAL-09): fornecedores.cnpj tem UNIQUE global, sem empresa. A
-// segunda empresa recebia o texto cru do Postgres sobre um registro que a RLS
-// nao deixava ver. Aqui: pre-checagem do CNPJ normalizado e traducao do 23505.
+// Etapa QA 119 (VAL-09): a segunda empresa recebia o texto cru do Postgres sobre
+// um registro que ela nao deveria ver. Aqui: pre-checagem do CNPJ normalizado e
+// traducao do 23505.
+//
+// QA J9-04 corrigiu a premissa desta suite: NAO existe UNIQUE global de CNPJ. O
+// unico indice e `uq_fornecedores_tenant_cnpj (tenant_id, cnpj)` -- por EMPRESA
+// (medido em pg_indexes; `fornecedores_cnpj_key` nao existe). E as policies de
+// `fornecedores` sao por GRUPO, entao a pre-checagem SEM filtro de empresa
+// alcancava a empresa irma: vazava a razao social dela e bloqueava um cadastro
+// que o banco aceita. O mock agora registra TODOS os filtros da consulta, e ha
+// teste exigindo o recorte por tenant_id.
 
 const h = vi.hoisted(() => ({
   cnpjCadastrado: null as null | { id: string; razao_social: string },
   erroChecagem: null as unknown,
   erroInsert: null as unknown,
+  erroUpdate: null as unknown,
   cnpjsConsultados: [] as string[],
+  filtrosDaChecagem: [] as Array<[string, unknown]>,
   inseridos: [] as Array<Record<string, unknown>>,
 }));
 
@@ -43,13 +53,19 @@ vi.mock('@/integrations/supabase/client', () => ({
     from: (table: string) => ({
       select: () => ({
         order: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }),
-        eq: (_col: string, valor: string) => {
-          h.cnpjsConsultados.push(valor);
+        // `.eq` encadeavel: a pre-checagem usa (cnpj, tenant_id), o recorte do
+        // indice unico real. Registrar todos os filtros e o que deixa o teste
+        // ver se a empresa entrou na consulta.
+        eq: function encadear(col: string, valor: unknown) {
+          h.filtrosDaChecagem.push([col, valor]);
+          if (col === 'cnpj') h.cnpjsConsultados.push(String(valor));
           return {
+            eq: encadear,
             maybeSingle: () => Promise.resolve({ data: h.cnpjCadastrado, error: h.erroChecagem }),
           };
         },
       }),
+      update: () => ({ eq: () => Promise.resolve({ error: h.erroUpdate }) }),
       insert: (payload: Record<string, unknown>) => {
         if (table === 'fornecedores') h.inseridos.push(payload);
         return {
@@ -87,7 +103,9 @@ describe('useFornecedores · createFornecedor (VAL-09)', () => {
     h.cnpjCadastrado = null;
     h.erroChecagem = null;
     h.erroInsert = null;
+    h.erroUpdate = null;
     h.cnpjsConsultados.length = 0;
+    h.filtrosDaChecagem.length = 0;
     h.inseridos.length = 0;
     vi.mocked(toast.error).mockClear();
   });
@@ -137,10 +155,65 @@ describe('useFornecedores · createFornecedor (VAL-09)', () => {
     expect(h.inseridos).toHaveLength(1);
   });
 
+  // QA J9-04: o recorte por empresa e o que impede o vazamento. Sem ele, a
+  // consulta alcanca a empresa irma (policies por grupo) e a mensagem entrega a
+  // razao social dela; alem disso bloqueia um CNPJ que o banco aceitaria, porque
+  // o indice unico e (tenant_id, cnpj).
+  it('recorta a pre-checagem de CNPJ pela empresa do usuario', async () => {
+    h.cnpjCadastrado = null;
+
+    await cadastrar({ razao_social: 'Nova', cnpj: '11.222.333/0001-81' } as never);
+
+    expect(h.cnpjsConsultados).toEqual(['11222333000181']);
+    expect(h.filtrosDaChecagem).toEqual([
+      ['cnpj', '11222333000181'],
+      ['tenant_id', '39838251-a1d7-4437-b47a-7329efe8f68f'],
+    ]);
+  });
+
   it('nao consulta CNPJ quando o fornecedor e cadastrado sem CNPJ', async () => {
     await cadastrar({ razao_social: 'Sem documento' });
 
     expect(h.cnpjsConsultados).toEqual([]);
     expect(h.inseridos).toHaveLength(1);
+  });
+});
+
+describe('useFornecedores · updateFornecedor (duplicidade na edicao)', () => {
+  beforeEach(() => {
+    h.erroUpdate = null;
+    vi.mocked(toast.error).mockClear();
+  });
+
+  async function editar(updates: Parameters<ReturnType<typeof useFornecedores>['updateFornecedor']>[1]) {
+    const { result } = renderHook(() => useFornecedores(), { wrapper });
+    let retorno: unknown;
+    await act(async () => {
+      retorno = await result.current.updateFornecedor('f1', updates);
+    });
+    return retorno;
+  }
+
+  it('traduz o 23505 do CNPJ em vez de mostrar erro generico', async () => {
+    h.erroUpdate = {
+      code: '23505',
+      message: 'duplicate key value violates unique constraint "uq_fornecedores_tenant_cnpj"',
+    };
+
+    const retorno = await editar({ cnpj: '11222333000181' } as never);
+
+    expect(retorno).toBe(false);
+    expect(toast.error).toHaveBeenCalledTimes(1);
+    expect(String(vi.mocked(toast.error).mock.calls[0][0])).toContain('CNPJ');
+    expect(String(vi.mocked(toast.error).mock.calls[0][0])).not.toContain('Erro desconhecido');
+  });
+
+  it('mantem a mensagem generica para erro que nao e duplicidade', async () => {
+    h.erroUpdate = { code: '42501', message: 'permission denied' };
+
+    const retorno = await editar({ razao_social: 'Alfa' } as never);
+
+    expect(retorno).toBe(false);
+    expect(String(vi.mocked(toast.error).mock.calls[0][0])).toContain('Erro ao atualizar');
   });
 });

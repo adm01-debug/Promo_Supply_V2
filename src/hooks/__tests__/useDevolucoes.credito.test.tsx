@@ -37,6 +37,8 @@ const devolucao = {
 const statusGravados: Array<Record<string, unknown>> = [];
 const creditosInseridos: Array<Record<string, unknown>> = [];
 let erroDoCredito: { message: string } | null = null;
+// Triagem do aceite (QA J8-25): vazio = nenhum item conferido, credito pelo valor pedido.
+let itensDevolucao: Array<Record<string, unknown>> = [];
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
@@ -47,6 +49,16 @@ vi.mock('@/integrations/supabase/client', () => ({
             creditosInseridos.push(payload);
             return Promise.resolve({ error: erroDoCredito });
           },
+        };
+      }
+      if (tabela === 'devolucao_itens') {
+        return {
+          select: () => ({ eq: () => Promise.resolve({ data: itensDevolucao, error: null }) }),
+          update: () => ({
+            eq: () => ({
+              eq: () => ({ select: () => Promise.resolve({ data: [{ id: 'i1' }], error: null }) }),
+            }),
+          }),
         };
       }
       if (tabela === 'devolucoes') {
@@ -79,6 +91,7 @@ describe('useDevolucoes · credito do fornecedor (NEG-12)', () => {
     statusGravados.length = 0;
     creditosInseridos.length = 0;
     erroDoCredito = null;
+    itensDevolucao = [];
   });
 
   it('nao deixa a devolucao em credito_emitido quando o credito nao grava', async () => {
@@ -94,8 +107,41 @@ describe('useDevolucoes · credito do fornecedor (NEG-12)', () => {
     expect(ok).toBe(false);
     expect(creditosInseridos).toHaveLength(1);
     expect(statusGravados).toEqual([{ status: 'credito_emitido' }, { status: 'recebida_fornecedor' }]);
-    expect(toastSuccess).not.toHaveBeenCalledWith('Crédito gerado automaticamente!');
+    expect(toastSuccess).not.toHaveBeenCalledWith(expect.stringContaining('Crédito de'));
     expect(toastError).toHaveBeenCalledWith(expect.stringContaining('permission denied'));
+  });
+
+  it('credito usa o que o fornecedor aceitou quando ha triagem (J8-25)', async () => {
+    itensDevolucao = [
+      { id: 'i1', descricao: 'Caneca', quantidade: 2, valor_unitario: 75, quantidade_aceita: 1, estado_item: 'parcial' },
+    ];
+    const { result } = renderHook(() => useDevolucoes(), { wrapper });
+    await waitFor(() => expect(result.current.devolucoes).toHaveLength(1));
+
+    let ok: boolean | undefined;
+    await act(async () => {
+      ok = await result.current.updateStatus('d1', 'credito_emitido');
+    });
+
+    expect(ok).toBe(true);
+    expect(creditosInseridos[0]).toMatchObject({ valor: 75, saldo: 75 });
+  });
+
+  it('nao emite credito de zero quando o fornecedor recusou tudo', async () => {
+    itensDevolucao = [
+      { id: 'i1', descricao: 'Caneca', quantidade: 2, valor_unitario: 75, quantidade_aceita: 0, estado_item: 'recusado' },
+    ];
+    const { result } = renderHook(() => useDevolucoes(), { wrapper });
+    await waitFor(() => expect(result.current.devolucoes).toHaveLength(1));
+
+    let ok: boolean | undefined;
+    await act(async () => {
+      ok = await result.current.updateStatus('d1', 'credito_emitido');
+    });
+
+    expect(ok).toBe(false);
+    expect(creditosInseridos).toHaveLength(0);
+    expect(statusGravados).toEqual([{ status: 'credito_emitido' }, { status: 'recebida_fornecedor' }]);
   });
 
   it('grava o credito com o valor da devolucao e so entao avisa sucesso', async () => {
@@ -116,6 +162,6 @@ describe('useDevolucoes · credito do fornecedor (NEG-12)', () => {
       saldo: 150,
       tenant_id: 'org1',
     });
-    expect(toastSuccess).toHaveBeenCalledWith('Crédito gerado automaticamente!');
+    expect(toastSuccess).toHaveBeenCalledWith(expect.stringContaining('Crédito de'));
   });
 });

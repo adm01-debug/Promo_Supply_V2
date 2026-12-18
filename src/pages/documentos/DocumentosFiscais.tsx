@@ -5,16 +5,21 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { FileText, Upload, CheckCircle, XCircle, Clock, Search, AlertTriangle, FileCheck, BrainCircuit, Loader2 } from "lucide-react";
+import { FileText, Upload, CheckCircle, XCircle, Clock, Search, AlertTriangle, FileCheck, BrainCircuit, Loader2, ExternalLink, ClipboardCheck, ShieldCheck } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { toast } from "@/lib/feedbackToast";
+import { useAuth } from "@/features/auth";
 import { formatCurrency, formatDate } from '@/lib/utils';
 import { logger } from "@/lib/logger";
 import { conciliarNotaComPedido, resolverFornecedorPorCnpj } from "./conciliacaoFiscal";
 import { salvarDocumentoFiscal } from "./persistenciaFiscal";
+import { lerNotaFiscalXml } from "./leituraXmlFiscal";
 import { montarChaveNotaFiscal } from "@/features/documentos/nomeArquivoFiscal";
+import { mensagemArquivoGrande } from "./limiteArquivoFiscal";
+import { RevisaoDocumentoFiscalDialog } from "./RevisaoDocumentoFiscalDialog";
+import { resolveStoredFileUrl } from "@/lib/storageFiles";
 
 type FiscalDocumentInsert = Database["public"]["Tables"]["fiscal_documents"]["Insert"];
 
@@ -34,7 +39,10 @@ const LEGACY_TENANT_ID = "00000000-0000-0000-0000-000000000000";
 
 const DocumentosFiscais = () => {
   const [search, setSearch] = useState("");
+  const [emRevisao, setEmRevisao] = useState<Database["public"]["Tables"]["fiscal_documents"]["Row"] | null>(null);
   const queryClient = useQueryClient();
+  const { hasRole } = useAuth();
+  const podeManifestar = hasRole(["admin", "finance", "buyer"]);
 
   const { data: documents, isLoading, isError, error, refetch } = useQuery({
     queryKey: ["fiscal-documents"],
@@ -83,39 +91,43 @@ const DocumentosFiscais = () => {
       return;
     }
 
+    const xmlGrande = mensagemArquivoGrande(file.size);
+    if (xmlGrande) {
+      toast.error(xmlGrande);
+      e.target.value = "";
+      return;
+    }
+
     try {
       const text = await file.text();
-      const parser = new DOMParser();
-      const xml = parser.parseFromString(text, "text/xml");
+      // Sem numero, chave de 44 digitos e valor total nao existe NF-e: recusar e
+      // melhor do que gravar um documento inventado como "validada" (QA J7-26).
+      const leitura = lerNotaFiscalXml(text);
+      if (!leitura.ok) {
+        toast.error(leitura.motivo);
+        e.target.value = "";
+        return;
+      }
 
-      const getTag = (tag: string) => xml.getElementsByTagName(tag)?.[0]?.textContent || "";
-
-      const nNF = getTag("nNF");
-      const serie = getTag("serie");
-      const rawChave = getTag("chNFe") || xml.querySelector("[Id]")?.getAttribute("Id")?.replace("NFe", "") || "";
-      const chaveAcesso = /^\d{44}$/.test(rawChave) ? rawChave : "";
-      const dhEmi = getTag("dhEmi");
-      const vNF = parseFloat(getTag("vNF")) || 0;
-      const vProd = parseFloat(getTag("vProd")) || 0;
-      const vFrete = parseFloat(getTag("vFrete")) || 0;
-      const vDesc = parseFloat(getTag("vDesc")) || 0;
-      // O emitente e a contraparte da nota: sem ele a conciliacao nao tem como
-      // distinguir dois pedidos de mesmo valor.
-      const cnpjEmitente =
-        xml.querySelector("emit > CNPJ")?.textContent || getTag("CNPJ") || "";
-      const fornecedorId = resolverFornecedorPorCnpj(fornecedores, cnpjEmitente);
+      const nota = leitura.nota;
+      const fornecedorId = resolverFornecedorPorCnpj(fornecedores, nota.cnpj_emitente);
 
       const { data: { user } } = await supabase.auth.getUser();
       const payload: FiscalDocumentInsert = {
-        numero_nf: nNF || `NF-${Date.now()}`,
-        serie,
-        chave_acesso: chaveAcesso,
-        data_emissao: dhEmi ? new Date(dhEmi).toISOString().split("T")[0] : null,
-        valor_total: vNF,
-        valor_produtos: vProd,
-        valor_frete: vFrete,
-        valor_desconto: vDesc,
-        status: "validada",
+        numero_nf: nota.numero_nf,
+        serie: nota.serie,
+        chave_acesso: nota.chave_acesso,
+        data_emissao: nota.data_emissao,
+        valor_total: nota.valor_total,
+        valor_produtos: nota.valor_produtos,
+        valor_frete: nota.valor_frete,
+        valor_desconto: nota.valor_desconto,
+        source_type: "xml",
+        // QA J7-26: ate aqui o XML entrava como "validada" so por ter sido lido.
+        // A leitura confere numero, chave de 44 digitos e valor total, mas nao o
+        // emissor (CNPJ) nem o confronto com o pedido -- entao a nota entra
+        // "pendente" e so vira "validada" na revisao, como a nota lida pela IA.
+        status: "pendente",
         fornecedor_id: fornecedorId,
         uploaded_by: user?.id ?? null,
         tenant_id: LEGACY_TENANT_ID,
@@ -125,8 +137,8 @@ const DocumentosFiscais = () => {
       queryClient.invalidateQueries({ queryKey: ["fiscal-documents"] });
       toast.success(
         situacao === "atualizado"
-          ? `NF-e ${nNF} já estava cadastrada: os dados foram atualizados.`
-          : `NF-e ${nNF} importada com sucesso!`,
+          ? `NF-e ${nota.numero_nf} já estava cadastrada: os dados foram atualizados.`
+          : `NF-e ${nota.numero_nf} importada. Confira os campos na revisão para validar.`,
       );
     } catch (err) {
       logger.error("fiscal_documents.xml_upload_failed", { error: err });
@@ -144,6 +156,13 @@ const DocumentosFiscais = () => {
 
     if (!file.type.includes("pdf") && !file.type.includes("image")) {
       toast.error("Apenas arquivos PDF ou Imagem são aceitos");
+      return;
+    }
+
+    const pdfGrande = mensagemArquivoGrande(file.size);
+    if (pdfGrande) {
+      toast.error(pdfGrande);
+      e.target.value = "";
       return;
     }
 
@@ -255,6 +274,72 @@ const DocumentosFiscais = () => {
     onError: () => toast.error("Erro na conciliação"),
   });
 
+  // Ultimo evento de manifestacao (SEFAZ) por documento, para nao reenviar a
+  // mesma nota e para mostrar o resultado real (fiscal-orchestrator grava em
+  // fiscal_events; manifestacao nao tem coluna propria em fiscal_documents).
+  const { data: manifestacoes } = useQuery({
+    queryKey: ["fiscal-manifestacoes"],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("fiscal_events")
+        .select("document_id, status, created_at")
+        .eq("action", "manifest")
+        .order("created_at", { ascending: false })
+        .limit(500);
+      if (error) throw error;
+      const porDocumento = new Map<string, string>();
+      for (const evento of data) {
+        if (evento.document_id && !porDocumento.has(evento.document_id)) {
+          porDocumento.set(evento.document_id, evento.status);
+        }
+      }
+      return porDocumento;
+    },
+    enabled: podeManifestar,
+  });
+
+  const manifestarMutation = useMutation({
+    mutationFn: async (doc: Database["public"]["Tables"]["fiscal_documents"]["Row"]) => {
+      if (!doc.chave_acesso) throw new Error("Nota sem chave de acesso: não dá para manifestar.");
+      const { data, error } = await supabase.functions.invoke("fiscal-orchestrator", {
+        body: {
+          action: "manifest",
+          type: "NFE",
+          document_id: doc.id,
+          payload: { chave_acesso: doc.chave_acesso, evento: "ciencia" },
+        },
+      });
+      if (error) throw error;
+      return data as { success?: boolean; message?: string };
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ["fiscal-manifestacoes"] });
+      if (data?.success) {
+        toast.success("Ciência da operação enviada à SEFAZ.");
+      } else {
+        toast.warning(data?.message || "Manifestação registrada como pendente: sem confirmação da SEFAZ.");
+      }
+    },
+    onError: (err: unknown) => {
+      const message = err instanceof Error ? err.message : "Erro desconhecido";
+      toast.error("Erro ao manifestar: " + message);
+    },
+  });
+
+  const abrirArquivo = async (caminho: string) => {
+    try {
+      const href = await resolveStoredFileUrl("fiscal-documents", caminho);
+      if (!href) {
+        toast.error("Arquivo não encontrado no armazenamento.");
+        return;
+      }
+      window.open(href, "_blank", "noopener,noreferrer");
+    } catch (err) {
+      logger.error("fiscal_documents.abrir_arquivo_falhou", { error: err });
+      toast.error("Não foi possível abrir o arquivo da nota.");
+    }
+  };
+
   const filtered = documents?.filter(d =>
     !search || d.numero_nf.toLowerCase().includes(search.toLowerCase()) ||
     d.chave_acesso?.toLowerCase().includes(search.toLowerCase())
@@ -316,19 +401,21 @@ const DocumentosFiscais = () => {
               </div>
               <div className="flex gap-2">
                 <label>
-                  <input type="file" accept=".xml" className="hidden" onChange={handleXmlUpload} />
+                  <input type="file" accept=".xml" className="sr-only" aria-label="Importar XML" onChange={handleXmlUpload} />
                   <Button variant="outline" asChild>
                     <span className="inline-flex items-center gap-2"><Upload className="h-4 w-4" /> Importar XML</span>
                   </Button>
                 </label>
                 <label>
-                  <input type="file" accept=".pdf,image/*" className="hidden" onChange={handlePdfUpload} disabled={isProcessingPdf} />
-                  <Button disabled={isProcessingPdf} className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700">
-                    {isProcessingPdf ? (
-                      <><Loader2 className="h-4 w-4 mr-2 animate-spin" /> Processando...</>
-                    ) : (
-                      <><BrainCircuit className="h-4 w-4 mr-2" /> Importar PDF (IA)</>
-                    )}
+                  <input type="file" accept=".pdf,image/*" className="sr-only" aria-label="Importar PDF (IA)" onChange={handlePdfUpload} disabled={isProcessingPdf} />
+                  <Button asChild className={`bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700${isProcessingPdf ? " pointer-events-none opacity-50" : ""}`}>
+                    <span className="inline-flex items-center gap-2">
+                      {isProcessingPdf ? (
+                        <><Loader2 className="h-4 w-4 animate-spin" /> Processando...</>
+                      ) : (
+                        <><BrainCircuit className="h-4 w-4" /> Importar PDF (IA)</>
+                      )}
+                    </span>
                   </Button>
                 </label>
               </div>
@@ -376,7 +463,10 @@ const DocumentosFiscais = () => {
                       {formatCurrency(Number(doc.valor_total))}
                     </TableCell>
                     <TableCell>
-                      <Badge variant={doc.status === "validada" ? "default" : "secondary"}>{doc.status}</Badge>
+                      <Badge variant={
+                        doc.status === "validada" ? "default" :
+                        doc.status === "rejeitada" ? "destructive" : "secondary"
+                      }>{doc.status}</Badge>
                     </TableCell>
                     <TableCell>
                       <Badge variant={
@@ -388,11 +478,47 @@ const DocumentosFiscais = () => {
                       </Badge>
                     </TableCell>
                     <TableCell>
-                      {doc.reconciliation_status === "pending" && (
-                        <Button size="sm" variant="outline" onClick={() => reconcileMutation.mutate(doc.id)}>
-                          Conciliar
-                        </Button>
-                      )}
+                      <div className="flex items-center justify-end gap-2">
+                        {doc.file_path && (
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={() => void abrirArquivo(doc.file_path as string)}
+                          >
+                            <ExternalLink className="h-4 w-4 mr-1" aria-hidden="true" />
+                            Arquivo
+                          </Button>
+                        )}
+                        {doc.status === "pendente" && (
+                          <Button size="sm" onClick={() => setEmRevisao(doc)}>
+                            <ClipboardCheck className="h-4 w-4 mr-1" aria-hidden="true" />
+                            Revisar
+                          </Button>
+                        )}
+                        {doc.status !== "pendente" && doc.reconciliation_status === "pending" && (
+                          <Button size="sm" variant="outline" onClick={() => reconcileMutation.mutate(doc.id)}>
+                            Conciliar
+                          </Button>
+                        )}
+                        {podeManifestar && doc.chave_acesso && manifestacoes?.get(doc.id) !== "sent" && (
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            disabled={manifestarMutation.isPending && manifestarMutation.variables?.id === doc.id}
+                            onClick={() => manifestarMutation.mutate(doc)}
+                          >
+                            {manifestarMutation.isPending && manifestarMutation.variables?.id === doc.id ? (
+                              <Loader2 className="h-4 w-4 mr-1 animate-spin" aria-hidden="true" />
+                            ) : (
+                              <ShieldCheck className="h-4 w-4 mr-1" aria-hidden="true" />
+                            )}
+                            Manifestar
+                          </Button>
+                        )}
+                        {podeManifestar && doc.chave_acesso && manifestacoes?.get(doc.id) === "sent" && (
+                          <Badge variant="secondary">Manifestada</Badge>
+                        )}
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))}
@@ -432,7 +558,13 @@ const DocumentosFiscais = () => {
           </CardContent>
         </Card>
       </div>
-      
+
+      <RevisaoDocumentoFiscalDialog
+        documento={emRevisao}
+        open={!!emRevisao}
+        onOpenChange={(aberto) => { if (!aberto) setEmRevisao(null); }}
+      />
+
     </ModuleErrorBoundary>
   );
 };

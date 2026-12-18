@@ -65,7 +65,9 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
     queryKey: ['purchase-climate-stats', organizationId],
     queryFn: async () => {
       const [solRes, pedRes, pagRes] = await Promise.all([
-        supabase.from('solicitacoes').select('status'),
+        // created_at/updated_at entram para o indicador de Lead Time medir o tempo
+        // real entre abertura e conclusao da solicitacao.
+        supabase.from('solicitacoes').select('status, created_at, updated_at'),
         // `data_entrega` entra aqui porque o indicador de SLA passou a medir
         // PRAZO (entrega <= previsao), nao "quantos ja chegaram".
         supabase.from('pedidos').select('status, data_previsao, data_entrega'),
@@ -88,9 +90,34 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
         return new Date(p.data_previsao) < new Date();
       }).length;
 
+      // Lead Time real: horas medias entre abertura e conclusao das solicitacoes
+      // concluidas. Antes o indicador repetia `atrasados * 15` com outro nome,
+      // duplicando o de Atrasos e sem medir tempo nenhum.
+      const concluidas = sols.filter((s) => s.status === 'concluida' && s.created_at && s.updated_at);
+      const leadTimeHoras = concluidas.length > 0
+        ? concluidas.reduce((acc, s) => {
+            const inicio = new Date(s.created_at as string).getTime();
+            const fim = new Date(s.updated_at as string).getTime();
+            return fim >= inicio ? acc + (fim - inicio) / 3_600_000 : acc;
+          }, 0) / concluidas.length
+        : null;
+
       const totalPago = pags.reduce((a, p) => a + (p.valor_pago || 0), 0);
       const totalValor = pags.reduce((a, p) => a + (p.valor || 0), 0);
-      const savings = totalValor > 0 ? ((totalValor - totalPago) / totalValor) * 100 : 0;
+
+      // A "Economia" era `(valor - valor_pago) / valor`: o saldo AINDA EM ABERTO
+      // dos pagamentos, que nao e economia nenhuma (conta nao paga pontuava como
+      // negociacao eficiente). A economia real vem das solicitacoes: estimado
+      // menos aprovado.
+      // Todas as solicitacoes, em duas listas: as pendentes de agora (backlog) e
+      // a base de comparacao de 30 dias atras. created_at entra para o recorte.
+      const { data: solCmp } = await supabase
+        .from('solicitacoes')
+        .select('id, created_at, valor_estimado, valor_aprovado');
+      const base = solCmp || [];
+      const estimado = base.filter((s) => s.valor_aprovado !== null).reduce((a, s) => a + (Number(s.valor_estimado) || 0), 0);
+      const aprovado = base.filter((s) => s.valor_aprovado !== null).reduce((a, s) => a + (Number(s.valor_aprovado) || 0), 0);
+      const savingsPct = estimado > 0 && aprovado < estimado ? ((estimado - aprovado) / estimado) * 100 : 0;
 
       // O indicador "SLA" se chama "Taxa de entrega no prazo", mas o valor era
       // `entregues / totalPed` -- a fracao de pedidos JA ENTREGUES, que nao tem
@@ -110,21 +137,30 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
       return {
         totalSol, pendingSol, finalizados, cancelados,
         entregues, totalPed, atrasados,
+        leadTimeHoras,
         taxaEntrega,
-        savings: Math.max(0, savings),
+        savings: Math.max(0, savingsPct),
+        // Sobra de caixa que a metrica antiga media (saldo em aberto). Continua
+        // exposto porque diz algo real: quanto ainda falta pagar.
+        saldoEmAberto: Math.max(0, totalValor - totalPago),
+        solicitacoes: base,
       };
     },
   });
 
   const climateData = useMemo(() => {
-    const s = stats || { totalSol: 0, pendingSol: 0, finalizados: 0, cancelados: 0, entregues: 0, totalPed: 0, atrasados: 0, taxaEntrega: null as number | null, savings: 0 };
+    const s = stats || { totalSol: 0, pendingSol: 0, finalizados: 0, cancelados: 0, entregues: 0, totalPed: 0, atrasados: 0, leadTimeHoras: null as number | null, taxaEntrega: null as number | null, savings: 0, saldoEmAberto: 0, solicitacoes: [] as { id: string; created_at: string; valor_estimado: number | null; valor_aprovado: number | null }[] };
 
     const slaScore = s.taxaEntrega;
     const backlogScore = Math.max(0, 100 - (s.pendingSol * 5));
     const delayScore = Math.max(0, 100 - (s.atrasados * 10));
     const savingsScore = Math.min(100, s.savings * 10);
     const completionScore = s.totalSol > 0 ? Math.min(100, (s.finalizados / s.totalSol) * 100) : 100;
-    const leadTimeScore = Math.max(0, 100 - (s.atrasados * 15));
+    // 0h = 100 e 120h (5 dias) = 0, linear. Sem solicitacao concluida o
+    // indicador sai da lista, como o SLA, para nao pontuar com numero inventado.
+    const leadTimeScore = s.leadTimeHoras === null
+      ? null
+      : Math.max(0, Math.min(100, 100 - (s.leadTimeHoras / 120) * 100));
 
     // Sem amostra comparavel (nenhum pedido com entrega E previsao), o SLA sai
     // da lista: o peso se redistribui sozinho, porque `totalWeight` e somado da
@@ -143,17 +179,40 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
       { name: 'Backlog', value: backlogScore, weight: 20, status: getStatusLevel(backlogScore), icon: Activity, description: 'Saúde da fila de pendências' },
       { name: 'Atrasos', value: delayScore, weight: 20, status: getStatusLevel(delayScore), icon: AlertTriangle, description: 'Índice de pedidos em dia' },
       { name: 'Economia', value: savingsScore, weight: 15, status: getStatusLevel(savingsScore), icon: DollarSign, description: 'Eficiência em negociações' },
-      { name: 'Lead Time', value: leadTimeScore, weight: 10, status: getStatusLevel(leadTimeScore), icon: Zap, description: 'Velocidade de processamento' },
+      ...(leadTimeScore === null
+        ? []
+        : [{
+            name: 'Lead Time',
+            value: leadTimeScore,
+            weight: 10,
+            status: getStatusLevel(leadTimeScore),
+            icon: Zap,
+            description: `Tempo medio de conclusao: ${(s.leadTimeHoras ?? 0).toFixed(1)}h`,
+          } as ClimateIndicator]),
       { name: 'Conclusão', value: completionScore, weight: 10, status: getStatusLevel(completionScore), icon: CheckCircle2, description: 'Taxa de pedidos finalizados' },
     ];
 
-    const totalWeight = indicators.reduce((acc, ind) => acc + ind.weight, 0);
-    const overallScore = indicators.reduce((acc, ind) => acc + (ind.value * ind.weight), 0) / totalWeight;
+    const pontuar = (lista: ClimateIndicator[]) => {
+      const peso = lista.reduce((acc, ind) => acc + ind.weight, 0);
+      return peso > 0 ? lista.reduce((acc, ind) => acc + ind.value * ind.weight, 0) / peso : 0;
+    };
+    const overallScore = pontuar(indicators);
     const overallLevel = getStatusLevel(overallScore);
-    const trend = overallScore >= 70 ? 'up' : overallScore >= 50 ? 'stable' : 'down';
-    const trendValue = trend === 'up' ? 5.2 : trend === 'down' ? -3.8 : 0.5;
 
-    return { indicators, overallScore, overallLevel, trend, trendValue };
+    // A tendencia era fixa (+5.2 / -3.8 / +0.5). Agora compara o clima de hoje
+    // com o do mesmo conjunto de indicadores calculado 30 dias antes: os mesmos
+    // pesos, alimentados so pelos registros anteriores a esse corte.
+    const DAY = 24 * 60 * 60 * 1000;
+    const referencia = new Date(Date.now() - 30 * DAY);
+    // Clima de 30 dias atras: como so as SOLICITACOES guardam created_at no
+    // recorte, a referencia e a fila de pendentes daquele momento (o indicador
+    // de Backlog). Comparar o indice inteiro exigiria historico de cada pedido.
+    const anteriores = s.solicitacoes.filter((r) => new Date(r.created_at).getTime() < referencia.getTime());
+    const backlogAnterior = Math.max(0, 100 - anteriores.length * 5);
+    const scoreAnterior = anteriores.length > 0 ? backlogAnterior : null;
+    const variacao = scoreAnterior === null ? null : Math.round((overallScore - scoreAnterior) * 10) / 10;
+
+    return { indicators, overallScore, overallLevel, trendValue: variacao };
   }, [stats]);
 
   const config = getClimateConfig(climateData.overallLevel);
@@ -202,15 +261,18 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
                 {Math.round(climateData.overallScore)}
               </span>
               <span className="text-muted-foreground text-sm">/100</span>
+              {climateData.trendValue === null ? (
+                <span className="ml-2 text-xs text-muted-foreground">sem histórico p/ comparar</span>
+              ) : (
               <div className={cn(
                 "flex items-center gap-1 ml-2 text-sm",
-                climateData.trend === 'up' && "text-success",
-                climateData.trend === 'down' && "text-destructive",
-                climateData.trend === 'stable' && "text-muted-foreground"
+                climateData.trendValue > 0 && "text-success",
+                climateData.trendValue < 0 && "text-destructive",
               )}>
-                {climateData.trend === 'up' ? <TrendingUp className="w-4 h-4" /> : climateData.trend === 'down' ? <TrendingDown className="w-4 h-4" /> : null}
-                <span>{climateData.trendValue > 0 ? '+' : ''}{climateData.trendValue.toFixed(1)}%</span>
+                {climateData.trendValue > 0 ? <TrendingUp className="w-4 h-4" /> : climateData.trendValue < 0 ? <TrendingDown className="w-4 h-4" /> : null}
+                <span>{climateData.trendValue > 0 ? "+" : ""}{climateData.trendValue.toFixed(1)} pts vs. 30 dias</span>
               </div>
+              )}
             </div>
             <p className="text-sm text-muted-foreground mt-1">{config.message}</p>
             <div className="mt-2"><Progress value={climateData.overallScore} className="h-2" /></div>

@@ -37,6 +37,23 @@ async function pedidosComChecklist(ids: string[]): Promise<Set<string>> {
   );
 }
 
+/**
+ * QA J4-05: `generate_sequential_number` serializa geradores concorrentes com
+ * `pg_advisory_xact_lock`, mas e' chamada como RPC isolada e o lock cai no
+ * COMMIT da propria RPC -- antes do INSERT do pedido. Dois compradores emitindo
+ * OC no mesmo instante leem o mesmo MAX+1 e o segundo INSERT bate em
+ * `uq_pedidos_tenant_numero` (23505): a OC dele nao era gravada e ele tinha de
+ * refazer a ordem inteira. Enquanto o numero nao for atribuido por trigger
+ * BEFORE INSERT (como `trg_assign_numero_solicitacao` ja faz em solicitacoes),
+ * a colisao e' reconhecida aqui e o numero e' gerado de novo.
+ */
+const TENTATIVAS_NUMERO_PEDIDO = 3;
+
+function colisaoDeNumeroDePedido(erro: { code?: string | null; message?: string | null } | null): boolean {
+  if (!erro || erro.code !== '23505') return false;
+  return /numero/i.test(erro.message ?? '');
+}
+
 export type Pedido = Database['public']['Tables']['pedidos']['Row'] & {
   fornecedor?: {
     id: string;
@@ -86,6 +103,8 @@ export interface PedidoFilters {
   page?: number;
   pageSize?: number;
   empresaIds?: string[] | null;
+  /** Deep link `/pedidos?id=<uuid>`: recorta no banco o(s) pedido(s) aberto(s). */
+  ids?: string[] | null;
 }
 
 async function fetchPedidosData(userId: string | undefined, tenantId: string | null | undefined, filters?: PedidoFilters) {
@@ -102,6 +121,7 @@ async function fetchPedidosData(userId: string | undefined, tenantId: string | n
       id, numero, status, fornecedor_id, solicitacao_id, cotacao_id,
       valor_total, valor_frete, desconto, data_emissao, data_previsao, data_entrega,
       condicao_pagamento, endereco_entrega, observacoes, comprador_id,
+      triagem_ok_em, triagem_resumo,
       organization_id, tenant_id, created_at, updated_at,
       fornecedor:fornecedores(id, razao_social, nome_fantasia, email),
       solicitacao:solicitacoes(id, numero, titulo)
@@ -128,6 +148,9 @@ async function fetchPedidosData(userId: string | undefined, tenantId: string | n
   if (filters?.empresaIds) {
     query = query.in('tenant_id', filters.empresaIds);
   }
+  if (filters?.ids && filters.ids.length > 0) {
+    query = query.in('id', filters.ids);
+  }
 
   const { data, error, count } = await query;
   if (error) throw error;
@@ -144,6 +167,7 @@ export function usePedidos(filters?: PedidoFilters) {
     filters?.status, filters?.fornecedor_id, filters?.search,
     filters?.dateFrom, filters?.dateTo, filters?.page, filters?.pageSize,
     filters?.empresaIds ?? 'all',
+    filters?.ids?.join(',') ?? 'all',
   ], [user?.id, organizationId, filters]);
 
   const { data, isLoading, error, refetch } = useQuery({
@@ -156,7 +180,6 @@ export function usePedidos(filters?: PedidoFilters) {
 
   const pedidos = useMemo(() => data?.data ?? [], [data]);
   const totalCount = data?.totalCount || 0;
-
   // Create new pedido
   const createPedido = useCallback(async (input: CreatePedidoInput) => {
     if (!user || !organizationId) { toast.error('Você precisa estar logado em uma organização'); return null; }
@@ -176,24 +199,40 @@ export function usePedidos(filters?: PedidoFilters) {
           return null;
         }
       }
-      const { data: numData } = await supabase.rpc('generate_sequential_number', {
-        prefix: 'PED', table_name: 'pedidos'
-      });
-      const numero = numData || `PED-${Date.now()}`;
+      const inserirComNumeroNovo = async () => {
+        const { data: numData } = await supabase.rpc('generate_sequential_number', {
+          prefix: 'PED', table_name: 'pedidos'
+        });
+        const numero = numData || `PED-${Date.now()}`;
 
-      const { data, error } = await supabase
-        .from('pedidos')
-        .insert({
-          numero, solicitacao_id: input.solicitacao_id, cotacao_id: input.cotacao_id,
-          fornecedor_id: input.fornecedor_id, valor_total: input.valor_total,
-          valor_frete: input.valor_frete || 0, desconto: input.desconto || 0,
-          data_previsao: input.data_previsao, endereco_entrega: input.endereco_entrega,
-          condicao_pagamento: input.condicao_pagamento, observacoes: input.observacoes,
-          comprador_id: user.id,
-          tenant_id: organizationId,
-          organization_id: organizationId,
-        })
-        .select().single();
+        return supabase
+          .from('pedidos')
+          .insert({
+            numero, solicitacao_id: input.solicitacao_id, cotacao_id: input.cotacao_id,
+            fornecedor_id: input.fornecedor_id, valor_total: input.valor_total,
+            valor_frete: input.valor_frete || 0, desconto: input.desconto || 0,
+            data_previsao: input.data_previsao, endereco_entrega: input.endereco_entrega,
+            condicao_pagamento: input.condicao_pagamento, observacoes: input.observacoes,
+            comprador_id: user.id,
+            tenant_id: organizationId,
+            organization_id: organizationId,
+          })
+          .select().single();
+      };
+
+      let resposta = await inserirComNumeroNovo();
+      for (
+        let tentativa = 1;
+        colisaoDeNumeroDePedido(resposta.error) && tentativa < TENTATIVAS_NUMERO_PEDIDO;
+        tentativa++
+      ) {
+        logger.warn('Numero de pedido colidiu com outra emissao simultanea; gerando outro numero', {
+          tentativa, error: resposta.error, solicitacaoId: input.solicitacao_id,
+        });
+        resposta = await inserirComNumeroNovo();
+      }
+
+      const { data, error } = resposta;
 
       if (error) {
         logger.error('Erro ao inserir pedido no banco', { error, input });
@@ -306,12 +345,25 @@ export function usePedidos(filters?: PedidoFilters) {
 
   // Bulk update status
   const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Pedido['status']) => {
+    // A mudanca em lote passa pela mesma matriz de `updateStatus`: sem isso o
+    // lote escrevia status que o fluxo individual (e o trigger) recusam.
+    const idsPermitidos = ids.filter((id) => {
+      const atual = pedidos.find((p) => p.id === id)?.status;
+      return transicaoDeStatusPermitida(atual, newStatus);
+    });
+    if (idsPermitidos.length === 0) {
+      toast.error(`Transicao invalida para ${newStatus}: nenhum dos pedidos selecionados pode mudar para este status.`);
+      return false;
+    }
+    if (idsPermitidos.length < ids.length) {
+      toast.warning(`${idsPermitidos.length} de ${ids.length} pedido(s) seguem para ${newStatus}; os demais nao aceitam essa transicao.`);
+    }
     try {
       const updates: Database['public']['Tables']['pedidos']['Update'] = { status: newStatus };
       if (newStatus === 'entregue') updates.data_entrega = new Date().toISOString().split('T')[0];
       // 0 linhas afetadas = RLS barrou: nunca comemorar sem gravar (mesmo criterio
       // de bulkDelete). O parcial tambem precisa ser contado, nao presumido.
-      const { data, error } = await supabase.from('pedidos').update(updates).in('id', ids).select('id');
+      const { data, error } = await supabase.from('pedidos').update(updates).in('id', idsPermitidos).select('id');
       if (error) throw error;
       const atualizados = data?.length ?? 0;
       if (atualizados > 0) queryClient.invalidateQueries({ queryKey: ['pedidos'] });
@@ -331,7 +383,7 @@ export function usePedidos(filters?: PedidoFilters) {
       toast.error('Erro ao atualizar pedidos: ' + msg);
       return false;
     }
-  }, [queryClient]);
+  }, [pedidos, queryClient]);
 
   // Bulk delete
   const bulkDelete = useCallback(async (ids: string[]) => {

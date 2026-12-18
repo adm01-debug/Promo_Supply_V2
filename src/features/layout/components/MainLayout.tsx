@@ -1,4 +1,4 @@
-﻿import { useState, useCallback, memo, useRef, useEffect } from "react";
+import { useState, useCallback, memo, useRef, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AppSidebar } from "./AppSidebar";
 import { AdvancedSearch } from "./AdvancedSearch";
@@ -9,7 +9,8 @@ import { useGlobalUndo } from "@/hooks/useGlobalUndo";
 import { useSessionIdleTimeout } from "@/hooks/useSessionIdleTimeout";
 import { useScrollRestoration } from "@/hooks/useScrollRestoration";
 import { usePerformanceMonitor } from "@/hooks/usePerformanceMonitor";
-import { Breadcrumbs } from "./Breadcrumbs";
+import { useTrackPageView } from "@/hooks/useRecentlyViewed";
+import { Breadcrumbs, routeLabels } from "./Breadcrumbs";
 import { SkipLinks } from "@/components/accessibility/SkipLinks";
 import { BottomNavigation } from "@/components/mobile/BottomNavigation";
 import { MobileRefreshWrapper } from "@/components/mobile/MobileRefreshWrapper";
@@ -32,6 +33,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { EliteBackground } from "@/components/layout/EliteBackground";
 import { PageTransition } from "@/features/layout/transitions";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useAllTourPreferences } from "@/hooks/useTourPreferences";
+import { toast } from "sonner";
 
 interface MainLayoutProps {
   children: React.ReactNode;
@@ -51,7 +54,25 @@ export const MainLayout = memo(({ children }: MainLayoutProps) => {
   useScrollRestoration();
   usePerformanceMonitor();
 
+  // `useTrackPageView` nasceu em `useRecentlyViewed` e nunca era chamado: a seção
+  // "Visualizados recentemente" da busca só mostrava item escolhido no próprio resultado,
+  // nunca a página em que o usuário estava. Home/`/compras` fica de fora para não encher a lista.
+  const segmentoDaRota = location.pathname.split('/').filter(Boolean)[0] ?? '';
+  useTrackPageView(
+    segmentoDaRota && segmentoDaRota !== 'compras' ? location.pathname : '',
+    routeLabels[segmentoDaRota] ?? segmentoDaRota,
+    'page',
+  );
+
   const { open: commandPaletteOpen, setOpen: setCommandPaletteOpen } = useCommandPalette();
+  const { resetAllTours } = useAllTourPreferences();
+
+  // AUD-07: o botão "Reiniciar tour" do header estava mudo (`() => {}`) desde que o
+  // OnboardingTour nasceu; agora limpa as preferências reais do usuário.
+  const handleRestartTour = useCallback(async () => {
+    await resetAllTours();
+    toast.success("Tour reiniciado — será exibido novamente na próxima visita.");
+  }, [resetAllTours]);
   const isHome = location.pathname === '/' || location.pathname === '/compras';
 
   const handleRefresh = useCallback(async () => {
@@ -104,7 +125,7 @@ export const MainLayout = memo(({ children }: MainLayoutProps) => {
 
       <div
         className={cn(
-          "fixed left-0 top-0 z-40 h-screen w-72 bg-[#05020a]/95 border-r border-white/5 transform transition-transform duration-500 ease-&lsqb;cubic-bezier(0.23,1,0.32,1)] md:hidden",
+          "fixed left-0 top-0 z-40 h-screen w-72 bg-[#05020a]/95 border-r border-white/5 transform transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] md:hidden",
           mobileMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full invisible pointer-events-none"
         )}
         aria-hidden={!mobileMenuOpen}
@@ -113,7 +134,7 @@ export const MainLayout = memo(({ children }: MainLayoutProps) => {
       </div>
 
       <div className={cn(
-        "transition-all duration-500 ease-&lsqb;cubic-bezier(0.23,1,0.32,1)]", 
+        "transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]", 
         sidebarCollapsed ? "md:ml-[68px]" : "md:ml-64"
       )}>
         <header className="sticky top-0 z-30 h-16 md:h-20 border-b border-white/5 shadow-sm bg-white/[0.01] backdrop-blur-2xl print:hidden flex items-center">
@@ -164,7 +185,7 @@ export const MainLayout = memo(({ children }: MainLayoutProps) => {
 
             <HeaderActions
               onOpenCommandPalette={() => setCommandPaletteOpen(true)}
-              onRestartTour={() => {}}
+              onRestartTour={handleRestartTour}
             />
           </div>
         </header>

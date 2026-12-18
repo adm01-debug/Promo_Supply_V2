@@ -71,6 +71,12 @@ describe('formatBRL', () => {
     expect(result).toContain('0');
   });
 
+  it('mostra travessão em vez de lançar para preço ausente (ver HIG-08)', () => {
+    expect(formatBRL(null)).toBe('—');
+    expect(formatBRL(undefined)).toBe('—');
+    expect(formatBRL(Number.NaN)).toBe('—');
+  });
+
   it('formats decimal values', () => {
     const result = formatBRL(1.99);
     expect(result).toContain('R$');

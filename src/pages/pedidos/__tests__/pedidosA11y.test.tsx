@@ -3,6 +3,22 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import Pedidos from "@/pages/pedidos/Pedidos";
 
+vi.mock("@/components/onboarding/OnboardingTour", () => ({
+  OnboardingTour: () => null,
+  useOnboardingTour: () => ({
+    isOpen: false,
+    setIsOpen: vi.fn(),
+    complete: vi.fn(),
+    skip: vi.fn(),
+    restart: vi.fn(),
+    isLoading: false,
+    preference: null,
+    isCompleted: false,
+    isSkipped: false,
+  }),
+  pedidosTourSteps: [],
+}));
+
 vi.mock("@/lib/feedbackToast", () => ({
   toast: { success: vi.fn(), info: vi.fn(), error: vi.fn() },
 }));
@@ -76,6 +92,16 @@ describe("Pedidos - a\u00e7\u00e3o de linha acess\u00edvel por teclado", () => {
     expect(linha).not.toBeNull();
     fireEvent.click(linha!);
 
+    expect(screen.getByTestId("detalhes")).toHaveTextContent("PO-0001");
+  });
+
+  it("abre o detalhe pela linha com Enter ou Espa\u00e7o, sem depender do bot\u00e3o s\u00f3-\u00edcone", () => {
+    renderPedidos();
+
+    const linha = screen.getByRole("button", { name: "Ver detalhes do pedido PO-0001" });
+    expect(linha).toHaveAttribute("tabindex", "0");
+
+    fireEvent.keyDown(linha, { key: "Enter" });
     expect(screen.getByTestId("detalhes")).toHaveTextContent("PO-0001");
   });
 });

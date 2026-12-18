@@ -19,9 +19,30 @@ vi.mock('@/features/pedidos', () => ({
     kpis: { total: 1, pendentes: 1, emTransito: 0, entregues: 0, valorTotal: 100 },
   }),
 }));
+// PedidoDetailsDialog le o papel da sessao para decidir quem escreve em
+// pedido_itens; sem o mock o hook exige AuthProvider e a tela cai no ErrorBoundary.
+vi.mock('@/features/auth', () => ({
+  useAuth: () => ({ user: { id: 'u1' }, hasRole: () => true }),
+}));
 vi.mock('@/hooks/useFornecedores', () => ({ useFornecedores: () => ({ fornecedores: [] }) }));
 vi.mock('@/features/empresas/hooks/useEmpresaFilter', () => ({ useEmpresaFilter: () => ({ empresaIds: [] }) }));
 vi.mock('@/hooks/use-mobile', () => ({ useIsMobile: () => false }));
+vi.mock("@/components/onboarding/OnboardingTour", () => ({
+  OnboardingTour: () => null,
+  useOnboardingTour: () => ({
+    isOpen: false,
+    setIsOpen: vi.fn(),
+    complete: vi.fn(),
+    skip: vi.fn(),
+    restart: vi.fn(),
+    isLoading: false,
+    preference: null,
+    isCompleted: false,
+    isSkipped: false,
+  }),
+  pedidosTourSteps: [],
+}));
+
 vi.mock('@/lib/feedbackToast', () => ({
   toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() },
 }));

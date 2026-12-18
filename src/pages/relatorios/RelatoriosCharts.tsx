@@ -27,7 +27,7 @@ import {
   Legend,
   Area,
   AreaChart,
-  TooltipProps,
+  TooltipContentProps,
 } from "recharts";
 import type { ValueType, NameType } from "recharts/types/component/DefaultTooltipContent";
 import { motion } from "framer-motion";
@@ -36,7 +36,7 @@ import { EliteButton } from "@/components/atoms/EliteButton";
 
 const PIE_COLORS = ["hsl(var(--primary))", "#8b5cf6", "#10b981", "#f59e0b", "#ef4444", "#06b6d4", "#ec4899"];
 
-const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
+const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-popover/90 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl p-4 min-w-[150px]">
@@ -154,16 +154,28 @@ export const SavingsChart = ({ data, economiaPct }: { data: Stats['economiaMensa
     <div className="flex items-center justify-between mb-8">
       <div>
         <h3 className="text-xl font-black uppercase tracking-tight">Otimização (Saving)</h3>
-        <p className="text-[10px] font-black text-emerald-500 uppercase tracking-[0.2em] mt-1 opacity-80">Economia Gerada via Cotação</p>
+        <p className="text-[10px] font-black text-emerald-500 uppercase tracking-[0.2em] mt-1 opacity-80">Estimado menos aprovado, mês a mês</p>
       </div>
       <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-none px-4 py-1.5 font-black text-[10px]">
-        +{economiaPct.toFixed(1)}% EFFICIENCY
+        {economiaPct.toFixed(1)}% abaixo do estimado
       </Badge>
     </div>
     <div className="h-72">
-      <div className="flex items-center justify-center h-full text-muted-foreground text-[10px] font-bold uppercase tracking-widest opacity-50 italic">
-        Análise de Saving consolidada em tempo real
-      </div>
+      {data.length > 0 ? (
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={data}>
+            <CartesianGrid strokeDasharray="6 6" stroke="hsl(var(--border))" vertical={false} />
+            <XAxis dataKey="mes" axisLine={false} tickLine={false} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10, fontWeight: 'bold' }} />
+            <YAxis axisLine={false} tickLine={false} tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 10, fontWeight: 'bold' }} tickFormatter={(v) => `${(v / 1000).toFixed(0)}k`} />
+            <Tooltip content={<CustomTooltip />} />
+            <Bar dataKey="economia" fill="#10b981" radius={[6, 6, 0, 0]} name="Economia" />
+          </BarChart>
+        </ResponsiveContainer>
+      ) : (
+        <div className="flex items-center justify-center h-full text-muted-foreground text-[10px] font-bold uppercase tracking-widest opacity-50 text-center px-6">
+          Nenhuma solicitação com valor aprovado menor que o estimado no período
+        </div>
+      )}
     </div>
   </Card>
 );
@@ -174,12 +186,28 @@ export const DistributionCharts = ({ distribuicaoTipo, distribuicaoStatus }: { d
       <div className="flex items-center justify-between mb-8">
         <div>
           <h3 className="text-lg font-black uppercase tracking-tight">Mix de Suprimentos</h3>
-          <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-1">Por Categoria de Gasto</p>
+          <p className="text-[10px] font-black text-muted-foreground uppercase tracking-[0.2em] mt-1">Volume de compra por categoria</p>
         </div>
         <PieChartIcon className="w-5 h-5 text-muted-foreground/50" />
       </div>
-      <div className="h-72 flex items-center justify-center text-[10px] font-black uppercase tracking-widest opacity-30">
-        Gráficos Circulares Indisponíveis
+      <div className="h-72">
+        {distribuicaoTipo.length > 0 ? (
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie data={distribuicaoTipo} dataKey="value" nameKey="name" innerRadius={60} outerRadius={100} paddingAngle={3}>
+                {distribuicaoTipo.map((_, i) => (
+                  <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip content={<CustomTooltip />} />
+              <Legend wrapperStyle={{ fontSize: 10, textTransform: 'uppercase' }} />
+            </PieChart>
+          </ResponsiveContainer>
+        ) : (
+          <div className="flex items-center justify-center h-full text-[10px] font-black uppercase tracking-widest opacity-40 text-center px-6">
+            Nenhuma solicitação no período
+          </div>
+        )}
       </div>
     </Card>
 
@@ -191,8 +219,24 @@ export const DistributionCharts = ({ distribuicaoTipo, distribuicaoStatus }: { d
         </div>
         <PieChartIcon className="w-5 h-5 text-muted-foreground/50" />
       </div>
-      <div className="h-72 flex items-center justify-center text-[10px] font-black uppercase tracking-widest opacity-30">
-        Inteligência de Status em Processamento
+      <div className="h-72">
+        {distribuicaoStatus.length > 0 ? (
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie data={distribuicaoStatus} dataKey="value" nameKey="name" innerRadius={60} outerRadius={100} paddingAngle={3}>
+                {distribuicaoStatus.map((_, i) => (
+                  <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />
+                ))}
+              </Pie>
+              <Tooltip content={<CustomTooltip />} />
+              <Legend wrapperStyle={{ fontSize: 10, textTransform: 'uppercase' }} />
+            </PieChart>
+          </ResponsiveContainer>
+        ) : (
+          <div className="flex items-center justify-center h-full text-[10px] font-black uppercase tracking-widest opacity-40 text-center px-6">
+            Nenhum pedido no período
+          </div>
+        )}
       </div>
     </Card>
   </div>
@@ -217,7 +261,7 @@ export const SupplierPerformanceTable = ({ data }: { data: Stats['fornecedorPerf
             <th className="text-center py-6 px-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">Transações</th>
             <th className="text-right py-6 px-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">Volume Equity</th>
             <th className="text-center py-6 px-4 text-[10px] font-black uppercase tracking-widest text-muted-foreground">SLA Score</th>
-            <th className="text-right py-6 px-8"></th>
+            <th className="text-right py-6 px-8"><span className="sr-only">Ações</span></th>
           </tr>
         </thead>
         <tbody className="divide-y divide-border/5">

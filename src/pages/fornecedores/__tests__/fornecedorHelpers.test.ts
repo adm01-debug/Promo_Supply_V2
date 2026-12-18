@@ -129,9 +129,17 @@ describe('fornecedorHelpers', () => {
       expect(result.apiIntegrada).toBe(false);
     });
 
-    it('rounds avaliacao to integer for rating', () => {
-      const result = adaptToLegacy(makeFornecedor({ avaliacao: 3.7 }));
-      expect(result.rating).toBe(4);
+    it('preserva a fracao da avaliacao em rating', () => {
+      // `avaliacao` e' numeric(3,2) numa escala 0-5. Arredondar apagava a
+      // diferenca entre 4.1 (cor de atencao) e 4.7 (cor de destaque).
+      expect(adaptToLegacy(makeFornecedor({ avaliacao: 3.7 })).rating).toBe(3.7);
+      expect(adaptToLegacy(makeFornecedor({ avaliacao: 4.1 })).rating).toBe(4.1);
+      expect(adaptToLegacy(makeFornecedor({ avaliacao: 4.7 })).rating).toBe(4.7);
+    });
+
+    it('limita rating ao intervalo 0-5', () => {
+      expect(adaptToLegacy(makeFornecedor({ avaliacao: 7 })).rating).toBe(5);
+      expect(adaptToLegacy(makeFornecedor({ avaliacao: -2 })).rating).toBe(0);
     });
 
     it('defaults rating to 0 when avaliacao is null', () => {

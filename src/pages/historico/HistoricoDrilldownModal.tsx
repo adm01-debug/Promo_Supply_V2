@@ -24,6 +24,7 @@ interface Props {
 export const HistoricoDrilldownModal = ({ open, onOpenChange, drilldownType, drilldownData, drilldownRecords }: Props) => (
   <Dialog open={open} onOpenChange={onOpenChange}>
     <DialogContent aria-describedby="dialog-desc" className="max-w-4xl max-h-[80vh] overflow-y-auto">
+          <p id="dialog-desc" className="sr-only">Detalhamento do histórico do período.</p>
       <DialogHeader>
         <DialogTitle className="flex items-center gap-2">
           <BarChart3 className="w-5 h-5 text-primary" />

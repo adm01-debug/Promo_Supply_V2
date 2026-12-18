@@ -137,10 +137,10 @@ export const NotificationSettingsPanel = () => {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Alertas de SLA (Aviso)</Label>
+                <Label htmlFor="campo-notificationsettingspanel-alertas-de-sla-aviso">Alertas de SLA (Aviso)</Label>
                 <p className="text-xs text-muted-foreground">Pedidos próximos do prazo</p>
               </div>
-              <Switch
+              <Switch id="campo-notificationsettingspanel-alertas-de-sla-aviso"
                 checked={preferences?.sla_warnings ?? true}
                 onCheckedChange={(checked) => updatePreferences({ sla_warnings: checked })}
               />
@@ -148,10 +148,10 @@ export const NotificationSettingsPanel = () => {
 
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>SLA Crítico</Label>
+                <Label htmlFor="campo-notificationsettingspanel-sla-critico">SLA Crítico</Label>
                 <p className="text-xs text-muted-foreground">Pedidos vencidos ou vencendo hoje</p>
               </div>
-              <Switch
+              <Switch id="campo-notificationsettingspanel-sla-critico"
                 checked={preferences?.sla_critical ?? true}
                 onCheckedChange={(checked) => updatePreferences({ sla_critical: checked })}
               />
@@ -159,10 +159,10 @@ export const NotificationSettingsPanel = () => {
 
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Atualizações de Pedidos</Label>
+                <Label htmlFor="campo-notificationsettingspanel-atualizacoes-de-pedidos">Atualizações de Pedidos</Label>
                 <p className="text-xs text-muted-foreground">Mudanças de status e entregas</p>
               </div>
-              <Switch
+              <Switch id="campo-notificationsettingspanel-atualizacoes-de-pedidos"
                 checked={preferences?.order_updates ?? true}
                 onCheckedChange={(checked) => updatePreferences({ order_updates: checked })}
               />
@@ -170,10 +170,10 @@ export const NotificationSettingsPanel = () => {
 
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Alertas de Pagamento</Label>
+                <Label htmlFor="campo-notificationsettingspanel-alertas-de-pagamento">Alertas de Pagamento</Label>
                 <p className="text-xs text-muted-foreground">Vencimentos e aprovações</p>
               </div>
-              <Switch
+              <Switch id="campo-notificationsettingspanel-alertas-de-pagamento"
                 checked={preferences?.payment_alerts ?? true}
                 onCheckedChange={(checked) => updatePreferences({ payment_alerts: checked })}
               />
@@ -181,10 +181,10 @@ export const NotificationSettingsPanel = () => {
 
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Alertas de Fornecedor</Label>
+                <Label htmlFor="campo-notificationsettingspanel-alertas-de-fornecedor">Alertas de Fornecedor</Label>
                 <p className="text-xs text-muted-foreground">Problemas e atualizações</p>
               </div>
-              <Switch
+              <Switch id="campo-notificationsettingspanel-alertas-de-fornecedor"
                 checked={preferences?.supplier_alerts ?? true}
                 onCheckedChange={(checked) => updatePreferences({ supplier_alerts: checked })}
               />
@@ -192,10 +192,10 @@ export const NotificationSettingsPanel = () => {
 
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Variações de Preço</Label>
+                <Label htmlFor="campo-notificationsettingspanel-variacoes-de-preco">Variações de Preço</Label>
                 <p className="text-xs text-muted-foreground">Mudanças significativas de preço</p>
               </div>
-              <Switch
+              <Switch id="campo-notificationsettingspanel-variacoes-de-preco"
                 checked={preferences?.price_alerts ?? true}
                 onCheckedChange={(checked) => updatePreferences({ price_alerts: checked })}
               />
@@ -214,11 +214,11 @@ export const NotificationSettingsPanel = () => {
               <div className="flex items-center gap-2">
                 <Smartphone className="w-4 h-4 text-muted-foreground" />
                 <div className="space-y-0.5">
-                  <Label>Push no Navegador</Label>
+                  <Label htmlFor="campo-notificationsettingspanel-push-no-navegador">Push no Navegador</Label>
                   <p className="text-xs text-muted-foreground">Notificações em tempo real</p>
                 </div>
               </div>
-              <Switch
+              <Switch id="campo-notificationsettingspanel-push-no-navegador"
                 checked={preferences?.push_notifications ?? true}
                 onCheckedChange={(checked) => updatePreferences({ push_notifications: checked })}
               />
@@ -228,11 +228,11 @@ export const NotificationSettingsPanel = () => {
               <div className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-muted-foreground" />
                 <div className="space-y-0.5">
-                  <Label>E-mail</Label>
+                  <Label htmlFor="campo-notificationsettingspanel-e-mail">E-mail</Label>
                   <p className="text-xs text-muted-foreground">Resumo diário por e-mail</p>
                 </div>
               </div>
-              <Switch
+              <Switch id="campo-notificationsettingspanel-e-mail"
                 checked={preferences?.email_notifications ?? false}
                 onCheckedChange={(checked) => updatePreferences({ email_notifications: checked })}
               />
@@ -246,11 +246,11 @@ export const NotificationSettingsPanel = () => {
                   <VolumeX className="w-4 h-4 text-muted-foreground" />
                 )}
                 <div className="space-y-0.5">
-                  <Label>Som de Notificação</Label>
+                  <Label htmlFor="campo-notificationsettingspanel-som-de-notificacao">Som de Notificação</Label>
                   <p className="text-xs text-muted-foreground">Alerta sonoro para notificações</p>
                 </div>
               </div>
-              <Switch
+              <Switch id="campo-notificationsettingspanel-som-de-notificacao"
                 checked={preferences?.sound_enabled ?? true}
                 onCheckedChange={(checked) => updatePreferences({ sound_enabled: checked })}
               />

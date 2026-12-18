@@ -381,3 +381,54 @@ test('guard: visibilidade e `.env` viram fato cobrado quando os docs operacionai
     repo.limpar();
   }
 });
+
+test('guard: manual pode delegar a contagem ao script, mas numero escrito continua cobrado', () => {
+  // A contagem a mao era o que obrigava TODA PR de migration a reescrever a mesma linha do
+  // AGENTS.md -- medido em 09/12/2026: as 6 PRs em conflito do repo (#972, #916, #873, #872,
+  // #918, #867) tinham o AGENTS.md como UNICO arquivo em conflito. Delegar a contagem a
+  // `scripts/ci/contagens-repo.mjs` tira essa obrigacao; o que NAO pode e o guard afrouxar
+  // para quem ainda escreve o numero.
+  const comum =
+    SECOES.map((s) => `${s}\n${'x'.repeat(300)}\n`).join('') +
+    '- Repo `adm01-debug/Promo_Supply_V2`, `main`, **público**.\n' +
+    '- A proteção de `main` exige **um** check obrigatório (`Contratos da automação local`).\n' +
+    '- O `deploy-edge-functions.yml` publica as edges no push da `main`.\n' +
+    '- O canal de DDL é o `aplicar-migration-prod.yml` (dispatch manual).\n';
+  const delegando = `${comum}- As contagens saem de \`npm run contagens\` (\`scripts/ci/contagens-repo.mjs\`).\n`;
+  const docCi = ['- `deploy-edge-functions` publica as edges.', '- `aplicar-migration-prod` aplica DDL.', ''].join('\n');
+  const extras = {
+    'AGENTS.md': delegando,
+    'docs/agentes/github-ci.md': docCi,
+    '.gitignore': '.env\n.env.*\n!.env.example\n',
+    '.github/workflows/deploy-edge-functions.yml': 'run: supabase functions deploy "$FUNCAO"\n',
+    '.github/workflows/aplicar-migration-prod.yml': 'run: psql --single-transaction -f "$ARQUIVO"\n',
+    'supabase/migrations/2026a.sql': 'select 1;\n',
+  };
+  const repo = repoSintetico(extras);
+  try {
+    // 1) delegando, sem numero nenhum: passa.
+    const limpo = repo.guard();
+    assert.equal(limpo.status, 0, `${limpo.stdout}${limpo.stderr}`);
+
+    // 2) migration nova SEM tocar o AGENTS.md: continua passando. E este o fim da colisao.
+    repo.escrever('supabase/migrations/2026b.sql', 'select 1;\n');
+    const migrationNova = repo.guard();
+    assert.equal(migrationNova.status, 0, `${migrationNova.stdout}${migrationNova.stderr}`);
+
+    // 3) sem numero e sem delegacao: reprova nos dois fatos (guard nao afrouxado).
+    repo.escrever('AGENTS.md', comum);
+    const semNada = repo.guard();
+    assert.equal(semNada.status, 1);
+    assert.match(semNada.stderr, /nao declara o numero de workflows nem delega/);
+    assert.match(semNada.stderr, /nao declara o numero de migrations nem delega/);
+
+    // 4) delegando E escrevendo numero errado: o numero errado continua reprovando.
+    repo.escrever('AGENTS.md', `${delegando}- São **9**\n  workflows. São 99 migrations hoje.\n`);
+    const numeroErrado = repo.guard();
+    assert.equal(numeroErrado.status, 1);
+    assert.match(numeroErrado.stderr, /afirma 9 workflows, mas \.github\/workflows tem 2/);
+    assert.match(numeroErrado.stderr, /afirma 99 migrations, mas supabase\/migrations tem 2/);
+  } finally {
+    repo.limpar();
+  }
+});

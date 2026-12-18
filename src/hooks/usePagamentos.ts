@@ -1,35 +1,30 @@
 import { useCallback, useMemo } from 'react';
-import { format } from 'date-fns';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/features/auth';
 import { logger } from '@/lib/logger';
 import { toast } from '@/lib/feedbackToast';
-import { auditHelpers } from '@/services/auditService';
 import { escapeIlike } from '@/lib/supabaseQuery';
 import { TRANSICOES_PAGAMENTO_BANCO, transicaoPermitidaNaTela } from '@/lib/statusTransitionsBanco';
 import { useRealtimeSubscription } from '@/hooks/useRealtimeSubscription';
-import type { Json, Database } from '@/integrations/supabase/types';
+import type { Database } from '@/integrations/supabase/types';
 import { useEmpresaFilter } from '@/features/empresas/hooks/useEmpresaFilter';
 import { chamarRpcComEmpresas, type RespostaRpc } from '@/lib/rpcEmpresaFilter';
+import { MENSAGEM_SO_FINANCEIRO, statusSoDoFinanceiro } from '@/lib/pedidoPagamento';
 
 export type Pagamento = Database['public']['Tables']['pagamentos']['Row'] & {
+  // RB-008 (migration 20261207010000): colunas da parcela. Opcionais ate o
+  // types-sync.yml regenerar types.ts depois do apply.
+  parcela?: number | null;
+  gatilho?: string | null;
+  percentual?: number | null;
+  prioridade?: string | null;
+  banco_pagador?: string | null;
+  idempotency_key?: string | null;
   fornecedor?: { id: string; razao_social: string; nome_fantasia: string | null; } | null;
   pedido?: { id: string; numero: string; } | null;
   cost_center?: { id: string; name: string; code: string; } | null;
 };
-
-export interface CreatePagamentoInput {
-  pedido_id?: string;
-  fornecedor_id: string;
-  cost_center_id?: string;
-  valor: number;
-  data_vencimento: string;
-  forma_pagamento?: Pagamento['forma_pagamento'];
-  numero_nf?: string;
-  chave_nf?: string;
-  observacoes?: string;
-}
 
 export interface PagamentoFilters {
   search?: string;
@@ -69,6 +64,7 @@ async function fetchPagamentosData(userId: string | undefined, organizationId: s
       valor, valor_pago, data_vencimento, data_pagamento, data_agendamento, data_aprovacao,
       forma_pagamento, numero_nf, chave_nf, observacoes,
       aprovador_id, created_by, organization_id, tenant_id, created_at, updated_at,
+      parcela, gatilho, percentual, prioridade, banco_pagador, idempotency_key,
       fornecedor:fornecedores(id, razao_social, nome_fantasia),
       pedido:pedidos(id, numero),
       cost_center:cost_centers(id, name, code)
@@ -89,7 +85,8 @@ async function fetchPagamentosData(userId: string | undefined, organizationId: s
 
   const { data, error, count } = await query;
   if (error) throw error;
-  return { data: (data as Pagamento[]) || [], totalCount: count || 0 };
+  // `as unknown`: as colunas da parcela (RB-008) so entram no types.ts depois do apply.
+  return { data: (data as unknown as Pagamento[]) || [], totalCount: count || 0 };
 }
 
 const MOTIVO_HISTORICO_PAGAMENTO =
@@ -139,48 +136,6 @@ export function usePagamentos(filters?: PagamentoFilters) {
     queryClient.invalidateQueries({ queryKey: ['pagamentos'] });
   }, [queryClient]);
 
-  const createPagamento = useCallback(async (input: CreatePagamentoInput) => {
-    if (!user) { toast.error('Você precisa estar logado'); return null; }
-    try {
-      logger.info('Registrando novo pagamento', { pedidoId: input.pedido_id, fornecedorId: input.fornecedor_id, valor: input.valor });
-      const { data: numData } = await supabase.rpc('generate_sequential_number', { prefix: 'PAG', table_name: 'pagamentos' });
-      const numero = numData || `PAG-${format(new Date(), 'yyyyMMddHHmmss')}`;
-      const { data, error } = await supabase
-        .from('pagamentos')
-        .insert({
-          numero, pedido_id: input.pedido_id, fornecedor_id: input.fornecedor_id,
-          valor: input.valor, data_vencimento: input.data_vencimento,
-          cost_center_id: input.cost_center_id,
-          forma_pagamento: input.forma_pagamento, numero_nf: input.numero_nf,
-          chave_nf: input.chave_nf, observacoes: input.observacoes, created_by: user.id,
-          tenant_id: organizationId,
-          organization_id: organizationId,
-        } as never)
-        .select().single();
-      if (error) {
-        logger.error('Erro ao inserir pagamento no banco', { error, input });
-        throw error;
-      }
-      
-      // Audit Log
-      await auditHelpers.logCreate(
-        'pagamento', 
-        data.id, 
-        `Pagamento ${data.numero} registrado para fornecedor ${input.fornecedor_id}`,
-        data
-      );
-      logger.info('Pagamento registrado com sucesso', { id: data.id, numero: data.numero });
-      toast.success('Pagamento registrado com sucesso!');
-      invalidate();
-      return data;
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
-      logger.error('Erro fatal ao registrar pagamento', { error: msg, input });
-      toast.error('Erro ao registrar pagamento: ' + msg);
-      return null;
-    }
-  }, [user, organizationId, invalidate]);
-
   const updatePagamento = useCallback(async (id: string, updates: Database['public']['Tables']['pagamentos']['Update']) => {
     if (updates.status) {
       const current = pagamentos.find(p => p.id === id);
@@ -192,6 +147,12 @@ export function usePagamentos(filters?: PagamentoFilters) {
           toast.error(`Transição inválida: ${current.status} → ${updates.status}`);
           return false;
         }
+      }
+      // RB-008: aprovar, agendar e pagar é do Finance. A trava do banco
+      // (a0_guard_pagamento_supply_so_pede) recusa de qualquer jeito.
+      if (statusSoDoFinanceiro(updates.status) && updates.status !== current?.status) {
+        toast.error(MENSAGEM_SO_FINANCEIRO);
+        return false;
       }
     }
     try {
@@ -218,27 +179,15 @@ export function usePagamentos(filters?: PagamentoFilters) {
     }
   }, [pagamentos, invalidate]);
 
-  const markAsPaid = useCallback(async (id: string, valor_pago?: number) => {
-    const pagamento = pagamentos.find(p => p.id === id);
-    if (!pagamento) return false;
-    const valorPago = valor_pago || pagamento.valor;
-    const isParcial = valorPago < pagamento.valor;
-    return updatePagamento(id, {
-      status: isParcial ? 'parcial' : 'pago',
-      valor_pago: valorPago,
-      data_pagamento: new Date().toISOString().split('T')[0],
-    });
-  }, [pagamentos, updatePagamento]);
+  // RB-008: `markAsPaid` e `approvePagamento` sairam daqui. O Supply aprovava
+  // com o proprio usuario e marcava pago; agora pede o pagamento
+  // (useSolicitarPagamento) e so le o status que o Finance devolve.
 
-  const approvePagamento = useCallback(async (id: string) => {
-    if (!user) return false;
-    return updatePagamento(id, {
-      status: 'aprovado', aprovador_id: user.id,
-      data_aprovacao: new Date().toISOString(),
-    });
-  }, [user, updatePagamento]);
-
-  const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Pagamento['status'], dataAgendamento?: string) => {
+  const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Pagamento['status']) => {
+      if (statusSoDoFinanceiro(newStatus)) {
+        toast.error(MENSAGEM_SO_FINANCEIRO);
+        return false;
+      }
       const validIds: string[] = [];
       const blocked: string[] = [];
       for (const id of ids) {
@@ -254,14 +203,8 @@ export function usePagamentos(filters?: PagamentoFilters) {
         return false;
       }
     try {
+      // Pago/agendado/aprovado nao chegam aqui (RB-008): so status do Supply.
       const updates: Database['public']['Tables']['pagamentos']['Update'] = { status: newStatus };
-      if (newStatus === 'pago') updates.data_pagamento = new Date().toISOString().split('T')[0];
-            // Etapa 247 (UI-12): o agendamento grava a data escolhida no calendario.
-            if (newStatus === 'agendado' && dataAgendamento) updates.data_agendamento = dataAgendamento;
-      if (newStatus === 'aprovado' && user) {
-        updates.aprovador_id = user.id;
-        updates.data_aprovacao = new Date().toISOString();
-      }
         const { data: atualizados, error } = await supabase.from('pagamentos').update(updates).in('id', validIds).select('id');
       if (error) throw error;
         const atualizadosCount = atualizados?.length ?? 0;
@@ -285,7 +228,7 @@ export function usePagamentos(filters?: PagamentoFilters) {
       toast.error('Erro ao atualizar pagamentos: ' + msg);
       return false;
     }
-    }, [user, invalidate, pagamentos]);
+    }, [invalidate, pagamentos]);
 
   const deletePagamento = useCallback(async (id: string) => {
     let comHistorico: Set<string>;
@@ -367,7 +310,7 @@ export function usePagamentos(filters?: PagamentoFilters) {
 
   return {
     pagamentos, totalCount, loading: isLoading, error: error?.message || null,
-    refetch, createPagamento, updatePagamento, markAsPaid, approvePagamento,
+    refetch, updatePagamento,
     bulkUpdateStatus, bulkDelete, deletePagamento,
   };
 }

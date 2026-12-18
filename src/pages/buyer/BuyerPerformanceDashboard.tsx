@@ -1,5 +1,5 @@
 import { BuyerComparisonView } from "./BuyerComparisonView";
-import { useState, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   User,
   TrendingUp,
@@ -31,6 +31,7 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { BuyerPerformanceAlerts } from "@/components/compras/BuyerPerformanceAlerts";
 import { useBuyerAlertsStore } from "@/stores/buyerAlertsStore";
+import { useAuth } from "@/features/auth";
 import { useBuyerPerformanceData } from "@/hooks/useBuyerPerformanceData";
 import {
   AreaChart, Area, BarChart, Bar, LineChart, Line,
@@ -43,10 +44,39 @@ import {
 } from "./buyerDashboardHelpers";
 import { formatCurrency, formatCurrencyCompact } from "@/lib/utils";
 
+const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ color?: string; name?: string; value?: number }>; label?: string }) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
+        <p className="font-medium text-foreground">{label}</p>
+        {payload.map((entry, index) => (
+          <p key={`${entry.name ?? 'series'}-${index}`} className="text-sm" style={{ color: entry.color }}>
+            {entry.name}: {entry.name?.includes('Economia')
+              ? formatCurrency(entry.value || 0)
+              : entry.name?.includes('Desconto')
+                ? `${entry.value}%`
+                : entry.value}
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
 const BuyerPerformanceDashboard = () => {
   const [periodo, setPeriodo] = useState("6m");
   const [compareMode, setCompareMode] = useState(false);
-  const { targets } = useBuyerAlertsStore();
+  const { targets, loadTargetsFromDb } = useBuyerAlertsStore();
+  const { organizationId } = useAuth();
+
+  // As metas dos compradores viviam so na memoria do navegador: a lista de
+  // compradores da empresa era carregada por loadTargetsFromDb, que nunca era
+  // chamado. Aqui ela e carregada ao entrar na tela e quando a empresa muda.
+  useEffect(() => {
+    if (!organizationId) return;
+    void loadTargetsFromDb(organizationId);
+  }, [organizationId, loadTargetsFromDb]);
 
   const periodMonths = PERIOD_MAP[periodo] || 6;
   const { buyers, loading } = useBuyerPerformanceData(periodMonths);
@@ -110,41 +140,6 @@ const BuyerPerformanceDashboard = () => {
   const cotacoesStatus = getMetricStatus(cotacoesVsMeta);
 
   const currentBuyerAlerts = [economiaStatus, descontoStatus, cotacoesStatus].filter(s => s.status !== 'success').length;
-
-  // Merge radar data for comparison
-  const comparisonRadarData = compareBuyer ? buyer.radar.map((item, index) => ({
-    subject: item.subject,
-    [buyer.nome]: item.value,
-    [compareBuyer.nome]: compareBuyer.radar[index]?.value || 0,
-    fullMark: 100
-  })) : [];
-
-  const comparisonHistorico = compareBuyer ? buyer.historico.map((item, index) => ({
-    mes: item.mes,
-    [`${buyer.nome} Economia`]: item.economia,
-    [`${compareBuyer.nome} Economia`]: compareBuyer.historico[index]?.economia || 0,
-  })) : [];
-
-  const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ color?: string; name?: string; value?: number }>; label?: string }) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
-          <p className="font-medium text-foreground">{label}</p>
-          {payload.map((entry, index) => (
-            <p key={`${entry.name ?? 'series'}-${index}`} className="text-sm" style={{ color: entry.color }}>
-              {entry.name}: {entry.name?.includes('Economia')
-                ? formatCurrency(entry.value || 0)
-                : entry.name?.includes('Desconto')
-                  ? `${entry.value}%`
-                  : entry.value}
-            </p>
-          ))}
-        </div>
-      );
-    }
-    return null;
-  };
-
   return (
     
       <div className="space-y-4">

@@ -8,7 +8,10 @@ import { Columns3, Clock, AlertTriangle, CheckCircle, ArrowRight, Filter, Refres
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
-import { differenceInHours } from "date-fns/differenceInHours";
+import { statusSlaKanban } from "@/lib/kanbanSla";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/features/auth";
+import { decidirSolicitacao, type DecisaoSolicitacao } from "@/features/aprovacoes/decidirSolicitacao";
 
 const STATUS_COLUMNS = [
   { id: "pendente", label: "Pendente", color: "bg-warning/10 border-yellow-500/30", textColor: "text-warning" },
@@ -34,22 +37,69 @@ const VALID_TRANSITIONS: Record<string, string[]> = {
 const KanbanWorkflow = () => {
   const [prioridadeFilter, setPrioridadeFilter] = useState<string>("all");
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  const { user, tenantId, organizationId } = useAuth();
 
   const { data: solicitacoes } = useQuery({
     queryKey: ["kanban-solicitacoes"],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from("solicitacoes")
-        .select("id, numero, titulo, status, prioridade, valor_estimado, created_at, data_necessidade, departamento")
-        .order("created_at", { ascending: false })
-        .limit(200);
-      if (error) throw error;
-      return data;
+      // `.limit(200)` cortava a carteira em silencio: passada a 201a solicitacao os
+      // contadores das colunas ficavam errados e o card nao aparecia (cenario J5-20).
+      const PAGINA = 1000;
+      const linhas: {
+        id: string; numero: string; titulo: string; status: string; prioridade: string;
+        valor_estimado: number | null; created_at: string;
+        data_necessidade: string | null; departamento: string | null;
+      }[] = [];
+      for (let pagina = 0; pagina < 100; pagina++) {
+        const { data, error } = await supabase
+          .from("solicitacoes")
+          .select("id, numero, titulo, status, prioridade, valor_estimado, created_at, data_necessidade, departamento")
+          .order("created_at", { ascending: false })
+          .range(pagina * PAGINA, pagina * PAGINA + PAGINA - 1);
+        if (error) throw error;
+        linhas.push(...(data ?? []));
+        if (!data || data.length < PAGINA) break;
+      }
+      return linhas;
     },
   });
 
+  // QA J3-24: este `update({ status })` cru aprovava uma compra em um clique, sem
+  // fluxo de aprovacao e sem registro de quem decidiu nem de qual valor foi
+  // autorizado. Era a MESMA causa raiz do painel de urgencia, por outra porta.
+  // Aprovar e rejeitar passam pela regra unica de `decidirSolicitacao`, que manda
+  // para /aprovacoes quando ha fluxo aberto e grava a trilha quando nao ha. Os
+  // outros status (em_cotacao, em_andamento, concluida, cancelada) nao sao decisao
+  // de alcada e seguem pelo caminho direto.
+  const DECISOES_DE_ALCADA = new Set<string>(["aprovada", "rejeitada"]);
+
   const updateStatusMutation = useMutation({
-    mutationFn: async ({ id, newStatus }: { id: string; newStatus: string }) => {
+    mutationFn: async ({
+      id,
+      newStatus,
+      valorEstimado,
+    }: { id: string; newStatus: string; valorEstimado?: number | null }) => {
+      if (DECISOES_DE_ALCADA.has(newStatus)) {
+        const r = await decidirSolicitacao({
+          solicitacaoId: id,
+          decisao: newStatus as DecisaoSolicitacao,
+          tenantId: tenantId ?? organizationId,
+          usuarioId: user?.id,
+          usuarioNome: user?.email,
+          origem: "kanban",
+          valorEstimado,
+        });
+        if (r.situacao === "fluxo_aberto") {
+          toast.error("Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações.");
+          navigate("/aprovacoes");
+          return { avisoDeTrilha: false };
+        }
+        if (r.situacao === "sem_permissao") throw new Error("Sem permissão para alterar esta solicitação");
+        if (r.situacao === "erro") throw new Error(r.mensagem);
+        return { avisoDeTrilha: !r.trilhaGravada };
+      }
+
       const { data, error } = await supabase
         .from("solicitacoes")
         .update({ status: newStatus })
@@ -58,21 +108,21 @@ const KanbanWorkflow = () => {
       if (error) throw error;
       // RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la.
       if (!data?.length) throw new Error("Sem permissão para alterar esta solicitação");
+      return { avisoDeTrilha: false };
     },
-    onSuccess: () => {
+    onSuccess: (r) => {
       queryClient.invalidateQueries({ queryKey: ["kanban-solicitacoes"] });
+      if (r?.avisoDeTrilha) {
+        toast.warning("Status atualizado, mas a trilha de auditoria não foi gravada.");
+        return;
+      }
       toast.success("Status atualizado!");
     },
     onError: (err: Error) => toast.error(err.message || "Erro ao atualizar status"),
   });
 
-  const getSLAStatus = (createdAt: string, status: string) => {
-    if (status === "concluida" || status === "cancelada") return "ok";
-    const hours = differenceInHours(new Date(), new Date(createdAt));
-    if (hours > 72) return "critical";
-    if (hours > 48) return "warning";
-    return "ok";
-  };
+  const getSLAStatus = (createdAt: string, status: string, dataNecessidade?: string | null) =>
+    statusSlaKanban({ createdAt, status, dataNecessidade });
 
   const filtered = solicitacoes?.filter(s =>
     prioridadeFilter === "all" || s.prioridade === prioridadeFilter
@@ -130,7 +180,7 @@ const KanbanWorkflow = () => {
                 </div>
                 <div className="space-y-2 max-h-[65vh] overflow-y-auto">
                   {items.map(item => {
-                    const sla = getSLAStatus(item.created_at, item.status);
+                    const sla = getSLAStatus(item.created_at, item.status, item.data_necessidade);
                     const validTargets = getValidTargets(col.id);
                     return (
                       <Card key={item.id} className="cursor-pointer hover:shadow-md transition-shadow">
@@ -160,13 +210,13 @@ const KanbanWorkflow = () => {
                           )}
                           {validTargets.length > 0 && (
                             <div className="flex gap-1 pt-1 flex-wrap">
-                              {validTargets.slice(0, 2).map(target => (
+                              {validTargets.map(target => (
                                 <Button
                                   key={target.id}
                                   size="sm"
                                   variant="ghost"
                                   className="h-6 text-[10px] px-2"
-                                  onClick={() => updateStatusMutation.mutate({ id: item.id, newStatus: target.id })}
+                                  onClick={() => updateStatusMutation.mutate({ id: item.id, newStatus: target.id, valorEstimado: item.valor_estimado ?? null })}
                                 >
                                   <ArrowRight className="h-3 w-3 mr-1" />
                                   {target.label}

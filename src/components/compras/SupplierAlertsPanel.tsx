@@ -7,6 +7,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useSLASettings } from '@/stores/slaSettingsStore';
+import { resolveSupplierThreshold } from '@/lib/supplierSlaRules';
 import { cn, formatCurrency } from '@/lib/utils';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine, Cell } from 'recharts';
 import { useQuery } from '@tanstack/react-query';
@@ -65,7 +66,17 @@ export const SupplierAlertsPanel = () => {
     }).sort((a, b) => a.slaCompliance - b.slaCompliance);
   }, [fornecedores, pedidos]);
 
-  const underperformingSuppliers = supplierData.filter((s) => s.slaCompliance < settings.supplierSLAThreshold);
+  const thresholdBySupplier = new Map(
+    settings.supplierAlertConfigs.map((c) => [c.supplierId, c])
+  );
+  const underperformingSuppliers = supplierData.filter((s) => {
+    const threshold = resolveSupplierThreshold(
+      s.id,
+      thresholdBySupplier.get(s.id),
+      settings.supplierSLAThreshold
+    );
+    return threshold !== null && s.slaCompliance < threshold;
+  });
 
   const creditAlerts = useMemo(() => {
     const forn = fornecedores || [];
@@ -233,7 +244,7 @@ export const SupplierAlertsPanel = () => {
                         color: '#fff',
                         textTransform: 'uppercase'
                       }}
-                      formatter={(value: number) => [`${value}% SLA Index`, 'Surveillance']}
+                      formatter={(value) => [`${value}% SLA Index`, 'Surveillance']}
                       labelFormatter={(_, payload) => payload[0]?.payload?.fullName || ''}
                     />
                     <ReferenceLine 

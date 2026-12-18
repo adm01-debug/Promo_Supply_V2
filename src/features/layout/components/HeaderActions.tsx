@@ -32,6 +32,7 @@ export const HeaderActions = memo(({ onOpenCommandPalette, onRestartTour }: Head
             variant="outline"
             size="sm"
             onClick={onOpenCommandPalette}
+            data-tour="global-search"
             className="hidden md:flex items-center gap-2 text-muted-foreground hover:text-foreground hover:bg-muted/50 rounded-lg transition-all active:scale-[0.98]"
             aria-label="Abrir Command Palette"
           >

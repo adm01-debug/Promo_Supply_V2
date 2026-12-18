@@ -34,6 +34,12 @@ vi.mock("@/components/compras/IAAdvisor", () => ({
   IAAdvisor: () => null,
 }));
 
+// O Planning Console faz a consulta propria dele (lotes aguardando cotacao) com
+// useQuery; aqui nao ha QueryClientProvider e o que se mede e a chamada DA PAGINA.
+vi.mock("@/components/compras/BulkPlanningConsole", () => ({
+  BulkPlanningConsole: () => null,
+}));
+
 vi.mock("@/components/compras/FiltrosAvancados", () => ({
   FiltrosAvancados: () => null,
   initialFilters: {},

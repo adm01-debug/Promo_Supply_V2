@@ -5,6 +5,10 @@ import SourcingPipeline from "../SourcingPipeline";
 
 const mocks = vi.hoisted(() => ({ projects: [] as unknown[], savings: [] as unknown[] }));
 
+vi.mock("@/features/auth", () => ({
+  useAuth: () => ({ organizationId: "org-1", tenantId: "ten-1", hasRole: () => false }),
+}));
+
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
     from: (table: string) => {

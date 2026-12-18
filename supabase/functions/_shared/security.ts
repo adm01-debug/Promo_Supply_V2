@@ -44,7 +44,9 @@ export type SupabaseClientLike = {
 
 /**
  * B-01: CORS allowlist derivada de env `ALLOWED_ORIGINS` (CSV).
- * Fallback para `*` apenas em dev/preview quando o env não é definido.
+ * Sem o env, só o dev local (`localhost`/`127.0.0.1`/`[::1]`) recebe
+ * `Allow-Origin` — nunca `*`: perder o secret numa rotação não pode abrir as
+ * edges para qualquer site (auditoria 05/12 item #5).
  * Aceita curinga simples via prefixo `*.` (ex.: `*.lovable.app`).
  */
 const parseAllowedOrigins = (): string[] => {
@@ -72,6 +74,9 @@ const originAllowed = (origin: string, allowlist: string[]): boolean => {
   });
 };
 
+/** Origens de desenvolvimento local, as únicas liberadas sem `ALLOWED_ORIGINS`. */
+const LOCAL_DEV_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
+
 const BASE_CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type, x-idempotency-key, x-request-id",
@@ -89,9 +94,12 @@ export const buildCorsHeaders = (req?: Request): Record<string, string> => {
   const allowlist = parseAllowedOrigins();
   const origin = req?.headers.get("Origin") ?? "";
 
-  // Sem allowlist configurada → dev/preview → libera geral.
+  // Sem allowlist configurada → fail-closed: só o dev local passa.
   if (allowlist.length === 0) {
-    return { ...BASE_CORS_HEADERS, "Access-Control-Allow-Origin": "*" };
+    if (origin && LOCAL_DEV_ORIGIN.test(origin)) {
+      return { ...BASE_CORS_HEADERS, "Access-Control-Allow-Origin": origin };
+    }
+    return BASE_CORS_HEADERS;
   }
 
   if (origin && originAllowed(origin, allowlist)) {

@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { 
   Boxes, Search, Plus, ArrowUpRight, ArrowDownLeft, 
   History, AlertTriangle, MapPin, Package, Filter,
-  TrendingUp, TrendingDown, ClipboardList
+  TrendingUp, TrendingDown, ClipboardList, Scale
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,12 +16,25 @@ import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
 } from "@/components/ui/table";
 import { PageHeader } from "@/components/ui/page-header";
-import { useEstoque, type EstoqueItem } from "@/hooks/useEstoque";
+import { useEstoque, useMovimentacoesEstoque, type EstoqueItem } from "@/hooks/useEstoque";
 import { useProdutos } from "@/hooks/useProdutos";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Progress } from "@/components/ui/progress";
-import { cn } from "@/lib/utils";
+import { cn, formatDateTime } from "@/lib/utils";
 import { toast } from "@/lib/feedbackToast";
+import {
+  erroDaMovimentacao, previaDoAjuste, referenciaDoTipo,
+  type TipoMovimentacaoManual,
+} from "./movimentacaoEstoque";
+
+/** Os 5 valores do CHECK `estoque_movimentacoes_tipo_check` no banco. */
+const TIPO_MOV: Record<string, { rotulo: string; classe: string }> = {
+  entrada: { rotulo: "Entrada", classe: "border-success/40 text-success" },
+  saida: { rotulo: "Saída", classe: "border-destructive/40 text-destructive" },
+  ajuste: { rotulo: "Ajuste", classe: "border-warning/40 text-warning" },
+  transferencia: { rotulo: "Transferência", classe: "border-primary/40 text-primary" },
+  reserva: { rotulo: "Reserva", classe: "border-muted-foreground/40 text-muted-foreground" },
+};
 
 const GestaoEstoque = () => {
   const { estoque, isLoading, movimentar, criarItemEstoque } = useEstoque();
@@ -33,6 +46,8 @@ const GestaoEstoque = () => {
   const [filtrosOpen, setFiltrosOpen] = useState(false);
   const [filtroLocalizacao, setFiltroLocalizacao] = useState("all");
   const [filtroSituacao, setFiltroSituacao] = useState<"todas" | "abaixo" | "ok">("todas");
+  const [extratoItem, setExtratoItem] = useState<EstoqueItem | null>(null);
+  const extrato = useMovimentacoesEstoque(extratoItem?.id ?? null);
   
   const [formData, setFormData] = useState({
     produto_id: "",
@@ -41,7 +56,7 @@ const GestaoEstoque = () => {
   });
 
   const [movData, setMovData] = useState({
-    tipo: "entrada" as "entrada" | "saida",
+    tipo: "entrada" as TipoMovimentacaoManual,
     quantidade: 0,
     motivo: "",
   });
@@ -91,8 +106,9 @@ const GestaoEstoque = () => {
 
   const handleMovimentar = async () => {
     if (!selectedItem) return;
-    if (movData.quantidade <= 0) {
-      toast.error("Quantidade deve ser maior que zero");
+    const erro = erroDaMovimentacao(movData);
+    if (erro) {
+      toast.error(erro);
       return;
     }
     await movimentar.mutateAsync({
@@ -100,7 +116,7 @@ const GestaoEstoque = () => {
       tipo: movData.tipo,
       quantidade: movData.quantidade,
       motivo: movData.motivo,
-      referencia_tipo: "ajuste_manual",
+      referencia_tipo: referenciaDoTipo(movData.tipo),
       referencia_id: null
     });
     setMovimentacaoOpen(false);
@@ -265,16 +281,30 @@ const GestaoEstoque = () => {
                         {Number(item.estoque_minimo || 0).toLocaleString()}
                       </TableCell>
                       <TableCell>
-                        <Button 
-                          variant="ghost" 
-                          size="icon"
-                          onClick={() => {
-                            setSelectedItem(item);
-                            setMovimentacaoOpen(true);
-                          }}
-                        >
-                          <ClipboardList className="h-4 w-4" />
-                        </Button>
+                        <div className="flex items-center justify-end gap-1">
+                          <Button 
+                            variant="ghost" 
+                            size="icon"
+                            title="Movimentação manual"
+                            onClick={() => {
+                              setSelectedItem(item);
+                              // Sem isso o formulario abria com o tipo e a quantidade do item
+                              // anterior — um ajuste de -5 em um item virava -5 no proximo.
+                              setMovData({ tipo: "entrada", quantidade: 0, motivo: "" });
+                              setMovimentacaoOpen(true);
+                            }}
+                          >
+                            <ClipboardList className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            title="Extrato de movimentações"
+                            onClick={() => setExtratoItem(item)}
+                          >
+                            <History className="h-4 w-4" />
+                          </Button>
+                        </div>
                       </TableCell>
                     </TableRow>
                   );
@@ -293,8 +323,8 @@ const GestaoEstoque = () => {
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="space-y-2">
-              <Label>Produto</Label>
-              <select 
+              <Label htmlFor="campo-gestaoestoque-produto">Produto</Label>
+              <select id="campo-gestaoestoque-produto" 
                 className="w-full h-10 px-3 py-2 bg-background border border-input rounded-md focus:outline-none focus:ring-2 focus:ring-primary/50"
                 value={formData.produto_id}
                 onChange={(e) => setFormData(prev => ({ ...prev, produto_id: e.target.value }))}
@@ -306,15 +336,15 @@ const GestaoEstoque = () => {
               </select>
             </div>
             <div className="space-y-2">
-              <Label>Localização</Label>
-              <Input 
+              <Label htmlFor="campo-gestaoestoque-localizacao">Localização</Label>
+              <Input id="campo-gestaoestoque-localizacao" 
                 value={formData.localizacao}
                 onChange={(e) => setFormData(prev => ({ ...prev, localizacao: e.target.value }))}
               />
             </div>
             <div className="space-y-2">
-              <Label>Estoque Mínimo</Label>
-              <Input 
+              <Label htmlFor="campo-gestaoestoque-estoque-minimo">Estoque Mínimo</Label>
+              <Input id="campo-gestaoestoque-estoque-minimo" 
                 type="number"
                 value={formData.estoque_minimo}
                 onChange={(e) => setFormData(prev => ({ ...prev, estoque_minimo: Number(e.target.value) }))}
@@ -325,6 +355,68 @@ const GestaoEstoque = () => {
             <Button onClick={handleCreate} disabled={criarItemEstoque.isPending}>
               {criarItemEstoque.isPending ? "Criando..." : "Confirmar"}
             </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Extrato de movimentações: a tabela `estoque_movimentacoes` ja recebia
+          entrada/saida/ajuste (inclusive das devolucoes) e nenhuma tela lia. */}
+      <Dialog open={!!extratoItem} onOpenChange={(aberto) => !aberto && setExtratoItem(null)}>
+        <DialogContent className="sm:max-w-[760px]">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <History className="h-4 w-4 text-primary" />
+              Extrato de Movimentações: {extratoItem?.produto_nome || extratoItem?.localizacao}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="py-2">
+            {extrato.isLoading ? (
+              <div className="py-10 text-center text-sm text-muted-foreground">Carregando movimentações...</div>
+            ) : extrato.isError ? (
+              <div className="py-10 text-center text-sm text-destructive">
+                Não foi possível carregar o extrato: {(extrato.error as Error)?.message}
+              </div>
+            ) : (extrato.data || []).length === 0 ? (
+              <div className="py-10 text-center text-sm text-muted-foreground">
+                Nenhuma movimentação registrada para este item.
+              </div>
+            ) : (
+              <ScrollArea className="max-h-[420px]">
+                <Table aria-label="Extrato de movimentações do estoque">
+                  <TableHeader>
+                    <TableRow className="bg-muted/30">
+                      <TableHead className="text-xs">Data</TableHead>
+                      <TableHead className="text-xs">Tipo</TableHead>
+                      <TableHead className="text-xs text-right">Qtd</TableHead>
+                      <TableHead className="text-xs">Motivo</TableHead>
+                      <TableHead className="text-xs">Origem</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {(extrato.data || []).map((mov) => (
+                      <TableRow key={mov.id}>
+                        <TableCell className="text-xs whitespace-nowrap">
+                          {mov.data_movimentacao ? formatDateTime(mov.data_movimentacao) : "—"}
+                        </TableCell>
+                        <TableCell className="text-xs">
+                          <Badge variant="outline" className={cn("text-xs", TIPO_MOV[mov.tipo]?.classe)}>
+                            {TIPO_MOV[mov.tipo]?.rotulo || mov.tipo}
+                          </Badge>
+                        </TableCell>
+                        <TableCell className="text-xs text-right font-medium">
+                          {Number(mov.quantidade).toLocaleString("pt-BR")}
+                        </TableCell>
+                        <TableCell className="text-xs">{mov.motivo || "—"}</TableCell>
+                        <TableCell className="text-xs text-muted-foreground">{mov.referencia_tipo || "manual"}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+              </ScrollArea>
+            )}
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setExtratoItem(null)}>Fechar</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -351,21 +443,45 @@ const GestaoEstoque = () => {
               >
                 <ArrowDownLeft className="h-4 w-4" /> Saída
               </Button>
+              <Button
+                variant={movData.tipo === 'ajuste' ? 'default' : 'outline'}
+                className="flex-1 gap-2"
+                onClick={() => setMovData(prev => ({ ...prev, tipo: 'ajuste' }))}
+              >
+                <Scale className="h-4 w-4" /> Ajuste
+              </Button>
             </div>
             <div className="space-y-2">
-              <Label>Quantidade</Label>
-              <Input 
+              <Label htmlFor="campo-gestaoestoque-quantidade">Quantidade</Label>
+              <Input id="campo-gestaoestoque-quantidade" 
                 type="number"
                 value={movData.quantidade}
                 onChange={(e) => setMovData(prev => ({ ...prev, quantidade: Number(e.target.value) }))}
               />
+              {movData.tipo === 'ajuste' && (
+                <p className="text-xs text-muted-foreground">
+                  Sobra na contagem: valor positivo. Falta: valor negativo.
+                </p>
+              )}
+              {previaDoAjuste(Number(selectedItem?.quantidade_atual ?? 0), movData.tipo, movData.quantidade) && (
+                <p className="text-xs font-medium text-warning" data-testid="previa-do-ajuste">
+                  {previaDoAjuste(Number(selectedItem?.quantidade_atual ?? 0), movData.tipo, movData.quantidade)}
+                </p>
+              )}
             </div>
             <div className="space-y-2">
-              <Label>Motivo / Observação</Label>
-              <Input 
+              <Label htmlFor="campo-gestaoestoque-motivo-observacao">
+                {movData.tipo === 'ajuste' ? 'Motivo do ajuste' : 'Motivo / Observação'}
+              </Label>
+              <Input id="campo-gestaoestoque-motivo-observacao" 
                 value={movData.motivo}
                 onChange={(e) => setMovData(prev => ({ ...prev, motivo: e.target.value }))}
               />
+              {movData.tipo === 'ajuste' && (
+                <p className="text-xs text-muted-foreground">
+                  Obrigatório no ajuste: é o que explica a diferença no extrato do item.
+                </p>
+              )}
             </div>
           </div>
           <DialogFooter>

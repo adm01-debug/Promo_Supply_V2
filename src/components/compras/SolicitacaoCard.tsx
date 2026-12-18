@@ -1,5 +1,6 @@
 import { Eye, BarChart3, FileText, Check, Trash2, Edit, CheckCircle, XCircle, Archive, Copy, Clock, AlertTriangle, ChevronRight, GitBranch, MessageSquare } from "lucide-react";
 import type { EventoAprovacao, FluxoAprovacao, StatusEtapaAprovacao } from "@/features/solicitacoes/fluxoAprovacao";
+import { SolicitacaoAnexos } from "@/components/compras/SolicitacaoAnexos";
 import { StatusTimeline } from "@/components/compras/StatusTimeline";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
@@ -9,9 +10,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { cn, formatCurrency } from '@/lib/utils';
 import type { Solicitacao } from "@/types/legacyTypes";
 import { getTipoLabel, getStatusColor } from "@/types/legacyTypes";
-import { SwipeableListItem } from "@/components/mobile/SwipeableListItem";
+import { rotuloCurtoDaOrigem, veioDeFora } from "@/pages/solicitacoes/origemDaSolicitacao";
+import { SwipeableListItem, type SwipeAction } from "@/components/mobile/SwipeableListItem";
 import { useHapticFeedback } from "@/hooks/useMobileGestures";
-import { toast } from "@/lib/feedbackToast";
 import { differenceInDays } from "date-fns/differenceInDays";
 import { isPast } from "date-fns/isPast";
 import {
@@ -22,6 +23,15 @@ import {
 
 interface SolicitacaoCardProps {
   solicitacao: Solicitacao;
+  /**
+   * A origem externa nao mandou valor estimado. Sem valor, a alçada e o
+   * auto-aprova nao decidem e a solicitacao fica pendente para sempre: o card
+   * precisa dizer isso, e nao exibir "Total: R$ 0,00" como se a compra fosse
+   * gratuita. Marcado pela coluna `solicitacoes.triagem_motivo`.
+   */
+  valorEstimadoAusente?: boolean;
+  /** Corrigir o valor de um pedido que chegou sem estimativa. */
+  onInformarValor?: () => void;
   selectable?: boolean;
   selected?: boolean;
   onSelectChange?: (selected: boolean) => void;
@@ -55,24 +65,27 @@ const APRESENTACAO_ETAPA: Record<StatusEtapaAprovacao, { rotulo: string; bolinha
 const statusActions: Record<string, {
   // `param` overrides the default `id` query key. Used when the destination
   // page expects a specific param name (e.g. `/gerar-ordem?solicitacao=`).
-  primary: { label: string; icon: React.ElementType; href?: string; param?: string } | null;
-  secondary: { label: string; icon: React.ElementType } | null;
+  // Todo botao precisa de destino: sem `href` ele nao e renderizado (antes
+  // aparecia um botao sem handler). O secundario so existe quando leva a uma
+  // tela diferente da do primario.
+  primary: { label: string; icon: React.ElementType; href: string; param?: string } | null;
+  secondary: { label: string; icon: React.ElementType; href: string; param?: string } | null;
 }> = {
   AGUARDANDO_COTACAO: {
     primary: { label: 'Quote Now', icon: BarChart3, href: '/cotacao' },
-    secondary: { label: 'View', icon: Eye },
+    secondary: null,
   },
   EM_COTACAO: {
     primary: { label: 'View Quotes', icon: BarChart3, href: '/cotacao' },
-    secondary: { label: 'Select', icon: Check },
+    secondary: null,
   },
   FORNECEDOR_SELECIONADO: {
     primary: { label: 'Generate PO', icon: FileText, href: '/gerar-ordem', param: 'solicitacao' },
-    secondary: { label: 'View', icon: Eye },
+    secondary: { label: 'View', icon: Eye, href: '/cotacao' },
   },
   AGUARDANDO_PAGAMENTO: {
     primary: { label: 'Pay Now', icon: FileText, href: '/pagamentos' },
-    secondary: { label: 'View', icon: Eye },
+    secondary: { label: 'View', icon: Eye, href: '/cotacao' },
   },
   PAGO: {
     primary: { label: 'Track Order', icon: Eye, href: '/pedidos' },
@@ -86,11 +99,13 @@ const statusActions: Record<string, {
     primary: { label: 'View Order', icon: Eye, href: '/pedidos' },
     secondary: null,
   },
-  ENTREGUE: { primary: { label: 'View Details', icon: Eye }, secondary: null },
+  ENTREGUE: { primary: { label: 'View Details', icon: Eye, href: '/pedidos' }, secondary: null },
 };
 
 export const SolicitacaoCard = ({ 
   solicitacao, 
+  valorEstimadoAusente = false,
+  onInformarValor,
   selectable = false,
   selected = false,
   onSelectChange,
@@ -122,46 +137,55 @@ export const SolicitacaoCard = ({
 
   const urgency = getUrgencyInfo();
 
-  const handleApprove = () => {
-    haptic.success();
-    if (onApprove) {
-      onApprove();
-    } else {
-      toast.success(`Request #${solicitacao.id} approved`);
-    }
-  };
+  // QA J1-29: a pagina de solicitacoes renderizava este card sem
+  // onApprove/onReject/onArchive, e os fallbacks confirmavam ao comprador uma
+  // escrita que nunca acontecia -- no celular, deslizar o card mostrava
+  // "approved" em verde e a solicitacao seguia pendente no banco. Cada acao do
+  // swipe passa a existir somente quando ha handler de verdade por tras dela.
+  const leftActions: SwipeAction[] = onApprove
+    ? [
+        {
+          id: 'approve',
+          icon: <CheckCircle className="w-5 h-5" />,
+          label: 'Aprovar',
+          color: 'bg-emerald-500',
+          onClick: () => {
+            haptic.success();
+            onApprove();
+          },
+        },
+      ]
+    : [];
 
-  const leftActions = [
-    {
-      id: 'approve',
-      icon: <CheckCircle className="w-5 h-5" />,
-      label: 'Aprovar',
-      color: 'bg-emerald-500',
-      onClick: handleApprove,
-    },
-  ];
-
-  const rightActions = [
-    {
-      id: 'archive',
-      icon: <Archive className="w-5 h-5" />,
-      label: 'Arquivar',
-      color: 'bg-zinc-600',
-      onClick: () => {
-        haptic.mediumTap();
-        onArchive ? onArchive() : toast.info(`Request #${solicitacao.id} archived`);
-      },
-    },
-    {
-      id: 'reject',
-      icon: <XCircle className="w-5 h-5" />,
-      label: 'Rejeitar',
-      color: 'bg-rose-500',
-      onClick: () => {
-        haptic.error();
-        onReject ? onReject() : toast.error(`Request #${solicitacao.id} rejected`);
-      },
-    },
+  const rightActions: SwipeAction[] = [
+    ...(onArchive
+      ? [
+          {
+            id: 'archive',
+            icon: <Archive className="w-5 h-5" />,
+            label: 'Arquivar',
+            color: 'bg-zinc-600',
+            onClick: () => {
+              haptic.mediumTap();
+              onArchive();
+            },
+          },
+        ]
+      : []),
+    ...(onReject
+      ? [
+          {
+            id: 'reject',
+            icon: <XCircle className="w-5 h-5" />,
+            label: 'Rejeitar',
+            color: 'bg-rose-500',
+            onClick: () => {
+              haptic.error();
+              onReject();
+            },
+          },
+        ]
+      : []),
   ];
 
   const cardContent = (
@@ -176,7 +200,7 @@ export const SolicitacaoCard = ({
       <div className="flex flex-col gap-5">
         <div className="flex items-start gap-4">
           {selectable && (
-            <div className="shrink-0 pt-0.5" onClick={(e) => e.stopPropagation()}>
+            <div className="shrink-0 pt-0.5" role="presentation" onClick={(e) => e.stopPropagation()}>
               <Checkbox
                 checked={selected}
                 onCheckedChange={(checked) => onSelectChange?.(checked === true)}
@@ -267,10 +291,58 @@ export const SolicitacaoCard = ({
             </div>
 
             <p className="text-sm font-medium text-zinc-100 mb-4 line-clamp-2 leading-relaxed">{solicitacao.produto}</p>
+
+            {valorEstimadoAusente && (
+              <div className="mb-4 flex items-start gap-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-3 py-2">
+                <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0 text-amber-400" />
+                <div className="flex-1">
+                  <p className="text-[10px] font-bold uppercase tracking-widest text-amber-300">
+                    Pedido chegou sem valor estimado — sem valor ele não entra na alçada
+                  </p>
+                  {onInformarValor && (
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={(e) => { e.stopPropagation(); onInformarValor(); }}
+                      className="mt-1 h-7 px-2 text-[10px] font-black uppercase tracking-widest text-amber-200 hover:bg-amber-500/10 hover:text-white"
+                      aria-label={`Informar valor estimado da solicitação ${solicitacao.itemNumber}`}
+                    >
+                      Informar valor
+                    </Button>
+                  )}
+                </div>
+              </div>
+            )}
             
+            {(solicitacao.referenciasExternas ?? []).length > 0 && (
+              <dl
+                className="flex flex-wrap gap-x-5 gap-y-1"
+                data-testid={`solicitacao-referencias-${solicitacao.id}`}
+              >
+                {(solicitacao.referenciasExternas ?? []).map((r) => (
+                  <div key={r.chave} className="text-[10px]">
+                    <dt className="inline font-medium text-zinc-500">{r.rotulo}: </dt>
+                    <dd className="inline font-mono text-zinc-300">{r.valor}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
             <div className="flex flex-wrap items-center gap-4 text-[10px] font-black uppercase tracking-widest text-zinc-500">
               <span className="text-zinc-300">{solicitacao.quantidade} UNITS</span>
               <Badge variant="outline" className="text-[9px] border-white/10 text-zinc-400">{getTipoLabel(solicitacao.tipo)}</Badge>
+              <Badge
+                variant="outline"
+                className={cn(
+                  "text-[9px]",
+                  veioDeFora(solicitacao.origemSistema)
+                    ? "border-sky-400/30 bg-sky-500/5 text-sky-300"
+                    : "border-white/10 text-zinc-400",
+                )}
+                data-testid={`solicitacao-origem-${solicitacao.id}`}
+              >
+                {rotuloCurtoDaOrigem(solicitacao.origemSistema)}
+              </Badge>
               <span className="hidden md:inline">BY: {solicitacao.vendedor}</span>
                <span className="hidden sm:inline">DUE: {new Date(solicitacao.prazoEntrega).toLocaleDateString('pt-BR')}</span>
                {solicitacao.costCenterName && (
@@ -352,39 +424,36 @@ export const SolicitacaoCard = ({
           <div className="flex-1" />
 
           {actions?.secondary && (
-            <Button variant="ghost" size="sm" className="h-10 px-4 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 font-black text-[10px] tracking-widest uppercase">
-              <actions.secondary.icon className="w-4 h-4 mr-2" />
-              {actions.secondary.label}
+            <Button variant="ghost" size="sm" asChild className="h-10 px-4 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 font-black text-[10px] tracking-widest uppercase">
+              <Link to={`${actions.secondary.href}?${actions.secondary.param ?? 'id'}=${solicitacao.id}`}>
+                <actions.secondary.icon className="w-4 h-4 mr-2" />
+                {actions.secondary.label}
+              </Link>
             </Button>
           )}
           
           {actions?.primary && (
             <Button 
               size="sm" 
-              asChild={!!actions.primary.href}
+              asChild
               className={cn(
                 "h-10 px-6 rounded-xl font-black text-[10px] tracking-[0.15em] uppercase border-none shadow-lg shadow-violet-500/20",
                 solicitacao.status === 'AGUARDANDO_COTACAO' ? "bg-emerald-600 hover:bg-emerald-500 shadow-emerald-500/20" : "bg-violet-600 hover:bg-violet-500"
               )}
             >
-              {actions.primary.href ? (
-                <Link to={`${actions.primary.href}?${actions.primary.param ?? 'id'}=${solicitacao.id}`}>
-                  <span className="inline-flex items-center gap-2">
-                    <actions.primary.icon className="w-4 h-4" />
-                    {actions.primary.label}
-                  </span>
-                </Link>
-              ) : (
-                <button>
-                  <span className="inline-flex items-center gap-2">
-                    <actions.primary.icon className="w-4 h-4" />
-                    {actions.primary.label}
-                  </span>
-                </button>
-              )}
+              <Link to={`${actions.primary.href}?${actions.primary.param ?? 'id'}=${solicitacao.id}`}>
+                <span className="inline-flex items-center gap-2">
+                  <actions.primary.icon className="w-4 h-4" />
+                  {actions.primary.label}
+                </span>
+              </Link>
             </Button>
           )}
         </div>
+
+        {/* A arte que o solicitante anexa fica em documentos/.../solicitacoes/<id>/
+            e, ate a migration 20261220140000, nao abria para quem ia cotar. */}
+        <SolicitacaoAnexos solicitacaoId={solicitacao.id} />
       </div>
     </Card>
   );

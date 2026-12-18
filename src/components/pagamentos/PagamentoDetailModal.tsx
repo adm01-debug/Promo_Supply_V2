@@ -1,16 +1,14 @@
-import { useState, useRef, useCallback } from "react";
+import { useCallback } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card } from "@/components/ui/card";
 import { ThreeWayMatchPanel } from "@/components/pagamentos/ThreeWayMatchPanel";
+import { AvisoConferenciaDocumentos } from "@/components/pagamentos/AvisoConferenciaDocumentos";
 import {
-  CreditCard, Upload, CheckCircle2, Building2, Copy, Calendar,
+  CreditCard, Building2, Copy, Calendar,
   FileText, QrCode, DollarSign, Clock, AlertTriangle, Banknote, Image
 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
@@ -20,29 +18,28 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns/format";
 import type { Pagamento } from "@/hooks/usePagamentos";
 import { formatCurrency } from "@/lib/utils";
-import { calcularAbatimentoCredito, mensagemAbatimentoBloqueado, statusAbatimentoAlcancavel, statusAlvoAbatimento } from "@/lib/creditoFornecedor";
-import { getStorageTenantId, privateStoragePath, resolveStoredFileUrl } from "@/lib/storageFiles";
+import { calcularAbatimentoCredito, mensagemAbatimentoBloqueado, separarCreditosPorValidade, statusAbatimentoAlcancavel, statusAlvoAbatimento } from "@/lib/creditoFornecedor";
+import { resolveStoredFileUrl } from "@/lib/storageFiles";
+import { descreverStatusNoFinanceiro, GATILHOS, type GatilhoParcela } from "@/lib/pedidoPagamento";
 import { resolverTenantId } from "@/lib/tenant";
 
 interface Props {
   pagamento: Pagamento | null;
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onConfirmarPagamento: (id: string, valorParcial?: number) => Promise<boolean>;
-    onAprovarPagamento?: (id: string) => Promise<boolean>;
 }
 
-  export const PagamentoDetailModal = ({ pagamento, open, onOpenChange, onConfirmarPagamento, onAprovarPagamento }: Props) => {
+/**
+ * RB-008: somente leitura do status que o Finance devolve. Aprovar, pagar e
+ * anexar comprovante sairam do Supply (o Finance paga e anexa; Compras envia o
+ * comprovante ao fornecedor, B2).
+ */
+  export const PagamentoDetailModal = ({ pagamento, open, onOpenChange }: Props) => {
   const { user, tenantId, organizationId } = useAuth();
   const queryClient = useQueryClient();
-  const [valorParcial, setValorParcial] = useState("");
-  const [uploading, setUploading] = useState(false);
-  const [processing, setProcessing] = useState(false);
-    const [approving, setApproving] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch credits for this supplier
-  const { data: creditos = [] } = useQuery({
+  const { data: creditos = [], refetch: recarregarCreditos } = useQuery({
     queryKey: ['creditos-fornecedor', pagamento?.fornecedor_id],
     queryFn: async () => {
       if (!pagamento?.fornecedor_id) return [];
@@ -87,85 +84,59 @@ interface Props {
     placeholderData: undefined,
   });
 
-  const totalCreditos = creditos.reduce((s: number, c) => s + (c.saldo || 0), 0);
+  // QA J8-28: credito vencido continua `ativo` no banco (ninguem marca
+  // `expirado`), entao a validade e' respeitada aqui: o vencido aparece com o
+  // motivo e sem o botao de aplicar, em vez de sumir ou de ser oferecido.
+  const hoje = format(new Date(), 'yyyy-MM-dd');
+  const { utilizaveis: creditosUtilizaveis, vencidos: creditosVencidos } = separarCreditosPorValidade(creditos, hoje);
+  const totalCreditos = creditosUtilizaveis.reduce((s: number, c) => s + (c.saldo || 0), 0);
+  const totalCreditosVencidos = creditosVencidos.reduce((s: number, c) => s + (c.saldo || 0), 0);
   const saldoRestante = pagamento ? pagamento.valor - (pagamento.valor_pago || 0) : 0;
   const percentPago = pagamento ? ((pagamento.valor_pago || 0) / pagamento.valor) * 100 : 0;
   const isPago = pagamento?.status === 'pago';
   const dadosBancarios = pagamento?.dados_bancarios as Record<string, string> | null;
 
-  const handleUploadComprovante = useCallback(async (file: File) => {
+  const handleApplyCredit = useCallback(async (credito: { id: string; saldo: number; valor_utilizado: number | null; tenant_id?: string | null }) => {
     if (!pagamento || !user) return;
-    setUploading(true);
+
     try {
-      const storageTenantId = await getStorageTenantId(user.id, tenantId);
-      if (!storageTenantId) {
-        toast({ title: 'Organização não identificada', description: 'Faça login novamente.', variant: 'destructive' });
+      // QA J7-19/J7-20: as props (`pagamento.valor_pago`) e a lista de creditos
+      // vem da tela e podem estar velhas -- duas abas no mesmo pagamento, dois
+      // cliques em sequencia. Reler o estado real aqui e gravar com UPDATE
+      // condicional no valor lido (compare-and-swap): o segundo clique nao
+      // sobrescreve o abatimento do primeiro (lost update de valor_pago/saldo).
+      const [pagamentoLido, creditoLido] = await Promise.all([
+        supabase.from('pagamentos').select('valor, valor_pago, status').eq('id', pagamento.id).maybeSingle(),
+        supabase.from('creditos_fornecedor').select('saldo, valor_utilizado').eq('id', credito.id).maybeSingle(),
+      ]);
+      if (pagamentoLido.error) throw pagamentoLido.error;
+      if (creditoLido.error) throw creditoLido.error;
+      if (!pagamentoLido.data) throw new Error('Pagamento nao encontrado: recarregue a lista.');
+      if (!creditoLido.data) throw new Error('Credito nao encontrado: recarregue a lista.');
+
+      const valorTotal = Number(pagamentoLido.data.valor) || 0;
+      const valorPagoLido = Number(pagamentoLido.data.valor_pago) || 0;
+      const statusLido = pagamentoLido.data.status as Pagamento['status'];
+      const creditSaldo = Number(creditoLido.data.saldo) || 0;
+      const valorUtilizadoAtual = Number(creditoLido.data.valor_utilizado) || 0;
+      const aplicar = Math.min(creditSaldo, valorTotal - valorPagoLido);
+
+      if (!(aplicar > 0)) {
+        toast({ title: "Crédito não aplicado", description: "Não há saldo a abater neste pagamento.", variant: "destructive" });
         return;
       }
-      const ext = file.name.split('.').pop();
-      // Path convention enforced by storage RLS: {tenantId}/{userId}/...
-      const path = privateStoragePath(storageTenantId, user.id, pagamento.id, `${Date.now()}.${ext}`);
-      const { error: uploadError } = await supabase.storage
-        .from('comprovantes')
-        .upload(path, file, { cacheControl: '3600' });
-      if (uploadError) throw uploadError;
 
-      // Bucket privado: grava o caminho; a leitura gera URL assinada (resolveStoredFileUrl).
-      // QA-084/124 (mesma classe): sem conferir erro e linhas afetadas, a RLS
-      // barrava o UPDATE em silencio -- o arquivo ficava no storage, o pagamento
-      // nao apontava para ele e a tela dizia "Comprovante enviado!". O anexo
-      // sumia da tela e ninguem sabia por que.
-      const { data: comprovanteAfetado, error: comprovanteError } = await supabase
-        .from('pagamentos')
-        .update({ comprovante_url: path })
-        .eq('id', pagamento.id)
-        .select('id');
-      if (comprovanteError) throw comprovanteError;
-      if (!comprovanteAfetado || comprovanteAfetado.length === 0) {
-        throw new Error('O arquivo subiu, mas o pagamento não foi atualizado: sem permissão para alterá-lo.');
+      const novoValorPago = valorPagoLido + aplicar;
+      const novoStatus = statusAlvoAbatimento(novoValorPago, valorTotal);
+      if (!statusAbatimentoAlcancavel(statusLido, novoValorPago, valorTotal)) {
+        toast({
+          title: "Crédito não aplicado",
+          description: mensagemAbatimentoBloqueado(novoStatus),
+          variant: "destructive",
+        });
+        return;
       }
-      
-      // Log in payment history
-      await supabase.from('payment_history').insert({
-        tenant_id: storageTenantId,
-        pagamento_id: pagamento.id,
-        valor_parcela: 0,
-        comprovante_url: path,
-        observacoes: 'Comprovante anexado',
-        registrado_por: user.id,
-      });
 
-      toast({ title: "Comprovante enviado!", description: "Arquivo salvo com sucesso." });
-      queryClient.invalidateQueries({ queryKey: ['pagamentos'] });
-      queryClient.invalidateQueries({ queryKey: ['payment-history', pagamento.id] });
-    } catch (err: unknown) {
-      toast({ title: "Erro no upload", description: (err as Error).message, variant: "destructive" });
-    } finally {
-      setUploading(false);
-    }
-  }, [pagamento, user, queryClient, tenantId]);
-
-  const handleApplyCredit = useCallback(async (credito: { id: string; saldo: number; valor_utilizado: number | null }) => {
-    if (!pagamento || !user) return;
-    const creditSaldo = Number(credito.saldo) || 0;
-    const valorUtilizadoAtual = Number(credito.valor_utilizado) || 0;
-    const aplicar = Math.min(creditSaldo, saldoRestante);
-    const novoValorPago = (pagamento.valor_pago || 0) + aplicar;
-    const alvoStatus = statusAlvoAbatimento(novoValorPago, pagamento.valor);
-    const novoStatus = statusAbatimentoAlcancavel(pagamento.status, novoValorPago, pagamento.valor);
-
-    // Sem parar aqui, o credito era debitado e o UPDATE de pagamentos falhava
-    // em silencio (pendente -> pago/parcial e rejeitado pelo trigger).
-    if (!novoStatus) {
-      toast({
-        title: "Crédito não aplicado",
-        description: mensagemAbatimentoBloqueado(alvoStatus),
-        variant: "destructive",
-      });
-      return;
-    }
-
-    try {
       // Update credit
       // QA-084/124: `.select('id')` e obrigatorio nos dois UPDATE. A RLS barra a
       // linha EM SILENCIO -- 0 linhas e nenhum erro -- entao, sem conferir, o
@@ -178,19 +149,26 @@ interface Props {
           ...calcularAbatimentoCredito({ saldo: creditSaldo, valor_utilizado: valorUtilizadoAtual }, aplicar),
           utilizado_em_pagamento_id: pagamento.id,
         })
-        .eq('id', credito.id)
-        .select('id');
+        .eq('saldo', creditSaldo)
+        .eq('id', credito.id).select('id');
       if (creditError) throw creditError;
       if (!creditoAfetado || creditoAfetado.length === 0) {
-        throw new Error('Nada foi gravado no crédito: registro inexistente ou sem permissão.');
+        throw new Error('Nada foi gravado no crédito: registro inexistente, sem permissão ou saldo alterado em outra aba.');
       }
 
       // Update pagamento
-      const { data: pagamentoAfetado, error: pagamentoErrorBruto } = await supabase.from('pagamentos').update({
+      // Os filtros `status`/`valor_pago` sao a condicao do compare-and-swap: se
+      // outro clique abatiu antes, este UPDATE encontra 0 linhas e cai no estorno.
+      let updatePagamento = supabase.from('pagamentos').update({
         valor_pago: novoValorPago,
         status: novoStatus,
         data_pagamento: novoStatus === 'pago' ? new Date().toISOString().split('T')[0] : pagamento.data_pagamento,
-      }).eq('id', pagamento.id).select('id');
+      }).eq('status', statusLido);
+      updatePagamento = pagamentoLido.data.valor_pago === null
+        ? updatePagamento.is('valor_pago', null)
+        : updatePagamento.eq('valor_pago', valorPagoLido);
+      const { data: pagamentoAfetado, error: pagamentoErrorBruto } =
+        await updatePagamento.eq('id', pagamento.id).select('id');
 
       // 0 linhas sem erro tem de disparar o MESMO estorno que um erro dispara.
       const pagamentoError = pagamentoErrorBruto ?? (
@@ -202,15 +180,21 @@ interface Props {
       if (pagamentoError) {
         // Estorna o credito: sem isso ele saia da conta do fornecedor e o
         // pagamento ficava intacto.
-        const { error: estornoError } = await supabase.from('creditos_fornecedor').update({
+        const { data: estornado, error: estornoError } = await supabase.from('creditos_fornecedor').update({
           valor_utilizado: valorUtilizadoAtual,
           saldo: creditSaldo,
           status: 'ativo',
           utilizado_em_pagamento_id: null,
-        }).eq('id', credito.id);
+        }).eq('id', credito.id).select('id');
+        // O estorno barrado pela RLS tambem devolve 0 linhas sem erro: sem esta
+        // conferencia o credito sumia da conta do fornecedor com o pagamento intacto.
+        const estornoFalhou = estornoError ?? (!estornado || estornado.length === 0
+          ? { message: 'nenhuma linha foi estornada (sem permissão para alterar o crédito)' }
+          : null);
+        if (estornoFalhou) await recarregarCreditos();
         throw new Error(
-          estornoError
-            ? `${pagamentoError.message} — o crédito foi estornado, mas o estorno falhou: ${estornoError.message}`
+          estornoFalhou
+            ? `${pagamentoError.message} — o crédito foi estornado, mas o estorno falhou: ${estornoFalhou.message}`
             : pagamentoError.message,
         );
       }
@@ -231,50 +215,7 @@ interface Props {
     } catch (err: unknown) {
       toast({ title: "Erro", description: (err as Error).message, variant: "destructive" });
     }
-  }, [pagamento, user, saldoRestante, queryClient, tenantId, organizationId]);
-
-  const handleAprovar = async () => {
-    if (!pagamento || !onAprovarPagamento) return;
-    setApproving(true);
-    try {
-      const success = await onAprovarPagamento(pagamento.id);
-      if (success) onOpenChange(false);
-    } finally {
-      setApproving(false);
-    }
-  };
-
-  const handleConfirmar = async () => {
-    if (!pagamento) return;
-    setProcessing(true);
-    try {
-      const valor = valorParcial ? parseFloat(valorParcial) : undefined;
-      if (valor && (valor <= 0 || valor > saldoRestante)) {
-        toast({ title: "Valor inválido", description: `Informe um valor entre R$ 0,01 e ${formatCurrency(saldoRestante)}`, variant: "destructive" });
-        return;
-      }
-      const success = await onConfirmarPagamento(pagamento.id, valor);
-      if (success) {
-        // Log history
-        try {
-          await supabase.from('payment_history').insert({
-            tenant_id: resolverTenantId(tenantId, organizationId),
-            pagamento_id: pagamento.id,
-            valor_parcela: valor || saldoRestante,
-            observacoes: valor ? 'Pagamento parcial' : 'Pagamento integral',
-            registrado_por: user?.id,
-          });
-        } catch (err) {
-          console.error('Falha ao registrar histórico do pagamento', err);
-        }
-        queryClient.invalidateQueries({ queryKey: ['payment-history'] });
-        setValorParcial("");
-        onOpenChange(false);
-      }
-    } finally {
-      setProcessing(false);
-    }
-  };
+  }, [pagamento, user, queryClient, tenantId, organizationId, recarregarCreditos]);
 
   const handleCopiar = (texto: string, tipo: string) => {
     navigator.clipboard.writeText(texto);
@@ -291,27 +232,34 @@ interface Props {
             <CreditCard className="h-5 w-5 text-primary" />
             {pagamento.numero}
           </DialogTitle>
-          <DialogDescription>
-            {isPago ? "Detalhes do pagamento confirmado" : "Registrar pagamento"}
+          <DialogDescription id="dialog-desc">
+            {isPago ? "Detalhes do pagamento confirmado" : "Status do pagamento no Financeiro"}
           </DialogDescription>
         </DialogHeader>
 
-        <Tabs defaultValue={isPago ? "detalhes" : "pagar"}>
+        <Tabs defaultValue={isPago ? "detalhes" : "status"}>
           <TabsList className="grid w-full grid-cols-3">
-            {!isPago && <TabsTrigger value="pagar">Pagar</TabsTrigger>}
+            {!isPago && <TabsTrigger value="status">Status</TabsTrigger>}
             <TabsTrigger value="detalhes">Detalhes</TabsTrigger>
             <TabsTrigger value="historico">Histórico</TabsTrigger>
-            {!isPago && totalCreditos > 0 && <TabsTrigger value="creditos">Créditos</TabsTrigger>}
+            {!isPago && (totalCreditos > 0 || totalCreditosVencidos > 0) && <TabsTrigger value="creditos">Créditos</TabsTrigger>}
           </TabsList>
 
-          {/* Tab Pagar */}
+          {/* Tab Status (RB-008: somente leitura) */}
           {!isPago && (
-            <TabsContent value="pagar" className="space-y-4">
-                          {pagamento.status === 'pendente' && (
-                            <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-warning">
-                              Este pagamento está pendente de aprovação. Aprove antes de registrar o pagamento.
-                            </p>
-                          )}
+            <TabsContent value="status" className="space-y-4">
+              <p className="rounded-md bg-info/10 px-3 py-2 text-sm text-info" data-testid="status-financeiro">
+                {descreverStatusNoFinanceiro(pagamento.status, pagamento.gatilho)}
+              </p>
+              {!isPago && <AvisoConferenciaDocumentos pagamento={pagamento} />}
+              {pagamento.parcela != null && (
+                <p className="text-xs text-muted-foreground">
+                  Parcela {pagamento.parcela}
+                  {pagamento.percentual != null ? ` (${pagamento.percentual}%)` : ''}
+                  {pagamento.gatilho && pagamento.gatilho in GATILHOS ? ` · ${GATILHOS[pagamento.gatilho as GatilhoParcela]}` : ''}
+                  {pagamento.prioridade === 'urgente' ? ' · URGENTE' : ''}
+                </p>
+              )}
               {/* Progress bar */}
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
@@ -345,69 +293,9 @@ interface Props {
                 </Card>
               )}
 
-              {/* Partial payment */}
-              <div className="space-y-2">
-                <Label>Valor do pagamento</Label>
-                <div className="flex gap-2">
-                  <Input
-                    type="number"
-                    placeholder={`Total: ${formatCurrency(saldoRestante)}`}
-                    value={valorParcial}
-                    onChange={(e) => setValorParcial(e.target.value)}
-                    step="0.01"
-                    min="0.01"
-                    max={saldoRestante}
-                  />
-                  <Button variant="outline" size="sm" onClick={() => setValorParcial(saldoRestante.toString())}>
-                    Total
-                  </Button>
-                </div>
-                <p className="text-xs text-muted-foreground">Deixe vazio para pagar o valor total restante</p>
-              </div>
-
-              {/* Upload comprovante */}
-              <div className="space-y-2">
-                <Label>Comprovante</Label>
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*,.pdf"
-                  className="hidden"
-                  onChange={(e) => e.target.files?.[0] && handleUploadComprovante(e.target.files[0])}
-                />
-                <div
-                  className="border-2 border-dashed rounded-lg p-4 text-center cursor-pointer hover:border-primary/50 transition-colors"
-                  onClick={() => fileInputRef.current?.click()}
-                >
-                  {uploading ? (
-                    <p className="text-sm text-muted-foreground animate-pulse">Enviando...</p>
-                  ) : pagamento.comprovante_url ? (
-                    <div className="flex items-center gap-2 justify-center text-success">
-                      <CheckCircle2 className="h-4 w-4" />
-                      <span className="text-sm">Comprovante anexado</span>
-                    </div>
-                  ) : (
-                    <>
-                      <Upload className="h-6 w-6 mx-auto text-muted-foreground mb-1" />
-                      <p className="text-sm text-muted-foreground">Clique para anexar (PNG, JPG, PDF até 5MB)</p>
-                    </>
-                  )}
-                </div>
-              </div>
-
-              <Separator />
-              <div className="flex gap-2">
-                <Button variant="outline" className="flex-1" onClick={() => onOpenChange(false)}>Cancelar</Button>
-                              {pagamento.status === 'pendente' ? (
-                                <Button className="flex-1" onClick={handleAprovar} disabled={approving || !onAprovarPagamento}>
-                                  {approving ? "Aprovando..." : "Aprovar Pagamento"}
-                                </Button>
-                              ) : (
-                                <Button className="flex-1" onClick={handleConfirmar} disabled={processing}>
-                                  {processing ? "Processando..." : valorParcial ? "Pagar Parcial" : "Confirmar Pagamento"}
-                                </Button>
-                              )}
-              </div>
+              <p className="text-xs text-muted-foreground">
+                Aprovar, pagar e anexar o comprovante é do Financeiro (Promo Finance). Esta tela só mostra o que ele devolve.
+              </p>
             </TabsContent>
           )}
 
@@ -498,15 +386,17 @@ interface Props {
           </TabsContent>
 
           {/* Tab Créditos */}
-          {!isPago && totalCreditos > 0 && (
+          {!isPago && (totalCreditos > 0 || totalCreditosVencidos > 0) && (
             <TabsContent value="creditos" className="space-y-3">
-              <div className="p-3 bg-success/5 dark:bg-success/10 border border-success/20 dark:border-success/30 rounded-lg">
-                <p className="text-sm text-success dark:text-success flex items-center gap-2">
-                  <DollarSign className="h-4 w-4" />
-                  {formatCurrency(totalCreditos)} em créditos disponíveis para este fornecedor
-                </p>
-              </div>
-              {creditos.map((c) => (
+              {totalCreditos > 0 && (
+                <div className="p-3 bg-success/5 dark:bg-success/10 border border-success/20 dark:border-success/30 rounded-lg">
+                  <p className="text-sm text-success dark:text-success flex items-center gap-2">
+                    <DollarSign className="h-4 w-4" />
+                    {formatCurrency(totalCreditos)} em créditos disponíveis para este fornecedor
+                  </p>
+                </div>
+              )}
+              {creditosUtilizaveis.map((c) => (
                 <Card key={c.id} className="p-3">
                   <div className="flex justify-between items-center">
                     <div>
@@ -518,6 +408,32 @@ interface Props {
                       <Button size="sm" variant="outline" className="mt-1" onClick={() => handleApplyCredit(c)}>
                         Aplicar
                       </Button>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+              {creditosVencidos.length > 0 && (
+                <div className="p-3 bg-warning/5 dark:bg-warning/10 border border-warning/20 dark:border-warning/30 rounded-lg">
+                  <p className="text-sm text-warning dark:text-warning flex items-center gap-2">
+                    <AlertTriangle className="h-4 w-4" />
+                    {formatCurrency(totalCreditosVencidos)} em créditos vencidos — não podem ser aplicados
+                  </p>
+                </div>
+              )}
+              {creditosVencidos.map((c) => (
+                <Card key={c.id} className="p-3 opacity-70">
+                  <div className="flex justify-between items-center">
+                    <div>
+                      <p className="text-sm font-medium">{c.tipo?.replace(/_/g, ' ') || 'Crédito'}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {c.data_validade
+                          ? `Vencido em ${format(new Date(c.data_validade), 'dd/MM/yyyy')}`
+                          : 'Vencido'}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <p className="font-bold text-muted-foreground">{formatCurrency(c.saldo)}</p>
+                      <Badge variant="outline" className="mt-1">Vencido</Badge>
                     </div>
                   </div>
                 </Card>

@@ -20,46 +20,38 @@ interface ProductionRoutineProps {
 }
 
 export const ProductionRoutingEngine: React.FC<ProductionRoutineProps> = ({ items }) => {
-  // Logic to detect specialized routines based on Promobrink workflows
-  const hasCap = items.some(item => item.descricao?.toLowerCase().includes('boné') || item.produto?.nome?.toLowerCase().includes('boné'));
-  const hasPersonalized = hasCap || items.some(item => item.produto?.tipo_produto === 'personalizado' || item.descricao?.toLowerCase().includes('personalizado'));
-  const hasHighLeadTime = items.some(item => (item.produto?.lead_time_dias || 0) > 15);
-  
-  const routine = hasCap ? {
-    title: "ROTINA ESPECIAL: FABRICAÇÃO DE BONÉS",
-    description: "Item de longo lead-time detectado. Requer aprovação crítica de 1ª peça.",
-    color: "text-rose-400",
-    bg: "bg-rose-500/10",
-    border: "border-rose-500/20",
-    icon: Factory,
-    steps: [
-      { label: "Layout Aprovado", status: "completed" },
-      { label: "1ª Peça (Amostra)", status: "pending" },
-      { label: "Produção em Massa", status: "upcoming" }
-    ]
-  } : hasPersonalized ? {
-    title: "ROTINA ESPECIAL: PERSONALIZAÇÃO PREMIUM",
-    description: "Este pedido exige acompanhamento de primeira peça e validação de layout.",
+  // Nao existe tabela de roteiro de producao no banco (conferido em information_schema,
+  // 06/12/2026): a rotina e classificada pelo dado do proprio item, e as etapas sao
+  // exibidas como checklist sem afirmar que alguma ja foi concluida.
+  const tipoProduto = items.find(item => item.produto?.tipo_produto)?.produto?.tipo_produto ?? null;
+  const maiorLeadTime = items.reduce((maior, item) => Math.max(maior, item.produto?.lead_time_dias || 0), 0);
+  const algumPersonalizado = items.some(item => item.produto?.tipo_produto === 'personalizado');
+
+  const routine = algumPersonalizado || tipoProduto === 'personalizado' ? {
+    title: "PERSONALIZACAO - CHECKLIST DE PRODUCAO",
+    description: tipoProduto
+      ? `Tipo do produto no cadastro: ${tipoProduto}.`
+      : "Pedido com item personalizado no cadastro.",
     color: "text-fuchsia-400",
     bg: "bg-fuchsia-500/10",
     border: "border-fuchsia-500/20",
     icon: Zap,
     steps: [
-      { label: "Checklist de Layout", status: "completed" },
-      { label: "Aprovação 1ª Peça", status: "pending" },
-      { label: "Início Bordado/Silk", status: "upcoming" }
+      { label: "Layout Aprovado" },
+      { label: "Aprovacao 1a Pecas" },
+      { label: "Inicio Bordado/Silk" }
     ]
-  } : hasHighLeadTime ? {
-    title: "ROTINA ESPECIAL: LONGO LEAD TIME",
-    description: "Produção complexa detectada. Requer follow-up semanal com fornecedor.",
+  } : maiorLeadTime > 15 ? {
+    title: `LONGO LEAD TIME (${maiorLeadTime} DIAS)`,
+    description: "O maior prazo de entrega cadastrado entre os itens passa de 15 dias; acompanhe semanalmente.",
     color: "text-amber-400",
     bg: "bg-amber-500/10",
     border: "border-amber-500/20",
     icon: Clock,
     steps: [
-      { label: "Confirmação de Insumos", status: "completed" },
-      { label: "Fase de Montagem", status: "pending" },
-      { label: "Logística de Coleta", status: "upcoming" }
+      { label: "Confirmacao de Insumos" },
+      { label: "Fase de Montagem" },
+      { label: "Logistica de Coleta" }
     ]
   } : null;
 
@@ -85,23 +77,14 @@ export const ProductionRoutingEngine: React.FC<ProductionRoutineProps> = ({ item
         </div>
       </div>
 
+      <p className="text-[9px] text-zinc-500 uppercase tracking-widest mb-3">
+        Etapas previstas - sem registro de conclusao no sistema
+      </p>
       <div className="grid grid-cols-3 gap-3">
         {routine.steps.map((step, idx) => (
-          <div key={idx} className="flex flex-col gap-2">
-            <div className="h-1 rounded-full bg-white/5 overflow-hidden">
-              <div 
-                className={cn(
-                  "h-full transition-all duration-1000",
-                  step.status === 'completed' ? "bg-emerald-500 w-full" : 
-                  step.status === 'pending' ? "bg-amber-500 w-1/2 animate-pulse" : "w-0"
-                )} 
-              />
-            </div>
-            <span className={cn(
-              "text-[8px] font-black uppercase tracking-widest text-center",
-              step.status === 'completed' ? "text-emerald-400" : 
-              step.status === 'pending' ? "text-amber-400" : "text-zinc-600"
-            )}>
+          <div key={step.label} className="flex flex-col gap-2" data-testid={`roteiro-etapa-${idx}`}>
+            <div className="h-1 rounded-full bg-white/10" />
+            <span className="text-[8px] font-black uppercase tracking-widest text-center text-zinc-400">
               {step.label}
             </span>
           </div>

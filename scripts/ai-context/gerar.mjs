@@ -426,6 +426,8 @@ const rotasEnriched = rotasDedup.sort((a, b) => a.caminho.localeCompare(b.caminh
 const vistasEnriched = vistasUniq.map(enrich);
 
 // ---------- menu ----------
+// Escapa TODOS os metacaracteres de regex (nao so `.` e `$`): o nome vem do codigo lido.
+const escRegex = (t) => String(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const menu = [];
 secao('menu', () => {
   const menuFiles = uniq([...[...FILE.entries()].filter(([f, d]) => !d.teste && isSrc(f) && (/nav|menu|sidebar|drawer/i.test(f) || ((d.conteudo.match(/\b(?:label|title)\s*:\s*['"`][^'"`]+['"`]/g) || []).length >= 5 && /\b(?:path|href|to|view|route)\s*:/.test(d.conteudo) && /\b(nav|menu|sidebar|Sidebar|Navigation)\b/.test(d.conteudo)))).map(([f]) => f), ...(CFG.menuFiles || [])]);
@@ -440,7 +442,7 @@ secao('menu', () => {
       let papeisExpr = null; const roles = [];
       for (const x of block.matchAll(/(?:roles?|permissions?|allowedRoles|requiredRole)\s*:\s*(\[[^\]]*\]|[A-Za-z_$][\w$.]*)/g)) {
         let expr = x[1];
-        if (!expr.startsWith('[')) { const cm = new RegExp(`(?:const|let|var)\\s+${expr.replace(/[.$]/g, '\\$&')}\\b[^=]*=\\s*(\\[[^\\]]*\\])`).exec(src) || [...(FILE.get(f)?.imports || [])].map((i) => new RegExp(`(?:const|let|var)\\s+${expr.replace(/[.$]/g, '\\$&')}\\b[^=]*=\\s*(\\[[^\\]]*\\])`).exec(FILE.get(i)?.conteudo || '')).find(Boolean); if (cm) expr = cm[1]; else { papeisExpr = x[1]; continue; } }
+        if (!expr.startsWith('[')) { const cm = new RegExp(`(?:const|let|var)\\s+${escRegex(expr)}\\b[^=]*=\\s*(\\[[^\\]]*\\])`).exec(src) || [...(FILE.get(f)?.imports || [])].map((i) => new RegExp(`(?:const|let|var)\\s+${escRegex(expr)}\\b[^=]*=\\s*(\\[[^\\]]*\\])`).exec(FILE.get(i)?.conteudo || '')).find(Boolean); if (cm) expr = cm[1]; else { papeisExpr = x[1]; continue; } }
         roles.push(...expr.replace(/^\[|\]$/g, '').split(',').map((s0) => s0.replace(/['"`\s]/g, '')).filter((s0) => /^\w+$/.test(s0)));
       }
       menu.push({ rotulo: label, destino: dest, grupo: g.length ? g[g.length - 1][1] : null, papeis: uniq(roles), papeis_nao_resolvidos: papeisExpr, definido_em: f });

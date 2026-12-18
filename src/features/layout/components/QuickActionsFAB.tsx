@@ -86,7 +86,9 @@ export function QuickActionsFAB() {
       action: () => {
         // Trigger command palette
         const event = new KeyboardEvent('keydown', { key: 'k', metaKey: true });
-        window.dispatchEvent(event);
+        // O listener do CommandPalette e do useKeyboardShortcuts vive em document;
+        // Disparar em window nao alcancava nenhum dos dois e o botao Buscar nao abria nada.
+        document.dispatchEvent(event);
         success();
       }
     },
@@ -113,7 +115,7 @@ export function QuickActionsFAB() {
   };
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-20 md:right-6 z-50">
+    <div className="floating-fab fixed bottom-20 md:bottom-6 right-20 md:right-6 z-50">
       <AnimatePresence>
         {isOpen && (
           <>

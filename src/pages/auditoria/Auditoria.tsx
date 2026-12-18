@@ -24,6 +24,8 @@ import { toast } from "@/lib/feedbackToast";
 import { exportToCSV } from "@/lib/exportData";
 import { useAuth } from "@/features/auth";
 import { RlsCompliancePanel } from "@/components/auditoria/RlsCompliancePanel";
+import { AuditIntegrityPanel } from "@/components/auditoria/AuditIntegrityPanel";
+import { SecurityDefinerPanel } from "@/components/auditoria/SecurityDefinerPanel";
 
 const Auditoria = () => {
   const { isAdmin } = useAuth();
@@ -100,7 +102,9 @@ const Auditoria = () => {
   return (
     
       <div className="space-y-6">
+        {isAdmin && <AuditIntegrityPanel />}
         {isAdmin && <RlsCompliancePanel />}
+        {isAdmin && <SecurityDefinerPanel />}
         {/* Header */}
         <div className="flex items-center justify-between">
           <div>

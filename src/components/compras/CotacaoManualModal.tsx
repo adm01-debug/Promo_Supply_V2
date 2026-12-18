@@ -43,29 +43,90 @@ export interface ManualCotacaoData {
   observacoes?: string;
 }
 
+/** Linha de `cotacoes` que o modal edita; so os campos que o formulario mostra. */
+export interface CotacaoEmEdicao {
+  fornecedor_id?: string | null;
+  valor_unitario?: number | null;
+  quantidade?: number | null;
+  prazo_entrega?: number | null;
+  valor_frete?: number | null;
+  condicao_pagamento?: string | null;
+  validade_proposta?: string | null;
+  observacoes?: string | null;
+}
+
+const FORM_VAZIO = {
+  fornecedor: '',
+  valorUnitario: '',
+  quantidadeDisponivel: '',
+  prazoEntrega: '',
+  frete: '0',
+  condicaoPagamento: 'a_vista',
+  validade: '',
+  observacoes: '',
+};
+
+// A condicao e gravada pelo rotulo ("60 dias"); texto livre antigo que nao
+// esta na lista volta cru, para salvar sem trocar a condicao em silencio.
+const chaveDaCondicao = (gravada?: string | null) => {
+  if (!gravada) return 'a_vista';
+  return Object.keys(CONDICAO_PAGAMENTO_ROTULOS).find((k) => CONDICAO_PAGAMENTO_ROTULOS[k] === gravada) ?? gravada;
+};
+
+const formDaCotacao = (c?: CotacaoEmEdicao | null) =>
+  c
+    ? {
+        fornecedor: c.fornecedor_id ?? '',
+        valorUnitario: c.valor_unitario != null ? String(c.valor_unitario) : '',
+        quantidadeDisponivel: c.quantidade != null ? String(c.quantidade) : '',
+        prazoEntrega: c.prazo_entrega != null ? String(c.prazo_entrega) : '',
+        frete: String(c.valor_frete ?? 0),
+        condicaoPagamento: chaveDaCondicao(c.condicao_pagamento),
+        validade: c.validade_proposta ? c.validade_proposta.slice(0, 10) : '',
+        observacoes: c.observacoes ?? '',
+      }
+    : FORM_VAZIO;
+
 interface CotacaoManualModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSave: (cotacao: ManualCotacaoData) => void;
   fornecedores: Fornecedor[];
+  /**
+   * Quantidade pedida na solicitacao. Com ela a tela marca oferta parcial
+   * (fornecedor com saldo/lote menor que o pedido) e exige justificativa
+   * quando a quantidade cotada passa do que foi pedido - nos dois casos o
+   * valor_total da cotacao deixa de ser o do pedido.
+   */
+  quantidadeSolicitada?: number;
+  /**
+   * Cotacao a editar: preenche o formulario e troca o titulo. O estado inicial
+   * vem so desta prop na montagem; para abrir outra cotacao, remonte o modal
+   * com outra `key`.
+   */
+  cotacao?: CotacaoEmEdicao | null;
 }
 
 export const CotacaoManualModal = ({ 
   open, 
   onOpenChange, 
   onSave, 
-  fornecedores 
+  fornecedores,
+  quantidadeSolicitada,
+  cotacao,
 }: CotacaoManualModalProps) => {
-  const [formData, setFormData] = useState({
-    fornecedor: '',
-    valorUnitario: '',
-    quantidadeDisponivel: '',
-    prazoEntrega: '',
-    frete: '0',
-    condicaoPagamento: 'a_vista',
-    validade: '',
-    observacoes: '',
-  });
+  const [formData, setFormData] = useState(() => formDaCotacao(cotacao));
+  const editando = Boolean(cotacao);
+  const condicaoForaDaLista =
+    formData.condicaoPagamento in CONDICAO_PAGAMENTO_ROTULOS ? null : formData.condicaoPagamento;
+
+  const pedida =
+    Number.isFinite(quantidadeSolicitada) && (quantidadeSolicitada as number) > 0
+      ? (quantidadeSolicitada as number)
+      : null;
+  const cotada = Number(formData.quantidadeDisponivel);
+  const ofertaParcial = pedida !== null && Number.isFinite(cotada) && cotada > 0 && cotada < pedida;
+  const acimaDoPedido = pedida !== null && Number.isFinite(cotada) && cotada > pedida;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,6 +147,13 @@ export const CotacaoManualModal = ({
     }
     if (!Number.isFinite(prazoEntrega) || prazoEntrega <= 0 || !Number.isInteger(prazoEntrega)) {
       toast.error("Informe o prazo de entrega em dias inteiros maior que zero.");
+      return;
+    }
+    // Cotar MENOS que o pedido e oferta parcial (saldo, lote minimo) e segue
+    // com o aviso do formulario. Cotar MAIS infla o valor_total acima do que
+    // foi pedido, entao so passa com justificativa nas observacoes.
+    if (pedida !== null && quantidadeDisponivel > pedida && !formData.observacoes.trim()) {
+      toast.error(`Quantidade cotada (${quantidadeDisponivel}) acima da pedida (${pedida}): justifique em Observações.`);
       return;
     }
 
@@ -115,25 +183,17 @@ export const CotacaoManualModal = ({
     });
 
     // Reset form
-    setFormData({
-      fornecedor: '',
-      valorUnitario: '',
-      quantidadeDisponivel: '',
-      prazoEntrega: '',
-      frete: '0',
-      condicaoPagamento: 'a_vista',
-      validade: '',
-      observacoes: '',
-    });
+    setFormData(FORM_VAZIO);
   };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent aria-describedby="dialog-desc" className="w-[95vw] max-w-lg max-h-[85vh] overflow-y-auto p-4 sm:p-6">
+          <p id="dialog-desc" className="sr-only">Solicitação de cotação manual a um fornecedor fora do catálogo.</p>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Save className="w-5 h-5 text-primary" />
-            Adicionar Cotação Manual
+            {editando ? 'Editar cotação' : 'Nova cotação'}
           </DialogTitle>
         </DialogHeader>
 
@@ -185,8 +245,16 @@ export const CotacaoManualModal = ({
                 placeholder="0"
                 value={formData.quantidadeDisponivel}
                 onChange={(e) => setFormData(prev => ({ ...prev, quantidadeDisponivel: e.target.value }))}
+                aria-describedby={ofertaParcial || acimaDoPedido ? "cotacao-quantidade-aviso" : undefined}
                 required
               />
+              {pedida !== null && (ofertaParcial || acimaDoPedido) && (
+                <p id="cotacao-quantidade-aviso" className="text-xs font-medium text-amber-600 dark:text-amber-500">
+                  {ofertaParcial
+                    ? `Oferta parcial: cobre ${cotada} de ${pedida} pedidos — faltam ${pedida - cotada}. O total da cotação será calculado sobre ${cotada}.`
+                    : `Acima do pedido (${pedida}): justifique em Observações para salvar.`}
+                </p>
+              )}
             </div>
           </div>
 
@@ -232,6 +300,9 @@ export const CotacaoManualModal = ({
                 <SelectItem value="30_dias">30 dias</SelectItem>
                 <SelectItem value="45_dias">45 dias</SelectItem>
                 <SelectItem value="60_dias">60 dias</SelectItem>
+                {condicaoForaDaLista && (
+                  <SelectItem value={condicaoForaDaLista}>{condicaoForaDaLista}</SelectItem>
+                )}
               </SelectContent>
             </Select>
           </div>

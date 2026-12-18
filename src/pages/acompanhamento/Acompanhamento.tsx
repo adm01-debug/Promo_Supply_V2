@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useAccountFilters } from "@/hooks/useAccountFilters";
 import { useClearFiltersFlow } from "@/hooks/useClearFiltersFlow";
+import { SavedFiltersMenu } from "@/components/filtros/SavedFiltersMenu";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { 
@@ -40,7 +41,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useRealtimeSubscription } from "@/hooks/useRealtimeSubscription";
 import {
-  type AcompanhamentoPedido, calcularSLA, getStatusLabel, getTipoLabel,
+  type AcompanhamentoPedido, atualizacaoDeStatusAplicada, calcularSLA, getStatusLabel, getTipoLabel,
   getStatusBadgeColor, mapPedidoStatus, gerarEtapasPipeline, avaliarAlteracaoStatusKanban,
 } from "./AcompanhamentoHelpers";
 import { KANBAN_STATUS_SEM_ESCRITA } from "@/features/pedidos/statusTransitions";
@@ -56,6 +57,13 @@ const mensagemDeErro = (error: unknown): string => {
   if (error instanceof Error) return error.message;
   const msg = (error as { message?: string } | null)?.message;
   return typeof msg === "string" && msg ? msg : "Falha ao consultar o acompanhamento.";
+};
+
+const SLA_FILTRO_ROTULOS: Record<string, string> = {
+  todos: 'Todos',
+  atrasados: 'Atrasados',
+  criticos: 'Críticos',
+  atencao: 'Atenção',
 };
 
 const Acompanhamento = () => {
@@ -92,6 +100,33 @@ const Acompanhamento = () => {
     if (!hydratedRef.current) return;
     acctRef.current.patchFilters({ searchTerm, filtroSLA });
   }, [searchTerm, filtroSLA]);
+
+  // `useClearFiltersFlow` ja estava importado (`:4`) e nunca era montado: o botao
+  // LIMPAR FILTROS zerava os campos direto, sem confirmacao, sem relatorio do que
+  // saiu e sem desfazer -- e o atalho global de limpar filtros (evento
+  // `request-clear-filters`, disparado por useKeyboardShortcuts e configuravel em
+  // ClearFiltersShortcutEditor) nao fazia nada nesta tela, que so o hook escuta.
+  const { requestClear, ConfirmDialog } = useClearFiltersFlow({
+    scope: 'acompanhamento',
+    screenLabel: 'Acompanhamento',
+    describeActiveFilters: () => [
+      { key: 'searchTerm', label: 'Busca', value: searchTerm },
+      { key: 'filtroStatus', label: 'Status do pedido', value: filtroStatus, format: (v) => getStatusLabel(String(v)) },
+      { key: 'filtroSLA', label: 'Filtro SLA', value: filtroSLA, format: (v) => SLA_FILTRO_ROTULOS[String(v)] ?? String(v) },
+    ],
+    takeSnapshot: () => ({ searchTerm, filtroStatus, filtroSLA }),
+    applySnapshot: (snap) => {
+      setSearchTerm(snap.searchTerm);
+      setFiltroStatus(snap.filtroStatus);
+      setFiltroSLA(snap.filtroSLA);
+    },
+    performClear: () => {
+      setSearchTerm("");
+      setFiltroStatus('todos');
+      setFiltroSLA('todos');
+      return [];
+    },
+  });
 
   useRealtimeSubscription({ tables: ['pedidos', 'solicitacoes'] });
 
@@ -177,7 +212,7 @@ const Acompanhamento = () => {
         id: p.numero || p.id.slice(0, 8), pedidoUuid: p.id, produto: sol?.descricao || `Pedido ${p.numero}`,
         quantidade: sol?.quantidade || 0, quantidadeReal: sol?.quantidade || 0,
         status: mapPedidoStatus(p.status), empresa: 'Promo Supply', vendedor: '',
-        prazoEntrega: p.data_previsao || sol?.data_necessidade || new Date().toISOString(),
+        prazoEntrega: p.data_previsao || sol?.data_necessidade || null,
         fornecedorSelecionado: forn?.nome_fantasia || forn?.razao_social || null,
         valorTotal: Number(p.valor_total) || null, valorUnitario: null,
         createdAt: p.created_at, tipo: 'produto',
@@ -229,13 +264,22 @@ const Acompanhamento = () => {
       toast.error(avaliacao.mensagem);
       return;
     }
-    const { error } = await supabase.from('pedidos').update({ status: avaliacao.dbStatus }).eq('id', pedido.id);
-    if (error) {
-      toast.error(`Erro ao atualizar pedido: ${error.message}`);
+    const resultado = await supabase
+      .from('pedidos')
+      .update({ status: avaliacao.dbStatus })
+      .eq('id', pedido.id)
+      .select('id')
+      .maybeSingle();
+    if (resultado.error) {
+      toast.error(`Erro ao atualizar pedido: ${resultado.error.message}`);
       return;
     }
     queryClient.invalidateQueries({ queryKey: ['acompanhamento-pedidos'] });
     queryClient.invalidateQueries({ queryKey: ['pedidos'] });
+    if (!atualizacaoDeStatusAplicada(resultado)) {
+      toast.error(`Pedido #${pedido.numero ?? pedidoId} não foi atualizado: sem permissão ou o pedido não existe mais.`);
+      return;
+    }
     toast.success(`Pedido #${pedido.numero ?? pedidoId} atualizado para ${getStatusLabel(novoStatus)}`);
   };
 
@@ -332,7 +376,7 @@ const Acompanhamento = () => {
               { label: 'ATRASADOS', count: atrasados.length, color: 'text-destructive', bg: 'bg-destructive/10', key: 'atrasados' },
               { label: 'CRÍTICOS', count: criticos.length, color: 'text-orange-600', bg: 'bg-orange-500/10', key: 'criticos' },
               { label: 'ATENÇÃO', count: emAtencao.length, color: 'text-amber-600', bg: 'bg-amber-500/10', key: 'atencao' },
-              { label: 'TRÂNSITO', count: pedidosState.filter(p => ['PAGO', 'EM_TRANSITO'].includes(p.status)).length, color: 'text-purple-600', bg: 'bg-purple-500/10', key: 'transito' },
+              { label: 'TRÂNSITO', count: pedidosState.filter(p => p.status === 'EM_TRANSITO').length, color: 'text-purple-600', bg: 'bg-purple-500/10', key: 'transito' },
               { label: 'NO PRAZO', count: noPrazo.length, color: 'text-emerald-600', bg: 'bg-emerald-500/10', key: 'prazo' },
             ].map((stat) => {
               const filtravel = stat.key !== 'transito' && stat.key !== 'prazo';
@@ -492,7 +536,7 @@ const Acompanhamento = () => {
                               <div className="flex items-center gap-2 text-muted-foreground"><Truck className="w-3.5 h-3.5" /><span className="font-medium">Parceiro: {pedido.fornecedorSelecionado || 'N/D'}</span></div>
                               <div className={cn("flex items-center gap-2 font-bold", pedido.sla.color)}>
                                 <Calendar className="w-3.5 h-3.5" />
-                                <span>Chegada: {new Date(pedido.prazoEntrega).toLocaleDateString('pt-BR')}</span>
+                                <span>Chegada: {pedido.prazoEntrega ? new Date(pedido.prazoEntrega).toLocaleDateString('pt-BR') : 'Sem prazo definido'}</span>
                               </div>
                             </div>
                             
@@ -698,7 +742,7 @@ const Acompanhamento = () => {
             <div>
               <p className="text-[10px] font-black text-muted-foreground uppercase tracking-widest mb-2">Status do Pedido</p>
               <div className="flex flex-wrap gap-2">
-                {['todos', 'PEDIDO_GERADO', 'AGUARDANDO_PAGAMENTO', 'PAGO', 'EM_TRANSITO', 'ENTREGUE', 'CANCELADO'].map(status => (
+                {['todos', 'PEDIDO_GERADO', 'AGUARDANDO_PAGAMENTO', 'EM_TRANSITO', 'PARCIAL', 'ENTREGUE'].map(status => (
                   <EliteButton
                     key={status}
                     variant={filtroStatus === status ? 'default' : 'outline'}
@@ -727,9 +771,26 @@ const Acompanhamento = () => {
                 ))}
               </div>
             </div>
-            {(filtroStatus !== 'todos' || filtroSLA !== 'todos') && (
+            <SavedFiltersMenu
+              entityType="acompanhamento"
+              className="h-9 w-full text-[10px] font-black uppercase tracking-widest"
+              takeSnapshot={() => ({ searchTerm, filtroStatus, filtroSLA })}
+              applySnapshot={(snap) => {
+                setSearchTerm(typeof snap.searchTerm === 'string' ? snap.searchTerm : '');
+                setFiltroStatus(typeof snap.filtroStatus === 'string' ? snap.filtroStatus : 'todos');
+                setFiltroSLA(
+                  typeof snap.filtroSLA === 'string'
+                    ? (snap.filtroSLA as typeof filtroSLA)
+                    : 'todos',
+                );
+              }}
+              aplicarPadraoAoAbrir={
+                !acct.loading && searchTerm.trim() === '' && filtroStatus === 'todos' && filtroSLA === 'todos'
+              }
+            />
+            {(searchTerm.trim() !== '' || filtroStatus !== 'todos' || filtroSLA !== 'todos') && (
               <EliteButton variant="ghost" size="sm"
-                onClick={() => { setFiltroStatus('todos'); setFiltroSLA('todos'); }}
+                onClick={() => { setFiltrosAbertos(false); requestClear(); }}
                 className="h-9 text-[10px] font-black uppercase tracking-widest w-full">
                 LIMPAR FILTROS
               </EliteButton>
@@ -737,6 +798,8 @@ const Acompanhamento = () => {
           </div>
         </DialogContent>
       </Dialog>
+
+      {ConfirmDialog}
     </ModuleErrorBoundary>
   );
 };

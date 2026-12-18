@@ -22,8 +22,14 @@ vi.mock('@/lib/paginatedFetch', () => ({ fetchAllRows: vi.fn(async () => []) }))
 
 vi.mock('@/integrations/supabase/client', () => {
   const chain: Record<string, unknown> = {};
-  for (const m of ['update', 'delete', 'eq', 'in', 'order', 'range']) chain[m] = vi.fn(() => chain);
-  chain.select = vi.fn(() => Promise.resolve(dbResult));
+  // `limit` e `insert` entram porque aprovar/rejeitar agora passa por
+  // `decidirSolicitacao` (QA J3-24): ele consulta `approval_workflows` com
+  // `.limit(1)` e grava a trilha em `approval_history` com `.insert`.
+  for (const m of ['update', 'delete', 'eq', 'in', 'order', 'range', 'limit', 'insert']) chain[m] = vi.fn(() => chain);
+  chain.select = vi.fn(() => chain);
+  // O chain e thenable: tanto `await ...select('id')` quanto `await ...limit(1)`
+  // resolvem no mesmo resultado, como o PostgREST faz.
+  chain.then = (onFulfilled: (v: typeof dbResult) => unknown) => Promise.resolve(dbResult).then(onFulfilled);
   return { supabase: { from: vi.fn(() => chain), rpc: vi.fn(async () => ({ data: null, error: null })) } };
 });
 

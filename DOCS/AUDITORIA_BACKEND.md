@@ -102,7 +102,7 @@ O sistema está em **estado maduro e defensável**. Auditorias anteriores já co
 | Bitrix24 | OK | Sem retry exponencial |
 | Banco Inter | OK | Sem reconciliação diária automática |
 | WhatsApp | OK | Sem quota tracking |
-| ERP (erp-sync) | OK | Sem checkpoint (reprocessa lote inteiro em falha parcial) |
+| ERP (erp-sync) | NÃO IMPLEMENTADO — stub que responde 501 (`erp-sync/index.ts:82,110`) | Nenhuma integração real; `erp_sync_log` só recebe `status='pending'`. Reenvio idêntico cai no replay de idempotência e devolve **200** com o mesmo payload `pending` (`_shared/idempotency.ts:54`) — não é sucesso |
 
 **Recomendação global:** adotar padrão **outbox** (`integration_outbox` table + worker) para todas as integrações outbound. Garante entrega ao menos uma vez e permite replay.
 

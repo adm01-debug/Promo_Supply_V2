@@ -48,7 +48,7 @@ Deno.test("shouldSendFollowUp bloqueia dentro da janela de dedupe", () => {
     new Date(NOW.getTime() - 2 * 60 * 60 * 1000).toISOString(),
     NOW,
   );
-  assertEquals(r, { shouldNotify: false, reason: "recente_duplicada" });
+  assertEquals(r, { shouldNotify: false, reason: "recente_duplicado" });
 });
 
 Deno.test("shouldSendFollowUp volta a enviar depois da janela de dedupe", () => {

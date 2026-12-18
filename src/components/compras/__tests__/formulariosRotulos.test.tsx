@@ -15,6 +15,19 @@ import { Step1Identification, Step2Specifications, Step3Values } from '../solici
 vi.mock('@/hooks/useProdutos', () => ({
   useProdutos: () => ({ produtos: [], categorias: [] }),
 }));
+vi.mock('@/hooks/useCatalogoPim', () => ({
+  useCatalogoPim: () => ({
+    loading: false,
+    error: null,
+    buscarProdutos: async () => [],
+    buscarProdutoPorId: async () => null,
+    buscarFaixasPreco: async () => [],
+  }),
+}));
+vi.mock('@/hooks/usePersonalizacoesDoProduto', () => ({
+  rotuloPersonalizacao: () => 'Personalização',
+  usePersonalizacoesDoProduto: () => ({ personalizacoes: [], isLoading: false }),
+}));
 vi.mock('@/features/solicitacoes', () => ({
   useSolicitacoes: () => ({ costCenters: [], loadingCostCenters: false }),
 }));
@@ -149,7 +162,8 @@ describe('Campos de formulario com nome acessivel (etapa 237)', () => {
         updateField={semAcao}
         budgetCheck={null}
         isCheckingBudget={false}
-        checkBudget={async () => {}}
+        checkBudget={async () => null}
+        checagemDeSaldoFalhou={false}
         isCompressing={false}
         handleFileUpload={semAcao}
         removeFile={semAcao}

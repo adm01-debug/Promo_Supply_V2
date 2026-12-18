@@ -2,6 +2,7 @@ import { requireAdmin, buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.38.4";
+import { montarResultadoDrift } from "./securityDefinerDrift.ts";
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -18,6 +19,52 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_URL") ?? "",
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
     );
+
+    // Acao opcional: varredura do inventario SECURITY DEFINER. Fica atras de um
+    // corpo explicito porque ela ESCREVE (health_scan_runs e, havendo
+    // divergencia, system_alerts) -- o relatorio de RLS abaixo roda a cada
+    // abertura da tela e nao pode gravar nada. Invoke sem corpo cai no
+    // relatorio de sempre, que e' o contrato que o painel de RLS ja consome.
+    let acao: { scan?: string } = {};
+    try {
+      acao = (await req.json()) as { scan?: string };
+    } catch {
+      acao = {};
+    }
+
+    if (acao?.scan === "security_definer") {
+      const inicio = new Date().toISOString();
+      const { data: retorno, error: driftError } = await supabaseAdmin.rpc(
+        "scan_security_definer_drift",
+      );
+      if (driftError) throw driftError;
+
+      const { data: alerta } = await supabaseAdmin
+        .from("system_alerts")
+        .select("id, created_at, severity, metadata")
+        .eq("alert_type", "security_definer_drift")
+        .gte("created_at", inicio)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle();
+
+      const { count: aprovadas } = await supabaseAdmin
+        .from("security_definer_baseline")
+        .select("id", { count: "exact", head: true });
+
+      const resultado = montarResultadoDrift({
+        retorno: retorno as { added?: number; removed?: number } | null,
+        alerta,
+        aprovadas: aprovadas ?? null,
+        inicio,
+        agora: new Date().toISOString(),
+      });
+
+      return new Response(JSON.stringify(resultado, null, 2), {
+        headers: buildResponseHeaders(cors),
+        status: 200,
+      });
+    }
 
     // 1. Audit RLS Policies for insecure patterns
     // Etapa 150: exec_sql(text) foi removida (SQL arbitrario em SECURITY DEFINER).

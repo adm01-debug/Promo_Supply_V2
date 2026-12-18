@@ -1,11 +1,11 @@
-import { useState, useMemo, useEffect, useRef } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useAccountFilters } from "@/hooks/useAccountFilters";
 import { useClearFiltersFlow } from "@/hooks/useClearFiltersFlow";
 import {
-  Package, Building2, Search, Calendar, CheckCircle2,
+  Package, Building2, Search, Calendar,
   DollarSign, BarChart3, FileText, ShoppingCart, Percent,
-  X, SlidersHorizontal, Target, Download, Truck,
+  X, Download, Truck,
   TrendingUp, TrendingDown, LayoutDashboard, Link2, Sparkles
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
@@ -20,6 +20,8 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { format } from "date-fns/format";
 import { subDays } from "date-fns/subDays";
 import { subMonths } from "date-fns/subMonths";
+import { subYears } from "date-fns/subYears";
+import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
 import { startOfMonth } from "date-fns/startOfMonth";
 import { endOfMonth } from "date-fns/endOfMonth";
 import { isWithinInterval } from "date-fns/isWithinInterval";
@@ -32,12 +34,12 @@ import { toast } from "@/lib/feedbackToast";
 import { usePurchaseHistory, type PurchaseRecord } from "@/hooks/usePurchaseHistory";
 import { useGlobalUndo } from "@/hooks/useGlobalUndo";
 
-import { COLORS } from "./HistoricoHelpers";
 import { HistoricoProdutosTab } from "./HistoricoProdutosTab";
 import { HistoricoFornecedoresTab } from "./HistoricoFornecedoresTab";
 import { HistoricoRegistrosTab } from "./HistoricoRegistrosTab";
 import { HistoricoSourcingTab } from "./HistoricoSourcingTab";
 import { HistoricoDrilldownModal } from "./HistoricoDrilldownModal";
+import { filterDrilldownByMonth } from "./drilldownFilter";
 import { SupplierIntelligenceConsole } from "@/components/compras/SupplierIntelligenceConsole";
 import { SourcingHistoryConsole } from "@/components/compras/SourcingHistoryConsole";
 
@@ -60,7 +62,6 @@ const HistoricoCompras = () => {
   const [statusFilter, setStatusFilter] = useState("all");
   const [dateRange, setDateRange] = useState<DateRange | undefined>(undefined);
   const [periodPreset, setPeriodPreset] = useState("all");
-  const [showAdvancedFilters, setShowAdvancedFilters] = useState(false);
   const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
   const [selectedSupplierId, setSelectedSupplierId] = useState<string | null>(null);
   const [drilldownOpen, setDrilldownOpen] = useState(false);
@@ -71,6 +72,23 @@ const HistoricoCompras = () => {
 
   const handleDrilldown = (type: "month" | "category" | "supplier", data: DrilldownData) => {
     setDrilldownType(type); setDrilldownData(data); setDrilldownOpen(true);
+  };
+
+  // Drill-down do grafico: o mes clicado abre o modal so com as compras daquele mes
+  // e daquele produto/fornecedor (antes ia a lista inteira, sem relacao com o clique).
+  const [drilldownRecords, setDrilldownRecords] = useState<typeof filteredPurchaseRecords | null>(null);
+  const handleDrilldownMonth = (
+    mesArquivo: string,
+    campo: "productId" | "supplierId",
+    id: string,
+    nome: string,
+  ) => {
+    setDrilldownRecords(filterDrilldownByMonth(filteredPurchaseRecords, mesArquivo, campo, id));
+    handleDrilldown(campo === "productId" ? "month" : "supplier", {
+      month: mesArquivo,
+      name: nome,
+      supplier: campo === "supplierId" ? nome : undefined,
+    });
   };
 
   const applyPeriodPreset = (preset: string) => {
@@ -124,21 +142,36 @@ const HistoricoCompras = () => {
     });
   }, [searchTerm, categoryFilter, statusFilter, periodPreset, dateRange]);
 
+  // Predicado unico: a lista filtrada e a janela de comparacao usam a mesma regra e
+  // so trocam o intervalo de datas. Duplicar a regra fazia a comparacao divergir da tela.
+  const passaNosFiltros = useCallback((record: PurchaseRecord, janela?: { from: Date; to?: Date }) => {
+    const matchesSearch = record.productName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         record.supplierName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         record.orderNumber.includes(searchTerm) ||
+                         record.centroCusto?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         record.costCenterName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                         record.costCenterCode?.toLowerCase().includes(searchTerm.toLowerCase());
+    const matchesCategory = categoryFilter === "all" || record.productCategory === categoryFilter;
+    const matchesStatus = statusFilter === "all" || record.status === statusFilter;
+    const intervalo = janela ?? (dateRange?.from ? { from: dateRange.from, to: dateRange.to } : null);
+    const matchesDate = !intervalo || isWithinInterval(parseISO(record.purchaseDate), { start: intervalo.from, end: intervalo.to || intervalo.from });
+    return matchesSearch && matchesCategory && matchesStatus && matchesDate;
+  }, [searchTerm, categoryFilter, statusFilter, dateRange]);
+
   const filteredPurchaseRecords = useMemo(() => {
-    return purchaseRecords.filter((record) => {
-      const matchesSearch = record.productName.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                           record.supplierName.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                           record.orderNumber.includes(searchTerm) ||
-                           record.centroCusto?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           record.costCenterName?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           record.costCenterCode?.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesCategory = categoryFilter === "all" || record.productCategory === categoryFilter;
-      const matchesStatus = statusFilter === "all" || record.status === statusFilter;
-      let matchesDate = true;
-      if (dateRange?.from) { matchesDate = isWithinInterval(parseISO(record.purchaseDate), { start: dateRange.from, end: dateRange.to || dateRange.from }); }
-      return matchesSearch && matchesCategory && matchesStatus && matchesDate;
-    });
-  }, [purchaseRecords, searchTerm, categoryFilter, statusFilter, dateRange]);
+    return purchaseRecords.filter((record) => passaNosFiltros(record));
+  }, [purchaseRecords, passaNosFiltros]);
+
+  // Janela de comparacao: mesmo tamanho imediatamente antes do periodo escolhido, ou o
+  // mesmo periodo do ano anterior. Sem data escolhida nao ha comparacao possivel.
+  const comparisonRange = useMemo(() => {
+    if (!comparisonEnabled || !dateRange?.from) return null;
+    const from = dateRange.from;
+    const to = dateRange.to ?? from;
+    if (comparisonPeriod === "lastYear") return { from: subYears(from, 1), to: subYears(to, 1) };
+    const dias = Math.max(1, differenceInCalendarDays(to, from) + 1);
+    return { from: subDays(from, dias), to: subDays(from, 1) };
+  }, [comparisonEnabled, comparisonPeriod, dateRange]);
 
   const { requestClear, ConfirmDialog } = useClearFiltersFlow({
     scope: "historico-compras",
@@ -183,16 +216,47 @@ const HistoricoCompras = () => {
 
   const summaryStats = useMemo(() => {
     const records = filteredPurchaseRecords;
-    const deliveredRecords = records.filter((r) => r.status === "delivered");
+    // SLA so pode ser medido em PEDIDO ENTREGUE que tinha data de previsao: `deliveredOnTime`
+    // fica undefined sem previsao (ou sem data de entrega). Antes o denominador era toda
+    // entrega, e entrega sem previsao contava como atraso (numero inventado para baixo).
+    // O filtro de status continua valendo: `deliveredOnTime` existe para qualquer pedido com as
+    // duas datas, inclusive cancelado, e cancelado nao e entrega.
+    // Contagem por PEDIDO: `records` tem um registro por linha de item, logo um pedido de
+    // 4 itens valeria 4 entregas.
+    const slaPorPedido = new Map<string, boolean>();
+    records.forEach((r) => {
+      if (r.status !== "delivered" || r.deliveredOnTime === undefined) return;
+      slaPorPedido.set(r.pedidoId, r.deliveredOnTime);
+    });
+    const slaSample = slaPorPedido.size;
+    const slaNoPrazo = Array.from(slaPorPedido.values()).filter(Boolean).length;
     return {
       totalProducts: new Set(records.map((r) => r.productId)).size,
       totalSuppliers: new Set(records.map((r) => r.supplierId)).size,
       totalOrders: records.length,
       totalSpent: records.reduce((sum, r) => sum + r.totalPrice, 0),
       avgDiscount: records.length > 0 ? records.reduce((sum, r) => sum + r.discount, 0) / records.length : 0,
-      onTimeRate: deliveredRecords.length > 0 ? (deliveredRecords.filter((r) => r.deliveredOnTime).length / deliveredRecords.length) * 100 : 0,
+      slaSample,
+      onTimeRate: slaSample > 0 ? (slaNoPrazo / slaSample) * 100 : null,
     };
   }, [filteredPurchaseRecords]);
+
+  const comparisonStats = useMemo(() => {
+    if (!comparisonRange) return null;
+    const records = purchaseRecords.filter((record) => passaNosFiltros(record, comparisonRange));
+    return {
+      totalOrders: records.length,
+      totalSpent: records.reduce((sum, r) => sum + r.totalPrice, 0),
+      avgDiscount: records.length > 0 ? records.reduce((sum, r) => sum + r.discount, 0) / records.length : 0,
+    };
+  }, [purchaseRecords, comparisonRange, passaNosFiltros]);
+
+  // Variacao percentual so faz sentido com base anterior maior que zero.
+  const variacao = (atual: number, anterior: number) => {
+    if (!anterior) return null;
+    const pct = ((atual - anterior) / anterior) * 100;
+    return { pct, alta: pct >= 0 };
+  };
 
   const handleExport = () => {
     if (!filteredPurchaseRecords.length) { toast.error("Sem dados para exportar"); return; }
@@ -227,14 +291,15 @@ const HistoricoCompras = () => {
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground flex items-center gap-2">
             <LayoutDashboard className="w-8 h-8 text-primary" />
-            Histórico Inteligente & Sourcing
+            Histórico de Compras & Sourcing
           </h1>
-          <p className="text-muted-foreground flex items-center gap-2">
-            Análise estratégica de compras por fornecedor e rastreabilidade de sourcing por cliente.
-            <Badge variant="secondary" className="bg-primary/10 text-primary border-primary/20 animate-pulse">
-              <Sparkles className="w-3 h-3 mr-1" /> IA Ativa
+          {/* div, não p: o Badge renderiza uma div e dentro de <p> quebra o HTML. */}
+          <div className="text-muted-foreground flex flex-wrap items-center gap-2">
+            <span>Análise estratégica de compras por fornecedor e rastreabilidade de sourcing por cliente.</span>
+            <Badge variant="secondary" className="bg-muted text-muted-foreground border-border">
+              Calculado dos pedidos registrados
             </Badge>
-          </p>
+          </div>
         </div>
         <div className="flex items-center gap-2">
           <Button
@@ -268,21 +333,41 @@ const HistoricoCompras = () => {
           <ShoppingCart className="w-5 h-5 text-amber-500 mb-1" />
           <p className="text-xs text-muted-foreground uppercase font-semibold">Pedidos</p>
           <p className="text-2xl font-bold">{summaryStats.totalOrders}</p>
+          {comparisonStats && (() => { const v = variacao(summaryStats.totalOrders, comparisonStats.totalOrders); return v ? (
+            <p className="text-[10px] font-semibold mt-1 flex items-center gap-1 text-muted-foreground">
+              {v.alta ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+              {Math.abs(v.pct).toFixed(1)}% vs comparacao
+            </p>) : null; })()}
         </Card>
         <Card className="p-4 flex flex-col items-center justify-center border-l-4 border-l-purple-500 shadow-sm hover:shadow-md transition-shadow cursor-default">
           <DollarSign className="w-5 h-5 text-purple-500 mb-1" />
           <p className="text-xs text-muted-foreground uppercase font-semibold">Total Investido</p>
           <p className="text-xl font-bold">{formatCurrencyCompact(summaryStats.totalSpent)}</p>
+          {comparisonStats && (() => { const v = variacao(summaryStats.totalSpent, comparisonStats.totalSpent); return v ? (
+            <p className={cn("text-[10px] font-semibold mt-1 flex items-center gap-1", v.alta ? "text-rose-600" : "text-emerald-600")}>
+              {v.alta ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+              {Math.abs(v.pct).toFixed(1)}% vs {formatCurrencyCompact(comparisonStats.totalSpent)}
+            </p>) : null; })()}
         </Card>
         <Card className="p-4 flex flex-col items-center justify-center border-l-4 border-l-blue-500 shadow-sm hover:shadow-md transition-shadow cursor-default">
           <Percent className="w-5 h-5 text-blue-500 mb-1" />
           <p className="text-xs text-muted-foreground uppercase font-semibold">Desconto Médio</p>
           <p className="text-2xl font-bold">{summaryStats.avgDiscount.toFixed(1)}%</p>
+          {comparisonStats && (() => { const v = variacao(summaryStats.avgDiscount, comparisonStats.avgDiscount); return v ? (
+            <p className={cn("text-[10px] font-semibold mt-1 flex items-center gap-1", v.alta ? "text-emerald-600" : "text-rose-600")}>
+              {v.alta ? <TrendingUp className="w-3 h-3" /> : <TrendingDown className="w-3 h-3" />}
+              {Math.abs(v.pct).toFixed(1)}pp
+            </p>) : null; })()}
         </Card>
         <Card className="p-4 flex flex-col items-center justify-center border-l-4 border-l-rose-500 shadow-sm hover:shadow-md transition-shadow cursor-default">
           <Truck className="w-5 h-5 text-rose-500 mb-1" />
           <p className="text-xs text-muted-foreground uppercase font-semibold">SLA On-Time</p>
-          <p className="text-2xl font-bold">{summaryStats.onTimeRate.toFixed(1)}%</p>
+          <p className="text-2xl font-bold">{summaryStats.onTimeRate === null ? "—" : `${summaryStats.onTimeRate.toFixed(1)}%`}</p>
+          <p className="text-[10px] text-muted-foreground mt-1 text-center">
+            {summaryStats.slaSample > 0
+              ? `${summaryStats.slaSample} pedido(s) entregue(s) com previsão e data de entrega`
+              : "sem pedido entregue com previsão e data de entrega"}
+          </p>
         </Card>
       </div>
 
@@ -309,6 +394,50 @@ const HistoricoCompras = () => {
               </SelectContent>
             </Select>
 
+            <Select value={statusFilter} onValueChange={setStatusFilter}>
+              <SelectTrigger className="w-40 bg-background/50" aria-label="Filtrar por status">
+                <SelectValue placeholder="Status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todos Status</SelectItem>
+                <SelectItem value="pending">Pendente</SelectItem>
+                <SelectItem value="shipped">Enviado</SelectItem>
+                <SelectItem value="delivered">Entregue</SelectItem>
+                <SelectItem value="returned">Devolvido</SelectItem>
+              </SelectContent>
+            </Select>
+
+            <Select value={periodPreset} onValueChange={applyPeriodPreset}>
+              <SelectTrigger className="w-40 bg-background/50" aria-label="Filtrar por periodo">
+                <SelectValue placeholder="Periodo" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">Todo o periodo</SelectItem>
+                <SelectItem value="7d">Ultimos 7 dias</SelectItem>
+                <SelectItem value="30d">Ultimos 30 dias</SelectItem>
+                <SelectItem value="90d">Ultimos 90 dias</SelectItem>
+                <SelectItem value="thisMonth">Este mes</SelectItem>
+                <SelectItem value="lastMonth">Mes passado</SelectItem>
+              </SelectContent>
+            </Select>
+
+            <Select
+              value={comparisonEnabled ? comparisonPeriod : "off"}
+              onValueChange={(v) => {
+                if (v === "off") setComparisonEnabled(false);
+                else { setComparisonPeriod(v as "previousPeriod" | "lastYear"); setComparisonEnabled(true); }
+              }}
+            >
+              <SelectTrigger className="w-[220px] bg-background/50" aria-label="Comparar com">
+                <SelectValue placeholder="Comparar" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="off">Sem comparacao</SelectItem>
+                <SelectItem value="previousPeriod">Periodo anterior</SelectItem>
+                <SelectItem value="lastYear">Mesmo periodo do ano passado</SelectItem>
+              </SelectContent>
+            </Select>
+
             <Popover>
               <PopoverTrigger asChild>
                 <Button variant="outline" className={cn("w-[240px] justify-start text-left font-normal bg-background/50", !dateRange && "text-muted-foreground")}>
@@ -326,6 +455,13 @@ const HistoricoCompras = () => {
             </Button>
           </div>
         </div>
+        {comparisonRange && (
+          <p className="text-xs text-muted-foreground">
+            Comparando com {format(comparisonRange.from, "P", { locale: ptBR })}
+            {comparisonRange.to ? ` - ${format(comparisonRange.to, "P", { locale: ptBR })}` : ""}
+            {" "}usando os mesmos filtros de busca, categoria e status.
+          </p>
+        )}
       </Card>
 
       <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
@@ -361,6 +497,9 @@ const HistoricoCompras = () => {
             onSelectProduct={setSelectedProductId} 
             selectedProduct={selectedProduct} 
             productPurchases={productPurchases} 
+            onDrilldownMonth={(mes, id) =>
+              handleDrilldownMonth(mes, "productId", id, selectedProduct?.name ?? "")
+            }
           />
         </TabsContent>
 
@@ -371,6 +510,9 @@ const HistoricoCompras = () => {
             onSelectSupplier={setSelectedSupplierId} 
             selectedSupplier={selectedSupplier} 
             supplierPurchases={supplierPurchases} 
+            onDrilldownMonth={(mes, id) =>
+              handleDrilldownMonth(mes, "supplierId", id, selectedSupplier?.name ?? "")
+            }
           />
         </TabsContent>
 
@@ -388,7 +530,7 @@ const HistoricoCompras = () => {
           <Card className="p-12 text-center text-muted-foreground border-dashed">
             <div className="flex flex-col items-center">
               <BarChart3 className="w-12 h-12 mb-4 opacity-20" />
-              <p>Previsões neurais de demanda futura em desenvolvimento...</p>
+              <p>Previsão de demanda indisponível: não há modelo de previsão neste sistema.</p>
               <Button variant="link" onClick={() => setActiveTab("produtos")}>Ver evolução detalhada por produto</Button>
             </div>
           </Card>
@@ -399,7 +541,7 @@ const HistoricoCompras = () => {
       </Tabs>
       
       {ConfirmDialog}
-      <HistoricoDrilldownModal open={drilldownOpen} onOpenChange={setDrilldownOpen} drilldownType={drilldownType} drilldownData={drilldownData} drilldownRecords={filteredPurchaseRecords} />
+      <HistoricoDrilldownModal open={drilldownOpen} onOpenChange={setDrilldownOpen} drilldownType={drilldownType} drilldownData={drilldownData} drilldownRecords={drilldownRecords ?? filteredPurchaseRecords} />
     </div>
   );
 };

@@ -121,4 +121,49 @@ describe('useAuth', () => {
 
     expect(toast.warning).not.toHaveBeenCalled();
   });
+describe('useAuth - hasRole (L08 G13)', () => {
+  const mockSupabaseAdmin = () => {
+    const client = vi.mocked(supabase);
+    const authMock = client.auth as unknown as Record<string, ReturnType<typeof vi.fn>>;
+    authMock.getSession.mockResolvedValue({ data: { session: { user: { id: 'u-admin' } } }, error: null });
+    authMock.onAuthStateChange.mockImplementation((cb: (event: string, session: unknown) => void) => {
+      authCallback = cb;
+      return { data: { subscription: { unsubscribe: vi.fn() } } };
+    });
+    client.from = vi.fn((tabela: string) => {
+      const resultado =
+        tabela === 'user_roles'
+          ? { data: { role: 'admin' }, error: null }
+          : tabela === 'profiles'
+            ? { data: { user_id: 'u-admin', full_name: 'Admin' }, error: null }
+            : { data: [], error: null };
+      const builder: Record<string, unknown> = {};
+      builder['select'] = vi.fn(() => builder);
+      builder['eq'] = vi.fn(() => builder);
+      builder['maybeSingle'] = vi.fn(() => Promise.resolve(resultado));
+      const thenable = (onFulfilled?: (v: unknown) => unknown) => Promise.resolve(resultado).then(onFulfilled);
+      builder['then'] = thenable;
+      return builder;
+    }) as unknown as typeof client.from;
+  };
+
+  beforeEach(() => {
+    mockSupabaseAdmin();
+  });
+
+  it('admin entra em rota de papel do sistema', async () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await waitFor(() => expect(result.current.role).toBe('admin'));
+
+    expect(result.current.hasRole('buyer')).toBe(true);
+    expect(result.current.hasRole(['finance', 'viewer'])).toBe(true);
+  });
+
+  it('admin nao vira fornecedor em rota que exige supplier', async () => {
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await waitFor(() => expect(result.current.role).toBe('admin'));
+
+    expect(result.current.hasRole('supplier')).toBe(false);
+  });
+});
 });

@@ -40,7 +40,9 @@ import {
   Database,
   KeyRound,
   LineChart,
-  Network
+  Network,
+  ScrollText,
+  ArrowRightLeft
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";
@@ -53,7 +55,7 @@ import { useAuth } from "@/features/auth";
 import type { AppRole } from "@/features/auth";
 import { useCriticalAlertsBadge } from "@/hooks/useCriticalAlertsBadge";
 import { useSidebarBadges } from "@/hooks/useSidebarBadges";
-import { PAPEIS_POR_HREF } from "@/routes/papeisPorRota";
+import { PAPEIS_POR_HREF, ROLES_PORTAL_FORNECEDOR } from "@/routes/papeisPorRota";
 
 interface NavItemDef {
   title: string;
@@ -124,6 +126,9 @@ const sections: NavSection[] = [
       { title: "Performance", icon: Users, href: "/supplier-performance" },
       { title: "Qualificação", icon: ShieldCheck, href: "/qualificacao-fornecedores" },
       { title: "Histórico", icon: ShoppingCart, href: "/historico-compras" },
+      // A rota /portal-fornecedor existia desde sempre e NENHUM link levava a
+      // ela: fornecedor logado so chegava digitando a URL.
+      { title: "Portal do Fornecedor", icon: Factory, href: "/portal-fornecedor", requiredRole: ROLES_PORTAL_FORNECEDOR },
     ],
   },
   {
@@ -150,8 +155,11 @@ const sections: NavSection[] = [
       { title: "Saúde do Sistema", icon: Activity, href: "/admin/health", requiredRole: 'admin' },
       { title: "Telemetria", icon: LineChart, href: "/admin/telemetria", requiredRole: 'admin' },
       { title: "Dep. Health", icon: Network, href: "/admin/dependency-health", requiredRole: 'admin' },
+      { title: "Usuários e Papéis", icon: Users, href: "/admin/usuarios", requiredRole: 'admin' },
       { title: "SSO / SCIM", icon: KeyRound, href: "/admin/sso", requiredRole: 'admin' },
+      { title: "Câmbio", icon: ArrowRightLeft, href: "/admin/cambio", requiredRole: 'admin' },
       { title: "Migração Storage", icon: Database, href: "/admin/storage-migration", requiredRole: 'admin' },
+      { title: "Log SCIM", icon: ScrollText, href: "/admin/scim-log", requiredRole: 'admin' },
     ],
   },
 ];
@@ -386,7 +394,7 @@ export const AppSidebar = ({ collapsed, onToggle }: AppSidebarProps) => {
     <aside
       data-tour="sidebar"
       className={cn(
-        "fixed left-0 top-0 z-40 flex h-screen flex-col border-r border-border bg-card/10 backdrop-blur-3xl transition-[width] duration-300 ease-&lsqb;cubic-bezier(0.4,0,0.2,1)]",
+        "fixed left-0 top-0 z-40 flex h-screen flex-col border-r border-border bg-card/10 backdrop-blur-3xl transition-[width] duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]",
         collapsed ? "w-[68px]" : "w-64"
       )}
     >

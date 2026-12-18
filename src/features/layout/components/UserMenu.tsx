@@ -74,7 +74,7 @@ export const UserMenu = () => {
           </>
         )}
 
-        <DropdownMenuItem onClick={() => navigate('/seguranca')}>
+        <DropdownMenuItem onClick={() => navigate('/perfil')}>
           <User className="mr-2 h-4 w-4" />
           Meu Perfil
         </DropdownMenuItem>
@@ -86,7 +86,7 @@ export const UserMenu = () => {
         <DropdownMenuSeparator />
 
         <DropdownMenuItem
-          onClick={signOut}
+          onClick={() => void signOut()}
           className="text-destructive focus:text-destructive"
         >
           <LogOut className="mr-2 h-4 w-4" />

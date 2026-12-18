@@ -95,7 +95,7 @@
 
 | Termo | Definição |
 |---|---|
-| **ERP** | Enterprise Resource Planning — sistema externo (SAP, TOTVS…). Integração via `erp-sync`. |
+| **ERP** | Enterprise Resource Planning — sistema externo (SAP, TOTVS…). Integração **não implementada**: `erp-sync` é stub e responde 501 (`erp-sync/index.ts:82,110`) — ou 200 com o mesmo payload `pending` quando o reenvio cai no replay de idempotência (`_shared/idempotency.ts:54`). |
 | **Bitrix24** | CRM externo integrado. |
 | **Banco Inter** | Integração bancária para pagamentos. |
 | **cXML** | Commerce XML — padrão de mensagens em PunchOut. |

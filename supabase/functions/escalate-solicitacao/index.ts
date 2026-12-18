@@ -16,6 +16,7 @@ import { buildCorsHeaders } from "../_shared/security.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { insertNotification } from "../_shared/notifications.ts";
+import { enviarParaGrupo } from "../_shared/zappMensagens.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import {
   acaoAprovacao,
@@ -205,6 +206,33 @@ Deno.serve(async (req) => {
         logger.error("Falha ao registrar approval_history", { error: histErr.message });
       } else {
         auditoriaRegistrada = true;
+      }
+    }
+
+    // Escalonamento e cobranca de gestor: alem do alerta individual, o grupo de
+    // trabalho da gerencia vira a mensagem no WhatsApp da empresa (canal do
+    // Zapp). Falha do canal fica no log; o alerta in-app ja foi gravado.
+    if (target === "gerencia") {
+      const avisoGrupo = await enviarParaGrupo(
+        "GERENCIA",
+        `*${titulo}*\n\n${mensagem}\n\n_${sol.titulo}_ — Promo Supply`,
+      );
+      if (avisoGrupo.ok) {
+        logger.info("Escalonamento no grupo da gerencia", {
+          solicitacaoId: sol.id,
+          entregues: avisoGrupo.entregues,
+          duplicado: avisoGrupo.duplicado,
+        });
+      } else if (avisoGrupo.aguardando !== undefined) {
+        logger.warn("Grupo da gerencia nao configurado no Zapp", {
+          solicitacaoId: sol.id,
+          aguardando: avisoGrupo.aguardando,
+        });
+      } else {
+        logger.error("Escalonamento nao saiu no grupo da gerencia", {
+          solicitacaoId: sol.id,
+          motivo: avisoGrupo.motivo ?? null,
+        });
       }
     }
 

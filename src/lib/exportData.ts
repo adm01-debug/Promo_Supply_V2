@@ -4,6 +4,7 @@
  */
 
 import { parseLocalDate } from './dateUtils';
+import { formatCurrency as formatCurrencyCanonico } from './utils';
 
 interface ExportColumn {
   key: string;
@@ -11,10 +12,17 @@ interface ExportColumn {
   formatter?: (value: unknown) => string;
 }
 
+/**
+ * Mesma regra da tela: delega ao formatador canonico (`lib/utils.ts`) para
+ * o arquivo exportado nao mostrar centavos diferentes dos da coluna
+ * (`toLocaleString` sem `maximumFractionDigits` deixava 1.234,567 com tres
+ * casas). Nao numerico continua vazio; `null`/`undefined` viram 0, como na tela.
+ */
 const formatCurrency = (value: unknown): string => {
+  if (value === null || value === undefined) return formatCurrencyCanonico(0);
   const num = Number(value);
   if (isNaN(num)) return '';
-  return `R$ ${num.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+  return formatCurrencyCanonico(num);
 };
 
 const formatDate = (value: unknown): string => {

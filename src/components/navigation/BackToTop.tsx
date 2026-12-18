@@ -38,7 +38,7 @@ export function BackToTop() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
-          className="fixed bottom-20 md:bottom-8 right-6 z-50 pointer-events-none"
+          className="floating-fab fixed bottom-20 md:bottom-8 right-6 z-50 pointer-events-none"
         >
           <Button
             size="icon"

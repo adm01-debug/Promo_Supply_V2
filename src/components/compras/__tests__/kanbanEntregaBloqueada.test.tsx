@@ -98,11 +98,14 @@ describe('KanbanBoard — entrega só pelo Recebimento', () => {
     expect(toastError).toHaveBeenCalled();
   });
 
+  // 'PAGO' saiu do quadro: nenhum status de `pedidos` mapeia para ele, entao um card
+  // nesse status nao aparece em coluna nenhuma. O caso aqui e outro -- coluna que
+  // grava --, por isso o card entra com um status alcancavel.
   it('continua gravando as outras colunas quando a lista não é informada', () => {
     const onStatusChange = vi.fn();
     render(
       <KanbanBoard
-        pedidos={[pedido({ id: 'P3', status: 'PAGO' })]}
+        pedidos={[pedido({ id: 'P3', status: 'EM_TRANSITO' })]}
         onViewDetails={vi.fn()}
         onStatusChange={onStatusChange}
       />,

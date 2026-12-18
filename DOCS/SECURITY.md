@@ -13,8 +13,8 @@
 | RLS policies recursivas | **0** |
 | Funções com `search_path` mutável | **0** |
 | HIBP (leaked password protection) | ✅ Ativo |
-| MFA disponível | ✅ TOTP + WebAuthn |
-| Rate limiting de login | ✅ 5 falhas / 15 min → bloqueio 1h |
+| MFA disponível | ✅ TOTP (`mfa_totp_enroll_enabled` e `_verify_enabled` = true) · ❌ WebAuthn (`mfa_web_authn_enroll_enabled` e `_verify_enabled` = false, e a verificação de assinatura do app não foi escrita — `webauthn-authenticate/index.ts:184`) |
+| Rate limiting de login | ⚠️ 5 falhas / 15 min → bloqueio 1h, **aplicado pelo navegador** (`useAccountLockout`); o hook de servidor `hook_password_verification_attempt` está desligado e `security_captcha_enabled` = false, então a API de autenticação não é protegida por isso |
 
 ## 2. Correções Críticas Aplicadas (junho/2026)
 

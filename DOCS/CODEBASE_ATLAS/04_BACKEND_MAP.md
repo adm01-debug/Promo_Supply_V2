@@ -1,6 +1,6 @@
 # 04. Backend Map (Supabase / Postgres)
 
-**Totais:** 123 tabelas em `public` · 206 funções de domínio · 281 FKs · 90 funções `SECURITY DEFINER`.
+**Totais (medidos em 11/12/2026 no banco de produção):** 139 tabelas em `public` (+2 views) · 389 funções em `public` · 281 FKs · 171 funções `SECURITY DEFINER` · 371 policies de RLS (RLS ligada em 139/139 tabelas) · 43 edges em `supabase/functions/*`.
 
 ## Tabelas por domínio
 

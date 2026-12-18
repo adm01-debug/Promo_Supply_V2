@@ -16,13 +16,15 @@ import {
   Timer,
   Eye,
   History,
-  Sparkles
+  Sparkles,
+  Zap
 } from "lucide-react";
 
 import { normalizeText } from "@/hooks/useFuseSearch";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { PriorityIndicator } from "@/components/ui/indicators/PriorityIndicator";
 import { Progress } from "@/components/ui/progress";
 import { Input } from "@/components/ui/input";
 import {
@@ -54,8 +56,15 @@ import { cn, formatCurrency } from "@/lib/utils";
 import { useApprovalNotifications } from "@/hooks/useApprovalNotifications";
 import { useApprovalWorkflow, type ApprovalStep, type ApprovalWorkflowWithRelations } from "@/hooks/useApprovalWorkflow";
 import { toast } from "@/lib/feedbackToast";
+import { useAuth } from "@/features/auth";
+import { resolverTenantId } from "@/lib/tenant";
+import { supabase } from "@/integrations/supabase/client";
+import { logger } from "@/lib/logger";
+import { useCallbackSemAlcada } from "@/hooks/useAlcadaSemRegra";
 import {
   PendingApprovalItem,
+  normalizarPrioridade,
+  calcularRotuloAlcadaDD135,
   SortOption,
   FilterStatus,
   getTimeStatus,
@@ -79,7 +88,12 @@ const rotuloHistorico = (acao: string) => ACAO_HISTORICO_LABEL[acao] || acao;
 export const PendingApprovalsList = () => {
   const {
     pendingSteps,
-    workflows,
+    // QA J3-18: `workflows` traz so status 'pending', entao a etapa de um
+    // workflow que subiu por escalonamento nao casava com nada e o card caia
+    // nos fallbacks -- valor R$ 0,00, numero de solicitacao inventado a partir
+    // do id do workflow e links apontando para o id errado. `allWorkflows`
+    // carrega todos os status.
+    allWorkflows,
     allHistory,
     approveStep,
     rejectStep,
@@ -87,6 +101,7 @@ export const PendingApprovalsList = () => {
     error: workflowError,
     fetchAllHistory,
     fetchPendingSteps,
+    fetchPendingWorkflows,
   } = useApprovalWorkflow();
   const [selectedApproval, setSelectedApproval] = useState<PendingApprovalItem | null>(null);
   const [rejectModalOpen, setRejectModalOpen] = useState(false);
@@ -98,11 +113,70 @@ export const PendingApprovalsList = () => {
   const [sortBy, setSortBy] = useState<SortOption>('prazo');
   const [filterStatus, setFilterStatus] = useState<FilterStatus>('all');
   const [loading, setLoading] = useState(false);
+  const { organizationId, tenantId } = useAuth();
+  const { reprocessarSemAprovador } = useCallbackSemAlcada();
+  const [reprocessando, setReprocessando] = useState(false);
+
+  // Workflows que entraram na fila sem etapa: a regra de alcada nao existia
+  // quando a solicitacao foi criada (ou a regra esta sem aprovador). Antes isso
+  // so aparecia na DLQ do navegador; agora fica visivel aqui e o admin resolve
+  // sem depender do navegador de quem criou.
+  const semAprovador = useMemo(() => {
+    const comEtapa = new Set(pendingSteps.map(s => s.workflow_id));
+    return allWorkflows.filter(w => w.status === 'pending' && w.total_etapas === 0 && !comEtapa.has(w.id));
+  }, [pendingSteps, allWorkflows]);
+
+  const handleReprocessar = async () => {
+    if (!organizationId) return;
+    setReprocessando(true);
+    try {
+      const criadas = await reprocessarSemAprovador(organizationId, resolverTenantId(tenantId, organizationId));
+      if (criadas > 0) {
+        toast.success(`${criadas} solicitacao(oes) agora tem aprovador designado`);
+        await fetchPendingWorkflows();
+      } else {
+        toast.error('Nenhuma regra de alcada aplicavel: cadastre a regra em Solicitacoes > Matriz de Aprovacao');
+      }
+    } catch {
+      toast.error('Nao foi possivel reprocessar as solicitacoes sem aprovador');
+    } finally {
+      setReprocessando(false);
+    }
+  };
+
+  // Cotacoes realmente anexadas por solicitacao: o rotulo DD-135 antes assumia
+  // 0 e acusava "faltam 3 cotacoes" mesmo com cotacoes ja no lugar.
+  const [cotacoesPorSolicitacao, setCotacoesPorSolicitacao] = useState<Map<string, number>>(new Map());
+
+  useEffect(() => {
+    const ids = Array.from(new Set(
+      allWorkflows.map(w => w.solicitacao_id).filter((id): id is string => Boolean(id))
+    ));
+    if (ids.length === 0) return;
+    let cancelado = false;
+    (async () => {
+      const { data, error } = await supabase
+        .from('cotacoes')
+        .select('solicitacao_id')
+        .in('solicitacao_id', ids);
+      if (cancelado) return;
+      if (error) {
+        logger.error('Falha ao contar cotacoes das solicitacoes pendentes', { error: error.message });
+        return;
+      }
+      const contagem = new Map<string, number>();
+      for (const linha of data ?? []) {
+        if (linha.solicitacao_id) contagem.set(linha.solicitacao_id, (contagem.get(linha.solicitacao_id) ?? 0) + 1);
+      }
+      setCotacoesPorSolicitacao(contagem);
+    })();
+    return () => { cancelado = true; };
+  }, [allWorkflows]);
 
   // Map pendingSteps to the format expected by the UI
   const approvals: PendingApprovalItem[] = useMemo(() => {
     return pendingSteps.map((step: ApprovalStep) => {
-      const workflow: ApprovalWorkflowWithRelations | undefined = workflows.find(w => w.id === step.workflow_id);
+      const workflow: ApprovalWorkflowWithRelations | undefined = allWorkflows.find(w => w.id === step.workflow_id);
       const history = allHistory.filter(h => h.workflow_id === step.workflow_id && h.acao === 'approved');
       const solicitacao = workflow?.solicitacoes ?? null;
       const categoria = workflow?.categorias ?? null;
@@ -125,12 +199,18 @@ export const PendingApprovalsList = () => {
         etapa_atual: step.etapa,
         total_etapas: workflow?.total_etapas || 1,
         urgente: solicitacao?.prioridade === 'urgente',
+        prioridade: normalizarPrioridade(solicitacao?.prioridade),
+        alcadaDD135Label: calcularRotuloAlcadaDD135(workflow?.valor || 0, {
+          cotacoesAnexadas: workflow?.solicitacao_id
+            ? (cotacoesPorSolicitacao.get(workflow.solicitacao_id) ?? 0)
+            : 0,
+        }),
         escalado: !!step.delegacao_id,
         categoria: categoria?.nome || "Geral",
         aprovadores_anteriores: history.map(h => h.usuario_nome || 'Aprovador')
       };
     });
-  }, [pendingSteps, workflows, allHistory]);
+  }, [pendingSteps, allWorkflows, allHistory, cotacoesPorSolicitacao]);
   useEffect(() => {
     fetchAllHistory();
   }, [fetchAllHistory]);
@@ -236,16 +316,20 @@ export const PendingApprovalsList = () => {
     setDetailsModalOpen(true);
   };
 
+  // QA J3-12: `approveStep`/`rejectStep` nunca lancam -- capturam tudo, empurram
+  // para o DLQ e devolvem `false`. O `catch` que existia aqui era codigo morto, e
+  // o modal fechava e limpava o campo mesmo quando a gravacao tinha sido
+  // recusada: o aprovador achava que havia decidido e a solicitacao ficava
+  // parada. Fechar virou consequencia do booleano, nao do fim da chamada.
   const confirmApprove = async () => {
     if (!selectedApproval) return;
     setLoading(true);
     try {
-      await approveStep(selectedApproval.id, approveComment);
+      const gravou = await approveStep(selectedApproval.id, approveComment);
+      if (!gravou) return;
       setApproveComment("");
       setDetailsModalOpen(false);
       setSelectedApproval(null);
-    } catch (error: unknown) {
-      toast.error("Erro ao aprovar solicitação");
     } finally {
       setLoading(false);
     }
@@ -255,12 +339,11 @@ export const PendingApprovalsList = () => {
     if (!selectedApproval || !rejectReason) return;
     setLoading(true);
     try {
-      await rejectStep(selectedApproval.id, rejectReason);
+      const gravou = await rejectStep(selectedApproval.id, rejectReason);
+      if (!gravou) return;
       setRejectModalOpen(false);
       setSelectedApproval(null);
       setRejectReason("");
-    } catch (error: unknown) {
-      toast.error("Erro ao rejeitar solicitação");
     } finally {
       setLoading(false);
     }
@@ -279,6 +362,35 @@ export const PendingApprovalsList = () => {
 
   return (
     <Card className="p-6">
+      {semAprovador.length > 0 && (
+        <div
+          role="alert"
+          data-testid="aprovacao-sem-aprovador"
+          className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-lg border border-warning/40 bg-warning/10 p-4"
+        >
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="w-5 h-5 text-warning shrink-0 mt-0.5" />
+            <div>
+              <p className="font-medium text-foreground">
+                {semAprovador.length} solicitação(ões) aguardando aprovação sem aprovador designado
+              </p>
+              <p className="text-sm text-muted-foreground">
+                Nenhuma regra de alçada atende estas compras. Elas só saem daqui quando existir regra ativa
+                e a reprocessagem for rodada — enquanto isso, ninguém consegue aprovar.
+              </p>
+            </div>
+          </div>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={reprocessando}
+            onClick={handleReprocessar}
+          >
+            <Zap className="w-4 h-4 mr-2" />
+            {reprocessando ? 'Reprocessando…' : 'Reprocessar'}
+          </Button>
+        </div>
+      )}
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
@@ -412,11 +524,17 @@ export const PendingApprovalsList = () => {
                     <div className="flex flex-wrap items-center gap-2 mb-2">
                       <span className="font-mono text-sm text-primary font-medium">{approval.solicitacao_numero}</span>
                       <Badge variant="outline" className="text-xs">{approval.categoria}</Badge>
-                      {approval.urgente && (
-                        <Badge variant="destructive" className="text-[10px]">
-                          <AlertTriangle className="w-3 h-3 mr-1" />URGENTE
-                        </Badge>
-                      )}
+                      {/* Prioridade real da solicitacao. Antes so 'urgente' tinha
+                          sinal na tela; aprovacao de prioridade 'alta' parecia
+                          igual a uma 'baixa'. */}
+                      <PriorityIndicator priority={approval.prioridade} size="sm" animated={false} />
+                      {/* So leitura: faixa que a DD-135 preveria com fornecedor
+                          ja homologado (suposicao) e cotacoes contadas de
+                          verdade (ver pendingApprovalsData.ts).
+                          Nao controla quem pode clicar em aprovar/reprovar. */}
+                      <Badge variant="outline" className="text-[10px] text-muted-foreground" title="Informativo: não controla a aprovação">
+                        {approval.alcadaDD135Label}
+                      </Badge>
                       {approval.escalado && (
                         <Badge variant="outline" className="text-[10px] border-purple-500 text-purple-500">
                           <ArrowUpRight className="w-3 h-3 mr-1" />ESCALADO

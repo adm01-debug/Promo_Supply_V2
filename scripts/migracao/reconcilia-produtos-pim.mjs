@@ -9,10 +9,10 @@
  *   PR 4.1 do plano de integracao XBZ/Promo Supply V2 (catalogo so no PIM).
  *   Para cada linha de `produtos` (Promo Supply V2), procura o produto
  *   correspondente no PIM (Promo Gifts V4) nesta ordem de criterio:
- *     1. sku            -> products.sku
- *     2. sku_promo      -> products.sku
- *     3. supplier_reference (via produto_fornecedores.codigo_no_fornecedor)
- *                       -> product_variants.supplier_reference (join suppliers)
+ *     1. codigo (SKU)   -> products.sku
+ *     2. supplier_sku via produto_fornecedores.codigo_no_fornecedor
+ *     3. supplier_sku (via produto_fornecedores.codigo_no_fornecedor)
+ *                       -> product_variants.supplier_sku
  *     4. nome normalizado + fornecedor -> products.name normalizado
  *
  *   Script somente leitura: NAO escreve em nenhum banco. Gera um CSV local
@@ -116,7 +116,7 @@ function montarCliente(env) {
 
   return {
     produtos: () =>
-      paginarPostgrest(supplyUrl, supplyKey, "produtos", "id,sku,sku_promo,nome,fornecedor_preferencial_id"),
+      paginarPostgrest(supplyUrl, supplyKey, "produtos", "id,codigo,nome,fornecedor_preferencial_id"),
     produtoFornecedores: () =>
       paginarPostgrest(
         supplyUrl,
@@ -126,7 +126,7 @@ function montarCliente(env) {
       ),
     pimProducts: () => paginarPostgrest(pimUrl, pimKey, "products", "id,sku,name,supplier_id"),
     pimVariants: () =>
-      paginarPostgrest(pimUrl, pimKey, "product_variants", "id,product_id,supplier_reference"),
+      paginarPostgrest(pimUrl, pimKey, "product_variants", "id,product_id,supplier_sku"),
     pimSuppliers: () => paginarPostgrest(pimUrl, pimKey, "suppliers", "id,name"),
   };
 }
@@ -145,8 +145,8 @@ function indexarPim(pimProducts, pimVariants, pimSuppliers) {
 
   const porSupplierReference = new Map();
   for (const v of pimVariants) {
-    if (v.supplier_reference) {
-      porSupplierReference.set(v.supplier_reference, v);
+    if (v.supplier_sku) {
+      porSupplierReference.set(v.supplier_sku, v);
     }
   }
 
@@ -174,21 +174,14 @@ function reconciliar(produtos, produtoFornecedores, indicePim) {
 
     const vinculos = fornecedorPorProduto.get(produto.id) ?? [];
 
-    // 1. sku
-    if (produto.sku && indicePim.porSku.has(produto.sku)) {
-      const pimProduto = indicePim.porSku.get(produto.sku);
+    // 1. codigo (SKU do Promo Supply) -> products.sku do PIM
+    if (produto.codigo && indicePim.porSku.has(produto.codigo)) {
+      const pimProduto = indicePim.porSku.get(produto.codigo);
       status = "match_exato";
       pimProductId = pimProduto.id;
       criterio = "sku";
     }
-    // 2. sku_promo
-    else if (produto.sku_promo && indicePim.porSku.has(produto.sku_promo)) {
-      const pimProduto = indicePim.porSku.get(produto.sku_promo);
-      status = "match_exato";
-      pimProductId = pimProduto.id;
-      criterio = "sku_promo";
-    }
-    // 3. supplier_reference via produto_fornecedores.codigo_no_fornecedor
+    // 3. supplier_sku via produto_fornecedores.codigo_no_fornecedor
     else {
       for (const vinculo of vinculos) {
         const codigo = vinculo.codigo_no_fornecedor;
@@ -197,7 +190,7 @@ function reconciliar(produtos, produtoFornecedores, indicePim) {
           status = "match_exato";
           pimVariantId = variante.id;
           pimProductId = indicePim.produtosPorId.get(variante.product_id)?.id ?? "";
-          criterio = "supplier_reference";
+          criterio = "supplier_sku";
           break;
         }
       }
@@ -228,7 +221,7 @@ function reconciliar(produtos, produtoFornecedores, indicePim) {
 
     resultado.push({
       produto_id: produto.id,
-      codigo: produto.sku ?? produto.sku_promo ?? "",
+      codigo: produto.codigo ?? "",
       nome: produto.nome ?? "",
       fornecedor: fornecedorNome,
       status,

@@ -2,6 +2,7 @@ import { buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { asBufferSource, parseAttestationObject, parseAuthenticatorData } from "../_shared/webauthn_verify.ts";
 
 function base64UrlEncode(buffer: Uint8Array | ArrayBuffer): string {
   const bytes = buffer instanceof Uint8Array ? buffer : new Uint8Array(buffer);
@@ -173,6 +174,7 @@ Deno.serve(async (req) => {
         throw new Error('Registration challenge expired or not found');
       }
 
+      const credential = body?.credential ?? {};
       const { id: credentialId, response: credResponse, authenticatorAttachment } = credential;
 
       const clientDataJSON = base64UrlDecode(credResponse.clientDataJSON);
@@ -184,14 +186,37 @@ Deno.serve(async (req) => {
         throw new Error('Invalid credential type');
       }
 
+      // SECURITY: a credential só é aceita se o attestationObject trouxer a
+      // chave pública COSE atestada e se o rpIdHash corresponder ao domínio.
+      const attestationObject = credResponse?.attestationObject;
+      if (typeof attestationObject !== 'string') {
+        throw new Error('attestationObject ausente');
+      }
+      const attested = parseAuthenticatorData(
+        parseAttestationObject(base64UrlDecode(attestationObject)).authData,
+        { requireAttestedCredential: true },
+      );
+      const expectedRpIdHash = new Uint8Array(
+        await crypto.subtle.digest('SHA-256', asBufferSource(new TextEncoder().encode(rpId))),
+      );
+      if (!attested.rpIdHash.every((byte, index) => byte === expectedRpIdHash[index])) {
+        throw new Error('rpIdHash não corresponde ao domínio');
+      }
+      if ((attested.flags & 0x01) === 0) {
+        throw new Error('Presença do usuário não verificada');
+      }
+
+      // `public_key` guarda o attestationObject cru (CBOR) de onde a chave COSE
+      // é extraída na autenticação — ver _shared/webauthn_verify.ts.
       // SECURITY: Store credential for the authenticated user only
       const { error: credError } = await supabase
         .from('webauthn_credentials')
         .insert({
           user_id: safeUserId,
           credential_id: credentialId,
-          public_key: credResponse.attestationObject,
-          counter: 0,
+          public_key: attestationObject,
+          counter: attested.signCount,
+          aaguid: attested.aaguid ?? null,
           device_type: authenticatorAttachment || 'platform',
           transports: credResponse.transports || ['internal'],
           credential_name: credentialName || 'Passkey',

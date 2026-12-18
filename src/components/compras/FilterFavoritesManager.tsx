@@ -87,6 +87,7 @@ export const FilterFavoritesManager = ({
           </Button>
         </DialogTrigger>
         <DialogContent aria-describedby="dialog-desc" className="bg-[#0a0a0f] border-white/5 backdrop-blur-3xl rounded-[2.5rem] sm:max-w-md shadow-2xl">
+          <p id="dialog-desc" className="sr-only">Filtros salvos como favoritos.</p>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-3 text-white font-black uppercase tracking-tight">
               <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400">

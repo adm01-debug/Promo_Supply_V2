@@ -79,6 +79,17 @@ test('WorkflowContract: deve aceitar submit_decision sem approver_id (QA-022)', 
   expect(WorkflowContract.safeParse(decisionAction).success).toBe(true);
 });
 
+// A edge trata approve_step junto com submit_decision (workflow-engine/index.ts:125):
+// o contrato nao pede `decision` nessa variante, a acao ja' e' a decisao.
+test('WorkflowContract: deve validar approve_step sem decision', () => {
+  const approveStep = {
+    action: 'approve_step',
+    instance_id: '550e8400-e29b-411d-a716-446655440000',
+    node_id: '550e8400-e29b-411d-a716-446655440001',
+    comment: 'ok',
+  };
+  expect(WorkflowContract.safeParse(approveStep).success).toBe(true);
+});
 test('WorkflowContract: deve normalizar decision case-insensitive', () => {
   const decisionAction = {
     action: 'submit_decision',

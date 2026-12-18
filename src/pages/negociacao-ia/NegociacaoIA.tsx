@@ -1,4 +1,5 @@
-import { useState, useMemo } from "react";
+import { escapeIlike } from '@/lib/supabaseQuery';
+import { useState, useMemo, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -7,23 +8,24 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { 
   Sparkles, TrendingDown, TrendingUp, AlertTriangle, CheckCircle, 
   Loader2, Brain, Target, DollarSign, History, Clock,
-  ArrowRight, ShieldCheck, Zap, Info, MessageSquare, Mail, Calculator
+  ShieldCheck, Zap, Info, MessageSquare, Mail, Calculator
 } from "lucide-react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
 import { useAuth } from "@/features/auth";
+import { useCotacoes } from "@/features/cotacoes";
 import { toast } from "@/lib/feedbackToast";
 import { format } from "date-fns/format";
 import { ptBR } from "date-fns/locale/pt-BR";
 import { StrategicQuoteTable } from "@/components/compras/StrategicQuoteTable";
 import {
-  buildWhatsAppUrl,
   buildMailtoUrl,
   buildWhatsAppText,
   buildEmailAssunto,
   buildEmailCorpo,
 } from "@/lib/negotiationOutreach";
+import { buildZappConversaUrl } from "@/lib/zappWeb";
 import { cn, formatCurrency } from "@/lib/utils";
 
 interface NegotiationAnalysis {
@@ -78,6 +80,20 @@ const NegociacaoIA = () => {
     enabled: !!selectedSolicitacao,
   });
 
+  // QA J2-15: os cards da sugestao estrategica so gravavam a escolha no fluxo
+  // de Cotacao.tsx; aqui, sem onSelecionar, clicar nao marcava a vencedora.
+  const { selectCotacao } = useCotacoes(
+    selectedSolicitacao ? { solicitacao_id: selectedSolicitacao } : undefined,
+  );
+
+  const handleSelecionarEstrategia = useCallback(
+    async (cotacaoId: string, justificativa?: string) => {
+      const gravou = await selectCotacao(cotacaoId, justificativa);
+      if (gravou) queryClient.invalidateQueries({ queryKey: ["cotacoes-for-negotiation"] });
+    },
+    [selectCotacao, queryClient],
+  );
+
   // Fetch past analyses
   const { data: pastAnalyses = [] } = useQuery({
     queryKey: ["negotiation-analyses"],
@@ -92,6 +108,12 @@ const NegociacaoIA = () => {
     },
     enabled: !!user,
   });
+
+  // Economia real: soma do que as analises ja registradas estimaram.
+  const economiaTotal = useMemo(
+    () => pastAnalyses.reduce((acc, a) => acc + (Number(a.economia_estimada) || 0), 0),
+    [pastAnalyses],
+  );
 
   const analyzeMutation = useMutation({
     mutationFn: async () => {
@@ -136,7 +158,8 @@ const NegociacaoIA = () => {
     queryKey: ["fornecedores-contato-negociacao", nomesSugeridos],
     queryFn: async () => {
       const termos = nomesSugeridos
-        .map((nome) => nome.replace(/[,()*%\\]/g, " ").trim())
+        // O replace ad hoc nao cobria `_`, que no ilike casa qualquer caractere.
+        .map((nome) => escapeIlike(nome))
         .filter((nome) => nome.length > 1);
       if (termos.length === 0) return [];
 
@@ -174,18 +197,21 @@ const NegociacaoIA = () => {
   const abrirWhatsApp = (sugestao: NegotiationAnalysis["sugestoes"][number]) => {
     const contato = contatoDoFornecedor(sugestao.fornecedor);
     const texto = buildWhatsAppText(sugestao, contextoDaSolicitacao());
-    const url = buildWhatsAppUrl(contato?.telefone, texto);
+    const url = buildZappConversaUrl(contato?.telefone, {
+      ref: contextoDaSolicitacao().numeroSolicitacao ?? undefined,
+      texto,
+    });
 
     if (!url) {
       navigator.clipboard.writeText(texto).catch(() => undefined);
       toast.warning("Fornecedor sem telefone cadastrado", {
-        description: "O script foi copiado para a área de transferência — cole no WhatsApp.",
+        description: "O script foi copiado para a área de transferência — cole no atendimento.",
       });
       return;
     }
 
     window.open(url, "_blank", "noopener,noreferrer");
-    toast.success(`WhatsApp aberto para ${sugestao.fornecedor}`);
+    toast.success(`Conversa aberta no Zapp para ${sugestao.fornecedor}`);
   };
 
   const abrirEmail = (sugestao: NegotiationAnalysis["sugestoes"][number]) => {
@@ -232,7 +258,7 @@ const NegociacaoIA = () => {
             </div>
             <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-secondary/50 border border-border/50 text-xs font-medium">
               <DollarSign className="h-3.5 w-3.5 text-success" />
-              <span>Economia Total: R$ 245.2k</span>
+              <span>Economia estimada: {formatCurrency(economiaTotal)}</span>
             </div>
           </div>
         </div>
@@ -251,11 +277,11 @@ const NegociacaoIA = () => {
               <CardContent className="space-y-6">
                 <div className="grid gap-4">
                   <div className="space-y-2">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground ml-1">
+                    <label htmlFor="campo-negociacaoia-item" className="text-xs font-semibold uppercase tracking-wider text-muted-foreground ml-1">
                       Solicitação de Compra
                     </label>
                     <Select value={selectedSolicitacao} onValueChange={setSelectedSolicitacao}>
-                      <SelectTrigger className="h-12 bg-background/50 border-border/50">
+                      <SelectTrigger id="campo-negociacaoia-item" className="h-12 bg-background/50 border-border/50">
                         <SelectValue placeholder="Selecione uma solicitação..." />
                       </SelectTrigger>
                       <SelectContent>
@@ -318,6 +344,7 @@ const NegociacaoIA = () => {
                             rating: (c as { fornecedor?: { avaliacao?: number } | null }).fornecedor?.avaliacao || 4.2
                           }))} 
                           quantidade={solicitacoes?.find(s => s.id === selectedSolicitacao)?.quantidade || 1} 
+                          onSelecionar={handleSelecionarEstrategia}
                         />
                       </div>
                     </motion.div>
@@ -573,36 +600,37 @@ const NegociacaoIA = () => {
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="flex items-center justify-between p-3 rounded-xl bg-blue-500/5 border border-blue-500/10">
+                <div className="flex items-center justify-between p-3 rounded-xl bg-primary/5 border border-primary/10">
                   <div className="flex items-center gap-2">
-                    <div className="h-8 w-8 rounded-lg bg-blue-500/10 flex items-center justify-center">
-                      <DollarSign className="h-4 w-4 text-blue-500" />
+                    <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
+                      <DollarSign className="h-4 w-4 text-primary" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase">Dólar (USD)</p>
-                      <p className="text-xs font-black">R$ 5,24 <span className="text-[10px] text-success font-bold">-0.2%</span></p>
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase">Cotações vigentes</p>
+                      <p className="text-xs font-black">{(cotacoes?.length ?? 0)} proposta(s) para a demanda selecionada</p>
                     </div>
                   </div>
-                  <TrendingDown className="h-4 w-4 text-success" />
                 </div>
-                
+
                 <div className="flex items-center justify-between p-3 rounded-xl bg-amber-500/5 border border-amber-500/10">
                   <div className="flex items-center gap-2">
                     <div className="h-8 w-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
                       <Zap className="h-4 w-4 text-amber-500" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-bold text-muted-foreground uppercase">Energia / Frete</p>
-                      <p className="text-xs font-black">Estável <span className="text-[10px] text-amber-500 font-bold">+1.5%</span></p>
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase">Economia já estimada</p>
+                      <p className="text-xs font-black">
+                        {pastAnalyses.length > 0 ? formatCurrency(economiaTotal) : "sem análise registrada"}
+                      </p>
                     </div>
                   </div>
                   <TrendingUp className="h-4 w-4 text-amber-500" />
                 </div>
 
                 <div className="p-3 rounded-xl bg-primary/5 border border-primary/10">
-                  <p className="text-[10px] font-black uppercase text-primary/70 mb-2">Insight de Timing</p>
+                  <p className="text-[10px] font-black uppercase text-primary/70 mb-2">Sem indicador de mercado</p>
                   <p className="text-[11px] leading-relaxed text-muted-foreground">
-                    "O mercado de suprimentos eletrônicos mostra sinais de estabilização. Momento ideal para contratos trimestrais."
+                    Câmbio, frete e energia não são monitorados por este sistema. A recomendação abaixo usa apenas as cotações reais desta demanda.
                   </p>
                 </div>
               </CardContent>
@@ -674,9 +702,6 @@ const NegociacaoIA = () => {
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     Nossa IA analisa padrões de preços históricos e comportamento de fornecedores para garantir a melhor margem.
                   </p>
-                  <Button variant="ghost" size="sm" className="text-xs font-bold text-purple-600 hover:bg-purple-600/10">
-                    Saber mais <ArrowRight className="h-3 w-3 ml-2" />
-                  </Button>
                 </div>
               </CardContent>
             </Card>

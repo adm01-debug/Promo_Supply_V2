@@ -12,7 +12,6 @@ import {
   Clock, 
   TrendingUp,
   ArrowRight,
-  Filter,
   Search as SearchIcon
 } from "lucide-react";
 import { useSourcingEvents } from "@/hooks/useLicitacoes";
@@ -21,8 +20,42 @@ import { Input } from "@/components/ui/input";
 
 const Sourcing = () => {
   const navigate = useNavigate();
-  const { events, isLoading } = useSourcingEvents();
+  const { events, isLoading, error: erroDeLeitura, refetch } = useSourcingEvents();
   const [activeTab, setActiveTab] = useState("all");
+  const [busca, setBusca] = useState("");
+
+  // J11-02: os quatro cards eram literais ("12", "4", "28", "R$ 142k") e mentiam
+  // com zero evento em producao. Agora saem dos eventos que o hook devolve.
+  const agora = new Date();
+  const eventosAtivos = events.filter(e => e.status === 'published' || e.status === 'in_progress').length;
+  const aguardandoAvaliacao = events.filter(e => e.status === 'evaluation').length;
+  const adjudicadosMes = events.filter(e => {
+    if (e.status !== 'awarded' || !e.updated_at) return false;
+    const d = new Date(e.updated_at);
+    return d.getFullYear() === agora.getFullYear() && d.getMonth() === agora.getMonth();
+  }).length;
+
+  // J11-03: busca por titulo/numero e abas por tipo (rfp/rfq/auction).
+  const termo = busca.trim().toLowerCase();
+  const eventosVisiveis = events.filter(e => {
+    if (activeTab !== 'all' && e.type !== activeTab) return false;
+    if (!termo) return true;
+    return (e.title ?? '').toLowerCase().includes(termo)
+      || (e.numero ?? '').toLowerCase().includes(termo);
+  });
+  const temFiltro = termo.length > 0 || activeTab !== 'all';
+
+  // Com falha de leitura, `events` fica vazio e o indicador mostraria 0 -- que o
+  // comprador le como "nao ha evento". Zero so pode aparecer quando a leitura
+  // funcionou e o resultado foi zero mesmo.
+  const renderKpi = (valor: number) =>
+    isLoading ? (
+      <Skeleton className="h-6 w-10" />
+    ) : erroDeLeitura ? (
+      <p className="text-xl font-bold" title="Nao foi possivel ler os eventos de sourcing">–</p>
+    ) : (
+      <p className="text-xl font-bold">{valor}</p>
+    );
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -45,6 +78,82 @@ const Sourcing = () => {
       default: return status;
     }
   };
+
+  const renderLista = () => (
+    isLoading ? (
+      <div className="space-y-4">
+        {[1, 2, 3].map(i => <Skeleton key={i} className="h-32 w-full" />)}
+      </div>
+    ) : erroDeLeitura ? (
+      // Falha de leitura (rede, RLS, timeout) tambem deixa a lista vazia. Dizer
+      // "Nenhum evento encontrado" nesse caso manda o comprador procurar um evento
+      // que pode existir, e esconde que o sistema nao conseguiu ler.
+      <Card className="p-12 text-center space-y-4 border-dashed border-destructive/40">
+        <div className="mx-auto w-12 h-12 rounded-full bg-destructive/10 flex items-center justify-center">
+          <Gavel className="w-6 h-6 text-destructive" />
+        </div>
+        <div className="max-w-sm mx-auto">
+          <h3 className="font-semibold text-lg">Não foi possível carregar os eventos</h3>
+          <p className="text-sm text-muted-foreground">
+            A leitura falhou — isso não significa que não há eventos de sourcing. Tente de novo.
+          </p>
+        </div>
+        <Button variant="outline" className="gap-2" onClick={() => { void refetch(); }}>
+          Tentar de novo
+        </Button>
+      </Card>
+    ) : eventosVisiveis.length > 0 ? (
+      <div className="grid grid-cols-1 gap-4">
+        {eventosVisiveis.map((event) => (
+          <Card key={event.id} className="p-4 hover:shadow-md transition-shadow cursor-pointer" onClick={() => navigate(`/sourcing/${event.id}`)}>
+            <div className="flex items-start justify-between">
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <Badge variant="outline" className="font-mono text-[10px]">{event.numero}</Badge>
+                  <Badge className={getStatusColor(event.status)}>{getStatusLabel(event.status)}</Badge>
+                  <Badge variant="secondary" className="capitalize">{event.type}</Badge>
+                </div>
+                <h3 className="font-semibold text-lg">{event.title}</h3>
+                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                  <span>Categoria: {event.category?.nome || 'Geral'}</span>
+                  <span>•</span>
+                  <span>Fecha em: {new Date(event.closes_at).toLocaleDateString('pt-BR')}</span>
+                </div>
+              </div>
+              <div className="text-right space-y-2">
+                <div className="text-xs text-muted-foreground">Estimativa</div>
+                <div className="font-bold text-lg">
+                  {event.budget_estimate?.toLocaleString('pt-BR', { style: 'currency', currency: event.currency })}
+                </div>
+                <Button variant="ghost" size="sm" className="gap-2" onClick={() => navigate(`/sourcing/${event.id}`)}>
+                  Ver Detalhes
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </div>
+            </div>
+          </Card>
+        ))}
+      </div>
+    ) : temFiltro ? (
+      <Card className="p-8 text-center text-sm text-muted-foreground border-dashed">
+        Nenhum evento corresponde à busca ou à aba selecionada.
+      </Card>
+    ) : (
+      <Card className="p-12 text-center space-y-4 border-dashed">
+        <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+          <Gavel className="w-6 h-6 text-primary" />
+        </div>
+        <div className="max-w-xs mx-auto">
+          <h3 className="font-semibold text-lg">Nenhum evento encontrado</h3>
+          <p className="text-sm text-muted-foreground">Comece criando um novo Request for Proposal ou Quote para seus fornecedores.</p>
+        </div>
+        <Button className="gap-2" onClick={() => navigate("/sourcing/novo")}>
+          <Plus className="w-4 h-4" />
+          Novo Evento
+        </Button>
+      </Card>
+    )
+  );
 
   return (
     
@@ -69,7 +178,7 @@ const Sourcing = () => {
             </div>
             <div>
               <p className="text-xs text-muted-foreground uppercase font-semibold">Eventos Ativos</p>
-              <p className="text-xl font-bold">12</p>
+              {renderKpi(eventosAtivos)}
             </div>
           </Card>
           <Card className="p-4 flex items-center gap-4">
@@ -78,7 +187,7 @@ const Sourcing = () => {
             </div>
             <div>
               <p className="text-xs text-muted-foreground uppercase font-semibold">Aguardando Avaliação</p>
-              <p className="text-xl font-bold">4</p>
+              {renderKpi(aguardandoAvaliacao)}
             </div>
           </Card>
           <Card className="p-4 flex items-center gap-4">
@@ -87,7 +196,7 @@ const Sourcing = () => {
             </div>
             <div>
               <p className="text-xs text-muted-foreground uppercase font-semibold">Adjudicados (Mês)</p>
-              <p className="text-xl font-bold">28</p>
+              {renderKpi(adjudicadosMes)}
             </div>
           </Card>
           <Card className="p-4 flex items-center gap-4">
@@ -96,7 +205,7 @@ const Sourcing = () => {
             </div>
             <div>
               <p className="text-xs text-muted-foreground uppercase font-semibold">Saving Total</p>
-              <p className="text-xl font-bold">R$ 142k</p>
+              <p className="text-xl font-bold" title="Ainda não há dado: o evento não registra valor adjudicado">-</p>
             </div>
           </Card>
         </div>
@@ -106,17 +215,16 @@ const Sourcing = () => {
           <div className="flex items-center justify-between gap-4">
             <div className="flex-1 relative max-w-md">
               <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input className="pl-9" placeholder="Buscar por número, título ou fornecedor..." />
-            </div>
-            <div className="flex items-center gap-2">
-              <Button variant="outline" size="sm" className="gap-2">
-                <Filter className="w-4 h-4" />
-                Filtros
-              </Button>
+              <Input
+                className="pl-9"
+                placeholder="Buscar por número ou título..."
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+              />
             </div>
           </div>
 
-          <Tabs defaultValue="all" onValueChange={setActiveTab}>
+          <Tabs value={activeTab} onValueChange={setActiveTab}>
             <TabsList className="w-full justify-start border-b rounded-none h-auto p-0 bg-transparent">
               <TabsTrigger value="all" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2">Todos</TabsTrigger>
               <TabsTrigger value="rfp" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2">RFPs</TabsTrigger>
@@ -124,59 +232,11 @@ const Sourcing = () => {
               <TabsTrigger value="auction" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2">Leilões</TabsTrigger>
             </TabsList>
             
-            <TabsContent value="all" className="mt-4">
-              {isLoading ? (
-                <div className="space-y-4">
-                  {[1, 2, 3].map(i => <Skeleton key={i} className="h-32 w-full" />)}
-                </div>
-              ) : events.length > 0 ? (
-                <div className="grid grid-cols-1 gap-4">
-                  {events.map((event) => (
-                    <Card key={event.id} className="p-4 hover:shadow-md transition-shadow cursor-pointer" onClick={() => navigate(`/sourcing/${event.id}`)}>
-                      <div className="flex items-start justify-between">
-                        <div className="space-y-1">
-                          <div className="flex items-center gap-2">
-                            <Badge variant="outline" className="font-mono text-[10px]">{event.numero}</Badge>
-                            <Badge className={getStatusColor(event.status)}>{getStatusLabel(event.status)}</Badge>
-                            <Badge variant="secondary" className="capitalize">{event.type}</Badge>
-                          </div>
-                          <h3 className="font-semibold text-lg">{event.title}</h3>
-                          <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                            <span>Categoria: {event.category?.nome || 'Geral'}</span>
-                            <span>•</span>
-                            <span>Fecha em: {new Date(event.closes_at).toLocaleDateString('pt-BR')}</span>
-                          </div>
-                        </div>
-                        <div className="text-right space-y-2">
-                          <div className="text-xs text-muted-foreground">Estimativa</div>
-                          <div className="font-bold text-lg">
-                            {event.budget_estimate?.toLocaleString('pt-BR', { style: 'currency', currency: event.currency })}
-                          </div>
-                          <Button variant="ghost" size="sm" className="gap-2" onClick={() => navigate(`/sourcing/${event.id}`)}>
-                            Ver Detalhes
-                            <ArrowRight className="w-4 h-4" />
-                          </Button>
-                        </div>
-                      </div>
-                    </Card>
-                  ))}
-                </div>
-              ) : (
-                <Card className="p-12 text-center space-y-4 border-dashed">
-                  <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Gavel className="w-6 h-6 text-primary" />
-                  </div>
-                  <div className="max-w-xs mx-auto">
-                    <h3 className="font-semibold text-lg">Nenhum evento encontrado</h3>
-                    <p className="text-sm text-muted-foreground">Comece criando um novo Request for Proposal ou Quote para seus fornecedores.</p>
-                  </div>
-                  <Button className="gap-2" onClick={() => navigate("/sourcing/novo")}>
-                    <Plus className="w-4 h-4" />
-                    Novo Evento
-                  </Button>
-                </Card>
-              )}
-            </TabsContent>
+            {["all", "rfp", "rfq", "auction"].map((aba) => (
+              <TabsContent key={aba} value={aba} className="mt-4">
+                {renderLista()}
+              </TabsContent>
+            ))}
           </Tabs>
         </div>
       </div>

@@ -1,6 +1,7 @@
-﻿import { useState, useCallback, useMemo, useEffect, useRef } from "react";
+﻿import { useState, useCallback, useMemo, useEffect, useRef, useReducer } from "react";
 import { useAccountFilters } from "@/hooks/useAccountFilters";
 import { useClearFiltersFlow } from "@/hooks/useClearFiltersFlow";
+import { SavedFiltersMenu } from "@/components/filtros/SavedFiltersMenu";
 import { 
   ClipboardList,
   LayoutGrid,
@@ -25,6 +26,7 @@ import { SolicitacaoKanban } from "@/components/compras/SolicitacaoKanban";
 import { NovaSolicitacaoModal } from "@/components/compras/NovaSolicitacaoModal";
 import { IAAdvisor } from "@/components/compras/IAAdvisor";
 import { FiltrosAvancados, initialFilters, type AdvancedFilters } from "@/components/compras/FiltrosAvancados";
+import { useSearchParams } from "react-router-dom";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { PageHeaderStats } from "@/components/ui/page-header";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
@@ -45,7 +47,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRealtimeSubscription } from "@/hooks/useRealtimeSubscription";
-import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz, resolverEmpresaIds } from "./solicitacoesHelpers";
+import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz, resolverEmpresaIds, indicadoresDaLista } from "./solicitacoesHelpers";
 import { useNomesDeGestor } from "@/features/solicitacoes/hooks/useNomesDeGestor";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
@@ -63,6 +65,7 @@ import {
 } from "@/components/ui/sheet";
 import { BulkPlanningConsole } from "@/components/compras/BulkPlanningConsole";
 import { montarEmpresas } from "@/features/solicitacoes/pessoasDaEmpresa";
+import { OnboardingTour, useOnboardingTour, solicitacoesTourSteps } from "@/components/onboarding/OnboardingTour";
 import { PRIMEIRA_PAGINA, mostrarPaginador, paginaAnterior, proximaPagina, temPaginaAnterior, temProximaPagina } from '@/lib/paginacao';
 
 // Tamanho da pagina da listagem: mantem o default do hook (useSolicitacoes),
@@ -70,13 +73,21 @@ import { PRIMEIRA_PAGINA, mostrarPaginador, paginaAnterior, proximaPagina, temPa
 const SOLICITACOES_PAGE_SIZE = 100;
 
 const Solicitacoes = () => {
+  const { isOpen: tourAberto, complete: concluirTour, skip: pularTour } = useOnboardingTour('solicitacoes');
   const { user, availableEmpresas } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
+  // Leitura da query string usada pelos deep links de notificação (`?triagem=...`).
+  const [searchParams] = useSearchParams();
   const [statusFilter, setStatusFilter] = useState("todas");
   const [tipoFilter, setTipoFilter] = useState("todos");
   const [advancedFilters, setAdvancedFilters] = useState<AdvancedFilters>(initialFilters);
   const [viewMode, setViewMode] = useState<'list' | 'kanban'>('kanban');
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  /** Pedido sem valor estimado em correcao (abre o modal no modo "informar valor"). */
+  const [corrigindoValor, setCorrigindoValor] = useState<{ id: string; valorEstimado: number | null } | null>(null);
+  // Fila de triagem, lida da query string (`/solicitacoes?triagem=...`).
+  const [triagemDoLink] = useSearchParams();
+  const triagem = triagemDoLink.get('triagem');
 
   const accountDefaults = useMemo(() => ({
     searchTerm: "", statusFilter: "todas", tipoFilter: "todos",
@@ -101,6 +112,59 @@ const Solicitacoes = () => {
     if (!hydratedRef.current) return;
     acctRef.current.patchFilters({ searchTerm, statusFilter, tipoFilter, advancedFilters });
   }, [searchTerm, statusFilter, tipoFilter, advancedFilters]);
+
+  // `useClearFiltersFlow` ja estava importado (`:3`) e nunca era montado: a tela nao
+  // tinha como limpar os filtros de uma vez, e o atalho global configuravel (evento
+  // `request-clear-filters`, disparado por useKeyboardShortcuts e editado em
+  // ClearFiltersShortcutEditor) nao fazia nada aqui -- so este hook escuta o evento.
+  // `EnhancedSearch` guarda o texto em estado proprio e nao aceita `value`, entao a
+  // limpeza remonta o campo pela `key` em vez de mexer no componente compartilhado.
+  const [buscaKey, remontarBusca] = useReducer((n: number) => n + 1, 0);
+
+  const filtrosAvancadosAtivos = useMemo(() => {
+    const f = advancedFilters;
+    return (
+      !!f.dateRange?.from || !!f.dateRange?.to ||
+      f.valorMin !== initialFilters.valorMin || f.valorMax !== initialFilters.valorMax ||
+      (f.empresas?.length ?? 0) > 0 || (f.vendedores?.length ?? 0) > 0 ||
+      (f.fornecedores?.length ?? 0) > 0 || (f.tipos?.length ?? 0) > 0 ||
+      (f.prioridades?.length ?? 0) > 0 || (f.status?.length ?? 0) > 0
+    );
+  }, [advancedFilters]);
+
+  const temFiltroAtivo =
+    searchTerm.trim() !== "" || statusFilter !== "todas" || tipoFilter !== "todos" || filtrosAvancadosAtivos;
+
+  const { requestClear, ConfirmDialog } = useClearFiltersFlow({
+    scope: 'solicitacoes',
+    screenLabel: 'Solicitacoes',
+    describeActiveFilters: () => [
+      { key: 'searchTerm', label: 'Busca', value: searchTerm },
+      { key: 'statusFilter', label: 'Status', value: statusFilter },
+      { key: 'tipoFilter', label: 'Tipo', value: tipoFilter },
+      {
+        key: 'advancedFilters',
+        label: 'Filtros avancados',
+        value: filtrosAvancadosAtivos ? 'ativos' : '',
+      },
+    ],
+    takeSnapshot: () => ({ searchTerm, statusFilter, tipoFilter, advancedFilters }),
+    applySnapshot: (snap) => {
+      setSearchTerm(snap.searchTerm);
+      setStatusFilter(snap.statusFilter);
+      setTipoFilter(snap.tipoFilter);
+      setAdvancedFilters(snap.advancedFilters);
+      remontarBusca();
+    },
+    performClear: () => {
+      setSearchTerm("");
+      setStatusFilter("todas");
+      setTipoFilter("todos");
+      setAdvancedFilters(initialFilters);
+      remontarBusca();
+      return [];
+    },
+  });
 
   const { empresaIds } = useEmpresaFilter();
   // QA-102: o painel de filtro avancado coleta EMPRESAS POR NOME
@@ -127,6 +191,7 @@ const Solicitacoes = () => {
     status: statusFilter !== 'todas' && !apenasMeus ? mapLegacyStatusToDb(statusFilter) : undefined,
     solicitanteId: apenasMeus ? user?.id : undefined,
     empresaIds: empresaIdsEfetivos,
+    triagem: triagem || undefined,
     page,
     pageSize: SOLICITACOES_PAGE_SIZE,
   });
@@ -164,7 +229,11 @@ const Solicitacoes = () => {
     // estao nulos em 283 e 284 das 292 solicitacoes de producao, entao manda-los
     // ao SQL com `gte/lte` apagaria 97% da lista.
     const filteredSolicitacoes = useMemo(() => {
+    // Deep link das notificações (`/solicitacoes?triagem=pedido_externo_sem_valor`):
+    // leva direto à fila de triagem, que até então não tinha entrada na tela.
+    const triagemDoLink = searchParams.get('triagem');
     return adaptedSolicitacoes.filter(s => {
+      if (triagemDoLink && s.triagemMotivo !== triagemDoLink) return false;
       const matchesStatus = apenasMeus
         ? solicitantePorId.get(s.id) === user?.id
         : statusFilter === "todas" || s.status === statusFilter;
@@ -197,7 +266,10 @@ const Solicitacoes = () => {
         return matchesStatus && matchesTipo && matchesDateFrom && matchesDateTo && matchesValorMin && matchesValorMax
           && matchesTiposAvancado && matchesStatusAvancado && matchesPrioridade;
     });
-    }, [adaptedSolicitacoes, statusFilter, tipoFilter, advancedFilters, apenasMeus, solicitantePorId, user?.id]);
+    }, [adaptedSolicitacoes, statusFilter, tipoFilter, advancedFilters, apenasMeus, solicitantePorId, user?.id, searchParams]);
+
+  // A triagem e recortada no banco (useSolicitacoes `triagem`): refiltrar aqui
+  // pelo valor da URL apenas repetiria a condicao sobre a mesma pagina.
 
   const pontosMatriz = useMemo(
     () => posicoesDaMatriz(filteredSolicitacoes.slice(0, 15)),
@@ -212,16 +284,10 @@ const Solicitacoes = () => {
     erro: fluxosErro,
   } = useFluxosAprovacao(idsVisiveis);
 
-  const stats = useMemo(() => {
-    const pending = filteredSolicitacoes.filter(s => ['AGUARDANDO_COTACAO', 'EM_COTACAO'].includes(s.status)).length;
-    const totalValue = filteredSolicitacoes.reduce((acc, s) => acc + (s.valorTotal || 0), 0);
-
-    return {
-      total: filteredSolicitacoes.length,
-      pending: pending,
-      value: totalValue
-    };
-  }, [filteredSolicitacoes]);
+  // QA J1-24: a regra de escopo vive em `indicadoresDaLista` (solicitacoesHelpers),
+  // com teste proprio -- a tela so a consome.
+  const stats = useMemo(() => indicadoresDaLista(filteredSolicitacoes, totalCount), [filteredSolicitacoes, totalCount]);
+  const escopoDaPagina = stats.escopoDaPagina;
 
   const handleStatusChange = useCallback(async (id: string, newLegacyStatus: string) => {
     const dbStatus = mapLegacyStatusToDb(newLegacyStatus);
@@ -321,7 +387,7 @@ const Solicitacoes = () => {
     <ModuleErrorBoundary module="solicitacoes">
       <ElitePageWrapper>
         <div className="space-y-10 pb-20">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8" data-tour="solicitacoes-header">
             <div className="flex items-center gap-5">
               <div className="w-16 h-16 bg-violet-500/10 rounded-[2rem] flex items-center justify-center text-violet-400 shadow-inner">
                 <ClipboardList className="w-8 h-8" />
@@ -383,11 +449,11 @@ const Solicitacoes = () => {
                   <List className="w-4 h-4" /> LIST
                 </Button>
               </div>
-              <NovaSolicitacaoModal onSuccess={refetch} />
+              <NovaSolicitacaoModal onSuccess={refetch} solicitacaoParaCorrigir={corrigindoValor} />
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6" data-tour="solicitacoes-stats">
             <ExecutiveMetricCard
               title="Total de Solicitações"
               value={stats.total}
@@ -399,6 +465,7 @@ const Solicitacoes = () => {
               value={stats.pending}
               icon={BarChart3}
               delay={1}
+              subtitle={escopoDaPagina}
               urgent={stats.pending > 5 ? stats.pending : 0}
             />
             <ExecutiveMetricCard
@@ -407,10 +474,11 @@ const Solicitacoes = () => {
               icon={TrendingUp}
               format="currency"
               delay={2}
+              subtitle={escopoDaPagina}
             />
           </div>
 
-          <IAAdvisor stats={stats} />
+          <IAAdvisor stats={stats} onVerPendentes={() => setStatusFilter("AGUARDANDO_COTACAO")} />
 
           <BulkPlanningConsole />
 
@@ -418,20 +486,22 @@ const Solicitacoes = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="bg-white/[0.02] p-8 rounded-[2.5rem] border border-white/5 backdrop-blur-2xl shadow-2xl"
+            data-tour="solicitacoes-busca"
           >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               <div className="md:col-span-2">
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Busca Inteligente Global</Label>
+                <span className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Busca Inteligente Global</span>
                 <EnhancedSearch
+                  key={buscaKey}
                   placeholder="ID, item ou nome da empresa..."
                   onSearch={(q) => setSearchTerm(q)}
                   className="bg-white/[0.03] border-white/10 h-12 rounded-xl text-white font-bold"
                 />
               </div>
               <div>
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Filtro de Status</Label>
+                <Label htmlFor="campo-solicitacoes-filtro-de-status" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Filtro de Status</Label>
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
-                  <SelectTrigger className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
+                  <SelectTrigger id="campo-solicitacoes-filtro-de-status" className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
                     <div className="flex items-center gap-2">
                       <Filter className="w-4 h-4 text-violet-400" />
                       <SelectValue placeholder="Todos os Status" />
@@ -458,6 +528,29 @@ const Solicitacoes = () => {
                    Meus Itens
                  </Button>
                  <FiltrosAvancados filters={advancedFilters} onFiltersChange={setAdvancedFilters} onApply={() => {}} />
+                 <SavedFiltersMenu
+                   entityType="solicitacoes"
+                   className="h-12 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest bg-white/[0.03] border-white/10 text-zinc-400"
+                   takeSnapshot={() => ({ searchTerm, statusFilter, tipoFilter, advancedFilters })}
+                   applySnapshot={(snap) => {
+                     setSearchTerm(typeof snap.searchTerm === "string" ? snap.searchTerm : "");
+                     setStatusFilter(typeof snap.statusFilter === "string" ? snap.statusFilter : "todas");
+                     setTipoFilter(typeof snap.tipoFilter === "string" ? snap.tipoFilter : "todos");
+                     setAdvancedFilters((snap.advancedFilters as AdvancedFilters | undefined) ?? initialFilters);
+                     remontarBusca();
+                   }}
+                   aplicarPadraoAoAbrir={!acct.loading && !temFiltroAtivo}
+                 />
+                 {temFiltroAtivo && (
+                   <Button
+                     variant="ghost"
+                     onClick={requestClear}
+                     data-testid="solicitacoes-limpar-filtros"
+                     className="h-12 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest text-zinc-400 hover:text-white hover:bg-white/5"
+                   >
+                     Limpar filtros
+                   </Button>
+                 )}
               </div>
             </div>
           </motion.div>
@@ -470,6 +563,7 @@ const Solicitacoes = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.4 }}
+                data-tour="solicitacoes-kanban"
               >
                 <SolicitacaoKanban 
                   solicitacoes={filteredSolicitacoes} 
@@ -522,9 +616,13 @@ const Solicitacoes = () => {
                       <SolicitacaoCard 
                         key={s.id} 
                         solicitacao={s} 
+                        valorEstimadoAusente={s.triagemMotivo === 'pedido_externo_sem_valor'}
+                        onInformarValor={() => setCorrigindoValor({ id: s.id, valorEstimado: s.valorTotal ?? null })}
                         selectable
                         selected={selectedIds.has(s.id)}
                         onSelectChange={(selected) => handleSelectChange(s.id, selected)}
+                        onApprove={() => { void updateStatus(s.id, 'aprovada'); }}
+                        onReject={() => { void updateStatus(s.id, 'rejeitada'); }}
                         fluxo={fluxosAprovacao[s.id] ?? null}
                         fluxoLoading={fluxosLoading}
                         fluxoErro={fluxosErro}
@@ -569,8 +667,16 @@ const Solicitacoes = () => {
               statusOptions={bulkStatusOptions}
             />
           </AnimatePresence>
+          <OnboardingTour
+            steps={solicitacoesTourSteps}
+            isOpen={tourAberto}
+            onComplete={concluirTour}
+            onSkip={pularTour}
+          />
         </div>
       </ElitePageWrapper>
+
+      {ConfirmDialog}
     </ModuleErrorBoundary>
   );
 };

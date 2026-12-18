@@ -291,10 +291,12 @@ export const EnhancedPedidoTimeline = ({
                       <div className="space-y-1">
                         <p className="text-xs font-medium text-muted-foreground">Documentos:</p>
                         {etapa.documentos.map((doc, i) => (
-                          <Button key={i} variant="ghost" size="sm" className="h-7 text-xs gap-1">
-                            <FileText className="w-3 h-3" />
-                            {doc.nome}
-                            <ExternalLink className="w-3 h-3" />
+                          <Button key={i} variant="ghost" size="sm" className="h-7 text-xs gap-1" asChild>
+                            <a href={doc.url} target="_blank" rel="noopener noreferrer">
+                              <FileText className="w-3 h-3" />
+                              {doc.nome}
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
                           </Button>
                         ))}
                       </div>
@@ -423,6 +425,8 @@ export const EnhancedPedidoTimeline = ({
               {/* Conteúdo */}
               <div className={cn("flex-1 pb-6", !isLast && "pb-8")}>
                 <div 
+                  role="button"
+                  tabIndex={0}
                   className={cn(
                     "p-4 rounded-lg border transition-all cursor-pointer",
                     etapa.status === 'atual' && "bg-primary/5 border-primary/30",
@@ -432,6 +436,12 @@ export const EnhancedPedidoTimeline = ({
                     "hover:shadow-md"
                   )}
                   onClick={() => setExpandedStep(isExpanded ? null : etapa.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      setExpandedStep(isExpanded ? null : etapa.id);
+                    }
+                  }}
                 >
                   <div className="flex items-start justify-between">
                     <div className="flex-1">
@@ -499,10 +509,12 @@ export const EnhancedPedidoTimeline = ({
                               <p className="text-xs font-medium text-muted-foreground">Documentos anexados:</p>
                               <div className="flex flex-wrap gap-2">
                                 {etapa.documentos.map((doc, i) => (
-                                  <Button key={i} variant="outline" size="sm" className="h-8 text-xs gap-1">
-                                    <FileText className="w-3 h-3" />
-                                    {doc.nome}
-                                    <ExternalLink className="w-3 h-3" />
+                                  <Button key={i} variant="outline" size="sm" className="h-8 text-xs gap-1" asChild>
+                                    <a href={doc.url} target="_blank" rel="noopener noreferrer">
+                                      <FileText className="w-3 h-3" />
+                                      {doc.nome}
+                                      <ExternalLink className="w-3 h-3" />
+                                    </a>
                                   </Button>
                                 ))}
                               </div>

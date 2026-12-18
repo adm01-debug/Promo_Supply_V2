@@ -7,6 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -36,6 +37,27 @@ import { toast } from "@/lib/feedbackToast";
 import type { Contract, ContractItem } from "@/types/contract";
 import { useAuth } from "@/features/auth";
 import { resolverTenantId } from "@/lib/tenant";
+
+// Rótulos pt-BR: o Radix exibe o value cru quando o SelectValue não recebe children.
+const CONTRACT_TYPE_LABELS: Record<string, string> = {
+  service: "Serviço",
+  supply: "Fornecimento",
+  framework: "Acordo-Quadro",
+};
+
+const CONTRACT_STATUS_LABELS: Record<string, string> = {
+  draft: "Rascunho",
+  pending_approval: "Aguard. Aprovação",
+  active: "Ativo",
+  expired: "Expirado",
+  cancelled: "Cancelado",
+  renewed: "Renovado",
+};
+
+const RENEWAL_TYPE_LABELS: Record<string, string> = {
+  manual: "Manual",
+  automatic: "Automática",
+};
 
 interface ContractModalProps {
   open: boolean;
@@ -95,38 +117,6 @@ export function ContractModal({ open, onOpenChange, contract, onSuccess }: Contr
   // cadastro. Nesses casos o vinculo e preservado como esta.
   const fornecedorForaDoCadastro = !!formData.supplier_id && !fornecedorAtual;
 
-  useEffect(() => {
-    if (contract) {
-      setFormData({
-        contract_number: contract.contract_number,
-        title: contract.title,
-        description: contract.description || "",
-        supplier_id: contract.supplier_id,
-        supplier_name: contract.supplier_name,
-        contract_type: contract.contract_type,
-        status: contract.status,
-        start_date: new Date(contract.start_date),
-        end_date: new Date(contract.end_date),
-        total_value: Number(contract.total_value),
-        payment_terms: contract.payment_terms || "",
-        renewal_type: contract.renewal_type || "manual",
-        renewal_notice_days: contract.renewal_notice_days || 30,
-        sla_delivery_days: contract.sla_delivery_days ?? 30,
-        penalty_rate_per_day: contract.penalty_rate_per_day ?? 0.5,
-        penalty_cap_percent: contract.penalty_cap_percent ?? 20,
-        min_quality_score: contract.min_quality_score ?? 3.0,
-        quality_penalty_percent: contract.quality_penalty_percent ?? 10,
-        return_policy: contract.return_policy || "Itens fora do padrão serão devolvidos com nota de devolução e desconto aplicado no próximo pagamento.",
-        min_supplier_score: contract.min_supplier_score ?? 3.0,
-        auto_block_below_score: contract.auto_block_below_score ?? true,
-      });
-      // Fetch items
-      fetchContractItems(contract.id);
-    } else {
-      resetForm();
-    }
-  }, [contract, open]);
-
   const fetchContractItems = async (contractId: string) => {
     const { data, error } = await supabase
       .from('contract_items')
@@ -164,6 +154,38 @@ export function ContractModal({ open, onOpenChange, contract, onSuccess }: Contr
     });
     setItems([]);
   };
+
+  useEffect(() => {
+    if (contract) {
+      setFormData({
+        contract_number: contract.contract_number,
+        title: contract.title,
+        description: contract.description || "",
+        supplier_id: contract.supplier_id,
+        supplier_name: contract.supplier_name,
+        contract_type: contract.contract_type,
+        status: contract.status,
+        start_date: new Date(contract.start_date),
+        end_date: new Date(contract.end_date),
+        total_value: Number(contract.total_value),
+        payment_terms: contract.payment_terms || "",
+        renewal_type: contract.renewal_type || "manual",
+        renewal_notice_days: contract.renewal_notice_days || 30,
+        sla_delivery_days: contract.sla_delivery_days ?? 30,
+        penalty_rate_per_day: contract.penalty_rate_per_day ?? 0.5,
+        penalty_cap_percent: contract.penalty_cap_percent ?? 20,
+        min_quality_score: contract.min_quality_score ?? 3.0,
+        quality_penalty_percent: contract.quality_penalty_percent ?? 10,
+        return_policy: contract.return_policy || "Itens fora do padrão serão devolvidos com nota de devolução e desconto aplicado no próximo pagamento.",
+        min_supplier_score: contract.min_supplier_score ?? 3.0,
+        auto_block_below_score: contract.auto_block_below_score ?? true,
+      });
+      // Fetch items
+      fetchContractItems(contract.id);
+    } else {
+      resetForm();
+    }
+  }, [contract, open]);
 
   const addItem = () => {
     setItems([...items, {
@@ -311,6 +333,11 @@ export function ContractModal({ open, onOpenChange, contract, onSuccess }: Contr
           <DialogTitle>
             {isEditing ? "Editar Contrato" : "Novo Contrato"}
           </DialogTitle>
+          <DialogDescription id="dialog-desc" className="sr-only">
+            {isEditing
+              ? "Ajuste os dados do contrato e salve para aplicar as alterações."
+              : "Preencha os dados do contrato e salve para cadastrá-lo."}
+          </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-6">
@@ -392,7 +419,7 @@ export function ContractModal({ open, onOpenChange, contract, onSuccess }: Contr
                 onValueChange={(value) => setFormData(prev => ({ ...prev, contract_type: value }))}
               >
                 <SelectTrigger id="contract_type">
-                  <SelectValue />
+                  <SelectValue>{CONTRACT_TYPE_LABELS[formData.contract_type] ?? formData.contract_type}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="service">Serviço</SelectItem>
@@ -411,7 +438,7 @@ export function ContractModal({ open, onOpenChange, contract, onSuccess }: Contr
                 onValueChange={(value) => setFormData(prev => ({ ...prev, status: value }))}
               >
                 <SelectTrigger id="status">
-                  <SelectValue />
+                  <SelectValue>{CONTRACT_STATUS_LABELS[formData.status] ?? formData.status}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="draft">Rascunho</SelectItem>
@@ -506,7 +533,7 @@ export function ContractModal({ open, onOpenChange, contract, onSuccess }: Contr
                 onValueChange={(value) => setFormData(prev => ({ ...prev, renewal_type: value }))}
               >
                 <SelectTrigger id="renewal_type">
-                  <SelectValue />
+                  <SelectValue>{RENEWAL_TYPE_LABELS[formData.renewal_type] ?? formData.renewal_type}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="manual">Manual</SelectItem>

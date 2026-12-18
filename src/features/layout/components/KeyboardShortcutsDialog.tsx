@@ -28,6 +28,7 @@ export function KeyboardShortcutsDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-2xl max-h-[80vh] overflow-y-auto">
+          <p id="dialog-desc" className="sr-only">Atalhos de teclado disponíveis.</p>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <Keyboard className="w-5 h-5" />

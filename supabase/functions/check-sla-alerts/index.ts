@@ -4,6 +4,14 @@ import { EdgeLogger } from "../_shared/logger.ts";
 import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
 import { detectConsecutiveFailures } from "./failures.ts";
 import { insertNotification } from "../_shared/notifications.ts";
+import {
+  carregarDestinatariosPorPapel,
+  destinatariosDoTenant,
+} from "../_shared/destinatariosPorPapel.ts";
+import { cobrarPrazoDosFornecedores } from "./prazoFornecedor.ts";
+
+/** Papeis que recebem aviso de pagamento vencido. */
+const PAPEIS_PAGAMENTO = ["admin", "finance"] as const;
 
 // A edge importa a lib flutuante (@2): `ReturnType<typeof createClient>` resolve
 // para uma instanciacao diferente do client real. `Db` documenta o contrato
@@ -19,6 +27,12 @@ interface AlertResult {
   integration_failures_detected: number;
   notifications_sent: number;
   notifications_skipped: number;
+  prazo_pedidos_em_risco: number;
+  prazo_cobrancas: number;
+  prazo_grupos: number;
+  prazo_fornecedores: number;
+  prazo_sem_comprador: number;
+  prazo_sem_contato: number;
 }
 
 async function insertIfNotDuplicate(
@@ -129,6 +143,12 @@ Deno.serve(async (req) => {
       integration_failures_detected: 0,
       notifications_sent: 0,
       notifications_skipped: 0,
+      prazo_pedidos_em_risco: 0,
+      prazo_cobrancas: 0,
+      prazo_grupos: 0,
+      prazo_fornecedores: 0,
+      prazo_sem_comprador: 0,
+      prazo_sem_contato: 0,
     };
 
     // 1. Check for orders with SLA warnings (2 days or less)
@@ -249,15 +269,19 @@ Deno.serve(async (req) => {
       result.overdue_payments = overduePayments?.length || 0;
       logger.info(`Found ${result.overdue_payments} overdue payments`);
 
-      const { data: financeUsers } = await supabase
-        .from('user_roles')
-        .select('user_id')
-        .in('role', ['admin', 'finance']);
-
-      const financeIds = [...new Set((financeUsers || []).map(u => u.user_id))];
+      // `user_roles` nao tem tenant: `.in('role', ['admin','finance'])` devolve o
+      // financeiro de TODAS as empresas, e o laco abaixo notificava cada pagamento
+      // vencido a essa lista inteira. Estampar `tenant_id: payment.tenant_id` na
+      // linha nao resolvia -- o `user_id` que recebe continuava sendo de outra
+      // empresa. Com um segundo cliente na base, o financeiro de um veria o
+      // vencimento do outro. O tenant de cada destinatario vem do proprio perfil.
+      const destinatariosFinanceiro = await carregarDestinatariosPorPapel(
+        supabase,
+        PAPEIS_PAGAMENTO,
+      );
 
       for (const payment of overduePayments || []) {
-        for (const userId of financeIds) {
+        for (const userId of destinatariosDoTenant(destinatariosFinanceiro, payment.tenant_id)) {
           const sent = await insertIfNotDuplicate(supabase, {
             user_id: userId,
             tenant_id: payment.tenant_id,
@@ -306,6 +330,14 @@ Deno.serve(async (req) => {
       }
       logger.warn('Integration failures detected', { failures: integrationFailures });
     }
+
+    // 6. Cobranca de prazo do fornecedor (tarefa [28] da coordenacao): pedido em
+    // risco vira aviso ao comprador, mensagem no grupo de compras e, quando o
+    // cadastro do fornecedor tem telefone, cobranca direta pelo Zapp. A
+    // notificacao ao comprador e a trava: o mesmo pedido nao e cobrado duas
+    // vezes dentro da janela.
+    const prazo = await cobrarPrazoDosFornecedores({ supabase, logger, agora: now });
+    Object.assign(result, prazo);
 
     logger.info('Alert check complete', { result });
 

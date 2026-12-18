@@ -41,6 +41,20 @@ export interface CotacaoFilters {
   pageSize?: number;
 }
 
+/**
+ * `pedidos.cotacao_id` e FK NO ACTION para `cotacoes`: excluir cotacao que ja
+ * virou pedido volta 23503 com o texto cru do Postgres. Rede de seguranca da
+ * tela, que ja desabilita Excluir quando enxerga o pedido.
+ */
+export function mensagemExclusaoCotacaoComPedido(error: unknown): string | null {
+  if (!error || typeof error !== 'object') return null;
+  const { code, message, details } = error as { code?: string; message?: string; details?: string };
+  if (code !== '23503') return null;
+  const texto = `${message ?? ''} ${details ?? ''}`;
+  if (!texto.includes('pedidos')) return null;
+  return 'Esta cotação não pode ser excluída porque já existe pedido ligado a ela: o preço está congelado no pedido. Cancele ou trate o pedido antes.';
+}
+
 async function fetchCotacoesData(userId: string | undefined, organizationId: string | null | undefined, filters?: CotacaoFilters) {
   if (!userId || !organizationId) return { data: [] as Cotacao[], totalCount: 0 };
 
@@ -55,6 +69,7 @@ async function fetchCotacoesData(userId: string | undefined, organizationId: str
       valor_unitario, quantidade, valor_total, valor_frete, desconto_percentual,
       prazo_entrega, validade_proposta, condicao_pagamento, observacoes,
       selecionada, justificativa_selecao, score_total, score_preco, score_prazo, score_qualidade,
+      currency, moeda, taxa_conversao,
       organization_id, tenant_id, created_at, updated_at,
       last_follow_up_at, follow_up_status,
       fornecedor:fornecedores(id, razao_social, nome_fantasia),
@@ -173,6 +188,13 @@ export function useCotacoes(filters?: CotacaoFilters) {
   const selectCotacao = useCallback(async (id: string, justificativa?: string) => {
     try {
       const cotacao = cotacoes.find(c => c.id === id);
+      // O cron check-expiry-alerts marca 'expirada' quando a validade vence e o
+      // banco nao deixa sair desse status: aprovar o preco vencido falharia no
+      // trigger depois de desmarcar a vencedora anterior.
+      if (cotacao?.status === 'expirada') {
+        toast.error('Cotação expirada: renove a validade com o fornecedor antes de selecionar.');
+        return false;
+      }
       logger.info('Selecionando cotação vencedora', { cotacaoId: id, solicitacaoId: cotacao?.solicitacao_id });
       if (cotacao?.solicitacao_id) {
         const { error: erroLimpeza } = await supabase.from('cotacoes').update({ selecionada: false }).eq('solicitacao_id', cotacao.solicitacao_id);
@@ -237,6 +259,129 @@ export function useCotacoes(filters?: CotacaoFilters) {
     }
   }, [cotacoes, invalidate]);
 
+  /**
+   * Recusa a proposta. `validate_cotacao_status_transition` so admite
+   * 'pendente'/'analisando' -> 'rejeitada', e de 'rejeitada' o unico destino e
+   * 'pendente': por isso a tela bloqueia o botao fora desses estados em vez de
+   * deixar o trigger estourar.
+   */
+  const rejectCotacao = useCallback(async (id: string, motivo: string) => {
+    const texto = motivo.trim();
+    if (!texto) {
+      toast.error('Informe o motivo da recusa: ele fica no histórico da compra.');
+      return false;
+    }
+    try {
+      const cotacao = cotacoes.find(c => c.id === id);
+      logger.info('Recusando cotação', { cotacaoId: id, solicitacaoId: cotacao?.solicitacao_id });
+      const { data: recusadas, error } = await supabase.from('cotacoes').update({
+        status: 'rejeitada',
+        selecionada: false,
+        justificativa_selecao: texto,
+      }).eq('id', id).select('id');
+      if (error) {
+        logger.error('Erro ao recusar cotação', { error, cotacaoId: id });
+        throw error;
+      }
+      if (!recusadas || recusadas.length === 0) {
+        logger.error('Cotacao nao recusada: 0 linhas afetadas', { cotacaoId: id });
+        toast.error('Nada foi gravado: cotação inexistente ou sem permissão.');
+        return false;
+      }
+      await auditHelpers.logReject(
+        'cotacao',
+        id,
+        `Cotação recusada na solicitação ${cotacao?.solicitacao?.numero ?? 's/n'}`,
+        { cotacao_id: id, motivo: texto },
+      );
+      toast.success('Proposta recusada. O motivo ficou no histórico.');
+      invalidate();
+      return true;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      logger.error('Erro fatal ao recusar cotação', { error: msg, cotacaoId: id });
+      toast.error('Erro ao recusar: ' + msg);
+      return false;
+    }
+  }, [cotacoes, invalidate]);
+
+  /**
+   * Marca a proposta como 'analisando'. `validate_cotacao_status_transition` so
+   * admite 'pendente' -> 'analisando', e nao ha volta para 'pendente': por isso
+   * a tela confirma antes e bloqueia o botao fora de 'pendente'.
+   *
+   * Este status existia no CHECK, no trigger, no indice `idx_cotacoes_dashboard`
+   * e no badge da barra lateral (`STATUS_COTACAO_PENDENTE`), mas nenhuma tela
+   * conseguia grava-lo: a cotacao em estudo ficava indistinguivel da intocada.
+   */
+  const marcarEmAnalise = useCallback(async (id: string) => {
+    try {
+      const cotacao = cotacoes.find(c => c.id === id);
+      logger.info('Marcando cotação em análise', { cotacaoId: id, solicitacaoId: cotacao?.solicitacao_id });
+      const { data: marcadas, error } = await supabase.from('cotacoes').update({
+        status: 'analisando',
+      }).eq('id', id).select('id');
+      if (error) {
+        logger.error('Erro ao marcar cotação em análise', { error, cotacaoId: id });
+        throw error;
+      }
+      if (!marcadas || marcadas.length === 0) {
+        logger.error('Cotacao nao marcada em analise: 0 linhas afetadas', { cotacaoId: id });
+        toast.error('Nada foi gravado: cotação inexistente ou sem permissão.');
+        return false;
+      }
+      await auditHelpers.logUpdate(
+        'cotacao',
+        id,
+        `Cotação entrou em análise na solicitação ${cotacao?.solicitacao?.numero ?? 's/n'}`,
+        { status: 'pendente' },
+        { status: 'analisando' },
+      );
+      toast.success('Proposta marcada como em análise.');
+      invalidate();
+      return true;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      logger.error('Erro fatal ao marcar cotação em análise', { error: msg, cotacaoId: id });
+      toast.error('Erro ao marcar em análise: ' + msg);
+      return false;
+    }
+  }, [cotacoes, invalidate]);
+
+  /** Volta a cotacao recusada para 'pendente' — a unica saida que o trigger admite. */
+  const reopenCotacao = useCallback(async (id: string) => {
+    try {
+      logger.info('Reabrindo cotação recusada', { cotacaoId: id });
+      const { data: reabertas, error } = await supabase.from('cotacoes').update({
+        status: 'pendente',
+      }).eq('id', id).select('id');
+      if (error) {
+        logger.error('Erro ao reabrir cotação', { error, cotacaoId: id });
+        throw error;
+      }
+      if (!reabertas || reabertas.length === 0) {
+        logger.error('Cotacao nao reaberta: 0 linhas afetadas', { cotacaoId: id });
+        toast.error('Nada foi gravado: cotação inexistente ou sem permissão.');
+        return false;
+      }
+      await auditHelpers.logUpdate(
+        'cotacao',
+        id,
+        'Cotação recusada voltou para pendente',
+        { status: 'rejeitada' },
+        { status: 'pendente' },
+      );
+      toast.success('Cotação reaberta: voltou para a comparação.');
+      invalidate();
+      return true;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      logger.error('Erro fatal ao reabrir cotação', { error: msg, cotacaoId: id });
+      toast.error('Erro ao reabrir: ' + msg);
+      return false;
+    }
+  }, [invalidate]);
+
   const deleteCotacao = useCallback(async (id: string) => {
     try {
       const { data: excluidas, error } = await supabase.from('cotacoes').delete().eq('id', id).select('id');
@@ -256,7 +401,7 @@ export function useCotacoes(filters?: CotacaoFilters) {
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       logger.error('Erro fatal ao excluir cotação', { error: msg, cotacaoId: id });
-      toast.error('Erro ao excluir: ' + msg);
+      toast.error(mensagemExclusaoCotacaoComPedido(err) ?? 'Erro ao excluir: ' + msg);
       return false;
     }
   }, [invalidate]);
@@ -269,6 +414,6 @@ export function useCotacoes(filters?: CotacaoFilters) {
 
   return {
     cotacoes, totalCount, loading: isLoading, error: error?.message || null,
-    refetch, createCotacao, updateCotacao, selectCotacao, deleteCotacao,
+    refetch, createCotacao, updateCotacao, selectCotacao, rejectCotacao, reopenCotacao, marcarEmAnalise, deleteCotacao,
   };
 }

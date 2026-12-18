@@ -1,23 +1,44 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { memo } from "react";
+import { memo, useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  ArrowLeft, 
-  Gavel, 
-  FileText, 
-  Users, 
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
+import {
+  ArrowLeft,
+  Gavel,
+  FileText,
   ClipboardList,
-  MessageSquare,
   AlertCircle,
   CheckCircle2,
   Clock,
   ArrowRight,
-  Brain
+  Brain,
+  PlayCircle,
+  Trophy,
+  Search,
+  UserPlus,
 } from "lucide-react";
 import { useSourcingEventDetails } from "@/hooks/useLicitacoes";
+import { QuestionarioRFxTab } from "@/pages/sourcing/QuestionarioRFxTab";
+import {
+  podeTransicionar,
+  TRANSICOES_SOURCING,
+  useSourcingWorkflow,
+  useFornecedoresParaConvite,
+  type SourcingStatus,
+} from "@/hooks/useSourcingWorkflow";
+import { RegistrarPropostaDialog } from "./RegistrarPropostaDialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 
@@ -25,6 +46,17 @@ const RFxDetails = memo(() => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { event, loadingEvent } = useSourcingEventDetails(id || null);
+  const { alterarStatus, adjudicar, registrarProposta, removerConvite, convidarFornecedor } = useSourcingWorkflow(id || null);
+  const [conviteProposta, setConviteProposta] = useState<string | null>(null);
+  const [conviteRemover, setConviteRemover] = useState<{ invitationId: string; razaoSocial: string } | null>(null);
+  const [convidarAberto, setConvidarAberto] = useState(false);
+  const [buscaFornecedor, setBuscaFornecedor] = useState("");
+  const { data: fornecedoresConvidaveis } = useFornecedoresParaConvite(event?.category_id ?? null);
+  const [aba, setAba] = useState("overview");
+  const [cancelamentoAberto, setCancelamentoAberto] = useState(false);
+  const [adjudicacaoAberta, setAdjudicacaoAberta] = useState(false);
+  const [respostaVencedora, setRespostaVencedora] = useState<string | null>(null);
+  const [justificativa, setJustificativa] = useState("");
 
   if (loadingEvent) {
     return (
@@ -74,8 +106,33 @@ const RFxDetails = memo(() => {
   };
 
   const responseRate = (event.invitations && event.invitations.length > 0)
-    ? Math.round((event.responses?.length || 0) / (event.invitations?.length || 1) * 100) 
+    ? Math.round((event.responses?.length || 0) / (event.invitations?.length || 1) * 100)
     : 0;
+
+  const status = event.status as SourcingStatus;
+  const respostas = event.responses ?? [];
+  const respostasOrdenadas = [...respostas].sort(
+    (a, b) => (a.total_preco ?? Infinity) - (b.total_preco ?? Infinity),
+  );
+  // A sala de leilao continua acessivel depois do encerramento: o historico de lances
+  // e a prova do que foi ofertado (antes so aparecia em 'in_progress', estado que nada
+  // no app alcancava — J11-28).
+  const salaDisponivel =
+    event.type === 'auction' && ['in_progress', 'evaluation', 'awarded'].includes(status);
+  // Convidados que ainda nao tem proposta (e nao declinaram): sao quem o comprador
+  // pode registrar enquanto o evento esta aberto.
+  const fornecedoresComProposta = new Set(respostas.map((r) => r.fornecedor_id));
+  const convidadosSemProposta = (event.invitations ?? []).filter(
+    (i) => !fornecedoresComProposta.has(i.fornecedor_id) && !i.declined_at && i.status !== 'declined',
+  );
+  const aceitaProposta = ['published', 'in_progress', 'evaluation'].includes(status);
+  const conviteEscolhido = convidadosSemProposta.find((i) => i.id === conviteProposta) ?? null;
+  const fornecedoresJaConvidados = new Set((event.invitations ?? []).map((i) => i.fornecedor_id));
+  const semMaisTransicoes = (TRANSICOES_SOURCING[status] ?? []).length === 0;
+  const respostaEscolhida = respostas.find((r) => r.id === respostaVencedora) ?? null;
+  const valorEscolhido = respostaEscolhida?.total_preco ?? 0;
+  const podeConfirmarAdjudicacao =
+    !!respostaEscolhida && valorEscolhido > 0 && justificativa.trim().length > 0;
 
   return (
     
@@ -92,7 +149,7 @@ const RFxDetails = memo(() => {
             </div>
             <h1 className="text-2xl font-bold mt-1">{event.title}</h1>
           </div>
-          {event.type === 'auction' && event.status === 'in_progress' && (
+          {salaDisponivel && (
             <Button variant="destructive" className="gap-2" onClick={() => navigate(`/sourcing/${id}/auction`)}>
               <Gavel className="w-4 h-4" />
               Ver Sala de Leilão
@@ -102,7 +159,7 @@ const RFxDetails = memo(() => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <Tabs defaultValue="overview">
+            <Tabs value={aba} onValueChange={setAba}>
               <TabsList className="w-full justify-start border-b rounded-none h-auto p-0 bg-transparent">
                 <TabsTrigger value="overview" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2">Visão Geral</TabsTrigger>
                 <TabsTrigger value="items" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2">Itens e Lotes</TabsTrigger>
@@ -110,7 +167,8 @@ const RFxDetails = memo(() => {
                   Respostas
                   <Badge variant="secondary" className="ml-2">{event.responses?.length || 0}</Badge>
                 </TabsTrigger>
-                <TabsTrigger value="history" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2">Histórico</TabsTrigger>
+                <TabsTrigger value="questionario" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2">Questionário</TabsTrigger>
+                <TabsTrigger value="comparativo" className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary data-[state=active]:bg-transparent px-4 py-2">Comparativo</TabsTrigger>
               </TabsList>
 
               <TabsContent value="overview" className="mt-6 space-y-6">
@@ -207,7 +265,13 @@ const RFxDetails = memo(() => {
                               <span className="text-[10px] text-muted-foreground block uppercase font-bold">Score</span>
                               <Badge>{resp.total_score?.toFixed(1) || '0.0'}</Badge>
                             </div>
-                            <Button variant="ghost" size="sm">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="gap-1 text-xs"
+                              onClick={() => setAba('comparativo')}
+                            >
+                              Comparar
                               <ArrowRight className="w-4 h-4" />
                             </Button>
                           </div>
@@ -219,7 +283,106 @@ const RFxDetails = memo(() => {
                       <p className="text-muted-foreground">Aguardando as primeiras propostas dos fornecedores convidados.</p>
                     </div>
                   )}
+
+                  {aceitaProposta && (
+                    <div className="flex justify-end">
+                      <Button variant="outline" size="sm" className="gap-1" onClick={() => setConvidarAberto(true)}>
+                        <UserPlus className="w-4 h-4" />
+                        Convidar fornecedor
+                      </Button>
+                    </div>
+                  )}
+
+                  {aceitaProposta && convidadosSemProposta.length > 0 && (
+                    <Card className="p-4 space-y-3">
+                      <h4 className="font-semibold text-sm">Convidados sem proposta</h4>
+                      {convidadosSemProposta.map((inv) => (
+                        <div key={inv.id} className="flex items-center justify-between gap-4">
+                          <div>
+                            <p className="text-sm font-medium">
+                              {inv.fornecedor?.razao_social || 'Fornecedor sem cadastro'}
+                            </p>
+                            <p className="text-xs text-muted-foreground">{inv.email_contato}</p>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => setConviteProposta(inv.id)}
+                            >
+                              Registrar proposta
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="text-destructive hover:text-destructive"
+                              onClick={() =>
+                                setConviteRemover({
+                                  invitationId: inv.id,
+                                  razaoSocial: inv.fornecedor?.razao_social || 'Fornecedor sem cadastro',
+                                })
+                              }
+                            >
+                              Remover
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </Card>
+                  )}
                 </div>
+              </TabsContent>
+
+              {/* `sourcing_event_questions` tinha RLS de escrita e nenhuma tela:
+                  o questionario tecnico so nascia por SQL direto no banco. */}
+              <TabsContent value="questionario" className="mt-6">
+                <QuestionarioRFxTab eventId={id || null} />
+              </TabsContent>
+
+              <TabsContent value="comparativo" className="mt-6">
+                {respostasOrdenadas.length > 0 ? (
+                  <Card className="p-0 overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead className="bg-muted/50 text-left">
+                        <tr>
+                          <th className="px-4 py-3 font-semibold">#</th>
+                          <th className="px-4 py-3 font-semibold">Fornecedor</th>
+                          <th className="px-4 py-3 font-semibold text-right">Valor Total</th>
+                          <th className="px-4 py-3 font-semibold text-right">vs Melhor</th>
+                          <th className="px-4 py-3 font-semibold text-right">Score</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {respostasOrdenadas.map((resp, i) => {
+                          const melhor = respostasOrdenadas[0].total_preco ?? 0;
+                          const valor = resp.total_preco ?? 0;
+                          const delta = melhor > 0 && valor > 0 ? ((valor - melhor) / melhor) * 100 : null;
+                          return (
+                            <tr key={resp.id} className="border-t">
+                              <td className="px-4 py-3">{i + 1}</td>
+                              <td className="px-4 py-3 font-medium">{resp.fornecedor?.razao_social || '-'}</td>
+                              <td className="px-4 py-3 text-right font-mono">
+                                {valor > 0
+                                  ? valor.toLocaleString('pt-BR', { style: 'currency', currency: event.currency })
+                                  : 'Sem valor informado'}
+                              </td>
+                              <td className="px-4 py-3 text-right">
+                                {delta === null ? '-' : delta === 0 ? 'Melhor oferta' : `+${delta.toFixed(1)}%`}
+                              </td>
+                              <td className="px-4 py-3 text-right">{resp.total_score?.toFixed(1) ?? '-'}</td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </Card>
+                ) : (
+                  <div className="text-center py-12 bg-muted/30 border-2 border-dashed rounded-lg">
+                    <p className="text-muted-foreground">
+                      Nenhuma proposta recebida: não há o que comparar ainda.
+                    </p>
+                  </div>
+                )}
               </TabsContent>
             </Tabs>
           </div>
@@ -252,18 +415,71 @@ const RFxDetails = memo(() => {
             <Card className="p-6">
               <h3 className="font-semibold mb-4">Ações</h3>
               <div className="space-y-2">
-                <Button className="w-full justify-start gap-2" variant="outline">
-                  <Users className="w-4 h-4" />
-                  Gerenciar Convites
-                </Button>
-                <Button className="w-full justify-start gap-2" variant="outline">
-                  <MessageSquare className="w-4 h-4" />
-                  Chat com Fornecedores
-                </Button>
-                <Button className="w-full justify-start gap-2 text-destructive hover:bg-destructive/10" variant="ghost">
-                  <AlertCircle className="w-4 h-4" />
-                  Cancelar Evento
-                </Button>
+                {podeTransicionar(status, 'published') && (
+                  <Button
+                    className="w-full justify-start gap-2"
+                    variant="outline"
+                    disabled={alterarStatus.isPending}
+                    onClick={() => alterarStatus.mutate({ de: status, para: 'published' })}
+                  >
+                    <FileText className="w-4 h-4" />
+                    Publicar Evento
+                  </Button>
+                )}
+                {podeTransicionar(status, 'in_progress') && (
+                  <Button
+                    className="w-full justify-start gap-2"
+                    variant="outline"
+                    disabled={alterarStatus.isPending}
+                    onClick={() => alterarStatus.mutate({ de: status, para: 'in_progress' })}
+                  >
+                    <PlayCircle className="w-4 h-4" />
+                    {event.type === 'auction' ? 'Abrir Sala de Leilão' : 'Iniciar Recebimento'}
+                  </Button>
+                )}
+                {podeTransicionar(status, 'evaluation') && (
+                  <Button
+                    className="w-full justify-start gap-2"
+                    variant="outline"
+                    disabled={alterarStatus.isPending}
+                    onClick={() => alterarStatus.mutate({ de: status, para: 'evaluation' })}
+                  >
+                    <ClipboardList className="w-4 h-4" />
+                    Encerrar e Avaliar
+                  </Button>
+                )}
+                {podeTransicionar(status, 'awarded') && (
+                  <Button
+                    className="w-full justify-start gap-2"
+                    variant="outline"
+                    disabled={respostas.length === 0}
+                    title={
+                      respostas.length === 0
+                        ? 'Nenhuma proposta recebida: não há vencedor para adjudicar'
+                        : undefined
+                    }
+                    onClick={() => setAdjudicacaoAberta(true)}
+                  >
+                    <Trophy className="w-4 h-4" />
+                    Adjudicar Vencedor
+                  </Button>
+                )}
+                {podeTransicionar(status, 'cancelled') && (
+                  <Button
+                    className="w-full justify-start gap-2 text-destructive hover:bg-destructive/10"
+                    variant="ghost"
+                    disabled={alterarStatus.isPending}
+                    onClick={() => setCancelamentoAberto(true)}
+                  >
+                    <AlertCircle className="w-4 h-4" />
+                    Cancelar Evento
+                  </Button>
+                )}
+                {semMaisTransicoes && (
+                  <p className="text-sm text-muted-foreground">
+                    Evento {getStatusLabel(status).toLowerCase()}: não há mais ações de fluxo disponíveis.
+                  </p>
+                )}
               </div>
             </Card>
 
@@ -304,18 +520,255 @@ const RFxDetails = memo(() => {
                       : "Aguardando propostas para realizar análise comparativa de Lead Time e Preço."}
                   </p>
                 </div>
-                <Button className="w-full gap-2 bg-violet-600 hover:bg-violet-700 h-9 text-xs">
-                  Gerar Tabela Comparativa Automática
-                </Button>
-                <Button variant="outline" className="w-full gap-2 h-9 text-xs">
-                  Cobrar Fornecedores Pendentes (WhatsApp)
+                <Button
+                  className="w-full gap-2 bg-violet-600 hover:bg-violet-700 h-9 text-xs"
+                  onClick={() => setAba('comparativo')}
+                >
+                  Ver Comparativo de Propostas
                 </Button>
               </div>
             </Card>
           </div>
         </div>
+
+        <RegistrarPropostaDialog
+          key={conviteProposta ?? 'fechado'}
+          open={!!conviteEscolhido}
+          onOpenChange={(aberto) => !aberto && setConviteProposta(null)}
+          convite={
+            conviteEscolhido
+              ? {
+                  id: conviteEscolhido.id,
+                  fornecedor_id: conviteEscolhido.fornecedor_id,
+                  razao_social: conviteEscolhido.fornecedor?.razao_social || 'Fornecedor sem cadastro',
+                }
+              : null
+          }
+          lotes={event.lots ?? []}
+          currency={event.currency}
+          pending={registrarProposta.isPending}
+          onSubmit={(input) =>
+            registrarProposta.mutate(input, { onSuccess: () => setConviteProposta(null) })
+          }
+        />
+
+        <Dialog open={!!conviteRemover} onOpenChange={(aberto) => !aberto && setConviteRemover(null)}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Remover convite de {conviteRemover?.razaoSocial}?</DialogTitle>
+              <DialogDescription>
+                O fornecedor deixa de contar como convidado deste evento e não pode mais enviar
+                proposta. Dá para convidar de novo em "Convidar fornecedor" se for engano.
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setConviteRemover(null)}>
+                Manter convite
+              </Button>
+              <Button
+                variant="destructive"
+                disabled={removerConvite.isPending}
+                onClick={() =>
+                  conviteRemover &&
+                  removerConvite.mutate(conviteRemover, { onSuccess: () => setConviteRemover(null) })
+                }
+              >
+                {removerConvite.isPending ? 'Removendo...' : 'Remover convite'}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog
+          open={convidarAberto}
+          onOpenChange={(aberto) => {
+            setConvidarAberto(aberto);
+            if (!aberto) setBuscaFornecedor("");
+          }}
+        >
+          <DialogContent className="max-w-lg">
+            <DialogHeader>
+              <DialogTitle>Convidar fornecedor</DialogTitle>
+              <DialogDescription>
+                Só aparecem fornecedores com e-mail cadastrado e que ainda não foram convidados.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+              <Input
+                placeholder="Buscar por razão social..."
+                className="pl-9"
+                value={buscaFornecedor}
+                onChange={(e) => setBuscaFornecedor(e.target.value)}
+              />
+            </div>
+            <div className="max-h-80 overflow-y-auto space-y-2">
+              {(fornecedoresConvidaveis ?? [])
+                .filter((f) => !fornecedoresJaConvidados.has(f.id))
+                .filter((f) =>
+                  (f.razao_social || f.nome_fantasia || '')
+                    .toLowerCase()
+                    .includes(buscaFornecedor.toLowerCase()),
+                )
+                .map((f) => {
+                  const semEmail = !f.email;
+                  return (
+                    <button
+                      key={f.id}
+                      type="button"
+                      disabled={semEmail || convidarFornecedor.isPending}
+                      title={semEmail ? 'Fornecedor sem e-mail cadastrado' : undefined}
+                      onClick={() =>
+                        !semEmail &&
+                        convidarFornecedor.mutate(
+                          {
+                            fornecedorId: f.id,
+                            email: f.email as string,
+                            razaoSocial: f.razao_social || f.nome_fantasia || 'Fornecedor sem cadastro',
+                          },
+                          { onSuccess: () => setConvidarAberto(false) },
+                        )
+                      }
+                      className="w-full flex items-center justify-between gap-2 text-left p-3 rounded-lg border hover:bg-muted/50 disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      <div>
+                        <p className="text-sm font-medium">{f.razao_social || f.nome_fantasia}</p>
+                        {semEmail && <p className="text-xs text-destructive">Sem e-mail cadastrado</p>}
+                      </div>
+                    </button>
+                  );
+                })}
+              {(fornecedoresConvidaveis ?? []).filter((f) => !fornecedoresJaConvidados.has(f.id)).length === 0 && (
+                <p className="text-sm text-muted-foreground text-center py-6">
+                  Nenhum fornecedor disponível para convidar.
+                </p>
+              )}
+            </div>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setConvidarAberto(false)}>
+                Fechar
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={cancelamentoAberto} onOpenChange={setCancelamentoAberto}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Cancelar evento {event.numero}?</DialogTitle>
+              <DialogDescription>
+                O evento passa para "Cancelado" e sai do fluxo: não é possível reabrir, receber
+                propostas nem adjudicar depois disso.
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setCancelamentoAberto(false)}>
+                Manter evento
+              </Button>
+              <Button
+                variant="destructive"
+                disabled={alterarStatus.isPending}
+                onClick={() =>
+                  alterarStatus.mutate(
+                    { de: status, para: 'cancelled' },
+                    { onSuccess: () => setCancelamentoAberto(false) },
+                  )
+                }
+              >
+                {alterarStatus.isPending ? 'Cancelando...' : 'Confirmar cancelamento'}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={adjudicacaoAberta} onOpenChange={setAdjudicacaoAberta}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Adjudicar evento {event.numero}</DialogTitle>
+              <DialogDescription>
+                Escolha a proposta vencedora e justifique a escolha. A adjudicação é gravada em
+                sourcing_awards e o evento passa para "Adjudicado".
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="space-y-4">
+              <div className="space-y-2 max-h-56 overflow-y-auto">
+                {respostasOrdenadas.map((resp) => {
+                  const valor = resp.total_preco ?? 0;
+                  const selecionada = respostaVencedora === resp.id;
+                  return (
+                    <button
+                      key={resp.id}
+                      type="button"
+                      disabled={valor <= 0}
+                      title={valor <= 0 ? 'Proposta sem valor total: não é possível adjudicar' : undefined}
+                      onClick={() => setRespostaVencedora(resp.id)}
+                      className={`w-full text-left p-3 rounded-lg border transition-colors disabled:opacity-50 disabled:cursor-not-allowed ${
+                        selecionada ? 'border-primary bg-primary/5' : 'hover:bg-muted/50'
+                      }`}
+                    >
+                      <span className="block text-sm font-medium">
+                        {resp.fornecedor?.razao_social || 'Fornecedor sem cadastro'}
+                      </span>
+                      <span className="block text-xs text-muted-foreground">
+                        {valor > 0
+                          ? valor.toLocaleString('pt-BR', { style: 'currency', currency: event.currency })
+                          : 'Sem valor total informado'}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="space-y-1">
+                <label htmlFor="justificativa-adjudicacao" className="text-sm font-medium">
+                  Justificativa (obrigatória)
+                </label>
+                <Textarea
+                  id="justificativa-adjudicacao"
+                  value={justificativa}
+                  onChange={(e) => setJustificativa(e.target.value)}
+                  placeholder="Por que esta proposta venceu?"
+                />
+              </div>
+            </div>
+
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setAdjudicacaoAberta(false)}>
+                Voltar
+              </Button>
+              <Button
+                disabled={!podeConfirmarAdjudicacao || adjudicar.isPending}
+                onClick={() =>
+                  respostaEscolhida &&
+                  adjudicar.mutate(
+                    {
+                      responseId: respostaEscolhida.id,
+                      fornecedorId: respostaEscolhida.fornecedor_id,
+                      valor: valorEscolhido,
+                      justificativa,
+                      savingEstimado:
+                        event.budget_estimate != null
+                          ? event.budget_estimate - valorEscolhido
+                          : null,
+                    },
+                    {
+                      onSuccess: () => {
+                        setAdjudicacaoAberta(false);
+                        setRespostaVencedora(null);
+                        setJustificativa('');
+                      },
+                    },
+                  )
+                }
+              >
+                {adjudicar.isPending ? 'Adjudicando...' : 'Confirmar adjudicação'}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
-    
+
   );
 });
 

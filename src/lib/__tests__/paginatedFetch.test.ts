@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { fetchAllRows } from '../paginatedFetch';
+import { fetchAllRows, resultadoFoiLimitado } from '../paginatedFetch';
 
 // ─── paginatedFetch ───────────────────────────────────────────────────────────
 

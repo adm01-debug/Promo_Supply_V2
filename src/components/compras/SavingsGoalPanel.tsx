@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo } from "react";
-import { logger } from '@/lib/logger';
+import { useState, useMemo } from "react";
+import { toast } from "@/lib/feedbackToast";
 import { 
   Target, 
   Settings, 
@@ -26,8 +26,9 @@ import {
   AlertTitle,
 } from "@/components/ui/alert";
 import { cn, formatCurrency } from '@/lib/utils';
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/features/auth";
 
 interface SavingsGoalConfig {
   metaMensal: number;
@@ -39,24 +40,41 @@ const DEFAULT_CONFIG: SavingsGoalConfig = {
   alertaPercentual: 70,
 };
 
-const STORAGE_KEY = "savings-goal-config";
-
 export const SavingsGoalPanel = () => {
-  const [config, setConfig] = useState<SavingsGoalConfig>(DEFAULT_CONFIG);
+  const { tenantId } = useAuth();
+  const queryClient = useQueryClient();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [tempConfig, setTempConfig] = useState<SavingsGoalConfig>(DEFAULT_CONFIG);
+  const [salvando, setSalvando] = useState(false);
   const [alertDismissed, setAlertDismissed] = useState(false);
 
-  useEffect(() => {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
-      try {
-        setConfig(JSON.parse(saved));
-      } catch (e) {
-        logger.error('Failed to parse savings goal config', { error: e });
-      }
-    }
-  }, []);
+  // Meta da empresa, gravada em tenants.settings.savings_goal (validada pela RPC set_savings_goal).
+  const { data: config = DEFAULT_CONFIG, error: erroMeta } = useQuery({
+    queryKey: ['savings-goal-config', tenantId],
+    enabled: Boolean(tenantId),
+    queryFn: async (): Promise<SavingsGoalConfig> => {
+      // A RPC set_savings_goal é SECURITY DEFINER com trava de tenant, então tem
+      // que existir um par de leitura com a mesma trava. Ainda não existe: sem ele
+      // o cargo precisa de SELECT em tenants, que hoje é restrito — por isso a meta
+      // pode não carregar.
+      const { data, error } = await supabase
+        .from('tenants')
+        .select('settings')
+        .eq('id', tenantId as string)
+        .maybeSingle();
+      if (error) throw error;
+      // A RPC grava as chaves em snake_case.
+      const goal = (data?.settings as { savings_goal?: { meta_mensal?: number; alerta_percentual?: number } } | null)?.savings_goal;
+      if (!goal) return DEFAULT_CONFIG;
+      return {
+        metaMensal: Number(goal.meta_mensal ?? DEFAULT_CONFIG.metaMensal),
+        alertaPercentual: Number(goal.alerta_percentual ?? DEFAULT_CONFIG.alertaPercentual),
+      };
+    },
+    staleTime: 60_000,
+  });
+
+  const metaIndisponivel = Boolean(tenantId) && Boolean(erroMeta);
 
   // Real data from Supabase
   const { data: solicitacoes } = useQuery({
@@ -95,11 +113,37 @@ export const SavingsGoalPanel = () => {
     setSettingsOpen(true);
   };
 
+  const salvarMeta = useMutation({
+    mutationFn: async (nova: SavingsGoalConfig) => {
+      const { data, error } = await supabase.rpc('set_savings_goal', {
+        p_tenant_id: tenantId as string,
+        p_meta_mensal: nova.metaMensal,
+        p_alerta_percentual: nova.alertaPercentual,
+      });
+      if (error) throw error;
+      return data;
+    },
+    onSuccess: () => {
+      setSettingsOpen(false);
+      setAlertDismissed(false);
+      void queryClient.invalidateQueries({ queryKey: ['savings-goal-config', tenantId] });
+      toast.success('Meta de economia salva para a empresa');
+    },
+    onError: (err: Error) => toast.error(`Não foi possível salvar a meta: ${err.message}`),
+    onSettled: () => setSalvando(false),
+  });
+
   const handleSaveSettings = () => {
-    setConfig(tempConfig);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tempConfig));
-    setSettingsOpen(false);
-    setAlertDismissed(false);
+    if (!tenantId) {
+      toast.error('Empresa não identificada — recarregue a página');
+      return;
+    }
+    if (tempConfig.metaMensal <= 0) {
+      toast.error('Informe uma meta mensal maior que zero');
+      return;
+    }
+    setSalvando(true);
+    salvarMeta.mutate(tempConfig);
   };
 
   const getStatusColor = () => {
@@ -211,13 +255,24 @@ export const SavingsGoalPanel = () => {
 
           <div className="flex items-center gap-2 text-sm text-muted-foreground pt-2">
             <TrendingUp className="w-4 h-4 text-success" />
-            <span>Dados em tempo real do sistema</span>
+            <span>Economia e meta são da empresa: valem para todo o time</span>
           </div>
+
+          {metaIndisponivel && (
+            <Alert variant="destructive" className="mt-3">
+              <AlertTriangle className="h-4 w-4" />
+              <AlertTitle>Meta da empresa não carregou</AlertTitle>
+              <AlertDescription>
+                Os números abaixo usam a meta padrão. Motivo: {erroMeta?.message}
+              </AlertDescription>
+            </Alert>
+          )}
         </div>
       </Card>
 
       <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
         <DialogContent aria-describedby="dialog-desc" className="sm:max-w-md">
+          <p id="dialog-desc" className="sr-only">Metas de economia e o progresso atual.</p>
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <Settings className="w-5 h-5" />
@@ -285,8 +340,8 @@ export const SavingsGoalPanel = () => {
             <Button variant="outline" onClick={() => setSettingsOpen(false)}>
               Cancelar
             </Button>
-            <Button onClick={handleSaveSettings}>
-              Salvar Configuração
+            <Button onClick={handleSaveSettings} disabled={salvando}>
+              {salvando ? 'Salvando...' : 'Salvar Configuração'}
             </Button>
           </DialogFooter>
         </DialogContent>

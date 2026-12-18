@@ -1,12 +1,13 @@
+import { mesDoCliqueNoGrafico } from './drilldownFilter';
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Package, TrendingUp, FileText, Sparkles } from 'lucide-react';
+import { Package, TrendingUp, FileText } from 'lucide-react';
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { type ProductHistory, type PurchaseRecord } from '@/hooks/usePurchaseHistory';
 import { QualityStars, DeliveryBadge, StatusBadge } from './HistoricoHelpers';
-import type { TooltipProps } from 'recharts';
+import type { TooltipContentProps } from 'recharts';
 import type { ValueType, NameType } from 'recharts/types/component/DefaultTooltipContent';
 import { formatCurrency, formatCurrencyCompact } from "@/lib/utils";
 
@@ -16,9 +17,11 @@ interface Props {
   onSelectProduct: (id: string) => void;
   selectedProduct: ProductHistory | undefined;
   productPurchases: PurchaseRecord[];
+  /** Abre o detalhamento do mes clicado no grafico de evolucao de preco. */
+  onDrilldownMonth?: (mesArquivo: string, productId: string) => void;
 }
 
-const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
+const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
@@ -34,7 +37,7 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameT
   );
 };
 
-export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSelectProduct, selectedProduct, productPurchases }: Props) => (
+export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSelectProduct, selectedProduct, productPurchases, onDrilldownMonth }: Props) => (
   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <Card className="lg:col-span-1 p-0">
       <div className="p-4 border-b border-border">
@@ -46,7 +49,20 @@ export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSe
           {filteredProducts.length === 0 ? (
             <div className="p-8 text-center text-sm text-muted-foreground">Nenhum produto encontrado</div>
           ) : filteredProducts.map((product) => (
-            <div key={product.id} className={`p-4 cursor-pointer transition-colors hover:bg-accent/50 ${selectedProductId === product.id ? "bg-accent" : ""}`} onClick={() => onSelectProduct(product.id)}>
+            <div
+              key={product.id}
+              role="button"
+              tabIndex={0}
+              aria-label={`Selecionar produto ${product.name}`}
+              className={`p-4 cursor-pointer transition-colors hover:bg-accent/50 ${selectedProductId === product.id ? "bg-accent" : ""}`}
+              onClick={() => onSelectProduct(product.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectProduct(product.id);
+                }
+              }}
+            >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-foreground truncate">{product.name}</p>
@@ -81,24 +97,23 @@ export const HistoricoProdutosTab = ({ filteredProducts, selectedProductId, onSe
             <div className="p-3 rounded-lg bg-success/10"><p className="text-xs text-success">Menor Preço</p><p className="text-lg font-bold text-success">{formatCurrency(selectedProduct.minPrice)}</p></div>
             <div className="p-3 rounded-lg bg-destructive/10"><p className="text-xs text-destructive">Maior Preço</p><p className="text-lg font-bold text-destructive">{formatCurrency(selectedProduct.maxPrice)}</p></div>
             <div className="p-3 rounded-lg bg-muted/50"><p className="text-xs text-muted-foreground">Qtd. Total</p><p className="text-lg font-bold text-foreground">{selectedProduct.totalQuantity.toLocaleString("pt-BR")}</p></div>
-            <div className="p-3 rounded-lg bg-primary/5 border border-primary/10">
-              <p className="text-[10px] text-primary font-bold uppercase">Benchmark IA</p>
-              <div className="flex items-center justify-between">
-                <p className="text-lg font-bold text-primary">{formatCurrency((selectedProduct.avgPrice * 0.95))}</p>
-                <Sparkles className="w-3 h-3 text-primary animate-pulse" />
-              </div>
-            </div>
           </div>
           {selectedProduct.priceHistory.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2"><TrendingUp className="w-4 h-4 text-primary" />Evolução de Preço</h3>
+              <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2"><TrendingUp className="w-4 h-4 text-primary" />Evolução de Preço<span className="text-xs font-normal text-muted-foreground">(clique em um ponto para ver as compras daquele mês)</span></h3>
               <ResponsiveContainer width="100%" height={200}>
-                <LineChart data={selectedProduct.priceHistory}>
+                <LineChart
+                  data={selectedProduct.priceHistory}
+                  onClick={(state) => {
+                    const mes = mesDoCliqueNoGrafico(state);
+                    if (onDrilldownMonth && mes) onDrilldownMonth(mes, selectedProduct.id);
+                  }}
+                >
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
                   <XAxis dataKey="date" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
                   <YAxis tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} tickFormatter={(v) => formatCurrencyCompact(Number(v))} />
                   <Tooltip content={<CustomTooltip />} />
-                  <Line type="monotone" dataKey="price" name="Preço" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4 }} />
+                  <Line type="monotone" dataKey="price" name="Preço" stroke="hsl(var(--primary))" strokeWidth={2} dot={{ r: 4, cursor: 'pointer' }} />
                 </LineChart>
               </ResponsiveContainer>
             </div>

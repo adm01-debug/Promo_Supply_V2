@@ -1,3 +1,4 @@
+import { mesDoCliqueNoGrafico } from './drilldownFilter';
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
@@ -6,7 +7,7 @@ import { Building2, Package, ShoppingCart, XCircle, BarChart3, FileText } from '
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { type SupplierHistory, type PurchaseRecord } from '@/hooks/usePurchaseHistory';
 import { QualityStars, DeliveryBadge, StatusBadge } from './HistoricoHelpers';
-import type { TooltipProps } from 'recharts';
+import type { TooltipContentProps } from 'recharts';
 import type { ValueType, NameType } from 'recharts/types/component/DefaultTooltipContent';
 import { formatCurrency } from "@/lib/utils";
 
@@ -16,9 +17,11 @@ interface Props {
   onSelectSupplier: (id: string) => void;
   selectedSupplier: SupplierHistory | undefined;
   supplierPurchases: PurchaseRecord[];
+  /** Abre o detalhamento do mes clicado no volume mensal. */
+  onDrilldownMonth?: (mesArquivo: string, supplierId: string) => void;
 }
 
-const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
+const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
   if (!active || !payload?.length) return null;
   return (
     <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
@@ -34,7 +37,7 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameT
   );
 };
 
-export const HistoricoFornecedoresTab = ({ filteredSuppliers, selectedSupplierId, onSelectSupplier, selectedSupplier, supplierPurchases }: Props) => (
+export const HistoricoFornecedoresTab = ({ filteredSuppliers, selectedSupplierId, onSelectSupplier, selectedSupplier, supplierPurchases, onDrilldownMonth }: Props) => (
   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <Card className="lg:col-span-1 p-0">
       <div className="p-4 border-b border-border">
@@ -46,7 +49,19 @@ export const HistoricoFornecedoresTab = ({ filteredSuppliers, selectedSupplierId
           {filteredSuppliers.length === 0 ? (
             <div className="p-8 text-center text-sm text-muted-foreground">Nenhum fornecedor encontrado</div>
           ) : filteredSuppliers.map((supplier) => (
-            <div key={supplier.id} className={`p-4 cursor-pointer transition-colors hover:bg-accent/50 ${selectedSupplierId === supplier.id ? "bg-accent" : ""}`} onClick={() => onSelectSupplier(supplier.id)}>
+            <div
+              key={supplier.id}
+              role="button"
+              tabIndex={0}
+              className={`p-4 cursor-pointer transition-colors hover:bg-accent/50 ${selectedSupplierId === supplier.id ? "bg-accent" : ""}`}
+              onClick={() => onSelectSupplier(supplier.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectSupplier(supplier.id);
+                }
+              }}
+            >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-foreground truncate">{supplier.name}</p>
@@ -94,14 +109,20 @@ export const HistoricoFornecedoresTab = ({ filteredSuppliers, selectedSupplierId
           </div>
           {selectedSupplier.monthlyVolume.length > 0 && (
             <div>
-              <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2"><BarChart3 className="w-4 h-4 text-primary" />Volume Mensal</h3>
+              <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2"><BarChart3 className="w-4 h-4 text-primary" />Volume Mensal<span className="text-xs font-normal text-muted-foreground">(clique em uma barra para ver as compras daquele mês)</span></h3>
               <ResponsiveContainer width="100%" height={200}>
-                <BarChart data={selectedSupplier.monthlyVolume}>
+                <BarChart
+                  data={selectedSupplier.monthlyVolume}
+                  onClick={(state) => {
+                    const mes = mesDoCliqueNoGrafico(state);
+                    if (onDrilldownMonth && mes) onDrilldownMonth(mes, selectedSupplier.id);
+                  }}
+                >
                   <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
                   <XAxis dataKey="month" tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
                   <YAxis tick={{ fill: "hsl(var(--muted-foreground))", fontSize: 11 }} />
                   <Tooltip content={<CustomTooltip />} />
-                  <Bar dataKey="value" name="Valor (R$)" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="value" name="Valor (R$)" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} cursor="pointer" />
                 </BarChart>
               </ResponsiveContainer>
             </div>

@@ -6,6 +6,7 @@ import {
   mapPedidoStatus,
   calcularSLA,
   gerarEtapasPipeline,
+  atualizacaoDeStatusAplicada,
 } from '../AcompanhamentoHelpers';
 
 vi.mock('lucide-react', () => ({
@@ -107,8 +108,12 @@ describe('mapPedidoStatus', () => {
     expect(mapPedidoStatus('pendente')).toBe('PEDIDO_GERADO');
   });
 
-  it('maps aprovado to PEDIDO_GERADO', () => {
-    expect(mapPedidoStatus('aprovado')).toBe('PEDIDO_GERADO');
+  // Este teste fixava o defeito: com `aprovado -> PEDIDO_GERADO`, a coluna
+  // "Aguard. Pagamento" (que grava exatamente `aprovado`) nunca retinha o card e o
+  // quadro nao tinha como avancar nenhum pedido -- o banco so aceita
+  // `pendente -> aprovado`. `aprovado` e "aprovado, aguardando pagamento".
+  it('maps aprovado to AGUARDANDO_PAGAMENTO, a coluna que grava esse status', () => {
+    expect(mapPedidoStatus('aprovado')).toBe('AGUARDANDO_PAGAMENTO');
   });
 
   it('maps em_transito to EM_TRANSITO', () => {
@@ -146,6 +151,21 @@ describe('calcularSLA', () => {
     const result = calcularSLA('2024-01-01', 'ENTREGUE');
     expect(result.status).toBe('entregue');
     expect(result.label).toBe('Entregue');
+  });
+
+  // J5-22: sem data de previsao o prazo virava `hoje` e o pedido entrava como
+  // "Vence HOJE", inflando o KPI de criticos.
+  it('pedido sem data de previsao e sem_prazo, nunca critico', () => {
+    for (const vazio of [null, undefined, '']) {
+      const result = calcularSLA(vazio, 'EM_TRANSITO');
+      expect(result.status).toBe('sem_prazo');
+      expect(result.label).toBe('Sem prazo definido');
+      expect(result.diasRestantes).toBe(0);
+    }
+  });
+
+  it('pedido entregue continua entregue mesmo sem data de previsao', () => {
+    expect(calcularSLA(null, 'ENTREGUE').status).toBe('entregue');
   });
 
   it('returns atrasado for past deadline', () => {
@@ -275,5 +295,22 @@ describe('gerarEtapasPipeline', () => {
     const vazio = gerarEtapasPipeline('PEDIDO_GERADO', { emissao: null, solicitacao: '' });
     expect(vazio[0].data).toBeUndefined();
     expect(vazio[2].data).toBe('Agora');
+  });
+});
+
+// ─── atualizacaoDeStatusAplicada (J5-03 / J5-12) ──────────────────────────────
+
+describe('atualizacaoDeStatusAplicada', () => {
+  it('update barrado por RLS volta sem erro e sem linha: nao e sucesso', () => {
+    expect(atualizacaoDeStatusAplicada({ data: null, error: null })).toBe(false);
+  });
+
+  it('pedido inexistente (0 linhas) nao e sucesso', () => {
+    expect(atualizacaoDeStatusAplicada({ data: null, error: null })).toBe(false);
+  });
+
+  it('linha gravada e sucesso; erro nunca e sucesso', () => {
+    expect(atualizacaoDeStatusAplicada({ data: { id: 'p1' }, error: null })).toBe(true);
+    expect(atualizacaoDeStatusAplicada({ data: { id: 'p1' }, error: { message: 'x' } })).toBe(false);
   });
 });

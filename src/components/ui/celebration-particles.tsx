@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { Sparkles, Heart, Star } from "lucide-react";
@@ -20,6 +21,15 @@ export const Confetti = ({
     star: "clip-path-star",
   };
 
+  // O trajeto e sorteado uma vez por particula: com Math.random() no corpo, cada
+  // re-render do pai (a cada segundo do toast, por exemplo) redesenhava o confete
+  // em posicoes novas e o efeito "reiniciava" no meio da queda.
+  const [trajeto] = useState(() => ({
+    meioX: Math.random() * 150 - 75,
+    fimX: Math.random() * 200 - 100,
+    meioRotate: 180 + Math.random() * 360,
+  }));
+
   return (
     <motion.div
       className={cn("absolute w-3 h-3", shapes[shape], color)}
@@ -32,9 +42,9 @@ export const Confetti = ({
       }}
       animate={{ 
         y: [0, -150, 400],
-        x: [startX, startX + (Math.random() * 150 - 75), startX + (Math.random() * 200 - 100)],
+        x: [startX, startX + trajeto.meioX, startX + trajeto.fimX],
         opacity: [1, 1, 0],
-        rotate: [0, 180 + Math.random() * 360, 720],
+        rotate: [0, trajeto.meioRotate, 720],
         scale: [1, 1.3, 0.5]
       }}
       transition={{ 
@@ -49,6 +59,10 @@ export const Confetti = ({
 // Sparkle component
 export const Sparkle = ({ delay, size = 'md' }: { delay: number; size?: 'sm' | 'md' | 'lg' }) => {
   const sizes = { sm: 'w-4 h-4', md: 'w-6 h-6', lg: 'w-8 h-8' };
+  const [posicao] = useState(() => ({
+    left: `${Math.random() * 100}%`,
+    top: `${Math.random() * 100}%`,
+  }));
   
   return (
     <motion.div
@@ -64,10 +78,7 @@ export const Sparkle = ({ delay, size = 'md' }: { delay: number; size?: 'sm' | '
         delay,
         ease: "easeInOut"
       }}
-      style={{
-        left: `${Math.random() * 100}%`,
-        top: `${Math.random() * 100}%`
-      }}
+      style={posicao}
     >
       <Sparkles className={cn(sizes[size], "text-warning")} />
     </motion.div>
@@ -75,29 +86,32 @@ export const Sparkle = ({ delay, size = 'md' }: { delay: number; size?: 'sm' | '
 };
 
 // Floating hearts for special celebrations
-export const FloatingHeart = ({ delay }: { delay: number }) => (
-  <motion.div
-    className="absolute"
-    initial={{ 
-      y: '100%', 
-      x: `${Math.random() * 100}%`,
-      opacity: 0,
-      scale: 0
-    }}
-    animate={{ 
-      y: '-100%',
-      opacity: [0, 1, 1, 0],
-      scale: [0, 1, 1.2, 0.8]
-    }}
-    transition={{ 
-      duration: 3,
-      delay,
-      ease: "easeOut"
-    }}
-  >
-    <Heart className="w-6 h-6 text-rose-500 fill-rose-500" />
-  </motion.div>
-);
+export const FloatingHeart = ({ delay }: { delay: number }) => {
+  const [x] = useState(() => `${Math.random() * 100}%`);
+  return (
+    <motion.div
+      className="absolute"
+      initial={{ 
+        y: '100%', 
+        x,
+        opacity: 0,
+        scale: 0
+      }}
+      animate={{ 
+        y: '-100%',
+        opacity: [0, 1, 1, 0],
+        scale: [0, 1, 1.2, 0.8]
+      }}
+      transition={{ 
+        duration: 3,
+        delay,
+        ease: "easeOut"
+      }}
+    >
+      <Heart className="w-6 h-6 text-rose-500 fill-rose-500" />
+    </motion.div>
+  );
+};
 
 // Star burst effect
 export const StarBurst = ({ delay }: { delay: number }) => (

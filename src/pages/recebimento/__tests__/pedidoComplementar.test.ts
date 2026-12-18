@@ -1,5 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { createComplementaryOrder } from "../pedidoComplementar";
+import {
+  ajustarOriginalAposComplementar,
+  createComplementaryOrder,
+  complementaryObservation,
+  valorEntregueDoOriginal,
+  valorOriginalAposComplementar,
+} from "../pedidoComplementar";
 import { buildPendingLines, defaultForecastDate } from "../recebimentoHelpers";
 import type { PendingOrder } from "../recebimentoHelpers";
 
@@ -14,6 +20,17 @@ import type { PendingOrder } from "../recebimentoHelpers";
 const estado = vi.hoisted(() => ({
   original: null as Record<string, unknown> | null,
   pedidoInserts: [] as Record<string, unknown>[],
+  /** Complementar que a busca por `observacoes` encontra (J6-20). */
+  complementarExistente: null as { numero: string } | null,
+  filtrosLike: [] as string[],
+  /** Filtros `.neq(coluna, valor)` aplicados na busca de duplicidade. */
+  filtrosNeq: [] as [string, string][],
+  /** `pedidos.valor_total` de cada UPDATE no pedido original (QA J6-21). */
+  originalUpdates: [] as number[],
+  /** Linhas apagadas de `pedido_itens` depois do ajuste do original. */
+  itensApagados: [] as unknown[],
+  /** Valor vigente do original na leitura do ajuste; null usa o do PEDIDO_ORIGINAL. */
+  valorOriginalNoBanco: null as number | null,
 }));
 
 vi.mock("@/integrations/supabase/client", () => {
@@ -22,7 +39,35 @@ vi.mock("@/integrations/supabase/client", () => {
     Object.assign(api, {
       select: () => api,
       eq: () => api,
+      like: (_coluna: string, padrao: string) => {
+        estado.filtrosLike.push(padrao);
+        return api;
+      },
+      neq: (coluna: string, valor: string) => {
+        estado.filtrosNeq.push([coluna, valor]);
+        return api;
+      },
+      limit: () => api,
+      maybeSingle: () => {
+        if (estado.valorOriginalNoBanco !== null && (estado.original as Record<string, unknown> | null)?.id === "ped-1-ajuste") {
+          return Promise.resolve({ data: { valor_total: estado.valorOriginalNoBanco }, error: null });
+        }
+        return Promise.resolve({ data: estado.complementarExistente, error: null });
+      },
       delete: () => api,
+      in: (_coluna: string, valores: unknown) => {
+        estado.itensApagados.push(valores);
+        return Promise.resolve({ data: null, error: null });
+      },
+      update: (payload: Record<string, unknown>) => {
+        if (table === "pedidos") estado.originalUpdates.push(Number(payload.valor_total));
+        const comSelect: Record<string, unknown> = {};
+        Object.assign(comSelect, api, {
+          select: () => Promise.resolve({ data: [{ id: "ped-1" }], error: null }),
+          eq: () => comSelect,
+        });
+        return comSelect;
+      },
       insert: (payload: unknown) => {
         if (table === "pedidos") estado.pedidoInserts.push(payload as Record<string, unknown>);
         return api;
@@ -106,17 +151,56 @@ describe("createComplementaryOrder", () => {
   beforeEach(() => {
     estado.original = { ...PEDIDO_ORIGINAL };
     estado.pedidoInserts.length = 0;
+    estado.complementarExistente = null;
+    estado.filtrosLike.length = 0;
+    estado.filtrosNeq.length = 0;
+    estado.originalUpdates.length = 0;
+    estado.itensApagados.length = 0;
   });
 
   it("copia organization_id e tenant_id do pedido original", async () => {
     const resultado = await createComplementaryOrder(pedidoEmRecebimento(), { A: 4 });
 
-    expect(resultado).toEqual({ created: true, numero: "PED-900", itemCount: 1 });
+    expect(resultado).toEqual({
+      created: true,
+      numero: "PED-900",
+      itemCount: 1,
+      valorOriginalAjustado: 8,
+    });
     expect(estado.pedidoInserts).toHaveLength(1);
     expect(estado.pedidoInserts[0]).toMatchObject({
       organization_id: "org-1",
       tenant_id: "tenant-1",
       valor_total: 12,
+    });
+  });
+
+  // J6-20: salvar duas vezes o mesmo recebimento parcial gerava um segundo pedido com o
+  // mesmo saldo -- a empresa comprava o dobro e o fornecedor recebia duas ordens.
+  it("nao gera um segundo complementar quando o saldo do pedido ja virou um", async () => {
+    estado.complementarExistente = { numero: "PED-901" };
+
+    const resultado = await createComplementaryOrder(pedidoEmRecebimento(), { A: 4 });
+
+    expect(resultado).toEqual({ created: false, reason: "duplicate", numero: "PED-901" });
+    expect(estado.pedidoInserts).toHaveLength(0);
+    expect(estado.filtrosLike).toContain(`${complementaryObservation("PED-1")}%`);
+  });
+
+  // `cancelado` e so um status: a linha fica na tabela. Sem excluir esse status da
+  // busca, um complementar cancelado (fornecedor recusou o saldo) bloqueava para
+  // sempre a geracao de um novo, e o aviso citava um pedido que ninguem atenderia.
+  it("ignora complementar cancelado ao procurar duplicidade", async () => {
+    await createComplementaryOrder(pedidoEmRecebimento(), { A: 4 });
+
+    expect(estado.filtrosNeq).toContainEqual(["status", "cancelado"]);
+  });
+
+  it("grava a marca que a busca de duplicidade usa", async () => {
+    await createComplementaryOrder(pedidoEmRecebimento(), { A: 4 });
+
+    expect(estado.pedidoInserts[0]).toMatchObject({
+      observacoes: complementaryObservation("PED-1"),
     });
   });
 
@@ -127,5 +211,102 @@ describe("createComplementaryOrder", () => {
 
     expect(resultado).toEqual({ created: false, reason: "no-tenant" });
     expect(estado.pedidoInserts).toHaveLength(0);
+  });
+});
+
+/**
+ * QA J6-21: `recalculate_saldo_comprometido` soma `valor_total` de todo pedido nao
+ * cancelado. O complementar levava o saldo e o original continuava com o valor cheio,
+ * entao o mesmo saldo entrava duas vezes no credito comprometido do fornecedor.
+ */
+describe("valorOriginalAposComplementar (QA J6-21)", () => {
+  it("original 100 com complementar de 60 vira 40", () => {
+    expect(valorOriginalAposComplementar(100, 60)).toBe(40);
+  });
+
+  it("original + complementar fecham exatamente o valor anterior", () => {
+    const original = 1234.57;
+    const complementar = 432.19;
+    expect(Math.round((valorOriginalAposComplementar(original, complementar) + complementar) * 100) / 100)
+      .toBe(original);
+  });
+
+  it("complementar maior que o original nunca deixa valor negativo", () => {
+    expect(valorOriginalAposComplementar(10, 15)).toBe(0);
+  });
+
+  it("valores invalidos contam como zero", () => {
+    expect(valorOriginalAposComplementar(Number.NaN, 10)).toBe(0);
+  });
+});
+
+describe("valorEntregueDoOriginal", () => {
+  it("soma quantidade recebida x valor unitario", () => {
+    expect(valorEntregueDoOriginal(itens, { A: 4, B: 1 })).toBe(18);
+  });
+
+  it("item nao recebido nao entra", () => {
+    expect(valorEntregueDoOriginal(itens, {})).toBe(0);
+  });
+
+  it("recebimento acima do pedido nao infla o entregue", () => {
+    // O saldo e' calculado por buildPendingLines com piso zero; aqui o valor
+    // entregue do item A e' 10 x 2, e nao 12 x 2.
+    expect(valorEntregueDoOriginal([itens[0]], { A: 12 })).toBe(24);
+  });
+});
+
+describe("createComplementaryOrder — valor original (QA J6-21)", () => {
+  beforeEach(() => {
+    estado.original = { ...PEDIDO_ORIGINAL, valor_total: 20 };
+    estado.pedidoInserts.length = 0;
+    estado.complementarExistente = null;
+    estado.originalUpdates.length = 0;
+    estado.itensApagados.length = 0;
+    estado.valorOriginalNoBanco = null;
+  });
+
+  it("reduz o valor_total do original pelo valor do complementar", async () => {
+    // Pedido de 20 (item A: 10 x 2). Recebe 4 -> complementar de 12 -> original fica 8.
+    const resultado = await createComplementaryOrder(pedidoEmRecebimento(), { A: 4 });
+    expect(estado.pedidoInserts[0].valor_total).toBe(12);
+    expect(estado.originalUpdates).toEqual([8]);
+    expect(resultado.valorOriginalAjustado).toBe(8);
+  });
+
+  it("apaga do original a linha que foi recebida por inteiro", async () => {
+    const pedido: PendingOrder = {
+      ...pedidoEmRecebimento(),
+      itens: [
+        { id: "A", descricao: "Caneta", quantidade: 10, quantidade_recebida: 0, unidade: "un", valor_unitario: 2 },
+        { id: "B", descricao: "Caderno", quantidade: 5, quantidade_recebida: 0, unidade: null, valor_unitario: 2 },
+      ],
+      valor_total: 30,
+    };
+    await createComplementaryOrder(pedido, { A: 10, B: 3 });
+    expect(estado.itensApagados).toEqual([["A"]]);
+    // Complementar = 2 x 2 = 4; original fica 26.
+    expect(estado.originalUpdates).toEqual([26]);
+  });
+
+  it("nao mexe no original quando o complementar nao foi gerado", async () => {
+    await createComplementaryOrder(pedidoEmRecebimento(), { A: 10 });
+    expect(estado.originalUpdates).toEqual([]);
+    expect(estado.itensApagados).toEqual([]);
+  });
+
+  it("nao desconta duas vezes quando o original ja esta abaixo do novo valor", async () => {
+    // Retry do mesmo recebimento: o original ja foi reduzido para 8 na 1a chamada.
+    // `order.valor_total` tambem chega em 8 (a tela recarregou o pedido), mas a marca
+    // do complementar ja existe e a guarda roda na funcao de ajuste, chamada direto.
+    estado.original = { ...PEDIDO_ORIGINAL, id: "ped-1-ajuste", valor_total: 20 };
+    estado.valorOriginalNoBanco = 8;
+    const resultado = await ajustarOriginalAposComplementar(
+      { ...pedidoEmRecebimento(), valor_total: 20 },
+      { A: 4 },
+      12,
+    );
+    expect(estado.originalUpdates).toEqual([]);
+    expect(resultado).toEqual({ valorOriginal: 8, ok: true });
   });
 });

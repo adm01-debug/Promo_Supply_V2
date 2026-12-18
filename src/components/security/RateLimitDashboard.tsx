@@ -1,50 +1,20 @@
-import { useState, useEffect } from 'react';
 import { Activity, TrendingUp, AlertTriangle, Ban, Loader2 } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { useSecurityLogs } from '@/hooks/useSecurityLogs';
-import { supabase } from '@/integrations/supabase/client';
-import { abrirCanalPostgres } from '@/lib/realtime';
 import { format } from "date-fns/format";
 import { ptBR } from "date-fns/locale/pt-BR";
 
-interface RealtimeAlert {
-  id: string;
-  ip_address: string;
-  endpoint: string;
-  request_count: number;
-  blocked: boolean;
-  created_at: string;
-}
+// rate_limit_logs fica fora da publication do realtime: atualiza por polling a cada 15s.
+const POLL_MS = 15_000;
 
 export const RateLimitDashboard = () => {
-  const { rateLimitLogs, isLoading } = useSecurityLogs();
-  const [realtimeAlerts, setRealtimeAlerts] = useState<RealtimeAlert[]>([]);
+  const { rateLimitLogs, rateLimitError, isLoading } = useSecurityLogs({ rateLimitPollMs: POLL_MS });
 
-  // Subscribe to realtime rate limit alerts
-  useEffect(() => {
-    const channel = abrirCanalPostgres('rate-limit-alerts')
-      .on(
-        'postgres_changes',
-        {
-          event: 'INSERT',
-          schema: 'public',
-          table: 'rate_limit_logs',
-        },
-        (payload) => {
-          if (payload.new["blocked"]) {
-            setRealtimeAlerts(prev => [payload.new as RealtimeAlert, ...prev].slice(0, 10));
-          }
-        }
-      )
-      .subscribe();
-
-    return () => {
-      supabase.removeChannel(channel);
-    };
-  }, []);
+  // Bloqueios mais recentes (ultimos 10) vindos do polling; nao ha realtime em rate_limit_logs.
+  const recentBlocks = rateLimitLogs?.filter(l => l.blocked).slice(0, 10) ?? [];
 
   // Process data for chart
   const chartData = rateLimitLogs?.reduce((acc, log) => {
@@ -98,20 +68,31 @@ export const RateLimitDashboard = () => {
     );
   }
 
+  if (rateLimitError) {
+    return (
+      <Card className="border-destructive/50 bg-destructive/5" role="alert">
+        <CardContent className="flex items-center gap-3 py-6 text-destructive">
+          <AlertTriangle className="w-5 h-5" />
+          <p>Não foi possível carregar os dados de rate limit. Tente novamente em instantes.</p>
+        </CardContent>
+      </Card>
+    );
+  }
+
   return (
     <div className="space-y-6">
-      {/* Realtime Alerts */}
-      {realtimeAlerts.length > 0 && (
+      {/* Bloqueios recentes */}
+      {recentBlocks.length > 0 && (
         <Card className="border-destructive/50 bg-destructive/5">
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-destructive">
-              <AlertTriangle className="w-5 h-5 animate-pulse" />
-              Alertas em Tempo Real
+              <AlertTriangle className="w-5 h-5" />
+              Bloqueios Recentes
             </CardTitle>
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              {realtimeAlerts.map((alert) => (
+              {recentBlocks.map((alert) => (
                 <div key={alert.id} className="flex items-center justify-between p-3 rounded-lg bg-background border">
                   <div className="flex items-center gap-3">
                     <Ban className="w-4 h-4 text-destructive" />

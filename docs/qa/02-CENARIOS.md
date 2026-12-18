@@ -7,6 +7,84 @@
 > Sem acesso SQL vivo ao banco de produção e sem navegador autenticado (ver `01-INVENTARIO.md` §8), **nenhum cenário de escrita pôde ser EXECUTADO**. Os cenários EXECUTADOS são os cobertos por teste automatizado que eu rodei, e as verificações estáticas (`typecheck`, `eslint`, `build`, `deno check`).
 > Todo cenário em que **encontrado ≠ esperado** virou achado em `03-ACHADOS.md` (coluna `achado`).
 
+---
+
+## Reverificação de 02/12/2026 — os 107 cenários de severidade **Alta**
+
+A matriz abaixo é o retrato de quando foi escrita. Os **107 cenários divergentes de
+severidade Alta** foram reconferidos em 02/12/2026 contra o código da `main` e o banco de
+produção (`lmypcdfsrgfftzhxawao`, só leitura), em lotes, com **um cético por lote** atacando
+especificamente os veredictos de "já corrigido" — declarar corrigido o que ainda está
+quebrado é o erro mais caro aqui, porque o item sai da lista e o defeito fica em produção.
+
+**O cético derrubou 13 veredictos** (10 de "já corrigido" e 3 de "não reproduz"). Os números
+abaixo são os de DEPOIS dessa revisão.
+
+**Não altere as linhas da matriz por causa desta seção.** Ela diz o que mudou DESDE a
+matriz; a linha original continua sendo o registro do que foi encontrado na época.
+
+| veredicto | quantos | o que significa |
+|---|---|---|
+| **já corrigido** | 28 | o defeito não existe mais no código de hoje; não precisa de trabalho |
+| **aberto, implementável** | 62 | confirmado aberto, com causa em arquivo:linha e fix proposto |
+| **aberto, decisão do dono** | 14 | o caminho técnico depende de uma escolha de negócio, custo ou credencial |
+| **não reproduz** | 3 | o diagnóstico da linha não se sustenta no código de hoje |
+
+### os 13 que PARECIAM fechados e não estão
+
+Estes são os mais perigosos da lista: uma leitura rápida do código dá a impressão de
+corrigido, e só o segundo passe mostrou que o comportamento que o cenário cobra continua
+falhando. **Nenhum deles deve ser fechado.**
+
+| id | por que o veredicto caiu |
+|---|---|
+| `J1-24` | a paginação existe, mas os 3 KPIs, os filtros avançados e a seleção em massa seguem sobre a página aberta, e o rodapé mistura contagem filtrada com total não filtrado |
+| `J1-32` | o diagnóstico da linha está desatualizado, mas concluir sem pedido efetivado deixa o `valor_comprometido` preso para sempre, e não há cron que recalcule |
+| `J10-06` | nenhuma das duas telas devolve um único produto em produção, porque o secret da ponte do PIM não existe — não está entregue ponta a ponta |
+| `J10-17` | o congelamento fiscal **não acontece em nenhuma OC**: 7 de 7 itens em produção sem NCM, IPI e código do fornecedor, e nada avisa |
+| `J14-02` | `/compras` abre para qualquer sessão autenticada e todo usuário novo nasce `viewer` no tenant do comprador — o oposto do risco declarado |
+| `J2-02` | três dos quatro campos passaram a gravar; a **quantidade cotada** continua descartada e infla o `valor_total` quando o fornecedor oferta menos do que foi pedido |
+| `J3-16` | o `organization_id` entrou, mas o caminho que roda de verdade é o cron de 15 min, que escalona **sem criar etapa** — o escalado abre /aprovacoes e não acha nada |
+| `J4-12` | o frete foi corrigido; a condição de pagamento cravada "À vista via PIX" continua **no WhatsApp e no e-mail enviados ao fornecedor**, enquanto as 61 cotações e 34 pedidos em produção são 30/28 DDL |
+| `J5-02` | pedido atrasado **não pode ser marcado como entregue por nenhuma tela**: o trigger quebra com 42883 e aborta o UPDATE |
+| `J6-21` | o sinal inverteu: o comprometido do fornecedor **encolhe** no valor recebido sem pagamento, liberando limite de crédito que ainda é dívida |
+| `J8-05` | a limpeza só trata o erro do PostgREST, não a exceção do `resolverTenantId` no meio da operação: o cabeçalho fica no banco com valor cheio e zero itens |
+| `J8-22` | o que existe é compensação no cliente, não atomicidade: em erro de transporte com write confirmado, ela **inverte** a corrupção em vez de eliminar |
+| `J9-04` | a recusa continua **vazando a razão social** do fornecedor de outra empresa do grupo, que é justamente o que o esperado proibia |
+
+### já corrigido (28) — fechar sem trabalho
+
+`J1-06` `J1-19` `J10-02` `J11-22` `J12-08` `J12-25` `J13-04` `J13-14` `J13-15` `J13-22` `J13-23`
+`J13-26` `J14-03` `J15-06` `J15-14` `J15-15` `J2-03` `J3-03` `J3-05` `J3-21` `J5-15` `J6-29`
+`J7-09` `J7-27` `J8-20` `J9-02` `J9-21` `J9-26`
+
+### não reproduz (3) — o diagnóstico da linha caiu
+
+`J15-02` `J15-19` `J7-29`
+
+### aberto, decisão do dono (14) — parado esperando escolha de negócio
+
+`J10-15` `J10-16` `J11-13` `J12-05` `J12-20` `J14-04` `J15-05` `J4-04` `J4-09` `J7-30` `J8-18`
+`J8-25` `J9-20` `J9-27`
+
+### aberto, implementável (62) — a fila de trabalho
+
+`J1-07` `J1-24` `J1-29` `J1-32` `J10-06` `J10-13` `J10-17` `J11-02` `J11-04` `J11-08` `J11-10`
+`J11-14` `J11-15` `J11-18` `J11-19` `J11-23` `J11-28` `J12-24` `J13-03` `J13-05` `J13-06` `J13-09`
+`J13-10` `J13-24` `J13-31` `J14-02` `J15-03` `J2-02` `J2-15` `J2-18` `J2-19` `J3-08` `J3-10`
+`J3-12` `J3-16` `J3-17` `J3-18` `J3-19` `J3-24` `J3-25` `J4-05` `J4-12` `J4-24` `J5-02`
+`J5-06` `J5-07` `J6-16` `J6-19` `J6-20` `J6-21` `J7-10` `J7-20` `J7-26` `J7-28` `J7-34`
+`J8-05` `J8-06` `J8-08` `J8-16` `J8-22` `J9-04` `J9-22`
+
+Destes 62, **7 foram corrigidos em 02/12/2026** e estão em PR: `J1-07` (#669), `J1-29`
+(#668), `J2-15` (#671), `J3-12` (#673), `J3-17` (#672), `J3-18` e `J3-19` (#670).
+
+**Limite desta reverificação:** ela cobre só os cenários de severidade **Alta**. Os de
+severidade Média e Baixa da matriz não foram reconferidos e continuam valendo como
+escritos.
+
+---
+
 ### J1 — Criar solicitação de compra (/solicitacoes → modal Nova Solicitação, 4 passos) + ações de status na lista/kanban
 
 **Entrada:** src/pages/solicitacoes/Solicitacoes.tsx:268 (<NovaSolicitacaoModal onSuccess={refetch} />) → src/components/compras/NovaSolicitacaoModal.tsx (passos em src/components/compras/solicitacao/SolicitacaoFormSteps.tsx) → insert direto em `solicitacoes`. Lista/kanban escrevem por src/features/solicitacoes/hooks/useSolicitacoes.ts (updateStatus/bulkUpdateStatus/bulkDelete).
@@ -617,6 +695,18 @@
 
 **Caminho rastreado (exemplo):** KanbanBoard.tsx:139-152 -> Acompanhamento.tsx:200-222 -> policy 'Buyers coordinators admins can manage orders' -> trigger validate_pedido_status_transition (em_transito->entregue permitido) -> auto_create_pagamento_on_delivery (functions/public/auto_create_pagamento_on_delivery__12ae32cb1ec02d01.sql) -> pagamentos
 
+**Correcoes de 13/12/2026 (J5-03, J5-06, J5-07, J5-12, J5-13, J5-15, J5-16, J5-17, J5-20, J5-21, J5-22):**
+J5-06/J5-07 (card em `parcial`/`enviado` evaporando), J5-15 (pedido complementar sem `organization_id`),
+J5-16 (lote tudo-ou-nada) e J5-17 (matriz do front divergindo do trigger) ja estavam corrigidos na `main`.
+Fechados nesta rodada: J5-03/J5-12 -- o `update` de `Acompanhamento.tsx` nao tinha `.select('id')`, entao RLS
+barrado, pedido excluido ou de outro tenant voltavam 204 sem `error` e o toast dizia sucesso; agora a linha
+gravada e exigida (`atualizacaoDeStatusAplicada`). J5-13 -- a opcao `CANCELADO` saiu do filtro, que nunca
+podia casar com uma consulta que exclui cancelados. J5-20 -- o Kanban de solicitacoes pagina em blocos de
+1000 em vez de cortar em 200 sem avisar. J5-21 -- todas as transicoes validas aparecem no card (o corte em
+duas escondia `Rejeitada`/`Cancelada`). J5-22 -- pedido sem `data_previsao` deixou de virar "Vence HOJE":
+`calcularSLA` devolve `sem_prazo`. Testes: `AcompanhamentoHelpers.test.ts` (56 casos) cobre `sem_prazo` e a
+regra de `update` que nao gravou.
+
 
 ### J6 — Recebimento de materiais em /recebimento (online e offline) + pedido complementar
 
@@ -660,6 +750,23 @@
 | J6-30 | buyer | pedido 'em_transito' com 1 item; clique no botao duas vezes | duplo clique em 'Registrar Recebimento' | duplo clique | um unico registro | ReceivingFormView.tsx:194 usa disabled={saving \|\| totalReceived===0} e handleSave:52,171 controla `saving` -> o segundo clique nao dispara. Protegido no mesmo navegador (duas abas continuam sem protecao, ver J6-19) | RASTREADO | não | — |
 
 **Caminho rastreado (exemplo):** ReceivingFormView.tsx:191-199 -> RecebimentoOffline.handleSave:186-205 -> pedido_itens UPDATE (ok) -> pedidos UPDATE -> trigger validate_pedido_status_transition recusa -> erro descartado -> toast de sucesso
+
+**Estado medido em 13/12/2026 (nao e a matriz acima, que foi levantada antes das #370 e #686):**
+Ja fechados no codigo: J6-01/J6-02/J6-10/J6-13/J6-15/J6-18/J6-29 (o retorno de `gravarItensRecebidos`,
+`aplicarStatusRecebimento` e `registrarChecklist` e lido; a entrada vira `bloqueada` com motivo quando a
+falha e definitiva e o toast deixa de anunciar sucesso); J6-05 (`buildReceivingObservation` preserva as
+observacoes existentes); J6-11 (`/recebimento` exige `ROLES_ORDEM` em `routes/AppRoutes.tsx:163`);
+J6-16 (o sync busca o pedido no banco quando ele ainda nao esta em memoria e grava as observacoes
+por item); J6-17/J6-19/J6-27 (compare-and-set por `quantidade_base`, idempotente no retry); J6-20/J6-23
+(`createComplementaryOrder` devolve `duplicate` e apaga o pedido orfao em erro); J6-25
+(`registrarChecklist` grava `receiving_checklists`).
+Fechados nesta rodada: J6-08 (`parseQuantidade` marca a fracao descartada e a tela avisa em vez de
+truncar em silencio), J6-26 (`getCachedOrdersInfo` guarda `savedAt`, o banner mostra "lista de dd/MM
+as HH:mm"; formato antigo continua legivel), J6-28 (`limparSincronizadas` tira a entrada sincronizada
+da fila e limita a 200; `saveOfflineEntries` tem fallback quando o localStorage estoura a cota).
+Continua aberto: J6-06 (quantidade acima do pedido agora avisa na tela, mas o banco segue sem CHECK),
+J6-24 (nenhum caminho de recebimento escreve em `estoque_movimentacoes`) e J6-27 (duas conferencias
+offline do mesmo item continuam com valor absoluto: a ultima vence).
 
 
 ### J8 — Devolucao ao fornecedor e credito (/devolucoes, modal de redespacho em /pedidos, aplicacao do credito em /pagamentos)
@@ -721,3 +828,22 @@
 - grep -rn "utilizarCredito|creditos_fornecedor" src -> useDevolucoes.ts:264-283 (implementacao acumulada, sem nenhum chamador) e src/components/pagamentos/PagamentoDetailModal.tsx:137-168 (implementacao em uso, que sobrescreve valor_utilizado)
 - cat docs/contexto/supabase/tables/public/{pedidos,pedido_itens,estoque,estoque_movimentacoes,receiving_checklists,devolucoes,devolucao_itens,creditos_fornecedor}.md -> pedido_itens sem CHECK em quantidade_recebida; devolucoes.status sem CHECK e sem trigger de transicao; creditos_fornecedor sem UNIQUE em devolucao_id e sem CHECK de valor>=0; estoque.quantidade_atual sem piso; pedidos com validate_pedido_status_transition registrado DUAS vezes (trg_validate_pedido_status e validate_pedido_status)
 - grep -in "credito|devolu" docs/contexto/supabase/cron.md -> nenhum job cuida de validade de credito (status 'expirado' sem produtor)
+
+---
+
+## Reverificação de 13/12/2026 — quatro cenários que constavam como "já existe no banco, nenhuma tela usa"
+
+Os quatro cenários abaixo estavam listados como divergência na reverificação anterior (a nota final
+deste arquivo ainda diz "zero resultados" para `nf_devolucao|codigo_rastreamento`). Reconferidos em
+13/12/2026 contra o código da `main` (`9df9991f0`): **os quatro estão fechados**, com guarda em código e
+não apenas coluna no banco.
+
+| Cenário | Veredicto 13/12 | Prova |
+| --- | --- | --- |
+| J8-26 | CORRIGIDO — excluir devolução com crédito emitido é bloqueado | `src/hooks/useDevolucoes.ts:534-573` consulta `creditos_fornecedor` por `devolucao_id`, recusa quando `count > 0` ou `status = 'credito_emitido'`, confere `.select('id')` no delete (0 linhas = sem permissão) e invalida cache. Teste: `src/hooks/__tests__/useDevolucoes.exclusao.test.tsx` |
+| J8-27 | CORRIGIDO — NF, transportadora e rastreio editáveis no fluxo da devolução | `src/pages/devolucoes/DevolucaoRastreioSection.tsx` (campos `nf_devolucao`, `transportadora`, `codigo_rastreamento`) montado em `DevolucoesModals.tsx:385` com `onSalvar={atualizarRastreio}`; teste `__tests__/DevolucaoRastreioSection.test.tsx` |
+| J7-10 | CORRIGIDO — `get_pagamentos_kpis` recusa organização alheia | `supabase/migrations/20261112223649_security_papel_empresa_kpis.sql:107-119`: `SECURITY DEFINER` + `p_organization_id IS DISTINCT FROM get_user_grupo_id()` → `RAISE EXCEPTION ... ERRCODE = '42501'`. A mesma migration cobre `get_pedidos_kpis`, `get_fornecedores_kpis` e `get_solicitacoes_kpis` |
+| J7-32 | CORRIGIDO — duas abas confirmando o mesmo pagamento: a segunda é rejeitada | `src/components/pagamentos/PagamentoDetailModal.tsx:140-209`: compare-and-swap em dois passos (crédito por `saldo`, pagamento por `status` + `valor_pago`, `.select('id')` nos dois) com estorno completo do crédito quando o pagamento não grava. O `insert` em `payment_history` (`:203`) acontece depois do CAS, então não é ponto de duplicação |
+
+A nota final deste arquivo continua valendo para o resto: `quantidade_aceita`/`estado_item` seguem sem tela, e
+`utilizarCredito` (`useDevolucoes.ts:264-283`) continua sem chamador — esses dois **não** foram corrigidos.

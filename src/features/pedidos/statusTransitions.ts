@@ -26,8 +26,10 @@ export const KANBAN_TO_DB_STATUS: Record<string, string> = {
 };
 
 // A entrega exige conferência na tela de Recebimento: marcar 'entregue' pelo Kanban
-// dispara no banco o trigger que cria a conta a pagar do pedido.
-export const KANBAN_STATUS_SEM_ESCRITA: readonly string[] = ['ENTREGUE'];
+// dispara no banco o trigger que cria a conta a pagar do pedido. 'PARCIAL' é o
+// mesmo caso: quem decide entre entregue e parcial é a conferência da mercadoria
+// (src/pages/recebimento/recebimentoHelpers.ts), não um arraste de card.
+export const KANBAN_STATUS_SEM_ESCRITA: readonly string[] = ['ENTREGUE', 'PARCIAL'];
 
 export const transicaoDeStatusPermitida = (
   statusAtual: string | null | undefined,

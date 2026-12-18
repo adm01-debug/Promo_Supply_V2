@@ -11,6 +11,16 @@ export interface SidebarBadges {
 }
 
 /**
+ * Status de cotacao que contam como pendencia no menu.
+ *
+ * O CHECK da tabela e
+ * `status = ANY (ARRAY['pendente','analisando','aprovada','rejeitada','expirada'])`:
+ * 'aberta' e 'em_analise' NUNCA existiram em public.cotacoes, entao o filtro
+ * antigo so contava 'pendente' e a cotacao ja em analise sumia do badge.
+ */
+export const STATUS_COTACAO_PENDENTE = ['pendente', 'analisando'] as const;
+
+/**
  * Fetches live pending-item counts for sidebar badges.
  * Refreshes every 30 s; individual queries run in parallel.
  */
@@ -24,7 +34,7 @@ export function useSidebarBadges() {
       if (!organizationId) return { solicitacoes: 0, cotacoes: 0, pagamentos: 0, aprovacoes: 0 };
 
       let solQ = supabase.from('solicitacoes').select('id', { count: 'exact', head: true }).eq('status', 'pendente').eq('organization_id', organizationId);
-      let cotQ = supabase.from('cotacoes').select('id', { count: 'exact', head: true }).in('status', ['pendente', 'aberta', 'em_analise']).eq('organization_id', organizationId);
+      let cotQ = supabase.from('cotacoes').select('id', { count: 'exact', head: true }).in('status', [...STATUS_COTACAO_PENDENTE]).eq('organization_id', organizationId);
       let pagQ = supabase.from('pagamentos').select('id', { count: 'exact', head: true }).eq('status', 'pendente').eq('organization_id', organizationId);
       let apvQ = supabase.from('approval_workflows').select('id', { count: 'exact', head: true }).eq('status', 'pending').eq('organization_id', organizationId);
       if (empresaIds) {

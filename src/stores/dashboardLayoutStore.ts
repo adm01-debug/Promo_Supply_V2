@@ -55,6 +55,7 @@ const defaultWidgets: DashboardWidget[] = [
   { id: 'risk-heatmap', type: 'ai', title: 'Análise de Riscos', visible: true, order: 15, size: 'full' },
   { id: 'active-sourcing', type: 'panel', title: 'RFx Ativos', visible: true, order: 16, size: 'medium' },
   { id: 'sourcing-intelligence', type: 'ai', title: 'Sourcing Predictive Intelligence', visible: true, order: 17, size: 'full' },
+  { id: 'kpi-serie-diaria', type: 'chart', title: 'Evolucao Diaria de Compras', visible: true, order: 18, size: 'full' },
 ];
 
 export const useDashboardLayoutStore = create<DashboardLayoutState>()(
@@ -163,6 +164,19 @@ export const useDashboardLayoutStore = create<DashboardLayoutState>()(
     }),
     {
       name: 'dashboard-layout',
+      // O estado persistido no navegador nao passa pelo merge de loadFromDb quando o
+      // usuario nunca gravou layout em dashboard_layouts: sem isso, widget novo some
+      // para quem ja visitou o dashboard antes.
+      version: 1,
+      migrate: (persisted) => {
+        const estado = persisted as Partial<DashboardLayoutState> | undefined;
+        const salvos = Array.isArray(estado?.widgets) ? estado.widgets : [];
+        const completos = [...salvos];
+        defaultWidgets.forEach((padrao) => {
+          if (!completos.some((w) => w.id === padrao.id)) completos.push(padrao);
+        });
+        return { ...estado, widgets: completos.sort((a, b) => a.order - b.order) } as DashboardLayoutState;
+      },
     }
   )
 );

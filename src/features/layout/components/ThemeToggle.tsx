@@ -51,6 +51,8 @@ export function ThemeToggle() {
         <Button 
           variant="ghost" 
           size="icon" 
+          aria-label={isDark ? "Mudar para tema claro" : "Mudar para tema escuro"}
+          data-tour="theme-toggle"
           className="relative w-9 h-9 overflow-hidden"
         >
           <span className="inline-flex items-center">

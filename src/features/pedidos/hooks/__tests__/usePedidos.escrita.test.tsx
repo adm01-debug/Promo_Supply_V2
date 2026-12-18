@@ -4,7 +4,7 @@
  * bulkUpdateStatus comemoravam "atualizado" sem gravar nada.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { renderHook, act } from '@testing-library/react';
+import { renderHook, act, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 
@@ -16,6 +16,7 @@ const h = vi.hoisted(() => {
     resultado,
     chain: {} as Record<string, unknown>,
     toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() },
+    pedidosMock: { data: [] as unknown[], totalCount: 0 },
   };
 });
 
@@ -34,6 +35,8 @@ vi.mock('@/integrations/supabase/client', () => {
     chain[metodo] = vi.fn(() => chain);
   }
   chain['select'] = vi.fn(() => (estado.atualizando ? Promise.resolve(resultado) : chain));
+  chain['then'] = (onFulfilled?: (v: unknown) => unknown) =>
+    Promise.resolve({ ...h.pedidosMock, error: null }).then(onFulfilled);
   return {
     supabase: {
       from: vi.fn(() => { estado.atualizando = false; return chain; }),
@@ -50,12 +53,25 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
   </QueryClientProvider>
 );
 
+async function montarComPedidos(primeiroId?: string) {
+  const utils = renderHook(() => usePedidos(), { wrapper });
+  // Esperar o id concreto, nao um tick fixo: com o cache do Vitest morno a lista
+  // resolve depois do setTimeout(0) e o lote saia sem achar o status do pedido.
+  if (primeiroId) {
+    await waitFor(() => expect(utils.result.current.pedidos.some((p) => p.id === primeiroId)).toBe(true));
+  } else {
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
+  }
+  return utils;
+}
+
 describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     h.estado.atualizando = false;
     h.resultado.data = [];
     h.resultado.error = null;
+    h.pedidosMock.data = [];
   });
 
   it('updatePedido com 0 linhas afetadas retorna false e nao comemora', async () => {
@@ -82,11 +98,16 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
   });
 
   it('bulkUpdateStatus sem nenhuma linha afetada falha e explica', async () => {
+    // o lote so chega ao banco se os pedidos existem e aceitam a transicao
+    h.pedidosMock.data = [
+      { id: 'p1', status: 'pendente' },
+      { id: 'p2', status: 'pendente' },
+    ];
     h.resultado.data = [];
-    const { result } = renderHook(() => usePedidos(), { wrapper });
+    const { result } = await montarComPedidos('p1');
 
     let ok = true;
-    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'confirmado'); });
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
 
     expect(ok).toBe(false);
     expect(h.toast.success).not.toHaveBeenCalled();
@@ -94,11 +115,15 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
   });
 
   it('bulkUpdateStatus parcial avisa quantos ficaram de fora', async () => {
+    h.pedidosMock.data = [
+      { id: 'p1', status: 'pendente' },
+      { id: 'p2', status: 'pendente' },
+    ];
     h.resultado.data = [{ id: 'p1' }];
-    const { result } = renderHook(() => usePedidos(), { wrapper });
+    const { result } = await montarComPedidos('p1');
 
     let ok = true;
-    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'confirmado'); });
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
 
     expect(ok).toBe(false);
     expect(h.toast.success).not.toHaveBeenCalled();
@@ -106,13 +131,49 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
   });
 
   it('bulkUpdateStatus com todas as linhas afetadas comemora a contagem real', async () => {
+    h.pedidosMock.data = [
+      { id: 'p1', status: 'pendente' },
+      { id: 'p2', status: 'pendente' },
+    ];
     h.resultado.data = [{ id: 'p1' }, { id: 'p2' }];
-    const { result } = renderHook(() => usePedidos(), { wrapper });
+    const { result } = await montarComPedidos('p1');
 
     let ok = false;
-    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'confirmado'); });
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
 
     expect(ok).toBe(true);
     expect(h.toast.success).toHaveBeenCalledWith('2 pedido(s) atualizado(s)!');
+  });
+  it('bulkUpdateStatus recusa o lote inteiro quando nenhum pedido aceita a transicao', async () => {
+    h.pedidosMock.data = [
+      { id: 'p1', status: 'pendente' },
+      { id: 'p2', status: 'entregue' },
+    ];
+    h.resultado.data = [{ id: 'p1' }, { id: 'p2' }];
+    const { result } = await montarComPedidos('p1');
+
+    let ok = true;
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'enviado'); });
+
+    expect(ok).toBe(false);
+    expect(h.chain['update']).not.toHaveBeenCalled();
+    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('Transicao invalida'));
+  });
+
+  it('bulkUpdateStatus envia ao banco apenas os pedidos com transicao permitida', async () => {
+    h.pedidosMock.data = [
+      { id: 'p1', status: 'pendente' },
+      { id: 'p2', status: 'aprovado' },
+    ];
+    h.resultado.data = [{ id: 'p1' }];
+    const { result } = await montarComPedidos('p1');
+
+    let ok = true;
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
+
+    expect(h.chain['in']).toHaveBeenCalledWith('id', ['p1']);
+    expect(h.toast.warning).toHaveBeenCalledWith(expect.stringContaining('1 de 2'));
+    // lote parcial nao pode ser celebrado como sucesso completo
+    expect(ok).toBe(false);
   });
 });

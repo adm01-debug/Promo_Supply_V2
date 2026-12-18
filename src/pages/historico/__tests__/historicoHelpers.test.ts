@@ -6,6 +6,12 @@ vi.mock('lucide-react', () => ({
   Star: { displayName: 'Star' },
   CheckCircle2: { displayName: 'CheckCircle2' },
   AlertTriangle: { displayName: 'AlertTriangle' },
+  // Icones que o StatusIndicator compartilhado usa (HistoricoHelpers agora o importa).
+  Clock: { displayName: 'Clock' },
+  Loader2: { displayName: 'Loader2' },
+  XCircle: { displayName: 'XCircle' },
+  Zap: { displayName: 'Zap' },
+  Minus: { displayName: 'Minus' },
 }));
 
 import { COLORS } from '../HistoricoHelpers';

@@ -137,7 +137,7 @@ describe('Cotacao e dossie do pedido nao encenam follow-up', () => {
 
   it('Cotacao alimenta o monitor com o registro real da cotacao', () => {
     const fonte = ler(join('src', 'pages', 'cotacao', 'Cotacao.tsx'));
-    expect(fonte).toContain('resumoFollowUpDaCotacao(cotacoes[0])');
+    expect(fonte).toContain('resumoFollowUpDaCotacao(cotacoesDbAtivas[0])');
     expect(fonte).toContain('ultimoFollowUpEm={followUp.ultimoFollowUpEm}');
     expect(fonte).toContain('followUpStatus={followUp.followUpStatus}');
     expect(fonte).toContain('horasDeAtraso={followUp.horasDeAtraso}');

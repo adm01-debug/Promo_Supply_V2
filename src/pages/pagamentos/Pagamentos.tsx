@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, lazy, Suspense } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -11,7 +11,6 @@ import { PagamentoAdvancedFilters, applyAdvancedFilters, INITIAL_FILTERS, type P
 import { PagamentoDetailModal } from "@/components/pagamentos/PagamentoDetailModal";
 import { PagamentoMobileCard } from "@/components/pagamentos/PagamentoMobileCard";
 import { PagamentoFinancialDashboard } from "@/components/pagamentos/PagamentoFinancialDashboard";
-import { PagamentoScheduleModal } from "@/components/pagamentos/PagamentoScheduleModal";
 import { PagamentoNotificationsWidget } from "@/components/pagamentos/PagamentoNotificationsWidget";
 import { PagamentoExportPanel } from "@/components/pagamentos/PagamentoExportPanel";
 import {
@@ -20,7 +19,7 @@ import {
 import {
   CreditCard, QrCode, FileText, Clock, CheckCircle2, AlertTriangle, XCircle,
   Building2, Calendar, RefreshCw, Eye, MoreHorizontal,
-  CalendarClock, BarChart3, Filter, Download
+  BarChart3, Filter, Download
 } from "lucide-react";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
@@ -40,12 +39,15 @@ import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
 import { PRIMEIRA_PAGINA, TETO_LISTA_SEM_PAGINACAO, avisoDeTeto } from '@/lib/paginacao';
+import { useAuth } from '@/features/auth';
+// Carregada so quando a aba abre: o painel fala direto com o Supabase e nao deve
+// entrar no bundle de quem nunca ve a trilha.
+const TrilhaFinanceiraPanel = lazy(() => import('./TrilhaFinanceiraPanel'));
 
 const Pagamentos = () => {
   const [filters, setFilters] = useState<PagamentoFiltersState>(INITIAL_FILTERS);
   const [pagamentoSelecionado, setPagamentoSelecionado] = useState<Pagamento | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
-  const [scheduleModalOpen, setScheduleModalOpen] = useState(false);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [activeTab, setActiveTab] = useState("pendentes");
   const [showDashboard, setShowDashboard] = useState(true);
@@ -54,12 +56,19 @@ const Pagamentos = () => {
   // checkbox doesn't compare counts across tabs.
   useEffect(() => { setSelectedIds([]); }, [activeTab]);
 
+  // A trilha de auditoria financeira so e legivel por admin/coordinator: a policy
+  // "Admins can view all audit logs" em public.financial_audit_logs exige esse papel.
+  const { hasRole } = useAuth();
+  const podeVerTrilha = hasRole(['admin', 'coordinator']);
+
   const isMobile = useIsMobile();
   const { empresaIds } = useEmpresaFilter();
   // QA-211: a consulta vinha sem limite nenhum. As abas contam status em memoria
   // (usePagamentos.ts:60-62), entao paginar tornaria os contadores errados; o teto
   // explicito limita a consulta e `avisoDeTeto` avisa se alguma linha ficou fora.
-  const { pagamentos, totalCount, loading, refetch, markAsPaid, approvePagamento, bulkUpdateStatus } = usePagamentos({
+  // RB-008: tela somente leitura do status vindo do Finance. Aprovar, agendar
+  // e pagar sairam do Supply; Compras pede o pagamento no detalhe do pedido.
+  const { pagamentos, totalCount, loading, refetch } = usePagamentos({
     empresaIds,
     page: PRIMEIRA_PAGINA,
     pageSize: TETO_LISTA_SEM_PAGINACAO,
@@ -80,10 +89,6 @@ const Pagamentos = () => {
   const pagamentosCancelados = useMemo(() =>
     pagamentos.filter(p => p.status === 'cancelado'),
     [pagamentos]
-  );
-  const selectedForSchedule = useMemo(() =>
-      pagamentos.filter(p => selectedIds.includes(p.id) && p.status === 'aprovado'),
-    [pagamentos, selectedIds]
   );
 
   const currentList = activeTab === 'pendentes'
@@ -216,16 +221,35 @@ const Pagamentos = () => {
                 <TabsTrigger value="cancelados" className="rounded-xl px-8 font-black uppercase text-[10px] tracking-widest data-[state=active]:bg-background data-[state=active]:shadow-lg">
                   CANCELADOS ({pagamentosCancelados.length})
                 </TabsTrigger>
+                {podeVerTrilha && (
+                  <TabsTrigger value="auditoria" className="rounded-xl px-8 font-black uppercase text-[10px] tracking-widest data-[state=active]:bg-background data-[state=active]:shadow-lg">
+                    AUDITORIA
+                  </TabsTrigger>
+                )}
               </TabsList>
               
-              {selectedIds.length > 0 && (
-                <EliteButton variant="outline" size="sm" onClick={() => setScheduleModalOpen(true)} className="rounded-xl border-dashed border-primary/40 text-primary" disabled={selectedForSchedule.length === 0} title={selectedForSchedule.length === 0 ? "Só pagamentos aprovados podem ser agendados" : undefined}>
-                                  <CalendarClock className="w-4 h-4 mr-2" /> AGENDAR {selectedForSchedule.length} SELECIONADOS
-                </EliteButton>
-              )}
             </div>
 
+            {activeTab === 'auditoria' && podeVerTrilha ? (
+              <Suspense fallback={<TableSkeleton rows={5} />}>
+                <TrilhaFinanceiraPanel />
+              </Suspense>
+            ) : (
             <Card className="rounded-[2rem] border-border/40 bg-card/30 backdrop-blur-sm overflow-hidden shadow-2xl">
+              {isMobile ? (
+                <div className="p-4 space-y-4">
+                  {filteredPagamentos.map((p) => (
+                    <PagamentoMobileCard
+                      key={p.id}
+                      pagamento={p}
+                      onPagar={handlePagar}
+                    />
+                  ))}
+                  {filteredPagamentos.length === 0 && (
+                    <IllustratedEmptyState type="payments" title="Sem transações" description="Ajuste os filtros para encontrar o que procura." />
+                  )}
+                </div>
+              ) : (
               <TooltipProvider>
                 <Table>
                   <TableHeader className="bg-muted/30">
@@ -300,7 +324,9 @@ const Pagamentos = () => {
                   </TableBody>
                 </Table>
               </TooltipProvider>
+              )}
             </Card>
+            )}
           </Tabs>
         </div>
       </ElitePageWrapper>
@@ -309,29 +335,6 @@ const Pagamentos = () => {
         open={modalOpen} 
         onOpenChange={setModalOpen} 
         pagamento={pagamentoSelecionado} 
-        onConfirmarPagamento={async (id, val) => {
-          const ok = await markAsPaid(id, val);
-          if (ok) setModalOpen(false);
-          return ok;
-        }}
-                onAprovarPagamento={async (id) => {
-                  const ok = await approvePagamento(id);
-                  if (ok) setModalOpen(false);
-                  return ok;
-                }}
-      />
-      <PagamentoScheduleModal 
-        open={scheduleModalOpen} 
-        onOpenChange={setScheduleModalOpen} 
-        pagamentos={selectedForSchedule} 
-        onSchedule={async (ids, date) => {
-                  const ok = await bulkUpdateStatus(ids, 'agendado', date);
-          if (ok) {
-            setSelectedIds([]);
-            setScheduleModalOpen(false);
-          }
-          return ok;
-        }}
       />
     </ModuleErrorBoundary>
   );

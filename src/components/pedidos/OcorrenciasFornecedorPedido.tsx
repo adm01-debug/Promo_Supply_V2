@@ -1,0 +1,143 @@
+import { useState } from "react";
+import { format } from "date-fns/format";
+import { parseISO } from "date-fns/parseISO";
+import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { useAuth } from "@/features/auth";
+import { usePedidoOcorrencias, type OcorrenciaFornecedor } from "@/hooks/usePedidoOcorrencias";
+import { camposDaOcorrencia, referenciasDaOcorrencia } from "./detalhesDaOcorrencia";
+
+function LinhaOcorrencia({
+  ocorrencia,
+  podeEncerrar,
+  encerrando,
+  onEncerrar,
+}: {
+  ocorrencia: OcorrenciaFornecedor;
+  podeEncerrar: boolean;
+  encerrando: boolean;
+  onEncerrar: (id: string, resolucao: string) => void;
+}) {
+  const [resolucao, setResolucao] = useState("");
+  const aberta = ocorrencia.resolvida_em === null;
+  const referencias = referenciasDaOcorrencia(ocorrencia);
+  const campos = camposDaOcorrencia(ocorrencia.detalhes);
+
+  return (
+    <li className="space-y-3 rounded-2xl border border-white/5 bg-white/[0.02] p-4" data-testid="ocorrencia-linha">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-1">
+          <p className="text-sm font-semibold text-white">{ocorrencia.motivo}</p>
+          <p className="text-xs text-muted-foreground">
+            Aberta em {format(parseISO(ocorrencia.aberta_em), "dd/MM/yyyy HH:mm")}
+            {ocorrencia.quantidade_divergente !== null && ` · ${ocorrencia.quantidade_divergente} un. divergentes`}
+            {` · Estoki ${ocorrencia.ocorrencia_id}`}
+          </p>
+          {!aberta && ocorrencia.resolvida_em && (
+            <p className="text-xs text-muted-foreground">
+              Encerrada em {format(parseISO(ocorrencia.resolvida_em), "dd/MM/yyyy HH:mm")}
+              {ocorrencia.resolucao && ` · ${ocorrencia.resolucao}`}
+            </p>
+          )}
+        </div>
+        <Badge variant="outline" className="text-[10px] uppercase tracking-widest">
+          {aberta ? "Aberta · saldo retido" : "Encerrada"}
+        </Badge>
+      </div>
+
+      {referencias.length > 0 && (
+        <dl className="flex flex-wrap gap-x-6 gap-y-1" data-testid={`ocorrencia-referencias-${ocorrencia.id}`}>
+          {referencias.map((r) => (
+            <div key={r.chave} className="text-xs">
+              <dt className="inline text-muted-foreground">{r.rotulo}: </dt>
+              <dd className="inline font-mono text-zinc-300">{r.valor}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
+      {campos.length > 0 && (
+        <div className="space-y-1" data-testid={`ocorrencia-detalhes-${ocorrencia.id}`}>
+          <p className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">O que o Estoki apontou</p>
+          <dl className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+            {campos.map((c) => (
+              <div key={c.chave} className="text-xs">
+                <dt className="inline text-muted-foreground">{c.rotulo}: </dt>
+                <dd className="inline text-zinc-200">{c.valor}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+
+      {aberta && podeEncerrar && (
+        <div className="space-y-2">
+          <Textarea
+            value={resolucao}
+            onChange={(e) => setResolucao(e.target.value)}
+            placeholder="Como foi resolvido com o fornecedor (ex.: reposição enviada, desconto na parcela)"
+            className="min-h-[60px] text-sm"
+            data-testid="ocorrencia-resolucao"
+          />
+          <Button
+            size="sm"
+            className="gap-2"
+            disabled={encerrando}
+            onClick={() => onEncerrar(ocorrencia.id, resolucao)}
+            data-testid="ocorrencia-encerrar"
+          >
+            {encerrando ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
+            Encerrar ocorrência
+          </Button>
+        </div>
+      )}
+    </li>
+  );
+}
+
+/**
+ * RN-34: ocorrências de fornecedor desta OC. O Estoki abre a ocorrência quando o material chega
+ * com divergência; enquanto ela estiver aberta o saldo do fabricado (parcela "Após triagem
+ * aprovada") fica retido. O comprador encerra aqui depois de resolver com o fornecedor, e a
+ * última ocorrência encerrada libera a parcela quando a triagem foi total.
+ */
+export function OcorrenciasFornecedorPedido({ pedidoId }: { pedidoId: string }) {
+  const { hasRole } = useAuth();
+  const { data, isLoading, isError, encerrar, encerrando } = usePedidoOcorrencias(pedidoId);
+  const podeEncerrar = hasRole(["buyer", "coordinator", "finance", "admin"]);
+  const lista = data ?? [];
+  const abertas = lista.filter((o) => o.resolvida_em === null).length;
+
+  return (
+    <Card className="p-8 bg-white/[0.02] border-white/5 rounded-3xl backdrop-blur-2xl" data-testid="ocorrencias-fornecedor">
+      <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 mb-6 flex items-center gap-2">
+        <AlertTriangle className="w-4 h-4 text-amber-400" />
+        Ocorrências do fornecedor
+        {abertas > 0 && (
+          <Badge variant="outline" className="ml-2 border-amber-400/40 text-[10px] uppercase tracking-widest text-amber-300">
+            {abertas} aberta{abertas > 1 ? "s" : ""} · saldo retido
+          </Badge>
+        )}
+      </h3>
+      {isLoading && <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" aria-label="Carregando ocorrências" />}
+      {isError && <p className="text-sm text-destructive">Não foi possível carregar as ocorrências desta OC.</p>}
+      {!isLoading && !isError && lista.length === 0 && (
+        <p className="text-sm text-muted-foreground">Nenhuma divergência registrada pelo Estoki nesta OC.</p>
+      )}
+      <ul className="space-y-3">
+        {lista.map((o) => (
+          <LinhaOcorrencia
+            key={o.id}
+            ocorrencia={o}
+            podeEncerrar={podeEncerrar}
+            encerrando={encerrando === o.id}
+            onEncerrar={encerrar}
+          />
+        ))}
+      </ul>
+    </Card>
+  );
+}

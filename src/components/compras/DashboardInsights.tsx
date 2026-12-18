@@ -1,4 +1,8 @@
 import { useState, useMemo } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/features/auth';
 import { LucideIcon } from 'lucide-react';
 import { 
   Sparkles, 
@@ -24,29 +28,65 @@ interface Insight {
   description: string;
   impact: string;
   action: string;
+  /** Rota executada pelo botão do card. */
+  href: string;
   icon: LucideIcon;
   color: string;
 }
 
+/** Meta interna de economia sobre o valor estimado (não é benchmark de mercado). */
+const META_ECONOMIA_PCT = 15;
+
 export const DashboardInsights = () => {
   const { kpis, loading } = useDashboardKPIs() as { kpis: DashboardKPIsExtended; loading: boolean };
   const [activeTab, setActiveTab] = useState<'all' | 'opportunity' | 'warning'>('all');
+  const navigate = useNavigate();
+  const { organizationId } = useAuth();
+
+  // O card de compliance exibia "98% dos fornecedores com documentação em dia"
+  // fixo. O número real está em `supplier_documents`: um fornecedor ativo conta
+  // como em dia quando não tem documento pendente, rejeitado ou vencido.
+  const { data: compliance } = useQuery({
+    queryKey: ['insights-compliance-fornecedores', organizationId],
+    enabled: !!organizationId,
+    staleTime: 120_000,
+    queryFn: async () => {
+      const [fornRes, docRes] = await Promise.all([
+        supabase.from('fornecedores').select('id').eq('status', 'ativo'),
+        supabase.from('supplier_documents').select('fornecedor_id, status'),
+      ]);
+      const ativos = new Set((fornRes.data || []).map((f) => f.id));
+      const comPendencia = new Set(
+        (docRes.data || [])
+          .filter((d) => ['pending', 'rejected', 'expired'].includes(d.status))
+          .map((d) => d.fornecedor_id)
+          .filter((id): id is string => !!id && ativos.has(id)),
+      );
+      if (ativos.size === 0) return null;
+      return {
+        total: ativos.size,
+        emDia: ativos.size - comPendencia.size,
+        percentual: Math.round(((ativos.size - comPendencia.size) / ativos.size) * 100),
+      };
+    },
+  });
 
   const insights = useMemo<Insight[]>(() => {
     if (loading) return [];
 
     const result: Insight[] = [];
 
-    // Opportunity: Savings
-    if (kpis.economiaPercentual < 15) {
-      const potentialExtraSaving = Math.round(kpis.volumeMes * 0.03); // Assuming we can save 3% more
+    // Opportunity: Economia abaixo da meta interna
+    if (kpis.economiaPercentual < META_ECONOMIA_PCT && kpis.volumeMes > 0) {
+      const potencialExtraSaving = Math.round(kpis.volumeMes * ((META_ECONOMIA_PCT - kpis.economiaPercentual) / 100));
       result.push({
         id: '1',
         type: 'opportunity',
         title: 'Otimização de Negociação',
-        description: `Seu saving atual de ${kpis.economiaPercentual.toFixed(1)}% está abaixo do benchmark de 18% para sua categoria principal.`,
-        impact: `Potencial de +${formatCurrency(potentialExtraSaving)} em economia mensal adicional.`,
+        description: `Seu saving atual de ${kpis.economiaPercentual.toFixed(1)}% está abaixo da meta interna de ${META_ECONOMIA_PCT}% sobre o valor estimado.`,
+        impact: `Potencial de +${formatCurrency(potencialExtraSaving)} em economia mensal`,
         action: 'Revisar cotações em aberto',
+        href: '/cotacao',
         icon: Target,
         color: 'blue'
       });
@@ -62,6 +102,7 @@ export const DashboardInsights = () => {
         description: `O volume de compras deste mês é ${volumeTrend}% superior ao período anterior.`,
         impact: 'O aumento de volume permite negociar melhores condições com fornecedores estratégicos.',
         action: 'Ver pedidos volumosos',
+        href: '/pedidos',
         icon: TrendingUp,
         color: 'purple'
       });
@@ -73,26 +114,31 @@ export const DashboardInsights = () => {
         description: `O volume de compras deste mês é ${Math.abs(volumeTrend)}% inferior ao período anterior.`,
         impact: 'Atenção aos estoques mínimos e contratos de fornecimento fixo.',
         action: 'Analisar tendência de volume',
+        href: '/historico-compras',
         icon: TrendingDown,
         color: 'blue'
       });
     }
 
-
-    // Success: Compliance
-    result.push({
-      id: '4',
-      type: 'success',
-      title: 'Compliance de Fornecedores',
-      description: '98% dos fornecedores ativos estão com documentação em dia.',
-      impact: 'Redução de risco jurídico e operacional.',
-      action: 'Ver relatório de compliance',
-      icon: ShieldCheck,
-      color: 'emerald'
-    });
+    // Success: Compliance de fornecedores — só aparece com a conta calculada.
+    if (compliance) {
+      result.push({
+        id: '4',
+        type: compliance.percentual >= 90 ? 'success' : 'warning',
+        title: 'Compliance de Fornecedores',
+        description: `${compliance.percentual}% dos fornecedores ativos estão com documentação em dia (${compliance.emDia} de ${compliance.total}).`,
+        impact: compliance.percentual >= 90
+          ? 'Risco jurídico e operacional controlado.'
+          : 'Documentos pendentes, rejeitados ou vencidos travam a liberação de pedidos.',
+        action: 'Ver relatório de compliance',
+        href: '/fornecedores',
+        icon: ShieldCheck,
+        color: 'emerald'
+      });
+    }
 
     return result;
-  }, [kpis, loading]);
+  }, [kpis, loading, compliance]);
 
   const filteredInsights = insights.filter(i => activeTab === 'all' || i.type === activeTab);
 
@@ -167,7 +213,12 @@ export const DashboardInsights = () => {
                       {insight.impact}
                     </p>
                   </div>
-                  <Button variant="ghost" size="sm" className="w-full justify-between h-8 text-xs font-semibold group-hover:bg-primary group-hover:text-primary-foreground transition-all">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => navigate(insight.href)}
+                    className="w-full justify-between h-8 text-xs font-semibold group-hover:bg-primary group-hover:text-primary-foreground transition-all"
+                  >
                     {insight.action}
                     <ArrowRight className="w-3 h-3" />
                   </Button>

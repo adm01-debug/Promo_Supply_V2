@@ -1,5 +1,6 @@
+import { rpcCheckLoginAccess } from '@/lib/supabaseRpc';
 import { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { logger } from '@/lib/logger';
 import { Package, Mail, Lock, Loader2, Fingerprint, AlertTriangle } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -13,6 +14,7 @@ import { ThemeToggle } from '@/features/layout/components/ThemeToggle';
 import { toast } from '@/lib/feedbackToast';
 import { z } from 'zod';
 import { cn } from '@/lib/utils';
+import { PasswordStrengthIndicator } from '@/components/security/PasswordStrengthIndicator';
 
 // Validation schemas
 const loginSchema = z.object({
@@ -31,6 +33,8 @@ const novaSenhaSchema = z.object({
 
 
 import { AuthBackground, AuthBrandingPanel } from './AuthBranding';
+import { MfaDesafio } from './MfaDesafio';
+import { registrarEventoSeguranca } from '@/lib/eventosSeguranca';
 
 const Auth = () => {
   const navigate = useNavigate();
@@ -41,13 +45,12 @@ const Auth = () => {
   const destinoPosLogin = from && from.startsWith('/') && !from.startsWith('//') && !from.startsWith('/auth')
     ? from
     : '/';
-  const { user, loading, signIn } = useAuth();
+  const { user, loading, signIn, mfaPendente, revalidarMfa, signOut } = useAuth();
   const { isSupported, isLoading: isPasskeyLoading, authenticateWithPasskey } = useWebAuthn();
   const { isLocked, countdown, formatCountdown, checkLockout, recordFailedAttempt, clearLockout } = useAccountLockout();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [passkeyEmail, setPasskeyEmail] = useState('');
-  const [isPasswordLeaked, setIsPasswordLeaked] = useState(false);
   const [remainingAttempts, setRemainingAttempts] = useState<number | null>(null);
   // Login form state
   const [loginEmail, setLoginEmail] = useState('');
@@ -57,11 +60,13 @@ const Auth = () => {
   const [resetSent, setResetSent] = useState(false);
 
   // Redirect if already logged in
+  // Fix MFA: sessao em aal1 com fator pendente nao e login concluido — fica
+  // nesta tela, no passo do codigo, mesmo apos recarregar a pagina.
   useEffect(() => {
-    if (user && !loading) {
+    if (user && !loading && !mfaPendente) {
       navigate(destinoPosLogin, { replace: true });
     }
-  }, [user, loading, navigate, destinoPosLogin]);
+  }, [user, loading, mfaPendente, navigate, destinoPosLogin]);
 
   // Check lockout status when email changes
   useEffect(() => {
@@ -122,16 +127,51 @@ const Auth = () => {
     }
 
     setIsSubmitting(true);
-    
-    // Check if IP is blocked before attempting login
+
+    // O debounce de 500ms do efeito pode ainda nao ter respondido: revalida o
+    // bloqueio no servidor antes de gastar uma tentativa. Se a consulta falhar,
+    // segue o login (nao tranca o usuario legitimo por erro de rede) -- o
+    // bloqueio real e' aplicado em `record_failed_login`.
+    const bloqueioAtual = await checkLockout(loginEmail);
+    if (bloqueioAtual.locked) {
+      setIsSubmitting(false);
+      toast.error(`Conta temporariamente bloqueada. Aguarde ${formatCountdown(bloqueioAtual.remainingSeconds)}`);
+      return;
+    }
+
     const userAgent = navigator.userAgent;
+
+    // Bloqueio de IP e geo-restricao: as telas de /seguranca cadastravam e
+    // nenhum ponto do login lia. `check_login_access` decide no banco (o IP vem
+    // do header, nao do cliente) e barra apenas bloqueio DELIBERADO -- o
+    // auto-bloqueio por forca bruta continua so registrando, para 5 senhas
+    // erradas num IP de egresso compartilhado nao trancarem a empresa inteira.
+    // Falha de rede ou funcao ausente NAO barra ninguem (fail-open), mesmo
+    // critério de `checkLockout` acima.
+    const acesso = await rpcCheckLoginAccess(supabase);
+    if (acesso.data && acesso.data.allowed === false) {
+      setIsSubmitting(false);
+      await supabase.rpc('log_login_attempt', {
+        _email: loginEmail,
+        _ip_address: '',
+        _user_agent: userAgent,
+        _success: false,
+        _failure_reason: acesso.data.reason === 'pais' ? 'geo_bloqueado' : 'ip_bloqueado',
+      });
+      toast.error(
+        acesso.data.reason === 'pais'
+          ? 'Acesso bloqueado para o seu pais. Fale com o administrador.'
+          : 'Acesso bloqueado para a sua rede. Fale com o administrador.',
+      );
+      return;
+    }
     
-    const { error } = await signIn(loginEmail, loginPassword);
+    const { error, mfaPendente: exigeCodigo } = await signIn(loginEmail, loginPassword);
     setIsSubmitting(false);
 
     // Log the login attempt (IP-based rate limiting handled server-side)
     const logAttempt = (success: boolean, failureReason?: string) => {
-      supabase.rpc('log_login_attempt', {
+      return supabase.rpc('log_login_attempt', {
         _email: loginEmail,
         _ip_address: '',
         _user_agent: userAgent,
@@ -143,7 +183,10 @@ const Auth = () => {
     };
 
     if (error) {
-      logAttempt(false, error.message);
+      // Espera o registro: `recordFailedAttempt` le' `get_email_lockout_status`,
+      // que conta as falhas de `login_attempts`. Sem o await a leitura corria
+      // antes da escrita e o aviso saia uma tentativa atrasado (sempre "5").
+      await logAttempt(false, error.message);
       const lockoutResult = await recordFailedAttempt(loginEmail);
       
       if (lockoutResult.locked) {
@@ -160,7 +203,30 @@ const Auth = () => {
     } else {
       logAttempt(true);
       await clearLockout(loginEmail);
+      // As falhas que o usuario acumulou antes de entrar foram registradas pelo
+      // servidor so' em `login_attempts` (anonimo). Com a sessao ativa, aplica
+      // `record_failed_login` a partir do numero real de falhas desde o ultimo
+      // login, para a proxima sessao continuar contando de onde parou.
+      const { data: statusAnterior } = await supabase.rpc('get_email_lockout_status', {
+        _email: loginEmail,
+      });
+      const falhasRegistradas = Number((statusAnterior as { attempts?: number } | null)?.attempts ?? 0);
+      let falhasRestantes = Math.min(falhasRegistradas, 4);
+      while (falhasRestantes-- > 0) {
+        const { error: erroRegistro } = await supabase.rpc('record_failed_login', { _email: loginEmail });
+        if (erroRegistro) break;
+      }
       setRemainingAttempts(null);
+      // Fix MFA: a senha estava certa, mas quem tem fator verificado so entra
+      // depois do codigo. O passo abaixo troca o formulario, sem navegar.
+      if (exigeCodigo) {
+        toast.info('Confirme o código do seu app autenticador para concluir o acesso.');
+        return;
+      }
+      // secao-03:3.11: este e o unico ponto de login bem-sucedido do app (quem tem
+      // MFA registra no MfaDesafio ao concluir o codigo). `void`: auditoria nunca
+      // atrasa a navegacao do usuario.
+      void registrarEventoSeguranca('login', 'auth');
       toast.success('Login realizado com sucesso!');
       navigate(destinoPosLogin, { replace: true });
     }
@@ -223,6 +289,19 @@ const Auth = () => {
             className="bg-white/[0.03] border border-white/10 backdrop-blur-2xl rounded-[28px] p-7 sm:p-8 shadow-2xl"
             style={{ boxShadow: '0 30px 80px -20px rgba(124, 58, 237, 0.25), 0 0 0 1px rgba(255,255,255,0.04)' }}
           >
+            {/* Fix MFA: segundo fator pendente substitui o formulario de senha. */}
+            {mfaPendente && (
+              <MfaDesafio
+                onVerificado={async () => {
+                  await revalidarMfa();
+                }}
+                onCancelar={async () => {
+                  await signOut();
+                }}
+              />
+            )}
+
+            {!mfaPendente && (
             <div className="w-full space-y-4 animate-fade-in">
                 {isLocked && (
                   <Alert variant="destructive" className="animate-scale-in">
@@ -337,8 +416,7 @@ const Auth = () => {
                         type="button"
                         variant="outline"
                         className="h-11 rounded-2xl bg-white/[0.02] border-white/10 hover:bg-white/[0.06] hover:border-white/20 text-white font-medium text-sm"
-                        disabled={true}
-                        title="Login por passkey desabilitado temporariamente por segurança (verificação de assinatura pendente). Use e-mail/senha."
+                        disabled={isSubmitting || isPasskeyLoading}
                         onClick={async () => {
                           const target = loginEmail || passkeyEmail;
                           if (!target) {
@@ -361,6 +439,7 @@ const Auth = () => {
                   </div>
                 </form>
             </div>
+            )}
           </div>
 
           <p className="mt-8 text-[11px] leading-relaxed text-zinc-600 text-center max-w-[380px] mx-auto">
@@ -370,8 +449,18 @@ const Auth = () => {
             modificação, distribuição ou uso não autorizado.
           </p>
 
-          <p className="text-center text-zinc-700 text-xs mt-6 lg:hidden">
+          <p className="text-center text-zinc-700 text-xs mt-6">
             © 2026 Promo Brindes. Todos os direitos reservados.
+          </p>
+
+          <p className="mt-2 flex items-center justify-center gap-3 text-xs text-zinc-600">
+            <Link to="/termos" className="hover:text-zinc-400 hover:underline underline-offset-4">
+              Termos de uso
+            </Link>
+            <span aria-hidden="true">·</span>
+            <Link to="/privacidade" className="hover:text-zinc-400 hover:underline underline-offset-4">
+              Política de privacidade
+            </Link>
           </p>
         </div>
       </div>
@@ -393,6 +482,9 @@ export const NovaSenhaPage = () => {
   const [confirm, setConfirm] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // `PasswordStrengthIndicator` ja existia em `components/security` com a
+  // checagem de senha vazada (HIBP), mas nenhuma tela o abria.
+  const [isPasswordLeaked, setIsPasswordLeaked] = useState(false);
 
   useEffect(() => {
     let ativo = true;
@@ -431,10 +523,14 @@ export const NovaSenhaPage = () => {
       return;
     }
 
+    if (isPasswordLeaked) {
+      setErrors({ password: 'Esta senha apareceu em vazamentos públicos. Escolha outra.' });
+      return;
+    }
+
     setIsSubmitting(true);
     const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
     setIsSubmitting(false);
-
     if (error) {
       logger.error('Falha ao definir nova senha', { error });
       toast.error('Não foi possível alterar a senha. O link pode ter expirado — solicite outro.');
@@ -510,9 +606,23 @@ export const NovaSenhaPage = () => {
               disabled={isSubmitting}
             />
 
+            <PasswordStrengthIndicator
+              password={password}
+              onStrengthChange={(_forte, vazada) => setIsPasswordLeaked(vazada)}
+            />
+
             <p className="text-[11px] text-zinc-500">
               A senha precisa ter ao menos 8 caracteres.
             </p>
+
+            {isPasswordLeaked && (
+              <Alert variant="destructive">
+                <AlertTriangle className="h-4 w-4" />
+                <AlertDescription>
+                  Esta senha apareceu em vazamentos públicos. Escolha outra.
+                </AlertDescription>
+              </Alert>
+            )}
 
             <Button
               type="submit"

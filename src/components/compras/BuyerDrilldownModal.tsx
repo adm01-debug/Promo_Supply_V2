@@ -13,7 +13,7 @@ import {
 import {
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
 } from "recharts";
-import type { TooltipProps } from 'recharts';
+import type { TooltipContentProps } from 'recharts';
 import type { ValueType, NameType } from 'recharts/types/component/DefaultTooltipContent';
 import type { BuyerData } from "@/hooks/useBuyerPerformanceData";
 import { formatDateBR } from "@/lib/dateUtils";
@@ -44,31 +44,32 @@ function legacyToBuyer(c: LegacyComprador): BuyerData {
   };
 }
 
+const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
+        <p className="font-medium text-foreground">{label}</p>
+        {payload.map((entry, index: number) => (
+          <p key={index} className="text-sm" style={{ color: entry.color }}>
+            {entry.name}: {entry.dataKey === 'economia' 
+              ? formatCurrency(Number(entry.value)) 
+              : entry.value}
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
+
 export const BuyerDrilldownModal = ({ open, onOpenChange, buyer: buyerProp, comprador }: BuyerDrilldownModalProps) => {
   const buyer = buyerProp || (comprador ? legacyToBuyer(comprador) : null);
   if (!buyer) return null;
 
-  const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
-          <p className="font-medium text-foreground">{label}</p>
-          {payload.map((entry, index: number) => (
-            <p key={index} className="text-sm" style={{ color: entry.color }}>
-              {entry.name}: {entry.dataKey === 'economia' 
-                ? formatCurrency(Number(entry.value)) 
-                : entry.value}
-            </p>
-          ))}
-        </div>
-      );
-    }
-    return null;
-  };
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <p id="dialog-desc" className="sr-only">Detalhamento das compras do comprador selecionado.</p>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-3">
             <div className="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary font-bold">

@@ -27,12 +27,15 @@ import { saudeDoPrazo } from "@/pages/pedidos/pedidosHelpers";
 import { selecaoTemExclusaoBloqueada } from "@/features/pedidos/exclusaoPedido";
 import { format } from "date-fns/format";
 import { usePedidos, usePedidosKPIs, type Pedido } from "@/features/pedidos";
+import { useSearchParams, useNavigate } from "react-router-dom";
+import { idsDoMesmoCaminho } from "@/features/layout/destinoNotificacao";
 import { useEmpresaFilter } from "@/features/empresas/hooks/useEmpresaFilter";
 import { useFornecedores } from "@/hooks/useFornecedores";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { exportToCSV, pedidoColumns } from "@/lib/exportData";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
+import { OnboardingTour, useOnboardingTour, pedidosTourSteps } from "@/components/onboarding/OnboardingTour";
 import { motion, AnimatePresence } from "framer-motion";
 import { PRIMEIRA_PAGINA, mostrarPaginador, paginaAnterior, proximaPagina, temPaginaAnterior, temProximaPagina } from '@/lib/paginacao';
 
@@ -51,6 +54,7 @@ const statusConfig: Record<string, { label: string; color: string; icon: LucideI
 const PEDIDOS_PAGE_SIZE = 50;
 
 const Pedidos = () => {
+  const { isOpen: tourAberto, complete: concluirTour, skip: pularTour } = useOnboardingTour('pedidos');
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [fornecedorFilter, setFornecedorFilter] = useState("all");
@@ -58,6 +62,25 @@ const Pedidos = () => {
   const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('desc');
   const [selectedPedido, setSelectedPedido] = useState<Pedido | null>(null);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  // Deep link das notificações (`/pedidos?id=<uuid>`): 90 das 253 notificações de
+  // produção apontam para um pedido específico. O filtro no banco evita que o
+  // pedido deixe de aparecer por estar fora da primeira página.
+  const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
+  // Ao voltar de outra tela o navegador restaura o estado do centro de notificacoes,
+  // e `action_url` dos pedidos pode vir absoluta (`https://host/pedidos?id=`). Sem
+  // `idsDoMesmoCaminho` o `get('id')` de uma URL absoluta devolvia o id errado e o
+  // deep link abria o pedido de outra notificacao. O helper so aceita o caminho da
+  // propria tela, no host do app, e descarta host externo.
+  const idsDoLink = useMemo(
+    () => idsDoMesmoCaminho(
+      [`${window.location.pathname}${window.location.search}`],
+      '/pedidos',
+      { hostDoApp: window.location.host },
+    ),
+    [searchParams],
+  );
+  const pedidoIdDoLink = idsDoLink?.[0] ?? null;
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   // Pagina atual, 1-indexada: e o contrato dos hooks de listagem, que calculam
   // a fatia como `(page - 1) * pageSize`. Comecar em 0 fazia `page || 1` virar 1
@@ -77,13 +100,14 @@ const Pedidos = () => {
     pageSize: PEDIDOS_PAGE_SIZE,
       status: statusFilter !== 'all' ? statusFilter : undefined,
       fornecedor_id: fornecedorFilter !== 'all' ? fornecedorFilter : undefined,
+      ids: pedidoIdDoLink ? [pedidoIdDoLink] : undefined,
   });
 
   // Trocar de filtro com uma pagina adiante aberta levava a uma tela vazia: a
   // fatia pedida ao banco nao existe mais depois do recorte.
   useEffect(() => {
     setPage(PRIMEIRA_PAGINA);
-  }, [search, statusFilter, fornecedorFilter, empresaIds]);
+  }, [search, statusFilter, fornecedorFilter, empresaIds, pedidoIdDoLink]);
   const { kpis } = usePedidosKPIs();
   const { fornecedores } = useFornecedores();
 
@@ -127,6 +151,9 @@ const Pedidos = () => {
         (pedido.fornecedor?.razao_social?.toLowerCase().includes(search.toLowerCase()) ?? false);
       const matchStatus = statusFilter === 'all' || pedido.status === statusFilter;
       const matchFornecedor = fornecedorFilter === 'all' || pedido.fornecedor_id === fornecedorFilter;
+      // O pedido aberto por notificação não pode desaparecer por causa de um filtro
+      // que ficou gravado na URL anterior.
+      if (pedido.id === pedidoIdDoLink) return true;
       return matchSearch && matchStatus && matchFornecedor;
     });
     result.sort((a, b) => {
@@ -136,17 +163,63 @@ const Pedidos = () => {
       return sortDirection === 'asc' ? comparison : -comparison;
     });
     return result;
-  }, [pedidos, search, statusFilter, fornecedorFilter, sortField, sortDirection]);
+  }, [pedidos, search, statusFilter, fornecedorFilter, sortField, sortDirection, pedidoIdDoLink]);
 
   const handleSelectAll = useCallback(() => {
     setSelectedIds(selectedIds.length === filteredPedidos.length ? [] : filteredPedidos.map(p => p.id));
   }, [selectedIds.length, filteredPedidos]);
 
+  // A lista vazia tinha corpo de tabela sem nenhuma linha: nada dizia ao usuario se
+  // o recorte nao casou ou se nao ha pedido nenhum. `IllustratedEmptyState` ja estava
+  // importado e nunca era montado.
+  const temFiltroAtivo = search.trim() !== "" || statusFilter !== "all" || fornecedorFilter !== "all";
+
+  const limparFiltrosPedidos = useCallback(() => {
+    setSearch("");
+    setStatusFilter("all");
+    setFornecedorFilter("all");
+    setPage(PRIMEIRA_PAGINA);
+  }, []);
+
   const handleSelectOne = useCallback((id: string) => {
     setSelectedIds(prev => prev.includes(id) ? prev.filter(i => i !== id) : [...prev, id]);
   }, []);
 
+  // Clicar no campo que ja ordena inverte a direcao; em outro campo, comeca decrescente.
+  const alternarOrdenacao = useCallback((campo: 'data_emissao' | 'valor_total') => {
+    if (campo === sortField) {
+      setSortDirection(direcao => (direcao === 'asc' ? 'desc' : 'asc'));
+      return;
+    }
+    setSortField(campo);
+    setSortDirection('desc');
+  }, [sortField]);
+
+  const indicadorOrdenacao = (campo: 'data_emissao' | 'valor_total') => (
+    <ChevronDown className={cn('w-3 h-3 transition-transform', sortField === campo ? 'opacity-100' : 'opacity-30', sortField === campo && sortDirection === 'asc' && 'rotate-180')} />
+  );
+
   const handleViewDetails = (pedido: Pedido) => { setSelectedPedido(pedido); setDetailsOpen(true); };
+
+  // Abre o detalhe do pedido do deep link assim que ele chega, e limpa o `id` da
+  // URL quando o diálogo fecha — sem isso o pedido reabriria a cada remontagem.
+  const pedidoDoLink = useMemo(
+    () => (pedidoIdDoLink ? pedidos.find(p => p.id === pedidoIdDoLink) ?? null : null),
+    [pedidoIdDoLink, pedidos],
+  );
+  useEffect(() => {
+    if (!pedidoDoLink) return;
+    setSelectedPedido(pedidoDoLink);
+    setDetailsOpen(true);
+  }, [pedidoDoLink]);
+  const fecharDetalhes = (aberto: boolean) => {
+    setDetailsOpen(aberto);
+    if (!aberto && pedidoIdDoLink) {
+      const proximos = new URLSearchParams(searchParams);
+      proximos.delete('id');
+      setSearchParams(proximos, { replace: true });
+    }
+  };
 
   const handleExportPDF = () => {
     if (filteredPedidos.length === 0) {
@@ -205,7 +278,7 @@ const Pedidos = () => {
     <ModuleErrorBoundary module="pedidos">
       <ElitePageWrapper>
         <div className="space-y-10 pb-20">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8" data-tour="pedidos-header">
             <div className="flex items-center gap-5">
               <div className="w-16 h-16 bg-violet-500/10 rounded-[2rem] flex items-center justify-center text-violet-400 shadow-inner border border-violet-500/10 relative group">
                 <FileText className="w-8 h-8" />
@@ -222,9 +295,8 @@ const Pedidos = () => {
                 <div className="flex items-center gap-3 mt-3">
                    <Badge variant="outline" className="text-[10px] font-black uppercase tracking-widest border-violet-500/30 text-violet-300 px-3 py-1">{totalCount > filteredPedidos.length ? `${filteredPedidos.length} de ${totalCount}` : filteredPedidos.length} Pedidos Ativos</Badge>
                    <Badge variant="outline" className="text-[10px] font-black uppercase tracking-widest border-fuchsia-500/30 text-fuchsia-300 px-3 py-1 flex gap-2">
-                     <Activity className="w-3 h-3" /> 4 Novas Movimentações
+                     <Activity className="w-3 h-3" /> {kpis.pendentes} Aguardando Aprovação
                    </Badge>
-                   <span className="text-[10px] text-zinc-500 uppercase font-black tracking-widest opacity-50">• Rede Neural de Suprimentos</span>
                 </div>
               </div>
             </div>
@@ -245,13 +317,15 @@ const Pedidos = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="bg-white/[0.02] p-8 rounded-[2.5rem] border border-white/5 backdrop-blur-2xl shadow-2xl"
+            data-tour="pedidos-filtros"
           >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               <div className="md:col-span-2 relative group">
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Busca Global</Label>
+                <Label htmlFor="pedidos-busca" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Busca Global</Label>
                 <div className="relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600 group-focus-within:text-violet-400 transition-colors" />
                   <Input 
+                    id="pedidos-busca"
                     placeholder="Buscar por ID ou fornecedor..." 
                     value={search} 
                     onChange={(e) => setSearch(e.target.value)} 
@@ -261,9 +335,9 @@ const Pedidos = () => {
               </div>
               
               <div>
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Status do Pedido</Label>
+                <Label htmlFor="pedidos-status" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Status do Pedido</Label>
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
-                  <SelectTrigger className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
+                  <SelectTrigger id="pedidos-status" className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
                     <div className="flex items-center gap-2">
                       <Filter className="w-4 h-4 text-violet-400" />
                       <SelectValue placeholder="Todos os Status" />
@@ -279,9 +353,9 @@ const Pedidos = () => {
               </div>
 
               <div>
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Entidade Fornecedora</Label>
+                <Label htmlFor="pedidos-fornecedor" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Entidade Fornecedora</Label>
                 <Select value={fornecedorFilter} onValueChange={setFornecedorFilter}>
-                  <SelectTrigger className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
+                  <SelectTrigger id="pedidos-fornecedor" className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
                     <div className="flex items-center gap-2">
                       <Building2 className="w-4 h-4 text-violet-400" />
                       <SelectValue placeholder="Todos os Fornecedores" />
@@ -298,9 +372,26 @@ const Pedidos = () => {
             </div>
           </motion.div>
 
-          <Card className="rounded-[2.5rem] border-white/5 bg-white/[0.03] backdrop-blur-3xl overflow-hidden shadow-2xl">
+          <Card className="rounded-[2.5rem] border-white/5 bg-white/[0.03] backdrop-blur-3xl overflow-hidden shadow-2xl" data-tour="pedidos-tabela">
             <CardContent className="p-0">
-              {isMobile ? (
+              {filteredPedidos.length === 0 ? (
+                <div className="p-6" data-testid="pedidos-vazio">
+                  <IllustratedEmptyState
+                    type="orders"
+                    title={temFiltroAtivo ? "Nenhum pedido neste recorte" : "Nenhum pedido em andamento"}
+                    description={
+                      temFiltroAtivo
+                        ? "Nenhum pedido corresponde a busca e aos filtros aplicados. Limpe os filtros para ver a lista completa."
+                        : "Seus pedidos aparecerao aqui depois que uma cotacao for aprovada e o pedido for gerado."
+                    }
+                    action={
+                      temFiltroAtivo
+                        ? { label: "Limpar filtros", onClick: limparFiltrosPedidos, variant: "outline" }
+                        : { label: "Ver cotacoes", onClick: () => navigate("/cotacao") }
+                    }
+                  />
+                </div>
+              ) : isMobile ? (
                 <div className="p-5 space-y-5">
                   {filteredPedidos.map((pedido) => (
                     <PedidoMobileCard key={pedido.id} pedido={pedido} onView={handleViewDetails} />
@@ -311,11 +402,19 @@ const Pedidos = () => {
                   <TableHeader className="bg-white/[0.02]">
                     <TableRow className="hover:bg-transparent border-white/5">
                       <TableHead className="w-14 pl-6"><Checkbox checked={selectedIds.length === filteredPedidos.length} onCheckedChange={handleSelectAll} className="border-white/20" /></TableHead>
-                      <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 py-6">Referência</TableHead>
+                      <TableHead aria-sort={sortField === 'data_emissao' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'} className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 py-6">
+                        <button type="button" onClick={() => alternarOrdenacao('data_emissao')} className="inline-flex items-center gap-2 uppercase tracking-[0.2em] font-black hover:text-zinc-200 transition-colors">
+                          Referência {indicadorOrdenacao('data_emissao')}
+                        </button>
+                      </TableHead>
                       <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">Fornecedor</TableHead>
                       <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">Estado Logístico</TableHead>
                       <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">Saúde do SLA</TableHead>
-                      <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 text-right pr-10">Volume Total</TableHead>
+                      <TableHead aria-sort={sortField === 'valor_total' ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'} className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 text-right pr-10">
+                        <button type="button" onClick={() => alternarOrdenacao('valor_total')} className="inline-flex items-center gap-2 uppercase tracking-[0.2em] font-black hover:text-zinc-200 transition-colors">
+                          Volume Total {indicadorOrdenacao('valor_total')}
+                        </button>
+                      </TableHead>
                       <TableHead className="w-20 pr-6"></TableHead>
                     </TableRow>
                   </TableHeader>
@@ -333,6 +432,15 @@ const Pedidos = () => {
                             transition={{ delay: index * 0.03 }}
                             className="group border-white/5 hover:bg-white/[0.02] transition-all cursor-pointer relative"
                             onClick={() => handleViewDetails(pedido)}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter' || e.key === ' ') {
+                                e.preventDefault();
+                                handleViewDetails(pedido);
+                              }
+                            }}
+                            tabIndex={0}
+                            role="button"
+                            aria-label={`Ver detalhes do pedido ${pedido.numero}`}
                           >
                             <TableCell className="pl-6" onClick={(e) => e.stopPropagation()}>
                               <Checkbox checked={selectedIds.includes(pedido.id)} onCheckedChange={() => handleSelectOne(pedido.id)} className="border-white/20" />
@@ -380,7 +488,7 @@ const Pedidos = () => {
                               </span>
                             </TableCell>
                             <TableCell className="pr-6">
-                              <div className="flex justify-end opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-all">
+                              <div className="flex justify-end">
                                 <Button
                                   aria-label={`Ver pedido ${pedido.numero}`}
                                   variant="ghost"
@@ -444,7 +552,13 @@ const Pedidos = () => {
         }))}
       />
 
-      <PedidoDetailsDialog open={detailsOpen} onOpenChange={setDetailsOpen} pedido={selectedPedido} />
+      <PedidoDetailsDialog open={detailsOpen} onOpenChange={fecharDetalhes} pedido={selectedPedido} />
+      <OnboardingTour
+        steps={pedidosTourSteps}
+        isOpen={tourAberto}
+        onComplete={concluirTour}
+        onSkip={pularTour}
+      />
     </ModuleErrorBoundary>
   );
 };

@@ -17,6 +17,8 @@ export interface OrderItem {
   quantidade_recebida: number | null;
   unidade: string | null;
   valor_unitario: number;
+  /** Produto do cadastro ligado ao item: sem ele o recebimento nao tem onde somar estoque. */
+  produto_id?: string | null;
   pim_product_id?: string | null;
   pim_variant_id?: string | null;
   codigo_fornecedor?: string | null;
@@ -27,10 +29,61 @@ export interface OrderItem {
 export interface ReceivingEntry {
   pedido_id: string;
   pedido_numero: string;
-  items: { item_id: string; quantidade_recebida: number; observacao: string }[];
+  /**
+   * `quantidade_base` e a quantidade que estava no banco quando o formulario abriu:
+   * o UPDATE compara contra ela (compare-and-set) para nao sobrescrever a conferencia
+   * de outro recebedor. Entradas gravadas antes desta versao nao tem o campo
+   * (`undefined`) e seguem sem comparacao, para nao travar a fila ja no localStorage.
+   */
+  items: { item_id: string; quantidade_recebida: number; observacao: string; quantidade_base?: number | null }[];
   observacao_geral: string;
   timestamp: string;
   synced: boolean;
+  /**
+   * CD escolhido para dar entrada no estoque. `null`/ausente = o conferente nao
+   * quis lancar (ou a tela ainda nao tinha essa escolha, em entradas antigas da
+   * fila). O sync so lanca a entrada quando este campo vem preenchido.
+   */
+  localizacao_estoque?: string | null;
+  /** Produto escolhido na tela para item que ainda nao tinha vinculo no pedido. */
+  produto_por_item?: Record<string, string>;
+  /**
+   * Motivo pelo qual esta entrada nao pode mais sincronizar sozinha: conflito com
+   * outra conferencia, pedido nao encontrado (cancelado/excluido) ou transicao de
+   * status recusada. Nos tres casos a base nunca volta a casar, entao "tente
+   * sincronizar de novo" seria promessa falsa e a entrada ficaria na fila para
+   * sempre. Ela continua guardada, visivel e com o motivo, para o conferente
+   * refazer a conferencia na tela e descartar -- nunca e apagada sozinha, porque
+   * conferencia e dado de recebimento, nao cache.
+   */
+  bloqueada?: { motivo: string; em: string };
+}
+
+/**
+ * A falha impede a sincronizacao desta entrada para sempre (true) ou pode ser
+ * transitoria, valendo nova tentativa (false)?
+ *
+ * Rede, timeout e indisponibilidade passam; conflito de conferencia, pedido
+ * ausente e transicao recusada nao, porque dependem de um estado do banco que a
+ * fila nao muda por tentar de novo.
+ */
+export function falhaDefinitiva(mensagem: string): boolean {
+  const m = mensagem.toLowerCase();
+  return (
+    m.includes('mudou no banco') ||
+    m.includes('nenhuma linha atualizada') ||
+    m.includes('nao encontrado para gravar') ||
+    m.includes('transicao de status invalida')
+  );
+}
+
+/** Quantas entradas ainda tentam sincronizar e quantas travaram de vez. */
+export function resumoDaFila(entries: ReceivingEntry[]): { pendentes: number; bloqueadas: number } {
+  const naoSincronizadas = entries.filter((e) => !e.synced);
+  return {
+    pendentes: naoSincronizadas.filter((e) => !e.bloqueada).length,
+    bloqueadas: naoSincronizadas.filter((e) => Boolean(e.bloqueada)).length,
+  };
 }
 
 export const OFFLINE_STORAGE_KEY = "offline-receiving-entries";
@@ -44,22 +97,79 @@ export function getOfflineEntries(): ReceivingEntry[] {
 }
 
 export function saveOfflineEntries(entries: ReceivingEntry[]) {
-  localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify(entries));
+  try {
+    localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify(entries));
+  } catch {
+    // Cota estourada: a conferencia nao pode ser perdida por causa do historico.
+    // Grava so o que ainda falta sincronizar (mais novo primeiro) e tenta de novo.
+    const essenciais = limparSincronizadas(entries);
+    localStorage.setItem(OFFLINE_STORAGE_KEY, JSON.stringify(essenciais));
+  }
 }
 
 export const ORDERS_CACHE_KEY = "offline-orders-cache";
 
-export function getCachedOrders(): PendingOrder[] | null {
+/**
+ * Teto da fila offline. Sem teto o array so cresce: nada removia as entradas ja
+ * sincronizadas e `saveOfflineEntries` reescrevia a lista inteira a cada sync, ate
+ * estourar a cota do localStorage e derrubar a gravacao da conferencia (o
+ * `localStorage.setItem` lanca QuotaExceededError, que nao era tratado).
+ */
+export const MAX_ENTRIES_FILA = 200;
+
+/** Remove da fila o que ja entrou no banco; entrada bloqueada fica para o conferente ver. */
+export function limparSincronizadas(entries: ReceivingEntry[]): ReceivingEntry[] {
+  const restantes = entries.filter((e) => !e.synced);
+  return restantes.length > MAX_ENTRIES_FILA
+    ? restantes.slice(restantes.length - MAX_ENTRIES_FILA)
+    : restantes;
+}
+
+export interface CachedOrdersInfo {
+  orders: PendingOrder[];
+  savedAt: string | null;
+}
+
+/**
+ * Cache dos pedidos para uso offline. Guarda quando foi gravado: o conferente
+ * recebia os dados do dia anterior sem nenhuma indicacao de idade (o aviso "Usando
+ * dados em cache" e um toast que so aparece quando a busca online falha).
+ * Aceita o formato antigo (array puro) para nao perder cache de quem ja usava a tela.
+ */
+export function getCachedOrdersInfo(): CachedOrdersInfo | null {
   try {
-    const cached = localStorage.getItem(ORDERS_CACHE_KEY);
-    return cached ? (JSON.parse(cached) as PendingOrder[]) : null;
+    const bruto = localStorage.getItem(ORDERS_CACHE_KEY);
+    if (!bruto) return null;
+    const parsed: unknown = JSON.parse(bruto);
+    if (Array.isArray(parsed)) return { orders: parsed as PendingOrder[], savedAt: null };
+    const info = parsed as Partial<CachedOrdersInfo> | null;
+    if (!info || !Array.isArray(info.orders)) return null;
+    return { orders: info.orders, savedAt: typeof info.savedAt === "string" ? info.savedAt : null };
   } catch {
     return null;
   }
 }
 
-export function saveCachedOrders(orders: PendingOrder[]) {
-  localStorage.setItem(ORDERS_CACHE_KEY, JSON.stringify(orders));
+export function getCachedOrders(): PendingOrder[] | null {
+  return getCachedOrdersInfo()?.orders ?? null;
+}
+
+export function saveCachedOrders(orders: PendingOrder[], savedAt: Date = new Date()) {
+  localStorage.setItem(ORDERS_CACHE_KEY, JSON.stringify({ orders, savedAt: savedAt.toISOString() }));
+}
+
+/**
+ * Quantidade conferida a partir do que foi digitado. O campo e `input type=number` e
+ * a coluna e integer, entao 2,7 virava 2 sem aviso; aqui a truncagem e explicita para a
+ * tela poder dizer que a fracao foi descartada.
+ */
+export function parseQuantidade(texto: string): { valor: number; descartouFracao: boolean } {
+  const normalizado = texto.replace(",", ".").trim();
+  if (normalizado === "") return { valor: 0, descartouFracao: false };
+  const numero = Number(normalizado);
+  if (!Number.isFinite(numero) || numero <= 0) return { valor: 0, descartouFracao: false };
+  const valor = Math.floor(numero);
+  return { valor, descartouFracao: numero !== valor };
 }
 
 /** Linha de um pedido complementar: saldo nao entregue de um item. */
@@ -206,6 +316,7 @@ export async function aplicarStatusRecebimento(
 export type AtualizarItem = (
   itemId: string,
   quantidade: number,
+  quantidadeBase?: number | null,
 ) => Promise<{ data: unknown[] | null; error: { message: string } | null }>;
 
 /**
@@ -215,14 +326,23 @@ export type AtualizarItem = (
  * mensagem do primeiro item que nao gravou, ou null quando todos gravaram.
  */
 export async function gravarItensRecebidos(
-  items: { item_id: string; quantidade_recebida: number }[],
+  items: { item_id: string; quantidade_recebida: number; quantidade_base?: number | null }[],
   atualizarItem: AtualizarItem,
 ): Promise<string | null> {
   for (const item of items) {
-    const { data, error } = await atualizarItem(item.item_id, item.quantidade_recebida);
+    const { data, error } = await atualizarItem(
+      item.item_id,
+      item.quantidade_recebida,
+      item.quantidade_base,
+    );
     if (error) return `Item ${item.item_id}: ${error.message}`;
     if (!data || data.length === 0) {
-      return `Item ${item.item_id}: nenhuma linha atualizada (sem permissao ou fora da empresa)`;
+      // Com `quantidade_base` o UPDATE tambem casa 0 linhas quando outro recebedor
+      // gravou no meio da conferencia: a quantidade dele fica no banco e esta entrada
+      // volta para a fila em vez de sobrescrever a contagem alheia.
+      return item.quantidade_base === undefined
+        ? `Item ${item.item_id}: nenhuma linha atualizada (sem permissao ou fora da empresa)`
+        : `Item ${item.item_id}: a quantidade recebida mudou no banco desde a abertura do pedido (outra conferencia) ou a linha esta fora da sua empresa — recarregue o pedido`;
     }
   }
   return null;

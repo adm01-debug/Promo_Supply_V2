@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { PAPEIS_POR_HREF } from "@/routes/papeisPorRota";
+import { PAPEIS_POR_HREF, ROLES_PORTAL_FORNECEDOR } from "@/routes/papeisPorRota";
 
 /**
  * QA-016/017: o menu lateral escondia os 12 itens de /admin/* por papel, mas
@@ -91,6 +91,51 @@ describe("QA-016/017 — menu e rota exigem o mesmo papel", () => {
     expect(PAPEIS_POR_HREF["/auditoria"]).toEqual(["admin"]);
     expect(PAPEIS_POR_HREF["/aprovacoes"]).not.toContain("buyer");
     expect(PAPEIS_POR_HREF["/auditoria"]).not.toContain("buyer");
+  });
+
+  /**
+   * A rota /portal-fornecedor existia desde sempre e NENHUM link levava a ela:
+   * nem o menu lateral (44 itens), nem o command palette. Fornecedor logado so
+   * chegava digitando a URL.
+   *
+   * O papel desta rota e declarado em lista literal no AppRoutes, porque e o
+   * unico formato que o inventario de rotas le
+   * (scripts/inventario/gerar-rotas.mjs:188). Para o menu nao repetir a decisao
+   * a mao, ele usa ROLES_PORTAL_FORNECEDOR, e o teste abaixo exige que a
+   * constante case com a lista da rota.
+   */
+  it("o menu oferece o Portal do Fornecedor", () => {
+    expect(hrefsDoMenu()).toContain("/portal-fornecedor");
+  });
+
+  it("a constante do menu casa com a lista literal da rota", () => {
+    const rota = ler("src/routes/AppRoutes.tsx");
+    const m = rota.match(/path="\/portal-fornecedor"[^>]*requiredRole=\{\[([^\]]*)\]\}/);
+    expect(m, "rota /portal-fornecedor sem requiredRole em lista literal").toBeTruthy();
+    const daRota = (m?.[1] ?? "")
+      .split(",")
+      .map((v) => v.trim().replace(/['"]/g, ""))
+      .filter(Boolean)
+      .sort();
+    expect(daRota).toEqual([...ROLES_PORTAL_FORNECEDOR].sort());
+  });
+
+  it("o portal e do fornecedor e do admin, nao do comprador", () => {
+    expect([...ROLES_PORTAL_FORNECEDOR].sort()).toEqual(["admin", "supplier"]);
+    expect(ROLES_PORTAL_FORNECEDOR).not.toContain("buyer");
+    expect(ROLES_PORTAL_FORNECEDOR).not.toContain("coordinator");
+  });
+
+  it("o item do menu declara o papel, para nao aparecer para comprador", () => {
+    const fonte = ler("src/features/layout/components/AppSidebar.tsx");
+    expect(fonte).toMatch(/href: "\/portal-fornecedor", requiredRole: ROLES_PORTAL_FORNECEDOR/);
+  });
+
+  it("o command palette oferece o portal e filtra pelo mesmo papel", () => {
+    const fonte = ler("src/features/layout/components/CommandPalette.tsx");
+    expect(fonte).toContain('href: "/portal-fornecedor"');
+    // Sem o filtro, comprador acharia o item na busca e bateria em acesso negado.
+    expect(fonte).toContain("hasRole(ROLES_PORTAL_FORNECEDOR)");
   });
 
   it("nenhum href do mapa aponta para rota que nao existe mais", () => {

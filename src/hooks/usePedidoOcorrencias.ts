@@ -1,0 +1,89 @@
+import { useCallback, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { logger } from '@/lib/logger';
+import { toast } from '@/lib/feedbackToast';
+
+export interface OcorrenciaFornecedor {
+  id: string;
+  ocorrencia_id: string;
+  motivo: string;
+  quantidade_divergente: number | null;
+  /** Ids do item/pedido/fornecedor no sistema de origem (texto, nao uuid). */
+  champions_item_id: string | null;
+  champions_pedido_id: string | null;
+  singu_fornecedor_id: string | null;
+  /** `dados` do evento `ocorrencia.aberta@1` inteiro, como o Estoki mandou. */
+  detalhes: Record<string, unknown> | null;
+  aberta_em: string;
+  resolvida_em: string | null;
+  resolucao: string | null;
+}
+
+type Resposta<T> = PromiseLike<{ data: T | null; error: { message: string } | null }>;
+
+// `types.ts` é gerado pelo types-sync.yml e só ganha a tabela e a RPC depois do apply da
+// migration 20261215103000 ([27] / RN-34) -- daí os casts, no mesmo padrão do
+// useComprovantesFornecedor.
+const tabela = () =>
+  (supabase as unknown as {
+    from(t: 'pedido_ocorrencias'): {
+      select(c: string): { eq(c: string, v: string): { order(c: string, o: { ascending: boolean }): Resposta<OcorrenciaFornecedor[]> } };
+    };
+  }).from('pedido_ocorrencias');
+
+const chamarRpc = (fn: string, args: Record<string, unknown>) =>
+  (supabase as unknown as {
+    rpc(fn: string, args: Record<string, unknown>): Resposta<{ repetido: boolean; ocorrencias_abertas: number; parcelas_liberadas: number }>;
+  }).rpc(fn, args);
+
+const chaveDaConsulta = (pedidoId: string | undefined) => ['pedido-ocorrencias', pedidoId];
+
+/**
+ * RN-34: ocorrências de fornecedor abertas pelo Estoki nesta OC (divergência/reprovação no
+ * recebimento). Enquanto houver uma aberta, o saldo do fabricado fica retido; encerrar a última
+ * libera a parcela quando a triagem foi total.
+ */
+export function usePedidoOcorrencias(pedidoId: string | undefined) {
+  const queryClient = useQueryClient();
+  const [encerrando, setEncerrando] = useState<string | null>(null);
+  const consulta = useQuery({
+    queryKey: chaveDaConsulta(pedidoId),
+    enabled: !!pedidoId,
+    queryFn: async () => {
+      const { data, error } = await tabela()
+        .select(
+          'id, ocorrencia_id, motivo, quantidade_divergente, champions_item_id, champions_pedido_id, ' +
+            'singu_fornecedor_id, detalhes, aberta_em, resolvida_em, resolucao',
+        )
+        .eq('pedido_id', pedidoId as string)
+        .order('aberta_em', { ascending: false });
+      if (error) throw new Error(error.message);
+      return data ?? [];
+    },
+  });
+
+  const encerrar = useCallback(async (ocorrenciaId: string, resolucao: string) => {
+    setEncerrando(ocorrenciaId);
+    try {
+      const { data, error } = await chamarRpc('fechar_ocorrencia_fornecedor', {
+        p_ocorrencia_id: ocorrenciaId,
+        p_resolucao: resolucao.trim() || null,
+      });
+      if (error) throw new Error(error.message);
+      if (data?.repetido) toast.info('Esta ocorrência já estava encerrada. Nada foi alterado.');
+      else if ((data?.parcelas_liberadas ?? 0) > 0) toast.success('Ocorrência encerrada: o saldo retido foi liberado para o pagamento.');
+      else if ((data?.ocorrencias_abertas ?? 0) > 0) toast.success('Ocorrência encerrada. Ainda há outra aberta nesta OC, então o saldo segue retido.');
+      else toast.success('Ocorrência encerrada.');
+      await queryClient.invalidateQueries({ queryKey: chaveDaConsulta(pedidoId) });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      logger.error('Falha ao encerrar ocorrência do fornecedor', { ocorrenciaId, error: msg });
+      toast.error('Não foi possível encerrar a ocorrência: ' + msg);
+    } finally {
+      setEncerrando(null);
+    }
+  }, [queryClient, pedidoId]);
+
+  return { ...consulta, encerrar, encerrando };
+}

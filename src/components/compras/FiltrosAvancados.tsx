@@ -171,8 +171,8 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply }: FiltrosA
               <AccordionContent className="px-4">
                 <div className="grid grid-cols-2 gap-4 pt-2">
                   <div className="space-y-2">
-                    <Label className="text-[9px] font-black uppercase text-zinc-600">Start Date</Label>
-                    <Input
+                    <Label htmlFor="campo-filtrosavancados-start-date" className="text-[9px] font-black uppercase text-zinc-600">Start Date</Label>
+                    <Input id="campo-filtrosavancados-start-date"
                       type="date"
                       value={localFilters.dateRange.from}
                       onChange={(e) => updateFilter('dateRange', { ...localFilters.dateRange, from: e.target.value })}
@@ -180,8 +180,8 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply }: FiltrosA
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[9px] font-black uppercase text-zinc-600">End Date</Label>
-                    <Input
+                    <Label htmlFor="campo-filtrosavancados-end-date" className="text-[9px] font-black uppercase text-zinc-600">End Date</Label>
+                    <Input id="campo-filtrosavancados-end-date"
                       type="date"
                       value={localFilters.dateRange.to}
                       onChange={(e) => updateFilter('dateRange', { ...localFilters.dateRange, to: e.target.value })}

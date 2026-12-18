@@ -185,6 +185,21 @@ export function rpcGetEffectiveApprover(
   return supabase.rpc("get_effective_approver", params) as unknown as RpcResult<EffectiveApprover>;
 }
 
+/** Resposta de `check_login_access`: decisao de acesso por IP e por pais. */
+export interface LoginAccess {
+  allowed: boolean;
+  reason: 'ip' | 'pais' | null;
+  /** false quando o header de IP nao chegou -- a decisao nao pode barrar nada. */
+  ip_conhecido: boolean;
+}
+
+export function rpcCheckLoginAccess(
+  supabase: SupabaseClient,
+  params: { _country_code?: string } = {},
+): RpcResult<LoginAccess> {
+  return supabase.rpc("check_login_access", params) as unknown as RpcResult<LoginAccess>;
+}
+
 export function rpcIsAccountLocked(
   supabase: SupabaseClient,
   params: { _email: string },

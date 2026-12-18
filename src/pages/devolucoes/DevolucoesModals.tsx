@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -6,14 +6,38 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { useDevolucoes, type CreateDevolucaoInput, type Devolucao } from "@/hooks/useDevolucoes";
+import { useDevolucoes, useDevolucaoItens, type CreateDevolucaoInput, type Devolucao } from "@/hooks/useDevolucoes";
 import { useFornecedores } from "@/hooks/useFornecedores";
 import { supabase } from "@/integrations/supabase/client";
 import { useQuery } from "@tanstack/react-query";
-import { RotateCcw, Plus, X, Clock } from "lucide-react";
+import { RotateCcw, Plus, X, Clock, Camera, ImageOff } from "lucide-react";
 import { format } from "date-fns/format";
 import { toast } from "@/lib/feedbackToast";
 import { formatCurrency, formatDate, generateUniqueKey } from "@/lib/utils";
+import { DevolucaoRastreioSection } from "./DevolucaoRastreioSection";
+import { DevolucaoAceiteSection } from "./DevolucaoAceiteSection";
+import { useImageCompression } from "@/hooks/useImageCompression";
+import { resolveStoredFileUrl } from "@/lib/storageFiles";
+import { getCompressedPreviewUrl } from "@/lib/imageCompression";
+
+// Preview da foto usa URL comprimida e revoga no unmount: `URL.createObjectURL` inline no
+// JSX criava um blob novo a cada render e nenhum era liberado.
+function FotoThumb({ foto, alt }: { foto: File; alt: string }) {
+  const [url, setUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    let vivo = true;
+    let criada: string | null = null;
+    getCompressedPreviewUrl(foto, 120).then((u) => {
+      if (vivo) { criada = u; setUrl(u); }
+      else URL.revokeObjectURL(u);
+    });
+    return () => { vivo = false; if (criada) URL.revokeObjectURL(criada); };
+  }, [foto]);
+
+  if (!url) return <div className="w-10 h-10 rounded border border-border bg-muted animate-pulse" aria-hidden="true" />;
+  return <img src={url} alt={alt} className="w-10 h-10 object-cover rounded border border-border" />;
+}
 
 export const MOTIVO_LABELS: Record<string, string> = {
   defeito: "Defeito de Fabricação",
@@ -59,7 +83,7 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
       return Array.from(new Set((data ?? []).map((e) => e.localizacao))).sort();
     },
   });
-  const newItem = () => ({ _uid: generateUniqueKey(), pedido_item_id: "", descricao: "", quantidade: 1, valor_unitario: 0 });
+  const newItem = () => ({ _uid: generateUniqueKey(), pedido_item_id: "", descricao: "", quantidade: 1, valor_unitario: 0, fotos: [] as File[] });
   const [form, setForm] = useState({
     fornecedor_id: initialFornecedor || "",
     tipo: "devolucao" as const,
@@ -74,8 +98,23 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
 
   const addItem = () => setForm(f => ({ ...f, itens: [...f.itens, newItem()] }));
   const removeItem = (uid: string) => setForm(f => ({ ...f, itens: f.itens.filter(it => it._uid !== uid) }));
-  const updateItem = (uid: string, field: string, value: string | number) =>
+  const updateItem = (uid: string, field: string, value: string | number | File[]) =>
     setForm(f => ({ ...f, itens: f.itens.map(it => it._uid === uid ? { ...it, [field]: value } : it) }));
+
+  const { compressAndReplace: compressFotosDefeito, isCompressing: comprimindoFoto } = useImageCompression({
+    maxWidth: 1600,
+    maxHeight: 1600,
+    quality: 0.8,
+    convertToWebP: true,
+  });
+  const adicionarFotosItem = useCallback(async (uid: string, fileList: FileList | null) => {
+    const files = Array.from(fileList || []);
+    if (files.length === 0) return;
+    const processed = await compressFotosDefeito(files);
+    setForm(f => ({ ...f, itens: f.itens.map(it => it._uid === uid ? { ...it, fotos: [...it.fotos, ...processed] } : it) }));
+  }, [compressFotosDefeito]);
+  const removerFotoItemLocal = (uid: string, index: number) =>
+    setForm(f => ({ ...f, itens: f.itens.map(it => it._uid === uid ? { ...it, fotos: it.fotos.filter((_, i) => i !== index) } : it) }));
 
   const handleSubmit = async () => {
     if (!form.fornecedor_id) { toast.error("Selecione o fornecedor"); return; }
@@ -90,7 +129,11 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
       resolucao: form.resolucao,
       observacoes: form.observacoes || undefined,
       localizacao_estoque: form.localizacao_estoque || undefined,
-      itens: form.itens.map(({ _uid, ...rest }) => ({ ...rest, pedido_item_id: rest.pedido_item_id || undefined })),
+      itens: form.itens.map(({ _uid, fotos, ...rest }) => ({
+        ...rest,
+        pedido_item_id: rest.pedido_item_id || undefined,
+        fotos: fotos.length > 0 ? fotos : undefined,
+      })),
     };
     const result = await createDevolucao(input);
     setSaving(false);
@@ -107,6 +150,7 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
   return (
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-2xl max-h-[90vh] overflow-y-auto">
+          <p id="dialog-desc" className="sr-only">Registro e detalhes de devolução.</p>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <RotateCcw className="w-5 h-5 text-primary" />
@@ -117,9 +161,9 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label>Fornecedor *</Label>
+              <Label htmlFor="campo-devolucoesmodals-fornecedor">Fornecedor *</Label>
               <Select value={form.fornecedor_id} onValueChange={v => setForm(f => ({ ...f, fornecedor_id: v }))}>
-                <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
+                <SelectTrigger id="campo-devolucoesmodals-fornecedor"><SelectValue placeholder="Selecione" /></SelectTrigger>
                 <SelectContent>
                   {fornecedores.map(f => (
                     <SelectItem key={f.id} value={f.id}>{f.nome_fantasia || f.razao_social}</SelectItem>
@@ -128,9 +172,9 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
               </Select>
             </div>
             <div>
-              <Label>Tipo</Label>
+              <Label htmlFor="campo-devolucoesmodals-tipo">Tipo</Label>
               <Select value={form.tipo} onValueChange={v => setForm(f => ({ ...f, tipo: v as typeof f.tipo }))}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="campo-devolucoesmodals-tipo"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="devolucao">Devolução</SelectItem>
                   <SelectItem value="troca">Troca</SelectItem>
@@ -142,9 +186,9 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
 
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label>Motivo *</Label>
+              <Label htmlFor="campo-devolucoesmodals-motivo">Motivo *</Label>
               <Select value={form.motivo} onValueChange={v => setForm(f => ({ ...f, motivo: v }))}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="campo-devolucoesmodals-motivo"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {Object.entries(MOTIVO_LABELS).map(([k, v]) => (
                     <SelectItem key={k} value={k}>{v}</SelectItem>
@@ -153,9 +197,9 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
               </Select>
             </div>
             <div>
-              <Label>Resolução Desejada</Label>
+              <Label htmlFor="campo-devolucoesmodals-resolucao-desejada">Resolução Desejada</Label>
               <Select value={form.resolucao} onValueChange={v => setForm(f => ({ ...f, resolucao: v }))}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="campo-devolucoesmodals-resolucao-desejada"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {Object.entries(RESOLUCAO_LABELS).map(([k, v]) => (
                     <SelectItem key={k} value={k}>{v}</SelectItem>
@@ -164,12 +208,12 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
               </Select>
             </div>
             <div>
-              <Label>CD de retorno</Label>
+              <Label htmlFor="campo-devolucoesmodals-cd-de-retorno">CD de retorno</Label>
               <Select
                 value={form.localizacao_estoque || "__sem__"}
                 onValueChange={v => setForm(f => ({ ...f, localizacao_estoque: v === "__sem__" ? "" : v }))}
               >
-                <SelectTrigger><SelectValue placeholder="Onde a mercadoria volta" /></SelectTrigger>
+                <SelectTrigger id="campo-devolucoesmodals-cd-de-retorno"><SelectValue placeholder="Onde a mercadoria volta" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="__sem__">Não repor estoque</SelectItem>
                   {localizacoesEstoque.map((loc) => (
@@ -181,20 +225,20 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
           </div>
 
           <div>
-            <Label>Detalhes do Motivo</Label>
-            <Textarea value={form.motivo_detalhe} onChange={e => setForm(f => ({ ...f, motivo_detalhe: e.target.value }))} placeholder="Descreva o problema em detalhe..." rows={2} />
+            <Label htmlFor="campo-devolucoesmodals-detalhes-do-motivo">Detalhes do Motivo</Label>
+            <Textarea id="campo-devolucoesmodals-detalhes-do-motivo" value={form.motivo_detalhe} onChange={e => setForm(f => ({ ...f, motivo_detalhe: e.target.value }))} placeholder="Descreva o problema em detalhe..." rows={2} />
           </div>
 
           <div>
             <div className="flex items-center justify-between mb-2">
-              <Label className="text-sm font-semibold">Itens para Devolução</Label>
+              <span className="text-sm font-semibold">Itens para Devolução</span>
               <Button variant="outline" size="sm" onClick={addItem}><Plus className="w-3 h-3 mr-1" />Item</Button>
             </div>
             <div className="space-y-2">
               {form.itens.map((item, idx) => (
                 <div key={item._uid} className="grid grid-cols-12 gap-2 items-end">
                   <div className="col-span-5">
-                    {idx === 0 && <Label className="text-xs">Descrição</Label>}
+                    {idx === 0 && <span className="text-xs">Descrição</span>}
                     {itensDoPedido.length > 0 ? (
                       <Select
                         value={item.pedido_item_id || "__livre__"}
@@ -220,11 +264,11 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
                     )}
                   </div>
                   <div className="col-span-2">
-                    {idx === 0 && <Label className="text-xs">Qtd</Label>}
+                    {idx === 0 && <span className="text-xs">Qtd</span>}
                     <Input type="number" min={1} value={item.quantidade} onChange={e => updateItem(item._uid, 'quantidade', parseInt(e.target.value, 10) || 1)} />
                   </div>
                   <div className="col-span-3">
-                    {idx === 0 && <Label className="text-xs">Valor Unit.</Label>}
+                    {idx === 0 && <span className="text-xs">Valor Unit.</span>}
                     <Input type="number" min={0} step={0.01} value={item.valor_unitario} onChange={e => updateItem(item._uid, 'valor_unitario', parseFloat(e.target.value) || 0)} />
                   </div>
                   <div className="col-span-2 flex justify-end">
@@ -233,6 +277,33 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
                         <X className="w-4 h-4" />
                       </Button>
                     )}
+                  </div>
+                  <div className="col-span-12 flex flex-wrap items-center gap-2 pt-1">
+                    <label className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer">
+                      <Camera className="w-3.5 h-3.5" />
+                      {item.fotos.length > 0 ? `${item.fotos.length} foto(s) do defeito` : "Fotos do defeito"}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        className="sr-only"
+                        aria-label="Fotos do defeito"
+                        disabled={comprimindoFoto}
+                        onChange={(e) => { adicionarFotosItem(item._uid, e.target.files); e.target.value = ''; }}
+                      />
+                    </label>
+                    {item.fotos.map((foto, fidx) => (
+                      <div key={fidx} className="relative group">
+                        <FotoThumb foto={foto} alt={foto.name} />
+                        <button
+                          type="button"
+                          onClick={() => removerFotoItemLocal(item._uid, fidx)}
+                          className="absolute -top-1.5 -right-1.5 bg-destructive text-destructive-foreground rounded-full w-4 h-4 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+                        >
+                          <X className="w-2.5 h-2.5" />
+                        </button>
+                      </div>
+                    ))}
                   </div>
                 </div>
               ))}
@@ -244,8 +315,8 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
           </div>
 
           <div>
-            <Label>Observações</Label>
-            <Textarea value={form.observacoes} onChange={e => setForm(f => ({ ...f, observacoes: e.target.value }))} placeholder="Observações adicionais..." rows={2} />
+            <Label htmlFor="campo-devolucoesmodals-observacoes">Observações</Label>
+            <Textarea id="campo-devolucoesmodals-observacoes" value={form.observacoes} onChange={e => setForm(f => ({ ...f, observacoes: e.target.value }))} placeholder="Observações adicionais..." rows={2} />
           </div>
         </div>
 
@@ -260,8 +331,12 @@ export function NovaDevolucaoModal({ open, onClose, pedidoId, fornecedorId: init
   );
 }
 
-export function DevolucaoDetailModal({ devolucao, open, onClose }: { devolucao: Devolucao | null; open: boolean; onClose: () => void }) {
-  const { updateStatus } = useDevolucoes();
+export function DevolucaoDetailModal({ devolucao: devolucaoSelecionada, open, onClose }: { devolucao: Devolucao | null; open: boolean; onClose: () => void }) {
+  const { devolucoes, updateStatus, atualizarRastreio, atualizarAceiteItens, uploadFotosItem, removerFotoItem } = useDevolucoes();
+  const { itens: itensDevolucao, refetch: refetchItensDevolucao } = useDevolucaoItens(devolucaoSelecionada?.id);
+  // A prop e um retrato do clique; a lista do hook e invalidada apos salvar o envio,
+  // entao o modal reflete NF/rastreio gravados sem precisar fechar e reabrir.
+  const devolucao = devolucoes.find(d => d.id === devolucaoSelecionada?.id) ?? devolucaoSelecionada;
   if (!devolucao) return null;
 
   const STATUS_MAP: Record<string, { label: string; color: string; icon: React.ElementType }> = {
@@ -327,6 +402,60 @@ export function DevolucaoDetailModal({ devolucao, open, onClose }: { devolucao: 
             </div>
           )}
 
+          <DevolucaoRastreioSection devolucao={devolucao} onSalvar={atualizarRastreio} />
+
+          <DevolucaoAceiteSection
+            status={devolucao.status}
+            valorPedido={devolucao.valor_total ?? 0}
+            itens={itensDevolucao as unknown as Parameters<typeof DevolucaoAceiteSection>[0]["itens"]}
+            onSalvar={async (itens) => {
+              const salvo = await atualizarAceiteItens(devolucao.id, itens);
+              if (salvo) refetchItensDevolucao();
+              return salvo;
+            }}
+          />
+
+          {itensDevolucao.length > 0 && (
+            <div className="space-y-3">
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Fotos do defeito (triagem)</p>
+              {itensDevolucao.map((item) => (
+                <div key={item.id} className="space-y-1.5">
+                  <p className="text-xs text-muted-foreground">{item.descricao}</p>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label className="inline-flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground cursor-pointer border border-dashed border-border rounded px-2 py-1">
+                      <Camera className="w-3.5 h-3.5" />
+                      Adicionar
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        className="sr-only"
+                        aria-label="Adicionar fotos"
+                        onChange={async (e) => {
+                          const files = Array.from(e.target.files || []);
+                          e.target.value = '';
+                          if (files.length === 0) return;
+                          await uploadFotosItem(item.id, devolucao.id, files);
+                          refetchItensDevolucao();
+                        }}
+                      />
+                    </label>
+                    {((item.fotos as string[] | null) || []).map((caminho) => (
+                      <FotoDevolucaoThumb
+                        key={caminho}
+                        caminho={caminho}
+                        onRemover={async () => {
+                          await removerFotoItem(item.id, devolucao.id, caminho);
+                          refetchItensDevolucao();
+                        }}
+                      />
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+
           <div className="space-y-2">
             <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">Timeline</p>
             <div className="space-y-1.5">
@@ -366,5 +495,44 @@ export function DevolucaoDetailModal({ devolucao, open, onClose }: { devolucao: 
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** Miniatura de uma foto de defeito já salva — resolve a URL assinada do bucket privado sob demanda. */
+function FotoDevolucaoThumb({ caminho, onRemover }: { caminho: string; onRemover: () => void }) {
+  const [url, setUrl] = useState<string | null>(null);
+  const [erro, setErro] = useState(false);
+
+  useEffect(() => {
+    let ativo = true;
+    resolveStoredFileUrl('documentos', caminho)
+      .then((resolved) => { if (ativo) setUrl(resolved); })
+      .catch(() => { if (ativo) setErro(true); });
+    return () => { ativo = false; };
+  }, [caminho]);
+
+  return (
+    <div className="relative group">
+      {erro ? (
+        <div className="w-12 h-12 rounded border border-border flex items-center justify-center bg-muted">
+          <ImageOff className="w-4 h-4 text-muted-foreground" />
+        </div>
+      ) : (
+        <a href={url ?? undefined} target="_blank" rel="noreferrer">
+          <img
+            src={url ?? undefined}
+            alt="Foto do defeito"
+            className="w-12 h-12 object-cover rounded border border-border bg-muted"
+          />
+        </a>
+      )}
+      <button
+        type="button"
+        onClick={onRemover}
+        className="absolute -top-1.5 -right-1.5 bg-destructive text-destructive-foreground rounded-full w-4 h-4 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
+      >
+        <X className="w-2.5 h-2.5" />
+      </button>
+    </div>
   );
 }

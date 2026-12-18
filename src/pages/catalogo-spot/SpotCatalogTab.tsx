@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { EliteImage } from "@/components/atoms/EliteImage";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
@@ -13,10 +14,12 @@ import {
   useSpotStock,
   type SpotCatalogFilters,
 } from './useSpotCatalog';
-import { SPOT_COLLECTIONS, SPOT_CATEGORY_FILTERS } from './spotHelpers';
+import { SPOT_COLLECTIONS, SPOT_CATEGORY_FILTERS, quantidadeDeCompra } from './spotHelpers';
+import { toast } from '@/lib/feedbackToast';
 
 export interface SpotCatalogTabProps {
-  onAddToCart: (productId: string) => void;
+  /** QA J10-13: a quantidade vem da tela — o minimo de compra do fornecedor e respeitado. */
+  onAddToCart: (productId: string, quantity: number) => void;
   disabled?: boolean;
 }
 
@@ -35,6 +38,9 @@ export const SpotCatalogTab = ({ onAddToCart, disabled = false }: SpotCatalogTab
   const [search, setSearch] = useState('');
   const [collection, setCollection] = useState<string | null>(null);
   const [categoryName, setCategoryName] = useState<string | null>(null);
+  // Quantidade digitada por produto (referencia -> texto). O padrao e o minimo do
+  // fornecedor, entao "Adicionar" com o campo intocado ja manda o lote minimo.
+  const [quantidades, setQuantidades] = useState<Record<string, string>>({});
 
   // PERF-06 (etapa 219): o termo ia direto para a chave da consulta, entao cada
   // tecla disparava uma requisicao nova (e mais duas quando `references` mudava).
@@ -210,6 +216,8 @@ export const SpotCatalogTab = ({ onAddToCart, disabled = false }: SpotCatalogTab
               .sort((a, b) => a - b)[0];
             const noReplenishment = productSkus.length > 0 && productSkus.every((s) => s.no_replenishment);
             const available = stockByProduct.get(product.reference) ?? 0;
+            const minimo = Math.max(1, Math.floor(product.min_quantity ?? 1));
+            const quantidadeTexto = quantidades[product.reference] ?? String(minimo);
 
             return (
               <Card key={product.reference} className="flex flex-col">
@@ -227,11 +235,12 @@ export const SpotCatalogTab = ({ onAddToCart, disabled = false }: SpotCatalogTab
                 </CardHeader>
                 <CardContent className="flex flex-col gap-3 flex-1">
                   {product.main_image_url && (
-                    <img
+                    <EliteImage
                       src={product.main_image_url}
                       alt={`Produto SPOT ${product.name}`}
                       loading="lazy"
-                      className="h-32 w-full object-contain rounded-md bg-muted"
+                      containerClassName="h-32 w-full rounded-md bg-muted"
+                      className="h-32 w-full object-contain rounded-md"
                     />
                   )}
 
@@ -265,16 +274,48 @@ export const SpotCatalogTab = ({ onAddToCart, disabled = false }: SpotCatalogTab
                     )}
                   </div>
 
-                  <Button
-                    size="sm"
-                    className="mt-auto"
-                    disabled={disabled}
-                    onClick={() => onAddToCart(product.reference)}
-                    aria-label={`Adicionar ${product.name} ao carrinho`}
-                  >
-                    <ShoppingCart className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
-                    Adicionar
-                  </Button>
+                  <div className="mt-auto flex items-end gap-2">
+                    <div className="flex-1 min-w-0">
+                      <label
+                        htmlFor={`quantidade-${product.reference}`}
+                        className="text-xs text-muted-foreground"
+                      >
+                        Quantidade{minimo > 1 ? ` (mínimo ${minimo})` : ''}
+                      </label>
+                      <Input
+                        id={`quantidade-${product.reference}`}
+                        type="number"
+                        inputMode="numeric"
+                        min={minimo}
+                        step={1}
+                        className="h-8"
+                        value={quantidadeTexto}
+                        onChange={(e) =>
+                          setQuantidades((prev) => ({ ...prev, [product.reference]: e.target.value }))
+                        }
+                      />
+                    </div>
+                    <Button
+                      size="sm"
+                      disabled={disabled}
+                      onClick={() => {
+                        const quantidade = quantidadeDeCompra(Number(quantidadeTexto), minimo);
+                        if (quantidade === null) {
+                          toast.error(
+                            minimo > 1
+                              ? `A quantidade mínima deste produto é ${minimo}.`
+                              : 'Informe uma quantidade válida para adicionar ao carrinho.',
+                          );
+                          return;
+                        }
+                        onAddToCart(product.reference, quantidade);
+                      }}
+                      aria-label={`Adicionar ${product.name} ao carrinho`}
+                    >
+                      <ShoppingCart className="w-3.5 h-3.5 mr-1" aria-hidden="true" />
+                      Adicionar
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             );

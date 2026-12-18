@@ -1,7 +1,9 @@
-import React, { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import React, { useEffect, useState } from "react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
@@ -21,16 +23,44 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { Play, Shield, Settings2, History, AlertTriangle, CheckCircle2, Plus, Pencil } from "lucide-react";
+import { Play, Shield, Settings2, History, AlertTriangle, Clock, Plus, Pencil } from "lucide-react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { formatDistanceToNow } from "date-fns/formatDistanceToNow";
+import { ptBR } from "date-fns/locale/pt-BR";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/features/auth";
 import { toast } from "@/lib/feedbackToast";
-import type { Database } from "@/integrations/supabase/types";
+import { Constants, type Database } from "@/integrations/supabase/types";
+import { calcularSlaMedioHoras, formatarHoras } from "@/lib/workflowSla";
+import { validarGrafoParaAtivar } from "@/lib/workflowEtapas";
+import WorkflowEtapasDialog from "./WorkflowEtapasDialog";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 type WorkflowTemplate = Database["public"]["Tables"]["workflow_templates"]["Row"];
 type SodRule = Database["public"]["Tables"]["workflow_sod_rules"]["Row"];
+type WorkflowInstanceRow = Database["public"]["Tables"]["workflow_instances"]["Row"];
+type MonitoringInstance = Pick<
+  WorkflowInstanceRow,
+  "id" | "status" | "entity_type" | "entity_id" | "started_at" | "template_id" | "current_node_id" | "tenant_id"
+> & {
+  template: { name: string } | null;
+  node: { label: string } | null;
+};
+type MonitoringPage = { linhas: MonitoringInstance[]; total: number | null };
+
+// Recorte: a tela busca as instancias em aberto MAIS ANTIGAS (as travadas) e
+// declara o corte comparando com o count exato devolvido pelo PostgREST.
+const LIMITE_INSTANCIAS = 100;
 
 const WorkflowAdmin = () => {
   const navigate = useNavigate();
@@ -45,9 +75,11 @@ const WorkflowAdmin = () => {
   const [templateDescription, setTemplateDescription] = useState("");
   const [templateTrigger, setTemplateTrigger] = useState("request_created");
   const [templateActive, setTemplateActive] = useState(true);
+  const [etapasTemplate, setEtapasTemplate] = useState<WorkflowTemplate | null>(null);
+  const [instanciaParaCancelar, setInstanciaParaCancelar] = useState<MonitoringInstance | null>(null);
 
-  type AppRole = "admin" | "coordinator" | "buyer" | "finance" | "viewer";
-  const APP_ROLES: AppRole[] = ["admin", "coordinator", "buyer", "finance", "viewer"];
+  type AppRole = Database["public"]["Enums"]["app_role"];
+  const APP_ROLES: readonly AppRole[] = Constants.public.Enums.app_role;
 
   // Dialog de Adicionar/Editar Regra SoD
   const [ruleDialog, setRuleDialog] = useState<"new" | "edit" | null>(null);
@@ -64,7 +96,7 @@ const WorkflowAdmin = () => {
     setTemplateName(t?.name ?? "");
     setTemplateDescription(t?.description ?? "");
     setTemplateTrigger(t?.trigger_type ?? "request_created");
-    setTemplateActive(t?.is_active ?? true);
+    setTemplateActive(t?.is_active ?? false);
   };
 
   const openRuleDialog = (mode: "new" | "edit", r?: SodRule) => {
@@ -81,6 +113,28 @@ const WorkflowAdmin = () => {
     if (!templateName.trim() || !tenantId) {
       toast.error("Informe um nome e esteja autenticado.");
       return;
+    }
+    // O motor aborta sem no 'start' (workflow-engine/index.ts): so ativa template com grafo valido.
+    const ativando = templateActive && (templateDialog === "new" || !editingTemplate?.is_active);
+    if (ativando) {
+      if (templateDialog === "new") {
+        toast.error("Um workflow novo nasce sem etapas: salve como Inativo, monte as etapas e depois ative.");
+        return;
+      }
+      const [nos, arestas] = await Promise.all([
+        supabase.from("workflow_nodes").select("id, type").eq("template_id", editingTemplate!.id),
+        supabase.from("workflow_edges").select("source_node_id, target_node_id").eq("template_id", editingTemplate!.id),
+      ]);
+      const erroGrafo = nos.error ?? arestas.error;
+      if (erroGrafo) {
+        toast.error(erroGrafo.message);
+        return;
+      }
+      const problemas = validarGrafoParaAtivar(nos.data ?? [], arestas.data ?? []);
+      if (problemas.length > 0) {
+        toast.error(`Não dá para ativar: ${problemas[0]} Ajuste em Etapas.`);
+        return;
+      }
     }
     const payload = {
       name: templateName.trim(),
@@ -101,6 +155,36 @@ const WorkflowAdmin = () => {
     toast.success(templateDialog === "edit" ? "Workflow atualizado." : "Workflow criado.");
     queryClient.invalidateQueries({ queryKey: ["workflow-templates"] });
     setTemplateDialog(null);
+  };
+
+  const cancelarInstancia = async () => {
+    const inst = instanciaParaCancelar;
+    if (!inst) return;
+    setInstanciaParaCancelar(null);
+    // Filtra por status em aberto: nao sobrescreve instancia que concluiu/falhou entre a listagem e o clique.
+    const { data, error } = await supabase
+      .from("workflow_instances")
+      .update({ status: "cancelled" })
+      .eq("id", inst.id)
+      .in("status", ["running", "pending"])
+      .select("id");
+    if (error) {
+      toast.error(error.message);
+      return;
+    }
+    if (!data || data.length === 0) {
+      toast.error("A instância não está mais em aberto (ou você não tem permissão para cancelá-la).");
+    } else {
+      toast.success("Instância cancelada.");
+      await supabase.from("workflow_logs").insert({
+        instance_id: inst.id,
+        tenant_id: inst.tenant_id,
+        node_id: inst.current_node_id,
+        event_type: "cancelled",
+        message: "Instância cancelada manualmente no painel de workflows",
+      });
+    }
+    queryClient.invalidateQueries({ queryKey: ["workflow-instances"] });
   };
 
   const saveRule = async () => {
@@ -152,6 +236,142 @@ const WorkflowAdmin = () => {
     },
   });
 
+  // Monitoramento: instancias em aberto de workflow_instances. Escopo de leitura e o
+  // GRUPO DE TENANTS (organizacao), nao o tenant: policy de SELECT
+  // workflow_instances_select_grupo = tenant_in_my_group(tenant_id), e
+  // tenant_in_my_group compara tenants.organization_id com get_user_grupo_id()
+  // (pg_get_functiondef no projeto lmypcdfsrgfftzhxawao, 02/12/2026).
+  const {
+    data: instances,
+    isLoading: loadingInstances,
+    isError: instancesFailed,
+    error: instancesError,
+  } = useQuery({
+    queryKey: ["workflow-instances", "monitoring"],
+    enabled: activeTab === "monitoring",
+    refetchInterval: 30_000,
+    queryFn: async (): Promise<MonitoringPage> => {
+      const { data, error, count } = await supabase
+        .from("workflow_instances")
+        .select(
+          "id, status, entity_type, entity_id, started_at, template_id, current_node_id, tenant_id, template:workflow_templates(name), node:workflow_nodes(label)",
+          { count: "exact" },
+        )
+        .in("status", ["running", "pending"])
+        .order("started_at", { ascending: true })
+        .limit(LIMITE_INSTANCIAS);
+      if (error) throw error;
+      return { linhas: data ?? [], total: count ?? null };
+    },
+  });
+
+  const linhasInstancias = React.useMemo(() => instances?.linhas ?? [], [instances]);
+  const totalAbertas = instances?.total ?? null;
+  const recorteAtivo = totalAbertas !== null && totalAbertas > linhasInstancias.length;
+
+  // Fila atual por etapa: contagem das instancias em aberto por no atual. A chave e
+  // current_node_id (unico por template), nunca node.label - no banco oficial o mesmo
+  // label se repete em varios templates ("Envio pelo solicitante" em 5, "Inicio" em 5,
+  // "Aprovacao - coordinator" em 3), e agrupar por label somaria fluxos diferentes.
+  // Nao ha duracao por ETAPA: o motor so grava node_entry no inicio da instancia
+  // (supabase/functions/workflow-engine/index.ts:91), sem evento de saida de no - por
+  // isso a linha de apoio fala de started_at da INSTANCIA, nao de tempo na etapa.
+  const filaPorEtapa = React.useMemo(() => {
+    const grupos = new Map<
+      string,
+      { chave: string; etapa: string; workflow: string; total: number; maisAntigaIniciada: string }
+    >();
+    for (const inst of linhasInstancias) {
+      const chave = inst.current_node_id ?? `sem-no:${inst.template_id}`;
+      const atual = grupos.get(chave);
+      if (!atual) {
+        grupos.set(chave, {
+          chave,
+          etapa: inst.node?.label ?? "Etapa não definida (sem nó atual)",
+          workflow: inst.template?.name ?? "Workflow não identificado",
+          total: 1,
+          maisAntigaIniciada: inst.started_at,
+        });
+      } else {
+        atual.total += 1;
+        if (inst.started_at < atual.maisAntigaIniciada) atual.maisAntigaIniciada = inst.started_at;
+      }
+    }
+    return [...grupos.values()].sort((a, b) => b.total - a.total).slice(0, 5);
+  }, [linhasInstancias]);
+
+  // KPI "SLA de Aprovacao": tempo medio entre abertura e conclusao das instancias.
+  // A tabela workflow_instances nao e filtrada por estado do workflow, entao a leitura
+  // e barata e independe da aba aberta.
+  const { data: instanciasConcluidas } = useQuery({
+    queryKey: ["workflow-instances", "sla-concluidas"],
+    staleTime: 5 * 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("workflow_instances")
+        .select("started_at, completed_at")
+        .not("completed_at", "is", null)
+        .order("completed_at", { ascending: false })
+        .limit(500);
+      if (error) throw error;
+      return data ?? [];
+    },
+  });
+
+  const slaMedioHoras = React.useMemo(
+    () => calcularSlaMedioHoras(instanciasConcluidas ?? []),
+    [instanciasConcluidas],
+  );
+
+  // KPI "Violacoes Bloqueadas": nao existe tabela de violacao no banco. O sinal
+  // persistido e o log de auditoria gravado por useApprovalWorkflow ao recusar a
+  // aprovacao de quem criou a solicitacao (action_type 'block').
+  const MARCACAO_VIOLACAO_SOD = "SoD Violation";
+  const [violacoesBloqueadas, setViolacoesBloqueadas] = useState<number | null>(null);
+  const [violacoesFalharam, setViolacoesFalharam] = useState(false);
+
+  useEffect(() => {
+    let cancelado = false;
+    void supabase
+      .from("audit_logs")
+      .select("id", { count: "exact", head: true })
+      .eq("action_type", "block")
+      .eq("entity_type", "configuracao")
+      .ilike("entity_description", `%${MARCACAO_VIOLACAO_SOD}%`)
+      .then(({ count, error }) => {
+        if (cancelado) return;
+        if (error) {
+          setViolacoesFalharam(true);
+          return;
+        }
+        setViolacoesBloqueadas(count ?? 0);
+      });
+    return () => {
+      cancelado = true;
+    };
+  }, []);
+
+  // PostgrestError nao e instancia de Error: le a mensagem do objeto para nao perder o motivo real.
+  const erroInstancias = instancesError?.message || "Erro desconhecido ao consultar o banco.";
+
+  const instanciasSkeleton = (
+    <div className="space-y-2" data-testid="monitoramento-carregando">
+      <Skeleton className="h-9 w-full" />
+      <Skeleton className="h-9 w-full" />
+      <Skeleton className="h-9 w-5/6" />
+    </div>
+  );
+
+  const alertaErroInstancias = (
+    <Alert variant="destructive">
+      <AlertTriangle className="h-4 w-4" />
+      <AlertTitle>Não foi possível carregar as instâncias</AlertTitle>
+      <AlertDescription>{erroInstancias}</AlertDescription>
+    </Alert>
+  );
+
+  const desde = (iso: string) => formatDistanceToNow(new Date(iso), { addSuffix: true, locale: ptBR });
+
   return (
     
       <div className="space-y-6">
@@ -197,16 +417,26 @@ const WorkflowAdmin = () => {
             <AlertTriangle className="h-4 w-4 text-red-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">0</div>
+            <div className="text-2xl font-bold">
+              {violacoesFalharam ? "indisponível" : (violacoesBloqueadas ?? "…")}
+            </div>
+            <p className="text-xs text-muted-foreground">Tentativas de aprovação recusadas pela regra de SoD</p>
           </CardContent>
         </Card>
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">SLA de Aprovação</CardTitle>
-            <CheckCircle2 className="h-4 w-4 text-purple-500" />
+            <Clock className="h-4 w-4 text-purple-500" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">--</div>
+            <div className="text-2xl font-bold">
+              {slaMedioHoras === null ? "sem histórico" : formatarHoras(slaMedioHoras)}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {slaMedioHoras === null
+                ? "Nenhuma instância concluída ainda"
+                : "Média entre abertura e conclusão das instâncias"}
+            </p>
           </CardContent>
         </Card>
       </div>
@@ -248,6 +478,7 @@ const WorkflowAdmin = () => {
                       </TableCell>
                       <TableCell>v{t.version}</TableCell>
                       <TableCell className="text-right">
+                        <Button variant="ghost" size="sm" onClick={() => setEtapasTemplate(t)}>Etapas</Button>
                         <Button variant="ghost" size="sm" onClick={() => openTemplateDialog("edit", t)}>Configurar</Button>
                       </TableCell>
                     </TableRow>
@@ -263,16 +494,6 @@ const WorkflowAdmin = () => {
               </Table>
             </CardContent>
           </Card>
-          
-          <div className="bg-slate-50 border border-dashed rounded-lg p-12 text-center">
-            <div className="max-w-md mx-auto space-y-4">
-              <Settings2 className="h-12 w-12 mx-auto text-slate-400" />
-              <h3 className="text-lg font-semibold">Workflow Designer Canvas</h3>
-              <p className="text-sm text-slate-500">
-                Selecione um template para abrir o editor visual e configurar os nós de decisão, aprovação e integrações ERP.
-              </p>
-            </div>
-          </div>
         </TabsContent>
 
         <TabsContent value="sod">
@@ -337,23 +558,144 @@ const WorkflowAdmin = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Card>
               <CardHeader>
-                <CardTitle>Instâncias em Execução</CardTitle>
+                <CardTitle>Instâncias em Aberto</CardTitle>
+                <CardDescription>
+                  Lido de <code className="font-mono">workflow_instances</code> com{" "}
+                  <code className="font-mono">status</code> <code className="font-mono">running</code> ou{" "}
+                  <code className="font-mono">pending</code> — concluídas, falhas e canceladas não entram aqui.
+                  Escopo da RLS: o <strong>grupo de tenants</strong> (organização) da sua conta, não só o seu
+                  tenant. Ordenado da mais antiga para a mais nova. Atualiza a cada 30s.
+                </CardDescription>
               </CardHeader>
-              <CardContent className="h-[300px] flex items-center justify-center text-muted-foreground">
-                <p>Nenhum workflow ativo no momento.</p>
+              <CardContent>
+                {loadingInstances ? (
+                  instanciasSkeleton
+                ) : instancesFailed ? (
+                  alertaErroInstancias
+                ) : linhasInstancias.length === 0 ? (
+                  <p className="py-8 text-center text-sm text-muted-foreground">
+                    Nenhuma instância em aberto no grupo de tenants da sua conta.
+                  </p>
+                ) : (
+                  <div className="max-h-[300px] overflow-auto">
+                    <Table>
+                      <TableHeader>
+                        <TableRow>
+                          <TableHead>Entidade</TableHead>
+                          <TableHead>Workflow</TableHead>
+                          <TableHead>Etapa atual</TableHead>
+                          <TableHead>Status</TableHead>
+                          <TableHead>Iniciada</TableHead>
+                          <TableHead className="text-right">Ações</TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {linhasInstancias.map((inst) => (
+                          <TableRow key={inst.id}>
+                            <TableCell className="font-medium">{inst.entity_type}</TableCell>
+                            <TableCell>{inst.template?.name ?? "—"}</TableCell>
+                            <TableCell>{inst.node?.label ?? "—"}</TableCell>
+                            <TableCell>
+                              <Badge variant={inst.status === "pending" ? "secondary" : "default"}>
+                                {inst.status}
+                              </Badge>
+                            </TableCell>
+                            <TableCell className="text-muted-foreground">{desde(inst.started_at)}</TableCell>
+                            <TableCell className="text-right">
+                              <Button variant="ghost" size="sm" onClick={() => setInstanciaParaCancelar(inst)}>
+                                Cancelar
+                              </Button>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </div>
+                )}
+                {!loadingInstances && !instancesFailed && totalAbertas !== null && (
+                  <p className="pt-3 text-xs text-muted-foreground" data-testid="recorte-instancias">
+                    {recorteAtivo
+                      ? `Mostrando as ${linhasInstancias.length} mais antigas de ${totalAbertas} instâncias em aberto.`
+                      : `Mostrando todas as ${totalAbertas} instâncias em aberto.`}
+                  </p>
+                )}
               </CardContent>
             </Card>
             <Card>
               <CardHeader>
                 <CardTitle>Top Gargalos de Processo</CardTitle>
+                <CardDescription>
+                  Onde as instâncias em aberto estão agora, agrupadas pelo nó atual (
+                  <code className="font-mono">current_node_id</code>) das mesmas linhas de{" "}
+                  <code className="font-mono">workflow_instances</code> — as 5 maiores filas.
+                </CardDescription>
               </CardHeader>
-              <CardContent className="h-[300px] flex items-center justify-center text-muted-foreground">
-                <p>Aguardando dados de telemetria.</p>
+              <CardContent className="space-y-4">
+                {loadingInstances ? (
+                  instanciasSkeleton
+                ) : instancesFailed ? (
+                  alertaErroInstancias
+                ) : filaPorEtapa.length === 0 ? (
+                  <p className="py-8 text-center text-sm text-muted-foreground">
+                    Nenhuma instância em aberto — sem fila para medir.
+                  </p>
+                ) : (
+                  <>
+                    <ul className="space-y-3">
+                      {filaPorEtapa.map((etapa) => (
+                        <li key={etapa.chave} className="flex items-center justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-medium">{etapa.etapa}</p>
+                            <p className="truncate text-xs text-muted-foreground">{etapa.workflow}</p>
+                            <p className="text-xs text-muted-foreground">
+                              instância mais antiga desta etapa iniciada {desde(etapa.maisAntigaIniciada)}
+                            </p>
+                          </div>
+                          <Badge variant="outline">{etapa.total}</Badge>
+                        </li>
+                      ))}
+                    </ul>
+                    {recorteAtivo && (
+                      <p className="text-xs text-muted-foreground" data-testid="recorte-fila">
+                        Contagem feita sobre as {linhasInstancias.length} instâncias em aberto mais antigas de{" "}
+                        {totalAbertas}: a fila real de cada etapa pode ser maior.
+                      </p>
+                    )}
+                  </>
+                )}
+                <Alert>
+                  <AlertTriangle className="h-4 w-4" />
+                  <AlertTitle>Tempo médio por etapa indisponível</AlertTitle>
+                  <AlertDescription>
+                    O motor só registra a entrada no nó inicial (<code className="font-mono">node_entry</code> em{" "}
+                    <code className="font-mono">workflow_logs</code>) e não grava a saída de cada etapa, então não
+                    existe duração para calcular. Por isso o quadro mostra a fila atual por etapa e a data de
+                    início da <strong>instância</strong> — que não é o tempo parado na etapa.
+                  </AlertDescription>
+                </Alert>
               </CardContent>
             </Card>
           </div>
         </TabsContent>
       </Tabs>
+
+      <WorkflowEtapasDialog template={etapasTemplate} onClose={() => setEtapasTemplate(null)} />
+
+      <AlertDialog open={instanciaParaCancelar !== null} onOpenChange={(o) => !o && setInstanciaParaCancelar(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Cancelar esta instância?</AlertDialogTitle>
+            <AlertDialogDescription>
+              A instância de {instanciaParaCancelar?.template?.name ?? "workflow"} ({instanciaParaCancelar?.entity_type})
+              passa para “cancelled” e o fluxo para de andar. Isso não pode ser desfeito por esta tela.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Voltar</AlertDialogCancel>
+            <AlertDialogAction onClick={cancelarInstancia}>Cancelar instância</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       {/* Dialog Novo/Editar Workflow */}
       <Dialog open={templateDialog !== null} onOpenChange={(o) => !o && setTemplateDialog(null)}>

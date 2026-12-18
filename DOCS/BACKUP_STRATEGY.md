@@ -37,20 +37,28 @@ available on Enterprise). This is the first layer of protection.
 
 ## 3. Application-Level Backup Script
 
-For long-retention or off-site copies, use the script at  
-`scripts/backup-db.sh` (to be created — see §7).
+For long-retention or off-site copies, use `scripts/backup/backup-db.sh`. It
+writes a `pg_dump` custom-format file, verifies it with `pg_restore --list`,
+applies a local retention window and optionally copies it off-site with
+`rclone` (env `BACKUP_RCLONE_REMOTE`). The credential is read from
+`SUPABASE_DB_URL` only — never passed on the command line.
 
 ```bash
-# Export a full logical dump via psql
-PGPASSWORD="$DB_PASSWORD" pg_dump \
-  --host "$DB_HOST" \
-  --port 5432 \
-  --username postgres \
-  --dbname postgres \
-  --format=custom \
-  --compress=9 \
-  --file "backups/promo-supply-$(date +%Y%m%d_%H%M%S).pgdump"
+SUPABASE_DB_URL="postgresql://postgres.<ref>:<password>@aws-1-us-west-2.pooler.supabase.com:5432/postgres" \
+BACKUP_DIR="$HOME/backups/promo-supply" \
+BACKUP_RETENCAO_DIAS=7 \
+BACKUP_RCLONE_REMOTE="r2:promo-supply-backups" \
+sh scripts/backup/backup-db.sh
 ```
+
+Two environment facts to respect (verified on 11/12/2026):
+
+- **Use the pooler, not the direct host.** `db.<ref>.supabase.co` resolves to
+  IPv6 only and is unreachable from hosts without IPv6 routing; the session-mode
+  pooler `aws-1-us-west-2.pooler.supabase.com:5432` with user
+  `postgres.<ref>` works. Transaction-mode port 6543 does not support `pg_dump`.
+- **`pg_dump` must be at least the server major version** (server is 17.6). A 16.x
+  client aborts with "server version mismatch".
 
 Upload to a separate S3-compatible bucket with versioning enabled.
 
@@ -66,8 +74,11 @@ curl "https://<PROJECT_REF>.supabase.co/storage/v1/object/list/<BUCKET>" \
   -H "Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY"
 ```
 
-A nightly cron job should mirror critical buckets (`nf-e`, `contratos`, `receipts`) to
-an external S3/R2 bucket using the Supabase Storage REST API or `rclone`.
+A nightly cron job should mirror critical buckets to an external S3/R2 bucket
+using the Supabase Storage REST API or `rclone`. The buckets that actually exist
+(measured 11/12/2026 in `storage.buckets`) are `comprovantes`, `documentos`,
+`fiscal-documents` and `product-images`; the older names listed here (`nf-e`,
+`contratos`, `receipts`) never existed in this project.
 
 ---
 
@@ -140,7 +151,7 @@ Document the result in the engineering changelog.
 
 | Gap | Priority | Owner |
 |---|---|---|
-| No automated off-site backup script (`scripts/backup-db.sh`) | HIGH | Engineering |
+| ~~No automated off-site backup script~~ — done: `scripts/backup/backup-db.sh` dumps, verifies and rotates locally (off-site copy needs `BACKUP_RCLONE_REMOTE`) | ~~HIGH~~ FIXED | Engineering |
 | Storage backup not automated | MEDIUM | Engineering |
 | PITR not enabled (requires Enterprise plan) | MEDIUM | CTO decision |
 | Monthly backup verification not on calendar | HIGH | Engineering Lead |

@@ -51,6 +51,13 @@ const baseDoArquivo = (rel) => rel.slice(rel.lastIndexOf('/') + 1).replace(/\.ts
 
 const escapar = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// Arquivo de teste nao liga componente a tela: importar num teste prova que o componente
+// compila, nao que o usuario alcanca. Contar teste como importador fazia o guard anunciar
+// "ligado" para `EliteFormField` e `ProgressAndTrend` (so tinham teste), mascarando orfao real
+// e travando a baseline em 10 sem que ela pudesse encolher com honestidade.
+const ehTeste = (rel) =>
+  /\.(test|spec)\.[cm]?[jt]sx?$/.test(rel) || /(^|\/)__tests__\//.test(rel) || /^src\/tests\//.test(rel);
+
 // `'.../Nome'`, `"../Nome"`, `'@/x/Nome.tsx'`: o nome do arquivo como ultimo segmento do
 // especificador de modulo. Nao casa com `NomeAlgumaCoisa`.
 function menciona(conteudo, base) {
@@ -70,7 +77,7 @@ export function analisar(raiz) {
   const orfaos = componentes.filter((rel) => {
     const base = baseDoArquivo(rel);
     for (const [outro, texto] of conteudo) {
-      if (outro === rel) continue;
+      if (outro === rel || ehTeste(outro)) continue;
       if (menciona(texto, base)) return false;
     }
     return true;

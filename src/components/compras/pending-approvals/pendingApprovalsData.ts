@@ -1,3 +1,5 @@
+import { decidirAlcadaSolicitacao, rotuloInformativoAlcada } from '@/features/aprovacoes/alcadaSolicitacao';
+
 export interface PendingApprovalItem {
   id: string;
   workflow_id: string;
@@ -13,65 +15,60 @@ export interface PendingApprovalItem {
   total_etapas: number;
   aprovadores_anteriores: string[];
   urgente: boolean;
+  /**
+   * Rotulo informativo (nunca normativo) da alcada DD-135 para este valor.
+   * Ver `calcularRotuloAlcadaDD135` abaixo para as suposicoes assumidas.
+   */
+  alcadaDD135Label: string;
+  /**
+   * Prioridade crua de `solicitacoes.prioridade`
+   * (`baixa | media | alta | urgente`). `urgente` continua existindo porque o
+   * filtro e o contador da tela so olham esse corte; o campo novo permite
+   * mostrar a faixa real em vez de esconder `alta` e `media`.
+   */
+  prioridade: 'baixa' | 'media' | 'alta' | 'urgente';
   escalado: boolean;
 }
 
 export type SortOption = 'prazo' | 'valor' | 'data';
 export type FilterStatus = 'all' | 'urgente' | 'escalado' | 'normal';
 
-export const mockPendingApprovals: PendingApprovalItem[] = [
-  {
-    id: "step-1",
-    workflow_id: "wf-1",
-    solicitacao_id: "sol-1",
-    solicitacao_numero: "SOL-2024-156",
-    descricao: "Mochilas Executivas para evento corporativo",
-    solicitante: "Maria Santos",
-    valor: 15800,
-    categoria: "Brindes Promocionais",
-    data_solicitacao: new Date(Date.now() - 36 * 60 * 60 * 1000).toISOString(),
-    prazo_limite: new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString(),
-    etapa_atual: 2,
-    total_etapas: 3,
-    aprovadores_anteriores: ["João Silva (Gestor)"],
-    urgente: false,
-    escalado: false,
-  },
-  {
-    id: "step-2",
-    workflow_id: "wf-2",
-    solicitacao_id: "sol-2",
-    solicitacao_numero: "SOL-2024-158",
-    descricao: "Kit escritório para onboarding - 500 unidades",
-    solicitante: "Carlos Lima",
-    valor: 8500,
-    categoria: "Material de Escritório",
-    data_solicitacao: new Date(Date.now() - 22 * 60 * 60 * 1000).toISOString(),
-    prazo_limite: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString(),
-    etapa_atual: 1,
-    total_etapas: 2,
-    aprovadores_anteriores: [],
-    urgente: true,
-    escalado: false,
-  },
-  {
-    id: "step-3",
-    workflow_id: "wf-3",
-    solicitacao_id: "sol-3",
-    solicitacao_numero: "SOL-2024-152",
-    descricao: "Equipamentos de informática - Renovação parque",
-    solicitante: "Ana Oliveira",
-    valor: 75000,
-    categoria: "Equipamentos",
-    data_solicitacao: new Date(Date.now() - 78 * 60 * 60 * 1000).toISOString(),
-    prazo_limite: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
-    etapa_atual: 3,
-    total_etapas: 4,
-    aprovadores_anteriores: ["Pedro Costa (Gestor)", "Lucia Ferreira (Coordenadora)"],
-    urgente: false,
-    escalado: true,
-  },
-];
+/**
+ * `solicitacoes.prioridade` e' `text` no banco (CHECK baixa|media|alta|urgente),
+ * entao o tipo gerado nao estreita. Normaliza aqui para a UI nunca receber
+ * string solta — valor desconhecido cai em 'media'.
+ */
+export function normalizarPrioridade(valor: string | null | undefined): PendingApprovalItem['prioridade'] {
+  return valor === 'baixa' || valor === 'media' || valor === 'alta' || valor === 'urgente' ? valor : 'media';
+}
+
+/** Dados reais da solicitacao que o rotulo consegue ler hoje. */
+export interface DadosAlcadaDD135 {
+  /** Fornecedor homologado? Ainda nao ha coluna de homologacao em `fornecedores`. */
+  fornecedorHomologado?: boolean;
+  /** Cotacoes realmente anexadas (contadas em `cotacoes` por `solicitacao_id`). */
+  cotacoesAnexadas?: number;
+}
+
+/**
+ * Rotulo informativo da alcada DD-135 (docs/pendencias/_indice.md:259-273)
+ * para o valor da solicitacao. Quando `dados` nao vem, assume
+ * `fornecedorHomologado: true` e `cotacoesAnexadas: 0` — no instante em que o
+ * workflow nasce, a solicitacao normalmente ainda nao tem fornecedor (8 de 296
+ * linhas em producao). Quem tem a contagem real passa `cotacoesAnexadas`
+ * (o certo para "faltam N cotacoes") mas `fornecedorHomologado` continua
+ * suposto: nao existe coluna de homologacao em `fornecedores`, a regra DD-43
+ * decide isso por fora. SO LEITURA: nunca controla botao de aprovacao.
+ */
+export function calcularRotuloAlcadaDD135(valor: number, dados?: DadosAlcadaDD135): string {
+  return rotuloInformativoAlcada(
+    decidirAlcadaSolicitacao({
+      valorTotal: valor,
+      fornecedorHomologado: dados?.fornecedorHomologado ?? true,
+      cotacoesAnexadas: dados?.cotacoesAnexadas ?? 0,
+    })
+  );
+}
 
 export const getTimeStatus = (prazoLimite: string) => {
   const now = new Date();

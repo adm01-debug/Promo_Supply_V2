@@ -19,10 +19,33 @@ export interface AuthContextType {
   /** Alias semântico — todas as empresas do grupo às quais o usuário tem acesso. */
   availableEmpresas: Empresa[];
   loading: boolean;
-  signIn: (email: string, password: string) => Promise<{ error: Error | null }>;
+  /**
+   * Sessao autenticada so com senha (aal1) enquanto o usuario tem fator TOTP
+   * verificado: o login ainda nao terminou e o app nao deve renderizar.
+   */
+  mfaPendente: boolean;
+  /**
+   * J13-09: mensagem quando a LEITURA dos dados da conta falhou (rede, RLS,
+   * timeout). Diferente de `profile`/`tenantId` nulos com leitura bem-sucedida,
+   * que significa conta realmente sem empresa vinculada. Sem essa separacao, uma
+   * falha transitoria seria indistinguivel de "sem empresa" e trancaria o
+   * usuario legitimo fora do sistema.
+   */
+  erroDadosDaConta: string | null;
+  /** Leitura dos dados da conta em voo (inclusive a nova tentativa). */
+  carregandoDadosDaConta: boolean;
+  /** Tenta ler de novo os dados da conta depois de uma falha de leitura. */
+  recarregarDadosDaConta: () => void;
+  signIn: (
+    email: string,
+    password: string
+  ) => Promise<{ error: Error | null; mfaPendente: boolean }>;
   /** @deprecated Autocadastro desabilitado — contas são criadas pelo administrador. */
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: Error | null }>;
-  signOut: () => Promise<void>;
+  /** origem vira metadata do evento de segurança (ui, idle-timeout, ...). */
+  signOut: (origem?: string) => Promise<void>;
+  /** Rele o AAL da sessao atual (usado apos verificar o codigo do segundo fator). */
+  revalidarMfa: () => Promise<void>;
   /** Troca a empresa em foco (null = visão consolidada de todas). */
   setSelectedEmpresa: (empresaId: string | null) => void;
   hasRole: (requiredRole: AppRole | AppRole[]) => boolean;

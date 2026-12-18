@@ -69,7 +69,7 @@ export function FeedbackSettingsPanel() {
         {soundEnabled && (
           <div className="space-y-3 pl-8">
             <div className="flex items-center justify-between">
-              <Label className="text-sm">Volume</Label>
+              <span className="text-sm">Volume</span>
               <span className="text-sm text-muted-foreground">
                 {Math.round(volume * 100)}%
               </span>
@@ -109,9 +109,9 @@ export function FeedbackSettingsPanel() {
 
         {/* Test Buttons */}
         <div className="pt-4 border-t">
-          <Label className="text-sm font-medium mb-3 block">
+          <span className="text-sm font-medium mb-3 block">
             Testar Feedback
-          </Label>
+          </span>
           <div className="flex flex-wrap gap-2">
             {testButtons.map(({ label, icon: Icon, action, color }) => (
               <Button

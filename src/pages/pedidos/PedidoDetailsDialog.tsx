@@ -8,6 +8,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { usePedidos } from "@/features/pedidos";
 import { useMemo, useState } from "react";
 import { format } from "date-fns/format";
+// Orfao desde a etapa 274: 7 indicadores prontos, nenhum importador.
+// O SLAStatus e o unico com dado real no dominio (prazo de entrega do pedido).
+// Os outros 6 continuam na baseline ate terem dado que os justifique.
+import { SLAStatus } from "@/components/ui/indicators/MiscIndicators";
+import { differenceInCalendarDays, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale/pt-BR";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
@@ -15,11 +20,24 @@ import { type Pedido } from "@/features/pedidos";
 import { toast } from "@/lib/feedbackToast";
 import type { Database } from "@/integrations/supabase/types";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn, formatCurrency } from "@/lib/utils";
+import { cn, formatCurrency, formatDate } from "@/lib/utils";
 import { emitHubEvent } from "@/lib/hubEvents";
 import { ProductionRoutingEngine, SourcingIntelligenceBanner } from "@/components/compras/ProductionRoutingEngine";
 import { SupplierInteractionLog, type InteracaoFornecedor } from "@/components/compras/SupplierInteractionLog";
+import { EnhancedPedidoTimeline, type TimelineStep } from "@/components/compras/EnhancedPedidoTimeline";
+import { useComprovantesFornecedor } from "@/hooks/useComprovantesFornecedor";
+import { documentosDaTimeline } from "@/features/pedidos/documentosDaTimeline";
+import { resolveStoredFileUrl } from "@/lib/storageFiles";
+import { OrderPreviewModal } from "@/components/compras/OrderPreviewModal";
 import { NovaDevolucaoModal } from "@/pages/devolucoes/DevolucoesModals";
+import { PedirPagamentoBotao } from "@/components/pedidos/SolicitarPagamentoDialog";
+import { ComprovantesPagamentoPedido } from "@/components/pedidos/ComprovantesPagamentoPedido";
+import { TriagemRecebimentoCard } from "@/components/pedidos/TriagemRecebimentoCard";
+import { OcorrenciasFornecedorPedido } from "@/components/pedidos/OcorrenciasFornecedorPedido";
+import { useAuth } from "@/features/auth";
+import {
+  erroDaPrevisao, inputParaPrevisao, previsaoAtrasada, previsaoParaInput, rotuloDaPrevisao,
+} from "./previsaoProducaoItem";
 
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   pendente: { label: 'PENDENTE', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20', icon: Clock },
@@ -93,6 +111,25 @@ export function montarInteracoesPedido(
   });
 }
 
+// Prazo de entrega: data_entrega so e preenchida quando o pedido chega (ver
+// usePedidos.updateStatus). Ate la, o prazo util e data_previsao comparada com
+// hoje. Pedido sem previsao nao tem prazo a exibir.
+function calcularPrazo(
+  pedido: Pedido,
+): { diasRestantes: number; totalDays: number; entregue: boolean } | null {
+  if (pedido.data_entrega) return { diasRestantes: 0, totalDays: 1, entregue: true };
+  const previsao = (pedido as { data_previsao?: string | null }).data_previsao;
+  if (!previsao) return null;
+  const hoje = new Date();
+  const alvo = parseISO(previsao);
+  const emitido = pedido.data_emissao ? parseISO(pedido.data_emissao) : hoje;
+  return {
+    diasRestantes: differenceInCalendarDays(alvo, hoje),
+    totalDays: Math.max(differenceInCalendarDays(alvo, emitido), 1),
+    entregue: false,
+  };
+}
+
 interface Props {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -102,7 +139,60 @@ interface Props {
 export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
   const { updateStatus } = usePedidos();
   const queryClient = useQueryClient();
+  const { hasRole } = useAuth();
+  // Espelha a RLS de pedido_itens: "Buyers coordinators admins can manage order
+  // items" escreve; finance so le. Antes a trilha de etapas aparecia para todo
+  // mundo e o clique de quem nao pode escrever voltava 0 linha com toast de sucesso.
+  const podeGerirItens = hasRole(['admin', 'coordinator', 'buyer']);
   const [showRedespachoModal, setShowRedespachoModal] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
+  // Documentos da timeline: os comprovantes que o Finance devolveu para esta OC. O arquivo vive
+  // no bucket privado `comprovantes`, entao a timeline recebe o endereco assinado; comprovante
+  // sem arquivo (o Financeiro ainda vai reenviar) nao vira documento.
+  const { data: comprovantesDoPedido = [] } = useComprovantesFornecedor(pedido?.id);
+  const caminhosDosComprovantes = useMemo(
+    () => comprovantesDoPedido.map((c) => c.arquivo_caminho).filter((c): c is string => Boolean(c)),
+    [comprovantesDoPedido],
+  );
+  const { data: urlDosComprovantes = {} } = useQuery({
+    queryKey: ["comprovante-urls", caminhosDosComprovantes],
+    enabled: caminhosDosComprovantes.length > 0,
+    queryFn: async () => {
+      const pares = await Promise.all(
+        caminhosDosComprovantes.map(async (caminho) => {
+          const url = await resolveStoredFileUrl("comprovantes", caminho).catch(() => null);
+          return [caminho, url] as const;
+        }),
+      );
+      return Object.fromEntries(pares) as Record<string, string | null>;
+    },
+  });
+  const documentosDoEnvio = useMemo(
+    () => documentosDaTimeline(comprovantesDoPedido, urlDosComprovantes),
+    [comprovantesDoPedido, urlDosComprovantes],
+  );
+  // Etapas da timeline do pedido (unifica os statusSteps locais com a linha do
+  // tempo EnhancedPedidoTimeline, orfa desde a etapa 274).
+  const etapasPedido = useMemo<TimelineStep[]>(() => {
+    if (!pedido) return [];
+    const idxAtual = statusSteps.findIndex((s) => s.id === pedido.status);
+    const cancelado = pedido.status === "cancelado";
+    return statusSteps.map((step, index) => {
+      const concluido = !cancelado && idxAtual >= 0 && index < idxAtual;
+      const atual = !cancelado && index === idxAtual;
+      let data: string | undefined;
+      if (step.id === "pendente" && pedido.data_emissao) data = pedido.data_emissao;
+      if (step.id === "entregue" && pedido.data_entrega) data = pedido.data_entrega;
+      return {
+        id: step.id,
+        nome: step.label,
+        status: cancelado ? "erro" : atual ? "atual" : concluido ? "concluido" : "pendente",
+        data,
+        descricao: atual ? "Vigilancia ativa" : concluido ? "Ciclo verificado" : "Vetor pendente",
+        documentos: step.id === "enviado" && documentosDoEnvio.length > 0 ? documentosDoEnvio : undefined,
+      } as TimelineStep;
+    });
+  }, [pedido, documentosDoEnvio]);
 
   const handleOpenEmail = () => {
     if (!pedido?.fornecedor?.email) {
@@ -139,21 +229,57 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
     }
   };
 
+  const invalidarItens = () => {
+    queryClient.invalidateQueries({ queryKey: ['pedido-itens-extended', pedido?.id] });
+    queryClient.invalidateQueries({ queryKey: ['dashboard-solicitacoes'] });
+    queryClient.invalidateQueries({ queryKey: ['dashboard-pedidos'] });
+  };
+
   const handleUpdateItemProdStatus = async (itemId: string, newStatus: string) => {
     try {
-      const { error } = await supabase
+      // `.select('id')` confere que a linha mudou: a RLS devolve 0 linhas sem erro
+      // quando o papel nao pode escrever, e o toast de sucesso seria mentira.
+      const { data, error } = await supabase
         .from('pedido_itens')
         .update({ status_producao: newStatus as Database['public']['Enums']['status_producao_enum'] })
-        .eq('id', itemId);
-      
+        .eq('id', itemId)
+        .select('id');
+
       if (error) throw error;
-      
-      queryClient.invalidateQueries({ queryKey: ['pedido-itens-extended', pedido?.id] });
-      queryClient.invalidateQueries({ queryKey: ['dashboard-solicitacoes'] });
-      queryClient.invalidateQueries({ queryKey: ['dashboard-pedidos'] });
+      if (!data || data.length === 0) throw new Error('Sem permissão para alterar o item');
+
+      invalidarItens();
       toast.success('Estado de produção atualizado');
     } catch (err: unknown) {
       toast.error('Erro ao atualizar produção: ' + (err as Error).message);
+    }
+  };
+
+  /**
+   * Grava a previsao de producao do item. Campo livre no guard de congelamento
+   * fiscal de propósito (20261203010000:223), para o acompanhamento escrever
+   * depois do pedido fechado. Valor vazio limpa a previsao.
+   */
+  const handleUpdateItemPrevisao = async (itemId: string, valor: string) => {
+    const erro = erroDaPrevisao(valor, new Date());
+    if (erro) {
+      toast.error(erro);
+      return;
+    }
+    try {
+      const { data, error } = await supabase
+        .from('pedido_itens')
+        .update({ data_previsao_producao: valor.trim() ? inputParaPrevisao(valor) : null })
+        .eq('id', itemId)
+        .select('id');
+
+      if (error) throw error;
+      if (!data || data.length === 0) throw new Error('Sem permissão para alterar o item');
+
+      invalidarItens();
+      toast.success(valor.trim() ? 'Previsão de produção atualizada' : 'Previsão de produção removida');
+    } catch (err: unknown) {
+      toast.error('Erro ao atualizar a previsão: ' + (err as Error).message);
     }
   };
 
@@ -230,6 +356,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-4xl max-h-[85vh] overflow-y-auto p-0 bg-[#0a0a0f] border-white/5 rounded-[2.5rem] backdrop-blur-3xl shadow-2xl">
+          <p id="dialog-desc" className="sr-only">Detalhes e ações do pedido selecionado.</p>
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-violet-600 via-fuchsia-600 to-sky-600" />
         
         <DialogHeader className="p-8 pb-0">
@@ -247,8 +374,36 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                    Emitido em: {format(new Date(pedido.data_emissao), 'dd MMM yyyy')}
                 </p>
               </div>
+                  {(() => {
+                    const prazo = calcularPrazo(pedido);
+                    if (!prazo) return null;
+                    if (prazo.entregue) {
+                      return (
+                        <p className="text-[10px] text-emerald-400 font-black uppercase tracking-[0.2em] mt-1 flex items-center gap-2">
+                          <CheckCircle2 className="w-3 h-3" />
+                          Entregue em: {pedido.data_entrega ? format(parseISO(pedido.data_entrega), 'dd MMM yyyy') : '—'}
+                        </p>
+                      );
+                    }
+                    return (
+                      <div className="mt-3 max-w-[260px]">
+                        <p className="text-[9px] text-zinc-500 font-black uppercase tracking-[0.2em] mb-1">
+                          Previsao de entrega: {format(parseISO((pedido as { data_previsao: string }).data_previsao), 'dd MMM yyyy')}
+                        </p>
+                        <SLAStatus daysRemaining={prazo.diasRestantes} totalDays={prazo.totalDays} size="sm" />
+                      </div>
+                    );
+                  })()}
             </div>
             <div className="flex items-center gap-3">
+               <Button
+                 variant="outline"
+                 onClick={() => setShowPreview(true)}
+                 aria-label="Imprimir pedido"
+                 className="h-10 rounded-xl bg-white/[0.03] border-white/10 font-black text-[9px] uppercase tracking-widest hover:bg-white/10"
+               >
+                 <FileText className="w-3.5 h-3.5 mr-2" /> IMPRIMIR
+               </Button>
                <Badge className={cn("px-5 py-2 rounded-full font-black text-[10px] tracking-widest uppercase border-none", config.color)}>
                  {config.label}
                </Badge>
@@ -403,6 +558,20 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
 
                   </div>
 
+                  <Card className="p-6 bg-white/[0.02] border-white/5 rounded-3xl backdrop-blur-2xl">
+                    <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 mb-6 flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-violet-400" />
+                      Timeline detalhada
+                    </h3>
+                    <EnhancedPedidoTimeline
+                      etapas={etapasPedido}
+                      pedidoNumero={pedido.numero ?? undefined}
+                      fornecedor={pedido.fornecedor?.nome_fantasia || pedido.fornecedor?.razao_social}
+                      valorTotal={pedido.valor_total ?? undefined}
+                      prazoFinal={(pedido.data_entrega || (pedido as { data_previsao?: string | null }).data_previsao) ?? undefined}
+                      orientacao="vertical"
+                    />
+                  </Card>
                   {pedido.observacoes && (
                     <Card className="p-6 bg-white/[0.02] border-white/5 rounded-3xl backdrop-blur-2xl">
                       <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 mb-3 flex items-center gap-2">
@@ -419,6 +588,9 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                     {itens.map((item) => {
                       const tipo = item.produto?.tipo_produto || 'fabricado';
                       const statusProd = item.status_producao || 'pendente';
+                      const previsao = item.data_previsao_producao as string | null;
+                      const atrasado = previsaoAtrasada(previsao, statusProd, new Date());
+                      const rotuloPrevisao = rotuloDaPrevisao(previsao, statusProd, new Date());
                       
                       const tipoConfig = {
                         importado: { icon: ShoppingBag, label: 'PRONTA ENTREGA (IMPORT)', color: 'text-sky-400', bg: 'bg-sky-500/10' },
@@ -481,14 +653,13 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                                 {prodSteps.map((step, idx) => {
                                   const isActive = statusProd === step.id;
                                   const isPast = prodSteps.findIndex(s => s.id === statusProd) > idx;
-                                  return (
-                                    <div 
-                                      key={step.id} 
-                                      className="relative z-10 flex flex-col items-center group/step cursor-pointer"
-                                      onClick={() => handleUpdateItemProdStatus(item.id, step.id)}
-                                    >
+                                  // Quem nao escreve em pedido_itens (finance) ve a trilha, nao clica
+                                  // nela: o clique voltava 0 linha da RLS com toast de sucesso.
+                                  const marcador = (
+                                    <>
                                       <div className={cn(
-                                        "w-5 h-5 rounded-full border-2 transition-all hover:scale-125 flex items-center justify-center",
+                                        "w-5 h-5 rounded-full border-2 transition-all flex items-center justify-center",
+                                        podeGerirItens && "hover:scale-125",
                                         isActive ? "bg-violet-500 border-white scale-125 shadow-[0_0_15px_rgba(139,92,246,0.5)]" : 
                                         isPast ? "bg-emerald-500 border-emerald-500/50" : "bg-zinc-800 border-white/10"
                                       )}>
@@ -500,9 +671,68 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                                       )}>
                                         {step.label}
                                       </span>
+                                    </>
+                                  );
+                                  if (!podeGerirItens) {
+                                    return (
+                                      <div key={step.id} className="relative z-10 flex flex-col items-center group/step">
+                                        {marcador}
+                                      </div>
+                                    );
+                                  }
+                                  return (
+                                    <div 
+                                      key={step.id} 
+                                      role="button"
+                                      tabIndex={0}
+                                      aria-label={`Marcar etapa ${step.label} do item`}
+                                      className="relative z-10 flex flex-col items-center group/step cursor-pointer"
+                                      onClick={() => handleUpdateItemProdStatus(item.id, step.id)}
+                                      onKeyDown={(e) => {
+                                        if (e.key === 'Enter' || e.key === ' ') {
+                                          e.preventDefault();
+                                          handleUpdateItemProdStatus(item.id, step.id);
+                                        }
+                                      }}
+                                    >
+                                      {marcador}
                                     </div>
                                   );
                                 })}
+                              </div>
+                              <div
+                                className="mt-12 flex flex-wrap items-center gap-3"
+                                data-testid={`previsao-producao-${item.id}`}
+                              >
+                                <span className="text-[9px] font-black uppercase tracking-[0.2em] text-zinc-600">
+                                  Previsão de produção
+                                </span>
+                                {podeGerirItens ? (
+                                  <input
+                                    type="date"
+                                    className="h-8 rounded-lg border border-white/10 bg-white/[0.03] px-2 text-xs font-bold text-white"
+                                    aria-label={`Previsão de produção de ${item.descricao}`}
+                                    value={previsaoParaInput(previsao)}
+                                    onChange={(e) => handleUpdateItemPrevisao(item.id, e.target.value)}
+                                  />
+                                ) : (
+                                  <span className="text-xs font-bold text-white">
+                                    {previsao ? formatDate(previsao) : 'Sem previsão'}
+                                  </span>
+                                )}
+                                {rotuloPrevisao && (
+                                  <Badge
+                                    variant="outline"
+                                    className={cn(
+                                      "px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest",
+                                      atrasado
+                                        ? "border-red-500/40 text-red-400 bg-destructive/10"
+                                        : "border-white/10 text-zinc-400",
+                                    )}
+                                  >
+                                    {rotuloPrevisao}
+                                  </Badge>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -538,6 +768,9 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                       </div>
                     </div>
                   </Card>
+                  <OcorrenciasFornecedorPedido pedidoId={pedido.id} />
+                  <ComprovantesPagamentoPedido pedidoId={pedido.id} />
+                  <TriagemRecebimentoCard triagemOkEm={pedido.triagem_ok_em} resumo={pedido.triagem_resumo} />
                 </TabsContent>
 
                 <TabsContent value="history" className="mt-0 focus-visible:ring-0">
@@ -554,6 +787,8 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
 
         <div className="p-8 pt-0 flex justify-end gap-3">
            <Button variant="ghost" onClick={() => onOpenChange(false)} className="rounded-xl font-black text-[10px] uppercase tracking-widest text-zinc-500 hover:text-white hover:bg-white/5">FECHAR BRIEFING</Button>
+           {/* RB-008: Compras pede o pagamento; o Financeiro aprova e paga. */}
+           <PedirPagamentoBotao pedido={pedido} />
            <Button onClick={() => setShowRedespachoModal(true)} className="rounded-xl px-8 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none font-black text-[10px] uppercase tracking-widest shadow-lg shadow-violet-500/20">AUTORIZAR REDESPACHO</Button>
         </div>
       </DialogContent>
@@ -562,6 +797,11 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
         onClose={() => setShowRedespachoModal(false)}
         pedidoId={pedido.id}
         fornecedorId={pedido.fornecedor?.id}
+      />
+      <OrderPreviewModal
+        open={showPreview}
+        onOpenChange={setShowPreview}
+        pedido={pedido}
       />
     </Dialog>
   );

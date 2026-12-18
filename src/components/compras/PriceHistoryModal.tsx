@@ -32,6 +32,20 @@ interface PriceHistoryModalProps {
   onOpenChange: (open: boolean) => void;
 }
 
+const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ name: string; value: number; color: string }>; label?: string }) => {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="bg-popover border border-border rounded-lg p-3 shadow-lg text-sm">
+      <p className="font-medium text-foreground mb-1">{label}</p>
+      {payload.map((entry, i) => (
+        <p key={i} style={{ color: entry.color }} className="text-xs">
+          {entry.name}: {formatBRL(entry.value)}
+        </p>
+      ))}
+    </div>
+  );
+};
+
 export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps) {
   const { organizationId } = useAuth();
   const [selectedFornecedor, setSelectedFornecedor] = useState<string>("all");
@@ -91,23 +105,10 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
   const { trend, monthlyEvolution, supplierComparison, supplierMonthlyLines, supplierNames, solicitacoesWithCotacoes } =
     usePriceHistoryAnalysis(cotacoes, filtered, fornecedorMap, solicitacaoMap, selectedSolicitacao);
 
-  const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ name: string; value: number; color: string }>; label?: string }) => {
-    if (!active || !payload?.length) return null;
-    return (
-      <div className="bg-popover border border-border rounded-lg p-3 shadow-lg text-sm">
-        <p className="font-medium text-foreground mb-1">{label}</p>
-        {payload.map((entry, i) => (
-          <p key={i} style={{ color: entry.color }} className="text-xs">
-            {entry.name}: {formatBRL(entry.value)}
-          </p>
-        ))}
-      </div>
-    );
-  };
-
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-5xl max-h-[90vh] overflow-y-auto bg-background/95 backdrop-blur-md border-border/40 shadow-2xl">
+          <p id="dialog-desc" className="sr-only">Histórico de preços do item selecionado.</p>
         <DialogHeader className="mb-4">
           <div className="flex items-center justify-between">
             <DialogTitle className="flex items-center gap-3 text-2xl font-bold tracking-tight">
@@ -115,12 +116,12 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
                 <BarChart3 className="w-6 h-6 text-primary" />
               </div>
               <div className="flex flex-col">
-                <span>Inteligência de Preços Neural</span>
+                <span>Histórico de Preços</span>
                 <span className="text-xs text-muted-foreground font-normal">Análise estratégica de benchmark e sourcing competitivo.</span>
               </div>
             </DialogTitle>
             <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20 gap-1 py-1">
-              <Sparkles className="w-3 h-3" /> IA de Elite
+              <Sparkles className="w-3 h-3" /> Análise de cotações
             </Badge>
           </div>
         </DialogHeader>
@@ -130,11 +131,11 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
           <Card className="p-4 border-border/40 bg-muted/20">
             <div className="flex flex-wrap items-center gap-4">
               <div className="flex flex-col gap-1.5 flex-1 min-w-[200px]">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+                <label htmlFor="campo-pricehistorymodal-item-2" className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
                   <Target className="w-3 h-3" /> Filtrar por Solicitação (Item)
                 </label>
                 <Select value={selectedSolicitacao} onValueChange={setSelectedSolicitacao}>
-                  <SelectTrigger className="h-10 bg-background border-border/50">
+                  <SelectTrigger id="campo-pricehistorymodal-item-2" className="h-10 bg-background border-border/50">
                     <SelectValue placeholder="Selecione o produto/demanda" />
                   </SelectTrigger>
                   <SelectContent>
@@ -149,11 +150,11 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
               </div>
 
               <div className="flex flex-col gap-1.5 flex-1 min-w-[200px]">
-                <label className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+                <label htmlFor="campo-pricehistorymodal-item" className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3" /> Filtrar por Fornecedor
                 </label>
                 <Select value={selectedFornecedor} onValueChange={setSelectedFornecedor}>
-                  <SelectTrigger className="h-10 bg-background border-border/50">
+                  <SelectTrigger id="campo-pricehistorymodal-item" className="h-10 bg-background border-border/50">
                     <SelectValue placeholder="Selecione o parceiro" />
                   </SelectTrigger>
                   <SelectContent>
@@ -225,13 +226,13 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
                   <div className="h-8 w-8 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center">
                     <Info className="w-4 h-4" />
                   </div>
-                  <h4 className="font-bold text-sm">Volatilidade Neural</h4>
+                  <h4 className="font-bold text-sm">Volatilidade</h4>
                 </div>
                 <div className="text-2xl font-bold tracking-tight text-amber-600">
                   {Math.abs(trend.change) > 10 ? 'ALTA' : 'ESTÁVEL'}
                 </div>
                 <p className="text-xs text-muted-foreground mt-1">
-                  Confiança da análise: 94%
+                  {trend ? `Base: ${trend.amostras} cotações` : 'Base insuficiente (mín. 2 cotações)'}
                 </p>
               </Card>
             </div>
@@ -319,7 +320,7 @@ export function PriceHistoryModal({ open, onOpenChange }: PriceHistoryModalProps
                 <div className="flex flex-col items-center justify-center py-20 bg-muted/20 rounded-2xl border border-dashed border-border/60">
                   <BarChart3 className="w-12 h-12 text-muted-foreground/30 mb-4" />
                   <p className="text-muted-foreground font-medium">Dados insuficientes para análise temporal.</p>
-                  <p className="text-xs text-muted-foreground/70 mt-1">Mínimo de 2 períodos necessários para o Cronograma Neural.</p>
+                  <p className="text-xs text-muted-foreground/70 mt-1">Mínimo de 2 períodos necessários para o cronograma.</p>
                 </div>
               )}
             </TabsContent>

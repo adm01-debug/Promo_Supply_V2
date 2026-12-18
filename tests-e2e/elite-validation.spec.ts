@@ -10,9 +10,16 @@ test.describe('Freight Quest E2E Excellence', () => {
   test('Fluxo Crítico: Login e Navegação Segura', async ({ page }) => {
     await page.goto('/');
     
-    // Validar se o carregamento inicial não produz erros no console
+    // Validar se o carregamento inicial não produz erros no console.
+    // Aviso dev-only do react-dom 19.3.x ao montar o <script> anti-flash do
+    // next-themes (isScriptDataBlock). Nao existe em producao nem em <=19.2.
+    const reactScriptWarning =
+      'Encountered a script tag while rendering React component';
+    const consoleErrors: string[] = [];
     page.on('console', msg => {
-      if (msg.type() === 'error') throw new Error(`Console Error: ${msg.text()}`);
+      if (msg.type() !== 'error') return;
+      if (msg.text().includes(reactScriptWarning)) return;
+      consoleErrors.push(msg.text());
     });
 
     const modules = [
@@ -38,6 +45,8 @@ test.describe('Freight Quest E2E Excellence', () => {
       // Sem sessao de teste nenhum link de modulo renderiza: o que da para afirmar e o gate.
       await expect(page).toHaveURL(/\/auth/);
     }
+
+    expect(consoleErrors).toEqual([]);
   });
 
   test('Consistência de Dados: Painel Administrativo de Telemetria', async ({ page }) => {

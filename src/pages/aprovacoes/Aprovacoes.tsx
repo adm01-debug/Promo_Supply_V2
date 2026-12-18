@@ -27,7 +27,10 @@ import {
   gargalos,
   historicoDaLista,
   inicioDaJanela,
+  janelaAnteriorCoberta,
   resumirAprovacoes,
+  LIMITE_ETAPAS_APROVACAO,
+  LIMITE_HISTORICO_APROVACOES,
   serieMensal,
 } from './aprovacoesData';
 import { formatCurrency } from "@/lib/utils";
@@ -62,6 +65,29 @@ const Aprovacoes = () => {
   const resumo = useMemo(
     () => resumirAprovacoes(allHistory, workflows.length, allSteps, inicio),
     [allHistory, workflows.length, allSteps, inicio],
+  );
+
+  /**
+   * Periodo anterior de igual duracao, para a variacao dos KPIs: recuar os mesmos
+   * meses a partir do inicio da janela atual, que tambem e o fim (exclusivo) dela.
+   * `pendentes` nao entra na comparacao (e sempre o aberto de hoje), por isso 0.
+   * Sem cobertura provada da janela anterior nas listas carregadas, `resumoAnterior`
+   * fica null e o rodape de variacao desaparece - ver janelaAnteriorCoberta.
+   */
+  const inicioAnterior = useMemo(() => inicioDaJanela(periodo, inicio), [periodo, inicio]);
+
+  const resumoAnterior = useMemo(
+    () =>
+      janelaAnteriorCoberta(
+        allHistory,
+        allSteps,
+        inicioAnterior,
+        LIMITE_HISTORICO_APROVACOES,
+        LIMITE_ETAPAS_APROVACAO,
+      )
+        ? resumirAprovacoes(allHistory, 0, allSteps, inicioAnterior, inicio)
+        : null,
+    [allHistory, allSteps, inicioAnterior, inicio],
   );
 
   const tendencia = useMemo(() => serieMensal(allHistory, allSteps, periodo), [allHistory, allSteps, periodo]);
@@ -250,6 +276,14 @@ const Aprovacoes = () => {
                   tempoMedioGeral: resumo.tempoMedioHoras,
                   totalAprovadas: resumo.aprovadas,
                   totalRejeitadas: resumo.rejeitadas,
+                  variacaoTaxaPontos:
+                    resumoAnterior?.taxaAprovacao == null
+                      ? null
+                      : resumo.taxaAprovacao - resumoAnterior.taxaAprovacao,
+                  variacaoTempoHoras:
+                    resumoAnterior?.tempoMedioHoras == null
+                      ? null
+                      : resumo.tempoMedioHoras - resumoAnterior.tempoMedioHoras,
                 }}
               />
             )}

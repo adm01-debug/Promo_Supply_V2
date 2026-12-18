@@ -133,7 +133,7 @@ const SolicitacaoKanbanCard = memo(function SolicitacaoKanbanCard({ solicitacao,
       <div className="flex flex-col gap-3">
         <div className="flex items-start gap-3">
           {selectable && !isOverlay && (
-            <div onClick={(e) => e.stopPropagation()} className="shrink-0 mt-0.5">
+            <div role="presentation" onClick={(e) => e.stopPropagation()} className="shrink-0 mt-0.5">
               <Checkbox checked={selected} onCheckedChange={(checked) => onSelectChange?.(checked === true)} className="h-4 w-4 border-white/20" />
             </div>
           )}

@@ -38,7 +38,7 @@ export const RejectModal = ({
           <X className="w-5 h-5" />
           Rejeitar Solicitação
         </DialogTitle>
-        <DialogDescription>
+        <DialogDescription id="dialog-desc">
           Informe o motivo da rejeição. Esta ação não pode ser desfeita.
         </DialogDescription>
       </DialogHeader>

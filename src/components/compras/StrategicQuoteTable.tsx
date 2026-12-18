@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui/badge";
 import { Trophy, Zap, Clock, TrendingDown, CheckCircle2, ShieldCheck, ArrowRight, ExternalLink, Scale, Sparkles } from "lucide-react";
 import { cn, formatCurrency } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { toast } from "@/lib/feedbackToast";
 import { VisualComparadorCotacoes } from "./VisualComparadorCotacoes";
 
 interface CotacaoItem {
@@ -22,9 +21,16 @@ interface CotacaoItem {
 interface StrategicQuoteTableProps {
   cotacoes: CotacaoItem[];
   quantidade: number;
+  /**
+   * QA J2-15: sem este callback os tres cards de sugestao da IA so mostravam
+   * 'Estrategia X selecionada / Iniciando processo de solicitacao de compra' e
+   * nao gravavam nada -- nenhuma cotacao ficava marcada como vencedora e a
+   * compra nao andava. O card so e clicavel quando ha gravacao por tras.
+   */
+  onSelecionar?: (cotacaoId: string, justificativa?: string) => void;
 }
 
-export const StrategicQuoteTable = ({ cotacoes, quantidade }: StrategicQuoteTableProps) => {
+export const StrategicQuoteTable = ({ cotacoes, quantidade, onSelecionar }: StrategicQuoteTableProps) => {
   if (cotacoes.length === 0) return null;
 
   const cheapest = [...cotacoes].sort((a, b) => a.total - b.total)[0];
@@ -37,15 +43,14 @@ export const StrategicQuoteTable = ({ cotacoes, quantidade }: StrategicQuoteTabl
     return scoreB - scoreA;
   })[0];
 
-  const handleSelectStrategy = (strat: string, supplier: string) => {
-    toast.success(`Estratégia "${strat}" selecionada para o fornecedor ${supplier}.`, {
-      description: "Iniciando processo de solicitação de compra...",
-    });
+  const selecionar = (cotacaoId: string, estrategia: string) => {
+    onSelecionar?.(cotacaoId, `Sugestão estratégica: ${estrategia}`);
   };
 
   const strategies = [
     {
       id: 'cheapest',
+      cotacaoId: cheapest.id,
       label: 'Opção Mais Econômica',
       icon: TrendingDown,
       color: 'text-emerald-400',
@@ -62,6 +67,7 @@ export const StrategicQuoteTable = ({ cotacoes, quantidade }: StrategicQuoteTabl
     },
     {
       id: 'fastest',
+      cotacaoId: fastest.id,
       label: 'Entrega Mais Rápida',
       icon: Clock,
       color: 'text-amber-400',
@@ -74,6 +80,7 @@ export const StrategicQuoteTable = ({ cotacoes, quantidade }: StrategicQuoteTabl
     },
     {
       id: 'best_rated',
+      cotacaoId: bestRated.id,
       label: 'Premium de Qualidade',
       icon: ShieldCheck,
       color: 'text-violet-400',
@@ -109,10 +116,7 @@ export const StrategicQuoteTable = ({ cotacoes, quantidade }: StrategicQuoteTabl
             rating: c.rating ?? undefined
           }))} 
           quantidade={quantidade} 
-          onSelecionar={(id) => {
-            const c = cotacoes.find(x => x.id === id);
-            if (c) handleSelectStrategy('Comparador Visual', c.fornecedor);
-          }} 
+          onSelecionar={(id) => selecionar(id, 'Comparador Visual')} 
         />
       </div>
 
@@ -123,9 +127,10 @@ export const StrategicQuoteTable = ({ cotacoes, quantidade }: StrategicQuoteTabl
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: idx * 0.1, type: "spring", stiffness: 100 }}
-            onClick={() => handleSelectStrategy(strat.label, strat.supplier)}
+            onClick={onSelecionar ? () => selecionar(strat.cotacaoId, strat.label) : undefined}
             className={cn(
-              "p-6 rounded-[2.5rem] border backdrop-blur-3xl shadow-2xl relative overflow-hidden group hover:scale-[1.02] transition-all cursor-pointer active:scale-95",
+              "p-6 rounded-[2.5rem] border backdrop-blur-3xl shadow-2xl relative overflow-hidden group hover:scale-[1.02] transition-all",
+              onSelecionar && "cursor-pointer active:scale-95",
               "before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/10 before:to-transparent before:opacity-0 hover:before:opacity-100 transition-opacity",
               strat.bg,
               strat.border

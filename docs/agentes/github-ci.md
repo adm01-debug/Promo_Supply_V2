@@ -67,7 +67,7 @@ wsl -d Ubuntu-24.04 -- bash -lc "cd /home/joaquim_ataides/projetos/Promo_Supply_
 | Merge | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · `delete_branch_on_merge=**false**` · `allow_auto_merge=false` | `GET /repos/...`, 2026-11-26 |
 | Visibilidade | **público** (minuto de Actions é grátis em repo público; o `contexto.yml` ocupa um runner por hora) | `GET /repos/adm01-debug/Promo_Supply_V2`, 2026-11-25 |
 | Varredura de segredo | `secret_scanning` e `secret_scanning_push_protection` **ligados** (2026-11-25); `validity_checks` e `non_provider_patterns` exigem GitHub Secret Protection pago e seguem desligados | `GET /repos/adm01-debug/Promo_Supply_V2` |
-| `.github/` | `workflows/` (15 arquivos), `dependabot.yml` e `toolchain.json`; **não existe** `copilot-instructions.md`, `CODEOWNERS` nem template de PR/issue | `ls .github/`, 2026-11-26 |
+| `.github/` | `workflows/` (16 arquivos), `dependabot.yml` e `toolchain.json`; **não existe** `copilot-instructions.md`, `CODEOWNERS` nem template de PR/issue | `ls .github/`, 2026-11-26 |
 
 Consequências práticas, não opinião:
 
@@ -82,7 +82,7 @@ Consequências práticas, não opinião:
 
 ## Workflows
 
-**Quinze** arquivos em `.github/workflows/` (medido em 25/11/2026). A tabela gerada (gatilho, prova,
+**Dezesseis** arquivos em `.github/workflows/` (medido em 10/12/2026). A tabela gerada (gatilho, prova,
 falha, quem avisa, custo) fica em `docs/ci/README.md` — ela é a projeção do bloco `# docs:` do topo de
 cada YAML (todos têm o bloco), feita por
 `node scripts/ci/render-workflow-docs.mjs`; o `guards.yml` roda `--check` e reprova se divergir — e reprova
@@ -105,6 +105,7 @@ aquele README à mão: mude o bloco no YAML e regere.
 | `dependency-review.yml` ("Dependency Review") | PR para `main` | barra dependência nova com advisory na própria PR |
 | `provisionar-secret-champions-webhook.yml` | dispatch (`confirmacao=APLICAR`) | publica `PROMO_CHAMPIONS_WEBHOOK_SECRET` no projeto oficial |
 | `provisionar-secret-design-sync.yml` | dispatch (`confirmacao=APLICAR`) | publica `PROMO_DESIGN_WEBHOOK_SECRET` no projeto oficial |
+| `provisionar-secret-spot-api-key.yml` | dispatch (`confirmacao=APLICAR`) | publica `SPOT_API_ACCESS_KEY` (credencial SPOT, lida do Vault do Promo_Gifts_V4) no projeto oficial |
 | `provisionar-vapid.yml` | dispatch (`confirmacao=APLICAR`) | publica as chaves VAPID (push) no projeto oficial |
 
 Fatos que já custaram retrabalho:
@@ -125,7 +126,8 @@ Fatos que já custaram retrabalho:
   `aplicar-migration-prod.yml` (dispatch manual); ver `docs/agentes/deploy.md`.
 - **Custo:** o `contexto.yml` roda a cada hora e ocupa um runner (em repo público o minuto de Actions é
   grátis). Antes de propor outro agendamento,
-  confira se um dos quinze workflows já cobre o que você quer. A issue `[kpi-actions]`, atualizada toda
+  confira se um dos workflows já cobre o que você quer (lista completa e o que cada um prova em
+  `docs/ci/README.md`, gerado — não conte à mão aqui). A issue `[kpi-actions]`, atualizada toda
   segunda pelo `branch-hygiene-audit.yml`, diz quantos minutos cada workflow consumiu nos últimos 7 dias —
   consulte ela antes de discutir custo de chute.
 

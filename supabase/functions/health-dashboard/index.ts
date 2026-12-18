@@ -60,32 +60,34 @@ Deno.serve(async (req: Request) => {
   const url = new URL(req.url);
   const alertId = url.searchParams.get("alert_id");
   if (alertId) {
-    const [alertRes, auditRes, relatedRes] = await Promise.all([
-      admin
-        .from("system_alerts")
-        .select("id, alert_type, severity, message, metadata, created_at, resolved_at, resolved_by")
-        .eq("id", alertId)
-        .maybeSingle(),
+    const alertRes = await admin
+      .from("system_alerts")
+      .select("id, alert_type, severity, message, metadata, created_at, resolved_at, resolved_by")
+      .eq("id", alertId)
+      .maybeSingle();
+    if (alertRes.error) return json({ error: alertRes.error.message }, cors, 500);
+    if (!alertRes.data) return json({ error: "Alert not found" }, cors, 404);
+    const [auditRes, relatedRes] = await Promise.all([
       admin
         .from("audit_logs")
         .select("id, action, actor_id, created_at, metadata")
         .eq("resource_type", "system_alert")
         .eq("resource_id", alertId)
         .order("created_at", { ascending: true }),
+      // O card na tela se chama "Recentes do mesmo tipo": sem o filtro por
+      // alert_type ele listava os 20 alertas mais recentes de qualquer tipo.
       admin
         .from("system_alerts")
         .select("id, severity, created_at, resolved_at")
+        .eq("alert_type", alertRes.data.alert_type)
+        .neq("id", alertId)
         .order("created_at", { ascending: false })
         .limit(20),
     ]);
-    if (alertRes.error) return json({ error: alertRes.error.message }, cors, 500);
-    if (!alertRes.data) return json({ error: "Alert not found" }, cors, 404);
     return json({
       alert: alertRes.data,
       timeline: auditRes.data ?? [],
-      related_same_type: (relatedRes.data ?? []).filter(
-        (r: { id: string }) => r.id !== alertId,
-      ),
+      related_same_type: relatedRes.data ?? [],
     }, cors);
   }
 

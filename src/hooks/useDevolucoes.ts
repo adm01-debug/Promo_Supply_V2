@@ -8,6 +8,11 @@ import { toast } from '@/lib/feedbackToast';
 import { useRealtimeSubscription } from '@/hooks/useRealtimeSubscription';
 import { escapeIlike } from '@/lib/supabaseQuery';
 import { calcularAbatimentoCredito } from '@/lib/creditoFornecedor';
+import { resumoAceite, validarAceiteItem, valorCreditoDevolucao, type ItemAceite } from '@/lib/devolucaoAceite';
+import { validarRastreioDevolucao, type RastreioDevolucaoInput } from '@/lib/devolucaoRastreio';
+import { getStorageTenantId, privateStoragePath } from '@/lib/storageFiles';
+import { validarArquivoFoto, mesclarFotos, removerFoto, MAX_FOTOS_POR_ITEM } from '@/lib/devolucaoFotos';
+import { logger } from '@/lib/logger';
 import type { Database } from '@/integrations/supabase/types';
 
 export type Devolucao = Database['public']['Tables']['devolucoes']['Row'] & {
@@ -45,6 +50,8 @@ export interface CreateDevolucaoInput {
     quantidade: number;
     valor_unitario: number;
     motivo?: string;
+    /** Fotos do defeito (triagem) — sobem depois do item existir e viram `devolucao_itens.fotos`. */
+    fotos?: File[];
   }[];
 }
 
@@ -101,7 +108,7 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
       let query = supabase
         .from('devolucoes')
         .select('*', paginar ? { count: 'exact' } : {})
-        .eq('tenant_id', tenantId || organizationId || '00000000-0000-0000-0000-000000000000')
+        .eq('tenant_id', resolverTenantId(tenantId, organizationId))
         .order('created_at', { ascending: false });
 
       if (filters?.status && filters.status !== 'todos') query = query.eq('status', filters.status);
@@ -149,6 +156,28 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
 
   const createDevolucao = useCallback(async (input: CreateDevolucaoInput) => {
     if (!user) { toast.error('Você precisa estar logado'); return null; }
+
+    // QA J8-05: a empresa era resolvida DEPOIS, dentro do `.map()` que monta os
+    // itens -- e `resolverTenantId` LANCA quando nao ha empresa
+    // (src/lib/tenant.ts:16). O throw saia direto para o catch do fim, que so
+    // mostra toast: o `delete` de desfazer nunca rodava, porque ele vive dentro do
+    // `if (itensError)`. O cabecalho, por sua vez, entrava mesmo sem empresa no
+    // cliente (`tenant_id: tenantId || organizationId` aceita null, e o gatilho
+    // BEFORE INSERT `a_fill_tenant_id` preenche a partir de user_tenants/profiles).
+    // Resultado medido em producao: `devolucoes` com 3 linhas e `devolucao_itens`
+    // com 0 -- tres devolucoes orfas somando R$ 4.481,25, com valor_total cheio e
+    // nenhum item.
+    //
+    // Resolver a empresa ANTES do primeiro insert e o unico jeito de nada ser
+    // gravado quando ela falta.
+    let tenantDaDevolucao: string;
+    try {
+      tenantDaDevolucao = resolverTenantId(tenantId, organizationId);
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : 'Sua sessão não está vinculada a nenhuma empresa');
+      return null;
+    }
+
     try {
       const { data: numData } = await supabase.rpc('generate_sequential_number', { prefix: 'DEV', table_name: 'devolucoes' });
       const numero = numData || `DEV-${format(new Date(), 'yyyyMMddHHmmss')}`;
@@ -166,7 +195,7 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
         observacoes: input.observacoes,
         valor_total: valorTotal,
         status: 'solicitada',
-        tenant_id: tenantId || organizationId,
+        tenant_id: tenantDaDevolucao,
         localizacao_estoque: input.localizacao_estoque ?? null,
       } as never).select().single();
       if (error) throw error;
@@ -174,7 +203,7 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
       if (input.itens.length > 0) {
         const itens = input.itens.map(i => ({
           devolucao_id: data.id,
-          tenant_id: resolverTenantId(tenantId, organizationId),
+          tenant_id: tenantDaDevolucao,
           pedido_item_id: i.pedido_item_id,
           descricao: i.descricao,
           quantidade: i.quantidade,
@@ -183,7 +212,19 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
           motivo: i.motivo || input.motivo,
           produto_id: i.produto_id ?? null,
         }));
-        const { error: itensError } = await supabase.from('devolucao_itens').insert(itens);
+        // QA J8-05: antes isto cobria SO o erro do PostgREST. Qualquer excecao
+        // lancada no meio (a de `resolverTenantId` era a real) escapava para o catch
+        // do fim e deixava o cabecalho orfao. Agora qualquer falha daqui para baixo
+        // cai no mesmo desfazer.
+        let itensError: { message: string } | null = null;
+        let itensGravados: { id: string }[] = [];
+        try {
+          const { data: inseridos, error } = await supabase.from('devolucao_itens').insert(itens).select('id');
+          itensError = error ?? null;
+          itensGravados = inseridos ?? [];
+        } catch (err: unknown) {
+          itensError = { message: err instanceof Error ? err.message : 'Erro desconhecido ao gravar os itens' };
+        }
         if (itensError) {
           // Cabecalho e itens sao um par: sem os itens a devolucao fica com
           // valor_total e nenhum item. Desfaz o cabecalho em vez de deixar a
@@ -194,6 +235,51 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
             throw new Error(`Os itens da devolucao ${numero} nao foram gravados (${itensError.message}) e o cabecalho NAO foi removido: ${desfazerError.message}`);
           }
           throw new Error(`Os itens da devolucao ${numero} nao foram gravados (${itensError.message}) e a devolucao foi desfeita.`);
+        }
+
+        // Fotos do defeito (triagem): sobem depois que o item existe (precisa do id para o
+        // caminho do storage). Falha aqui nao desfaz a devolucao nem o item — a mercadoria e
+        // o registro ja existem, so a evidencia fotografica que fica faltando; o operador e
+        // avisado por item para poder subir de novo depois.
+        const falhasDeFoto: string[] = [];
+        const storageTenantId = input.itens.some(i => i.fotos?.length)
+          ? (await getStorageTenantId(user.id, tenantId).catch(() => null))
+          : null;
+        for (let idx = 0; idx < input.itens.length; idx++) {
+          const fotos = input.itens[idx].fotos;
+          const itemId = itensGravados[idx]?.id;
+          if (!fotos || fotos.length === 0 || !itemId) continue;
+          if (!storageTenantId) { falhasDeFoto.push(...fotos.map(f => f.name)); continue; }
+          const caminhosSalvos: string[] = [];
+          for (const file of fotos) {
+            const erroValidacao = validarArquivoFoto(file);
+            if (erroValidacao) { falhasDeFoto.push(erroValidacao); continue; }
+            const filePath = privateStoragePath(storageTenantId, user.id, 'devolucoes', data.id, itemId, `${Date.now()}-${file.name}`);
+            const { error: uploadError } = await supabase.storage.from('documentos').upload(filePath, file);
+            if (uploadError) {
+              logger.error('Erro ao subir foto de devolucao', { error: uploadError });
+              falhasDeFoto.push(file.name);
+            } else {
+              caminhosSalvos.push(filePath);
+            }
+          }
+          if (caminhosSalvos.length > 0) {
+            const { fotos: fotosFinal } = mesclarFotos(null, caminhosSalvos);
+            const { error: updateFotosError } = await supabase
+              .from('devolucao_itens')
+              .update({ fotos: fotosFinal } as never)
+              .eq('id', itemId);
+            if (updateFotosError) {
+              logger.error('Erro ao gravar fotos do item de devolucao', { error: updateFotosError });
+              falhasDeFoto.push(...caminhosSalvos);
+            }
+          }
+        }
+        if (falhasDeFoto.length > 0) {
+          toast.warning(`${falhasDeFoto.length} foto(s) não foram salvas`, {
+            description: 'A devolução foi criada normalmente; suba essas fotos de novo pelo detalhe da devolução.',
+            duration: 12000,
+          });
         }
       }
 
@@ -306,36 +392,63 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
         }
       }
 
+      // O status ja foi gravado: qualquer recusa daqui para baixo tem que devolver a
+      // devolucao ao status anterior, senao ela fica presa em "credito_emitido" sem
+      // credito nenhum (mesmo cuidado do NEG-12).
+      const desfazerStatus = async (motivo: string) => {
+        const { data: revertidas, error: rollbackError } = await supabase
+          .from('devolucoes')
+          .update({ status: dev.status })
+          .eq('id', id)
+          .select('id');
+        queryClient.invalidateQueries({ queryKey: ['devolucoes'] });
+        const revertido = !rollbackError && (revertidas?.length ?? 0) > 0;
+        toast.error(
+          revertido
+            ? `${motivo} Status mantido em "${dev.status}".`
+            : `${motivo} Status NAO revertido: a devolucao segue em "credito_emitido".`,
+        );
+        return false;
+      };
+
       // Auto-generate credit when status is credito_emitido
       if (newStatus === 'credito_emitido' && dev.fornecedor_id) {
+        // QA J8-25: o credito era sempre o valor_total pedido, mesmo quando o
+        // fornecedor aceitava menos. A triagem por item (`quantidade_aceita` /
+        // `estado_item`) agora manda no valor; sem triagem nada muda.
+        const { data: itensTriagem, error: triagemError } = await supabase
+          .from('devolucao_itens')
+          .select('id, descricao, quantidade, valor_unitario, quantidade_aceita, estado_item')
+          .eq('devolucao_id', id);
+        if (triagemError) {
+          return desfazerStatus(`Credito nao gerado: nao foi possivel conferir os itens (${triagemError.message}).`);
+        }
+        const itens = (itensTriagem ?? []) as ItemAceite[];
+        const valorCredito = valorCreditoDevolucao(itens, dev.valor_total ?? 0);
+        if (valorCredito <= 0) {
+          // Credito de R$ 0,00 nao serve para nada e sujaria a carteira do fornecedor.
+          return desfazerStatus('O fornecedor nao aceitou nenhum item: nao ha credito a emitir.');
+        }
+        const resumo = resumoAceite(itens);
+        const descricaoCredito = resumo.triados > 0 && valorCredito !== (dev.valor_total ?? 0)
+          ? `Crédito ref. devolução ${dev.numero} (${resumo.triados}/${resumo.totalItens} itens triados; pedido ${dev.valor_total})`
+          : `Crédito ref. devolução ${dev.numero}`;
         const { error: creditoError } = await supabase.from('creditos_fornecedor').insert({
           fornecedor_id: dev.fornecedor_id,
           devolucao_id: id,
           tipo: 'credito_devolucao',
-          valor: dev.valor_total,
-          saldo: dev.valor_total,
-          descricao: `Crédito ref. devolução ${dev.numero}`,
+          valor: valorCredito,
+          saldo: valorCredito,
+          descricao: descricaoCredito,
           created_by: user?.id,
           tenant_id: tenantId || organizationId,
         } as never);
         if (creditoError) {
           // Credito e status sao um par: se o credito nao gravou, o status volta para o anterior
           // em vez de deixar a devolucao presa em credito_emitido sem nenhum credito.
-          const { data: revertidas, error: rollbackError } = await supabase
-            .from('devolucoes')
-            .update({ status: dev.status })
-            .eq('id', id)
-            .select('id');
-          queryClient.invalidateQueries({ queryKey: ['devolucoes'] });
-          const revertido = !rollbackError && (revertidas?.length ?? 0) > 0;
-          toast.error(
-            revertido
-              ? `Credito nao gerado: ${creditoError.message}. Status mantido em "${dev.status}".`
-              : `Credito nao gerado: ${creditoError.message}. Status NAO revertido: a devolucao segue em "credito_emitido".`
-          );
-          return false;
+          return desfazerStatus(`Credito nao gerado: ${creditoError.message}.`);
         }
-        toast.success('Crédito gerado automaticamente!');
+        toast.success(`Crédito de ${valorCredito.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })} gerado automaticamente!`);
       }
 
       toast.success('Status atualizado!');
@@ -347,6 +460,76 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
       return false;
     }
   }, [devolucoes, user, queryClient, tenantId, organizationId]);
+
+  const atualizarRastreio = useCallback(async (id: string, input: RastreioDevolucaoInput) => {
+    const { valores, erros } = validarRastreioDevolucao(input);
+    const primeiroErro = Object.values(erros)[0];
+    if (primeiroErro) { toast.error(primeiroErro); return false; }
+
+    try {
+      const { data: gravadas, error } = await supabase
+        .from('devolucoes')
+        .update(valores)
+        .eq('id', id)
+        .select('id');
+      if (error) throw error;
+
+      // UPDATE barrado por RLS devolve 0 linhas e nenhum erro (mesmo cuidado de updateStatus).
+      if (!gravadas || gravadas.length === 0) {
+        toast.error('Nada foi gravado: devolucao inexistente ou sem permissao para editar o envio.');
+        return false;
+      }
+
+      toast.success('Dados de envio da devolução salvos!');
+      queryClient.invalidateQueries({ queryKey: ['devolucoes'] });
+      return true;
+    } catch (err: unknown) {
+      // PostgrestError chega como objeto `{ message }` (nem sempre instancia de Error).
+      const mensagem = (err as { message?: string } | null)?.message || 'Erro desconhecido';
+      toast.error('Erro ao salvar dados de envio: ' + mensagem);
+      return false;
+    }
+  }, [queryClient]);
+
+  /**
+   * Grava a triagem do fornecedor por item (QA J8-25): quanto de cada peça foi
+   * aceito e em que estado ela voltou. Alimenta o valor do crédito.
+   */
+  const atualizarAceiteItens = useCallback(async (
+    devolucaoId: string,
+    itens: { id: string; quantidade: number; quantidade_aceita: number; estado_item: string }[],
+  ) => {
+    if (itens.length === 0) { toast.error('Nenhum item para salvar.'); return false; }
+    for (const item of itens) {
+      const erro = validarAceiteItem(item.quantidade, item.quantidade_aceita, item.estado_item);
+      if (erro) { toast.error(erro); return false; }
+    }
+    try {
+      for (const item of itens) {
+        const { data: gravadas, error } = await supabase
+          .from('devolucao_itens')
+          .update({
+            quantidade_aceita: Math.floor(item.quantidade_aceita),
+            estado_item: item.estado_item,
+          })
+          .eq('id', item.id)
+          .eq('devolucao_id', devolucaoId)
+          .select('id');
+        if (error) throw error;
+        if (!gravadas || gravadas.length === 0) {
+          toast.error('Nada foi gravado: item inexistente ou sem permissao para registrar o aceite.');
+          return false;
+        }
+      }
+      toast.success('Aceite do fornecedor registrado. O credito vai usar essas quantidades.');
+      queryClient.invalidateQueries({ queryKey: ['devolucao-itens', devolucaoId] });
+      return true;
+    } catch (err: unknown) {
+      const mensagem = (err as { message?: string } | null)?.message || 'Erro desconhecido';
+      toast.error('Erro ao salvar o aceite: ' + mensagem);
+      return false;
+    }
+  }, [queryClient]);
 
   const deleteDevolucao = useCallback(async (id: string) => {
     try {
@@ -389,13 +572,94 @@ export function useDevolucoes(filters?: DevolucaoFilters) {
     }
   }, [devolucoes, queryClient]);
 
+  /**
+   * Fotos do defeito adicionadas depois da criacao (triagem acontece ao receber/conferir o
+   * item, nem sempre no ato do pedido de devolucao). Mesmo bucket/caminho do upload na
+   * criacao; mescla com `mesclarFotos` para nao estourar o limite por item.
+   */
+  const uploadFotosItem = useCallback(async (itemId: string, devolucaoId: string, files: File[]) => {
+    if (!user) { toast.error('Você precisa estar logado'); return false; }
+    if (files.length === 0) return true;
+
+    const storageTenantId = await getStorageTenantId(user.id, tenantId).catch(() => null);
+    if (!storageTenantId) {
+      toast.error('Sua sessão não está vinculada a nenhuma empresa — não dá para subir fotos.');
+      return false;
+    }
+
+    const { data: itemAtual, error: erroItem } = await supabase
+      .from('devolucao_itens')
+      .select('fotos')
+      .eq('id', itemId)
+      .maybeSingle();
+    if (erroItem || !itemAtual) {
+      toast.error('Item da devolução não encontrado.');
+      return false;
+    }
+
+    const falhas: string[] = [];
+    const caminhosSalvos: string[] = [];
+    for (const file of files) {
+      const erroValidacao = validarArquivoFoto(file);
+      if (erroValidacao) { falhas.push(erroValidacao); continue; }
+      const filePath = privateStoragePath(storageTenantId, user.id, 'devolucoes', devolucaoId, itemId, `${Date.now()}-${file.name}`);
+      const { error: uploadError } = await supabase.storage.from('documentos').upload(filePath, file);
+      if (uploadError) {
+        logger.error('Erro ao subir foto de devolucao', { error: uploadError });
+        falhas.push(file.name);
+      } else {
+        caminhosSalvos.push(filePath);
+      }
+    }
+
+    if (caminhosSalvos.length > 0) {
+      const { fotos: fotosFinal, descartadas } = mesclarFotos(itemAtual.fotos, caminhosSalvos);
+      const { error: updateError } = await supabase.from('devolucao_itens').update({ fotos: fotosFinal } as never).eq('id', itemId);
+      if (updateError) {
+        toast.error('Erro ao salvar as fotos: ' + updateError.message);
+        return false;
+      }
+      if (descartadas > 0) {
+        toast.warning(`Limite de ${MAX_FOTOS_POR_ITEM} fotos por item: ${descartadas} não foram salvas.`);
+      }
+      queryClient.invalidateQueries({ queryKey: ['devolucao-itens', devolucaoId] });
+    }
+
+    if (falhas.length > 0) {
+      toast.warning(`${falhas.length} foto(s) não foram enviadas`, { description: falhas.join(', '), duration: 10000 });
+    }
+    return caminhosSalvos.length > 0;
+  }, [user, tenantId, queryClient]);
+
+  const removerFotoItem = useCallback(async (itemId: string, devolucaoId: string, caminho: string) => {
+    const { data: itemAtual, error: erroItem } = await supabase
+      .from('devolucao_itens')
+      .select('fotos')
+      .eq('id', itemId)
+      .maybeSingle();
+    if (erroItem || !itemAtual) {
+      toast.error('Item da devolução não encontrado.');
+      return false;
+    }
+    const fotosRestantes = removerFoto(itemAtual.fotos, caminho);
+    const { error: updateError } = await supabase.from('devolucao_itens').update({ fotos: fotosRestantes } as never).eq('id', itemId);
+    if (updateError) {
+      toast.error('Erro ao remover a foto: ' + updateError.message);
+      return false;
+    }
+    // Best-effort: o registro já saiu do array mesmo se o arquivo não puder ser apagado do bucket.
+    await supabase.storage.from('documentos').remove([caminho]).catch((err) => logger.error('Erro ao apagar foto do storage', { err }));
+    queryClient.invalidateQueries({ queryKey: ['devolucao-itens', devolucaoId] });
+    return true;
+  }, [queryClient]);
+
   useRealtimeSubscription({
     tables: ['devolucoes'],
     queryKeysToInvalidate: [['devolucoes']],
     enabled: !!user,
   });
 
-  return { devolucoes, totalCount, loading: isLoading, error: error?.message || null, refetch, createDevolucao, updateStatus, deleteDevolucao };
+  return { devolucoes, totalCount, loading: isLoading, error: error?.message || null, refetch, createDevolucao, updateStatus, atualizarRastreio, atualizarAceiteItens, deleteDevolucao, uploadFotosItem, removerFotoItem };
 }
 
 export function useCreditosFornecedor(fornecedorId?: string) {
@@ -410,7 +674,7 @@ export function useCreditosFornecedor(fornecedorId?: string) {
         .select('*')
         .order('created_at', { ascending: false });
       if (fornecedorId) query = query.eq('fornecedor_id', fornecedorId);
-      query = query.eq('tenant_id', tenantId || organizationId || '00000000-0000-0000-0000-000000000000');
+      query = query.eq('tenant_id', resolverTenantId(tenantId, organizationId));
       const { data: credRows, error } = await query;
       if (error) throw error;
       const rows = (credRows || []) as unknown as Database['public']['Tables']['creditos_fornecedor']['Row'][];
@@ -483,6 +747,26 @@ export function useCreditosFornecedor(fornecedorId?: string) {
   return { creditos, saldoTotal, loading: isLoading, utilizarCredito };
 }
 
+/**
+ * Itens da devolução com as fotos de defeito (`devolucao_itens.fotos`). Consulta própria
+ * para não carregar a lista inteira de `useDevolucoes` com as fotos de toda devolução.
+ */
+export function useDevolucaoItens(devolucaoId: string | undefined) {
+  const { data: itens = [], isLoading, refetch } = useQuery({
+    queryKey: ['devolucao-itens', devolucaoId],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('devolucao_itens')
+        .select('id, descricao, quantidade, motivo, fotos, valor_unitario, quantidade_aceita, estado_item')
+        .eq('devolucao_id', devolucaoId as string);
+      if (error) throw error;
+      return data ?? [];
+    },
+    enabled: !!devolucaoId,
+  });
+  return { itens, loading: isLoading, refetch };
+}
+
 export function useDevolucoesKPIs() {
   const { user, tenantId, organizationId } = useAuth();
   const { data: kpis = { total: 0, abertas: 0, emTransito: 0, concluidas: 0, valorTotal: 0, taxaDevolucao: 0 }, isLoading } = useQuery({
@@ -491,7 +775,7 @@ export function useDevolucoesKPIs() {
     // um namespace irmão (`devolucoes-kpis`) ficaria fora do alcance dos cartões.
     queryKey: ['devolucoes', 'kpis', user?.id, tenantId ?? organizationId],
     queryFn: async () => {
-      const { data, error } = await supabase.from('devolucoes').select('status, valor_total').eq('tenant_id', tenantId || organizationId || '00000000-0000-0000-0000-000000000000');
+      const { data, error } = await supabase.from('devolucoes').select('status, valor_total').eq('tenant_id', resolverTenantId(tenantId, organizationId));
       if (error) throw error;
       const all = data || [];
       const abertas = all.filter(d => ['rascunho', 'solicitada', 'aprovada'].includes(d.status)).length;

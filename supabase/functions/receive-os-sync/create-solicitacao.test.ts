@@ -182,3 +182,26 @@ Deno.test("colisao de numero fica no log como evento auditavel", async () => {
   assertEquals(evento.external_ref, OS_ID);
   assertEquals(evento.tentativa, 1);
 });
+Deno.test("solicitante resolvido vai na linha: a solicitacao nasce com dono", async () => {
+  const { client, linhas } = fakeAdmin({
+    inserts: [{ data: { id: "sol-nova", numero: "SOL-000200" } }],
+  });
+
+  await createSolicitacao(client, payload(), TENANT, "7c9e6679-7425-40de-944b-e07fc1f90ae7");
+
+  assertEquals(linhas[0].solicitante_id, "7c9e6679-7425-40de-944b-e07fc1f90ae7");
+});
+
+Deno.test("sem solicitante resolvido grava null, e nao omite a coluna", async () => {
+  const { client, linhas } = fakeAdmin({
+    inserts: [{ data: { id: "sol-nova", numero: "SOL-000201" } }],
+  });
+
+  await createSolicitacao(client, payload(), TENANT);
+
+  // `null` explicito, nao `undefined`: a coluna precisa aparecer no INSERT para
+  // que uma leitura do payload gravado mostre que nao havia dono, em vez de
+  // parecer que o campo nunca existiu.
+  assertEquals(linhas[0].solicitante_id, null);
+  assertEquals(Object.hasOwn(linhas[0], "solicitante_id"), true);
+});

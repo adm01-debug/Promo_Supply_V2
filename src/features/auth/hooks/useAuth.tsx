@@ -8,6 +8,8 @@ import type { AppRole } from '../types/authRoles';
 import { UserProfileSchema, type UserProfile, type Tenant } from '../schemas/auth.schemas';
 import { AuthContext } from './AuthContext';
 import { getStorageTenantId } from '@/lib/storageFiles';
+import { sessaoExigeSegundoFator } from '@/lib/mfaSessao';
+import { registrarEventoSeguranca } from '@/lib/eventosSeguranca';
 import { limparCachesPrivados } from '../limparCachesPrivados';
 
 /** Id da linha em `active_sessions` que representa este navegador (lido pelo painel de Seguranca). */
@@ -99,6 +101,11 @@ export async function unregisterActiveSession(): Promise<void> {
   }
 }
 
+// 'supplier' e papel de portal (o fornecedor so enxerga os proprios dados): o
+// atalho de superusuario do admin nao pode atravessar essa fronteira.
+const pedePapelDeFornecedor = (requiredRole: AppRole | AppRole[]): boolean =>
+  (Array.isArray(requiredRole) ? requiredRole : [requiredRole]).includes('supplier');
+
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
@@ -106,12 +113,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [role, setRole] = useState<AppRole | null>(null);
   const [organizationId, setOrganizationId] = useState<string | null>(null);
   const [tenantId, setTenantId] = useState<string | null>(null);
+  // J13-09: a leitura dos dados da conta falhando (rede, RLS, timeout) zerava
+  // `profile`/`tenantId` com um logger.error e nada mais -- indistinguivel de
+  // conta sem empresa vinculada. A tela que barra por falta de vinculo precisa
+  // dessa diferenca, senao uma falha transitoria tranca o usuario legitimo.
+  const [erroDadosDaConta, setErroDadosDaConta] = useState<string | null>(null);
+  // J13-09: a leitura dos dados da conta esta em voo. Sem isso, o botao "Tentar
+  // de novo" limpava o erro e, no intervalo ate a resposta, `profile`/`tenantId`
+  // seguiam nulos: a ProtectedRoute mostrava "sem empresa vinculada" -- exatamente
+  // a tela falsa que esta correcao existe para evitar.
+  const [carregandoDadosDaConta, setCarregandoDadosDaConta] = useState(false);
   const [availableTenants, setAvailableTenants] = useState<Tenant[]>([]);
   const [selectedEmpresaId, setSelectedEmpresaIdState] = useState<string | null>(() => {
     if (typeof window === 'undefined') return null;
     return window.localStorage.getItem('selectedEmpresaId');
   });
   const [loading, setLoading] = useState(true);
+  // Fix MFA: sessao de senha (aal1) de quem tem fator TOTP verificado fica
+  // retida aqui ate o codigo ser confirmado; o app nao renderiza nesse estado.
+  const [mfaPendente, setMfaPendente] = useState(false);
   const fetchedUserIdRef = useRef<string | null>(null);
   const isFetchingRef = useRef(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -137,6 +157,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     // Deduplicate: skip if already fetched for this user or currently fetching
     if (fetchedUserIdRef.current === userId || isFetchingRef.current) return;
     isFetchingRef.current = true;
+    setCarregandoDadosDaConta(true);
     // CRIT-C1/C8: snapshot generation at start; any signOut / user-switch
     // increments fetchGenerationRef and we discard the result silently.
     const gen = fetchGenerationRef.current;
@@ -155,6 +176,20 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         logger.debug('Discarding stale auth fetch result', { userId, gen, current: fetchGenerationRef.current });
         return;
       }
+
+      // J13-09: o erro de leitura vira estado, para a UI poder dizer "nao deu para
+      // ler" em vez de "sem empresa".
+      //
+      // Só as duas leituras que DEFINEM o vinculo entram aqui: `profiles` e
+      // `current_tenant_id()`. Erro em `user_roles` ou em `user_tenants` continua
+      // degradando como sempre degradou (papel nulo barra apenas as rotas com
+      // papel exigido; lista de empresas vazia some do seletor do topo). Jogar as
+      // quatro no mesmo estado trancava o usuario fora de TODAS as rotas por uma
+      // falha que nao tem nada a ver com empresa.
+      const falhas = [
+        profileRes.error && 'perfil',
+        tenantIdRes.error && 'empresa',
+      ].filter(Boolean) as string[];
 
       if (profileRes.error) {
         logger.error('Error fetching profile', { error: profileRes.error, userId });
@@ -192,12 +227,27 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setAvailableTenants(tenants);
       }
 
-      fetchedUserIdRef.current = userId;
-      logger.info('Auth user data loaded successfully', { userId, role: roleRes.data?.role, tenantId: tenantIdRes.data });
+      if (falhas.length > 0) {
+        setErroDadosDaConta(
+          'Nao foi possivel carregar os dados da sua conta (' + falhas.join(', ') + ').',
+        );
+      } else {
+        setErroDadosDaConta(null);
+        // Marca como lido quando as duas leituras do vinculo responderam. Com
+        // falha nelas, NAO marcar aqui e o que permite uma nova tentativa (a
+        // deduplicacao no topo da funcao desiste quando o id ja consta). Falha em
+        // papel ou em empresas disponiveis nao impede marcar: elas degradam, e
+        // segurar a marca por causa delas faria o app reler os dados da conta a
+        // cada render.
+        fetchedUserIdRef.current = userId;
+      }
+      logger.info('Auth user data loaded', { userId, role: roleRes.data?.role, tenantId: tenantIdRes.data, falhas: falhas.length });
     } catch (error) {
       logger.error('Error fetching user data', { error, userId });
+      setErroDadosDaConta('Nao foi possivel carregar os dados da sua conta.');
     } finally {
       isFetchingRef.current = false;
+      setCarregandoDadosDaConta(false);
     }
   }, []);
 
@@ -211,6 +261,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       setUser(session?.user ?? null);
 
       if (session?.user) {
+        // Fix MFA: recarregar a pagina no meio do passo do codigo devolve uma
+        // sessao aal1 valida; sem reavaliar o AAL aqui o app abriria sozinho.
+        const pendente = await sessaoExigeSegundoFator();
+        if (mounted) setMfaPendente(pendente);
         await fetchUserData(session.user.id);
       }
 
@@ -236,12 +290,26 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setUser(session?.user ?? null);
 
         if (session?.user) {
+          // Fix MFA: a sessao subiu para aal2, o passo do codigo acabou.
+          if (event === 'MFA_CHALLENGE_VERIFIED') setMfaPendente(false);
           if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED') {
             if (event === 'SIGNED_IN') setLoading(true);
             if (event === 'SIGNED_IN') void registerActiveSession(session.user.id, session);
             setTimeout(() => {
               if (!mounted) return;
-              fetchUserData(session.user.id).finally(() => {
+              // Fix MFA: cobre tambem o login que nao passa por `signIn` (OAuth),
+              // onde o SIGNED_IN e o unico aviso que chega. O `loading` so cai
+              // depois do AAL: do contrario o app chegaria a montar com a sessao
+              // aal1 na janela entre carregar o perfil e saber do fator.
+              const tarefas: Promise<unknown>[] = [fetchUserData(session.user.id)];
+              if (event === 'SIGNED_IN') {
+                tarefas.push(
+                  sessaoExigeSegundoFator().then((pendente) => {
+                    if (mounted) setMfaPendente(pendente);
+                  })
+                );
+              }
+              Promise.all(tarefas).finally(() => {
                 if (mounted) setLoading(false);
               });
             }, 0);
@@ -255,6 +323,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           setTenantId(null);
           logger.setTenantId(null);
           setAvailableTenants([]);
+          setMfaPendente(false);
           fetchedUserIdRef.current = null;
           if (event === 'SIGNED_OUT') {
             queryClient.clear();
@@ -285,6 +354,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         setOrganizationId(null);
         setTenantId(null);
         setAvailableTenants([]);
+        setMfaPendente(false);
         fetchedUserIdRef.current = null;
         // Etapa 019: o logout veio de outra aba, entao `signOut` nao rodou aqui.
         void limparCachesPrivados();
@@ -308,9 +378,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       email: normalizedEmail,
       password,
     });
-    if (error) logger.warn('Sign in failed', { emailHash: hashIdentifier(normalizedEmail), error: error.message });
-        else logger.info('Sign in successful', { emailHash: hashIdentifier(normalizedEmail) });
-    return { error: error as Error | null };
+    if (error) {
+      logger.warn('Sign in failed', { emailHash: hashIdentifier(normalizedEmail), error: error.message });
+      return { error: error as Error, mfaPendente: false };
+    }
+    logger.info('Sign in successful', { emailHash: hashIdentifier(normalizedEmail) });
+
+    // Fix MFA: senha certa entrega uma sessao aal1. Quem tem fator verificado
+    // so entra depois do codigo — antes disso o login nao esta concluido.
+    const pendente = await sessaoExigeSegundoFator();
+    setMfaPendente(pendente);
+    if (pendente) {
+      logger.info('Login aguardando segundo fator', { emailHash: hashIdentifier(normalizedEmail) });
+    }
+    return { error: null, mfaPendente: pendente };
+  }, []);
+
+  /** Rele o AAL depois de o usuario confirmar o codigo do app autenticador. */
+  const revalidarMfa = useCallback(async () => {
+    setMfaPendente(await sessaoExigeSegundoFator());
   }, []);
 
   // Autocadastro desabilitado — contas são criadas pelo administrador.
@@ -322,10 +408,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   // Implementacao em ../limparCachesPrivados (modulo proprio: o mesmo codigo e
   // usado pelas saidas involuntarias, dentro do useEffect acima).
   const clearSwCaches = useCallback(() => limparCachesPrivados().then(() => undefined), []);
-  const signOut = useCallback(async () => {
+  const signOut = useCallback(async (origem = 'ui') => {
     logoutVoluntarioRef.current = true;
     const userId = user?.id;
     logger.info('Signing out', { userId });
+    // secao-03:3.11: precisa ser ANTES do auth.signOut() — depois dele nao ha JWT
+    // e a edge responderia 401. Mesma razao de unregisterActiveSession abaixo.
+    await registrarEventoSeguranca('logout', origem);
     // CRIT-C1/C8: invalidate any in-flight fetchUserData BEFORE clearing state
     // so a late-arriving Promise cannot restore the outgoing user's profile/role.
     fetchGenerationRef.current += 1;
@@ -342,13 +431,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     setOrganizationId(null);
     setTenantId(null);
     setAvailableTenants([]);
+    setErroDadosDaConta(null);
+    // Fix MFA: desistir do passo do codigo cai aqui; a sessao aal1 nao fica meio-aberta.
+    setMfaPendente(false);
   }, [user?.id, clearSwCaches]);
 
   const hasRole = useCallback((requiredRole: AppRole | AppRole[]): boolean => {
     if (!role) return false;
-    
-    // Admin has access to everything
-    if (role === 'admin') return true;
+
+    // Admin entra em tudo que a rota pede; o atalho so vale quando o papeis
+    // exigidos sao papeis do sistema. Rota que pede 'supplier' (portal) precisa
+    // barrar quem nao e fornecedor, mesmo admin.
+    if (role === 'admin' && !pedePapelDeFornecedor(requiredRole)) return true;
     
     if (Array.isArray(requiredRole)) {
       return requiredRole.includes(role);
@@ -356,6 +450,19 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     
     return role === requiredRole;
   }, [role]);
+
+  // J13-09: nova tentativa de leitura dos dados da conta. Limpa a deduplicacao
+  // antes, senao `fetchUserData` desiste no primeiro `if`.
+  const recarregarDadosDaConta = useCallback(() => {
+    const userId = user?.id;
+    if (!userId) return;
+    fetchedUserIdRef.current = null;
+    // Ordem importa: marcar a leitura em voo ANTES de limpar o erro, senao o
+    // intervalo entre os dois estados renderiza "sem empresa vinculada".
+    setCarregandoDadosDaConta(true);
+    setErroDadosDaConta(null);
+    void fetchUserData(userId);
+  }, [user?.id, fetchUserData]);
 
   const isAdmin = useMemo(() => role === 'admin', [role]);
 
@@ -372,9 +479,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       availableTenants,
       availableEmpresas: availableTenants,
       loading,
+      mfaPendente,
+      erroDadosDaConta,
+      carregandoDadosDaConta,
+      recarregarDadosDaConta,
       signIn,
       signUp,
       signOut,
+      revalidarMfa,
       setSelectedEmpresa,
       hasRole,
       isAdmin,
@@ -389,9 +501,14 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       selectedEmpresaId,
       availableTenants,
       loading,
+      mfaPendente,
+      erroDadosDaConta,
+      carregandoDadosDaConta,
+      recarregarDadosDaConta,
       signIn,
       signUp,
       signOut,
+      revalidarMfa,
       setSelectedEmpresa,
       hasRole,
       isAdmin,

@@ -34,8 +34,11 @@ export const CHART_COLORS = [
   "hsl(0, 84%, 60%)",
 ];
 
-export const formatBRL = (v: number) =>
-  `R$ ${v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+/** Aceita valor ausente: o historico de cotacao pode nao ter preco para o item. */
+export const formatBRL = (v: number | null | undefined) =>
+  v === null || v === undefined || Number.isNaN(v)
+    ? "\u2014"
+    : `R$ ${v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 export function usePriceHistoryAnalysis(
   cotacoes: CotacaoRecord[],
@@ -52,7 +55,7 @@ export function usePriceHistoryAnalysis(
     const avgRecent = recent.reduce((s, c) => s + c.valor_unitario, 0) / recent.length;
     const avgOlder = older.reduce((s, c) => s + c.valor_unitario, 0) / older.length;
     const change = avgOlder > 0 ? ((avgRecent - avgOlder) / avgOlder) * 100 : 0;
-    return { avgRecent, avgOlder, change };
+    return { avgRecent, avgOlder, change, amostras: filtered.length };
   }, [filtered]);
 
   const monthlyEvolution = useMemo(() => {

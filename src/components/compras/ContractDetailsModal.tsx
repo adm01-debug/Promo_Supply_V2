@@ -35,6 +35,7 @@ import {
   Paperclip,
   Upload,
   File,
+  Trash2,
 } from "lucide-react";
 import { format } from "date-fns/format";
 import { differenceInDays } from "date-fns/differenceInDays";
@@ -44,11 +45,16 @@ import { toast } from "@/lib/feedbackToast";
 import { useAuth } from "@/features/auth";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { logger } from "@/lib/logger";
-import { getStorageTenantId, privateStoragePath, resolveStoredFileUrl } from "@/lib/storageFiles";
+import { getStorageTenantId, privateStoragePath, resolveStoredFileUrl, storagePathFromStoredValue } from "@/lib/storageFiles";
 import { formatBytes } from "@/lib/imageCompression";
 import type { Contract, ContractItem, ContractPenalty, ContractDocument, ContractHistory, StatusConfig, TypeConfig } from "@/types/contract";
 import { Input } from "@/components/ui/input";
-import { ContractSLAReadonlyTab, ContractPenaltiesTab } from "./contract/ContractDetailsTabs";
+import { ContractSLAReadonlyTab } from "./contract/ContractDetailsTabs";
+import { ContractPenaltiesTab } from "./contract/ContractPenaltiesTab";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 interface ContractDetailsModalProps {
   open: boolean;
@@ -81,8 +87,16 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
   const [generatingPdf, setGeneratingPdf] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [openingDocId, setOpeningDocId] = useState<string | null>(null);
+  const [docParaExcluir, setDocParaExcluir] = useState<ContractDocument | null>(null);
+  const [excluindoDoc, setExcluindoDoc] = useState(false);
   const docInputRef = useRef<HTMLInputElement>(null);
-  const { user, tenantId } = useAuth();
+  const { user, tenantId, hasRole } = useAuth();
+  // Espelha quem escreve em contract_documents e contract_penalties:
+  // "Admin coordinator finance can manage contract documents"
+  // (20260314201406_...sql:126) e a policy irma de contract_penalties
+  // (20260317202549_...sql:41). O buyer so LE (buyer_le_contract_documents,
+  // 20261112223906_comprador_le_contratos.sql:25).
+  const podeGerenciar = hasRole(["admin", "coordinator", "finance"]);
 
   const fetchContractDetails = useCallback(async () => {
     setLoading(true);
@@ -115,6 +129,14 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
 
   const handleUploadDocument = async (file: File) => {
     if (!user) return;
+    // O upload no bucket passa para qualquer usuario da empresa
+    // (storage_tenant_dono_insert, 20261113180001_storage_policies_por_bucket.sql:93),
+    // mas o registro em contract_documents nao: sem esta guarda o buyer subia o
+    // arquivo, levava "Erro ao enviar documento" sem motivo e o arquivo era apagado.
+    if (!podeGerenciar) {
+      toast.error('Somente administração, coordenação e financeiro anexam documentos do contrato.');
+      return;
+    }
     setUploading(true);
     try {
       const storageTenantId = await getStorageTenantId(user.id, tenantId);
@@ -127,7 +149,7 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
       const { error: uploadError } = await supabase.storage.from('documentos').upload(filePath, file);
       if (uploadError) throw uploadError;
       // Bucket privado: grava o caminho; a leitura gera URL assinada (resolveStoredFileUrl).
-      await supabase.from('contract_documents').insert({
+      const { error: insertError } = await supabase.from('contract_documents').insert({
         contract_id: contract.id,
               tenant_id: storageTenantId,
         file_name: file.name,
@@ -135,9 +157,20 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
         file_type: file.type,
         file_size: file.size,
       });
+      if (insertError) {
+        // Sem registro o arquivo ficaria órfão no bucket: desfaz o upload antes de avisar o erro.
+        await supabase.storage.from('documentos').remove([filePath]);
+        // 42501 = a RLS recusou o INSERT. Dizer isso evita o usuario tentar de novo.
+        if (insertError.code === '42501') {
+          toast.error('Sem permissão para anexar documentos deste contrato.');
+          return;
+        }
+        throw insertError;
+      }
       toast.success('Documento enviado!');
       fetchContractDetails();
     } catch (err: unknown) {
+      logger.error('Error uploading contract document', { error: err });
       toast.error('Erro ao enviar documento');
     } finally {
       setUploading(false);
@@ -154,6 +187,40 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
       toast.error('Erro ao abrir o documento');
     } finally {
       setOpeningDocId(null);
+    }
+  };
+
+  const handleExcluirDocumento = async () => {
+    const doc = docParaExcluir;
+    if (!doc) return;
+    setExcluindoDoc(true);
+    try {
+      // Registro primeiro: se a RLS negar, o arquivo continua acessível e nada se perde.
+      const { data, error } = await supabase.from('contract_documents').delete().eq('id', doc.id).select('id');
+      if (error) throw error;
+      if (!data || data.length === 0) {
+        toast.error('Sem permissão para excluir este documento.');
+        return;
+      }
+      const path = storagePathFromStoredValue('documentos', doc.file_url);
+      if (path) {
+        const { data: removidos, error: removeError } = await supabase.storage.from('documentos').remove([path]);
+        if (removeError || !removidos || removidos.length === 0) {
+          logger.error('Contract document row deleted but file kept in storage', { error: removeError, path });
+          toast.warning('Documento excluído da lista, mas o arquivo continua no armazenamento (só quem enviou ou um admin remove o arquivo).');
+        } else {
+          toast.success('Documento excluído.');
+        }
+      } else {
+        toast.success('Documento excluído.');
+      }
+      setDocParaExcluir(null);
+      fetchContractDetails();
+    } catch (err: unknown) {
+      logger.error('Error deleting contract document', { error: err });
+      toast.error('Erro ao excluir documento');
+    } finally {
+      setExcluindoDoc(false);
     }
   };
 
@@ -174,10 +241,15 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
           printWindow.print();
           URL.revokeObjectURL(blobUrl);
         }, 500);
+        toast.success("PDF gerado com sucesso!");
       } else {
+        // QA J12-16: o toast de sucesso estava FORA deste if, entao com o
+        // bloqueador de pop-up ativo `window.open` devolvia null, nada abria e o
+        // usuario lia "PDF gerado com sucesso!" -- achava que tinha impresso o
+        // contrato. O HTML foi gerado de verdade pela edge, mas a janela nao.
         URL.revokeObjectURL(blobUrl);
+        toast.error("O navegador bloqueou a janela do PDF. Libere o pop-up para este site e gere de novo.");
       }
-      toast.success("PDF gerado com sucesso!");
     } catch (err: unknown) {
       logger.error('Error generating PDF', { error: err });
       toast.error("Erro ao gerar PDF do contrato");
@@ -192,11 +264,13 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
   const type = typeConfig[contract.contract_type] || typeConfig["service"];
   const StatusIcon = status.icon;
   const daysRemaining = differenceInDays(new Date(contract.end_date), new Date());
-  const totalPenalties = penalties.reduce((sum, p) => sum + Number(p.penalty_value), 0);
+  const multasVigentes = penalties.filter((p) => p.status !== 'waived');
+  const totalPenalties = multasVigentes.reduce((sum, p) => sum + Number(p.penalty_value), 0);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent aria-describedby="dialog-desc" className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <p id="dialog-desc" className="sr-only">Detalhes do contrato e suas cláusulas.</p>
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
             <FileText className="w-5 h-5" />
@@ -222,10 +296,10 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
                     {daysRemaining < 0 ? `Expirado há ${Math.abs(daysRemaining)} dias` : `Expira em ${daysRemaining} dias`}
                   </Badge>
                 )}
-                {penalties.length > 0 && (
+                {multasVigentes.length > 0 && (
                   <Badge variant="destructive" className="flex items-center gap-1">
                     <ShieldAlert className="w-3 h-3" />
-                    {penalties.length} penalidade(s): {formatCurrency(totalPenalties)}
+                    {multasVigentes.length} penalidade(s): {formatCurrency(totalPenalties)}
                   </Badge>
                 )}
               </div>
@@ -387,27 +461,35 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
                   <p className="text-sm font-medium">Documentos anexados</p>
                   <p className="text-xs text-muted-foreground">PDF, imagens ou documentos do contrato</p>
                 </div>
-                <input
-                  ref={docInputRef}
-                  type="file"
-                  aria-label="Anexar documento ao contrato"
-                  className="hidden"
-                  onChange={(e) => {
-                    const selected = e.target.files?.[0];
-                    e.target.value = "";
-                    if (selected) void handleUploadDocument(selected);
-                  }}
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="gap-2"
-                  disabled={uploading}
-                  onClick={() => docInputRef.current?.click()}
-                >
-                  {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-                  {uploading ? "Enviando..." : "Anexar documento"}
-                </Button>
+                {podeGerenciar ? (
+                  <>
+                    <input
+                      ref={docInputRef}
+                      type="file"
+                      aria-label="Anexar documento ao contrato"
+                      className="hidden"
+                      onChange={(e) => {
+                        const selected = e.target.files?.[0];
+                        e.target.value = "";
+                        if (selected) void handleUploadDocument(selected);
+                      }}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="gap-2"
+                      disabled={uploading}
+                      onClick={() => docInputRef.current?.click()}
+                    >
+                      {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                      {uploading ? "Enviando..." : "Anexar documento"}
+                    </Button>
+                  </>
+                ) : (
+                  <p className="text-xs text-muted-foreground shrink-0" data-testid="anexo-contrato-somente-leitura">
+                    Somente administração, coordenação e financeiro anexam documentos.
+                  </p>
+                )}
               </div>
 
               {loading ? (
@@ -434,6 +516,7 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
                           </p>
                         </div>
                       </div>
+                      <div className="flex items-center gap-1 shrink-0">
                       <Button
                         type="button"
                         variant="ghost"
@@ -447,6 +530,20 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
                           : <Download className="w-4 h-4" />}
                         Abrir
                       </Button>
+                      {podeGerenciar && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="sm"
+                          className="gap-2 shrink-0 text-destructive"
+                          aria-label={`Excluir documento ${doc.file_name}`}
+                          onClick={() => setDocParaExcluir(doc)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                          Excluir
+                        </Button>
+                      )}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -454,7 +551,14 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
             </TabsContent>
 
             <TabsContent value="penalties">
-              <ContractPenaltiesTab penalties={penalties} totalPenalties={totalPenalties} />
+              <ContractPenaltiesTab
+                contractId={contract.id}
+                supplierId={contract.supplier_id}
+                penalties={penalties}
+                totalPenalties={totalPenalties}
+                canManage={podeGerenciar}
+                onChanged={fetchContractDetails}
+              />
             </TabsContent>
 
             <TabsContent value="history">
@@ -502,6 +606,26 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
           </div>
         </div>
       </DialogContent>
+
+      <AlertDialog open={docParaExcluir !== null} onOpenChange={(aberto) => { if (!aberto && !excluindoDoc) setDocParaExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir documento?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {docParaExcluir?.file_name} será removido do contrato e do armazenamento. Esta ação não pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={excluindoDoc}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={excluindoDoc}
+              onClick={(e) => { e.preventDefault(); void handleExcluirDocumento(); }}
+            >
+              {excluindoDoc ? "Excluindo..." : "Excluir"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </Dialog>
   );
 }

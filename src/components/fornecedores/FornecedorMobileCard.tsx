@@ -18,6 +18,9 @@ import { Button } from '@/components/ui/button';
 import { SwipeableListItem, type SwipeAction } from '@/components/mobile/SwipeableListItem';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
+import { FornecedorStatusBadge } from '@/components/fornecedores/FornecedorStatusBadge';
+import { buildZappConversaUrl } from '@/lib/zappWeb';
+import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 
 interface FornecedorCardData {
   id: string;
@@ -30,6 +33,8 @@ interface FornecedorCardData {
   whatsapp: string;
   apiIntegrada: boolean;
   rating: number;
+  /** Status real da linha (`fornecedores_status_check`). O cartao mostra o selo. */
+  status: 'ativo' | 'inativo' | 'bloqueado' | 'pendente';
 }
 
 interface FornecedorMobileCardProps {
@@ -78,6 +83,25 @@ export function FornecedorMobileCard({
 }: FornecedorMobileCardProps) {
   const isMobile = useIsMobile();
   const tipoConfig = getTipoConfig(fornecedor.tipo);
+
+  // O WhatsApp do fornecedor abre no Zapp (atendimento da empresa), nao no
+  // WhatsApp pessoal de quem clicou. `null` quando o numero cadastrado nao e um
+  // telefone brasileiro completo: ai o botao nem aparece.
+  const zappUrl = buildZappConversaUrl(fornecedor.whatsapp, { ref: fornecedor.id });
+  const abrirConversaNoZapp = () => {
+    if (zappUrl) window.open(zappUrl, '_blank', 'noopener,noreferrer');
+  };
+
+  // A ligacao sai pela central (Hello V3), nao pelo discador do aparelho: `null`
+  // quando o telefone cadastrado nao e um telefone brasileiro completo, e ai o
+  // botao nem aparece.
+  const helloUrl = buildHelloChamadaUrl(fornecedor.telefone, {
+    ref: fornecedor.id,
+    nome: fornecedor.nomeFantasia,
+  });
+  const abrirLigacaoNoHello = () => {
+    if (helloUrl) window.open(helloUrl, '_blank', 'noopener,noreferrer');
+  };
 
   const leftActions: SwipeAction[] = [];
   const rightActions: SwipeAction[] = [];
@@ -147,6 +171,7 @@ export function FornecedorMobileCard({
                 <Badge variant="outline" className={cn("font-medium", tipoConfig.color)}>
                   {tipoConfig.label}
                 </Badge>
+                <FornecedorStatusBadge status={fornecedor.status} />
                 {fornecedor.ramos.slice(0, 2).map(ramo => (
                   <Badge key={ramo} variant="secondary" className="text-xs bg-muted/80">
                     {ramo}
@@ -202,22 +227,22 @@ export function FornecedorMobileCard({
                     <Mail className="w-4 h-4 text-muted-foreground" />
                   </Button>
                 )}
-                {fornecedor.telefone && (
+                {helloUrl && (
                   <Button 
                     variant="ghost" 
                     size="icon" 
                     className="h-9 w-9 rounded-lg hover:bg-primary/10"
-                    onClick={() => window.open(`tel:${fornecedor.telefone}`)}
+                    onClick={abrirLigacaoNoHello}
                   >
                     <Phone className="w-4 h-4 text-muted-foreground" />
                   </Button>
                 )}
-                {fornecedor.whatsapp && (
+                {zappUrl && (
                   <Button 
                     variant="ghost" 
                     size="icon" 
                     className="h-9 w-9 rounded-lg hover:bg-success/10"
-                    onClick={() => window.open(`https://wa.me/55${fornecedor.whatsapp.replace(/\D/g, '')}`)}
+                    onClick={abrirConversaNoZapp}
                   >
                     <MessageCircle className="w-4 h-4 text-success" />
                   </Button>
@@ -253,13 +278,13 @@ export function FornecedorMobileCard({
                   </Button>
                 </motion.div>
               )}
-              {fornecedor.whatsapp && (
+              {zappUrl && (
                 <motion.div className="flex-1" whileTap={{ scale: 0.95 }}>
                   <Button 
                     variant="outline" 
                     size="sm" 
                     className="w-full h-10 font-medium gap-2 border-emerald-500/30 text-success dark:text-success hover:bg-success/10"
-                    onClick={() => window.open(`https://wa.me/55${fornecedor.whatsapp.replace(/\D/g, '')}`)}
+                    onClick={abrirConversaNoZapp}
                   >
                     <MessageCircle className="w-4 h-4" />
                     WhatsApp

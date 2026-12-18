@@ -67,6 +67,20 @@ item 1 — aponta para produção.
   agente. São de **leitura** para este repo; nunca aplique migration neles a partir daqui.
 - `cbrlzjdoqdynorjnmmrg` não é projeto: é o `organization_id` em `supabase/.temp/linked-project.json`.
 
+### Portas de leitura que outros sistemas consomem
+
+O Supply é dono de partes do tempo que a política de prazo de entrega do ecossistema usa. Cada dono expõe
+**uma** leitura; quem calcula a política (Champions) consome daqui e não recalcula a média por conta própria.
+
+| Porta | Objeto | Mede | Consumidor |
+|---|---|---|---|
+| Aceite do fornecedor (fase 3) | `public.prazo_aceite_por_fornecedor` (view, `security_invoker`) | horas corridas entre `pedidos.triagem_ok_em` (fallback `created_at`) e `pedidos.producao_inicio_em` com `producao_inicio_origem = 'aceite_fornecedor'`; devolve `amostras`, média, mediana, mínimo e máximo por fornecedor e tenant | motor da política de prazo (`ESPEC-POLITICA-DE-PRAZO-DE-ENTREGA.md`, §9) |
+
+Fornecedor sem nenhum pedido aceito **não aparece** — o consumidor cai no tempo padrão e marca a etapa como
+"estimativa". Dias úteis não são convertidos aqui: o calendário é do Departamento Pessoal.
+Migration `20261216120000_porta_prazo_aceite_por_fornecedor.sql`; prova em
+`supabase/tests/sql/prazo_aceite_por_fornecedor.sh` (roda no CI pelo passo que varre `supabase/tests/sql/*.sh`).
+
 ## Regras de migration
 
 1. **Ordem obrigatória: arquivo → PR → merge em `main` → deploy do código → apply.** Nunca DDL a partir

@@ -1,5 +1,5 @@
 /**
- * Arquivos dos buckets privados (`documentos`, `comprovantes`).
+ * Arquivos dos buckets privados (`documentos`, `comprovantes`, `fiscal-documents`).
  *
  * As policies de storage.objects exigem o caminho `{tenantId}/{userId}/...`, com o tenant
  * entre os do usuário (public.user_tenants). O tenant vem do cadastro (profiles.tenant_id):
@@ -11,7 +11,7 @@
  */
 import { supabase } from "@/integrations/supabase/client";
 
-export type PrivateBucket = "documentos" | "comprovantes";
+export type PrivateBucket = "documentos" | "comprovantes" | "fiscal-documents";
 
 const SIGNED_URL_TTL_S = 60 * 60;
 

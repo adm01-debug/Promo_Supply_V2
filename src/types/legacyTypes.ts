@@ -18,6 +18,14 @@ export interface LegacySolicitacao {
   fornecedorSelecionado?: string;
   valorUnitario?: number;
   valorTotal?: number;
+  /** Motivo de triagem vinda do banco (`solicitacoes.triagem_motivo`). */
+  triagemMotivo?: string | null;
+  /** `solicitacoes.origem_sistema`: promo_design | promo_champions | null (manual). */
+  origemSistema?: string | null;
+  /** SKU do Promo Gifts (`solicitacoes.produto_sku`); o mesmo que sai em compra.emitida. */
+  produtoSku?: string | null;
+  /** Ids da origem externa, so os preenchidos (`referenciasDaOrigem`). */
+  referenciasExternas?: { chave: string; rotulo: string; valor: string }[];
   cotacoes?: LegacyCotacao[];
   createdAt: string;
   costCenterName?: string;

@@ -8,6 +8,13 @@ import { useMemo } from "react";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 
+/**
+ * Vocabulário gravado por `fiscal-orchestrator` (o único produtor de
+ * `fiscal_events`): pending -> sent|failed. "authorized"/"denied" vêm de
+ * retorno assíncrono da SEFAZ e continuam aceitos caso apareçam.
+ */
+const ENVIADO_STATUS = ["sent", "authorized"];
+const ERRO_STATUS = ["failed", "error", "denied"];
 const FiscalDashboard = () => {
   const monthStart = useMemo(() => {
     const d = new Date();
@@ -39,9 +46,9 @@ const FiscalDashboard = () => {
 
       if (error) throw error;
 
-      const autorizadas = data.filter((e) => e.status === "authorized").length;
+      const autorizadas = data.filter((e) => ENVIADO_STATUS.includes(e.status)).length;
       const pendentes = data.filter((e) => e.status === "pending").length;
-      const erros = data.filter((e) => e.status === "error" || e.status === "denied").length;
+      const erros = data.filter((e) => ERRO_STATUS.includes(e.status)).length;
 
       const latencias = data
         .filter((e) => e.processed_at)
@@ -58,8 +65,12 @@ const FiscalDashboard = () => {
 
   const getStatusBadge = (status: string) => {
     switch (status) {
+      case "sent":
+        return <Badge className="bg-green-500"><Send className="w-3 h-3 mr-1" /> Enviado à SEFAZ</Badge>;
       case "authorized":
         return <Badge className="bg-green-500"><CheckCircle2 className="w-3 h-3 mr-1" /> Autorizada</Badge>;
+      case "failed":
+        return <Badge variant="destructive"><AlertCircle className="w-3 h-3 mr-1" /> Falhou</Badge>;
       case "error":
       case "denied":
         return <Badge variant="destructive"><AlertCircle className="w-3 h-3 mr-1" /> Erro</Badge>;
@@ -96,7 +107,7 @@ const FiscalDashboard = () => {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{kpis?.autorizadas ?? 0}</div>
-            <p className="text-xs text-muted-foreground">Eventos com status authorized</p>
+            <p className="text-xs text-muted-foreground">Eventos de envio aceitos pela SEFAZ</p>
           </CardContent>
         </Card>
         <Card>
@@ -150,16 +161,17 @@ const FiscalDashboard = () => {
                 <TableHead>Ação</TableHead>
                 <TableHead>Protocolo</TableHead>
                 <TableHead>Status</TableHead>
+                <TableHead>Erro</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center py-8 text-muted-foreground">Carregando eventos...</TableCell>
+                  <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">Carregando eventos...</TableCell>
                 </TableRow>
               ) : events?.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center py-8 text-muted-foreground">Nenhum evento fiscal registrado.</TableCell>
+                  <TableCell colSpan={6} className="text-center py-8 text-muted-foreground">Nenhum evento fiscal registrado.</TableCell>
                 </TableRow>
               ) : (
                 events?.map((event) => (
@@ -171,6 +183,12 @@ const FiscalDashboard = () => {
                     <TableCell className="capitalize">{event.action}</TableCell>
                     <TableCell className="font-mono text-xs">{event.protocol || "—"}</TableCell>
                     <TableCell>{getStatusBadge(event.status)}</TableCell>
+                    <TableCell
+                      className="max-w-[16rem] truncate text-xs text-muted-foreground"
+                      title={event.error_message ?? undefined}
+                    >
+                      {event.error_message || "—"}
+                    </TableCell>
                   </TableRow>
                 ))
               )}

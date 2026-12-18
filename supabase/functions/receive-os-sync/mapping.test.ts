@@ -2,6 +2,7 @@ import { assertEquals, assertThrows } from "https://deno.land/std@0.224.0/assert
 import {
   buildSolicitacaoDraft,
   OsPayloadError,
+  toInsertRow,
   validateOsPayload,
   type OsPayload,
 } from "./mapping.ts";
@@ -16,7 +17,7 @@ function payload(over: Partial<OsPayload> = {}): OsPayload {
     produto_sku: "SKU-1",
     quantidade: 10,
     unidade: "un",
-    tecnica: "SublimaÃ§Ã£o - Caneca",
+    tecnica: "Sublimação - Caneca",
     material: "Porcelana",
     empresa: "Acme LTDA",
     prazo_entrega: "2026-12-01",
@@ -61,7 +62,7 @@ Deno.test("titulo cita a OS e o produto", () => {
 
 Deno.test("descricao carrega tecnica, material, SKU e cliente", () => {
   const d = buildSolicitacaoDraft(payload(), opts);
-  for (const trecho of ["SublimaÃ§Ã£o - Caneca", "Porcelana", "SKU-1", "Acme LTDA", "10"]) {
+  for (const trecho of ["Sublimação - Caneca", "Porcelana", "SKU-1", "Acme LTDA", "10"]) {
     assertEquals(d.descricao.includes(trecho), true, `faltou ${trecho}`);
   }
 });
@@ -88,6 +89,32 @@ Deno.test("prazo invalido vira null em vez de derrubar o insert", () => {
 });
 
 // â”€â”€ Normalizacao de quantidade â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+
+Deno.test("valor_estimado da origem vira o valor da solicitacao", () => {
+  const d = buildSolicitacaoDraft(payload({ valor_estimado: 1234.5 }), opts);
+  assertEquals(d.valor_estimado, 1234.5);
+});
+
+Deno.test("valor_total e total servem de apelido quando valor_estimado falta", () => {
+  assertEquals(
+    buildSolicitacaoDraft(payload({ valor_total: "250.00" }), opts).valor_estimado,
+    250,
+  );
+  assertEquals(buildSolicitacaoDraft(payload({ total: 99 }), opts).valor_estimado, 99);
+});
+
+Deno.test("sem valor a origem deixa valor_estimado null, nunca zero", () => {
+  assertEquals(buildSolicitacaoDraft(payload(), opts).valor_estimado, null);
+  assertEquals(buildSolicitacaoDraft(payload({ valor_estimado: 0 }), opts).valor_estimado, null);
+  assertEquals(
+    buildSolicitacaoDraft(payload({ valor_estimado: "abc" }), opts).valor_estimado,
+    null,
+  );
+  assertEquals(
+    buildSolicitacaoDraft(payload({ valor_estimado: -5 }), opts).valor_estimado,
+    null,
+  );
+});
 
 Deno.test("quantidade decimal e arredondada e nunca abaixo de 1", () => {
   assertEquals(buildSolicitacaoDraft(payload({ quantidade: 2.6 }), opts).quantidade, 3);
@@ -159,4 +186,126 @@ Deno.test("origem ausente ou desconhecida cai no Promo Design (comportamento ant
 
   const desconhecida = buildSolicitacaoDraft(payload({ source: "outro_sistema" }), opts);
   assertEquals(desconhecida.descricao.includes("Promo Design"), true);
+});
+
+const PEDIDO_CHAMPIONS = "0b6c7d8e-1f2a-4b3c-8d4e-5f6a7b8c9d0e";
+const ITEM_CHAMPIONS = "1c7d8e9f-2a3b-4c4d-9e5f-6a7b8c9d0e1f";
+
+Deno.test("origem Champions grava origem_sistema e os ids do pedido e do item", () => {
+  const d = buildSolicitacaoDraft(
+    payload({
+      source: "promo_champions",
+      champions_pedido_id: PEDIDO_CHAMPIONS,
+      champions_item_id: ITEM_CHAMPIONS,
+    }),
+    opts,
+  );
+  assertEquals(d.origem_sistema, "promo_champions");
+  assertEquals(d.champions_pedido_id, PEDIDO_CHAMPIONS);
+  assertEquals(d.champions_item_id, ITEM_CHAMPIONS);
+  assertEquals(d.external_ref, OS_ID);
+});
+
+Deno.test("payload antigo do Champions (sem os ids novos) continua valendo, ids nulos", () => {
+  const d = buildSolicitacaoDraft(payload({ source: "promo_champions" }), opts);
+  assertEquals(d.origem_sistema, "promo_champions");
+  assertEquals(d.champions_pedido_id, null);
+  assertEquals(d.champions_item_id, null);
+});
+
+Deno.test("id do Champions fora do formato UUID vira null em vez de derrubar o insert", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ source: "promo_champions", champions_pedido_id: "PED-7", champions_item_id: 42 }),
+    opts,
+  );
+  assertEquals(d.champions_pedido_id, null);
+  assertEquals(d.champions_item_id, null);
+});
+
+Deno.test("origem Design nunca grava id do Champions, mesmo que o payload mande", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ champions_pedido_id: PEDIDO_CHAMPIONS, champions_item_id: ITEM_CHAMPIONS }),
+    opts,
+  );
+  assertEquals(d.origem_sistema, "promo_design");
+  assertEquals(d.champions_pedido_id, null);
+  assertEquals(d.champions_item_id, null);
+});
+
+Deno.test("SKU do Gifts vai para a coluna produto_sku (sai em compra.emitida)", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ source: "promo_champions", produto_sku: "  XBZ-15095-ROX  " }),
+    opts,
+  );
+  assertEquals(d.produto_sku, "XBZ-15095-ROX");
+  assertEquals(toInsertRow(d).produto_sku, "XBZ-15095-ROX");
+});
+
+Deno.test("payload sem SKU nasce com produto_sku null", () => {
+  const d = buildSolicitacaoDraft(payload({ source: "promo_champions", produto_sku: undefined }), opts);
+  assertEquals(d.produto_sku, null);
+});
+
+// --- Personalizacao do item (TAREFA "Supply le personalizacoes na OS") ------
+// O pedido do Champions era traduzido so com produto e quantidade: cor, local
+// e pecas personalizadas chegavam no payload e eram descartadas, e o comprador
+// tinha que perguntar antes de cotar.
+
+Deno.test("cor, local e pecas personalizadas entram na descricao", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ cor: "Azul marinho", local: "Lado A", quantidade_personalizada: 40 }),
+    opts,
+  );
+  assertEquals(d.descricao.includes("Personalizacao:"), true);
+  assertEquals(d.descricao.includes("cor Azul marinho"), true);
+  assertEquals(d.descricao.includes("local Lado A"), true);
+  assertEquals(d.descricao.includes("40 pç personalizadas"), true);
+});
+
+Deno.test("sem cor nem local a linha de personalizacao nao existe", () => {
+  const d = buildSolicitacaoDraft(payload(), opts);
+  assertEquals(d.descricao.includes("Personalizacao:"), false);
+  // a tecnica continua na sua propria linha
+  assertEquals(d.descricao.includes("Tecnica: Sublimação - Caneca."), true);
+});
+
+Deno.test("personalizacoes[] do contrato viram uma linha por gravacao", () => {
+  const d = buildSolicitacaoDraft(
+    payload({
+      personalizacoes: [
+        { gifts_tecnica_id: "t-1", gifts_area_id: "a-1", quantidade: 100, tecnica: "Hot Stamping", local: "Lado A" },
+        { tecnica: "Laser", local: "Clip", quantidade: 50 },
+      ],
+    }),
+    opts,
+  );
+  assertEquals(d.descricao.includes("Hot Stamping em Lado A (100 pç)"), true);
+  assertEquals(d.descricao.includes("Laser em Clip (50 pç)"), true);
+});
+
+Deno.test("personalizacoes[] com so ids nao inventa nome", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ personalizacoes: [{ gifts_tecnica_id: "t-1", gifts_area_id: "a-1", quantidade: 10 }] }),
+    opts,
+  );
+  assertEquals(d.descricao.includes("t-1 em a-1 (10 pç)"), true);
+});
+
+Deno.test("objeto invalido em personalizacoes e ignorado, sem quebrar a entrega", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ personalizacoes: [null, "texto", {}, { local: "Lado B" }] }),
+    opts,
+  );
+  assertEquals(d.descricao.includes("Personalizacao: Lado B."), true);
+});
+
+Deno.test("gifts_item_id vai para as observacoes para rastreio", () => {
+  const id = "3f2a1b4c-5d6e-4f70-8a91-0b1c2d3e4f50";
+  const d = buildSolicitacaoDraft(payload({ gifts_item_id: id }), opts);
+  assertEquals(d.observacoes.includes(`item Gifts: ${id}`), true);
+});
+
+Deno.test("gifts_item_id fora do formato uuid nao vira lixo nas observacoes", () => {
+  const d = buildSolicitacaoDraft(payload({ gifts_item_id: "abc" }), opts);
+  assertEquals(d.observacoes.includes("item Gifts:"), false);
 });

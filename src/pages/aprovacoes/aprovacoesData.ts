@@ -43,10 +43,12 @@ export function inicioDaJanela(periodo: string, agora: Date = new Date()): Date 
   return inicio;
 }
 
-export function dentroDaJanela(valor: string | null | undefined, inicio: Date): boolean {
+/** `fim` exclusivo: usado para recortar o periodo ANTERIOR, que termina onde o atual comeca. */
+export function dentroDaJanela(valor: string | null | undefined, inicio: Date, fim?: Date): boolean {
   if (!valor) return false;
   const quando = new Date(valor).getTime();
-  return Number.isFinite(quando) && quando >= inicio.getTime();
+  if (!Number.isFinite(quando) || quando < inicio.getTime()) return false;
+  return fim === undefined || quando < fim.getTime();
 }
 
 const horasEntre = (de: string | null | undefined, ate: string | null | undefined): number | null => {
@@ -61,15 +63,55 @@ const media = (valores: number[]): number | null =>
   valores.length === 0 ? null : valores.reduce((acc, valor) => acc + valor, 0) / valores.length;
 
 /** Tempo entre a criacao da etapa e a decisao, so para etapas decididas dentro da janela. */
-export function tempoMedioDecisaoHoras(steps: ApprovalStep[], inicio: Date): number | null {
+export function tempoMedioDecisaoHoras(steps: ApprovalStep[], inicio: Date, fim?: Date): number | null {
   const duracoes: number[] = [];
   for (const step of steps) {
     if (step.status !== "approved" && step.status !== "rejected") continue;
-    if (!dentroDaJanela(step.decidido_em, inicio)) continue;
+    if (!dentroDaJanela(step.decidido_em, inicio, fim)) continue;
     const horas = horasEntre(step.created_at, step.decidido_em);
     if (horas !== null) duracoes.push(horas);
   }
   return media(duracoes);
+}
+
+/**
+ * Teto das leituras de aprovacao: so as N linhas mais recentes, ordenadas por
+ * `created_at` desc e sem recorte por data. Moram aqui, e nao nos hooks, porque
+ * janelaAnteriorCoberta precisa deles e este modulo nao depende do client do
+ * Supabase - os hooks importam daqui para nao haver dois numeros a divergir.
+ */
+export const LIMITE_HISTORICO_APROVACOES = 100;
+export const LIMITE_ETAPAS_APROVACAO = 500;
+
+/**
+ * As leituras trazem apenas as N linhas mais recentes (ver LIMITE_HISTORICO_APROVACOES
+ * e LIMITE_ETAPAS_APROVACAO), ordenadas por `created_at` desc e sem recorte por data:
+ * quando o teto e atingido, o que cai fora e sempre a ponta ANTIGA, ou seja o periodo
+ * ANTERIOR. Comparar com essa sobra produz uma variacao errada - possivelmente com o
+ * sinal invertido - apresentada ao lado de valores medidos. Sem cobertura provada a
+ * comparacao nao deve ser feita.
+ *
+ * Historico: corte e filtro usam o mesmo `created_at`, logo basta a linha mais antiga
+ * carregada ser anterior ao inicio da janela anterior.
+ * Etapas: o corte e por `created_at` e o filtro por `decidido_em`, campos diferentes,
+ * entao so ha cobertura quando a leitura nao bateu no teto.
+ */
+export function janelaAnteriorCoberta(
+  history: ApprovalHistory[],
+  steps: ApprovalStep[],
+  inicioAnterior: Date,
+  limiteHistory: number,
+  limiteSteps: number,
+): boolean {
+  if (steps.length >= limiteSteps) return false;
+  if (history.length < limiteHistory) return true;
+  let maisAntiga = Number.POSITIVE_INFINITY;
+  for (const h of history) {
+    if (!h.created_at) continue;
+    const quando = new Date(h.created_at).getTime();
+    if (Number.isFinite(quando) && quando < maisAntiga) maisAntiga = quando;
+  }
+  return maisAntiga <= inicioAnterior.getTime();
 }
 
 export function resumirAprovacoes(
@@ -77,8 +119,9 @@ export function resumirAprovacoes(
   pendentes: number,
   steps: ApprovalStep[],
   inicio: Date,
+  fim?: Date,
 ): ResumoAprovacoes {
-  const naJanela = history.filter((h) => dentroDaJanela(h.created_at, inicio));
+  const naJanela = history.filter((h) => dentroDaJanela(h.created_at, inicio, fim));
   const aprovadas = naJanela.filter((h) => h.acao === "approved").length;
   const rejeitadas = naJanela.filter((h) => h.acao === "rejected").length;
   const escalacoes = naJanela.filter((h) => h.acao === "escalated").length;
@@ -89,7 +132,7 @@ export function resumirAprovacoes(
     aprovadas,
     rejeitadas,
     escalacoes,
-    tempoMedioHoras: tempoMedioDecisaoHoras(steps, inicio),
+    tempoMedioHoras: tempoMedioDecisaoHoras(steps, inicio, fim),
     taxaAprovacao: decididas > 0 ? (aprovadas / decididas) * 100 : null,
   };
 }

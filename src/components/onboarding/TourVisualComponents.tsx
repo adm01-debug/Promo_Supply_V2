@@ -6,7 +6,9 @@ import { motion } from "framer-motion";
 
 // Confetti animation component
 export const Confetti = () => {
-  const confettiPieces = Array.from({ length: 50 }, (_, i) => ({
+  // Sorteado uma vez no mount: com Math.random() no render, todo re-render do
+  // tutorial reposicionava as 50 pecas e a animacao recomecava.
+  const [confettiPieces] = React.useState(() => Array.from({ length: 50 }, (_, i) => ({
     id: i,
     x: Math.random() * 100,
     delay: Math.random() * 0.5,
@@ -17,7 +19,7 @@ export const Confetti = () => {
       'hsl(var(--warning))',
       'hsl(var(--info))',
     ][Math.floor(Math.random() * 4)],
-  }));
+  })));
 
   return (
     <div className="fixed inset-0 pointer-events-none z-[10001] overflow-hidden">

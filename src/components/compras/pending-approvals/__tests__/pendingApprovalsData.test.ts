@@ -1,59 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import {
-  mockPendingApprovals,
-  getTimeStatus,
-  getTimeProgress,
-} from '../pendingApprovalsData';
-
-// ─── mockPendingApprovals ─────────────────────────────────────────────────────
-
-describe('mockPendingApprovals', () => {
-  it('has 3 items', () => {
-    expect(mockPendingApprovals).toHaveLength(3);
-  });
-
-  it('each item has required string fields', () => {
-    mockPendingApprovals.forEach(item => {
-      expect(typeof item.id).toBe('string');
-      expect(typeof item.solicitacao_numero).toBe('string');
-      expect(typeof item.descricao).toBe('string');
-      expect(typeof item.solicitante).toBe('string');
-      expect(typeof item.categoria).toBe('string');
-    });
-  });
-
-  it('each item has numeric fields', () => {
-    mockPendingApprovals.forEach(item => {
-      expect(typeof item.valor).toBe('number');
-      expect(typeof item.etapa_atual).toBe('number');
-      expect(typeof item.total_etapas).toBe('number');
-    });
-  });
-
-  it('second item (index 1) is urgente', () => {
-    expect(mockPendingApprovals[1].urgente).toBe(true);
-  });
-
-  it('third item (index 2) is escalado', () => {
-    expect(mockPendingApprovals[2].escalado).toBe(true);
-  });
-
-  it('first item is neither urgente nor escalado', () => {
-    expect(mockPendingApprovals[0].urgente).toBe(false);
-    expect(mockPendingApprovals[0].escalado).toBe(false);
-  });
-
-  it('third item has multiple aprovadores_anteriores', () => {
-    expect(mockPendingApprovals[2].aprovadores_anteriores.length).toBeGreaterThan(1);
-  });
-
-  it('each item has valid ISO timestamps', () => {
-    mockPendingApprovals.forEach(item => {
-      expect(() => new Date(item.data_solicitacao)).not.toThrow();
-      expect(() => new Date(item.prazo_limite)).not.toThrow();
-    });
-  });
-});
+import { getTimeStatus, getTimeProgress, normalizarPrioridade, calcularRotuloAlcadaDD135 } from '../pendingApprovalsData';
 
 // ─── getTimeStatus ────────────────────────────────────────────────────────────
 
@@ -194,5 +140,63 @@ describe('getTimeProgress', () => {
     const start = new Date('2024-06-15T00:00:00Z').toISOString();
     const end = new Date('2024-06-16T00:00:00Z').toISOString();
     expect(typeof getTimeProgress(start, end)).toBe('number');
+  });
+});
+
+// ─── normalizarPrioridade ────────────────────────────────────────────────────
+
+describe('normalizarPrioridade', () => {
+  it('aceita os quatro valores do CHECK de solicitacoes.prioridade', () => {
+    expect(normalizarPrioridade('baixa')).toBe('baixa');
+    expect(normalizarPrioridade('media')).toBe('media');
+    expect(normalizarPrioridade('alta')).toBe('alta');
+    expect(normalizarPrioridade('urgente')).toBe('urgente');
+  });
+
+  it('cai em media para nulo, vazio ou valor fora do vocabulario', () => {
+    expect(normalizarPrioridade(null)).toBe('media');
+    expect(normalizarPrioridade(undefined)).toBe('media');
+    expect(normalizarPrioridade('')).toBe('media');
+    expect(normalizarPrioridade('critica')).toBe('media');
+  });
+});
+// ─── calcularRotuloAlcadaDD135 ──────────────────────────────────────────────
+
+describe('calcularRotuloAlcadaDD135', () => {
+  it('valor zero: rotulo de valor invalido, nunca derruba a tela', () => {
+    expect(calcularRotuloAlcadaDD135(0)).toBe('Alçada DD-135: valor inválido');
+  });
+
+  it('valor pequeno: auto-aprovavel', () => {
+    expect(calcularRotuloAlcadaDD135(100)).toBe('Alçada DD-135: auto-aprovável');
+  });
+
+  it('valor alto: Coordenador + Diretor, com a suposicao de 0 cotacoes acusando a falta', () => {
+    expect(calcularRotuloAlcadaDD135(60000)).toBe('Alçada DD-135: Coordenador de Compras + Diretor · faltam 3 cotação(ões)');
+  });
+
+  it('valor alto com 3 cotacoes reais: nao acusa falta', () => {
+    expect(calcularRotuloAlcadaDD135(60000, { cotacoesAnexadas: 3 }))
+      .toBe('Alçada DD-135: Coordenador de Compras + Diretor');
+  });
+
+  it('valor alto com 1 cotacao real: acusa que faltam 2', () => {
+    expect(calcularRotuloAlcadaDD135(60000, { cotacoesAnexadas: 1 }))
+      .toBe('Alçada DD-135: Coordenador de Compras + Diretor · faltam 2 cotação(ões)');
+  });
+
+  it('faixa do coordenador nao exige cotacao, contagem real nao muda o rotulo', () => {
+    expect(calcularRotuloAlcadaDD135(7000, { cotacoesAnexadas: 0 }))
+      .toBe('Alçada DD-135: Coordenador de Compras');
+  });
+
+  it('faixa assistente+coordenador (ate R$ 5.000) nao exige cotacao', () => {
+    expect(calcularRotuloAlcadaDD135(5000, { cotacoesAnexadas: 0 }))
+      .toBe('Alçada DD-135: Assistente + Coordenador de Compras');
+  });
+
+  it('fornecedor nao homologado passa a ser representavel', () => {
+    expect(calcularRotuloAlcadaDD135(5000, { fornecedorHomologado: false }))
+      .toBe('Alçada DD-135: fornecedor não homologado (regra DD-43)');
   });
 });

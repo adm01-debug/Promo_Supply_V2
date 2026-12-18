@@ -444,7 +444,7 @@ export const AdvancedProcurementKPIs = () => {
                 <XAxis type="number" tickFormatter={(v) => formatCurrencyCompact(Number(v))} />
                 <YAxis type="category" dataKey="name" width={80} />
                 <Tooltip 
-                  formatter={(value: number) => [formatCurrency(value), 'Valor']}
+                  formatter={(value) => [formatCurrency(Number(value)), 'Valor']}
                   contentStyle={{ 
                     backgroundColor: 'hsl(var(--card))', 
                     border: '1px solid hsl(var(--border))',
@@ -492,7 +492,7 @@ export const AdvancedProcurementKPIs = () => {
                 <XAxis dataKey="quarter" />
                 <YAxis tickFormatter={(v) => `${(v/1000).toFixed(0)}k`} />
                 <Tooltip 
-                  formatter={(value: number) => [formatCurrency(value), '']}
+                  formatter={(value) => [formatCurrency(Number(value)), '']}
                   contentStyle={{ 
                     backgroundColor: 'hsl(var(--card))', 
                     border: '1px solid hsl(var(--border))',

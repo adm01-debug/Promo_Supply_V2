@@ -114,7 +114,7 @@ export function BarsTab({ barChartData }: Pick<ChartProps, 'barChartData'>) {
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
               <XAxis type="number" tick={{ fill: 'hsl(var(--foreground))', fontSize: 11 }} tickFormatter={(v) => formatCurrencyCompact(Number(v))} />
               <YAxis type="category" dataKey="name" width={100} tick={{ fill: 'hsl(var(--foreground))', fontSize: 11 }} />
-              <RechartsTooltip formatter={(value: number) => formatCurrency(value)} contentStyle={tooltipStyle} />
+              <RechartsTooltip formatter={(value) => formatCurrency(Number(value))} contentStyle={tooltipStyle} />
               <Legend />
               <Bar dataKey="total" name="Valor Total" radius={[0, 4, 4, 0]}>
                 {barChartData.map((entry, index) => (<Cell key={`cell-${index}`} fill={entry.fill} />))}
@@ -143,7 +143,7 @@ export function PrazoTab({ prazoChartData }: Pick<ChartProps, 'prazoChartData'>)
               <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
               <XAxis dataKey="name" tick={{ fill: 'hsl(var(--foreground))', fontSize: 11 }} />
               <YAxis tick={{ fill: 'hsl(var(--foreground))', fontSize: 11 }} tickFormatter={(v) => `${v} dias`} />
-              <RechartsTooltip formatter={(value: number) => `${value} dias`} contentStyle={tooltipStyle} />
+              <RechartsTooltip formatter={(value) => `${value} dias`} contentStyle={tooltipStyle} />
               <Bar dataKey="prazo" name="Prazo (dias)" radius={[4, 4, 0, 0]}>
                 {prazoChartData.map((entry, index) => (<Cell key={`cell-${index}`} fill={entry.fill} />))}
               </Bar>
@@ -170,11 +170,11 @@ export function ScoresTab({ selectedCotacoes, pieData, getScore }: Pick<ChartPro
             <ResponsiveContainer width="100%" height="100%">
               <RechartsPieChart>
                 <Pie data={pieData} cx="50%" cy="50%" innerRadius={60} outerRadius={100} paddingAngle={4} dataKey="value"
-                  label={({ name, value }) => `${name.substring(0, 8)}... (${value}pts)`}
+                  label={({ name, value }) => `${String(name ?? '').substring(0, 8)}... (${value}pts)`}
                   labelLine={{ stroke: 'hsl(var(--muted-foreground))' }}>
                   {pieData.map((entry, index) => (<Cell key={`cell-${index}`} fill={entry.fill} />))}
                 </Pie>
-                <RechartsTooltip formatter={(value: number) => `${value} pontos`} contentStyle={tooltipStyle} />
+                <RechartsTooltip formatter={(value) => `${value} pontos`} contentStyle={tooltipStyle} />
               </RechartsPieChart>
             </ResponsiveContainer>
           </CardContent>

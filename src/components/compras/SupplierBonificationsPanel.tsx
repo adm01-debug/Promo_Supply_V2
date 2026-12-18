@@ -12,7 +12,11 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
-import { Award, Plus, Loader2, Gift, Percent, Calendar } from 'lucide-react';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
+import { Award, Plus, Loader2, Gift, Percent, Calendar, Ban, RotateCcw } from 'lucide-react';
 import { toast } from '@/lib/feedbackToast';
 import { format } from "date-fns/format";
 import { ptBR } from "date-fns/locale/pt-BR";
@@ -41,9 +45,16 @@ const pickFornecedor = (f: BonificationRow['fornecedor']): FornecedorRef | null 
   Array.isArray(f) ? f[0] ?? null : f;
 
 export const SupplierBonificationsPanel = () => {
-  const { user, tenantId, organizationId } = useAuth();
+  const { user, tenantId, organizationId, hasRole } = useAuth();
   const queryClient = useQueryClient();
   const [showAdd, setShowAdd] = useState(false);
+  // Confirmacao do revogar: a bonificacao conta no painel de compliance, logo
+  // desligar uma por engano muda numero que o negocio olha.
+  const [paraRevogar, setParaRevogar] = useState<BonificationRow | null>(null);
+  // A policy "Admins coordinators can manage bonifications" so deixa admin e
+  // coordinator gravar; para finance e buyer o botao nao aparece em vez de
+  // aparecer e falhar na RLS.
+  const podeGerenciar = hasRole(['admin', 'coordinator']);
   const [form, setForm] = useState({
     fornecedor_id: '',
     bonification_type: 'discount',
@@ -105,6 +116,24 @@ export const SupplierBonificationsPanel = () => {
     onError: () => toast.error('Erro ao registrar bonificação'),
   });
 
+  // Revogar NAO apaga a linha: o historico de que a bonificacao existiu e o que
+  // sustenta a conferencia do acordo com o fornecedor. So desliga is_active.
+  const toggleMutation = useMutation({
+    mutationFn: async ({ id, ativar }: { id: string; ativar: boolean }) => {
+      const { error } = await supabase
+        .from('supplier_bonifications')
+        .update({ is_active: ativar })
+        .eq('id', id);
+      if (error) throw error;
+    },
+    onSuccess: (_d, { ativar }) => {
+      queryClient.invalidateQueries({ queryKey: ['supplier-bonifications'] });
+      toast.success(ativar ? 'Bonificação reativada!' : 'Bonificação revogada!');
+      setParaRevogar(null);
+    },
+    onError: () => toast.error('Erro ao alterar a bonificação'),
+  });
+
   const activeCount = bonifications.filter((b) => b.is_active).length;
 
   if (isLoading) {
@@ -145,6 +174,7 @@ export const SupplierBonificationsPanel = () => {
                     <TableHead>Período</TableHead>
                     <TableHead>Motivo</TableHead>
                     <TableHead>Status</TableHead>
+                    {podeGerenciar && <TableHead className="text-right">Ações</TableHead>}
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -171,6 +201,33 @@ export const SupplierBonificationsPanel = () => {
                           {b.is_active ? 'Ativa' : 'Inativa'}
                         </Badge>
                       </TableCell>
+                      {podeGerenciar && (
+                        <TableCell className="text-right">
+                          {b.is_active ? (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="h-8"
+                              disabled={toggleMutation.isPending}
+                              onClick={() => setParaRevogar(b)}
+                            >
+                              <Ban className="w-3.5 h-3.5 mr-1" /> Revogar
+                            </Button>
+                          ) : (
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              className="h-8"
+                              disabled={toggleMutation.isPending}
+                              onClick={() => toggleMutation.mutate({ id: b.id, ativar: true })}
+                            >
+                              <RotateCcw className="w-3.5 h-3.5 mr-1" /> Reativar
+                            </Button>
+                          )}
+                        </TableCell>
+                      )}
                     </TableRow>
                     );
                   })}
@@ -180,6 +237,28 @@ export const SupplierBonificationsPanel = () => {
           )}
         </CardContent>
       </Card>
+
+      <AlertDialog open={!!paraRevogar} onOpenChange={(aberto) => !aberto && setParaRevogar(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Revogar esta bonificação?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {paraRevogar
+                ? `${TYPE_LABELS[paraRevogar.bonification_type] || paraRevogar.bonification_type} de ${Number(paraRevogar.value_percent).toFixed(1)}% para ${pickFornecedor(paraRevogar.fornecedor)?.nome_fantasia || pickFornecedor(paraRevogar.fornecedor)?.razao_social || 'o fornecedor'} deixa de valer e sai da contagem de bonificações ativas. O registro continua na lista como Inativa e pode ser reativado.`
+                : ''}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => paraRevogar && toggleMutation.mutate({ id: paraRevogar.id, ativar: false })}
+              disabled={toggleMutation.isPending}
+            >
+              {toggleMutation.isPending ? 'Revogando...' : 'Revogar'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <Dialog open={showAdd} onOpenChange={setShowAdd}>
         <DialogContent>
@@ -191,9 +270,9 @@ export const SupplierBonificationsPanel = () => {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-1.5">
-              <Label>Fornecedor</Label>
+              <Label htmlFor="campo-supplierbonificationspanel-fornecedor">Fornecedor</Label>
               <Select value={form.fornecedor_id} onValueChange={v => setForm(f => ({ ...f, fornecedor_id: v }))}>
-                <SelectTrigger><SelectValue placeholder="Selecione" /></SelectTrigger>
+                <SelectTrigger id="campo-supplierbonificationspanel-fornecedor"><SelectValue placeholder="Selecione" /></SelectTrigger>
                 <SelectContent>
                   {fornecedores.map(f => (
                     <SelectItem key={f.id} value={f.id}>{f.nome_fantasia || f.razao_social}</SelectItem>
@@ -203,9 +282,9 @@ export const SupplierBonificationsPanel = () => {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label>Tipo</Label>
+                <Label htmlFor="campo-supplierbonificationspanel-tipo">Tipo</Label>
                 <Select value={form.bonification_type} onValueChange={v => setForm(f => ({ ...f, bonification_type: v }))}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger id="campo-supplierbonificationspanel-tipo"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     {Object.entries(TYPE_LABELS).map(([k, v]) => (
                       <SelectItem key={k} value={k}>{v}</SelectItem>
@@ -214,23 +293,23 @@ export const SupplierBonificationsPanel = () => {
                 </Select>
               </div>
               <div className="space-y-1.5">
-                <Label>Valor (%)</Label>
-                <Input type="number" step="0.1" value={form.value_percent} onChange={e => setForm(f => ({ ...f, value_percent: e.target.value }))} placeholder="Ex: 5.0" />
+                <Label htmlFor="campo-supplierbonificationspanel-valor">Valor (%)</Label>
+                <Input id="campo-supplierbonificationspanel-valor" type="number" step="0.1" value={form.value_percent} onChange={e => setForm(f => ({ ...f, value_percent: e.target.value }))} placeholder="Ex: 5.0" />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label>Início</Label>
-                <Input type="date" value={form.period_start} onChange={e => setForm(f => ({ ...f, period_start: e.target.value }))} />
+                <Label htmlFor="campo-supplierbonificationspanel-inicio">Início</Label>
+                <Input id="campo-supplierbonificationspanel-inicio" type="date" value={form.period_start} onChange={e => setForm(f => ({ ...f, period_start: e.target.value }))} />
               </div>
               <div className="space-y-1.5">
-                <Label>Fim (opcional)</Label>
-                <Input type="date" value={form.period_end} onChange={e => setForm(f => ({ ...f, period_end: e.target.value }))} />
+                <Label htmlFor="campo-supplierbonificationspanel-fim-opcional">Fim (opcional)</Label>
+                <Input id="campo-supplierbonificationspanel-fim-opcional" type="date" value={form.period_end} onChange={e => setForm(f => ({ ...f, period_end: e.target.value }))} />
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label>Motivo</Label>
-              <Textarea value={form.reason} onChange={e => setForm(f => ({ ...f, reason: e.target.value }))} rows={2} placeholder="Ex: Atingiu meta de 95% de pontualidade" />
+              <Label htmlFor="campo-supplierbonificationspanel-motivo">Motivo</Label>
+              <Textarea id="campo-supplierbonificationspanel-motivo" value={form.reason} onChange={e => setForm(f => ({ ...f, reason: e.target.value }))} rows={2} placeholder="Ex: Atingiu meta de 95% de pontualidade" />
             </div>
           </div>
           <DialogFooter>

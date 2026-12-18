@@ -1,9 +1,8 @@
-import { useState } from 'react';
-import { Shield, Ban, ShieldCheck, Monitor, FileText, LogIn, Activity, Key, Settings, Lock, Fingerprint, Globe, KeyRound, Bell, GraduationCap, ShieldBan, MapPin } from 'lucide-react';
-import { MainLayout } from '@/features/layout/components/MainLayout';
+import { Shield, LockKeyhole, Ban, ShieldCheck, Monitor, FileText, LogIn, Activity, Key, Settings, Lock, Fingerprint, Globe, KeyRound, Bell, GraduationCap, ShieldBan, MapPin, ShieldAlert, CalendarClock } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { MFASettings } from '@/components/security/MFASettings';
 import { BlockedIPsPanel } from '@/components/security/BlockedIPsPanel';
 import { IPWhitelistPanel } from '@/components/security/IPWhitelistPanel';
@@ -14,8 +13,10 @@ import { PasswordResetRequestsPanel } from '@/components/security/PasswordResetR
 import { ActiveSessionsPanel } from '@/components/security/ActiveSessionsPanel';
 import { SecurityLogsPanel } from '@/components/security/SecurityLogsPanel';
 import { LoginAttemptsPanel } from '@/components/security/LoginAttemptsPanel';
+import { AccountLockoutsPanel } from '@/components/security/AccountLockoutsPanel';
 import { RateLimitDashboard } from '@/components/security/RateLimitDashboard';
 import { PermissionMatrix } from '@/components/security/PermissionMatrix';
+import { SecretRotationPanel } from '@/components/security/SecretRotationPanel';
 import { PermissionGate } from '@/components/security/PermissionGate';
 import { PasskeyManager } from '@/components/security/PasskeyManager';
 import { NotificationSettingsPanel } from '@/components/notifications/NotificationSettingsPanel';
@@ -44,7 +45,35 @@ const Seguranca = () => {
           </div>
         </div>
 
-        {/* Stats Overview */}
+        {/* Stats Overview — QA J15-03: tres dos quatro numeros vem de queries que
+            rodam com `enabled: !!user && isAdmin` — `security-logs`, `login-attempts`
+            e `blocked-ips` (useSecurityLogs.ts:89,105,120). Para quem nao e admin elas
+            nao rodam e os cards exibiriam zero por falta de permissao, nao por ausencia
+            de incidente. (A quarta, `active-sessions`, roda com `enabled: !!user` —
+            useSecurityLogs.ts:167 — e vale para qualquer usuario; sozinha ela nao
+            sustenta o painel.) Fora do admin o painel nao e mostrado, mas COM aviso: o
+            esperado do cenario e "negado ou tela reduzida com aviso", e some-los em
+            silencio esconde tambem o caso do admin legitimo que perdeu o papel por
+            falha de leitura (useAuth.tsx zera `role` quando `user_roles` falha). As abas
+            de uso pessoal (notificacoes, passkeys, MFA, sessoes, reset, tours) seguem
+            abertas porque /seguranca e o destino de "Meu Perfil" para todo usuario
+            (AppSidebar.tsx:460,481 e UserMenu.tsx:77,81). */}
+        {!isAdmin && (
+          <Alert>
+            <ShieldAlert className="h-4 w-4" />
+            <AlertTitle>Indicadores de segurança ficam com o administrador</AlertTitle>
+            <AlertDescription>
+              As contagens de falhas de login, IPs bloqueados e eventos críticos exigem permissão de
+              administrador. Elas não aparecem aqui porque mostrariam zero por falta de acesso — e zero
+              não significa que não houve incidente. Se você é administrador e está vendo este aviso, a
+              leitura da sua permissão pode ter falhado: recarregue a página e, se continuar, avise o
+              responsável pelo sistema. As abas abaixo (notificações, passkeys, MFA, sessões) são suas e
+              continuam disponíveis.
+            </AlertDescription>
+          </Alert>
+        )}
+
+        {isAdmin && (
         <div className="grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-4">
           <Card>
             <CardContent className="p-3 sm:pt-6 sm:px-4">
@@ -102,6 +131,7 @@ const Seguranca = () => {
             </CardContent>
           </Card>
         </div>
+        )}
 
         {/* Main Content Tabs */}
         <Tabs defaultValue="notifications" className="space-y-6">
@@ -163,9 +193,21 @@ const Seguranca = () => {
               </TabsTrigger>
             </PermissionGate>
             {isAdmin && (
+              <TabsTrigger value="lockouts" className="flex items-center gap-2">
+                <LockKeyhole className="w-4 h-4" />
+                <span className="hidden sm:inline">Contas Bloqueadas</span>
+              </TabsTrigger>
+            )}
+            {isAdmin && (
               <TabsTrigger value="permissions" className="flex items-center gap-2">
                 <Lock className="w-4 h-4" />
                 <span className="hidden sm:inline">Permissões</span>
+              </TabsTrigger>
+            )}
+            {isAdmin && (
+              <TabsTrigger value="secret-rotation" className="flex items-center gap-2">
+                <CalendarClock className="w-4 h-4" />
+                <span className="hidden sm:inline">Segredos</span>
               </TabsTrigger>
             )}
             <TabsTrigger value="tours" className="flex items-center gap-2">
@@ -281,6 +323,11 @@ const Seguranca = () => {
           </TabsContent>
 
           {/* Login Attempts Tab */}
+          {isAdmin && (
+            <TabsContent value="lockouts">
+              <AccountLockoutsPanel />
+            </TabsContent>
+          )}
           <TabsContent value="logins">
             <LoginAttemptsPanel />
           </TabsContent>
@@ -298,6 +345,20 @@ const Seguranca = () => {
           {/* Permissions Matrix Tab */}
           <TabsContent value="permissions">
             <PermissionMatrix />
+          </TabsContent>
+
+          {/* Calendario de rotacao de segredos (nomes e datas, nunca valores) */}
+          <TabsContent value="secret-rotation">
+            {isAdmin ? (
+              <SecretRotationPanel />
+            ) : (
+              <Alert>
+                <AlertTitle>Acesso restrito</AlertTitle>
+                <AlertDescription>
+                  O calendário de rotação de segredos é visível apenas para administradores.
+                </AlertDescription>
+              </Alert>
+            )}
           </TabsContent>
 
 

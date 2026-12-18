@@ -12,7 +12,7 @@
 #
 # USAGE
 # -----
-#   bash scripts/squash-migrations.sh [--cutoff YYYYMMDD[HHMMSS]] [--dry-run] [--help]
+#   bash scripts/squash-migrations.sh [--cutoff YYYYMMDD[HHMMSS]] [--dry-run] [--backup-dir DIR] [--help]
 #
 # ARGUMENTS
 #   --cutoff YYYYMMDD[HHMMSS]
@@ -22,6 +22,9 @@
 #                       before the first Lovable-generated UUID-named file).
 #                       Example: --cutoff 20260101000000
 #   --dry-run           Print what would happen without changing any files.
+#   --backup-dir DIR    Copy every squashed file into DIR before deleting it, so the
+#                       deletion stays reversible outside git. DIR is created if
+#                       missing and must not be the migrations dir or inside it.
 #   --help              Show this message.
 #
 # OUTPUT
@@ -63,6 +66,7 @@ export LC_ALL=C
 # ── Defaults ──────────────────────────────────────────────────────────────────
 CUTOFF=""
 DRY_RUN=false
+BACKUP_DIR=""
 
 # ── Parse args ────────────────────────────────────────────────────────────────
 while [[ $# -gt 0 ]]; do
@@ -74,6 +78,11 @@ while [[ $# -gt 0 ]]; do
       CUTOFF="$2"; shift 2 ;;
     --dry-run)
       DRY_RUN=true; shift ;;
+    --backup-dir)
+      if [[ $# -lt 2 ]]; then
+        echo "ERROR: --backup-dir requires a directory path" >&2; exit 1
+      fi
+      BACKUP_DIR="$2"; shift 2 ;;
     --help|-h)
       # Only the header block (stops at the first non-comment line).
       awk 'NR == 1 { next } !/^#/ { exit } { sub(/^# ?/, ""); print }' "$0"; exit 0 ;;
@@ -104,6 +113,20 @@ if [[ "$DRY_RUN" = false ]]; then
     echo "ERROR: working tree has uncommitted changes. Commit or stash first." >&2
     exit 1
   fi
+fi
+
+if [[ -n "$BACKUP_DIR" ]]; then
+  MIGRATIONS_ABS="$(cd "$MIGRATIONS_DIR" && pwd)"
+  BACKUP_EXISTED=true
+  [[ -d "$BACKUP_DIR" ]] || BACKUP_EXISTED=false
+  mkdir -p "$BACKUP_DIR"
+  BACKUP_DIR="$(cd "$BACKUP_DIR" && pwd)"
+  case "$BACKUP_DIR/" in
+    "$MIGRATIONS_ABS"/*)
+      echo "ERROR: --backup-dir must not be the migrations dir or inside it (it would be committed): $BACKUP_DIR" >&2
+      [[ "$BACKUP_EXISTED" = true ]] || rmdir "$BACKUP_DIR" 2>/dev/null || true
+      exit 1 ;;
+  esac
 fi
 
 # ── List migrations (YYYYMMDDHHMMSS_*.sql only) ───────────────────────────────
@@ -169,6 +192,7 @@ echo "  Cutoff       : $CUTOFF"
 echo "  Files to squash: $COUNT"
 echo "  Output file  : $BASELINE_FILE"
 echo "  Dry-run      : $DRY_RUN"
+echo "  Backup dir   : ${BACKUP_DIR:-<none — originals only recoverable from git>}"
 echo "──────────────────────────────────────────────────────────────"
 
 if [[ "$DRY_RUN" = true ]]; then
@@ -205,7 +229,14 @@ trap 'rm -f "$TMP_FILE"' EXIT
   done
 } > "$TMP_FILE"
 
-# ── Remove originals ──────────────────────────────────────────────────────────
+# ── Back up originals (opt-in) ──────────────────────────────────────────────────────────
+if [[ -n "$BACKUP_DIR" ]]; then
+  for f in "${TO_SQUASH[@]}"; do
+    cp -p "$f" "$BACKUP_DIR/$(basename "$f")"
+  done
+  echo "  Backed up $COUNT file(s) to $BACKUP_DIR"
+fi
+
 for f in "${TO_SQUASH[@]}"; do
   rm "$f"
   echo "  Removed: $(basename "$f")"

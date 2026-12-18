@@ -1,5 +1,6 @@
+import { useState } from "react";
 import {
-  Check, Loader2, CheckCircle2, X, Save, Truck,
+  AlertCircle, Check, Loader2, CheckCircle2, X, Save, Truck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +12,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Separator } from "@/components/ui/separator";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn, formatCurrency } from '@/lib/utils';
-import type { PendingOrder } from "./recebimentoHelpers";
+import { parseQuantidade, type PendingOrder } from "./recebimentoHelpers";
+import { ReceivingChecklistCard } from "./ReceivingChecklistCard";
+import type { ChecklistDraft } from "./recebimentoChecklist";
 
 interface ReceivingFormViewProps {
   order: PendingOrder;
@@ -31,6 +34,18 @@ interface ReceivingFormViewProps {
   isComplete: boolean;
   generateComplementary: boolean;
   onSetGenerateComplementary: (value: boolean) => void;
+  checklist: ChecklistDraft;
+  onSetChecklist: (draft: ChecklistDraft) => void;
+  /** CDs que tem linha de estoque: a entrada de recebimento e lancada em um deles. */
+  locaisEstoque?: string[];
+  /** Produtos do cadastro, para vincular item que ainda nao tem produto no pedido. */
+  produtos?: Array<{ id: string; codigo: string | null; nome: string }>;
+  lancarEstoque?: boolean;
+  onSetLancarEstoque?: (value: boolean) => void;
+  localizacaoEstoque?: string;
+  onSetLocalizacaoEstoque?: (value: string) => void;
+  produtoPorItem?: Record<string, string>;
+  onSetProdutoDoItem?: (itemId: string, produtoId: string) => void;
 }
 
 export function ReceivingFormView({
@@ -38,8 +53,16 @@ export function ReceivingFormView({
   onBack, onSetReceivedQty, onSetItemNotes, onSetGeneralNote, onSave,
   totalOrdered, totalReceived, progress,
   isComplete, generateComplementary, onSetGenerateComplementary,
+  checklist, onSetChecklist,
+  locaisEstoque = [], produtos = [],
+  lancarEstoque = false, onSetLancarEstoque,
+  localizacaoEstoque = "", onSetLocalizacaoEstoque,
+  produtoPorItem = {}, onSetProdutoDoItem,
 }: ReceivingFormViewProps) {
   const isPartial = totalReceived > 0 && !isComplete;
+  // Itens em que o conferente digitou fracao: a coluna e integer, entao a parte
+  // decimal e descartada e ele precisa saber disso antes de salvar.
+  const [fracaoDescartada, setFracaoDescartada] = useState<Record<string, boolean>>({});
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
@@ -93,7 +116,7 @@ export function ReceivingFormView({
 
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2 flex-1">
-                    <Label className="text-xs whitespace-nowrap">Qty Recebida:</Label>
+                    <span className="text-xs whitespace-nowrap">Qty Recebida:</span>
                     <div className="flex items-center gap-1">
                       <Button
                         size="icon"
@@ -110,10 +133,11 @@ export function ReceivingFormView({
                         type="number"
                         min={0}
                         value={received}
-                        onChange={e => onSetReceivedQty(prev => ({
-                          ...prev,
-                          [item.id]: Math.max(0, parseInt(e.target.value, 10) || 0),
-                        }))}
+                        onChange={e => {
+                          const { valor, descartouFracao } = parseQuantidade(e.target.value);
+                          onSetReceivedQty(prev => ({ ...prev, [item.id]: valor }));
+                          setFracaoDescartada(prev => ({ ...prev, [item.id]: descartouFracao }));
+                        }}
                         className="w-16 text-center h-8"
                       />
                       <Button
@@ -143,6 +167,17 @@ export function ReceivingFormView({
                   </Button>
                 </div>
 
+                {fracaoDescartada[item.id] ? (
+                  <p className="flex items-center gap-1 text-xs text-warning">
+                    <AlertCircle className="w-3 h-3" /> A parte decimal foi descartada: a conferência é em unidades inteiras.
+                  </p>
+                ) : null}
+                {received > item.quantidade ? (
+                  <p className="flex items-center gap-1 text-xs text-warning">
+                    <AlertCircle className="w-3 h-3" /> Acima do pedido ({item.quantidade} {item.unidade || "un"}): registre o motivo na observação.
+                  </p>
+                ) : null}
+
                 <Input
                   placeholder="Observação sobre este item..."
                   value={itemNotes[item.id] || ""}
@@ -157,9 +192,90 @@ export function ReceivingFormView({
 
       <Separator />
 
+      <ReceivingChecklistCard
+        pedidoId={order.id}
+        draft={checklist}
+        onChange={onSetChecklist}
+        isOnline={isOnline}
+      />
+
+      {onSetLancarEstoque && (
+        <Card>
+          <CardHeader className="pb-3">
+            <CardTitle className="text-sm flex items-center gap-2">
+              <Truck className="w-4 h-4" /> Entrada no estoque
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="flex items-start gap-3">
+              <Checkbox
+                id="lancar-estoque"
+                checked={lancarEstoque}
+                onCheckedChange={value => onSetLancarEstoque(value === true)}
+                className="mt-0.5"
+              />
+              <Label htmlFor="lancar-estoque" className="text-sm font-normal leading-snug cursor-pointer">
+                Somar as quantidades recebidas no estoque
+                <span className="block text-xs text-muted-foreground">
+                  Sem isso o pedido é dado como recebido e o saldo do CD continua o mesmo.
+                </span>
+              </Label>
+            </div>
+
+            {lancarEstoque && (
+              <>
+                {locaisEstoque.length === 0 ? (
+                  <p className="flex items-center gap-1 text-xs text-warning">
+                    <AlertCircle className="w-3 h-3" /> Nenhum CD com estoque cadastrado: nada será lançado.
+                  </p>
+                ) : (
+                  <div className="space-y-1">
+                    <Label htmlFor="campo-receivingformview-cd" className="text-xs">Centro de distribuição</Label>
+                    <select
+                      id="campo-receivingformview-cd"
+                      className="w-full h-9 px-3 bg-background border border-input rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                      value={localizacaoEstoque}
+                      onChange={e => onSetLocalizacaoEstoque?.(e.target.value)}
+                    >
+                      <option value="">Selecione o CD...</option>
+                      {locaisEstoque.map(local => (
+                        <option key={local} value={local}>{local}</option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                {order.itens
+                  .filter(item => (receivedQty[item.id] || 0) > 0 && !item.produto_id && !produtoPorItem[item.id])
+                  .map(item => (
+                    <div key={item.id} className="space-y-1">
+                      <Label htmlFor={`produto-${item.id}`} className="text-xs">
+                        Produto do estoque para “{item.descricao}”
+                      </Label>
+                      <select
+                        id={`produto-${item.id}`}
+                        className="w-full h-9 px-3 bg-background border border-input rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        value={produtoPorItem[item.id] ?? ""}
+                        onChange={e => onSetProdutoDoItem?.(item.id, e.target.value)}
+                      >
+                        <option value="">Sem vínculo — este item não entra no estoque</option>
+                        {produtos.map(produto => (
+                          <option key={produto.id} value={produto.id}>
+                            {produto.nome}{produto.codigo ? ` (${produto.codigo})` : ""}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  ))}
+              </>
+            )}
+          </CardContent>
+        </Card>
+      )}
+
       <div className="space-y-2">
-        <Label className="text-sm">Observações Gerais</Label>
-        <Textarea
+        <Label htmlFor="campo-receivingformview-observacoes-gerais" className="text-sm">Observações Gerais</Label>
+        <Textarea id="campo-receivingformview-observacoes-gerais"
           value={generalNote}
           onChange={e => onSetGeneralNote(e.target.value)}
           placeholder="Notas sobre a entrega, condição da embalagem, etc."

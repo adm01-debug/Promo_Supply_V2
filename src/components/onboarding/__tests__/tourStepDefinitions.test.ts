@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   dashboardTourSteps,
   cotacaoTourSteps,
@@ -147,5 +149,68 @@ describe('dashboardTourSteps specific', () => {
     expect(positions).toContain('right');
     expect(positions).toContain('bottom');
     expect(positions).toContain('left');
+  });
+});
+
+// ── tour montado nas páginas ──────────────────────────────────────────────────
+
+const raiz = path.resolve(process.cwd());
+const lerFonte = (rel: string) => fs.readFileSync(path.join(raiz, rel), 'utf-8');
+
+const PAGINAS_DOS_TOURS = [
+  {
+    nome: 'cotação',
+    arquivos: ['src/pages/cotacao/Cotacao.tsx'],
+    chave: 'cotacao',
+    passos: cotacaoTourSteps,
+  },
+  {
+    nome: 'fornecedores',
+    arquivos: ['src/pages/fornecedores/Fornecedores.tsx'],
+    chave: 'fornecedores',
+    passos: fornecedorTourSteps,
+  },
+  {
+    nome: 'pedidos',
+    arquivos: ['src/pages/pedidos/Pedidos.tsx'],
+    chave: 'pedidos',
+    passos: pedidosTourSteps,
+  },
+  {
+    nome: 'solicitações',
+    arquivos: ['src/pages/solicitacoes/Solicitacoes.tsx'],
+    chave: 'solicitacoes',
+    passos: solicitacoesTourSteps,
+  },
+];
+
+describe('cada tour é montado na sua página com os alvos que a página realmente renderiza', () => {
+  PAGINAS_DOS_TOURS.forEach(({ nome, arquivos, chave, passos }) => {
+    it(`${nome}: a página usa useOnboardingTour('${chave}') e renderiza o OnboardingTour`, () => {
+      const fonte = arquivos.map(lerFonte).join('\n');
+      expect(fonte).toContain(`useOnboardingTour('${chave}')`);
+      expect(fonte).toContain('<OnboardingTour');
+      expect(fonte).toContain('steps={');
+    });
+
+    it(`${nome}: todo alvo do tour existe como data-tour no código da página ou da casca`, () => {
+      const fonteDasPaginas = PAGINAS_DOS_TOURS.flatMap(p => p.arquivos).map(lerFonte).join('\n');
+      const casca = [
+        'src/features/layout/components/AppSidebar.tsx',
+        'src/features/layout/components/HeaderActions.tsx',
+        'src/features/layout/components/ThemeToggle.tsx',
+        'src/pages/pedidos/PedidosKPIs.tsx',
+        'src/components/compras/ExecutiveDashboard.tsx',
+        'src/components/compras/NovaSolicitacaoModal.tsx',
+      ].map(lerFonte).join('\n');
+      const fonte = `${fonteDasPaginas}\n${casca}`;
+
+      passos.forEach(step => {
+        const alvo = step.target.match(/data-tour='([^']+)'/)?.[1] ?? step.target;
+        expect(fonte, `alvo ausente: ${alvo}`).toMatch(
+          new RegExp(`data-tour="${alvo}"|data-tour='${alvo}'|\\{[^}]*['"]${alvo}['"][^}]*\\}`),
+        );
+      });
+    });
   });
 });

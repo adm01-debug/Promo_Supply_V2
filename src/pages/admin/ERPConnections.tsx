@@ -1,4 +1,4 @@
-﻿import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Table, TableHeader, TableRow, TableHead, TableBody, TableCell } from "@/components/ui/table";
 import {
@@ -11,6 +11,7 @@ import {
   History,
   ExternalLink,
   ArrowRightLeft,
+  Activity,
   Trash2,
   KeyRound,
   FileText,
@@ -23,6 +24,9 @@ import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/features/auth";
 import { cn } from "@/lib/utils";
 import { mensagemDeErroDaEdge } from "@/lib/invokeEdge";
+import { ConnectionStatus, SyncStatus } from "@/components/ui/indicators/MiscIndicators";
+import { HealthCheck } from "@/components/ui/indicators/StepAndHealth";
+import { saudeDasConexoes } from "@/pages/admin/erpSaudeConexoes";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { AlertDialog, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel } from "@/components/ui/alert-dialog";
 import { Input } from "@/components/ui/input";
@@ -30,6 +34,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
 import { useState } from "react";
 import type { Database as SupabaseDatabase } from "@/integrations/supabase/types";
 
@@ -262,23 +267,44 @@ const ERPConnections = () => {
     }
   };
 
+  // `useMutation` nao expoe as variaveis em andamento para a linha; guardar o
+  // id da conexao em curso permite mostrar "Sincronizando..." so nela.
+  const [sincronizandoId, setSincronizandoId] = useState<string | null>(null);
+
   const syncMutation = useMutation({
+    onMutate: ({ connectionId }: { connectionId: string; entity: string }) => {
+      setSincronizandoId(connectionId);
+    },
+    onSettled: () => setSincronizandoId(null),
     mutationFn: async ({ connectionId, entity }: { connectionId: string, entity: string }) => {
       // M-02: tenant agora é resolvido no servidor a partir do JWT (user_tenants).
       const { data, error } = await supabase.functions.invoke('erp-sync', {
         body: { action: 'pull', connectionId, entity },
       });
       if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao iniciar a sincronização."));
+      // A edge devolve `status: 'failed'` com HTTP 422 quando a conexao nao
+      // tem endpoint configurado ou o ERP recusa a chamada. `functions-js` so
+      // falha em nao-2xx, entao o guard abaixo evita toast verde de sucesso
+      // sobre uma sincronizacao que nao importou nada.
+      const resultado = data as { status?: string | null; message?: string | null } | null;
+      if (resultado?.status && !['success', 'ok', 'completed'].includes(resultado.status)) {
+        throw new Error(resultado.message || `Sincronização não executada (status '${resultado.status}').`);
+      }
       return data;
     },
     onSuccess: () => {
-      toast.success("Sincronização iniciada com sucesso");
+      toast.success("Sincronização concluída: registros importados do ERP");
       queryClient.invalidateQueries({ queryKey: ['erp-sync-logs'] });
     },
     onError: (error: Error) => {
       toast.error("Erro ao sincronizar: " + error.message);
     }
   });
+
+  // "degraded" = conexao ligada que esta atrasada: nunca sincronizou ou passou
+  // de 24h. Sem esse corte, uma conexao ativa e parada ha semanas aparecia
+  // "Online" igual a uma que sincronizou ha 5 minutos.
+  const saudeConexoes = saudeDasConexoes(connections);
 
   return (
     <div className="p-6 space-y-6 max-w-7xl mx-auto animate-fade-in">
@@ -289,7 +315,8 @@ const ERPConnections = () => {
             CONECTORES ERP
           </h1>
           <p className="text-muted-foreground mt-1">
-            Integração nativa com SAP S/4HANA, TOTVS (Protheus/Datasul) e Oracle Procurement.
+            Importe produtos, clientes e pedidos de qualquer ERP com endpoint REST/JSON.
+            Cada conexão declara o endpoint e o mapeamento de campos em <code>settings</code>.
           </p>
         </div>
         <Button className="gap-2 bg-primary hover:bg-primary/90" onClick={openCreate}>
@@ -297,16 +324,27 @@ const ERPConnections = () => {
         </Button>
       </div>
 
+      <Alert>
+        <AlertCircle className="h-4 w-4" />
+        <AlertTitle>Como a sincronização funciona</AlertTitle>
+        <AlertDescription>
+          A leitura (pull) consulta o endpoint da entidade na conexão, aplica o mapeamento de
+          campos e grava o resultado em <code>erp_sync_log</code>. Sem endpoint configurado a
+          sincronização falha com a mensagem exata, em vez de reportar sucesso. O envio de dados
+          para o ERP (push) e a execução automática agendada ainda dependem de um adaptador por
+          tipo de ERP — o histórico abaixo mostra o que foi lido de verdade.
+        </AlertDescription>
+      </Alert>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <Card className="lg:col-span-2 shadow-xl border-primary/10">
           <CardHeader className="border-b border-border/50 bg-muted/20">
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle className="text-xl">Conexões Ativas</CardTitle>
-                <CardDescription>Status em tempo real dos seus conectores enterprise.</CardDescription>
+                <CardDescription>Conexões cadastradas e o resultado da última tentativa de sincronização.</CardDescription>
               </div>
               <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">
-                {connections?.length || 0} Integrados
+                {connections?.length || 0} Cadastradas
               </Badge>
             </div>
           </CardHeader>
@@ -353,7 +391,13 @@ const ERPConnections = () => {
                       <Badge variant="secondary" className="text-[10px] uppercase font-bold">{conn.auth_type}</Badge>
                     </TableCell>
                     <TableCell className="text-xs text-muted-foreground">
-                      {conn.last_sync_at ? new Date(conn.last_sync_at).toLocaleString('pt-BR') : 'Nunca'}
+                      {/* A coluna mistura duas informacoes: se a sincronizacao esta
+                          rodando agora e quando foi a ultima bem-sucedida. */}
+                      <SyncStatus
+                        size="sm"
+                        isSyncing={sincronizandoId === conn.id}
+                        lastSynced={conn.last_sync_at ? new Date(conn.last_sync_at) : undefined}
+                      />
                     </TableCell>
                     <TableCell>
                       <button
@@ -361,8 +405,7 @@ const ERPConnections = () => {
                         className="flex items-center gap-2 cursor-pointer select-none"
                         title={conn.is_active ? "Clique para desativar" : "Clique para ativar"}
                       >
-                        <div className={cn("h-2 w-2 rounded-full", conn.is_active ? "bg-success animate-pulse" : "bg-muted")} />
-                        <span className="text-xs font-medium">{conn.is_active ? 'Online' : 'Offline'}</span>
+                        <ConnectionStatus status={conn.is_active ? 'online' : 'offline'} size="sm" />
                       </button>
                     </TableCell>
                     <TableCell className="text-right pr-6 space-x-2">
@@ -391,6 +434,25 @@ const ERPConnections = () => {
         </Card>
 
         <div className="space-y-6">
+          <Card className="shadow-lg">
+            <CardHeader className="border-b border-border/50">
+              <div className="flex items-center gap-2">
+                <Activity className="h-5 w-5 text-primary" />
+                <CardTitle className="text-lg">Saúde das Conexões</CardTitle>
+              </div>
+              <CardDescription>
+                Cada conexão ativa que nunca sincronizou ou passou de 24h sem sync aparece como degradada.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="pt-6">
+              {!connections || connections.length === 0 ? (
+                <p className="text-sm text-muted-foreground text-center py-4">Nenhuma conexão cadastrada.</p>
+              ) : (
+                <HealthCheck items={saudeConexoes} />
+              )}
+            </CardContent>
+          </Card>
+
           <Card className="shadow-lg">
             <CardHeader className="border-b border-border/50">
               <div className="flex items-center gap-2">
@@ -441,7 +503,8 @@ const ERPConnections = () => {
               </div>
               <h3 className="font-bold">Mapeamento Dinâmico</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Configure campos customizados e transformações de dados sem escrever uma linha de código.
+                Guarde o mapeamento de campos de cada conexão. A transformação dos dados só acontecerá
+                quando a integração de ERP existir.
               </p>
               <Button size="sm" className="w-full" onClick={() => {
                 const first = connections?.[0];
@@ -469,9 +532,9 @@ const ERPConnections = () => {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>ERP / Sistema</Label>
+              <Label htmlFor="campo-erpconnections-erp-sistema">ERP / Sistema</Label>
               <Select value={form.erp_type} onValueChange={(v) => setForm({ ...form, erp_type: v })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="campo-erpconnections-erp-sistema"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {ERP_TYPES.map((t) => (
                     <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>
@@ -480,17 +543,17 @@ const ERPConnections = () => {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>URL Base</Label>
-              <Input
+              <Label htmlFor="campo-erpconnections-url-base">URL Base</Label>
+              <Input id="campo-erpconnections-url-base"
                 placeholder="https://erp.empresa.com/api"
                 value={form.base_url}
                 onChange={(e) => setForm({ ...form, base_url: e.target.value })}
               />
             </div>
             <div className="space-y-2">
-              <Label>Protocolo de Autenticação</Label>
+              <Label htmlFor="campo-erpconnections-protocolo-de-autenticacao">Protocolo de Autenticação</Label>
               <Select value={form.auth_type} onValueChange={(v) => setForm({ ...form, auth_type: v })}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectTrigger id="campo-erpconnections-protocolo-de-autenticacao"><SelectValue /></SelectTrigger>
                 <SelectContent>
                   {AUTH_TYPES.map((t) => (
                     <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>
@@ -511,7 +574,7 @@ const ERPConnections = () => {
             <div className="flex items-center justify-between rounded-lg border p-3">
               <div>
                 <p className="text-sm font-medium">Conexão ativa</p>
-                <p className="text-xs text-muted-foreground">Habilita sincronizações automáticas</p>
+                <p className="text-xs text-muted-foreground">Marca a conexão como disponível. Não existe sincronização automática hoje.</p>
               </div>
               <Switch checked={form.is_active} onCheckedChange={(v) => setForm({ ...form, is_active: v })} />
             </div>
@@ -545,25 +608,28 @@ const ERPConnections = () => {
               <FileText className="h-5 w-5 text-primary" />
               Documentação de API
             </DialogTitle>
-            <DialogDescription>Conectores suportados e formato da integração.</DialogDescription>
+            <DialogDescription>Formato previsto da integração — especificação, não recurso em operação.</DialogDescription>
           </DialogHeader>
           <div className="space-y-4 text-sm">
             {ERP_TYPES.map((t) => (
               <div key={t.value} className="rounded-lg border p-4">
                 <p className="font-bold uppercase text-xs mb-2">{t.label}</p>
                 <p className="text-muted-foreground leading-relaxed text-xs">
-                  Autenticação via Basic Auth no endpoint base. Entidades suportadas:
-                  fornecedores (suppliers), ordem de compra (PO) e nota fiscal (invoice).
+                  Leitura (pull) por REST/JSON: configure em <code>settings.endpoints</code> a URL de
+                  cada entidade (fornecedores, ordens de compra, notas fiscais) e em
+                  <code>settings.fields</code> o mapeamento dos campos. O envio (push) ainda não
+                  tem adaptador.
                 </p>
-                <code className="block mt-2 bg-muted/40 rounded p-2 text-[10px] text-primary break-all">
-                  https://host/api/v2/supplier
-                </code>
               </div>
             ))}
             <p className="text-xs text-muted-foreground border-l-2 border-primary/30 pl-3">
-              A sincronização usa payload JSON no contrato <code>ERPSyncContract</code> (action{' '}
-              <code>push | pull | sync_po | sync_supplier | sync_invoice</code>). Credenciais trafegam
-              somente via HTTPS e são armazenadas cifradas.
+              O contrato <code>ERPSyncContract</code> (action{' '}
+              <code>push | pull | sync_po | sync_supplier | sync_invoice</code>) já é validado pela função{' '}
+              <code>erp-sync</code>, que executa a leitura (pull) no endpoint configurado, aplica o
+              mapeamento de campos e grava o resultado no histórico. Sem endpoint, ou em push, a
+              função responde 422 com a mensagem exata — nunca sucesso falso. As credenciais
+              cadastradas são armazenadas cifradas (AES-GCM, PSV2_ENCRYPTION_KEY) e só são
+              decifradas dentro da função no momento da chamada ao ERP.
             </p>
           </div>
           <DialogFooter>
@@ -581,7 +647,7 @@ const ERPConnections = () => {
               <Settings2 className="h-5 w-5 text-primary" />
               Configurar Campos — {settingsConn?.erp_type?.replace('_', ' ').toUpperCase()}
             </DialogTitle>
-            <DialogDescription>Edite o JSON de mapeamento. Salve para aplicar na próxima sincronização.</DialogDescription>
+            <DialogDescription>Edite o JSON de mapeamento. Ele é salvo na conexão, mas só será aplicado quando a integração de ERP existir.</DialogDescription>
           </DialogHeader>
           <Textarea
             className="font-mono text-xs min-h-[300px]"

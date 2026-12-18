@@ -1,8 +1,7 @@
 import { useState, useMemo } from 'react';
 import { formatCurrency, formatCurrencyCompact } from '@/lib/utils';
-import { MainLayout } from '@/features/layout/components/MainLayout';
 import { ModuleErrorBoundary } from '@/features/layout/components/ModuleErrorBoundary';
-import { PageTransition } from '@/components/animations/MotionComponents';
+import { PageTransition } from '@/features/layout/transitions';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -11,11 +10,16 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { Skeleton } from '@/components/ui/skeleton';
+import { toast } from '@/lib/feedbackToast';
 import { useBudgetManagement } from '@/hooks/useBudgetManagement';
 import { useSolicitacoes } from '@/features/solicitacoes';
 import { 
-  Wallet, Plus, TrendingUp, AlertTriangle, CheckCircle2, Trash2, PiggyBank, BarChart3, Loader2, PieChart
+  Wallet, Plus, TrendingUp, AlertTriangle, CheckCircle2, Trash2, Pencil, PiggyBank, BarChart3, Loader2, PieChart
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { 
@@ -36,7 +40,38 @@ const Orcamentos = () => {
   const { budgets, loading, createBudget, updateBudget, deleteBudget, summary } = useBudgetManagement();
   const { costCenters, loadingCostCenters } = useSolicitacoes();
   const [isOpen, setIsOpen] = useState(false);
+  const [budgetParaExcluir, setBudgetParaExcluir] = useState<{ id: string; label: string } | null>(null);
   const [form, setForm] = useState({ cost_center_id: '', centro_custo: '', departamento: '', ano: new Date().getFullYear().toString(), mes: '', valor_total: '' });
+  // Orcamento em edicao (null = dialog fechado). A lista so tinha criar e
+  // excluir: um valor digitado errado so saia do sistema apagando o orcamento
+  // inteiro e perdendo o historico de consumo dele.
+  const [emEdicao, setEmEdicao] = useState<{ id: string; departamento: string; ano: string; mes: string; valor_total: string } | null>(null);
+
+  const abrirEdicao = (b: { id: string; departamento: string | null; ano: number | null; mes: number | null; valor_total: number | string }) =>
+    setEmEdicao({
+      id: b.id,
+      departamento: b.departamento || '',
+      ano: b.ano ? String(b.ano) : String(new Date().getFullYear()),
+      mes: b.mes ? String(b.mes) : '',
+      valor_total: String(Number(b.valor_total) || 0),
+    });
+
+  const salvarEdicao = () => {
+    if (!emEdicao) return;
+    const valor = parseFloat(emEdicao.valor_total.replace(/[^\d,]/g, '').replace(',', '.'));
+    const ano = parseInt(emEdicao.ano, 10);
+    if (isNaN(valor) || isNaN(ano) || !emEdicao.departamento.trim()) {
+      toast.error('Preencha departamento, ano e valor total.');
+      return;
+    }
+    updateBudget.mutate({
+      id: emEdicao.id,
+      departamento: emEdicao.departamento.trim(),
+      ano,
+      mes: emEdicao.mes ? parseInt(emEdicao.mes, 10) : null,
+      valor_total: valor,
+    }, { onSuccess: () => setEmEdicao(null) });
+  };
 
   const handleCreate = () => {
     const valor = parseFloat(form.valor_total.replace(/[^\d,]/g, '').replace(',', '.'));
@@ -46,7 +81,7 @@ const Orcamentos = () => {
       centro_custo: form.centro_custo,
       departamento: form.departamento,
       ano: parseInt(form.ano, 10),
-      mes: form.mes ? parseInt(form.mes, 10) : null,
+      mes: form.mes && form.mes !== 'anual' ? parseInt(form.mes, 10) : null,
       valor_total: valor,
     }, {
       onSuccess: () => {
@@ -108,7 +143,7 @@ const Orcamentos = () => {
               <div className="grid gap-4 py-4">
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Centro de Custo</Label>
+                    <Label htmlFor="campo-orcamentos-centro-de-custo">Centro de Custo</Label>
                     <Select 
                       value={form.cost_center_id} 
                       onValueChange={v => {
@@ -116,7 +151,7 @@ const Orcamentos = () => {
                         setForm(p => ({ ...p, cost_center_id: v, centro_custo: cc?.name || '' }));
                       }}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id="campo-orcamentos-centro-de-custo">
                         <SelectValue placeholder={loadingCostCenters ? "Carregando..." : "Selecione"} />
                       </SelectTrigger>
                       <SelectContent>
@@ -127,27 +162,27 @@ const Orcamentos = () => {
                     </Select>
                   </div>
                   <div>
-                    <Label>Departamento</Label>
-                    <Input value={form.departamento} onChange={e => setForm(p => ({ ...p, departamento: e.target.value }))} placeholder="Marketing" />
+                    <Label htmlFor="campo-orcamentos-departamento-2">Departamento</Label>
+                    <Input id="campo-orcamentos-departamento-2" value={form.departamento} onChange={e => setForm(p => ({ ...p, departamento: e.target.value }))} placeholder="Marketing" />
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-4">
                   <div>
-                    <Label>Ano</Label>
-                    <Input type="number" value={form.ano} onChange={e => setForm(p => ({ ...p, ano: e.target.value }))} />
+                    <Label htmlFor="campo-orcamentos-ano-2">Ano</Label>
+                    <Input id="campo-orcamentos-ano-2" type="number" value={form.ano} onChange={e => setForm(p => ({ ...p, ano: e.target.value }))} />
                   </div>
                   <div>
-                    <Label>Período</Label>
-                    <Select value={form.mes} onValueChange={v => setForm(p => ({ ...p, mes: v }))}>
-                      <SelectTrigger><SelectValue placeholder="Anual" /></SelectTrigger>
+                    <Label htmlFor="campo-orcamentos-periodo-2">Período</Label>
+                    <Select value={form.mes} onValueChange={v => setForm(p => ({ ...p, mes: v === 'anual' ? '' : v }))}>
+                      <SelectTrigger id="campo-orcamentos-periodo-2"><SelectValue placeholder="Anual" /></SelectTrigger>
                       <SelectContent>
                         {meses.map(m => <SelectItem key={m.value || 'anual'} value={m.value || 'anual'}>{m.label}</SelectItem>)}
                       </SelectContent>
                     </Select>
                   </div>
                   <div>
-                    <Label>Valor Total (R$)</Label>
-                    <Input value={form.valor_total} onChange={e => setForm(p => ({ ...p, valor_total: e.target.value }))} placeholder="100.000,00" />
+                    <Label htmlFor="campo-orcamentos-valor-total-r-2">Valor Total (R$)</Label>
+                    <Input id="campo-orcamentos-valor-total-r-2" value={form.valor_total} onChange={e => setForm(p => ({ ...p, valor_total: e.target.value }))} placeholder="100.000,00" />
                   </div>
                 </div>
                 <Button onClick={handleCreate} disabled={createBudget.isPending}>
@@ -197,7 +232,7 @@ const Orcamentos = () => {
                     <XAxis dataKey="name" fontSize={12} tickLine={false} axisLine={false} />
                     <YAxis fontSize={12} tickLine={false} axisLine={false} tickFormatter={(value) => formatCurrencyCompact(value)} />
                     <RechartsTooltip 
-                      formatter={(value: number) => formatCurrency(value)}
+                      formatter={(value) => formatCurrency(Number(value))}
                       contentStyle={{ backgroundColor: 'hsl(var(--card))', borderColor: 'hsl(var(--border))', borderRadius: '8px' }}
                     />
                     <Legend />
@@ -293,8 +328,18 @@ const Orcamentos = () => {
                       <Button
                         size="icon"
                         variant="ghost"
+                        className="text-muted-foreground hover:text-primary"
+                        onClick={() => abrirEdicao(budget)}
+                        aria-label={`Editar orçamento ${budget.centro_custo || budget.departamento}`}
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="ghost"
                         className="text-muted-foreground hover:text-destructive"
-                        onClick={() => deleteBudget.mutate(budget.id)}
+                        aria-label={`Excluir orçamento ${budget.centro_custo || budget.departamento}`}
+                        onClick={() => setBudgetParaExcluir({ id: budget.id, label: budget.centro_custo + ' - ' + mesLabel })}
                       >
                         <Trash2 className="w-4 h-4" />
                       </Button>
@@ -305,6 +350,69 @@ const Orcamentos = () => {
             })}
           </div>
         )}
+
+      <Dialog open={!!emEdicao} onOpenChange={(aberto) => { if (!aberto) setEmEdicao(null); }}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Editar Orçamento</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="campo-orcamentos-departamento">Departamento</Label>
+              <Input id="campo-orcamentos-departamento" value={emEdicao?.departamento || ''} onChange={e => setEmEdicao(p => p && { ...p, departamento: e.target.value })} />
+            </div>
+            <div className="grid grid-cols-3 gap-4">
+              <div>
+                <Label htmlFor="campo-orcamentos-ano">Ano</Label>
+                <Input id="campo-orcamentos-ano" type="number" value={emEdicao?.ano || ''} onChange={e => setEmEdicao(p => p && { ...p, ano: e.target.value })} />
+              </div>
+              <div>
+                <Label htmlFor="campo-orcamentos-periodo">Período</Label>
+                <Select value={emEdicao?.mes || 'anual'} onValueChange={v => setEmEdicao(p => p && { ...p, mes: v === 'anual' ? '' : v })}>
+                  <SelectTrigger id="campo-orcamentos-periodo"><SelectValue placeholder="Anual" /></SelectTrigger>
+                  <SelectContent>
+                    {meses.map(m => <SelectItem key={m.value || 'anual'} value={m.value || 'anual'}>{m.label}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label htmlFor="campo-orcamentos-valor-total-r">Valor Total (R$)</Label>
+                <Input id="campo-orcamentos-valor-total-r" value={emEdicao?.valor_total || ''} onChange={e => setEmEdicao(p => p && { ...p, valor_total: e.target.value })} />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2">
+              <Button variant="outline" onClick={() => setEmEdicao(null)}>Cancelar</Button>
+              <Button onClick={salvarEdicao} disabled={updateBudget.isPending}>
+                {updateBudget.isPending ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : null}
+                Salvar
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <AlertDialog open={!!budgetParaExcluir} onOpenChange={(aberto) => { if (!aberto) setBudgetParaExcluir(null); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir orçamento?</AlertDialogTitle>
+            <AlertDialogDescription>
+              O orçamento {budgetParaExcluir?.label} será apagado e essa ação não pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={() => {
+                if (budgetParaExcluir) deleteBudget.mutate(budgetParaExcluir.id);
+                setBudgetParaExcluir(null);
+              }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       </PageTransition>
       
     </ModuleErrorBoundary>

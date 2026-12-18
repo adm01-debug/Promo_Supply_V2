@@ -69,6 +69,9 @@ Considere os seguintes fatores de risco:
 7. Riscos de mercado
 8. Sustentabilidade e ESG
 
+Use somente os dados recebidos. Campo null ou ausente significa SEM DADO (nota não cadastrada, pontualidade desconhecida):
+não presuma valor, não invente indicadores de mercado e aponte a falta de base como fator de risco.
+
 Responda SEMPRE em JSON válido com a estrutura solicitada.`;
 
     const userPrompt = `Analise o risco do seguinte fornecedor:
@@ -80,7 +83,7 @@ ${JSON.stringify(supplier, null, 2)}
 ${JSON.stringify(purchaseHistory || [], null, 2)}
 
 **Dados de Mercado:**
-${JSON.stringify(marketData || {}, null, 2)}
+${marketData ? JSON.stringify(marketData, null, 2) : "Não informados (sem fonte de indicadores de mercado)."}
 
 Forneça uma análise de risco completa e acionável.`;
 

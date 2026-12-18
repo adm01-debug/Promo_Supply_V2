@@ -1,0 +1,132 @@
+#!/usr/bin/env bash
+# Eventos 22 (triagem.ok / RN-21) e 27 (ocorrencia.aberta / RN-34): prova as migrations
+# 20261215100000 e 20261215103000 em um Postgres DESCARTAVEL (cluster temporario, socket em
+# pasta temporaria, apagado ao fim).
+# Nunca fala com o Supabase de verdade.
+#   bash supabase/tests/sql/triagem_ok.sh
+# Exige os binarios do Postgres (initdb, pg_ctl, psql): /usr/lib/postgresql/<versao>/bin ou PGBIN.
+set -euo pipefail
+AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+RAIZ="$(cd "$AQUI/../../.." && pwd)"
+MIG="$RAIZ/supabase/migrations/20261215100000_triagem_ok_libera_parcela_do_fabricado.sql"
+MIG2="$RAIZ/supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql"
+ROLLBACK2="$RAIZ/supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
+ROLLBACK="$RAIZ/supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parcela_do_fabricado.sql"
+MIG_OC="$RAIZ/supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+MIG_IDS="$RAIZ/supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql"
+ROLLBACK_OC="$RAIZ/supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+
+if [ -z "${PGBIN:-}" ]; then
+  for d in $(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -rV); do
+    [ -x "$d/initdb" ] && { PGBIN="$d"; break; }
+  done
+fi
+[ -x "${PGBIN:-/nao/existe}/initdb" ] || { echo "sem initdb (defina PGBIN)"; exit 2; }
+TMP="$(mktemp -d)"
+trap '"$PGBIN/pg_ctl" -D "$TMP/dados" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$TMP"' EXIT
+
+"$PGBIN/initdb" -D "$TMP/dados" -A trust -U postgres >/dev/null
+"$PGBIN/pg_ctl" -D "$TMP/dados" -o "-c listen_addresses='' -c unix_socket_directories='$TMP'" -w -l "$TMP/log" start >/dev/null
+psql_() { "$PGBIN/psql" -h "$TMP" -U postgres -d postgres -v ON_ERROR_STOP=1 -q "$@"; }
+
+psql_ -f "$AQUI/comprovante_fornecedor.stub.sql"
+psql_ -f "$AQUI/triagem_ok.stub.sql"
+
+# As duas matrizes de transicao saem das migrations REAIS (a ultima definicao vence),
+# nao de copia: prova que a RPC respeita o que o banco de producao aplica.
+: > "$TMP/matrizes.sql"
+for f in $(ls "$RAIZ"/supabase/migrations/*.sql | sort); do
+  for fn in validate_pedido_status_transition validate_pagamento_status_transition; do
+    if grep -q "^CREATE OR REPLACE FUNCTION public\.$fn()" "$f"; then
+      awk -v fn="$fn" '
+        $0 ~ "^CREATE OR REPLACE FUNCTION public\\." fn "\\(\\)" { p = 1 }
+        p { print }
+        p && /^\$function\$;|^\$\$;/ { p = 0 }
+      ' "$f" >> "$TMP/matrizes.sql"
+      printf '\n' >> "$TMP/matrizes.sql"
+    fi
+  done
+done
+grep -q "valid_targets := ARRAY\[\]::text\[\]" "$TMP/matrizes.sql" || { echo "nao extraiu a matriz de pedidos"; exit 2; }
+grep -q "func validate_pedido_status_transition\|FUNCTION public.validate_pedido_status_transition" "$TMP/matrizes.sql" || { echo "matriz de pedidos vazia"; exit 2; }
+grep -q "validate_pagamento_status_transition" "$TMP/matrizes.sql" || { echo "nao extraiu a matriz de pagamentos"; exit 2; }
+cat >> "$TMP/matrizes.sql" <<'SQL'
+DROP TRIGGER IF EXISTS prove_pedido_status ON public.pedidos;
+CREATE TRIGGER prove_pedido_status BEFORE UPDATE ON public.pedidos
+  FOR EACH ROW EXECUTE FUNCTION public.validate_pedido_status_transition();
+DROP TRIGGER IF EXISTS prove_pagamento_status ON public.pagamentos;
+CREATE TRIGGER prove_pagamento_status BEFORE UPDATE ON public.pagamentos
+  FOR EACH ROW EXECUTE FUNCTION public.validate_pagamento_status_transition();
+SQL
+psql_ -f "$TMP/matrizes.sql"
+
+psql_ -f "$MIG"
+psql_ -f "$MIG2"
+echo "--- reaplicando as migrations (idempotencia)"
+psql_ -f "$MIG"
+psql_ -f "$MIG2"
+echo "--- testes"
+psql_ -f "$AQUI/triagem_ok.test.sql"
+echo "--- rollback da correcao (volta o corpo anterior) e prova de que nada foi apagado"
+psql_ -c "INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em)
+          VALUES (gen_random_uuid(), 'triagem.ok', 'estoki', now());" >/dev/null
+psql_ -f "$ROLLBACK2"
+psql_ -c "DO \$\$ BEGIN
+  IF position('v_alvo' in pg_get_functiondef('public.registrar_triagem_ok(uuid,text,timestamptz,jsonb,jsonb)'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'rollback da correcao nao restaurou o corpo anterior';
+  END IF;
+END \$\$;"
+echo "--- rollback da feature (antigo) preserva evento_inbox"
+psql_ -f "$ROLLBACK"
+psql_ -c "DO \$\$ BEGIN
+  IF to_regprocedure('public.registrar_triagem_ok(uuid,text,timestamptz,jsonb,jsonb)') IS NOT NULL THEN
+    RAISE EXCEPTION 'rollback nao removeu a RPC';
+  END IF;
+  IF EXISTS (SELECT 1 FROM information_schema.columns
+              WHERE table_schema = 'public' AND table_name = 'pedidos'
+                AND column_name IN ('triagem_ok_em', 'triagem_resumo')) THEN
+    RAISE EXCEPTION 'rollback nao removeu as colunas';
+  END IF;
+  IF (SELECT count(*) FROM public.evento_inbox WHERE tipo = 'triagem.ok') = 0 THEN
+    RAISE EXCEPTION 'rollback apagou linhas de evento_inbox (regra: nada e apagado)';
+  END IF;
+END \$\$;"
+echo "--- reaplicando tudo depois do rollback"
+psql_ -f "$MIG"
+psql_ -f "$MIG2"
+
+psql_ -f "$MIG_OC"
+echo "--- reaplicando a migration de ocorrencia (idempotencia)"
+psql_ -f "$MIG_OC"
+echo "--- ids nao-uuid recusados sem 22P02 (correcao [28])"
+psql_ -f "$MIG_IDS"
+psql_ -f "$MIG_IDS"
+psql_ -f "$AQUI/ocorrencia_ids_nao_uuid.test.sql"
+echo "--- testes de ocorrencia"
+psql_ -f "$AQUI/ocorrencia_ids_nao_uuid.test.sql"
+psql_ -f "$AQUI/ocorrencia_fornecedor.test.sql"
+echo "--- rollback da ocorrencia e nova aplicacao"
+psql_ -f "$ROLLBACK_OC"
+psql_ -c "DO \$\$ BEGIN
+  IF to_regprocedure('public.registrar_ocorrencia_aberta(uuid,text,timestamptz,jsonb,jsonb)') IS NOT NULL
+     OR to_regprocedure('public.fechar_ocorrencia_fornecedor(uuid,text)') IS NOT NULL THEN
+    RAISE EXCEPTION 'rollback nao removeu as RPCs da ocorrencia';
+  END IF;
+  -- A tabela de ocorrencias NAO e apagada no rollback (histórico de ocorrência real nao se perde);
+  -- o rollback a deixa somente-leitura e remove os gatilhos que mexiam na parcela.
+  IF to_regclass('public.pedido_ocorrencias') IS NULL THEN
+    RAISE EXCEPTION 'rollback apagou o historico de pedido_ocorrencias';
+  END IF;
+  IF to_regclass('public.pagamentos_estorna_retencao') IS NOT NULL
+     OR EXISTS (SELECT 1 FROM pg_trigger WHERE tgname = 'pedido_ocorrencias_segura_parcela') THEN
+    RAISE EXCEPTION 'rollback nao removeu os gatilhos da ocorrencia';
+  END IF;
+  IF to_regprocedure('public.registrar_triagem_ok(uuid,text,timestamptz,jsonb,jsonb)') IS NULL THEN
+    RAISE EXCEPTION 'rollback derrubou a triagem.ok junto';
+  END IF;
+  IF public.ocorrencias_abertas_do_pedido(gen_random_uuid()) <> 0 THEN
+    RAISE EXCEPTION 'rollback nao neutralizou a guarda de ocorrencia';
+  END IF;
+END \$\$;"
+psql_ -f "$MIG_OC"
+echo "triagem.ok + ocorrencia.aberta SQL: OK"

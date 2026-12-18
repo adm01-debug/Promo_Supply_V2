@@ -50,3 +50,21 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# deno.lock e gerado por qualquer `deno test`/`deno check` rodado no repo e nao
+# deve ser versionado: a auditoria forense de 18/11/2026 ja classificou o
+# arquivo como transiente, 9 vezes ("fora da main correto",
+# docs/agentes/auditoria-forense-descartes-261118.md:24). O repo tambem nao fixa
+# a versao do Deno de proposito (main.yml usa a faixa `v2.x` e deno nao esta em
+# .github/toolchain.json); um lockfile parcial, gerado na maquina de quem rodou
+# o teste, contradiz essa escolha.
+deno.lock
+
+# Worktrees que o harness do agente de IA cria para rodar tarefas em paralelo
+# (.claude/worktrees/<run>/). Sao copias completas e transitorias do repo,
+# removidas ao fim da execucao; versiona-las duplicaria a arvore inteira num
+# repo publico. Mesma classe do deno.lock acima: artefato gerado, nao fonte.
+.claude/worktrees/
+
+# artefatos locais do Playwright
+test-results/

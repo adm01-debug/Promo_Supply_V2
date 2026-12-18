@@ -12,6 +12,22 @@ const estado = vi.hoisted(() => ({
   ultimaChamada: undefined as Record<string, unknown> | undefined,
 }));
 
+vi.mock("@/components/onboarding/OnboardingTour", () => ({
+  OnboardingTour: () => null,
+  useOnboardingTour: () => ({
+    isOpen: false,
+    setIsOpen: vi.fn(),
+    complete: vi.fn(),
+    skip: vi.fn(),
+    restart: vi.fn(),
+    isLoading: false,
+    preference: null,
+    isCompleted: false,
+    isSkipped: false,
+  }),
+  pedidosTourSteps: [],
+}));
+
 vi.mock("@/lib/feedbackToast", () => ({
   toast: { success: vi.fn(), info: vi.fn(), error: vi.fn() },
 }));

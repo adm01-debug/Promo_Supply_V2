@@ -36,12 +36,24 @@ export default function SSOConfig() {
 
   const upsertConfigMutation = useMutation({
     mutationFn: async (vars: Record<string, unknown>) => {
+      // QA J13-24: o upsert sem `onConflict` mirava a PK (`id`), que nao vai no
+      // payload -> virava INSERT e batia em `sso_configurations_tenant_id_protocol_key
+      // UNIQUE (tenant_id, protocol)`. A partir da segunda gravacao (switch, blur do
+      // IdP, dominio) a tela so mostrava "Erro ao salvar". O alvo e a chave unica.
+      const protocolo = typeof vars.protocol === 'string' ? vars.protocol : 'saml';
+      // So o primeiro insert precisa de `email_domains` (NOT NULL sem default).
+      // Reenviar a coluna numa atualizacao apagaria os dominios ja cadastrados.
+      const jaTemLinha = (configs ?? []).some((c) => c.protocol === protocolo);
       const { data, error } = await supabase
         .from('sso_configurations')
-        .upsert({
-          tenant_id: tenantId as string,
-          ...vars,
-        } as never);
+        .upsert(
+          {
+            tenant_id: tenantId as string,
+            ...(jaTemLinha ? {} : { email_domains: [] as string[] }),
+            ...vars,
+          } as never,
+          { onConflict: 'tenant_id,protocol' },
+        );
       if (error) throw error;
       return data;
     },
@@ -178,7 +190,7 @@ export default function SSOConfig() {
 
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <Label>Domínios Autorizados</Label>
+                    <span>Domínios Autorizados</span>
                     <Button variant="ghost" size="sm" onClick={() => setIsAddingDomain(true)} className="h-8 text-xs">
                       <Plus className="h-3 w-3 mr-1" /> Adicionar
                     </Button>
@@ -240,7 +252,7 @@ export default function SSOConfig() {
                     </Button>
                     {newScimToken && (
                       <div className="space-y-1">
-                        <Label className="text-xs text-muted-foreground">Token (visivel apenas agora)</Label>
+                        <span className="text-xs text-muted-foreground">Token (visivel apenas agora)</span>
                         <code className="text-xs break-all block p-2 bg-background rounded border">{newScimToken}</code>
                         <Button
                           variant="ghost"

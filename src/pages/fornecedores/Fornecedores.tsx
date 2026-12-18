@@ -1,11 +1,24 @@
 import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import {
+  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription,
+  AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
+import { FornecedorStatusBadge } from "@/components/fornecedores/FornecedorStatusBadge";
+import {
+  ACAO_PARA_STATUS, avisoDeDesbloqueio, destinosDeStatus, exigeConfirmacao,
+  ROTULO_STATUS_FORNECEDOR, STATUS_FILTRO_TODOS, STATUS_FORNECEDOR, statusParaConsulta,
+  type StatusFornecedor,
+} from "./statusFornecedor";
 import { FornecedorModal } from "@/components/compras/FornecedorModal";
+import { HistoricoComprasModal } from "@/components/compras/HistoricoComprasModal";
 import { FornecedorMobileCard } from "@/components/fornecedores/FornecedorMobileCard";
+import { CategoriasDialog } from "@/components/fornecedores/CategoriasDialog";
 import { AISupplierSuggestion } from "@/components/compras/AISupplierSuggestion";
 import { SupplierRiskAnalysis } from "@/components/compras/SupplierRiskAnalysis";
 import { PriceComparator } from "@/components/compras/PriceComparator";
+import { RatingStars } from "@/components/ui/indicators/MiscIndicators";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -29,15 +42,21 @@ import {
   Building2,
   Network,
   ShieldCheck,
-  Zap
+  Zap,
+  Tags,
+  History
 } from "lucide-react";
 import { useFornecedores, useFornecedoresKPIs } from "@/hooks/useFornecedores";
+import { useCategorias } from "@/hooks/useCategorias";
+import { useFornecedorCategoriaIds, useSalvarFornecedorCategorias } from "@/hooks/useFornecedorCategorias";
+import { toast } from "@/lib/feedbackToast";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { ExecutiveMetricCard } from "@/components/compras/executive/ExecutiveMetricCard";
+import { OnboardingTour, useOnboardingTour, fornecedorTourSteps } from "@/components/onboarding/OnboardingTour";
 
 import { 
   type LegacyFornecedor, adaptToLegacy, 
@@ -45,16 +64,24 @@ import {
 } from './fornecedorHelpers';
 
 const Fornecedores = () => {
+  const { isOpen: tourAberto, complete: concluirTour, skip: pularTour } = useOnboardingTour('fornecedores');
   const isMobile = useIsMobile();
   // Deep link: /fornecedores?busca=<nome> (usado pelo menu do chat do
   // fornecedor, que antes tinha item "Ver perfil completo" sem acao nenhuma).
   const [searchParams] = useSearchParams();
   const [search, setSearch] = useState(() => searchParams.get("busca") ?? "");
   const [tipoFilter, setTipoFilter] = useState<string>("todos");
+  // "todos" e o padrao porque a tela NUNCA passou filtro de status: trocar para
+  // 'ativo' esconderia linhas que o usuario ve hoje.
+  const [statusFilter, setStatusFilter] = useState<string>(STATUS_FILTRO_TODOS);
   const [page, setPage] = useState(1);
   const pageSize = 20;
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedFornecedor, setSelectedFornecedor] = useState<LegacyFornecedor | null>(null);
+  // `HistoricoComprasModal` existia desde antes, completo, mas nenhuma tela o abria.
+  const [historicoAberto, setHistoricoAberto] = useState(false);
+  const [fornecedorDoHistorico, setFornecedorDoHistorico] = useState<LegacyFornecedor | null>(null);
+  const [desbloqueioPedido, setDesbloqueioPedido] = useState<{ fornecedor: LegacyFornecedor; destino: StatusFornecedor } | null>(null);
 
   // O rótulo legado da tela não é o valor da coluna: `adaptToLegacy` traduz
   // internacional→IMPORTADORA, local→DISTRIBUIDORA, o resto→FABRICANTE.
@@ -67,12 +94,27 @@ const Fornecedores = () => {
   const { fornecedores: dbFornecedores, totalCount, loading, createFornecedor, updateFornecedor } = useFornecedores({
     search: search || undefined,
     tipo: tipoServidor,
+    status: statusParaConsulta(statusFilter),
     page,
     pageSize,
   });
   const { kpis } = useFornecedoresKPIs();
+  const [categoriasOpen, setCategoriasOpen] = useState(false);
+  const { categorias } = useCategorias();
+  const categoriasAtivas = useMemo(
+    () => categorias.filter((c) => c.ativo !== false).map(({ id, nome }) => ({ id, nome })),
+    [categorias],
+  );
+  const salvarCategoriasDoFornecedor = useSalvarFornecedorCategorias();
+  const { categoriaIds: categoriaIdsDoFornecedor, loading: carregandoVinculos } = useFornecedorCategoriaIds(
+    modalOpen ? selectedFornecedor?.id : null,
+  );
 
-  useEffect(() => { setPage(1); }, [search, tipoFilter]);
+  // Fornecedor existente cujos vinculos nao carregaram: esconde o bloco (e nao grava), senao
+  // salvar mandaria "nenhuma categoria" e apagaria os vinculos que o banco tem.
+  const vinculosIndisponiveis = !!selectedFornecedor && !carregandoVinculos && categoriaIdsDoFornecedor === undefined;
+
+  useEffect(() => { setPage(1); }, [search, tipoFilter, statusFilter]);
 
   const fornecedores = useMemo(() => dbFornecedores.map(adaptToLegacy), [dbFornecedores]);
 
@@ -90,26 +132,44 @@ const Fornecedores = () => {
   };
 
   /**
-   * QA L03: alterna ativo <-> inativo pela acao da linha.
-   * `updateFornecedor` ja devolve `false` quando a RLS barra a gravacao (0
-   * linhas) e mostra o toast de erro, entao aqui nao se repete a mensagem.
+   * Grava o status escolhido no menu (os 4 valores do CHECK, nao mais um
+   * alterna ativo/inativo). `updateFornecedor` ja devolve `false` quando a RLS
+   * barra a gravacao (0 linhas) e mostra o toast de erro, entao aqui nao se
+   * repete a mensagem.
    */
-  const handleAlternarStatus = async (fornecedor: LegacyFornecedor) => {
+  const gravarStatus = async (fornecedor: LegacyFornecedor, destino: StatusFornecedor) => {
     setAlternandoId(fornecedor.id);
     try {
-      await updateFornecedor(fornecedor.id, {
-        status: fornecedor.status === 'ativo' ? 'inativo' : 'ativo',
-      });
+      await updateFornecedor(fornecedor.id, { status: destino });
     } finally {
       setAlternandoId(null);
     }
   };
 
-  const handleSaveFornecedor = async (data: Partial<LegacyFornecedor>) => {
+  /** Tirar o bloqueio passa por confirmacao; o resto grava direto. */
+  const handleMudarStatus = async (fornecedor: LegacyFornecedor, destino: StatusFornecedor) => {
+    if (exigeConfirmacao(fornecedor.status, destino)) {
+      setDesbloqueioPedido({ fornecedor, destino });
+      return;
+    }
+    await gravarStatus(fornecedor, destino);
+  };
+
+  const confirmarDesbloqueio = async () => {
+    if (!desbloqueioPedido) return;
+    const { fornecedor, destino } = desbloqueioPedido;
+    setDesbloqueioPedido(null);
+    await gravarStatus(fornecedor, destino);
+  };
+
+  const handleSaveFornecedor = async (data: Partial<LegacyFornecedor>, categoriaIds?: string[]) => {
+    // `createFornecedor` devolve o registro (ou null) e `updateFornecedor` devolve boolean;
+    // os dois ja avisam o erro do cadastro, entao so grava o vinculo se o cadastro passou.
+    let fornecedorId: string | null = null;
     if (selectedFornecedor) {
       const dbRecord = dbFornecedores.find(f => f.id === selectedFornecedor.id);
       if (dbRecord) {
-        await updateFornecedor(dbRecord.id, {
+        const ok = await updateFornecedor(dbRecord.id, {
           razao_social: data.razao_social || dbRecord.razao_social,
           nome_fantasia: data.nome_fantasia,
           cnpj: data.cnpj,
@@ -119,9 +179,10 @@ const Fornecedores = () => {
                 data.tipo === 'DISTRIBUIDORA' ? 'local' : 'nacional',
           segmento: data.ramos?.[0],
         });
+        if (ok) fornecedorId = dbRecord.id;
       }
     } else {
-      await createFornecedor({
+      const criado = await createFornecedor({
         razao_social: data.razao_social || 'Novo Fornecedor',
         nome_fantasia: data.nome_fantasia,
         cnpj: data.cnpj,
@@ -131,6 +192,17 @@ const Fornecedores = () => {
               data.tipo === 'DISTRIBUIDORA' ? 'local' : 'nacional',
         segmento: data.ramos?.[0],
       });
+      fornecedorId = criado?.id ?? null;
+    }
+    if (fornecedorId && categoriaIds) {
+      try {
+        await salvarCategoriasDoFornecedor(fornecedorId, categoriaIds);
+      } catch (err: unknown) {
+        toast.error(
+          'Fornecedor salvo, mas as categorias não foram gravadas: ' +
+            (err instanceof Error ? err.message : 'erro desconhecido'),
+        );
+      }
     }
     setModalOpen(false);
   };
@@ -148,7 +220,7 @@ const Fornecedores = () => {
     <ModuleErrorBoundary module="fornecedores">
       <ElitePageWrapper>
         <div className="space-y-10 pb-20">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8" data-tour="fornecedor-header">
             <div className="flex items-center gap-5">
               <div className="w-16 h-16 bg-emerald-500/10 rounded-[2rem] flex items-center justify-center text-emerald-400 shadow-inner">
                 <Network className="w-8 h-8" />
@@ -164,13 +236,16 @@ const Fornecedores = () => {
 
             <div className="flex items-center gap-3">
               <AISupplierSuggestion />
+              <Button variant="outline" onClick={() => setCategoriasOpen(true)} className="h-11 px-6 rounded-xl font-black text-[10px] tracking-widest uppercase">
+                <Tags className="w-4 h-4 mr-2" /> Categorias
+              </Button>
               <EliteButton onClick={() => handleOpenModal()} className="h-11 px-8 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none shadow-lg shadow-violet-500/20 font-black text-[10px] tracking-widest uppercase">
                 <Plus className="w-4 h-4 mr-2" /> NOVO PARCEIRO
               </EliteButton>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6" data-tour="fornecedor-kpis">
             <ExecutiveMetricCard
               title="Total de Fornecedores"
               value={kpis.total}
@@ -197,13 +272,14 @@ const Fornecedores = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             className="bg-white/[0.02] p-8 rounded-[2.5rem] border border-white/5 backdrop-blur-2xl shadow-2xl"
+            data-tour="fornecedor-filtros"
           >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               <div className="md:col-span-2 relative group">
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Descoberta de Parceiros</Label>
+                <Label htmlFor="campo-fornecedores-descoberta-de-parceiros" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Descoberta de Parceiros</Label>
                 <div className="relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-600 group-focus-within:text-emerald-400 transition-colors" />
-                  <Input 
+                  <Input id="campo-fornecedores-descoberta-de-parceiros" 
                     placeholder="Buscar por nome, CNPJ ou segmento..." 
                     value={search} 
                     onChange={(e) => setSearch(e.target.value)} 
@@ -213,9 +289,9 @@ const Fornecedores = () => {
               </div>
               
               <div>
-                <Label className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Categoria de Suprimentos</Label>
+                <Label htmlFor="campo-fornecedores-categoria-de-suprimentos" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Categoria de Suprimentos</Label>
                 <Select value={tipoFilter} onValueChange={setTipoFilter}>
-                  <SelectTrigger className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
+                  <SelectTrigger id="campo-fornecedores-categoria-de-suprimentos" className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
                     <div className="flex items-center gap-2">
                       <Filter className="w-4 h-4 text-emerald-400" />
                       <SelectValue placeholder="Tipo de Empresa" />
@@ -230,6 +306,24 @@ const Fornecedores = () => {
                 </Select>
               </div>
 
+              <div>
+                <Label htmlFor="campo-fornecedores-status" className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Status</Label>
+                <Select value={statusFilter} onValueChange={setStatusFilter}>
+                  <SelectTrigger id="campo-fornecedores-status" className="bg-white/[0.03] h-12 border-white/10 rounded-xl text-zinc-200 font-bold">
+                    <div className="flex items-center gap-2">
+                      <Filter className="w-4 h-4 text-emerald-400" />
+                      <SelectValue placeholder="Status" />
+                    </div>
+                  </SelectTrigger>
+                  <SelectContent className="bg-[#0a0a0f] border-white/10 backdrop-blur-3xl rounded-2xl">
+                    <SelectItem value={STATUS_FILTRO_TODOS} className="text-xs font-bold py-2.5">Todos os status</SelectItem>
+                    {STATUS_FORNECEDOR.map((s) => (
+                      <SelectItem key={s} value={s} className="text-xs font-bold py-2.5">{ROTULO_STATUS_FORNECEDOR[s]}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
               <div className="flex items-end gap-3">
                 <SupplierRiskAnalysis />
                 <PriceComparator />
@@ -237,7 +331,7 @@ const Fornecedores = () => {
             </div>
           </motion.div>
 
-          <Card className="rounded-[2.5rem] border-white/5 bg-white/[0.03] backdrop-blur-3xl overflow-hidden shadow-2xl">
+          <Card className="rounded-[2.5rem] border-white/5 bg-white/[0.03] backdrop-blur-3xl overflow-hidden shadow-2xl" data-tour="fornecedor-tabela">
             <CardContent className="p-0">
               {isMobile ? (
                 <div className="p-5 space-y-5">
@@ -257,6 +351,7 @@ const Fornecedores = () => {
                     <TableRow className="hover:bg-transparent border-white/5">
                       <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 py-6 pl-10">Entidade / Razão Social</TableHead>
                       <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">Tipo de Operação</TableHead>
+                      <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 text-center">Status</TableHead>
                       <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 text-center">Rating de Confiança</TableHead>
                       <TableHead className="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 text-center">Integrações</TableHead>
                       <TableHead className="w-20 pr-10"></TableHead>
@@ -290,10 +385,15 @@ const Fornecedores = () => {
                             </Badge>
                           </TableCell>
                           <TableCell className="text-center">
-                             <div className="flex items-center justify-center gap-1">
-                               {[...Array(5)].map((_, i) => (
-                                 <Star key={i} className={cn("w-3.5 h-3.5 transition-all", i < fornecedor.rating ? "text-amber-400 fill-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]" : "text-white/5")} />
-                               ))}
+                            <FornecedorStatusBadge status={fornecedor.status} />
+                          </TableCell>
+                          <TableCell className="text-center">
+                             {/* O `Math.round` do adaptador apagava a fração — 4.1 virava 4 e
+                                 4.7 virava 5, justo os dois limites que o cartão mobile usa
+                                 para escolher a cor. `RatingStars` mostra o número exato ao
+                                 lado das estrelas, como o cartão já fazia. */}
+                             <div className="flex items-center justify-center">
+                               <RatingStars rating={fornecedor.rating} showValue size="sm" />
                              </div>
                           </TableCell>
                           <TableCell className="text-center">
@@ -323,23 +423,31 @@ const Fornecedores = () => {
                                    </Button>
                                  </DropdownMenuTrigger>
                                  <DropdownMenuContent align="end" className="w-52">
+                                   <DropdownMenuItem
+                                     onClick={() => {
+                                       setFornecedorDoHistorico(fornecedor);
+                                       setHistoricoAberto(true);
+                                     }}
+                                   >
+                                     <History className="w-3.5 h-3.5 mr-2" /> Histórico de compras
+                                   </DropdownMenuItem>
                                    <DropdownMenuItem onClick={() => handleOpenModal(fornecedor)}>
                                      <Pencil className="w-3.5 h-3.5 mr-2" /> Editar cadastro
                                    </DropdownMenuItem>
-                                   <DropdownMenuItem
-                                     onClick={() => handleAlternarStatus(fornecedor)}
-                                     disabled={alternandoId === fornecedor.id}
-                                   >
-                                     {fornecedor.status === 'ativo' ? (
-                                       <>
-                                         <Ban className="w-3.5 h-3.5 mr-2" /> Desativar fornecedor
-                                       </>
-                                     ) : (
-                                       <>
-                                         <CheckCircle2 className="w-3.5 h-3.5 mr-2" /> Ativar fornecedor
-                                       </>
-                                     )}
-                                   </DropdownMenuItem>
+                                   {/* Um item por destino do CHECK: antes o menu so
+                                       alternava ativo/inativo, entao um fornecedor
+                                       BLOQUEADO virava 'ativo' num clique e nao havia
+                                       como bloquear ou marcar como pendente pela tela. */}
+                                   {destinosDeStatus(fornecedor.status).map((destino) => (
+                                     <DropdownMenuItem
+                                       key={destino}
+                                       onClick={() => { void handleMudarStatus(fornecedor, destino); }}
+                                       disabled={alternandoId === fornecedor.id}
+                                     >
+                                       {destino === 'ativo' ? <CheckCircle2 className="w-3.5 h-3.5 mr-2" /> : <Ban className="w-3.5 h-3.5 mr-2" />}
+                                       {ACAO_PARA_STATUS[destino]}
+                                     </DropdownMenuItem>
+                                   ))}
                                  </DropdownMenuContent>
                                </DropdownMenu>
                              </div>
@@ -387,6 +495,42 @@ const Fornecedores = () => {
         onOpenChange={setModalOpen} 
         fornecedor={selectedFornecedor}
         onSave={handleSaveFornecedor}
+        categorias={vinculosIndisponiveis ? undefined : categoriasAtivas}
+        categoriaIdsIniciais={categoriaIdsDoFornecedor}
+        categoriasCarregando={carregandoVinculos}
+      />
+      <AlertDialog
+        open={desbloqueioPedido !== null}
+        onOpenChange={(aberto) => { if (!aberto) setDesbloqueioPedido(null); }}
+      >
+        <AlertDialogContent data-testid="confirmacao-desbloqueio">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Tirar o bloqueio deste fornecedor?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {desbloqueioPedido
+                ? avisoDeDesbloqueio(desbloqueioPedido.fornecedor.razaoSocial, desbloqueioPedido.destino)
+                : ''}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction onClick={(e) => { e.preventDefault(); void confirmarDesbloqueio(); }}>
+              {desbloqueioPedido ? ROTULO_STATUS_FORNECEDOR[desbloqueioPedido.destino] : ''}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      <CategoriasDialog open={categoriasOpen} onOpenChange={setCategoriasOpen} />
+      <HistoricoComprasModal
+        open={historicoAberto}
+        onOpenChange={setHistoricoAberto}
+        fornecedor={fornecedorDoHistorico}
+      />
+      <OnboardingTour
+        steps={fornecedorTourSteps}
+        isOpen={tourAberto}
+        onComplete={concluirTour}
+        onSkip={pularTour}
       />
     </ModuleErrorBoundary>
   );

@@ -58,6 +58,9 @@ const RecebimentoOffline = lazy(() => import("@/pages/recebimento/RecebimentoOff
 const AdminTelemetria = lazy(() => import("@/pages/admin-telemetria/AdminTelemetria"));
 const DependencyHealth = lazy(() => import("@/pages/admin/DependencyHealth"));
 const SSOConfig = lazy(() => import("@/pages/admin/SSOConfig"));
+const Usuarios = lazy(() => import("@/pages/admin/Usuarios"));
+const MeuPerfil = lazy(() => import("@/pages/perfil/MeuPerfil"));
+const ScimProvisioningLog = lazy(() => import("@/pages/admin/ScimProvisioningLog"));
 const Sourcing = lazy(() => import("@/pages/sourcing/Sourcing"));
 const PunchOutCatalogs = lazy(() => import("@/pages/admin/PunchOutCatalogs"));
 const ERPConnections = lazy(() => import("@/pages/admin/ERPConnections"));
@@ -73,11 +76,16 @@ const DeveloperDocs = lazy(() => import("@/pages/admin/DeveloperDocs"));
 const StorageMigration = lazy(() => import("@/pages/admin/StorageMigration"));
 const HealthDashboard = lazy(() => import("@/pages/admin/HealthDashboard"));
 const AlertDetail = lazy(() => import("@/pages/admin/AlertDetail"));
+const CambioCotacoes = lazy(() => import("@/pages/admin/CambioCotacoes"));
 
+const Legal = lazy(() => import("@/pages/legal/Legal"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 /** Harness dev-only usado pelos testes E2E do painel de rede XBZ. */
 const XbzNetworkPanelHarness = lazy(() => import("@/pages/dev/XbzNetworkPanelHarness"));
+const VisualComparadorChartsHarness = lazy(
+  () => import("@/components/compras/visual-comparador/VisualComparadorChartsHarness"),
+);
 
 // QA-016/017: as constantes de papel por rota vivem em `papeisPorRota.ts`, para
 // o menu lateral ler a MESMA lista em vez de repetir a decisao a mao.
@@ -98,6 +106,17 @@ export const AnimatedRoutes = () => {
           <Route path="/auth/nova-senha" element={
             <Suspense fallback={<PageLoader />}>
               <NovaSenha />
+            </Suspense>
+          } />
+          <Route path="/termos" element={
+            <Suspense fallback={<PageLoader />}>
+              <Legal />
+            </Suspense>
+          } />
+
+          <Route path="/privacidade" element={
+            <Suspense fallback={<PageLoader />}>
+              <Legal />
             </Suspense>
           } />
 
@@ -144,7 +163,10 @@ export const AnimatedRoutes = () => {
             <Route path="/recebimento" element={<ProtectedRoute requiredRole={ROLES_ORDEM}><ModuleErrorBoundary module="pedidos"><RouteSkeleton variant="form"><RecebimentoOffline /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/telemetria" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="dashboard"><AdminTelemetria /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/dependency-health" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="dashboard"><DependencyHealth /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
+            <Route path="/admin/usuarios" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="table"><Usuarios /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
+            <Route path="/perfil" element={<ModuleErrorBoundary module="default"><RouteSkeleton variant="form"><MeuPerfil /></RouteSkeleton></ModuleErrorBoundary>} />
             <Route path="/admin/sso" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="form"><SSOConfig /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
+            <Route path="/admin/scim-log" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="table"><ScimProvisioningLog /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/punchout" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="table"><PunchOutCatalogs /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/erp" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="table"><ERPConnections /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/fiscal" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="dashboard"><FiscalDashboard /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
@@ -154,6 +176,7 @@ export const AnimatedRoutes = () => {
             <Route path="/admin/storage-migration" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="dashboard"><StorageMigration /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/health" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="dashboard"><HealthDashboard /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/admin/health/alerts/:id" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="dashboard"><AlertDetail /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
+            <Route path="/admin/cambio" element={<ProtectedRoute requiredRole="admin"><ModuleErrorBoundary module="default"><RouteSkeleton variant="table"><CambioCotacoes /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
 
             <Route path="/portal-fornecedor" element={<ProtectedRoute requiredRole={['supplier', 'admin']}><ModuleErrorBoundary module="fornecedores"><RouteSkeleton variant="dashboard"><PortalFornecedor /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/configuracoes-centro-custo" element={<ModuleErrorBoundary module="default"><RouteSkeleton variant="form"><ConfiguracoesCentroCusto /></RouteSkeleton></ModuleErrorBoundary>} />
@@ -163,6 +186,14 @@ export const AnimatedRoutes = () => {
             <Route path="/__dev/xbz-network-panel" element={
               <Suspense fallback={<PageLoader />}>
                 <XbzNetworkPanelHarness />
+              </Suspense>
+            } />
+          ) : null}
+
+          {import.meta.env.DEV ? (
+            <Route path="/__dev/visual-comparador" element={
+              <Suspense fallback={<PageLoader />}>
+                <VisualComparadorChartsHarness />
               </Suspense>
             } />
           ) : null}

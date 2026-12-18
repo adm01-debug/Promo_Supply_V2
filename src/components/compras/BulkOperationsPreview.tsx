@@ -273,7 +273,7 @@ export function BulkOperationsPreview({
             <EntityIcon className={cn("w-5 h-5", config.color)} />
             Operações em Massa - {config.label}
           </DialogTitle>
-          <DialogDescription>
+          <DialogDescription id="dialog-desc">
             {selectedItems.length} item(ns) selecionado(s) • {affectedItems.length} serão afetado(s)
           </DialogDescription>
         </DialogHeader>

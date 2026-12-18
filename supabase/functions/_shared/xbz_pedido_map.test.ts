@@ -87,6 +87,37 @@ Deno.test("mapPedido: lê os nomes reais do consultaPedidos (80 campos)", () => 
   assertEquals(row.last_synced_at, "2026-11-21T00:00:00.000Z");
 });
 
+Deno.test("mapPedido: campos de retirada vao para coluna propria", () => {
+  const row = mapPedido(TENANT, LINHA_PENDENTE, "2026-11-21T00:00:00.000Z");
+  assertEquals(row.status_retirada, 1);
+  assertEquals(row.pronto_para_retirada, false);
+  // expedicaoAgendamentoId 0 e a sentinela de "sem agendamento" da XBZ.
+  assertEquals(row.expedicao_agendamento_id, null);
+  assertEquals(row.status_data, "2026-11-19T10:12:00.000Z");
+});
+
+Deno.test("mapPedido: retirada agendada e pronto=true sobrevivem; ausente nao vira false", () => {
+  const agendado = mapPedido(TENANT, {
+    ...LINHA_PENDENTE,
+    statusRetirada: 3,
+    prontoParaRetirada: true,
+    expedicaoAgendamentoId: 48219,
+  });
+  assertEquals(agendado.status_retirada, 3);
+  assertEquals(agendado.pronto_para_retirada, true);
+  assertEquals(agendado.expedicao_agendamento_id, 48219);
+
+  const semCampos = { ...LINHA_PENDENTE } as Record<string, unknown>;
+  delete semCampos.prontoParaRetirada;
+  delete semCampos.statusRetirada;
+  delete semCampos.statusData;
+  const vazio = mapPedido(TENANT, semCampos);
+  // ausente != "nao esta pronto": precisa ficar null, nao false.
+  assertEquals(vazio.pronto_para_retirada, null);
+  assertEquals(vazio.status_retirada, null);
+  assertEquals(vazio.status_data, null);
+});
+
 Deno.test("mapPedido: `pago` boolean manda; fallback por idLoteDebitoStatus quando ausente", () => {
   const pagoBool = mapPedido(TENANT, {
     ...LINHA_PENDENTE,

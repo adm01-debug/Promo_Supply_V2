@@ -59,8 +59,8 @@ const App = () => {
 
   return (
     <AuthProvider>
-      <div className="min-h-screen">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+      <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+        <div className="min-h-screen">
           <PersistGate>
             <AccessibilityProvider>
               <TooltipProvider>
@@ -80,8 +80,8 @@ const App = () => {
               </TooltipProvider>
             </AccessibilityProvider>
           </PersistGate>
-        </ThemeProvider>
-      </div>
+        </div>
+      </ThemeProvider>
     </AuthProvider>
   );
 };

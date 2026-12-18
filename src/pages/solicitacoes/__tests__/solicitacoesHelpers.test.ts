@@ -80,6 +80,32 @@ describe('adaptToLegacyFormat', () => {
     expect(result.id).toBe('test-id');
   });
 
+  it('leva a origem, o SKU e as referencias externas para o cartao', () => {
+    const result = adaptToLegacyFormat(
+      makeSolicitacao({
+        origem_sistema: 'promo_champions',
+        produto_sku: 'GIFT-123',
+        champions_pedido_id: 'ped-9',
+        champions_item_id: 'item-7',
+        external_ref: 'item-7',
+      } as Partial<Solicitacao>),
+    );
+    expect(result.origemSistema).toBe('promo_champions');
+    expect(result.produtoSku).toBe('GIFT-123');
+    expect(result.referenciasExternas?.map((r) => r.chave)).toEqual([
+      'produto_sku',
+      'champions_pedido_id',
+      'champions_item_id',
+    ]);
+  });
+
+  it('solicitacao manual nao inventa origem nem referencia', () => {
+    const result = adaptToLegacyFormat(makeSolicitacao());
+    expect(result.origemSistema).toBeNull();
+    expect(result.produtoSku).toBeNull();
+    expect(result.referenciasExternas).toEqual([]);
+  });
+
   it('uses numero as itemNumber', () => {
     const result = adaptToLegacyFormat(makeSolicitacao({ numero: 'SOL-999' }));
     expect(result.itemNumber).toBe('SOL-999');

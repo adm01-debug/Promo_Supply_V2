@@ -140,15 +140,26 @@ export function useFornecedores(filters?: FornecedorFilters) {
       return null;
     }
 
-        // CNPJ e UNIQUE global no banco (fornecedores_cnpj_key nao inclui a empresa):
-        // o duplicado desta empresa da para pegar antes do insert; o de outra empresa
-        // a RLS esconde, e esse caso cai no 23505 traduzido no catch.
+        // QA J9-04: o comentario anterior aqui afirmava duas coisas que NAO valem mais.
+        // (1) Nao existe UNIQUE global de CNPJ: `pg_constraint` sobre
+        // `public.fornecedores` nao tem `fornecedores_cnpj_key`, e os unicos indices
+        // unicos sao `fornecedores_pkey`, `uq_fornecedores_tenant_cnpj (tenant_id, cnpj)
+        // WHERE cnpj IS NOT NULL` e `uq_fornecedores_tenant_codigo`. Ou seja, o mesmo
+        // CNPJ PODE existir em duas empresas do grupo -- e isso e legitimo.
+        // (2) A RLS nao esconde a empresa irma: as tres policies de `fornecedores` sao
+        // por GRUPO (`tenant_in_my_group(tenant_id)`).
+        //
+        // Com isso, a checagem sem filtro de empresa fazia duas coisas erradas ao mesmo
+        // tempo: VAZAVA a razao social do fornecedor de outra empresa do grupo na
+        // mensagem de erro, e BLOQUEAVA um cadastro que o banco aceita. O pre-check
+        // passa a usar o mesmo recorte do indice unico: (tenant_id, cnpj).
         const cnpjDigitos = somenteDigitos(input.cnpj);
-        if (cnpjDigitos) {
+        if (cnpjDigitos && tenantId) {
           const { data: cnpjExistente, error: erroChecagem } = await supabase
             .from('fornecedores')
             .select('id, razao_social')
             .eq('cnpj', cnpjDigitos)
+            .eq('tenant_id', tenantId)
             .maybeSingle();
           if (erroChecagem) {
             logger.warn('Nao foi possivel checar CNPJ duplicado antes do insert', { error: erroChecagem });
@@ -194,6 +205,16 @@ export function useFornecedores(filters?: FornecedorFilters) {
         .single();
 
       if (error) {
+        // O trigger `trg_fornecedores_recusa_cadastro_manual` recusa INSERT com
+        // CNPJ quando o fornecedor ja e cadastro do Singu V2 (fonte da verdade).
+        const mensagem = `${error.message ?? ''} ${error.details ?? ''}`;
+        if (mensagem.includes('cadastrado no Singu')) {
+          logger.warn('Cadastro manual bloqueado: fornecedor e do Singu', { input });
+          toast.error(
+            'Fornecedor e cadastrado no Singu V2 e sincronizado automaticamente. Selecione o fornecedor existente ou cadastre-o no Singu.',
+          );
+          return null;
+        }
         logger.error('Erro ao inserir fornecedor no banco', { error, input });
         throw error;
       }
@@ -238,7 +259,7 @@ export function useFornecedores(filters?: FornecedorFilters) {
     } catch (err: unknown) {
       const errorMessage = err instanceof Error ? err.message : 'Erro desconhecido';
       logger.error('Erro fatal ao atualizar fornecedor', { error: errorMessage, id });
-      toast.error('Erro ao atualizar: ' + errorMessage);
+      toast.error(mensagemDuplicidadeFornecedor(err) ?? 'Erro ao atualizar: ' + errorMessage);
       return false;
     }
   }, [queryClient]);
@@ -248,16 +269,20 @@ export function useFornecedores(filters?: FornecedorFilters) {
     try {
       logger.info('Excluindo fornecedor', { id });
 
-      // Credito, pagamento e pedido sao historico e dinheiro: a FK de
-      // creditos_fornecedor esta em CASCADE e apagaria o saldo junto com o
-      // fornecedor, entao a exclusao e recusada enquanto houver dependente.
-      const [creditos, pagamentos, pedidos] = await Promise.all([
+      // Credito, pagamento e pedido sao historico e dinheiro (FKs RESTRICT/NO
+      // ACTION no banco); documentos e historico de qualificacao sao o dossie de
+      // compliance (RESTRICT desde 20261207330000). A exclusao e recusada
+      // enquanto houver dependente, com o motivo na tela em vez de erro cru de FK.
+      const [creditos, pagamentos, pedidos, documentos, qualificacoes] = await Promise.all([
         supabase.from('creditos_fornecedor').select('id', { count: 'exact', head: true }).eq('fornecedor_id', id),
         supabase.from('pagamentos').select('id', { count: 'exact', head: true }).eq('fornecedor_id', id),
         supabase.from('pedidos').select('id', { count: 'exact', head: true }).eq('fornecedor_id', id),
+        supabase.from('supplier_documents').select('id', { count: 'exact', head: true }).eq('fornecedor_id', id),
+        supabase.from('qualification_history').select('id', { count: 'exact', head: true }).eq('fornecedor_id', id),
       ]);
 
-      const erroContagem = creditos.error ?? pagamentos.error ?? pedidos.error;
+      const erroContagem =
+        creditos.error ?? pagamentos.error ?? pedidos.error ?? documentos.error ?? qualificacoes.error;
       if (erroContagem) {
         logger.error('Nao foi possivel conferir dependencias do fornecedor', { error: erroContagem, id });
         toast.error('Nao foi possivel conferir o historico do fornecedor. Exclusao cancelada.');
@@ -268,6 +293,8 @@ export function useFornecedores(filters?: FornecedorFilters) {
         { rotulo: 'credito(s) de fornecedor', total: creditos.count ?? 0 },
         { rotulo: 'pagamento(s)', total: pagamentos.count ?? 0 },
         { rotulo: 'pedido(s)', total: pedidos.count ?? 0 },
+        { rotulo: 'documento(s) de compliance', total: documentos.count ?? 0 },
+        { rotulo: 'registro(s) do historico de qualificacao', total: qualificacoes.count ?? 0 },
       ].filter((item) => item.total > 0);
 
       if (dependentes.length > 0) {

@@ -1,6 +1,6 @@
 # docs:
 #   gatilho: push em main/develop e pull_request para main
-#   prova: lint, typecheck, guard de integridade e de fatos do AGENTS.md (PR e push), Vitest do front, testes Deno das edges e E2E Playwright
+#   prova: lint, typecheck, guard de integridade e de fatos do AGENTS.md (PR e push), trava de versao do kit promo-tarefas, Vitest do front, testes Deno das edges, prova SQL do comprovante do fornecedor (RB-013) e E2E Playwright
 #   falha: o check fica vermelho. A `main` TEM branch protection: o check obrigatorio e "Contratos da automacao local"; os demais o mergeador le no PR
 #   avisa: ninguem no PR; falha na main abre issue pelo notifica-falha-main.yml
 # nao-e-bug:
@@ -102,6 +102,37 @@ jobs:
       - name: Run Vitest (Frontend)
         run: bun run test
 
+      # Suite de isolamento multi-tenant (tests-rls/): verifica que as 18 tabelas
+      # sensiveis recusam leitura anonima. O script `test:rls` existia no
+      # package.json desde 05/12/2026 e nenhum workflow o executava, entao uma
+      # policy de RLS aberta entrava na main sem ninguem ver. Sem os secrets a
+      # suite nao roda (o teste falha na importacao de proposito, para nao dar
+      # verde contra outro projeto); Dependabot nao recebe secret, e isentado
+      # igual ao RLS Audit quando o diff nao toca banco nem policy.
+      - name: Run RLS isolation suite
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ]; then
+            if [ "${{ github.actor }}" = "dependabot[bot]" ]; then
+              echo "::warning::Suite de RLS nao executada: run do Dependabot nao recebe VITE_SUPABASE_URL. Roda no push da main."
+              exit 0
+            fi
+            echo "::error::Suite de RLS exige VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY como secrets do repositorio"
+            exit 1
+          fi
+          bun run test:rls
+
+      # Trava de versao do kit promo-tarefas. O .promo-tarefas.lock diz qual versao do kit
+      # esta copiada em supabase/functions/_shared/promo-tarefas e nas edges de eventos.
+      # Sem este passo a copia envelhece em silencio: quando esta branch nasceu, o Supply
+      # estava na 0.14.0 com o kit na 0.19.10, e eventos-inbox/eventos-despachante tinham
+      # parado de acompanhar o contrato sem ninguem ver. O check compara byte a byte com o
+      # manifesto da versao e falha fechado.
+      - name: Check kit promo-tarefas (versao e arquivos)
+        run: node scripts/check-promo-tarefas.mjs
+
       # Gate de tipos das edges. deno test nao faz type-check: sem este passo uma
       # regressao de tipo em supabase/functions/ entra na main sem ninguem ver.
       # Escopo: supabase/functions/*/index.ts (uma entrada por edge). Roda antes dos testes
@@ -185,6 +216,35 @@ jobs:
             echo "::error::$pulados teste(s) de edge pulados com QA_TESTS_STRICT=true"
             exit 1
           fi
+
+      # Provas SQL de banco: sobe um cluster Postgres DESCARTAVEL por roteiro, aplica a
+      # migration duas vezes, roda os blocos de assercao e confere o rollback -- sem rede,
+      # sem secret e sem falar com o Supabase. Hoje sao quatro:
+      #   * comprovante_fornecedor.sh -- o `pagamento.efetuado` do Finance virando comprovante (RB-013);
+      #   * triagem_ok.sh -- a `triagem.ok` do Estoki liberando o saldo do fabricado (RN-21 / DD-48);
+      #   * prazo_aceite_por_fornecedor.sh -- a porta de leitura do aceite para a politica de prazo;
+      #   * outbox_do_kit.sh -- os emissores publicando em `outbox` e o despachante drenando (RB-004).
+      # O passo roda TODAS as `supabase/tests/sql/*.sh`, em vez de listar uma por uma: roteiro
+      # novo passa a rodar no mesmo PR em que nasce. Foi a falta disso que deixou
+      # `comprovante_fornecedor.sh` (10/12) e `outbox_do_kit.sh` (15/12) no disco sem CI.
+      # Imagem sem os binarios do Postgres avisa e nao reprova: a prova nao e opcional, mas
+      # derrubar todo PR do repo por mudanca de imagem de runner seria pior.
+      - name: Provas SQL de banco (comprovante, triagem, porta do prazo, outbox do kit)
+        run: |
+          if [ -z "$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null)" ]; then
+            echo "::warning::Provas SQL de banco nao executadas: a imagem do runner nao tem os binarios do Postgres (initdb)"
+            echo "- SQL de banco: nao executado (sem initdb na imagem do runner)" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -z "$(ls supabase/tests/sql/*.sh 2>/dev/null)" ]; then
+            echo "::error::nenhuma prova SQL encontrada em supabase/tests/sql/*.sh"
+            exit 1
+          fi
+          for prova in supabase/tests/sql/*.sh; do
+            echo "--- $prova"
+            bash "$prova"
+            echo "- $prova: OK" >> "$GITHUB_STEP_SUMMARY"
+          done
 
   e2e-tests:
     name: End-to-End Tests (Playwright)

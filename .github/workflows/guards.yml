@@ -39,12 +39,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: guards-${{ github.ref }}
-  # Cancela run antigo APENAS em PR. Em push na main o grupo seria o mesmo para todo merge,
-  # e dois merges em sequencia cancelariam o job `bundle` do primeiro -- o unico que varre
-  # `service_role` no bundle que vai para producao. Run cancelado tambem nao e `failure`,
-  # entao o notifica-falha-main.yml nao avisaria. Os outros workflows agendados deste repo
-  # usam `false` pelo mesmo motivo.
+  # Em push na main o sufixo e o SHA, entao cada merge tem seu proprio grupo. `false` sozinho
+  # nao bastava: com o grupo igual para todo merge o GitHub cancela o run PENDENTE antigo do
+  # grupo, e o job `bundle` -- o unico que varre `service_role` no bundle que vai para
+  # producao -- morria sem rodar. Run cancelado tambem nao e `failure`, entao o
+  # notifica-falha-main.yml nao avisaria. Em PR o sufixo e fixo, mantendo o cancelamento do
+  # run antigo do mesmo PR.
+  group: guards-${{ github.ref }}-${{ github.event_name == 'push' && github.sha || 'ref' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

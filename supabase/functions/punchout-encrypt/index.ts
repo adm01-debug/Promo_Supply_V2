@@ -3,8 +3,8 @@
  *
  * O segredo nunca transita em texto claro no banco nem sai cifrado para o
  * browser em formato legivel. O front envia o plaintext (HTTPS) apenas no
- * instante do cadastro/ediÃ§Ã£o; a edge devolve `enc::v1::aesgcm:<payload>`
- * que Ã© o que realmente grava em `punchout_catalogs.shared_secret_encrypted`.
+ * instante do cadastro/edição; a edge devolve `enc::v1::aesgcm:<payload>`
+ * que é o que realmente grava em `punchout_catalogs.shared_secret_encrypted`.
  *
  * Formato do payload AES-GCM: base64( iv(12) || ciphertext+tag ).
  * Mesma estrutura do codec xbz_crypto.ts, com rotulo de versao proprio para

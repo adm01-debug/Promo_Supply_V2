@@ -5,8 +5,11 @@ import { resolverTenantId } from '@/lib/tenant';
 import { toast } from '@/lib/feedbackToast';
 import { logger } from '@/lib/logger';
 import { useWorkflowDLQ } from './useWorkflowDLQ';
+import { resolverAprovadoresRegra } from './approvalAprovadores';
+import { useCallbackSemAlcada } from './useAlcadaSemRegra';
 import { useApprovalRules } from './useApprovalRules';
 import { useApprovalHistory } from './useApprovalHistory';
+import { LIMITE_ETAPAS_APROVACAO } from '@/pages/aprovacoes/aprovacoesData';
 import type { Database } from '@/integrations/supabase/types';
 import type {
   ApprovalWorkflow,
@@ -72,6 +75,7 @@ export const useApprovalWorkflow = () => {
   const rulesApi = useApprovalRules();
   const historyApi = useApprovalHistory();
   const { pushToDLQ, dlqEntries, retryableEntries, retryEntry, removeEntry, clearDLQ } = useWorkflowDLQ();
+  const { registrarSemAlcada } = useCallbackSemAlcada();
 
   // Stable refs to rulesApi methods (rulesApi object literal is rebuilt each render
   // — including it in a useEffect dep array triggers an infinite re-run).
@@ -82,18 +86,63 @@ export const useApprovalWorkflow = () => {
 
   // ── Workflow / step fetches ──────────────────────────────────────────────
 
+/**
+ * QA J3-19: `approvalWorkflowTypes.ts` declarava `solicitacoes.solicitante` e
+ * `categorias.nome`, mas o select nunca trazia nenhum dos dois -- todo card da
+ * fila de aprovacao mostrava solicitante "Sistema" e categoria "Geral", e a
+ * busca por nome de solicitante nao achava ninguem.
+ */
+const SELECT_WORKFLOW_COM_RELACOES =
+  '*, solicitacoes:solicitacoes(numero, titulo, prioridade, solicitante_id), categorias:categorias(nome)';
+
+/**
+ * `solicitacoes.solicitante_id` nao tem chave estrangeira para `profiles`
+ * (conferido em information_schema), entao o PostgREST nao consegue embutir o
+ * nome: ele vem numa segunda consulta e e anexado na forma que a UI ja espera.
+ */
+async function anexarSolicitantes(
+  linhas: ApprovalWorkflowWithRelations[],
+): Promise<ApprovalWorkflowWithRelations[]> {
+  const ids = [
+    ...new Set(
+      linhas
+        .map((linha) => linha.solicitacoes?.solicitante_id)
+        .filter((id): id is string => Boolean(id)),
+    ),
+  ];
+  if (ids.length === 0) return linhas;
+
+  const { data, error } = await supabase.from('profiles').select('id, full_name').in('id', ids);
+  if (error) {
+    // O nome e complemento: sem ele o card ainda mostra numero, valor e prazo.
+    logger.warn('Nao foi possivel resolver o nome dos solicitantes da fila', { error });
+    return linhas;
+  }
+
+  const nomePorId = new Map((data ?? []).map((perfil) => [perfil.id, perfil.full_name]));
+  return linhas.map((linha) => {
+    const id = linha.solicitacoes?.solicitante_id;
+    if (!id || !linha.solicitacoes) return linha;
+    return {
+      ...linha,
+      solicitacoes: { ...linha.solicitacoes, solicitante: { full_name: nomePorId.get(id) ?? null } },
+    };
+  });
+}
+
+
   const fetchPendingWorkflows = useCallback(async () => {
     if (!user || !organizationId) return;
     iniciarFetch();
     try {
       const { data, error } = await supabase
         .from('approval_workflows')
-        .select('*, solicitacoes:solicitacoes(numero, titulo, prioridade)')
+        .select(SELECT_WORKFLOW_COM_RELACOES)
         .eq('status', 'pending')
         .eq('organization_id', organizationId)
         .order('created_at', { ascending: false });
       if (error) throw error;
-      setWorkflows((data ?? []) as unknown as ApprovalWorkflowWithRelations[]);
+      setWorkflows(await anexarSolicitantes((data ?? []) as unknown as ApprovalWorkflowWithRelations[]));
       setFetchError(null);
     } catch (error) {
       logger.error('Error fetching workflows', { error });
@@ -128,12 +177,12 @@ export const useApprovalWorkflow = () => {
     try {
       const { data, error } = await supabase
         .from('approval_workflows')
-        .select('*, solicitacoes:solicitacoes(numero, titulo, prioridade)')
+        .select(SELECT_WORKFLOW_COM_RELACOES)
         .eq('organization_id', organizationId)
         .order('created_at', { ascending: false })
-        .limit(500);
+        .limit(LIMITE_ETAPAS_APROVACAO);
       if (error) throw error;
-      setAllWorkflows((data ?? []) as unknown as ApprovalWorkflowWithRelations[]);
+      setAllWorkflows(await anexarSolicitantes((data ?? []) as unknown as ApprovalWorkflowWithRelations[]));
       setFetchError(null);
     } catch (error) {
       // QA-100: engolir o erro aqui fazia a tela de Aprovacoes mostrar 0
@@ -198,6 +247,12 @@ export const useApprovalWorkflow = () => {
         if (!fromDLQ) {
           pushToDLQ('create_workflow', { solicitacaoId, valor, categoriaId, organizationId, userId: user?.id }, motivo);
         }
+        // Fica pendente em /aprovacoes para o admin criar a regra e reprocessar
+        // sem depender do localStorage do navegador que criou a solicitacao.
+        await registrarSemAlcada({
+          solicitacaoId, valor, categoriaId, organizationId: organizationId!,
+          tenantId: resolverTenantId(tenantId, organizationId), userId: user?.id, motivo,
+        });
         toast.error(
           `${motivo}. A solicitação segue SEM aprovação de alçada — reprocesse em Aprovações depois de cadastrar a regra.`,
         );
@@ -266,14 +321,17 @@ export const useApprovalWorkflow = () => {
       }
 
       if (rule) {
-        for (let i = 0; i < rule.aprovadores.length; i++) {
-          const aprovador = rule.aprovadores[i];
-          if (aprovador.user_id === ccManagerId) continue;
-          const effective = delegacaoDe(aprovador.user_id);
-          const effectiveId = effective?.approver_id || aprovador.user_id;
+        // Regra com `id` no lugar de `user_id` (gravada por SQL/backfill) gerava
+        // etapa com aprovador nulo: o workflow existia e ninguem aprovava.
+        const idsAprovadores = resolverAprovadoresRegra(rule);
+        for (let i = 0; i < idsAprovadores.length; i++) {
+          const aprovadorId = idsAprovadores[i];
+          if (aprovadorId === ccManagerId) continue;
+          const effective = delegacaoDe(aprovadorId);
+          const effectiveId = effective?.approver_id || aprovadorId;
           steps.push({
-            workflow_id: typedWorkflow.id, etapa: stepCounter++, aprovador_id: aprovador.user_id,
-            aprovador_efetivo_id: effectiveId !== aprovador.user_id ? effectiveId : null,
+            workflow_id: typedWorkflow.id, etapa: stepCounter++, aprovador_id: aprovadorId,
+            aprovador_efetivo_id: effectiveId !== aprovadorId ? effectiveId : null,
             delegacao_id: effective?.delegation_id || null,
             prazo_limite: new Date(Date.now() + (i + 2) * rule.tempo_limite_horas * 3600_000).toISOString(),
             organization_id: organizationId,
@@ -286,6 +344,20 @@ export const useApprovalWorkflow = () => {
         await supabase.from('approval_workflows').update({ total_etapas: steps.length }).eq('id', typedWorkflow.id);
         const { error: stepsError } = await supabase.from('approval_steps').insert(steps);
         if (stepsError) throw stepsError;
+      } else {
+        // A regra existe mas nao tem aprovador utilizavel: sai da contagem de
+        // "pendente" sem etapa e entra na fila visivel de sem alcada.
+        const { error: semAlcadaError } = await supabase.from('approval_workflows')
+          .update({
+            total_etapas: 0,
+            motivo_sem_alcada: 'Regra de alcada sem aprovador designado',
+            sem_alcada_registrado_por: user?.id ?? null,
+          })
+          .eq('id', typedWorkflow.id);
+        if (semAlcadaError) throw semAlcadaError;
+        toast.error(
+          'Regra de alcada encontrada, mas sem aprovador designado. A solicitacao ficou pendente em Aprovacoes ate a regra ser corrigida.',
+        );
       }
 
       await supabase.from('approval_history').insert({
@@ -307,7 +379,7 @@ export const useApprovalWorkflow = () => {
       }
       return null;
     } finally { setLoading(false); }
-  }, [user, rulesApi, fetchPendingWorkflows, organizationId, tenantId, pushToDLQ]);
+  }, [user, rulesApi, fetchPendingWorkflows, organizationId, tenantId, pushToDLQ, registrarSemAlcada]);
 
   // ── Step actions ─────────────────────────────────────────────────────────
 
@@ -347,6 +419,16 @@ export const useApprovalWorkflow = () => {
         if (solicitacao?.solicitante_id && solicitacao.solicitante_id === user?.id) {
           logger.error('Aprovacao recusada por segregacao de funcao', { stepId });
           toast.error('Segregação de funções: a solicitação não pode ser aprovada por quem a criou.');
+          // A recusa precisa virar registro: o KPI "Violacoes Bloqueadas" de
+          // Workflow & Compliance conta estas tentativas em audit_logs.
+          void supabase.from('audit_logs').insert({
+            action_type: 'block',
+            entity_type: 'configuracao',
+            entity_description: 'SoD Violation: tentativa de aprovar a propria solicitacao',
+            entity_id: stepId,
+            metadata: { origem: 'useApprovalWorkflow', workflow_id: step.workflow_id, solicitacao_id: workflow.solicitacao_id },
+            tenant_id: resolverTenantId(tenantId, organizationId),
+          });
           return false;
         }
       }
@@ -512,45 +594,28 @@ export const useApprovalWorkflow = () => {
     return retryEntry(entryId, handler);
   }, [dlqEntries, retryEntry, approveStep, rejectStep, createWorkflow]);
 
-  // ── Escalation polling (local UX guard — server cron is the real enforcer) ─
+  // ── Escalation polling (leitura: quem escala e o cron do servidor) ────────
 
+  /**
+   * QA J3-17: este polling de 60s ESCREVIA no banco -- marcava o workflow como
+   * 'escalated' com o privilegio do usuario da aba aberta e so depois tentava
+   * criar a etapa do novo aprovador. O INSERT da etapa exige admin/coordinator
+   * pela policy de `approval_steps`, e o INSERT do historico ia sem
+   * `usuario_id`, violando o WITH CHECK: para um comprador comum os dois eram
+   * recusados em silencio e o workflow ficava 'escalated' sem nenhuma etapa
+   * pendente -- a aprovacao morria ali, sem aparecer para ninguem e sem erro na
+   * tela. Rodava em toda aba aberta, para qualquer papel.
+   *
+   * Quem escala e o cron `approval-escalation-check` (a cada 15 min, edge
+   * `check-approval-escalations`), que roda com service_role, cria a etapa nova
+   * e desfaz o escalonamento se ela nao nascer. Aqui ficou so a releitura, que
+   * era o proposito declarado ("local UX guard"): a tela recebe o que o
+   * servidor decidiu, sem decidir nada.
+   */
   const checkEscalations = useCallback(async () => {
-      if (!organizationId) return;
-    try {
-        const { data: overdue, error: overdueError } = await supabase.from('approval_workflows')
-        .select('*, approval_rules(*)')
-        .eq('status', 'pending')
-        .lt('prazo_limite', new Date().toISOString())
-        .is('escalado_em', null);
-        if (overdueError) throw overdueError;
-      if (!overdue?.length) return;
-      for (const wf of overdue) {
-        const rule = wf.approval_rules;
-        if (!rule?.escalacao_automatica || !rule?.escalacao_para) continue;
-          // Só escala quem ainda não foi escalado: dois navegadores abertos rodam este
-          // polling e o UPDATE cego criava duas etapas para o mesmo aprovador.
-          const { data: escalados, error: escalateError } = await supabase.from('approval_workflows').update({
-          status: 'escalated', escalado_em: new Date().toISOString(), escalado_para: rule.escalacao_para,
-          }).eq('id', wf.id).is('escalado_em', null).select('id');
-          if (escalateError) throw escalateError;
-          if (!escalados?.length) continue;
-        await supabase.from('approval_steps').insert({
-          workflow_id: wf.id, etapa: wf.etapa_atual + 1, aprovador_id: rule.escalacao_para,
-            // Sem organization_id a etapa nasce invisível: fetchPendingSteps filtra por ele.
-            organization_id: organizationId,
-            tenant_id: resolverTenantId(tenantId, organizationId),
-          prazo_limite: new Date(Date.now() + rule.tempo_limite_horas * 3600_000).toISOString(),
-        });
-        await supabase.from('approval_history').insert({
-          tenant_id: resolverTenantId(tenantId, organizationId),
-          workflow_id: wf.id, solicitacao_id: wf.solicitacao_id, acao: 'escalated',
-          detalhes: { escalado_para: rule.escalacao_para, motivo: 'Prazo expirado' },
-        });
-      }
-      await fetchPendingWorkflows();
-      await fetchPendingSteps();
-    } catch (error) { logger.error('Error checking escalations', { error }); }
-    }, [fetchPendingWorkflows, fetchPendingSteps, organizationId, tenantId]);
+    if (!organizationId) return;
+    await Promise.all([fetchPendingWorkflows(), fetchPendingSteps()]);
+  }, [fetchPendingWorkflows, fetchPendingSteps, organizationId]);
 
   // ── Bootstrap ────────────────────────────────────────────────────────────
 

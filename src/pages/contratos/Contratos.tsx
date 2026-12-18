@@ -4,11 +4,10 @@ import type { LucideIcon } from "lucide-react";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { TableSkeleton, KPICardSkeleton } from "@/components/ui/contextual-skeletons";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { DigitalSignature } from "@/components/compras/DigitalSignature";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { Tabs } from "@/components/ui/tabs";
 import {
   Table,
   TableBody,
@@ -29,9 +28,7 @@ import {
   Plus,
   Search,
   CheckCircle2,
-  Eye,
-  Edit,
-  Trash2,
+  Pencil,
   FileSignature,
   Building2,
   DollarSign,
@@ -43,8 +40,8 @@ import {
 import { format } from "date-fns/format";
 import { differenceInDays } from "date-fns/differenceInDays";
 import { ptBR } from "date-fns/locale/pt-BR";
+import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
-import { toast } from "@/lib/feedbackToast";
 import { ContractModal } from "@/components/compras/ContractModal";
 import { ContractDetailsModal } from "@/components/compras/ContractDetailsModal";
 import type { Contract } from "@/types/contract";
@@ -61,10 +58,13 @@ const statusConfig: Record<string, { label: string; color: string; icon: LucideI
 };
 
 export default function Contratos() {
+  // Deep link das notificações (`/contratos?status=expiring`): 48 das 253
+  // notificações de produção abrem a lista já filtrada.
+  const [searchParams] = useSearchParams();
   const [contracts, setContracts] = useState<Contract[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState(() => searchParams.get("status") || "all");
   const [typeFilter, setTypeFilter] = useState("all");
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [selectedContract, setSelectedContract] = useState<Contract | null>(null);
@@ -88,7 +88,12 @@ export default function Contratos() {
     const matchesSearch = contract.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       contract.contract_number.toLowerCase().includes(searchTerm.toLowerCase()) ||
       contract.supplier_name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = statusFilter === "all" || contract.status === statusFilter;
+    // `expiring` não é status de banco: é o recorte "ativo e vencendo em 30 dias"
+    // usado pelo link `/contratos?status=expiring` das notificações.
+    const matchesStatus = statusFilter === "all" ||
+      (statusFilter === "expiring"
+        ? contract.status === "active" && differenceInDays(new Date(contract.end_date), new Date()) <= 30
+        : contract.status === statusFilter);
     const matchesType = typeFilter === "all" || contract.contract_type === typeFilter;
     return matchesSearch && matchesStatus && matchesType;
   });
@@ -125,14 +130,14 @@ export default function Contratos() {
               <div>
                 <h1 className="text-3xl font-black text-foreground tracking-tight uppercase leading-none">Contratos</h1>
                 <div className="flex items-center gap-2 mt-2">
-                   <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-widest">{contracts.length} Ativos</Badge>
+                   <Badge variant="outline" className="text-[10px] font-bold uppercase tracking-widest">{activeContracts.length} Ativos</Badge>
                    <span className="text-[10px] text-muted-foreground uppercase font-black tracking-widest opacity-50">• Legal & Compliance</span>
                 </div>
               </div>
             </div>
 
             <div className="flex items-center gap-3">
-              <DigitalSignature />
+              <DigitalSignature contratos={contracts.map((c) => ({ id: c.id, label: `${c.contract_number} - ${c.title}` }))} />
               <EliteButton variant="default" onClick={() => setIsCreateModalOpen(true)} className="h-11 px-6">
                 <Plus className="w-4 h-4 mr-2" /> NOVO CONTRATO
               </EliteButton>
@@ -192,6 +197,7 @@ export default function Contratos() {
                 <SelectContent className="rounded-xl">
                   <SelectItem value="all">Todos Status</SelectItem>
                   <SelectItem value="active">Ativo</SelectItem>
+                  <SelectItem value="expiring">Vencendo em 30 dias</SelectItem>
                   <SelectItem value="draft">Rascunho</SelectItem>
                 </SelectContent>
               </Select>
@@ -221,6 +227,17 @@ export default function Contratos() {
                 </TableRow>
               </TableHeader>
               <TableBody>
+                {filteredContracts.length === 0 && (
+                  <TableRow className="hover:bg-transparent">
+                    <TableCell colSpan={5} className="p-0">
+                      <IllustratedEmptyState
+                        type="documents"
+                        title="Nenhum contrato encontrado"
+                        description="Ajuste a busca ou os filtros de status e tipo para ver outros contratos."
+                      />
+                    </TableCell>
+                  </TableRow>
+                )}
                 {filteredContracts.map((contract) => {
                   const status = statusConfig[contract.status] || statusConfig["draft"];
                   return (
@@ -253,12 +270,23 @@ export default function Contratos() {
                         </span>
                       </TableCell>
                       <TableCell className="pr-8">
-                         {/* QA L03: este botao nao tinha acao -- e, por estar dentro da linha,
+                         {/* L03: este botao nao tinha acao -- e, por estar dentro da linha,
                              clicar nele abria o detalhe "por acidente", via onClick da <tr>.
-                             Agora ele FAZ explicitamente a unica acao que existe hoje para
-                             contrato (abrir o detalhe) e anuncia isso. Edicao/renovacao de
-                             contrato nao esta implementada em lugar nenhum do codigo: por isso
-                             nao ha menu aqui, em vez de um menu com itens inertes. */}
+                             Agora ele abre a EDICAO: o ContractModal ja faz update + registro
+                             em contract_history; a pagina so nunca chamava o modal. */}
+                         <EliteButton
+                           variant="ghost"
+                           size="icon"
+                           aria-label={`Editar contrato ${contract.contract_number ?? ''}`.trim()}
+                           className="h-10 w-10 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity"
+                           onClick={(e) => {
+                             e.stopPropagation();
+                             setSelectedContract(contract);
+                             setIsEditModalOpen(true);
+                           }}
+                         >
+                           <Pencil className="w-4 h-4" />
+                         </EliteButton>
                          <EliteButton
                            variant="ghost"
                            size="icon"

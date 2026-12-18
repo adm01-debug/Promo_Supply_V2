@@ -60,14 +60,20 @@ Deno.test('o guarda do workflow usa pending', () => {
 Deno.test('todo status gravado pertence aos CHECK de approval_steps/approval_workflows', () => {
   const src = codigo();
   const gravados = capturar(src, /status:\s*'([a-z_]+)'/g);
-  assert(gravados.length >= 2, 'a edge grava status de workflow e de passo');
+  assert(gravados.length >= 1, 'a edge grava o status do passo abandonado por prazo');
   for (const s of gravados) {
     assert(
       PASSOS.includes(s) || WORKFLOWS.includes(s),
       `status '${s}' nao existe em approval_steps_status_check nem em approval_workflows_status_check`,
     );
   }
-  assert(gravados.includes('escalated'), 'o workflow escalado precisa gravar escalated');
+  // QA J3-17: o workflow NAO pode ir para 'escalated'. `approveStep` recusa decidir
+  // quando o status nao e 'pending', entao o rebaixamento deixava a etapa nova visivel
+  // e impossivel de aprovar. A escalada agora e lida por `escalado_em`/`escalado_para`.
+  assert(
+    !gravados.includes('escalated'),
+    "workflow escalado nao pode gravar status 'escalated': a etapa nova tem de continuar decidivel",
+  );
   assert(gravados.includes('skipped'), 'o passo abandonado por prazo precisa gravar skipped');
 });
 

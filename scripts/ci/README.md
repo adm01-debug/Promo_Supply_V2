@@ -26,6 +26,7 @@ em vez de um gerador de ruído. Não edite os `.md`: mude a fonte e regere. O ú
 | `audit-prod.mjs` | advisory HIGH/CRITICAL alcançável por `dependencies` (dev não bloqueia). Lê o texto do `bun audit` 1.4.0 (`pacote@versão`, cadeia ` > `, `(direct dependency)`); sai `1` = advisory, `2` = relatório/argumento/status inválido | `guards.yml` (job `dependencias`) |
 | `check-bundle-secrets.mjs` | JWT `service_role` ou chave `sb_secret_…` nos `.js`/`.mjs`/`.cjs`/`.html` de `dist/` ou no arquivo de ambiente versionado | `guards.yml` (job `bundle`, só em push/dispatch) |
 | `check-agents-md-integrity.mjs` | `AGENTS.md`/`docs/agentes/` apagados ou encolhidos >30% vs a base (>50% por arquivo); `AGENTS_MD_BASE` que não resolve para um commit também reprova | `main.yml` (job `quality-gate`, só em PR) · `agents-docs-baseline.unit.mjs` no `guards.yml` |
+| `contagens-repo.mjs` (`npm run contagens`; suíte `contagens-repo.unit.mjs`) | não reprova nada — **mede**: quantas migrations, quantos workflows e quantas ocorrências de `CREATE TABLE` sem `IF NOT EXISTS`, `DELETE FROM` e `DROP TABLE` há em `supabase/migrations/*.sql`. Existe para o `AGENTS.md` **apontar** a contagem em vez de escrevê-la à mão: número escrito no manual obrigava toda PR de migration a editar a mesma linha, e era a única causa de conflito das 6 PRs travadas em 09/12/2026. O `check-agents-md-integrity.mjs` aceita essa delegação e continua cobrando o número de quem ainda o escrever | `npm run contagens` (humano) · `contagens-repo.unit.mjs` no `guards.yml` |
 | `workflow-yaml-guard.mjs` (suíte `workflow-yaml-guard.unit.mjs`) | bloco `run: \|` com linha fora do recuo e tab no recuo em qualquer `.github/workflows/*.yml` — classe de erro que quebrou o `contexto.yml` no `908b045` sem nenhum guard acusar. Não é parser YAML: só reprova o que tem certeza | `guards.yml` (job `suites`, pelo glob `scripts/ci/*.unit.mjs`) |
 
 ## Auditoria semanal (somente leitura; publica em issue)
@@ -37,8 +38,12 @@ em vez de um gerador de ruído. Não edite os `.md`: mude a fonte e regere. O ú
 | `bump-toolchain.mjs` | versões novas das ferramentas de `.github/toolchain.json` (informativo, sai 0 até com o arquivo ilegível; pin parcial como `22` é faixa; chave sem mapeamento sai em "não foi possível verificar") | idem |
 | `sla-code-scanning.mjs` | SLA dos alertas de code scanning (14 d alto / 30 d baixo) | idem |
 
-`sla-code-scanning.mjs` hoje sempre avisa "não foi possível consultar": **não há code scanning ligado
-neste repositório** (a API responde 403). O passo fica no lugar para o dia em que for ligado.
+**Code scanning está ligado** (CodeQL) desde algum momento entre 08/11 e 24/11/2026 — confirmado em
+10/12/2026 via `github_list_code_scanning_alerts`: 4 alertas abertos, e a rodada real do
+`branch-hygiene-audit.yml` de 07/12/2026 já mostra `sla-code-scanning.mjs` processando esses 4 alertas
+("Alertas abertos: 4 · ✅ Nenhuma violação de SLA"), não mais o aviso de "não foi possível consultar".
+Detalhe dos 4 alertas e o que falta em cada um: `docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md`,
+Etapa 12.
 
 ## Suítes e baselines
 

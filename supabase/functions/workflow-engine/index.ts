@@ -120,8 +120,15 @@ serve(async (req) => {
 
     }
 
-    if (action === 'submit_decision') {
-      if (!instance_id || !node_id || !decision) {
+    // `approve_step` (contrato em _shared/contracts.ts:32-39) e so o atalho de aprovacao:
+    // mesma semantica de `submit_decision` com decision='approve'. Compartilham este bloco
+    // para nao duplicar tenant check, check_workflow_sod e update em workflow_approvals.
+    // Antes deste fix a acao estava declarada no contrato e NAO era tratada: caia no
+    // `throw new Error('Validation error: Invalid action')` do fim do handler.
+    if (action === 'submit_decision' || action === 'approve_step') {
+      // `approve_step` nao carrega `decision` no contrato: a decisao e derivada da acao.
+      const effective_decision = action === 'approve_step' ? 'approve' : decision;
+      if (!instance_id || !node_id || !effective_decision) {
         throw new Error('Validation error: instance_id, node_id and decision are required');
       }
 
@@ -153,7 +160,7 @@ serve(async (req) => {
 
       await supabase.from('workflow_approvals')
         .update({
-          status: decision === 'approve' ? 'approved' : 'rejected',
+          status: effective_decision === 'approve' ? 'approved' : 'rejected',
           approver_id,
           comment,
           decided_at: new Date().toISOString()

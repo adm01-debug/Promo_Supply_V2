@@ -3,6 +3,8 @@
  * Enforces structured logging and prevents sensitive data leak.
  */
 
+import { featureFlags } from '@/lib/featureFlags';
+
 type LogLevel = 'info' | 'warn' | 'error' | 'debug';
 
 interface LogEntry {
@@ -102,21 +104,23 @@ class Logger {
 
     const output = JSON.stringify(entry);
 
-    // Console output for development and debugging
-    switch (level) {
-      case 'error':
-        // console.error(output);
-        break;
-      case 'warn':
-        // console.warn(output);
-        break;
-      default:
-         
-        // console.info(output);
+    // Console output for development and debugging. Estava comentado: em DEV nada
+    // aparecia no console (nem error), e VITE_ENABLE_DEBUG do .env.example nunca
+    // era lido. Agora sai em DEV ou com a flag ligada; em teste fica quieto.
+    if (featureFlags.debug) {
+      switch (level) {
+        case 'error':
+          console.error(output);
+          break;
+        case 'warn':
+          console.warn(output);
+          break;
+        default:
+          console.info(output);
+      }
     }
-
     // Persist to telemetry for critical levels or in production
-    if (level === 'error' || level === 'warn' || import.meta.env.PROD) {
+    if (featureFlags.analytics && (level === 'error' || level === 'warn' || import.meta.env.PROD)) {
       this.enqueueTelemetry(entry);
     }
   }

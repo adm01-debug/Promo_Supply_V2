@@ -8,10 +8,9 @@ parte do plano "Promo Supply só compras, catálogo no Promo Gifts".
 PR 4.1 do plano. Para cada linha de `produtos` (Promo Supply V2), procura o
 produto correspondente no PIM (`doufsxqlfjyuvxuezpln`) nesta ordem de critério:
 
-1. `sku` → `products.sku`
-2. `sku_promo` → `products.sku`
-3. `supplier_reference` (via `produto_fornecedores.codigo_no_fornecedor`) → `product_variants.supplier_reference`
-4. nome normalizado → `products.name` normalizado (match "provável", não exato)
+1. `codigo` (SKU do Promo Supply) → `products.sku` do PIM
+2. `supplier_sku` (via `produto_fornecedores.codigo_no_fornecedor`) → `product_variants.supplier_sku`
+3. nome normalizado → `products.name` normalizado (match "provável", não exato)
 
 **Script somente leitura.** Não escreve em nenhum banco, local ou remoto.
 
@@ -43,8 +42,32 @@ As quatro já existem como secret no GitHub Actions deste repo.
   onde `status` é `match_exato`, `match_provavel` ou `sem_match`.
 - Relatório de cobertura por fornecedor no stdout (ou no JSON, se `--json`).
 
-### Resultado esperado
+### Resultado da primeira execução real (2026-12-07)
 
-Cobertura alta para fornecedores de catálogo (XBZ, SPOT); baixa para itens de
+Executado contra produção. Números medidos, não estimados:
+
+| Medida | Valor |
+|---|---|
+| `produtos` no Supply | 12 |
+| Tenants | 1 |
+| `produto_fornecedores` | 0 linhas |
+| `match_exato` | **0** |
+| `match_provavel` | 1 (`COP-001` — nome ambíguo) |
+| `sem_match` | 11 |
+
+**Não há catálogo real a migrar.** Os 12 produtos são de demonstração
+(`CAN-001`, `MOCH-002`, `TI-001 "Notebook Dell Latitude 5440"`…), num único
+tenant. Como `produto_fornecedores` está vazio, os critérios 1 e 2 não têm
+entrada: só resta o nome normalizado, que dá ambíguo.
+
+Consequência para o plano:
+
+- A **PR 4.2** (backfill de `pim_product_id`) não tem o que fazer nesta base —
+  um backfill aqui só espalharia o match ambíguo de `COP-001`.
+- A cobertura alta prevista só aparece depois que o Supply receber o catálogo
+  real (via vendas do Champions → Finance → Supply), que é quando este script
+  deve ser rodado de novo.
+
+### Resultado esperado para fornecedores de catálogo (XBZ, SPOT); baixa para itens de
 serviço ou consumo interno, que não são catálogo e permanecem como texto livre
 no documento de compra — isso é esperado, não é falha do script.

@@ -209,3 +209,47 @@ test('satisfaz() cobre as formas de range que o repo usa', () => {
   assert.equal(satisfaz('1.0.0', '>=1.0.0'), null);
   assert.equal(satisfaz('latest', '^1.0.0'), null);
 });
+
+/**
+ * O teste acima aceita QUALQUER versao do `bun.lock` que caiba no range do
+ * `package.json` -- e e por isso que ele passava verde com os dois lockfiles
+ * resolvendo versoes diferentes. Medido na `main` de 09/12/2026: `package.json`
+ * pedia `lucide-react: ^1.83.0`, o `bun.lock` fixava 1.83.0 e o
+ * `package-lock.json` fixava 1.85.0 -- as duas satisfazem o range, entao nenhum
+ * guard reclamava, mas o CI (bun) testava 1.83.0 enquanto a Vercel (`npm ci`)
+ * publicava 1.85.0. Arvore de dependencia diferente entre o que se testa e o que
+ * se publica e exatamente o que esta suite existe para impedir.
+ *
+ * Aqui a assercao e de IGUALDADE, nao de compatibilidade: a versao que o
+ * `package-lock.json` resolve para a dependencia direta tem de estar entre as que
+ * o `bun.lock` declara para o mesmo pacote (ele pode declarar mais de uma quando
+ * o pacote tambem entra por caminho transitivo).
+ */
+test('a versao resolvida e a MESMA nos dois lockfiles (nao so compativel)', () => {
+  const pkg = ler('package.json');
+  const lock = ler('package-lock.json');
+  const bun = lerTexto('bun.lock');
+  const diretas = dependenciasDiretas(pkg);
+
+  const divergentes = [];
+  let conferidos = 0;
+  for (const nome of Object.keys(diretas)) {
+    const noBun = versoesNoBunLock(bun, nome);
+    const noNpm = versaoNoLockNpm(lock, nome);
+    // Pacote que um dos dois lockfiles nao declara ja e cobrado pelos testes acima.
+    if (noBun.length === 0 || !noNpm) continue;
+    conferidos += 1;
+    if (!noBun.includes(noNpm)) {
+      divergentes.push(`${nome}: package-lock.json=${noNpm}, bun.lock=${noBun.join('/')}`);
+    }
+  }
+
+  assert.deepEqual(
+    divergentes,
+    [],
+    'os dois lockfiles resolvem versoes diferentes para a mesma dependencia direta: o CI instala com bun e a Vercel com `npm ci`, entao o que foi testado nao e o que vai para producao. Alinhe os dois (`bun add <pacote>@<versao-do-npm-lock>` + `npm install --package-lock-only`).',
+  );
+  // Fail-closed: se a leitura de um dos locks parar de casar nome de pacote, o
+  // teste nao pode se declarar OK por ter conferido zero.
+  assert.ok(conferidos >= 90, `so ${conferidos} dependencias diretas conferidas nos dois lockfiles; esperado >= 90`);
+});

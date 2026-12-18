@@ -14,6 +14,22 @@
  *    com o cliente, entao entra na frente do pedido de reposicao comum.
  *  - `external_ref` = os_id. Chave de idempotencia: reenvio do dispatcher nao
  *    pode gerar uma segunda solicitacao de compra para a mesma OS.
+ *  - `valor_estimado` so quando a origem manda valor NUMERICO. O pedido do
+ *    Promo Champions chega aqui sem valor (so texto livre) e a solicitacao
+ *    nascia sem estimativa nenhuma: sem valor o trigger
+ *    auto_approve_low_value_solicitacao nao decide, a alcada nao decide e a
+ *    solicitacao fica pendente para sempre na fila do comprador. Por isso
+ *    `valor_estimado: 0` e' proibido -- zero significa "de graca", nao
+ *    "nao sei".
+ *  - `origem_sistema` diz de onde veio (o `external_ref` sozinho mistura o id
+ *    da OS do Design com o id do item do pedido do Champions). Quando a origem
+ *    e' o Champions, `champions_pedido_id` e `champions_item_id` viajam ate a
+ *    OC e saem no evento `compra.emitida` (contrato v1 exige o id do pedido).
+ *    Ausentes ou fora do formato UUID viram null: o payload antigo continua
+ *    valendo e a solicitacao nasce do mesmo jeito.
+ *  - `produto_sku` (SKU do Promo Gifts, dono do catalogo) e' gravado na coluna
+ *    `solicitacoes.produto_sku`, alem do texto da descricao, para sair em
+ *    `compra.emitida` como `dados.itens[].sku` (o Estoki casa com `produtos.sku`).
  */
 
 export interface OsPayload {
@@ -31,6 +47,28 @@ export interface OsPayload {
   source?: unknown;
   tenant_id?: unknown;
   solicitante_email?: unknown;
+  valor_estimado?: unknown;
+  valor_total?: unknown;
+  valor?: unknown;
+  total?: unknown;
+  /** Champions `orders.id`. So vale com `source: promo_champions`. */
+  champions_pedido_id?: unknown;
+  /** Champions `order_items.id`. So vale com `source: promo_champions`. */
+  champions_item_id?: unknown;
+  /** Cor vendida do item (Champions `order_items`). Texto do cadastro. */
+  cor?: unknown;
+  /** Local/area de gravacao em texto. */
+  local?: unknown;
+  /** Pecas que recebem gravacao; pode ser menor que `quantidade`. */
+  quantidade_personalizada?: unknown;
+  /** Gifts `order_items.id` (linha do orcamento). */
+  gifts_item_id?: unknown;
+  /**
+   * Pares tecnica x area x quantidade do item, como no contrato
+   * `pedido.criado` v1. Traz ids do Gifts; nomes em texto quando a origem
+   * manda. Ausente = origem antiga, que so manda `tecnica`.
+   */
+  personalizacoes?: unknown;
 }
 
 export interface OsEventBody {
@@ -64,10 +102,27 @@ function text(value: unknown, max = 500): string | null {
   return trimmed.length > max ? trimmed.slice(0, max) : trimmed;
 }
 
+function uuidOuNull(value: unknown): string | null {
+  const raw = text(value, 64);
+  return raw && UUID_RE.test(raw) ? raw : null;
+}
+
 function quantidade(value: unknown): number {
   const n = typeof value === "number" ? value : Number(value);
   if (!Number.isFinite(n) || n <= 0) return 0;
   return Math.max(1, Math.round(n));
+}
+
+/**
+ * Valor em reais. Aceita numero e string numerica; devolve null quando nao veio
+ * ou quando nao e' positivo -- `0` nunca e' estimativa (ver comentario do topo).
+ */
+function valorReais(...candidatos: unknown[]): number | null {
+  for (const bruto of candidatos) {
+    const n = typeof bruto === "number" ? bruto : Number(bruto);
+    if (Number.isFinite(n) && n > 0) return Number(n.toFixed(2));
+  }
+  return null;
 }
 
 function isoDate(value: unknown): string | null {
@@ -77,6 +132,72 @@ function isoDate(value: unknown): string | null {
   if (Number.isNaN(parsed.getTime())) return null;
   return parsed.toISOString().slice(0, 10);
 }
+
+/**
+ * Uma gravacao do item no formato do contrato `pedido.criado` v1. Os ids sao
+ * o que a origem garante; nome em texto e' extra que a origem pode mandar.
+ */
+interface Gravacao {
+  tecnica: string | null;
+  local: string | null;
+  quantidade: number | null;
+}
+
+function gravacaoDe(bruto: unknown): Gravacao | null {
+  if (!bruto || typeof bruto !== "object") return null;
+  const o = bruto as Record<string, unknown>;
+  const tecnica = text(o.tecnica, 200) ?? text(o.tecnica_nome, 200) ?? text(o.gifts_tecnica_id, 64);
+  const local = text(o.local, 200) ?? text(o.area, 200) ?? text(o.area_nome, 200) ??
+    text(o.gifts_area_id, 64);
+  const qtd = quantidadeOuNull(o.quantidade);
+  if (!tecnica && !local && qtd === null) return null;
+  return { tecnica, local, quantidade: qtd };
+}
+
+function quantidadeOuNull(value: unknown): number | null {
+  const n = typeof value === "number" ? value : Number(value);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return Math.round(n);
+}
+
+/** `personalizacoes[]` do contrato; ignora o que nao for objeto valido. */
+function gravacoesDe(value: unknown): Gravacao[] {
+  if (!Array.isArray(value)) return [];
+  return value.map(gravacaoDe).filter((g): g is Gravacao => g !== null);
+}
+
+/**
+ * Texto unico com tudo que o comprador precisa para mandar fabricar e gravar:
+ * tecnica, cor, local e quantas pecas recebem a gravacao. Sem isso a
+ * solicitacao chegava com o nome do produto e mais nada, e o comprador tinha
+ * que perguntar a cor e o local antes de cotar.
+ *
+ * Fonte da verdade continua sendo o Champions/Gifts (dono do pedido e do
+ * catalogo); aqui so traduzimos o que veio no payload -- nada e' inventado e
+ * campo ausente nao vira texto.
+ */
+function resumoPersonalizacao(payload: OsPayload): string | null {
+  const cor = text(payload.cor, 120);
+  const local = text(payload.local, 200);
+  const qtd = quantidadeOuNull(payload.quantidade_personalizada);
+  const gravacoes = gravacoesDe(payload.personalizacoes);
+
+  const partes: string[] = [];
+  if (gravacoes.length) {
+    const descritas = gravacoes.map((g) => {
+      const onde = [g.tecnica, g.local].filter(Boolean).join(" em ");
+      return g.quantidade ? `${onde} (${g.quantidade} pç)` : onde;
+    });
+    partes.push(descritas.join("; "));
+  }
+  if (cor) partes.push(`cor ${cor}`);
+  if (local && !gravacoes.some((g) => g.local === local)) partes.push(`local ${local}`);
+  if (qtd) partes.push(`${qtd} pç personalizadas`);
+
+  if (!partes.length) return null;
+  return partes.join(", ").slice(0, 1000);
+}
+
 
 export interface SolicitacaoDraft {
   /** null = o trigger trg_assign_numero_solicitacao gera dentro do INSERT. */
@@ -89,9 +210,23 @@ export interface SolicitacaoDraft {
   quantidade: number;
   unidade: string;
   data_necessidade: string | null;
+  /** null = a origem nao mandou valor; a alcada e o auto-aprova nao decidem. */
+  valor_estimado: number | null;
   observacoes: string;
   tenant_id: string;
   external_ref: string;
+  /**
+   * Quem pediu. `null` quando o payload nao trouxe `solicitante_email` ou
+   * quando esse e-mail nao tem perfil neste banco -- a entrega nao pode
+   * parar por isso, mas a solicitacao fica sem dono e sem notificacao.
+   */
+  solicitante_id: string | null;
+  origem_sistema: Origem;
+  /** null quando a origem nao e' o Champions ou o payload nao mandou. */
+  champions_pedido_id: string | null;
+  champions_item_id: string | null;
+  /** SKU do Promo Gifts vindo em `payload.produto_sku`; null quando nao veio. */
+  produto_sku: string | null;
 }
 
 export class OsPayloadError extends Error {
@@ -125,7 +260,7 @@ export function validateOsPayload(payload: OsPayload): { osId: string; quantidad
 
 export function buildSolicitacaoDraft(
   payload: OsPayload,
-  opts: { numero?: string | null; tenantId: string },
+  opts: { numero?: string | null; tenantId: string; solicitanteId?: string | null },
 ): SolicitacaoDraft {
   const { osId, quantidade: qtd } = validateOsPayload(payload);
   const osNumber = text(payload.os_number, 120)!;
@@ -140,12 +275,15 @@ export function buildSolicitacaoDraft(
   const origem = origemDe(payload.source);
   const rotuloOrigem = ROTULO_ORIGEM[origem];
   const documento = origem === "promo_champions" ? "pedido" : "OS";
+  const personalizacao = resumoPersonalizacao(payload);
+  const giftsItemId = uuidOuNull(payload.gifts_item_id);
 
   const descricaoPartes = [
     `Solicitacao gerada pelo ${documento} ${osNumber} no ${rotuloOrigem}.`,
     `Produto: ${produto}.`,
     sku ? `SKU: ${sku}.` : null,
     tecnica ? `Tecnica: ${tecnica}.` : null,
+    personalizacao ? `Personalizacao: ${personalizacao}.` : null,
     material ? `Material: ${material}.` : null,
     `Quantidade: ${qtd}.`,
     empresa ? `Cliente: ${empresa}.` : null,
@@ -155,6 +293,7 @@ export function buildSolicitacaoDraft(
   const observacoesPartes = [
     `Origem: ${rotuloOrigem} (${documento} ${osNumber})`,
     osId ? `os_id: ${osId}` : null,
+    giftsItemId ? `item Gifts: ${giftsItemId}` : null,
     empresa ? `Cliente: ${empresa}` : null,
   ].filter(Boolean);
 
@@ -168,9 +307,20 @@ export function buildSolicitacaoDraft(
     quantidade: qtd,
     unidade: text(payload.unidade, 20) ?? "un",
     data_necessidade: isoDate(payload.prazo_entrega),
+    valor_estimado: valorReais(
+      payload.valor_estimado,
+      payload.valor_total,
+      payload.valor,
+      payload.total,
+    ),
     observacoes: observacoesPartes.join(" | ").slice(0, 2000),
     tenant_id: opts.tenantId,
     external_ref: osId,
+    solicitante_id: opts.solicitanteId ?? null,
+    origem_sistema: origem,
+    champions_pedido_id: origem === "promo_champions" ? uuidOuNull(payload.champions_pedido_id) : null,
+    champions_item_id: origem === "promo_champions" ? uuidOuNull(payload.champions_item_id) : null,
+    produto_sku: sku,
   };
 }
 /** Linha pronta para `.insert()`; o Record evita cast no handler. */

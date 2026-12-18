@@ -80,6 +80,12 @@ const RecompraInteligente = () => {
         .from("pedido_itens")
         .select("*, pedido:pedidos(fornecedor_id, data_emissao, status)")
         .eq("tenant_id", activeTenantId)
+        // Ordem deterministica: sem ORDER BY o Postgres pode devolver qualquer
+        // subconjunto quando o limite e atingido. Aqui fica o historico mais
+        // recente (pedido mais novo primeiro), que e o que importa para o
+        // intervalo entre compras.
+        .order("pedido_id", { ascending: false })
+        .order("created_at", { ascending: false })
         .limit(500);
       if (piError) throw piError;
 
@@ -145,7 +151,8 @@ const RecompraInteligente = () => {
             preco_estimado: Math.round(avgPrice * avgQty * 100) / 100,
             frequencia_dias: avgInterval,
             proxima_compra_estimada: nextDate.toISOString().split("T")[0],
-            confianca_score: Math.min(95, 50 + sorted.length * 10),
+            // Coluna sem DDL: guarda a contagem real de compras (nao e porcentagem de confianca).
+            confianca_score: sorted.length,
             status: "sugerido",
           });
         }
@@ -269,9 +276,9 @@ const RecompraInteligente = () => {
                   <TableHead>Fornecedor</TableHead>
                   <TableHead className="text-center">Qtd Sugerida</TableHead>
                   <TableHead className="text-right">Preço Est.</TableHead>
-                  <TableHead className="text-center">Frequência</TableHead>
+                  <TableHead className="text-center">Intervalo médio</TableHead>
                   <TableHead>Próxima Compra</TableHead>
-                  <TableHead className="text-center">Confiança</TableHead>
+                  <TableHead className="text-center">Compras no histórico</TableHead>
                   <TableHead></TableHead>
                 </TableRow>
               </TableHeader>
@@ -297,8 +304,8 @@ const RecompraInteligente = () => {
                         ) : "-"}
                       </TableCell>
                       <TableCell className="text-center">
-                        <Badge variant={Number(s.confianca_score) > 70 ? "default" : "secondary"}>
-                          {Number(s.confianca_score).toFixed(0)}%
+                        <Badge variant="secondary">
+                          {Number(s.confianca_score).toFixed(0)} compras
                         </Badge>
                       </TableCell>
                       <TableCell>

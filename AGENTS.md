@@ -109,17 +109,21 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   arquivos destrutivos (397 migrations hoje: 94 `CREATE TABLE` sem `IF NOT EXISTS`, 51 `DELETE FROM`, 8 `DROP
   TABLE`). Ordem obrigatória: arquivo → PR → merge → deploy do código → apply, e **pergunte ao dono qual é o  caminho do apply** antes do primeiro DDL. Destrutivo, segredos e rotação: só com o dono.
 - `src/integrations/supabase/types.ts` é gerado pelo `types-sync.yml` — nunca editar à mão.## Serviços- **Deploy** — ler `docs/agentes/deploy.md` ao confirmar deploy ou mexer em env/domínio. Front na **Vercel**  (projeto `promo-supply-v2`, team `juca1`): merge em `main` = produção. **Edge: o workflow  `deploy-edge-functions.yml` publica** no push da `main` que toque `supabase/functions/**` (e no dispatch manual,
-  por função, lista ou todas); o script `deploy_edge_functions_promo_supply.sh` publica à mão as **41** funções
-  da lista `FUNCTIONS=(`. São **43** pastas em `supabase/functions/`, das quais 41 são função (`_shared` e
-  `tests` não têm `index.ts`), então a lista do script cobre **todas** — medido em 02/12/2026, junto com as
-  **41 funções ACTIVE** no projeto pela Management API: repo, script e produção estão em paridade. As 6 entradas
-  `[functions.*]` de `supabase/config.toml` são só as isenções de `verify_jwt`, não um catálogo de deploy.
+  por função, lista ou todas); o script `deploy_edge_functions_promo_supply.sh` publica à mão as funções
+  da lista `FUNCTIONS=(`. Quantas pastas há em `supabase/functions/`, quantas são função (`index.ts`) e
+  quantos blocos `[functions.*]` o `config.toml` declara sai de `npm run contagens` — **não escreva o número
+  aqui** (mesma razão da seção Banco: número à mão apodrece; os que estavam aqui diziam 41/43/6 e a medição de
+  17/12/2026 deu 48/50/10). `scripts/ci/deploy-edge-no-jwt.unit.mjs` reprova no CI quando a lista do script
+  diverge do `config.toml` ou das pastas do repo — era o que fazia o script sair 2 em **toda** invocação,
+  inclusive `--only`, desde o commit que o criou. Os blocos `[functions.*]` do `config.toml` são só as isenções
+  de `verify_jwt`, não um catálogo de deploy.
   Nunca segredo de servidor na Vercel; `VITE_*` é público.
 - **Serviços externos** — ler `docs/agentes/servicos-externos.md` ao mexer em edge que fale com fora (XBZ,
   Spot Gifts, AI Gateway da Lovable, SEFAZ, Resend/Slack, `external-db-bridge`, punchout, `erp-sync`, SCIM,
   WebAuthn). CORS/auth/tenant vêm de `supabase/functions/_shared/security.ts`.
-- **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em settings ou `.github/workflows/`. São **15**
-  workflows (`ls .github/workflows/*.yml`); `main.yml` ainda se chama "Freight Quest CI/CD". A lista completa e o
+- **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em settings ou `.github/workflows/`. Quantos
+  workflows há sai de `npm run contagens`, não de número escrito aqui (mesma razão da seção Banco);
+  `main.yml` ainda se chama "Freight Quest CI/CD". A lista completa e o
   que cada um prova é **gerada** em `docs/ci/README.md` a partir do bloco `# docs:` do YAML — não edite o README.
   As suítes de `scripts/` rodam no `guards.yml`, e `check-test-inventory.mjs` reprova suíte nova sem passo em
   workflow. O que foi portado do Zapp e o que faltou (com motivo) está no fim do `docs/agentes/github-ci.md`.
@@ -127,23 +131,21 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   aprovação, acompanhamento ou login/passkey.
 
 ## Catálogo e fornecedores — ler `docs/agentes/catalogo-e-fornecedores.md` antes de tocar em produto, estoque ou preço
-- **Promo Supply V2 é compras. Produto, estoque e preço aparecem aqui, mas nascem no Promo Gifts V4**
-  (PIM, Supabase `doufsxqlfjyuvxuezpln`, repo `adm01-debug/Promo_Gifts_V4`). Compras consome por
-  leitura; **não** cadastra, **não** sincroniza, **não** espelha.
-- Vale para **todos** os fornecedores — XBZ, SPOT/Stricker, Asia Import, Só Marcas e os próximos. O PIM
-  já tem pipeline e cron de cada um; fornecedor novo é trabalho **no PIM**, não aqui.
-- Compras **usa** estoque e preço: exibe na busca, aplica mínimo/múltiplo, crédito, aprovação, cotação,
-  pedido e acompanhamento de liberação/entrega — e **congela** no documento o que foi comprado (nome,
-  código no fornecedor, preço, NCM, IPI). Congelamento é imutável e é exigência fiscal; cópia de
-  catálogo é proibida.
-- Caminho único de leitura: edge `external-db-bridge` → allowlist em `_shared/external-bridge-allowlist.ts`
-  → views `v_compras_catalogo` / `v_compras_precos_faixa` no PIM, com `EXTERNAL_DB_URL`/`EXTERNAL_DB_KEY`.
-  Só `select`, teto de 500 linhas, sem gravar o resultado. Nunca `service_role` do PIM, nunca FDW.
-- **Pare** se for criar tabela/cron/edge de catálogo aqui, chamar endpoint de catálogo de fornecedor
-  (XBZ `consultaEstoque`/`getSt`/`produtosCores`, SPOT `ws_products`/`ws_stocks`, Asia, Só Marcas) ou
-  cadastrar produto na mão. `produtos`, `produto_fornecedores`, `xbz_produtos`, `xbz_cores`,
+- **Promo Supply V2 é compras. Produto e técnicas de gravação nascem no Promo Gifts V4**
+  (PIM, Supabase `doufsxqlfjyuvxuezpln`, repo `adm01-debug/Promo_Gifts_V4`). O Supply mantém uma
+  **cópia local** via cron `sincronizar-produtos-gifts` (decisão do dono, 06/12/2026): sem FK entre
+  projetos Supabase, a compra precisa de join local com pedido, cotação e fornecedor.
+- O que a cópia **não inclui**: preço de venda, mockup, área de impressão, simulação. O que inclui:
+  identificação (SKU, nome, NCM), custo, fornecedor dono no Gifts, variações, técnicas de gravação com
+  preço de personalização. Leitura ao vivo para o usuário: `external-db-bridge` → `v_compras_catalogo`.
+- **Nunca** chamar endpoint de catálogo de fornecedor daqui (XBZ `consultaEstoque`/`getSt`/`produtosCores`,
+  SPOT `ws_products`/`ws_stocks`, Asia, Só Marcas) — isso é trabalho **no PIM**. Fornecedor novo =
+  pipeline **no PIM**; nada muda aqui. `produto_fornecedores`, `xbz_produtos`, `xbz_cores`,
   `xbz_produto_fiscal` e as `spot_*` estão **em extinção**: existir não é autorização para usar.
-- A API do fornecedor, aqui, serve só para **transação**: credencial, carrinho, gerar/cancelar pedido,
+- Compras **usa** estoque e preço: busca, mínimo/múltiplo, crédito, aprovação, cotação, pedido,
+  acompanhamento — e **congela** no pedido o que foi comprado (nome, código, preço, NCM, IPI).
+  Congelamento é imutável; é exigência fiscal. Nunca `service_role` do PIM, nunca FDW.
+- A API do fornecedor serve só para **transação**: credencial, carrinho, gerar/cancelar pedido,
   portador/retirada e status do pedido.
 
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`

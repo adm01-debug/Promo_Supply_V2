@@ -128,7 +128,7 @@ export const CostCenterPerformanceAnalysis = () => {
                   <Tooltip 
                     cursor={{ fill: 'rgba(255,255,255,0.05)' }}
                     contentStyle={{ backgroundColor: 'hsl(var(--card))', borderRadius: '8px', border: '1px solid hsl(var(--border))' }}
-                    formatter={(val: number) => formatCurrency(val)}
+                    formatter={(val) => formatCurrency(Number(val))}
                   />
                   <Bar dataKey="total_used" name="Realizado" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} barSize={16} />
                 </BarChart>
@@ -161,7 +161,7 @@ export const CostCenterPerformanceAnalysis = () => {
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(val: number) => formatCurrency(val)} />
+                  <Tooltip formatter={(val) => formatCurrency(Number(val))} />
                   <Legend iconSize={10} wrapperStyle={{ fontSize: '12px' }} />
                 </PieChart>
               </ResponsiveContainer>

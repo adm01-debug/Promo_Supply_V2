@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useState, useEffect, useRef } from "react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -10,11 +10,18 @@ import { ChevronDown, X } from "lucide-react";
 import { toast } from "sonner";
 import { Fornecedor } from "@/types/legacyTypes";
 
+const MSG_ERRO_SALVAR = "Não foi possível salvar o fornecedor. Verifique os campos destacados e tente novamente.";
+
 interface FornecedorModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   fornecedor?: Fornecedor | null;
-  onSave: (fornecedor: Partial<Fornecedor>) => void | Promise<unknown>;
+  onSave: (fornecedor: Partial<Fornecedor>, categoriaIds?: string[]) => void | Promise<unknown>;
+  /** Categorias ativas para o vinculo fornecedor x categoria. Sem a lista, o bloco nao aparece. */
+  categorias?: Array<{ id: string; nome: string }>;
+  /** Categorias que o fornecedor ja atende (vindas de `fornecedor_categorias`). */
+  categoriaIdsIniciais?: string[];
+  categoriasCarregando?: boolean;
 }
 
 const ramosDisponiveis = [
@@ -23,8 +30,18 @@ const ramosDisponiveis = [
   "Eletrônicos", "Chaveiros", "Brindes Ecológicos"
 ];
 
-export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: FornecedorModalProps) => {
+export const FornecedorModal = ({
+  open,
+  onOpenChange,
+  fornecedor,
+  onSave,
+  categorias,
+  categoriaIdsIniciais,
+  categoriasCarregando = false,
+}: FornecedorModalProps) => {
   const [isSaving, setIsSaving] = useState(false);
+  const [categoriaIds, setCategoriaIds] = useState<string[]>([]);
+  const categoriasChave = (categoriaIdsIniciais ?? []).join(",");
   const [formData, setFormData] = useState({
     razao_social: "",
     nome_fantasia: "",
@@ -65,6 +82,26 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
     }
   }, [fornecedor, open]);
 
+  useEffect(() => {
+    setCategoriaIds(categoriasChave ? categoriasChave.split(",") : []);
+  }, [categoriasChave, fornecedor, open]);
+
+  const alternarCategoria = (id: string) =>
+    setCategoriaIds((atuais) => (atuais.includes(id) ? atuais.filter((c) => c !== id) : [...atuais, id]));
+
+  const [erroSalvar, setErroSalvar] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // O `required` do HTML bloqueia o submit antes do estado; aqui ele marca o
+  // campo culpado para o leitor de tela e para o foco.
+  const aoInvalidar = (e: React.FormEvent<HTMLInputElement>) => {
+    e.currentTarget.setAttribute("aria-invalid", "true");
+  };
+  const aoCorrigir = (e: React.FormEvent<HTMLInputElement>) => {
+    e.currentTarget.removeAttribute("aria-invalid");
+    if (erroSalvar) setErroSalvar(null);
+  };
+
   const handleAddRamo = (ramo: string) => {
     if (!formData.ramos.includes(ramo)) {
       setFormData({ ...formData, ramos: [...formData.ramos, ramo] });
@@ -87,12 +124,14 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
       vendeProduto: formData.vendeProduto || undefined,
     };
     try {
-      await onSave(dataToSave as Partial<Fornecedor>);
+      await onSave(dataToSave as Partial<Fornecedor>, categorias ? categoriaIds : undefined);
       onOpenChange(false);
     } catch {
       // Surface a fallback toast in case onSave doesn't show one.
       // Modal stays open so the user can correct and retry.
-      toast.error("Não foi possível salvar o fornecedor. Tente novamente.");
+      toast.error(MSG_ERRO_SALVAR);
+      setErroSalvar(MSG_ERRO_SALVAR);
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
     } finally {
       setIsSaving(false);
     }
@@ -126,13 +165,25 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
           <DialogTitle>
             {fornecedor ? "Editar Fornecedor" : "Novo Fornecedor"}
           </DialogTitle>
+          <DialogDescription id="dialog-desc" className="sr-only">
+            {fornecedor
+              ? "Ajuste os dados do fornecedor e salve para aplicar as alterações."
+              : "Preencha os dados do fornecedor e salve para cadastrá-lo."}
+          </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+          {erroSalvar && (
+            <p id="fornecedor-erro-salvar" role="alert" className="text-sm font-medium text-destructive">
+              {erroSalvar}
+            </p>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
               <Label htmlFor="razao_social">Razão Social *</Label>
               <Input
+                onInvalid={aoInvalidar}
+                onInput={aoCorrigir}
                 id="razao_social"
                 value={formData.razao_social}
                 onChange={(e) => setFormData({ ...formData, razao_social: e.target.value })}
@@ -143,6 +194,8 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
             <div className="space-y-2">
               <Label htmlFor="nome_fantasia">Nome Fantasia *</Label>
               <Input
+                onInvalid={aoInvalidar}
+                onInput={aoCorrigir}
                 id="nome_fantasia"
                 value={formData.nome_fantasia}
                 onChange={(e) => setFormData({ ...formData, nome_fantasia: e.target.value })}
@@ -155,6 +208,8 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
             <div className="space-y-2">
               <Label htmlFor="cnpj">CNPJ *</Label>
               <Input
+                onInvalid={aoInvalidar}
+                onInput={aoCorrigir}
                 id="cnpj"
                 value={formData.cnpj}
                 onChange={(e) => setFormData({ ...formData, cnpj: formatCNPJ(e.target.value) })}
@@ -222,6 +277,44 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
             </div>
           </div>
 
+          {categorias && (
+            <div className="space-y-2">
+              <p id="categorias-atendidas-label" className="text-sm font-medium leading-none">Categorias atendidas</p>
+              {categorias.length === 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  Nenhuma categoria ativa cadastrada. Crie em "Categorias" na lista de fornecedores.
+                </p>
+              ) : (
+                <div
+                  role="group"
+                  aria-labelledby="categorias-atendidas-label"
+                  aria-busy={categoriasCarregando}
+                  className="flex flex-wrap gap-2"
+                >
+                  {categorias.map((categoria) => {
+                    const marcada = categoriaIds.includes(categoria.id);
+                    return (
+                      <Button
+                        key={categoria.id}
+                        type="button"
+                        size="sm"
+                        variant={marcada ? "default" : "outline"}
+                        aria-pressed={marcada}
+                        disabled={categoriasCarregando}
+                        onClick={() => alternarCategoria(categoria.id)}
+                      >
+                        {categoria.nome}
+                      </Button>
+                    );
+                  })}
+                </div>
+              )}
+              <p className="text-xs text-muted-foreground">
+                Usadas para sugerir fornecedores ao criar uma cotação (RFx) da categoria.
+              </p>
+            </div>
+          )}
+
           <div className="space-y-2">
             <Label htmlFor="vendeProduto">Tipo de Produto *</Label>
             <Select
@@ -243,6 +336,8 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
             <div className="space-y-2">
               <Label htmlFor="email">E-mail *</Label>
               <Input
+                onInvalid={aoInvalidar}
+                onInput={aoCorrigir}
                 id="email"
                 type="email"
                 value={formData.email}
@@ -264,6 +359,8 @@ export const FornecedorModal = ({ open, onOpenChange, fornecedor, onSave }: Forn
             <div className="space-y-2">
               <Label htmlFor="whatsapp">WhatsApp *</Label>
               <Input
+                onInvalid={aoInvalidar}
+                onInput={aoCorrigir}
                 id="whatsapp"
                 value={formData.whatsapp}
                 onChange={(e) => setFormData({ ...formData, whatsapp: formatPhone(e.target.value) })}

@@ -1,5 +1,6 @@
 
-import { Brain, Zap } from "lucide-react";
+import { Brain, Loader2, Send, Zap } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
@@ -71,6 +72,7 @@ export const NeuralFollowUpMonitor = ({
   ultimoFollowUpEm,
   followUpStatus,
   horasDeAtraso,
+  disparoManual,
 }: {
   supplierName?: string;
   itemName: string;
@@ -78,6 +80,16 @@ export const NeuralFollowUpMonitor = ({
   ultimoFollowUpEm?: string | null;
   followUpStatus?: string | null;
   horasDeAtraso?: number | null;
+  /**
+   * Disparo manual (`cotacao-followup-request`). Sem esta prop o painel so
+   * mostra o registro do agendador - nao existe botao que nao grava nada.
+   */
+  disparoManual?: {
+    disponivel: boolean;
+    bloqueio?: string | null;
+    enviando?: boolean;
+    onDisparar: () => void;
+  };
 }) => {
   const resumo = descreverFollowUp(ultimoFollowUpEm, followUpStatus, horasDeAtraso);
 
@@ -143,6 +155,26 @@ export const NeuralFollowUpMonitor = ({
             </Badge>
           </div>
         </div>
+
+        {disparoManual && (
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+            <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">
+              {disparoManual.bloqueio || 'Cobrar retorno do fornecedor agora'}
+            </p>
+            <Button
+              type="button"
+              size="sm"
+              disabled={!disparoManual.disponivel || disparoManual.enviando}
+              onClick={disparoManual.onDisparar}
+              className="rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-black tracking-widest uppercase text-[10px] disabled:opacity-40"
+            >
+              {disparoManual.enviando
+                ? <Loader2 className="w-3.5 h-3.5 mr-2 animate-spin" />
+                : <Send className="w-3.5 h-3.5 mr-2" />}
+              {disparoManual.enviando ? 'Enviando' : 'Disparar follow-up'}
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

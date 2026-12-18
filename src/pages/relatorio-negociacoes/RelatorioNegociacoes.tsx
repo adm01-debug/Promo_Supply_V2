@@ -9,6 +9,7 @@ import {
   Award,
   ArrowUpRight,
   ArrowDownRight,
+  Minus,
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -39,7 +40,7 @@ import {
   Pie,
   Cell,
 } from "recharts";
-import type { TooltipProps } from "recharts";
+import type { TooltipContentProps } from "recharts";
 import type { ValueType, NameType } from "recharts/types/component/DefaultTooltipContent";
 import { useRelatorioNegociacoes, type Comprador } from "./useRelatorioNegociacoes";
 import { exportToCSV } from "@/lib/exportData";
@@ -56,6 +57,31 @@ const COLORS = [
   "hsl(180, 70%, 40%)",
   "hsl(50, 95%, 50%)",
 ];
+
+const CustomTooltip = ({ active, payload, label }: Partial<TooltipContentProps<ValueType, NameType>>) => {
+  if (active && payload && payload.length) {
+    return (
+      <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
+        <p className="font-medium text-foreground">{label}</p>
+        {payload.map((entry, index: number) => (
+          <p
+            key={`${entry.dataKey ?? entry.name ?? index}`}
+            className="text-sm"
+            style={{ color: entry.color }}
+          >
+            {entry.name}:{" "}
+            {String(entry.name ?? "").includes("R$") || entry.dataKey === "economia"
+              ? formatCurrency(Number(entry.value))
+              : entry.dataKey === "percentual"
+                ? `${entry.value}%`
+                : entry.value}
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+};
 
 const RelatorioNegociacoes = () => {
   const [periodo, setPeriodo] = useState("6m");
@@ -79,31 +105,6 @@ const RelatorioNegociacoes = () => {
   const handleBuyerClick = (comprador: Comprador) => {
     setSelectedBuyer(comprador);
     setDrilldownOpen(true);
-  };
-
-  const CustomTooltip = ({ active, payload, label }: TooltipProps<ValueType, NameType>) => {
-    if (active && payload && payload.length) {
-      return (
-        <div className="bg-popover border border-border rounded-lg shadow-lg p-3">
-          <p className="font-medium text-foreground">{label}</p>
-          {payload.map((entry, index: number) => (
-            <p
-              key={`${entry.dataKey ?? entry.name ?? index}`}
-              className="text-sm"
-              style={{ color: entry.color }}
-            >
-              {entry.name}:{" "}
-              {String(entry.name ?? "").includes("R$") || entry.dataKey === "economia"
-                ? formatCurrency(Number(entry.value))
-                : entry.dataKey === "percentual"
-                  ? `${entry.value}%`
-                  : entry.value}
-            </p>
-          ))}
-        </div>
-      );
-    }
-    return null;
   };
 
   return (
@@ -163,7 +164,7 @@ const RelatorioNegociacoes = () => {
                 </p>
                 <div className="flex items-center gap-1 mt-2 text-xs text-emerald-600">
                   <TrendingUp className="h-3 w-3" />
-                  <span>+{mediaPercentual.toFixed(1)}% vs período anterior</span>
+                  <span>{mediaPercentual.toFixed(1)}% de desconto médio no período</span>
                 </div>
               </div>
               <div className="h-10 w-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
@@ -179,7 +180,7 @@ const RelatorioNegociacoes = () => {
                 <p className="text-2xl font-bold mt-1">{mediaPercentual.toFixed(1)}%</p>
                 <div className="flex items-center gap-1 mt-2 text-xs text-primary">
                   <Target className="h-3 w-3" />
-                  <span>Meta: 12%</span>
+                  <span>Meta configurável no painel abaixo</span>
                 </div>
               </div>
               <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center">
@@ -307,13 +308,28 @@ const RelatorioNegociacoes = () => {
                         </p>
                         <div className="flex items-center justify-end gap-1 text-xs">
                           {c.tendencia === "up" ? (
-                            <ArrowUpRight className="h-3 w-3 text-emerald-600" />
+                            <ArrowUpRight
+                              className="h-3 w-3 text-emerald-600"
+                              aria-label="economia em alta vs mês anterior"
+                            />
+                          ) : c.tendencia === "down" ? (
+                            <ArrowDownRight
+                              className="h-3 w-3 text-red-500"
+                              aria-label="economia em queda vs mês anterior"
+                            />
                           ) : (
-                            <ArrowDownRight className="h-3 w-3 text-red-500" />
+                            <Minus
+                              className="h-3 w-3 text-muted-foreground"
+                              aria-label="sem mês anterior para comparar"
+                            />
                           )}
                           <span
                             className={
-                              c.tendencia === "up" ? "text-emerald-600" : "text-red-500"
+                              c.tendencia === "up"
+                                ? "text-emerald-600"
+                                : c.tendencia === "down"
+                                  ? "text-red-500"
+                                  : "text-muted-foreground"
                             }
                           >
                             {c.percentual}%

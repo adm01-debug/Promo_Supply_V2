@@ -6,16 +6,20 @@ import { Users, Zap, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { cn, formatCurrency } from '@/lib/utils';
 
 interface Supplier {
-  name: string; spend: number; previousSpend: number;
-  orders: number; savings: number; compliance: number;
+  name: string; spend: number; previousSpend: number | null;
+  orders: number; savings: number | null; compliance: number | null;
   categories: string[];
 }
 
 interface Buyer {
-  name: string; orders: number; previousOrders: number;
-  savings: number; previousSavings: number; avgCycle: number;
-  compliance: number; categories: string[]; suppliers: string[];
+  name: string; orders: number; previousOrders: number | null;
+  savings: number | null; previousSavings: number | null; avgCycle: number | null;
+  compliance: number | null; categories: string[]; suppliers: string[];
 }
+
+// Variação só existe com base real no período anterior; sem base, a tela mostra traço.
+const variation = (current: number, previous: number | null | undefined): number | null =>
+  previous ? ((current - previous) / previous) * 100 : null;
 
 interface Props {
   filteredSuppliers: Supplier[];
@@ -43,7 +47,7 @@ export const ExecutiveTablesRow = ({ filteredSuppliers, filteredBuyers, showComp
           <div className="space-y-1">
             <AnimatePresence mode="popLayout">
               {filteredSuppliers.length > 0 ? filteredSuppliers.map((supplier, index) => {
-                const spendChange = ((supplier.spend - supplier.previousSpend) / supplier.previousSpend) * 100;
+                const spendChange = variation(supplier.spend, supplier.previousSpend);
                 return (
                   <motion.div
                     key={supplier.name}
@@ -59,18 +63,24 @@ export const ExecutiveTablesRow = ({ filteredSuppliers, filteredBuyers, showComp
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-bold text-zinc-100 truncate group-hover:text-violet-400 transition-colors">{supplier.name}</p>
-                      <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">{supplier.orders} pedidos • {supplier.categories[0]}</p>
+                      <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">{supplier.orders} pedidos • {supplier.categories[0] ?? '—'}</p>
                     </div>
                     <div className="text-right">
                       <p className="font-black text-white">{formatCurrency(supplier.spend)}</p>
                       {showComparison ? (
-                        <p className={cn(
-                          "text-[10px] font-black flex items-center justify-end gap-1",
-                          spendChange > 0 ? 'text-emerald-400' : 'text-rose-400'
-                        )}>
-                          {spendChange > 0 ? <ArrowUpRight className="h-2.5 w-2.5" /> : <ArrowDownRight className="h-2.5 w-2.5" />}
-                          {Math.abs(spendChange).toFixed(1)}%
-                        </p>
+                        spendChange === null ? (
+                          <p className="text-[10px] font-black text-zinc-500">—</p>
+                        ) : (
+                          <p className={cn(
+                            "text-[10px] font-black flex items-center justify-end gap-1",
+                            spendChange > 0 ? 'text-emerald-400' : 'text-rose-400'
+                          )}>
+                            {spendChange > 0 ? <ArrowUpRight className="h-2.5 w-2.5" /> : <ArrowDownRight className="h-2.5 w-2.5" />}
+                            {Math.abs(spendChange).toFixed(1)}%
+                          </p>
+                        )
+                      ) : supplier.savings === null ? (
+                        <p className="text-[10px] text-zinc-500 font-black uppercase">— savings</p>
                       ) : (
                         <p className="text-[10px] text-emerald-400 font-black uppercase">+{formatCurrency(supplier.savings)} savings</p>
                       )}
@@ -79,10 +89,10 @@ export const ExecutiveTablesRow = ({ filteredSuppliers, filteredBuyers, showComp
                       <Badge 
                         className={cn(
                           "h-6 px-2 text-[10px] font-black border-none shadow-sm",
-                          supplier.compliance >= 90 ? 'bg-emerald-500/20 text-emerald-400' : supplier.compliance >= 85 ? 'bg-amber-500/20 text-amber-400' : 'bg-rose-500/20 text-rose-400'
+                          supplier.compliance === null ? 'bg-white/10 text-zinc-400' : supplier.compliance >= 90 ? 'bg-emerald-500/20 text-emerald-400' : supplier.compliance >= 85 ? 'bg-amber-500/20 text-amber-400' : 'bg-rose-500/20 text-rose-400'
                         )}
                       >
-                        {supplier.compliance}%
+                        {supplier.compliance === null ? '—' : `${supplier.compliance}%`}
                       </Badge>
                     </div>
                   </motion.div>
@@ -115,8 +125,8 @@ export const ExecutiveTablesRow = ({ filteredSuppliers, filteredBuyers, showComp
           <div className="space-y-1">
             <AnimatePresence mode="popLayout">
               {filteredBuyers.length > 0 ? filteredBuyers.map((buyer, index) => {
-                const savingsChange = ((buyer.savings - buyer.previousSavings) / buyer.previousSavings) * 100;
-                const ordersChange = ((buyer.orders - buyer.previousOrders) / buyer.previousOrders) * 100;
+                const savingsChange = buyer.savings === null ? null : variation(buyer.savings, buyer.previousSavings);
+                const ordersChange = variation(buyer.orders, buyer.previousOrders);
                 return (
                   <motion.div
                     key={buyer.name}
@@ -134,7 +144,7 @@ export const ExecutiveTablesRow = ({ filteredSuppliers, filteredBuyers, showComp
                       <p className="font-bold text-zinc-100 truncate group-hover:text-fuchsia-400 transition-colors">{buyer.name}</p>
                       <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">
                         {buyer.orders} pedidos
-                        {showComparison && (
+                        {showComparison && ordersChange !== null && (
                           <span className={cn(
                             "ml-1",
                             ordersChange > 0 ? 'text-emerald-400' : 'text-rose-400'
@@ -142,19 +152,23 @@ export const ExecutiveTablesRow = ({ filteredSuppliers, filteredBuyers, showComp
                             ({ordersChange > 0 ? '↑' : '↓'}{Math.abs(ordersChange).toFixed(0)}%)
                           </span>
                         )}
-                        {' '}• {buyer.avgCycle}d ciclo
+                        {' '}• {buyer.avgCycle === null ? '—' : `${buyer.avgCycle}d`} ciclo
                       </p>
                     </div>
                     <div className="text-right">
-                      <p className="font-black text-emerald-400">{formatCurrency(buyer.savings)}</p>
+                      <p className="font-black text-emerald-400">{buyer.savings === null ? '—' : formatCurrency(buyer.savings)}</p>
                       {showComparison ? (
-                        <p className={cn(
-                          "text-[10px] font-black flex items-center justify-end gap-1",
-                          savingsChange > 0 ? 'text-emerald-400' : 'text-rose-400'
-                        )}>
-                          {savingsChange > 0 ? <ArrowUpRight className="h-2.5 w-2.5" /> : <ArrowDownRight className="h-2.5 w-2.5" />}
-                          {Math.abs(savingsChange).toFixed(1)}%
-                        </p>
+                        savingsChange === null ? (
+                          <p className="text-[10px] font-black text-zinc-500">—</p>
+                        ) : (
+                          <p className={cn(
+                            "text-[10px] font-black flex items-center justify-end gap-1",
+                            savingsChange > 0 ? 'text-emerald-400' : 'text-rose-400'
+                          )}>
+                            {savingsChange > 0 ? <ArrowUpRight className="h-2.5 w-2.5" /> : <ArrowDownRight className="h-2.5 w-2.5" />}
+                            {Math.abs(savingsChange).toFixed(1)}%
+                          </p>
+                        )
                       ) : (
                         <p className="text-[10px] text-zinc-500 font-black uppercase tracking-tight">economia</p>
                       )}
@@ -163,10 +177,10 @@ export const ExecutiveTablesRow = ({ filteredSuppliers, filteredBuyers, showComp
                       <Badge 
                         className={cn(
                           "h-6 px-2 text-[10px] font-black border-none shadow-sm",
-                          buyer.compliance >= 95 ? 'bg-emerald-500/20 text-emerald-400' : buyer.compliance >= 90 ? 'bg-violet-500/20 text-violet-400' : 'bg-white/10 text-zinc-400'
+                          buyer.compliance !== null && buyer.compliance >= 95 ? 'bg-emerald-500/20 text-emerald-400' : buyer.compliance !== null && buyer.compliance >= 90 ? 'bg-violet-500/20 text-violet-400' : 'bg-white/10 text-zinc-400'
                         )}
                       >
-                        {buyer.compliance}%
+                        {buyer.compliance === null ? '—' : `${buyer.compliance}%`}
                       </Badge>
                     </div>
                   </motion.div>

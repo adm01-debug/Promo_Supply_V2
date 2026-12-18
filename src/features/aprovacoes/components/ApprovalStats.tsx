@@ -1,4 +1,4 @@
-import { type LucideIcon, TrendingDown, Timer, Target, CheckCircle2, XCircle, ArrowUpRight } from "lucide-react";
+import { type LucideIcon, TrendingDown, Timer, Target, CheckCircle2, XCircle, ArrowUpRight, Minus } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 interface StatCardProps {
@@ -16,7 +16,40 @@ interface ApprovalMetrics {
   tempoMedioGeral: number;
   totalAprovadas: number;
   totalRejeitadas: number;
+  /** Diferenca em pontos percentuais contra o periodo anterior; null sem amostra anterior. */
+  variacaoTaxaPontos: number | null;
+  /** Diferenca em horas contra o periodo anterior; null sem amostra anterior. */
+  variacaoTempoHoras: number | null;
 }
+
+/**
+ * Rodape de variacao do cartao. Antes era texto fixo ("+2.3% vs periodo anterior"),
+ * exibido ao lado de valores medidos como se tambem fosse medicao. Agora vem da
+ * comparacao com o periodo anterior e desaparece quando nao ha amostra anterior.
+ *
+ * `melhorQuandoSobe` separa a cor (bom/ruim) do icone (subiu/caiu): no tempo medio
+ * de decisao, cair e bom.
+ */
+const rodapeVariacao = (
+  valor: number | null,
+  sufixo: string,
+  melhorQuandoSobe: boolean,
+): Pick<StatCardProps, 'trend' | 'trendValue' | 'trendIcon'> => {
+  if (valor === null) return {};
+  // `|| 0` mata o -0 de uma queda que arredonda para zero: sem isso o texto sairia
+  // "-0.0" com seta para cima, numero negativo e icone de alta no mesmo rodape.
+  const arredondado = Number(valor.toFixed(1)) || 0;
+  // Sem mudanca nao e alta nem queda: estado neutro, em vez de verde com seta para cima.
+  if (arredondado === 0) {
+    return { trend: 'flat', trendValue: 'sem variação vs período anterior', trendIcon: Minus };
+  }
+  const subiu = arredondado > 0;
+  return {
+    trend: subiu === melhorQuandoSobe ? 'up' : 'down',
+    trendValue: `${subiu ? '+' : ''}${arredondado.toFixed(1)}${sufixo} vs período anterior`,
+    trendIcon: subiu ? ArrowUpRight : TrendingDown,
+  };
+};
 
 const StatCard = ({ title, value, icon: Icon, trend, trendValue, trendIcon: TrendIcon, variant = 'default' }: StatCardProps) => {
   const variantColors = {
@@ -38,7 +71,15 @@ const StatCard = ({ title, value, icon: Icon, trend, trendValue, trendIcon: Tren
         </div>
       </div>
       {trend && (
-        <div className={`mt-2 flex items-center gap-1 text-xs ${trend === 'up' ? 'text-success' : 'text-destructive'}`}>
+        <div
+          className={`mt-2 flex items-center gap-1 text-xs ${
+            trend === 'flat'
+              ? 'text-muted-foreground'
+              : trend === 'up'
+                ? 'text-success'
+                : 'text-destructive'
+          }`}
+        >
           {TrendIcon && <TrendIcon className="w-3 h-3" />}
           {trendValue}
         </div>
@@ -53,18 +94,14 @@ export const ApprovalKPIs = ({ metrics }: { metrics: ApprovalMetrics }) => (
       title="Taxa de Aprovação"
       value={`${metrics.taxaAprovacao.toFixed(1)}%`}
       icon={Target}
-      trend="up"
-      trendValue="+2.3% vs período anterior"
-      trendIcon={ArrowUpRight}
+      {...rodapeVariacao(metrics.variacaoTaxaPontos, 'pp', true)}
     />
     <StatCard 
       title="Tempo Médio"
       value={`${metrics.tempoMedioGeral.toFixed(1)}h`}
       icon={Timer}
-      trend="down"
-      trendValue="-0.8h vs período anterior"
-      trendIcon={TrendingDown}
       variant="info"
+      {...rodapeVariacao(metrics.variacaoTempoHoras, 'h', false)}
     />
     <StatCard 
       title="Total Aprovadas"

@@ -4,6 +4,10 @@ import {
   buildWhatsAppMessage,
   buildEmailMessage,
   formatarEnderecoEntrega,
+  ocsQueImpedemNovaOrdem,
+
+  descontoSuperaSubtotal,
+  resolverCotacaoVencedora,
 } from '../gerarOrdemHelpers';
 
 const makeSupplier = (overrides = {}) => ({
@@ -277,5 +281,110 @@ describe('buildEmailMessage - formato real do dinheiro (sem mock de @/lib/utils)
     const { corpo } = buildEmailMessage(makeOrder({ valorUnitario: 0 }), 'OC-001', 0, 0, 0, 0, '');
     expect(corpo).not.toContain('R$ 12,00');
     expect(corpo).toContain('0,00');
+  });
+});
+
+// ─── ocsQueImpedemNovaOrdem (QA J4-15 / J4-16 / J4-23) ───────────────────────
+// Nada impedia duas ordens de compra para a mesma solicitacao: `isSubmitting`
+// cobre o duplo clique, mas nao duas abas nem reabrir /gerar-ordem depois da OC
+// pronta -- e cada OC nova consome o orcamento outra vez.
+describe('ocsQueImpedemNovaOrdem', () => {
+  it('nenhuma ordem: nao impede', () => {
+    expect(ocsQueImpedemNovaOrdem([])).toEqual([]);
+  });
+
+  it('OC cancelada nao impede (a compra precisa poder ser refeita)', () => {
+    expect(ocsQueImpedemNovaOrdem([{ numero: 'PED-1', status: 'cancelado' }])).toEqual([]);
+  });
+
+  it('qualquer outro status impede', () => {
+    for (const status of ['pendente', 'aprovado', 'enviado', 'em_transito', 'entregue', 'parcial']) {
+      expect(ocsQueImpedemNovaOrdem([{ numero: 'PED-1', status }])).toHaveLength(1);
+    }
+  });
+
+  it('mistura: devolve so as que impedem, preservando a ordem', () => {
+    const ordens = [
+      { numero: 'PED-1', status: 'cancelado' },
+      { numero: 'PED-2', status: 'entregue' },
+      { numero: 'PED-3', status: 'cancelado' },
+      { numero: 'PED-4', status: 'pendente' },
+    ];
+    expect(ocsQueImpedemNovaOrdem(ordens).map((o) => o.numero)).toEqual(['PED-2', 'PED-4']);
+  });
+});
+
+// ─── descontoSuperaSubtotal (QA J4-13) ───────────────────────────────────────
+// O cenario J4-13 de docs/qa/02-CENARIOS.md pede "bloqueio: desconto nao pode
+// superar o subtotal". Antes desta regra, GerarOrdem.tsx:186 calculava
+// `total = subtotal + frete - desconto` sem teto nenhum, entao desconto acima
+// do subtotal emitia a ordem com valor_total NEGATIVO.
+describe('descontoSuperaSubtotal', () => {
+  it('recusa desconto acima do subtotal', () => {
+    expect(descontoSuperaSubtotal(1000.01, 1000)).toBe(true);
+    expect(descontoSuperaSubtotal(5000, 1000)).toBe(true);
+  });
+
+  it('aceita desconto igual ao subtotal (brinde com frete a pagar)', () => {
+    expect(descontoSuperaSubtotal(1000, 1000)).toBe(false);
+  });
+
+  it('aceita desconto menor e desconto zero', () => {
+    expect(descontoSuperaSubtotal(999.99, 1000)).toBe(false);
+    expect(descontoSuperaSubtotal(0, 1000)).toBe(false);
+  });
+
+  it('com subtotal zero, qualquer desconto positivo e recusado', () => {
+    expect(descontoSuperaSubtotal(0.01, 0)).toBe(true);
+    expect(descontoSuperaSubtotal(0, 0)).toBe(false);
+  });
+});
+
+/**
+ * Revisao adversarial: `divergente` nao distinguia "o link aponta para outra
+ * cotacao" de "a lista ainda nao carregou / a leitura falhou". `GerarOrdem` consome
+ * `useCotacoes` sem olhar `isLoading` e o hook devolve `[]` nesses dois casos,
+ * entao a tela afirmava em vermelho que ignorou a cotacao do link antes de saber
+ * qual e a vencedora.
+ */
+describe('resolverCotacaoVencedora — divergencia exige vencedora conhecida', () => {
+  const cot = (id: string, selecionada: boolean) => ({
+    id,
+    selecionada,
+    fornecedor_id: 'f1',
+    valor_unitario: 10,
+    quantidade: 5,
+  });
+
+  it('lista vazia (carregando ou falha de leitura) nao acusa divergencia', () => {
+    const r = resolverCotacaoVencedora([], 'cot-do-link');
+
+    expect(r.cotacao).toBeUndefined();
+    expect(r.divergente).toBe(false);
+  });
+
+  it('lista carregada sem vencedora nao acusa divergencia', () => {
+    const r = resolverCotacaoVencedora([cot('cot-a', false), cot('cot-b', false)], 'cot-a');
+
+    expect(r.cotacao).toBeUndefined();
+    expect(r.divergente).toBe(false);
+  });
+
+  it('com vencedora conhecida e link para outra, acusa divergencia', () => {
+    const r = resolverCotacaoVencedora([cot('cot-a', false), cot('cot-b', true)], 'cot-a');
+
+    expect(r.cotacao?.id).toBe('cot-b');
+    expect(r.divergente).toBe(true);
+  });
+
+  it('link para a propria vencedora nao e divergencia', () => {
+    const r = resolverCotacaoVencedora([cot('cot-b', true)], 'cot-b');
+
+    expect(r.divergente).toBe(false);
+  });
+
+  it('sem ?cotacao= nenhum, nunca ha divergencia', () => {
+    expect(resolverCotacaoVencedora([cot('cot-b', true)], null).divergente).toBe(false);
+    expect(resolverCotacaoVencedora([], undefined).divergente).toBe(false);
   });
 });

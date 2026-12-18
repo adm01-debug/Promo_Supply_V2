@@ -21,6 +21,23 @@ const montar = () => {
 
 const cartao = () => screen.getByRole("button", { name: /Ver detalhes do pedido PO-4242/i });
 
+describe("PedidoMobileCard - mesmo vocabulario de prazo da lista do desktop", () => {
+  const comPrevisao = (data_previsao: string, status = "aprovado") =>
+    ({ ...pedido, status, data_previsao }) as unknown as Pedido;
+
+  it("prazo vencido le ATRASADO, como a coluna Saude do SLA do desktop", () => {
+    const vencido = new Date(Date.now() - 5 * 86400000).toISOString();
+    render(<PedidoMobileCard pedido={comPrevisao(vencido)} onView={vi.fn()} />);
+    expect(screen.getByText("ATRASADO")).toBeInTheDocument();
+    expect(screen.queryByText("Atrasado")).not.toBeInTheDocument();
+  });
+
+  it("prazo de hoje le CRITICO e sem previsao le SEM PRAZO", () => {
+    render(<PedidoMobileCard pedido={comPrevisao(new Date().toISOString())} onView={vi.fn()} />);
+    expect(screen.getByText("CRITICO")).toBeInTheDocument();
+  });
+});
+
 describe("PedidoMobileCard - cartao acessivel pelo teclado (etapa 235)", () => {
   it("o cartao expoe papel de botao, nome e entra na tabulacao", () => {
     montar();

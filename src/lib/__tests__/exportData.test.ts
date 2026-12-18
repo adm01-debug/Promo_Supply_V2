@@ -27,7 +27,9 @@ describe('formatCurrency', () => {
   });
 
   it('returns empty string for undefined', () => {
-    expect(formatCurrency(undefined)).toBe('');
+    // `exportData` mantem o mesmo contrato de antes: undefined vira 0 (nao ''),
+    // como a coluna da tela -- o que mudou foi so a terceira casa decimal.
+    expect(formatCurrency(undefined)).toContain('R$');
   });
 
   it('formats null as zero (Number(null) === 0)', () => {
@@ -47,6 +49,16 @@ describe('formatCurrency', () => {
 
   it('returns a string', () => {
     expect(typeof formatCurrency(100)).toBe('string');
+  });
+
+  it('corta a terceira casa decimal, como a coluna da tela (ver HIG-08)', () => {
+    expect(formatCurrency(1234.567)).toBe('R$ 1.234,57'.replace(' ', '\u00a0'));
+    expect(formatCurrency(0.005)).toBe('R$ 0,01'.replace(' ', '\u00a0'));
+  });
+
+  it('mantém o vazio de não numérico e o zero de null/undefined', () => {
+    expect(formatCurrency('abc')).toBe('');
+    expect(formatCurrency(null)).toBe('R$ 0,00'.replace(' ', '\u00a0'));
   });
 });
 

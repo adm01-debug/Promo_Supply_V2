@@ -5,9 +5,10 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Loader2, RefreshCw, Truck } from 'lucide-react';
+import { Ban, Loader2, RefreshCw, Truck } from 'lucide-react';
 import { useXbzIntegration, type XbzPedidoRaw } from '@/hooks/useXbzIntegration';
 import { XbzPortadorDialog } from './XbzPortadorDialog';
+import { XbzCancelarPedidoDialog } from './XbzCancelarPedidoDialog';
 import {
   XBZ_FILTROS_FINANCEIROS, XBZ_PERIODOS, formatBRL, formatXbzDate,
   pagamentoStatusPedido, statusLogisticoLabel,
@@ -23,6 +24,8 @@ export function XbzPedidosTab({ showPrices, canManagePortador = false }: XbzPedi
   const { loading, getPedidos } = useXbzIntegration();
   const [pedidos, setPedidos] = useState<XbzPedidoRaw[]>([]);
   const [portadorOpen, setPortadorOpen] = useState(false);
+  const [cancelarOpen, setCancelarOpen] = useState(false);
+  const [pedidoParaCancelar, setPedidoParaCancelar] = useState('');
   const [periodo, setPeriodo] = useState(1);
   const [statusFinanceiro, setStatusFinanceiro] = useState(0);
   const [numero, setNumero] = useState('');
@@ -58,6 +61,15 @@ export function XbzPedidosTab({ showPrices, canManagePortador = false }: XbzPedi
           >
             <Truck className="mr-2 h-4 w-4" aria-hidden="true" />
             Portador de retirada
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => { setPedidoParaCancelar(''); setCancelarOpen(true); }}
+            aria-label="Cancelar pedido na XBZ"
+          >
+            <Ban className="mr-2 h-4 w-4" aria-hidden="true" />
+            Cancelar pedido
           </Button>
           <Button variant="outline" size="sm" onClick={load} disabled={loading} aria-label="Atualizar pedidos XBZ">
             {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" /> : <RefreshCw className="mr-2 h-4 w-4" aria-hidden="true" />}
@@ -106,14 +118,16 @@ export function XbzPedidosTab({ showPrices, canManagePortador = false }: XbzPedi
               <TableHead>Status logístico</TableHead>
               <TableHead>Pagamento</TableHead>
               {showPrices ? <TableHead className="text-right">Total</TableHead> : null}
+              <TableHead className="text-right">Ações</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {pedidos.map((p, index) => {
               const status = pagamentoStatusPedido(p);
+              const numeroPedido = String(p.pedidoNumero ?? p.numero ?? '');
               return (
-                <TableRow key={String(p.pedidoNumero ?? p.numero ?? index)}>
-                  <TableCell className="font-medium">{String(p.pedidoNumero ?? p.numero ?? '—')}</TableCell>
+                <TableRow key={numeroPedido || index}>
+                  <TableCell className="font-medium">{numeroPedido || '—'}</TableCell>
                   <TableCell>{formatXbzDate(p.dataEmissao)}</TableCell>
                   <TableCell>{statusLogisticoLabel(p.idStatus, p.statusLogistico)}</TableCell>
                   <TableCell>
@@ -124,12 +138,24 @@ export function XbzPedidosTab({ showPrices, canManagePortador = false }: XbzPedi
                   {showPrices ? (
                     <TableCell className="text-right">{formatBRL(typeof p.valor === 'number' ? p.valor : null)}</TableCell>
                   ) : null}
+                  <TableCell className="text-right">
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      disabled={!numeroPedido}
+                      onClick={() => { setPedidoParaCancelar(numeroPedido); setCancelarOpen(true); }}
+                      aria-label={`Cancelar o pedido ${numeroPedido || 'selecionado'} na XBZ`}
+                    >
+                      <Ban className="mr-1 h-4 w-4 text-destructive" aria-hidden="true" />
+                      Cancelar
+                    </Button>
+                  </TableCell>
                 </TableRow>
               );
             })}
             {pedidos.length === 0 && !loading ? (
               <TableRow>
-                <TableCell colSpan={showPrices ? 5 : 4} className="text-center text-muted-foreground">
+                <TableCell colSpan={showPrices ? 6 : 5} className="text-center text-muted-foreground">
                   Nenhum pedido encontrado para os filtros selecionados.
                 </TableCell>
               </TableRow>
@@ -139,6 +165,12 @@ export function XbzPedidosTab({ showPrices, canManagePortador = false }: XbzPedi
       </CardContent>
 
       <XbzPortadorDialog open={portadorOpen} onOpenChange={setPortadorOpen} canManage={canManagePortador} />
+      <XbzCancelarPedidoDialog
+        open={cancelarOpen}
+        onOpenChange={setCancelarOpen}
+        numeroPedido={pedidoParaCancelar}
+        onCancelado={load}
+      />
     </Card>
   );
 }

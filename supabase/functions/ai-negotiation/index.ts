@@ -114,8 +114,9 @@ Valor estimado pela empresa: R$ ${solicitacao?.valor_estimado || 'N/A'}`;
 
     if (!response.ok) {
       if (response.status === 429) {
-        return errorResponse(new Error("Validation error: Limite de requisições excedido. Tente novamente em alguns minutos."), logger, cors);
-
+        const retryAfter = Number(response.headers.get("retry-after"));
+        logger.warn("Limite de requisições do AI Gateway atingido", { retryAfter });
+        return rateLimitedResponse(Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : 30, cors);
       }
       const t = await response.text();
       logger.error("Erro no AI Gateway", { status: response.status, response: t });

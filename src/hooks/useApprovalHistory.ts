@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
 import type { ApprovalHistory } from './approvalWorkflowTypes';
+import { LIMITE_HISTORICO_APROVACOES } from '@/pages/aprovacoes/aprovacoesData';
 
 export const useApprovalHistory = () => {
   const [allHistory, setAllHistory] = useState<ApprovalHistory[]>([]);
@@ -23,7 +24,7 @@ export const useApprovalHistory = () => {
     try {
       const { data, error } = await supabase.from('approval_history').select('*')
         .order('created_at', { ascending: false })
-        .limit(100);
+        .limit(LIMITE_HISTORICO_APROVACOES);
       if (error) throw error;
       setAllHistory((data || []) as ApprovalHistory[]);
       setErroHistorico(null);

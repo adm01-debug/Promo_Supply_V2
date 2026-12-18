@@ -27,12 +27,8 @@ export interface DashboardKPIsExtended {
   emTransito: number;
   finalizados: number;
   volumeMes: number;
-  atrasados: number;
-  taxaEntrega: number;
   totalSolicitacoes: number;
-  totalFornecedores: number;
   totalPedidos: number;
-  pendingApprovals: number;
   economiaGerada: number;
   economiaPercentual: number;
   avgSla: number;
@@ -142,12 +138,8 @@ export function useDashboardKPIs(filters?: { category?: string; supplier?: strin
         emTransito: rpcData.pipeline.transito,
         finalizados: rpcData.pipeline.entregue,
         volumeMes: rpcData.kpis.volume.current,
-        atrasados: 0,
-        taxaEntrega: 100,
         totalSolicitacoes: rpcData.pipeline.solicitacao + rpcData.pipeline.cotacao + rpcData.pipeline.pedido + rpcData.pipeline.entregue,
-        totalFornecedores: 0,
         totalPedidos: rpcData.pipeline.pedido + rpcData.pipeline.entregue,
-        pendingApprovals: 0,
         economiaGerada: rpcData.kpis.economia.current,
         // Sem arredondar aqui: o card formata com 1 casa (R$ 873,60 / R$ 296.205 = 0,3%, não 0%)
         economiaPercentual: rpcData.kpis.volume.current > 0
@@ -204,12 +196,8 @@ export function useDashboardKPIs(filters?: { category?: string; supplier?: strin
     emTransito: 0,
     finalizados: 0,
     volumeMes: 0,
-    atrasados: 0,
-    taxaEntrega: 0,
     totalSolicitacoes: 0,
-    totalFornecedores: 0,
     totalPedidos: 0,
-    pendingApprovals: 0,
     economiaGerada: 0,
     economiaPercentual: 0,
     avgSla: 0,

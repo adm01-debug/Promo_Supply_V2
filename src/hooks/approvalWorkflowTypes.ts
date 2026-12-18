@@ -45,6 +45,9 @@ export interface ApprovalWorkflow {
   prazo_limite?: string;
   escalado_em?: string;
   escalado_para?: string;
+  /** Por que a solicitacao entrou na fila sem regra de alcada nem gestor de CC. */
+  motivo_sem_alcada?: string | null;
+  sem_alcada_registrado_por?: string | null;
   created_at: string;
   updated_at: string;
 }
@@ -54,6 +57,7 @@ export interface ApprovalWorkflowRelations {
     numero?: string | null;
     titulo?: string | null;
     prioridade?: string | null;
+    solicitante_id?: string | null;
     solicitante?: { full_name?: string | null } | null;
   } | null;
   categorias?: { nome?: string | null } | null;

@@ -22,7 +22,17 @@ async function isSupabaseReachable(): Promise<boolean> {
   }
 }
 
-const SUPABASE_AVAILABLE = await isSupabaseReachable();
+// No CI a URL cai no placeholder http://localhost:54321: o proxy do runner responde
+// OPTIONS 200 e devolve HTML no POST, entao a suite "rodava" contra nada.
+const PROJETO_SUPABASE_REAL = (() => {
+  try {
+    return new URL(SUPABASE_URL).hostname.endsWith(".supabase.co");
+  } catch {
+    return false;
+  }
+})();
+
+const SUPABASE_AVAILABLE = PROJETO_SUPABASE_REAL && (await isSupabaseReachable());
 
 if (!SUPABASE_AVAILABLE) {
   console.warn(

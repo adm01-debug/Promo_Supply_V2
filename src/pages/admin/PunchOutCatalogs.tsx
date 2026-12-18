@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { openExternalUrl } from '@/lib/security';
 import { mensagemDeErroDaEdge } from '@/lib/invokeEdge';
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -16,6 +15,7 @@ import { Switch } from "@/components/ui/switch";
 import { useAuth } from "@/features/auth";
 import { useFornecedores } from "@/hooks/useFornecedores";
 import type { Database } from "@/integrations/supabase/types";
+import PunchOutSessionsPanel from "./PunchOutSessionsPanel";
 
 type PunchOutCatalog = Database['public']['Tables']['punchout_catalogs']['Row'];
 
@@ -143,8 +143,14 @@ const PunchOutCatalogs = () => {
     }
   };
 
-  const handleLaunch = async (catalogId: string) => {
+  // O setup nao tem como "abrir" o fornecedor: o handshake cXML termina quando o
+  // fornecedor devolve o navegador para `punchout-receive`. Antes abriamos
+  // `setup_url?hook=<cookie>`, URL inventada que nenhum fornecedor entende.
+  const [handshake, setHandshake] = useState<{ xml: string; catalogo: string } | null>(null);
+
+  const handleLaunch = async (catalogId: string, nomeFornecedor?: string) => {
     try {
+      setSaving(true);
       const { data, error } = await supabase.functions.invoke('punchout-setup', {
         body: { 
           catalog_id: catalogId,
@@ -152,14 +158,25 @@ const PunchOutCatalogs = () => {
         }
       });
 
-      if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao iniciar a sessão PunchOut."));
+      if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao iniciar a sess?o PunchOut."));
+      if (!data?.setup_xml) throw new Error("A edge punchout-setup n?o devolveu o XML de SetupRequest.");
 
-      toast.success("Sessão PunchOut iniciada");
-      if (data.mock_redirect) {
-        openExternalUrl(data.mock_redirect);
-      }
+      setHandshake({ xml: data.setup_xml, catalogo: nomeFornecedor ?? 'Fornecedor' });
+      toast.success("SetupRequest gerado ? envie ao fornecedor para validar o handshake");
     } catch (err: unknown) {
       toast.error("Erro ao iniciar PunchOut: " + (err as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const copiarSetup = async () => {
+    if (!handshake) return;
+    try {
+      await navigator.clipboard.writeText(handshake.xml);
+      toast.success("XML copiado");
+    } catch {
+      toast.error("N?o foi poss?vel copiar o XML ? selecione o texto manualmente");
     }
   };
 
@@ -206,7 +223,7 @@ const PunchOutCatalogs = () => {
                     </span>
                   </TableCell>
                   <TableCell className="text-right space-x-2">
-                    <Button variant="outline" size="sm" onClick={() => handleLaunch(cat.id)}>
+                    <Button variant="outline" size="sm" onClick={() => handleLaunch(cat.id, cat.fornecedores?.razao_social)}>
                       <ExternalLink className="h-4 w-4 mr-2" /> Testar Setup
                     </Button>
                     <Button variant="ghost" size="sm" onClick={() => openEdit(cat)}>
@@ -219,6 +236,8 @@ const PunchOutCatalogs = () => {
           </Table>
         </CardContent>
       </Card>
+
+      <PunchOutSessionsPanel />
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent aria-describedby="dialog-desc" className="sm:max-w-xl max-h-[90vh] overflow-y-auto">
@@ -234,9 +253,9 @@ const PunchOutCatalogs = () => {
 
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label>Fornecedor *</Label>
+              <Label htmlFor="campo-punchoutcatalogs-fornecedor">Fornecedor *</Label>
               <Select value={form.fornecedor_id} onValueChange={(v) => setForm({ ...form, fornecedor_id: v })}>
-                <SelectTrigger><SelectValue placeholder="Selecione o fornecedor" /></SelectTrigger>
+                <SelectTrigger id="campo-punchoutcatalogs-fornecedor"><SelectValue placeholder="Selecione o fornecedor" /></SelectTrigger>
                 <SelectContent>
                   {fornecedores.map(f => <SelectItem key={f.id} value={f.id}>{f.razao_social}</SelectItem>)}
                 </SelectContent>
@@ -245,9 +264,9 @@ const PunchOutCatalogs = () => {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Protocolo *</Label>
+                <Label htmlFor="campo-punchoutcatalogs-protocolo">Protocolo *</Label>
                 <Select value={form.protocol} onValueChange={(v) => setForm({ ...form, protocol: v as 'cxml' | 'oci' })}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger id="campo-punchoutcatalogs-protocolo"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="cxml">cXML</SelectItem>
                     <SelectItem value="oci">OCI</SelectItem>
@@ -255,14 +274,14 @@ const PunchOutCatalogs = () => {
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Identidade *</Label>
-                <Input value={form.identity} onChange={(e) => setForm({ ...form, identity: e.target.value })} placeholder="Ex: STRICKER_DUNS_900123456" />
+                <Label htmlFor="campo-punchoutcatalogs-identidade">Identidade *</Label>
+                <Input id="campo-punchoutcatalogs-identidade" value={form.identity} onChange={(e) => setForm({ ...form, identity: e.target.value })} placeholder="Ex: STRICKER_DUNS_900123456" />
               </div>
             </div>
 
             <div className="space-y-2">
-              <Label>Setup URL *</Label>
-              <Input value={form.setup_url} onChange={(e) => setForm({ ...form, setup_url: e.target.value })} placeholder="https://fornecedor.com.br/punchout/setup" />
+              <Label htmlFor="campo-punchoutcatalogs-setup-url">Setup URL *</Label>
+              <Input id="campo-punchoutcatalogs-setup-url" value={form.setup_url} onChange={(e) => setForm({ ...form, setup_url: e.target.value })} placeholder="https://fornecedor.com.br/punchout/setup" />
             </div>
 
             <div className="space-y-2">
@@ -287,6 +306,26 @@ const PunchOutCatalogs = () => {
             <Button onClick={handleSave} disabled={saving}>
               {saving ? "Salvando..." : (editing ? "Salvar alterações" : "Criar catálogo")}
             </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={!!handshake} onOpenChange={(v) => { if (!v) setHandshake(null); }}>
+        <DialogContent className="max-w-3xl">
+          <DialogHeader>
+            <DialogTitle>Handshake PunchOut ? {handshake?.catalogo}</DialogTitle>
+            <DialogDescription>
+              Envie este <code>PunchOutSetupRequest</code> para o endpoint configurado no cat?logo.
+              A sess?o s? ? considerada aberta quando o fornecedor devolve o navegador para a nossa
+              URL de retorno; se o fornecedor responder com erro, corrija identity/segredo e teste de novo.
+            </DialogDescription>
+          </DialogHeader>
+          <pre className="max-h-80 overflow-auto rounded-md bg-muted p-3 text-xs whitespace-pre-wrap break-all">
+            {handshake?.xml}
+          </pre>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setHandshake(null)}>Fechar</Button>
+            <Button onClick={copiarSetup}>Copiar XML</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>

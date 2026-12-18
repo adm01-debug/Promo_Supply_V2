@@ -22,19 +22,23 @@ import { EdgeLogger } from "../_shared/logger.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { retry } from "../_shared/retry.ts";
 import {
+  assignInternalReferences,
   buildInternalReference,
-  chunk,
   describeSpotError,
+  upsertBatchedSpotPedidos,
+  SpotUpsertError,
   evaluateQuota,
+  parseSpotDate,
   parseSpotDecimal,
   readOrdersDetails,
+  SPOT_ORDER_STATUSES,
+  SPOT_ORDERS_PAGE,
 } from "../_shared/spot_api.ts";
 
 const BASE_URL = (Deno.env.get("SPOT_API_BASE_URL") ?? "https://ws.spotgifts.com.br/api/v1SSL").replace(/\/+$/, "");
 const ACCESS_KEY = Deno.env.get("SPOT_API_ACCESS_KEY") ?? "";
 const LANG = "PT";
 const REQUEST_TIMEOUT_MS = 120_000; // payloads de catálogo chegam a dezenas de MB
-const UPSERT_BATCH = 500;
 const SESSION_TTL_MS = 23 * 60 * 60 * 1000; // 24h com margem
 const ALLOWED_ROLES = ["admin", "coordinator", "buyer"] as const;
 
@@ -371,7 +375,12 @@ async function callSpot<T = Record<string, unknown>>(
           const spot = (error as { spot?: ReturnType<typeof describeSpotError> }).spot;
           if (spot?.reauth) {
             token = await getToken(db, logger, true);
-            return await execute(token);
+            // Reaproveita o retry do backoff exponencial em vez de reexecutar na
+            // hora: a SPOT rejeita a chamada seguinte quando o token trocou ha
+            // milissegundos, e a reautenticacao em rajada devolvia HTTP 502.
+            const authError = error as Error & { spot?: unknown };
+            authError.spot = undefined;
+            throw authError;
           }
           throw error;
         }
@@ -394,28 +403,6 @@ async function callSpot<T = Record<string, unknown>>(
   }
 }
 
-/* ------------------------------------------------------------------ *
- * Upsert em lotes (datasets grandes — sem spread)
- * ------------------------------------------------------------------ */
-
-async function upsertBatched(
-  db: SupabaseClient,
-  table: string,
-  rows: Record<string, unknown>[],
-  onConflict: string,
-  logger: EdgeLogger,
-): Promise<number> {
-  let saved = 0;
-  for (const batch of chunk(rows, UPSERT_BATCH)) {
-    const { error } = await db.from(table).upsert(batch, { onConflict });
-    if (error) {
-      logger.error(`Falha ao gravar lote em ${table}`, { error: error.message });
-      throw new HttpError(500, `Falha ao gravar ${table}: ${error.message}`);
-    }
-    saved += batch.length;
-  }
-  return saved;
-}
 
 /* ------------------------------------------------------------------ *
  * Ações
@@ -488,28 +475,45 @@ async function createOrder(
 }
 
 async function getOrders(db: SupabaseClient, logger: EdgeLogger, tenantId: string | null) {
-  // OrdersV1 exige o parametro `Status`; sem ele a API responde
-  // {"ErrorCode":2,"ErrorMessage":"There was a problem with your request."}
-  // (verificado contra ws.spotgifts.com.br em 2026-11-21). `ALL` traz todos
-  // os status e devolve ErrorCode null mesmo quando a conta nao tem pedidos.
-  const response = await callSpot<Record<string, unknown>>(db, logger, "OrdersV1", "getOrders", {
-    skipQuota: true,
-    query: { Status: "ALL" },
-  });
-  const details = readOrdersDetails(response);
+  // OrdersV1 exige `status` e nao tem valor para "todos": uma consulta por status (ver SPOT_ORDER_STATUSES).
+  //
+  // EM SERIE, nao com `Promise.all`. Disparar os 8 status de uma vez derruba a
+  // sessao na SPOT: as rajadas coincidem com o erro 22 "Sessao SPOT invalida"
+  // nas horas cheias do cron (10h/19h) e com os HTTP 502 seguintes, ou seja, a
+  // sincronizacao de pedidos falhava justamente o ciclo que reautenticava. O
+  // manual nao promete paralelismo e o volume aqui e 8 requisicoes por ciclo.
+  const responses: Array<Record<string, unknown>> = [];
+  for (const status of SPOT_ORDER_STATUSES) {
+    responses.push(
+      await callSpot<Record<string, unknown>>(db, logger, "OrdersV1", "getOrders", {
+        skipQuota: true,
+        query: { status, number: String(SPOT_ORDERS_PAGE) },
+      }),
+    );
+  }
+  // Um pedido pode mudar de status entre duas consultas: fica uma linha por OrderStamp.
+  const porPedido = new Map<string, Record<string, unknown>>();
+  for (const d of responses.flatMap(readOrdersDetails)) {
+    const stamp = String(d.OrderStamp ?? "").trim();
+    if (stamp) porPedido.set(stamp, d);
+  }
   const now = new Date().toISOString();
 
   const rows: Record<string, unknown>[] = [];
-  for (const d of details) {
-    const stamp = String(d.OrderStamp ?? "").trim();
-    if (!stamp) continue;
+  for (const { stamp, order: d, internalReference } of assignInternalReferences(porPedido)) {
+    const dia = parseSpotDate(d.Date);
     rows.push({
       spot_order_id: stamp,
-      internal_reference: d.InternalReference ? String(d.InternalReference) : null,
+      internal_reference: internalReference,
+      referencia_cliente: d.InternalReference ? String(d.InternalReference) : null,
+      // A SPOT manda so o dia: meio-dia UTC mostra o mesmo dia no horario de Brasilia.
+      data_pedido: dia ? `${dia}T12:00:00Z` : null,
+      transportadora: d.Courier ? String(d.Courier) : null,
+      itens: Array.isArray(d.OrderLines) ? d.OrderLines : [],
       status: String(d.Status ?? "PROCESSING"),
       valor_total: parseSpotDecimal(d.OrderTotal) ?? 0,
       codigo_rastreamento: d.Tracking ? String(d.Tracking) : null,
-      estimated_ship_date: d.ShippingDate ? String(d.ShippingDate) : null,
+      estimated_ship_date: parseSpotDate(d.ShippingDate),
       last_synced_at: now,
       status_synced_at: now,
       // A chave entra so quando a empresa foi resolvida, e vale para TODAS as
@@ -519,7 +523,14 @@ async function getOrders(db: SupabaseClient, logger: EdgeLogger, tenantId: strin
       ...(tenantId ? { tenant_id: tenantId } : {}),
     });
   }
-  if (rows.length > 0) await upsertBatched(db, "spot_pedidos", rows, "spot_order_id", logger);
+  if (rows.length > 0) {
+    try {
+      await upsertBatchedSpotPedidos({ db, logger, table: "spot_pedidos", rows });
+    } catch (error) {
+      if (error instanceof SpotUpsertError) throw new HttpError(500, error.message);
+      throw error;
+    }
+  }
   return { orders: rows.length };
 }
 

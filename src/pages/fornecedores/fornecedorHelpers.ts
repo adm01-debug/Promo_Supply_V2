@@ -15,6 +15,11 @@ export interface LegacyFornecedor {
   telefone: string;
   whatsapp: string;
   apiIntegrada: boolean;
+  /**
+   * Nota na escala 0-5 com fracao (`fornecedores.avaliacao` e numeric(3,2)).
+   * Nao arredondar: o cartao mobile imprime toFixed(1) e escolhe a cor em
+   * 4.1 / 4.5 — arredondar apagava justamente essa diferenca.
+   */
   rating: number;
   totalMes: number;
   ultimaCompra: string;
@@ -46,7 +51,7 @@ export const adaptToLegacy = (f: Fornecedor): LegacyFornecedor => ({
   telefone: nullishStr(f.telefone),
   whatsapp: nullishStr(f.telefone),
   apiIntegrada: !!f.integrado_api,
-  rating: Math.round(f.avaliacao || 0),
+  rating: Math.min(Math.max(f.avaliacao ?? 0, 0), 5),
   totalMes: 0,
   ultimaCompra: '-',
 });

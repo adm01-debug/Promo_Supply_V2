@@ -4,7 +4,6 @@ import {
   buildWhatsAppText,
   buildEmailAssunto,
   buildEmailCorpo,
-  buildWhatsAppUrl,
   buildMailtoUrl,
   type SugestaoNegociacao,
 } from '../negotiationOutreach';
@@ -65,11 +64,6 @@ describe('buildEmailCorpo', () => {
 });
 
 describe('URLs', () => {
-  it('gera wa.me apenas com telefone valido', () => {
-    expect(buildWhatsAppUrl('11987654321', 'oi')).toBe('https://wa.me/5511987654321?text=oi');
-    expect(buildWhatsAppUrl(null, 'oi')).toBeNull();
-  });
-
   it('gera mailto apenas com e-mail plausivel', () => {
     expect(buildMailtoUrl('compras@fornecedor.com', 'a b', 'c d')).toBe(
       'mailto:compras@fornecedor.com?subject=a%20b&body=c%20d',

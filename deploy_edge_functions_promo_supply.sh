@@ -75,6 +75,7 @@ FUNCTIONS=(
   "punchout-receive"
   "process-invoice-idp"
   "generate-contract-pdf"
+  "cotacao-followup-request"
   "guided-buying-ai"
 
   # Cron / Alertas (service role, sem JWT de usuário)
@@ -86,6 +87,8 @@ FUNCTIONS=(
   "process-outbox"
   "weekly-report"
   "weekly-summary-report"
+  "sincronizar-cadastros-singu"
+  "sincronizar-produtos-gifts"
 
   # Segurança / Infra
   "webauthn-register"
@@ -108,10 +111,20 @@ FUNCTIONS=(
   "punchout-encrypt"
   "erp-credential-encrypt"
   "receive-os-sync"
+  "eventos-inbox"
+  # Esvazia `outbox_entregas` do kit, chamada pelo cron `eventos-despachante-1min`.
+  # Sem esta linha o `--only` a recusa e o deploy manual nunca a republica.
+  "eventos-despachante"
   "escalate-solicitacao"
   "health-dashboard"
+  "admin-usuarios"
   "maintain-partitions"
   "process-solicitacao-neural"
+
+  # Produtor de `security_logs` (chamado por `src/lib/eventosSeguranca.ts`).
+  # Publicada a mao em 12/12/2026; sem esta linha o `--only` a recusava e
+  # qualquer mudanca nela nunca era republicada.
+  "security-event"
 )
 
 # Nunca publicar, nem por --only. `migrate-helper` devolve a service_role e a URL
@@ -122,7 +135,7 @@ BLOCKED_FUNCTIONS=("migrate-helper")
 # QA-024/025: esta lista espelha supabase/config.toml (fonte unica). So entram funcoes que
 # autenticam por conta propria. run-audit, system-simulation e telemetry validam JWT/role no
 # codigo, entao o gateway pode exigir JWT.
-NO_JWT_FUNCTIONS=("scim-v2" "punchout-receive" "webauthn-authenticate" "dependency-health" "receive-os-sync" "spot-api")
+NO_JWT_FUNCTIONS=("scim-v2" "punchout-receive" "webauthn-authenticate" "dependency-health" "receive-os-sync" "spot-api" "eventos-inbox" "eventos-despachante" "sincronizar-cadastros-singu" "sincronizar-produtos-gifts")
 
 CRITICAL_FNS=(
   "workflow-engine"

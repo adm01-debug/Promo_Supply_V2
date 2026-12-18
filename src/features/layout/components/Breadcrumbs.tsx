@@ -25,7 +25,7 @@ interface BreadcrumbsProps {
   variant?: "pills" | "compact" | "ghost";
 }
 
-const routeLabels: Record<string, string> = {
+export const routeLabels: Record<string, string> = {
   "cotacao": "Cotações",
   "solicitacoes": "Solicitações",
   "pedidos": "Pedidos",

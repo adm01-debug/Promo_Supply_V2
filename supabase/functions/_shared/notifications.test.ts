@@ -286,3 +286,58 @@ Deno.test("021: no lote, o link invalido de um nao derruba os outros", async () 
   assertEquals("action_url" in inserted[0], false, "o link javascript: nao e gravado");
   assertEquals(inserted[1].action_url, "/aprovacoes", "o link bom do outro destinatario fica");
 });
+
+// O fan-out in-app do `alert-dispatcher` usa `insertNotificationsBatch`, que
+// nao chamava `maybeSendPush`: nenhum alerta do dispatcher gerava push, e a
+// prioridade `urgent` que ele grava para severidade CRITICAL nem estava na
+// lista de prioridades com push.
+Deno.test("lote de alerta dispara push para cada destinatario inscrito", async () => {
+  await comFetchStub(async (chamadas) => {
+    const { client, inserted } = fakePushClient({
+      prefs: { push_notifications: true },
+      subscricoes: [{ id: "sub-1" }],
+    });
+    const r = await insertNotificationsBatch(client as never, [
+      { ...baseNotif, user_id: "u-a", priority: "urgent", type: "system_alert" },
+      { ...baseNotif, user_id: "u-b", priority: "high", type: "system_alert" },
+    ]);
+    assertEquals(r.inserted, 2);
+    assertEquals(inserted.length, 2);
+    assertEquals(chamadas.length, 2, "um push por destinatario");
+    assertEquals(chamadas[0].url.endsWith("/functions/v1/send-push-notification"), true);
+    // `send-push-notification` so aceita low|medium|high|critical: `urgent` do
+    // dispatcher tem de chegar como `critical`, senao o contrato recusa.
+    assertEquals(chamadas[0].body.priority, "critical");
+    assertEquals(chamadas[1].body.priority, "high");
+    assertEquals(chamadas[0].body.skip_in_app, true, "o in-app ja foi gravado pelo lote");
+  });
+});
+
+Deno.test("lote com prioridade baixa nao dispara push", async () => {
+  await comFetchStub(async (chamadas) => {
+    const { client } = fakePushClient({
+      prefs: { push_notifications: true },
+      subscricoes: [{ id: "sub-1" }],
+    });
+    const r = await insertNotificationsBatch(client as never, [
+      { ...baseNotif, user_id: "u-a", priority: "medium", type: "system_alert" },
+    ]);
+    assertEquals(r.inserted, 1);
+    assertEquals(chamadas.length, 0);
+  });
+});
+
+Deno.test("lote que falha no insert nao dispara push", async () => {
+  await comFetchStub(async (chamadas) => {
+    const { client } = fakePushClient({
+      prefs: { push_notifications: true },
+      subscricoes: [{ id: "sub-1" }],
+      insertError: { code: "23502", message: "null value" },
+    });
+    const r = await insertNotificationsBatch(client as never, [
+      { ...baseNotif, user_id: "u-a", priority: "urgent", type: "system_alert" },
+    ]);
+    assertEquals(r.inserted, 0);
+    assertEquals(chamadas.length, 0, "sem notificacao gravada nao sai push");
+  });
+});

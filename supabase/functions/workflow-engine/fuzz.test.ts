@@ -50,7 +50,22 @@ async function isSupabaseReachable(): Promise<boolean> {
   }
 }
 
-const SUPABASE_AVAILABLE = await isSupabaseReachable();
+// Guard: `isSupabaseReachable` sozinho nao basta no CI. O step "Run Deno Tests" exporta
+// VITE_SUPABASE_URL com fallback `http://localhost:54321` quando o secret nao chega, e nesse
+// endereco quem responde e' um proxy local do runner: `OPTIONS` devolve 200 (lido como
+// "ambiente no ar") e o `POST` do segundo teste devolve HTML, que morre em `res.json()` com
+// SyntaxError. Com QA_USER_EMAIL/PASSWORD cadastrados o primeiro teste tambem deixa de ser
+// pulado e falha no login. Resultado medido no run 47567914407: job vermelho sem nenhum
+// defeito no codigo. So vale rodar contra projeto Supabase de verdade.
+const PROJETO_SUPABASE_REAL = (() => {
+  try {
+    return new URL(SUPABASE_URL).hostname.endsWith(".supabase.co");
+  } catch {
+    return false;
+  }
+})();
+
+const SUPABASE_AVAILABLE = PROJETO_SUPABASE_REAL && (await isSupabaseReachable());
 
 if (!SUPABASE_AVAILABLE) {
   console.log("::warning::workflow-engine: edge nao responde ao OPTIONS -- testes de integracao pulados");
@@ -97,7 +112,26 @@ Deno.test({
     });
 
     const body = await res.json();
-    
+
+    // A edge chamada e' a de PRODUCAO: payload malicioso aceito = fluxo REAL gravado no banco
+    // (28/11 a 01/12 a edge publicada estava desatualizada e o CI deixou 16 fluxos 'running';
+    // migration 20261203020000). Por isso: tenta cancelar o que foi criado (nunca apaga) e
+    // reprova JA na primeira aceitacao, em vez de gravar um fluxo por mutacao.
+    if (res.status !== 400) {
+      const criado: string | undefined = body?.data?.instance_id ?? body?.instance_id;
+      let limpeza = "nenhum fluxo criado";
+      if (criado) {
+        const cancel = await fetch(`${SUPABASE_URL}/rest/v1/workflow_instances?id=eq.${criado}`, {
+          method: "PATCH",
+          headers: { ...baseHeaders, Authorization: `Bearer ${token}`, Prefer: "return=minimal" },
+          body: JSON.stringify({ status: "cancelled", completed_at: new Date().toISOString() }),
+        }).catch(() => null);
+        limpeza = cancel?.ok
+          ? `fluxo ${criado} cancelado pelo teste`
+          : `ATENCAO: fluxo ${criado} criado em producao e NAO cancelado (HTTP ${cancel?.status ?? "erro"}) -- cancelar manualmente`;
+      }
+      console.log(`::error::workflow-engine aceitou payload malicioso (${mutation.type}): ${limpeza}`);
+    }
     // Devem falhar com 400 (Validation Error)
     assertEquals(res.status, 400, `Mutation ${mutation.type} should fail with 400`);
     assert(body.error.startsWith("Validation error"), `Error message for ${mutation.type} should be validation error`);

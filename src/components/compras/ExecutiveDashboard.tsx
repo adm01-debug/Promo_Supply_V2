@@ -1,4 +1,5 @@
 import { useState, useMemo, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAccountFilters } from '@/hooks/useAccountFilters';
 import { useClearFiltersFlow } from '@/hooks/useClearFiltersFlow';
 import { Card } from '@/components/ui/card';
@@ -9,9 +10,12 @@ import { useDashboardFilters, DashboardFilter } from '@/hooks/useDashboardFilter
 import { PurchaseClimateWidget } from './PurchaseClimateWidget';
 import {
   DollarSign, TrendingUp, ShoppingCart, Target, GitCompare, Download,
-  ShieldCheck, Brain, Sparkles
+  ShieldCheck, Brain, Sparkles, AlertTriangle
 } from 'lucide-react';
 import { useExecutiveDashboardData, type ExecutiveMetrics } from '@/hooks/useExecutiveDashboardData';
+import { useQuery } from '@tanstack/react-query';
+import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/features/auth';
 import { useRealtimeSubscription } from '@/hooks/useRealtimeSubscription';
 import { ElitePageWrapper } from '@/components/organisms/ElitePageWrapper';
 import { EliteButton } from '@/components/atoms/EliteButton';
@@ -36,6 +40,7 @@ import { ExecutiveAIInsights } from './executive/ExecutiveAIInsights';
 import { BulkPlanningConsole } from './BulkPlanningConsole';
 
 export const ExecutiveDashboard = () => {
+  const navigate = useNavigate();
   const [drillDown, setDrillDown] = useState<DrillDownData | null>(null);
   const kraljicRef = useRef<HTMLDivElement>(null);
   const [selectedPeriod, setSelectedPeriod] = useState('6m');
@@ -49,12 +54,34 @@ export const ExecutiveDashboard = () => {
     topSuppliers: realTopSuppliers,
     buyerPerformance: realBuyerPerformance,
     pendingItems: realPendingItems,
-    monthlyTrend: realMonthlyTrend,
+    chartMonthlyTrend: realChartMonthlyTrend,
+    chartComparisonTrend: realChartComparisonTrend,
     comparisonTrend: realComparisonTrend,
+    ordersLastMonthToDate,
     allCategories: realAllCategories,
     allSuppliers: realAllSuppliers,
-    loading: realDataLoading 
-  } = useExecutiveDashboardData();
+    loading: realDataLoading,
+    recorteAtingido
+  } = useExecutiveDashboardData({ category: selectedCategory, supplier: selectedSupplier });
+
+  // Meta de economia da empresa (tenants.settings.savings_goal). Sem configuração,
+  // cai no padrão de 15% usado pelo card de insights.
+  const { tenantId } = useAuth();
+  const { data: metaEconomiaPct } = useQuery({
+    queryKey: ['savings-goal-config', tenantId],
+    enabled: Boolean(tenantId),
+    staleTime: 60_000,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('tenants')
+        .select('settings')
+        .eq('id', tenantId as string)
+        .maybeSingle();
+      if (error) throw error;
+      const goal = (data?.settings as { savings_goal?: { alerta_percentual?: number } } | null)?.savings_goal;
+      return goal?.alerta_percentual ?? undefined;
+    },
+  });
 
   const handleExportReport = () => {
     const rm = realMetrics;
@@ -82,48 +109,47 @@ export const ExecutiveDashboard = () => {
     return {
       totalSpend: {
         value: rm.totalSpend.value,
-        previousValue: previous || rm.totalSpend.value,
-        change: previous && current ? calculateChange(current, previous) : 0,
+        // Sem gasto na janela anterior não há base: o cartão esconde baseline e variação.
+        previousValue: previous || undefined,
+        change: previous ? calculateChange(current, previous) : undefined,
         target: rm.totalSpend.target
       },
       savings: {
         value: rm.savings.value,
-        previousValue: prevSav || rm.savings.value,
-        change: prevSav && curSav ? calculateChange(curSav, prevSav) : 0,
+        previousValue: prevSav || undefined,
+        change: prevSav ? calculateChange(curSav, prevSav) : undefined,
         target: rm.savings.target
       },
       savingsPercent: rm.savingsPercent,
       ordersThisMonth: {
         value: rm.ordersThisMonth.value,
-        previousValue: Math.max(1, rm.ordersThisMonth.value * 0.85),
-        change: 0,
+        // Mês anterior até o mesmo dia (pedidos.data_emissao); sem pedido no mês anterior, sem baseline.
+        previousValue: ordersLastMonthToDate ?? undefined,
+        change: ordersLastMonthToDate ? calculateChange(rm.ordersThisMonth.value, ordersLastMonthToDate) : undefined,
         target: rm.ordersThisMonth.target
       },
       contractCompliance: {
+        // Contrato só tem o status de hoje (sem histórico): não há período anterior honesto.
         value: rm.contractCompliance.value,
-        previousValue: rm.contractCompliance.value,
-        change: 0,
-        target: rm.contractCompliance.target
+        target: rm.contractCompliance.target,
+        contracted: rm.contractCompliance.contracted,
+        total: rm.contractCompliance.total,
       },
       avgCycleTime: { value: rm.avgCycleTime.value, target: rm.avgCycleTime.target },
       supplierCount: { value: rm.supplierCount.value, target: rm.supplierCount.target },
       pendingApprovals: {
         value: rm.pendingApprovals.value,
-        previousValue: Math.max(1, rm.pendingApprovals.value),
-        change: 0,
         urgent: rm.pendingApprovals.urgent
       },
       overdueOrders: {
         value: rm.overdueOrders.value,
-        previousValue: Math.max(1, rm.overdueOrders.value),
-        change: 0,
         critical: rm.overdueOrders.critical
       },
     // Maverick/tail spend (pdv sem contrato ativo, derivado do banco)
       maverickSpend: { value: rm.maverickSpend.value, percentage: rm.maverickSpend.percentage },
       tailSpend: { value: rm.tailSpend.value, percentage: rm.tailSpend.percentage },
     };
-  }, [realMetrics, realComparisonTrend]);
+  }, [realMetrics, realComparisonTrend, ordersLastMonthToDate]);
 
   useRealtimeSubscription({ tables: ['pedidos', 'solicitacoes', 'cotacoes', 'pagamentos'] });
 
@@ -191,6 +217,19 @@ export const ExecutiveDashboard = () => {
   return (
     <ElitePageWrapper>
       <div className="space-y-8 pb-10">
+        {recorteAtingido && (
+          <div
+            role="alert"
+            data-testid="executivo-recorte"
+            className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200"
+          >
+            <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />
+            <span>
+              O volume de dados do per?odo passou do teto de leitura: os n?meros abaixo s?o um
+              recorte, n?o o total. Reduza o per?odo para ver o valor completo.
+            </span>
+          </div>
+        )}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 bg-violet-500/10 rounded-2xl flex items-center justify-center text-violet-400 shadow-inner">
@@ -251,7 +290,7 @@ export const ExecutiveDashboard = () => {
           allSuppliers={realAllSuppliers || []}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-tour="kpi-cards">
           <ExecutiveMetricCard
             title="Total Spend"
             value={activeMetrics.totalSpend.value}
@@ -287,8 +326,6 @@ export const ExecutiveDashboard = () => {
           <ExecutiveMetricCard
             title="Contract Compliance"
             value={activeMetrics.contractCompliance.value}
-            previousValue={activeMetrics.contractCompliance.previousValue}
-            change={activeMetrics.contractCompliance.change}
             target={activeMetrics.contractCompliance.target}
             icon={ShieldCheck}
             format="percent"
@@ -303,16 +340,21 @@ export const ExecutiveDashboard = () => {
                 metrics={activeMetrics as ExecutiveMetrics}
                 spendByCategory={realSpendByCategory || []} 
                 topSuppliers={realTopSuppliers || []} 
+                metaEconomiaPct={metaEconomiaPct}
+                onAction={(destino) => {
+                  if (destino === 'cotacoes') navigate('/cotacao');
+                  else if (destino === 'pedidos') navigate('/pedidos');
+                  else if (destino === 'aprovacoes') navigate('/aprovacoes');
+                  else navigate('/historico-compras');
+                }}
               />
               <BulkPlanningConsole />
               <ExecutiveChartsRow 
                 showComparison={showComparison} 
                 filteredCategorySpend={filteredCategorySpend} 
                 onCategoryDrillDown={handleCategoryDrillDown} 
-                monthlyTrend={realMonthlyTrend || []} 
-                comparisonTrend={realComparisonTrend || []} 
-                selectedCategory={selectedCategory} 
-                selectedSupplier={selectedSupplier} 
+                monthlyTrend={realChartMonthlyTrend || []} 
+                comparisonTrend={realChartComparisonTrend || []} 
               />
               <PriceVarianceAnalysis />
            </div>

@@ -20,7 +20,12 @@ type Query = {
 
 const clients: QueryClient[] = [];
 const profiles: Array<Record<string, unknown>> = [];
+const cotacoesCustom: Array<Record<string, unknown>> = [];
 const selects = new Map<string, string>();
+
+function cotacao(id: string, valorTotal: number, desconto: number, createdAt: string) {
+  return { id, numero: id, solicitacao_id: null, fornecedor_id: null, valor_total: valorTotal, valor_unitario: 10, desconto_percentual: desconto, status: "aprovada", selecionada: false, avaliador_id: "buyer", created_at: createdAt, prazo_entrega: 1, score_total: 0 };
+}
 
 function fixture() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
@@ -31,12 +36,12 @@ function fixture() {
 }
 
 beforeEach(() => {
-  vi.clearAllMocks(); selects.clear(); profiles.splice(0); auth.organizationId = "org-teste";
+  vi.clearAllMocks(); selects.clear(); profiles.splice(0); cotacoesCustom.splice(0); auth.organizationId = "org-teste";
   vi.stubGlobal("fetch", vi.fn(() => { throw new Error("Rede bloqueada no teste"); }));
   vi.stubGlobal("WebSocket", vi.fn(() => { throw new Error("WebSocket bloqueado no teste"); }));
   mocks.from.mockImplementation((table: string) => {
     const rows: Array<Record<string, unknown>> = table === "profiles" ? profiles : table === "cotacoes"
-      ? [80, 100].map((score, index) => ({ id: `cotacao-${index}`, numero: `C${index}`, solicitacao_id: null, fornecedor_id: null, valor_total: 100, valor_unitario: 100, desconto_percentual: 10, status: "aprovada", selecionada: true, avaliador_id: "buyer", created_at: "2026-11-01", prazo_entrega: 1, score_total: score }))
+      ? (cotacoesCustom.length ? cotacoesCustom : [80, 100].map((score, index) => ({ id: `cotacao-${index}`, numero: `C${index}`, solicitacao_id: null, fornecedor_id: null, valor_total: 100, valor_unitario: 100, desconto_percentual: 10, status: "aprovada", selecionada: true, avaliador_id: "buyer", created_at: "2026-11-01", prazo_entrega: 1, score_total: score })))
       : [];
     let selected = rows;
     const builder: Query = {
@@ -88,4 +93,35 @@ describe("contratos do relatorio de negociacoes", () => {
 
         await waitFor(() => expect(mocks.from.mock.calls.length).toBeGreaterThan(chamadasAntes));
       });
+  // A conta antiga (valor_total - valor_unitario * desconto/100) devolvia 90 por
+  // cotacao sobre um volume de 100, ou seja ~100% de "economia": rotulava o volume
+  // comprado como economia. Economia e o desconto aplicado sobre o valor_total.
+  it("economia e o desconto sobre o valor_total, nao sobre o preco unitario", async () => {
+    profiles.push({ id: "buyer", full_name: "Ana Souza", email: "ana@example.invalid" });
+    const { result } = fixture();
+    await waitFor(() => expect(result.current.data?.historicoMensal).toHaveLength(1));
+    expect(result.current.data?.historicoMensal[0]).toMatchObject({ economia: 20, volume: 200, percentual: 10, cotacoes: 2 });
+    expect(result.current.data?.comparativoCompradores[0]).toMatchObject({ economia: 20, percentual: 10 });
+  });
+
+  // `tendencia` era "up" fixo: toda linha de comprador desenhava seta verde de alta.
+  it("tendencia do comprador compara os dois ultimos meses com dado", async () => {
+    profiles.push({ id: "buyer", full_name: "Ana Souza", email: "ana@example.invalid" });
+    cotacoesCustom.push(cotacao("c-out", 1000, 10, "2026-10-05"), cotacao("c-nov", 1000, 5, "2026-11-05"));
+    const queda = fixture();
+    await waitFor(() => expect(queda.result.current.data?.comparativoCompradores[0]?.tendencia).toBe("down"));
+    queda.unmount();
+
+    cotacoesCustom.splice(0);
+    cotacoesCustom.push(cotacao("c-out2", 1000, 5, "2026-10-05"), cotacao("c-nov2", 1000, 10, "2026-11-05"));
+    const alta = fixture();
+    await waitFor(() => expect(alta.result.current.data?.comparativoCompradores[0]?.tendencia).toBe("up"));
+    alta.unmount();
+
+    // Um unico mes nao permite comparar: fica "flat" e a tela nao desenha seta.
+    cotacoesCustom.splice(0);
+    cotacoesCustom.push(cotacao("c-so", 1000, 7, "2026-11-05"));
+    const unico = fixture();
+    await waitFor(() => expect(unico.result.current.data?.comparativoCompradores[0]?.tendencia).toBe("flat"));
+  });
 });

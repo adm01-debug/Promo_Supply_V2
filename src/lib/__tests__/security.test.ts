@@ -1,11 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { security } from '../security';
 
-vi.mock('dompurify', () => ({
-  default: {
-    sanitize: (html: string) => html.replace(/<script[^>]*>.*?<\/script>/gis, '').replace(/javascript:/gi, ''),
-  },
-}));
+// DOMPurify real (ambiente jsdom do vitest): o mock antigo era um filtro de tags por
+// regex -- justamente o padrao inseguro que o CodeQL marca (#9, #10, #23) -- e ainda
+// fazia o teste provar o mock, nao a sanitizacao de verdade.
 
 vi.mock('./logger', () => ({
   logger: { warn: vi.fn(), info: vi.fn() },
@@ -93,5 +91,12 @@ describe('security.sanitize', () => {
   it('passes through safe HTML', () => {
     const result = security.sanitize('<p>Hello world</p>');
     expect(result).toContain('Hello world');
+  });
+
+  it('removes script tags and javascript: links', () => {
+    const result = security.sanitize('<p>ok</p><script>alert(1)</script><a href="javascript:alert(1)">x</a>');
+    expect(result).toContain('ok');
+    expect(result).not.toMatch(/<script/i);
+    expect(result).not.toMatch(/javascript:/i);
   });
 });

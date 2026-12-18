@@ -178,13 +178,13 @@ export const PenaltyEscalationConfigPanel = () => {
           <div className="space-y-4">
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label>Nível</Label>
-                <Input type="number" min={1} value={form.level} onChange={e => setForm(f => ({ ...f, level: parseInt(e.target.value, 10) || 1 }))} />
+                <Label htmlFor="campo-penaltyescalationconfigpanel-nivel">Nível</Label>
+                <Input id="campo-penaltyescalationconfigpanel-nivel" type="number" min={1} value={form.level} onChange={e => setForm(f => ({ ...f, level: parseInt(e.target.value, 10) || 1 }))} />
               </div>
               <div className="space-y-1.5">
-                <Label>Ação</Label>
+                <Label htmlFor="campo-penaltyescalationconfigpanel-acao">Ação</Label>
                 <Select value={form.action_type} onValueChange={v => setForm(f => ({ ...f, action_type: v }))}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectTrigger id="campo-penaltyescalationconfigpanel-acao"><SelectValue /></SelectTrigger>
                   <SelectContent>
                     <SelectItem value="warning">Advertência</SelectItem>
                     <SelectItem value="fine">Multa</SelectItem>
@@ -196,27 +196,27 @@ export const PenaltyEscalationConfigPanel = () => {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label>Mín. Infrações</Label>
-                <Input type="number" min={1} value={form.min_infractions} onChange={e => setForm(f => ({ ...f, min_infractions: parseInt(e.target.value, 10) || 1 }))} />
+                <Label htmlFor="campo-penaltyescalationconfigpanel-min-infracoes">Mín. Infrações</Label>
+                <Input id="campo-penaltyescalationconfigpanel-min-infracoes" type="number" min={1} value={form.min_infractions} onChange={e => setForm(f => ({ ...f, min_infractions: parseInt(e.target.value, 10) || 1 }))} />
               </div>
               <div className="space-y-1.5">
-                <Label>Máx. Infrações (vazio = ilimitado)</Label>
-                <Input type="number" value={form.max_infractions} onChange={e => setForm(f => ({ ...f, max_infractions: e.target.value }))} />
+                <Label htmlFor="campo-penaltyescalationconfigpanel-max-infracoes-vazio-ilimitado">Máx. Infrações (vazio = ilimitado)</Label>
+                <Input id="campo-penaltyescalationconfigpanel-max-infracoes-vazio-ilimitado" type="number" value={form.max_infractions} onChange={e => setForm(f => ({ ...f, max_infractions: e.target.value }))} />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label>Multiplicador de Multa</Label>
-                <Input type="number" step="0.1" min={1} value={form.penalty_multiplier} onChange={e => setForm(f => ({ ...f, penalty_multiplier: parseFloat(e.target.value) || 1 }))} />
+                <Label htmlFor="campo-penaltyescalationconfigpanel-multiplicador-de-multa">Multiplicador de Multa</Label>
+                <Input id="campo-penaltyescalationconfigpanel-multiplicador-de-multa" type="number" step="0.1" min={1} value={form.penalty_multiplier} onChange={e => setForm(f => ({ ...f, penalty_multiplier: parseFloat(e.target.value) || 1 }))} />
               </div>
               <div className="space-y-1.5">
-                <Label>Dias de Bloqueio</Label>
-                <Input type="number" value={form.block_days} onChange={e => setForm(f => ({ ...f, block_days: e.target.value }))} placeholder="Apenas para bloqueios" />
+                <Label htmlFor="campo-penaltyescalationconfigpanel-dias-de-bloqueio">Dias de Bloqueio</Label>
+                <Input id="campo-penaltyescalationconfigpanel-dias-de-bloqueio" type="number" value={form.block_days} onChange={e => setForm(f => ({ ...f, block_days: e.target.value }))} placeholder="Apenas para bloqueios" />
               </div>
             </div>
             <div className="space-y-1.5">
-              <Label>Descrição</Label>
-              <Textarea value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={2} />
+              <Label htmlFor="campo-penaltyescalationconfigpanel-descricao">Descrição</Label>
+              <Textarea id="campo-penaltyescalationconfigpanel-descricao" value={form.description} onChange={e => setForm(f => ({ ...f, description: e.target.value }))} rows={2} />
             </div>
           </div>
           <DialogFooter>

@@ -22,7 +22,11 @@ export const PermissionMatrix = () => {
   const [changes, setChanges] = useState<RolePermissions>({});
   const [saving, setSaving] = useState(false);
 
-  const roles: AppRole[] = ['admin', 'coordinator', 'buyer', 'finance'];
+  // Os papeis que a matriz deixa configurar. 'diretor', 'assistente' e 'viewer'
+  // ficavam de fora, entao `role_permissions` deles so podia ser semeada por SQL
+  // (a migration do enum nao semeou nenhuma linha). 'supplier' fica fora de
+  // proposito: nao e valor do enum `app_role` no banco.
+  const roles: AppRole[] = ['admin', 'diretor', 'coordinator', 'assistente', 'buyer', 'finance', 'viewer'];
 
   const togglePermission = (role: AppRole, permissionId: string, currentValue: boolean) => {
     if (role === 'admin') return; // Admin always has all permissions

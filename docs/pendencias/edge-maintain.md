@@ -9,3 +9,5 @@
 - **Acionamento correto:** quando `scan_particoes-semanal` apontar audit_logs/telemetry_logs como candidatas (crescerem > limiar), PARTICIONAR as tabelas e SO ENTAO agendar esta edge (add cron.schedule + remover o bloqueio no COMMENT).
 - **Regra de negocio:** manutencao mensal de particoes para performance em tabelas grandes; hoje nada e particionado, entao nada a manter.
 - **Raio de impacto:** nenhum runtime. Acionamento futuro via gatilho scan-particoes-semanal.
+
+- **Execucao manual (07/12/2026):** a edge aceita tambem admin logado (JWT + role admin, `supabase/functions/maintain-partitions/acesso.ts`); o botao "Rodar manutencao agora" (com confirmacao) fica no painel "Rotinas automaticas" de `/admin/health` (`src/pages/admin/ManutencaoParticoesCard.tsx`). Continua sem cron: a decisao acima nao muda.

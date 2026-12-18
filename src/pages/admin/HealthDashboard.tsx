@@ -23,6 +23,11 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import AlertSubscriptionsPanel from "./AlertSubscriptionsPanel";
 import ScanRunsSlaCard from "./ScanRunsSlaCard";
+import WebhookEventsPanel from "./WebhookEventsPanel";
+import CronHeartbeatsPanel from "./CronHeartbeatsPanel";
+import FilaEventosPanel from "./FilaEventosPanel";
+import DbHealthPanel from "./DbHealthPanel";
+import HistoricoSaudeBancoPanel from "./HistoricoSaudeBancoPanel";
 
 
 
@@ -472,7 +477,7 @@ export default function HealthDashboard() {
                         borderRadius: 8,
                         fontSize: 12,
                       }}
-                      labelFormatter={(v: string) => new Date(v).toLocaleDateString("pt-BR")}
+                      labelFormatter={(v) => new Date(String(v)).toLocaleDateString("pt-BR")}
                     />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
                     {["EMERGENCY", "CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"].map((sev) => (
@@ -682,6 +687,16 @@ export default function HealthDashboard() {
         </Card>
 
         <ScanRunsSlaCard />
+
+        <WebhookEventsPanel />
+
+        <DbHealthPanel />
+
+        <HistoricoSaudeBancoPanel />
+
+        <CronHeartbeatsPanel />
+
+        <FilaEventosPanel />
 
 
 

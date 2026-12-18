@@ -121,10 +121,10 @@ export const AccessibilityPanelContent: React.FC = () => {
       {/* Font Size */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium flex items-center gap-2">
+          <span className="text-sm font-medium flex items-center gap-2">
             <Type className="w-4 h-4" />
             Tamanho do texto
-          </label>
+          </span>
           <span className="text-sm text-muted-foreground">{settings.fontSize}%</span>
         </div>
         <div className="flex items-center gap-2">
@@ -158,7 +158,7 @@ export const AccessibilityPanelContent: React.FC = () => {
       {/* Line Spacing */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium">Espaçamento entre linhas</label>
+          <span className="text-sm font-medium">Espaçamento entre linhas</span>
           <span className="text-sm text-muted-foreground">{settings.lineSpacing}</span>
         </div>
         <Slider
@@ -173,7 +173,7 @@ export const AccessibilityPanelContent: React.FC = () => {
       {/* Letter Spacing */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <label className="text-sm font-medium">Espaçamento entre letras</label>
+          <span className="text-sm font-medium">Espaçamento entre letras</span>
           <span className="text-sm text-muted-foreground">{settings.letterSpacing}em</span>
         </div>
         <Slider
@@ -238,7 +238,7 @@ export const AccessibilityPanelContent: React.FC = () => {
 
       {/* Color Blind Mode */}
       <div className="space-y-3">
-        <label className="text-sm font-medium">Daltonismo</label>
+        <span className="text-sm font-medium">Daltonismo</span>
         <div className="grid grid-cols-2 gap-2">
           {[
             { value: 'none', label: 'Nenhum' },

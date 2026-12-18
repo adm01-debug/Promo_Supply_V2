@@ -32,10 +32,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { usePedidos } from "@/features/pedidos";
 import { useCotacoes } from "@/features/cotacoes";
 import { Loader2 } from "lucide-react";
-import { buscarProdutoPorIdEstrito } from "@/hooks/useCatalogoPim";
+import { buscarProdutoPorIdEstrito, camposFiscaisAusentes } from "@/hooks/useCatalogoPim";
 
-import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega } from './gerarOrdemHelpers';
+import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, descontoSuperaSubtotal, ocsQueImpedemNovaOrdem, resolverCotacaoVencedora } from './gerarOrdemHelpers';
 import { formatCurrency } from "@/lib/utils";
+import { buildZappConversaUrl } from "@/lib/zappWeb";
 import { generateOrderPDF } from "@/lib/pdfGenerator";
 import { LegacyFornecedor } from "@/types/legacyTypes";
 import { useAuth } from "@/features/auth";
@@ -58,6 +59,37 @@ const GerarOrdem = () => {
 
   const { createPedido } = usePedidos();
   const { cotacoes } = useCotacoes({ solicitacao_id: solicitacaoId || undefined });
+
+  /**
+   * QA J4-15 / J4-16 / J4-23: nada impedia DUAS ordens de compra para a mesma
+   * solicitacao. O `isSubmitting` cobre o duplo clique, mas nao cobre duas abas,
+   * nem reabrir /gerar-ordem?solicitacao=<id> depois da OC pronta -- e cada OC
+   * nova consome o orcamento outra vez (trg_pedido_budget_sync).
+   *
+   * Indice unico em `pedidos.solicitacao_id` NAO serve: o pedido complementar do
+   * recebimento parcial reusa a mesma solicitacao de proposito
+   * (src/pages/recebimento/pedidoComplementar.ts:70), e producao ja tem 34
+   * pedidos para 8 solicitacoes distintas -- o indice nem poderia ser criado.
+   * Por isso a trava e aqui, no caminho que emite a OC.
+   *
+   * 'cancelado' nao conta: OC cancelada nao bloqueia emitir outra.
+   */
+  const { data: ocsExistentes = [] } = useQuery({
+    queryKey: ['gerar-ordem-ocs-existentes', solicitacaoId],
+    queryFn: async () => {
+      if (!solicitacaoId) return [];
+      const { data, error } = await supabase
+        .from('pedidos')
+        .select('id, numero, status, created_at')
+        .eq('solicitacao_id', solicitacaoId)
+        .order('created_at', { ascending: true });
+      if (error) throw error;
+      return ocsQueImpedemNovaOrdem(data ?? []);
+    },
+    enabled: !!solicitacaoId,
+    staleTime: 0,
+  });
+  const jaTemOC = ocsExistentes.length > 0;
 
   // Fetch solicitacao from Supabase
   const { data: solicitacaoData } = useQuery({
@@ -104,15 +136,22 @@ const GerarOrdem = () => {
     isError: pimErro,
     error: pimErroDetalhe,
   } = useQuery({
-    queryKey: ['gerar-ordem-pim-produto', pimProductId],
+    queryKey: ['gerar-ordem-pim-produto', pimProductId, pimVariantId],
     // Etapa 169: antes usava buscarProdutoPorId, que devolve null quando a bridge
     // falha. A tela lia isso como "produto sem NCM/IPI" e gravava a OC em branco.
-    queryFn: () => buscarProdutoPorIdEstrito(pimProductId as string),
+    // A variante entra na consulta porque o codigo no fornecedor e por variante:
+    // sem ela o documento congelava a referencia de outra cor/tamanho.
+    queryFn: () => buscarProdutoPorIdEstrito(pimProductId as string, pimVariantId),
     enabled: !!pimProductId,
     retry: false,
   });
 
-  const pimBloqueia = !!pimProductId && (pimCarregando || pimErro || !pimProduto);
+  // Achar o produto nao prova que ele tem dado fiscal: a tela tratava qualquer
+  // produto encontrado como congelavel e emitia a OC com `ncm`/`ipi_rate` nulos
+  // em silencio. O congelamento e exigencia fiscal, entao falta de campo bloqueia.
+  const fiscalAusente = pimProduto ? camposFiscaisAusentes(pimProduto) : [];
+  const pimBloqueia =
+    !!pimProductId && (pimCarregando || pimErro || !pimProduto || fiscalAusente.length > 0);
   const avisoCatalogo = !pimProductId
     ? null
     : pimCarregando
@@ -121,7 +160,9 @@ const GerarOrdem = () => {
         ? `Catalogo PIM indisponivel: ${pimErroDetalhe instanceof Error ? pimErroDetalhe.message : String(pimErroDetalhe)}. A ordem de compra fica bloqueada para nao gravar NCM, IPI e codigo do fornecedor em branco.`
         : !pimProduto
           ? `O produto ${pimProductId} nao foi encontrado no catalogo PIM. Sem NCM, IPI e codigo do fornecedor a ordem nao e emitida.`
-          : null;
+          : fiscalAusente.length > 0
+            ? `O catalogo PIM nao tem ${fiscalAusente.join(', ')} para este produto. O congelamento fiscal da ordem de compra ficaria incompleto, por isso a ordem nao e emitida. Complete o cadastro no Promo Gifts V4 e recarregue.`
+            : null;
 
   // Fetch fornecedores
   const { data: fornecedoresData = [] } = useQuery({
@@ -138,7 +179,11 @@ const GerarOrdem = () => {
   });
 
   // Cotacao alvo: preco de origem da OC. Sem ela nao ha valor real para gravar.
-    const selectedCotacao = cotacoes.find(c => c.id === cotacaoId) || cotacoes.find(c => c.selecionada);
+  // J4-24: quem define fornecedor, preco, frete e o cotacao_id gravado e' a
+  // cotacao vencedora. O `?cotacao=` da URL nao escolhe mais nada; quando
+  // aponta para outra cotacao, a tela avisa que foi ignorado.
+    const { cotacao: selectedCotacao, divergente: cotacaoUrlDivergente } =
+      resolverCotacaoVencedora(cotacoes, cotacaoId);
 
     const quantidadeCotacao = Number(selectedCotacao?.quantidade ?? 0) || Number(solicitacaoData?.quantidade ?? 0);
     // O preco vem da cotacao vencedora. O valor estimado da solicitacao e' chute
@@ -184,6 +229,12 @@ const GerarOrdem = () => {
     // era placeholder de maquete e o frete fixo de 150 inventava valor na OC.
     const subtotal = solicitacao.valorUnitario * solicitacao.quantidadeReal;
   const total = subtotal + frete - desconto;
+  // QA J12/J4-13: o input de desconto nao tinha teto (`min={0}` e so dica do
+  // navegador, e nao vale para valor digitado ou colado). Com desconto acima do
+  // subtotal o total virava NEGATIVO e a ordem era emitida assim, gravando
+  // `valor_total` negativo em `pedidos`. O cenario de QA pede "bloqueio:
+  // desconto nao pode superar o subtotal".
+  const descontoInvalido = descontoSuperaSubtotal(desconto, subtotal);
 
     useEffect(() => {
       if (!selectedCotacao) return;
@@ -194,10 +245,17 @@ const GerarOrdem = () => {
       // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [selectedCotacao?.id, selectedCotacao?.valor_frete, selectedCotacao?.desconto_percentual, selectedCotacao?.valor_unitario, quantidadeCotacao]);
 
+  // QA J4-12: a condicao de pagamento dos documentos que vao ao fornecedor vem da
+  // cotacao escolhida, nao de um literal. J4-24 (residuo): a escolha e' a mesma da
+  // OC -- a vencedora --, e nao `?cotacao=` da URL, como ainda acontecia aqui
+  // enquanto o pedido gravado (linha 386) ja usava a vencedora.
+  const condicaoPagamentoDaCotacao = selectedCotacao?.condicao_pagamento ?? null;
+
   const gerarMensagemWhatsApp = () => {
     setMensagemWhatsApp(buildWhatsAppMessage(
       { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social },
       solicitacao, ordemNumero, total, frete, desconto, observacoes,
+      condicaoPagamentoDaCotacao,
     ));
   };
 
@@ -212,6 +270,7 @@ const GerarOrdem = () => {
           null,
         endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal),
       },
+      condicaoPagamentoDaCotacao,
     );
     setAssuntoEmail(assunto);
     setMensagemEmail(corpo);
@@ -228,9 +287,21 @@ const GerarOrdem = () => {
   };
 
   const abrirWhatsApp = () => {
-    const telefone = (fornecedor.telefone || '').replace(/\D/g, "");
-    const url = `https://wa.me/55${telefone}?text=${encodeURIComponent(mensagemWhatsApp)}`;
-    window.open(url, "_blank");
+    const url = buildZappConversaUrl(fornecedor.telefone, {
+      ref: solicitacaoData?.id ?? undefined,
+      texto: mensagemWhatsApp,
+    });
+
+    if (!url) {
+      toast({
+        title: "Fornecedor sem telefone válido",
+        description: "Cadastre o telefone do fornecedor para abrir a conversa no Zapp.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   const abrirEmail = () => {
@@ -270,6 +341,16 @@ const GerarOrdem = () => {
           return;
         }
 
+    if (jaTemOC) {
+      const lista = ocsExistentes.map((p) => p.numero).join(', ');
+      toast({
+        title: ocsExistentes.length > 1 ? "Esta solicitação já tem ordens de compra" : "Esta solicitação já tem ordem de compra",
+        description: `${lista} — emitir outra consumiria o orçamento de novo. Para comprar o saldo de um recebimento parcial, use o pedido complementar na tela de Recebimento.`,
+        variant: "destructive"
+      });
+      return;
+    }
+
     // Etapa 169: sem NCM/IPI/codigo do fornecedor a OC nasce incompleta e ainda
     // exibia "Ordem Gerada!". Bloqueia quando o PIM falhou ou nao tem o produto.
     if (pimBloqueia) {
@@ -281,10 +362,17 @@ const GerarOrdem = () => {
       return;
     }
 
+    if (descontoInvalido) {
+      toast({
+        title: "Desconto maior que o subtotal",
+        description: `O desconto (${formatCurrency(desconto)}) nao pode superar o subtotal (${formatCurrency(subtotal)}). Corrija o valor antes de emitir a ordem.`,
+        variant: "destructive"
+      });
+      return;
+    }
+
     setIsSubmitting(true);
     try {
-      const selectedCotacao = cotacoes.find(c => c.id === cotacaoId) || cotacoes.find(c => c.selecionada);
-      
       const pedido = await createPedido({
         solicitacao_id: solicitacaoId || undefined,
         cotacao_id: selectedCotacao?.id || undefined,
@@ -292,6 +380,10 @@ const GerarOrdem = () => {
         valor_total: total,
         valor_frete: frete,
         desconto: desconto,
+        // QA J4-12: `createPedido` sempre aceitou `condicao_pagamento`
+        // (usePedidos.ts:65,104,191) e esta tela nunca passava: a OC nascia com
+        // NULL e o modal de previa exibia 'N/A'.
+        condicao_pagamento: selectedCotacao?.condicao_pagamento ?? undefined,
         observacoes: observacoes,
         itens: [{
           descricao: solicitacaoData.titulo || 'Produto',
@@ -543,8 +635,8 @@ const GerarOrdem = () => {
                     </Button>
                   </div>
                   <div>
-                    <Label className="text-xs text-muted-foreground">Assunto</Label>
-                    <Input
+                    <Label htmlFor="campo-gerarordem-assunto" className="text-xs text-muted-foreground">Assunto</Label>
+                    <Input id="campo-gerarordem-assunto"
                       value={assuntoEmail}
                       onChange={(e) => setAssuntoEmail(e.target.value)}
                       placeholder="Assunto do e-mail..."
@@ -594,13 +686,13 @@ const GerarOrdem = () => {
                 
                 {/* Frete Editável */}
                 <div className="space-y-1">
-                  <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                  <Label htmlFor="campo-gerarordem-item" className="text-xs text-muted-foreground flex items-center gap-1">
                     <Truck className="w-3 h-3" />
                     Frete
                   </Label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">R$</span>
-                    <Input
+                    <Input id="campo-gerarordem-item"
                       type="number"
                       value={frete}
                       onChange={(e) => setFrete(Number(e.target.value) || 0)}
@@ -613,21 +705,29 @@ const GerarOrdem = () => {
 
                 {/* Desconto Editável */}
                 <div className="space-y-1">
-                  <Label className="text-xs text-muted-foreground flex items-center gap-1">
+                  <Label htmlFor="campo-gerarordem-item" className="text-xs text-muted-foreground flex items-center gap-1">
                     <Percent className="w-3 h-3" />
                     Desconto
                   </Label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground">R$</span>
-                    <Input
+                    <Input id="campo-gerarordem-item"
                       type="number"
                       value={desconto}
                       onChange={(e) => setDesconto(Number(e.target.value) || 0)}
                       className="pl-10 h-9 text-sm"
                       min={0}
+                      max={subtotal}
                       step={0.01}
+                      aria-invalid={descontoInvalido}
+                      aria-describedby={descontoInvalido ? "desconto-erro" : undefined}
                     />
                   </div>
+                  {descontoInvalido && (
+                    <p id="desconto-erro" role="alert" className="text-xs text-destructive">
+                      O desconto nao pode superar o subtotal ({formatCurrency(subtotal)}).
+                    </p>
+                  )}
                 </div>
 
                 <Separator />
@@ -655,6 +755,30 @@ const GerarOrdem = () => {
               <Separator className="my-4" />
 
               <div className="space-y-3">
+                {cotacaoUrlDivergente && (
+                  <div
+                    role="alert"
+                    className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+                  >
+                    O link aberto aponta para outra cotacao (?cotacao=) e ela foi ignorada: a ordem de
+                    compra sai com o fornecedor e o preco da cotacao marcada como vencedora.
+                  </div>
+                )}
+                {jaTemOC && (
+                  <div
+                    role="alert"
+                    className="rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive"
+                  >
+                    {ocsExistentes.length > 1
+                      ? `Esta solicitação já tem ${ocsExistentes.length} ordens de compra: `
+                      : 'Esta solicitação já tem ordem de compra: '}
+                    <span className="font-mono font-medium">
+                      {ocsExistentes.map((p) => p.numero).join(', ')}
+                    </span>
+                    . Emitir outra consumiria o orçamento de novo. Para comprar o saldo de um
+                    recebimento parcial, use o pedido complementar na tela de Recebimento.
+                  </div>
+                )}
                 {avisoCatalogo && (
                   <div
                     role={pimBloqueia ? "alert" : "status"}
@@ -666,7 +790,7 @@ const GerarOrdem = () => {
                 <Button 
                   onClick={finalizarOrdem} 
                   className="w-full gap-2 gradient-primary h-12 text-lg"
-                  disabled={isSubmitting || !fornecedor.id || !selectedCotacao || !(solicitacao.valorUnitario > 0) || solicitacaoData?.status !== 'aprovada' || pimBloqueia}
+                  disabled={isSubmitting || !fornecedor.id || !selectedCotacao || !(solicitacao.valorUnitario > 0) || solicitacaoData?.status !== 'aprovada' || pimBloqueia || descontoInvalido || jaTemOC}
                                     title={pimBloqueia
                                       ? 'Catalogo PIM indisponivel ou produto sem vinculo: sem NCM, IPI e codigo do fornecedor a OC nao e emitida'
                                       : solicitacaoData && solicitacaoData.status !== 'aprovada'

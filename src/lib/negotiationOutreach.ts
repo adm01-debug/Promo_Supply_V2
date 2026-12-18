@@ -87,12 +87,6 @@ export const buildEmailCorpo = (s: SugestaoNegociacao, ctx: ContextoNegociacao =
   return linhas.join("\n");
 };
 
-export const buildWhatsAppUrl = (telefone: string | null | undefined, texto: string): string | null => {
-  const numero = normalizarTelefone(telefone);
-  if (!numero) return null;
-  return `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
-};
-
 export const buildMailtoUrl = (email: string | null | undefined, assunto: string, corpo: string): string | null => {
   const destino = (email ?? "").trim();
   if (!destino.includes("@")) return null;
