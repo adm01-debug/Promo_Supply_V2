@@ -1,18 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 
-// O login por passkey NAO funciona: a verificacao de assinatura no servidor nao
-// existe. O que protege o usuario hoje e visivel na tela: a descricao do cartao
-// manda usar e-mail/senha e o botao de registrar esta desabilitado. Se alguem
-// habilitar o botao antes de a verificacao entrar, o usuario cadastra uma chave
-// que nunca vai deixa-lo entrar.
-//
-// HONESTIDADE SOBRE ESTE GUARD: ele NAO reprova contra o codigo anterior a PR
-// #662 -- a descricao e o `disabled` ja estavam la (base d391dd76). Medido ao
-// escrever: a PR #662 mudou apenas um <li> DENTRO do dialogo de registro, e esse
-// dialogo e inalcancavel justamente porque o gatilho esta desabilitado. Ou seja,
-// aquela parte da #662 nao mudou nada que o usuario veja. Este guard existe para
-// a regressao futura, nao como prova de um fix passado.
+// O login por passkey funciona: a PR #1063 implementou a verificacao de
+// assinatura COSE em webauthn-authenticate/index.ts e reativou o botao de
+// login. Este guard (criado quando o servidor ainda recusava e o cartao
+// avisava "pendente") agora prova o oposto: a tela nao deve mais anunciar
+// que o login esta pendente nem travar o cadastro de passkey.
 
 vi.mock("@/integrations/supabase/client", () => ({
   supabase: {
@@ -52,19 +45,18 @@ vi.mock("@/lib/feedbackToast", () => ({
 
 import { PasskeyManager } from "@/components/security/PasskeyManager";
 
-describe("PasskeyManager - o que o usuario ve nao promete login sem senha", () => {
-  it("manda usar e-mail/senha e diz que a verificacao no servidor esta pendente", () => {
+describe("PasskeyManager - login por passkey esta ativo (PR #1063)", () => {
+  it("nao diz mais que a verificacao no servidor esta pendente", () => {
     render(<PasskeyManager />);
 
     const descricao = screen.getByText(/Gerenciamento de credenciais/i);
-    expect(descricao.textContent).toMatch(/pendente/i);
-    expect(descricao.textContent).toMatch(/e-mail\/senha/i);
+    expect(descricao.textContent).not.toMatch(/pendente/i);
   });
 
-  it("mantem o registro de passkey desabilitado enquanto o login nao funciona", () => {
+  it("libera o registro de passkey, ja que o login funciona", () => {
     render(<PasskeyManager />);
 
-    expect(screen.getByRole("button", { name: /Adicionar Passkey/i })).toBeDisabled();
+    expect(screen.getByRole("button", { name: /Adicionar Passkey/i })).not.toBeDisabled();
   });
 
   it("nao afirma em nenhum lugar visivel que o usuario podera entrar sem senha", () => {
