@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2d268d56aaa43a553b620c1bf36255728756065a",
+  "sha": "14ebd01c7e8fd4d951e5b06770970abab5264f9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-18 08:44 UTC",
-  "files_total": 2411,
-  "code_files": 2201,
-  "code_lines": 350291,
+  "generated_at": "2026-12-18 09:15 UTC",
+  "files_total": 2413,
+  "code_files": 2203,
+  "code_lines": 350935,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "979c890c8c0f410c",
+ "facts_hash": "6cc1d708206219ee",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,7 +286,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 749,
-   ".sql": 717,
+   ".sql": 719,
    ".tsx": 652,
    ".mjs": 75,
    ".py": 5,
@@ -24403,18 +24403,23 @@
     ]
    },
    "registrar_triagem_ok": {
-    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_pedido_id uuid; v_ped record; v_qtd_aprovada numeric; v_qtd_recebida numeric; v_total_pedido numeric; v_itens integer; v_liberacao text; v_status text; v_status_antes text; v_alvo text; v_parcelas integer := 0; v_item_triagem text; v_item_oc uuid; v_item_confere boolean := true; v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Estoki (veio %).', p_origem USING ERRCODE = '22023'; END IF; v_pedido_id := nullif(btrim(coalesce(p_ids ->> 'supply_pedido_compra_id', '')), '')::uuid; IF v_pedido_id IS NULL THEN RAISE EXCEPTION 'pedido_desconhecido: o …",
+    "body": "DECLARE v_pedido_id uuid; v_pedido_id_text text; v_ped record; v_qtd_aprovada numeric; v_qtd_recebida numeric; v_total_pedido numeric; v_itens integer; v_liberacao text; v_status text; v_status_antes text; v_parcelas integer := 0; v_item_triagem text; v_item_oc uuid; v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_conferencia boolean := false; v_motivo text; v_ocorrencias_abertas integer := 0; c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial']; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Estoki (veio %).', p_origem USING ERRCODE = '22023'; END IF; v_pedi …",
     "raises": [
      "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
      "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
+     "triagem_incompleta: o evento nao trouxe `liberacao` (total|parcial); nada foi registrado nem liberado.",
+     "triagem_incompleta: `liberacao` = % nao e total nem parcial.",
+     "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
+     "triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado.",
+     "triagem_incompleta: `quantidade_recebida` = % e negativo.",
      "pedido_desconhecido: a OC % nao existe no Supply.",
-     "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero."
+     "triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado."
     ],
     "tables": [
      "evento_inbox",
@@ -24424,6 +24429,7 @@
      "pedido_itens",
      "pedidos",
      "solicitacoes",
+     "system_alerts",
      "v_item_oc",
      "v_itens",
      "v_parcelas",
@@ -29905,6 +29911,7 @@
    "supabase/migrations/20261220170000_requisito_qualificacao_so_aceita_tipo_real.sql",
    "supabase/migrations/20261220180000_fx_convert_volta_ao_front.sql",
    "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
+   "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -30023,6 +30030,7 @@
    "supabase/rollbacks/20261220170000_revert_requisito_qualificacao_so_aceita_tipo_real.sql",
    "supabase/rollbacks/20261220180000_revert_fx_convert_volta_ao_front.sql",
    "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql",
+   "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -36451,6 +36459,22 @@
    {
     "kind": "revoke",
     "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -37079,6 +37103,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
    },
    {
     "kind": "grant",
@@ -37774,26 +37814,6 @@
     "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
    },
    {
-    "function": "registrar_triagem_ok",
-    "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
-    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
-    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
-    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
-    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
-   },
-   {
     "function": "registrar_pagamento_efetuado",
     "msg": "pedido_desconhecido: OC % nao existe no Supply.",
     "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
@@ -37817,6 +37837,51 @@
     "function": "registrar_pagamento_efetuado",
     "msg": "pagamento_divergente: parcela do evento difere da parcela % da OC.",
     "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: o evento nao trouxe `liberacao` (total|parcial); nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: `liberacao` = % nao e total nem parcial.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: `quantidade_recebida` = % e negativo.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
    },
    {
     "function": "espera_excecao",
@@ -43851,8 +43916,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 541,
-   "lines": 62307,
+   "files": 542,
+   "lines": 62642,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43943,8 +44008,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 118,
-   "lines": 8847,
+   "files": 119,
+   "lines": 9076,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -44036,7 +44101,7 @@
   {
    "module": "supabase/tests",
    "files": 38,
-   "lines": 4483,
+   "lines": 4563,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -108509,18 +108574,23 @@
     ]
    },
    "registrar_triagem_ok": {
-    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_pedido_id uuid; v_ped record; v_qtd_aprovada numeric; v_qtd_recebida numeric; v_total_pedido numeric; v_itens integer; v_liberacao text; v_status text; v_status_antes text; v_alvo text; v_parcelas integer := 0; v_item_triagem text; v_item_oc uuid; v_item_confere boolean := true; v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Estoki (veio %).', p_origem USING ERRCODE = '22023'; END IF; v_pedido_id := nullif(btrim(coalesce(p_ids ->> 'supply_pedido_compra_id', '')), '')::uuid; IF v_pedido_id IS NULL THEN RAISE EXCEPTION 'pedido_desconhecido: o …",
+    "body": "DECLARE v_pedido_id uuid; v_pedido_id_text text; v_ped record; v_qtd_aprovada numeric; v_qtd_recebida numeric; v_total_pedido numeric; v_itens integer; v_liberacao text; v_status text; v_status_antes text; v_parcelas integer := 0; v_item_triagem text; v_item_oc uuid; v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_conferencia boolean := false; v_motivo text; v_ocorrencias_abertas integer := 0; c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial']; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Estoki (veio %).', p_origem USING ERRCODE = '22023'; END IF; v_pedi …",
     "raises": [
      "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
      "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
+     "triagem_incompleta: o evento nao trouxe `liberacao` (total|parcial); nada foi registrado nem liberado.",
+     "triagem_incompleta: `liberacao` = % nao e total nem parcial.",
+     "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
+     "triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado.",
+     "triagem_incompleta: `quantidade_recebida` = % e negativo.",
      "pedido_desconhecido: a OC % nao existe no Supply.",
-     "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero."
+     "triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado."
     ],
     "tables": [
      "evento_inbox",
@@ -108530,6 +108600,7 @@
      "pedido_itens",
      "pedidos",
      "solicitacoes",
+     "system_alerts",
      "v_item_oc",
      "v_itens",
      "v_parcelas",
@@ -109558,26 +109629,6 @@
     "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
    },
    {
-    "function": "registrar_triagem_ok",
-    "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
-    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
-    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
-    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
-    "src": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql"
-   },
-   {
     "function": "registrar_pagamento_efetuado",
     "msg": "pedido_desconhecido: OC % nao existe no Supply.",
     "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
@@ -109601,6 +109652,51 @@
     "function": "registrar_pagamento_efetuado",
     "msg": "pagamento_divergente: parcela do evento difere da parcela % da OC.",
     "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: o evento nao trouxe `liberacao` (total|parcial); nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: `liberacao` = % nao e total nem parcial.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: `quantidade_recebida` = % e negativo.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
    },
    {
     "function": "espera_excecao",
@@ -121494,6 +121590,22 @@
    {
     "kind": "revoke",
     "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
     "roles": "PUBLIC",
@@ -122122,6 +122234,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_triagem_ok",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
    },
    {
     "kind": "grant",
@@ -172826,6 +172954,10 @@
    "path": "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
    "lines": 206
   },
+  "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql": {
+   "path": "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
+   "lines": 335
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -173435,6 +173567,10 @@
    "path": "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql",
    "lines": 119
   },
+  "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql": {
+   "path": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
+   "lines": 229
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -173630,7 +173766,7 @@
   },
   "supabase/tests/sql/triagem_ok.test.sql": {
    "path": "supabase/tests/sql/triagem_ok.test.sql",
-   "lines": 359,
+   "lines": 439,
    "is_test": true
   },
   "tests-e2e/auth-navigation.spec.ts": {
@@ -173879,10 +174015,22 @@
   }
  },
  "git": {
-  "sha": "2d268d56aaa43a553b620c1bf36255728756065a",
+  "sha": "14ebd01c7e8fd4d951e5b06770970abab5264f9a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "14ebd01",
+    "date": "2026-12-18",
+    "author": "adm01-debug",
+    "subject": "fix(triagem): liberacao=total exige quantidade e reprovada consistentes (#1293)",
+    "files": [
+     "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
+     "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
+     "supabase/tests/sql/triagem_ok.sh",
+     "supabase/tests/sql/triagem_ok.test.sql"
+    ]
+   },
    {
     "sha": "2d268d5",
     "date": "2026-12-18",
@@ -174288,19 +174436,6 @@
      "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
      "supabase/tests/sql/catalogo_produtos_resumo.test.sql"
     ]
-   },
-   {
-    "sha": "fb09daf",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(fornecedores): tela para o prazo de aceite por fornecedor (#1264)",
-    "files": [
-     "src/components/compras/PrazoAceiteFornecedorPanel.tsx",
-     "src/components/compras/__tests__/prazoAceiteFornecedor.test.ts",
-     "src/components/compras/__tests__/prazoAceiteFornecedorPanel.test.tsx",
-     "src/components/compras/prazoAceiteFornecedor.ts",
-     "src/pages/fornecedores/SupplierPerformance.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -174353,6 +174488,22 @@
     2
    ],
    [
+    "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
+    1
+   ],
+   [
+    "supabase/tests/sql/triagem_ok.sh",
+    1
+   ],
+   [
+    "supabase/tests/sql/triagem_ok.test.sql",
+    1
+   ],
+   [
     "src/lib/__tests__/zappWeb.test.ts",
     1
    ],
@@ -174366,22 +174517,6 @@
    ],
    [
     "src/components/security/__tests__/PasskeyManager.pendente.test.tsx",
-    1
-   ],
-   [
-    "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
-    1
-   ],
-   [
-    "src/tests/spot/spotApi.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/spot_api.ts",
-    1
-   ],
-   [
-    "supabase/functions/spot-api/index.ts",
     1
    ]
   ]

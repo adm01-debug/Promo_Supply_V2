@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2d268d56aaa43a553b620c1bf36255728756065a` (2026-12-18T05:20:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `14ebd01c7e8fd4d951e5b06770970abab5264f9a` (2026-12-18T06:01:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1402), SQL (717), Markdown (114), JavaScript (78), JSON (26), Shell (26), YAML (18), CSS (6)
+- linguagens: TypeScript (1402), SQL (719), Markdown (114), JavaScript (78), JSON (26), Shell (26), YAML (18), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2410 |
+| arquivos_total | 2412 |
 | arquivos_codigo | 1483 |
 | linhas_codigo | 272712 |
 | rotas | 63 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 112 |
 | edge_functions | 48 |
 | tabelas | 155 |
-| migrations | 541 |
+| migrations | 542 |
 | cron_jobs | 94 |
 | testes | 688 |
 | workflows | 16 |
@@ -363,7 +363,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
-- AGENTS.md (29)
+- AGENTS.md (28)
 - docs/qa/05-PROGRESSO.md (12)
 - src/integrations/supabase/types.ts (12)
 - bun.lock (10)
@@ -449,6 +449,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-18 `14ebd01` fix(triagem): liberacao=total exige quantidade e reprovada consistentes (#1293)
 - 2026-12-18 `2d268d5` fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1295)
 - 2026-12-17 `299a3bb` fix(auth): tela de passkey para de avisar verificacao pendente (#1294)
 - 2026-12-17 `c42ce65` chore(recupera): registra os 8 commits de claude_juca07 já superados por main (#1292)
@@ -463,7 +464,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `b030250` feat(pedidos): mostrar o que o Estoki apontou na ocorrencia do fornecedor (#1285)
 - 2026-12-17 `90513a8` fix(pedidos): mostrar quanto o Financeiro pagou a menos no comprovante (#1284)
 - 2026-12-17 `c9d71bf` fix(qualificacao): requisito so aceita tipo de fornecedor real (#1283)
-- 2026-12-17 `ce98472` feat(catalogo): mostrar idade da copia do Promo Gifts V4 (#1282)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

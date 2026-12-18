@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2d268d56aaa43a553b620c1bf36255728756065a",
+  "commit": "14ebd01c7e8fd4d951e5b06770970abab5264f9a",
   "branch": "main",
-  "data_commit": "2026-12-18T05:20:46-03:00",
+  "data_commit": "2026-12-18T06:01:30-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "14ebd01",
+    "data": "2026-12-18",
+    "assunto": "fix(triagem): liberacao=total exige quantidade e reprovada consistentes (#1293)"
+   },
    {
     "sha": "2d268d5",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "2a669e9",
     "data": "2026-12-17",
     "assunto": "fix(segurança): o formulário de rotação de segredo usa a faixa de dias que o banco aceita (#1271)"
-   },
-   {
-    "sha": "48e2f7e",
-    "data": "2026-12-17",
-    "assunto": "fix(menu): badge de cotacoes conta os status que existem no banco (#1272)"
    }
   ],
-  "arquivos_mudados_7d": 590,
+  "arquivos_mudados_7d": 592,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 61
+    "mudancas": 63
    },
    {
     "pasta": "src/lib/__tests__",
@@ -180,16 +180,16 @@
     "mudancas": 34
    },
    {
-    "pasta": "AGENTS.md",
-    "mudancas": 29
-   },
-   {
     "pasta": "src/pages/catalogo-xbz",
     "mudancas": 29
    },
    {
     "pasta": "src/pages/cotacao",
     "mudancas": 29
+   },
+   {
+    "pasta": "AGENTS.md",
+    "mudancas": 28
    },
    {
     "pasta": "src/pages/recebimento",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2410,
+  "arquivos_total": 2412,
   "arquivos_codigo": 1483,
   "linhas_codigo": 272712,
   "rotas": 63,
@@ -326,7 +326,7 @@
   "hooks": 112,
   "edge_functions": 48,
   "tabelas": 155,
-  "migrations": 541,
+  "migrations": 542,
   "cron_jobs": 94,
   "testes": 688,
   "workflows": 16,

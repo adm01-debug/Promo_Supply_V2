@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2d268d56aa` · branch `main` · 2026-12-18 08:44 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `14ebd01c7e` · branch `main` · 2026-12-18 09:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -899,15 +899,20 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_pedido_pagamento` | Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48). | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
 | `registrar_pedido_pagamento` | Fornecedor do pedido % não encontrado no cadastro. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
 | `registrar_pedido_pagamento` | Centro de custo não pertence à empresa do pedido. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
-| `registrar_triagem_ok` | origem_invalida: triagem.ok so e aceito do Estoki (veio %). | `supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql` |
-| `registrar_triagem_ok` | pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id. | `supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql` |
-| `registrar_triagem_ok` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql` |
-| `registrar_triagem_ok` | triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero. | `supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql` |
 | `registrar_pagamento_efetuado` | pedido_desconhecido: OC % nao existe no Supply. | `supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql` |
 | `registrar_pagamento_efetuado` | parcela_desconhecida: idempotency_key fora do padrao pagamento.efetuado:<parcela>. | `supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql` |
 | `registrar_pagamento_efetuado` | parcela_desconhecida: a OC % nao tem a parcela %. | `supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql` |
 | `registrar_pagamento_efetuado` | pagamento_divergente: supply_pagamento_id nao e o da parcela %. | `supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql` |
 | `registrar_pagamento_efetuado` | pagamento_divergente: parcela do evento difere da parcela % da OC. | `supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql` |
+| `registrar_triagem_ok` | origem_invalida: triagem.ok so e aceito do Estoki (veio %). | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
+| `registrar_triagem_ok` | pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
+| `registrar_triagem_ok` | triagem_incompleta: o evento nao trouxe `liberacao` (total\|parcial); nada foi registrado nem liberado. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
+| `registrar_triagem_ok` | triagem_incompleta: `liberacao` = % nao e total nem parcial. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
+| `registrar_triagem_ok` | triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
+| `registrar_triagem_ok` | triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
+| `registrar_triagem_ok` | triagem_incompleta: `quantidade_recebida` = % e negativo. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
+| `registrar_triagem_ok` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
+| `registrar_triagem_ok` | triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
 | `espera_excecao` | %: excecao errada (%) | `supabase/tests/sql/prazo_prometido.test.sql` |
 | `espera_excecao` | %: deveria recusar com % | `supabase/tests/sql/prazo_prometido.test.sql` |
 
