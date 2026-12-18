@@ -108,16 +108,13 @@ export function PasskeyManager() {
               Passkeys / Login Biométrico
             </CardTitle>
             <CardDescription>
-              Gerenciamento de credenciais. O login por passkey está em implantação — a verificação de assinatura no servidor está pendente; use e-mail/senha.
+              Gerenciamento de credenciais para login com biometria ou chave de segurança.
             </CardDescription>
           </div>
 
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button
-                disabled
-                title="Login por passkey desabilitado por segurança (verificação de assinatura pendente no servidor). Use e-mail/senha."
-              >
+              <Button>
                 <span className="inline-flex items-center gap-2">
                   <Plus className="h-4 w-4" />
                   Adicionar Passkey
@@ -149,8 +146,7 @@ export function PasskeyManager() {
                     <li>Seu dispositivo solicitará autenticação biométrica</li>
                     <li>Uma chave segura será criada e armazenada no dispositivo</li>
                     <li>
-                      O login por passkey <strong>ainda não funciona</strong>: a chave fica registrada para
-                      quando a verificação de assinatura no servidor entrar. Continue entrando com e-mail/senha.
+                      Depois de registrada, você poderá entrar com esta passkey na tela de login.
                     </li>
                   </ul>
                 </div>
