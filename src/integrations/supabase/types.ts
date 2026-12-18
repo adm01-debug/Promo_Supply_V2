@@ -7353,6 +7353,28 @@ export type Database = {
           },
         ]
       }
+      stale_alert_tolerancia: {
+        Row: {
+          alert_type: string
+          horas: number
+          motivo: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          alert_type: string
+          horas: number
+          motivo: string
+          updated_at?: string
+        }
+        Update: {
+          alert_type?: string
+          horas?: number
+          motivo?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       supplier_bonifications: {
         Row: {
           bonification_type: string
@@ -9282,6 +9304,37 @@ export type Database = {
       }
       _invoke_spot_sync: { Args: { _action: string }; Returns: number }
       _invoke_xbz_sync: { Args: Record<PropertyKey, never>; Returns: number }
+      admin_fila_eventos_reenfileirar: {
+        Args: { p_destino: string; p_evento_id: string }
+        Returns: Json
+      }
+      admin_fila_eventos_saude: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          ativo: boolean
+          com_erro: number
+          destino: string
+          idade_minutos: number
+          mortos: number
+          pendentes: number
+          sem_destino: number
+        }[]
+      }
+      admin_fila_eventos_travadas: {
+        Args: { p_limite?: number }
+        Returns: {
+          destino: string
+          evento_id: string
+          ocorrido_em: string
+          origem: string
+          proxima_tentativa_em: string
+          status: string
+          tentativas: number
+          tipo: string
+          ultimo_erro: string
+        }[]
+      }
+      admin_outbox_reenfileirar: { Args: { p_id: string }; Returns: Json }
       admin_scan_runs_sla_status: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -9411,6 +9464,18 @@ export type Database = {
       calculate_supplier_qualification_score: {
         Args: { p_fornecedor_id: string }
         Returns: number
+      }
+      catalogo_produtos_resumo: {
+        Args: { p_organization_id: string }
+        Returns: {
+          ativos: number
+          com_referencia: number
+          do_gifts: number
+          espelho_mais_antigo: string
+          espelho_mais_recente: string
+          preco_medio: number
+          total: number
+        }[]
       }
       check_budget_availability: {
         Args: { p_cost_center_id: string; p_data?: string; p_valor: number }
@@ -10227,6 +10292,15 @@ export type Database = {
         Returns: Json
       }
       sla_minutos_do_job: { Args: { p_jobname: string }; Returns: number }
+      solicitacao_anexos: {
+        Args: { p_solicitacao_id: string }
+        Returns: {
+          caminho: string
+          enviado_em: string
+          nome: string
+          tamanho_bytes: number
+        }[]
+      }
       solicitacao_retem_orcamento: {
         Args: { p_solicitacao_id: string; p_status: string }
         Returns: boolean
