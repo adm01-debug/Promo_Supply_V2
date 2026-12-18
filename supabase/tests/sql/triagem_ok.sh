@@ -15,6 +15,8 @@ ROLLBACK="$RAIZ/supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parce
 MIG_OC="$RAIZ/supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
 MIG_IDS="$RAIZ/supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql"
 ROLLBACK_OC="$RAIZ/supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+MIG3="$RAIZ/supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql"
+ROLLBACK3="$RAIZ/supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
 
 if [ -z "${PGBIN:-}" ]; then
   for d in $(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -rV); do
@@ -65,8 +67,27 @@ psql_ -f "$MIG2"
 echo "--- reaplicando as migrations (idempotencia)"
 psql_ -f "$MIG"
 psql_ -f "$MIG2"
+# MIG3 (20261221090000) chama public.ocorrencias_abertas_do_pedido(), definida pela MIG_OC
+# (20261215103000) -- aplicada aqui, antes dos testes principais, para o corpo final de
+# registrar_triagem_ok (com RN-34 + v_total_consistente) ja estar de pe quando os testes rodam,
+# do jeito que a producao realmente ficou (merge-order, nao ordem de timestamp do arquivo).
+psql_ -f "$MIG_OC"
+psql_ -f "$MIG3"
+echo "--- reaplicando MIG3 (idempotencia)"
+psql_ -f "$MIG3"
 echo "--- testes"
 psql_ -f "$AQUI/triagem_ok.test.sql"
+echo "--- rollback da MIG3 (volta ao corpo sem v_total_consistente) e reaplicacao"
+psql_ -f "$ROLLBACK3"
+psql_ -c "DO \$\$ BEGIN
+  IF position('v_total_consistente' in pg_get_functiondef('public.registrar_triagem_ok(uuid,text,timestamptz,jsonb,jsonb)'::regprocedure)) <> 0 THEN
+    RAISE EXCEPTION 'rollback da MIG3 nao removeu v_total_consistente';
+  END IF;
+  IF to_regprocedure('public.registrar_triagem_ok(uuid,text,timestamptz,jsonb,jsonb)') IS NULL THEN
+    RAISE EXCEPTION 'rollback da MIG3 derrubou a RPC';
+  END IF;
+END \$\$;"
+psql_ -f "$MIG3"
 echo "--- rollback da correcao (volta o corpo anterior) e prova de que nada foi apagado"
 psql_ -c "INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em)
           VALUES (gen_random_uuid(), 'triagem.ok', 'estoki', now());" >/dev/null
@@ -98,6 +119,7 @@ psql_ -f "$MIG2"
 psql_ -f "$MIG_OC"
 echo "--- reaplicando a migration de ocorrencia (idempotencia)"
 psql_ -f "$MIG_OC"
+psql_ -f "$MIG3"
 echo "--- ids nao-uuid recusados sem 22P02 (correcao [28])"
 psql_ -f "$MIG_IDS"
 psql_ -f "$MIG_IDS"
@@ -129,4 +151,5 @@ psql_ -c "DO \$\$ BEGIN
   END IF;
 END \$\$;"
 psql_ -f "$MIG_OC"
+psql_ -f "$MIG3"
 echo "triagem.ok + ocorrencia.aberta SQL: OK"
