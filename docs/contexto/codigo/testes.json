@@ -1431,7 +1431,7 @@
   {
    "arquivo": "src/components/security/__tests__/PasskeyManager.pendente.test.tsx",
    "tipo": "unit",
-   "linhas": 37,
+   "linhas": 38,
    "testa": [
     "src/components/security/PasskeyManager.tsx"
    ],
@@ -1440,7 +1440,7 @@
   {
    "arquivo": "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
    "tipo": "unit",
-   "linhas": 77,
+   "linhas": 69,
    "testa": [
     "src/components/security/PasskeyManager.tsx"
    ],

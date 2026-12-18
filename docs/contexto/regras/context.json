@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c42ce652cd99c5a61f25b895adf50272d128871c",
+  "sha": "299a3bb1e6d422b82cb2c1fd26161786e9051f2b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-18 02:23 UTC",
+  "generated_at": "2026-12-18 02:58 UTC",
   "files_total": 2411,
   "code_files": 2201,
-  "code_lines": 350300,
+  "code_lines": 350289,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "82630ab1e44e699b",
+ "facts_hash": "f36e5fb800804152",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42086,7 +42086,7 @@
   {
    "module": "src/components",
    "files": 389,
-   "lines": 67299,
+   "lines": 67288,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -79385,11 +79385,11 @@
    },
    {
     "file": "src/components/security/__tests__/PasskeyManager.pendente.test.tsx",
-    "name": "nao promete login por biometria enquanto o servidor recusa"
+    "name": "nao anuncia mais verificacao pendente no servidor (PR #1063 implementou)"
    },
    {
     "file": "src/components/security/__tests__/PasskeyManager.pendente.test.tsx",
-    "name": "botao Adicionar Passkey fica desabilitado"
+    "name": "botao Adicionar Passkey fica habilitado"
    },
    {
     "file": "src/components/security/__tests__/RateLimitDashboard.polling.test.tsx",
@@ -79413,15 +79413,15 @@
    },
    {
     "file": "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
-    "name": "PasskeyManager - o que o usuario ve nao promete login sem senha"
+    "name": "PasskeyManager - login por passkey esta ativo (PR #1063)"
    },
    {
     "file": "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
-    "name": "manda usar e-mail/senha e diz que a verificacao no servidor esta pendente"
+    "name": "nao diz mais que a verificacao no servidor esta pendente"
    },
    {
     "file": "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
-    "name": "mantem o registro de passkey desabilitado enquanto o login nao funciona"
+    "name": "libera o registro de passkey, ja que o login funciona"
    },
    {
     "file": "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
@@ -136600,7 +136600,7 @@
   },
   "src/components/security/PasskeyManager.tsx": {
    "path": "src/components/security/PasskeyManager.tsx",
-   "lines": 275,
+   "lines": 271,
    "exports": [
     "function PasskeyManager"
    ]
@@ -136905,12 +136905,12 @@
   },
   "src/components/security/__tests__/PasskeyManager.pendente.test.tsx": {
    "path": "src/components/security/__tests__/PasskeyManager.pendente.test.tsx",
-   "lines": 37,
+   "lines": 38,
    "is_test": true,
    "tests": [
     "PasskeyManager / anuncio honesto (SEC-11)",
-    "nao promete login por biometria enquanto o servidor recusa",
-    "botao Adicionar Passkey fica desabilitado"
+    "nao anuncia mais verificacao pendente no servidor (PR #1063 implementou)",
+    "botao Adicionar Passkey fica habilitado"
    ]
   },
   "src/components/security/__tests__/RateLimitDashboard.polling.test.tsx": {
@@ -136931,15 +136931,15 @@
   },
   "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx": {
    "path": "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
-   "lines": 77,
+   "lines": 69,
    "is_test": true,
    "rule_comments": [
-    "escrever: a PR #662 mudou apenas um <li> DENTRO do dialogo de registro, e esse"
+    "avisava \"pendente\") agora prova o oposto: a tela nao deve mais anunciar"
    ],
    "tests": [
-    "PasskeyManager - o que o usuario ve nao promete login sem senha",
-    "manda usar e-mail/senha e diz que a verificacao no servidor esta pendente",
-    "mantem o registro de passkey desabilitado enquanto o login nao funciona",
+    "PasskeyManager - login por passkey esta ativo (PR #1063)",
+    "nao diz mais que a verificacao no servidor esta pendente",
+    "libera o registro de passkey, ja que o login funciona",
     "nao afirma em nenhum lugar visivel que o usuario podera entrar sem senha"
    ]
   },
@@ -173879,10 +173879,21 @@
   }
  },
  "git": {
-  "sha": "c42ce652cd99c5a61f25b895adf50272d128871c",
+  "sha": "299a3bb1e6d422b82cb2c1fd26161786e9051f2b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "299a3bb",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(auth): tela de passkey para de avisar verificacao pendente (#1294)",
+    "files": [
+     "src/components/security/PasskeyManager.tsx",
+     "src/components/security/__tests__/PasskeyManager.pendente.test.tsx",
+     "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx"
+    ]
+   },
    {
     "sha": "c42ce65",
     "date": "2026-12-17",
@@ -174293,17 +174304,6 @@
      "supabase/tests/sql/revoga_anon_sequences.stub.sql",
      "supabase/tests/sql/revoga_anon_sequences.test.sql"
     ]
-   },
-   {
-    "sha": "abf98be",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(sourcing): so fornecedor ativo entra na lista de convite de RFx (#1265)",
-    "files": [
-     "src/hooks/__tests__/useFornecedoresParaConvite.statusAtivo.test.tsx",
-     "src/hooks/useSourcingWorkflow.ts",
-     "src/pages/sourcing/RFxCreate.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -174356,6 +174356,18 @@
     2
    ],
    [
+    "src/components/security/PasskeyManager.tsx",
+    1
+   ],
+   [
+    "src/components/security/__tests__/PasskeyManager.pendente.test.tsx",
+    1
+   ],
+   [
+    "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx",
+    1
+   ],
+   [
     "src/tests/spot/spotApi.test.ts",
     1
    ],
@@ -174373,18 +174385,6 @@
    ],
    [
     "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
-    1
-   ],
-   [
-    "AGENTS.md",
-    1
-   ],
-   [
-    "deploy_edge_functions_promo_supply.sh",
-    1
-   ],
-   [
-    "scripts/automation.config.json",
     1
    ]
   ]

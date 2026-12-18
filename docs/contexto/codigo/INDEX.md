@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c42ce652cd99c5a61f25b895adf50272d128871c` (2026-12-17T22:14:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `299a3bb1e6d422b82cb2c1fd26161786e9051f2b` (2026-12-17T23:17:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2410 |
 | arquivos_codigo | 1483 |
-| linhas_codigo | 272721 |
+| linhas_codigo | 272710 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -363,7 +363,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
-- AGENTS.md (31)
+- AGENTS.md (30)
 - docs/qa/05-PROGRESSO.md (12)
 - src/integrations/supabase/types.ts (12)
 - bun.lock (10)
@@ -449,6 +449,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `299a3bb` fix(auth): tela de passkey para de avisar verificacao pendente (#1294)
 - 2026-12-17 `c42ce65` chore(recupera): registra os 8 commits de claude_juca07 já superados por main (#1292)
 - 2026-12-17 `d14e66e` fix(spot,alertas): janela por tipo no stale_alerts, upsert e sessao do spot estaveis (#1250)
 - 2026-12-17 `4386b98` fix(ci): deploy manual de edge volta a rodar e a divergência reprova no CI (#1269)
@@ -463,7 +464,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `c9d71bf` fix(qualificacao): requisito so aceita tipo de fornecedor real (#1283)
 - 2026-12-17 `ce98472` feat(catalogo): mostrar idade da copia do Promo Gifts V4 (#1282)
 - 2026-12-17 `4632f82` fix(contratos): anexar documento só aparece para quem a RLS deixa gravar (#1281)
-- 2026-12-17 `4a769e0` feat(pedidos): previsão de produção por item do pedido (#1280)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

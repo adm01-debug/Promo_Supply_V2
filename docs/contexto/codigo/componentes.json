@@ -2730,7 +2730,7 @@
     "PasskeyManager"
    ],
    "export_default": null,
-   "linhas": 275,
+   "linhas": 271,
    "dominio": "components/security",
    "hooks_locais": [
     "useAuth",
