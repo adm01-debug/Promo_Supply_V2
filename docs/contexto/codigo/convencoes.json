@@ -24,7 +24,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (507)",
-   "outro (68)",
+   "outro (69)",
    "co-localizado (*.test) (63)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(spot,alertas): janela por tipo no stale_alerts, upsert e sessao do spot estaveis (#1250)",
+   "fix(ci): deploy manual de edge volta a rodar e a divergência reprova no CI (#1269)",
    "feat(cotacao): marcar proposta como em analise pela tela (#1291)",
    "feat(qualificacao): cadastrar, editar e aposentar requisito pela tela (#1290)",
-   "fix(qualificacao): nota so conta requisito que vale para o fornecedor (#1289)",
-   "feat(solicitacoes): dizer de onde a demanda veio e com que referencia (#1288)",
-   "fix(cotacao): proposta em moeda estrangeira deixa de ser lida como real (#1287)"
+   "fix(qualificacao): nota so conta requisito que vale para o fornecedor (#1289)"
   ]
  },
  "pr_template": null,

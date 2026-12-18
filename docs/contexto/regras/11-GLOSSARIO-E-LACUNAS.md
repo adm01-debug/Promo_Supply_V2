@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e7678b477d` · branch `main` · 2026-12-17 13:30 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d14e66e1c9` · branch `main` · 2026-12-18 00:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -449,10 +449,10 @@
 | rpc | RPC `tarefas_processar_evento` chamada mas não definida nas migrations/types | `supabase/functions/_shared/promo-tarefas/bancoSupabase.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useOfflineSync.ts` |
 | dinâmico | 7 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useWorkflowDLQ.ts` |
+| dinâmico | 3 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/spot_api.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/check-sla-alerts/index.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/external-db-bridge/index.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/migrate-storage-paths/index.ts` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/spot-api/index.ts` |
 | ddl dinâmico | 2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `EXECUTE format('DROP POLICY IF EXISTS %I ON public.audit_logs', pol.policyname);` · `EXECUTE format('DROP POLICY IF EXISTS %I ON public.security_logs', pol.policyname);` | `supabase/migrations/20260317222336_b11455d7-3bed-421d-9f68-835d7ef26d66.sql` |
 | ddl dinâmico | 1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `EXECUTE format('DROP POLICY IF EXISTS %I ON public.rate_limit_logs', pol.policyname);` | `supabase/migrations/20260317225700_89f28570-4d8b-455a-8d44-8c36c454efd3.sql` |
 | ddl dinâmico | 5 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `EXECUTE (SELECT string_agg(format('DROP POLICY IF EXISTS %I ON public.approval_rules', policyname), '; ') FROM pg_policies WHERE tablename='approval_rules' AND cmd='SELECT');` · `EXECUTE (SELECT string_agg(format('DROP POLICY IF EXISTS %I ON public.supplier_qualification_scores', policyname), '; ') FROM pg_policies WHERE tablename='supplier_qualification_scores' AND cmd='SELECT');` · `EXECUTE (SELECT string_agg(format('DROP POLICY IF EXISTS %I ON public.receiving_checklists', policyname), '; ') FROM pg_policies WHERE tablename='receiving_checklists' AND cmd='SELECT');` | `supabase/migrations/20260317230002_e7619b9a-5a26-4d44-9023-1d986f965464.sql` |

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e7678b477d` · branch `main` · 2026-12-17 13:30 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d14e66e1c9` · branch `main` · 2026-12-18 00:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2689,8 +2689,8 @@ _nenhum item encontrado_
 | `MAX_PAGINAS` | `80` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
 | `LANG` | `"PT"` | `supabase/functions/spot-api/index.ts` |
 | `REQUEST_TIMEOUT_MS` | `120_000` | `supabase/functions/spot-api/index.ts` |
-| `UPSERT_BATCH` | `500` | `supabase/functions/spot-api/index.ts` |
-| … +10 linhas — lista completa em `context.json` | | |
+| `SESSION_TTL_MS` | `23 * 60 * 60 * 1000` | `supabase/functions/spot-api/index.ts` |
+| … +9 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -2996,7 +2996,7 @@ _nenhum item encontrado_
 | `AND s.captured_at <= now() - interval '10 minutes'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `delete from public.temp_file_snapshots where captured_at >= now() - interval '3 hours';` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| … +59 linhas — lista completa em `context.json` | |
+| … +61 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -3148,6 +3148,7 @@ _nenhum item encontrado_
 | o conteúdo não é um objeto JSON | `scripts/ci/bump-toolchain.mjs` |
 | ${argv[i - 1]} exige um valor | `scripts/ci/check-bundle-secrets.mjs` |
 | Argumento desconhecido: ${argv[i]} | `scripts/ci/check-bundle-secrets.mjs` |
+| array ${nome} nao encontrado no script | `scripts/ci/deploy-edge-no-jwt.unit.mjs` |
 | campo repetido no bloco # docs: ${m[1]} | `scripts/ci/render-workflow-docs.mjs` |
 | linha nao reconhecida no bloco # docs:  | `scripts/ci/render-workflow-docs.mjs` |
 | relation  | `scripts/ci/scripts-operacionais.unit.mjs` |
@@ -3408,8 +3409,7 @@ _nenhum item encontrado_
 | Etapa fora de ordem: agora é a vez da etapa ${workflow.etapa_atual}. | `src/hooks/useApprovalWorkflow.ts` |
 | Etapa rejeitada, mas a solicitação não foi marcada como rejeitada: você não tem permissão para alterar esta solicitação. | `src/hooks/useApprovalWorkflow.ts` |
 | Regra de alcada encontrada, mas sem aprovador designado. A solicitacao ficou pendente em Aprovacoes ate a regra ser corrigida. | `src/hooks/useApprovalWorkflow.ts` |
-| Rejeição não gravada: você não tem permissão para rejeitar esta etapa. | `src/hooks/useApprovalWorkflow.ts` |
-| … +579 linhas — lista completa em `context.json` | |
+| … +583 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3455,7 +3455,7 @@ _nenhum item encontrado_
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `admin` | `supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql` |
 
-## K. Testes como especificação (6375 testes em 573 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6379 testes em 573 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3467,9 +3467,9 @@ _nenhum item encontrado_
 | `src/lib/__tests__/dbMapping.test.ts` | 59 | dbMapping · nullToUndefined · converts null to undefined · passes through undefined … |
 | `src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts` | 58 | mapDbStatusToLegacy · maps %s → %s · mapLegacyStatusToDb · maps %s → %s … |
 | `src/stores/__tests__/undoStore.test.ts` | 58 | undoStore · initial state · starts with empty stacks · has maxActions = 10 … |
+| `src/tests/spot/spotApi.test.ts` | 57 | parseSpotDecimal · converte vírgula decimal (HandlingCosts  · aceita número e string com espaços · devolve null para vazio ou inválido … |
 | `src/lib/__tests__/clearFiltersShortcut.test.ts` | 55 | DEFAULT_CLEAR_FILTERS_SHORTCUT · uses key  · requires ctrl · requires shift … |
 | `src/stores/__tests__/kpiTargetsStore.test.ts` | 53 | kpiTargetsStore · initial state · has 8 default targets · all default targets are enabled … |
-| `src/tests/spot/spotApi.test.ts` | 53 | parseSpotDecimal · converte vírgula decimal (HandlingCosts  · aceita número e string com espaços · devolve null para vazio ou inválido … |
 | `src/hooks/__tests__/hookConstants.test.ts` | 52 | solicitacoesStatusOptions · has 7 status options · covers all expected status values · every option has value, label, color … |
 | `src/stores/__tests__/buyerAlertsStore.test.ts` | 49 | buyerAlertsStore · initial state · starts with empty targets · starts with empty alerts … |
 | `src/lib/__tests__/exportData.test.ts` | 46 | formatCurrency · formats a positive number with R$ · formats zero · returns empty string for NaN … |

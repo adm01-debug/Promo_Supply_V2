@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e7678b477dca1c7e265ee2cc1b4f8b71995fb61e",
+  "sha": "d14e66e1c9a7ff895d2e207de133b853c17bd8c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-17 13:30 UTC",
-  "files_total": 2408,
-  "code_files": 2198,
-  "code_lines": 349693,
+  "generated_at": "2026-12-18 00:43 UTC",
+  "files_total": 2411,
+  "code_files": 2201,
+  "code_lines": 350300,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7f305ada7d6ee3df",
+ "facts_hash": "82630ab1e44e699b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -286,9 +286,9 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 749,
-   ".sql": 715,
+   ".sql": 717,
    ".tsx": 652,
-   ".mjs": 74,
+   ".mjs": 75,
    ".py": 5,
    ".js": 3
   },
@@ -22350,12 +22350,12 @@
    },
    "scan_stale_alerts": {
     "args": "",
-    "returns": "table(alert_type text, severity text, stale_count bigint, oldest_hours numeric)",
+    "returns": "TABLE(alert_type text, severity text, stale_count bigint, oldest_hours numeric)",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261209160000_revert_stale_alerts_um_aberto_por_origem.sql",
+    "src": "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_rec record; v_dedup_hours int := 24; begin update public.system_alerts sa set resolved_at = now() where sa.alert_type = 'stale_alerts' and sa.resolved_at is null and sa.metadata ? 'source_alert_type' and not exists ( select 1 from public.system_alerts src where src.alert_type = sa.metadata->>'source_alert_type' and src.severity = sa.metadata->>'source_severity' and src.resolved_at is null ); for v_rec in select s.alert_type as a_type, s.severity as a_sev, count(*) as cnt, round(extract(epoch from (now() - min(s.created_at))) / 3600, 1) as oldest_h from public.system_alerts s where s.resolved_at is null and s.severity in ('HIGH','CRITICAL','EMERGENCY') and s.created_at < now() - int …",
+    "body": "declare v_rec record; begin update public.system_alerts sa set resolved_at = now() where sa.alert_type = 'stale_alerts' and sa.resolved_at is null and sa.metadata ? 'source_alert_type' and not exists ( select 1 from public.system_alerts src where src.alert_type = sa.metadata->>'source_alert_type' and src.severity = sa.metadata->>'source_severity' and src.resolved_at is null ); for v_rec in select s.alert_type as a_type, s.severity as a_sev, count(*) as cnt, round(extract(epoch from (now() - min(s.created_at))) / 3600, 1) as oldest_h from public.system_alerts s where s.resolved_at is null and s.severity in ('HIGH','CRITICAL','EMERGENCY') and s.created_at < now() - interval '24 hours' and s.al …",
     "raises": [],
     "tables": [
      "system_alerts"
@@ -29891,6 +29891,7 @@
    "supabase/migrations/20261216100000_revoga_authenticated_registrar_prazo_prometido.sql",
    "supabase/migrations/20261216100100_baseline_secdef_aceita_6_funcoes_auditadas.sql",
    "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
+   "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
    "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/migrations/20261219130000_comprovante_de_parcela_pendente.sql",
    "supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql",
@@ -30008,6 +30009,7 @@
    "supabase/rollbacks/20261216090000_revert_cron_comando_estatico_sem_uuid_literal.sql",
    "supabase/rollbacks/20261216100000_revert_revoga_authenticated_registrar_prazo_prometido.sql",
    "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
+   "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
    "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
    "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql",
    "supabase/rollbacks/20261220090000_revert_fila_eventos_visivel_para_admin.sql",
@@ -36177,6 +36179,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "stale_alert_tolerancia",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "stale_alert_tolerancia",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "registrar_triagem_ok",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -37971,6 +37989,7 @@
    "column:pedido_ocorrencias.resolvida_em": "Quando o comprador encerrou a ocorrencia (fechar_ocorrencia_fornecedor). NULL = aberta, saldo retido.",
    "column:pagamentos.parcela_retida_em": "Quando a parcela foi retida por ocorrencia de fornecedor aberta na OC (RN-34). NULL = sem retencao. O status da parcela nao muda.",
    "table:outbox": "Evento publicado pelo barramento promo-tarefas, por evento_id, com chave_unica para a publicacao ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-publicador e eventos-despachante); o admin ve a fila pelas RPCs admin_fila_eventos_*.",
+   "table:stale_alert_tolerancia": "Quanto tempo um alerta aberto pode ficar sem acao antes de virar stale_alerts. Ausente = 24h.",
    "table:evento_destinos": "Destinos do barramento promo-tarefas (nome, url, segredo_env). RLS sem policy de proposito: so service_role (edge eventos-despachante) le e escreve; a tela do admin ve pela RPC admin_fila_eventos_saude.",
    "table:evento_inbox": "Eventos recebidos de outros sistemas, por evento_id, para o consumo ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-inbox) escreve.",
    "table:evento_publicacao_falha": "Evento publicado que nao achou destino ativo (motivo sem_destino) ou falhou ao ser enfileirado. RLS sem policy de proposito: so service_role; a contagem aparece na coluna sem_destino de evento_fila_saude e no painel Fila de eventos.",
@@ -41801,8 +41820,8 @@
   },
   {
    "module": "scripts",
-   "files": 87,
-   "lines": 31344,
+   "files": 88,
+   "lines": 31524,
    "tables": [
     "a",
     "a_tabela",
@@ -41876,7 +41895,8 @@
     "check-orfaos-componentes.mjs: RAIZ, BASELINE, varrer, ehComponente, analisar, comparar",
     "check-test-inventory.mjs: RAIZ, ALLOWLIST_NODE, comandoExecutadoNoWorkflow, codigoExecutavelDeWorkflow, semComentarioDeShell, padroesNodeDeWorkflow",
     "commit-msg-lint.mjs: TIPOS, SUBJECT_MIN_LENGTH, cabecalhoDaMensagem, validarMensagem, main",
-    "contagens-repo.mjs: MIGRATIONS_DIR, WORKFLOWS_DIR, arquivosSql, arquivosDeWorkflow, padroesPerigosos, contagens",
+    "contagens-repo.mjs: MIGRATIONS_DIR, WORKFLOWS_DIR, FUNCTIONS_DIR, CONFIG_TOML, arquivosSql, arquivosDeWorkflow",
+    "deploy-edge-no-jwt.unit.mjs: arrayDoBash, isencoesDoConfig, pastasQueSaoFuncao",
     "edge-tenant-guard.unit.mjs: listarFontesEdge, chamadasGetTenantId",
     "gerar-matriz-edge-tabela.mjs: extrairTabelas, tabelasDeShared, montarMatriz, renderizar, main",
     "paridade-migrations-banco.mjs: TIPOS, limparSql, semComentarios, aplicarJobsDeclarados, truncarIdentificador, aplicarMigration",
@@ -41895,8 +41915,7 @@
     "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
     "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
     "generate.py: is_app_code, log, read_text, redact, rel, is_archived_sql",
-    "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, main",
-    "test_generate.py: CurrentSqlSourcesTests, EmbeddedDdlTests, CodeExtractionTruthTests, RenderedTruthTests, IndiceTests"
+    "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, main"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -41981,6 +42000,7 @@
     "scripts/ci/commit-msg-lint.unit.mjs",
     "scripts/ci/contagens-repo.mjs",
     "scripts/ci/contagens-repo.unit.mjs",
+    "scripts/ci/deploy-edge-no-jwt.unit.mjs",
     "scripts/ci/edge-tenant-guard.unit.mjs",
     "scripts/ci/encoding-src.unit.mjs",
     "scripts/ci/gerar-matriz-edge-tabela.mjs",
@@ -42024,8 +42044,7 @@
     "scripts/maintenance/run.mjs",
     "scripts/maintenance/typecheck.mjs",
     "scripts/migracao/reconcilia-produtos-pim.mjs",
-    "scripts/regras_negocio/generate.py",
-    "scripts/regras_negocio/indice.py"
+    "scripts/regras_negocio/generate.py"
    ]
   },
   {
@@ -43574,7 +43593,7 @@
   {
    "module": "src/tests",
    "files": 12,
-   "lines": 1416,
+   "lines": 1482,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -43637,7 +43656,7 @@
   {
    "module": "supabase/functions",
    "files": 202,
-   "lines": 33978,
+   "lines": 34070,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -43832,8 +43851,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 540,
-   "lines": 62137,
+   "files": 541,
+   "lines": 62307,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -43924,8 +43943,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 117,
-   "lines": 8748,
+   "files": 118,
+   "lines": 8847,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48196,6 +48215,10 @@
     "count": 7
    },
    {
+    "file": "supabase/functions/_shared/spot_api.ts",
+    "count": 3
+   },
+   {
     "file": "supabase/functions/check-sla-alerts/index.ts",
     "count": 1
    },
@@ -48206,10 +48229,6 @@
    {
     "file": "supabase/functions/migrate-storage-paths/index.ts",
     "count": 2
-   },
-   {
-    "file": "supabase/functions/spot-api/index.ts",
-    "count": 1
    },
    {
     "file": "tests-rls/rls-isolation.test.ts",
@@ -49863,6 +49882,10 @@
    {
     "file": "scripts/ci/check-bundle-secrets.mjs",
     "msg": "Argumento desconhecido: ${argv[i]}"
+   },
+   {
+    "file": "scripts/ci/deploy-edge-no-jwt.unit.mjs",
+    "msg": "array ${nome} nao encontrado no script"
    },
    {
     "file": "scripts/ci/render-workflow-docs.mjs",
@@ -52391,6 +52414,18 @@
    {
     "file": "supabase/functions/_shared/security.ts",
     "msg": "validateTenant() está descontinuado (M-02). Use getAuthUser(req) + getTenantId(client, user) para resolver o tenant via user_tenants."
+   },
+   {
+    "file": "supabase/functions/_shared/spot_api.ts",
+    "msg": "Falha ao gravar ${table}: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/_shared/spot_api.ts",
+    "msg": "Falha ao gravar ${table}: ${rowError.message}"
+   },
+   {
+    "file": "supabase/functions/_shared/spot_api.ts",
+    "msg": "Falha ao gravar ${table}: ${semRefError.message}"
    },
    {
     "file": "supabase/functions/_shared/spot_api.ts",
@@ -64193,11 +64228,6 @@
    },
    {
     "file": "supabase/functions/spot-api/index.ts",
-    "name": "UPSERT_BATCH",
-    "value": "500"
-   },
-   {
-    "file": "supabase/functions/spot-api/index.ts",
     "name": "SESSION_TTL_MS",
     "value": "23 * 60 * 60 * 1000"
    },
@@ -74246,6 +74276,10 @@
     "line": "select 'slow_query_hotspot', severity, title, message, metadata, now() - interval '2 days'"
    },
    {
+    "file": "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
+    "line": "AND s.created_at < now() - interval '24 hours';"
+   },
+   {
     "file": "supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql",
     "line": "OR (e.status IN ('pendente', 'enviando') AND e.proxima_tentativa_em < now() - interval '15 minutes')"
    },
@@ -74412,6 +74446,10 @@
    {
     "file": "supabase/rollbacks/20261210020500_revert_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
     "line": "v_dedupe interval := interval '24 hours';"
+   },
+   {
+    "file": "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
+    "line": "and s.created_at < now() - interval '24 hours'"
    },
    {
     "file": "tests-e2e/global-setup.ts",
@@ -98066,6 +98104,22 @@
     "name": "nao grava linha extra por chamada logica — contaria a cota duas vezes"
    },
    {
+    "file": "src/tests/spot/spotApi.test.ts",
+    "name": "upsertBatchedSpotPedidos"
+   },
+   {
+    "file": "src/tests/spot/spotApi.test.ts",
+    "name": "referencia ja usada por pedido fora do lote nao derruba a gravacao"
+   },
+   {
+    "file": "src/tests/spot/spotApi.test.ts",
+    "name": "conflito de spot_order_id que nao seja de referencia continua estourando"
+   },
+   {
+    "file": "src/tests/spot/spotApi.test.ts",
+    "name": "sem colisao grava o lote inteiro em uma chamada"
+   },
+   {
     "file": "src/types/__tests__/legacyTypes.test.ts",
     "name": "getTipoLabel"
    },
@@ -106402,12 +106456,12 @@
    },
    "scan_stale_alerts": {
     "args": "",
-    "returns": "table(alert_type text, severity text, stale_count bigint, oldest_hours numeric)",
+    "returns": "TABLE(alert_type text, severity text, stale_count bigint, oldest_hours numeric)",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261209160000_revert_stale_alerts_um_aberto_por_origem.sql",
+    "src": "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_rec record; v_dedup_hours int := 24; begin update public.system_alerts sa set resolved_at = now() where sa.alert_type = 'stale_alerts' and sa.resolved_at is null and sa.metadata ? 'source_alert_type' and not exists ( select 1 from public.system_alerts src where src.alert_type = sa.metadata->>'source_alert_type' and src.severity = sa.metadata->>'source_severity' and src.resolved_at is null ); for v_rec in select s.alert_type as a_type, s.severity as a_sev, count(*) as cnt, round(extract(epoch from (now() - min(s.created_at))) / 3600, 1) as oldest_h from public.system_alerts s where s.resolved_at is null and s.severity in ('HIGH','CRITICAL','EMERGENCY') and s.created_at < now() - int …",
+    "body": "declare v_rec record; begin update public.system_alerts sa set resolved_at = now() where sa.alert_type = 'stale_alerts' and sa.resolved_at is null and sa.metadata ? 'source_alert_type' and not exists ( select 1 from public.system_alerts src where src.alert_type = sa.metadata->>'source_alert_type' and src.severity = sa.metadata->>'source_severity' and src.resolved_at is null ); for v_rec in select s.alert_type as a_type, s.severity as a_sev, count(*) as cnt, round(extract(epoch from (now() - min(s.created_at))) / 3600, 1) as oldest_h from public.system_alerts s where s.resolved_at is null and s.severity in ('HIGH','CRITICAL','EMERGENCY') and s.created_at < now() - interval '24 hours' and s.al …",
     "raises": [],
     "tables": [
      "system_alerts"
@@ -121168,6 +121222,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "stale_alert_tolerancia",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "stale_alert_tolerancia",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "registrar_triagem_ok",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -125120,6 +125190,13 @@
    },
    {
     "kind": "dinâmico",
+    "msg": "3 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
+     "supabase/functions/_shared/spot_api.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/check-sla-alerts/index.ts"
@@ -125137,13 +125214,6 @@
     "msg": "2 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
      "supabase/functions/migrate-storage-paths/index.ts"
-    ]
-   },
-   {
-    "kind": "dinâmico",
-    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
-    "where": [
-     "supabase/functions/spot-api/index.ts"
     ]
    },
    {
@@ -126896,12 +126966,16 @@
   },
   "scripts/ci/contagens-repo.mjs": {
    "path": "scripts/ci/contagens-repo.mjs",
-   "lines": 92,
+   "lines": 117,
    "exports": [
     "const MIGRATIONS_DIR",
     "const WORKFLOWS_DIR",
+    "const FUNCTIONS_DIR",
+    "const CONFIG_TOML",
     "function arquivosSql",
     "function arquivosDeWorkflow",
+    "function pastasDeEdge",
+    "function blocosDeConfigToml",
     "function padroesPerigosos",
     "function contagens",
     "function formatar"
@@ -126917,6 +126991,14 @@
     {
      "name": "WORKFLOWS_DIR",
      "value": "'.github/workflows'"
+    },
+    {
+     "name": "FUNCTIONS_DIR",
+     "value": "'supabase/functions'"
+    },
+    {
+     "name": "CONFIG_TOML",
+     "value": "'supabase/config.toml'"
     }
    ],
    "rule_comments": [
@@ -126926,12 +127008,24 @@
   },
   "scripts/ci/contagens-repo.unit.mjs": {
    "path": "scripts/ci/contagens-repo.unit.mjs",
-   "lines": 157,
+   "lines": 174,
    "params": [
     {
      "name": "SCRIPT_CONTAGENS",
      "value": "'scripts/ci/contagens-repo.mjs'"
     }
+   ]
+  },
+  "scripts/ci/deploy-edge-no-jwt.unit.mjs": {
+   "path": "scripts/ci/deploy-edge-no-jwt.unit.mjs",
+   "lines": 128,
+   "exports": [
+    "function arrayDoBash",
+    "function isencoesDoConfig",
+    "function pastasQueSaoFuncao"
+   ],
+   "errors": [
+    "array ${nome} nao encontrado no script"
    ]
   },
   "scripts/ci/edge-tenant-guard.unit.mjs": {
@@ -127189,7 +127283,7 @@
   },
   "scripts/ci/scripts-operacionais.unit.mjs": {
    "path": "scripts/ci/scripts-operacionais.unit.mjs",
-   "lines": 904,
+   "lines": 914,
    "channels": [
     " em uma linha)",
     " na mesma linha)",
@@ -162013,7 +162107,7 @@
   },
   "src/tests/spot/spotApi.test.ts": {
    "path": "src/tests/spot/spotApi.test.ts",
-   "lines": 299,
+   "lines": 365,
    "is_test": true,
    "errors": [
     "nao achei ",
@@ -162072,7 +162166,14 @@
     "usedToday ignora a recusa por quota — ela nao chega ao fornecedor",
     "cada tentativa HTTP abre a propria linha de log, antes do fetch",
     "a resposta fecha a linha da tentativa com sucesso ou erro",
-    "nao grava linha extra por chamada logica — contaria a cota duas vezes"
+    "nao grava linha extra por chamada logica — contaria a cota duas vezes",
+    "upsertBatchedSpotPedidos",
+    "referencia ja usada por pedido fora do lote nao derruba a gravacao",
+    "conflito de spot_order_id que nao seja de referencia continua estourando",
+    "sem colisao grava o lote inteiro em uma chamada"
+   ],
+   "side_effects": [
+    ".add('REF-1'"
    ]
   },
   "src/types/contract.ts": {
@@ -163219,7 +163320,7 @@
   },
   "supabase/functions/_shared/spot_api.ts": {
    "path": "supabase/functions/_shared/spot_api.ts",
-   "lines": 318,
+   "lines": 413,
    "exports": [
     "const SPOT_DAILY_LIMITS",
     "const SPOT_QUOTA_RESERVE",
@@ -163243,9 +163344,17 @@
     "function assignInternalReferences",
     "function buildInternalReference",
     "function spotProductImageUrl",
+    "function upsertBatchedSpotPedidos",
+    "class SpotUpsertError",
+    "interface SpotUpsertClient",
+    "interface SpotUpsertLogger",
     "function chunk"
    ],
+   "dyn_from": 3,
    "errors": [
+    "Falha ao gravar ${table}: ${error.message}",
+    "Falha ao gravar ${table}: ${rowError.message}",
+    "Falha ao gravar ${table}: ${semRefError.message}",
     "chunk size must be > 0"
    ],
    "enums": [
@@ -168837,7 +168946,7 @@
   },
   "supabase/functions/spot-api/index.ts": {
    "path": "supabase/functions/spot-api/index.ts",
-   "lines": 612,
+   "lines": 609,
    "tables": [
     {
      "table": "tenants",
@@ -168908,7 +169017,6 @@
      "id"
     ]
    },
-   "dyn_from": 1,
    "env": [
     "SPOT_API_ACCESS_KEY",
     "SPOT_API_BASE_URL",
@@ -168927,10 +169035,6 @@
     {
      "name": "REQUEST_TIMEOUT_MS",
      "value": "120_000"
-    },
-    {
-     "name": "UPSERT_BATCH",
-     "value": "500"
     },
     {
      "name": "SESSION_TTL_MS",
@@ -172651,6 +172755,13 @@
    "path": "supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql",
    "lines": 89
   },
+  "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql": {
+   "path": "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
+   "lines": 170,
+   "temporal": [
+    "AND s.created_at < now() - interval '24 hours';"
+   ]
+  },
   "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql": {
    "path": "supabase/migrations/20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
    "lines": 289
@@ -173265,6 +173376,13 @@
    "path": "supabase/rollbacks/20261216120000_revert_porta_prazo_aceite_por_fornecedor.sql",
    "lines": 11
   },
+  "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql": {
+   "path": "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
+   "lines": 99,
+   "temporal": [
+    "and s.created_at < now() - interval '24 hours'"
+   ]
+  },
   "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql": {
    "path": "supabase/rollbacks/20261219120000_revert_triagem_ok_recusa_sem_aprovar_oc.sql",
    "lines": 211
@@ -173761,10 +173879,38 @@
   }
  },
  "git": {
-  "sha": "e7678b477dca1c7e265ee2cc1b4f8b71995fb61e",
+  "sha": "d14e66e1c9a7ff895d2e207de133b853c17bd8c1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "d14e66e",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(spot,alertas): janela por tipo no stale_alerts, upsert e sessao do spot estaveis (#1250)",
+    "files": [
+     "src/tests/spot/spotApi.test.ts",
+     "supabase/functions/_shared/spot_api.ts",
+     "supabase/functions/spot-api/index.ts",
+     "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
+     "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql"
+    ]
+   },
+   {
+    "sha": "4386b98",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "fix(ci): deploy manual de edge volta a rodar e a divergência reprova no CI (#1269)",
+    "files": [
+     "AGENTS.md",
+     "deploy_edge_functions_promo_supply.sh",
+     "scripts/automation.config.json",
+     "scripts/ci/contagens-repo.mjs",
+     "scripts/ci/contagens-repo.unit.mjs",
+     "scripts/ci/deploy-edge-no-jwt.unit.mjs",
+     "scripts/ci/scripts-operacionais.unit.mjs"
+    ]
+   },
    {
     "sha": "e7678b4",
     "date": "2026-12-17",
@@ -174165,34 +174311,6 @@
      "supabase/tests/sql/rls_auth_subselect.stub.sql",
      "supabase/tests/sql/rls_auth_subselect.test.sql"
     ]
-   },
-   {
-    "sha": "df7d99e",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(filtros): tela para os filtros salvos do usuario (#1261)",
-    "files": [
-     "src/components/filtros/SavedFiltersMenu.tsx",
-     "src/components/filtros/__tests__/savedFiltersMenu.test.tsx",
-     "src/hooks/useSavedFilters.ts",
-     "src/pages/acompanhamento/Acompanhamento.tsx",
-     "src/pages/acompanhamento/__tests__/acompanhamentoLimparFiltros.test.tsx",
-     "src/pages/solicitacoes/Solicitacoes.tsx",
-     "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx"
-    ]
-   },
-   {
-    "sha": "0d4311c",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "perf(db): indices nas FKs sem indice e comentario nas 9 tabelas service_role-only (#1260)",
-    "files": [
-     "supabase/migrations/20261220110000_fk_sem_indice_e_comentarios.sql",
-     "supabase/rollbacks/20261220110000_revert_fk_sem_indice_e_comentarios.sql",
-     "supabase/tests/sql/fk_sem_indice.sh",
-     "supabase/tests/sql/fk_sem_indice.stub.sql",
-     "supabase/tests/sql/fk_sem_indice.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -174245,35 +174363,35 @@
     2
    ],
    [
-    "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx",
+    "src/tests/spot/spotApi.test.ts",
     1
    ],
    [
-    "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
+    "supabase/functions/_shared/spot_api.ts",
     1
    ],
    [
-    "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
+    "supabase/functions/spot-api/index.ts",
     1
    ],
    [
-    "src/components/compras/EditarRequisitoQualificacao.tsx",
+    "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
     1
    ],
    [
-    "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
+    "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
     1
    ],
    [
-    "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
+    "AGENTS.md",
     1
    ],
    [
-    "src/pages/qualificacao/requisitoQualificacao.ts",
+    "deploy_edge_functions_promo_supply.sh",
     1
    ],
    [
-    "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
+    "scripts/automation.config.json",
     1
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e7678b477dca1c7e265ee2cc1b4f8b71995fb61e` (2026-12-17T10:29:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d14e66e1c9a7ff895d2e207de133b853c17bd8c1` (2026-12-17T21:41:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1402), SQL (715), Markdown (114), JavaScript (77), JSON (26), Shell (26), YAML (18), CSS (6)
+- linguagens: TypeScript (1402), SQL (717), Markdown (114), JavaScript (78), JSON (26), Shell (26), YAML (18), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2407 |
-| arquivos_codigo | 1482 |
-| linhas_codigo | 272383 |
+| arquivos_total | 2410 |
+| arquivos_codigo | 1483 |
+| linhas_codigo | 272721 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -45,10 +45,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 374 |
 | hooks | 112 |
 | edge_functions | 48 |
-| tabelas | 154 |
-| migrations | 540 |
+| tabelas | 155 |
+| migrations | 541 |
 | cron_jobs | 94 |
-| testes | 687 |
+| testes | 688 |
 | workflows | 16 |
 | scripts | 55 |
 | docs_md | 114 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (227), src/pages (111), src/features (33)
 - hooks: src/hooks (79), src/features (15), src/components (9)
 - servicos_logica: src/lib (54), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (507), outro (68), co-localizado (*.test) (63)
+- testes: co-localizado (__tests__) (507), outro (69), co-localizado (*.test) (63)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -363,11 +363,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
-- AGENTS.md (30)
+- AGENTS.md (31)
 - src/integrations/supabase/types.ts (13)
 - docs/qa/05-PROGRESSO.md (12)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - bun.lock (10)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - package-lock.json (10)
 - package.json (10)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (10)
@@ -437,7 +437,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `automation:uninstall-hooks`: `node scripts/automation.mjs uninstall-hooks`
 
 ## Documentos (raiz e docs/)
-- `AGENTS.md` — AGENTS.md — Promo Supply V2 (185 linhas)
+- `AGENTS.md` — AGENTS.md — Promo Supply V2 (188 linhas)
 - `CLAUDE.md` (2 linhas)
 - `ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — Promo Supply V2 (270 linhas)
 - `README.md` — Welcome to your Lovable project (69 linhas)
@@ -449,6 +449,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-17 `d14e66e` fix(spot,alertas): janela por tipo no stale_alerts, upsert e sessao do spot estaveis (#1250)
+- 2026-12-17 `4386b98` fix(ci): deploy manual de edge volta a rodar e a divergência reprova no CI (#1269)
 - 2026-12-17 `e7678b4` feat(cotacao): marcar proposta como em analise pela tela (#1291)
 - 2026-12-17 `131901a` feat(qualificacao): cadastrar, editar e aposentar requisito pela tela (#1290)
 - 2026-12-17 `8ec7328` fix(qualificacao): nota so conta requisito que vale para o fornecedor (#1289)
@@ -462,8 +464,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `4632f82` fix(contratos): anexar documento só aparece para quem a RLS deixa gravar (#1281)
 - 2026-12-17 `4a769e0` feat(pedidos): previsão de produção por item do pedido (#1280)
 - 2026-12-17 `7dc571b` feat(qualificacao): tela cadastra, abre e recusa com motivo o documento do fornecedor (#1279)
-- 2026-12-17 `97871be` fix(cron): as 4 edges de cron sem batimento passam a gravar em cron_heartbeats (#1278)
-- 2026-12-17 `b483df0` feat(estoque): tela registra acerto de inventario sem mentir no extrato (#1277)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

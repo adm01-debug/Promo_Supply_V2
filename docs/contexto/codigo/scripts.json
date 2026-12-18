@@ -202,7 +202,7 @@
   {
    "arquivo": "scripts/ci/contagens-repo.mjs",
    "descricao": "* Contagens do repositorio, medidas na hora — nunca escritas a mao num documento.",
-   "linhas": 92,
+   "linhas": 117,
    "env": [
     "CONTAGENS_RAIZ"
    ],
