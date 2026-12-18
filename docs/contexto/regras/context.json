@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d14e66e1c9a7ff895d2e207de133b853c17bd8c1",
+  "sha": "c42ce652cd99c5a61f25b895adf50272d128871c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-18 00:43 UTC",
+  "generated_at": "2026-12-18 02:23 UTC",
   "files_total": 2411,
   "code_files": 2201,
   "code_lines": 350300,
@@ -173879,10 +173879,17 @@
   }
  },
  "git": {
-  "sha": "d14e66e1c9a7ff895d2e207de133b853c17bd8c1",
+  "sha": "c42ce652cd99c5a61f25b895adf50272d128871c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "c42ce65",
+    "date": "2026-12-17",
+    "author": "adm01-debug",
+    "subject": "chore(recupera): registra os 8 commits de claude_juca07 já superados por main (#1292)",
+    "files": []
+   },
    {
     "sha": "d14e66e",
     "date": "2026-12-17",
@@ -174296,20 +174303,6 @@
      "src/hooks/__tests__/useFornecedoresParaConvite.statusAtivo.test.tsx",
      "src/hooks/useSourcingWorkflow.ts",
      "src/pages/sourcing/RFxCreate.tsx"
-    ]
-   },
-   {
-    "sha": "3365ffe",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "perf(rls): embrulha auth.* em subselect nas policies de public (#1259)",
-    "files": [
-     "supabase/migrations/20261220100000_rls_auth_uid_em_subselect.sql",
-     "supabase/rollbacks/20261220100000_revert_rls_auth_uid_em_subselect.sql",
-     "supabase/tests/sql/rls_auth_subselect.captura.sql",
-     "supabase/tests/sql/rls_auth_subselect.sh",
-     "supabase/tests/sql/rls_auth_subselect.stub.sql",
-     "supabase/tests/sql/rls_auth_subselect.test.sql"
     ]
    }
   ],

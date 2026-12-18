@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d14e66e1c9a7ff895d2e207de133b853c17bd8c1",
+  "commit": "c42ce652cd99c5a61f25b895adf50272d128871c",
   "branch": "main",
-  "data_commit": "2026-12-17T21:41:58-03:00",
+  "data_commit": "2026-12-17T22:14:36-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "c42ce65",
+    "data": "2026-12-17",
+    "assunto": "chore(recupera): registra os 8 commits de claude_juca07 já superados por main (#1292)"
+   },
    {
     "sha": "d14e66e",
     "data": "2026-12-17",
@@ -126,11 +131,6 @@
     "sha": "ab3a416",
     "data": "2026-12-17",
     "assunto": "feat(solicitacoes): anexo da solicitacao visivel para quem vai cotar (#1268)"
-   },
-   {
-    "sha": "4507a10",
-    "data": "2026-12-17",
-    "assunto": "fix(telemetria): confirmacao e corpo explicito antes de gastar em producao (#1267)"
    }
   ],
   "arquivos_mudados_7d": 601,
@@ -206,11 +206,11 @@
     "mudancas": 31
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 12
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 12
    },
    {
