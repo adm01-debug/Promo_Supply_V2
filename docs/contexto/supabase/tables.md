@@ -119,6 +119,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.spot_pedidos](tables/public/spot_pedidos.md) | table | sim | 3 | 18 | não |  |
 | [public.spot_sessions](tables/public/spot_sessions.md) | table | sim | 1 | 6 | não |  |
 | [public.sso_configurations](tables/public/sso_configurations.md) | table | sim | 3 | 11 | não |  |
+| [public.stale_alert_tolerancia](tables/public/stale_alert_tolerancia.md) | table | sim | 0 | 4 | não | Quanto tempo um alerta aberto pode ficar sem acao antes de virar stale_alerts. Ausente = 24h. |
 | [public.supplier_bonifications](tables/public/supplier_bonifications.md) | table | sim | 3 | 16 | não |  |
 | [public.supplier_documents](tables/public/supplier_documents.md) | table | sim | 3 | 17 | não | Documentos de qualificacao enviados pelo fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.supplier_qualification_scores](tables/public/supplier_qualification_scores.md) | table | sim | 3 | 19 | não | Nota consolidada de qualificacao do fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |

@@ -23,8 +23,8 @@ begin
           and src.severity   = sa.metadata->>'source_severity'
           and src.resolved_at is null
      );
-
   -- 2) Um unico meta-alerta aberto por origem: atualiza o que existe, senao cria.
+  --    A janela vem de public.stale_alert_tolerancia; sem linha, 24h.
   for v_rec in
     select
       s.alert_type as a_type,
@@ -34,8 +34,10 @@ begin
     from public.system_alerts s
     where s.resolved_at is null
       and s.severity in ('HIGH','CRITICAL','EMERGENCY')
-      and s.created_at < now() - interval '24 hours'
       and s.alert_type <> 'stale_alerts'
+      and s.created_at < now() - make_interval(hours => coalesce(
+            (select t.horas from public.stale_alert_tolerancia t
+              where t.alert_type = s.alert_type), 24))
     group by s.alert_type, s.severity
   loop
     alert_type   := v_rec.a_type;
@@ -43,9 +45,8 @@ begin
     stale_count  := v_rec.cnt;
     oldest_hours := v_rec.oldest_h;
     return next;
-
     update public.system_alerts sa
-       set title = format('[HIGH] %s alerta(s) %s/%s aberto(s) ha >24h',
+       set title = format('[HIGH] %s alerta(s) %s/%s aberto(s) alem do prazo',
                           v_rec.cnt, v_rec.a_type, v_rec.a_sev),
            description = format('Ha %s alertas do tipo %s (%s) sem resolucao, o mais antigo com %s horas.',
                                 v_rec.cnt, v_rec.a_type, v_rec.a_sev, v_rec.oldest_h),
@@ -66,13 +67,12 @@ begin
         order by s2.created_at desc, s2.id
         limit 1
      );
-
     if not found then
       insert into public.system_alerts (alert_type, severity, title, description, metadata)
       values (
         'stale_alerts',
         'HIGH',
-        format('[HIGH] %s alerta(s) %s/%s aberto(s) ha >24h', v_rec.cnt, v_rec.a_type, v_rec.a_sev),
+        format('[HIGH] %s alerta(s) %s/%s aberto(s) alem do prazo', v_rec.cnt, v_rec.a_type, v_rec.a_sev),
         format('Ha %s alertas do tipo %s (%s) sem resolucao, o mais antigo com %s horas.',
                v_rec.cnt, v_rec.a_type, v_rec.a_sev, v_rec.oldest_h),
         jsonb_build_object(
@@ -85,7 +85,6 @@ begin
       );
     end if;
   end loop;
-
   return;
 end
 $function$

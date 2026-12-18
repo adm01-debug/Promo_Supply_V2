@@ -4,7 +4,7 @@
 |---|---|
 | nome | process-outbox |
 | status | ACTIVE |
-| versão | 50 |
+| versão | 51 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-outbox/index.ts |
 | import_map |  |

@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-18 01:16 UTC
+
+- **colunas** adicionado (4): `public.stale_alert_tolerancia.alert_type`, `public.stale_alert_tolerancia.horas`, `public.stale_alert_tolerancia.motivo`, `public.stale_alert_tolerancia.updated_at`
+- **constraints** adicionado (2): `public.stale_alert_tolerancia.stale_alert_tolerancia_horas_check`, `public.stale_alert_tolerancia.stale_alert_tolerancia_pkey`
+- **edge functions** alterado (47): `admin-usuarios`, `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-approval-escalations`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `cotacao-followup-request`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `eventos-despachante`, `eventos-inbox`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `health-dashboard`, `maintain-partitions`, `migrate-storage-paths`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `security-event`, `send-push-notification`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `spot-proxy`, `system-simulation` … (+7)
+- **functions** alterado (1): `public.scan_stale_alerts()`
+- **grants** adicionado (1): `public.stale_alert_tolerancia:service_role`
+- **indexes** adicionado (1): `public.stale_alert_tolerancia_pkey`
+- **lints** adicionado (1): `rls_no_policies:public.stale_alert_tolerancia`
+- **migrations** adicionado (1): `20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias`
+- **tabelas** adicionado (1): `public.stale_alert_tolerancia`
+
 ## 2026-12-17 10:11 UTC
 
 - **functions** alterado (1): `public.calculate_supplier_qualification_score(p_fornecedor_id uuid)`

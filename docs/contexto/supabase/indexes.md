@@ -488,6 +488,7 @@ Uso e tamanho em `stats.md`.
 | public.sso_configurations | idx_sso_email_domains | gin | email_domains | não | sim |  |
 | public.sso_configurations | sso_configurations_pkey | btree | id | sim | sim |  |
 | public.sso_configurations | sso_configurations_tenant_id_protocol_key | btree | tenant_id, protocol | sim | sim |  |
+| public.stale_alert_tolerancia | stale_alert_tolerancia_pkey | btree | alert_type | sim | sim |  |
 | public.supplier_bonifications | idx_supplier_bonifications_contract_id | btree | contract_id | não | sim |  |
 | public.supplier_bonifications | idx_supplier_bonifications_fornecedor_id | btree | fornecedor_id | não | sim |  |
 | public.supplier_bonifications | idx_supplier_bonifications_tenant_id | btree | tenant_id | não | sim |  |
