@@ -9,7 +9,7 @@
    "JavaScript (78)",
    "JSON (26)",
    "Shell (26)",
-   "YAML (19)",
+   "YAML (20)",
    "CSS (6)"
   ],
   "linguagem_principal": "TypeScript",
@@ -619,6 +619,30 @@
     "VAPID_PRIVATE_KEY",
     "VAPID_PUBLIC_KEY",
     "VITE_SUPABASE_PROJECT_ID"
+   ],
+   "actions": []
+  },
+  {
+   "arquivo": ".github/workflows/teste-diario-barramento-estoki.yml",
+   "nome": "Teste diario barramento Supply -> Estoki",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "17 10 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "enviar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_DB_URL"
    ],
    "actions": []
   },

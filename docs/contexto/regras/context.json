@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b74abc09a3d923f3a3fc5de99bcfbbd58877e43b",
+  "sha": "a1d8514e7c19b75d05ba971437936cde973cfce3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-20 15:47 UTC",
-  "files_total": 2414,
+  "generated_at": "2026-12-20 16:17 UTC",
+  "files_total": 2415,
   "code_files": 2203,
   "code_lines": 350935,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "dd49d7eaca31c1ba",
+ "facts_hash": "9e7ae2bcd73919de",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -277,6 +277,14 @@
     "file": ".github/workflows/provisionar-vapid.yml",
     "name": "Provisionar VAPID na edge de push",
     "triggers": [
+     "workflow_dispatch"
+    ]
+   },
+   {
+    "file": ".github/workflows/teste-diario-barramento-estoki.yml",
+    "name": "Teste diario barramento Supply -> Estoki",
+    "triggers": [
+     "schedule",
      "workflow_dispatch"
     ]
    },
@@ -40903,6 +40911,11 @@
     "kind": "GitHub Actions cron",
     "detail": "0 9 * * 1",
     "file": ".github/workflows/paridade-banco.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
+    "detail": "17 10 * * *",
+    "file": ".github/workflows/teste-diario-barramento-estoki.yml"
    },
    {
     "kind": "GitHub Actions cron",
@@ -174022,10 +174035,21 @@
   }
  },
  "git": {
-  "sha": "b74abc09a3d923f3a3fc5de99bcfbbd58877e43b",
+  "sha": "a1d8514e7c19b75d05ba971437936cde973cfce3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "a1d8514",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "ci(barramento): teste diario Supply -> Estoki em producao (#1297)",
+    "files": [
+     ".github/workflows/teste-diario-barramento-estoki.yml",
+     "docs/agentes/github-ci.md",
+     "docs/ci/README.md"
+    ]
+   },
    {
     "sha": "b74abc0",
     "date": "2026-12-20",
@@ -174424,18 +174448,6 @@
      "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
      "supabase/tests/sql/anexos_da_solicitacao.test.sql"
     ]
-   },
-   {
-    "sha": "4507a10",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(telemetria): confirmacao e corpo explicito antes de gastar em producao (#1267)",
-    "files": [
-     "src/pages/admin-telemetria/AdminTelemetria.tsx",
-     "src/pages/admin-telemetria/__tests__/simulacaoConfirmacao.test.tsx",
-     "src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts",
-     "src/pages/admin-telemetria/simulacaoHelpers.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -174460,6 +174472,14 @@
     3
    ],
    [
+    "docs/agentes/github-ci.md",
+    2
+   ],
+   [
+    "docs/ci/README.md",
+    2
+   ],
+   [
     "src/hooks/useSupplierQualification.ts",
     2
    ],
@@ -174480,15 +174500,11 @@
     2
    ],
    [
+    ".github/workflows/teste-diario-barramento-estoki.yml",
+    1
+   ],
+   [
     ".github/workflows/provisionar-secret-eventos-estoki.yml",
-    1
-   ],
-   [
-    "docs/agentes/github-ci.md",
-    1
-   ],
-   [
-    "docs/ci/README.md",
     1
    ],
    [
@@ -174513,10 +174529,6 @@
    ],
    [
     "src/lib/zappWeb.ts",
-    1
-   ],
-   [
-    "src/components/security/PasskeyManager.tsx",
     1
    ]
   ]
