@@ -4,7 +4,7 @@
 > `--check` e falha se este arquivo divergir do bloco `# docs:` de cada workflow.
 > Para mudar o que está aqui, mude o bloco no YAML.
 
-**16 workflows.**
+**17 workflows.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
@@ -21,6 +21,7 @@
 | Paridade migrations x banco (semanal) | [`paridade-banco.yml`](../../.github/workflows/paridade-banco.yml) | toda segunda 09:00 UTC (06:00 em Sao Paulo), dispatch manual e push em main que toque o verificador ou a allowlist | o job roda scripts/ci/paridade-migrations-banco.sql no banco de producao e compara a saida com o que supabase/migrations/ declara | o check fica vermelho quando sobra objeto declarado que nao existe no banco e nao esta na allowlist, ou quando ha job ativo em cron.job que nenhuma migration declara | abre issue com o label `paridade-banco` (ou comenta na issue aberta) com o relatorio e o link do run, atribuida ao dono e com mencao a ele -- o GitHub converte isso em e-mail | — | — |
 | Provisionar secret do webhook Promo Champions | [`provisionar-secret-champions-webhook.yml`](../../.github/workflows/provisionar-secret-champions-webhook.yml) | dispatch manual com confirmacao APLICAR; roda so quando o dono decidir publicar o segredo | a Management API responde 200/201 no POST e o GET seguinte lista PROMO_CHAMPIONS_WEBHOOK_SECRET | 403/erro da API deixa o job vermelho e nenhum valor e' gravado parcialmente (uma chamada, um payload) | o resumo do run lista apenas NOMES de secrets, nunca valores | — | — |
 | Provisionar secret do webhook Promo Design | [`provisionar-secret-design-sync.yml`](../../.github/workflows/provisionar-secret-design-sync.yml) | dispatch manual com confirmacao APLICAR; roda so quando o dono decidir publicar o segredo | a Management API responde 200/201 no POST e o GET seguinte lista PROMO_DESIGN_WEBHOOK_SECRET | 403/erro da API deixa o job vermelho e nenhum valor e' gravado parcialmente (uma chamada, um payload) | o resumo do run lista apenas NOMES de secrets, nunca valores | — | — |
+| Provisionar secret PROMO_EVENTOS_ESTOKI (Supply -> Estoki) | [`provisionar-secret-eventos-estoki.yml`](../../.github/workflows/provisionar-secret-eventos-estoki.yml) | dispatch manual com confirmacao APLICAR | a Management API responde 200/201 no POST e o GET seguinte lista PROMO_EVENTOS_ESTOKI | 403/erro da API deixa o job vermelho e nenhum valor e' gravado parcialmente (uma chamada, um payload) | o resumo do run lista apenas NOMES de secrets, nunca valores | — | — |
 | Provisionar SPOT_API_ACCESS_KEY da edge spot-api | [`provisionar-secret-spot-api-key.yml`](../../.github/workflows/provisionar-secret-spot-api-key.yml) | dispatch manual com confirmacao APLICAR; so roda quando o dono decidir publicar a credencial | a Management API responde 200/201 no POST, o GET seguinte lista SPOT_API_ACCESS_KEY e o AuthenticateClient da SPOT devolve Token | 403/erro da API deixa o job vermelho e nenhum valor e' gravado parcialmente (uma chamada, um payload) | o resumo do run lista apenas NOMES de secrets, nunca valores | — | — |
 | Provisionar VAPID na edge de push | [`provisionar-vapid.yml`](../../.github/workflows/provisionar-vapid.yml) | dispatch manual com confirmacao APLICAR; roda so quando o dono decidir publicar as chaves | a Management API responde 200 para o post de secrets e o GET seguinte lista VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY no projeto oficial | 403/erro da API deixa o job vermelho e NENHUMA chave e' gravada parcialmente (uma chamada, um payload) | o resumo do run lista os nomes das secrets publicadas (nunca os valores) e o ref do projeto | — | — |
 | types-sync | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | push na main que toque supabase/migrations ou scripts/types-sync; a cada hora (minuto 7); dispatch | src/integrations/supabase/types.ts gerado do banco oficial bate com o commitado (Gates 1 e 2) | PR em `automation/types-sync` ou issue `[types-sync]`; nunca passa com tipo divergente | PR de types e issue de gate | — | — |
@@ -118,6 +119,13 @@
 - **Quando falha:** 403/erro da API deixa o job vermelho e nenhum valor e' gravado parcialmente (uma chamada, um payload)
 - **Quem é avisado:** o resumo do run lista apenas NOMES de secrets, nunca valores
 
+### Provisionar secret PROMO_EVENTOS_ESTOKI (Supply -> Estoki) (`provisionar-secret-eventos-estoki.yml`)
+
+- **Gatilho:** dispatch manual com confirmacao APLICAR
+- **O que prova:** a Management API responde 200/201 no POST e o GET seguinte lista PROMO_EVENTOS_ESTOKI
+- **Quando falha:** 403/erro da API deixa o job vermelho e nenhum valor e' gravado parcialmente (uma chamada, um payload)
+- **Quem é avisado:** o resumo do run lista apenas NOMES de secrets, nunca valores
+
 ### Provisionar SPOT_API_ACCESS_KEY da edge spot-api (`provisionar-secret-spot-api-key.yml`)
 
 - **Gatilho:** dispatch manual com confirmacao APLICAR; so roda quando o dono decidir publicar a credencial
@@ -173,6 +181,8 @@
 | [`provisionar-secret-champions-webhook.yml`](../../.github/workflows/provisionar-secret-champions-webhook.yml) | **sem-geracao** | gerar o valor aqui invalidaria o segredo configurado no lado emissor (Promo Champions) |
 | [`provisionar-secret-design-sync.yml`](../../.github/workflows/provisionar-secret-design-sync.yml) | **sem-eco-de-valor** | o segredo chega por secret do repositorio e nunca aparece no log |
 | [`provisionar-secret-design-sync.yml`](../../.github/workflows/provisionar-secret-design-sync.yml) | **sem-geracao** | gerar o valor aqui invalidaria o segredo configurado no lado emissor (Promo Design) |
+| [`provisionar-secret-eventos-estoki.yml`](../../.github/workflows/provisionar-secret-eventos-estoki.yml) | **sem-eco-de-valor** | o segredo chega por secret do repositorio e nunca aparece no log |
+| [`provisionar-secret-eventos-estoki.yml`](../../.github/workflows/provisionar-secret-eventos-estoki.yml) | **sem-geracao** | o mesmo valor vai para PROMO_EVENTOS_WEBHOOK_SECRETS do Estoki; gerar aqui quebraria o HMAC |
 | [`provisionar-secret-spot-api-key.yml`](../../.github/workflows/provisionar-secret-spot-api-key.yml) | **sem-eco-de-valor** | o segredo chega por secret do repositorio e nunca aparece no log |
 | [`provisionar-secret-spot-api-key.yml`](../../.github/workflows/provisionar-secret-spot-api-key.yml) | **sem-geracao** | gerar o valor aqui invalidaria a credencial emitida pela SPOT; o valor nasce no lado emissor |
 | [`provisionar-secret-spot-api-key.yml`](../../.github/workflows/provisionar-secret-spot-api-key.yml) | **credencial-nao-e-cron** | publicar SPOT_API_ACCESS_KEY nao cria nem reativa job nenhum; a chamada agendada ja existe e passa a funcionar na proxima rodada |
