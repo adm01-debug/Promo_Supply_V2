@@ -80,7 +80,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.payment_history](tables/public/payment_history.md) | table | sim | 2 | 9 | não |  |
 | [public.pedido_itens](tables/public/pedido_itens.md) | table | sim | 3 | 19 | não |  |
 | [public.pedido_ocorrencias](tables/public/pedido_ocorrencias.md) | table | sim | 2 | 17 | não | Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34). |
-| [public.pedidos](tables/public/pedidos.md) | table | sim | 3 | 30 | sim |  |
+| [public.pedidos](tables/public/pedidos.md) | table | sim | 3 | 31 | sim |  |
 | [public.penalty_escalation_config](tables/public/penalty_escalation_config.md) | table | sim | 3 | 13 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 6 | não |  |
 | [public.produto_fornecedores](tables/public/produto_fornecedores.md) | table | sim | 2 | 12 | não |  |

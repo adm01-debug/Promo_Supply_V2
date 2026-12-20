@@ -47,6 +47,7 @@
 | 28 | `producao_inicio_origem` | `text` | sim |  |  | RB-013/B5: aceite_fornecedor \| pagamento_confirmado. |
 | 29 | `triagem_ok_em` | `timestamp with time zone` | sim |  |  | Quando o Estoki aprovou a triagem do material desta OC (triagem.ok, evento 22). RN-21/DD-48. |
 | 30 | `triagem_resumo` | `jsonb` | sim |  |  | Ultima triagem recebida do Estoki: resultado, liberacao, quantidades e ids da triagem/lote. Prova na OC. |
+| 31 | `motivo_cancelamento` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -137,6 +138,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| a1_guard_pedido_cancelamento_exige_motivo | BEFORE | UPDATE | ROW | enabled | public.guard_pedido_cancelamento_exige_motivo |
 | a1_guard_pedido_exclusao_por_status | BEFORE | DELETE | ROW | enabled | public.guard_pedido_exclusao_por_status |
 | a1_guard_pedido_exige_solicitacao_aprovada | BEFORE | INSERT | ROW | enabled | public.guard_pedido_exige_solicitacao_aprovada |
 | a2_publica_compra_emitida | AFTER | INSERT OR UPDATE | ROW | enabled | public.publicar_compra_emitida |
