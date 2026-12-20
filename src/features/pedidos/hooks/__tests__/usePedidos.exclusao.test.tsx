@@ -46,7 +46,9 @@ const wrapper = ({ children }: { children: React.ReactNode }) => (
   </QueryClientProvider>
 );
 
-describe('usePedidos - exclusao so em pedido pendente ou cancelado', () => {
+// RB-019: cancelado deixou de ser excluível (guarda o motivo do cancelamento).
+// STATUS_PEDIDO_EXCLUIVEL agora e' so ['pendente'].
+describe('usePedidos - exclusao so em pedido pendente', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     h.resultado.error = null;
@@ -61,7 +63,7 @@ describe('usePedidos - exclusao so em pedido pendente ou cancelado', () => {
     await act(async () => { ok = await result.current.bulkDelete(['p1']); });
 
     expect(ok).toBe(true);
-    expect(h.chain['in']).toHaveBeenCalledWith('status', ['pendente', 'cancelado']);
+    expect(h.chain['in']).toHaveBeenCalledWith('status', ['pendente']);
     expect(h.toast.success).toHaveBeenCalled();
   });
 
@@ -74,7 +76,7 @@ describe('usePedidos - exclusao so em pedido pendente ou cancelado', () => {
 
     expect(ok).toBe(false);
     expect(h.toast.success).not.toHaveBeenCalled();
-    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('pendentes ou cancelados'));
+    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('pendentes podem ser excluídos'));
   });
 
   it('bulkDelete parcial avisa quantos ficaram de fora e nao comemora', async () => {
@@ -97,9 +99,9 @@ describe('usePedidos - exclusao so em pedido pendente ou cancelado', () => {
     await act(async () => { ok = await result.current.deletePedido('p1'); });
 
     expect(ok).toBe(false);
-    expect(h.chain['in']).toHaveBeenCalledWith('status', ['pendente', 'cancelado']);
+    expect(h.chain['in']).toHaveBeenCalledWith('status', ['pendente']);
     expect(h.toast.success).not.toHaveBeenCalled();
-    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('pendentes ou cancelados'));
+    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('pendentes podem ser excluídos'));
   });
 
   it('deletePedido de pedido descartavel continua funcionando', async () => {

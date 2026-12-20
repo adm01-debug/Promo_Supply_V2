@@ -241,8 +241,8 @@ export function usePedidos(filters?: PedidoFilters) {
 
       // Audit Log for Order Creation
       await auditHelpers.logCreate(
-        'pedido', 
-        data.id, 
+        'pedido',
+        data.id,
         `Pedido de Compra ${data.numero} gerado para fornecedor ${input.fornecedor_id}`,
         data
       );
@@ -326,7 +326,7 @@ export function usePedidos(filters?: PedidoFilters) {
   }, [queryClient]);
 
   // Update status with transition validation
-  const updateStatus = useCallback(async (id: string, newStatus: Pedido['status']) => {
+  const updateStatus = useCallback(async (id: string, newStatus: Pedido['status'], motivoCancelamento?: string) => {
     const pedido = pedidos.find(p => p.id === id);
     logger.info('Alterando status do pedido', { id, oldStatus: pedido?.status, newStatus });
     if (!pedido) { toast.error('Pedido não encontrado'); return false; }
@@ -336,9 +336,21 @@ export function usePedidos(filters?: PedidoFilters) {
       return false;
     }
 
+    // RB-019: cancelamento exige motivo (o banco tambem recusa sem ele, via trigger).
+    if (newStatus === 'cancelado' && !motivoCancelamento?.trim()) {
+      toast.error('Informe o motivo do cancelamento.');
+      return false;
+    }
+
     const updates: Database['public']['Tables']['pedidos']['Update'] = { status: newStatus };
     if (newStatus === 'entregue') {
       updates.data_entrega = new Date().toISOString().split('T')[0];
+    }
+    if (newStatus === 'cancelado') {
+      // types.ts ainda nao tem motivo_cancelamento (so ganha no proximo apply do
+      // types-sync.yml, mesma janela do cast em usePedidosKPIs abaixo); a coluna
+      // ja existe no banco (RB-019: cancelamento exige motivo).
+      (updates as typeof updates & { motivo_cancelamento?: string }).motivo_cancelamento = motivoCancelamento!.trim();
     }
     return updatePedido(id, updates);
   }, [pedidos, updatePedido]);
@@ -503,7 +515,7 @@ export function usePedidosKPIs() {
     queryKey: ['pedidos', 'kpis', user?.id, organizationId, queryKeyPart],
     queryFn: async () => {
       if (!organizationId) return { total: 0, pendentes: 0, emTransito: 0, entregues: 0, valorTotal: 0 };
-      
+
       // QA-014: o seletor de empresa precisa recortar o KPI, nao so a lista.
       // `types.ts` e gerado pelo types-sync.yml e so ganha `p_empresa_ids`
       // depois do apply da migration 20261201220000 -- dai o cast; o helper
