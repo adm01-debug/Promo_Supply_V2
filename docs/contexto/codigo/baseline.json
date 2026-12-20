@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "377fe4d995e5f705249ff833aafcd0f9d9e45b01",
+  "commit": "84586bc47770600f52e3e48d94c5f4961c545352",
   "branch": "main",
-  "data_commit": "2026-12-20T18:43:50-03:00",
+  "data_commit": "2026-12-20T18:44:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "84586bc",
+    "data": "2026-12-20",
+    "assunto": "feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)"
+   },
    {
     "sha": "377fe4d",
     "data": "2026-12-20",
@@ -126,14 +131,9 @@
     "sha": "97871be",
     "data": "2026-12-17",
     "assunto": "fix(cron): as 4 edges de cron sem batimento passam a gravar em cron_heartbeats (#1278)"
-   },
-   {
-    "sha": "b483df0",
-    "data": "2026-12-17",
-    "assunto": "feat(estoque): tela registra acerto de inventario sem mentir no extrato (#1277)"
    }
   ],
-  "arquivos_mudados_7d": 348,
+  "arquivos_mudados_7d": 349,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2414,
   "arquivos_codigo": 1483,
-  "linhas_codigo": 272797,
+  "linhas_codigo": 272811,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -440,7 +440,7 @@
   },
   "src/features": {
    "arquivos": 127,
-   "linhas": 16582
+   "linhas": 16591
   },
   "src/hooks": {
    "arquivos": 163,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 345,
-   "linhas": 68091
+   "linhas": 68096
   },
   "src/routes": {
    "arquivos": 2,
@@ -618,7 +618,7 @@
   },
   {
    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "linhas": 826
+   "linhas": 831
   },
   {
    "arquivo": "supabase/functions/dependency-health/index.ts",

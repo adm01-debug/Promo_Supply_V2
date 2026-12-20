@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "377fe4d995e5f705249ff833aafcd0f9d9e45b01",
+  "sha": "84586bc47770600f52e3e48d94c5f4961c545352",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-20 21:44 UTC",
+  "generated_at": "2026-12-20 21:45 UTC",
   "files_total": 2415,
   "code_files": 2203,
-  "code_lines": 351020,
+  "code_lines": 351034,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "11703fb1aceced40",
+ "facts_hash": "2f0c6cd2c9c77c83",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42704,7 +42704,7 @@
   {
    "module": "src/features/pedidos",
    "files": 15,
-   "lines": 1716,
+   "lines": 1725,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -43308,7 +43308,7 @@
   {
    "module": "src/pages",
    "files": 345,
-   "lines": 68091,
+   "lines": 68096,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -72840,7 +72840,7 @@
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "name": "GerarOrdem",
     "params": "",
-    "body": "{ const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get(\"solicitacao\"); const cotacaoId = searchParams.get(\"cotacao\"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(\"\"); const [mensagemEmail, setMensagemEmail] = useState(\"\"); const [assuntoEm"
+    "body": "const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get(\"solicitacao\"); const cotacaoId = searchParams.get(\"cotacao\"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(\"\"); const [mensagemEmail, setMensagemEmail] = useState(\"\"); const [assuntoEmail, setAssuntoEmail] = useState(\"\"); const [frete, setFrete] = useState …"
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -140122,7 +140122,7 @@
   },
   "src/features/pedidos/hooks/usePedidos.ts": {
    "path": "src/features/pedidos/hooks/usePedidos.ts",
-   "lines": 548,
+   "lines": 557,
    "exports": [
     "type Pedido",
     "type PedidoItem",
@@ -156841,7 +156841,7 @@
   },
   "src/pages/gerar-ordem/GerarOrdem.tsx": {
    "path": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "lines": 826,
+   "lines": 831,
    "exports": [
     "default GerarOrdem"
    ],
@@ -156964,7 +156964,7 @@
     {
      "name": "GerarOrdem",
      "params": "",
-     "body": "{ const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get(\"solicitacao\"); const cotacaoId = searchParams.get(\"cotacao\"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(\"\"); const [mensagemEmail, setMensagemEmail] = useState(\"\"); const [assuntoEm"
+     "body": "const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get(\"solicitacao\"); const cotacaoId = searchParams.get(\"cotacao\"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(\"\"); const [mensagemEmail, setMensagemEmail] = useState(\"\"); const [assuntoEmail, setAssuntoEmail] = useState(\"\"); const [frete, setFrete] = useState …"
     },
     {
      "name": "gerarMensagemWhatsApp",
@@ -174056,10 +174056,20 @@
   }
  },
  "git": {
-  "sha": "377fe4d995e5f705249ff833aafcd0f9d9e45b01",
+  "sha": "84586bc47770600f52e3e48d94c5f4961c545352",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "84586bc",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)",
+    "files": [
+     "src/features/pedidos/hooks/usePedidos.ts",
+     "src/pages/gerar-ordem/GerarOrdem.tsx"
+    ]
+   },
    {
     "sha": "377fe4d",
     "date": "2026-12-20",
@@ -174446,16 +174456,6 @@
      "src/components/security/__tests__/secretRotation.test.ts",
      "src/components/security/secretRotation.ts"
     ]
-   },
-   {
-    "sha": "48e2f7e",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(menu): badge de cotacoes conta os status que existem no banco (#1272)",
-    "files": [
-     "src/hooks/__tests__/useSidebarBadges.statusValido.test.tsx",
-     "src/hooks/useSidebarBadges.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -174482,6 +174482,10 @@
    [
     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
     3
+   ],
+   [
+    "src/features/pedidos/hooks/usePedidos.ts",
+    2
    ],
    [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
@@ -174512,6 +174516,10 @@
     2
    ],
    [
+    "src/pages/gerar-ordem/GerarOrdem.tsx",
+    1
+   ],
+   [
     "src/features/pedidos/__tests__/exclusaoPedido.test.ts",
     1
    ],
@@ -174524,19 +174532,11 @@
     1
    ],
    [
-    "src/features/pedidos/hooks/usePedidos.ts",
-    1
-   ],
-   [
     ".github/workflows/provisionar-secret-eventos-estoki.yml",
     1
    ],
    [
     "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
     1
    ]
   ]

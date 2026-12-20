@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `377fe4d995` · branch `main` · 2026-12-20 21:44 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `84586bc477` · branch `main` · 2026-12-20 21:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2148,7 +2148,7 @@ _nenhum item encontrado_
   ```
 - **GerarOrdem()** — `src/pages/gerar-ordem/GerarOrdem.tsx`
   ```
-  { const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get("solicitacao"); const cotacaoId = searchParams.get("cotacao"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(""); const [mensagemEmail, setMensagemEmail] = useState(""); const [assuntoEm
+  const { user, tenantId, selectedEmpresaId } = useAuth(); const navigate = useNavigate(); const [searchParams] = useSearchParams(); const solicitacaoId = searchParams.get("solicitacao"); const cotacaoId = searchParams.get("cotacao"); const [copiado, setCopiado] = useState<string | null>(null); const [mensagemWhatsApp, setMensagemWhatsApp] = useState(""); const [mensagemEmail, setMensagemEmail] = useState(""); const [assuntoEmail, setAssuntoEmail] = useState(""); const [frete, setFrete] = useState …
   ```
 - **gerarMensagemWhatsApp()** — `src/pages/gerar-ordem/GerarOrdem.tsx`
   ```

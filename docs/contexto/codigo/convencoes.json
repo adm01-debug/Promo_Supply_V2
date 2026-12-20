@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)",
    "fix: pedido cancelado exige motivo e nao pode ser excluido (RB-019) (#1299)",
    "fix(barramento): teste diario usa a Management API (DB_URL de CI e so leitura) (#1298)",
    "ci(barramento): teste diario Supply -> Estoki em producao (#1297)",
-   "ci(segredos): workflow para publicar PROMO_EVENTOS_ESTOKI (Supply -> Estoki) (#1296)",
-   "fix(triagem): liberacao=total exige quantidade e reprovada consistentes (#1293)"
+   "ci(segredos): workflow para publicar PROMO_EVENTOS_ESTOKI (Supply -> Estoki) (#1296)"
   ]
  },
  "pr_template": null,
