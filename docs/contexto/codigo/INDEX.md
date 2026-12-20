@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `14ebd01c7e8fd4d951e5b06770970abab5264f9a` (2026-12-18T06:01:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b74abc09a3d923f3a3fc5de99bcfbbd58877e43b` (2026-12-20T12:47:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1402), SQL (719), Markdown (114), JavaScript (78), JSON (26), Shell (26), YAML (18), CSS (6)
+- linguagens: TypeScript (1402), SQL (719), Markdown (114), JavaScript (78), JSON (26), Shell (26), YAML (19), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2412 |
+| arquivos_total | 2413 |
 | arquivos_codigo | 1483 |
 | linhas_codigo | 272712 |
 | rotas | 63 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 542 |
 | cron_jobs | 94 |
 | testes | 688 |
-| workflows | 16 |
+| workflows | 17 |
 | scripts | 55 |
 | docs_md | 114 |
 
@@ -363,7 +363,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
-- AGENTS.md (28)
+- AGENTS.md (27)
 - docs/qa/05-PROGRESSO.md (12)
 - src/integrations/supabase/types.ts (12)
 - bun.lock (10)
@@ -392,6 +392,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `paridade-banco.yml` — Paridade migrations x banco (semanal) (push, schedule, workflow_dispatch; cron 0 9 * * 1)
 - `provisionar-secret-champions-webhook.yml` — Provisionar secret do webhook Promo Champions (workflow_dispatch)
 - `provisionar-secret-design-sync.yml` — Provisionar secret do webhook Promo Design (workflow_dispatch)
+- `provisionar-secret-eventos-estoki.yml` — Provisionar secret PROMO_EVENTOS_ESTOKI (Supply -> Estoki) (workflow_dispatch)
 - `provisionar-secret-spot-api-key.yml` — Provisionar SPOT_API_ACCESS_KEY da edge spot-api (workflow_dispatch)
 - `provisionar-vapid.yml` — Provisionar VAPID na edge de push (workflow_dispatch)
 - `types-sync.yml` — types-sync (push, schedule, workflow_dispatch; cron 7 * * * *)
@@ -449,6 +450,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-20 `b74abc0` ci(segredos): workflow para publicar PROMO_EVENTOS_ESTOKI (Supply -> Estoki) (#1296)
 - 2026-12-18 `14ebd01` fix(triagem): liberacao=total exige quantidade e reprovada consistentes (#1293)
 - 2026-12-18 `2d268d5` fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1295)
 - 2026-12-17 `299a3bb` fix(auth): tela de passkey para de avisar verificacao pendente (#1294)
@@ -463,7 +465,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `356fb9c` fix(cambio): devolver EXECUTE de fx_convert ao front logado (#1286)
 - 2026-12-17 `b030250` feat(pedidos): mostrar o que o Estoki apontou na ocorrencia do fornecedor (#1285)
 - 2026-12-17 `90513a8` fix(pedidos): mostrar quanto o Financeiro pagou a menos no comprovante (#1284)
-- 2026-12-17 `c9d71bf` fix(qualificacao): requisito so aceita tipo de fornecedor real (#1283)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

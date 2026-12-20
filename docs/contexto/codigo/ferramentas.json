@@ -9,7 +9,7 @@
    "JavaScript (78)",
    "JSON (26)",
    "Shell (26)",
-   "YAML (18)",
+   "YAML (19)",
    "CSS (6)"
   ],
   "linguagem_principal": "TypeScript",
@@ -553,6 +553,29 @@
    "actions": []
   },
   {
+   "arquivo": ".github/workflows/provisionar-secret-eventos-estoki.yml",
+   "nome": "Provisionar secret PROMO_EVENTOS_ESTOKI (Supply -> Estoki)",
+   "gatilhos": [
+    "workflow_dispatch"
+   ],
+   "crons": [],
+   "branches": [],
+   "jobs": [
+    "provisionar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "PROMO_EVENTOS_ESTOKI",
+    "SUPABASE_ACCESS_TOKEN",
+    "VITE_SUPABASE_PROJECT_ID"
+   ],
+   "actions": []
+  },
+  {
    "arquivo": ".github/workflows/provisionar-secret-spot-api-key.yml",
    "nome": "Provisionar SPOT_API_ACCESS_KEY da edge spot-api",
    "gatilhos": [
@@ -809,6 +832,7 @@
    "E2E_TEST_PASSWORD",
    "PROMO_CHAMPIONS_WEBHOOK_SECRET",
    "PROMO_DESIGN_WEBHOOK_SECRET",
+   "PROMO_EVENTOS_ESTOKI",
    "QA_ADMIN_EMAIL",
    "QA_ADMIN_PASSWORD",
    "QA_USER_EMAIL",

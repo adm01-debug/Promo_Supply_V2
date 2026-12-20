@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "14ebd01c7e8fd4d951e5b06770970abab5264f9a",
+  "commit": "b74abc09a3d923f3a3fc5de99bcfbbd58877e43b",
   "branch": "main",
-  "data_commit": "2026-12-18T06:01:30-03:00",
+  "data_commit": "2026-12-20T12:47:10-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "b74abc0",
+    "data": "2026-12-20",
+    "assunto": "ci(segredos): workflow para publicar PROMO_EVENTOS_ESTOKI (Supply -> Estoki) (#1296)"
+   },
    {
     "sha": "14ebd01",
     "data": "2026-12-18",
@@ -126,14 +131,9 @@
     "sha": "8bb9f3e",
     "data": "2026-12-17",
     "assunto": "feat(cotações): o comprador pode recusar a proposta — e reabrir a recusada (#1273)"
-   },
-   {
-    "sha": "2a669e9",
-    "data": "2026-12-17",
-    "assunto": "fix(segurança): o formulário de rotação de segredo usa a faixa de dias que o banco aceita (#1271)"
    }
   ],
-  "arquivos_mudados_7d": 592,
+  "arquivos_mudados_7d": 378,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 88
+    "mudancas": 87
    },
    {
     "pasta": "src/components/ui",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "AGENTS.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "pasta": "src/pages/recebimento",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -262,6 +262,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "eslint.config.js",
     "mudancas": 6
    },
@@ -286,15 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/ci/README.md",
+    "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 5
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "src/components/compras/PriceComparator.tsx",
     "mudancas": 5
    }
   ],
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2412,
+  "arquivos_total": 2413,
   "arquivos_codigo": 1483,
   "linhas_codigo": 272712,
   "rotas": 63,
@@ -329,7 +329,7 @@
   "migrations": 542,
   "cron_jobs": 94,
   "testes": 688,
-  "workflows": 16,
+  "workflows": 17,
   "scripts": 55,
   "docs_md": 114
  },
