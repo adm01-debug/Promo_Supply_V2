@@ -4,7 +4,7 @@
 > `--check` e falha se este arquivo divergir do bloco `# docs:` de cada workflow.
 > Para mudar o que está aqui, mude o bloco no YAML.
 
-**17 workflows.**
+**18 workflows.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
@@ -24,6 +24,7 @@
 | Provisionar secret PROMO_EVENTOS_ESTOKI (Supply -> Estoki) | [`provisionar-secret-eventos-estoki.yml`](../../.github/workflows/provisionar-secret-eventos-estoki.yml) | dispatch manual com confirmacao APLICAR | a Management API responde 200/201 no POST e o GET seguinte lista PROMO_EVENTOS_ESTOKI | 403/erro da API deixa o job vermelho e nenhum valor e' gravado parcialmente (uma chamada, um payload) | o resumo do run lista apenas NOMES de secrets, nunca valores | — | — |
 | Provisionar SPOT_API_ACCESS_KEY da edge spot-api | [`provisionar-secret-spot-api-key.yml`](../../.github/workflows/provisionar-secret-spot-api-key.yml) | dispatch manual com confirmacao APLICAR; so roda quando o dono decidir publicar a credencial | a Management API responde 200/201 no POST, o GET seguinte lista SPOT_API_ACCESS_KEY e o AuthenticateClient da SPOT devolve Token | 403/erro da API deixa o job vermelho e nenhum valor e' gravado parcialmente (uma chamada, um payload) | o resumo do run lista apenas NOMES de secrets, nunca valores | — | — |
 | Provisionar VAPID na edge de push | [`provisionar-vapid.yml`](../../.github/workflows/provisionar-vapid.yml) | dispatch manual com confirmacao APLICAR; roda so quando o dono decidir publicar as chaves | a Management API responde 200 para o post de secrets e o GET seguinte lista VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY no projeto oficial | 403/erro da API deixa o job vermelho e NENHUMA chave e' gravada parcialmente (uma chamada, um payload) | o resumo do run lista os nomes das secrets publicadas (nunca os valores) e o ref do projeto | — | — |
+| Teste diario barramento Supply -> Estoki | [`teste-diario-barramento-estoki.yml`](../../.github/workflows/teste-diario-barramento-estoki.yml) | agendado todo dia 10:17 UTC e dispatch manual | a compra de teste TESTE-BARRAMENTO-AAAAMMDD sai da integration_outbox com status 'delivered' | entrega nao confirmada em 3 min deixa o job vermelho e mostra o last_error da fila | as 10:47 UTC o barramento-supply-estoki.yml do Estoki_V2 confere o lote 'aguardando' e apaga o teste | — | — |
 | types-sync | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | push na main que toque supabase/migrations ou scripts/types-sync; a cada hora (minuto 7); dispatch | src/integrations/supabase/types.ts gerado do banco oficial bate com o commitado (Gates 1 e 2) | PR em `automation/types-sync` ou issue `[types-sync]`; nunca passa com tipo divergente | PR de types e issue de gate | — | — |
 
 ## Detalhe
@@ -140,6 +141,13 @@
 - **Quando falha:** 403/erro da API deixa o job vermelho e NENHUMA chave e' gravada parcialmente (uma chamada, um payload)
 - **Quem é avisado:** o resumo do run lista os nomes das secrets publicadas (nunca os valores) e o ref do projeto
 
+### Teste diario barramento Supply -> Estoki (`teste-diario-barramento-estoki.yml`)
+
+- **Gatilho:** agendado todo dia 10:17 UTC e dispatch manual
+- **O que prova:** a compra de teste TESTE-BARRAMENTO-AAAAMMDD sai da integration_outbox com status 'delivered'
+- **Quando falha:** entrega nao confirmada em 3 min deixa o job vermelho e mostra o last_error da fila
+- **Quem é avisado:** as 10:47 UTC o barramento-supply-estoki.yml do Estoki_V2 confere o lote 'aguardando' e apaga o teste
+
 ### types-sync (`types-sync.yml`)
 
 - **Gatilho:** push na main que toque supabase/migrations ou scripts/types-sync; a cada hora (minuto 7); dispatch
@@ -189,6 +197,8 @@
 | [`provisionar-vapid.yml`](../../.github/workflows/provisionar-vapid.yml) | **sem-eco-de-valor** | a chave privada nunca aparece no log; o workflow imprime apenas nomes |
 | [`provisionar-vapid.yml`](../../.github/workflows/provisionar-vapid.yml) | **sem-rotacao** | reprovisionar a MESMA chave e' idempotente; rotacionar exige publicar de novo e reinstalar o PWA em cada dispositivo, por isso nao roda sozinho |
 | [`provisionar-vapid.yml`](../../.github/workflows/provisionar-vapid.yml) | **secret-ausente** | sem SUPABASE_ACCESS_TOKEN/VITE_SUPABASE_PROJECT_ID e sem os valores VAPID o job falha fechado |
+| [`teste-diario-barramento-estoki.yml`](../../.github/workflows/teste-diario-barramento-estoki.yml) | **linha-apagada** | a linha de teste sai da fila no fim do job, entregue ou nao, para nao ser reenviada |
+| [`teste-diario-barramento-estoki.yml`](../../.github/workflows/teste-diario-barramento-estoki.yml) | **sem-oc-real** | o teste nao cria pedido de compra; poe na fila o mesmo payload que publicar_compra_emitida() gera |
 | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | **banco-pulado** | sem o secret SUPABASE_ACCESS_TOKEN o job sai VERDE com aviso no agendamento e no push; no workflow_dispatch falha de proposito, para a pessoa ver |
 | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | **sem-pr-novo** | "nada mudou" quando o PR de sync ja esta aberto com o mesmo types.ts — create-pull-request nao cria commit identico |
 | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | **debounce** | se o PR de sync tem commit com menos de 20 min, o run e pulado (cadencia horaria + push nao deve empilhar commit) |
