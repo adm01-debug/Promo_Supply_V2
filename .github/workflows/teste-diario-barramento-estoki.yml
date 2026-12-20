@@ -1,0 +1,96 @@
+# docs:
+#   gatilho: agendado todo dia 10:17 UTC e dispatch manual
+#   prova: a compra de teste TESTE-BARRAMENTO-AAAAMMDD sai da integration_outbox com status 'delivered'
+#   falha: entrega nao confirmada em 3 min deixa o job vermelho e mostra o last_error da fila
+#   avisa: as 10:47 UTC o barramento-supply-estoki.yml do Estoki_V2 confere o lote 'aguardando' e apaga o teste
+# nao-e-bug:
+#   - linha-apagada: a linha de teste sai da fila no fim do job, entregue ou nao, para nao ser reenviada
+#   - sem-oc-real: o teste nao cria pedido de compra; poe na fila o mesmo payload que publicar_compra_emitida() gera
+# ==================================================================
+# PROMO SUPPLY - Teste diario do barramento Supply -> Estoki (compra.emitida)
+# ==================================================================
+# Por que existe: prova todo dia, em producao, que uma compra emitida no Supply
+# chega ao Estoki. Poe na integration_outbox uma compra.emitida de teste no mesmo
+# formato de publicar_compra_emitida() (previsao_chegada = meia-noite de Sao Paulo),
+# chama o process-outbox e exige 'delivered'. Run vermelho = barramento parado.
+
+name: Teste diario barramento Supply -> Estoki
+
+on:
+  schedule:
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teste-diario-barramento-estoki
+  cancel-in-progress: false
+
+jobs:
+  enviar:
+    name: Enviar compra de teste ao Estoki
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - name: Cliente do Postgres
+        run: command -v psql >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client; }
+      - name: Por a compra de teste na fila e chamar o process-outbox
+        id: fila
+        run: |
+          [[ -n "${DB_URL}" ]] || { echo "::error::secret SUPABASE_DB_URL ausente"; exit 1; }
+          dia="$(date -u +%Y%m%d)"
+          numero="TESTE-BARRAMENTO-${dia}"
+          id="$(psql "${DB_URL}" -X -At -v ON_ERROR_STOP=1 -v numero="${numero}" -v chave="compra.emitida:teste-barramento-${dia}" <<'SQL'
+          insert into public.integration_outbox (tenant_id, target, endpoint, payload)
+          select '39838251-a1d7-4437-b47a-7329efe8f68f'::uuid, 'estoki',
+                 'https://ookjbflsnoefnsixrspc.supabase.co/functions/v1/eventos-inbox',
+                 jsonb_build_object(
+                   'evento_id', gen_random_uuid(), 'tipo', 'compra.emitida', 'versao', 1,
+                   'origem', 'supply', 'ocorrido_em', now(), 'idempotency_key', :'chave',
+                   'ids', jsonb_build_object('supply_pedido_compra_id', p, 'champions_pedido_id', c,
+                                             'champions_item_id', i,
+                                             'singu_fornecedor_id', 'a3bda6f7-cd77-49d4-9a6f-ed01199d13b5'),
+                   'dados', jsonb_build_object(
+                     'numero', :'numero', 'valor_total', 1, 'moeda', 'BRL',
+                     'previsao_chegada', to_jsonb(((now() at time zone 'America/Sao_Paulo')::date + 7)::timestamp
+                                                  at time zone 'America/Sao_Paulo'),
+                     'itens', jsonb_build_array(jsonb_build_object(
+                       'champions_pedido_id', c, 'champions_item_id', i,
+                       'quantidade', 1, 'valor_unitario', 1, 'sku', '00001-AZU'))))
+            from (select gen_random_uuid() p, gen_random_uuid() c, gen_random_uuid() i) x
+          returning id;
+          SQL
+          )"
+          echo "id=${id}" >> "$GITHUB_OUTPUT"
+          echo "OC de teste ${numero} na fila (linha ${id})." | tee -a "$GITHUB_STEP_SUMMARY"
+          psql "${DB_URL}" -X -At -v ON_ERROR_STOP=1 -c "select public._invoke_edge_function('process-outbox');" >/dev/null
+      - name: Esperar a entrega (ate 3 min)
+        env:
+          LINHA: ${{ steps.fila.outputs.id }}
+        run: |
+          for _ in $(seq 1 18); do
+            estado="$(psql "${DB_URL}" -X -At -v ON_ERROR_STOP=1 -v linha="${LINHA}" <<'SQL'
+          select concat_ws('|', status, retries, coalesce(last_error, '')) from public.integration_outbox where id = :'linha';
+          SQL
+          )"
+            [[ "${estado%%|*}" == "delivered" ]] && { echo "Entregue ao Estoki: ${estado}" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
+            sleep 10
+          done
+          echo "::error::compra de teste nao entregue ao Estoki em 3 min: ${estado}"
+          exit 1
+      - name: Tirar a linha de teste da fila
+        if: always() && steps.fila.outputs.id != ''
+        env:
+          LINHA: ${{ steps.fila.outputs.id }}
+        run: |
+          psql "${DB_URL}" -X -v ON_ERROR_STOP=1 -v linha="${LINHA}" <<'SQL'
+          delete from public.integration_outbox where id = :'linha' and target = 'estoki';
+          SQL
