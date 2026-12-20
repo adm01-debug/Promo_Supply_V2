@@ -81,6 +81,14 @@ export interface CreatePedidoInput {
   endereco_entrega?: string;
   condicao_pagamento?: string;
   observacoes?: string;
+  /**
+   * RB-021: empresa compradora da OC (tenants.id). Sem isso, a OC sempre
+   * gravava o organizationId (grupo) em pedidos.tenant_id, ignorando a
+   * empresa em foco no seletor do topo -- e registrar_pedido_pagamento monta
+   * empresa_pagadora a partir desse mesmo campo. Cai para organizationId
+   * quando o chamador nao informa (comportamento anterior preservado).
+   */
+  tenant_id?: string;
   itens?: {
     descricao: string;
     quantidade: number;
@@ -199,6 +207,7 @@ export function usePedidos(filters?: PedidoFilters) {
           return null;
         }
       }
+      const tenantIdPedido = input.tenant_id || organizationId;
       const inserirComNumeroNovo = async () => {
         const { data: numData } = await supabase.rpc('generate_sequential_number', {
           prefix: 'PED', table_name: 'pedidos'
@@ -214,7 +223,7 @@ export function usePedidos(filters?: PedidoFilters) {
             data_previsao: input.data_previsao, endereco_entrega: input.endereco_entrega,
             condicao_pagamento: input.condicao_pagamento, observacoes: input.observacoes,
             comprador_id: user.id,
-            tenant_id: organizationId,
+            tenant_id: tenantIdPedido,
             organization_id: organizationId,
           })
           .select().single();
@@ -252,7 +261,7 @@ export function usePedidos(filters?: PedidoFilters) {
           pedido_id: data.id, descricao: item.descricao, quantidade: item.quantidade,
           unidade: item.unidade || 'un', valor_unitario: item.valor_unitario,
           valor_total: item.quantidade * item.valor_unitario,
-          tenant_id: organizationId,
+          tenant_id: tenantIdPedido,
           pim_product_id: item.pim_product_id ?? null,
           pim_variant_id: item.pim_variant_id ?? null,
           codigo_fornecedor: item.codigo_fornecedor ?? null,
