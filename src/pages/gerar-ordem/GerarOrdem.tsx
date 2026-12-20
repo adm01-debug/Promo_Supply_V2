@@ -385,6 +385,11 @@ const GerarOrdem = () => {
         // NULL e o modal de previa exibia 'N/A'.
         condicao_pagamento: selectedCotacao?.condicao_pagamento ?? undefined,
         observacoes: observacoes,
+        // RB-021: empresa compradora da OC e' a empresa em foco no seletor do
+        // topo (mesma que define o endereco de entrega acima) -- sem isso a OC
+        // sempre gravava o organizationId (grupo) em pedidos.tenant_id, ignorando
+        // a empresa escolhida por quem tem mais de uma no grupo.
+        tenant_id: empresaId ?? undefined,
         itens: [{
           descricao: solicitacaoData.titulo || 'Produto',
           quantidade: solicitacao.quantidadeReal || 1,
