@@ -4,7 +4,7 @@
 |---|---|
 | nome | sincronizar-cadastros-singu |
 | status | ACTIVE |
-| versão | 62 |
+| versão | 64 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts |
 | import_map |  |
