@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `25e020472c37804ea677ba39f6acf6f4cad6cbc6` (2026-12-20T13:25:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `377fe4d995e5f705249ff833aafcd0f9d9e45b01` (2026-12-20T18:43:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2414 |
 | arquivos_codigo | 1483 |
-| linhas_codigo | 272712 |
+| linhas_codigo | 272797 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -363,16 +363,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
-- AGENTS.md (25)
+- AGENTS.md (24)
 - docs/qa/05-PROGRESSO.md (12)
 - src/integrations/supabase/types.ts (12)
 - bun.lock (10)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - package-lock.json (10)
 - package.json (10)
+- src/pages/pedidos/PedidoDetailsDialog.tsx (10)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (10)
 - docs/agentes/catalogo-e-fornecedores.md (9)
-- src/pages/pedidos/PedidoDetailsDialog.tsx (9)
 - deploy_edge_functions_promo_supply.sh (8)
 - docs/ci/README.md (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
@@ -451,6 +451,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-20 `377fe4d` fix: pedido cancelado exige motivo e nao pode ser excluido (RB-019) (#1299)
 - 2026-12-20 `25e0204` fix(barramento): teste diario usa a Management API (DB_URL de CI e so leitura) (#1298)
 - 2026-12-20 `a1d8514` ci(barramento): teste diario Supply -> Estoki em producao (#1297)
 - 2026-12-20 `b74abc0` ci(segredos): workflow para publicar PROMO_EVENTOS_ESTOKI (Supply -> Estoki) (#1296)
@@ -465,7 +466,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `8ec7328` fix(qualificacao): nota so conta requisito que vale para o fornecedor (#1289)
 - 2026-12-17 `59361c5` feat(solicitacoes): dizer de onde a demanda veio e com que referencia (#1288)
 - 2026-12-17 `bc28a0a` fix(cotacao): proposta em moeda estrangeira deixa de ser lida como real (#1287)
-- 2026-12-17 `356fb9c` fix(cambio): devolver EXECUTE de fx_convert ao front logado (#1286)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

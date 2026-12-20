@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "25e020472c37804ea677ba39f6acf6f4cad6cbc6",
+  "sha": "377fe4d995e5f705249ff833aafcd0f9d9e45b01",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-20 16:26 UTC",
+  "generated_at": "2026-12-20 21:44 UTC",
   "files_total": 2415,
   "code_files": 2203,
-  "code_lines": 350935,
+  "code_lines": 351020,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "9e7ae2bcd73919de",
+ "facts_hash": "11703fb1aceced40",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -42704,7 +42704,7 @@
   {
    "module": "src/features/pedidos",
    "files": 15,
-   "lines": 1698,
+   "lines": 1716,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -43308,7 +43308,7 @@
   {
    "module": "src/pages",
    "files": 345,
-   "lines": 68024,
+   "lines": 68091,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -50886,6 +50886,10 @@
    },
    {
     "file": "src/features/pedidos/hooks/usePedidos.ts",
+    "msg": "Informe o motivo do cancelamento."
+   },
+   {
+    "file": "src/features/pedidos/hooks/usePedidos.ts",
     "msg": "Nenhum pedido foi atualizado: você não tem permissão para alterar estes pedidos."
    },
    {
@@ -52343,6 +52347,10 @@
    {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "msg": "Fornecedor sem e-mail cadastrado no cadastro."
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "msg": "Informe o motivo do cancelamento."
    },
    {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
@@ -69840,6 +69848,12 @@
    },
    {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "field": "status",
+    "value": "cancelado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "field": "type",
     "value": "cotacao_followup",
     "kind": "filtra"
@@ -81674,7 +81688,7 @@
    },
    {
     "file": "src/features/pedidos/__tests__/exclusaoPedido.test.ts",
-    "name": "bloqueia a selecao inteira quando um pedido em andamento esta junto"
+    "name": "bloqueia a selecao inteira quando um pedido cancelado ou em andamento esta junto"
    },
    {
     "file": "src/features/pedidos/__tests__/exclusaoPedido.test.ts",
@@ -81762,7 +81776,7 @@
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
-    "name": "usePedidos - exclusao so em pedido pendente ou cancelado"
+    "name": "usePedidos - exclusao so em pedido pendente"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
@@ -140063,7 +140077,7 @@
   },
   "src/features/pedidos/exclusaoPedido.ts": {
    "path": "src/features/pedidos/exclusaoPedido.ts",
-   "lines": 28,
+   "lines": 32,
    "exports": [
     "const STATUS_PEDIDO_EXCLUIVEL",
     "const MOTIVO_EXCLUSAO_BLOQUEADA",
@@ -140102,13 +140116,13 @@
    "tests": [
     "regra de exclusao de pedido",
     "libera so o que ainda nao entrou no ciclo de recebimento",
-    "bloqueia a selecao inteira quando um pedido em andamento esta junto",
+    "bloqueia a selecao inteira quando um pedido cancelado ou em andamento esta junto",
     "a mensagem de exclusao parcial diz quantos sobraram e por que"
    ]
   },
   "src/features/pedidos/hooks/usePedidos.ts": {
    "path": "src/features/pedidos/hooks/usePedidos.ts",
-   "lines": 536,
+   "lines": 548,
    "exports": [
     "type Pedido",
     "type PedidoItem",
@@ -140200,6 +140214,7 @@
     "Erro ao criar pedido: ",
     "Erro ao excluir pedidos: ",
     "Erro ao excluir: ",
+    "Informe o motivo do cancelamento.",
     "Nenhum pedido foi atualizado: você não tem permissão para alterar estes pedidos.",
     "Não foi possível conferir o recebimento do pedido. Exclusão cancelada.",
     "Não foi possível conferir o recebimento dos pedidos. Exclusão cancelada.",
@@ -140284,10 +140299,10 @@
   },
   "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx": {
    "path": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
-   "lines": 116,
+   "lines": 118,
    "is_test": true,
    "tests": [
-    "usePedidos - exclusao so em pedido pendente ou cancelado",
+    "usePedidos - exclusao so em pedido pendente",
     "bulkDelete manda o filtro de status junto com os ids",
     "bulkDelete sem nenhuma linha removida falha e explica o motivo",
     "bulkDelete parcial avisa quantos ficaram de fora e nao comemora",
@@ -158159,7 +158174,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 808,
+   "lines": 875,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -158218,9 +158233,15 @@
     "Erro ao atualizar a previsão: ",
     "Erro ao atualizar produção: ",
     "Fornecedor sem e-mail cadastrado no cadastro.",
+    "Informe o motivo do cancelamento.",
     "Sem permissão para alterar o item"
    ],
    "status_values": [
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "cancelado",
@@ -174035,10 +174056,23 @@
   }
  },
  "git": {
-  "sha": "25e020472c37804ea677ba39f6acf6f4cad6cbc6",
+  "sha": "377fe4d995e5f705249ff833aafcd0f9d9e45b01",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "377fe4d",
+    "date": "2026-12-20",
+    "author": "adm01-debug",
+    "subject": "fix: pedido cancelado exige motivo e nao pode ser excluido (RB-019) (#1299)",
+    "files": [
+     "src/features/pedidos/__tests__/exclusaoPedido.test.ts",
+     "src/features/pedidos/exclusaoPedido.ts",
+     "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
+     "src/features/pedidos/hooks/usePedidos.ts",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx"
+    ]
+   },
    {
     "sha": "25e0204",
     "date": "2026-12-20",
@@ -174422,20 +174456,6 @@
      "src/hooks/__tests__/useSidebarBadges.statusValido.test.tsx",
      "src/hooks/useSidebarBadges.ts"
     ]
-   },
-   {
-    "sha": "5cc509b",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(sourcing): aba de questionario tecnico do RFx, com cadastro e edicao (#1270)",
-    "files": [
-     "src/features/sourcing/__tests__/questionario.test.ts",
-     "src/features/sourcing/questionario.ts",
-     "src/hooks/useQuestionarioRFx.ts",
-     "src/pages/sourcing/QuestionarioRFxTab.tsx",
-     "src/pages/sourcing/RFxDetails.tsx",
-     "src/pages/sourcing/__tests__/questionarioRFxTab.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -174464,6 +174484,10 @@
     3
    ],
    [
+    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    2
+   ],
+   [
     ".github/workflows/teste-diario-barramento-estoki.yml",
     2
    ],
@@ -174488,6 +174512,22 @@
     2
    ],
    [
+    "src/features/pedidos/__tests__/exclusaoPedido.test.ts",
+    1
+   ],
+   [
+    "src/features/pedidos/exclusaoPedido.ts",
+    1
+   ],
+   [
+    "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
+    1
+   ],
+   [
+    "src/features/pedidos/hooks/usePedidos.ts",
+    1
+   ],
+   [
     ".github/workflows/provisionar-secret-eventos-estoki.yml",
     1
    ],
@@ -174497,26 +174537,6 @@
    ],
    [
     "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/triagem_ok.sh",
-    1
-   ],
-   [
-    "supabase/tests/sql/triagem_ok.test.sql",
-    1
-   ],
-   [
-    "src/lib/__tests__/zappWeb.test.ts",
-    1
-   ],
-   [
-    "src/lib/zappWeb.ts",
-    1
-   ],
-   [
-    "src/components/security/PasskeyManager.tsx",
     1
    ]
   ]

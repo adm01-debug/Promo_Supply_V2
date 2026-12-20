@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `25e020472c` · branch `main` · 2026-12-20 16:26 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `377fe4d995` · branch `main` · 2026-12-20 21:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3382,6 +3382,7 @@ _nenhum item encontrado_
 | Erro ao criar pedido:  | `src/features/pedidos/hooks/usePedidos.ts` |
 | Erro ao excluir pedidos:  | `src/features/pedidos/hooks/usePedidos.ts` |
 | Erro ao excluir:  | `src/features/pedidos/hooks/usePedidos.ts` |
+| Informe o motivo do cancelamento. | `src/features/pedidos/hooks/usePedidos.ts` |
 | Nenhum pedido foi atualizado: você não tem permissão para alterar estes pedidos. | `src/features/pedidos/hooks/usePedidos.ts` |
 | Não foi possível conferir o recebimento do pedido. Exclusão cancelada. | `src/features/pedidos/hooks/usePedidos.ts` |
 | Não foi possível conferir o recebimento dos pedidos. Exclusão cancelada. | `src/features/pedidos/hooks/usePedidos.ts` |
@@ -3413,8 +3414,7 @@ _nenhum item encontrado_
 | Este fluxo de aprovação já foi encerrado. | `src/hooks/useApprovalWorkflow.ts` |
 | Etapa fora de ordem: agora é a vez da etapa ${workflow.etapa_atual}. | `src/hooks/useApprovalWorkflow.ts` |
 | Etapa rejeitada, mas a solicitação não foi marcada como rejeitada: você não tem permissão para alterar esta solicitação. | `src/hooks/useApprovalWorkflow.ts` |
-| Regra de alcada encontrada, mas sem aprovador designado. A solicitacao ficou pendente em Aprovacoes ate a regra ser corrigida. | `src/hooks/useApprovalWorkflow.ts` |
-| … +583 linhas — lista completa em `context.json` | |
+| … +585 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

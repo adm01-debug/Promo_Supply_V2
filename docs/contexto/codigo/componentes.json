@@ -3768,7 +3768,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 37,
    "orfao": false
   },
   {
@@ -5939,7 +5939,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 808,
+   "linhas": 875,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useAuth",
