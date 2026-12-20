@@ -199,6 +199,7 @@
 | [`provisionar-vapid.yml`](../../.github/workflows/provisionar-vapid.yml) | **secret-ausente** | sem SUPABASE_ACCESS_TOKEN/VITE_SUPABASE_PROJECT_ID e sem os valores VAPID o job falha fechado |
 | [`teste-diario-barramento-estoki.yml`](../../.github/workflows/teste-diario-barramento-estoki.yml) | **linha-apagada** | a linha de teste sai da fila no fim do job, entregue ou nao, para nao ser reenviada |
 | [`teste-diario-barramento-estoki.yml`](../../.github/workflows/teste-diario-barramento-estoki.yml) | **sem-oc-real** | o teste nao cria pedido de compra; poe na fila o mesmo payload que publicar_compra_emitida() gera |
+| [`teste-diario-barramento-estoki.yml`](../../.github/workflows/teste-diario-barramento-estoki.yml) | **management-api** | SUPABASE_DB_URL e' o usuario so leitura de CI (ci_snapshot); a escrita na fila vai pela Management API |
 | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | **banco-pulado** | sem o secret SUPABASE_ACCESS_TOKEN o job sai VERDE com aviso no agendamento e no push; no workflow_dispatch falha de proposito, para a pessoa ver |
 | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | **sem-pr-novo** | "nada mudou" quando o PR de sync ja esta aberto com o mesmo types.ts — create-pull-request nao cria commit identico |
 | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | **debounce** | se o PR de sync tem commit com menos de 20 min, o run e pulado (cadencia horaria + push nao deve empilhar commit) |
