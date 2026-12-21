@@ -47,7 +47,10 @@ VALUES
    ARRAY['compra.emitida']::text[],
    'PROMO_EVENTOS_SINGU',
    false)
-ON CONFLICT (nome) DO NOTHING;
+ON CONFLICT (nome) DO UPDATE
+   -- Destino que outra migration ja criou so ganha o tipo; url, chave e ativo ficam.
+   SET tipos = evento_destinos.tipos || EXCLUDED.tipos
+ WHERE NOT evento_destinos.tipos @> EXCLUDED.tipos;
 
 CREATE OR REPLACE FUNCTION public.publicar_compra_emitida()
 RETURNS trigger
