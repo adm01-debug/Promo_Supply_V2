@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `fd512dd10e` · branch `main` · 2026-12-21 13:09 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3a6d8e128e` · branch `main` · 2026-12-21 13:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -163,6 +163,7 @@
 | `spot_sessions` | enabled | authenticated: false | authenticated: false | authenticated: false | authenticated: false |
 | `spot_skus` | enabled | authenticated: has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR has_role(auth.uid(),'buyer'::app_ro | — | — | — |
 | `sso_configurations` | enabled | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) |
+| `stale_alert_tolerancia` | não encontrado | ? | ? | ? | ? |
 | `storage.objects` | enabled | authenticated: bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (storage.foldername(name))[2] = (auth.uid())<br>authenticated: bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (public.has_role(auth.uid(), 'admin'::public<br>anon, authenticated: bucket_id = 'product-images' and name like 'products/%'<br>authenticated: bucket_id = ANY (ARRAY['documentos','comprovantes']) AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (st<br>authenticated: (((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((buc | authenticated: bucket_id IN ('documentos', 'comprovantes') AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.fol<br>authenticated: bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (storage.foldername(name))[2] = (auth.uid())<br>authenticated: bucket_id = 'product-images' AND (storage.foldername(name))[1] = 'products' AND (public.has_role(auth.uid(), 'admin'::public. | — | authenticated: bucket_id IN ('documentos', 'comprovantes') AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.fol<br>authenticated: bucket_id IN ('documentos', 'comprovantes') AND public.has_role(auth.uid(), 'admin'::public.app_role) AND CASE WHEN (storage.<br>authenticated: bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (storage.foldername(name))[2] = (auth.uid())<br>authenticated: bucket_id = 'product-images' AND (owner = auth.uid() OR owner_id = (auth.uid())::text) |
 | `supplier_bonifications` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance') <br>authenticated: public.tenant_in_my_group(tenant_id) | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id) | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id) | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id) |
 | `supplier_documents` | não encontrado | ? | ? | ? | ? |
@@ -927,6 +928,7 @@ Middleware matcher (Next.js): nenhum
 | `vault.secrets` | `created_at` |
 | `geo_access_logs` | `created_at` |
 | `qualification_history` | `created_at` |
+| `stale_alert_tolerancia` | `updated_at` |
 | `workflow_dlq` | `atualizado_em`, `criado_em`, `criado_por` |
 
 ## Dados pessoais / sensíveis (LGPD — cuidado em logs, exports, prompts de IA)

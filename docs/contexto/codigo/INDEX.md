@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fd512dd10e7cab5494edbf81178e61fcb86347a1` (2026-12-21T09:58:32-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3a6d8e128ecbc1c3b21fa315a22d0833ec3fab99` (2026-12-21T10:24:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2415 |
 | arquivos_codigo | 1483 |
-| linhas_codigo | 272811 |
+| linhas_codigo | 274301 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -350,7 +350,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 1 — ex.: external-data
 - tabelas_sem_rls: 1 — ex.: zz_prova_sem_pk_20261206
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 47 — ex.: active_sessions, approval_delegations, approval_history
+- tabelas_com_drift_migration_vs_types: 48 — ex.: active_sessions, approval_delegations, approval_history
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 4 — ex.: src/components/animations/MotionComponents.tsx, src/components/molecules/EliteFormField.tsx, src/components/ui/chart.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
@@ -365,9 +365,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
-- AGENTS.md (22)
+- AGENTS.md (21)
+- src/integrations/supabase/types.ts (13)
 - docs/qa/05-PROGRESSO.md (12)
-- src/integrations/supabase/types.ts (12)
 - bun.lock (10)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - package-lock.json (10)
@@ -453,6 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-21 `3a6d8e1` chore(db): sincronizar types.ts com o banco [auto] (#1274)
 - 2026-12-21 `fd512dd` chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)
 - 2026-12-20 `84586bc` feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)
 - 2026-12-20 `377fe4d` fix: pedido cancelado exige motivo e nao pode ser excluido (RB-019) (#1299)
@@ -467,7 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `4386b98` fix(ci): deploy manual de edge volta a rodar e a divergência reprova no CI (#1269)
 - 2026-12-17 `e7678b4` feat(cotacao): marcar proposta como em analise pela tela (#1291)
 - 2026-12-17 `131901a` feat(qualificacao): cadastrar, editar e aposentar requisito pela tela (#1290)
-- 2026-12-17 `8ec7328` fix(qualificacao): nota so conta requisito que vale para o fornecedor (#1289)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

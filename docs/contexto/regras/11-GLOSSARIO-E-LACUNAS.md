@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `fd512dd10e` · branch `main` · 2026-12-21 13:09 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3a6d8e128e` · branch `main` · 2026-12-21 13:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -102,7 +102,7 @@
 | `payment_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `pedido_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `pedido_ocorrencias` | Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34). | 17 colunas | migration |
-| `pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 30 colunas | migration |
+| `pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
 | `penalty_escalation_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `produto_fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -118,7 +118,7 @@
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `receiving_checklists` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `regras` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
-| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 23 colunas | migration |
 | `repurchase_suggestions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `role_permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `saved_filters` | Filtros salvos por usuários para diferentes entidades | 8 colunas | migration |
@@ -151,6 +151,7 @@
 | `spot_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `spot_skus` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `sso_configurations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `stale_alert_tolerancia` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | types.ts |
 | `storage.objects` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `supplier_bonifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `supplier_documents` | Documentos de qualificacao enviados pelo fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. | 17 colunas | migration |
@@ -306,8 +307,7 @@
 | `MotivoConciliacao` (TS) | vinculo-unico \| sem-candidato \| valor-em-outro-fornecedor \| ambiguo \| fornecedor-desconhecido |  | `src/pages/documentos/conciliacaoFiscal.ts` |
 | `ModoAoExistir` (TS) | atualizar \| ignorar |  | `src/pages/documentos/persistenciaFiscal.ts` |
 | `TIPOS_MANUAIS` (TS) | 'entrada', 'saida', 'ajuste' |  | `src/pages/estoque/movimentacaoEstoque.ts` |
-| `STATUS_FORNECEDOR` (TS) | 'ativo', 'inativo', 'bloqueado', 'pendente' |  | `src/pages/fornecedores/statusFornecedor.ts` |
-| … +29 linhas — lista completa em `context.json` | | | |
+| … +30 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -540,7 +540,7 @@
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 193/212 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 194/213 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

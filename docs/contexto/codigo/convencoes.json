@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): sincronizar types.ts com o banco [auto] (#1274)",
    "chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)",
    "feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)",
    "fix: pedido cancelado exige motivo e nao pode ser excluido (RB-019) (#1299)",
-   "fix(barramento): teste diario usa a Management API (DB_URL de CI e so leitura) (#1298)",
-   "ci(barramento): teste diario Supply -> Estoki em producao (#1297)"
+   "fix(barramento): teste diario usa a Management API (DB_URL de CI e so leitura) (#1298)"
   ]
  },
  "pr_template": null,

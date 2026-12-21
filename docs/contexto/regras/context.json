@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "fd512dd10e7cab5494edbf81178e61fcb86347a1",
+  "sha": "3a6d8e128ecbc1c3b21fa315a22d0833ec3fab99",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-21 13:09 UTC",
+  "generated_at": "2026-12-21 13:40 UTC",
   "files_total": 2416,
   "code_files": 2204,
-  "code_lines": 355291,
+  "code_lines": 356781,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "0dd448e828f600f0",
+ "facts_hash": "bc142fc79ac035f1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -2593,6 +2593,13 @@
      },
      {
       "name": "endereco_entrega",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "motivo_cancelamento",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -13678,6 +13685,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql"
+     },
+     {
+      "name": "checklist_modelo",
+      "type": "NonNullable<Json> not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -18034,6 +18048,42 @@
      {
       "name": "performed_by",
       "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "stale_alert_tolerancia": {
+    "columns": [
+     {
+      "name": "alert_type",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "horas",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "motivo",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -27918,7 +27968,7 @@
      "sessoes"
     ]
    },
-   "Returns": {
+   "admin_fila_eventos_reenfileirar": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -27930,6 +27980,50 @@
     "tables": []
    },
    "Args": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_fila_eventos_saude": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "Returns": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_fila_eventos_travadas": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_outbox_reenfileirar": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -28150,6 +28244,17 @@
     "tables": []
    },
    "sla_minutos_do_job": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "solicitacao_anexos": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -47866,7 +47971,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 10672,
+   "lines": 12162,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -53293,6 +53398,7 @@
    "spot_estoque",
    "spot_produtos",
    "spot_skus",
+   "stale_alert_tolerancia",
    "tarefa_anexos",
    "tarefa_carteira",
    "tarefa_checklist",
@@ -66575,6 +66681,11 @@
    },
    {
     "table": "regras_tarefa",
+    "column": "checklist_modelo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "regras_tarefa",
     "column": "(tabela)",
     "rule": "checklist_modelo jsonb not null default '[]'::jsonb check (jsonb_typeof(checklist_modelo) = 'array')"
    },
@@ -68456,6 +68567,26 @@
    {
     "table": "qualification_history",
     "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "stale_alert_tolerancia",
+    "column": "alert_type",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "stale_alert_tolerancia",
+    "column": "horas",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "stale_alert_tolerancia",
+    "column": "motivo",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "stale_alert_tolerancia",
+    "column": "updated_at",
     "rule": "obrigatório"
    },
    {
@@ -115929,7 +116060,7 @@
      "sessoes"
     ]
    },
-   "Returns": {
+   "admin_fila_eventos_reenfileirar": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -115941,6 +116072,50 @@
     "tables": []
    },
    "Args": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_fila_eventos_saude": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "Returns": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_fila_eventos_travadas": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_outbox_reenfileirar": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -116161,6 +116336,17 @@
     "tables": []
    },
    "sla_minutos_do_job": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "solicitacao_anexos": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -121882,6 +122068,13 @@
     "DELETE": [
      "authenticated: public.tenant_in_my_group(tenant_id)"
     ]
+   },
+   "stale_alert_tolerancia": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "storage.objects": {
     "rls": "enabled",
@@ -132625,6 +132818,9 @@
    "qualification_history": [
     "created_at"
    ],
+   "stale_alert_tolerancia": [
+    "updated_at"
+   ],
    "workflow_dlq": [
     "atualizado_em",
     "criado_em",
@@ -134379,7 +134575,7 @@
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "193/212 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
+   "194/213 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -155736,7 +155932,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 10611,
+   "lines": 12101,
    "exports": [
     "type Json",
     "type Database",
@@ -182726,10 +182922,19 @@
   }
  },
  "git": {
-  "sha": "fd512dd10e7cab5494edbf81178e61fcb86347a1",
+  "sha": "3a6d8e128ecbc1c3b21fa315a22d0833ec3fab99",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "3a6d8e1",
+    "date": "2026-12-21",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1274)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "fd512dd",
     "date": "2026-12-21",
@@ -183106,44 +183311,11 @@
      "src/pages/admin/__tests__/papeisDaAlcada.test.ts",
      "src/pages/admin/usuariosAdmin.ts"
     ]
-   },
-   {
-    "sha": "8bb9f3e",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(cotações): o comprador pode recusar a proposta — e reabrir a recusada (#1273)",
-    "files": [
-     "src/components/compras/RankingCotacoes.tsx",
-     "src/components/compras/__tests__/rankingCotacoesRecusar.test.tsx",
-     "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
-     "src/features/cotacoes/hooks/useCotacoes.ts",
-     "src/pages/cotacao/Cotacao.tsx",
-     "src/pages/cotacao/CotacoesRejeitadasPanel.tsx",
-     "src/pages/cotacao/__tests__/cotacaoRecusa.test.ts",
-     "src/pages/cotacao/__tests__/cotacoesRejeitadasPanel.test.tsx",
-     "src/pages/cotacao/cotacaoHelpers.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/ci/README.md",
-    3
-   ],
-   [
-    "src/components/compras/RankingCotacoes.tsx",
-    3
-   ],
-   [
-    "src/features/cotacoes/hooks/useCotacoes.ts",
-    3
-   ],
-   [
-    "src/pages/cotacao/Cotacao.tsx",
-    3
-   ],
-   [
-    "src/pages/cotacao/cotacaoHelpers.ts",
     3
    ],
    [
@@ -183167,6 +183339,22 @@
     2
    ],
    [
+    "src/components/compras/RankingCotacoes.tsx",
+    2
+   ],
+   [
+    "src/features/cotacoes/hooks/useCotacoes.ts",
+    2
+   ],
+   [
+    "src/pages/cotacao/Cotacao.tsx",
+    2
+   ],
+   [
+    "src/pages/cotacao/cotacaoHelpers.ts",
+    2
+   ],
+   [
     "src/hooks/useSupplierQualification.ts",
     2
    ],
@@ -183181,6 +183369,10 @@
    [
     "src/pages/qualificacao/documentoQualificacao.ts",
     2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    1
    ],
    [
     "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
@@ -183200,10 +183392,6 @@
    ],
    [
     "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
-    1
-   ],
-   [
-    ".github/workflows/provisionar-secret-eventos-estoki.yml",
     1
    ]
   ]

@@ -2276,6 +2276,21 @@
    ],
    "fks": [],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "ativo": "boolean",
+    "atualizado_em": "string",
+    "colaborador_id": "string",
+    "desde": "string | null",
+    "id": "string",
+    "origem_evento_id": "string | null",
+    "papel": "string",
+    "sistema": "string",
+    "valido_ate": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -2385,6 +2400,23 @@
    ],
    "fks": [],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "ativo": "boolean",
+    "atualizado_em": "string",
+    "auth_user_id": "string | null",
+    "cargo_id": "string | null",
+    "chefe_id": "string | null",
+    "colaborador_id": "string",
+    "departamento_id": "string | null",
+    "dp_atualizado_em": "string | null",
+    "email": "string",
+    "situacao": "string | null",
+    "valido_ate": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -14096,6 +14128,7 @@
     "fornecedor_id": "string",
     "id": "string",
     "moeda": "string | null",
+    "motivo_cancelamento": "string | null",
     "numero": "string",
     "observacoes": "string | null",
     "organization_id": "string | null",
@@ -14114,7 +14147,9 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": []
+    "so_no_types": [
+     "motivo_cancelamento"
+    ]
    },
    "usada_no_front": 27,
    "usada_em_edges": [
@@ -16579,6 +16614,35 @@
     "quadro_id->tarefa_quadros"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "ativa": "boolean",
+    "atualizado_em": "string",
+    "campos_travados": "string[]",
+    "chave_negocio": "string | null",
+    "checklist_modelo": "NonNullable<Json>",
+    "coluna_id": "string | null",
+    "conclusao": "string",
+    "condicao": "NonNullable<Json>",
+    "criado_em": "string",
+    "descricao_modelo": "string | null",
+    "evento": "string",
+    "evento_conclusao": "string | null",
+    "id": "string",
+    "nome": "string",
+    "prazo_campo": "string | null",
+    "prioridade": "string",
+    "quadro_id": "string | null",
+    "responsavel": "NonNullable<Json>",
+    "sistema": "string",
+    "sla_horas_uteis": "number | null",
+    "time_id": "string",
+    "tipo": "string",
+    "titulo_modelo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -20441,6 +20505,16 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
+   "colunas_types": {
+    "alert_type": "string",
+    "horas": "number",
+    "motivo": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -21524,6 +21598,21 @@
     "tarefa_id->tarefas"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "caminho": "string",
+    "criado_em": "string",
+    "enviado_por_id": "string",
+    "hash_sha256": "string | null",
+    "id": "string",
+    "nome": "string | null",
+    "tamanho_bytes": "number | null",
+    "tarefa_id": "string",
+    "tipo": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -21573,6 +21662,17 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "atualizado_em": "string",
+    "origem_evento_id": "string | null",
+    "singu_empresa_id": "string",
+    "transferida_em": "string",
+    "vendedor_colaborador_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -21670,6 +21770,20 @@
     "tarefa_id->tarefas"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "feito": "boolean",
+    "feito_em": "string | null",
+    "feito_por_id": "string | null",
+    "id": "string",
+    "item": "string",
+    "obrigatorio": "boolean",
+    "posicao": "number",
+    "tarefa_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -21748,6 +21862,19 @@
     "quadro_id->tarefa_quadros"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "ativo": "boolean",
+    "id": "string",
+    "limite_cartoes": "number | null",
+    "nome": "string",
+    "posicao": "number",
+    "quadro_id": "string",
+    "status": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -21839,6 +21966,20 @@
     "tarefa_id->tarefas"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "autor_id": "string | null",
+    "autor_tipo": "string",
+    "criado_em": "string",
+    "id": "string",
+    "mencoes": "string[]",
+    "robo_id": "string | null",
+    "tarefa_id": "string",
+    "texto": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
@@ -21890,6 +22031,16 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "atualizado_em": "string",
+    "chave": "string",
+    "descricao": "string | null",
+    "valor": "NonNullable<Json>"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -21968,6 +22119,19 @@
     "tarefa_id->tarefas"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "autor_id": "string | null",
+    "criado_em": "string",
+    "dados": "NonNullable<Json>",
+    "seq": "number",
+    "tarefa_id": "string",
+    "tipo": "string",
+    "versao": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22068,6 +22232,21 @@
    ],
    "fks": [],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "atualizado_em": "string",
+    "cidade": "string | null",
+    "data": "string",
+    "dp_feriado_id": "string | null",
+    "id": "string",
+    "nome": "string | null",
+    "origem": "string | null",
+    "removido_em": "string | null",
+    "uf": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22131,6 +22310,19 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "dados": "NonNullable<Json>",
+    "evento_id": "string",
+    "origem": "string | null",
+    "processado_em": "string | null",
+    "recebido_em": "string",
+    "resultado": "Json | null",
+    "tipo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22215,6 +22407,21 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "aprovado_em": "string | null",
+    "aprovado_por_id": "string | null",
+    "ativo": "boolean",
+    "canal": "string",
+    "criado_em": "string",
+    "id": "string",
+    "nome": "string",
+    "sistema": "string",
+    "texto": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22291,6 +22498,18 @@
     "quadro_id->tarefa_quadros"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "ativo": "boolean",
+    "criado_em": "string",
+    "id": "string",
+    "motivo": "string",
+    "posicao": "number",
+    "quadro_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22355,6 +22574,18 @@
     "tarefa_id->tarefas"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "aberta_em": "string",
+    "escopo": "string",
+    "fechada_em": "string | null",
+    "papel": "string",
+    "sistema": "string | null",
+    "tarefa_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22485,6 +22716,26 @@
    ],
    "fks": [],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "ativo": "boolean",
+    "cargo_id": "string | null",
+    "criado_em": "string",
+    "departamento_id": "string | null",
+    "distribuicao": "string",
+    "exigir_resultado": "string",
+    "id": "string",
+    "limite_por_pessoa": "number | null",
+    "nome": "string",
+    "posicao": "number",
+    "sistema": "string",
+    "slug": "string | null",
+    "time_id": "string",
+    "tipo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22636,6 +22887,27 @@
     "tarefa_id->tarefas"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "chave_unica": "string",
+    "criado_em": "string",
+    "dados": "NonNullable<Json>",
+    "gatilho": "string",
+    "id": "string",
+    "profundidade": "number",
+    "proxima_em": "string",
+    "robo_id": "string",
+    "robo_versao": "number",
+    "status": "string",
+    "tarefa_alerta_id": "string | null",
+    "tarefa_id": "string",
+    "tentativas": "number",
+    "terminada_em": "string | null",
+    "ultimo_erro": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22728,6 +23000,21 @@
     "execucao_id->tarefa_robo_execucoes"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "acao": "string | null",
+    "criado_em": "string",
+    "detalhe": "NonNullable<Json>",
+    "erro": "string | null",
+    "execucao_id": "string",
+    "id": "number",
+    "ordem": "number",
+    "status": "string",
+    "tentativa": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22779,6 +23066,16 @@
     "robo_id->tarefa_robos"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "dados": "NonNullable<Json>",
+    "gravado_em": "string",
+    "robo_id": "string",
+    "versao": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -22942,6 +23239,28 @@
     "regra_id->regras_tarefa"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "acoes": "NonNullable<Json>",
+    "ativo": "boolean",
+    "atualizado_em": "string",
+    "campo": "string | null",
+    "chave_negocio": "string | null",
+    "coluna_id": "string | null",
+    "condicao": "NonNullable<Json>",
+    "criado_em": "string",
+    "evento": "string | null",
+    "gatilho": "string",
+    "id": "string",
+    "nome": "string",
+    "quadro_id": "string | null",
+    "regra_id": "string | null",
+    "sistema": "string",
+    "versao": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
@@ -22980,6 +23299,15 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "atualizado_em": "string",
+    "chave": "string",
+    "ultimo_colaborador_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -23022,6 +23350,15 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "atualizado_em": "string",
+    "dp_departamento": "string",
+    "time_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -23446,6 +23783,62 @@
     "regra_id->regras_tarefa"
    ],
    "criada_em": "20261221100000_promo_tarefas_modelo.sql",
+   "colunas_types": {
+    "avisado_em": "string | null",
+    "campos_travados": "string[]",
+    "chave_idempotencia": "string | null",
+    "coluna_id": "string | null",
+    "coluna_retida_id": "string | null",
+    "compra_id": "string | null",
+    "concluida_em": "string | null",
+    "conclusao": "string",
+    "created_at": "string",
+    "criado_por_id": "string | null",
+    "cronometro_iniciado_em": "string | null",
+    "descricao": "string | null",
+    "estimativa_minutos": "number | null",
+    "etiquetas": "string[]",
+    "evento_conclusao": "string | null",
+    "fim_previsto": "string | null",
+    "id": "string",
+    "iniciada_em": "string | null",
+    "inicio_previsto": "string | null",
+    "item_id": "string | null",
+    "lembrar_em": "string | null",
+    "motivo_cancelamento": "string | null",
+    "motivo_espera": "string | null",
+    "origem_evento": "string | null",
+    "origem_evento_id": "string | null",
+    "os_id": "string | null",
+    "pedido_id": "string | null",
+    "posicao": "number",
+    "prazo": "string | null",
+    "prioridade": "string",
+    "quadro_id": "string | null",
+    "recurso_id": "string | null",
+    "ref_id": "string | null",
+    "ref_tipo": "string | null",
+    "regra_id": "string | null",
+    "responsavel_id": "string | null",
+    "responsavel_origem": "string | null",
+    "resultado": "string | null",
+    "sistema": "string",
+    "sla_horas_uteis": "number | null",
+    "status": "string",
+    "status_mudou_em": "string",
+    "tarefa_mae_id": "string | null",
+    "tarefa_mae_sistema": "string | null",
+    "tempo_gasto_minutos": "number",
+    "time_id": "string | null",
+    "tipo": "string",
+    "titulo": "string",
+    "updated_at": "string",
+    "versao": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
