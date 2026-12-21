@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+# Prova permanente da E076 (20261222120000_promo_tarefas_supply_compras.sql): a
+# adocao do promo-tarefas no Supply. Sobe um Postgres DESCARTAVEL, aplica o kit de
+# eventos real, o modelo de tarefas REAL (20261221100000), o esquema-esqueleto do
+# Supply (stub) e a E076 duas vezes (prova de reaplicacao), e roda os aceites:
+#   (a) quadro/colunas/regras instalados;
+#   (b) pagamento.efetuado cria a tarefa R-02 no comprador, uma so vez;
+#   (c) OCF no prazo cria R-22; fora do prazo nao cria; OCF repetida nao duplica;
+#   (d) varrer prazos encolhe o prazo da reclamacao ate o limite do fornecedor;
+#   (e) compra.emitida sai na fila legada e no kit; contrato incompleto vira falha;
+#   (f) coleta autorizada sai assinada para a Loggi;
+#   (g) pedido.criado/os.fechada criam R-16/R-17 e a E076 e' reaplicavel.
+# Nunca aponta para o banco de verdade: TMP proprio, socket proprio, trap de limpeza.
+set -euo pipefail
+
+RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}"
+for bin in initdb pg_ctl psql; do
+  [ -x "$PGBIN/$bin" ] || { echo "ERRO: $PGBIN/$bin nao encontrado (defina PGBIN)." >&2; exit 2; }
+done
+
+TMP="$(mktemp -d)"
+PORTA="$(( 54000 + (RANDOM % 1000) ))"
+cleanup() {
+  "$PGBIN/pg_ctl" -D "$TMP/dados" -m immediate stop >/dev/null 2>&1 || true
+  rm -rf "$TMP"
+}
+trap cleanup EXIT
+
+"$PGBIN/initdb" -D "$TMP/dados" -U postgres --no-sync >/dev/null 2>&1
+"$PGBIN/pg_ctl" -D "$TMP/dados" -l "$TMP/log" \
+  -o "-c listen_addresses='' -c unix_socket_directories='$TMP' -p $PORTA" start >/dev/null
+psql_() { "$PGBIN/psql" -h "$TMP" -p "$PORTA" -U postgres -d postgres -v ON_ERROR_STOP=1 -q "$@"; }
+# pg_cron de mentira: a extensao real precisa de shared_preload_libraries e de um dado
+# de verdade; o que a E076 consulta e o NOME em pg_extension. Uma linha a mao em
+# pg_extension (superusuario deste cluster descartavel) basta e nao toca no Postgres
+# do sistema; o schema `cron` de verdade e' criado pelo stub.
+psql_ <<'SQL'
+insert into pg_catalog.pg_extension (oid, extname, extowner, extnamespace, extrelocatable, extversion)
+select (select coalesce(max(oid), 16000) + 1 from pg_catalog.pg_extension), 'pg_cron',
+       (select oid from pg_catalog.pg_roles where rolname = current_user),
+       (select oid from pg_catalog.pg_namespace where nspname = 'pg_catalog'), false, '1.0'
+where not exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron');
+SQL
+
+KIT="$RAIZ/supabase/migrations/20261211160000_promo_eventos.sql"
+MODELO="$RAIZ/supabase/migrations/20261221100000_promo_tarefas_modelo.sql"
+MIG="$RAIZ/supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
+DIR="$RAIZ/supabase/tests/sql"
+
+echo "== stub do Supply"
+psql_ -c "create schema if not exists cron"
+psql_ -f "$DIR/e076_tarefas_compras.stub.sql"
+echo "== kit de eventos"
+psql_ -f "$KIT"
+echo "== modelo de tarefas"
+psql_ -f "$MODELO"
+echo "== E076 (1a aplicacao)"
+psql_ -f "$MIG"
+echo "== aceites"
+psql_ -f "$DIR/e076_tarefas_compras.test.sql"
+echo "== E076 reaplicada (idempotencia)"
+psql_ -f "$MIG"
+psql_ -c "select case when (select count(*) from public.regras_tarefa where codigo like 'R-%') = 4
+                           and (select count(*) from public.tarefa_quadros where sistema = 'supply') = 1
+                      then 'ok' else 'ERRO: reaplicacao duplicou quadro/regras' end" > /dev/null
+echo "OK e076_tarefas_compras"
