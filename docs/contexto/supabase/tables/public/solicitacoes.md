@@ -54,6 +54,9 @@
 | 36 | `champions_pedido_id` | `uuid` | sim |  |  | Champions orders.id. Viaja ate compra.emitida (ids.champions_pedido_id) e triagem.ok. |
 | 37 | `champions_item_id` | `uuid` | sim |  |  | Champions order_items.id (o mesmo valor do external_ref quando a origem e o Champions). |
 | 38 | `produto_sku` | `text` | sim |  |  | SKU do Promo Gifts V4 (produto ou variante) vindo do pedido (payload.produto_sku do receive-os-sync). Sai em compra.emitida como dados.itens[].sku. Null = nao veio. |
+| 39 | `grupo_producao` | `text` | sim |  |  | Grupo de producao do item (MANUAL P18): pronta_entrega_liso \| fabricado_liso \| fabricado_personalizado \| gravacao_externa. Null = legado (solicitacao anterior a 21/12/2026) ou origem que ainda nao manda o grupo (Champions, RB-053). |
+| 40 | `grupo_material` | `text` | sim |  |  | Grupo de material do catalogo do Promo Gifts V4 (madeira, metais, tecidos, plastico flexivel/rigido, vidro, porcelana). Decide a sobra de +3% (vidro/porcelana) em vez de +2%. Null = nao veio. |
+| 41 | `quantidade_compra` | `integer` | sim |  |  | Quantidade a comprar = quantidade vendida + sobra de perdas (2%, ou 3% em vidro/porcelana, minimo 1 peca a mais quando ha gravacao). Calculada por tg_solicitacao_quantidade_compra; valor diferente da vendida significa quantidade fixada pelo comprador. |
 
 
 ## Constraints
@@ -64,11 +67,13 @@
 | solicitacoes_categoria_id_fkey | FOREIGN KEY | `FOREIGN KEY (categoria_id) REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | solicitacoes_cost_center_id_fkey | FOREIGN KEY | `FOREIGN KEY (cost_center_id) REFERENCES cost_centers(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | solicitacoes_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| solicitacoes_grupo_producao_check | CHECK | `CHECK (grupo_producao IS NULL OR (grupo_producao = ANY (ARRAY['pronta_entrega_liso'::text, 'fabricado_liso'::text, 'fabricado_personalizado'::text, 'gravacao_externa'::text])))` |  |  | sim |
 | solicitacoes_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | solicitacoes_origem_sistema_check | CHECK | `CHECK (origem_sistema IS NULL OR (origem_sistema = ANY (ARRAY['promo_design'::text, 'promo_champions'::text])))` |  |  | sim |
 | solicitacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | solicitacoes_prioridade_check | CHECK | `CHECK (prioridade = ANY (ARRAY['baixa'::text, 'media'::text, 'alta'::text, 'urgente'::text]))` |  |  | sim |
 | solicitacoes_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
+| solicitacoes_quantidade_compra_check | CHECK | `CHECK (quantidade_compra IS NULL OR quantidade_compra > 0)` |  |  | sim |
 | solicitacoes_solicitante_id_fkey | FOREIGN KEY | `FOREIGN KEY (solicitante_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | solicitacoes_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'em_cotacao'::text, 'aprovada'::text, 'rejeitada'::text, 'em_andamento'::text, 'concluida'::text, 'cancelada'::text]))` |  |  | sim |
 | solicitacoes_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
@@ -210,6 +215,7 @@
 | guard_solicitacao_exige_orcamento | BEFORE | INSERT OR UPDATE | ROW | enabled | public.guard_solicitacao_exige_orcamento |
 | trg_assign_numero_sequencial | BEFORE | INSERT | ROW | enabled | public.assign_numero_sequencial |
 | trg_auto_approve_low_value | BEFORE | INSERT | ROW | enabled | public.auto_approve_low_value_solicitacao |
+| trg_solicitacao_quantidade_compra | BEFORE | INSERT OR UPDATE | ROW | enabled | public.tg_solicitacao_quantidade_compra |
 | trg_update_budget_on_solicitacao | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.update_budget_on_solicitacao_change |
 | trg_update_solicitacoes_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | validate_solicitacao_status | BEFORE | UPDATE | ROW | enabled | public.validate_solicitacao_status_transition |

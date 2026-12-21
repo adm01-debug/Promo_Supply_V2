@@ -653,15 +653,15 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1797870584766,
+        "updated_at": 1797878581592,
         "verify_jwt": false,
-        "version": 105
+        "version": 107
       },
       {
         "created_at": 1785935914012,
@@ -713,27 +713,27 @@
       },
       {
         "created_at": 1797010584152,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-cadastros-singu/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1797875609757,
+        "updated_at": 1797878542005,
         "verify_jwt": false,
-        "version": 73
+        "version": 74
       },
       {
         "created_at": 1797026436469,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-produtos-gifts/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1797875612863,
+        "updated_at": 1797878542005,
         "verify_jwt": false,
-        "version": 56
+        "version": 57
       },
       {
         "created_at": 1794580657952,
@@ -18617,6 +18617,45 @@
         "type": "text"
       },
       {
+        "comment": "Grupo de producao do item (MANUAL P18): pronta_entrega_liso | fabricado_liso | fabricado_personalizado | gravacao_externa. Null = legado (solicitacao anterior a 21/12/2026) ou origem que ainda nao manda o grupo (Champions, RB-053).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "grupo_producao",
+        "nullable": true,
+        "position": 39,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "text"
+      },
+      {
+        "comment": "Grupo de material do catalogo do Promo Gifts V4 (madeira, metais, tecidos, plastico flexivel/rigido, vidro, porcelana). Decide a sobra de +3% (vidro/porcelana) em vez de +2%. Null = nao veio.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "grupo_material",
+        "nullable": true,
+        "position": 40,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "text"
+      },
+      {
+        "comment": "Quantidade a comprar = quantidade vendida + sobra de perdas (2%, ou 3% em vidro/porcelana, minimo 1 peca a mais quando ha gravacao). Calculada por tg_solicitacao_quantidade_compra; valor diferente da vendida significa quantidade fixada pelo comprador.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade_compra",
+        "nullable": true,
+        "position": 41,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "integer"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -36339,6 +36378,23 @@
       },
       {
         "columns": [
+          "grupo_producao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (grupo_producao IS NULL OR (grupo_producao = ANY (ARRAY['pronta_entrega_liso'::text, 'fabricado_liso'::text, 'fabricado_personalizado'::text, 'gravacao_externa'::text])))",
+        "name": "solicitacoes_grupo_producao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "organization_id"
         ],
         "deferrable": false,
@@ -36424,6 +36480,23 @@
         "schema": "public",
         "table": "solicitacoes",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "quantidade_compra"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (quantidade_compra IS NULL OR quantidade_compra > 0)",
+        "name": "solicitacoes_quantidade_compra_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -48171,6 +48244,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_grupo_material text, p_quantidade integer, p_grupo_producao text, p_tem_gravacao boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
+              "hits": 13
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.tg_solicitacao_quantidade_compra"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Quantidade a comprar a partir da vendida: +2% (perdas de gravacao) ou +3% quando o grupo de material e vidro/porcelana, arredondado para cima, no minimo 1 peca a mais quando ha gravacao (MANUAL P21/P22, DEC-08). Null quando a quantidade vendida nao e positiva.",
+        "config": null,
+        "definition": null,
+        "definition_sha": "3aaff6017e11b9bb",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "quantidade_a_comprar",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -53701,6 +53809,43 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.solicitacoes.trg_solicitacao_quantidade_compra"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "25b82fa1405b8edb",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tg_solicitacao_quantidade_compra",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -70428,6 +70573,12 @@
         "statements": 396,
         "statements_sha": "130b2bc2ca25783e",
         "version": "20261221100000"
+      },
+      {
+        "name": "grupo_producao_e_quantidade_compra",
+        "statements": 17,
+        "statements_sha": "1056a61cbaec7eba",
+        "version": "20261221130000"
       }
     ],
     "policies": [
@@ -80367,6 +80518,17 @@
         "function": "public.auto_approve_low_value_solicitacao",
         "level": "ROW",
         "name": "trg_auto_approve_low_value",
+        "schema": "public",
+        "status": "enabled",
+        "table": "solicitacoes",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_solicitacao_quantidade_compra BEFORE INSERT OR UPDATE OF quantidade, grupo_material, grupo_producao, quantidade_compra ON solicitacoes FOR EACH ROW EXECUTE FUNCTION tg_solicitacao_quantidade_compra()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.tg_solicitacao_quantidade_compra",
+        "level": "ROW",
+        "name": "trg_solicitacao_quantidade_compra",
         "schema": "public",
         "status": "enabled",
         "table": "solicitacoes",

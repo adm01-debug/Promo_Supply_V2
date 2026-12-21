@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 20:49 UTC
+
+- **colunas** adicionado (3): `public.solicitacoes.grupo_material`, `public.solicitacoes.grupo_producao`, `public.solicitacoes.quantidade_compra`
+- **constraints** adicionado (2): `public.solicitacoes.solicitacoes_grupo_producao_check`, `public.solicitacoes.solicitacoes_quantidade_compra_check`
+- **edge functions** alterado (3): `receive-os-sync`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`
+- **functions** adicionado (2): `public.quantidade_a_comprar(p_grupo_material text, p_quantidade integer, p_grupo_producao text, p_tem_gravacao boolean)`, `public.tg_solicitacao_quantidade_compra()`
+- **migrations** adicionado (1): `20261221130000_grupo_producao_e_quantidade_compra`
+- **triggers** adicionado (1): `public.solicitacoes.trg_solicitacao_quantidade_compra`
+
 ## 2026-12-21 18:36 UTC
 
 - **edge functions** alterado (6): `dependency-health`, `external-db-bridge`, `run-audit`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `system-simulation`

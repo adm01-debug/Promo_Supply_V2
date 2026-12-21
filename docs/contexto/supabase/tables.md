@@ -108,7 +108,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.security_logs](tables/public/security_logs.md) | table | sim | 2 | 9 | não |  |
 | [public.signature_records](tables/public/signature_records.md) | table | sim | 2 | 11 | não |  |
 | [public.signature_requests](tables/public/signature_requests.md) | table | sim | 4 | 14 | não |  |
-| [public.solicitacoes](tables/public/solicitacoes.md) | table | sim | 9 | 38 | sim |  |
+| [public.solicitacoes](tables/public/solicitacoes.md) | table | sim | 9 | 41 | sim |  |
 | [public.sourcing_awards](tables/public/sourcing_awards.md) | table | sim | 3 | 13 | não |  |
 | [public.sourcing_event_criteria](tables/public/sourcing_event_criteria.md) | table | sim | 3 | 8 | não |  |
 | [public.sourcing_event_lots](tables/public/sourcing_event_lots.md) | table | sim | 3 | 12 | não |  |
