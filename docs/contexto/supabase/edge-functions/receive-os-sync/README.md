@@ -4,7 +4,7 @@
 |---|---|
 | nome | receive-os-sync |
 | status | ACTIVE |
-| versão | 101 |
+| versão | 103 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/receive-os-sync/index.ts |
 | import_map |  |
