@@ -37,9 +37,9 @@ Deno.serve(async (req) => {
     const validatedData = await validateBody(req, SupplierSuggestionContract, logger);
     const { productDescription, category, quantity, budget, purchaseHistory, suppliers } = validatedData;
 
-    const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
-    if (!OPENROUTER_API_KEY) {
-      throw new Error("OPENROUTER_API_KEY is not configured");
+    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
+    if (!DEEPSEEK_API_KEY) {
+      throw new Error("DEEPSEEK_API_KEY is not configured");
     }
 
     const systemPrompt = `Você é um assistente especialista em compras corporativas e gestão de fornecedores.
@@ -80,13 +80,13 @@ ${suppliers ? JSON.stringify(suppliers, null, 2) : "Nenhum fornecedor cadastrado
 
 Por favor, analise e forneça suas recomendações.`;
 
-    logger.info("Calling OpenRouter for supplier suggestions", { userId: user.id });
+    logger.info("Calling DeepSeek for supplier suggestions", { userId: user.id });
 
     const { response, usedFallback } = await callAIGatewayWithFallback(
       {
-        apiKey: OPENROUTER_API_KEY,
+        apiKey: DEEPSEEK_API_KEY,
         body: {
-          model: "google/gemini-2.5-flash",
+          model: "deepseek-flash",
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: userPrompt },

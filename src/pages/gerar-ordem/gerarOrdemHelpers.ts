@@ -58,7 +58,7 @@ Gostaríamos de confirmar o pedido abaixo:
 📦 *Produto:* ${solicitacao.produto}
 📊 *Quantidade:* ${solicitacao.quantidadeReal} unidades
 💰 *Valor Unitário:* ${formatCurrency(solicitacao.valorUnitario)}
-${frete > 0 ? `🚚 *Frete:* ${formatCurrency(frete)}` : '🚚 *Frete:* Grátis'}
+${frete > 0 ? `🚚 *Frete:* ${formatCurrency(frete)}` : '🚚 *Frete:* por nossa conta (iremos coletar)'}
 ${desconto > 0 ? `🎁 *Desconto:* ${formatCurrency(desconto)}` : ''}
 💵 *TOTAL:* ${formatCurrency(total)}
 
@@ -152,7 +152,7 @@ DADOS DO PEDIDO:
 VALORES:
 • Valor Unitário: ${formatCurrency(solicitacao.valorUnitario)}
 • Subtotal: ${formatCurrency(subtotal)}
-• Frete: ${frete > 0 ? formatCurrency(frete) : 'Grátis'}
+• Frete: ${frete > 0 ? formatCurrency(frete) : 'por nossa conta (iremos coletar)'}
 ${desconto > 0 ? `• Desconto: ${formatCurrency(desconto)}` : ''}
 • Total: ${formatCurrency(total)}
 

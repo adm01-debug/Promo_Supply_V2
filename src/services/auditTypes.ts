@@ -48,4 +48,13 @@ export interface AuditLog {
   ip_address: string | null;
   user_agent: string | null;
   created_at: string;
+  // `types.ts` e gerado do banco: qualquer coluna nova aparece la e tem que aparecer
+  // aqui, senao a tela de Auditoria deixa de compilar quando o types-sync roda.
+  // Opcionais porque o select da tela pode nao pedir a coluna.
+  organization_id?: string | null;
+  tenant_id?: string | null;
+  sequencia?: number | null;
+  hash_anterior?: string | null;
+  registro_hash?: string | null;
+  audit_log_conteudo_canonico?: string | null;
 }

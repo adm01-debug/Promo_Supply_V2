@@ -142,6 +142,35 @@ describe('adaptToLegacyFormat', () => {
     expect(result.quantidadeReal).toBe(102);
   });
 
+  it('usa a quantidade a comprar calculada no banco, sem refazer a conta', () => {
+    const result = adaptToLegacyFormat(
+      makeSolicitacao({ quantidade: 100, quantidade_compra: 103, grupo_material: 'vidro' }),
+    );
+    expect(result.quantidadeReal).toBe(103);
+  });
+
+  it('sem valor do banco, a tela aplica +3% em vidro e porcelana', () => {
+    expect(adaptToLegacyFormat(makeSolicitacao({ quantidade: 100, grupo_material: 'Vidro' })).quantidadeReal).toBe(103);
+    expect(adaptToLegacyFormat(makeSolicitacao({ quantidade: 100, grupo_material: 'porcelana' })).quantidadeReal).toBe(103);
+    expect(adaptToLegacyFormat(makeSolicitacao({ quantidade: 100, grupo_material: 'madeira' })).quantidadeReal).toBe(102);
+  });
+
+  it('grupo de producao do banco decide o rotulo, antes do tipo legado', () => {
+    const casos: [string, string][] = [
+      ['pronta_entrega_liso', 'PE_LISO'],
+      ['fabricado_liso', 'FAB_LISO'],
+      ['fabricado_personalizado', 'FAB_PERSONALIZADO'],
+      ['gravacao_externa', 'GRAVACAO_EXTERNA'],
+    ];
+    for (const [grupo, esperado] of casos) {
+      expect(adaptToLegacyFormat(makeSolicitacao({ tipo: 'material', grupo_producao: grupo as never })).tipo).toBe(esperado);
+    }
+  });
+
+  it('sem grupo de producao cai no tipo antigo (linhas legadas e Champions de hoje)', () => {
+    expect(adaptToLegacyFormat(makeSolicitacao({ tipo: 'servico', grupo_producao: null })).tipo).toBe('FAB_LISO');
+  });
+
   it('maps tipo material to PE_LISO', () => {
     const result = adaptToLegacyFormat(makeSolicitacao({ tipo: 'material' }));
     expect(result.tipo).toBe('PE_LISO');

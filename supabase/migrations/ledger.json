@@ -2719,6 +2719,11 @@
       "sha256": "c03a2205d3318a074b33b241de7a6437c198c34b24e2ca4c89d40351e6114037"
     },
     {
+      "arquivo": "20261221130000_grupo_producao_e_quantidade_compra.sql",
+      "aplicada_em": "2026-12-21T15:41:11-03:00",
+      "sha256": "dee706c1df1172fb279dc1d87553bc0ff3476a284e739eda12a59a0167f8a1e1"
+    },
+    {
       "arquivo": "20261222120000_promo_tarefas_supply_compras.sql",
       "aplicada_em": null,
       "sha256": null

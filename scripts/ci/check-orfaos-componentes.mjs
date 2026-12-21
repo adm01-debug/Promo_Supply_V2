@@ -20,6 +20,11 @@ export const BASELINE = 'docs/qa/baseline-orfaos-componentes.json';
 
 const EXTENSOES = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs']);
 const IGNORAR = new Set(['node_modules', 'dist', 'build', 'coverage', '.git']);
+// `src/vendor/` e codigo de outro repositorio copiado por SHA (`.promo-tarefas.lock`): a
+// ligacao dele ao host e conferida pelo check-promo-tarefas, e componentes de celula do
+// vendor so ganham importador quando o host usa aquele pedaco. Tratar o vendor como `src/`
+// reprovava celula exportada e ja testada como se fosse orfao do produto.
+const VENDOR = 'src/vendor/';
 
 const normalizar = (p) => p.split(sep).join('/');
 
@@ -33,6 +38,12 @@ export function varrer(raiz, sub = 'src', acc = []) {
   for (const e of entradas) {
     if (IGNORAR.has(e.name)) continue;
     const rel = `${sub}/${e.name}`;
+    // Vendor entra na varredura como diretorio: nao e `src/` do produto, mas conta como um
+    // diretorio a menos que os links quebrados (`.../diretorio/`) procuram.
+    if (`${rel}/`.startsWith(VENDOR)) {
+      acc.push(`${rel}/`);
+      continue;
+    }
     if (e.isDirectory()) varrer(raiz, rel, acc);
     else if (e.isFile()) acc.push(rel);
   }

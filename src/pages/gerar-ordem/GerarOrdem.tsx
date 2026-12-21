@@ -40,6 +40,7 @@ import { buildZappConversaUrl } from "@/lib/zappWeb";
 import { generateOrderPDF } from "@/lib/pdfGenerator";
 import { LegacyFornecedor } from "@/types/legacyTypes";
 import { useAuth } from "@/features/auth";
+import { quantidadeAComprarNaTela } from "@/pages/solicitacoes/solicitacoesHelpers";
 
 const GerarOrdem = () => {
   const { user, tenantId, selectedEmpresaId } = useAuth();
@@ -186,6 +187,20 @@ const GerarOrdem = () => {
       resolverCotacaoVencedora(cotacoes, cotacaoId);
 
     const quantidadeCotacao = Number(selectedCotacao?.quantidade ?? 0) || Number(solicitacaoData?.quantidade ?? 0);
+    // A ordem de compra sai com a quantidade A COMPRAR (vendida + sobra de
+    // perdas: 2% ou 3% em vidro/porcelana, MANUAL P21/P22). O banco calcula em
+    // `solicitacoes.quantidade_compra`; sem ela (linha antiga), a mesma conta
+    // feita aqui. A quantidade vendida continua na solicitacao, para conferir.
+    // `quantidade_compra` e `grupo_material` nascem na migration
+    // 20261221130000 e ainda nao aparecem no tipo gerado do select.
+    const dadosCompra = solicitacaoData as
+      | { quantidade_compra?: number | null; grupo_material?: string | null }
+      | null;
+    const quantidadeCompra = Number(dadosCompra?.quantidade_compra ?? 0)
+      || quantidadeAComprarNaTela(
+        Number(solicitacaoData?.quantidade ?? 0) || quantidadeCotacao,
+        dadosCompra?.grupo_material ?? null,
+      );
     // O preco vem da cotacao vencedora. O valor estimado da solicitacao e' chute
     // do solicitante, nao preco negociado, e servia apenas de fallback.
     const valorUnitario = Number(selectedCotacao?.valor_unitario ?? 0)
@@ -196,7 +211,7 @@ const GerarOrdem = () => {
     id: solicitacaoData?.id || 'N/A',
     produto: solicitacaoData?.descricao || 'Produto',
       quantidade: quantidadeCotacao,
-      quantidadeReal: quantidadeCotacao,
+      quantidadeReal: quantidadeCompra,
     tipo: 'produto',
     empresa: 'Promo Supply',
     vendedor: '',
@@ -494,8 +509,8 @@ const GerarOrdem = () => {
                 <div>
                   <p className="text-xs text-muted-foreground">Quantidade</p>
                   <p className="font-medium text-foreground">
-                    {solicitacao.quantidade} un 
-                    <span className="text-xs text-muted-foreground ml-1">(+2% = {solicitacao.quantidadeReal})</span>
+                    {solicitacao.quantidade} un
+                    <span className="text-xs text-muted-foreground ml-1">(comprar {solicitacao.quantidadeReal} un)</span>
                   </p>
                 </div>
                 <div>

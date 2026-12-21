@@ -23,6 +23,7 @@ const tipoConfig: Record<string, { label: string }> = {
   PE_LISO: { label: 'Pronta Entrega Liso' },
   FAB_LISO: { label: 'Fabricação Liso' },
   FAB_PERSONALIZADO: { label: 'Fabricação Personalizado' },
+  GRAVACAO_EXTERNA: { label: 'Gravação Externa' },
 };
 
 interface SolicitacaoReviewStepProps {

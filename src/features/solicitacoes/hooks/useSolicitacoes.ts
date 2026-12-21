@@ -23,7 +23,29 @@ export type CostCenter = Database['public']['Tables']['cost_centers']['Row'] & {
   manager?: { full_name: string | null } | null;
 };
 
-export type Solicitacao = Database['public']['Tables']['solicitacoes']['Row'] & {
+/**
+ * Grupo de producao do item (MANUAL P18). Valores iguais ao CHECK de
+ * `solicitacoes.grupo_producao` (migration `20261221130000`).
+ */
+export type GrupoProducao =
+  | 'pronta_entrega_liso'
+  | 'fabricado_liso'
+  | 'fabricado_personalizado'
+  | 'gravacao_externa';
+
+/**
+ * Colunas novas da migration `20261221130000`. Ficam aqui, e nao em
+ * `types.ts` (gerado pelo types-sync), para a UI compilar antes de a migration
+ * chegar em producao -- o select so as pede quando ela existir.
+ */
+export type ColunasGrupoProducao = {
+  grupo_producao?: GrupoProducao | null;
+  grupo_material?: string | null;
+  quantidade_compra?: number | null;
+};
+
+export type Solicitacao = Database['public']['Tables']['solicitacoes']['Row'] &
+  ColunasGrupoProducao & {
   fornecedor?: { razao_social: string; nome_fantasia: string | null; } | null;
   categoria?: { nome: string; } | null;
   organization?: { name: string; } | null;
@@ -32,6 +54,39 @@ export type Solicitacao = Database['public']['Tables']['solicitacoes']['Row'] & 
 
 // Using types from schema
 export type { CreateSolicitacaoInput };
+
+/**
+ * Colunas lidas pela lista. O `SEM_GRUPO` e o mesmo recorte sem as colunas da
+ * migration `20261221130000`; serve de rede quando o front sobe antes dela.
+ */
+const CAMPOS_SOLICITACAO = `
+      id, numero, titulo, descricao, tipo, status, prioridade,
+      valor_estimado, quantidade, unidade, data_necessidade,
+      triagem_motivo,
+      origem_sistema, external_ref, champions_pedido_id, champions_item_id, produto_sku,
+      departamento, centro_custo, cost_center_id, categoria_id, fornecedor_id,
+      justificativa, solicitante_id, aprovador_id, organization_id, tenant_id,
+      created_at, updated_at,
+      fornecedor:fornecedores(razao_social, nome_fantasia),
+      categoria:categorias(nome),
+      cost_center:cost_centers(name, code)
+`;
+
+const SELECT_SOLICITACOES = CAMPOS_SOLICITACAO.replace(
+  'departamento,',
+  'grupo_producao, grupo_material, quantidade_compra,\n      departamento,',
+);
+
+const SELECT_SOLICITACOES_SEM_GRUPO = CAMPOS_SOLICITACAO;
+
+/**
+ * PostgREST responde 42703 (coluna inexistente) ou PGRST204 (schema cache
+ * desatualizado) quando a coluna ainda nao chegou ao banco.
+ */
+export function colunaAusente(error: { code?: string; message?: string }): boolean {
+  return (error.code === '42703' || error.code === 'PGRST204') &&
+    /grupo_producao|grupo_material|quantidade_compra/.test(error.message ?? '');
+}
 
 export interface SolicitacaoFilters {
   /**
@@ -132,44 +187,44 @@ export async function fetchSolicitacoesData(userId: string | undefined, organiza
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
 
-  let query = supabase
-    .from('solicitacoes')
-    .select(`
-      id, numero, titulo, descricao, tipo, status, prioridade,
-      valor_estimado, quantidade, unidade, data_necessidade,
-      triagem_motivo,
-      origem_sistema, external_ref, champions_pedido_id, champions_item_id, produto_sku,
-      departamento, centro_custo, cost_center_id, categoria_id, fornecedor_id,
-      justificativa, solicitante_id, aprovador_id, organization_id, tenant_id,
-      created_at, updated_at,
-      fornecedor:fornecedores(razao_social, nome_fantasia),
-      categoria:categorias(nome),
-      cost_center:cost_centers(name, code)
-    `, { count: 'exact' })
-    .order('created_at', { ascending: false })
-    .eq('organization_id', organizationId)
-    .range(from, to);
+  const montar = (colunas: string) => {
+    let query = supabase
+      .from('solicitacoes')
+      .select(colunas, { count: 'exact' })
+      .order('created_at', { ascending: false })
+      .eq('organization_id', organizationId)
+      .range(from, to);
 
-  if (filters?.id) query = query.eq('id', filters.id);
-  if (filters?.status && filters.status !== 'todas') query = query.eq('status', filters.status);
-  if (filters?.tipo && filters.tipo !== 'todos') query = query.eq('tipo', filters.tipo);
-  if (filters?.prioridade && filters.prioridade !== 'todas') query = query.eq('prioridade', filters.prioridade);
-  if (filters?.solicitanteId) query = query.eq('solicitante_id', filters.solicitanteId);
-  if (filters?.search) {
-    const s = escapeIlike(filters.search);
-      // `departamento` e' o "empresa" do formato legado exibido na tela: sem ele
-      // aqui, a busca por empresa passava a ser feita em JS sobre a pagina e
-      // escondia os registros das demais paginas.
-      query = query.or(`titulo.ilike.%${s}%,numero.ilike.%${s}%,descricao.ilike.%${s}%,departamento.ilike.%${s}%`);
+    if (filters?.id) query = query.eq('id', filters.id);
+    if (filters?.status && filters.status !== 'todas') query = query.eq('status', filters.status);
+    if (filters?.tipo && filters.tipo !== 'todos') query = query.eq('tipo', filters.tipo);
+    if (filters?.prioridade && filters.prioridade !== 'todas') query = query.eq('prioridade', filters.prioridade);
+    if (filters?.solicitanteId) query = query.eq('solicitante_id', filters.solicitanteId);
+    if (filters?.search) {
+      const s = escapeIlike(filters.search);
+        // `departamento` e' o "empresa" do formato legado exibido na tela: sem ele
+        // aqui, a busca por empresa passava a ser feita em JS sobre a pagina e
+        // escondia os registros das demais paginas.
+        query = query.or(`titulo.ilike.%${s}%,numero.ilike.%${s}%,descricao.ilike.%${s}%,departamento.ilike.%${s}%`);
+    }
+    if (filters?.dateFrom) query = query.gte('data_necessidade', filters.dateFrom);
+    if (filters?.dateTo) query = query.lte('data_necessidade', filters.dateTo);
+    if (filters?.valorMin !== undefined) query = query.gte('valor_estimado', filters.valorMin);
+    if (filters?.valorMax !== undefined) query = query.lte('valor_estimado', filters.valorMax);
+    if (filters?.empresaIds) query = query.in('tenant_id', filters.empresaIds);
+    if (filters?.triagem) query = query.eq('triagem_motivo', filters.triagem);
+
+    return query;
+  };
+
+  let { data, error, count } = await montar(SELECT_SOLICITACOES);
+  // A migration do grupo de producao (`20261221130000`) vai pelo caminho da
+  // PR e o front pelo deploy automatico: entre um e outro a coluna nao existe
+  // e o select inteiro falharia (lista de solicitacoes em branco). Nesse caso
+  // pede de novo sem as colunas novas e a tela volta ao comportamento anterior.
+  if (error && colunaAusente(error)) {
+    ({ data, error, count } = await montar(SELECT_SOLICITACOES_SEM_GRUPO));
   }
-  if (filters?.dateFrom) query = query.gte('data_necessidade', filters.dateFrom);
-  if (filters?.dateTo) query = query.lte('data_necessidade', filters.dateTo);
-  if (filters?.valorMin !== undefined) query = query.gte('valor_estimado', filters.valorMin);
-  if (filters?.valorMax !== undefined) query = query.lte('valor_estimado', filters.valorMax);
-  if (filters?.empresaIds) query = query.in('tenant_id', filters.empresaIds);
-  if (filters?.triagem) query = query.eq('triagem_motivo', filters.triagem);
-
-  const { data, error, count } = await query;
   if (error) throw error;
   return { data: (data as unknown as Solicitacao[]) || [], totalCount: count || 0 };
 }

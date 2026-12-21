@@ -329,7 +329,18 @@ export const SolicitacaoCard = ({
             )}
 
             <div className="flex flex-wrap items-center gap-4 text-[10px] font-black uppercase tracking-widest text-zinc-500">
-              <span className="text-zinc-300">{solicitacao.quantidade} UNITS</span>
+              <span className="text-zinc-300">
+                {solicitacao.quantidade} UNITS
+                {solicitacao.quantidadeReal !== solicitacao.quantidade && (
+                  <span
+                    className="ml-1 text-zinc-500"
+                    title="Quantidade a comprar: inclui a sobra para perda de producao (2% ou 3% em vidro/porcelana)"
+                    data-testid={`solicitacao-comprar-${solicitacao.id}`}
+                  >
+                    · COMPRAR {solicitacao.quantidadeReal}
+                  </span>
+                )}
+              </span>
               <Badge variant="outline" className="text-[9px] border-white/10 text-zinc-400">{getTipoLabel(solicitacao.tipo)}</Badge>
               <Badge
                 variant="outline"

@@ -341,6 +341,20 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
         PE_LISO: 'material',
         FAB_LISO: 'material',
         FAB_PERSONALIZADO: 'servico',
+        // Gravacao externa (DD-44) e servico: o produto vem de terceiro e o
+        // Supply so compra a gravacao. O caminho real vai em grupo_producao.
+        GRAVACAO_EXTERNA: 'servico',
+      };
+
+      // Grupo de producao do MANUAL P18: e o que a tela de compras usa para
+      // decidir o caminho. Antes o caminho existia so no rotulo e o banco
+      // recebia `material`/`servico`, o que jogava gravacao externa e
+      // fabricado personalizado em "PE LISO".
+      const grupoProducaoMap: Record<string, string> = {
+        PE_LISO: 'pronta_entrega_liso',
+        FAB_LISO: 'fabricado_liso',
+        FAB_PERSONALIZADO: 'fabricado_personalizado',
+        GRAVACAO_EXTERNA: 'gravacao_externa',
       };
 
       const prioridadeMap: Record<string, string> = {
@@ -350,7 +364,12 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
         urgente: 'urgente',
       };
 
-      const { data, error } = await supabase
+      const grupoProducao = grupoProducaoMap[formData.tipo] ?? null;
+      const comGrupo = !!grupoProducao;
+
+      // `grupo_producao` nasce na migration 20261221130000 e ainda nao esta no
+      // types.ts gerado; o cast entrega o objeto como o PostgREST aceita.
+      const montarInsert = (incluirGrupo: boolean) => supabase
         .from('solicitacoes')
         .insert({
           numero,
@@ -371,9 +390,25 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
           tenant_id: organizationId,
           pim_product_id: formData.pimProductId || null,
           pim_variant_id: formData.pimVariantId || null,
-        })
+          ...(incluirGrupo && grupoProducao ? { grupo_producao: grupoProducao } : {}),
+        } as never)
         .select('id, numero')
         .single();
+
+      let { data, error } = await montarInsert(comGrupo);
+
+      // A migration do grupo de producao vai pela PR; o front pelo deploy
+      // automatico. Se ela ainda nao chegou, a solicitacao nasce sem o grupo
+      // (como antes) em vez de o usuario perder o preenchimento do formulario.
+      if (
+        comGrupo && error &&
+        (error.code === '42703' || error.code === 'PGRST204') &&
+        /grupo_producao/.test(error.message ?? '')
+      ) {
+        const retry = await montarInsert(false);
+        data = retry.data;
+        error = retry.error;
+      }
 
       if (error) throw error;
 
@@ -404,7 +439,7 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
         falhasDeAnexo.push(...anexosDaSolicitacao.map((file) => file.name));
       }
 
-      toast.success(`Solicitação ${data.numero} criada com sucesso!`, {
+      toast.success(`Solicitação ${data?.numero ?? numero} criada com sucesso!`, {
         description: `${sanitizedTitulo} - ${formData.quantidade} un. | ${formatCurrency(formData.valorEstimado)}`,
       });
 

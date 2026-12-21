@@ -61,6 +61,7 @@ const tipoConfig = {
   PE_LISO: { label: 'Pronta Entrega Liso', description: 'Produto em estoque, sem personalização' },
   FAB_LISO: { label: 'Fabricação Liso', description: 'Fabricação sob demanda, sem personalização' },
   FAB_PERSONALIZADO: { label: 'Fabricação Personalizado', description: 'Fabricação com arte personalizada' },
+  GRAVACAO_EXTERNA: { label: 'Gravação Externa', description: 'Gravação feita por gravadora parceira (DD-44)' },
 };
 
 interface StepProps {
