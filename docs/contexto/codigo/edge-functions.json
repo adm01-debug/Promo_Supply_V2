@@ -736,7 +736,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 1,
-   "linhas": 313,
+   "linhas": 315,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1269,7 +1269,7 @@
    "nome": "run-audit",
    "entrada": "supabase/functions/run-audit/index.ts",
    "arquivos": 2,
-   "linhas": 232,
+   "linhas": 235,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1418,7 +1418,7 @@
    "nome": "sincronizar-cadastros-singu",
    "entrada": "supabase/functions/sincronizar-cadastros-singu/index.ts",
    "arquivos": 2,
-   "linhas": 965,
+   "linhas": 992,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1461,7 +1461,7 @@
    "nome": "sincronizar-produtos-gifts",
    "entrada": "supabase/functions/sincronizar-produtos-gifts/index.ts",
    "arquivos": 1,
-   "linhas": 523,
+   "linhas": 525,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1591,7 +1591,7 @@
    "nome": "system-simulation",
    "entrada": "supabase/functions/system-simulation/index.ts",
    "arquivos": 1,
-   "linhas": 124,
+   "linhas": 127,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

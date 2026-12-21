@@ -2853,9 +2853,9 @@
   {
    "arquivo": "src/lib/__tests__/cronEdgeBatimento.test.ts",
    "tipo": "unit",
-   "linhas": 89,
+   "linhas": 117,
    "testa": [],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/lib/__tests__/dbMapping.test.ts",

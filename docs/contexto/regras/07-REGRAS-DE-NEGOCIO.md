@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1820a1305e` · branch `main` · 2026-12-21 16:41 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `452cb75489` · branch `main` · 2026-12-21 17:59 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3550,7 +3550,7 @@ _nenhum item encontrado_
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `admin` | `supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql` |
 
-## K. Testes como especificação (6413 testes em 576 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6415 testes em 576 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3835,6 +3835,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/usePagamentos.escrita.test.tsx` | 7 | usePagamentos - escrita negada pelo RLS nao vira sucesso · updatePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso · updatePagamento com a linha gravada continua retornando true · updatePagamento recusa transicao invalida sem tocar o banco … |
 | `src/hooks/__tests__/useRealtimeSubscription.channel.test.tsx` | 7 | useRealtimeSubscription (HK-02) · nao reinscreve o canal quando o consumidor repassa um array novo com o mesmo conteudo · reinscreve quando a lista de tabelas muda de verdade · useRealtimeSubscription - fallback de empresa (HK-11) … |
 | `src/hooks/__tests__/useWorkflowDLQ.banco.test.ts` | 7 | useWorkflowDLQ - persistencia no banco · mostra as pendencias que outra pessoa gravou no banco · grava a falha no banco com tenant e autor para outro navegador enxergar · troca o id provisorio pelo id do banco para o retry achar a linha … |
+| `src/lib/__tests__/cronEdgeBatimento.test.ts` | 7 | cron que chama edge grava batimento em cron_heartbeats · as tres sincronizacoes registram sucesso e erro em chamadas separadas · o despachante decide sucesso ou erro pela resposta, numa chamada so · nas duas copias de catalogo, rodada sem leitura conta como erro … |
 | `src/lib/__tests__/janelaAnalitica.test.ts` | 7 | inicioDaJanelaAnalitica (etapa 216) · a janela e de 12 meses · volta exatamente 12 meses · atravessa a virada do ano … |
 | `src/lib/__tests__/kraljic.test.ts` | 7 | montarEstrategia · monta o payload com a descricao aparada · descricao vazia vira null · recusa %s invalido … |
 | `src/lib/__tests__/storageFiles.test.ts` | 7 | storageFiles · monta o caminho {tenant}/{usuário}/... exigido pelas policies · aceita o caminho salvo (formato atual) · extrai o caminho da URL pública antiga do mesmo bucket … |
@@ -3853,7 +3854,6 @@ _nenhum item encontrado_
 | `src/pages/historico/__tests__/historicoColors.test.ts` | 7 | COLORS · is an array · has 5 color entries · every entry is a non-empty string … |
 | `src/pages/licitacoes/__tests__/licitacaoScore.test.ts` | 7 | licitacaoScore · score de preco: 100 no estimado, cai 1 ponto por 1% acima, nunca passa de 100 nem fica negativo · menor_preco ignora a nota tecnica · melhor_tecnica usa so a nota tecnica … |
 | `supabase/functions/_shared/cors-allowlist.test.ts` | 7 | sem ALLOWED_ORIGINS nenhuma origem remota recebe Allow-Origin · sem ALLOWED_ORIGINS o dev local continua passando · ALLOWED_ORIGINS exata: origem da lista passa, outra e bloqueada · curinga *.dominio casa subdominio e NAO casa sufixo sem o ponto … |
-| `supabase/functions/_shared/security.timing.test.ts` | 7 | timingSafeEqualStr: iguais, diferentes e comprimentos distintos · verifyCronSecret aceita so o CRON_SECRET exato · verifyCronSecret sem CRON_SECRET aceita a service role key exata · verifyCronSecret sem nenhum segredo configurado e fail-closed … |
 | … +276 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

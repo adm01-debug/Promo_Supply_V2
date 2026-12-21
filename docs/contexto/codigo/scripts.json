@@ -43,7 +43,7 @@
   {
    "arquivo": "scripts/automation.mjs",
    "descricao": null,
-   "linhas": 1170,
+   "linhas": 1174,
    "env": [
     "REPO_AUTOMATION_CHAINING"
    ],

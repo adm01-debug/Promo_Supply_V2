@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1820a1305ed43faaa6a7fda718931185b08f48e7` (2026-12-21T13:29:01-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `452cb75489e7e60f7c6941b0e23e1742649c0370` (2026-12-21T14:51:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2421 |
 | arquivos_codigo | 1489 |
-| linhas_codigo | 275925 |
+| linhas_codigo | 276003 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -365,11 +365,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
-- AGENTS.md (17)
+- AGENTS.md (15)
 - src/integrations/supabase/types.ts (13)
 - docs/qa/05-PROGRESSO.md (12)
+- supabase/functions/sincronizar-cadastros-singu/index.ts (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
-- supabase/functions/sincronizar-cadastros-singu/index.ts (11)
 - bun.lock (10)
 - docs/agentes/catalogo-e-fornecedores.md (10)
 - package-lock.json (10)
@@ -453,6 +453,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-21 `452cb75` fix: erros internos das edges, retry do Singu, types.ts e hook approved() (#1315)
+- 2026-12-21 `2c31de2` chore(db): sincronizar types.ts com o banco [auto] (#1310)
 - 2026-12-21 `1820a13` feat(compras): cotacao e OC ao fornecedor pelo Zapp (RB-073) (#1314)
 - 2026-12-21 `00bbe29` fix(compras): espelha telefone, e-mail e endereço do fornecedor do Singu (#1312)
 - 2026-12-21 `47ae678` feat(ia): funções de IA passam a usar o DeepSeek Flash (#1313)
@@ -466,8 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `b74abc0` ci(segredos): workflow para publicar PROMO_EVENTOS_ESTOKI (Supply -> Estoki) (#1296)
 - 2026-12-18 `14ebd01` fix(triagem): liberacao=total exige quantidade e reprovada consistentes (#1293)
 - 2026-12-18 `2d268d5` fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1295)
-- 2026-12-17 `299a3bb` fix(auth): tela de passkey para de avisar verificacao pendente (#1294)
-- 2026-12-17 `c42ce65` chore(recupera): registra os 8 commits de claude_juca07 já superados por main (#1292)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: erros internos das edges, retry do Singu, types.ts e hook approved() (#1315)",
+   "chore(db): sincronizar types.ts com o banco [auto] (#1310)",
    "feat(compras): cotacao e OC ao fornecedor pelo Zapp (RB-073) (#1314)",
    "fix(compras): espelha telefone, e-mail e endereço do fornecedor do Singu (#1312)",
-   "feat(ia): funções de IA passam a usar o DeepSeek Flash (#1313)",
-   "chore: inventario do estado real [auto] (#1308)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#1274)"
+   "feat(ia): funções de IA passam a usar o DeepSeek Flash (#1313)"
   ]
  },
  "pr_template": null,
