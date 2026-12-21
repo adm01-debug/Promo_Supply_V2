@@ -181,7 +181,25 @@ async function authenticate(db: SupabaseClient, logger: EdgeLogger): Promise<str
   const err = describeSpotError(json?.ErrorCode, json?.ErrorMessage);
   if (err) throw new HttpError(502, err.message);
   const token = String(json?.Token ?? "");
-  if (!token) throw new HttpError(502, "API SPOT não devolveu token de sessão");
+  // A SPOT recusa AuthenticateClient em rajada (ver 20261221) e responde sem
+  // Token. Sessao valida em `spot_sessions` ainda serve: e' a que os ciclos
+  // anteriores usaram.
+  if (!token) {
+    const { data: fallback } = await db
+      .from("spot_sessions")
+      .select("session_cookie")
+      .eq("is_valid", true)
+      .contains("metadata", { tag: SESSION_TAG })
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    const previous = fallback?.session_cookie as string | undefined;
+    if (previous) {
+      logger.warn("API SPOT nao devolveu token novo — seguindo com a sessao em cache");
+      return previous;
+    }
+    throw new HttpError(502, "API SPOT não devolveu token de sessão");
+  }
 
   await db.from("spot_sessions").update({ is_valid: false }).eq("is_valid", true)
     .contains("metadata", { tag: SESSION_TAG });
@@ -209,26 +227,12 @@ async function getToken(db: SupabaseClient, logger: EdgeLogger, forceNew = false
     const cached = data?.session_cookie as string | undefined;
     const age = data?.created_at ? Date.now() - new Date(data.created_at as string).getTime() : Infinity;
 
-    if (cached && age < SESSION_TTL_MS) {
-      const valid = await validateSession(cached);
-      if (valid) return cached;
-      logger.warn("Token SPOT em cache inválido — reautenticando");
-    }
+    if (cached && age < SESSION_TTL_MS) return cached;
+    if (cached) logger.warn("Token SPOT em cache vencido — reautenticando");
   }
   return authenticate(db, logger);
 }
 
-async function validateSession(token: string): Promise<boolean> {
-  try {
-    const res = await fetch(`${BASE_URL}/ValidateSession?token=${encodeURIComponent(token)}`, {
-      signal: AbortSignal.timeout(15_000),
-    });
-    const json = await res.json().catch(() => null);
-    return Number(json?.Status) === 1;
-  } catch {
-    return false;
-  }
-}
 
 /* ------------------------------------------------------------------ *
  * Chamada com guarda de quota + tratamento de erros oficiais
@@ -331,6 +335,7 @@ async function callSpot<T = Record<string, unknown>>(
   }
 
   let token = await getToken(db, logger);
+  let authFailures = 0;
 
   const execute = async (currentToken: string): Promise<T> => {
     const attemptStarted = Date.now();
@@ -374,7 +379,14 @@ async function callSpot<T = Record<string, unknown>>(
         } catch (error: unknown) {
           const spot = (error as { spot?: ReturnType<typeof describeSpotError> }).spot;
           if (spot?.reauth) {
-            token = await getToken(db, logger, true);
+            // O erro 22 e' recusa momentanea do lado da SPOT: o token esta bom
+            // (20261221). Por isso so troca a sessao se o MESMO token ja falhou
+            // duas vezes, e o retry seguinte repete com o token atual.
+            authFailures += 1;
+            if (authFailures >= 2) {
+              token = await getToken(db, logger, true);
+              authFailures = 0;
+            }
             // Reaproveita o retry do backoff exponencial em vez de reexecutar na
             // hora: a SPOT rejeita a chamada seguinte quando o token trocou ha
             // milissegundos, e a reautenticacao em rajada devolvia HTTP 502.
