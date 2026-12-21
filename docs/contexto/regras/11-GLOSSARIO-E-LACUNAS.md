@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `00bbe29933` · branch `main` · 2026-12-21 16:00 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1820a1305e` · branch `main` · 2026-12-21 16:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -304,10 +304,10 @@
 | `XbzTrendDirection` (TS) | unknown \| degrading \| stable \| improving |  | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
 | `AcaoOrcamento` (TS) | criado \| alterado \| removido \| desconhecida |  | `src/pages/compliance/budgetAudit.ts` |
 | `CAMPOS_VALOR` (TS) | 'valor_total', 'valor_comprometido', 'valor_utilizado' |  | `src/pages/compliance/budgetAudit.ts` |
+| `ModeloTransmissao` (TS) | disponibilidade \| preco_quantidade \| estoque_cores \| proposta_rapida \| lote_sequencia \| condicoes_pagamento \| gravacao |  | `src/pages/cotacao/transmissaoFornecedor.ts` |
 | `MotivoConciliacao` (TS) | vinculo-unico \| sem-candidato \| valor-em-outro-fornecedor \| ambiguo \| fornecedor-desconhecido |  | `src/pages/documentos/conciliacaoFiscal.ts` |
 | `ModoAoExistir` (TS) | atualizar \| ignorar |  | `src/pages/documentos/persistenciaFiscal.ts` |
-| `TIPOS_MANUAIS` (TS) | 'entrada', 'saida', 'ajuste' |  | `src/pages/estoque/movimentacaoEstoque.ts` |
-| … +30 linhas — lista completa em `context.json` | | | |
+| … +31 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

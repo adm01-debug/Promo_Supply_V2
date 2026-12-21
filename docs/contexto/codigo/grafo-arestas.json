@@ -947,6 +947,16 @@
    "src/components/ui/skeleton.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/compras/TransmissaoCotacaoDialog.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/lib/zappWeb.ts",
+   "src/pages/cotacao/transmissaoFornecedor.ts"
+  ],
   "src/components/compras/TrendAnalysisCharts.tsx": [
    "src/components/ui/card.tsx",
    "src/lib/utils.ts"
@@ -3513,6 +3523,7 @@
    "src/components/compras/RankingCotacoes.tsx",
    "src/components/compras/StrategicQuoteTable.tsx",
    "src/components/compras/SupplierEcosystemSection.tsx",
+   "src/components/compras/TransmissaoCotacaoDialog.tsx",
    "src/components/compras/VisualComparadorCotacoes.tsx",
    "src/components/onboarding/OnboardingTour.tsx",
    "src/components/organisms/ElitePageWrapper.tsx",
@@ -3531,11 +3542,13 @@
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/utils.ts",
+   "src/lib/zappWeb.ts",
    "src/pages/cotacao/CotacoesExpiradasPanel.tsx",
    "src/pages/cotacao/CotacoesRejeitadasPanel.tsx",
    "src/pages/cotacao/cotacaoHelpers.ts",
    "src/pages/cotacao/followUpManual.ts",
-   "src/pages/cotacao/moedaDaCotacao.ts"
+   "src/pages/cotacao/moedaDaCotacao.ts",
+   "src/pages/cotacao/transmissaoFornecedor.ts"
   ],
   "src/pages/cotacao/CotacoesExpiradasPanel.tsx": [
    "src/components/ui/badge.tsx",
@@ -3557,6 +3570,9 @@
    "src/lib/dbMapping.ts",
    "src/lib/utils.ts",
    "src/pages/cotacao/moedaDaCotacao.ts"
+  ],
+  "src/pages/cotacao/transmissaoFornecedor.ts": [
+   "src/lib/negotiationOutreach.ts"
   ],
   "src/pages/dashboard/ComprasDashboard.tsx": [
    "src/components/atoms/EliteButton.tsx",

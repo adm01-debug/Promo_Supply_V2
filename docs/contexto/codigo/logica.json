@@ -1190,9 +1190,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "lib",
+    "pages/cotacao",
     "pages/negociacao-ia"
    ],
    "coberto_por_testes": 1,
@@ -2078,9 +2079,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_modulos": [
+    "components/compras",
     "components/fornecedores",
+    "pages/cotacao",
     "pages/gerar-ordem",
     "pages/negociacao-ia"
    ],

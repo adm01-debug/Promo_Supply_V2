@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 834,
- "arestas": 3706,
+ "nos": 836,
+ "arestas": 3718,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 213
+   "importado_por": 214
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 209
+   "importado_por": 210
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -34,7 +34,7 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 99
+   "importado_por": 100
   },
   {
    "arquivo": "src/lib/logger.ts",
@@ -42,11 +42,11 @@
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 80
+   "importado_por": 81
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 75
+   "importado_por": 76
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -54,7 +54,7 @@
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 70
+   "importado_por": 71
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",

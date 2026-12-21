@@ -8,7 +8,7 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (227)",
+   "src/components (228)",
    "src/pages (111)",
    "src/features (33)"
   ],
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (507)",
+   "co-localizado (__tests__) (509)",
    "outro (69)",
    "co-localizado (*.test) (64)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (374)"
+  ".tsx (375)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(compras): cotacao e OC ao fornecedor pelo Zapp (RB-073) (#1314)",
    "fix(compras): espelha telefone, e-mail e endereço do fornecedor do Singu (#1312)",
    "feat(ia): funções de IA passam a usar o DeepSeek Flash (#1313)",
    "chore: inventario do estado real [auto] (#1308)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#1274)",
-   "chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)"
+   "chore(db): sincronizar types.ts com o banco [auto] (#1274)"
   ]
  },
  "pr_template": null,

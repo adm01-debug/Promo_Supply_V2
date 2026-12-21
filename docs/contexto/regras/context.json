@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "00bbe2993308e845fb510b3290e6d7a76f2c1371",
+  "sha": "1820a1305ed43faaa6a7fda718931185b08f48e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-21 16:00 UTC",
-  "files_total": 2418,
-  "code_files": 2206,
-  "code_lines": 357366,
+  "generated_at": "2026-12-21 16:41 UTC",
+  "files_total": 2422,
+  "code_files": 2210,
+  "code_lines": 358405,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "4c52e61add493245",
+ "facts_hash": "3d9d325b34c504a1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -300,9 +300,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 751,
+   ".ts": 753,
    ".sql": 720,
-   ".tsx": 652,
+   ".tsx": 654,
    ".mjs": 75,
    ".py": 5,
    ".js": 3
@@ -45779,7 +45779,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 429,
+  "components_count": 431,
   "hooks": [
    {
     "name": "useContacts",
@@ -47026,8 +47026,8 @@
   },
   {
    "module": "src/components",
-   "files": 389,
-   "lines": 67288,
+   "files": 391,
+   "lines": 67700,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -48163,8 +48163,8 @@
   },
   {
    "module": "src/pages",
-   "files": 345,
-   "lines": 68096,
+   "files": 347,
+   "lines": 68723,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -53931,6 +53931,11 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/compras/TransmissaoCotacaoDialog.tsx",
+    "field": "transmissao-uf",
+    "rules": "max"
+   },
+   {
     "file": "src/components/compras/approval/ApprovalDelegationModal.tsx",
     "field": "campo-approvaldelegationmodal-data-inicio",
     "rules": "type=date"
@@ -54526,6 +54531,11 @@
     "file": "src/pages/compliance/budgetAudit.ts",
     "name": "CAMPOS_VALOR",
     "values": "'valor_total', 'valor_comprometido', 'valor_utilizado'"
+   },
+   {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "name": "ModeloTransmissao",
+    "values": "disponibilidade | preco_quantidade | estoque_cores | proposta_rapida | lote_sequencia | condicoes_pagamento | gravacao"
    },
    {
     "file": "src/pages/documentos/conciliacaoFiscal.ts",
@@ -57049,6 +57059,10 @@
    {
     "file": "src/pages/configuracoes/ExtratoCentroCustoDialog.tsx",
     "msg": ">\n            Não foi possível carregar o extrato. Tente novamente.\n          </p>\n        ) : !data || data.length === 0 ? (\n          <p className="
+   },
+   {
+    "file": "src/pages/cotacao/Cotacao.tsx",
+    "msg": "${fornecedor.nome_fantasia || fornecedor.razao_social} esta sem telefone valido no cadastro; a cotacao nao pode ir pelo Zapp."
    },
    {
     "file": "src/pages/devolucoes/DevolucaoRastreioSection.tsx",
@@ -59641,6 +59655,22 @@
    {
     "file": "src/pages/cotacao/followUpManual.ts",
     "text": "criou notificacao e nao pode carimbar envio que nao aconteceu."
+   },
+   {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "text": "Prazo que o vendedor prometeu ao cliente, em texto (ex.: 10/01/2027). */"
+   },
+   {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "text": "* Corta o texto em `limite` caracteres respeitando linha e palavra, para o Zapp"
+   },
+   {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "text": "* Ranking \"mais rapido\": menor prazo declarado e, no empate, menor preco."
+   },
+   {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "text": "Sem proposta lancada nao ha prazo, entao o fornecedor fica no fim da lista"
    },
    {
     "file": "src/pages/documentos/DocumentosFiscais.tsx",
@@ -68730,6 +68760,11 @@
     "value": "\"—\""
    },
    {
+    "file": "src/components/compras/TransmissaoCotacaoDialog.tsx",
+    "name": "TODOS",
+    "value": "\"__todos__\""
+   },
+   {
     "file": "src/components/compras/kpiSeries.ts",
     "name": "DIAS_JANELA_PADRAO",
     "value": "90"
@@ -69413,6 +69448,21 @@
     "file": "src/pages/cotacao/moedaDaCotacao.ts",
     "name": "MOEDA_PADRAO",
     "value": "'BRL'"
+   },
+   {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "name": "TEXTO_MAX_TRANSMISSAO",
+    "value": "2000"
+   },
+   {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "name": "EMAIL_COMPRAS_PADRAO",
+    "value": "\"compras@promosupply.com.br\""
+   },
+   {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "name": "TEXTO_FRETE_COLETA",
+    "value": "\"por nossa conta (iremos coletar)\""
    },
    {
     "file": "src/pages/documentos/conciliacaoFiscal.ts",
@@ -74838,6 +74888,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/cotacao/Cotacao.tsx",
+    "field": "status",
+    "value": "ativo",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/cotacao/cotacaoHelpers.ts",
     "field": "status",
     "value": "encontrado",
@@ -78728,6 +78784,18 @@
     "body": "return statusCotacao === STATUS_COTACAO_REJEITADA;"
    },
    {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "name": "telefoneValido",
+    "params": "telefone?: string | null",
+    "body": ""
+   },
+   {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "name": "rankingMaisRapido",
+    "params": "propostas: readonly PropostaParaRanking[]",
+    "body": "const comPrazo = propostas.filter( (p) => Number.isFinite(Number(p.prazoDias)) && Number(p.prazoDias) > 0, ); comPrazo.sort((a, b) => { const prazo = Number(a.prazoDias) - Number(b.prazoDias); if (prazo !== 0) return prazo; const precoA = Number.isFinite(Number(a.precoUnitario)) ? Number(a.precoUnitario) : Number.POSITIVE_INFINITY; const precoB = Number.isFinite(Number(b.precoUnitario)) ? Number(b.precoUnitario) : Number.POSITIVE_INFINITY; return precoA - precoB; }); const posicao = new Map(comP …"
+   },
+   {
     "file": "src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx",
     "name": "validar",
     "params": "",
@@ -80688,6 +80756,14 @@
    {
     "file": "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx",
     "line": "* recebeu uma linha. Lidas direto, mostravam 100% do teto como disponivel."
+   },
+   {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "line": "const base = ultimaLinha > limite * 0.6 ? corte.slice(0, ultimaLinha) : corte;"
+   },
+   {
+    "file": "src/pages/cotacao/transmissaoFornecedor.ts",
+    "line": "const linhaFinal = ultimoEspaco > base.length * 0.9 ? base.slice(0, ultimoEspaco) : base;"
    },
    {
     "file": "src/pages/licitacoes/licitacaoScore.ts",
@@ -83226,6 +83302,26 @@
    {
     "file": "src/components/compras/__tests__/supplierRiskInput.test.ts",
     "name": "com entrega e nota nao avisa nada"
+   },
+   {
+    "file": "src/components/compras/__tests__/transmissaoCotacaoDialog.test.tsx",
+    "name": "TransmissaoCotacaoDialog (RB-073)"
+   },
+   {
+    "file": "src/components/compras/__tests__/transmissaoCotacaoDialog.test.tsx",
+    "name": "lista fornecedores e desabilita quem nao tem telefone"
+   },
+   {
+    "file": "src/components/compras/__tests__/transmissaoCotacaoDialog.test.tsx",
+    "name": "abre o Zapp com o texto da solicitacao no fornecedor escolhido"
+   },
+   {
+    "file": "src/components/compras/__tests__/transmissaoCotacaoDialog.test.tsx",
+    "name": "filtra por UF e avisa quando a lista fica vazia"
+   },
+   {
+    "file": "src/components/compras/__tests__/transmissaoCotacaoDialog.test.tsx",
+    "name": "marca quem ja cotou"
    },
    {
     "file": "src/components/compras/__tests__/visualComparadorParecer.test.tsx",
@@ -98544,6 +98640,98 @@
     "name": "lista vazia nao avisa nada"
    },
    {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "montarMensagemCotacao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "identifica a solicitacao, o item e a quantidade"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "cada um dos 6 modelos gera texto distinto"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "nao pede chave PIX em nenhum texto (A10)"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "condicoes de pagamento avisa que o frete e por nossa conta (RN-n8n-15)"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "usa a ficha de gravacao quando existe e forca o modelo de gravacao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "nao passa do limite do Zapp"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "limitarTexto"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "devolve o texto intacto abaixo do limite"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "corta na ultima linha antes do limite"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "modelosDisponiveis"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "esconde gravacao quando a solicitacao nao tem ficha"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "mostra gravacao quando ha tecnica"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "filtrarFornecedoresParaTransmissao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "sem filtro devolve todos"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "filtra por cidade sem acento/caixa"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "filtra por UF exata"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "filtra por segmento e por quem ja cotou"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "ordenarParaTransmissao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "quem ja cotou vem primeiro, depois ordem alfabetica"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "rankingMaisRapido"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "ordena por prazo e desempata pelo preco"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    "name": "quem nao respondeu fica no fim sem posicao"
+   },
+   {
     "file": "src/pages/dashboard/__tests__/ComprasDashboard.vencimento.test.tsx",
     "name": "ComprasDashboard — vencimento das urgências"
    },
@@ -99613,7 +99801,7 @@
    },
    {
     "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
-    "name": "shows Grátis when frete is 0"
+    "name": "diz que o frete e por nossa conta quando frete is 0 (RN-n8n-15)"
    },
    {
     "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
@@ -99657,6 +99845,10 @@
    },
    {
     "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+    "name": "diz que o frete e por nossa conta no e-mail quando frete is 0"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
     "name": "includes product name in corpo"
    },
    {
@@ -99665,7 +99857,7 @@
    },
    {
     "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
-    "name": "shows Grátis when frete is 0"
+    "name": "diz que o frete e por nossa conta quando frete is 0"
    },
    {
     "file": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
@@ -119052,6 +119244,7 @@
       "compara:src/components/compras/scorecard/supplierScorecardData.ts",
       "compara:src/hooks/useDevolucoes.ts",
       "compara:src/hooks/useExecutiveDashboardData.ts",
+      "compara:src/pages/cotacao/Cotacao.tsx",
       "compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx",
       "escreve:src/components/fornecedores/FornecedorMobileCard.tsx",
       "escreve:src/components/pagamentos/PagamentoDetailModal.tsx",
@@ -139038,7 +139231,7 @@
   },
   "src/components/compras/CotacaoManualModal.tsx": {
    "path": "src/components/compras/CotacaoManualModal.tsx",
-   "lines": 348,
+   "lines": 367,
    "exports": [
     "const CONDICAO_PAGAMENTO_ROTULOS",
     "interface ManualCotacaoData",
@@ -141291,6 +141484,26 @@
     "const SupplierScorecard"
    ]
   },
+  "src/components/compras/TransmissaoCotacaoDialog.tsx": {
+   "path": "src/components/compras/TransmissaoCotacaoDialog.tsx",
+   "lines": 291,
+   "exports": [
+    "interface TransmissaoCotacaoDialogProps",
+    "const TransmissaoCotacaoDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "transmissao-uf",
+     "rules": "max"
+    }
+   ],
+   "params": [
+    {
+     "name": "TODOS",
+     "value": "\"__todos__\""
+    }
+   ]
+  },
   "src/components/compras/TrendAnalysisCharts.tsx": {
    "path": "src/components/compras/TrendAnalysisCharts.tsx",
    "lines": 217,
@@ -142450,6 +142663,18 @@
     "sem pedidos e sem nota gera dois avisos",
     "pedidos sem nenhuma entrega avisa falta de pontualidade",
     "com entrega e nota nao avisa nada"
+   ]
+  },
+  "src/components/compras/__tests__/transmissaoCotacaoDialog.test.tsx": {
+   "path": "src/components/compras/__tests__/transmissaoCotacaoDialog.test.tsx",
+   "lines": 102,
+   "is_test": true,
+   "tests": [
+    "TransmissaoCotacaoDialog (RB-073)",
+    "lista fornecedores e desabilita quem nao tem telefone",
+    "abre o Zapp com o texto da solicitacao no fornecedor escolhido",
+    "filtra por UF e avisa quando a lista fica vazia",
+    "marca quem ja cotou"
    ]
   },
   "src/components/compras/__tests__/visualComparadorParecer.test.tsx": {
@@ -163972,7 +164197,7 @@
   },
   "src/pages/cotacao/Cotacao.tsx": {
    "path": "src/pages/cotacao/Cotacao.tsx",
-   "lines": 950,
+   "lines": 1015,
    "exports": [
     "interface ResumoFollowUpCotacao",
     "function resumoFollowUpDaCotacao"
@@ -163984,10 +164209,18 @@
     "/cotacao?id=",
     "/solicitacoes"
    ],
+   "errors": [
+    "${fornecedor.nome_fantasia || fornecedor.razao_social} esta sem telefone valido no cadastro; a cotacao nao pode ir pelo Zapp."
+   ],
    "status_values": [
     {
      "field": "status",
      "value": "expirada",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
      "kind": "compara"
     }
    ],
@@ -164204,6 +164437,75 @@
     }
    ]
   },
+  "src/pages/cotacao/transmissaoFornecedor.ts": {
+   "path": "src/pages/cotacao/transmissaoFornecedor.ts",
+   "lines": 398,
+   "exports": [
+    "const TEXTO_MAX_TRANSMISSAO",
+    "const telefoneValido",
+    "type ModeloTransmissao",
+    "interface OpcaoModelo",
+    "const MODELOS_TRANSMISSAO",
+    "interface FichaGravacao",
+    "interface DemandaParaCotacao",
+    "interface ContextoTransmissao",
+    "const limitarTexto",
+    "function montarMensagemCotacao",
+    "const TEXTO_FRETE_COLETA",
+    "const modelosDisponiveis",
+    "interface FornecedorTransmissao",
+    "interface FiltrosTransmissao",
+    "interface SituacaoFornecedorNaCotacao",
+    "const FILTROS_TRANSMISSAO_VAZIOS",
+    "function filtrarFornecedoresParaTransmissao",
+    "function ordenarParaTransmissao",
+    "interface PropostaParaRanking",
+    "interface LinhaRanking",
+    "function rankingMaisRapido"
+   ],
+   "enums": [
+    {
+     "name": "ModeloTransmissao",
+     "values": "disponibilidade | preco_quantidade | estoque_cores | proposta_rapida | lote_sequencia | condicoes_pagamento | gravacao"
+    }
+   ],
+   "params": [
+    {
+     "name": "TEXTO_MAX_TRANSMISSAO",
+     "value": "2000"
+    },
+    {
+     "name": "EMAIL_COMPRAS_PADRAO",
+     "value": "\"compras@promosupply.com.br\""
+    },
+    {
+     "name": "TEXTO_FRETE_COLETA",
+     "value": "\"por nossa conta (iremos coletar)\""
+    }
+   ],
+   "rule_comments": [
+    "Prazo que o vendedor prometeu ao cliente, em texto (ex.: 10/01/2027). */",
+    "* Corta o texto em `limite` caracteres respeitando linha e palavra, para o Zapp",
+    "* Ranking \"mais rapido\": menor prazo declarado e, no empate, menor preco.",
+    "Sem proposta lancada nao ha prazo, entao o fornecedor fica no fim da lista"
+   ],
+   "calc_fns": [
+    {
+     "name": "telefoneValido",
+     "params": "telefone?: string | null",
+     "body": ""
+    },
+    {
+     "name": "rankingMaisRapido",
+     "params": "propostas: readonly PropostaParaRanking[]",
+     "body": "const comPrazo = propostas.filter( (p) => Number.isFinite(Number(p.prazoDias)) && Number(p.prazoDias) > 0, ); comPrazo.sort((a, b) => { const prazo = Number(a.prazoDias) - Number(b.prazoDias); if (prazo !== 0) return prazo; const precoA = Number.isFinite(Number(a.precoUnitario)) ? Number(a.precoUnitario) : Number.POSITIVE_INFINITY; const precoB = Number.isFinite(Number(b.precoUnitario)) ? Number(b.precoUnitario) : Number.POSITIVE_INFINITY; return precoA - precoB; }); const posicao = new Map(comP …"
+    }
+   ],
+   "percents": [
+    "const base = ultimaLinha > limite * 0.6 ? corte.slice(0, ultimaLinha) : corte;",
+    "const linhaFinal = ultimoEspaco > base.length * 0.9 ? base.slice(0, ultimoEspaco) : base;"
+   ]
+  },
   "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx": {
    "path": "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx",
    "lines": 137,
@@ -164349,7 +164651,7 @@
   },
   "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx": {
    "path": "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
-   "lines": 152,
+   "lines": 154,
    "is_test": true,
    "rule_comments": [
     "`quantidade: solicitacao.quantidade`. Com oferta parcial (saldo/lote minimo)"
@@ -164494,6 +164796,36 @@
     "todas na mesma moeda estrangeira avisa sem falar em mistura",
     "mais de uma estrangeira sai em ordem alfabetica",
     "lista vazia nao avisa nada"
+   ]
+  },
+  "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts": {
+   "path": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+   "lines": 157,
+   "is_test": true,
+   "tests": [
+    "montarMensagemCotacao",
+    "identifica a solicitacao, o item e a quantidade",
+    "cada um dos 6 modelos gera texto distinto",
+    "nao pede chave PIX em nenhum texto (A10)",
+    "condicoes de pagamento avisa que o frete e por nossa conta (RN-n8n-15)",
+    "usa a ficha de gravacao quando existe e forca o modelo de gravacao",
+    "nao passa do limite do Zapp",
+    "limitarTexto",
+    "devolve o texto intacto abaixo do limite",
+    "corta na ultima linha antes do limite",
+    "modelosDisponiveis",
+    "esconde gravacao quando a solicitacao nao tem ficha",
+    "mostra gravacao quando ha tecnica",
+    "filtrarFornecedoresParaTransmissao",
+    "sem filtro devolve todos",
+    "filtra por cidade sem acento/caixa",
+    "filtra por UF exata",
+    "filtra por segmento e por quem ja cotou",
+    "ordenarParaTransmissao",
+    "quem ja cotou vem primeiro, depois ordem alfabetica",
+    "rankingMaisRapido",
+    "ordena por prazo e desempata pelo preco",
+    "quem nao respondeu fica no fim sem posicao"
    ]
   },
   "src/pages/dashboard/ComprasDashboard.tsx": {
@@ -166056,7 +166388,7 @@
   },
   "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts": {
    "path": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
-   "lines": 391,
+   "lines": 396,
    "is_test": true,
    "rule_comments": [
     "O cenario J4-13 de docs/qa/02-CENARIOS.md pede \"bloqueio: desconto nao pode",
@@ -166073,7 +166405,7 @@
     "falls back to razao_social when nome_fantasia is empty",
     "includes the product name",
     "includes the quantity",
-    "shows Grátis when frete is 0",
+    "diz que o frete e por nossa conta quando frete is 0 (RN-n8n-15)",
     "shows frete value when frete > 0",
     "includes discount line when desconto > 0",
     "omits discount line when desconto is 0",
@@ -166084,9 +166416,10 @@
     "returns an object with assunto and corpo",
     "includes order number in assunto",
     "includes product name in assunto",
+    "diz que o frete e por nossa conta no e-mail quando frete is 0",
     "includes product name in corpo",
     "includes quantity in corpo",
-    "shows Grátis when frete is 0",
+    "diz que o frete e por nossa conta quando frete is 0",
     "shows frete value when frete > 0",
     "includes desconto line when desconto > 0",
     "omits desconto line when 0",
@@ -183158,10 +183491,27 @@
   }
  },
  "git": {
-  "sha": "00bbe2993308e845fb510b3290e6d7a76f2c1371",
+  "sha": "1820a1305ed43faaa6a7fda718931185b08f48e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1820a13",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(compras): cotacao e OC ao fornecedor pelo Zapp (RB-073) (#1314)",
+    "files": [
+     "src/components/compras/CotacaoManualModal.tsx",
+     "src/components/compras/TransmissaoCotacaoDialog.tsx",
+     "src/components/compras/__tests__/transmissaoCotacaoDialog.test.tsx",
+     "src/pages/cotacao/Cotacao.tsx",
+     "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
+     "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+     "src/pages/cotacao/transmissaoFornecedor.ts",
+     "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
+     "src/pages/gerar-ordem/gerarOrdemHelpers.ts"
+    ]
+   },
    {
     "sha": "00bbe29",
     "date": "2026-12-21",
@@ -183536,22 +183886,13 @@
      "supabase/tests/sql/documento_qualificacao.stub.sql",
      "supabase/tests/sql/documento_qualificacao.test.sql"
     ]
-   },
-   {
-    "sha": "97871be",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(cron): as 4 edges de cron sem batimento passam a gravar em cron_heartbeats (#1278)",
-    "files": [
-     "src/lib/__tests__/cronEdgeBatimento.test.ts",
-     "supabase/functions/eventos-despachante/index.ts",
-     "supabase/functions/sincronizar-cadastros-singu/index.ts",
-     "supabase/functions/sincronizar-produtos-gifts/index.ts",
-     "supabase/functions/xbz-sync-pedidos/index.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/cotacao/Cotacao.tsx",
+    3
+   ],
    [
     "docs/ci/README.md",
     3
@@ -183559,10 +183900,6 @@
    [
     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
     3
-   ],
-   [
-    "supabase/functions/sincronizar-cadastros-singu/index.ts",
-    2
    ],
    [
     "src/features/pedidos/hooks/usePedidos.ts",
@@ -183589,10 +183926,6 @@
     2
    ],
    [
-    "src/pages/cotacao/Cotacao.tsx",
-    2
-   ],
-   [
     "src/pages/cotacao/cotacaoHelpers.ts",
     2
    ],
@@ -183613,23 +183946,27 @@
     2
    ],
    [
-    "docs/agentes/catalogo-e-fornecedores.md",
+    "src/components/compras/CotacaoManualModal.tsx",
     1
    ],
    [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "src/components/compras/TransmissaoCotacaoDialog.tsx",
     1
    ],
    [
-    "supabase/functions/sincronizar-cadastros-singu/contatos.test.ts",
+    "src/components/compras/__tests__/transmissaoCotacaoDialog.test.tsx",
     1
    ],
    [
-    "supabase/functions/sincronizar-cadastros-singu/contatos.ts",
+    "src/pages/cotacao/__tests__/cotacaoQuantidadeCotada.test.tsx",
     1
    ],
    [
-    "docs/agentes/deploy.md",
+    "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
+    1
+   ],
+   [
+    "src/pages/cotacao/transmissaoFornecedor.ts",
     1
    ]
   ]

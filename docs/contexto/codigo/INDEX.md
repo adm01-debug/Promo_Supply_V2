@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `00bbe2993308e845fb510b3290e6d7a76f2c1371` (2026-12-21T12:36:14-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1820a1305ed43faaa6a7fda718931185b08f48e7` (2026-12-21T13:29:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1404), SQL (720), Markdown (114), JavaScript (78), JSON (26), Shell (26), YAML (20), CSS (6)
+- linguagens: TypeScript (1408), SQL (720), Markdown (114), JavaScript (78), JSON (26), Shell (26), YAML (20), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2417 |
-| arquivos_codigo | 1485 |
-| linhas_codigo | 274886 |
+| arquivos_total | 2421 |
+| arquivos_codigo | 1489 |
+| linhas_codigo | 275925 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 51 |
 | modulos | 93 |
-| componentes | 374 |
+| componentes | 375 |
 | hooks | 112 |
 | edge_functions | 48 |
 | tabelas | 178 |
 | migrations | 543 |
 | cron_jobs | 96 |
-| testes | 689 |
+| testes | 691 |
 | workflows | 18 |
 | scripts | 55 |
 | docs_md | 114 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
-- componentes: src/components (227), src/pages (111), src/features (33)
+- componentes: src/components (228), src/pages (111), src/features (33)
 - hooks: src/hooks (79), src/features (15), src/components (9)
 - servicos_logica: src/lib (54), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (507), outro (69), co-localizado (*.test) (64)
+- testes: co-localizado (__tests__) (509), outro (69), co-localizado (*.test) (64)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
@@ -71,7 +71,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 2 | 6 |
-| components/compras | 0 | 1 | 120 | 107 | 11 | 70 |
+| components/compras | 0 | 1 | 121 | 107 | 11 | 70 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 10 | 13 | 2 | 9 |
 | components/pedidos | 0 | 0 | 7 | 15 | 2 | 12 |
@@ -92,7 +92,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/catalogo-spot | 0 | 0 | 8 | 10 | 4 | 2 |
 | pages/catalogo-xbz | 0 | 0 | 17 | 8 | 4 | 7 |
 | pages/configuracoes | 1 | 1 | 2 | 12 | 2 | 14 |
-| pages/cotacao | 0 | 0 | 6 | 23 | 4 | 20 |
+| pages/cotacao | 0 | 0 | 7 | 23 | 4 | 20 |
 | pages/dashboard | 2 | 1 | 2 | 42 | 4 | 35 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
 | pages/devolucoes | 0 | 0 | 5 | 13 | 2 | 16 |
@@ -365,7 +365,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
-- AGENTS.md (18)
+- AGENTS.md (17)
 - src/integrations/supabase/types.ts (13)
 - docs/qa/05-PROGRESSO.md (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
@@ -378,7 +378,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - deploy_edge_functions_promo_supply.sh (8)
 - docs/ci/README.md (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
-- src/pages/devolucoes/DevolucoesModals.tsx (7)
+- src/pages/cotacao/Cotacao.tsx (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -453,6 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-21 `1820a13` feat(compras): cotacao e OC ao fornecedor pelo Zapp (RB-073) (#1314)
 - 2026-12-21 `00bbe29` fix(compras): espelha telefone, e-mail e endereço do fornecedor do Singu (#1312)
 - 2026-12-21 `47ae678` feat(ia): funções de IA passam a usar o DeepSeek Flash (#1313)
 - 2026-12-21 `c293259` chore: inventario do estado real [auto] (#1308)
@@ -467,7 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-18 `2d268d5` fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1295)
 - 2026-12-17 `299a3bb` fix(auth): tela de passkey para de avisar verificacao pendente (#1294)
 - 2026-12-17 `c42ce65` chore(recupera): registra os 8 commits de claude_juca07 já superados por main (#1292)
-- 2026-12-17 `d14e66e` fix(spot,alertas): janela por tipo no stale_alerts, upsert e sessao do spot estaveis (#1250)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 374,
+ "total": 375,
  "orfaos": 4,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -691,7 +691,7 @@
     "ManualCotacaoData"
    ],
    "export_default": null,
-   "linhas": 348,
+   "linhas": 367,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1896,6 +1896,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/compras/TransmissaoCotacaoDialog.tsx",
+   "exports": [
+    "TransmissaoCotacaoDialog",
+    "TransmissaoCotacaoDialogProps"
+   ],
+   "export_default": null,
+   "linhas": 291,
+   "dominio": "components/compras",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/compras/TrendAnalysisCharts.tsx",
    "exports": [
     "TrendAnalysisCharts"
@@ -2976,7 +2991,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 209,
+   "usado_por": 210,
    "orfao": false
   },
   {
@@ -3011,7 +3026,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 213,
+   "usado_por": 214,
    "orfao": false
   },
   {
@@ -3163,7 +3178,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 80,
+   "usado_por": 81,
    "orfao": false
   },
   {
@@ -3412,7 +3427,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 99,
+   "usado_por": 100,
    "orfao": false
   },
   {
@@ -3440,7 +3455,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 75,
+   "usado_por": 76,
    "orfao": false
   },
   {
@@ -3541,7 +3556,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 70,
+   "usado_por": 71,
    "orfao": false
   },
   {
@@ -5384,7 +5399,7 @@
     "ResumoFollowUpCotacao"
    ],
    "export_default": "Cotacao",
-   "linhas": 950,
+   "linhas": 1015,
    "dominio": "pages/cotacao",
    "hooks_locais": [
     "useAuth",

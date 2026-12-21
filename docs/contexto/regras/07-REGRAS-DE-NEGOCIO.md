@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `00bbe29933` · branch `main` · 2026-12-21 16:00 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1820a1305e` · branch `main` · 2026-12-21 16:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1232,7 +1232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `aprovada` | compara, escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/pedidos/hooks/usePedidos.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>… +7 |
 | `status` | `aprovado` | compara, escreve, filtra | `src/components/compras/OrderPreviewModal.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/lib/pedidoPagamento.ts`<br>`src/pages/documentos/DocumentosFiscais.tsx`<br>… +3 |
 | `status` | `atencao` | compara, escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
-| `status` | `ativo` | compara, escreve, filtra | `src/components/compras/ContractModal.tsx`<br>`src/components/compras/DashboardInsights.tsx`<br>`src/components/compras/PriceComparator.tsx`<br>`src/components/compras/RiskHeatMap.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>… +22 |
+| `status` | `ativo` | compara, escreve, filtra | `src/components/compras/ContractModal.tsx`<br>`src/components/compras/DashboardInsights.tsx`<br>`src/components/compras/PriceComparator.tsx`<br>`src/components/compras/RiskHeatMap.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>… +23 |
 | `status` | `atrasado` | compara, escreve | `src/lib/pedidoPagamento.ts`<br>`src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts`<br>`src/pages/pedidos/pedidosHelpers.ts`<br>`supabase/functions/check-expiry-alerts/index.ts`<br>… +1 |
 | `status` | `attempt` | escreve | `supabase/functions/spot-api/index.ts` |
 | `status` | `atual` | compara | `src/components/compras/EnhancedPedidoTimeline.tsx`<br>`src/components/compras/PedidoTimeline.tsx` |
@@ -1479,6 +1479,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | XbzTrendDirection | unknown \| degrading \| stable \| improving | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
 | AcaoOrcamento | criado \| alterado \| removido \| desconhecida | `src/pages/compliance/budgetAudit.ts` |
 | CAMPOS_VALOR | 'valor_total', 'valor_comprometido', 'valor_utilizado' | `src/pages/compliance/budgetAudit.ts` |
+| ModeloTransmissao | disponibilidade \| preco_quantidade \| estoque_cores \| proposta_rapida \| lote_sequencia \| condicoes_pagamento \| gravacao | `src/pages/cotacao/transmissaoFornecedor.ts` |
 | MotivoConciliacao | vinculo-unico \| sem-candidato \| valor-em-outro-fornecedor \| ambiguo \| fornecedor-desconhecido | `src/pages/documentos/conciliacaoFiscal.ts` |
 | ModoAoExistir | atualizar \| ignorar | `src/pages/documentos/persistenciaFiscal.ts` |
 | TIPOS_MANUAIS | 'entrada', 'saida', 'ajuste' | `src/pages/estoque/movimentacaoEstoque.ts` |
@@ -1707,6 +1708,7 @@ _nenhum item encontrado_
 | `campo-supplierbonificationspanel-valor` | type=number, step=0.1 | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | `campo-supplierbonificationspanel-inicio` | type=date | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | `campo-supplierbonificationspanel-fim-opcional` | type=date | `src/components/compras/SupplierBonificationsPanel.tsx` |
+| `transmissao-uf` | max | `src/components/compras/TransmissaoCotacaoDialog.tsx` |
 | `campo-approvaldelegationmodal-data-inicio` | type=date | `src/components/compras/approval/ApprovalDelegationModal.tsx` |
 | `campo-approvaldelegationmodal-data-fim` | type=date | `src/components/compras/approval/ApprovalDelegationModal.tsx` |
 | `campo-approvaldelegationmodal-valor-maximo-opcional` | max, type=number | `src/components/compras/approval/ApprovalDelegationModal.tsx` |
@@ -2204,6 +2206,14 @@ _nenhum item encontrado_
   ```
   return statusCotacao === STATUS_COTACAO_REJEITADA;
   ```
+- **telefoneValido(telefone?: string | null)** — `src/pages/cotacao/transmissaoFornecedor.ts`
+  ```
+  
+  ```
+- **rankingMaisRapido(propostas: readonly PropostaParaRanking[])** — `src/pages/cotacao/transmissaoFornecedor.ts`
+  ```
+  const comPrazo = propostas.filter( (p) => Number.isFinite(Number(p.prazoDias)) && Number(p.prazoDias) > 0, ); comPrazo.sort((a, b) => { const prazo = Number(a.prazoDias) - Number(b.prazoDias); if (prazo !== 0) return prazo; const precoA = Number.isFinite(Number(a.precoUnitario)) ? Number(a.precoUnitario) : Number.POSITIVE_INFINITY; const precoB = Number.isFinite(Number(b.precoUnitario)) ? Number(b.precoUnitario) : Number.POSITIVE_INFINITY; return precoA - precoB; }); const posicao = new Map(comP …
+  ```
 - **validar()** — `src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx`
   ```
   const resultado = validarRevisaoFiscal(campos); if (!resultado.ok) { setErro(resultado.motivo); return; } setErro(null); /* Validade: a data informada tem que ser real (2026-02-31 passaria no */ /* formato AAAA-MM-DD e viraria 03/03 no banco). */ gravar.mutate({ ...resultado.campos, status: "validada", });
@@ -2456,6 +2466,8 @@ _nenhum item encontrado_
 | `const indice = round1(qualidade * 0.4 + s.onTimeRate * 0.35 + preco * 0.25);` | `src/lib/sourcingAnalytics.ts` |
 | `/** Wraparound de transacao: 100% e parada total do banco para escrita. */` | `src/pages/admin/dbHealthSnapshot.ts` |
 | `* recebeu uma linha. Lidas direto, mostravam 100% do teto como disponivel.` | `src/pages/configuracoes/ConfiguracoesCentroCusto.tsx` |
+| `const base = ultimaLinha > limite * 0.6 ? corte.slice(0, ultimaLinha) : corte;` | `src/pages/cotacao/transmissaoFornecedor.ts` |
+| `const linhaFinal = ultimoEspaco > base.length * 0.9 ? base.slice(0, ultimoEspaco) : base;` | `src/pages/cotacao/transmissaoFornecedor.ts` |
 | `/** 100 no valor estimado, cai 1 ponto por 1% acima dele; abaixo do estimado nao passa de 100. */` | `src/pages/licitacoes/licitacaoScore.ts` |
 | `* cada terceiro pedido a barra virava 40% ambar com o rotulo ATENCAO, sem` | `src/pages/pedidos/pedidosHelpers.ts` |
 | `// Era `relatedPeds.length > 0 ? 95 : 0` com `// Mock for now`: 95% fixo` | `src/pages/relatorios/Relatorios.tsx` |
@@ -2482,6 +2494,7 @@ _nenhum item encontrado_
 | `DAY` | `24 * 60 * 60 * 1000` | `src/components/compras/PurchaseClimateWidget.tsx` |
 | `EMPTY` | `'—'` | `src/components/compras/SLABySupplierAnalysis.tsx` |
 | `EMPTY` | `"—"` | `src/components/compras/SupplierIntelligenceConsole.tsx` |
+| `TODOS` | `"__todos__"` | `src/components/compras/TransmissaoCotacaoDialog.tsx` |
 | `DIAS_JANELA_PADRAO` | `90` | `src/components/compras/kpiSeries.ts` |
 | `DIAS_SERIE_PARADA` | `7` | `src/components/compras/kpiSeries.ts` |
 | `AMOSTRAS_MINIMAS` | `5` | `src/components/compras/prazoAceiteFornecedor.ts` |
@@ -2619,6 +2632,9 @@ _nenhum item encontrado_
 | `DIAS_VALIDADE_RENOVACAO` | `7` | `src/pages/cotacao/cotacaoHelpers.ts` |
 | `FOLLOW_UP_DEDUPE_HOURS` | `24` | `src/pages/cotacao/followUpManual.ts` |
 | `MOEDA_PADRAO` | `'BRL'` | `src/pages/cotacao/moedaDaCotacao.ts` |
+| `TEXTO_MAX_TRANSMISSAO` | `2000` | `src/pages/cotacao/transmissaoFornecedor.ts` |
+| `EMAIL_COMPRAS_PADRAO` | `"compras@promosupply.com.br"` | `src/pages/cotacao/transmissaoFornecedor.ts` |
+| `TEXTO_FRETE_COLETA` | `"por nossa conta (iremos coletar)"` | `src/pages/cotacao/transmissaoFornecedor.ts` |
 | `TOLERANCIA_VALOR_CONCILIACAO` | `0.01` | `src/pages/documentos/conciliacaoFiscal.ts` |
 | `TAMANHO_MAXIMO_NOTA_BYTES` | `10 * 1024 * 1024` | `src/pages/documentos/limiteArquivoFiscal.ts` |
 | `MEGABYTE` | `1024 * 1024` | `src/pages/documentos/limiteArquivoFiscal.ts` |
@@ -2769,11 +2785,7 @@ _nenhum item encontrado_
 | `LOTE_CONTATOS` | `100` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `PAGINA_CONTATOS` | `500` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `CONCORRENCIA_CONTATOS` | `2` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
-| `MAX_PAGINAS_CONTATOS` | `6` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
-| `TAMANHO_PAGINA` | `1000` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
-| `JOB_CRON` | `"sincronizar-produtos-gifts"` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
-| `PAGINA_GIFTS` | `500` | `supabase/functions/sincronizar-produtos-gifts/index.ts` |
-| … +14 linhas — lista completa em `context.json` | | |
+| … +18 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3492,7 +3504,7 @@ _nenhum item encontrado_
 | Este fluxo de aprovação já foi encerrado. | `src/hooks/useApprovalWorkflow.ts` |
 | Etapa fora de ordem: agora é a vez da etapa ${workflow.etapa_atual}. | `src/hooks/useApprovalWorkflow.ts` |
 | Etapa rejeitada, mas a solicitação não foi marcada como rejeitada: você não tem permissão para alterar esta solicitação. | `src/hooks/useApprovalWorkflow.ts` |
-| … +589 linhas — lista completa em `context.json` | |
+| … +590 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3538,14 +3550,14 @@ _nenhum item encontrado_
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `admin` | `supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql` |
 
-## K. Testes como especificação (6384 testes em 574 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6413 testes em 576 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `src/pages/recebimento/__tests__/recebimentoHelpers.test.ts` | 69 | OFFLINE_STORAGE_KEY · is a non-empty string · equals  · uses kebab-case (no spaces, no underscores) … |
 | `src/components/accessibility/__tests__/accessibilityHelpers.test.ts` | 66 | defaultSettings · has fontSize of 100 · has lineSpacing of 1.5 · has letterSpacing of 0 … |
+| `src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts` | 62 | getTipoLabel · maps %s → %s · returns the raw value for unknown tipo · buildWhatsAppMessage … |
 | `src/features/layout/components/search/__tests__/searchConfig.test.ts` | 61 | fuseOptions · isCaseSensitive is false · includeScore and includeMatches are true · threshold is 0.4 … |
-| `src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts` | 61 | getTipoLabel · maps %s → %s · returns the raw value for unknown tipo · buildWhatsAppMessage … |
 | `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 60 | o registro tem os 48 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
 | `src/lib/__tests__/dbMapping.test.ts` | 59 | dbMapping · nullToUndefined · converts null to undefined · passes through undefined … |
 | `src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts` | 58 | mapDbStatusToLegacy · maps %s → %s · mapLegacyStatusToDb · maps %s → %s … |
@@ -3616,6 +3628,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useSourcingWorkflow.test.tsx` | 23 | podeTransicionar (J11-11) · aceita o caminho published -> in_progress -> evaluation -> awarded · aceita cancelamento enquanto o evento esta aberto e recusa em estado terminal · recusa pular etapa (published -> awarded) … |
 | `src/lib/__tests__/paginatedFetch.test.ts` | 23 | fetchAllRows · returns all rows from a single page · calls from() with the table name · calls select() with the select string … |
 | `src/lib/__tests__/queryClientConstants.test.ts` | 23 | DEFAULT_STALE_TIME · is 30 seconds in milliseconds · is a positive number · REFERENCE_STALE_TIME … |
+| `src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts` | 23 | montarMensagemCotacao · identifica a solicitacao, o item e a quantidade · cada um dos 6 modelos gera texto distinto · nao pede chave PIX em nenhum texto (A10) … |
 | `src/components/licitacoes/__tests__/salaLeilaoLance.test.ts` | 22 | validarLance — J11-16 fornecedor explicito · sem fornecedor escolhido o lance e recusado · com fornecedor escolhido e valor menor o lance passa · validarLance — J11-19 encerramento … |
 | `src/hooks/__tests__/catalogoPaginacao.test.ts` | 22 | termoDeBusca · tira o que quebra a sintaxe do filtro  · normaliza espaco e aceita vazio · limita o tamanho do termo … |
 | `src/hooks/__tests__/executiveDashboardDerive.test.ts` | 22 | executiveDashboardDerive - janelas e datas · monthIndex le o AAAA-MM do texto, sem deslocar por fuso · windowBases: janela atual de 6 meses e a anterior logo antes · percentChange devolve null sem base (anterior 0 ou null), nunca 0 inventado … |
@@ -3841,8 +3854,7 @@ _nenhum item encontrado_
 | `src/pages/licitacoes/__tests__/licitacaoScore.test.ts` | 7 | licitacaoScore · score de preco: 100 no estimado, cai 1 ponto por 1% acima, nunca passa de 100 nem fica negativo · menor_preco ignora a nota tecnica · melhor_tecnica usa so a nota tecnica … |
 | `supabase/functions/_shared/cors-allowlist.test.ts` | 7 | sem ALLOWED_ORIGINS nenhuma origem remota recebe Allow-Origin · sem ALLOWED_ORIGINS o dev local continua passando · ALLOWED_ORIGINS exata: origem da lista passa, outra e bloqueada · curinga *.dominio casa subdominio e NAO casa sufixo sem o ponto … |
 | `supabase/functions/_shared/security.timing.test.ts` | 7 | timingSafeEqualStr: iguais, diferentes e comprimentos distintos · verifyCronSecret aceita so o CRON_SECRET exato · verifyCronSecret sem CRON_SECRET aceita a service role key exata · verifyCronSecret sem nenhum segredo configurado e fail-closed … |
-| `src/components/compras/__tests__/contractFornecedorId.test.tsx` | 6 | ContractModal grava o fornecedor do cadastro · oferece so os fornecedores ativos, com id real e sem sufixo de status · sem fornecedor escolhido nao salva e avisa · salva supplier_id com o id do cadastro e supplier_name como copia congelada … |
-| … +274 linhas — lista completa em `context.json` | | |
+| … +276 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4190,4 +4202,4 @@ _nenhum item encontrado_
 | deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu. | `src/pages/cotacao/Cotacao.tsx` |
 | marcarEmAnalise ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
 | rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
-| … +260 linhas — lista completa em `context.json` | |
+| … +264 linhas — lista completa em `context.json` | |
