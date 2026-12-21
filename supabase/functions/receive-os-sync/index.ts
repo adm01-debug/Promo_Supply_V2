@@ -30,6 +30,8 @@ import {
   recordIdempotentResponse,
 } from "../_shared/idempotency.ts";
 import {
+  chaveIdempotencia,
+  nomeDoPerfil,
   type OsEventBody,
   type OsPayload,
   OsPayloadError,
@@ -120,23 +122,30 @@ async function resolveTenantId(
  *
  * Fail-open: e-mail ausente ou sem perfil devolve null e a entrega segue --
  * recusar o webhook por causa do dono seria perder a demanda de compra.
+ *
+ * Devolve tambem o nome do perfil: o Champions manda o e-mail do vendedor em
+ * `solicitante_email`, e esse nome completa `vendedor_nome` na solicitacao.
  */
-async function resolveSolicitanteId(
+async function resolveSolicitante(
   admin: SupabaseClient,
   payload: OsPayload,
-): Promise<string | null> {
+): Promise<{ id: string | null; nome: string | null }> {
   const email = typeof payload.solicitante_email === "string" ? payload.solicitante_email.trim() : "";
-  if (!email) return null;
+  if (!email) return { id: null, nome: null };
   const { data, error } = await admin
     .from("profiles")
-    .select("id")
+    .select("id, full_name, display_name")
     .eq("email", email)
     .maybeSingle();
   if (error) {
     console.error("receive-os-sync: falha ao resolver solicitante por e-mail", error.message);
-    return null;
+    return { id: null, nome: null };
   }
-  return (data?.id as string | undefined) ?? null;
+  return {
+    id: (data?.id as string | undefined) ?? null,
+    // `full_name` igual ao e-mail nao e nome (ver nomeDoPerfil).
+    nome: nomeDoPerfil(data?.full_name, data?.display_name, email),
+  };
 }
 
 serve(async (req) => {
@@ -189,7 +198,7 @@ serve(async (req) => {
 
   // Chave deterministica: o mesmo fechamento de OS sempre cai na mesma chave,
   // independente de reenvio ou de o body ganhar campo novo no futuro.
-  const idempotencyKey = `os:${osId}`;
+  const idempotencyKey = `os:${chaveIdempotencia(payload)}`;
 
   const cached = await getIdempotentResponse(SOURCE, idempotencyKey);
   if (cached && cached.status === "processed") {
@@ -214,8 +223,14 @@ serve(async (req) => {
       );
     }
 
-    const solicitanteId = await resolveSolicitanteId(admin, payload);
-    const { id, numero } = await createSolicitacao(admin, payload, tenantId, solicitanteId);
+    const solicitante = await resolveSolicitante(admin, payload);
+    const { id, numero } = await createSolicitacao(
+      admin,
+      payload,
+      tenantId,
+      solicitante.id,
+      solicitante.nome,
+    );
 
     const response = {
       ok: true,
