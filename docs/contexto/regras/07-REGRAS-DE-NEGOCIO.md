@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c293259422` · branch `main` · 2026-12-21 14:20 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `47ae678852` · branch `main` · 2026-12-21 15:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1120,12 +1120,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `delete` | compara | `src/hooks/useOfflineSync.ts` |
 | `type` | `delivery` | escreve | `src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
 | `type` | `delivery_delay` | escreve | `src/types/contract.ts` |
+| `type` | `disabled` | escreve | `supabase/functions/_shared/ai_gateway.ts` |
 | `type` | `end` | compara | `src/lib/workflowEtapas.ts` |
 | `type` | `eq` | escreve | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `type` | `error` | escreve | `src/components/ui/undo-toast.tsx` |
 | `type` | `escalated` | compara | `src/hooks/useApprovalNotifications.ts` |
 | `type` | `escalation` | compara, escreve | `src/hooks/useApprovalNotifications.ts`<br>`supabase/functions/check-approval-escalations/index.ts` |
-| `type` | `file` | compara, escreve | `src/features/layout/components/chat/MessageBubble.tsx`<br>`supabase/functions/process-invoice-idp/index.ts` |
+| `type` | `file` | compara | `src/features/layout/components/chat/MessageBubble.tsx` |
 | `type` | `first-input` | escreve | `src/lib/performance.ts` |
 | `type` | `first-time` | escreve | `src/components/ui/celebration.tsx` |
 | `type` | `fornecedores` | compara, escreve | `src/features/layout/components/AdvancedSearch.tsx`<br>`src/features/layout/components/search/SearchResultsList.tsx` |
@@ -1388,8 +1389,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `qualification_status` | `qualified` | compara | `src/pages/qualificacao/QualificacaoFornecedores.tsx` |
 | `envio_status` | `aguardando_arquivo` | compara, escreve | `src/components/pedidos/ComprovantesPagamentoPedido.tsx`<br>`supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts` |
 | `envio_status` | `enviado` | compara | `src/components/pedidos/ComprovantesPagamentoPedido.tsx` |
-| `envio_status` | `pendente_envio` | compara | `src/components/pedidos/ComprovantesPagamentoPedido.tsx` |
-| … +30 linhas — lista completa em `context.json` | | | |
+| … +31 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2743,7 +2743,7 @@ _nenhum item encontrado_
 | `SEFAZ_RETRIES` | `4` | `supabase/functions/fiscal-orchestrator/index.ts` |
 | `PASTA_RAIZ` | `"uploads"` | `supabase/functions/process-invoice-idp/filePath.ts` |
 | `MAX_FILE_BYTES` | `10 * 1024 * 1024` | `supabase/functions/process-invoice-idp/index.ts` |
-| `MODEL` | `"google/gemini-2.5-flash"` | `supabase/functions/process-invoice-idp/index.ts` |
+| `MODEL` | `"deepseek-flash"` | `supabase/functions/process-invoice-idp/index.ts` |
 | `ESPERA_DESTINO_MS` | `60 * 60 * 1000` | `supabase/functions/process-outbox/destino.ts` |
 | `SEGREDO` | `"segredo-de-teste"` | `supabase/functions/process-outbox/destino_test.ts` |
 | `MAX_RETRIES` | `5` | `supabase/functions/process-outbox/index.ts` |
@@ -3492,7 +3492,7 @@ _nenhum item encontrado_
 | Este fluxo de aprovação já foi encerrado. | `src/hooks/useApprovalWorkflow.ts` |
 | Etapa fora de ordem: agora é a vez da etapa ${workflow.etapa_atual}. | `src/hooks/useApprovalWorkflow.ts` |
 | Etapa rejeitada, mas a solicitação não foi marcada como rejeitada: você não tem permissão para alterar esta solicitação. | `src/hooks/useApprovalWorkflow.ts` |
-| … +585 linhas — lista completa em `context.json` | |
+| … +587 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

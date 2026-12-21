@@ -144,7 +144,7 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -180,7 +180,7 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -216,7 +216,7 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -250,7 +250,7 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -866,7 +866,7 @@
    ],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1012,7 +1012,7 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -1082,7 +1082,7 @@
    "tabelas": [],
    "rpcs": [],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],

@@ -796,6 +796,7 @@
    "ALLOWED_ORIGINS",
    "APP_URL",
    "CRON_SECRET",
+   "DEEPSEEK_API_KEY",
    "EXTERNAL_DB_KEY",
    "EXTERNAL_DB_URL",
    "FUZZ_SEED",
@@ -803,7 +804,6 @@
    "GIFTS_SUPABASE_URL",
    "GITHUB_DISPATCH_TOKEN",
    "GITHUB_REPO_RAW_BASE",
-   "OPENROUTER_API_KEY",
    "PROMO_CHAMPIONS_WEBHOOK_SECRET",
    "PROMO_DESIGN_WEBHOOK_SECRET",
    "PROMO_EVENTOS_CRON_SECRET",
@@ -932,6 +932,10 @@
     "arquivos": 2
    },
    {
+    "host": "api.deepseek.com",
+    "arquivos": 1
+   },
+   {
     "host": "api.pwnedpasswords.com",
     "arquivos": 1
    },
@@ -972,10 +976,6 @@
     "arquivos": 1
    },
    {
-    "host": "openrouter.ai",
-    "arquivos": 1
-   },
-   {
     "host": "raw.githubusercontent.com",
     "arquivos": 1
    },
@@ -986,8 +986,8 @@
   ],
   "env_de_integracao": [
    "CRON_SECRET",
+   "DEEPSEEK_API_KEY",
    "GITHUB_DISPATCH_TOKEN",
-   "OPENROUTER_API_KEY",
    "PROMO_CHAMPIONS_WEBHOOK_SECRET",
    "PROMO_DESIGN_WEBHOOK_SECRET",
    "PROMO_EVENTOS_CRON_SECRET",

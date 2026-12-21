@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c293259422ff0e10b76e3d4e10c3590526f71301",
+  "commit": "47ae67885253d32d9e95c3ba25b6b9f08e2efcf5",
   "branch": "main",
-  "data_commit": "2026-12-21T10:25:57-03:00",
+  "data_commit": "2026-12-21T12:33:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "47ae678",
+    "data": "2026-12-21",
+    "assunto": "feat(ia): funções de IA passam a usar o DeepSeek Flash (#1313)"
+   },
    {
     "sha": "c293259",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "ce98472",
     "data": "2026-12-17",
     "assunto": "feat(catalogo): mostrar idade da copia do Promo Gifts V4 (#1282)"
-   },
-   {
-    "sha": "4632f82",
-    "data": "2026-12-17",
-    "assunto": "fix(contratos): anexar documento só aparece para quem a RLS deixa gravar (#1281)"
    }
   ],
-  "arquivos_mudados_7d": 337,
+  "arquivos_mudados_7d": 346,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 94
+    "mudancas": 95
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 88
+    "mudancas": 87
    },
    {
     "pasta": "src/pages/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/agentes/deploy.md",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2415,
   "arquivos_codigo": 1483,
-  "linhas_codigo": 274301,
+  "linhas_codigo": 274326,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -496,7 +496,7 @@
   },
   "supabase/functions": {
    "arquivos": 202,
-   "linhas": 34070
+   "linhas": 34095
   },
   "tailwind.config.ts": {
    "arquivos": 1,

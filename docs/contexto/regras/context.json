@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c293259422ff0e10b76e3d4e10c3590526f71301",
+  "sha": "47ae67885253d32d9e95c3ba25b6b9f08e2efcf5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-21 14:20 UTC",
+  "generated_at": "2026-12-21 15:50 UTC",
   "files_total": 2416,
   "code_files": 2204,
-  "code_lines": 356781,
+  "code_lines": 356806,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "bc142fc79ac035f1",
+ "facts_hash": "c337ec851b00f561",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -43291,7 +43291,7 @@
      "user_tenants"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_URL"
     ],
@@ -43300,10 +43300,10 @@
     "doc": "",
     "errors": [
      "AI Gateway error: ${response.status}",
+     "DEEPSEEK_API_KEY is not configured",
      "No content in AI response",
      "Não autorizado: token ausente",
-     "Não autorizado: token inválido",
-     "OPENROUTER_API_KEY is not configured"
+     "Não autorizado: token inválido"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -43321,7 +43321,7 @@
      "user_tenants"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_URL"
     ],
@@ -43349,7 +43349,7 @@
      "user_tenants"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_URL"
     ],
@@ -43358,10 +43358,10 @@
     "doc": "",
     "errors": [
      "AI Gateway error: ${response.status}",
+     "DEEPSEEK_API_KEY is not configured",
      "No content in AI response",
      "Não autorizado: token ausente",
-     "Não autorizado: token inválido",
-     "OPENROUTER_API_KEY is not configured"
+     "Não autorizado: token inválido"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -43379,7 +43379,7 @@
      "user_tenants"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_URL"
     ],
@@ -43388,10 +43388,10 @@
     "doc": "",
     "errors": [
      "AI Gateway error: ${response.status}",
+     "DEEPSEEK_API_KEY is not configured",
      "No content in AI response",
      "Não autorizado: token ausente",
-     "Não autorizado: token inválido",
-     "OPENROUTER_API_KEY is not configured"
+     "Não autorizado: token inválido"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -43851,7 +43851,7 @@
      "user_tenants"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -43861,8 +43861,8 @@
     "doc": "",
     "errors": [
      "AI Gateway error: ${aiResponseBody.response.status}",
+     "DEEPSEEK_API_KEY is not configured",
      "No content in AI response",
-     "OPENROUTER_API_KEY is not configured",
      "unauthorized"
     ],
     "side_effects": [],
@@ -43957,7 +43957,7 @@
      "user_tenants"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -44010,19 +44010,19 @@
      "user_tenants"
     ],
     "env": [
-     "OPENROUTER_API_KEY",
+     "DEEPSEEK_API_KEY",
      "SUPABASE_ANON_KEY",
      "SUPABASE_URL"
     ],
     "external": [],
     "invokes": [],
-    "doc": "process-solicitacao-neural Transforma texto livre (linguagem natural) em campos estruturados de uma solicitacao de compra, via LLM (OpenRouter) ./ai_gateway. Fluxo: { input } -> LLM extrai campos -> devolve { fields: {...} } que o front (NovaSolicitacaoModal.processNeuralDraft) faz merge no formData …",
+    "doc": "process-solicitacao-neural Transforma texto livre (linguagem natural) em campos estruturados de uma solicitacao de compra, via LLM (DeepSeek) ./ai_gateway. Fluxo: { input } -> LLM extrai campos -> devolve { fields: {...} } que o front (NovaSolicitacaoModal.processNeuralDraft) faz merge no formData. …",
     "errors": [
      "AI Gateway error: ",
+     "DEEPSEEK_API_KEY is not configured",
      "Nao autorizado: token ausente",
      "Nao autorizado: token invalido",
-     "No content in AI response",
-     "OPENROUTER_API_KEY is not configured"
+     "No content in AI response"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -48594,7 +48594,7 @@
   {
    "module": "supabase/functions",
    "files": 202,
-   "lines": 34070,
+   "lines": 34095,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -48651,7 +48651,7 @@
    ],
    "exports": [
     "actionUrl.ts: ActionUrlResultado, validarActionUrl",
-    "ai_gateway.ts: AIGatewayCircuitOpenError, CallAIGatewayOptions, callAIGateway, circuitOpenResponse, callAIGatewayWithFallback",
+    "ai_gateway.ts: AIGatewayCircuitOpenError, CallAIGatewayOptions, callAIGateway, lerTextoDoPdf, circuitOpenResponse, callAIGatewayWithFallback",
     "circuit_breaker.ts: BreakerOptions, getBreaker",
     "contracts.ts: NegotiationContract, WorkflowContract, ERPSyncContract, FiscalContract, TelemetryContract, DemandPredictionContract",
     "cronHealth.ts: recordCronHeartbeat",
@@ -48692,7 +48692,7 @@
     "eventos.ts: Envelope, EnvelopeSchema, lerEnvelope, EntregaReservada, FilaDeSaida, ResumoDespacho"
    ],
    "docs": [
-    "ai_gateway.ts: INT-01 extended: chamada unificada ao OpenRouter (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
+    "ai_gateway.ts: INT-01 extended: chamada unificada ao DeepSeek (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
     "circuit_breaker.ts: INT-01: Circuit breaker leve em memória por instância de edge function. Estados: CLOSED → (falhas ≥ threshold) → OPEN → (após cooldown) → HALF_OPEN → CLOSED Uso: const cb = getBreaker(\"spot\", { failureThreshold: 5, cooldownMs: 30_000 }); if (!cb.canRequest()) throw new Error(\"circuit_open\"); try { c …",
     "contracts.ts: @ts-ignore - Deno remote import",
     "cors-allowlist.test.ts: Allowlist de CORS (QA 045): cobre o furo do comparador de curinga e o comportamento de buildCorsHeaders com e sem ALLOWED_ORIGINS. Rodar: deno test supabase/functions/_shared/cors-allowlist.test.ts",
@@ -52106,6 +52106,15 @@
    "DB_URL": [
     "scripts/ai-context/gerar.unit.mjs"
    ],
+   "DEEPSEEK_API_KEY": [
+    "supabase/functions/ai-demand-prediction/index.ts",
+    "supabase/functions/ai-negotiation/index.ts",
+    "supabase/functions/ai-supplier-risk/index.ts",
+    "supabase/functions/ai-supplier-suggestion/index.ts",
+    "supabase/functions/guided-buying-ai/index.ts",
+    "supabase/functions/process-invoice-idp/index.ts",
+    "supabase/functions/process-solicitacao-neural/index.ts"
+   ],
    "DEV": [
     "scripts/ai-context/gerar.unit.mjs",
     "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
@@ -52207,15 +52216,6 @@
    "NODE_ENV": [
     "scripts/ai-context/cenarios.mjs",
     "scripts/maintenance/maintenance.unit.mjs"
-   ],
-   "OPENROUTER_API_KEY": [
-    "supabase/functions/ai-demand-prediction/index.ts",
-    "supabase/functions/ai-negotiation/index.ts",
-    "supabase/functions/ai-supplier-risk/index.ts",
-    "supabase/functions/ai-supplier-suggestion/index.ts",
-    "supabase/functions/guided-buying-ai/index.ts",
-    "supabase/functions/process-invoice-idp/index.ts",
-    "supabase/functions/process-solicitacao-neural/index.ts"
    ],
    "PATH": [
     "scripts/ci/actions-kpi.unit.mjs",
@@ -57326,6 +57326,14 @@
     "msg": "A acao foi concluida, mas nao entrou na trilha de auditoria. Avise um administrador."
    },
    {
+    "file": "supabase/functions/_shared/ai_gateway.ts",
+    "msg": "ocr_${res.status}"
+   },
+   {
+    "file": "supabase/functions/_shared/ai_gateway.ts",
+    "msg": "ocr_sem_texto"
+   },
+   {
     "file": "supabase/functions/_shared/circuit_breaker.ts",
     "msg": "circuit_open"
    },
@@ -57619,6 +57627,10 @@
    },
    {
     "file": "supabase/functions/ai-demand-prediction/index.ts",
+    "msg": "DEEPSEEK_API_KEY is not configured"
+   },
+   {
+    "file": "supabase/functions/ai-demand-prediction/index.ts",
     "msg": "No content in AI response"
    },
    {
@@ -57628,10 +57640,6 @@
    {
     "file": "supabase/functions/ai-demand-prediction/index.ts",
     "msg": "Não autorizado: token inválido"
-   },
-   {
-    "file": "supabase/functions/ai-demand-prediction/index.ts",
-    "msg": "OPENROUTER_API_KEY is not configured"
    },
    {
     "file": "supabase/functions/ai-negotiation/index.ts",
@@ -57651,6 +57659,10 @@
    },
    {
     "file": "supabase/functions/ai-supplier-risk/index.ts",
+    "msg": "DEEPSEEK_API_KEY is not configured"
+   },
+   {
+    "file": "supabase/functions/ai-supplier-risk/index.ts",
     "msg": "No content in AI response"
    },
    {
@@ -57660,10 +57672,6 @@
    {
     "file": "supabase/functions/ai-supplier-risk/index.ts",
     "msg": "Não autorizado: token inválido"
-   },
-   {
-    "file": "supabase/functions/ai-supplier-risk/index.ts",
-    "msg": "OPENROUTER_API_KEY is not configured"
    },
    {
     "file": "supabase/functions/ai-supplier-suggestion/index.ts",
@@ -57671,6 +57679,10 @@
    },
    {
     "file": "supabase/functions/ai-supplier-suggestion/index.ts",
+    "msg": "DEEPSEEK_API_KEY is not configured"
+   },
+   {
+    "file": "supabase/functions/ai-supplier-suggestion/index.ts",
     "msg": "No content in AI response"
    },
    {
@@ -57680,10 +57692,6 @@
    {
     "file": "supabase/functions/ai-supplier-suggestion/index.ts",
     "msg": "Não autorizado: token inválido"
-   },
-   {
-    "file": "supabase/functions/ai-supplier-suggestion/index.ts",
-    "msg": "OPENROUTER_API_KEY is not configured"
    },
    {
     "file": "supabase/functions/alert-dispatcher/index.ts",
@@ -57743,11 +57751,11 @@
    },
    {
     "file": "supabase/functions/guided-buying-ai/index.ts",
-    "msg": "No content in AI response"
+    "msg": "DEEPSEEK_API_KEY is not configured"
    },
    {
     "file": "supabase/functions/guided-buying-ai/index.ts",
-    "msg": "OPENROUTER_API_KEY is not configured"
+    "msg": "No content in AI response"
    },
    {
     "file": "supabase/functions/guided-buying-ai/index.ts",
@@ -57779,6 +57787,10 @@
    },
    {
     "file": "supabase/functions/process-solicitacao-neural/index.ts",
+    "msg": "DEEPSEEK_API_KEY is not configured"
+   },
+   {
+    "file": "supabase/functions/process-solicitacao-neural/index.ts",
     "msg": "Nao autorizado: token ausente"
    },
    {
@@ -57788,10 +57800,6 @@
    {
     "file": "supabase/functions/process-solicitacao-neural/index.ts",
     "msg": "No content in AI response"
-   },
-   {
-    "file": "supabase/functions/process-solicitacao-neural/index.ts",
-    "msg": "OPENROUTER_API_KEY is not configured"
    },
    {
     "file": "supabase/functions/punchout-encrypt/index.ts",
@@ -70004,7 +70012,7 @@
    {
     "file": "supabase/functions/process-invoice-idp/index.ts",
     "name": "MODEL",
-    "value": "\"google/gemini-2.5-flash\""
+    "value": "\"deepseek-flash\""
    },
    {
     "file": "supabase/functions/process-outbox/destino.ts",
@@ -76358,6 +76366,12 @@
     "kind": "escreve"
    },
    {
+    "file": "supabase/functions/_shared/ai_gateway.ts",
+    "field": "type",
+    "value": "disabled",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/_shared/circuit_breaker.ts",
     "field": "state",
     "value": "open",
@@ -77344,7 +77358,7 @@
    {
     "file": "supabase/functions/process-invoice-idp/index.ts",
     "field": "type",
-    "value": "file",
+    "value": "text",
     "kind": "escreve"
    },
    {
@@ -118497,8 +118511,7 @@
       "escreve:supabase/functions/process-invoice-idp/index.ts"
      ],
      "file": [
-      "compara:src/features/layout/components/chat/MessageBubble.tsx",
-      "escreve:supabase/functions/process-invoice-idp/index.ts"
+      "compara:src/features/layout/components/chat/MessageBubble.tsx"
      ],
      "pages": [
       "compara:src/features/layout/components/search/SearchResultsList.tsx",
@@ -118628,6 +118641,9 @@
      ],
      "delivery_delay": [
       "escreve:src/types/contract.ts"
+     ],
+     "disabled": [
+      "escreve:supabase/functions/_shared/ai_gateway.ts"
      ],
      "function": [
       "escreve:supabase/functions/ai-negotiation/index.ts"
@@ -171332,15 +171348,27 @@
   },
   "supabase/functions/_shared/ai_gateway.ts": {
    "path": "supabase/functions/_shared/ai_gateway.ts",
-   "lines": 111,
+   "lines": 136,
    "exports": [
     "class AIGatewayCircuitOpenError",
     "interface CallAIGatewayOptions",
     "function callAIGateway",
+    "function lerTextoDoPdf",
     "function circuitOpenResponse",
     "function callAIGatewayWithFallback"
    ],
-   "doc": "INT-01 extended: chamada unificada ao OpenRouter (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency."
+   "errors": [
+    "ocr_${res.status}",
+    "ocr_sem_texto"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "disabled",
+     "kind": "escreve"
+    }
+   ],
+   "doc": "INT-01 extended: chamada unificada ao DeepSeek (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency."
   },
   "supabase/functions/_shared/circuit_breaker.ts": {
    "path": "supabase/functions/_shared/circuit_breaker.ts",
@@ -173767,16 +173795,16 @@
    "path": "supabase/functions/ai-demand-prediction/index.ts",
    "lines": 171,
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
     "AI Gateway error: ${response.status}",
+    "DEEPSEEK_API_KEY is not configured",
     "No content in AI response",
     "Não autorizado: token ausente",
-    "Não autorizado: token inválido",
-    "OPENROUTER_API_KEY is not configured"
+    "Não autorizado: token inválido"
    ],
    "status_values": [
     {
@@ -173798,7 +173826,7 @@
    "path": "supabase/functions/ai-negotiation/index.ts",
    "lines": 157,
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
@@ -173923,16 +173951,16 @@
    "path": "supabase/functions/ai-supplier-risk/index.ts",
    "lines": 176,
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
     "AI Gateway error: ${response.status}",
+    "DEEPSEEK_API_KEY is not configured",
     "No content in AI response",
     "Não autorizado: token ausente",
-    "Não autorizado: token inválido",
-    "OPENROUTER_API_KEY is not configured"
+    "Não autorizado: token inválido"
    ],
    "status_values": [
     {
@@ -173955,16 +173983,16 @@
    "path": "supabase/functions/ai-supplier-suggestion/index.ts",
    "lines": 162,
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
     "AI Gateway error: ${response.status}",
+    "DEEPSEEK_API_KEY is not configured",
     "No content in AI response",
     "Não autorizado: token ausente",
-    "Não autorizado: token inválido",
-    "OPENROUTER_API_KEY is not configured"
+    "Não autorizado: token inválido"
    ],
    "status_values": [
     {
@@ -176307,15 +176335,15 @@
     ]
    },
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
     "AI Gateway error: ${aiResponseBody.response.status}",
+    "DEEPSEEK_API_KEY is not configured",
     "No content in AI response",
-    "OPENROUTER_API_KEY is not configured",
     "unauthorized"
    ],
    "zod": [
@@ -176594,7 +176622,7 @@
     "fiscal-documents"
    ],
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -176609,7 +176637,7 @@
     },
     {
      "name": "MODEL",
-     "value": "\"google/gemini-2.5-flash\""
+     "value": "\"deepseek-flash\""
     }
    ],
    "status_values": [
@@ -176630,7 +176658,7 @@
     },
     {
      "field": "type",
-     "value": "file",
+     "value": "text",
      "kind": "escreve"
     },
     {
@@ -176737,16 +176765,16 @@
    "path": "supabase/functions/process-solicitacao-neural/index.ts",
    "lines": 134,
    "env": [
-    "OPENROUTER_API_KEY",
+    "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
     "SUPABASE_URL"
    ],
    "errors": [
     "AI Gateway error: ",
+    "DEEPSEEK_API_KEY is not configured",
     "Nao autorizado: token ausente",
     "Nao autorizado: token invalido",
-    "No content in AI response",
-    "OPENROUTER_API_KEY is not configured"
+    "No content in AI response"
    ],
    "zod": [
     {
@@ -176775,7 +176803,7 @@
     "de usuario autenticado, rate limit por usuario, fallback deterministico).",
     "Contrato de entrada: apenas o texto livre do usuario."
    ],
-   "doc": "process-solicitacao-neural Transforma texto livre (linguagem natural) em campos estruturados de uma solicitacao de compra, via LLM (OpenRouter) ./ai_gateway. Fluxo: { input } -> LLM extrai campos -> devolve { fields: {...} } que o front (NovaSolicitacaoModal.processNeuralDraft) faz merge no formData …"
+   "doc": "process-solicitacao-neural Transforma texto livre (linguagem natural) em campos estruturados de uma solicitacao de compra, via LLM (DeepSeek) ./ai_gateway. Fluxo: { input } -> LLM extrai campos -> devolve { fields: {...} } que o front (NovaSolicitacaoModal.processNeuralDraft) faz merge no formData. …"
   },
   "supabase/functions/punchout-encrypt/index.ts": {
    "path": "supabase/functions/punchout-encrypt/index.ts",
@@ -182922,10 +182950,28 @@
   }
  },
  "git": {
-  "sha": "c293259422ff0e10b76e3d4e10c3590526f71301",
+  "sha": "47ae67885253d32d9e95c3ba25b6b9f08e2efcf5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "47ae678",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(ia): funções de IA passam a usar o DeepSeek Flash (#1313)",
+    "files": [
+     "docs/agentes/deploy.md",
+     "docs/agentes/servicos-externos.md",
+     "supabase/functions/_shared/ai_gateway.ts",
+     "supabase/functions/ai-demand-prediction/index.ts",
+     "supabase/functions/ai-negotiation/index.ts",
+     "supabase/functions/ai-supplier-risk/index.ts",
+     "supabase/functions/ai-supplier-suggestion/index.ts",
+     "supabase/functions/guided-buying-ai/index.ts",
+     "supabase/functions/process-invoice-idp/index.ts",
+     "supabase/functions/process-solicitacao-neural/index.ts"
+    ]
+   },
    {
     "sha": "c293259",
     "date": "2026-12-21",
@@ -183294,20 +183340,6 @@
      "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
      "src/pages/estoque/movimentacaoEstoque.ts"
     ]
-   },
-   {
-    "sha": "3398ffb",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(fornecedores): status visivel e desbloqueio deixa de ser um clique (#1276)",
-    "files": [
-     "src/components/fornecedores/FornecedorMobileCard.tsx",
-     "src/components/fornecedores/FornecedorStatusBadge.tsx",
-     "src/pages/fornecedores/Fornecedores.tsx",
-     "src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx",
-     "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
-     "src/pages/fornecedores/statusFornecedor.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -183368,27 +183400,27 @@
     2
    ],
    [
-    "inventario/estado/banco.json",
+    "docs/agentes/deploy.md",
     1
    ],
    [
-    "inventario/estado/edges.json",
+    "docs/agentes/servicos-externos.md",
     1
    ],
    [
-    "inventario/estado/rotas.json",
+    "supabase/functions/_shared/ai_gateway.ts",
     1
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "supabase/functions/ai-demand-prediction/index.ts",
     1
    ],
    [
-    "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+    "supabase/functions/ai-negotiation/index.ts",
     1
    ],
    [
-    "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "supabase/functions/ai-supplier-risk/index.ts",
     1
    ]
   ]
