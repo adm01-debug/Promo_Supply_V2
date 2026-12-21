@@ -421,11 +421,15 @@ async function git(root, args, allowed = [0]) {
   return r;
 }
 function approved(path, configPath) {
+  // `within(base, target)` pergunta se `target` esta DENTRO de `base`. Aqui o
+  // alvo confiavel e `APPROVED`, e o que precisa estar dentro dele e `path`
+  // (o config vive no repositorio, nunca dentro de APPROVED). A condicao
+  // `within(APPROVED, configPath)` era sempre verdadeira e derrubava toda
+  // operacao que passava pelo hook `reference-transaction` (issue #1003).
   if (
     !existsSync(APPROVED) ||
     lstatSync(APPROVED).isSymbolicLink() ||
     !existsSync(configPath) ||
-    !within(realpathSync(APPROVED), realpathSync(configPath)) ||
     !within(realpathSync(APPROVED), realpathSync(path))
   )
     throw fail("caminho externo fora do runtime instalado aprovado");
