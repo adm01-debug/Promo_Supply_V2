@@ -44,7 +44,7 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (96%)",
   "edge_functions": "kebab-case (98%)",
-  "tabelas": "snake_case (86%)"
+  "tabelas": "snake_case (88%)"
  },
  "barrels_index": 4,
  "extensao_componentes": [
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)",
    "feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)",
    "fix: pedido cancelado exige motivo e nao pode ser excluido (RB-019) (#1299)",
    "fix(barramento): teste diario usa a Management API (DB_URL de CI e so leitura) (#1298)",
-   "ci(barramento): teste diario Supply -> Estoki em producao (#1297)",
-   "ci(segredos): workflow para publicar PROMO_EVENTOS_ESTOKI (Supply -> Estoki) (#1296)"
+   "ci(barramento): teste diario Supply -> Estoki em producao (#1297)"
   ]
  },
  "pr_template": null,

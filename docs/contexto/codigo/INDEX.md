@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `84586bc47770600f52e3e48d94c5f4961c545352` (2026-12-20T18:44:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `fd512dd10e7cab5494edbf81178e61fcb86347a1` (2026-12-21T09:58:32-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1402), SQL (719), Markdown (114), JavaScript (78), JSON (26), Shell (26), YAML (20), CSS (6)
+- linguagens: TypeScript (1402), SQL (720), Markdown (114), JavaScript (78), JSON (26), Shell (26), YAML (20), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2414 |
+| arquivos_total | 2415 |
 | arquivos_codigo | 1483 |
 | linhas_codigo | 272811 |
 | rotas | 63 |
@@ -45,9 +45,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 374 |
 | hooks | 112 |
 | edge_functions | 48 |
-| tabelas | 155 |
-| migrations | 542 |
-| cron_jobs | 94 |
+| tabelas | 178 |
+| migrations | 543 |
+| cron_jobs | 96 |
 | testes | 688 |
 | workflows | 18 |
 | scripts | 55 |
@@ -63,7 +63,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - migrations: supabase/migrations
 - scripts: scripts/ci (20), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
-- nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (86%)"}
+- nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (88%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -277,6 +277,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `outbox-worker-1min` * * * * * (20261121153000_religa_crons_negocio_vault.sql)
 - `pg-activity-watchdog` */2 * * * * (20260712110815_762ad29c-b3f7-4e44-a0ec-f6b624174ca3.sql)
 - `pg-activity-watchdog-10min` */10 * * * * (20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql)
+- `promo-tarefas-robos` * * * * * (20261221100000_promo_tarefas_modelo.sql)
+- `promo-tarefas-varrer-atrasos` 15 11 * * 1-5 (20261221100000_promo_tarefas_modelo.sql)
 - `refresh-mv-dashboard-kpis` */15 * * * * (20260712222620_110cc02b-1d32-42e6-a778-96d41f60eeb2.sql)
 - `reset-pg-stat-statements` 0 5 * * 1 (20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql)
 - `run-all-health-scans-hourly` 17 * * * * (20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql)
@@ -349,7 +351,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_sem_rls: 1 — ex.: zz_prova_sem_pk_20261206
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 47 — ex.: active_sessions, approval_delegations, approval_history
-- rpcs_sem_definicao: 3 — ex.: tarefas_api_atualizar, tarefas_api_listar, tarefas_processar_evento
+- rpcs_sem_definicao: 0
 - componentes_orfaos: 4 — ex.: src/components/animations/MotionComponents.tsx, src/components/molecules/EliteFormField.tsx, src/components/ui/chart.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
 - scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
@@ -363,7 +365,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
-- AGENTS.md (23)
+- AGENTS.md (22)
 - docs/qa/05-PROGRESSO.md (12)
 - src/integrations/supabase/types.ts (12)
 - bun.lock (10)
@@ -451,6 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-21 `fd512dd` chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)
 - 2026-12-20 `84586bc` feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)
 - 2026-12-20 `377fe4d` fix: pedido cancelado exige motivo e nao pode ser excluido (RB-019) (#1299)
 - 2026-12-20 `25e0204` fix(barramento): teste diario usa a Management API (DB_URL de CI e so leitura) (#1298)
@@ -465,7 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `e7678b4` feat(cotacao): marcar proposta como em analise pela tela (#1291)
 - 2026-12-17 `131901a` feat(qualificacao): cadastrar, editar e aposentar requisito pela tela (#1290)
 - 2026-12-17 `8ec7328` fix(qualificacao): nota so conta requisito que vale para o fornecedor (#1289)
-- 2026-12-17 `59361c5` feat(solicitacoes): dizer de onde a demanda veio e com que referencia (#1288)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

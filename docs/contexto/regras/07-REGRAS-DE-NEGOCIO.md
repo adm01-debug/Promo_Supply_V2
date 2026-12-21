@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `84586bc477` · branch `main` · 2026-12-20 21:45 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `fd512dd10e` · branch `main` · 2026-12-21 13:09 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -285,6 +285,31 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `produto_personalizacoes` | Authenticated users can view personalizacoes | SELECT | authenticated | permissive | `auth.uid() IS NOT NULL` |  |
 | `pedido_ocorrencias` | pedido_ocorrencias_tenant | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `pedido_ocorrencias` | pedido_ocorrencias_leitura | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'buyer') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance') OR public.has_role(auth.uid(), 'admin')` |  |
+| `acesso_usuario` | acesso_usuario_ler_proprio | SELECT | authenticated | permissive | `auth_user_id = auth.uid()` |  |
+| `tarefa_feriados` | tarefa_feriados_ler | SELECT | authenticated | permissive | `removido_em is null` |  |
+| `acesso_papeis` | acesso_papeis_ler_proprio | SELECT | authenticated | permissive | `colaborador_id = public.tarefas_meu_colaborador_id()` |  |
+| `tarefa_times_dp` | tarefa_times_dp_ler | SELECT | authenticated | permissive | `public.tarefas_meu_colaborador_id() is not null` |  |
+| `tarefa_config` | tarefa_config_ler | SELECT | authenticated | permissive | `public.tarefas_meu_colaborador_id() is not null` |  |
+| `tarefa_quadros` | tarefa_quadros_ler | SELECT | authenticated | permissive | `public.tarefas_pode_ver_quadro(id)` |  |
+| `tarefa_colunas` | tarefa_colunas_ler | SELECT | authenticated | permissive | `public.tarefas_pode_ver_quadro(quadro_id)` |  |
+| `tarefa_motivos_cancelamento` | tarefa_motivos_cancelamento_ler | SELECT | authenticated | permissive | `case when quadro_id is null then public.tarefas_meu_colaborador_id() is not null else public.tarefas_pode_ver_quadro(quadro_id) end` |  |
+| `regras_tarefa` | regras_tarefa_ler | SELECT | authenticated | permissive | `public.tarefas_meu_colaborador_id() is not null` |  |
+| `tarefas` | tarefas_ler | SELECT | authenticated | permissive | `public.tarefas_pode('ler', responsavel_id, criado_por_id, time_id)` |  |
+| `tarefas` | tarefas_criar | INSERT | authenticated | permissive |  | `criado_por_id = public.tarefas_meu_colaborador_id() and regra_id is null and conclusao = 'manual' and (chave_idempotencia is null or starts_with(chave_idempotencia, 'tela:' \|\| criado_por_id::text \|\| ':'))` |
+| `tarefas` | tarefas_editar | UPDATE | authenticated | permissive | `public.tarefas_pode('editar', responsavel_id, criado_por_id, time_id)` | `public.tarefas_pode('editar', responsavel_id, criado_por_id, time_id)` |
+| `tarefa_checklist` | tarefa_checklist_ler | SELECT | authenticated | permissive | `public.tarefas_pode_na_tarefa('ler', tarefa_id)` |  |
+| `tarefa_checklist` | tarefa_checklist_criar | INSERT | authenticated | permissive |  | `public.tarefas_pode_na_tarefa('editar', tarefa_id)` |
+| `tarefa_checklist` | tarefa_checklist_editar | UPDATE | authenticated | permissive | `public.tarefas_pode_na_tarefa('editar', tarefa_id)` | `public.tarefas_pode_na_tarefa('editar', tarefa_id) and (feito_por_id is null or feito_por_id = public.tarefas_meu_colaborador_id())` |
+| `tarefa_comentarios` | tarefa_comentarios_ler | SELECT | authenticated | permissive | `public.tarefas_pode_na_tarefa('ler', tarefa_id)` |  |
+| `tarefa_comentarios` | tarefa_comentarios_criar | INSERT | authenticated | permissive |  | `autor_tipo = 'pessoa' and robo_id is null and autor_id = public.tarefas_meu_colaborador_id() and public.tarefas_pode_na_tarefa('comentar', tarefa_id)` |
+| `tarefa_anexos` | tarefa_anexos_ler | SELECT | authenticated | permissive | `public.tarefas_pode_na_tarefa('ler', tarefa_id)` |  |
+| `tarefa_anexos` | tarefa_anexos_criar | INSERT | authenticated | permissive |  | `enviado_por_id = public.tarefas_meu_colaborador_id() and public.tarefas_pode_na_tarefa('editar', tarefa_id)` |
+| `tarefa_eventos` | tarefa_eventos_ler | SELECT | authenticated | permissive | `public.tarefas_pode_na_tarefa('ler', tarefa_id)` |  |
+| `tarefa_modelos_aviso` | tarefa_modelos_aviso_ler | SELECT | authenticated | permissive | `public.tarefas_meu_colaborador_id() is not null` |  |
+| `tarefa_robos` | tarefa_robos_ler | SELECT | authenticated | permissive | `quadro_id is not null and public.tarefas_pode_ver_quadro(quadro_id)` |  |
+| `tarefa_robo_versoes` | tarefa_robo_versoes_ler | SELECT | authenticated | permissive | `exists (select 1 from public.tarefa_robos r where r.id = robo_id)` |  |
+| `tarefa_robo_execucoes` | tarefa_robo_execucoes_ler | SELECT | authenticated | permissive | `exists (select 1 from public.tarefa_robos r where r.id = robo_id)` |  |
+| `tarefa_robo_passos` | tarefa_robo_passos_ler | SELECT | authenticated | permissive | `exists (select 1 from public.tarefa_robo_execucoes e where e.id = execucao_id)` |  |
 | `notifications` | tenant_isolation_notifications | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `category_strategies` | tenant_isolation | ALL | authenticated | permissive | `organization_id = public.get_my_organization()` |  |
 | `sso_configurations` | SSO configurations isolated by tenant | ALL | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
@@ -676,7 +701,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `account_lockouts` | `created_at` | default now() |
 | `account_lockouts` | `updated_at` | default now() |
 | `user_tour_preferences` | `id` | PK; default gen_random_uuid() |
-| … +1116 linhas — lista completa em `context.json` | | |
+| … +1301 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -802,6 +827,15 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_fornecedores_recusa_cadastro_manual | BEFORE INSERT | `fornecedores` | `fornecedores_recusa_cadastro_manual` |  |
 | a0_guard_pagamento_supply_so_pede | BEFORE INSERT OR UPDATE OR DELETE | `pagamentos` | `guard_pagamento_supply_so_pede` |  |
 | trg_update_produto_personalizacoes_updated_at | BEFORE UPDATE | `produto_personalizacoes` | `update_updated_at_column` |  |
+| tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
+| tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
+| tarefas_conferir_checklist | BEFORE UPDATE | `tarefas` | `tarefas_conferir_checklist` |  |
+| tarefas_conferir_fechamento | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_conferir_fechamento` |  |
+| tarefas_conferir_coluna | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_conferir_coluna` |  |
+| tarefas_robo_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefa_robos` | `tarefas_robo_antes_de_gravar` |  |
+| tarefas_robo_guardar_versao | AFTER INSERT OR UPDATE | `tarefa_robos` | `tarefas_robo_guardar_versao` |  |
+| tarefas_robos_disparar | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_robos_disparar` |  |
+| tarefas_robos_disparar_comentario | AFTER INSERT | `tarefa_comentarios` | `tarefas_robos_disparar_comentario` |  |
 | trg_validate_solicitacao_status | BEFORE UPDATE | `solicitacoes` | `validate_solicitacao_status_transition` |  |
 | trg_recalculate_qualification_score | AFTER INSERT OR UPDATE | `supplier_documents` | `trigger_recalculate_qualification_score` |  |
 | guard_solicitacao_exige_orcamento | BEFORE INSERT | `solicitacoes` | `guard_solicitacao_exige_orcamento` |  |
@@ -861,6 +895,45 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `aplicar_espelho_gifts_produtos` | empresa % nao tem tenant vinculado | `supabase/migrations/20261212210000_fix_espelhos_lote.sql` |
 | `aplicar_espelho_singu_fornecedores` | organization_id e tenant_id sao obrigatorios | `supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql` |
 | `aplicar_espelho_singu_fornecedores` | p_lote precisa ser um array json | `supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql` |
+| `tarefas_prazo_horas_uteis` | prazo_horas_uteis_longe_demais: % horas | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_horas_uteis_entre` | horas_uteis_entre_longe_demais: % a % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_proximo_dia_util` | sem_dia_util_em_10_anos: % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_ultimo_dia_util_ate` | sem_dia_util_em_10_anos: % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_andar_dias_uteis` | dias_uteis_fora_da_faixa: % (sentido %) | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_andar_dias_uteis` | sem_dia_util_em_30_anos: % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_dias_uteis_entre` | dias_uteis_entre_longe_demais: % a % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_somar_horas_uteis` | horas_uteis_fora_da_faixa: % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_somar_horas_uteis` | janela_invalida: % a % (%) | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_somar_horas_uteis` | horas_uteis_longe_demais: % horas | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_ajustar_para_janela` | janela_invalida: % a % (%) | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_antes_de_gravar` | tarefa % só conclui pelo evento % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_antes_de_gravar` | prazo da tarefa % so muda por quem criou ou pelo chefe do responsavel | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_conferir_checklist` | tarefa % tem item obrigatório pendente no checklist | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_conferir_fechamento` | tarefa % só cancela com motivo | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_conferir_fechamento` | motivo "%" não está na lista do quadro | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_conferir_fechamento` | tarefa % só conclui com o resultado escrito | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_conferir_coluna` | coluna % nao pertence ao quadro % ou tem status diferente de % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_conferir_coluna` | coluna % (%) cheia: % de % cartoes | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_conferir_coluna` | responsavel % ja tem % de % cartoes em andamento no quadro % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_varrer_atrasos` | varrer_atrasos_sem_data | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_aplicar_colaborador` | colaborador_sem_id | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_aplicar_acesso` | acesso_sem_colaborador_sistema_ou_perfil | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_aplicar_carteira` | carteira_sem_empresa | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_avaliar_folha` | operador de condição desconhecido: % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_processar_evento` | evento sem evento_id ou tipo | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_processar_evento` | calendario_feriado_sem_data | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_processar_evento` | calendario_feriado_alterado_sem_id | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_processar_evento` | tarefa_solicitada_incompleta | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_cronometro` | sem permissão na tarefa % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_cronometro` | tarefa % está fechada | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_cronometro` | minutos fora de 1..1440 | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_cronometro` | ação % desconhecida | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_robo_antes_de_gravar` | coluna % não é do quadro % do robô | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_robo_acao` | coluna % não existe ou está desligada | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_robo_acao` | modelo de aviso % não aprovado | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_robo_acao` | kit de eventos ausente: aviso não sai | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_robo_acao` | kit de eventos ausente: pedido a % não sai | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
+| `tarefas_robo_acao` | ação de robô desconhecida: % | `supabase/migrations/20261221100000_promo_tarefas_modelo.sql` |
 | `validate_pagamento_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `validate_pedido_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `verificar_integridade_audit_logs` | Apenas administradores podem verificar a integridade da auditoria | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
@@ -975,6 +1048,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `xbz_api_cache` | `status` | **livre (sem enum/CHECK)** |  |
 | `signature_requests` | `status` | `expired`, `pending`, `rejected`, `signed` | `pending` |
 | `outbox_entregas` | `status` | **livre (sem enum/CHECK)** |  |
+| `acesso_usuario` | `situacao` | **livre (sem enum/CHECK)** |  |
+| `tarefa_colunas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` |  |
+| `tarefas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` | `todo` |
+| `tarefa_robo_execucoes` | `status` | `erro`, `ignorada`, `morta`, `ok`, `pendente` | `pendente` |
+| `tarefa_robo_passos` | `status` | `desfeito`, `erro`, `ok`, `pulado`, `sem_destino` |  |
 | `sourcing_pipeline` | `status` | `baseline`, `cancelled`, `completed`, `execution`, `identification`, `negotiation`, `strategy` | `identification` |
 | `workflow_tasks` | `status` | `cancelled`, `completed`, `pending`, `rejected` | `pending` |
 | `integration_outbox` | `status` | `dead`, `delivered`, `pending`, `retrying` | `pending` |
@@ -3001,7 +3079,7 @@ _nenhum item encontrado_
 | `AND s.captured_at <= now() - interval '10 minutes'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `delete from public.temp_file_snapshots where captured_at >= now() - interval '3 hours';` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| … +61 linhas — lista completa em `context.json` | |
+| … +70 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
