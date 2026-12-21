@@ -48,8 +48,9 @@ END $fn$;
 -- idempotencia confere (schedule, command, active). A extensao de mentira e' um arquivo
 -- de controle no proprio TMP do Postgres (packaged, version '1.0'), sem .so nenhum.
 CREATE SCHEMA IF NOT EXISTS cron;
+CREATE SEQUENCE IF NOT EXISTS cron.job_jobid_seq;
 CREATE TABLE IF NOT EXISTS cron.job (
-  jobid bigint PRIMARY KEY DEFAULT 1,
+  jobid bigint PRIMARY KEY DEFAULT nextval('cron.job_jobid_seq'),
   jobname text UNIQUE,
   schedule text,
   command text,
@@ -162,11 +163,15 @@ CREATE TABLE IF NOT EXISTS public.pagamentos (
   idempotency_key text,
   updated_at timestamptz NOT NULL DEFAULT now()
 );
+-- Caixa de entrada do kit. Fica no stub (e nao no kit) porque a copia da E076 nao a
+-- recria: o contrato do corpo e' o do banco real (evento_id, tipo, origem,
+-- ocorrido_em, ids, dados, recebido_em, processado_em). O harness confere no kit.
 CREATE TABLE IF NOT EXISTS public.evento_inbox (
   evento_id uuid PRIMARY KEY,
   tipo text NOT NULL,
   origem text,
   ocorrido_em timestamptz,
+  ids jsonb NOT NULL DEFAULT '{}'::jsonb,
   dados jsonb NOT NULL DEFAULT '{}'::jsonb,
   recebido_em timestamptz NOT NULL DEFAULT now(),
   processado_em timestamptz

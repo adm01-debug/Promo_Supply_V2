@@ -37,7 +37,7 @@ psql_() { "$PGBIN/psql" -h "$TMP" -p "$PORTA" -U postgres -d postgres -v ON_ERRO
 # do sistema; o schema `cron` de verdade e' criado pelo stub.
 psql_ <<'SQL'
 insert into pg_catalog.pg_extension (oid, extname, extowner, extnamespace, extrelocatable, extversion)
-select (select coalesce(max(oid), 16000) + 1 from pg_catalog.pg_extension), 'pg_cron',
+select ((select coalesce(max(oid::bigint), 16000) from pg_catalog.pg_extension) + 1)::oid, 'pg_cron',
        (select oid from pg_catalog.pg_roles where rolname = current_user),
        (select oid from pg_catalog.pg_namespace where nspname = 'pg_catalog'), false, '1.0'
 where not exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron');
