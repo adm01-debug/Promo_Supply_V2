@@ -108,6 +108,8 @@ export function validarLedger({ raiz = RAIZ, ledgerPath = LEDGER_PADRAO } = {}) 
         .sort()
     : [];
   relatorio.total_repo = arquivos.length;
+  relatorio._dirMigrations = dirMigrations;
+  relatorio._configToml = configToml;
 
   const porArquivo = new Map();
   for (const linha of ledger.migrations) {
@@ -164,15 +166,8 @@ export function compararProducao(relatorio, linhasProducao, { projetoRemoto } = 
   // O repo e a verdade do que esta versionado. `faltando_em_producao` lista as versoes que o
   // repositorio declara e o banco nao tem (migration mesclada e nao aplicada).
   const noRepo = new Set();
-  const caminhoLedger = path.resolve(relatorio._raiz, relatorio._ledgerPath);
-  let ledger = { migrations_dir: '.' };
-  try {
-    ledger = JSON.parse(fs.readFileSync(caminhoLedger, 'utf8'));
-  } catch {
-    /* validarLedger ja registrou o erro */
-  }
-  const dirMigrations = path.resolve(path.dirname(caminhoLedger), ledger.migrations_dir ?? '.');
-  const arquivos = fs.existsSync(dirMigrations)
+  const dirMigrations = relatorio._dirMigrations ?? '';
+  const arquivos = dirMigrations && fs.existsSync(dirMigrations)
     ? fs.readdirSync(dirMigrations).filter((f) => f.endsWith('.sql')).sort()
     : [];
   for (const arquivo of arquivos) {
@@ -270,9 +265,11 @@ export async function executar(argv = process.argv.slice(2), { raiz = RAIZ, fetc
       );
       return 2;
     }
-    const ref = relatorio.projeto ?? REF_PROJETO.exec(
-      fs.readFileSync(path.resolve(raiz, caminhoConfig), 'utf8'),
-    )?.[1];
+    const ref =
+      relatorio.projeto ??
+      REF_PROJETO.exec(
+        fs.existsSync(relatorio._configToml) ? fs.readFileSync(relatorio._configToml, 'utf8') : '',
+      )?.[1];
     if (!ref) {
       console.error('ERRO project_ref_divergente sem-project-ref');
       return 2;
@@ -289,6 +286,8 @@ export async function executar(argv = process.argv.slice(2), { raiz = RAIZ, fetc
     relatorio = compararProducao(relatorio, linhas, { projetoRemoto: ref });
   }
 
+  delete relatorio._dirMigrations;
+  delete relatorio._configToml;
   delete relatorio._raiz;
   delete relatorio._ledgerPath;
   const erros = relatorio.erros;
