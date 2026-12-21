@@ -20,6 +20,12 @@ export async function createSolicitacao(
   const MAX_TENTATIVAS_NUMERO = 5;
   // Preenchido so quando o banco ainda nao tem o trigger (migration pendente).
   let numeroDeReserva: string | null = null;
+  // A edge function sobe pelo deploy automatico; a migration do grupo de
+  // producao e a quantidade a comprar (20261221130000) vai pelo caminho da PR.
+  // Entre um e outro o INSERT falharia com coluna inexistente e a entrega do
+  // pedido pararia. Depois de um 42703 nessas colunas, a entrega segue sem
+  // elas e a solicitacao nasce como antes.
+  let semGrupoProducao = false;
 
   for (let tentativa = 1; ; tentativa += 1) {
     const draft = buildSolicitacaoDraft(payload, {
@@ -27,10 +33,15 @@ export async function createSolicitacao(
       tenantId,
       solicitanteId,
     });
+    const linha = toInsertRow(draft);
+    if (semGrupoProducao) {
+      delete linha.grupo_producao;
+      delete linha.grupo_material;
+    }
 
     const { data, error } = await admin
       .from("solicitacoes")
-      .insert(toInsertRow(draft))
+      .insert(linha)
       .select("id, numero")
       .single();
 
@@ -51,6 +62,23 @@ export async function createSolicitacao(
       );
       if (erroNumero) throw new Error(`numero: ${erroNumero.message}`);
       numeroDeReserva = String(gerado);
+      continue;
+    }
+
+    // 42703 (coluna nao existe) e PGRST204 (schema cache do PostgREST desatualizado):
+    // grupo de producao ainda nao chegou ao banco. Reenvia sem os campos uma vez.
+    if (
+      (error.code === "42703" || error.code === "PGRST204") &&
+      /grupo_producao|grupo_material/.test(error.message) && !semGrupoProducao
+    ) {
+      console.warn(
+        JSON.stringify({
+          evento: "solicitacao.grupo_producao_ausente",
+          external_ref: draft.external_ref,
+          detalhe: error.message,
+        }),
+      );
+      semGrupoProducao = true;
       continue;
     }
 

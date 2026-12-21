@@ -62,6 +62,7 @@ const tiposOptions = [
   { value: 'PE_LISO', label: 'P.E. Liso' },
   { value: 'FAB_LISO', label: 'Fab. Liso' },
   { value: 'FAB_PERSONALIZADO', label: 'Fab. Personalizado' },
+  { value: 'GRAVACAO_EXTERNA', label: 'Gravação Externa' },
 ];
 
 const prioridadesOptions = [
