@@ -1,5 +1,10 @@
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
-import { buildSolicitacaoDraft, type OsPayload, toInsertRow } from "./mapping.ts";
+import {
+  buildSolicitacaoDraft,
+  chaveIdempotencia,
+  type OsPayload,
+  toInsertRow,
+} from "./mapping.ts";
 
 /**
  * Cria a solicitacao. Devolve o id e o numero, ou lanca para o chamador
@@ -33,6 +38,29 @@ export async function createSolicitacao(
   // a entrega do pedido pararia; depois de um 42703/PGRST204 nessas colunas a
   // entrega segue sem elas e a solicitacao nasce como antes.
   let semColunasNovas = false;
+  // PGRST204 tambem aparece quando o PostgREST so esta com o cache de schema
+  // atrasado (a coluna ja existe no banco). Esperar e reenviar com os campos
+  // antes de gravar sem eles; gravar sem e registrar a resposta como processada
+  // jogaria vendedor/personalizacao fora para sempre.
+  const ESPERAS_CACHE_MS = [200, 400, 800];
+  let esperasCache = 0;
+
+  // RB-071 trocou a chave do contrato antigo do Champions de `os:<pedido>`
+  // para `os:<pedido>:<item>`. O reenvio do mesmo item depois do deploy nao
+  // colide mais com a solicitacao gravada com a chave antiga; se o item ja tem
+  // solicitacao, devolvemos a dela em vez de abrir uma duplicata.
+  const chave = chaveIdempotencia(payload);
+  if (chave.includes(":") && payload.champions_item_id) {
+    const itemId = String(payload.champions_item_id).trim();
+    const { data: porItem } = await admin
+      .from("solicitacoes")
+      .select("id, numero")
+      .eq("champions_item_id", itemId)
+      .maybeSingle();
+    if (porItem) {
+      return { id: porItem.id as string, numero: porItem.numero as string };
+    }
+  }
 
   for (let tentativa = 1; ; tentativa += 1) {
     const draft = buildSolicitacaoDraft(payload, {
@@ -96,13 +124,21 @@ export async function createSolicitacao(
       continue;
     }
 
-    // 42703/PGRST204 em vendedor/personalizacao (RB-071): migration
-    // 20261228120000 ainda nao chegou ao banco. Reenvia sem os campos uma vez.
+    // 42703 = coluna nao existe no banco; PGRST204 = PostgREST nao acha a
+    // coluna no schema cache (ausente no banco OU cache atrasado): vendedor e
+    // personalizacao ainda nao chegaram ao banco. Primeiro espera o cache
+    // recarregar; se persistir, reenvia sem os campos para a entrega nao parar.
     if (
       (error.code === "42703" || error.code === "PGRST204") &&
       /vendedor_nome|vendedor_email|personalizacao/.test(error.message) &&
       !semColunasNovas
     ) {
+      if (error.code === "PGRST204" && esperasCache < ESPERAS_CACHE_MS.length) {
+        const espera = ESPERAS_CACHE_MS[esperasCache];
+        esperasCache += 1;
+        await new Promise((resolve) => setTimeout(resolve, espera));
+        continue;
+      }
       console.warn(
         JSON.stringify({
           evento: "solicitacao.colunas_rb071_ausentes",

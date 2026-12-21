@@ -31,6 +31,7 @@ import {
 } from "../_shared/idempotency.ts";
 import {
   chaveIdempotencia,
+  nomeDoPerfil,
   type OsEventBody,
   type OsPayload,
   OsPayloadError,
@@ -140,11 +141,10 @@ async function resolveSolicitante(
     console.error("receive-os-sync: falha ao resolver solicitante por e-mail", error.message);
     return { id: null, nome: null };
   }
-  const fullName = typeof data?.full_name === "string" ? data.full_name.trim() : "";
-  const displayName = typeof data?.display_name === "string" ? data.display_name.trim() : "";
   return {
     id: (data?.id as string | undefined) ?? null,
-    nome: fullName || displayName || null,
+    // `full_name` igual ao e-mail nao e nome (ver nomeDoPerfil).
+    nome: nomeDoPerfil(data?.full_name, data?.display_name, email),
   };
 }
 

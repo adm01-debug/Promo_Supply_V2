@@ -1,6 +1,7 @@
 import { assertEquals, assertThrows } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   buildSolicitacaoDraft,
+  nomeDoPerfil,
   OsPayloadError,
   toInsertRow,
   validateOsPayload,
@@ -504,4 +505,19 @@ Deno.test("Design nunca desmembra: o os_id ja e a OS", () => {
     ).external_ref,
     OS_ID,
   );
+});
+// --- RB-071: nome do vendedor a partir do perfil -----------------------------
+
+Deno.test("nome do vendedor: full_name igual ao e-mail nao esconde o display_name", () => {
+  assertEquals(nomeDoPerfil("ana.souza@promo.com", "Ana Souza", "ana.souza@promo.com"), "Ana Souza");
+  assertEquals(nomeDoPerfil("ANA.SOUZA@PROMO.COM", "Ana Souza", "ana.souza@promo.com"), "Ana Souza");
+});
+
+Deno.test("nome do vendedor: full_name valido vence o display_name", () => {
+  assertEquals(nomeDoPerfil("Ana Souza", "Ana", "ana.souza@promo.com"), "Ana Souza");
+});
+
+Deno.test("nome do vendedor: sem nome real devolve null (nao grava e-mail como nome)", () => {
+  assertEquals(nomeDoPerfil("ana.souza@promo.com", null, "ana.souza@promo.com"), null);
+  assertEquals(nomeDoPerfil("  ", "  ", "ana.souza@promo.com"), null);
 });
