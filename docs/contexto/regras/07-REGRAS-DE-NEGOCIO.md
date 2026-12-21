@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `452cb75489` · branch `main` · 2026-12-21 17:59 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1eef060181` · branch `main` · 2026-12-21 19:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -836,6 +836,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | tarefas_robo_guardar_versao | AFTER INSERT OR UPDATE | `tarefa_robos` | `tarefas_robo_guardar_versao` |  |
 | tarefas_robos_disparar | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_robos_disparar` |  |
 | tarefas_robos_disparar_comentario | AFTER INSERT | `tarefa_comentarios` | `tarefas_robos_disparar_comentario` |  |
+| trg_solicitacao_quantidade_compra | BEFORE INSERT OR UPDATE OF QUANTIDADE, GRUPO_MATERIAL, GRUPO_PRODUCAO, QUANTIDADE_COMPRA | `solicitacoes` | `tg_solicitacao_quantidade_compra` |  |
 | trg_validate_solicitacao_status | BEFORE UPDATE | `solicitacoes` | `validate_solicitacao_status_transition` |  |
 | trg_recalculate_qualification_score | AFTER INSERT OR UPDATE | `supplier_documents` | `trigger_recalculate_qualification_score` |  |
 | guard_solicitacao_exige_orcamento | BEFORE INSERT | `solicitacoes` | `guard_solicitacao_exige_orcamento` |  |
@@ -1431,6 +1432,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SearchCategory | all \| pages \| solicitacoes \| pedidos \| fornecedores \| pagamentos \| contratos | `src/features/layout/components/search/searchConfig.ts` |
 | TransitionName | fade \| slide-left \| slide-right \| slide-up \| slide-down \| zoom-in \| zoom-out \| flip-x \| flip-y \| parallax \| blur-scale \| none | `src/features/layout/transitions/presets.ts` |
 | StatusEtapaAprovacao | concluida \| atual \| pendente \| rejeitada \| pulada | `src/features/solicitacoes/fluxoAprovacao.ts` |
+| GrupoProducao | pronta_entrega_liso \| fabricado_liso \| fabricado_personalizado \| gravacao_externa | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | TipoDePergunta | text \| number \| single_choice \| multi_choice \| file \| date | `src/features/sourcing/questionario.ts` |
 | SEVERIDADES_QUE_EXIGEM_ACAO | 'EMERGENCY', 'CRITICAL', 'HIGH' | `src/hooks/criticalAlertsSeverity.ts` |
 | KRALJIC_QUERY_KEY | 'kraljic-matrix-data' | `src/hooks/useCategoryStrategies.ts` |
@@ -1511,6 +1513,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | STATUS_DO_FORNECEDOR | "aprovado", "enviado", "em_transito" | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
 | EscalationTarget | gerencia \| comprador | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | ACOES_APROVACAO_VALIDAS | "created", "approved", "rejected", "escalated", "delegated", "reminder_sent", "cancelled", | `supabase/functions/escalate-solicitacao/recipients.ts` |
+| GRUPOS_PRODUCAO | "pronta_entrega_liso", "fabricado_liso", "fabricado_personalizado", "gravacao_externa", | `supabase/functions/receive-os-sync/mapping.ts` |
 | ScimOperacao | create \| update \| deactivate \| activate \| delete | `supabase/functions/scim-v2/log.ts` |
 | EVENTOS_PERMITIDOS | "login", "logout" | `supabase/functions/security-event/eventos.ts` |
 
@@ -1553,7 +1556,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   - Regras cruzadas (refine): “As senhas não coincidem”
 - **solicitacaoSchema** (`src/schemas/solicitacao.schema.ts`, z.object):
   ```ts
-  { empresa: z.string().min(1, "Selecione a empresa"), vendedor: z.string().min(1, "Selecione o vendedor"), produto: z.string().min(2, "O nome do produto deve ter pelo menos 2 caracteres").max(200, "Nome do produto muito longo"), categoriaId: z.string().min(1, "Selecione a categoria"), quantidade: z.number().int().positive("A quantidade deve ser maior que zero"), tipo: z.enum(['PE_LISO', 'FAB_LISO', 'FAB_PERSONALIZADO']), prazoEntrega: z.string().min(1, "Informe o prazo de entrega").refine((val) => { const date = parseDateValue(val); const today = new Date(); today.setHours(0, 0, 0, 0); return !isNaN(date.getTime()) && date >= today; }, "O prazo de entrega deve ser uma data futura"), observacoes: z.string().max(2000, "As observações não podem exceder 2000 caracteres").optional().default(""), …
+  { empresa: z.string().min(1, "Selecione a empresa"), vendedor: z.string().min(1, "Selecione o vendedor"), produto: z.string().min(2, "O nome do produto deve ter pelo menos 2 caracteres").max(200, "Nome do produto muito longo"), categoriaId: z.string().min(1, "Selecione a categoria"), quantidade: z.number().int().positive("A quantidade deve ser maior que zero"), tipo: z.enum(['PE_LISO', 'FAB_LISO', 'FAB_PERSONALIZADO', 'GRAVACAO_EXTERNA']), prazoEntrega: z.string().min(1, "Informe o prazo de entrega").refine((val) => { const date = parseDateValue(val); const today = new Date(); today.setHours(0, 0, 0, 0); return !isNaN(date.getTime()) && date >= today; }, "O prazo de entrega deve ser uma data futura"), observacoes: z.string().max(2000, "As observações não podem exceder 2000 caracteres").opt …
   ```
   - Regras cruzadas (refine): “O prazo de entrega deve ser uma data futura”
 - **NegotiationContract** (`supabase/functions/_shared/contracts.ts`, z.object):
@@ -2468,16 +2471,22 @@ _nenhum item encontrado_
 | `* recebeu uma linha. Lidas direto, mostravam 100% do teto como disponivel.` | `src/pages/configuracoes/ConfiguracoesCentroCusto.tsx` |
 | `const base = ultimaLinha > limite * 0.6 ? corte.slice(0, ultimaLinha) : corte;` | `src/pages/cotacao/transmissaoFornecedor.ts` |
 | `const linhaFinal = ultimoEspaco > base.length * 0.9 ? base.slice(0, ultimoEspaco) : base;` | `src/pages/cotacao/transmissaoFornecedor.ts` |
+| `// perdas: 2% ou 3% em vidro/porcelana, MANUAL P21/P22). O banco calcula em` | `src/pages/gerar-ordem/GerarOrdem.tsx` |
 | `/** 100 no valor estimado, cai 1 ponto por 1% acima dele; abaixo do estimado nao passa de 100. */` | `src/pages/licitacoes/licitacaoScore.ts` |
 | `* cada terceiro pedido a barra virava 40% ambar com o rotulo ATENCAO, sem` | `src/pages/pedidos/pedidosHelpers.ts` |
 | `// Era `relatedPeds.length > 0 ? 95 : 0` com `// Mock for now`: 95% fixo` | `src/pages/relatorios/Relatorios.tsx` |
 | `// ao SQL com `gte/lte` apagaria 97% da lista.` | `src/pages/solicitacoes/Solicitacoes.tsx` |
+| `* sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
+| `* vidro/porcelana, +2% no resto, arredondado para cima (MANUAL P21/P22).` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
 | `/** Janela de urgencia: ate 90 dias de folga cai de 100% para 0% do eixo. */` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
+| `// A quantidade a comprar vem calculada do banco (trigger), com a sobra de +3%` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
 | `const delay = Math.min(max, base * 2 ** attempt) * (0.5 + Math.random() * 0.5);` | `supabase/functions/_shared/retry.ts` |
 | `* `%#COT-1 %` NAO casa `#COT-12 `. Os curingas do usuario sao escapados para` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts` |
 | `assertEquals(dedupePattern("COT%1", "id-1"), "%#COT\\%1 %");` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts` |
 | `assertEquals(p, "%#COT-1 %");` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts` |
 | `const jitter = delay * (Math.random() * 0.5 - 0.25);` | `supabase/functions/dependency-health/index.ts` |
+| `* porcelana; ausente, a sobra e +2%.` | `supabase/functions/receive-os-sync/mapping.ts` |
+| `* tecidos, plastico flexivel/rigido). Decide a sobra de +3% em vidro e` | `supabase/functions/receive-os-sync/mapping.ts` |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -3550,17 +3559,17 @@ _nenhum item encontrado_
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `admin` | `supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql` |
 
-## K. Testes como especificação (6415 testes em 576 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6425 testes em 576 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `src/pages/recebimento/__tests__/recebimentoHelpers.test.ts` | 69 | OFFLINE_STORAGE_KEY · is a non-empty string · equals  · uses kebab-case (no spaces, no underscores) … |
 | `src/components/accessibility/__tests__/accessibilityHelpers.test.ts` | 66 | defaultSettings · has fontSize of 100 · has lineSpacing of 1.5 · has letterSpacing of 0 … |
 | `src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts` | 62 | getTipoLabel · maps %s → %s · returns the raw value for unknown tipo · buildWhatsAppMessage … |
+| `src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts` | 62 | mapDbStatusToLegacy · maps %s → %s · mapLegacyStatusToDb · maps %s → %s … |
 | `src/features/layout/components/search/__tests__/searchConfig.test.ts` | 61 | fuseOptions · isCaseSensitive is false · includeScore and includeMatches are true · threshold is 0.4 … |
 | `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 60 | o registro tem os 48 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
 | `src/lib/__tests__/dbMapping.test.ts` | 59 | dbMapping · nullToUndefined · converts null to undefined · passes through undefined … |
-| `src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts` | 58 | mapDbStatusToLegacy · maps %s → %s · mapLegacyStatusToDb · maps %s → %s … |
 | `src/stores/__tests__/undoStore.test.ts` | 58 | undoStore · initial state · starts with empty stacks · has maxActions = 10 … |
 | `src/tests/spot/spotApi.test.ts` | 57 | parseSpotDecimal · converte vírgula decimal (HandlingCosts  · aceita número e string com espaços · devolve null para vazio ou inválido … |
 | `src/lib/__tests__/clearFiltersShortcut.test.ts` | 55 | DEFAULT_CLEAR_FILTERS_SHORTCUT · uses key  · requires ctrl · requires shift … |
@@ -3572,6 +3581,7 @@ _nenhum item encontrado_
 | `src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts` | 45 | getStatusLabel · maps %s → %s · returns the raw status for unknown values · returns empty string for empty input … |
 | `src/pages/admin/__tests__/alertRunbooks.test.ts` | 41 | getRunbook · returns generic runbook for null · returns generic runbook for undefined · returns generic runbook for empty string … |
 | `src/components/animations/__tests__/motionVariants.test.ts` | 39 | fadeInVariants · has hidden state with opacity 0 and y offset · has visible state with opacity 1 and y 0 · scaleVariants … |
+| `supabase/functions/receive-os-sync/mapping.test.ts` | 39 | tipo material e status pendente: unicos valores aceitos pelo schema vivo · external_ref = os_id: chave de idempotencia da origem · numero e tenant vem do chamador, nao do payload · titulo cita a OS e o produto … |
 | `src/pages/cotacao/__tests__/cotacaoHelpers.test.ts` | 38 | adaptFornecedoresToLegacy · maps a basic fornecedor row correctly · returns empty array for empty input · falls back to razao_social when nome_fantasia is null … |
 | `src/features/solicitacoes/schemas/__tests__/solicitacao.schemas.test.ts` | 37 | SolicitacaoStatusSchema · has exactly 7 valid status values · rejects unknown status · rejects empty string … |
 | `src/pages/devolucoes/__tests__/devolucoesData.test.ts` | 37 | STATUS_MAP · has exactly 10 status keys · covers all expected status keys · every entry has a non-empty label string … |
@@ -3581,7 +3591,6 @@ _nenhum item encontrado_
 | `src/components/compras/pending-approvals/__tests__/pendingApprovalsData.test.ts` | 33 | getTimeStatus · returns  · returns text-destructive color for overdue · returns bg-destructive bgColor for overdue … |
 | `src/pages/admin/__tests__/usuariosAdmin.test.ts` | 33 | montarUsuarios · junta perfil, papel e estado, e ordena por nome · sem resposta da edge de status, o estado e desconhecido, nunca  · papel legado duplicado mostra o de maior privilegio; papel fora do enum e ignorado … |
 | `src/pages/compliance/__tests__/complianceHelpers.test.ts` | 33 | actionTypeLabels · has entries for warning, standard_fine, double_fine, temp_block, permanent_block · each entry has label, color, and icon · warning label is  … |
-| `supabase/functions/receive-os-sync/mapping.test.ts` | 33 | tipo material e status pendente: unicos valores aceitos pelo schema vivo · external_ref = os_id: chave de idempotencia da origem · numero e tenant vem do chamador, nao do payload · titulo cita a OS e o produto … |
 | `src/components/compras/sla-analysis/__tests__/slaAnalysisData.test.ts` | 32 | SUPPLIER_COLORS · has 6 supplier entries · all values are non-empty strings · SUPPLIER_PALETTE … |
 | `src/components/security/__tests__/secretRotation.test.ts` | 32 | diasAteVencer · conta dias inteiros e fica negativo depois do vencimento · sem data ou com data invalida nao devolve zero · bucketDoVencimento … |
 | `src/features/auth/schemas/__tests__/auth.schemas.test.ts` | 32 | RegimeTributarioSchema · accepts simples_nacional · accepts lucro_presumido · accepts lucro_real … |
@@ -4202,4 +4211,4 @@ _nenhum item encontrado_
 | deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu. | `src/pages/cotacao/Cotacao.tsx` |
 | marcarEmAnalise ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
 | rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
-| … +264 linhas — lista completa em `context.json` | |
+| … +265 linhas — lista completa em `context.json` | |

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "452cb75489e7e60f7c6941b0e23e1742649c0370",
+  "sha": "1eef0601815b6848cbf6576ded92f45d67a09fb2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-21 17:59 UTC",
-  "files_total": 2422,
-  "code_files": 2210,
-  "code_lines": 358483,
+  "generated_at": "2026-12-21 19:49 UTC",
+  "files_total": 2423,
+  "code_files": 2211,
+  "code_lines": 359067,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "be30c618166d9e09",
+ "facts_hash": "4bcc37dba44f949e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -301,7 +301,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 753,
-   ".sql": 720,
+   ".sql": 721,
    ".tsx": 654,
    ".mjs": 75,
    ".py": 5,
@@ -23189,6 +23189,15 @@
     "src": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql"
    },
    {
+    "name": "trg_solicitacao_quantidade_compra",
+    "when": "BEFORE INSERT OR UPDATE OF QUANTIDADE, GRUPO_MATERIAL, GRUPO_PRODUCAO, QUANTIDADE_COMPRA",
+    "table": "solicitacoes",
+    "function": "tg_solicitacao_quantidade_compra",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql"
+   },
+   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -27135,6 +27144,31 @@
      "cron",
      "lateral",
      "pg_catalog"
+    ]
+   },
+   "quantidade_a_comprar": {
+    "args": "p_grupo_material text, p_quantidade integer, p_grupo_producao text DEFAULT NULL, p_tem_gravacao boolean DEFAULT NULL",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_material text := lower(translate(coalesce(p_grupo_material, ''), 'áàâãäéèêëíìîïóòôõöúùûüçñÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇÑ', 'aaaaaeeeeiiiiooooouuuucnAAAAAEEEEIIIIOOOOOUUUUCN')); v_compra integer; v_minimo integer; BEGIN IF p_quantidade IS NULL OR p_quantidade <= 0 THEN RETURN NULL; END IF; v_compra := ceil( p_quantidade * CASE WHEN v_material LIKE '%vidro%' OR v_material LIKE '%porcelana%' THEN 1.03 ELSE 1.02 END )::integer; IF coalesce(p_tem_gravacao, p_grupo_producao = 'gravacao_externa') THEN v_minimo := p_quantidade + 1; IF v_compra < v_minimo THEN v_compra := v_minimo; END IF; END IF; RETURN v_compra; END;",
+    "raises": [],
+    "tables": []
+   },
+   "tg_solicitacao_quantidade_compra": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.quantidade_compra IS NOT NULL AND NEW.quantidade_compra > 0 AND NEW.quantidade_compra IS DISTINCT FROM NEW.quantidade AND (TG_OP = 'INSERT' OR NEW.quantidade_compra IS DISTINCT FROM OLD.quantidade_compra) THEN RETURN NEW; END IF; NEW.quantidade_compra := public.quantidade_a_comprar( NEW.grupo_material, NEW.quantidade, NEW.grupo_producao, NULL ); RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "OLD"
     ]
    },
    "execute_read_query": {
@@ -33614,6 +33648,7 @@
    "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
    "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
    "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+   "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -41143,6 +41178,30 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "quantidade_a_comprar",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "quantidade_a_comprar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tg_solicitacao_quantidade_compra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -42926,7 +42985,10 @@
    "table:xbz_api_cache": "Cache de resposta da API da XBZ por chave, para nao repetir chamada dentro da janela. RLS sem policy de proposito: so service_role (edge xbz).",
    "table:checkpoint_snapshots": "SEM PRODUTOR desde 10/12/2026: scan_checkpoint_health() foi dropada na migration 20261210020500 (abria alerta a cada chamada, sem dedupe). Tabela em 0 linhas; o cron cleanup-checkpoint-snapshots roda sobre tabela vazia. Nao recrie o scanner sem guarda de repeticao.",
    "table:wal_rate_snapshots": "SEM PRODUTOR desde 10/12/2026: scan_wal_generation_rate() foi dropada na migration 20261210020500 (abria alerta a cada chamada, sem dedupe). Tabela em 0 linhas; o cron cleanup-wal-rate-snapshots-daily roda sobre tabela vazia. Nao recrie o scanner sem guarda de repeticao.",
-   "column:qualification_requirements.applies_to_types": "Tipos de fornecedor a que o requisito se aplica. So os tres valores de fornecedores_tipo_check: nacional, internacional, local (local = DISTRIBUIDORA na tela). NULL nao casa com tipo nenhum em calculate_supplier_qualification_score (v_supplier_type = ANY(applies_to_types)), entao requisito com NULL nao entra na nota de ninguem."
+   "column:qualification_requirements.applies_to_types": "Tipos de fornecedor a que o requisito se aplica. So os tres valores de fornecedores_tipo_check: nacional, internacional, local (local = DISTRIBUIDORA na tela). NULL nao casa com tipo nenhum em calculate_supplier_qualification_score (v_supplier_type = ANY(applies_to_types)), entao requisito com NULL nao entra na nota de ninguem.",
+   "column:solicitacoes.grupo_producao": "Grupo de producao do item (MANUAL P18): pronta_entrega_liso | fabricado_liso | fabricado_personalizado | gravacao_externa. Null = legado (solicitacao anterior a 21/12/2026) ou origem que ainda nao manda o grupo (Champions, RB-053).",
+   "column:solicitacoes.grupo_material": "Grupo de material do catalogo do Promo Gifts V4 (madeira, metais, tecidos, plastico flexivel/rigido, vidro, porcelana). Decide a sobra de +3% (vidro/porcelana) em vez de +2%. Null = nao veio.",
+   "column:solicitacoes.quantidade_compra": "Quantidade a comprar = quantidade vendida + sobra de perdas (2%, ou 3% em vidro/porcelana, minimo 1 peca a mais quando ha gravacao). Calculada por tg_solicitacao_quantidade_compra; valor diferente da vendida significa quantidade fixada pelo comprador."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -47027,7 +47089,7 @@
   {
    "module": "src/components",
    "files": 391,
-   "lines": 67700,
+   "lines": 67750,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -47617,7 +47679,7 @@
   {
    "module": "src/features/solicitacoes",
    "files": 24,
-   "lines": 2679,
+   "lines": 2734,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -47634,7 +47696,7 @@
     "useFluxosAprovacao.ts: useFluxosAprovacao",
     "useNomesDeGestor.ts: useNomesDeGestor",
     "usePessoasDaEmpresa.ts: usePessoasDaEmpresa",
-    "useSolicitacoes.ts: CostCenter, Solicitacao, SolicitacaoFilters, solicitacoesQueryKey, fetchSolicitacoesData, useSolicitacoes",
+    "useSolicitacoes.ts: CostCenter, GrupoProducao, ColunasGrupoProducao, Solicitacao, colunaAusente, SolicitacaoFilters",
     "solicitacao.schemas.ts: SolicitacaoStatusSchema, SolicitacaoPrioridadeSchema, CreateSolicitacaoSchema, CreateSolicitacaoInput"
    ],
    "docs": [
@@ -48164,7 +48226,7 @@
   {
    "module": "src/pages",
    "files": 347,
-   "lines": 68723,
+   "lines": 68807,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -48574,7 +48636,7 @@
   {
    "module": "src/types",
    "files": 3,
-   "lines": 352,
+   "lines": 353,
    "tables": [],
    "exports": [
     "contract.ts: Contract, PenaltyClause, ContractPenalty, ContractItem, ContractDocument, ContractHistory",
@@ -48597,7 +48659,7 @@
   {
    "module": "supabase/functions",
    "files": 204,
-   "lines": 34692,
+   "lines": 34815,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -48792,8 +48854,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 543,
-   "lines": 66899,
+   "files": 544,
+   "lines": 67170,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51745,31 +51807,22 @@
     "aprovador_id",
     "categoria_id",
     "centro_custo",
-    "champions_item_id",
-    "champions_pedido_id",
     "cost_center_id",
     "created_at",
     "data_necessidade",
     "departamento",
     "descricao",
     "external_ref",
-    "fornecedor_id",
     "id",
-    "justificativa",
     "numero",
     "organization_id",
-    "origem_sistema",
     "prioridade",
     "produto_id",
-    "produto_sku",
     "quantidade",
     "solicitante_id",
     "status",
     "tenant_id",
-    "tipo",
     "titulo",
-    "triagem_motivo",
-    "unidade",
     "updated_at",
     "valor_aprovado",
     "valor_estimado"
@@ -53538,7 +53591,7 @@
     "file": "src/schemas/solicitacao.schema.ts",
     "name": "solicitacaoSchema",
     "kind": "object",
-    "body": "{ empresa: z.string().min(1, \"Selecione a empresa\"), vendedor: z.string().min(1, \"Selecione o vendedor\"), produto: z.string().min(2, \"O nome do produto deve ter pelo menos 2 caracteres\").max(200, \"Nome do produto muito longo\"), categoriaId: z.string().min(1, \"Selecione a categoria\"), quantidade: z.number().int().positive(\"A quantidade deve ser maior que zero\"), tipo: z.enum(['PE_LISO', 'FAB_LISO', 'FAB_PERSONALIZADO']), prazoEntrega: z.string().min(1, \"Informe o prazo de entrega\").refine((val) => { const date = parseDateValue(val); const today = new Date(); today.setHours(0, 0, 0, 0); return !isNaN(date.getTime()) && date >= today; }, \"O prazo de entrega deve ser uma data futura\"), observacoes: z.string().max(2000, \"As observações não podem exceder 2000 caracteres\").optional().default(\"\"), …",
+    "body": "{ empresa: z.string().min(1, \"Selecione a empresa\"), vendedor: z.string().min(1, \"Selecione o vendedor\"), produto: z.string().min(2, \"O nome do produto deve ter pelo menos 2 caracteres\").max(200, \"Nome do produto muito longo\"), categoriaId: z.string().min(1, \"Selecione a categoria\"), quantidade: z.number().int().positive(\"A quantidade deve ser maior que zero\"), tipo: z.enum(['PE_LISO', 'FAB_LISO', 'FAB_PERSONALIZADO', 'GRAVACAO_EXTERNA']), prazoEntrega: z.string().min(1, \"Informe o prazo de entrega\").refine((val) => { const date = parseDateValue(val); const today = new Date(); today.setHours(0, 0, 0, 0); return !isNaN(date.getTime()) && date >= today; }, \"O prazo de entrega deve ser uma data futura\"), observacoes: z.string().max(2000, \"As observações não podem exceder 2000 caracteres\").opt …",
     "refines": [
      "O prazo de entrega deve ser uma data futura"
     ],
@@ -54293,6 +54346,11 @@
     "values": "concluida | atual | pendente | rejeitada | pulada"
    },
    {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "name": "GrupoProducao",
+    "values": "pronta_entrega_liso | fabricado_liso | fabricado_personalizado | gravacao_externa"
+   },
+   {
     "file": "src/features/sourcing/questionario.ts",
     "name": "TipoDePergunta",
     "values": "text | number | single_choice | multi_choice | file | date"
@@ -54691,6 +54749,11 @@
     "file": "supabase/functions/escalate-solicitacao/recipients.ts",
     "name": "ACOES_APROVACAO_VALIDAS",
     "values": "\"created\", \"approved\", \"rejected\", \"escalated\", \"delegated\", \"reminder_sent\", \"cancelled\","
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.ts",
+    "name": "GRUPOS_PRODUCAO",
+    "values": "\"pronta_entrega_liso\", \"fabricado_liso\", \"fabricado_personalizado\", \"gravacao_externa\","
    },
    {
     "file": "supabase/functions/scim-v2/log.ts",
@@ -59947,6 +60010,10 @@
    {
     "file": "src/pages/solicitacoes/origemDaSolicitacao.ts",
     "text": "Mesma regra, versao curta para etiqueta. */"
+   },
+   {
+    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
+    "text": "sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em"
    },
    {
     "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
@@ -80766,6 +80833,10 @@
     "line": "const linhaFinal = ultimoEspaco > base.length * 0.9 ? base.slice(0, ultimoEspaco) : base;"
    },
    {
+    "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "line": "// perdas: 2% ou 3% em vidro/porcelana, MANUAL P21/P22). O banco calcula em"
+   },
+   {
     "file": "src/pages/licitacoes/licitacaoScore.ts",
     "line": "/** 100 no valor estimado, cai 1 ponto por 1% acima dele; abaixo do estimado nao passa de 100. */"
    },
@@ -80783,7 +80854,19 @@
    },
    {
     "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
+    "line": "* sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em"
+   },
+   {
+    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
+    "line": "* vidro/porcelana, +2% no resto, arredondado para cima (MANUAL P21/P22)."
+   },
+   {
+    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
     "line": "/** Janela de urgencia: ate 90 dias de folga cai de 100% para 0% do eixo. */"
+   },
+   {
+    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
+    "line": "// A quantidade a comprar vem calculada do banco (trigger), com a sobra de +3%"
    },
    {
     "file": "supabase/functions/_shared/retry.ts",
@@ -80804,6 +80887,14 @@
    {
     "file": "supabase/functions/dependency-health/index.ts",
     "line": "const jitter = delay * (Math.random() * 0.5 - 0.25);"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.ts",
+    "line": "* porcelana; ausente, a sobra e +2%."
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.ts",
+    "line": "* tecidos, plastico flexivel/rigido). Decide a sobra de +3% em vidro e"
    }
   ],
   "tests": [
@@ -102145,6 +102236,22 @@
    },
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "usa a quantidade a comprar calculada no banco, sem refazer a conta"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "sem valor do banco, a tela aplica +3% em vidro e porcelana"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "grupo de producao do banco decide o rotulo, antes do tipo legado"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    "name": "sem grupo de producao cai no tipo antigo (linhas legadas e Champions de hoje)"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
     "name": "maps tipo material to PE_LISO"
    },
    {
@@ -106102,6 +106209,30 @@
    {
     "file": "supabase/functions/receive-os-sync/mapping.test.ts",
     "name": "gifts_item_id fora do formato uuid nao vira lixo nas observacoes"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "grupo de producao do payload vai para a coluna, em snake_case"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "os quatro grupos do MANUAL sao aceitos na forma do banco"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "gravacao externa e reconhecida com acento e caixa alta"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "grupo desconhecido vira null: grupo errado nao pode decidir caminho de producao"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "payload sem grupo (Champions de hoje) nasce null, sem quebrar a entrega"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "grupo de material vai em minusculo: vidro e Porcelana decidem o +3%"
    },
    {
     "file": "supabase/functions/scim-v2/auth.test.ts",
@@ -111595,6 +111726,15 @@
     "src": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql"
    },
    {
+    "name": "trg_solicitacao_quantidade_compra",
+    "when": "BEFORE INSERT OR UPDATE OF QUANTIDADE, GRUPO_MATERIAL, GRUPO_PRODUCAO, QUANTIDADE_COMPRA",
+    "table": "solicitacoes",
+    "function": "tg_solicitacao_quantidade_compra",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql"
+   },
+   {
     "name": "trg_validate_solicitacao_status",
     "when": "BEFORE UPDATE",
     "table": "solicitacoes",
@@ -115541,6 +115681,31 @@
      "cron",
      "lateral",
      "pg_catalog"
+    ]
+   },
+   "quantidade_a_comprar": {
+    "args": "p_grupo_material text, p_quantidade integer, p_grupo_producao text DEFAULT NULL, p_tem_gravacao boolean DEFAULT NULL",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v_material text := lower(translate(coalesce(p_grupo_material, ''), 'áàâãäéèêëíìîïóòôõöúùûüçñÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇÑ', 'aaaaaeeeeiiiiooooouuuucnAAAAAEEEEIIIIOOOOOUUUUCN')); v_compra integer; v_minimo integer; BEGIN IF p_quantidade IS NULL OR p_quantidade <= 0 THEN RETURN NULL; END IF; v_compra := ceil( p_quantidade * CASE WHEN v_material LIKE '%vidro%' OR v_material LIKE '%porcelana%' THEN 1.03 ELSE 1.02 END )::integer; IF coalesce(p_tem_gravacao, p_grupo_producao = 'gravacao_externa') THEN v_minimo := p_quantidade + 1; IF v_compra < v_minimo THEN v_compra := v_minimo; END IF; END IF; RETURN v_compra; END;",
+    "raises": [],
+    "tables": []
+   },
+   "tg_solicitacao_quantidade_compra": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "BEGIN IF NEW.quantidade_compra IS NOT NULL AND NEW.quantidade_compra > 0 AND NEW.quantidade_compra IS DISTINCT FROM NEW.quantidade AND (TG_OP = 'INSERT' OR NEW.quantidade_compra IS DISTINCT FROM OLD.quantidade_compra) THEN RETURN NEW; END IF; NEW.quantidade_compra := public.quantidade_a_comprar( NEW.grupo_material, NEW.quantidade, NEW.grupo_producao, NULL ); RETURN NEW; END;",
+    "raises": [],
+    "tables": [
+     "NEW",
+     "OLD"
     ]
    },
    "execute_read_query": {
@@ -123518,6 +123683,7 @@
    "tarefas_varrer_atrasos",
    "tenant_in_my_group",
    "tenants_in_my_group",
+   "tg_solicitacao_quantidade_compra",
    "trg_cotacao_approved_transition",
    "trg_pedido_entregue_transition",
    "trigger_update_saldo_on_pagamento",
@@ -130737,6 +130903,30 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "quantidade_a_comprar",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "quantidade_a_comprar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tg_solicitacao_quantidade_compra",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql"
    },
    {
     "kind": "revoke",
@@ -139986,7 +140176,7 @@
   },
   "src/components/compras/FiltrosAvancados.tsx": {
    "path": "src/components/compras/FiltrosAvancados.tsx",
-   "lines": 292,
+   "lines": 293,
    "exports": [
     "interface AdvancedFilters",
     "function FiltrosAvancados"
@@ -140062,7 +140252,7 @@
   },
   "src/components/compras/KanbanBoard.tsx": {
    "path": "src/components/compras/KanbanBoard.tsx",
-   "lines": 325,
+   "lines": 326,
    "exports": [
     "type KanbanStatus",
     "type KanbanTipo",
@@ -140117,7 +140307,7 @@
   },
   "src/components/compras/NovaSolicitacaoModal.tsx": {
    "path": "src/components/compras/NovaSolicitacaoModal.tsx",
-   "lines": 752,
+   "lines": 787,
    "exports": [
     "interface AvisoAnexosNaoEnviados",
     "const resumoAnexosNaoEnviados",
@@ -140910,7 +141100,7 @@
   },
   "src/components/compras/SolicitacaoCard.tsx": {
    "path": "src/components/compras/SolicitacaoCard.tsx",
-   "lines": 472,
+   "lines": 483,
    "exports": [
     "const SolicitacaoCard"
    ],
@@ -144360,7 +144550,7 @@
   },
   "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx": {
    "path": "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
-   "lines": 582,
+   "lines": 583,
    "exports": [
     "function Step1Identification",
     "function Step2Specifications",
@@ -144393,7 +144583,7 @@
   },
   "src/components/compras/solicitacao/SolicitacaoReviewStep.tsx": {
    "path": "src/components/compras/solicitacao/SolicitacaoReviewStep.tsx",
-   "lines": 182,
+   "lines": 183,
    "exports": [
     "const SolicitacaoReviewStep"
    ]
@@ -149885,10 +150075,13 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 580,
+   "lines": 635,
    "exports": [
     "type CostCenter",
+    "type GrupoProducao",
+    "type ColunasGrupoProducao",
     "type Solicitacao",
+    "function colunaAusente",
     "interface SolicitacaoFilters",
     "function solicitacoesQueryKey",
     "function fetchSolicitacoesData",
@@ -149948,35 +150141,8 @@
      "solicitacao_id"
     ],
     "solicitacoes": [
-     "aprovador_id",
-     "categoria_id",
-     "centro_custo",
-     "champions_item_id",
-     "champions_pedido_id",
-     "cost_center_id",
-     "created_at",
-     "data_necessidade",
-     "departamento",
-     "descricao",
-     "external_ref",
-     "fornecedor_id",
      "id",
-     "justificativa",
-     "numero",
-     "organization_id",
-     "origem_sistema",
-     "prioridade",
-     "produto_sku",
-     "quantidade",
-     "solicitante_id",
-     "status",
-     "tenant_id",
-     "tipo",
-     "titulo",
-     "triagem_motivo",
-     "unidade",
-     "updated_at",
-     "valor_estimado"
+     "organization_id"
     ],
     "cost_centers": [
      "approval_threshold",
@@ -150012,6 +150178,12 @@
     "Solicitação não encontrada",
     "Transição inválida: ${sol.status} → ${newStatus}",
     "Você precisa estar logado em uma organização"
+   ],
+   "enums": [
+    {
+     "name": "GrupoProducao",
+     "values": "pronta_entrega_liso | fabricado_liso | fabricado_personalizado | gravacao_externa"
+    }
    ],
    "params": [
     {
@@ -166165,7 +166337,7 @@
   },
   "src/pages/gerar-ordem/GerarOrdem.tsx": {
    "path": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "lines": 831,
+   "lines": 846,
    "exports": [
     "default GerarOrdem"
    ],
@@ -166303,6 +166475,9 @@
    ],
    "temporal": [
     "setTimeout(() => setCopiado(null), 2000);"
+   ],
+   "percents": [
+    "// perdas: 2% ou 3% em vidro/porcelana, MANUAL P21/P22). O banco calcula em"
    ]
   },
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": {
@@ -166381,7 +166556,7 @@
   },
   "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx": {
    "path": "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
-   "lines": 157,
+   "lines": 159,
    "is_test": true,
    "errors": [
     ")).not.toBeInTheDocument();\n\n    const botao = await screen.findByRole(",
@@ -169397,13 +169572,15 @@
   },
   "src/pages/solicitacoes/solicitacoesHelpers.ts": {
    "path": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-   "lines": 224,
+   "lines": 262,
    "exports": [
     "const mapDbStatusToLegacy",
     "const mapLegacyStatusToDb",
     "const SEM_GESTOR",
     "const GESTOR_SEM_NOME",
     "const nomeDoGestor",
+    "const quantidadeAComprarNaTela",
+    "const tipoLegadoDoGrupo",
     "const adaptToLegacyFormat",
     "interface PontoMatriz",
     "const posicoesDaMatriz",
@@ -169442,11 +169619,15 @@
     }
    ],
    "rule_comments": [
+    "sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em",
     "Posicao no eixo Y (urgencia pelo prazo), em %. */",
     "dias ou mais no rodape). Item sem prazo fica numa faixa neutra, no meio."
    ],
    "percents": [
-    "/** Janela de urgencia: ate 90 dias de folga cai de 100% para 0% do eixo. */"
+    "* sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em",
+    "* vidro/porcelana, +2% no resto, arredondado para cima (MANUAL P21/P22).",
+    "/** Janela de urgencia: ate 90 dias de folga cai de 100% para 0% do eixo. */",
+    "// A quantidade a comprar vem calculada do banco (trigger), com a sobra de +3%"
    ]
   },
   "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts": {
@@ -169484,7 +169665,7 @@
   },
   "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
-   "lines": 388,
+   "lines": 417,
    "is_test": true,
    "tables": [
     {
@@ -169509,6 +169690,10 @@
     "maps titulo to produto",
     "maps quantidade",
     "computes quantidadeReal as ceil(quantidade * 1.02)",
+    "usa a quantidade a comprar calculada no banco, sem refazer a conta",
+    "sem valor do banco, a tela aplica +3% em vidro e porcelana",
+    "grupo de producao do banco decide o rotulo, antes do tipo legado",
+    "sem grupo de producao cai no tipo antigo (linhas legadas e Champions de hoje)",
     "maps tipo material to PE_LISO",
     "maps tipo servico to FAB_LISO",
     "maps other tipo to FAB_PERSONALIZADO",
@@ -170579,7 +170764,7 @@
     {
      "name": "solicitacaoSchema",
      "kind": "object",
-     "body": "{ empresa: z.string().min(1, \"Selecione a empresa\"), vendedor: z.string().min(1, \"Selecione o vendedor\"), produto: z.string().min(2, \"O nome do produto deve ter pelo menos 2 caracteres\").max(200, \"Nome do produto muito longo\"), categoriaId: z.string().min(1, \"Selecione a categoria\"), quantidade: z.number().int().positive(\"A quantidade deve ser maior que zero\"), tipo: z.enum(['PE_LISO', 'FAB_LISO', 'FAB_PERSONALIZADO']), prazoEntrega: z.string().min(1, \"Informe o prazo de entrega\").refine((val) => { const date = parseDateValue(val); const today = new Date(); today.setHours(0, 0, 0, 0); return !isNaN(date.getTime()) && date >= today; }, \"O prazo de entrega deve ser uma data futura\"), observacoes: z.string().max(2000, \"As observações não podem exceder 2000 caracteres\").optional().default(\"\"), …",
+     "body": "{ empresa: z.string().min(1, \"Selecione a empresa\"), vendedor: z.string().min(1, \"Selecione o vendedor\"), produto: z.string().min(2, \"O nome do produto deve ter pelo menos 2 caracteres\").max(200, \"Nome do produto muito longo\"), categoriaId: z.string().min(1, \"Selecione a categoria\"), quantidade: z.number().int().positive(\"A quantidade deve ser maior que zero\"), tipo: z.enum(['PE_LISO', 'FAB_LISO', 'FAB_PERSONALIZADO', 'GRAVACAO_EXTERNA']), prazoEntrega: z.string().min(1, \"Informe o prazo de entrega\").refine((val) => { const date = parseDateValue(val); const today = new Date(); today.setHours(0, 0, 0, 0); return !isNaN(date.getTime()) && date >= today; }, \"O prazo de entrega deve ser uma data futura\"), observacoes: z.string().max(2000, \"As observações não podem exceder 2000 caracteres\").opt …",
      "refines": [
       "O prazo de entrega deve ser uma data futura"
      ],
@@ -171693,7 +171878,7 @@
   },
   "src/types/legacyTypes.ts": {
    "path": "src/types/legacyTypes.ts",
-   "lines": 126,
+   "lines": 127,
    "exports": [
     "interface LegacySolicitacao",
     "interface LegacyCotacao",
@@ -177618,7 +177803,7 @@
   },
   "supabase/functions/receive-os-sync/create-solicitacao.ts": {
    "path": "supabase/functions/receive-os-sync/create-solicitacao.ts",
-   "lines": 92,
+   "lines": 120,
    "exports": [
     "function createSolicitacao"
    ],
@@ -177728,7 +177913,7 @@
   },
   "supabase/functions/receive-os-sync/mapping.test.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.test.ts",
-   "lines": 312,
+   "lines": 352,
    "is_test": true,
    "errors": [
     "deveria ter lancado"
@@ -177779,15 +177964,24 @@
     "personalizacoes[] com so ids nao inventa nome",
     "objeto invalido em personalizacoes e ignorado, sem quebrar a entrega",
     "gifts_item_id vai para as observacoes para rastreio",
-    "gifts_item_id fora do formato uuid nao vira lixo nas observacoes"
+    "gifts_item_id fora do formato uuid nao vira lixo nas observacoes",
+    "grupo de producao do payload vai para a coluna, em snake_case",
+    "os quatro grupos do MANUAL sao aceitos na forma do banco",
+    "gravacao externa e reconhecida com acento e caixa alta",
+    "grupo desconhecido vira null: grupo errado nao pode decidir caminho de producao",
+    "payload sem grupo (Champions de hoje) nasce null, sem quebrar a entrega",
+    "grupo de material vai em minusculo: vidro e Porcelana decidem o +3%"
    ]
   },
   "supabase/functions/receive-os-sync/mapping.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.ts",
-   "lines": 329,
+   "lines": 384,
    "exports": [
     "interface OsPayload",
     "interface OsEventBody",
+    "const GRUPOS_PRODUCAO",
+    "type GrupoProducao",
+    "function normalizarGrupoProducao",
     "interface SolicitacaoDraft",
     "class OsPayloadError",
     "function validateOsPayload",
@@ -177798,6 +177992,12 @@
     "os_number",
     "produto",
     "quantidade"
+   ],
+   "enums": [
+    {
+     "name": "GRUPOS_PRODUCAO",
+     "values": "\"pronta_entrega_liso\", \"fabricado_liso\", \"fabricado_personalizado\", \"gravacao_externa\","
+    }
    ],
    "status_values": [
     {
@@ -177837,6 +178037,10 @@
      "params": "payload: OsPayload",
      "body": "osId: string; quantidade: number"
     }
+   ],
+   "percents": [
+    "* porcelana; ausente, a sobra e +2%.",
+    "* tecidos, plastico flexivel/rigido). Decide a sobra de +3% em vidro e"
    ]
   },
   "supabase/functions/run-audit/index.ts": {
@@ -182444,6 +182648,10 @@
     "v_resta := p_horas * interval '1 hour';"
    ]
   },
+  "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql": {
+   "path": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
+   "lines": 271
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -183501,10 +183709,35 @@
   }
  },
  "git": {
-  "sha": "452cb75489e7e60f7c6941b0e23e1742649c0370",
+  "sha": "1eef0601815b6848cbf6576ded92f45d67a09fb2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1eef060",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "feat(compras): grupo de producao real e quantidade a comprar no servidor (RB-069, RB-070) (#1309)",
+    "files": [
+     "src/components/compras/FiltrosAvancados.tsx",
+     "src/components/compras/KanbanBoard.tsx",
+     "src/components/compras/NovaSolicitacaoModal.tsx",
+     "src/components/compras/SolicitacaoCard.tsx",
+     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
+     "src/components/compras/solicitacao/SolicitacaoReviewStep.tsx",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/pages/gerar-ordem/GerarOrdem.tsx",
+     "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+     "src/pages/solicitacoes/solicitacoesHelpers.ts",
+     "src/schemas/solicitacao.schema.ts",
+     "src/types/legacyTypes.ts",
+     "supabase/functions/receive-os-sync/create-solicitacao.ts",
+     "supabase/functions/receive-os-sync/mapping.test.ts",
+     "supabase/functions/receive-os-sync/mapping.ts",
+     "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql"
+    ]
+   },
    {
     "sha": "452cb75",
     "date": "2026-12-21",
@@ -183877,16 +184110,6 @@
      "supabase/tests/sql/resumo_catalogo_espelho.stub.sql",
      "supabase/tests/sql/resumo_catalogo_espelho.test.sql"
     ]
-   },
-   {
-    "sha": "4632f82",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(contratos): anexar documento só aparece para quem a RLS deixa gravar (#1281)",
-    "files": [
-     "src/components/compras/ContractDetailsModal.tsx",
-     "src/components/compras/__tests__/contratoMultasAnexos.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -183897,6 +184120,30 @@
    [
     "docs/ci/README.md",
     3
+   ],
+   [
+    "src/components/compras/SolicitacaoCard.tsx",
+    2
+   ],
+   [
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    2
+   ],
+   [
+    "src/pages/gerar-ordem/GerarOrdem.tsx",
+    2
+   ],
+   [
+    "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+    2
+   ],
+   [
+    "src/pages/solicitacoes/solicitacoesHelpers.ts",
+    2
+   ],
+   [
+    "src/types/legacyTypes.ts",
+    2
    ],
    [
     "supabase/functions/sincronizar-cadastros-singu/index.ts",
@@ -183931,43 +184178,19 @@
     2
    ],
    [
-    "scripts/automation.mjs",
+    "src/components/compras/FiltrosAvancados.tsx",
     1
    ],
    [
-    "src/lib/__tests__/cronEdgeBatimento.test.ts",
+    "src/components/compras/KanbanBoard.tsx",
     1
    ],
    [
-    "src/services/auditTypes.ts",
+    "src/components/compras/NovaSolicitacaoModal.tsx",
     1
    ],
    [
-    "supabase/functions/external-db-bridge/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/run-audit/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/sincronizar-produtos-gifts/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/system-simulation/index.ts",
-    1
-   ],
-   [
-    "src/components/compras/CotacaoManualModal.tsx",
-    1
-   ],
-   [
-    "src/components/compras/TransmissaoCotacaoDialog.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/transmissaoCotacaoDialog.test.tsx",
+    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
     1
    ]
   ]

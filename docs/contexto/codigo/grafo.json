@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 836,
- "arestas": 3718,
+ "arestas": 3719,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -251,7 +251,7 @@
   {
    "modulo": "pages/solicitacoes",
    "depende_de": 13,
-   "importado_por": 3
+   "importado_por": 4
   },
   {
    "modulo": "components/atoms",

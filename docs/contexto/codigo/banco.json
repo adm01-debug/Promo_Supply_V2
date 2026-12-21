@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 543,
+ "migrations": 544,
  "seeds": [],
  "avisos": [
   "87 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -310,6 +310,7 @@
   "pg_activity_watchdog",
   "promo_tarefas_agenda_saude",
   "publicar_compra_emitida",
+  "quantidade_a_comprar",
   "recalcular_solicitacao_ao_informar_valor",
   "recalculate_all_solicitacao_cotacoes",
   "recalculate_department_budgets",
@@ -436,6 +437,7 @@
   "tg_fornecedores_validate_cnpj",
   "tg_normalize_phone",
   "tg_secret_rotation_maintain",
+  "tg_solicitacao_quantidade_compra",
   "tg_system_alerts_preenche_message",
   "trg_cotacao_approved_transition",
   "trg_pedido_entregue_transition",
@@ -18121,6 +18123,20 @@
      "default": null,
      "ref": null
     },
+    "grupo_material": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "grupo_producao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": true,
@@ -18224,6 +18240,13 @@
      "nn": true,
      "pk": false,
      "default": "1",
+     "ref": null
+    },
+    "quantidade_compra": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "quantidade_real": {
@@ -18517,7 +18540,10 @@
      "prazo_entrega",
      "fornecedor_selecionado",
      "valor_unitario",
-     "valor_total"
+     "valor_total",
+     "grupo_producao",
+     "grupo_material",
+     "quantidade_compra"
     ],
     "so_no_types": []
    },

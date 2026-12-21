@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(compras): grupo de producao real e quantidade a comprar no servidor (RB-069, RB-070) (#1309)",
    "fix: erros internos das edges, retry do Singu, types.ts e hook approved() (#1315)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1310)",
    "feat(compras): cotacao e OC ao fornecedor pelo Zapp (RB-073) (#1314)",
-   "fix(compras): espelha telefone, e-mail e endereço do fornecedor do Singu (#1312)",
-   "feat(ia): funções de IA passam a usar o DeepSeek Flash (#1313)"
+   "fix(compras): espelha telefone, e-mail e endereço do fornecedor do Singu (#1312)"
   ]
  },
  "pr_template": null,

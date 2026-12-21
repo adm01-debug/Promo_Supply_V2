@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `452cb75489e7e60f7c6941b0e23e1742649c0370` (2026-12-21T14:51:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1eef0601815b6848cbf6576ded92f45d67a09fb2` (2026-12-21T15:41:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1408), SQL (720), Markdown (114), JavaScript (78), JSON (26), Shell (26), YAML (20), CSS (6)
+- linguagens: TypeScript (1408), SQL (721), Markdown (114), JavaScript (78), JSON (26), Shell (26), YAML (20), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2421 |
+| arquivos_total | 2422 |
 | arquivos_codigo | 1489 |
-| linhas_codigo | 276003 |
+| linhas_codigo | 276316 |
 | rotas | 63 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 112 |
 | edge_functions | 48 |
 | tabelas | 178 |
-| migrations | 543 |
+| migrations | 544 |
 | cron_jobs | 96 |
 | testes | 691 |
 | workflows | 18 |
@@ -378,7 +378,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - deploy_edge_functions_promo_supply.sh (8)
 - docs/ci/README.md (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
-- src/pages/cotacao/Cotacao.tsx (7)
+- src/components/compras/NovaSolicitacaoModal.tsx (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -453,6 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-21 `1eef060` feat(compras): grupo de producao real e quantidade a comprar no servidor (RB-069, RB-070) (#1309)
 - 2026-12-21 `452cb75` fix: erros internos das edges, retry do Singu, types.ts e hook approved() (#1315)
 - 2026-12-21 `2c31de2` chore(db): sincronizar types.ts com o banco [auto] (#1310)
 - 2026-12-21 `1820a13` feat(compras): cotacao e OC ao fornecedor pelo Zapp (RB-073) (#1314)
@@ -467,7 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-20 `a1d8514` ci(barramento): teste diario Supply -> Estoki em producao (#1297)
 - 2026-12-20 `b74abc0` ci(segredos): workflow para publicar PROMO_EVENTOS_ESTOKI (Supply -> Estoki) (#1296)
 - 2026-12-18 `14ebd01` fix(triagem): liberacao=total exige quantidade e reprovada consistentes (#1293)
-- 2026-12-18 `2d268d5` fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1295)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

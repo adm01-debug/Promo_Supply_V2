@@ -1139,7 +1139,7 @@
     "FiltrosAvancados"
    ],
    "export_default": null,
-   "linhas": 292,
+   "linhas": 293,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -1202,7 +1202,7 @@
     "KanbanTipo"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 326,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1263,7 +1263,7 @@
     "NovaSolicitacaoModal"
    ],
    "export_default": null,
-   "linhas": 752,
+   "linhas": 787,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -1607,7 +1607,7 @@
     "Step3Values"
    ],
    "export_default": null,
-   "linhas": 582,
+   "linhas": 583,
    "dominio": "components/compras",
    "hooks_locais": [
     "useCatalogoPim",
@@ -1626,7 +1626,7 @@
     "SolicitacaoReviewStep"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 183,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1654,7 +1654,7 @@
     "SolicitacaoCard"
    ],
    "export_default": null,
-   "linhas": 472,
+   "linhas": 483,
    "dominio": "components/compras",
    "hooks_locais": [
     "useHapticFeedback"
@@ -5666,7 +5666,7 @@
     "GerarOrdem"
    ],
    "export_default": "GerarOrdem",
-   "linhas": 831,
+   "linhas": 846,
    "dominio": "pages/gerar-ordem",
    "hooks_locais": [
     "useAuth",

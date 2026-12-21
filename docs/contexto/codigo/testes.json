@@ -4352,7 +4352,7 @@
   {
    "arquivo": "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
    "tipo": "unit",
-   "linhas": 157,
+   "linhas": 159,
    "testa": [
     "src/pages/gerar-ordem/GerarOrdem.tsx"
    ],
@@ -4860,12 +4860,12 @@
   {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
    "tipo": "unit",
-   "linhas": 388,
+   "linhas": 417,
    "testa": [
     "src/features/solicitacoes/index.ts",
     "src/pages/solicitacoes/solicitacoesHelpers.ts"
    ],
-   "casos": 49
+   "casos": 53
   },
   {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
@@ -5695,11 +5695,11 @@
   {
    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
    "tipo": "unit",
-   "linhas": 312,
+   "linhas": 352,
    "testa": [
     "supabase/functions/receive-os-sync/mapping.ts"
    ],
-   "casos": 33
+   "casos": 39
   },
   {
    "arquivo": "supabase/functions/run-audit/rls_test.ts",

@@ -476,7 +476,7 @@
    "modulo": "components/compras",
    "arquivos": 121,
    "testes": 84,
-   "linhas": 31215,
+   "linhas": 31265,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -2715,7 +2715,7 @@
    "modulo": "features/solicitacoes",
    "arquivos": 9,
    "testes": 15,
-   "linhas": 1068,
+   "linhas": 1123,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5887,13 +5887,17 @@
    "modulo": "pages/gerar-ordem",
    "arquivos": 2,
    "testes": 4,
-   "linhas": 1081,
+   "linhas": 1096,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
+    "useApprovalHistory",
+    "useApprovalRules",
+    "useApprovalWorkflow",
     "useAuth",
+    "useCallbackSemAlcada",
     "useCatalogoPim",
     "useCotacoes",
     "useCotacoesComPedido",
@@ -5903,7 +5907,10 @@
     "usePedidos",
     "usePedidosKPIs",
     "useRealtimeSubscription",
-    "useToast"
+    "useSolicitacoes",
+    "useSolicitacoesKPIs",
+    "useToast",
+    "useWorkflowDLQ"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -5913,7 +5920,13 @@
    ],
    "tabelas": [
     "active_sessions",
+    "approval_delegations",
+    "approval_history",
+    "approval_rules",
+    "approval_steps",
+    "approval_workflows",
     "audit_logs",
+    "cost_centers",
     "cotacoes",
     "fornecedores",
     "pedido_itens",
@@ -5926,9 +5939,13 @@
     "user_tenants"
    ],
    "rpcs": [
+    "check_budget_availability",
     "current_tenant_id",
+    "find_approval_rule",
     "generate_sequential_number",
-    "get_pedidos_kpis"
+    "get_effective_approver",
+    "get_pedidos_kpis",
+    "get_solicitacoes_kpis"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -5965,6 +5982,7 @@
     "hooks",
     "integrations/supabase",
     "lib",
+    "pages/solicitacoes",
     "types"
    ],
    "pacotes_externos": [
@@ -7299,7 +7317,7 @@
    "modulo": "pages/solicitacoes",
    "arquivos": 3,
    "testes": 5,
-   "linhas": 1010,
+   "linhas": 1048,
    "itens_menu": [
     "Solicitações"
    ],
@@ -7401,6 +7419,7 @@
    "importado_por_outros_modulos": [
     "components/compras",
     "lib",
+    "pages/gerar-ordem",
     "routes"
    ],
    "depende_de_modulos": [
@@ -8314,7 +8333,7 @@
    "modulo": "types",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 228,
+   "linhas": 229,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

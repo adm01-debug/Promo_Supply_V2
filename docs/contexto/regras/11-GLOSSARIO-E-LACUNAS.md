@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `452cb75489` · branch `main` · 2026-12-21 17:59 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1eef060181` · branch `main` · 2026-12-21 19:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -256,6 +256,7 @@
 | `SearchCategory` (TS) | all \| pages \| solicitacoes \| pedidos \| fornecedores \| pagamentos \| contratos |  | `src/features/layout/components/search/searchConfig.ts` |
 | `TransitionName` (TS) | fade \| slide-left \| slide-right \| slide-up \| slide-down \| zoom-in \| zoom-out \| flip-x \| flip-y \| parallax \| blur-scale \| none |  | `src/features/layout/transitions/presets.ts` |
 | `StatusEtapaAprovacao` (TS) | concluida \| atual \| pendente \| rejeitada \| pulada |  | `src/features/solicitacoes/fluxoAprovacao.ts` |
+| `GrupoProducao` (TS) | pronta_entrega_liso \| fabricado_liso \| fabricado_personalizado \| gravacao_externa |  | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | `TipoDePergunta` (TS) | text \| number \| single_choice \| multi_choice \| file \| date |  | `src/features/sourcing/questionario.ts` |
 | `SEVERIDADES_QUE_EXIGEM_ACAO` (TS) | 'EMERGENCY', 'CRITICAL', 'HIGH' |  | `src/hooks/criticalAlertsSeverity.ts` |
 | `KRALJIC_QUERY_KEY` (TS) | 'kraljic-matrix-data' |  | `src/hooks/useCategoryStrategies.ts` |
@@ -306,8 +307,7 @@
 | `CAMPOS_VALOR` (TS) | 'valor_total', 'valor_comprometido', 'valor_utilizado' |  | `src/pages/compliance/budgetAudit.ts` |
 | `ModeloTransmissao` (TS) | disponibilidade \| preco_quantidade \| estoque_cores \| proposta_rapida \| lote_sequencia \| condicoes_pagamento \| gravacao |  | `src/pages/cotacao/transmissaoFornecedor.ts` |
 | `MotivoConciliacao` (TS) | vinculo-unico \| sem-candidato \| valor-em-outro-fornecedor \| ambiguo \| fornecedor-desconhecido |  | `src/pages/documentos/conciliacaoFiscal.ts` |
-| `ModoAoExistir` (TS) | atualizar \| ignorar |  | `src/pages/documentos/persistenciaFiscal.ts` |
-| … +31 linhas — lista completa em `context.json` | | | |
+| … +33 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

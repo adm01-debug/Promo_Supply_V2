@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "452cb75489e7e60f7c6941b0e23e1742649c0370",
+  "commit": "1eef0601815b6848cbf6576ded92f45d67a09fb2",
   "branch": "main",
-  "data_commit": "2026-12-21T14:51:37-03:00",
+  "data_commit": "2026-12-21T15:41:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1eef060",
+    "data": "2026-12-21",
+    "assunto": "feat(compras): grupo de producao real e quantidade a comprar no servidor (RB-069, RB-070) (#1309)"
+   },
    {
     "sha": "452cb75",
     "data": "2026-12-21",
@@ -126,30 +131,25 @@
     "sha": "bc28a0a",
     "data": "2026-12-17",
     "assunto": "fix(cotacao): proposta em moeda estrangeira deixa de ser lida como real (#1287)"
-   },
-   {
-    "sha": "356fb9c",
-    "data": "2026-12-17",
-    "assunto": "fix(cambio): devolver EXECUTE de fx_convert ao front logado (#1286)"
    }
   ],
-  "arquivos_mudados_7d": 362,
+  "arquivos_mudados_7d": 369,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 283
+    "mudancas": 289
    },
    {
     "pasta": "supabase/functions/_shared",
     "mudancas": 95
    },
    {
-    "pasta": "src/hooks/__tests__",
+    "pasta": "src/pages/admin",
     "mudancas": 87
    },
    {
-    "pasta": "src/pages/admin",
-    "mudancas": 87
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 86
    },
    {
     "pasta": "src/components/ui",
@@ -254,6 +254,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 7
    },
@@ -278,11 +282,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
+    "arquivo": "src/components/pagamentos/PagamentoDetailModal.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/pagamentos/PagamentoDetailModal.tsx",
+    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 6
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "supabase/functions/eventos-inbox/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/sincronizar-produtos-gifts/index.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2421,
+  "arquivos_total": 2422,
   "arquivos_codigo": 1489,
-  "linhas_codigo": 276003,
+  "linhas_codigo": 276316,
   "rotas": 63,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 112,
   "edge_functions": 48,
   "tabelas": 178,
-  "migrations": 543,
+  "migrations": 544,
   "cron_jobs": 96,
   "testes": 691,
   "workflows": 18,
@@ -436,11 +436,11 @@
   },
   "src/components": {
    "arquivos": 391,
-   "linhas": 67700
+   "linhas": 67750
   },
   "src/features": {
    "arquivos": 127,
-   "linhas": 16591
+   "linhas": 16646
   },
   "src/hooks": {
    "arquivos": 163,
@@ -464,7 +464,7 @@
   },
   "src/pages": {
    "arquivos": 347,
-   "linhas": 68723
+   "linhas": 68807
   },
   "src/routes": {
    "arquivos": 2,
@@ -492,11 +492,11 @@
   },
   "src/types": {
    "arquivos": 3,
-   "linhas": 352
+   "linhas": 353
   },
   "supabase/functions": {
    "arquivos": 204,
-   "linhas": 34692
+   "linhas": 34815
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -613,12 +613,12 @@
    "linhas": 875
   },
   {
-   "arquivo": "src/pages/admin/WorkflowAdmin.tsx",
-   "linhas": 833
+   "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
+   "linhas": 846
   },
   {
-   "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "linhas": 831
+   "arquivo": "src/pages/admin/WorkflowAdmin.tsx",
+   "linhas": 833
   },
   {
    "arquivo": "supabase/functions/dependency-health/index.ts",
@@ -641,6 +641,10 @@
    "linhas": 798
   },
   {
+   "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
+   "linhas": 787
+  },
+  {
    "arquivo": "src/pages/sourcing/RFxDetails.tsx",
    "linhas": 775
   },
@@ -655,10 +659,6 @@
   {
    "arquivo": "src/components/compras/PriceComparator.tsx",
    "linhas": 769
-  },
-  {
-   "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-   "linhas": 766
   }
  ],
  "qualidade": {
