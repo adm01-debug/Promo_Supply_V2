@@ -25,7 +25,7 @@
   "testes": [
    "co-localizado (__tests__) (507)",
    "outro (69)",
-   "co-localizado (*.test) (63)"
+   "co-localizado (*.test) (64)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(compras): espelha telefone, e-mail e endereço do fornecedor do Singu (#1312)",
    "feat(ia): funções de IA passam a usar o DeepSeek Flash (#1313)",
    "chore: inventario do estado real [auto] (#1308)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1274)",
-   "chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)",
-   "feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)"
+   "chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)"
   ]
  },
  "pr_template": null,

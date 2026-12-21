@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "47ae67885253d32d9e95c3ba25b6b9f08e2efcf5",
+  "sha": "00bbe2993308e845fb510b3290e6d7a76f2c1371",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-21 15:50 UTC",
-  "files_total": 2416,
-  "code_files": 2204,
-  "code_lines": 356806,
+  "generated_at": "2026-12-21 16:00 UTC",
+  "files_total": 2418,
+  "code_files": 2206,
+  "code_lines": 357366,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c337ec851b00f561",
+ "facts_hash": "4c52e61add493245",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -300,7 +300,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 749,
+   ".ts": 751,
    ".sql": 720,
    ".tsx": 652,
    ".mjs": 75,
@@ -44265,6 +44265,7 @@
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
      "audit_logs",
+     "fornecedores",
      "system_alerts",
      "telemetry_logs",
      "user_tenants"
@@ -44281,9 +44282,11 @@
     "doc": "",
     "errors": [
      "Singu external-data ${res.status}: ${detalhe.slice(0, 300)}",
+     "Singu external-data rede: ${err instanceof Error ? err.message : String(err)}",
      "Singu external-data: ${corpo.error}",
      "aplicar_espelho_singu_fornecedores (inativacao): ${error.message}",
-     "aplicar_espelho_singu_fornecedores: ${error.message}"
+     "aplicar_espelho_singu_fornecedores: ${error.message}",
+     "leitura do espelho atual: ${error.message}"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -48593,8 +48596,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 202,
-   "lines": 34095,
+   "files": 204,
+   "lines": 34655,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -49778,7 +49781,8 @@
      "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
      "src/pages/relatorios/Relatorios.tsx",
      "src/pages/sourcing/RFxCreate.tsx",
-     "supabase/functions/guided-buying-ai/index.ts"
+     "supabase/functions/guided-buying-ai/index.ts",
+     "supabase/functions/sincronizar-cadastros-singu/index.ts"
     ],
     "insert": [
      "src/hooks/useFornecedores.ts"
@@ -51416,6 +51420,7 @@
     "razao_social",
     "saldo_comprometido",
     "segmento",
+    "singu_company_id",
     "status",
     "telefone",
     "tenant_id",
@@ -57875,6 +57880,10 @@
    },
    {
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "msg": "Singu external-data rede: ${err instanceof Error ? err.message : String(err)}"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "msg": "Singu external-data: ${corpo.error}"
    },
    {
@@ -57884,6 +57893,10 @@
    {
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "msg": "aplicar_espelho_singu_fornecedores: ${error.message}"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "msg": "leitura do espelho atual: ${error.message}"
    },
    {
     "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
@@ -60522,8 +60535,20 @@
     "text": "caso esta em `user_tenants` (mesma regra do helper getTenantId)."
    },
    {
+    "file": "supabase/functions/sincronizar-cadastros-singu/contatos.ts",
+    "text": "* A regra de escolha do contato principal e pura (sem rede) para poder ser testada:"
+   },
+   {
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-    "text": "a rotina nao apaga status/avaliacao/prazo configurados na compra."
+    "text": "de operacao (preserva), entao a rotina nao apaga status/avaliacao/prazo"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "text": "alonga a URL do PostgREST (8 KB de limite) sem ganho de tempo."
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "text": "Rede caiu no meio da leitura: mesma regra do 5xx, repete antes de desistir."
    },
    {
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
@@ -70125,6 +70150,31 @@
     "value": "3"
    },
    {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "name": "LOTE_CONTATOS",
+    "value": "100"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "name": "PAGINA_CONTATOS",
+    "value": "500"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "name": "CONCORRENCIA_CONTATOS",
+    "value": "2"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "name": "MAX_PAGINAS_CONTATOS",
+    "value": "6"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "name": "TAMANHO_PAGINA",
+    "value": "1000"
+   },
+   {
     "file": "supabase/functions/sincronizar-produtos-gifts/index.ts",
     "name": "JOB_CRON",
     "value": "\"sincronizar-produtos-gifts\""
@@ -77500,9 +77550,39 @@
     "kind": "filtra"
    },
    {
+    "file": "supabase/functions/sincronizar-cadastros-singu/contatos.ts",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/contatos.ts",
+    "field": "tipo",
+    "value": "corporativo",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/contatos.ts",
+    "field": "tipo",
+    "value": "financeiro",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/contatos.ts",
+    "field": "tipo",
+    "value": "sac",
+    "kind": "compara"
+   },
+   {
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "field": "type",
     "value": "eq",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "field": "type",
+    "value": "in",
     "kind": "escreve"
    },
    {
@@ -105968,6 +106048,26 @@
     "name": "021: nao-objeto no corpo e recusado sem estourar"
    },
    {
+    "file": "supabase/functions/sincronizar-cadastros-singu/contatos.test.ts",
+    "name": "normalizarTelefoneContato aceita E.164, nacional e rejeita sem DDD"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/contatos.test.ts",
+    "name": "montarContatos prefere WhatsApp a fixo principal"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/contatos.test.ts",
+    "name": "montarContatos preserva o numero que o comprador ja usa"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/contatos.test.ts",
+    "name": "montarContatos escolhe e-mail primario e organiza endereco"
+   },
+   {
+    "file": "supabase/functions/sincronizar-cadastros-singu/contatos.test.ts",
+    "name": "agruparPorEmpresa ignora linha sem company_id"
+   },
+   {
     "file": "supabase/functions/tests/fuzzing_suite.ts",
     "name": "Fuzzing Suite: Global Edge Function Integrity"
    },
@@ -118709,6 +118809,9 @@
      "eq": [
       "escreve:supabase/functions/sincronizar-cadastros-singu/index.ts"
      ],
+     "in": [
+      "escreve:supabase/functions/sincronizar-cadastros-singu/index.ts"
+     ],
      "normal": [
       "escreve:supabase/functions/system-simulation/index.ts"
      ],
@@ -119709,6 +119812,18 @@
      ],
      "string": [
       "compara:supabase/functions/eventos-inbox/roteador.ts"
+     ],
+     "comercial": [
+      "compara:supabase/functions/sincronizar-cadastros-singu/contatos.ts"
+     ],
+     "corporativo": [
+      "compara:supabase/functions/sincronizar-cadastros-singu/contatos.ts"
+     ],
+     "financeiro": [
+      "compara:supabase/functions/sincronizar-cadastros-singu/contatos.ts"
+     ],
+     "sac": [
+      "compara:supabase/functions/sincronizar-cadastros-singu/contatos.ts"
      ]
     },
     "role": {
@@ -177857,10 +177972,64 @@
     "sendPush"
    ]
   },
+  "supabase/functions/sincronizar-cadastros-singu/contatos.test.ts": {
+   "path": "supabase/functions/sincronizar-cadastros-singu/contatos.test.ts",
+   "lines": 78,
+   "is_test": true,
+   "tests": [
+    "normalizarTelefoneContato aceita E.164, nacional e rejeita sem DDD",
+    "montarContatos prefere WhatsApp a fixo principal",
+    "montarContatos preserva o numero que o comprador ja usa",
+    "montarContatos escolhe e-mail primario e organiza endereco",
+    "agruparPorEmpresa ignora linha sem company_id"
+   ]
+  },
+  "supabase/functions/sincronizar-cadastros-singu/contatos.ts": {
+   "path": "supabase/functions/sincronizar-cadastros-singu/contatos.ts",
+   "lines": 226,
+   "exports": [
+    "type Valor",
+    "type RegistroContato",
+    "interface ContatosFornecedor",
+    "const CONTATOS_VAZIOS",
+    "function normalizarTelefoneContato",
+    "function montarContatos",
+    "function agruparPorEmpresa"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "corporativo",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "financeiro",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "sac",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* A regra de escolha do contato principal e pura (sem rede) para poder ser testada:"
+   ]
+  },
   "supabase/functions/sincronizar-cadastros-singu/index.ts": {
    "path": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-   "lines": 483,
+   "lines": 739,
    "tables": [
+    {
+     "table": "fornecedores",
+     "op": "select"
+    },
     {
      "table": "audit_logs",
      "op": "insert"
@@ -177879,6 +178048,16 @@
     }
    ],
    "table_cols": {
+    "fornecedores": [
+     "cep",
+     "cidade",
+     "email",
+     "endereco",
+     "estado",
+     "singu_company_id",
+     "telefone",
+     "tenant_id"
+    ],
     "system_alerts": [
      "alert_type",
      "id",
@@ -177899,9 +178078,11 @@
    ],
    "errors": [
     "Singu external-data ${res.status}: ${detalhe.slice(0, 300)}",
+    "Singu external-data rede: ${err instanceof Error ? err.message : String(err)}",
     "Singu external-data: ${corpo.error}",
     "aplicar_espelho_singu_fornecedores (inativacao): ${error.message}",
-    "aplicar_espelho_singu_fornecedores: ${error.message}"
+    "aplicar_espelho_singu_fornecedores: ${error.message}",
+    "leitura do espelho atual: ${error.message}"
    ],
    "params": [
     {
@@ -177927,6 +178108,26 @@
     {
      "name": "TENTATIVAS_SINGU",
      "value": "3"
+    },
+    {
+     "name": "LOTE_CONTATOS",
+     "value": "100"
+    },
+    {
+     "name": "PAGINA_CONTATOS",
+     "value": "500"
+    },
+    {
+     "name": "CONCORRENCIA_CONTATOS",
+     "value": "2"
+    },
+    {
+     "name": "MAX_PAGINAS_CONTATOS",
+     "value": "6"
+    },
+    {
+     "name": "TAMANHO_PAGINA",
+     "value": "1000"
     }
    ],
    "status_values": [
@@ -177934,10 +178135,17 @@
      "field": "type",
      "value": "eq",
      "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "in",
+     "kind": "escreve"
     }
    ],
    "rule_comments": [
-    "a rotina nao apaga status/avaliacao/prazo configurados na compra.",
+    "de operacao (preserva), entao a rotina nao apaga status/avaliacao/prazo",
+    "alonga a URL do PostgREST (8 KB de limite) sem ganho de tempo.",
+    "Rede caiu no meio da leitura: mesma regra do 5xx, repete antes de desistir.",
     "fornecedor sem razao social cai para o nome fantasia: o seletor nao pode",
     "vao em paralelo, no maximo CONCORRENCIA_SINGU por vez para nao pressionar um"
    ],
@@ -182950,10 +183158,23 @@
   }
  },
  "git": {
-  "sha": "47ae67885253d32d9e95c3ba25b6b9f08e2efcf5",
+  "sha": "00bbe2993308e845fb510b3290e6d7a76f2c1371",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "00bbe29",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(compras): espelha telefone, e-mail e endereço do fornecedor do Singu (#1312)",
+    "files": [
+     "docs/agentes/catalogo-e-fornecedores.md",
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "supabase/functions/sincronizar-cadastros-singu/contatos.test.ts",
+     "supabase/functions/sincronizar-cadastros-singu/contatos.ts",
+     "supabase/functions/sincronizar-cadastros-singu/index.ts"
+    ]
+   },
    {
     "sha": "47ae678",
     "date": "2026-12-21",
@@ -183328,18 +183549,6 @@
      "supabase/functions/sincronizar-produtos-gifts/index.ts",
      "supabase/functions/xbz-sync-pedidos/index.ts"
     ]
-   },
-   {
-    "sha": "b483df0",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(estoque): tela registra acerto de inventario sem mentir no extrato (#1277)",
-    "files": [
-     "src/pages/estoque/GestaoEstoque.tsx",
-     "src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx",
-     "src/pages/estoque/__tests__/movimentacaoEstoque.test.ts",
-     "src/pages/estoque/movimentacaoEstoque.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -183350,6 +183559,10 @@
    [
     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
     3
+   ],
+   [
+    "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    2
    ],
    [
     "src/features/pedidos/hooks/usePedidos.ts",
@@ -183400,27 +183613,23 @@
     2
    ],
    [
+    "docs/agentes/catalogo-e-fornecedores.md",
+    1
+   ],
+   [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    1
+   ],
+   [
+    "supabase/functions/sincronizar-cadastros-singu/contatos.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/sincronizar-cadastros-singu/contatos.ts",
+    1
+   ],
+   [
     "docs/agentes/deploy.md",
-    1
-   ],
-   [
-    "docs/agentes/servicos-externos.md",
-    1
-   ],
-   [
-    "supabase/functions/_shared/ai_gateway.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-demand-prediction/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-negotiation/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/ai-supplier-risk/index.ts",
     1
    ]
   ]

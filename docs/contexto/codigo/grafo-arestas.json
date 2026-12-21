@@ -4835,7 +4835,8 @@
    "supabase/functions/_shared/cronHealth.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
-   "supabase/functions/_shared/security.ts"
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/sincronizar-cadastros-singu/contatos.ts"
   ],
   "supabase/functions/sincronizar-produtos-gifts/index.ts": [
    "supabase/functions/_shared/cronHealth.ts",
