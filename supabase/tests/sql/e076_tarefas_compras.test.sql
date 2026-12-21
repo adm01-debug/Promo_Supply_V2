@@ -19,7 +19,7 @@ begin
      'R-17 Liberar compra do fabricado',
      'R-22 Comunicar OCF ao fornecedor');
   if v_linhas <> 4 then raise exception 'a: % regras ativas (esperado 4)', v_linhas; end if;
-  if not exists (select 1 from public.cron.job where jobname = 'tarefas-varrer-prazos' and active) then
+  if not exists (select 1 from cron.job where jobname = 'tarefas-varrer-prazos' and active) then
     raise exception 'a: job tarefas-varrer-prazos nao agendado';
   end if;
   if not exists (select 1 from public.evento_destinos where nome = 'loggi' and ativo
@@ -66,7 +66,9 @@ do $t$
 declare
   c_ev constant uuid := '11110000-0000-4000-8000-000000000001';
   c_ids constant jsonb := '{"supply_pedido_compra_id":"d0000000-0000-4000-8000-000000000001",
-                            "supply_pagamento_id":"e0000000-0000-4000-8000-000000000001"}'::jsonb;
+                            "supply_pagamento_id":"e0000000-0000-4000-8000-000000000001",
+                            "finance_conta_pagar_id":"99000000-0000-4000-8000-000000000001",
+                            "finance_transferencia_id":"99000000-0000-4000-8000-000000000002"}'::jsonb;
   v_dados jsonb := jsonb_build_object('idempotency_key', 'pagamento.efetuado:PAR-1',
     'parcela', 1, 'total_parcelas', 3, 'valor', 300, 'valor_solicitado', 300,
     'data_pagamento', to_char(now() at time zone 'America/Sao_Paulo', 'YYYY-MM-DD'), 'meio', 'pix');
@@ -120,10 +122,10 @@ begin
   -- Fora do prazo: OCF aberta 40 dias depois da NF de um fornecedor com 30 dias.
   v_res := public.registrar_ocorrencia_aberta(
     '22220000-0000-4000-8000-000000000001', 'estoki',
-    (v_hoje - interval '40 days' + time '12:00') at time zone 'America/Sao_Paulo',
+    timestamptz (v_hoje - 40) + interval '12 hours',
     '{"supply_pedido_compra_id":"d0000000-0000-4000-8000-000000000001"}',
-    '{"ocorrencia_id":"OCF-VENCIDA","motivo":"divergencia de cor",
-      "data_marco": to_char(v_hoje - interval '40 days', 'YYYY-MM-DD')}');
+    jsonb_build_object('ocorrencia_id', 'OCF-VENCIDA', 'motivo', 'divergencia de cor',
+                       'data_marco', to_char(v_hoje - 40, 'YYYY-MM-DD')));
   if v_res->>'situacao_prazo' <> 'prazo_vencido' then
     raise exception 'c: OCF fora do prazo com situacao %', v_res->>'situacao_prazo'; end if;
   if exists (select 1 from public.tarefas where tipo = 'reclamar_fornecedor'
@@ -133,10 +135,10 @@ begin
   -- No prazo: OCF aberta ontem com a NF de ontem.
   v_res := public.registrar_ocorrencia_aberta(
     '22220000-0000-4000-8000-000000000002', 'estoki',
-    (v_hoje - interval '1 day' + time '12:00') at time zone 'America/Sao_Paulo',
+    timestamptz (v_hoje - 1) + interval '12 hours',
     '{"supply_pedido_compra_id":"d0000000-0000-4000-8000-000000000001"}',
-    '{"ocorrencia_id":"OCF-OK","motivo":"faltou peca",
-      "data_marco": to_char(v_hoje - interval '1 day', 'YYYY-MM-DD')}');
+    jsonb_build_object('ocorrencia_id', 'OCF-OK', 'motivo', 'faltou peca',
+                       'data_marco', to_char(v_hoje - 1, 'YYYY-MM-DD')));
   if v_res->>'situacao_prazo' <> 'no_prazo' then
     raise exception 'c: OCF no prazo com situacao %', v_res->>'situacao_prazo'; end if;
   if (v_res->>'data_limite_reclamacao') is null then
@@ -153,7 +155,7 @@ begin
   -- A mesma OCF de novo (evento novo): a constraint idempotente segura, sem tarefa nova.
   v_res := public.registrar_ocorrencia_aberta(
     '22220000-0000-4000-8000-000000000003', 'estoki',
-    (v_hoje - interval '1 day' + time '12:00') at time zone 'America/Sao_Paulo',
+    timestamptz (v_hoje - 1) + interval '12 hours',
     '{"supply_pedido_compra_id":"d0000000-0000-4000-8000-000000000001"}',
     '{"ocorrencia_id":"OCF-OK","motivo":"faltou peca"}');
   if (select count(*) from public.tarefas where tipo = 'reclamar_fornecedor') <> 1 then
@@ -174,7 +176,7 @@ end $t$;
 
 -- (d) prazo de reclamacao: LTP em dias corridos, SPOT em dias uteis ------------------
 do $t$
-declare v_ltp record; v_spot record; v_marco date := date '2026-03-02';
+declare v_ltp record; v_spot record; v_marco date := '2026-03-02'::date;
 begin
   select * into v_ltp from public.prazo_reclamacao('f0000000-0000-4000-8000-000000000001', v_marco, v_marco);
   if v_ltp.data_limite <> v_marco + 30 then
@@ -201,12 +203,12 @@ begin
   -- Prazo absurdamente depois do limite: encolhe para o meio-dia de Sao Paulo do limite.
   v_antigo := (v_limite + 60)::timestamp at time zone 'America/Sao_Paulo';
   update public.tarefas set prazo = v_antigo where id = v_t.id;
-  v_qtd := public.tarefas_varrer_prazos((v_limite - 1 + time '09:00') at time zone 'America/Sao_Paulo');
+  v_qtd := public.tarefas_varrer_prazos((v_limite::timestamp - interval '1 day' + interval '9 hours') at time zone 'America/Sao_Paulo');
   if v_qtd <> 1 then raise exception 'e: varredura mexeu em % tarefas (esperado 1)', v_qtd; end if;
   select t.* into v_t from public.tarefas t where t.id = v_t.id;
-  if v_t.prazo <> ((v_limite + time '12:00') at time zone 'America/Sao_Paulo') then
+  if v_t.prazo <> ((v_limite::timestamp + interval '12 hours') at time zone 'America/Sao_Paulo') then
     raise exception 'e: prazo % (esperado meio-dia de %)', v_t.prazo, v_limite; end if;
-  if public.tarefas_varrer_prazos((v_limite - 1 + time '09:00') at time zone 'America/Sao_Paulo') <> 0 then
+  if public.tarefas_varrer_prazos((v_limite::timestamp - interval '1 day' + interval '9 hours') at time zone 'America/Sao_Paulo') <> 0 then
     raise exception 'e: segunda varredura nao foi idempotente'; end if;
 
   -- Fim de semana: nada e' varrido.
