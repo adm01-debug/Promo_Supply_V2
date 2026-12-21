@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): scan_stale_statistics usa ROUND + %s no format() e para de derrubar o health scan (#1320)",
    "feat(compras): grupo de producao real e quantidade a comprar no servidor (RB-069, RB-070) (#1309)",
    "fix: erros internos das edges, retry do Singu, types.ts e hook approved() (#1315)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1310)",
-   "feat(compras): cotacao e OC ao fornecedor pelo Zapp (RB-073) (#1314)",
-   "fix(compras): espelha telefone, e-mail e endereço do fornecedor do Singu (#1312)"
+   "feat(compras): cotacao e OC ao fornecedor pelo Zapp (RB-073) (#1314)"
   ]
  },
  "pr_template": null,

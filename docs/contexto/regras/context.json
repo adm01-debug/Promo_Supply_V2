@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1eef0601815b6848cbf6576ded92f45d67a09fb2",
+  "sha": "3d2220c0d4d8c11f86a26aaa9cd77edcd4742e7e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-21 19:49 UTC",
-  "files_total": 2423,
-  "code_files": 2211,
-  "code_lines": 359067,
+  "generated_at": "2026-12-21 22:39 UTC",
+  "files_total": 2425,
+  "code_files": 2213,
+  "code_lines": 359345,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "4bcc37dba44f949e",
+ "facts_hash": "a4bfe9fd28a64061",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -301,7 +301,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 753,
-   ".sql": 721,
+   ".sql": 723,
    ".tsx": 654,
    ".mjs": 75,
    ".py": 5,
@@ -24458,7 +24458,7 @@
     "args": "stale_days integer DEFAULT 7, min_mod_pct numeric DEFAULT 20",
     "returns": "TABLE(alert_id uuid, severity text, table_name text, reason text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712161258_b21ccf6f-0300-4b08-a5a2-c4259aabcb90.sql",
+    "src": "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE r record; v_severity text; v_reason text; v_alert_id uuid; v_reltuples bigint; v_mod_pct numeric; v_days_since numeric; BEGIN FOR r IN SELECT s.relname, s.n_mod_since_analyze, s.last_analyze, s.last_autoanalyze, GREATEST(COALESCE(s.last_analyze, 'epoch'::timestamptz), COALESCE(s.last_autoanalyze, 'epoch'::timestamptz)) AS effective_analyze, c.reltuples::bigint AS reltuples FROM pg_stat_user_tables s JOIN pg_class c ON c.oid = s.relid WHERE s.schemaname = 'public' LOOP v_reltuples := GREATEST(r.reltuples, 0); v_mod_pct := CASE WHEN v_reltuples > 0 THEN (r.n_mod_since_analyze::numeric / v_reltuples) * 100 ELSE 0 END; v_days_since := EXTRACT(EPOCH FROM (now() - r.effective_analyze)) / 8 …",
@@ -33649,6 +33649,7 @@
    "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
    "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
    "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
+   "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql",
    "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
    "supabase/rollbacks/20261126121047_revert_guard_pedido_exige_solicitacao_aprovada.sql",
@@ -33768,6 +33769,7 @@
    "supabase/rollbacks/20261220180000_revert_fx_convert_volta_ao_front.sql",
    "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql",
    "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
+   "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -41202,6 +41204,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "scan_stale_statistics",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_stale_statistics",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -41847,6 +41865,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_stale_statistics",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_stale_statistics",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql"
    },
    {
     "kind": "grant",
@@ -48854,8 +48888,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 544,
-   "lines": 67170,
+   "files": 545,
+   "lines": 67348,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -48946,8 +48980,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 119,
-   "lines": 9076,
+   "files": 120,
+   "lines": 9176,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -80475,6 +80509,10 @@
     "line": "v_resta := p_horas * interval '1 hour';"
    },
    {
+    "file": "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql",
+    "line": "AND created_at > now() - interval '24 hours'"
+   },
+   {
     "file": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql",
     "line": "DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';"
    },
@@ -80641,6 +80679,10 @@
    {
     "file": "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
     "line": "and s.created_at < now() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql",
+    "line": "AND created_at > now() - interval '24 hours'"
    },
    {
     "file": "tests-e2e/global-setup.ts",
@@ -112995,7 +113037,7 @@
     "args": "stale_days integer DEFAULT 7, min_mod_pct numeric DEFAULT 20",
     "returns": "TABLE(alert_id uuid, severity text, table_name text, reason text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260712161258_b21ccf6f-0300-4b08-a5a2-c4259aabcb90.sql",
+    "src": "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE r record; v_severity text; v_reason text; v_alert_id uuid; v_reltuples bigint; v_mod_pct numeric; v_days_since numeric; BEGIN FOR r IN SELECT s.relname, s.n_mod_since_analyze, s.last_analyze, s.last_autoanalyze, GREATEST(COALESCE(s.last_analyze, 'epoch'::timestamptz), COALESCE(s.last_autoanalyze, 'epoch'::timestamptz)) AS effective_analyze, c.reltuples::bigint AS reltuples FROM pg_stat_user_tables s JOIN pg_class c ON c.oid = s.relid WHERE s.schemaname = 'public' LOOP v_reltuples := GREATEST(r.reltuples, 0); v_mod_pct := CASE WHEN v_reltuples > 0 THEN (r.n_mod_since_analyze::numeric / v_reltuples) * 100 ELSE 0 END; v_days_since := EXTRACT(EPOCH FROM (now() - r.effective_analyze)) / 8 …",
@@ -130930,6 +130972,22 @@
    },
    {
     "kind": "revoke",
+    "privs": "all",
+    "object": "scan_stale_statistics",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_stale_statistics",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "execute",
     "object": "admin_scan_runs_sla_status",
     "objkind": "function",
@@ -131575,6 +131633,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_stale_statistics",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_stale_statistics",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql"
    },
    {
     "kind": "grant",
@@ -182652,6 +182726,13 @@
    "path": "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
    "lines": 271
   },
+  "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql": {
+   "path": "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql",
+   "lines": 178,
+   "temporal": [
+    "AND created_at > now() - interval '24 hours'"
+   ]
+  },
   "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql": {
    "path": "supabase/rollbacks/20260108000000_revert_baseline_tabelas_legadas.sql",
    "lines": 44
@@ -183265,6 +183346,13 @@
    "path": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
    "lines": 229
   },
+  "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql": {
+   "path": "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql",
+   "lines": 100,
+   "temporal": [
+    "AND created_at > now() - interval '24 hours'"
+   ]
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -183709,10 +183797,20 @@
   }
  },
  "git": {
-  "sha": "1eef0601815b6848cbf6576ded92f45d67a09fb2",
+  "sha": "3d2220c0d4d8c11f86a26aaa9cd77edcd4742e7e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "3d2220c",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(db): scan_stale_statistics usa ROUND + %s no format() e para de derrubar o health scan (#1320)",
+    "files": [
+     "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql",
+     "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql"
+    ]
+   },
    {
     "sha": "1eef060",
     "date": "2026-12-21",
@@ -184092,24 +184190,6 @@
      "supabase/tests/sql/requisito_tipo_fornecedor.stub.sql",
      "supabase/tests/sql/requisito_tipo_fornecedor.test.sql"
     ]
-   },
-   {
-    "sha": "ce98472",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(catalogo): mostrar idade da copia do Promo Gifts V4 (#1282)",
-    "files": [
-     "src/hooks/useProdutos.ts",
-     "src/pages/catalogo-produtos/CatalogoProdutos.tsx",
-     "src/pages/catalogo-produtos/__tests__/catalogoEspelhoGifts.test.tsx",
-     "src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts",
-     "src/pages/catalogo-produtos/espelhoDoGifts.ts",
-     "supabase/migrations/20261220160000_resumo_do_catalogo_com_espelho_gifts.sql",
-     "supabase/rollbacks/20261220160000_revert_resumo_do_catalogo_com_espelho_gifts.sql",
-     "supabase/tests/sql/resumo_catalogo_espelho.sh",
-     "supabase/tests/sql/resumo_catalogo_espelho.stub.sql",
-     "supabase/tests/sql/resumo_catalogo_espelho.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -184178,19 +184258,19 @@
     2
    ],
    [
+    "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql",
+    1
+   ],
+   [
     "src/components/compras/FiltrosAvancados.tsx",
     1
    ],
    [
     "src/components/compras/KanbanBoard.tsx",
-    1
-   ],
-   [
-    "src/components/compras/NovaSolicitacaoModal.tsx",
-    1
-   ],
-   [
-    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
     1
    ]
   ]

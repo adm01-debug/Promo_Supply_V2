@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1eef0601815b6848cbf6576ded92f45d67a09fb2",
+  "commit": "3d2220c0d4d8c11f86a26aaa9cd77edcd4742e7e",
   "branch": "main",
-  "data_commit": "2026-12-21T15:41:11-03:00",
+  "data_commit": "2026-12-21T18:26:04-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3d2220c",
+    "data": "2026-12-21",
+    "assunto": "fix(db): scan_stale_statistics usa ROUND + %s no format() e para de derrubar o health scan (#1320)"
+   },
    {
     "sha": "1eef060",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "59361c5",
     "data": "2026-12-17",
     "assunto": "feat(solicitacoes): dizer de onde a demanda veio e com que referencia (#1288)"
-   },
-   {
-    "sha": "bc28a0a",
-    "data": "2026-12-17",
-    "assunto": "fix(cotacao): proposta em moeda estrangeira deixa de ser lida como real (#1287)"
    }
   ],
-  "arquivos_mudados_7d": 369,
+  "arquivos_mudados_7d": 362,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2422,
+  "arquivos_total": 2424,
   "arquivos_codigo": 1489,
   "linhas_codigo": 276316,
   "rotas": 63,
@@ -326,7 +326,7 @@
   "hooks": 112,
   "edge_functions": 48,
   "tabelas": 178,
-  "migrations": 544,
+  "migrations": 545,
   "cron_jobs": 96,
   "testes": 691,
   "workflows": 18,
