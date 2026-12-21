@@ -52,9 +52,9 @@ serve(async (req) => {
       numCotacoes: cotacoes?.length 
     });
 
-    const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
-    if (!OPENROUTER_API_KEY) {
-      logger.error("OPENROUTER_API_KEY não configurada");
+    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
+    if (!DEEPSEEK_API_KEY) {
+      logger.error("DEEPSEEK_API_KEY não configurada");
       throw new Error("Critical: AI Gateway Credentials missing");
     }
 
@@ -67,9 +67,9 @@ ${historico_precos ? `Histórico de preços anteriores: ${JSON.stringify(histori
 Valor estimado pela empresa: R$ ${solicitacao?.valor_estimado || 'N/A'}`;
 
     const response = await callAIGateway({
-      apiKey: OPENROUTER_API_KEY!,
+      apiKey: DEEPSEEK_API_KEY!,
       body: {
-        model: "google/gemini-3-flash-preview",
+        model: "deepseek-flash",
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
