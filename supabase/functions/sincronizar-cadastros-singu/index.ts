@@ -207,7 +207,10 @@ async function consultarContatosSingu(
           { column: "company_id", ascending: true },
           { column: "id", ascending: true },
         ],
-        tentativas: 2,
+        // 3 tentativas (padrao TENTATIVAS_SINGU): com 2, medido em 21/12/2026, 12 dos
+        // 20 lotes de contato morreram no `statement_timeout` do Singu e ~1.200
+        // fornecedores ficaram sem telefone/e-mail naquela rodada.
+        tentativas: TENTATIVAS_SINGU,
       });
       linhas.push(...resposta.data);
       if (resposta.data.length < PAGINA_CONTATOS) break;
@@ -234,7 +237,7 @@ async function carregarContatosSingu(
   const lotes: string[][] = [];
   for (let i = 0; i < ids.length; i += LOTE_CONTATOS) lotes.push(ids.slice(i, i + LOTE_CONTATOS));
 
-  const processarLote = async (lote: string[]) => {
+  const processarLote = async (lote: string[], contaFalha: boolean) => {
     const [fones, emails, enderecos] = await Promise.all([
       consultarContatosSingu(
         singu,
@@ -255,7 +258,7 @@ async function carregarContatosSingu(
         lote,
       ),
     ]);
-    if (fones.falhou || emails.falhou || enderecos.falhou) falhas++;
+    if ((fones.falhou || emails.falhou || enderecos.falhou) && contaFalha) falhas++;
 
     const porFone = agruparPorEmpresa(fones.linhas as RegistroContato[]);
     const porEmail = agruparPorEmpresa(emails.linhas as RegistroContato[]);
@@ -275,9 +278,31 @@ async function carregarContatosSingu(
     }
   };
 
+  /**
+   * Lote que estourou o timeout do Singu fica com as empresas de fora de
+   * `contatos` e, sem contato, o chamador cai no espelho atual: o fornecedor
+   * daquele lote passa a rodada sem telefone/e-mail. Repete o lote INTEIRO no fim
+   * da fila, quando o Singu ja terminou os lotes bons. `falhas` continua sendo o
+   * numero de LOTES que o Singu nao entregou — a repeticao nao soma nem desconta,
+   * so melhora o que vai para o espelho.
+   */
+  const falhos: number[] = [];
   for (let i = 0; i < lotes.length; i += CONCORRENCIA_CONTATOS) {
-    await Promise.all(lotes.slice(i, i + CONCORRENCIA_CONTATOS).map(processarLote));
+    const faixa = lotes.slice(i, i + CONCORRENCIA_CONTATOS).map((_, k) => i + k);
+    const falhasAntes = falhas;
+    await Promise.all(faixa.map((k) => processarLote(lotes[k], true)));
+    // So o lote que FALHOU e que nao devolveu linha nenhuma entra na repeticao:
+    // lote inteiro sem cadastro de contato no Singu tambem vem vazio, e refazer
+    // esse nao muda nada.
+    if (falhas > falhasAntes) {
+      for (const k of faixa) {
+        if (lotes[k].some((id) => contatos.has(id))) continue;
+        falhos.push(k);
+      }
+    }
   }
+  for (const k of falhos) await processarLote(lotes[k], false);
+
   return { contatos, falhas };
 }
 
@@ -733,6 +758,8 @@ Deno.serve(async (req) => {
       if (erroAuditoria) log.warn("nao foi possivel gravar a falha em audit_logs", { error: erroAuditoria });
     }
 
-    return json({ error: "Sincronizacao falhou", detalhe: mensagem }, 500, cors);
+    // `mensagem` ja foi para o log, o batimento, o heartbeat e a trilha; devolve-la
+    // no corpo expoe SQL/host interno a quem chamou a edge (CodeQL #35).
+    return json({ error: "Sincronizacao falhou" }, 500, cors);
   }
 });

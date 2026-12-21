@@ -304,8 +304,10 @@ Deno.serve(async (req) => {
     } else {
       console.error("[external-db-bridge] Error:", err);
     }
+    // O detalhe da excecao fica no log (acima); devolver `errMessage` cru vazava
+    // SQL/host/URL interna para quem chamou a ponte (CodeQL #28).
     return new Response(
-      JSON.stringify({ error: errMessage || "Internal server error" }),
+      JSON.stringify({ error: "Internal server error" }),
       { status: 500, headers: buildResponseHeaders(cors) }
     );
   }

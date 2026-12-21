@@ -130,7 +130,10 @@ serve(async (req) => {
       status: 200,
     });
   } catch (error) {
-    return new Response(JSON.stringify({ error: error instanceof Error ? error.message : String(error) }), {
+    // `error.message` cru pode trazer SQL, nome de tabela e host interno: o detalhe
+    // fica no log do servidor e o cliente recebe so o que consegue agir (CodeQL #29).
+    console.error("[run-audit] falha:", error instanceof Error ? error.message : String(error));
+    return new Response(JSON.stringify({ error: "Auditoria falhou; detalhe no log do servidor." }), {
       headers: buildResponseHeaders(cors),
       status: 500,
     });

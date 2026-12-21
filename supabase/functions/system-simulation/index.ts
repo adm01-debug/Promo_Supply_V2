@@ -116,7 +116,10 @@ serve(async (req) => {
     });
   } catch (e) {
     logger.error("Simulation failed", { error: e instanceof Error ? e.message : String(e) });
-    return new Response(JSON.stringify({ error: e instanceof Error ? e.message : String(e) }), {
+    // Mensagem de excecao pode carregar SQL, host e URL de servico: quem chama
+    // recebe o id, a trilha e o log; o detalhe fica no servidor (CodeQL #30).
+    const mensagemPublica = "Simulacao falhou; detalhe no log do servidor.";
+    return new Response(JSON.stringify({ error: mensagemPublica }), {
       status: 500, headers: { ...cors, "Content-Type": "application/json" },
     });
   }
