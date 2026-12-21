@@ -25,7 +25,7 @@
       "is_default": true,
       "name": "main",
       "persistent": false,
-      "status": "FUNCTIONS_FAILED"
+      "status": "FUNCTIONS_DEPLOYED"
     }
   ],
   "custom_hostname": null,
