@@ -1405,6 +1405,21 @@
         "manual"
       ],
       "reason": "Dump offline do banco (pg_dump formato custom) com verificação e retenção. Sem workflow agendado ainda — depende de autorização do dono para rodar em cron (regra 8). Execução manual controlada, credenciais via env."
+    },
+    {
+      "id": "legacy-check-migrations",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-migrations.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "CLI manual que confere o ledger de migrations (arquivo registrado, data valida, corpo nao vazio, project_ref do config.toml e sha do conteudo). Nao roda no CI: aplicacao de migration e regra 8 (so com liberacao do dono)."
     }
   ],
   "ci": [

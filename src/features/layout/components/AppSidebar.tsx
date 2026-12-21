@@ -16,6 +16,7 @@ import {
   History,
   PiggyBank,
   ClipboardCheck,
+  ListTodo,
   Users,
   TrendingUp,
   Award,
@@ -90,6 +91,7 @@ const sections: NavSection[] = [
     items: [
       { title: "Solicitações", icon: ClipboardList, href: "/solicitacoes", badgeKey: 'solicitacoes' },
       { title: "Kanban", icon: Columns3, href: "/kanban" },
+      { title: "Tarefas", icon: ListTodo, href: "/tarefas" },
       { title: "Cotações", icon: Search, href: "/cotacao", badgeKey: 'cotacoes' },
       { title: "Negociação IA", icon: Brain, href: "/negociacao-ia" },
       { title: "Pedidos", icon: FileText, href: "/pedidos" },
