@@ -200,18 +200,19 @@ export const TransmissaoCotacaoDialog = ({
               </Select>
             </div>
             <div className="flex items-end">
-              <label className="flex items-center gap-2 text-sm text-muted-foreground">
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <input
                   type="checkbox"
                   id="transmissao-ja-cotaram"
+                  aria-label="Só quem já cotou"
                   checked={Boolean(filtros.apenasJaCotaram)}
                   onChange={(e) =>
                     setFiltros((f) => ({ ...f, apenasJaCotaram: e.target.checked }))
                   }
                   data-testid="transmissao-ja-cotaram"
                 />
-                Só quem já cotou
-              </label>
+                <label htmlFor="transmissao-ja-cotaram">Só quem já cotou</label>
+              </div>
             </div>
           </div>
 
