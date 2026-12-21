@@ -431,9 +431,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1797870584766,
+        "updated_at": 1797874420575,
         "verify_jwt": false,
-        "version": 140
+        "version": 141
       },
       {
         "created_at": 1795210713630,
@@ -503,9 +503,9 @@
         "name": "external-db-bridge",
         "slug": "external-db-bridge",
         "status": "ACTIVE",
-        "updated_at": 1797867610242,
+        "updated_at": 1797875603344,
         "verify_jwt": true,
-        "version": 60
+        "version": 61
       },
       {
         "created_at": 1785935838150,
@@ -671,9 +671,9 @@
         "name": "run-audit",
         "slug": "run-audit",
         "status": "ACTIVE",
-        "updated_at": 1797867643483,
+        "updated_at": 1797875606709,
         "verify_jwt": false,
-        "version": 59
+        "version": 60
       },
       {
         "created_at": 1785935900512,
@@ -713,27 +713,27 @@
       },
       {
         "created_at": 1797010584152,
-        "entrypoint_path": "file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-cadastros-singu/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1797870584766,
+        "updated_at": 1797875609757,
         "verify_jwt": false,
-        "version": 71
+        "version": 73
       },
       {
         "created_at": 1797026436469,
-        "entrypoint_path": "file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-produtos-gifts/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1797870584766,
+        "updated_at": 1797875612863,
         "verify_jwt": false,
-        "version": 54
+        "version": 56
       },
       {
         "created_at": 1794580657952,
@@ -767,9 +767,9 @@
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1797867663517,
+        "updated_at": 1797875616247,
         "verify_jwt": false,
-        "version": 72
+        "version": 73
       },
       {
         "created_at": 1785935906684,

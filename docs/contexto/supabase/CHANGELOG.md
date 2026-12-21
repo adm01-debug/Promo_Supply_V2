@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 18:36 UTC
+
+- **edge functions** alterado (6): `dependency-health`, `external-db-bridge`, `run-audit`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `system-simulation`
+
 ## 2026-12-21 17:21 UTC
 
 - **edge functions** alterado (10): `dependency-health`, `eventos-despachante`, `eventos-inbox`, `punchout-receive`, `receive-os-sync`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `webauthn-authenticate`
