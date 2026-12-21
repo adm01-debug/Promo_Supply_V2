@@ -69,6 +69,14 @@ export interface OsPayload {
    * manda. Ausente = origem antiga, que so manda `tecnica`.
    */
   personalizacoes?: unknown;
+  /** Nome do vendedor que fechou o pedido (dono da venda no Champions). */
+  vendedor_nome?: unknown;
+  /** E-mail do vendedor; gravado em minusculas. */
+  vendedor_email?: unknown;
+  /** Atalho: `vendedor` pode vir como nome em texto ou objeto { nome, email }. */
+  vendedor?: unknown;
+  /** Apelido de `prazo_entrega`: data em que o cliente precisa receber. */
+  data_necessidade?: unknown;
 }
 
 export interface OsEventBody {
@@ -198,6 +206,102 @@ function resumoPersonalizacao(payload: OsPayload): string | null {
   return partes.join(", ").slice(0, 1000);
 }
 
+/** E-mail normalizado em minusculas ou null quando nao parece e-mail. */
+function emailDe(value: unknown): string | null {
+  const raw = text(value, 200);
+  if (!raw) return null;
+  const normalizado = raw.toLowerCase();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizado) ? normalizado : null;
+}
+
+/**
+ * Forma estruturada da personalizacao do item (coluna `solicitacoes.personalizacao`,
+ * RB-071). So entram chaves com valor; item sem personalizacao nenhuma vira null
+ * em vez de objeto vazio.
+ */
+export interface PersonalizacaoEstruturada {
+  tecnica?: string;
+  cor?: string;
+  local?: string;
+  quantidade_personalizada?: number;
+  /** Uma entrada por gravacao; campo ausente na origem fica de fora. */
+  gravacoes?: Array<{ tecnica?: string; local?: string; quantidade?: number }>;
+}
+
+function personalizacaoDe(payload: OsPayload): PersonalizacaoEstruturada | null {
+  const p: PersonalizacaoEstruturada = {};
+  const tecnica = text(payload.tecnica, 200);
+  const cor = text(payload.cor, 120);
+  const local = text(payload.local, 200);
+  const qtd = quantidadeOuNull(payload.quantidade_personalizada);
+  const gravacoes = gravacoesDe(payload.personalizacoes).map((g) => ({
+    ...(g.tecnica ? { tecnica: g.tecnica } : {}),
+    ...(g.local ? { local: g.local } : {}),
+    ...(g.quantidade ? { quantidade: g.quantidade } : {}),
+  }));
+  if (tecnica) p.tecnica = tecnica;
+  if (cor) p.cor = cor;
+  if (local) p.local = local;
+  if (qtd) p.quantidade_personalizada = qtd;
+  if (gravacoes.length) p.gravacoes = gravacoes;
+  return Object.keys(p).length ? p : null;
+}
+
+interface Vendedor {
+  nome: string | null;
+  email: string | null;
+}
+
+/**
+ * Vendedor que fechou o pedido (RB-071). A origem pode mandar em campos
+ * separados (`vendedor_nome`/`vendedor_email`), num objeto `vendedor` ou so
+ * como texto. O Promo Champions ainda nao tem campo proprio: o e-mail do
+ * vendedor viaja em `solicitante_email` (salespeople.email), entao para essa
+ * origem ele serve de `vendedor_email`, e o nome sai do perfil do Supply quando
+ * o e-mail tem cadastro (`solicitanteNome`). O Promo Design nao herda esse
+ * fallback: la o solicitante e o design, nao um vendedor.
+ */
+function vendedorDe(
+  payload: OsPayload,
+  origem: Origem,
+  solicitanteNome: string | null,
+): Vendedor {
+  const objeto = payload.vendedor && typeof payload.vendedor === "object"
+    ? payload.vendedor as Record<string, unknown>
+    : null;
+  const texto = text(payload.vendedor, 200);
+
+  let email = emailDe(payload.vendedor_email) ?? emailDe(objeto?.email) ??
+    emailDe(objeto?.email_vendedor);
+  let nome = text(payload.vendedor_nome, 200) ?? text(objeto?.nome, 200) ??
+    text(objeto?.name, 200) ??
+    (texto && !texto.includes("@") ? texto : null);
+  if (!email && texto && texto.includes("@")) email = emailDe(texto);
+
+  if (origem === "promo_champions") {
+    const emailSolicitante = emailDe(payload.solicitante_email);
+    if (!email && emailSolicitante) email = emailSolicitante;
+    if (!nome && email && email === emailSolicitante) nome = solicitanteNome;
+  }
+  return { nome, email };
+}
+
+/**
+ * Chave de idempotencia da solicitacao (`external_ref`):
+ *  - normal: o `os_id` (id da OS no Design ou do item no Champions);
+ *  - contrato antigo do Champions, que mandava o id do PEDIDO em `os_id`:
+ *    desmembra por item (`pedido:item`), para que dois itens do mesmo pedido
+ *    virem duas solicitacoes de compra em vez de uma so (RB-071).
+ */
+export function chaveIdempotencia(payload: OsPayload): string {
+  const osId = text(payload.os_id, 64) ?? "";
+  if (origemDe(payload.source) === "promo_champions") {
+    const pedidoId = uuidOuNull(payload.champions_pedido_id);
+    const itemId = uuidOuNull(payload.champions_item_id);
+    if (pedidoId && itemId && osId === pedidoId) return `${pedidoId}:${itemId}`;
+  }
+  return osId;
+}
 
 export interface SolicitacaoDraft {
   /** null = o trigger trg_assign_numero_solicitacao gera dentro do INSERT. */
@@ -227,6 +331,11 @@ export interface SolicitacaoDraft {
   champions_item_id: string | null;
   /** SKU do Promo Gifts vindo em `payload.produto_sku`; null quando nao veio. */
   produto_sku: string | null;
+  /** Vendedor que fechou o pedido (RB-071); null quando a origem nao mandou. */
+  vendedor_nome: string | null;
+  vendedor_email: string | null;
+  /** Personalizacao estruturada: tecnica, cor, local, pecas e gravacoes. */
+  personalizacao: PersonalizacaoEstruturada | null;
 }
 
 export class OsPayloadError extends Error {
@@ -260,7 +369,13 @@ export function validateOsPayload(payload: OsPayload): { osId: string; quantidad
 
 export function buildSolicitacaoDraft(
   payload: OsPayload,
-  opts: { numero?: string | null; tenantId: string; solicitanteId?: string | null },
+  opts: {
+    numero?: string | null;
+    tenantId: string;
+    solicitanteId?: string | null;
+    /** Nome do perfil do solicitante; completa o vendedor do Champions. */
+    solicitanteNome?: string | null;
+  },
 ): SolicitacaoDraft {
   const { osId, quantidade: qtd } = validateOsPayload(payload);
   const osNumber = text(payload.os_number, 120)!;
@@ -275,18 +390,22 @@ export function buildSolicitacaoDraft(
   const origem = origemDe(payload.source);
   const rotuloOrigem = ROTULO_ORIGEM[origem];
   const documento = origem === "promo_champions" ? "pedido" : "OS";
-  const personalizacao = resumoPersonalizacao(payload);
+  const resumoPersonalizacaoTexto = resumoPersonalizacao(payload);
+  const personalizacao = personalizacaoDe(payload);
   const giftsItemId = uuidOuNull(payload.gifts_item_id);
+  const vendedor = vendedorDe(payload, origem, text(opts.solicitanteNome, 200));
+  const vendedorTexto = vendedor.nome ?? vendedor.email;
 
   const descricaoPartes = [
     `Solicitacao gerada pelo ${documento} ${osNumber} no ${rotuloOrigem}.`,
     `Produto: ${produto}.`,
     sku ? `SKU: ${sku}.` : null,
     tecnica ? `Tecnica: ${tecnica}.` : null,
-    personalizacao ? `Personalizacao: ${personalizacao}.` : null,
+    resumoPersonalizacaoTexto ? `Personalizacao: ${resumoPersonalizacaoTexto}.` : null,
     material ? `Material: ${material}.` : null,
     `Quantidade: ${qtd}.`,
     empresa ? `Cliente: ${empresa}.` : null,
+    vendedorTexto ? `Vendedor: ${vendedorTexto}.` : null,
     obsOrigem ? `Observacoes da OS: ${obsOrigem}` : null,
   ].filter(Boolean);
 
@@ -306,7 +425,7 @@ export function buildSolicitacaoDraft(
     prioridade: "alta",
     quantidade: qtd,
     unidade: text(payload.unidade, 20) ?? "un",
-    data_necessidade: isoDate(payload.prazo_entrega),
+    data_necessidade: isoDate(payload.prazo_entrega) ?? isoDate(payload.data_necessidade),
     valor_estimado: valorReais(
       payload.valor_estimado,
       payload.valor_total,
@@ -315,12 +434,15 @@ export function buildSolicitacaoDraft(
     ),
     observacoes: observacoesPartes.join(" | ").slice(0, 2000),
     tenant_id: opts.tenantId,
-    external_ref: osId,
+    external_ref: chaveIdempotencia(payload),
     solicitante_id: opts.solicitanteId ?? null,
     origem_sistema: origem,
     champions_pedido_id: origem === "promo_champions" ? uuidOuNull(payload.champions_pedido_id) : null,
     champions_item_id: origem === "promo_champions" ? uuidOuNull(payload.champions_item_id) : null,
     produto_sku: sku,
+    vendedor_nome: vendedor.nome,
+    vendedor_email: vendedor.email,
+    personalizacao,
   };
 }
 /** Linha pronta para `.insert()`; o Record evita cast no handler. */

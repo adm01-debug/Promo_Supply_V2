@@ -205,3 +205,65 @@ Deno.test("sem solicitante resolvido grava null, e nao omite a coluna", async ()
   assertEquals(linhas[0].solicitante_id, null);
   assertEquals(Object.hasOwn(linhas[0], "solicitante_id"), true);
 });
+
+// --- RB-071: colunas de vendedor/personalizacao ainda nao no banco ----------
+
+Deno.test("banco sem as colunas do RB-071: reenvia sem elas e a entrega nao para", async () => {
+  const { client, chamadas, linhas } = fakeAdmin({
+    inserts: [
+      {
+        error: {
+          code: "PGRST204",
+          message: "Could not find the 'vendedor_nome' column of 'solicitacoes' in the schema cache",
+        },
+      },
+      { data: { id: "sol-sem-rb071", numero: "SOL-000300" } },
+    ],
+  });
+
+  const p = payload();
+  p.vendedor_nome = "Ana Souza";
+  p.vendedor_email = "ana.souza@promo.com";
+  p.tecnica = "Laser";
+  const r = await createSolicitacao(client, p, TENANT);
+
+  assertEquals(r, { id: "sol-sem-rb071", numero: "SOL-000300" });
+  assertEquals(chamadas.insert, 2);
+  assertEquals(linhas[0].vendedor_nome, "Ana Souza");
+  for (const coluna of ["vendedor_nome", "vendedor_email", "personalizacao"]) {
+    assertEquals(Object.hasOwn(linhas[1], coluna), false, `${coluna} deveria sair do retry`);
+  }
+  assertEquals(linhas[1].external_ref, OS_ID);
+});
+
+Deno.test("42703 nas colunas do RB-071 tambem cai no retry", async () => {
+  const { client, chamadas } = fakeAdmin({
+    inserts: [
+      {
+        error: {
+          code: "42703",
+          message: 'column "personalizacao" of relation "solicitacoes" does not exist',
+        },
+      },
+      { data: { id: "sol-sem-rb071", numero: "SOL-000301" } },
+    ],
+  });
+
+  const r = await createSolicitacao(client, payload(), TENANT);
+
+  assertEquals(r.id, "sol-sem-rb071");
+  assertEquals(chamadas.insert, 2);
+});
+
+Deno.test("nome do solicitante vira vendedor da linha no Champions", async () => {
+  const { client, linhas } = fakeAdmin({
+    inserts: [{ data: { id: "sol-nova", numero: "SOL-000302" } }],
+  });
+
+  const p = payload();
+  p.solicitante_email = "vendas@promo.com";
+  await createSolicitacao(client, p, TENANT, null, "Equipe Vendas");
+
+  assertEquals(linhas[0].vendedor_email, "vendas@promo.com");
+  assertEquals(linhas[0].vendedor_nome, "Equipe Vendas");
+});

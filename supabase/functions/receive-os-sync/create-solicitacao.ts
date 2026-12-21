@@ -10,6 +10,7 @@ export async function createSolicitacao(
   payload: OsPayload,
   tenantId: string,
   solicitanteId: string | null = null,
+  solicitanteNome: string | null = null,
 ): Promise<{ id: string; numero: string }> {
   // O numero NAO e' gerado aqui: quem preenche e' o trigger BEFORE INSERT
   // trg_assign_numero_solicitacao, dentro da transacao do INSERT. Antes, o
@@ -20,17 +21,30 @@ export async function createSolicitacao(
   const MAX_TENTATIVAS_NUMERO = 5;
   // Preenchido so quando o banco ainda nao tem o trigger (migration pendente).
   let numeroDeReserva: string | null = null;
+  // A edge function sobe pelo deploy automatico; as colunas de vendedor e
+  // personalizacao estruturada (RB-071, migration 20261228120000) vao pelo
+  // caminho da PR. Entre um e outro o INSERT falharia com coluna inexistente e
+  // a entrega do pedido pararia; depois de um 42703/PGRST204 nessas colunas a
+  // entrega segue sem elas e a solicitacao nasce como antes.
+  let semColunasNovas = false;
 
   for (let tentativa = 1; ; tentativa += 1) {
     const draft = buildSolicitacaoDraft(payload, {
       numero: numeroDeReserva,
       tenantId,
       solicitanteId,
+      solicitanteNome,
     });
+    const linha = toInsertRow(draft);
+    if (semColunasNovas) {
+      delete linha.vendedor_nome;
+      delete linha.vendedor_email;
+      delete linha.personalizacao;
+    }
 
     const { data, error } = await admin
       .from("solicitacoes")
-      .insert(toInsertRow(draft))
+      .insert(linha)
       .select("id, numero")
       .single();
 
@@ -51,6 +65,25 @@ export async function createSolicitacao(
       );
       if (erroNumero) throw new Error(`numero: ${erroNumero.message}`);
       numeroDeReserva = String(gerado);
+      continue;
+    }
+
+    // 42703 (coluna nao existe) e PGRST204 (schema cache do PostgREST
+    // desatualizado): vendedor/personalizacao ainda nao chegaram ao banco.
+    // Reenvia sem os campos uma vez, para a entrega nao parar.
+    if (
+      (error.code === "42703" || error.code === "PGRST204") &&
+      /vendedor_nome|vendedor_email|personalizacao/.test(error.message) &&
+      !semColunasNovas
+    ) {
+      console.warn(
+        JSON.stringify({
+          evento: "solicitacao.colunas_rb071_ausentes",
+          external_ref: draft.external_ref,
+          detalhe: error.message,
+        }),
+      );
+      semColunasNovas = true;
       continue;
     }
 
