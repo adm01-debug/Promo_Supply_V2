@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "CREATING_PROJECT"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -635,9 +635,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1797781716398,
+        "updated_at": 1797859533444,
         "verify_jwt": false,
-        "version": 122
+        "version": 123
       },
       {
         "created_at": 1785935848102,
@@ -683,9 +683,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1797781716398,
+        "updated_at": 1797859533444,
         "verify_jwt": false,
-        "version": 127
+        "version": 128
       },
       {
         "created_at": 1796961668003,
@@ -719,9 +719,9 @@
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1797781716398,
+        "updated_at": 1797859533444,
         "verify_jwt": false,
-        "version": 64
+        "version": 65
       },
       {
         "created_at": 1797026436469,
@@ -731,9 +731,9 @@
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1797781716398,
+        "updated_at": 1797859533444,
         "verify_jwt": false,
-        "version": 47
+        "version": 48
       },
       {
         "created_at": 1794580657952,
@@ -743,9 +743,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1797781716398,
+        "updated_at": 1797859533444,
         "verify_jwt": false,
-        "version": 123
+        "version": 124
       },
       {
         "created_at": 1785935930982,
@@ -791,9 +791,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1797781716398,
+        "updated_at": 1797859533444,
         "verify_jwt": false,
-        "version": 120
+        "version": 121
       },
       {
         "created_at": 1785935893295,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3a6d8e128ecbc1c3b21fa315a22d0833ec3fab99` (2026-12-21T10:24:48-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c293259422ff0e10b76e3d4e10c3590526f71301` (2026-12-21T10:25:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -365,7 +365,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
-- AGENTS.md (21)
+- AGENTS.md (20)
 - src/integrations/supabase/types.ts (13)
 - docs/qa/05-PROGRESSO.md (12)
 - bun.lock (10)
@@ -453,6 +453,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-21 `c293259` chore: inventario do estado real [auto] (#1308)
 - 2026-12-21 `3a6d8e1` chore(db): sincronizar types.ts com o banco [auto] (#1274)
 - 2026-12-21 `fd512dd` chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)
 - 2026-12-20 `84586bc` feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)
@@ -467,7 +468,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-17 `d14e66e` fix(spot,alertas): janela por tipo no stale_alerts, upsert e sessao do spot estaveis (#1250)
 - 2026-12-17 `4386b98` fix(ci): deploy manual de edge volta a rodar e a divergência reprova no CI (#1269)
 - 2026-12-17 `e7678b4` feat(cotacao): marcar proposta como em analise pela tela (#1291)
-- 2026-12-17 `131901a` feat(qualificacao): cadastrar, editar e aposentar requisito pela tela (#1290)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

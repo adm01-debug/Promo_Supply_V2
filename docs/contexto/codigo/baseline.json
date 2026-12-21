@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3a6d8e128ecbc1c3b21fa315a22d0833ec3fab99",
+  "commit": "c293259422ff0e10b76e3d4e10c3590526f71301",
   "branch": "main",
-  "data_commit": "2026-12-21T10:24:48-03:00",
+  "data_commit": "2026-12-21T10:25:57-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "c293259",
+    "data": "2026-12-21",
+    "assunto": "chore: inventario do estado real [auto] (#1308)"
+   },
    {
     "sha": "3a6d8e1",
     "data": "2026-12-21",
@@ -126,11 +131,6 @@
     "sha": "4632f82",
     "data": "2026-12-17",
     "assunto": "fix(contratos): anexar documento só aparece para quem a RLS deixa gravar (#1281)"
-   },
-   {
-    "sha": "4a769e0",
-    "data": "2026-12-17",
-    "assunto": "feat(pedidos): previsão de produção por item do pedido (#1280)"
    }
   ],
   "arquivos_mudados_7d": 337,
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "AGENTS.md",
-    "mudancas": 21
+    "mudancas": 20
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 282
+    "commits": 281
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 11
+    "commits": 12
    },
    {
     "autor": "dependabot[bot]",
