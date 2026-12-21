@@ -52,6 +52,8 @@
 | `spot-api` | `spot_api_sync_log`, `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
 | `spot-proxy` | `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
 | `system-simulation` | — |
+| `tarefas-api` | — |
+| `tarefas-inbox` | — |
 | `telemetry` | `telemetry_logs` |
 | `tests` | — |
 | `webauthn-authenticate` | `webauthn_challenges`, `webauthn_credentials` |

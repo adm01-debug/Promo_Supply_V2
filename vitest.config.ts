@@ -18,6 +18,15 @@ export default defineConfig({
     include: [
       "src/**/*.{test,spec}.{ts,tsx}",
     ],
+    // src/vendor/promo-tarefas e copia literal do kit (pino em .promo-tarefas.lock,
+    // conferido por scripts/check-promo-tarefas.mjs): os testes de la sao do repo
+    // origem e importam `@/test/mocks/tarefas` do Zapp, que nao existe no Supply.
+    // A integracao do hospedeiro e coberta pelos testes de src/features/tarefas.
+    exclude: [
+      "src/vendor/**",
+      "**/node_modules/**",
+      "**/dist/**",
+    ],
     testTimeout: 10_000,
     // A CI nao tem .env: qualquer modulo que importe src/integrations/supabase/client.ts
     // (createClient no topo do arquivo) quebrava a suite com "supabaseUrl is required".
@@ -45,6 +54,7 @@ export default defineConfig({
         'src/vite-env.d.ts',
         'src/main.tsx',
         'src/components/ui/**',
+        'src/vendor/**',
       ],
     },
   },
