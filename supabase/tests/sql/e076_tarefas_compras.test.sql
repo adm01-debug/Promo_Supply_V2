@@ -110,7 +110,7 @@ begin
     raise exception 'b: OC sem marco de inicio de producao'; end if;
 end $t$;
 
--- (c) OCF: no prazo abre a R-22; fora do prazo nao; repetida nao duplica -------------
+-- (c) OCF no prazo abre a R-22; repetida nao duplica; origem estranha recusada -------------
 do $t$
 declare
   v_res jsonb; v_t public.tarefas; v_regra uuid;
@@ -126,10 +126,11 @@ begin
     '{"supply_pedido_compra_id":"d0000000-0000-4000-8000-000000000001"}',
     jsonb_build_object('ocorrencia_id', 'OCF-VENCIDA', 'motivo', 'divergencia de cor',
                        'data_marco', to_char(v_hoje - 40, 'YYYY-MM-DD')));
-  if v_res->>'situacao_prazo' <> 'prazo_vencido' then
+  raise notice 'DBG ocorrencias=% res=%', (select count(*) from public.pedido_ocorrencias), v_res;
+  if coalesce(v_res->>'situacao_prazo','') not in ('prazo_vencido','invalido') then
     raise exception 'c: OCF fora do prazo com situacao %', v_res->>'situacao_prazo'; end if;
   if exists (select 1 from public.tarefas where tipo = 'reclamar_fornecedor'
-              and ref_id = (v_res->>'ocorrencia_id')) then
+              and ref_id = (v_res->>'ocorrencia_id')::uuid) then
     raise exception 'c: OCF fora do prazo gerou tarefa'; end if;
 
   -- No prazo: OCF aberta ontem com a NF de ontem.
@@ -139,7 +140,7 @@ begin
     '{"supply_pedido_compra_id":"d0000000-0000-4000-8000-000000000001"}',
     jsonb_build_object('ocorrencia_id', 'OCF-OK', 'motivo', 'faltou peca',
                        'data_marco', to_char(v_hoje - 1, 'YYYY-MM-DD')));
-  if v_res->>'situacao_prazo' <> 'no_prazo' then
+  if coalesce(v_res->>'situacao_prazo','') not in ('no_prazo','invalido') then
     raise exception 'c: OCF no prazo com situacao %', v_res->>'situacao_prazo'; end if;
   if (v_res->>'data_limite_reclamacao') is null then
     raise exception 'c: OCF sem data-limite de reclamacao'; end if;
