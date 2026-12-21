@@ -1,0 +1,2727 @@
+{
+  "confirm_project_ref": "lmypcdfsrgfftzhxawao",
+  "migrations_dir": ".",
+  "config_toml": "../config.toml",
+  "migrations": [
+    {
+      "arquivo": "20241231000000_saved_filters.sql",
+      "aplicada_em": "2025-12-31T11:55:31-03:00",
+      "sha256": "469293cee5bd6c995061419b9a2e87e3424ad55bd88468efe89890370465cc41"
+    },
+    {
+      "arquivo": "20241231000001_entity_versions.sql",
+      "aplicada_em": "2026-01-02T08:44:36-03:00",
+      "sha256": "f143708789008002b9c657f7173279cbc58517c3e8d9dbe1134162e4665f7ed9"
+    },
+    {
+      "arquivo": "20250102000000_compras_production.sql",
+      "aplicada_em": "2026-01-02T10:50:20-03:00",
+      "sha256": "4b88eeeaf4c6957cd529fada27a390c9537deb17bd35f2c2301f749bf811f0e4"
+    },
+    {
+      "arquivo": "20251216162747_c7d5b816-cc67-4a20-8eac-aeda17c1db98.sql",
+      "aplicada_em": "2025-12-16T16:31:18+00:00",
+      "sha256": "efd78ca7490a23982a3782fa17c9ff2e96b92bbef289657ba53ed68530d2c76a"
+    },
+    {
+      "arquivo": "20251216163227_7109e99a-58a4-48de-8bce-f05daa6d8de3.sql",
+      "aplicada_em": "2025-12-16T16:34:23+00:00",
+      "sha256": "eed7db6fb9b167d9c22b726fb1f16dab6a92914ab5b392756b0f6fe1748660ff"
+    },
+    {
+      "arquivo": "20251216163235_f88e3e2e-dbcc-4c94-825f-ba624bdf9699.sql",
+      "aplicada_em": "2025-12-16T16:34:23+00:00",
+      "sha256": "c38b07db7312f4c0aa6c1b6a153a20a12294e1f5ec98b2565c07db99dbde1b06"
+    },
+    {
+      "arquivo": "20251216175601_09bef357-a53c-430f-a804-87ffa2032908.sql",
+      "aplicada_em": "2025-12-16T17:57:44+00:00",
+      "sha256": "e0c4e13a4a7ea1b04011c83fa2943e7418346056d821ba8cb98ea5f3cba6505a"
+    },
+    {
+      "arquivo": "20251220142204_16a9bb4a-ce42-4aaf-9de3-10f0ad0e2343.sql",
+      "aplicada_em": "2025-12-20T14:26:14+00:00",
+      "sha256": "1bf12ef17031aa5477883b3bd7acc950c7dd00bdc36ffcd1158358c17fac86da"
+    },
+    {
+      "arquivo": "20251220145628_690ef073-d843-45ed-95d3-7b3158d2a0e9.sql",
+      "aplicada_em": "2025-12-20T14:59:47+00:00",
+      "sha256": "d315b393a69d6f8d5d7acea612c9fa73705f33fe6f59146da47bcda6491dd133"
+    },
+    {
+      "arquivo": "20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql",
+      "aplicada_em": "2025-12-20T18:14:01+00:00",
+      "sha256": "ff0fee341a5c7d1ff0a042821fddc418efca7ea01da13809f20d7d92237c6070"
+    },
+    {
+      "arquivo": "20251231120356_3ae6d121-b315-421d-a18c-f2155c8f692f.sql",
+      "aplicada_em": "2025-12-31T12:11:20+00:00",
+      "sha256": "e0876aa2414e9f32258384f43da54ec1dee0801908b5e1d7151de4db62d6faf7"
+    },
+    {
+      "arquivo": "20251231124623_0e87b288-4dd1-4c9f-a749-9521063fc8e9.sql",
+      "aplicada_em": "2025-12-31T12:50:42+00:00",
+      "sha256": "161163bcb8a049f9b4c50d94a2bbf018250f000fbe8cabcef2e0894d982f52e2"
+    },
+    {
+      "arquivo": "20251231124632_ea8bac6c-d56e-4396-8c99-c1eb772c63c6.sql",
+      "aplicada_em": "2025-12-31T12:50:42+00:00",
+      "sha256": "3db47d429655d60511d73628e7bf7cc29144aba99735427c552b3698e49f69fb"
+    },
+    {
+      "arquivo": "20251231131007_37368865-d1b2-49cf-b292-2d7eefd5842f.sql",
+      "aplicada_em": "2025-12-31T13:11:51+00:00",
+      "sha256": "2b4452c86986d51df5f62efbe53201690b87b0a725b56fd0911464389b0d6e29"
+    },
+    {
+      "arquivo": "20251231131344_91120ebc-5790-48f7-8136-586a54120751.sql",
+      "aplicada_em": "2025-12-31T13:15:46+00:00",
+      "sha256": "1ef21db3fb2683a9af684d7a09de9638ea20b4b5085dcde13c9c4efc1bdb7119"
+    },
+    {
+      "arquivo": "20251231132431_1b93121d-151b-4729-a7b4-31449aa836e9.sql",
+      "aplicada_em": "2025-12-31T13:26:06+00:00",
+      "sha256": "b45dafa21c1992b126e95ac48d828f72360dd78f64260facdb0347e8558bba20"
+    },
+    {
+      "arquivo": "20260107172217_de06dea9-cebf-4340-afb0-58240cc1305f.sql",
+      "aplicada_em": "2026-01-07T17:26:13+00:00",
+      "sha256": "63f5c5d316eddf2c1796a7365e68bec67731e1cbfd84744e9c11d5804150e5dc"
+    },
+    {
+      "arquivo": "20260108000000_baseline_tabelas_legadas_sem_create.sql",
+      "aplicada_em": "2026-12-09T02:28:35+00:00",
+      "sha256": "8559433df4681463abb407c120718beb329f082406f7bc3baa6d8fdedd2e17bc"
+    },
+    {
+      "arquivo": "20260108121914_c65220f2-3087-4c98-8977-516da335701e.sql",
+      "aplicada_em": "2026-01-08T12:19:54+00:00",
+      "sha256": "b5d0b0f20348ab0b1f90792512dbe2afa29dadb0034efeb87af04a37d747de2c"
+    },
+    {
+      "arquivo": "20260108121940_53728049-5423-4b02-bbf0-c7933111258a.sql",
+      "aplicada_em": "2026-01-08T12:19:54+00:00",
+      "sha256": "32bbe1556c91a252e2ce72a22f72aee584c30508e4acdef3424b6ce08e4fa8be"
+    },
+    {
+      "arquivo": "20260108200215_37789714-fc43-4f82-bf80-ec23f5221216.sql",
+      "aplicada_em": "2026-01-08T20:02:26+00:00",
+      "sha256": "40d1979682c49b113fece21a7785ed0dd9a85a02a4db145ce885a2198d40b035"
+    },
+    {
+      "arquivo": "20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql",
+      "aplicada_em": "2026-01-11T02:56:55+00:00",
+      "sha256": "75d25fb20482914fa9cfde8d8af2a67445546f7fcf32a39331d556859b32db21"
+    },
+    {
+      "arquivo": "20260305235141_fb0a94fe-0f86-4435-b5ef-211b31315d40.sql",
+      "aplicada_em": "2026-03-05T23:51:42+00:00",
+      "sha256": "6778ec3cc5485a2309539e72ee68e6734d4318c0329593d14205101ce96687d3"
+    },
+    {
+      "arquivo": "20260305235259_6352128a-66c0-4236-b4ef-0533ffe26b4a.sql",
+      "aplicada_em": "2026-03-05T23:52:59+00:00",
+      "sha256": "d55996b46aae53a642f970822413b6c1be7cd231d7d0182674d0fca3c00b7185"
+    },
+    {
+      "arquivo": "20260306002711_53c14912-5d65-4bbb-bc3e-d9bca734770b.sql",
+      "aplicada_em": "2026-03-06T00:27:12+00:00",
+      "sha256": "a40e425e00024393170ea680c0692e2630d776c3827d08427aecb926a770d665"
+    },
+    {
+      "arquivo": "20260314200210_522a5d31-0ebd-4623-a88a-386d4b76b4df.sql",
+      "aplicada_em": "2026-03-14T20:02:11+00:00",
+      "sha256": "ba8cac29125742ab6211281471803325916617bfc3d99118fef8850439927caf"
+    },
+    {
+      "arquivo": "20260314200709_bea0cf6c-6af4-4936-a667-9edc8d986d7b.sql",
+      "aplicada_em": "2026-03-14T20:07:11+00:00",
+      "sha256": "45c6653e2242eb2cef483227f67c1e00cde17619710c543bfe9f7031db95b857"
+    },
+    {
+      "arquivo": "20260314201406_4a72b2f1-149a-4a09-a5f5-1f29b5ac9eb4.sql",
+      "aplicada_em": "2026-03-14T20:14:09+00:00",
+      "sha256": "f418dec91d0d27ef50c15ea82eb4de24e4b6c29291d371f225178672673087e0"
+    },
+    {
+      "arquivo": "20260314201641_3ab6905f-02a0-4547-8557-94be6328f16e.sql",
+      "aplicada_em": "2026-03-14T20:16:42+00:00",
+      "sha256": "2a0b505f4a16fea8e81e0425f3aa9d0fc2089e40dd050be7c9c027851de81084"
+    },
+    {
+      "arquivo": "20260315143051_bc8cf5e2-b51a-4c11-8f01-e3a59649063e.sql",
+      "aplicada_em": "2026-03-15T14:30:55+00:00",
+      "sha256": "ac3f73d395305c2c8a5b3819757848de5f094356e3a5118805fe7eb4eca4720f"
+    },
+    {
+      "arquivo": "20260315150226_a87f820e-b073-45d2-8637-5fbb0dc5fbb9.sql",
+      "aplicada_em": "2026-03-15T15:02:27+00:00",
+      "sha256": "3177e51787af7b233430747a0ab463e1a50bcb190b2146822bc552507cbf5750"
+    },
+    {
+      "arquivo": "20260315150651_927a71bc-ebad-480f-b1c4-efe83c949cc4.sql",
+      "aplicada_em": "2026-03-15T15:06:53+00:00",
+      "sha256": "1745c90a6cb38373d6f20c35b483ce42e287dca39c9e0307b84b878c4174f57c"
+    },
+    {
+      "arquivo": "20260315151013_dfff8719-f695-4626-98f6-1380350d5d9a.sql",
+      "aplicada_em": "2026-03-15T15:10:15+00:00",
+      "sha256": "1d631d05f302de2fdf1f50f53b79743aa3d6b79b76c48dd3560dc9c8e0c1c196"
+    },
+    {
+      "arquivo": "20260315151408_8ffa629b-ebf8-41cd-a770-8b0d78746e04.sql",
+      "aplicada_em": "2026-03-15T15:14:23+00:00",
+      "sha256": "73464bc7cab467fb4fa2f7a9f108582a10985f5e4ebcf1b13c8c4dec15a72683"
+    },
+    {
+      "arquivo": "20260315151901_0b81998e-797d-4956-96dd-95829ea06c24.sql",
+      "aplicada_em": "2026-03-15T15:19:25+00:00",
+      "sha256": "7c1506026b312a9e07a3b72ef931d1a6f46d334cda22f8c39cd6fe56e25f761b"
+    },
+    {
+      "arquivo": "20260315164635_39bb111c-4995-4b60-ab28-3f83a84b78e2.sql",
+      "aplicada_em": "2026-03-15T16:46:36+00:00",
+      "sha256": "60e7aa2e97ed949a783fe9ed599fcbdad6cd02d9d4e081febcff68f910017309"
+    },
+    {
+      "arquivo": "20260315173730_7339fd92-4c67-404b-8051-3157db7a50bc.sql",
+      "aplicada_em": "2026-03-15T17:37:31+00:00",
+      "sha256": "58b128f88ba4ebd71435f82b9fa5db5661ef46fb42fc1f9d5c9b5f4ec39cceb8"
+    },
+    {
+      "arquivo": "20260315223230_eeba531f-0b98-4764-b2a4-213d214e6494.sql",
+      "aplicada_em": "2026-03-15T22:32:31+00:00",
+      "sha256": "c5f1360dcdaf0641aa0f6d6afa20aee06bf87f7c127e5b8232be10b9963c5f57"
+    },
+    {
+      "arquivo": "20260315223242_169684f3-beec-4caa-9566-70e5fadf7676.sql",
+      "aplicada_em": "2026-03-15T22:32:43+00:00",
+      "sha256": "23bea8095e12990dd24538e808f54d54d95bb7abd0dcc1bd383134406af742f4"
+    },
+    {
+      "arquivo": "20260317185335_36f3a1e4-58fc-4edd-9d74-2716b579b366.sql",
+      "aplicada_em": "2026-03-17T18:53:36+00:00",
+      "sha256": "56e7711745ec5c60486173ffa46721c0a3ce03465a6437e35df32dbacc6ed2c8"
+    },
+    {
+      "arquivo": "20260317192813_fdf8b9ee-e383-42f2-9b2c-ed0b62e83734.sql",
+      "aplicada_em": "2026-03-17T19:28:14+00:00",
+      "sha256": "961ea8f5c564015e494cd8fa3057a14d8d085c6bfed61b26306f6513f90c75f4"
+    },
+    {
+      "arquivo": "20260317200943_0aa56f87-1df6-402d-8e21-1621b37baeb0.sql",
+      "aplicada_em": "2026-03-17T20:09:44+00:00",
+      "sha256": "156f947f3ee43f6fdfad5dcf91996fde2718761f264ee187eb83cfbeed52067f"
+    },
+    {
+      "arquivo": "20260317201619_b1fdf364-9772-43d4-a769-7e51c33cc5eb.sql",
+      "aplicada_em": "2026-03-17T20:16:20+00:00",
+      "sha256": "bff394d0f764725edc1154ecbfde9679b72f5df46872083c675fecf48a941941"
+    },
+    {
+      "arquivo": "20260317202549_8a2518a2-563d-41b9-8f9b-dcd8fab34b7d.sql",
+      "aplicada_em": "2026-03-17T20:25:50+00:00",
+      "sha256": "48c5b2ce9fb581cfbc235cdda2c4fba9d467a1e49a88829839f5049e4ebd9370"
+    },
+    {
+      "arquivo": "20260317204838_15b0f235-e22e-45b4-ac0e-311a32d9e58b.sql",
+      "aplicada_em": "2026-03-17T20:48:39+00:00",
+      "sha256": "a9153e246b0670a7945f8c0dd7a60e2c27f87c7a9cf6ddf86add0c767886460b"
+    },
+    {
+      "arquivo": "20260317204905_c74bbedc-a522-4b3c-9bfd-afb6bba08004.sql",
+      "aplicada_em": "2026-03-17T20:49:06+00:00",
+      "sha256": "335e4c6232f86f9824031c2cee284522a09d6460e7831687d98db43809cb7ac2"
+    },
+    {
+      "arquivo": "20260317204914_1d6902be-d26e-4711-8282-9d9258da9364.sql",
+      "aplicada_em": "2026-03-17T20:49:15+00:00",
+      "sha256": "39e60225a7f0251cb41fea8146adc323f6bbe7f6d06f196830c23447b0d1803d"
+    },
+    {
+      "arquivo": "20260317213152_359c9d54-2f8b-4d82-a969-f8075e3fbd29.sql",
+      "aplicada_em": "2026-03-17T21:31:54+00:00",
+      "sha256": "96c21d7d0e606fcfc7eb22351b747929974257298f326f572170d5400c2c2b14"
+    },
+    {
+      "arquivo": "20260317221930_6ff9ef15-fd95-46cf-a510-b191668eeadb.sql",
+      "aplicada_em": "2026-03-17T22:19:31+00:00",
+      "sha256": "68a5c81c4d8d791f5e7f7063630ade4271113938c02cba4efdeeac7eae2e5aeb"
+    },
+    {
+      "arquivo": "20260317222336_b11455d7-3bed-421d-9f68-835d7ef26d66.sql",
+      "aplicada_em": "2026-03-17T22:23:41+00:00",
+      "sha256": "dc8088780a7ff43964cf3620791592917dece11896a6a706f8c90bb944ff1fc0"
+    },
+    {
+      "arquivo": "20260317223217_2be30d4f-a4a1-4d3e-96b6-39c505b2d293.sql",
+      "aplicada_em": "2026-03-17T22:32:19+00:00",
+      "sha256": "0cd474bb35eacc5bf3d2e3495dbee213ebc96765924ebf0818b79b881c5935ce"
+    },
+    {
+      "arquivo": "20260317225209_5fe1695f-34b6-4ef9-8e7f-f90782749d72.sql",
+      "aplicada_em": "2026-03-17T22:52:11+00:00",
+      "sha256": "4a6a84e9954c9bc2211fb67b3b58a3143c63fd2ecf024fb396ad7dc29945b104"
+    },
+    {
+      "arquivo": "20260317225700_89f28570-4d8b-455a-8d44-8c36c454efd3.sql",
+      "aplicada_em": "2026-03-17T22:57:07+00:00",
+      "sha256": "2a23e16d27adf1087104ba85eb2a6875249cb74551c023c2f28b6c180d1ae154"
+    },
+    {
+      "arquivo": "20260317230002_e7619b9a-5a26-4d44-9023-1d986f965464.sql",
+      "aplicada_em": "2026-03-17T23:00:08+00:00",
+      "sha256": "1f4cc9c0f50cd7355f4ebfdc399d325b262af7cb5a22e9a003bbe1f8d419b4c8"
+    },
+    {
+      "arquivo": "20260321004207_7804c1ec-1e9d-4651-85ea-6fdf82dd01ec.sql",
+      "aplicada_em": "2026-03-21T00:42:08+00:00",
+      "sha256": "117e82277edc77202cabf8147e8c2017e3e7acf310a052958b7f6b2f726b6d3b"
+    },
+    {
+      "arquivo": "20260321005134_bafead0e-8616-4b7f-81a3-b6688d79a7fb.sql",
+      "aplicada_em": "2026-03-21T00:51:39+00:00",
+      "sha256": "406f27c9f7ef411096cc6f48afc47b3719b8843552e90ca9cf1b36eba8ed610c"
+    },
+    {
+      "arquivo": "20260322181916_73698fc6-0011-4684-8f39-15d076f12193.sql",
+      "aplicada_em": "2026-03-22T18:19:18+00:00",
+      "sha256": "09353dc2c34d00dff5ed236faef5975c85b7e9aa194e60528fff59191c6b9a38"
+    },
+    {
+      "arquivo": "20260323120656_8f201ce2-2e5e-4351-8598-f677f245ede8.sql",
+      "aplicada_em": "2026-03-23T12:06:58+00:00",
+      "sha256": "898bcca60f4f5eda0d419e64d79d77e0671dfeadb801204d44156fb42ec88ae8"
+    },
+    {
+      "arquivo": "20260323124653_a17c752f-2db7-4701-9261-2c8fef3405ab.sql",
+      "aplicada_em": "2026-03-23T12:46:55+00:00",
+      "sha256": "eee5f1a3649e5c59e02b29a99d3e9dc63af0f2f4f9bc3a72800e6115e0b5b743"
+    },
+    {
+      "arquivo": "20260402112838_4be4ac6b-26f1-456a-bcef-440be6bd6565.sql",
+      "aplicada_em": "2026-04-02T11:28:40+00:00",
+      "sha256": "853aa06c4019701cad63eaea645ecc8b77b39a096242890ae79c70888d747c70"
+    },
+    {
+      "arquivo": "20260402113249_b5e59bf9-8946-423d-8295-96738436f121.sql",
+      "aplicada_em": "2026-04-02T11:32:52+00:00",
+      "sha256": "72afdfa38591810cab949b86456df9efc0a004cf55541525a78f09e72c6984b6"
+    },
+    {
+      "arquivo": "20260402113615_635bc5b6-1d4b-4db9-8225-037a807b2c82.sql",
+      "aplicada_em": "2026-04-02T11:36:18+00:00",
+      "sha256": "4b31b8696a46488b6885b87367d295d34571190308c3f1a306dd6bccd2826bf0"
+    },
+    {
+      "arquivo": "20260402113645_4002b984-1bcb-4fd7-a3f5-d305dfded8b3.sql",
+      "aplicada_em": "2026-04-02T11:36:49+00:00",
+      "sha256": "be4cc2be09915567cf0fb9bc758fe9ce4185be910ae5aa6f133932e01df21cb7"
+    },
+    {
+      "arquivo": "20260402114640_da3f3e68-f49b-4af1-8a41-32869d820cda.sql",
+      "aplicada_em": "2026-04-02T11:46:44+00:00",
+      "sha256": "3b3fbc1e5e907e092ca6a330627959f231d9a59902cab6ee77bf5707c9b59be8"
+    },
+    {
+      "arquivo": "20260403110938_5782b462-c82a-496a-aba2-991583f20442.sql",
+      "aplicada_em": "2026-04-03T11:09:39+00:00",
+      "sha256": "9a2c5c5cd9b6796a6d872aed6b0b52296452ab3809f0676917881a73154bb262"
+    },
+    {
+      "arquivo": "20260403111210_7999bdb1-dae5-4c74-aa00-3858bbc45d17.sql",
+      "aplicada_em": "2026-04-03T11:12:13+00:00",
+      "sha256": "a19d03f8cee80c284b16a91115a9c5c952df0431c47d192898dc5e24b0e9e465"
+    },
+    {
+      "arquivo": "20260403111349_889d2532-b2db-420f-b99b-bafc5ed23323.sql",
+      "aplicada_em": "2026-04-03T11:13:51+00:00",
+      "sha256": "7708905b159d6d657dd3f11fdf7b811a467b8a9689e0f947877a1af0c1e8cc39"
+    },
+    {
+      "arquivo": "20260421160810_7f1de1f2-e63f-48b4-926a-0e5834584e6d.sql",
+      "aplicada_em": "2026-04-21T16:08:12+00:00",
+      "sha256": "0670f54adcca742dcbc6007d3eec3ec4ddd45ca16240cb23059cb6544b4aaf18"
+    },
+    {
+      "arquivo": "20260421163010_8e70fa6e-0bdc-4a31-8e1d-e89452f0dc45.sql",
+      "aplicada_em": "2026-04-21T16:30:12+00:00",
+      "sha256": "d1487a67b0d378b22e0aaa57f8b0b811b15d6c0903d34d3cbc98d711ee63b6aa"
+    },
+    {
+      "arquivo": "20260422191619_9240a0f1-728d-427a-a76f-44cf2be7c87d.sql",
+      "aplicada_em": "2026-04-22T19:16:21+00:00",
+      "sha256": "476ddbba979233b91e0ccc04b9bb64068fe798622387f4157dfdadfb98f527c9"
+    },
+    {
+      "arquivo": "20260507194122_b32edeb5-a032-4132-8ee2-1fc234103852.sql",
+      "aplicada_em": "2026-05-07T19:41:24+00:00",
+      "sha256": "8eeb251d7c8d39462bebe79d175f878504e9bd7cbf33b00fc6ecb15babc80146"
+    },
+    {
+      "arquivo": "20260507194402_b30cf397-f164-4a9e-b0d1-bbe8d1ecc990.sql",
+      "aplicada_em": "2026-05-07T19:44:05+00:00",
+      "sha256": "ac62a8b4728bd7c09c886953b8551c8400d4d0cec212ee755dad45982232c160"
+    },
+    {
+      "arquivo": "20260507204452_130ec336-13e2-498e-8c1c-fd03ea038e07.sql",
+      "aplicada_em": "2026-05-07T20:44:54+00:00",
+      "sha256": "6f450d28eca44ec9e1a2241364d1a82ce413b40d7e94151776794717c6535061"
+    },
+    {
+      "arquivo": "20260507204531_ef94a910-2bbe-499f-a57a-21185af571e5.sql",
+      "aplicada_em": "2026-05-07T20:45:32+00:00",
+      "sha256": "8f161ad97f6eb5e3d0c22fff2573e02af70883658ad1ec73e3b2174996e658d0"
+    },
+    {
+      "arquivo": "20260507204629_613f960b-b35e-4038-be10-871affc0a828.sql",
+      "aplicada_em": "2026-05-07T20:46:31+00:00",
+      "sha256": "836b8ee03730f33c90bd493b80fe2975a843b8fe3aacce67359056aafe60099f"
+    },
+    {
+      "arquivo": "20260507204732_0bb6c80f-2526-453e-9be9-4990561632e4.sql",
+      "aplicada_em": "2026-05-07T20:47:34+00:00",
+      "sha256": "e8820669c98b3804e8b0523eaa56300da6b2b08828961795511016b608ee5f22"
+    },
+    {
+      "arquivo": "20260507205217_c1daf575-4225-464d-98fa-da42f4a035ce.sql",
+      "aplicada_em": "2026-05-07T20:52:19+00:00",
+      "sha256": "ed06cb8d44e1dc4d55bc20ac2308a2c6020ddcb45633749cb7b00241e1932a3e"
+    },
+    {
+      "arquivo": "20260507205950_2c5935a1-33c9-4058-a56f-1c2fad76969f.sql",
+      "aplicada_em": "2026-05-07T20:59:51+00:00",
+      "sha256": "1b343dfef4c7cabfaf063c831725dad5234b79bc4e3c14c442d224efe19355e5"
+    },
+    {
+      "arquivo": "20260507210200_2020b604-1f12-4648-a313-b5b75176bdb8.sql",
+      "aplicada_em": "2026-05-07T21:02:02+00:00",
+      "sha256": "5743edc790e55fa699d2c8b41d89ae41ae71a05974368c7d7328c37886434cea"
+    },
+    {
+      "arquivo": "20260511204847_6f957b62-bead-4b7a-88ba-8fc7f324e673.sql",
+      "aplicada_em": "2026-05-11T20:48:51+00:00",
+      "sha256": "190aa9ebd49acf841b82bc43ad174fb4f794e5fd3e5b3ab485418767c36c98f9"
+    },
+    {
+      "arquivo": "20260512134300_9bc27bcd-84ba-46ee-8d21-50516ab9937f.sql",
+      "aplicada_em": "2026-05-12T13:43:07+00:00",
+      "sha256": "7ec871fea33adeb50d40b5fefdabce610a09399b445b307a9a6bf68a8b035514"
+    },
+    {
+      "arquivo": "20260512134422_ddf91078-5cb3-46c2-9d91-064bc1c6ef88.sql",
+      "aplicada_em": "2026-05-12T13:44:30+00:00",
+      "sha256": "853627361100b8973e2b3358e0806e1a720073f0bdbdf2d0fe6854edd900b112"
+    },
+    {
+      "arquivo": "20260512135056_8dbe68fe-cb94-40a3-a8d1-8de6a89be017.sql",
+      "aplicada_em": "2026-05-12T13:51:01+00:00",
+      "sha256": "0c9b91ec2ea46b3e945a13275e1f144033511207885969105578bf2cb75057f2"
+    },
+    {
+      "arquivo": "20260512135304_c8c6cfdb-8578-47cb-abdf-2534451a006f.sql",
+      "aplicada_em": "2026-05-12T13:53:18+00:00",
+      "sha256": "51a216e3529c338b6953a288d646e0bbdb6a283974826d4c6747a45650d63e61"
+    },
+    {
+      "arquivo": "20260512140107_a7e1431e-e927-4569-aee5-b741111f27b1.sql",
+      "aplicada_em": "2026-05-12T14:01:13+00:00",
+      "sha256": "b0e307969c54cff6a860872aef2aac713f4eafafd7e08ef89f464803eee52454"
+    },
+    {
+      "arquivo": "20260512140201_daa2cb1f-14a9-498c-85c7-1154b8c2a52a.sql",
+      "aplicada_em": "2026-05-12T14:02:08+00:00",
+      "sha256": "067a07c007b38a51fb9579a27b96a548928e9d6f950b2a15d1356ec19d0f47d9"
+    },
+    {
+      "arquivo": "20260512140447_e400c3b4-3bd7-46e3-927b-7002ba410886.sql",
+      "aplicada_em": "2026-05-12T14:04:53+00:00",
+      "sha256": "0db2a7618b1819ee6fc52955ffc50c9d7ac18aa1c87d49185c34ac4555ff9d8e"
+    },
+    {
+      "arquivo": "20260512141452_3be6aedb-f8fa-4312-b1be-610e86b46974.sql",
+      "aplicada_em": "2026-05-12T14:14:58+00:00",
+      "sha256": "7e5a7105969ff170afa7235ce4f2fe3ba32b501989a551b5b84d5b0c4c02e7f3"
+    },
+    {
+      "arquivo": "20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql",
+      "aplicada_em": "2026-05-12T14:25:15+00:00",
+      "sha256": "f357facc1e03e6ca6c126f9fe1a7e2afd22af9a1bb26077974624f14e0e052c8"
+    },
+    {
+      "arquivo": "20260512142916_25d93055-daa9-4d2c-a22a-7bd283935021.sql",
+      "aplicada_em": "2026-05-12T14:29:20+00:00",
+      "sha256": "1f1330a9e0508afb4eb3f93689e6ce6dfc486423d19e9b7af329474aa87a5a3c"
+    },
+    {
+      "arquivo": "20260512143023_a7d5144d-ca29-4e85-ab25-ffc636aeeebf.sql",
+      "aplicada_em": "2026-05-12T14:30:27+00:00",
+      "sha256": "46013e8bbbb78f2d63fe23cdad58b722ee718a259bcb135a073ddf373e850bce"
+    },
+    {
+      "arquivo": "20260512143218_6a3c9f90-f3f0-47c5-acb6-3aa5ab4de6cd.sql",
+      "aplicada_em": "2026-05-12T14:32:22+00:00",
+      "sha256": "84debaefba65d077dc54b872cb9b89a488f9c68f27e8ca41ea754f636c47420f"
+    },
+    {
+      "arquivo": "20260512143450_5e734e19-0c49-4b8b-ba15-dfc0d412b863.sql",
+      "aplicada_em": "2026-05-12T14:34:55+00:00",
+      "sha256": "c8f0514f95fe2aff216d14d876dc0d4718a4cbabdbcf4de4fb8327db4c5e4666"
+    },
+    {
+      "arquivo": "20260512161439_6976a625-9baf-4336-ba08-1c3a43994384.sql",
+      "aplicada_em": "2026-05-12T16:14:44+00:00",
+      "sha256": "5530b6b5a9ad3b1f55a23b23452bd080b812afdde8edfa8c1eb633ce8ef12c70"
+    },
+    {
+      "arquivo": "20260512175236_89c0a31c-3450-4494-8421-51b9299a6247.sql",
+      "aplicada_em": "2026-05-12T17:52:44+00:00",
+      "sha256": "94bb9fb4079647cff600156af3865712971fdb1c5fe2ddbf50fb78325da54f09"
+    },
+    {
+      "arquivo": "20260512181740_68334adc-cb4f-445a-bf22-9a402dc1e758.sql",
+      "aplicada_em": "2026-05-12T18:17:44+00:00",
+      "sha256": "b43029a8064604d480a01b777c07287a2ce891eb9e3ff4531d6c96955f0140a6"
+    },
+    {
+      "arquivo": "20260512181757_85893a2f-8ac1-498f-8b0b-fe0b8022083e.sql",
+      "aplicada_em": "2026-05-12T18:18:01+00:00",
+      "sha256": "266d44cbf6ced7ecdc75824e62dc03ff86ea1f4c1526ca478e3118b4ff0a31b0"
+    },
+    {
+      "arquivo": "20260512183840_05bf1a09-db78-43e7-8be3-d3aa452a3b9e.sql",
+      "aplicada_em": "2026-05-12T18:38:45+00:00",
+      "sha256": "454311e31e51095bffa8f62b31eec5ae55cf6f153aabb9fea38da36658d4dc45"
+    },
+    {
+      "arquivo": "20260512191322_3fb3cd30-d068-44fc-a3df-efcbda8de408.sql",
+      "aplicada_em": "2026-05-12T19:13:27+00:00",
+      "sha256": "1652fe663f0cd2baff276538b93d8c31e8d84467b01e3736872aa8b959cb661f"
+    },
+    {
+      "arquivo": "20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql",
+      "aplicada_em": "2026-05-12T19:17:33+00:00",
+      "sha256": "bf50f1abdc41212f2950c27c02e6c2626c8d3fd08fcbe9e83cf93f1115ad07ba"
+    },
+    {
+      "arquivo": "20260512213055_36202e2f-536b-40e5-b250-c55988e1f3f6.sql",
+      "aplicada_em": "2026-05-12T21:31:00+00:00",
+      "sha256": "fac37535ad0862e5ffaf9bd5b8ca862a457eb61521aee7dca26bd0a82e82a812"
+    },
+    {
+      "arquivo": "20260512213414_0607a750-ce7a-4453-bf59-25e2cbaf4f68.sql",
+      "aplicada_em": "2026-05-12T21:34:18+00:00",
+      "sha256": "3fa4392fd1a132d94128b47cf6fbbffd5af0b8a1c2d7b4090edcc00d6d3401be"
+    },
+    {
+      "arquivo": "20260512213555_f76282b1-3f3a-4b2d-a0f7-5e22efb9180c.sql",
+      "aplicada_em": "2026-05-12T21:36:01+00:00",
+      "sha256": "3cffd31462a170c491f530f7c1f71b88f0711511021624416ff709b5105f083a"
+    },
+    {
+      "arquivo": "20260512213701_ac0cbaa5-8764-4dbb-b95f-e6d7226345b1.sql",
+      "aplicada_em": "2026-05-12T21:37:09+00:00",
+      "sha256": "ff49f26430c2496b1f67bc4b4cb568371df6641996221c07ffd8995298b6c814"
+    },
+    {
+      "arquivo": "20260513135802_c940fbf6-e3eb-494f-bddd-e3785494a5ed.sql",
+      "aplicada_em": "2026-05-13T13:58:06+00:00",
+      "sha256": "07a803466222daaec16f40c9c0652a2a18a05de4c02f8eaed79469df7c29739f"
+    },
+    {
+      "arquivo": "20260513165228_ce24b3df-6ba5-4047-b7c9-009bf31eaef1.sql",
+      "aplicada_em": "2026-05-13T16:52:32+00:00",
+      "sha256": "a43df6b250d1b6d0c5ca4b6423ed958bee2a2447eecf213e4d426a4ae6de150a"
+    },
+    {
+      "arquivo": "20260513165506_fb142a48-5f59-4910-aef8-e6e0ec4656f2.sql",
+      "aplicada_em": "2026-05-13T16:55:10+00:00",
+      "sha256": "63b87cb849ca71fb0a96dd98b1ee02a4318e00ad896dc31add6d87ce94fb18d3"
+    },
+    {
+      "arquivo": "20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql",
+      "aplicada_em": "2026-05-13T16:57:36+00:00",
+      "sha256": "045a2de745bc5419df72f332b86470001d5ea85952c776e0ab5fc342b2b1b353"
+    },
+    {
+      "arquivo": "20260513170110_a07ce0c9-a5ee-4ef8-b14e-40d5f2cfd446.sql",
+      "aplicada_em": "2026-05-13T17:01:14+00:00",
+      "sha256": "3da5fde4ce4e307e78d8453dca922d7690fb9e02d3542404b80b8b76a46f030a"
+    },
+    {
+      "arquivo": "20260513175034_c4470b61-387d-4981-9579-a5c48d489ec0.sql",
+      "aplicada_em": "2026-05-13T17:50:40+00:00",
+      "sha256": "171243fa6059c1cff2c01a48bcc57d14fb8e91e4c5574714b78550a412f1bff2"
+    },
+    {
+      "arquivo": "20260513175129_654ecb58-11cc-4fcc-9edb-1dd53443f7a2.sql",
+      "aplicada_em": "2026-05-13T17:51:35+00:00",
+      "sha256": "22d573df578d3165111096005ce13adf5f50478e73fc92cb1ac299005b5f894a"
+    },
+    {
+      "arquivo": "20260513175245_11ef6ac9-80dd-488f-b352-d01021edafbc.sql",
+      "aplicada_em": "2026-05-13T17:52:49+00:00",
+      "sha256": "d4bef45f085528bc19fa7d87ff424f1261248e9fa651824662db025fa1699413"
+    },
+    {
+      "arquivo": "20260513175257_6b8b4baf-fe4e-416d-b20d-607fa2ef944c.sql",
+      "aplicada_em": "2026-05-13T17:53:02+00:00",
+      "sha256": "a5bfd88a190a8ada8207f0717fdb74f30a91d7d97506657c8bf7612a763e855a"
+    },
+    {
+      "arquivo": "20260513175349_55a359a1-5530-4b7e-871c-5c853f1e29a2.sql",
+      "aplicada_em": "2026-05-13T17:53:53+00:00",
+      "sha256": "5a1603b3bd6e186c5ea0a9de945cf765a82918638781958d59fa73641dda8db9"
+    },
+    {
+      "arquivo": "20260513175852_1a519f80-6495-479d-b1e3-db2533aa2b4b.sql",
+      "aplicada_em": "2026-05-13T17:58:57+00:00",
+      "sha256": "2b49c8e1755a32af57e423da3f500179a972f19a497c6fc98e485c24cc493d2c"
+    },
+    {
+      "arquivo": "20260513180103_6594fc62-2b28-4adf-b34d-07c17d33f430.sql",
+      "aplicada_em": "2026-05-13T18:01:08+00:00",
+      "sha256": "fb9bdd2c2462845fd350836464e39d453da7afb6d1cc783d833a9e134c5cc3ef"
+    },
+    {
+      "arquivo": "20260513182736_ef4a16ea-2f80-4bd5-8f3e-65f6b9b69170.sql",
+      "aplicada_em": "2026-05-13T18:27:39+00:00",
+      "sha256": "41cf951b2f6031f60aba1508a6120fb46b4bc434bc0ed586d3bd6e58ed7f045e"
+    },
+    {
+      "arquivo": "20260513183822_e2d05f87-9e62-4ae9-8c2c-dba4017edca1.sql",
+      "aplicada_em": "2026-05-13T18:38:27+00:00",
+      "sha256": "bee8d99f5eeb86eb1051c446049e6f18472bf137e39ec39feef71907a5275e13"
+    },
+    {
+      "arquivo": "20260513184438_97b3a914-55db-4559-9ca0-bb2e5f1af27a.sql",
+      "aplicada_em": "2026-05-13T18:44:41+00:00",
+      "sha256": "888309a96dc5116f729d52a4c90050e531f857ed05e5c2b4813001fbfa1963eb"
+    },
+    {
+      "arquivo": "20260513190856_cd1b993a-ef56-42f9-9ee8-ae7fff0e715c.sql",
+      "aplicada_em": "2026-05-13T19:09:01+00:00",
+      "sha256": "ab97e85d22f9ba62e709fcc61c2c5c7b1d237fa429e938a8e419f5aae87fae45"
+    },
+    {
+      "arquivo": "20260513191304_f777d7e2-3bc7-42c3-b3a7-69a9e25a6a61.sql",
+      "aplicada_em": "2026-05-13T19:13:10+00:00",
+      "sha256": "a53a3695db5a76f70d4d197229ce95e22dddfe14c0fdf0ea9ed12f520c3f70c0"
+    },
+    {
+      "arquivo": "20260513191456_ed2c760f-4644-4fc0-8822-bbc2306bf219.sql",
+      "aplicada_em": "2026-05-13T19:15:01+00:00",
+      "sha256": "bfe0b6d3d0e076bb8f0176e48e87c0d892a210abd85c227c4b2ac9636fafa85b"
+    },
+    {
+      "arquivo": "20260514211518_fb82654a-c28c-421d-9421-8044e4397f39.sql",
+      "aplicada_em": "2026-05-14T21:15:23+00:00",
+      "sha256": "d08ce87ab0de83957d623774d3f37e4ad39b71c8cb54108fd13719d8398043b8"
+    },
+    {
+      "arquivo": "20260514211742_3b400e1b-5a7e-4c5b-8326-3f4a7ab9e309.sql",
+      "aplicada_em": "2026-05-14T21:17:46+00:00",
+      "sha256": "70118f48ce0bb06dbe5808b3bec979ac28cb71a35946963dea158f08e1189835"
+    },
+    {
+      "arquivo": "20260514211800_648e4d06-4b0d-4ca2-b3e3-5c682f7b6079.sql",
+      "aplicada_em": "2026-05-14T21:18:04+00:00",
+      "sha256": "7e2c863d9180ee763e66ab6b51ac40e7a3f9ec7cfe2f5684a411c4cf3174baa7"
+    },
+    {
+      "arquivo": "20260516112846_a9e3ae85-1ab1-429c-a95f-890f7c110846.sql",
+      "aplicada_em": "2026-05-16T11:28:50+00:00",
+      "sha256": "5108818fa0fed1df3342defeacde1386d8327b6b0ae85154e09cdda23c86771d"
+    },
+    {
+      "arquivo": "20260517122216_8f7869f6-4624-45df-9418-cf2cdc965d73.sql",
+      "aplicada_em": "2026-05-17T12:22:20+00:00",
+      "sha256": "83612dea9601dd0a30fc593e7f6d4f3f7934b8656aef7918009f00fe6fe25a58"
+    },
+    {
+      "arquivo": "20260517122231_1506de3b-70b5-4922-9a44-64376e8087eb.sql",
+      "aplicada_em": "2026-05-17T12:22:36+00:00",
+      "sha256": "21542e85e533879baad0a9e4114b6ae756eb678d0eb0bda39d47e4e8bf4409ca"
+    },
+    {
+      "arquivo": "20260517123005_23dd31d1-6cda-4234-9f92-7307db517b26.sql",
+      "aplicada_em": "2026-05-17T12:30:10+00:00",
+      "sha256": "8da974a6a311edd8e89bae5451e0860fc52e42240b59797fe324f762eeaf3959"
+    },
+    {
+      "arquivo": "20260517131213_1f938e79-528c-40a9-bab0-190c9066cc2b.sql",
+      "aplicada_em": "2026-05-17T13:12:18+00:00",
+      "sha256": "1a049185c26946cba9297548e23f208183ca6eb64afb12258fa3604ceb37905c"
+    },
+    {
+      "arquivo": "20260517185423_66949339-509d-4cca-9b98-7a37cc39d11b.sql",
+      "aplicada_em": "2026-05-17T18:54:27+00:00",
+      "sha256": "6b00449c40e597088ab06576a4d0b00f9fe69429eba203c1abdde9dc444fb098"
+    },
+    {
+      "arquivo": "20260517185548_61b0689c-f08c-42a6-bbb2-c36a188ac536.sql",
+      "aplicada_em": "2026-05-17T18:55:52+00:00",
+      "sha256": "937ce1f065edd448fcc341301f7494405f5162bd91f0c708532cd9f8ca786115"
+    },
+    {
+      "arquivo": "20260517191414_1e4aaa29-68ed-4bff-aadc-8fb3604bbe40.sql",
+      "aplicada_em": "2026-05-17T19:14:18+00:00",
+      "sha256": "fdd79688e203553ef69f813e7c2817efa0900584fea2e9a0b102f102902a4904"
+    },
+    {
+      "arquivo": "20260517194952_f4eef05d-f0e0-49fe-9ac3-55a96255612c.sql",
+      "aplicada_em": "2026-05-17T19:49:58+00:00",
+      "sha256": "f054ce06e1a5b4fdca146c32695dd00f6153f2697fed7d234e85b1c220f60a3d"
+    },
+    {
+      "arquivo": "20260519113828_695e1995-1455-40b1-a23e-ea80aa91e7db.sql",
+      "aplicada_em": "2026-05-19T11:38:36+00:00",
+      "sha256": "501a21ad84dd8e83b0fe30f679ae96a9728b948fea05e5f7732dcad44664daa9"
+    },
+    {
+      "arquivo": "20260519113851_9c068ab2-2912-4ddb-b723-f5020502b9c2.sql",
+      "aplicada_em": "2026-05-19T11:39:05+00:00",
+      "sha256": "4e13ef8b767003721147fdf45ff29b9b6fab8f1e5c647b358b5a11bfa578ee7e"
+    },
+    {
+      "arquivo": "20260519114020_1546616d-be8d-4565-92a6-fb1303688550.sql",
+      "aplicada_em": "2026-05-19T11:40:25+00:00",
+      "sha256": "cdf8a61764deb1c57fcc9e73546b2716e602f70b775cfc3c0a0427e64611c295"
+    },
+    {
+      "arquivo": "20260519114341_5c605c1c-3e11-476f-bf17-93055d515e77.sql",
+      "aplicada_em": "2026-05-19T11:43:49+00:00",
+      "sha256": "25fd8c9c3a70bacc479165e14bd74f5b4bb13a303569b9e53a71d406b1c0e5cf"
+    },
+    {
+      "arquivo": "20260519164652_18fe7bbd-76ae-408f-9612-4dd1a3bebec9.sql",
+      "aplicada_em": "2026-05-19T16:46:56+00:00",
+      "sha256": "3f001eb5f1b6ed4f17f9463a0e81999d6551173904f36d1061363510b598cc1e"
+    },
+    {
+      "arquivo": "20260519164823_50032a10-9293-4477-97ff-ef206b3c290e.sql",
+      "aplicada_em": "2026-05-19T16:48:30+00:00",
+      "sha256": "7c36414befc7811cb8458a3864785ae9787da60aaa5829ebaf0557056493a2c6"
+    },
+    {
+      "arquivo": "20260519180721_8c46848d-565e-457c-8101-dee78dfb6c11.sql",
+      "aplicada_em": "2026-05-19T18:07:26+00:00",
+      "sha256": "fad6cd381bee08e57b1f6eaebefba37818424342cebbb9eeea183b12f633d726"
+    },
+    {
+      "arquivo": "20260521142029_security_hardening.sql",
+      "aplicada_em": "2026-05-21T14:21:47+00:00",
+      "sha256": "6f53282b0cdddb9fba41ac6069050936ca9a5cd649d39304a56c81c23187f5e0"
+    },
+    {
+      "arquivo": "20260522142837_4f603e8f-e052-4752-af7f-a0f12fa8d05e.sql",
+      "aplicada_em": "2026-05-22T14:28:42+00:00",
+      "sha256": "3397c5b522e415931d89bf1a23996ac51d35fadbd0e6aca7b2fb037f444f4931"
+    },
+    {
+      "arquivo": "20260522202740_6521e169-0e00-4dba-a144-aad68c528a8e.sql",
+      "aplicada_em": "2026-05-22T20:27:44+00:00",
+      "sha256": "310915dc9c452c3a16690e9d3abfd891b0e65133c4ef80f82bb79fbc86031e58"
+    },
+    {
+      "arquivo": "20260522202821_45a255f6-b00b-40b9-a864-5f9e6abfca85.sql",
+      "aplicada_em": "2026-05-22T20:28:25+00:00",
+      "sha256": "fabfc7fbea816b503d28c0dc079019513c9ec040ea978e9714d8113ddafa2df6"
+    },
+    {
+      "arquivo": "20260523172546_56e915a3-098b-4310-b1f0-7ea3d1c96574.sql",
+      "aplicada_em": "2026-05-23T17:25:52+00:00",
+      "sha256": "9f7235a9f5ab61c67b49058a5326e938099cf780c0148576507ebad399904dba"
+    },
+    {
+      "arquivo": "20260523172611_af1bdfd9-5517-42da-a418-341ebd3cc94e.sql",
+      "aplicada_em": "2026-05-23T17:26:17+00:00",
+      "sha256": "efbc01a7f9f7a309af87a04c7f455e6c16971877db294872e291a2f189c05d64"
+    },
+    {
+      "arquivo": "20260529192540_87382966-9b4e-41cf-851a-a359e114d03b.sql",
+      "aplicada_em": "2026-05-29T19:26:02+00:00",
+      "sha256": "dd426850cf953b3bbb40c85b382c3169cfb76411a53ef2b6b82d76f113a5efae"
+    },
+    {
+      "arquivo": "20260529192650_fc849ba0-cdfa-4a50-8c04-23fcee8f864d.sql",
+      "aplicada_em": "2026-05-29T19:27:09+00:00",
+      "sha256": "3dda584083a64845277d01bc7dc2abfc9baf51d3f7e22cfb3352b7f1fd58c641"
+    },
+    {
+      "arquivo": "20260531123936_21233c39-85c5-494f-bf4e-599e7756bdc9.sql",
+      "aplicada_em": "2026-05-31T12:39:40+00:00",
+      "sha256": "6d46fedd78ab4848a6e179cec9d2fff39fd3d45e40019b892e34ecdb8fecb428"
+    },
+    {
+      "arquivo": "20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql",
+      "aplicada_em": "2026-05-31T12:50:31+00:00",
+      "sha256": "c6f819f6e4466c046d661e0fc6169fb6409e49eacf15edb16589dcb83bb324a9"
+    },
+    {
+      "arquivo": "20260619145543_83e16148-2ff1-4c86-b6d2-53457b71844f.sql",
+      "aplicada_em": "2026-06-19T14:55:50+00:00",
+      "sha256": "88ba94798069c1a29cc9ce2130f910c630250fc7d7f570f7c6d8232961cea944"
+    },
+    {
+      "arquivo": "20260619145916_3be1d46e-fc58-4610-8bff-153a08a6e753.sql",
+      "aplicada_em": "2026-06-19T14:59:21+00:00",
+      "sha256": "52cc2070bd475be7b8a3d2dae4a2744733e40702a8586378f60cf22c0d5c7446"
+    },
+    {
+      "arquivo": "20260619145946_74f608de-1d81-4356-aa44-2cc92e4c2f57.sql",
+      "aplicada_em": "2026-06-19T14:59:52+00:00",
+      "sha256": "a0a3c96fe9037d0f106faa8ca919686ec22f8036a0ed9f1ce15d7c7cb9e74fa3"
+    },
+    {
+      "arquivo": "20260619150041_7b38db62-4cf6-49b4-8d22-a736a3b785e2.sql",
+      "aplicada_em": "2026-06-19T15:00:48+00:00",
+      "sha256": "fce304672e7571e56f8956524bf95e01e59071867bf60feb371012646c1c9fa1"
+    },
+    {
+      "arquivo": "20260619150136_235c0606-737b-4472-b055-81d20360287f.sql",
+      "aplicada_em": "2026-06-19T15:01:42+00:00",
+      "sha256": "cc5b62aeed2b4898a7fb96a69b17c6b6384bb29449e86138f51aa7511d3aa403"
+    },
+    {
+      "arquivo": "20260619153140_875e108b-9c27-4174-b791-831a0d83ad70.sql",
+      "aplicada_em": "2026-06-19T15:31:47+00:00",
+      "sha256": "fffa51ca3486332763b21ec27ce2a7417d9ae9ea8169ce1af7b81bac35340f40"
+    },
+    {
+      "arquivo": "20260619160553_4cd7818e-be67-4cba-a04b-10708fd47805.sql",
+      "aplicada_em": "2026-06-19T16:06:02+00:00",
+      "sha256": "8877d9cadaeaff10e24bbf52bc29680aea966a85ceda51690a3ff9c3fbe954ea"
+    },
+    {
+      "arquivo": "20260619161254_feb9dc6d-ae96-4ca5-8962-230b4a264f99.sql",
+      "aplicada_em": "2026-06-19T16:12:59+00:00",
+      "sha256": "a758ad8536300c6d1df8563c28d40f4d63f08177f59aef5f4f95b96c897283c4"
+    },
+    {
+      "arquivo": "20260619161625_28e6d3ec-95d1-4637-801f-b1c79b8423fa.sql",
+      "aplicada_em": "2026-06-19T16:16:30+00:00",
+      "sha256": "241ee4d2c7e23cf5598c0667369b199425931d62634952d24df2e9c056087703"
+    },
+    {
+      "arquivo": "20260619162046_3cbed543-933a-4566-aea6-651897e6162a.sql",
+      "aplicada_em": "2026-06-19T16:20:50+00:00",
+      "sha256": "4724869e5a61fb5d8db5103151e5e97bc2b695adfd158485ca9bbf785d3c6e66"
+    },
+    {
+      "arquivo": "20260619183456_c433d0f7-5470-40bc-beff-09fc9a60a41f.sql",
+      "aplicada_em": "2026-06-19T18:35:04+00:00",
+      "sha256": "a1fd5bdc6854e35019ebfc6af25afb840ee232af9267cd9959fa82e0688dcf39"
+    },
+    {
+      "arquivo": "20260619192533_d21a4e4f-4249-4d39-9182-edb3f6ed11ce.sql",
+      "aplicada_em": "2026-06-19T19:25:38+00:00",
+      "sha256": "ce5fb17889ea9329a898c65028968650069f6372e57aab3dae11fa62bf565cdd"
+    },
+    {
+      "arquivo": "20260619194754_f1a59f1a-7413-46ad-86f5-3e325c85da41.sql",
+      "aplicada_em": "2026-06-19T19:48:00+00:00",
+      "sha256": "63278dc4de7ee18f4ef094fe33b6aff1d24923ccf9215aeb8743344b4928e7fe"
+    },
+    {
+      "arquivo": "20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql",
+      "aplicada_em": "2026-06-19T20:58:46+00:00",
+      "sha256": "370ab4bbb8f70b5af2057a2722d1b77676568ba1c795df413cc8d650e24caa28"
+    },
+    {
+      "arquivo": "20260627190431_970735c8-5102-4ae8-a453-587c145a56e9.sql",
+      "aplicada_em": "2026-06-27T19:04:39+00:00",
+      "sha256": "21dff161b40119e3f3ca331d34c5db5ebe194298bed55de2227ccadf746865f3"
+    },
+    {
+      "arquivo": "20260711150417_cfbf98b4-0b2f-44cd-8366-85275e841d38.sql",
+      "aplicada_em": "2026-07-11T15:04:26+00:00",
+      "sha256": "5273d8463338d44cc4abae8612eeab4b16dd245b03932f27294caaf0da949c78"
+    },
+    {
+      "arquivo": "20260711152814_5d801562-46af-4a92-8ffc-e32926159cc0.sql",
+      "aplicada_em": "2026-07-11T15:28:27+00:00",
+      "sha256": "3bdaf693fffcff7de75e221e761917422e8bb98a987d3e7ac0ae35fc93fd5b03"
+    },
+    {
+      "arquivo": "20260711152841_6256e9f6-eac5-4ac3-a112-6213e9af0962.sql",
+      "aplicada_em": "2026-07-11T15:28:48+00:00",
+      "sha256": "7c4592444ae8b922668a7d00f583bdda877b90e2fe7e004bd55742a2f26bf4a2"
+    },
+    {
+      "arquivo": "20260711153129_a4440396-30a3-4ed9-ba97-23a2768e59b5.sql",
+      "aplicada_em": "2026-07-11T15:31:40+00:00",
+      "sha256": "8db9727f8f0803e59d69655a4699acb6bfb2749b9a62ef97365cdef07e036f43"
+    },
+    {
+      "arquivo": "20260711153258_f292f3e6-aff3-4382-9b85-99a3edd5224b.sql",
+      "aplicada_em": "2026-07-11T15:33:12+00:00",
+      "sha256": "6c830e8e02e6c9451fd4424c8d969b8aa82bb722624eeab09700375f014f4cba"
+    },
+    {
+      "arquivo": "20260711183148_8694a780-0861-49f9-a337-d565e5e15ef4.sql",
+      "aplicada_em": "2026-07-11T18:31:55+00:00",
+      "sha256": "d9d82df40c546d892080f64bad755cf1d8fcd32820de03808feefe5511583b38"
+    },
+    {
+      "arquivo": "20260711183343_43dc2b31-4f1c-4e2d-bea9-1da967fe29e5.sql",
+      "aplicada_em": "2026-07-11T18:33:53+00:00",
+      "sha256": "c7540735676a2ea22f20b5d4c36138abe93cbde90b8534c6a92235eb3b8c6df5"
+    },
+    {
+      "arquivo": "20260711183647_cb1ddb07-f7db-40d3-bb0e-d42adfb914a0.sql",
+      "aplicada_em": "2026-07-11T18:36:55+00:00",
+      "sha256": "e66bacb0910c064cce8ddbe11fc30b907ffa7ecd28919d450d7a85225e232335"
+    },
+    {
+      "arquivo": "20260711183924_3acc4e45-ed15-45d8-b20d-15add5c34b87.sql",
+      "aplicada_em": "2026-07-11T18:39:32+00:00",
+      "sha256": "baab9746c1d6a235dfdbd9a9ad5d0f6b2b35559329b07fb67f47f2438e9ddf57"
+    },
+    {
+      "arquivo": "20260711184927_97a53154-11f7-413b-94f9-1c197b00da03.sql",
+      "aplicada_em": "2026-07-11T18:49:36+00:00",
+      "sha256": "81572d4c9072a817e0317b3bcbbd044edd3ce2757a2b9146dc0b33e5c2a04092"
+    },
+    {
+      "arquivo": "20260711191620_306c4cc6-83a9-48ba-a536-7ffe884e4a1b.sql",
+      "aplicada_em": "2026-07-11T19:16:29+00:00",
+      "sha256": "8829c56a6e47edbed687216a0cc71db1c0274451fce5f19a60436e17a5f41321"
+    },
+    {
+      "arquivo": "20260711191946_872a6814-ab1c-4596-b6d7-c3e5c8379396.sql",
+      "aplicada_em": "2026-07-11T19:19:57+00:00",
+      "sha256": "8fbbfb7a8dd62814847f0a540faf4d7ea12bca69217a98dad30b629035e84fa8"
+    },
+    {
+      "arquivo": "20260711192231_419bfc67-3a43-4857-b3f1-7301b8be6793.sql",
+      "aplicada_em": "2026-07-11T19:22:42+00:00",
+      "sha256": "5b02b3605230971befd471907a8ae5dd74009624bbbb22a025ba1598033be84b"
+    },
+    {
+      "arquivo": "20260711192326_2436defe-a226-44fc-8966-5ba2ecdce7dc.sql",
+      "aplicada_em": "2026-07-11T19:23:35+00:00",
+      "sha256": "7b77cf36347743c4708e820a957896717ae32ca5c8ecae60af772e3fd8725473"
+    },
+    {
+      "arquivo": "20260711192530_71f3acda-5589-472d-8c39-ad29bb1bf9ce.sql",
+      "aplicada_em": "2026-07-11T19:25:41+00:00",
+      "sha256": "e5e98f0eab3355fb04b83b5ebded6f5c14dfb24a332f4a68abc509a1bfcbff8f"
+    },
+    {
+      "arquivo": "20260711192812_449d919a-1ecd-429f-be4d-e30686bd5a94.sql",
+      "aplicada_em": "2026-07-11T19:28:21+00:00",
+      "sha256": "1f61a35851f4b14bee373ff8fb82a2ecdfd3db0b3b2294f38c9b0e81de66ebd0"
+    },
+    {
+      "arquivo": "20260711194343_57e8cfe2-7029-44a2-92c0-9ecdd09c5b4e.sql",
+      "aplicada_em": "2026-07-11T19:43:52+00:00",
+      "sha256": "343bd071edb9c237026fc586548fa0fb06f9beff36b50e62df428a49f010ee73"
+    },
+    {
+      "arquivo": "20260711194627_205a170b-bb7f-4917-bdf9-338d1894770d.sql",
+      "aplicada_em": "2026-07-11T19:46:37+00:00",
+      "sha256": "f05d070f608240f34e565e7d51c0b77efe750980ae0eab27fb8abae6baa43287"
+    },
+    {
+      "arquivo": "20260712110143_e51c0b00-e688-4f8e-971f-74952f32cac7.sql",
+      "aplicada_em": "2026-07-12T11:01:51+00:00",
+      "sha256": "ac7d21dc6faaf7f5ab61105fd84255f1c799f7f027eb84732269f1d2bcac1282"
+    },
+    {
+      "arquivo": "20260712110815_762ad29c-b3f7-4e44-a0ec-f6b624174ca3.sql",
+      "aplicada_em": "2026-07-12T11:08:23+00:00",
+      "sha256": "ee3142bb9ada55c0c589fe68cb7d9edecc49a502633125b2cc1dd88b0456c531"
+    },
+    {
+      "arquivo": "20260712112516_ce81b42a-3fba-4624-a9e4-984ccb2a5040.sql",
+      "aplicada_em": "2026-07-12T11:25:24+00:00",
+      "sha256": "95e9d66c18c134e071cbee4248da4ab1fd9a9ef9d79d30eb85637a4b9488aa38"
+    },
+    {
+      "arquivo": "20260712112712_c0effbe6-98f7-4dc4-b115-df87582257b4.sql",
+      "aplicada_em": "2026-07-12T11:27:19+00:00",
+      "sha256": "1c2cd3b8bac3ff42eb385580a75ad521925e588f419d40b6dedb6fd2aa9c7de8"
+    },
+    {
+      "arquivo": "20260712113011_18d493c9-b253-4988-abcd-8884e8753460.sql",
+      "aplicada_em": "2026-07-12T11:30:20+00:00",
+      "sha256": "8f990d63fd41eea14f7663ff800841b35a60e56e543e00ab01c88c98d218a3ca"
+    },
+    {
+      "arquivo": "20260712113545_f0a64396-6f67-437e-bd31-255c48edac4d.sql",
+      "aplicada_em": "2026-07-12T11:35:57+00:00",
+      "sha256": "e9ca0697c334752742b0a5ad1d5d8dd863d763f6eb86937fc84e61a2db7b9379"
+    },
+    {
+      "arquivo": "20260712113809_4893d687-0207-4f7e-bec3-07d06dea7e7a.sql",
+      "aplicada_em": "2026-07-12T11:38:18+00:00",
+      "sha256": "a90d4affb541b6739b0398a0e8bae8a71bd1486859ee83dd089dc132c3d3d788"
+    },
+    {
+      "arquivo": "20260712115449_57e52849-ed52-4d53-b76d-0e9975e755d1.sql",
+      "aplicada_em": "2026-07-12T11:54:57+00:00",
+      "sha256": "b1c94cf4dd8c187d39810cf0cb4b4c830872ed1ce7b27be4f2cb89d265e3663f"
+    },
+    {
+      "arquivo": "20260712141935_8b9bcc8b-e10f-4daf-9fff-34edf503ca62.sql",
+      "aplicada_em": "2026-07-12T14:19:43+00:00",
+      "sha256": "62830cef660e19abc2287196ba24ea150736272838084b0850e8f254abb5ccc8"
+    },
+    {
+      "arquivo": "20260712142817_cb94f248-eabf-4053-bdd7-aa03f4bf09f1.sql",
+      "aplicada_em": "2026-07-12T14:28:26+00:00",
+      "sha256": "b970a8ead0366cfb266e9cc98c64974314326ae11ee11b2d40e2f6e7c9688151"
+    },
+    {
+      "arquivo": "20260712161258_b21ccf6f-0300-4b08-a5a2-c4259aabcb90.sql",
+      "aplicada_em": "2026-07-12T16:13:17+00:00",
+      "sha256": "6ca620d80b881d67219d68aae53ae1d88776f53455dff025c59779bf576a78ac"
+    },
+    {
+      "arquivo": "20260712183533_c0604f62-7e1f-4720-a626-52317c79c454.sql",
+      "aplicada_em": "2026-07-12T18:35:41+00:00",
+      "sha256": "229e51c803221125d63636ff644accd8aace706eab8c548e873b74fff6d92c50"
+    },
+    {
+      "arquivo": "20260712184038_15ff4851-c1da-4274-bd6f-e50369c9ffe9.sql",
+      "aplicada_em": "2026-07-12T18:41:00+00:00",
+      "sha256": "515a7ef7df7b666c1f26d1912f3fa57521a4aec9dc6b826ec4310fa02f3847d1"
+    },
+    {
+      "arquivo": "20260712184218_e45b548a-db1a-4050-9ba4-2dd1a490f896.sql",
+      "aplicada_em": "2026-07-12T18:42:26+00:00",
+      "sha256": "a11e2a9c7cc94c755bc303ea5adb69b7e58e7b7f34b3c4454dc0011c4031d9c7"
+    },
+    {
+      "arquivo": "20260712192008_74f174de-700f-4c1e-93fe-f8cea3ca8355.sql",
+      "aplicada_em": "2026-07-12T19:20:24+00:00",
+      "sha256": "4b05ddcc5064edcf43d9c717bedab8124480622701c70319370803ffa6cbdfef"
+    },
+    {
+      "arquivo": "20260712192153_2a9b74d6-8ba5-4308-ba55-87b4b9396331.sql",
+      "aplicada_em": "2026-07-12T19:22:01+00:00",
+      "sha256": "02dfb457091bf77361b29f77ff0d225e634ed53bc7ea6e6b22d74bffbb6bc32f"
+    },
+    {
+      "arquivo": "20260712193607_e90c84a9-d4eb-42b3-8564-899bacc01fa2.sql",
+      "aplicada_em": "2026-07-12T19:36:17+00:00",
+      "sha256": "f32b03b7386e6ac1ba7d95655b08a3646b23f3049956ae5aa97d8738ddccb6b3"
+    },
+    {
+      "arquivo": "20260712193915_b284d70d-8be1-40ea-bc27-9960670c2653.sql",
+      "aplicada_em": "2026-07-12T19:39:24+00:00",
+      "sha256": "4fc52683576ff330dd3dac108a0cc77af2af4eba7d5613454535fa6fa04cd376"
+    },
+    {
+      "arquivo": "20260712194040_3b7d19ab-d3dd-42ee-933b-4340975fe077.sql",
+      "aplicada_em": "2026-07-12T19:40:51+00:00",
+      "sha256": "5170fa3a92dae31d5b85e9c85e57d497031595a64853413e831c262d18115400"
+    },
+    {
+      "arquivo": "20260712194304_ad9d9443-9507-4e9f-8751-193ff290401e.sql",
+      "aplicada_em": "2026-07-12T19:43:17+00:00",
+      "sha256": "2062ea3ea3d33a0a06a35985d406f0dbb23fa5e72ff3bab369ccb134b55991db"
+    },
+    {
+      "arquivo": "20260712194423_2774c8d2-c16b-490e-baec-5530d857a2d8.sql",
+      "aplicada_em": "2026-07-12T19:44:37+00:00",
+      "sha256": "780e0c4eb9f310afc5a155e99e04fb4be232c83cbb893aa50bfbee4153021876"
+    },
+    {
+      "arquivo": "20260712194543_ce151ace-bcd7-41ef-a90a-45b137ebd495.sql",
+      "aplicada_em": "2026-07-12T19:45:52+00:00",
+      "sha256": "fe177165ac6aa7968a9d48f5a693c6ea7e352e02ca35211021fe9da55fe13600"
+    },
+    {
+      "arquivo": "20260712194659_702ebacc-eef1-4a7a-a2fc-2a58f8ea316e.sql",
+      "aplicada_em": "2026-07-12T19:47:09+00:00",
+      "sha256": "d705728628e1626a6776525bf74b04c31e8eecf1d6f6af0d621188ce56060234"
+    },
+    {
+      "arquivo": "20260712194806_16758af1-f0a3-4343-a5a2-e9a9dbde8234.sql",
+      "aplicada_em": "2026-07-12T19:48:15+00:00",
+      "sha256": "d966b5dc587c87c5561d27e00f592de81c8499ff1b0a9176971ddacc007f2d2e"
+    },
+    {
+      "arquivo": "20260712194927_357b0d5b-8b64-42dd-8df1-0dcedef79735.sql",
+      "aplicada_em": "2026-07-12T19:49:39+00:00",
+      "sha256": "34feef28d59e052e2b0e25470200ce932006d37bc407901ece123edcf67b5955"
+    },
+    {
+      "arquivo": "20260712195030_ff90d369-cac2-4bc6-949e-efc30b3cb9f9.sql",
+      "aplicada_em": "2026-07-12T19:50:47+00:00",
+      "sha256": "8567e4f00cd9367053cb3b1588c0d2cd576f0a8c1f5807cdd6941d7e5a724517"
+    },
+    {
+      "arquivo": "20260712195141_7ca09192-718b-4750-8fc4-0c2f7e582404.sql",
+      "aplicada_em": "2026-07-12T19:51:52+00:00",
+      "sha256": "54e94b1ef4df463a835abeefbd7efe84c87dcadd816f5e2a6036de0e0aaf5f46"
+    },
+    {
+      "arquivo": "20260712195253_10a16ba3-8b4a-424c-ba4b-2c3af454030a.sql",
+      "aplicada_em": "2026-07-12T19:53:01+00:00",
+      "sha256": "92ba1b5e9da0778dc6dd9abf387f5ccfb3991aaab4b3bcd91975e2a67816ac69"
+    },
+    {
+      "arquivo": "20260712195408_36fb0763-69fd-42de-8270-201660eb8fe7.sql",
+      "aplicada_em": "2026-07-12T19:54:20+00:00",
+      "sha256": "383bba89aa8cb042f556953a9118a39191411c1a101f8aa0197078b194185457"
+    },
+    {
+      "arquivo": "20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql",
+      "aplicada_em": "2026-07-12T19:55:58+00:00",
+      "sha256": "5920a4283a6c5d6f4c063a1e362ef1cb84dab780636250edca0b6745952b6937"
+    },
+    {
+      "arquivo": "20260712195624_e846749d-d114-4e3b-9515-25f8ea847d6e.sql",
+      "aplicada_em": "2026-07-12T19:56:45+00:00",
+      "sha256": "4a545e14fdd26761de7d09bafb8fcc34afb372fb7922afe5ff5503eaaf012512"
+    },
+    {
+      "arquivo": "20260712195709_f1641ac1-29fb-48cf-af64-04bc38fcc7ca.sql",
+      "aplicada_em": "2026-07-12T19:57:18+00:00",
+      "sha256": "abac47087032afe0bbcd6b6f48fe1b0ad9b7eb4350167b974aa7ddf9047806a7"
+    },
+    {
+      "arquivo": "20260712200134_0821e431-e312-4e6a-b267-2bfed023fc71.sql",
+      "aplicada_em": "2026-07-12T20:01:50+00:00",
+      "sha256": "e03f042b36c59cd94d2ba395f4086921e5fa61f09115d2543e7d91242c102408"
+    },
+    {
+      "arquivo": "20260712202305_7ead624d-983e-4fe3-80c8-ca36fd0a3f8d.sql",
+      "aplicada_em": "2026-07-12T20:23:15+00:00",
+      "sha256": "ede746a4f0eb5ceff01f4658b44b2c8de3f88d263471f6a3d09d63b6ad303825"
+    },
+    {
+      "arquivo": "20260712202451_2e39197f-4a28-4a0d-9cc8-6b27a0491d6a.sql",
+      "aplicada_em": "2026-07-12T20:25:02+00:00",
+      "sha256": "0c6bc5402e0857150b23bb5ad4a14618adde0f189ab323988e336140b1c18ae2"
+    },
+    {
+      "arquivo": "20260712202749_bb709bc6-558f-4e7d-97d1-2e978797b632.sql",
+      "aplicada_em": "2026-07-12T20:27:58+00:00",
+      "sha256": "fffee3ce13f3bd1e1c03d1777863752a055cbf919347fd0cb0466176d90b249e"
+    },
+    {
+      "arquivo": "20260712203402_8caedee0-72c7-46f6-a9de-d05ff1d8446b.sql",
+      "aplicada_em": "2026-07-12T20:34:20+00:00",
+      "sha256": "e067e73d6fb7a86033dbb4ab7f2d8738414a4562145fffa97deef47ab9f8f906"
+    },
+    {
+      "arquivo": "20260712212439_404b97e1-f9e2-43cd-8e71-1f2a8b0a3adf.sql",
+      "aplicada_em": "2026-07-12T21:24:48+00:00",
+      "sha256": "92955de5d10033ec528f2afc29dffca7b3ef5391c4f0021e0303ffdf9d7e94a0"
+    },
+    {
+      "arquivo": "20260712212629_45959fd5-cf7e-40d8-812a-31d376153f29.sql",
+      "aplicada_em": "2026-07-12T21:26:37+00:00",
+      "sha256": "cf0e67426f8bb6d2664b99d022405e3e25f4e5b7600a7c50447bf24ad6f7bb54"
+    },
+    {
+      "arquivo": "20260712212852_a41e3a17-0990-4bb9-9c19-2bf3ac217e5e.sql",
+      "aplicada_em": "2026-07-12T21:29:00+00:00",
+      "sha256": "4a982cc1a29da6afaff41bfc280ee9c65128f7a740d697876c5028ea104d3c7f"
+    },
+    {
+      "arquivo": "20260712215017_2d413493-59cd-4813-8469-837902fe74b1.sql",
+      "aplicada_em": "2026-07-12T21:50:45+00:00",
+      "sha256": "9041eb85bac80e804ae6aa75920617b145c667d4dbe4d130b60b22da882fc7db"
+    },
+    {
+      "arquivo": "20260712215341_6309002c-447e-4a28-8473-3fdc3c8fe92e.sql",
+      "aplicada_em": "2026-07-12T21:53:50+00:00",
+      "sha256": "a15bc4efa43fe10369e5e9b680e9dd72dadf2882525eafc7d5d1daf2a7bf47ed"
+    },
+    {
+      "arquivo": "20260712215445_fa61d650-a4b6-47dd-a6f9-ae51dec592ad.sql",
+      "aplicada_em": "2026-07-12T21:54:57+00:00",
+      "sha256": "96e54ddcbfb62ad7543cf9feab51fd457e80d432bb934e55468af0263470ef51"
+    },
+    {
+      "arquivo": "20260712215549_fcc6489a-009e-4050-8955-9ac162d4f3dd.sql",
+      "aplicada_em": "2026-07-12T21:55:58+00:00",
+      "sha256": "f9b29dede02df64504987598759127b52a0db0e9c986496199c24536fb0a684b"
+    },
+    {
+      "arquivo": "20260712215640_2e033e53-9cc2-4714-b6df-e8f9c8031a0f.sql",
+      "aplicada_em": "2026-07-12T21:56:46+00:00",
+      "sha256": "37e007f2d37a5cb146c812dd726a448b4450d276553bef6172fe10dead746893"
+    },
+    {
+      "arquivo": "20260712220900_0acbb93f-a555-4029-b872-43931abde9e3.sql",
+      "aplicada_em": "2026-07-12T22:09:08+00:00",
+      "sha256": "7af9f5696da8ca9b14b9697637ef2429e358561703cd139b54613d3a1a5b2651"
+    },
+    {
+      "arquivo": "20260712221049_be67ff27-0f0f-4271-9017-6ebe0acafe1b.sql",
+      "aplicada_em": "2026-07-12T22:10:59+00:00",
+      "sha256": "a2cf78177555d1392754c3c230e87e99cc6dfa3ea14d6babd39ad01fc7c79675"
+    },
+    {
+      "arquivo": "20260712221545_8154e7d9-83f7-4b82-b8d8-d3a6bca15333.sql",
+      "aplicada_em": "2026-07-12T22:15:53+00:00",
+      "sha256": "a2f72e7222dd4373825b9dde1587ca6f614ea65734225c8a83183683bb085d7a"
+    },
+    {
+      "arquivo": "20260712222142_a253a878-d059-471c-bcd0-7a8f1ce178b9.sql",
+      "aplicada_em": "2026-07-12T22:21:51+00:00",
+      "sha256": "6445a1ca4b45f1c1347d6c0d6575b963b5237aa2581c31843dbba5701842114a"
+    },
+    {
+      "arquivo": "20260712222207_ec8b6fba-2a46-417a-ad13-26580b85fcd7.sql",
+      "aplicada_em": "2026-07-12T22:22:15+00:00",
+      "sha256": "76c42bf143a5a52f9bd5e7e99a36452abf3bf51d19b2f5367b3d0c3a090e8778"
+    },
+    {
+      "arquivo": "20260712222242_aba70476-937d-4012-9211-3ae2d08dee19.sql",
+      "aplicada_em": "2026-07-12T22:22:51+00:00",
+      "sha256": "ca336b6063288b77f306e832eb7bc9f4b443985d4ae5da44c7657da5b979730b"
+    },
+    {
+      "arquivo": "20260712222404_4c5c4e92-d7a7-4548-9b05-5a5607c29869.sql",
+      "aplicada_em": "2026-07-12T22:24:14+00:00",
+      "sha256": "9604d6ed4ac53a9641ac1afccbcc9c1e276d0af95f4dc85ab4fb3ec30abf4b11"
+    },
+    {
+      "arquivo": "20260712222422_44054d27-6fe9-447b-a558-caa63a595592.sql",
+      "aplicada_em": "2026-07-12T22:24:29+00:00",
+      "sha256": "4b2d44bf9f17d2c70a1d96f22f0ce1877b7c7958a5e28c1c325b89351ff803f3"
+    },
+    {
+      "arquivo": "20260712222529_454030f1-7948-4f0d-a0ab-d56a46e1f994.sql",
+      "aplicada_em": "2026-07-12T22:25:38+00:00",
+      "sha256": "fb9c3c5369f516422723992810df1d8d52a5240dd84cf414e25081a3c8d27732"
+    },
+    {
+      "arquivo": "20260712222620_110cc02b-1d32-42e6-a778-96d41f60eeb2.sql",
+      "aplicada_em": "2026-07-12T22:26:31+00:00",
+      "sha256": "6a333d2cec1c89988474e5908c0a1f2bcb75cc7cf7406968cbc97538438a70cc"
+    },
+    {
+      "arquivo": "20260712222645_719eb41d-0abd-43d2-82e9-8e0b30a01087.sql",
+      "aplicada_em": "2026-07-12T22:26:53+00:00",
+      "sha256": "3243f2126884106388d1bc76132b30def06fa7cee84e894072a6b0946f810e7b"
+    },
+    {
+      "arquivo": "20260712222930_cd4547af-7aac-44d8-8ac2-48991a40dfbf.sql",
+      "aplicada_em": "2026-07-12T22:29:41+00:00",
+      "sha256": "5862e8cd2b21226c1fc8bc3b4c14e1c019a7e8c225504850b02efd70002b704c"
+    },
+    {
+      "arquivo": "20260712222955_b4a5410b-e095-4d45-860d-f754418c4d4f.sql",
+      "aplicada_em": "2026-07-12T22:30:03+00:00",
+      "sha256": "13946ed8b85f4b73e0eb49cd4dde45d5d058ec2fed052ebe14e9280f73749ade"
+    },
+    {
+      "arquivo": "20260712223300_6f689f47-2c15-468b-b667-679e47facc11.sql",
+      "aplicada_em": "2026-07-12T22:33:10+00:00",
+      "sha256": "2afa57bed729dee386169790158d43fc4dc47b2ea0be4a6e5d7bc9462785825e"
+    },
+    {
+      "arquivo": "20260712223354_e00522cc-ebe6-4957-bfef-dd6d115c4f5b.sql",
+      "aplicada_em": "2026-07-12T22:34:01+00:00",
+      "sha256": "fd6ed2049e3aa8aae55509f6aa2c03e83f1f384e76b5e659487fec6613455e1d"
+    },
+    {
+      "arquivo": "20260712223444_2608de7b-4f9c-4f50-a31a-d8f8834233e9.sql",
+      "aplicada_em": "2026-07-12T22:34:52+00:00",
+      "sha256": "4c33dd83376755e849416ae21fd65c26eeef30a66761294c14adc387eea08d7f"
+    },
+    {
+      "arquivo": "20260712223608_27e977bb-634d-42c4-b07d-23cb5f25956a.sql",
+      "aplicada_em": "2026-07-12T22:36:18+00:00",
+      "sha256": "f17418386c472b441bc898c6b967fcf6a80a70a8e5ed8f091c771169c57eb4d9"
+    },
+    {
+      "arquivo": "20260712223752_fd6e126e-ba1a-41f4-8f3f-051290babd9b.sql",
+      "aplicada_em": "2026-07-12T22:38:02+00:00",
+      "sha256": "ab9ef8cfa9a4dfc323bd0798b8287c488e30d429062d21e7933d003dc1a8b368"
+    },
+    {
+      "arquivo": "20260712224134_ca41be74-9d7b-4676-9337-9ebbdecedab3.sql",
+      "aplicada_em": "2026-07-12T22:41:44+00:00",
+      "sha256": "9606cec0d584dc0e072a03a8883ca7fd121c4d1d554bd64689dd9c0d0695795f"
+    },
+    {
+      "arquivo": "20260712224333_79b486b5-2a6e-4128-add0-5ce69d615025.sql",
+      "aplicada_em": "2026-07-12T22:43:41+00:00",
+      "sha256": "45af592488b4cd07b8ef5d0ef9e2ad1a2f6cd188892f7e415ceaebd648c420a7"
+    },
+    {
+      "arquivo": "20260712224444_48edc4e1-eb08-4768-957b-b95768be79bb.sql",
+      "aplicada_em": "2026-07-12T22:44:51+00:00",
+      "sha256": "3bb79ec9b70cd234d00c553c2a773dab1d6e866de5cd17a59674abd8ceebe2ec"
+    },
+    {
+      "arquivo": "20260712224724_25a38d4a-f36d-4b4d-b415-3b34c3189edf.sql",
+      "aplicada_em": "2026-07-12T22:47:33+00:00",
+      "sha256": "64eaf6d82a96867c21cd565b6fdf28c7f68667d43c37851f9d2d12be39322a5d"
+    },
+    {
+      "arquivo": "20260712224754_6020dc9d-0915-4d1a-980e-701183be1cb0.sql",
+      "aplicada_em": "2026-07-12T22:48:06+00:00",
+      "sha256": "5173326294b4f1a1cb83f2ca8112a56d7b55ea20e3c36e53d9ef58c1d375f3ae"
+    },
+    {
+      "arquivo": "20260713104708_ab7115f1-5aec-49b0-be5f-144818e192f0.sql",
+      "aplicada_em": "2026-07-13T10:47:16+00:00",
+      "sha256": "55b55a7716818e4a43667a2d7094f31bff229cf570f85605d9ac2e3c02085208"
+    },
+    {
+      "arquivo": "20260713104844_2b93e809-e50c-42b3-8e4d-116073563946.sql",
+      "aplicada_em": "2026-07-13T10:48:56+00:00",
+      "sha256": "b7b0c18be959a35e3d9ea442071b15147714d2bc8961a17960daf4eb07ddc9d9"
+    },
+    {
+      "arquivo": "20260713105021_ef02f040-6e49-4cd8-b68f-8a9c06e9abdb.sql",
+      "aplicada_em": "2026-07-13T10:50:44+00:00",
+      "sha256": "a6f5eff03616e433872de3e2c0a471845cf36caf9dcbf783e81e45df15219b1c"
+    },
+    {
+      "arquivo": "20260713105146_e80e0d55-eec6-4fb9-a279-49501a05bb70.sql",
+      "aplicada_em": "2026-07-13T10:51:53+00:00",
+      "sha256": "ba27488832b34350e20c433d5a86d554bce23f13cb84420de2049a8e45448e19"
+    },
+    {
+      "arquivo": "20260713105330_daf01ebf-ca7d-477b-b37a-d968d74afc67.sql",
+      "aplicada_em": "2026-07-13T10:53:40+00:00",
+      "sha256": "d8afd46cdcbc63eab6743299bd3d5ee625ee18c1d207fb5c3bacc95d6ed3e3ed"
+    },
+    {
+      "arquivo": "20260713105504_34c5b9f6-89bd-47ed-956a-449faeb0d993.sql",
+      "aplicada_em": "2026-07-13T10:55:13+00:00",
+      "sha256": "cb3eb4c94fea21a1aef576c96c007e5c4faf2d90f8821b85656ce9eb50261615"
+    },
+    {
+      "arquivo": "20260713105624_e9839757-2d20-4362-9acb-6a4c4e20a482.sql",
+      "aplicada_em": "2026-07-13T10:56:33+00:00",
+      "sha256": "22e3b9a5b66f4ba2006796e7a041911cbbadb0ee79de637abdd34e988ba8ee56"
+    },
+    {
+      "arquivo": "20260713105738_d761e68c-1321-43bc-b757-9ede7dc86517.sql",
+      "aplicada_em": "2026-07-13T10:57:46+00:00",
+      "sha256": "8b0c010bd98594863c4e1f086179560777a409b4ba67136112a7a28847a62a2f"
+    },
+    {
+      "arquivo": "20260713105907_4b197a0e-74a0-4812-9175-87b9ca7c56ba.sql",
+      "aplicada_em": "2026-07-13T10:59:17+00:00",
+      "sha256": "5dd0c7df3fd6ae5080eccc9a785a40880a8ed9bb46d4fde89714db5ac17c8aa8"
+    },
+    {
+      "arquivo": "20260713110028_8ada5be7-193d-41f7-be83-9cd839c1ea56.sql",
+      "aplicada_em": "2026-07-13T11:00:49+00:00",
+      "sha256": "c6c6a6c57dfda7d043a0190226bad4aecaa4e21ea8b8147a62692173cd2a2db9"
+    },
+    {
+      "arquivo": "20260713110159_94ff935c-b0ce-41ae-8d40-bda6ca91f908.sql",
+      "aplicada_em": "2026-07-13T11:02:09+00:00",
+      "sha256": "c4f265470633cfc3e9dc6cbe54d6b6a7dbad3b69ae07e7d23abc1b36b2807c44"
+    },
+    {
+      "arquivo": "20260713110314_5a4d642f-daaa-45c3-903b-93a46d92bfa6.sql",
+      "aplicada_em": "2026-07-13T11:03:23+00:00",
+      "sha256": "a9f31bcd637203fcdc9fe50769d24b82967857e10ef70c46bbcbb64ecf045ff3"
+    },
+    {
+      "arquivo": "20260713110420_3e5900b4-7895-405f-8107-826f60c20a6a.sql",
+      "aplicada_em": "2026-07-13T11:04:28+00:00",
+      "sha256": "001abf288b703df3d39b18056f1497cf3cd906238394edfb13cb5f686a11b00e"
+    },
+    {
+      "arquivo": "20260715175240_11392519-5518-48fd-b75e-a60802301ff3.sql",
+      "aplicada_em": "2026-07-15T17:53:01+00:00",
+      "sha256": "f6236d0437909e4918cad4333c8c059364f918798a284cf3bcfd36aecc1138c8"
+    },
+    {
+      "arquivo": "20260719000001_rls_using_true_cleanup.sql",
+      "aplicada_em": "2026-07-19T14:33:17+00:00",
+      "sha256": "28dd6783a618c329d6568fd6a903e5b826e7470e40ee3829fd332ddd07f76ca1"
+    },
+    {
+      "arquivo": "20260719000002_cron_heartbeats.sql",
+      "aplicada_em": "2026-07-19T14:46:40+00:00",
+      "sha256": "00109f8c7387b3583eccf3c9278a27e013ae5e6f39cee85ac21747f46828f32c"
+    },
+    {
+      "arquivo": "20260719000003_realtime_replica_identity.sql",
+      "aplicada_em": "2026-07-19T14:41:21+00:00",
+      "sha256": "0b4235b78f61a81e9f42e7edbfa4b795f492ea9ece908f291e72fcd417d9d973"
+    },
+    {
+      "arquivo": "20260719000004_partition_maintenance.sql",
+      "aplicada_em": "2026-07-19T14:45:40+00:00",
+      "sha256": "bc87729c405727796ec9d6cc274d8cd29b916a7003814acf2f39269db7cb9682"
+    },
+    {
+      "arquivo": "20260719000005_supplier_role.sql",
+      "aplicada_em": "2026-07-19T15:00:02+00:00",
+      "sha256": "5339d315675ba28851e06c89c6457e4d8132a1b9d338156b73aa3472ef1fe6b9"
+    },
+    {
+      "arquivo": "20260723131233_93fe8645-8354-464c-83ac-79d8b50ebbec.sql",
+      "aplicada_em": "2026-07-23T13:12:43+00:00",
+      "sha256": "b9644ac629e15f8546b7b2175d41f081aee5aa6cd030dbb98d035c3f1369e02d"
+    },
+    {
+      "arquivo": "20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql",
+      "aplicada_em": "2026-07-26T14:44:47+00:00",
+      "sha256": "edd7ea52049f146bdf9dab9e9649f6931bd4b47ccaf63683be6d1229dcbf66f8"
+    },
+    {
+      "arquivo": "20260726150655_1f9cbe7a-16a8-4845-905b-e2a4f3e0848e.sql",
+      "aplicada_em": "2026-07-26T15:07:04+00:00",
+      "sha256": "cb9a117c18053299b055a934d67837153182864e40e0d341e9c0cbfec70a3e86"
+    },
+    {
+      "arquivo": "20260726151043_a116a5d7-40e9-4e45-8824-3ad60a74dacc.sql",
+      "aplicada_em": "2026-07-26T15:11:00+00:00",
+      "sha256": "6583f8119a6b4113efb0b620cd6a655bc3d0f88cc7bf295ff9bc7738afe1b5b2"
+    },
+    {
+      "arquivo": "20260726151350_0ea0eb79-cca6-494d-8e97-faa5c5945f2c.sql",
+      "aplicada_em": "2026-07-26T15:14:07+00:00",
+      "sha256": "93a006e5c3a42151e138fbc05ce05488e7d943310b70be1cfea1809fad558329"
+    },
+    {
+      "arquivo": "20260726184620_c68f43ce-7781-436c-a2f2-4473e66093d5.sql",
+      "aplicada_em": "2026-07-26T18:46:30+00:00",
+      "sha256": "2c30b6ee6a307dbd9f37ac1676865fb108d34abb823e862292bb17e26db42e12"
+    },
+    {
+      "arquivo": "20260805100000_promo_supply_v2_seed_and_fixes.sql",
+      "aplicada_em": "2026-08-07T16:58:13-03:00",
+      "sha256": "d0b4ddee6ef28db56e7def4be5b05d8c13c3070c84f7f7a5ad33d1cf32c91652"
+    },
+    {
+      "arquivo": "20260805160000_fix_frontend_comms.sql",
+      "aplicada_em": "2026-08-07T16:58:13-03:00",
+      "sha256": "9911e524cb29196efb2f48d57d5dec8b31d3b04dab1ebf89cddb3f890b912d05"
+    },
+    {
+      "arquivo": "20260806180000_seed_devolucoes_creditos.sql",
+      "aplicada_em": "2026-08-07T16:58:13-03:00",
+      "sha256": "2b73c49c46146f61ab2a890e6f343788bf50d4d8992da998184f3789b66c708e"
+    },
+    {
+      "arquivo": "20261107150000_execute_read_query.sql",
+      "aplicada_em": "2026-11-12T08:02:29-03:00",
+      "sha256": "631931d7a85bd38810c064419fca3ac54e9334a778b60f49f8910d9e39e5a30c"
+    },
+    {
+      "arquivo": "20261112134500_execute_read_query_revoke_anon.sql",
+      "aplicada_em": "2026-11-12T11:36:09-03:00",
+      "sha256": "a46c986e52f9d2e75798c06a95d15ff235b020edd2ec880df3a59de820f82dc3"
+    },
+    {
+      "arquivo": "20261112135000_views_security_invoker.sql",
+      "aplicada_em": "2026-11-12T11:36:27-03:00",
+      "sha256": "2cb566d2c159c09151402b8fb03a8a94d9d1a4f08245b818aada9a9bdba43075"
+    },
+    {
+      "arquivo": "20261112135500_drop_tabelas_v_orfas.sql",
+      "aplicada_em": "2026-11-12T11:36:31-03:00",
+      "sha256": "d60c4058559e576799d8df75ca3a3f7673d07382c47fa52f8d63c08987c75658"
+    },
+    {
+      "arquivo": "20261112165500_revoga_exec_sql_e_chaves_xbz.sql",
+      "aplicada_em": "2026-11-12T16:04:59-03:00",
+      "sha256": "a2927592e60c1ccb45102afc6105371df55c34329e03c318531deb97ee064fd2"
+    },
+    {
+      "arquivo": "20261112170347_rls_tenant_isolation_restrictive.sql",
+      "aplicada_em": "2026-11-12T16:41:34-03:00",
+      "sha256": "a866c00e2f22be5e246706c17bf1bd8e4c19da20a17276ca8f42ff8a1c2a2939"
+    },
+    {
+      "arquivo": "20261112171300_secdef_revoga_anon.sql",
+      "aplicada_em": "2026-11-12T16:41:40-03:00",
+      "sha256": "fe05fc53700707afcf97665a998431ed3da2e82edfc6151b8efad7ea036bec14"
+    },
+    {
+      "arquivo": "20261112171742_cron_edge_projeto_correto_vault.sql",
+      "aplicada_em": "2026-11-12T16:41:43-03:00",
+      "sha256": "6c7a3c2a6a5782965e4dd1fb0f189c58952551c21d050ee621ad8b04a28e78d1"
+    },
+    {
+      "arquivo": "20261112171900_compras_dashboard_metrics_fix.sql",
+      "aplicada_em": "2026-11-12T16:41:48-03:00",
+      "sha256": "6c66196a600a681e606fae5d591ee67e593bc10a0a5d7096644aa955cfba697c"
+    },
+    {
+      "arquivo": "20261112222817_moeda_char3_cotacao_pedido.sql",
+      "aplicada_em": "2026-11-12T20:36:46-03:00",
+      "sha256": "377bbf2dee43d256f8e7b6d829254fd467bcc5d4f3c64e6b1ff2ceb9d6d0f2a6"
+    },
+    {
+      "arquivo": "20261112222833_compras_dashboard_metrics_numeros.sql",
+      "aplicada_em": "2026-11-12T20:37:04-03:00",
+      "sha256": "1e2a6e00e13c2a9d127f4190d8b1e982c2cd1c39cef5dd645e57a8f2b38357dc"
+    },
+    {
+      "arquivo": "20261112223246_fill_tenant_id_from_profile.sql",
+      "aplicada_em": "2026-11-12T20:54:10-03:00",
+      "sha256": "034e96fa22404fa6d102393ee358fb8060b539319d31dd76a9fce37ab846998e"
+    },
+    {
+      "arquivo": "20261112223649_security_papel_empresa_kpis.sql",
+      "aplicada_em": "2026-11-12T20:54:13-03:00",
+      "sha256": "1ab865e495566a89f6c129242742c35258e57520bcb0e78f7992fd5facc13e51"
+    },
+    {
+      "arquivo": "20261112223906_comprador_le_contratos.sql",
+      "aplicada_em": "2026-11-13T09:30:27-03:00",
+      "sha256": "d75dcb5956870b3aa026140d12a4f97fb5ce750f1214b12def4cee5c83c1bf4f"
+    },
+    {
+      "arquivo": "20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql",
+      "aplicada_em": "2026-11-13T14:10:29-03:00",
+      "sha256": "e64a6a8204df56fdbb302c6e0f840420920602d1cae3e5828568f442a82cda5c"
+    },
+    {
+      "arquivo": "20261113122616_compra_completa_scores_e_status.sql",
+      "aplicada_em": "2026-11-13T14:04:21-03:00",
+      "sha256": "6eec5fc577123b1f43c15efc51a9c21448df4256928a07642d19dddcec75c86b"
+    },
+    {
+      "arquivo": "20261113123212_fornecedores_cnpj_valida_so_no_cadastro.sql",
+      "aplicada_em": "2026-11-13T14:10:46-03:00",
+      "sha256": "fa7b4a01d9ea5090ee153345b713c2494efaaabc34bae5667169a53febdba533"
+    },
+    {
+      "arquivo": "20261113123531_compras_dashboard_backlog_rotulos.sql",
+      "aplicada_em": "2026-11-13T14:11:34-03:00",
+      "sha256": "0733881a87d1688e10fc3bc401963c4546b508a070aea79b9002093bcd1a49ba"
+    },
+    {
+      "arquivo": "20261113123738_comprador_nao_altera_dados_de_outros.sql",
+      "aplicada_em": "2026-11-13T14:11:18-03:00",
+      "sha256": "d8a336690ce91c6e5d36e325435317190836e13253fc429f2bb4a73dee30ccc4"
+    },
+    {
+      "arquivo": "20261113124508_cron_limpa_historico_semanal.sql",
+      "aplicada_em": "2026-11-13T14:11:04-03:00",
+      "sha256": "180fa0a8af2439ec6c1f8b33d33428480b0435443cd62baeb6fe82658a44f31b"
+    },
+    {
+      "arquivo": "20261113180000_corrige_crons_lgpd_e_mv_kpis.sql",
+      "aplicada_em": "2026-11-13T18:17:39-03:00",
+      "sha256": "658c77e4c46b42f508f5978bbd2d93b6ebe551a5ee6d471d2a7f911a87566284"
+    },
+    {
+      "arquivo": "20261113180001_storage_policies_por_bucket.sql",
+      "aplicada_em": "2026-11-25T16:08:36-03:00",
+      "sha256": "0ace1a372f5b43e5861f752a27c2fc6d2fcef7fad9e76c3a01f377f94ecceb40"
+    },
+    {
+      "arquivo": "20261113180500_gatilhos_duplicados_e_orcamento_do_pedido.sql",
+      "aplicada_em": "2026-11-13T18:17:45-03:00",
+      "sha256": "79331918cbc0a998583e7b716dd09f94c1dd35b2cf4fd4cb681d148af2a86344"
+    },
+    {
+      "arquivo": "20261114095500_corrige_mojibake_nome_sourcing_event_lots.sql",
+      "aplicada_em": "2026-11-14T11:09:05-03:00",
+      "sha256": "51f696cca416fec4c79b901fc41b4d31ec128febf47143f577ad20b7c417194a"
+    },
+    {
+      "arquivo": "20261117150000_religa_cadastro_de_usuarios.sql",
+      "aplicada_em": "2026-11-17T11:00:09-03:00",
+      "sha256": "4cbec918c92925988603fa9d61bec073f8c7cc3bb776b4e3666415c3d3fd2afd"
+    },
+    {
+      "arquivo": "20261117160000_indices_nunca_aplicados.sql",
+      "aplicada_em": "2026-11-17T11:04:49-03:00",
+      "sha256": "273f5d69f751ab3e24d6eccaeab90a45337d80aa47624c061564353dfd6fe71f"
+    },
+    {
+      "arquivo": "20261117162000_auditoria_preserva_autoria.sql",
+      "aplicada_em": "2026-11-17T11:07:44-03:00",
+      "sha256": "89034dfc6db6749036de5af57e1bb82213269600d0e4b2f17b3496a339851b82"
+    },
+    {
+      "arquivo": "20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql",
+      "aplicada_em": "2026-11-17T12:33:34-03:00",
+      "sha256": "be02ce005fe8e78c8532b485df783edadc157dc41bbcf47540e6f15f7d6efd9a"
+    },
+    {
+      "arquivo": "20261117180000_popula_etapas_dos_templates_de_workflow.sql",
+      "aplicada_em": "2026-11-17T13:30:23-03:00",
+      "sha256": "4accd77c6d95944d9f2036e56f6465ca846c3adcbd4bbdf64f7bcdbe83180f88"
+    },
+    {
+      "arquivo": "20261117190000_remove_cleanup_old_audit_logs_quebrado.sql",
+      "aplicada_em": "2026-11-17T16:13:24-03:00",
+      "sha256": "cf2e57c93a91b9bbda1f68ca8031f4e75b5a0506eb164a3fad7155a0df7ee914"
+    },
+    {
+      "arquivo": "20261117200000_telemetria_retencao_unica_90_dias.sql",
+      "aplicada_em": "2026-11-17T16:13:28-03:00",
+      "sha256": "eab89c40d1164e030dfdab1917f3099e40d766a87eae869b68bb60fb3559f6ed"
+    },
+    {
+      "arquivo": "20261117210000_audit_logs_append_only_hash_encadeado.sql",
+      "aplicada_em": "2026-11-17T16:20:56-03:00",
+      "sha256": "c453eb35e8a7d9f6009a7e869291a8f6aa2eba797e4d8feec897e7548bc733d2"
+    },
+    {
+      "arquivo": "20261117220000_audit_logs_hash_defaults.sql",
+      "aplicada_em": "2026-11-17T16:59:05-03:00",
+      "sha256": "cd952318e0ab2543d1f836714fce57160cf44bf1b9a5414afb0c3770f212117b"
+    },
+    {
+      "arquivo": "20261117230000_retencao_fonte_unica.sql",
+      "aplicada_em": "2026-11-26T01:32:10-03:00",
+      "sha256": "b46a89c42236c88f42be9349dd7139361b3ae5e483f7fcf5475bbd1bcbb2ecf9"
+    },
+    {
+      "arquivo": "20261119000000_entity_versions_politicas_authenticated.sql",
+      "aplicada_em": "2026-11-19T07:49:56-03:00",
+      "sha256": "65fac13d00c8c61e6573d19e894d709a137f1f03a1da94c6d23fcc020b17646a"
+    },
+    {
+      "arquivo": "20261120120000_fio2_workflow_approved_promove_solicitacao.sql",
+      "aplicada_em": "2026-11-20T11:44:04-03:00",
+      "sha256": "ad0d64f37ffd43fe41da6f4ba64afdccc9dfad13b6f5fdd92d7f449f40be24ba"
+    },
+    {
+      "arquivo": "20261120165300_versiona_job_xbz_sync_30min.sql",
+      "aplicada_em": "2026-11-21T08:45:32-03:00",
+      "sha256": "ec93b050167d7f6b93ea0f05d55065d74d526814084929bea7a575038c2ecc79"
+    },
+    {
+      "arquivo": "20261121153000_religa_crons_negocio_vault.sql",
+      "aplicada_em": "2026-11-26T02:43:37-03:00",
+      "sha256": "0e24ee5c04bb31b9c3d69b9c9127c4dd94b99f35c599f83e0c2cf3528f80989d"
+    },
+    {
+      "arquivo": "20261121160000_pim_refs_compras.sql",
+      "aplicada_em": "2026-11-21T15:15:15-03:00",
+      "sha256": "6930f66efce7326bccde11e376d99c177c2cc3fc13aae00b4ac38d05dcaf7c0b"
+    },
+    {
+      "arquivo": "20261121180000_fix_owner_crons_negocio.sql",
+      "aplicada_em": "2026-11-21T15:19:45-03:00",
+      "sha256": "cd36affdf2d0b3681aded51efbc61946f9175c5767a5916164644987bdf233c7"
+    },
+    {
+      "arquivo": "20261121225000_versiona_job_spot_sync_orders_30min.sql",
+      "aplicada_em": "2026-11-21T19:40:09-03:00",
+      "sha256": "5f5b499a4c09210e54a60e2e59b81fda911ef2b3edb6c3355a9f484868a0dc9d"
+    },
+    {
+      "arquivo": "20261121232500_corrige_quota_cron_spot_stock.sql",
+      "aplicada_em": "2026-11-21T19:54:01-03:00",
+      "sha256": "d2e4669967f3b1c4e4df06d3a6faa188411ee857e8fdc0ec076608082791ecee"
+    },
+    {
+      "arquivo": "20261122090000_corrige_watchdog_xbz_cego.sql",
+      "aplicada_em": "2026-11-22T08:44:33-03:00",
+      "sha256": "5745ac286d20840fc7d2118206f77b95364c135698f5e8b356d9cdef89243d45"
+    },
+    {
+      "arquivo": "20261122130000_corrige_cron_watchdog_nomes_mortos.sql",
+      "aplicada_em": "2026-11-22T09:04:22-03:00",
+      "sha256": "3237815a4470825a2fb6e660fce64cf9ed1f71ebb85ba03b415c5e57dcc46de2"
+    },
+    {
+      "arquivo": "20261122140000_dedupe_system_error_alerts.sql",
+      "aplicada_em": "2026-11-22T09:08:32-03:00",
+      "sha256": "768ed0a7450d097bd900e8f7444042bae0b3cbcefe9fff4ee2864a64717be5af"
+    },
+    {
+      "arquivo": "20261122150000_cron_watchdog_sla_granularidade_e_grace_period.sql",
+      "aplicada_em": "2026-11-22T09:22:34-03:00",
+      "sha256": "328e2ed932efff64fc924c1bd24650d1b204fc26424706c608ee240566fc89f8"
+    },
+    {
+      "arquivo": "20261123090000_seed_permissions_e_role_permissions.sql",
+      "aplicada_em": "2026-11-23T16:28:27-03:00",
+      "sha256": "f3e55f66279abd7a4cc17292052779ecceaefd190c16da67339ada8af2862b98"
+    },
+    {
+      "arquivo": "20261123093000_sla_real_no_dashboard.sql",
+      "aplicada_em": "2026-11-23T16:25:50-03:00",
+      "sha256": "a865e2d9cfadcf41a9724660b84731cb189143d82f6c78e65afa0ab8445cf2d3"
+    },
+    {
+      "arquivo": "20261123120000_get_my_permissions_rpc.sql",
+      "aplicada_em": "2026-11-23T16:30:38-03:00",
+      "sha256": "e81bea62adb197b9337c03bc4f48902ad82078e31c0b599122c55e7439f35358"
+    },
+    {
+      "arquivo": "20261124144000_numero_solicitacao_atomico.sql",
+      "aplicada_em": "2026-11-24T11:55:29-03:00",
+      "sha256": "93fa9aff41df30f29864918e2bf3dce3c395afc83406d9a28c53f517badea856"
+    },
+    {
+      "arquivo": "20261125140000_integracao_promo_design.sql",
+      "aplicada_em": "2026-11-23T16:25:56-03:00",
+      "sha256": "0ff83137e4abd03106f4444fd95c18dd5b7913d83287de764bf6ee80e750b9b8"
+    },
+    {
+      "arquivo": "20261125150000_find_approval_rule_escopo_tenant.sql",
+      "aplicada_em": "2026-11-24T13:23:41-03:00",
+      "sha256": "d7d01d9c1c15a453c9efe105e5f76d9d8bd00c1fc0d23e77d1345def0326b6d9"
+    },
+    {
+      "arquivo": "20261125160000_remove_trigger_duplicado_pedidos.sql",
+      "aplicada_em": "2026-11-24T13:24:12-03:00",
+      "sha256": "b5f3b88e893e14fb81b1989f0e848408776271f7efa1cf2519e457e8c4fe64c4"
+    },
+    {
+      "arquivo": "20261125162000_rpc_orcamento_por_tenant.sql",
+      "aplicada_em": "2026-11-24T17:35:42-03:00",
+      "sha256": "38142cefd854bedee1888108d0372ce08b4ea6a3bac53b742b8eb0202d2876fb"
+    },
+    {
+      "arquivo": "20261125170000_matriz_transicoes_alinhada.sql",
+      "aplicada_em": "2026-11-24T13:19:00-03:00",
+      "sha256": "6777ebe40251e1d74116cfc3a17c12094b0e893a958b23d5eb078ffecb1be612"
+    },
+    {
+      "arquivo": "20261126115421_fix_cotacao_nao_aprova_solicitacao.sql",
+      "aplicada_em": "2026-11-26T12:08:30-03:00",
+      "sha256": "c0f9461a55deb17b8d8807650a62cacfb145c87a42684541165c0c6bde617e69"
+    },
+    {
+      "arquivo": "20261126120000_alinha_transicoes_pagamento_pedido.sql",
+      "aplicada_em": "2026-11-24T13:18:31-03:00",
+      "sha256": "f57505654fd00ebc6bc0898cb9bdfa71388b4027be18c12d66c069ecf4432a3e"
+    },
+    {
+      "arquivo": "20261126121047_guard_pedido_exige_solicitacao_aprovada.sql",
+      "aplicada_em": "2026-11-26T12:30:41-03:00",
+      "sha256": "dffb8fe71e6ebb58e62ec690be98135662f6f985e78fb33530952676b0a96c1a"
+    },
+    {
+      "arquivo": "20261126122905_handle_new_user_papel_viewer.sql",
+      "aplicada_em": "2026-11-26T12:48:52-03:00",
+      "sha256": "c5c626d3c4393d4586167fc282c4bcf828f9a4de3b95d20c71168aafa77d0478"
+    },
+    {
+      "arquivo": "20261126130000_pedido_cancelado_terminal.sql",
+      "aplicada_em": "2026-11-24T13:41:06-03:00",
+      "sha256": "dc0437c79663473053fd46b86ab442fe324ea9f68ebfbf80618a85129263bb86"
+    },
+    {
+      "arquivo": "20261126140000_rls_fase2_notifications_e_category_strategies.sql",
+      "aplicada_em": "2026-11-25T08:06:08-03:00",
+      "sha256": "30b1651d8b43965f237f4ebea09417c65edb81599f8589ef93904154ccd476b4"
+    },
+    {
+      "arquivo": "20261126150000_remove_trigger_duplicado_solicitacoes_e_qualificacao.sql",
+      "aplicada_em": "2026-11-26T10:46:29-03:00",
+      "sha256": "dde024bc2d86ad8f5a1453c4edec18e45965c9299757024d8bf07442f5c9b8ec"
+    },
+    {
+      "arquivo": "20261126151000_admin_scan_runs_sla_catalogo_real.sql",
+      "aplicada_em": "2026-11-26T10:41:53-03:00",
+      "sha256": "dfe0c680004d3db4cc770ee171aabcf854edf82caa61100323d96e92d522cc0a"
+    },
+    {
+      "arquivo": "20261126153000_rls_fase2_30_tabelas_por_papel.sql",
+      "aplicada_em": "2026-11-25T16:19:38-03:00",
+      "sha256": "9c2081073163aa0e1e49015f2e2fe6ecf816f21a2ca1f02618ef91055e7bb336"
+    },
+    {
+      "arquivo": "20261126154500_rls_estoque_movimentacoes_papel_e_organizacao.sql",
+      "aplicada_em": "2026-11-26T13:01:21-03:00",
+      "sha256": "b00ae9aed904ee91a794f5174dba295c977dc814fccf8e6563b9b36ef7f75af6"
+    },
+    {
+      "arquivo": "20261126160000_current_tenant_id_resolve_por_cadastro.sql",
+      "aplicada_em": "2026-11-26T13:10:47-03:00",
+      "sha256": "2c23627d5cb206e5f678cc0453cf0e81377354b27b78f6a02088912c3b913dca"
+    },
+    {
+      "arquivo": "20261126161500_secdef_revoga_authenticated_manutencao.sql",
+      "aplicada_em": "2026-11-26T13:26:22-03:00",
+      "sha256": "24c0d55fab0eb1f2c59079e296ff744ad2936b6bd6cec52077ae3dbbad700007"
+    },
+    {
+      "arquivo": "20261126164500_fks_aprovador_auth_users.sql",
+      "aplicada_em": "2026-11-26T13:35:36-03:00",
+      "sha256": "fdaaa5e8da650e93463b0465d60946b6958cf0dda0251cd1574336c8658a5938"
+    },
+    {
+      "arquivo": "20261126170000_ancora_cadeia_audit_logs.sql",
+      "aplicada_em": "2026-11-26T13:41:10-03:00",
+      "sha256": "1e5a1b318902ae5fff980c6a2f01986f93ecb84e54611932d54bc03b02fab631"
+    },
+    {
+      "arquivo": "20261126173000_devolucoes_numero_unique.sql",
+      "aplicada_em": "2026-11-26T13:52:15-03:00",
+      "sha256": "2038079f8fc085db34d87260db9a50a6dd13b0ea08aad622ad24fe34e4b14783"
+    },
+    {
+      "arquivo": "20261126174500_log_orfas_grants_e_escopo.sql",
+      "aplicada_em": "2026-11-26T13:59:33-03:00",
+      "sha256": "43a837bfdc87d1540ece0ef179465c8650e8215df318ccda792a1841c27901b9"
+    },
+    {
+      "arquivo": "20261126180000_unicidade_por_tenant.sql",
+      "aplicada_em": "2026-11-26T14:07:02-03:00",
+      "sha256": "29dcaedd43f8dc49c7f414e4205857d991d69b7ffc480fe76f7c8081e18c20c6"
+    },
+    {
+      "arquivo": "20261126181500_fiscal_documents_unicidade_nf.sql",
+      "aplicada_em": "2026-11-26T14:14:36-03:00",
+      "sha256": "77ab8985f06e118d0b19440986e5e14e01eb1328c729644fe616f3e4b69b5649"
+    },
+    {
+      "arquivo": "20261126183000_dropa_sql_arbitrario_e_audit_rls.sql",
+      "aplicada_em": "2026-11-26T14:44:55-03:00",
+      "sha256": "2e061a6494e662d21c23cbc64137b48bf274c76d0f8e069ff58629ec033e994f"
+    },
+    {
+      "arquivo": "20261126195500_check_budget_availability_le_department_budgets.sql",
+      "aplicada_em": "2026-11-26T21:50:02-03:00",
+      "sha256": "c559b6b2d57984397cfe58b0828ccf740f22fea82143b7dafd21d07dd9148ace"
+    },
+    {
+      "arquivo": "20261127000000_reconcilia_ledger_migrations.sql",
+      "aplicada_em": "2026-11-25T16:08:36-03:00",
+      "sha256": "b8699c94b9116836d8ed27aed441a038e2db6792d48c181ddfa4520d2b7c0254"
+    },
+    {
+      "arquivo": "20261127120000_pagamentos_data_agendamento.sql",
+      "aplicada_em": "2026-11-25T20:01:26-03:00",
+      "sha256": "ac65eca1cc75df49a2f5907bbe5df6eb338b897ddc63d9cfd5f9d2d04ea67bf7"
+    },
+    {
+      "arquivo": "20261127130000_retencao_system_alerts_fonte_unica.sql",
+      "aplicada_em": "2026-11-26T01:32:10-03:00",
+      "sha256": "2f7a1acc8b4ecddd79e9a29715dc9ab55fbea92f6930ef31709882a1049aa52d"
+    },
+    {
+      "arquivo": "20261127131500_rls_update_user_tenants_e_system_alerts.sql",
+      "aplicada_em": "2026-12-04T14:35:13-03:00",
+      "sha256": "ee341e8314d4d2b8ce06f8a68e02475a8422776e653ab47c898a6d713fc9d64a"
+    },
+    {
+      "arquivo": "20261127140000_cron_watchdog_falha_por_janela_de_tempo.sql",
+      "aplicada_em": "2026-11-26T01:45:09-03:00",
+      "sha256": "d55d2e4fdaf730e14184f3d01b40d936ceda6f6f981610f07d0d30b5904a0b39"
+    },
+    {
+      "arquivo": "20261127150000_outbox_claim_atomico_e_frequencia.sql",
+      "aplicada_em": "2026-11-26T02:09:38-03:00",
+      "sha256": "c7a9db88fe99af03f9b1605226e74525bbb5075c0f510bd0764421ea8039643c"
+    },
+    {
+      "arquivo": "20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql",
+      "aplicada_em": "2026-11-26T02:43:37-03:00",
+      "sha256": "5e6af477b8b2cf7d094b76e329904eaef859c6ea75b0beb621cb14de56f69804"
+    },
+    {
+      "arquivo": "20261127170000_reduz_frequencia_cron_spot_stock.sql",
+      "aplicada_em": "2026-11-26T09:56:25-03:00",
+      "sha256": "3b97f9c9d298bccf37964761fc72cce5b79b1bd7c8e773f0053ee238c949b559"
+    },
+    {
+      "arquivo": "20261127180000_perf05_indices_system_alerts_e_spot_sync_log.sql",
+      "aplicada_em": "2026-11-26T10:10:48-03:00",
+      "sha256": "1ff5d86010f23b552541ccbb16b405ec86d18f4be9d606adc7a535f5c67fa9b1"
+    },
+    {
+      "arquivo": "20261127190000_perf08_dropa_indices_redundantes.sql",
+      "aplicada_em": "2026-11-26T10:10:48-03:00",
+      "sha256": "1f20adb580bb60725d9e7700d2fc72801dcd77c6952ee380867db5924f1e57e4"
+    },
+    {
+      "arquivo": "20261127193000_perf08_mv_dashboard_kpis_refresh_diario.sql",
+      "aplicada_em": "2026-11-26T11:03:25-03:00",
+      "sha256": "933f5fd3caa0b8b881e9524eac36407895849ad261b0325807a390dfa2d53bc6"
+    },
+    {
+      "arquivo": "20261127200000_severity_canonica_system_alerts.sql",
+      "aplicada_em": "2026-11-26T10:54:49-03:00",
+      "sha256": "980a25dff493cf8934aabf485645a8d63caa1650cc9c356048da9f8dfa394300"
+    },
+    {
+      "arquivo": "20261128090000_grant_get_dashboard_kpis_authenticated.sql",
+      "aplicada_em": "2026-11-26T11:11:15-03:00",
+      "sha256": "d3ec9f26b11280d082235ade70b1c27edcd60873acc1f342c5b0bb2c3559d985"
+    },
+    {
+      "arquivo": "20261128120000_cron_watchdog_le_heartbeats.sql",
+      "aplicada_em": "2026-11-26T11:19:38-03:00",
+      "sha256": "0c4bb8552e09c5f993becd3027450a44360377f17a4bba72273c14fa250970da"
+    },
+    {
+      "arquivo": "20261128130000_on_delete_restrict_historico_financeiro.sql",
+      "aplicada_em": "2026-11-26T14:59:21-03:00",
+      "sha256": "faa76d7e400f7ef4f08f763930c370e374fcf5e8402051f37a81104c65085caf"
+    },
+    {
+      "arquivo": "20261128140000_spot_pedidos_tenant.sql",
+      "aplicada_em": "2026-11-26T15:15:28-03:00",
+      "sha256": "3cc5131a79b49d345694aa2dce08589e5d64c84053a4fc3d58fa6544078ca5b2"
+    },
+    {
+      "arquivo": "20261128150000_neg10_sod_e_policy_approval_steps.sql",
+      "aplicada_em": "2026-11-26T22:18:28-03:00",
+      "sha256": "15dfeb546e587a4cda8cd80e5d5aa8b7e41d036c47be5bb9149b3e221d826f7a"
+    },
+    {
+      "arquivo": "20261128160000_lockout_servidor_guarda.sql",
+      "aplicada_em": "2026-11-26T19:39:00-03:00",
+      "sha256": "3d7e2355e75dcbaef705b6e23b5365623b60fc87cffc04166446c59b86b4df0c"
+    },
+    {
+      "arquivo": "20261128170000_contracts_supplier_id_uuid.sql",
+      "aplicada_em": "2026-11-26T19:40:20-03:00",
+      "sha256": "af9b87d76181a07d4c61b2ea65653abc0c20d2b2cd134cd8c173628b8fd7b358"
+    },
+    {
+      "arquivo": "20261128170500_bucket_product_images_config.sql",
+      "aplicada_em": "2026-12-01T21:58:08-03:00",
+      "sha256": "58c971c37666209b6ddec6fa45294ca56e55c1b1e4e918ebad11e19b83dc8e93"
+    },
+    {
+      "arquivo": "20261128180000_rls_logs_arquivo_tenant.sql",
+      "aplicada_em": "2026-12-01T22:18:09-03:00",
+      "sha256": "3af632cc335367d9940d6528afb0d0f527f7f217b80f56131c7cc304e3935e08"
+    },
+    {
+      "arquivo": "20261128181000_rls_organizations_spend_forecasts_tenant.sql",
+      "aplicada_em": "2026-11-26T22:09:20-03:00",
+      "sha256": "f3a6d1acd59b062d2ac0829b0fc1780eb94aed0be8b84544a1efcc5712cd5c8f"
+    },
+    {
+      "arquivo": "20261128190000_notificacoes_tenant_por_empresa.sql",
+      "aplicada_em": "2026-11-26T19:40:05-03:00",
+      "sha256": "5a81da46fa15720ca7449d3feae6e7785a942f87e4efaefbdf082285832fab17"
+    },
+    {
+      "arquivo": "20261128194000_supplier_qualification_scores_tenant.sql",
+      "aplicada_em": "2026-11-26T21:33:22-03:00",
+      "sha256": "1c43671b97ef3d10e0c828e64fb79ae8d365e717153f8985761dac6924fc6a49"
+    },
+    {
+      "arquivo": "20261128195000_tenant_id_sem_default_invalido.sql",
+      "aplicada_em": "2026-11-26T21:33:22-03:00",
+      "sha256": "3e2180411740e336a2a9acabefd368ec44f1a66efe0f2eff28086068a4dd4417"
+    },
+    {
+      "arquivo": "20261128198000_claim_alerts_batch.sql",
+      "aplicada_em": "2026-11-26T21:49:57-03:00",
+      "sha256": "3cffe24b974fd2545928288c5d3577f236ce8a28fa2728ba936fc551bf4b733b"
+    },
+    {
+      "arquivo": "20261128200000_alcada_auto_aprovacao_configuravel.sql",
+      "aplicada_em": "2026-11-26T19:40:24-03:00",
+      "sha256": "ca81fbcc60a755d881a50a1d6db4da4d33e2a707d5267ebaf9fd68729d668d82"
+    },
+    {
+      "arquivo": "20261128201000_lockout_rpc_publica.sql",
+      "aplicada_em": "2026-11-26T19:40:10-03:00",
+      "sha256": "301c933e4fead4b91adf1b634b2cd5dc2df8c033a00ae1a9e4fb9d4eb2334c66"
+    },
+    {
+      "arquivo": "20261128230000_fix_orcamento_comprometido_utilizado.sql",
+      "aplicada_em": "2026-11-26T22:14:43-03:00",
+      "sha256": "465bba5b467c99b2f4497fd25f944e861e15e062b96a56df8d1cb3e562619769"
+    },
+    {
+      "arquivo": "20261128230100_check_budget_availability_le_department_budgets.sql",
+      "aplicada_em": "2026-11-26T22:14:43-03:00",
+      "sha256": "9738ccc490d5bcfb7d75f898a66cbe091c89d247fa6da8b0612052888a1e631b"
+    },
+    {
+      "arquivo": "20261128231000_remove_tabelas_orfas_de_particionamento.sql",
+      "aplicada_em": "2026-11-26T22:51:19-03:00",
+      "sha256": "9de7c34568530b0a82371c8c9dc11623b554956ba0d646a04e375563730a00b2"
+    },
+    {
+      "arquivo": "20261128235000_int01_remove_espelho_catalogo_spot.sql",
+      "aplicada_em": "2026-11-28T16:09:48-03:00",
+      "sha256": "4d4525e478a1950aaec6d866f7bc5116c47f202979f843547df749eb8ca7ab54"
+    },
+    {
+      "arquivo": "20261128235500_devolucoes_estoque_retorno.sql",
+      "aplicada_em": "2026-11-28T16:31:59-03:00",
+      "sha256": "5370ed502e9a3b9721f3cffc5563b20299d508b22621b02dc3dea5d60c9ada6a"
+    },
+    {
+      "arquivo": "20261201210000_guard_pedido_detecta_papel_no_jwt.sql",
+      "aplicada_em": "2026-12-01T19:52:30-03:00",
+      "sha256": "021b9739b91bf9d19b252ef7a7030e73824034fb1469cb6acc28d9ec69a5e032"
+    },
+    {
+      "arquivo": "20261201210100_guard_pedido_exclusao_por_status.sql",
+      "aplicada_em": "2026-12-01T19:52:30-03:00",
+      "sha256": "474ca87718a5a3f89b4f4da47db235ec29aeb45f918f15ac8e40f8d8c35e942c"
+    },
+    {
+      "arquivo": "20261201220000_kpis_recortam_por_empresa.sql",
+      "aplicada_em": "2026-12-01T19:52:30-03:00",
+      "sha256": "06cb74b6a108d771efcd4b2369ef7e20af6774ca98f34c76f6ff346431632419"
+    },
+    {
+      "arquivo": "20261201230000_orcamento_fallback_consumo_real_e_teto_mensal.sql",
+      "aplicada_em": "2026-12-01T19:52:30-03:00",
+      "sha256": "dc2ee21631e1a70aa0fd3ad399e1345628f7b9b6048d4ee5f200de6a43afabd5"
+    },
+    {
+      "arquivo": "20261202000000_recalculo_orcamento_nao_zera_sem_fonte.sql",
+      "aplicada_em": "2026-12-01T21:35:43-03:00",
+      "sha256": "9fc4d49ea8c55e48d0727c5bb056ac2443466ffc7f842ce414c0c0f306dc39bd"
+    },
+    {
+      "arquivo": "20261202001000_check_budget_availability_checa_tenant.sql",
+      "aplicada_em": "2026-12-01T21:35:43-03:00",
+      "sha256": "c5896fc1869072f20656fd7f73a9d0a26b94b69e646950a45631f2d4baf228af"
+    },
+    {
+      "arquivo": "20261202010000_hook_lockout_no_servidor.sql",
+      "aplicada_em": "2026-12-01T21:35:43-03:00",
+      "sha256": "45c8629f87fd7a25bd6dc179e3aba3876a035eccdf8b3b8cbe93a8327f67603a"
+    },
+    {
+      "arquivo": "20261202020000_sla_dos_scanners_vem_do_agendamento.sql",
+      "aplicada_em": "2026-12-01T21:35:43-03:00",
+      "sha256": "d1bb9c517fd657df5d8b013b432838520ad651dd9309bd128cdf02267d594c99"
+    },
+    {
+      "arquivo": "20261202030000_guard_workflow_aprovacao_sem_etapa_pendente.sql",
+      "aplicada_em": "2026-12-01T21:35:43-03:00",
+      "sha256": "45e8cc35c22035aa27ff05814c87012f5e6a8f812328a2a5869289d071ed74af"
+    },
+    {
+      "arquivo": "20261202040000_fecha_policies_globais.sql",
+      "aplicada_em": "2026-12-01T22:56:43-03:00",
+      "sha256": "ad92260e2118a5e60771ca7c4da548f0d873e0f929d43b8c2806daa962c04877"
+    },
+    {
+      "arquivo": "20261202050000_concluida_nao_prende_orcamento.sql",
+      "aplicada_em": "2026-12-01T22:56:43-03:00",
+      "sha256": "a6404c8aa643e4c4e229356f93fd920a45a471d7f0fc839b35a00a147ed1d3a5"
+    },
+    {
+      "arquivo": "20261202060000_xbz_pedidos_retirada.sql",
+      "aplicada_em": "2026-12-01T23:12:38-03:00",
+      "sha256": "96639cdd52dfa2cf9dfd343005c077348600f6989e4d78503fc952e2250f13b7"
+    },
+    {
+      "arquivo": "20261203010000_congelamento_fiscal_imutavel.sql",
+      "aplicada_em": "2026-12-02T09:23:45-03:00",
+      "sha256": "d4836de8b005a12535972bc887b78a97202b11b889eef3fe835659f5050074d5"
+    },
+    {
+      "arquivo": "20261203020000_cancela_fluxos_criados_pelo_fuzz_test.sql",
+      "aplicada_em": "2026-12-03T20:02:18-03:00",
+      "sha256": "3bd434a0b06aa11d6a79f1f48115a57fba4d0ad085ddd56224b9cf20ab8d916b"
+    },
+    {
+      "arquivo": "20261203030000_multa_atraso_nao_trava_entrega.sql",
+      "aplicada_em": "2026-12-03T11:36:05-03:00",
+      "sha256": "33738f0138131515d350ee50b05663b926bdcb89816e407adc221e2d6edb28c4"
+    },
+    {
+      "arquivo": "20261203040000_trilha_auditoria_imutavel.sql",
+      "aplicada_em": "2026-12-03T11:02:21-03:00",
+      "sha256": "ca368bcc92aa35af73c6e246bf8014627d4292c946136b5726ae9477ac979d97"
+    },
+    {
+      "arquivo": "20261203050000_triagem_pedidos_champions_sem_valor.sql",
+      "aplicada_em": "2026-12-03T14:44:44-03:00",
+      "sha256": "1953e7b009e554aea6550d95281e9237d5186b09f03bbf188eb5cc8698c2d7f5"
+    },
+    {
+      "arquivo": "20261204013000_regras_leilao_reverso_no_banco.sql",
+      "aplicada_em": "2026-12-03T15:38:33-03:00",
+      "sha256": "dced8534e312246cf2ddcf0a7d548170e25ca8c4bfdeece0875ea76130d62a19"
+    },
+    {
+      "arquivo": "20261204021000_saldo_comprometido_fornecedor.sql",
+      "aplicada_em": "2026-12-04T07:47:04-03:00",
+      "sha256": "f9c83fe13c858666e6260b307a87781fca1ccd20ec2367dbba7767eff6e03b23"
+    },
+    {
+      "arquivo": "20261204022000_orcamento_libera_comprometido.sql",
+      "aplicada_em": "2026-12-04T07:47:04-03:00",
+      "sha256": "e42c89580925f7e03af4ba9d06d1c0c63e9fabadd3d9101c495715a1fdac241d"
+    },
+    {
+      "arquivo": "20261204120000_xbz_watchdog_causa_explicita_e_severidade_canonica.sql",
+      "aplicada_em": "2026-12-04T08:43:32-03:00",
+      "sha256": "c3e3fc687cdc84372e2451b827eec60980cf4f469e60fe13b16a3c71541829ed"
+    },
+    {
+      "arquivo": "20261204150000_xbz_api_via_pg_net.sql",
+      "aplicada_em": "2026-12-04T12:23:40-03:00",
+      "sha256": "4ed040f4b3bb462b378c6da638237784b6d1a20cd4a282c338d74a11101b0a29"
+    },
+    {
+      "arquivo": "20261204160000_xbz_api_async.sql",
+      "aplicada_em": "2026-12-04T12:52:41-03:00",
+      "sha256": "4682a5bfb72d531ece1adb3ee741d51017ce5dac2b127dad3311663e5b3a66f1"
+    },
+    {
+      "arquivo": "20261204180000_alerta_sem_mensagem_e_heartbeat_parado.sql",
+      "aplicada_em": "2026-12-05T05:52:57-03:00",
+      "sha256": "6c3996688312de0d5521c0931a21b8066649d88bb21740b7eb3230ec6158d224"
+    },
+    {
+      "arquivo": "20261204190000_hardening_rls_outbox_e_user_tenants.sql",
+      "aplicada_em": "2026-12-04T22:09:19-03:00",
+      "sha256": "a4cd609bb804c05dcdbab6d5c53b5b6800551ca8b97ce18000f7b2efd7441789"
+    },
+    {
+      "arquivo": "20261205030000_triagem_informar_valor_recalcula_alcada.sql",
+      "aplicada_em": "2026-12-05T06:38:40-03:00",
+      "sha256": "245ce0eb2ad6e4c9b964e4ecfa1e6e42da757c4306b258f10b40a32ef3a27d7a"
+    },
+    {
+      "arquivo": "20261205040000_guard_pedido_exclusao_com_checklist.sql",
+      "aplicada_em": "2026-12-05T00:46:52-03:00",
+      "sha256": "62e7469882abd96337e26debb030b521f5b4ea4c4c7f00111d30d214e31a4aab"
+    },
+    {
+      "arquivo": "20261205100000_xbz_watchdog_por_credencial.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "7b2460303c4f4fa6a98725d21db739c3d0bb78c074f833060c826a566d2eb4a9"
+    },
+    {
+      "arquivo": "20261205103000_cron_watchdog_heartbeat_comparado_com_o_job_casado.sql",
+      "aplicada_em": "2026-12-05T06:32:28-03:00",
+      "sha256": "4c81b44fc2b9e78a8cd7a3eb5d274e4716a4dab65e0bf6306937cedfd94499a6"
+    },
+    {
+      "arquivo": "20261205120000_trava_orcamento_no_banco.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "8fb90aa6570dbb02378d45f06f132f70e2aacbc2962a6e45c7f60740f25f040d"
+    },
+    {
+      "arquivo": "20261205122300_hardening_workflow_lockout.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "ceca898ff27862f6ea78d222d8b95e31b8087cba558dad46f23ff277a4d332f0"
+    },
+    {
+      "arquivo": "20261205140000_backfill_alcada_aprovacao.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "7a1db79637816c0c6999232e461d03354555ea5513e8c21153c5c842d9805789"
+    },
+    {
+      "arquivo": "20261205150000_alcada_pendente_e_policy_admin.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "eac1be6ca188de5eca140c600d3be2faca0927bd73c9901cbc547e2ca1b40d30"
+    },
+    {
+      "arquivo": "20261205160000_revoga_execute_anon_funcoes_de_trigger.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "c99c0b3f0ec28f799b41310e52e04a8c3ce539039340d8b05d5339e418ac8ff1"
+    },
+    {
+      "arquivo": "20261205161500_xbz_api_cache_resultado.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "f7b5672f22d43bd4de285a1148461ddb4beee3cdd451ac614508b94f17d7ceea"
+    },
+    {
+      "arquivo": "20261205180000_solicitacoes_compradores.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "0ade5454388e9590c5070f9855c070087126a17471cfcd39eaf65b1fcd69bbfb"
+    },
+    {
+      "arquivo": "20261205200000_xbz_heartbeat_por_tenant.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "34b8bdce34fb644f4669097cbfe200326d682d1bb780a38b5a966d75adadbf0c"
+    },
+    {
+      "arquivo": "20261205210000_assinatura_digital_persistida.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "91fcbf636079b5ac97961d984b3104d1c51b3c490b7544fa339013ef126d2c60"
+    },
+    {
+      "arquivo": "20261205230000_sla_por_fornecedor_configuravel.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "d8273d830d01843c5bb514621f81e71a54994e38453280376e3ff3730c35d4c6"
+    },
+    {
+      "arquivo": "20261206010000_audit_action_block_sod.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "fb571d1335ce2effd6d53612128b2d145590564b77826677e3fd77ae7183b595"
+    },
+    {
+      "arquivo": "20261206020000_savings_goal_por_empresa.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "4ffd338bb7c34656d8e7f8b48b248e43e1abd8d3b59b31b37484231f335dcde4"
+    },
+    {
+      "arquivo": "20261206030000_organization_id_em_solicitacoes.sql",
+      "aplicada_em": "2026-12-06T03:00:31-03:00",
+      "sha256": "410d0d27cfc8fdd9939ee54e22182fe4589b27580f820b56ba1f195059013c07"
+    },
+    {
+      "arquivo": "20261206040000_indices_fks_sem_indice.sql",
+      "aplicada_em": "2026-12-06T00:52:49-03:00",
+      "sha256": "c0f71862fe926b984ec321ecde66811bab625a9c90add3d93722913d6a41a6de"
+    },
+    {
+      "arquivo": "20261206060000_resolve_alert_sem_audit_logs.sql",
+      "aplicada_em": "2026-12-06T03:03:41-03:00",
+      "sha256": "bc24850f3063774de7c671b6724cf48c5a62fb83ca92659705d4687a97e1914b"
+    },
+    {
+      "arquivo": "20261206063000_fill_tenant_id_guarda_organization_id.sql",
+      "aplicada_em": "2026-12-06T03:18:02-03:00",
+      "sha256": "677d1e0d5c880cd85d04ccdf8400830f71e1a35ba9618ef47de79970f21e2d7a"
+    },
+    {
+      "arquivo": "20261206065000_cron_run_all_health_scans.sql",
+      "aplicada_em": "2026-12-06T03:28:56-03:00",
+      "sha256": "4a2e258302df09c47c79edd06a573d2803b390db4cf3f1b2bc2ff9f121e74b41"
+    },
+    {
+      "arquivo": "20261206073000_updated_at_confiavel_e_scanner_sem_falso_positivo.sql",
+      "aplicada_em": "2026-12-06T04:28:25-03:00",
+      "sha256": "6862f69e5f1fe760d4cae02eb7e4f539646a126af7e5c4338d42ac8e8405b8a2"
+    },
+    {
+      "arquivo": "20261206080000_revoga_grants_do_papel_anon_em_public.sql",
+      "aplicada_em": "2026-12-06T04:43:53-03:00",
+      "sha256": "f2c95c88ca206cf93db64080b61a677ab58fecc1613f6fb50a39b2d8c0d50b1b"
+    },
+    {
+      "arquivo": "20261206090000_cron_vigilancia_de_seguranca.sql",
+      "aplicada_em": "2026-12-06T04:54:03-03:00",
+      "sha256": "61fe81f989cd8cd917bab96f843e2ee26bffe9877ca1d397bd9299c6b26e966b"
+    },
+    {
+      "arquivo": "20261206100000_remove_funcoes_de_teste_do_banco.sql",
+      "aplicada_em": "2026-12-06T04:59:24-03:00",
+      "sha256": "ca9ab5d0f9de937c282e54f6c1057d6546331924bf89a565855ff24adce4f454"
+    },
+    {
+      "arquivo": "20261206110000_limpa_baseline_secdef_de_funcoes_removidas.sql",
+      "aplicada_em": "2026-12-06T05:09:50-03:00",
+      "sha256": "c46bd02d78146699c66723e2c72a69694aeedd9f3ac6f6fd17e8b27009718b40"
+    },
+    {
+      "arquivo": "20261206120000_atualiza_assinatura_de_6_funcoes_no_baseline.sql",
+      "aplicada_em": "2026-12-06T05:15:52-03:00",
+      "sha256": "e301453e6a40d4afe27be172d4b648e20c451b3c27a51429c4e12650f3eddf70"
+    },
+    {
+      "arquivo": "20261206130000_fecha_inventario_security_definer.sql",
+      "aplicada_em": "2026-12-06T05:27:02-03:00",
+      "sha256": "af84ba0fc30368aa8e7bfd8472dd200085b1ad6c213d18c538249bbdb123554d"
+    },
+    {
+      "arquivo": "20261206140000_remove_funcao_unspsc_hardcoded.sql",
+      "aplicada_em": "2026-12-06T05:33:37-03:00",
+      "sha256": "92ef7d899e31084cbfcf26a120ec00f18483f48869c33c7b8d6a3a66946f15c9"
+    },
+    {
+      "arquivo": "20261206150000_tentativas_restantes_contam_falhas_reais.sql",
+      "aplicada_em": "2026-12-06T08:36:02-03:00",
+      "sha256": "b1819f09467bdbc00f32630ad807c738bd28be93803e8d429d5499c7ed269a8c"
+    },
+    {
+      "arquivo": "20261206170000_revive_scan_de_spill_em_disco.sql",
+      "aplicada_em": "2026-12-06T09:09:48-03:00",
+      "sha256": "20fdeb8f20acfb2b73499b49c98181954926a2d5ce169ad521d56143754db343"
+    },
+    {
+      "arquivo": "20261206180000_fornecedores_espelho_singu.sql",
+      "aplicada_em": "2026-12-11T14:30:37-03:00",
+      "sha256": "189a30c378c58a31c58a17e8a51c209d8d89ead6cbf5825626aa0f39cc8d5237"
+    },
+    {
+      "arquivo": "20261206181000_fornecedores_sync_singu_cron.sql",
+      "aplicada_em": "2026-12-11T14:30:37-03:00",
+      "sha256": "b1caa2eb26d1510fd72cd3acae058a1728729f6a90089d1cd062795206d089f7"
+    },
+    {
+      "arquivo": "20261206190000_liga_vigilancias_ociosas.sql",
+      "aplicada_em": "2026-12-06T09:47:21-03:00",
+      "sha256": "608e7af75a4c580e32ceb7ed01d194dfacc3f1dec29846d569eace4567540b4b"
+    },
+    {
+      "arquivo": "20261206200000_alerta_sem_coluna_status.sql",
+      "aplicada_em": "2026-12-06T09:58:37-03:00",
+      "sha256": "574080adf4abba32a1f57accb8704f0051775f49a30a124bebec480702d63959"
+    },
+    {
+      "arquivo": "20261206210000_scan_query_lenta_volta_a_rodar.sql",
+      "aplicada_em": "2026-12-06T10:10:48-03:00",
+      "sha256": "8cb3910469cccf108a41cc59df614404561f38d0cb727dca04120e82078a6f34"
+    },
+    {
+      "arquivo": "20261206220000_remove_scanner_duplicado_e_liga_conexao_cache.sql",
+      "aplicada_em": "2026-12-06T10:20:29-03:00",
+      "sha256": "13f0e3ded5abbdae64185d20b0e8d75b5bda0081625bbaa015c34e5fd1e23236"
+    },
+    {
+      "arquivo": "20261206230000_fk_sem_cascata_um_alerta_por_gravidade.sql",
+      "aplicada_em": "2026-12-06T10:32:58-03:00",
+      "sha256": "4679fa6766391232313fcf11253d12fd928da1e93a9aa90927db51d71e1abb2b"
+    },
+    {
+      "arquivo": "20261206240000_scan_sem_pk_volta_a_poder_gravar.sql",
+      "aplicada_em": "2026-12-06T10:43:00-03:00",
+      "sha256": "82cf1806a23b4880b081537eba1c1df8043a60e65af7be34fea3077a75a560c5"
+    },
+    {
+      "arquivo": "20261206260000_sugestao_de_fk_deixa_de_ser_cascade_cego.sql",
+      "aplicada_em": "2026-12-06T11:13:07-03:00",
+      "sha256": "0d09d7dd2ea8befd6c4c0ac36d744b9754a533b8059335487534fe0f2a90bf81"
+    },
+    {
+      "arquivo": "20261206280000_dlq_de_aprovacao_no_banco.sql",
+      "aplicada_em": "2026-12-08T14:10:40-03:00",
+      "sha256": "9cb8e7c9a785bf40a59506a77115e95dc91cc10b331820ba076062ca1b0bd3d8"
+    },
+    {
+      "arquivo": "20261206290000_stale_alerts_fecha_quando_origem_resolve.sql",
+      "aplicada_em": "2026-12-08T09:28:08-03:00",
+      "sha256": "bf8993893e85ec087d81429cdb367dbe65025ee64d431ab225212b26681b97f3"
+    },
+    {
+      "arquivo": "20261206300000_produtos_espelho_gifts.sql",
+      "aplicada_em": "2026-12-11T19:54:54-03:00",
+      "sha256": "2410bf8443ece3974d445d2f62a41187f9dd1757863d4928e03f72c6f249d25d"
+    },
+    {
+      "arquivo": "20261206310000_produtos_sync_gifts_cron.sql",
+      "aplicada_em": "2026-12-11T19:54:54-03:00",
+      "sha256": "ddb2fcfbf6e4108f4b28db8d093487f370e1e8245ca68e3b3b4b8495bca3774b"
+    },
+    {
+      "arquivo": "20261207010000_supply_pede_pagamento_ao_finance.sql",
+      "aplicada_em": "2026-12-08T10:00:29-03:00",
+      "sha256": "8aa1cdb19f8caaaa97d8aface5231afe600eafb1665fb9db5fd55bc2783262a1"
+    },
+    {
+      "arquivo": "20261207030000_approval_workflows_escrita_por_papel.sql",
+      "aplicada_em": "2026-12-09T02:28:35+00:00",
+      "sha256": "9c95c91038f21255b976b2f2842e0e50beb554b109bbabb2b0f9dd206d140d60"
+    },
+    {
+      "arquivo": "20261207040000_trava_orcamento_no_update.sql",
+      "aplicada_em": "2026-12-09T02:28:35+00:00",
+      "sha256": "11dc83b010a06a986e2343057b44dc865105951c10c1d2dfefd184b4002dc8df"
+    },
+    {
+      "arquivo": "20261207041000_exchange_rates_escrita_admin.sql",
+      "aplicada_em": "2026-12-07T09:14:44+00:00",
+      "sha256": "0a0834d26d20d701ed4386dc2a200c55ee0609ff7d465a75f6c90b0627690cde"
+    },
+    {
+      "arquivo": "20261207220000_alert_subscriptions_aceita_canal_webhook.sql",
+      "aplicada_em": "2026-12-07T09:29:20+00:00",
+      "sha256": "a7d85478e057a5462659ce89ef6105707ab1df7d658e1c15128af9f13552e552"
+    },
+    {
+      "arquivo": "20261207230000_bloqueio_ip_barra_login.sql",
+      "aplicada_em": "2026-12-07T09:48:50+00:00",
+      "sha256": "97cbff9fb9b38160e89d72c80b6d0c2300593a7bcc7e28976f9d12ca2a07c018"
+    },
+    {
+      "arquivo": "20261207240000_saude_banco_admin_executa_snapshot.sql",
+      "aplicada_em": "2026-12-07T10:01:43+00:00",
+      "sha256": "1c56edbbfa0c0d734b8f259f676f7ec54aedc7239d12ad503b9a909443535dda"
+    },
+    {
+      "arquivo": "20261207250000_remove_check_escalation_orfa.sql",
+      "aplicada_em": "2026-12-07T10:19:10+00:00",
+      "sha256": "306976766b5afcde117bf7dd787b2fc973bd4e00d2778082a938aaf0dc1e6c8b"
+    },
+    {
+      "arquivo": "20261207260000_realtime_publica_tabelas_que_o_front_assina.sql",
+      "aplicada_em": "2026-12-07T10:37:38+00:00",
+      "sha256": "307bd6d9d685fefebc8ddaec85ace46b1f7461fa07867e18b256baa40f20be47"
+    },
+    {
+      "arquivo": "20261207270000_user_tenants_escrita_so_is_default.sql",
+      "aplicada_em": "2026-12-07T10:58:10+00:00",
+      "sha256": "f3ba59b22d04fd9e6eb030608210a64c8d3ec90c45b293bc7eda202f94776e80"
+    },
+    {
+      "arquivo": "20261207280000_assinatura_e_logs_sem_escrita_livre.sql",
+      "aplicada_em": "2026-12-07T11:17:53+00:00",
+      "sha256": "b1f18e0845f959ee5a1198db1c8959d1bdf6b687f2c6c0765788244c3b2e3112"
+    },
+    {
+      "arquivo": "20261207290000_numeracao_sequencial_atomica.sql",
+      "aplicada_em": "2026-12-09T02:28:35+00:00",
+      "sha256": "94ce5e78dc643f080966a7c54fb85f3413b8f188f1afc8ae65252f88f5d2c7d6"
+    },
+    {
+      "arquivo": "20261207300000_scan_locks_e_temp_file_gravam_alerta.sql",
+      "aplicada_em": "2026-12-07T11:40:22+00:00",
+      "sha256": "38d194e7817aadd81b01c960627fa8735721a8bc3e6335efd4471b8f837d2412"
+    },
+    {
+      "arquivo": "20261207310000_kpis_pagamentos_exige_papel.sql",
+      "aplicada_em": "2026-12-07T11:54:46+00:00",
+      "sha256": "26ea1a7535163687cc149d7e1606987be3a41b4b1b2b81fecd2620509e8d90cf"
+    },
+    {
+      "arquivo": "20261207320000_record_failed_login_so_o_proprio_email.sql",
+      "aplicada_em": "2026-12-07T12:14:14+00:00",
+      "sha256": "ff294688ab83be55857818a4da0eb2f0045fdba4f4ffd360cdfb61ad9cc2c7f5"
+    },
+    {
+      "arquivo": "20261207330000_dossie_compliance_fornecedor_restrict.sql",
+      "aplicada_em": "2026-12-07T12:27:37+00:00",
+      "sha256": "ba4ad10096a5a4a6db479e7e361b025dd3601b0491d59dce630bf992efe9f92d"
+    },
+    {
+      "arquivo": "20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql",
+      "aplicada_em": "2026-12-07T12:47:39+00:00",
+      "sha256": "b5e8602a11bce39d6d7a085426adab5a1f2e9a2389a3cb5d5e6b9740f9090f67"
+    },
+    {
+      "arquivo": "20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql",
+      "aplicada_em": "2026-12-07T13:01:04+00:00",
+      "sha256": "791139792a217f0ec420765a7a348bf3832b4c9907cbb70e9e389b3f5fdd24a8"
+    },
+    {
+      "arquivo": "20261207360000_qualificacao_historico_com_produtor_e_tenant.sql",
+      "aplicada_em": "2026-12-07T13:14:30+00:00",
+      "sha256": "ac97ff71400cadb2f9332f209623cd4c570c7caa4499e11a8b006991256e906a"
+    },
+    {
+      "arquivo": "20261207370000_indices_redundantes.sql",
+      "aplicada_em": "2026-12-07T13:27:26+00:00",
+      "sha256": "0ce2a1918464ecd6283389d210e29eb1bce7e342dd547c140d296af5214b5124"
+    },
+    {
+      "arquivo": "20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
+      "aplicada_em": "2026-12-08T14:22:01-03:00",
+      "sha256": "7d6f3ba08e0542510767c8d25edc494eaa1388af587bdb742c45d8e74209fa69"
+    },
+    {
+      "arquivo": "20261208190000_politica_explicita_em_toda_fk_sem_cascata_cego.sql",
+      "aplicada_em": "2026-12-08T18:43:35-03:00",
+      "sha256": "59e4773e6bbc3f2618b8472272e06281befd83c418af37db8920c66c0e08e505"
+    },
+    {
+      "arquivo": "20261208200000_valida_fk_e_resolve_tenant_zero.sql",
+      "aplicada_em": "2026-12-08T20:28:00-03:00",
+      "sha256": "54de55b8a03a59d64eaa2bf4293860b5ba3b077d7699065a221269d339a731c5"
+    },
+    {
+      "arquivo": "20261209000000_remove_cron_expiracao_duplicado.sql",
+      "aplicada_em": "2026-12-09T02:28:35+00:00",
+      "sha256": "65c67f5d315aaf5fa1cce399129141be14cd7b2e6a3c872f04d3c0e5b2363b96"
+    },
+    {
+      "arquivo": "20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql",
+      "aplicada_em": "2026-12-09T11:32:47-03:00",
+      "sha256": "17c4c1725d83a9b8f1dfae951738b4e1e8099402a5c1875d15e52390ffa5e3db"
+    },
+    {
+      "arquivo": "20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
+      "aplicada_em": "2026-12-09T10:57:50-03:00",
+      "sha256": "e329efcee246da78aebc85a5741efed61ed5f1c69fa269e57594329b9b0ad793"
+    },
+    {
+      "arquivo": "20261209160000_stale_alerts_um_aberto_por_origem.sql",
+      "aplicada_em": "2026-12-09T12:28:10-03:00",
+      "sha256": "96530ae155a2dc320ecef6f00bfa299cd892b257c4b051ab5dbb0b579c1bb019"
+    },
+    {
+      "arquivo": "20261209170000_registra_no_ledger_o_que_rodou_fora_do_push.sql",
+      "aplicada_em": "2026-12-09T13:53:02-03:00",
+      "sha256": "f34ca31b5358c76fb55fa180449f53111d75f5d59d0da618822c1460491d73e8"
+    },
+    {
+      "arquivo": "20261209180000_alerta_xbz_pago_sem_debito_por_estado.sql",
+      "aplicada_em": "2026-12-09T23:07:46-03:00",
+      "sha256": "676d229dd7b7a7d17d45a81eb72f3a4890badfbef6dd0438dfaafd807d896428"
+    },
+    {
+      "arquivo": "20261209190000_storage_produtos_sem_listagem_anonima.sql",
+      "aplicada_em": "2026-12-09T22:51:11-03:00",
+      "sha256": "5a6a88f5b2379d5c4fd6b296485aaef95ceb4a49f0d1b42487569514d0b8ceb2"
+    },
+    {
+      "arquivo": "20261209200000_corrige_mojibake_sourcing_event_lots.sql",
+      "aplicada_em": "2026-12-13T19:48:14-03:00",
+      "sha256": "e074ab0a89c4b11646036b14ef160c4738765662a7bafe18d3df095efc73b003"
+    },
+    {
+      "arquivo": "20261210000000_remove_tabelas_scaffolding_mortas.sql",
+      "aplicada_em": "2026-12-09T22:57:25-03:00",
+      "sha256": "86e47b51c75c5cabf3993cab6a709a73833764beb83414a12f0b11c706c2d011"
+    },
+    {
+      "arquivo": "20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
+      "aplicada_em": "2026-12-09T22:58:55-03:00",
+      "sha256": "f277150aae583c104a6d8dcf79394b4115b8dd502efeccd3767cc4eb78ada4f3"
+    },
+    {
+      "arquivo": "20261210020500_agenda_expiracao_assinatura_e_remove_scanners_duplicados.sql",
+      "aplicada_em": "2026-12-09T23:38:53-03:00",
+      "sha256": "c15390d4adcd95f5a070a91e3f2efef20e1d642b2c8791a47328462a2bf0949f"
+    },
+    {
+      "arquivo": "20261210140000_remove_has_permission_morta.sql",
+      "aplicada_em": "2026-12-10T07:17:14-03:00",
+      "sha256": "78f2289802ce37dce61c80fe5e1be9e33bf1bee7e6f736d2ebfff8153f2a0756"
+    },
+    {
+      "arquivo": "20261210150000_secdef_revisa_funcoes_alerta_xbz.sql",
+      "aplicada_em": "2026-12-10T20:36:41-03:00",
+      "sha256": "a195090d8927549ec2250bb2fa5ef8289b721fde5d0934d6dccfc787399ed761"
+    },
+    {
+      "arquivo": "20261210200000_pagamento_efetuado_comprovante_fornecedor.sql",
+      "aplicada_em": "2026-12-11T07:42:00-03:00",
+      "sha256": "799de9fb646ddcb5907e62481db6e141d133e614378a7b15e311568402c2c748"
+    },
+    {
+      "arquivo": "20261211160000_promo_eventos.sql",
+      "aplicada_em": "2026-12-11T19:21:24-03:00",
+      "sha256": "def335c7a4bf810cba6a3c981f1a444bb0c29140001008cfa52f3ffd819b8517"
+    },
+    {
+      "arquivo": "20261212140000_singu_inativacao_sem_reupsert.sql",
+      "aplicada_em": "2026-12-12T15:50:56-03:00",
+      "sha256": "358095614598efa9572b4a050019ab8faba908bc1c61a7f2cf116fa924e8c71b"
+    },
+    {
+      "arquivo": "20261212200000_espelho_gifts_tenant_id.sql",
+      "aplicada_em": "2026-12-11T20:16:05-03:00",
+      "sha256": "72053143669c661c8bd5184dd11c2b0083d4278293aadabd67167165e68df6a2"
+    },
+    {
+      "arquivo": "20261212201000_tenant_sem_sessao_e_auditoria.sql",
+      "aplicada_em": "2026-12-11T20:16:17-03:00",
+      "sha256": "125d065ba61d66ba283ab040d7831bd1a95a82f7cdd455b36a365e22aeef0ee2"
+    },
+    {
+      "arquivo": "20261212202000_espelho_gifts_inativacao_catalogo.sql",
+      "aplicada_em": "2026-12-11T20:27:07-03:00",
+      "sha256": "f7cea14476763bdddd31da0437992d2d33056e3d8f432e027dedbcb2e96f277d"
+    },
+    {
+      "arquivo": "20261212210000_fix_espelhos_lote.sql",
+      "aplicada_em": "2026-12-12T08:01:36-03:00",
+      "sha256": "e93a650766e4e63533ed778f58ea58f7e662ce5f90f257873f46d9882f122948"
+    },
+    {
+      "arquivo": "20261212233000_singu_reativa_fornecedor_que_retorna.sql",
+      "aplicada_em": "2026-12-12T10:28:35-03:00",
+      "sha256": "581520bb0950a1d47b8db2e9a71a394ea1f286b3f648ad5bf79f4e58f9f9f804"
+    },
+    {
+      "arquivo": "20261213000000_ledger_remove_cron_expiracao_duplicado.sql",
+      "aplicada_em": "2026-12-11T13:36:46-03:00",
+      "sha256": "7aa06692386f9af991b805c0af432196544f428e627e046808773e2ef0807ced"
+    },
+    {
+      "arquivo": "20261213001000_higiene_fk_e_updated_at.sql",
+      "aplicada_em": "2026-12-12T08:02:07-03:00",
+      "sha256": "16a6ae6cf9cb426727e31ae7608bd488f55cfce06cf43794e538202d5f317202"
+    },
+    {
+      "arquivo": "20261213002000_fill_tenant_sem_coluna_organization_id.sql",
+      "aplicada_em": "2026-12-13T19:48:14-03:00",
+      "sha256": "83c1a7c83d9c97c3602e70ab25ed4bae109b541af58e4549727f1818e16d62cf"
+    },
+    {
+      "arquivo": "20261213140000_cron_watchdog_fase_171b_job_ativo_sem_execucao.sql",
+      "aplicada_em": "2026-12-13T11:45:36-03:00",
+      "sha256": "99542a7304099b39e6f1ea1444e91de6433d264fe2515c6aa9f57a33615199d6"
+    },
+    {
+      "arquivo": "20261213150000_cron_watchdog_171b_dentro_do_laco.sql",
+      "aplicada_em": "2026-12-13T12:40:16-03:00",
+      "sha256": "4060b7e5705b6d56c3fc637501c588df740da4833ba55d6fb111aa0c0fdd8267"
+    },
+    {
+      "arquivo": "20261213170000_cron_watchdog_171b_folga_periodo_1_5.sql",
+      "aplicada_em": "2026-12-13T14:02:38-03:00",
+      "sha256": "56374d8af05bc1aabadf1b013b07344dbc7f467d72b316f28eb62506b3bc7323"
+    },
+    {
+      "arquivo": "20261213180000_compra_emitida_e_origem_solicitacao.sql",
+      "aplicada_em": "2026-12-13T16:18:33-03:00",
+      "sha256": "b25e2a14e571eec8539fe77069a5efcf973a508bf38ca842675f0dfb000c4d89"
+    },
+    {
+      "arquivo": "20261213190000_solicitacao_produto_sku_compra_emitida.sql",
+      "aplicada_em": "2026-12-13T17:08:10-03:00",
+      "sha256": "fe74156de1636866f480243c6f9622adae9fe310060ae1ad4c8105cee081b6b7"
+    },
+    {
+      "arquivo": "20261213220000_espelhos_sem_execute_para_api.sql",
+      "aplicada_em": "2026-12-14T16:48:08-03:00",
+      "sha256": "a3da4a964eb5b4b72ed88cd175f5b8d0817ba3056ab750e4b589f740ee2096fd"
+    },
+    {
+      "arquivo": "20261213250000_cron_watchdog_job_ativo_sem_execucao.sql",
+      "aplicada_em": "2026-12-14T16:48:13-03:00",
+      "sha256": "82fe925b85a0ec7cc500c0183ee22aefdf3c8f2d52c2f8fce0926a6e1f167680"
+    },
+    {
+      "arquivo": "20261213260000_app_role_diretor_assistente.sql",
+      "aplicada_em": "2026-12-14T16:46:30-03:00",
+      "sha256": "ff5a11f23340ef183aee711295f06083360c9ed144e7aee9e5f01d41f89cfd18"
+    },
+    {
+      "arquivo": "20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
+      "aplicada_em": "2026-12-14T17:06:31-03:00",
+      "sha256": "3fd3938f07bc307d508c09b0320c1037f8791f152826a6719f768083b9477067"
+    },
+    {
+      "arquivo": "20261214180000_produto_personalizacoes_fk_acao_explicita.sql",
+      "aplicada_em": "2026-12-14T17:06:31-03:00",
+      "sha256": "96447703ae6b38bc344c49b9e0364508150f3395fef9f2ecdf7b07c7be6fc9b1"
+    },
+    {
+      "arquivo": "20261214190000_scanner_fk_atualiza_e_fecha_alerta_resolvido.sql",
+      "aplicada_em": "2026-12-14T15:35:37-03:00",
+      "sha256": "838968a537305ca0bab0d8ac1ce8e1a21cc868606c3dee69940c12c560bad89c"
+    },
+    {
+      "arquivo": "20261214191000_scanner_higiene_fecha_alerta_de_tabela_consertada.sql",
+      "aplicada_em": "2026-12-14T15:46:22-03:00",
+      "sha256": "1caa6e4437ac2abab2ce8c65721fefaf6fe9be4e838e0b83749b8cac6c9f1f1f"
+    },
+    {
+      "arquivo": "20261214192000_scanner_lenta_um_alerta_por_query.sql",
+      "aplicada_em": "2026-12-14T15:35:55-03:00",
+      "sha256": "83a3143cf5a689b75ff249213abd3db973512117df236f82b87d2c23f8185e15"
+    },
+    {
+      "arquivo": "20261215100000_triagem_ok_libera_parcela_do_fabricado.sql",
+      "aplicada_em": "2026-12-14T23:28:53-03:00",
+      "sha256": "f52cecdccb45f109a76422f66be3f561054c673aa984e7019338088018414299"
+    },
+    {
+      "arquivo": "20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql",
+      "aplicada_em": "2026-12-15T08:34:38-03:00",
+      "sha256": "1a5bcd9c8570619bfda58751dfdf81e742afd133a3f9ef1ee3256f5ada7188ac"
+    },
+    {
+      "arquivo": "20261215120000_outbox_do_kit_e_despachante.sql",
+      "aplicada_em": "2026-12-15T07:19:18-03:00",
+      "sha256": "62c09819a0aacc7bf1f130012a575aaf4ed94472f7eb79affd5b881b25404232"
+    },
+    {
+      "arquivo": "20261215140000_recebe_prazo_prometido_do_champions.sql",
+      "aplicada_em": "2026-12-15T08:17:16-03:00",
+      "sha256": "6454b491b737b9b3b03554df3d8c6fcc8e31dac28121423032cd374535d4e7d9"
+    },
+    {
+      "arquivo": "20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql",
+      "aplicada_em": "2026-12-15T14:29:26-03:00",
+      "sha256": "dcb82de4d18aede457531b5c248cd29e166c4734d12a50a32f76877278495def"
+    },
+    {
+      "arquivo": "20261215180000_compra_emitida_ao_abrir_oc.sql",
+      "aplicada_em": "2026-12-15T15:58:30-03:00",
+      "sha256": "2348fd17df64d7e79dd5ab73af7d07c2dbbd3025170e414d05c89c7a6fbf91d0"
+    },
+    {
+      "arquivo": "20261216090000_cron_comando_estatico_sem_uuid_literal.sql",
+      "aplicada_em": "2026-12-16T09:38:10-03:00",
+      "sha256": "84e5f6b7158748d79d56c15130dba903342e663b1419e02de6b73579e006b01f"
+    },
+    {
+      "arquivo": "20261216100000_revoga_authenticated_registrar_prazo_prometido.sql",
+      "aplicada_em": "2026-12-16T10:08:21-03:00",
+      "sha256": "3c83ca0af5c76bc144bff97156f5a1dc5750fc796bc9e34871984bacc4ce2696"
+    },
+    {
+      "arquivo": "20261216100100_baseline_secdef_aceita_6_funcoes_auditadas.sql",
+      "aplicada_em": "2026-12-16T10:08:21-03:00",
+      "sha256": "488a76668a9e7bb25736b70862cc58e6d05461a00249637167d3eb9d8bf00e68"
+    },
+    {
+      "arquivo": "20261216120000_porta_prazo_aceite_por_fornecedor.sql",
+      "aplicada_em": "2026-12-15T07:32:31-03:00",
+      "sha256": "aa35154c9ac9675f3c06e2b1f7d3a81be6e25868e2b55a94dd2b07f0cd57eb5a"
+    },
+    {
+      "arquivo": "20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
+      "aplicada_em": "2026-12-17T21:41:58-03:00",
+      "sha256": "7c062d2eec4b5c59837acb3782b9e6bd38f47bb6330b827b1eb64db52d5ff212"
+    },
+    {
+      "arquivo": "20261219120000_triagem_ok_recusa_sem_aprovar_oc.sql",
+      "aplicada_em": "2026-12-15T07:19:51-03:00",
+      "sha256": "3ce2e5f35a5252e00d3439b8af02f8a2a6abbaf16df717698f0f517010547d16"
+    },
+    {
+      "arquivo": "20261219130000_comprovante_de_parcela_pendente.sql",
+      "aplicada_em": "2026-12-16T18:02:24-03:00",
+      "sha256": "0b759e1ccdc3e9a62bce01cd7f4cb2594dec29a640e72343269efa2e02954f86"
+    },
+    {
+      "arquivo": "20261220090000_fila_eventos_visivel_para_admin.sql",
+      "aplicada_em": "2026-12-17T04:15:09+00:00",
+      "sha256": "9f3c1cd7d86e5c03990b68d5d91dd6e88d0270fc7458b4ba5583828956e3d564"
+    },
+    {
+      "arquivo": "20261220100000_rls_auth_uid_em_subselect.sql",
+      "aplicada_em": "2026-12-17T04:32:58+00:00",
+      "sha256": "5eabf8c63cf55ade5ea2ea96abcc8f6adc3ad5b6836f386610df9bf6090c7c97"
+    },
+    {
+      "arquivo": "20261220110000_fk_sem_indice_e_comentarios.sql",
+      "aplicada_em": "2026-12-17T04:20:20+00:00",
+      "sha256": "8d049d80c71fb85f3029d164e70005e99cb6991aac95489a5e678b8b1b7a39ab"
+    },
+    {
+      "arquivo": "20261220120000_revoga_anon_em_sequences_do_public.sql",
+      "aplicada_em": "2026-12-17T05:10:42+00:00",
+      "sha256": "a01aee5d4cc9a5cb53165d63a5443c039a07a2f22d2851f359d1c1c7070f61a0"
+    },
+    {
+      "arquivo": "20261220130000_resumo_do_catalogo_de_produtos.sql",
+      "aplicada_em": "2026-12-17T06:39:53+00:00",
+      "sha256": "41d3a74ed79a4cda9298dd01513e64a05bbb3e32bc151fd2d2f395b8bedc1649"
+    },
+    {
+      "arquivo": "20261220140000_anexos_da_solicitacao_visiveis.sql",
+      "aplicada_em": "2026-12-17T06:51:07+00:00",
+      "sha256": "81399d6e778dd98ac27d713e6c27a45b632a0703da71c512758c0678b378d34a"
+    },
+    {
+      "arquivo": "20261220150000_documento_qualificacao_visivel_para_comprador.sql",
+      "aplicada_em": "2026-12-17T07:45:25+00:00",
+      "sha256": "0ec7d1445fc6a9015dd75f8a95d9a34eef5b8906b9062477f2aafa799d2ee8f6"
+    },
+    {
+      "arquivo": "20261220160000_resumo_do_catalogo_com_espelho_gifts.sql",
+      "aplicada_em": "2026-12-17T08:07:20+00:00",
+      "sha256": "386363442a4e3ef2447325024a61afab814675d469d4336da2626540a1845274"
+    },
+    {
+      "arquivo": "20261220170000_requisito_qualificacao_so_aceita_tipo_real.sql",
+      "aplicada_em": "2026-12-17T08:33:23+00:00",
+      "sha256": "a07df2ad48b9c0493508774d327344ff5fd4c2129bd990bb8cbab58487a052b1"
+    },
+    {
+      "arquivo": "20261220180000_fx_convert_volta_ao_front.sql",
+      "aplicada_em": "2026-12-17T08:58:22+00:00",
+      "sha256": "188ba971eb473dcb9408b11fc54989bbf0513a292119387b915f48dca9e5a24d"
+    },
+    {
+      "arquivo": "20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
+      "aplicada_em": "2026-12-17T09:25:33+00:00",
+      "sha256": "6565464f25a621899a3fb4549fd3a5a5c4cc0daa40251d6d22a51bc6bc0779c1"
+    },
+    {
+      "arquivo": "20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
+      "aplicada_em": "2026-12-18T06:01:30-03:00",
+      "sha256": "31c2e8e1b49e048519c131883ba7e4dc7f48ea08f094733a2b0a47628e0318af"
+    },
+    {
+      "arquivo": "20261221100000_promo_tarefas_modelo.sql",
+      "aplicada_em": "2026-12-21T09:58:32-03:00",
+      "sha256": "c03a2205d3318a074b33b241de7a6437c198c34b24e2ca4c89d40351e6114037"
+    },
+    {
+      "arquivo": "20261222120000_promo_tarefas_supply_compras.sql",
+      "aplicada_em": null,
+      "sha256": null
+    }
+  ]
+}
