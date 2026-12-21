@@ -43,5 +43,11 @@
   },
   "include": [
     "src"
+  ],
+  // src/vendor/promo-tarefas e copia literal do kit (conferida por
+  // scripts/check-promo-tarefas.mjs): os testes de la sao do repo origem e
+  // nao compilam aqui. A integracao e tipada pelos arquivos de src que usam o kit.
+  "exclude": [
+    "src/vendor/**/__tests__/**"
   ]
 }

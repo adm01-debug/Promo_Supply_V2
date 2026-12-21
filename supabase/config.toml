@@ -103,3 +103,16 @@ verify_jwt = false
 # Autentica por Bearer de service role + x-sync-cron-key do Vault.
 [functions.sincronizar-produtos-gifts]
 verify_jwt = false
+
+
+# Modulo promo-tarefas (E076): as duas edges autenticam por conta propria e o
+# gateway nao pode exigir JWT. `tarefas-inbox` recebe o evento do barramento
+# assinado com HMAC-SHA256 (x-webhook-signature, segredo
+# PROMO_TAREFAS_WEBHOOK_SECRETS, mesmo desenho do eventos-inbox) e responde
+# 401/500 sozinho; `tarefas-api` e a API HMAC do kit para os sistemas donos.
+# verify_jwt = true derrubaria as duas antes da conferencia da assinatura.
+[functions.tarefas-inbox]
+verify_jwt = false
+
+[functions.tarefas-api]
+verify_jwt = false
