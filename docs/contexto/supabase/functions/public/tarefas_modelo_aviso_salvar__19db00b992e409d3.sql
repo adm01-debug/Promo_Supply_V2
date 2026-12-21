@@ -31,6 +31,7 @@ begin
     insert into public.tarefa_modelos_aviso (sistema, nome, canal, texto, ativo)
     values (v_sistema, v_nome, v_canal, v_texto, v_ativo)
     returning id into v_id;
+    -- Nasce sem aprovação: o robô não pode usá-lo ainda, e a tela diz isso.
     return jsonb_build_object('ok', true, 'id', v_id, 'aprovado', false);
   end if;
 

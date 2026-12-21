@@ -11,6 +11,7 @@ declare
   v_resp   jsonb := '{}'::jsonb;
 begin
   perform pg_advisory_xact_lock(hashtextextended('promo_tarefas:papel_vago:' || p_escopo || ':' || p_papel, 0));
+  -- Vaga cuja tarefa alguém já fechou (cancelou) não segura a próxima.
   update public.tarefa_papeis_vagos pv set fechada_em = now()
    where pv.papel = p_papel and pv.escopo = p_escopo and pv.fechada_em is null
      and exists (select 1 from public.tarefas t where t.id = pv.tarefa_id and t.status in ('done', 'cancelled'));

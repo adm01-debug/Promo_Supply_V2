@@ -40,6 +40,7 @@ begin
       if v_hint is distinct from 'coluna_cheia' then
         raise;
       end if;
+      -- Coluna cheia: o cartão não some nem trava o robô; fica bloqueado esperando vaga.
       update public.tarefas
          set coluna_id = null, status = 'waiting', motivo_espera = 'Bloqueado: coluna cheia', coluna_retida_id = c.id
        where id = t.id;
@@ -67,6 +68,7 @@ begin
                                                 'outbox_id', v_id, 'para', v_dest, 'canal', m.canal));
 
   elsif a->>'acao' = 'atribuir' then
+    -- Trava K2: o vendedor da carteira só muda pelo Singu (singu.carteira.transferida).
     if t.responsavel_origem = 'carteira' then
       return jsonb_build_object('status', 'pulado', 'motivo', 'carteira_trava_k2');
     end if;
@@ -117,6 +119,7 @@ begin
       returning id into v_id;
       return jsonb_build_object('tarefa_id', v_id, 'origem', v_quem->>'origem');
     end if;
+    -- Outro sistema: pede pelo evento tarefa.solicitada (o dono de lá cria pelo inbox dele).
     if to_regprocedure('public.eventos_publicar(text,text,jsonb,jsonb,text,integer)') is null then
       raise exception 'kit de eventos ausente: pedido a % não sai', v_sis using errcode = 'P0001', hint = 'sem_kit_eventos';
     end if;

@@ -28,6 +28,8 @@ begin
     return jsonb_build_object('ok', false, 'error', 'quadro_nao_encontrado');
   end if;
 
+  -- Alterar confere o time ATUAL e o de destino: sem isso, quem manda num quadro
+  -- puxaria para ele o robô de outro time só trocando o `quadro_id`.
   if v_id is not null then
     select q.time_id into v_time_atual
       from public.tarefa_robos r join public.tarefa_quadros q on q.id = r.quadro_id
@@ -63,6 +65,7 @@ begin
         'titulo', 'descricao', 'coluna_id', 'motivo_espera', 'resultado') then
     return jsonb_build_object('ok', false, 'error', 'campo_invalido');
   end if;
+  -- O gatilho `evento` exige a regra e a chave que casam o evento com a tarefa.
   if v_gatilho = 'evento' and (v_evento is null or v_regra is null or v_chave is null) then
     return jsonb_build_object('ok', false, 'error', 'evento_incompleto');
   end if;
@@ -83,11 +86,15 @@ begin
     if not public.tarefas_robo_acao_valida(v_acao) then
       return jsonb_build_object('ok', false, 'error', 'acao_invalida', 'acao', v_acao->>'acao');
     end if;
+    -- "mover" para coluna de outro quadro passa no check da ação (que só olha o
+    -- formato do id) e só quebraria ao rodar, com a tarefa já parada.
     if v_acao->>'acao' = 'mover' and not exists (
          select 1 from public.tarefa_colunas c
           where c.id = (v_acao->>'coluna_id')::uuid and c.quadro_id = v_quadro) then
       return jsonb_build_object('ok', false, 'error', 'coluna_de_outro_quadro');
     end if;
+    -- "avisar" com modelo não aprovado monta um robô que nunca avisa: o motor
+    -- exige modelo aprovado na hora de executar.
     if v_acao->>'acao' = 'avisar' then
       v_modelo := (v_acao->>'modelo_id')::uuid;
       if not exists (select 1 from public.tarefa_modelos_aviso m

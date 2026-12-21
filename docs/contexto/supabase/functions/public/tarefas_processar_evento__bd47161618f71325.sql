@@ -21,11 +21,11 @@ declare
   v_aplicado jsonb;
   v_vagas jsonb := '[]'::jsonb;
   v_vagas_fechadas uuid[] := '{}';
-  rb record;
+  rb record;                                           -- tarefa_robos (criada na seção 8)
   v_robos jsonb := '[]'::jsonb;
   v_exec uuid;
   v_achou boolean;
-  v_fer_id text;
+  v_fer_id text;                                       -- feriados.id no DP V3
   v_fer_data date;
   v_fer_uf text;
   v_fer_cidade text;
@@ -34,6 +34,7 @@ begin
     raise exception 'evento sem evento_id ou tipo' using errcode = '22023';
   end if;
 
+  -- Trava 1: o mesmo evento_id só entra uma vez (repetido = nada a fazer).
   insert into public.tarefa_inbox (evento_id, tipo, origem, dados)
   values (p_evento_id, p_tipo, p_origem, coalesce(p_dados, '{}'::jsonb))
   on conflict (evento_id) do nothing;
@@ -41,21 +42,28 @@ begin
     return jsonb_build_object('repetido', true, 'criadas', '[]'::jsonb, 'concluidas', '[]'::jsonb);
   end if;
 
+  -- Espelho do calendário do DP V3 (DD-89): o mesmo caminho assinado do inbox,
+  -- com a trava 1 acima garantindo que o evento repetido não aplica duas vezes.
   if p_tipo in ('calendario.feriado.criado', 'calendario.feriado.alterado', 'calendario.feriado.removido') then
     if nullif(p_dados->>'data', '') is null then
       raise exception 'calendario_feriado_sem_data' using errcode = '22023';
     end if;
+    -- Chave = id do feriado no DP: `ids.dp_feriado_id` do contrato (o inbox junta
+    -- `ids` em `dados`); `feriado_id` é como o gatilho do DP manda hoje em `dados`.
+    -- Sem id (evento antigo), a chave é a data + abrangência (uf, cidade).
     v_fer_id := coalesce(nullif(btrim(p_dados->>'dp_feriado_id'), ''), nullif(btrim(p_dados->>'feriado_id'), ''));
     v_fer_data := (p_dados->>'data')::date;
     v_fer_uf := nullif(btrim(p_dados->>'uf'), '');
     v_fer_cidade := nullif(btrim(p_dados->>'cidade'), '');
     if p_tipo = 'calendario.feriado.criado' then
+      -- `criado` depois de `removido` do mesmo id reativa (removido_em volta a nulo).
       if v_fer_id is not null then
         update public.tarefa_feriados
            set data = v_fer_data, nome = nullif(p_dados->>'nome', ''), origem = nullif(p_dados->>'origem', ''),
                uf = v_fer_uf, cidade = v_fer_cidade, removido_em = null, atualizado_em = now()
          where dp_feriado_id = v_fer_id;
         if not found then
+          -- Linha antiga (sem id) do mesmo dia e lugar: é este feriado, ganha o id.
           update public.tarefa_feriados
              set dp_feriado_id = v_fer_id, nome = nullif(p_dados->>'nome', ''), origem = nullif(p_dados->>'origem', ''),
                  removido_em = null, atualizado_em = now()
@@ -77,6 +85,9 @@ begin
         do update set nome = excluded.nome, origem = excluded.origem, removido_em = null, atualizado_em = now();
       end if;
     elsif p_tipo = 'calendario.feriado.alterado' then
+      -- `alterado` regrava a linha daquele id (data, nome, origem, uf, cidade) e
+      -- NÃO mexe em `removido_em`: feriado removido segue removido (só `criado`
+      -- reativa). Sem id não há como saber qual linha mudou.
       if v_fer_id is null then
         raise exception 'calendario_feriado_alterado_sem_id' using errcode = '22023';
       end if;
@@ -85,6 +96,9 @@ begin
              uf = v_fer_uf, cidade = v_fer_cidade, atualizado_em = now()
        where dp_feriado_id = v_fer_id;
       if not found then
+        -- Id que o espelho não conhece (evento fora de ordem): a linha antiga
+        -- (sem id) do dia e lugar de destino é este feriado e ganha o id, no
+        -- estado em que está; sem ela, entra uma linha nova.
         update public.tarefa_feriados
            set dp_feriado_id = v_fer_id, nome = nullif(p_dados->>'nome', ''), origem = nullif(p_dados->>'origem', ''),
                atualizado_em = now()
@@ -99,6 +113,9 @@ begin
           set data = excluded.data, nome = excluded.nome, origem = excluded.origem,
               uf = excluded.uf, cidade = excluded.cidade, atualizado_em = now();
       end if;
+      -- O feriado mudou para um dia e lugar onde já havia linha antiga (sem id):
+      -- vale a linha com id; a antiga sai de cena por `removido_em`, nunca apagada.
+      -- Só quando a linha com id está ativa — removida, ela não substitui ninguém.
       update public.tarefa_feriados set removido_em = now(), atualizado_em = now()
        where dp_feriado_id is null and removido_em is null and data = v_fer_data
          and coalesce(lower(btrim(uf)), '') = coalesce(lower(v_fer_uf), '')
@@ -106,12 +123,16 @@ begin
          and exists (select 1 from public.tarefa_feriados f
                       where f.dp_feriado_id = v_fer_id and f.removido_em is null);
     else
+      -- Remoção nunca apaga: marca `removido_em` só no feriado daquele id.
       if v_fer_id is not null then
         update public.tarefa_feriados set removido_em = now(), atualizado_em = now()
          where dp_feriado_id = v_fer_id and removido_em is null;
       end if;
       if v_fer_id is null
          or not exists (select 1 from public.tarefa_feriados f where f.dp_feriado_id = v_fer_id) then
+        -- Id que o espelho não conhece (linha antiga, gravada sem id) ou evento
+        -- antigo sem id: vale a linha sem id do mesmo dia e lugar. Evento sem id
+        -- e sem lugar tira as linhas sem id do dia, como sempre foi.
         update public.tarefa_feriados set removido_em = now(), atualizado_em = now()
          where dp_feriado_id is null and removido_em is null and data = v_fer_data
            and ((v_fer_id is null and v_fer_uf is null and v_fer_cidade is null)
@@ -121,6 +142,8 @@ begin
     end if;
   end if;
 
+  -- Quem é quem (A-08..A-10), pelo mesmo caminho assinado e com a mesma trava 1:
+  -- cargo, chefe e situação do DP; papéis do promo-acessos; dono da carteira do Singu.
   if p_tipo in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') then
     v_aplicado := public.tarefas_aplicar_colaborador(p_tipo, p_dados);
   elsif p_tipo in ('acesso.provisionar', 'acesso.revogar') then
@@ -132,6 +155,8 @@ begin
     v_vagas_fechadas := public.tarefas_fechar_papeis_preenchidos(p_tipo);
   end if;
 
+  -- Pedido de outro sistema (A-20, robô "criar tarefa" de lá): tarefa.solicitada v1.
+  -- O mesmo pedido (sistema_dono + solicitacao_id) vira uma tarefa só, mesmo com outro evento_id.
   if p_tipo = 'tarefa.solicitada' then
     if nullif(btrim(p_dados->>'sistema_destino'), '') is null or nullif(btrim(p_dados->>'titulo'), '') is null
        or nullif(btrim(p_dados->>'solicitacao_id'), '') is null then
@@ -166,12 +191,18 @@ begin
     end if;
   end if;
 
+  -- Criar
   for r in select * from public.regras_tarefa where ativa and evento = p_tipo order by criado_em, id loop
     continue when not public.tarefas_avaliar_condicao(r.condicao, p_dados);
     v_chave := r.id::text || ':' || coalesce(nullif(public.tarefas_preencher_modelo(r.chave_negocio, p_dados), ''), p_evento_id::text);
+    -- Mesmo fato já virou tarefa: nem resolve o responsável (o rodízio não anda à toa).
     continue when exists (select 1 from public.tarefas t where t.chave_idempotencia = v_chave);
+    -- A-08..A-10: fixo, campo, papel, chefe imediato, rodízio, carteira ou fila
+    -- (e a distribuição do quadro, quando a regra manda para a fila).
     v_quem := public.tarefas_resolver_responsavel(r.responsavel, p_dados, r.time_id, r.quadro_id);
     v_resp := nullif(v_quem->>'colaborador_id', '')::uuid;
+    -- Prazo: data pronta no evento vence; senão, SLA da regra em horas úteis
+    -- (RB-005 · DD-89, §0.1). Antes desta linha a tarefa nascia sem prazo e sem SLA.
     v_prazo := case
                  when r.prazo_campo is not null
                    then nullif(public.tarefas_valor(p_dados, r.prazo_campo) #>> '{}', '')::timestamptz
@@ -180,6 +211,9 @@ begin
                  else null
                end;
 
+    -- Trava 2: mesma chave de negócio por regra = mesma tarefa.
+    -- A-05: coluna cheia não perde o fato nem trava o remetente: a tarefa nasce
+    -- fora da coluna (coluna_id nulo, coluna_retida_id = a pedida) e entra em `retidas`.
     v_coluna := r.coluna_id;
     v_retida := null;
     loop
@@ -223,6 +257,7 @@ begin
       select v_id, i->>'item', coalesce((i->>'obrigatorio')::boolean, false), (ord - 1)::int
         from jsonb_array_elements(r.checklist_modelo) with ordinality as t(i, ord);
       v_criadas := v_criadas || v_id;
+      -- Papel vago (A-08): a tarefa fica na fila e o coordenador recebe (uma) "definir responsável".
       if v_quem ? 'papel_vago' then
         v_vagas := v_vagas || jsonb_build_object('tarefa_id', v_id, 'papel', v_quem->>'papel_vago',
           'vaga_tarefa_id', public.tarefas_abrir_papel_vago(v_quem->>'papel_vago', v_quem->>'escopo',
@@ -231,6 +266,7 @@ begin
     end if;
   end loop;
 
+  -- Concluir (trava 3: tarefa já concluída ignora o evento repetido do mesmo fato).
   perform set_config('promo_tarefas.via_evento', 'sim', true);
   for r in select * from public.regras_tarefa where ativa and evento_conclusao = p_tipo loop
     v_chave := nullif(public.tarefas_preencher_modelo(r.chave_negocio, p_dados), '');
@@ -239,6 +275,7 @@ begin
     for v_id in
       update public.tarefas t
          set status = 'done',
+             -- A-06: o fato que fechou a tarefa É o resultado (quem escreveu antes, fica).
              resultado = coalesce(nullif(btrim(t.resultado), ''), 'Concluída pelo evento ' || p_tipo)
        where t.regra_id = r.id
          and t.chave_idempotencia = v_chave
@@ -250,6 +287,10 @@ begin
   end loop;
   perform set_config('promo_tarefas.via_evento', '', true);
 
+  -- Mover por evento (A-22): robô com gatilho 'evento' acha a tarefa aberta da regra
+  -- pela mesma chave de negócio e roda na hora (ex.: credito.decidido move o pedido
+  -- para "Liberado"). O mesmo fato com outro evento_id não roda de novo (chave da
+  -- execução); sem tarefa aberta, fica registrado "nada_a_mover" no resultado.
   for rb in select * from public.tarefa_robos x where x.ativo and x.gatilho = 'evento' and x.evento = p_tipo
              order by x.criado_em, x.id loop
     v_chave := nullif(public.tarefas_preencher_modelo(rb.chave_negocio, p_dados), '');

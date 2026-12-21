@@ -20,6 +20,8 @@ begin
   values (new.id, v_tipo, new.versao, public.tarefas_meu_colaborador_id(),
           jsonb_strip_nulls(jsonb_build_object(
             'status', new.status, 'responsavel_id', new.responsavel_id, 'prazo', new.prazo,
+            -- A-03/A-04/A-06: o histórico do painel mostra a coluna, o motivo da perda,
+            -- o resultado e o cronômetro sem ler outra tabela.
             'coluna_id', new.coluna_id,
             'motivo_cancelamento', case when new.status = 'cancelled' then new.motivo_cancelamento end,
             'resultado', case when new.status = 'done' then new.resultado end,

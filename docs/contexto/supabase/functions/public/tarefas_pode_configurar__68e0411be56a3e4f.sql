@@ -9,8 +9,9 @@ declare
   v_papeis text[];
 begin
   if v_eu is null or p_time_id is null then
-    return false;
+    return false;                                   -- sem login, inativo, vencido ou sem time
   end if;
+  -- Coordenador do time: chefia ao menos uma pessoa lotada nesse departamento.
   if exists (
        select 1
          from public.acesso_usuario u
@@ -18,6 +19,7 @@ begin
           and u.departamento_id = p_time_id) then
     return true;
   end if;
+  -- Papel administrativo, se o dono tiver ligado algum.
   select array(select jsonb_array_elements_text(
            public.tarefas_config('papeis_configuram_regra', '[]'::jsonb)))
     into v_papeis;

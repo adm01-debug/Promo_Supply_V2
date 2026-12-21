@@ -6,8 +6,8 @@ CREATE OR REPLACE FUNCTION public.tarefas_prazo_horas_uteis(p_inicio timestamp w
 AS $function$
 declare
   c_fuso     constant text := 'America/Sao_Paulo';
-  c_abre     constant interval := interval '8 hours';
-  c_fecha    constant interval := interval '18 hours';
+  c_abre     constant interval := interval '8 hours';   -- 08:00
+  c_fecha    constant interval := interval '18 hours';  -- 18:00
   v_local    timestamp;
   v_dia      date;
   v_resta    numeric;
@@ -30,13 +30,13 @@ begin
 
   loop
     v_voltas := v_voltas + 1;
-    if v_voltas > 4000 then
+    if v_voltas > 4000 then                             -- ~11 anos de expediente
       raise exception 'prazo_horas_uteis_longe_demais: % horas', p_horas using errcode = '22023';
     end if;
 
     v_dia := v_local::date;
     if not public.tarefas_eh_dia_util(v_dia) or v_local >= v_dia + c_fecha then
-      v_local := (v_dia + 1) + c_abre;
+      v_local := (v_dia + 1) + c_abre;                  -- próxima abertura
       continue;
     end if;
 

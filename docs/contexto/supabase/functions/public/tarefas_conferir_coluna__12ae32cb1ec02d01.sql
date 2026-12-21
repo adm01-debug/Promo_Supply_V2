@@ -36,7 +36,7 @@ begin
           using errcode = 'P0001', hint = 'coluna_cheia';
       end if;
     end if;
-    new.coluna_retida_id := null;
+    new.coluna_retida_id := null;                  -- o cartão retido entrou numa coluna
   end if;
 
   v_quadro := coalesce(new.quadro_id, c.quadro_id);

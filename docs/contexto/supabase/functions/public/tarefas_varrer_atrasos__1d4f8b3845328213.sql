@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.tarefas_varrer_atrasos(p_agora timestamp with 
 AS $function$
 declare
   c_fuso  constant text := 'America/Sao_Paulo';
-  c_abre  constant interval := interval '8 hours';
+  c_abre  constant interval := interval '8 hours';   -- 08:00
   v_hoje  date;
   v_dia   timestamptz;
   v_chave text;
@@ -22,6 +22,8 @@ begin
   if to_regprocedure('public.eventos_publicar(text,text,jsonb,jsonb,text,integer)') is null then
     return 0;
   end if;
+  -- Ninguem assina tarefa.atrasada: nao publica. Sem isto cada tarefa atrasada
+  -- viraria 1 linha por dia em evento_publicacao_falha (sem_destino).
   if not exists (select 1 from public.evento_destinos d
                   where d.ativo and ('tarefa.atrasada' = any (d.tipos) or '*' = any (d.tipos))) then
     return 0;
@@ -38,15 +40,17 @@ begin
      order by prazo, id
   loop
     v_chave := 'tarefa:' || t.id || ':atraso:' || to_char(v_hoje, 'YYYY-MM-DD');
+    -- Ja publicado hoje: eventos_publicar devolveria o mesmo id; aqui so conta o novo.
     continue when exists (select 1 from public.outbox o where o.tipo = 'tarefa.atrasada' and o.chave_unica = v_chave);
 
     begin
+      -- Primeiro as horas: levanta 22023 se o prazo e longe demais, antes do laco por dia.
       v_horas := round(public.tarefas_horas_uteis_entre(t.prazo, p_agora), 2);
       select count(*) into v_dias
         from generate_series((t.prazo at time zone c_fuso)::date, v_hoje, interval '1 day') as d
        where d::date + c_abre > (t.prazo at time zone c_fuso)
          and public.tarefas_eh_dia_util(d::date);
-      continue when v_dias < 1;
+      continue when v_dias < 1;     -- venceu hoje depois da abertura: conta a partir de amanha
 
       v_id := public.eventos_publicar(
         'tarefa.atrasada', t.sistema,

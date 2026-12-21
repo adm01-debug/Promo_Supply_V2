@@ -11,10 +11,10 @@ begin
     return false;
   end if;
   if p_criado_por_id = v_eu then
-    return true;
+    return true;                                    -- quem criou
   end if;
   return p_responsavel_id is not null and exists (
     select 1 from public.acesso_usuario r
-     where r.colaborador_id = p_responsavel_id and r.chefe_id = v_eu);
+     where r.colaborador_id = p_responsavel_id and r.chefe_id = v_eu);  -- chefe do responsavel
 end;
 $function$

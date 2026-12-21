@@ -41,6 +41,7 @@ begin
   end if;
 
   if t.status in ('done', 'cancelled') then
+    -- Atraso medido aqui, no dono, na regua de horas uteis; o consumidor nao recalcula.
     v_prazo := coalesce(p_prazo_anterior, t.prazo);
     if not isfinite(v_prazo) then
       v_prazo := null;

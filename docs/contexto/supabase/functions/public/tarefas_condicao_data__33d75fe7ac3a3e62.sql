@@ -12,6 +12,6 @@ begin
   end if;
   return null;
 exception when others then
-  return null;
+  return null;                                         -- texto que não é data: a folha não vale
 end;
 $function$

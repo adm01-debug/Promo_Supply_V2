@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "CREATING_PROJECT"
       }
     ],
     "custom_hostname": null,
@@ -44790,9 +44790,13 @@
             {
               "file": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 9
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.registrar_pedido_pagamento",
@@ -48080,8 +48084,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -50958,8 +50967,13 @@
       {
         "args": "p_papel text, p_escopo text, p_sistema_papel text, p_sistema text, p_time_id text, p_evento_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -50973,7 +50987,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "3353e4eea60f8389",
+        "definition_sha": "8079456dd16f9859",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -51021,8 +51035,13 @@
       {
         "args": "p_dia date, p_n integer, p_sentido integer, p_feriados date[]",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_somar_dias_uteis",
@@ -51054,8 +51073,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -51068,7 +51092,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "a47d831ea7fa2e75",
+        "definition_sha": "3df7dad32da36d7b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -51103,7 +51127,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "48e9164e2f7618ae",
+        "definition_sha": "b4a62de4e3a65664",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -51156,8 +51180,13 @@
       {
         "args": "p_tipo text, p_evento_id uuid, p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -51188,8 +51217,13 @@
       {
         "args": "p_evento_id uuid, p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -51220,8 +51254,13 @@
       {
         "args": "p_tipo text, p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -51252,8 +51291,13 @@
       {
         "args": "p_condicao jsonb, p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -51267,7 +51311,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "8850e16764353062",
+        "definition_sha": "9e859367ff41f174",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -51285,8 +51329,13 @@
       {
         "args": "c jsonb, p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_avaliar_condicao"
@@ -51317,8 +51366,13 @@
       {
         "args": "p_valor jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 7
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_avaliar_folha"
@@ -51331,7 +51385,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "683632bcdea09e54",
+        "definition_sha": "b7cc346e2f699a5b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -51349,8 +51403,13 @@
       {
         "args": "p_cond jsonb, p_nivel integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_regra_salvar",
@@ -51382,8 +51441,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -51396,7 +51460,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "36bdc504ef141141",
+        "definition_sha": "40f091adb3295411",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -51414,10 +51478,17 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.tarefas_antes_de_gravar"
+          ],
           "triggers": [
             "public.tarefas.tarefas_conferir_coluna"
           ],
@@ -51428,7 +51499,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "01131de34eacb7ca",
+        "definition_sha": "ad19918830de16ab",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -51446,8 +51517,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -51478,8 +51554,13 @@
       {
         "args": "p_chave text, p_padrao jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 7
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
@@ -51544,8 +51625,13 @@
       {
         "args": "p_data date, p_feriados date[]",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_ajustar_para_janela",
@@ -51581,8 +51667,13 @@
       {
         "args": "p_a date, p_b date, p_feriados date[]",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -51611,8 +51702,13 @@
       {
         "args": "p_colaborador_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_ocupantes",
@@ -51644,8 +51740,13 @@
       {
         "args": "p_data date",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_horas_uteis_entre",
@@ -51678,8 +51779,13 @@
       {
         "args": "p_tipo text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -51710,8 +51816,13 @@
       {
         "args": "p_uf text, p_cidade text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -51740,8 +51851,13 @@
       {
         "args": "p_inicio timestamp with time zone, p_fim timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_publicar_ponte",
@@ -51755,7 +51871,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "247d456c68b6d7ae",
+        "definition_sha": "f85d8468cf4a83da",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -51773,8 +51889,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 19
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_cronometro",
@@ -51885,7 +52006,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b2288f872a661323",
+        "definition_sha": "30b83534646b0583",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -51903,8 +52024,13 @@
       {
         "args": "p_papel text, p_departamento text, p_sistema text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_fechar_papeis_preenchidos",
@@ -51936,8 +52062,13 @@
       {
         "args": "p_regra_id uuid, p_criado_por_id uuid, p_responsavel_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_publicar_ponte",
@@ -51969,8 +52100,13 @@
       {
         "args": "p_acao text, p_responsavel_id uuid, p_criado_por_id uuid, p_time_id text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_pode_na_tarefa"
@@ -51983,7 +52119,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "daf3b091386e4c25",
+        "definition_sha": "7350a4504d9d8b35",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52001,8 +52137,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_modelo_aviso_aprovar"
@@ -52015,7 +52156,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b8c507c2250b2a37",
+        "definition_sha": "937d31b74bd616df",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52033,8 +52174,13 @@
       {
         "args": "p_time_id text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_regra_remover",
@@ -52050,7 +52196,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "76a0601639027f1b",
+        "definition_sha": "a3376bdbd6f3a5f1",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52068,8 +52214,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_modelo_aviso_ligar",
@@ -52083,7 +52234,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "a6c3de2c624a6e87",
+        "definition_sha": "a553b83900e0ac90",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52101,8 +52252,13 @@
       {
         "args": "p_responsavel_id uuid, p_criado_por_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_antes_de_gravar"
@@ -52115,7 +52271,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "ac3a944f7f3efe01",
+        "definition_sha": "137d7935998af01a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52133,8 +52289,13 @@
       {
         "args": "p_acao text, p_tarefa_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 11
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_cronometro",
@@ -52166,8 +52327,13 @@
       {
         "args": "p_acao text, p_caminho text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -52196,8 +52362,13 @@
       {
         "args": "p_quadro_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -52226,8 +52397,13 @@
       {
         "args": "p_inicio timestamp with time zone, p_horas numeric",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
@@ -52244,7 +52420,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "480e458ac3fb52e5",
+        "definition_sha": "07bce2917066d791",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52262,8 +52438,13 @@
       {
         "args": "p_modelo text, p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 11
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -52312,7 +52493,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "95f8fbbedc7f15a9",
+        "definition_sha": "96971a42f0fb8192",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52330,8 +52511,13 @@
       {
         "args": "p_data date, p_feriados date[]",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_ajustar_para_janela"
@@ -52362,8 +52548,13 @@
       {
         "args": "t tarefas, p_status_anterior text, p_prazo_anterior timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_registrar_evento"
@@ -52376,7 +52567,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "59fc44225e977e85",
+        "definition_sha": "489ec48832946ca2",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52394,8 +52585,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -52408,7 +52604,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "22c5d2e1cb186c22",
+        "definition_sha": "8281cfe4d5920edc",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -52468,7 +52664,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "22e30bd399e06d28",
+        "definition_sha": "06b868f159b3500d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52486,8 +52682,13 @@
       {
         "args": "p_resp jsonb, p_dados jsonb, p_time_id text, p_quadro_id uuid, p_base uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 7
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
@@ -52521,8 +52722,13 @@
       {
         "args": "p_resp jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -52555,8 +52761,13 @@
       {
         "args": "p_exec tarefa_robo_execucoes, p_robo tarefa_robos, p_ordem integer, a jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_robo_executar"
@@ -52569,7 +52780,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "738947d72841c793",
+        "definition_sha": "f2ae9550add7574c",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52587,8 +52798,13 @@
       {
         "args": "a jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 11
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_robo_salvar"
@@ -52619,8 +52835,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -52651,8 +52872,13 @@
       {
         "args": "p_robo_id uuid, p_robo_versao integer, p_tarefa_id uuid, p_gatilho text, p_chave text, p_dados jsonb",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -52685,8 +52911,13 @@
       {
         "args": "p_execucao_id uuid, p_agora timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -52700,7 +52931,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "9411685cb9ef15a7",
+        "definition_sha": "121038705a3eac57",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52718,8 +52949,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -52792,7 +53028,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "4e1ee89141844604",
+        "definition_sha": "7d0e6ae616163036",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52810,8 +53046,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -52842,8 +53083,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -52904,8 +53150,13 @@
       {
         "args": "p_limite integer, p_agora timestamp with time zone",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [
             "176:promo-tarefas-robos"
           ],
@@ -52936,8 +53187,13 @@
       {
         "args": "p_chave text, p_membros uuid[], p_criterio text, p_quadro_id uuid, p_time_id text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_resolver_responsavel"
@@ -52968,8 +53224,13 @@
       {
         "args": "p_inicio date, p_n integer, p_feriados date[]",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53088,8 +53349,13 @@
       {
         "args": "p_dados jsonb, p_campo text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.tarefas_avaliar_folha",
@@ -53127,9 +53393,13 @@
             {
               "file": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "175:promo-tarefas-varrer-atrasos"
           ],
@@ -53142,7 +53412,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "cd2c645f48a9cebe",
+        "definition_sha": "9e9c22e3f7048fc2",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -70151,6 +70421,12 @@
         "statements": 5,
         "statements_sha": "28d48cefa04581dd",
         "version": "20261221090000"
+      },
+      {
+        "name": "promo_tarefas_modelo",
+        "statements": 396,
+        "statements_sha": "130b2bc2ca25783e",
+        "version": "20261221100000"
       }
     ],
     "policies": [

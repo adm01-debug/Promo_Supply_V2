@@ -6,6 +6,10 @@ CREATE OR REPLACE FUNCTION public.tarefas_api_atualizar(p_tarefa_id uuid, p_vers
 AS $function$
 declare
   t public.tarefas%rowtype;
+  -- coluna_id (A-05): mover de coluna pela API passa pelas MESMAS travas da tela
+  -- (coluna_cheia, limite_por_pessoa, coluna_incoerente); sem `status` no patch,
+  -- o status é o da coluna de destino.
+  -- motivo_cancelamento (A-04) e resultado (A-06) passam pelas travas do gatilho de fechamento.
   v_permitidos constant text[] := array['status','motivo_espera','prioridade','prazo','lembrar_em','descricao','titulo','posicao','coluna_id',
                                         'motivo_cancelamento','resultado'];
   k text;

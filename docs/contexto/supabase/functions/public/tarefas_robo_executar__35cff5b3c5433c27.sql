@@ -53,6 +53,7 @@ begin
     end loop;
     v_status := 'ok';
   exception when others then
+    -- Tudo o que esta execução fez é desfeito; a tarefa fica como estava antes do robô.
     get stacked diagnostics v_erro = message_text, v_hint = pg_exception_hint, v_codigo = returned_sqlstate;
     select coalesce(jsonb_agg(p || jsonb_build_object('status', 'desfeito')), '[]'::jsonb) into v_passos
       from jsonb_array_elements(v_passos) p;
@@ -86,6 +87,7 @@ begin
     return 'erro';
   end if;
 
+  -- 5ª falha: morta. O coordenador do time recebe a tarefa de tratar (uma por execução).
   v_sla := (public.tarefas_config('robo_parado_sla_horas_uteis', '4'::jsonb) #>> '{}')::numeric;
   v_quem := public.tarefas_resolver_responsavel(
     jsonb_build_object('tipo', 'papel',

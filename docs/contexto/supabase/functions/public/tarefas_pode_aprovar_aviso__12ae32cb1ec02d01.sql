@@ -15,7 +15,7 @@ begin
            public.tarefas_config('papeis_aprovam_aviso', '[]'::jsonb)))
     into v_papeis;
   if array_length(v_papeis, 1) is null then
-    return false;
+    return false;                                   -- o dono ainda não ligou ninguém
   end if;
   return exists (
     select 1 from public.acesso_papeis p

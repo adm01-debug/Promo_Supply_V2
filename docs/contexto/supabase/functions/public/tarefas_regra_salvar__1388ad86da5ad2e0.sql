@@ -19,6 +19,8 @@ begin
   if v_time is null then
     return jsonb_build_object('ok', false, 'error', 'time_obrigatorio');
   end if;
+  -- Alterar regra existente exige poder no time ATUAL dela e no time de destino:
+  -- sem isso um coordenador moveria a regra de outro time para o seu.
   if v_id is not null then
     select r.time_id into v_time_atual from public.regras_tarefa r where r.id = v_id;
     if v_time_atual is null then
@@ -58,6 +60,7 @@ begin
   if v_sla is not null and v_sla <= 0 then
     return jsonb_build_object('ok', false, 'error', 'sla_invalido');
   end if;
+  -- Os dois checks de coerência da tabela, antecipados com nome de erro legível.
   if v_concl = 'por_evento' and v_evento_concl is null then
     return jsonb_build_object('ok', false, 'error', 'evento_conclusao_obrigatorio');
   end if;

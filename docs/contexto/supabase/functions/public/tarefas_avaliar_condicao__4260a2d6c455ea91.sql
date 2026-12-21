@@ -17,7 +17,7 @@ begin
     elsif v_itens ? 'todos' then
       v_itens := v_itens->'todos';
     else
-      v_itens := jsonb_build_array(v_itens);
+      v_itens := jsonb_build_array(v_itens);          -- folha sozinha
     end if;
   end if;
   for i in select * from jsonb_array_elements(v_itens) loop

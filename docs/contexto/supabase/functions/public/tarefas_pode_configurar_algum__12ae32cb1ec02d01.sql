@@ -11,6 +11,7 @@ begin
   if v_eu is null then
     return false;
   end if;
+  -- Coordenador de qualquer time: chefia ao menos uma pessoa lotada em algum.
   if exists (select 1 from public.acesso_usuario u
               where u.chefe_id = v_eu and u.departamento_id is not null) then
     return true;

@@ -5,6 +5,8 @@ CREATE OR REPLACE FUNCTION public.tarefas_conferir_checklist()
  SET search_path TO ''
 AS $function$
 begin
+  -- Conclusão por evento (o fato já aconteceu lá fora) não é barrada: travar aqui
+  -- faria o remetente reenviar para sempre. O checklist vale para quem fecha à mão.
   if coalesce(current_setting('promo_tarefas.via_evento', true), '') = 'sim' then
     return new;
   end if;

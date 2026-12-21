@@ -6,8 +6,8 @@ CREATE OR REPLACE FUNCTION public.tarefas_horas_uteis_entre(p_inicio timestamp w
 AS $function$
 declare
   c_fuso  constant text := 'America/Sao_Paulo';
-  c_abre  constant interval := interval '8 hours';
-  c_fecha constant interval := interval '18 hours';
+  c_abre  constant interval := interval '8 hours';   -- 08:00
+  c_fecha constant interval := interval '18 hours';  -- 18:00
   v_ini   timestamp;
   v_fim   timestamp;
 begin
