@@ -1,5 +1,5 @@
 import type { Solicitacao } from "@/features/solicitacoes";
-import type { Solicitacao as MockSolicitacao } from "@/types/legacyTypes";
+import type { Solicitacao as MockSolicitacao, LegacySolicitacao } from "@/types/legacyTypes";
 import { nullishStr, nullishNum } from "@/lib/dbMapping";
 import { referenciasDaOrigem } from "./origemDaSolicitacao";
 
@@ -62,6 +62,42 @@ export const nomeDoGestor = (
   return nome || GESTOR_SEM_NOME;
 };
 
+/**
+ * Sobra de compra quando o banco ainda nao calculou `quantidade_compra` (linha
+ * anterior a migration `20261221130000`) ou quando a tela recebeu o recorte
+ * sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em
+ * vidro/porcelana, +2% no resto, arredondado para cima (MANUAL P21/P22).
+ */
+export const quantidadeAComprarNaTela = (
+  quantidade: number,
+  grupoMaterial: string | null | undefined,
+): number => {
+  const material = (grupoMaterial ?? '').toLowerCase();
+  const fator = material.includes('vidro') || material.includes('porcelana') ? 1.03 : 1.02;
+  return Math.ceil(quantidade * fator);
+};
+
+/**
+ * Grupo de producao do banco (`solicitacoes.grupo_producao`) para o rotulo da
+ * tela. Sem grupo (linha antiga ou origem que nao manda, Champions RB-053),
+ * cai no que o `tipo` dizia antes: material = pronta-entrega liso, servico =
+ * fabricado liso, o resto fabricado personalizado.
+ */
+export const tipoLegadoDoGrupo = (
+  grupoProducao: string | null | undefined,
+  tipo: string | null | undefined,
+): LegacySolicitacao['tipo'] => {
+  switch (grupoProducao) {
+    case 'pronta_entrega_liso': return 'PE_LISO';
+    case 'fabricado_liso': return 'FAB_LISO';
+    case 'fabricado_personalizado': return 'FAB_PERSONALIZADO';
+    case 'gravacao_externa': return 'GRAVACAO_EXTERNA';
+    default:
+      break;
+  }
+  return tipo === 'material' ? 'PE_LISO' : tipo === 'servico' ? 'FAB_LISO' : 'FAB_PERSONALIZADO';
+};
+
 // Adapt DB solicitacao to legacy format for components.
 // Nullable DB columns (`departamento`, `data_necessidade`, `valor_estimado`)
 // are funnelled through `nullishStr` / `nullishNum` so `null` cleanly becomes
@@ -80,8 +116,10 @@ export const adaptToLegacyFormat = (
   empresa: nullishStr(sol.departamento, 'Empresa'),
   produto: sol.titulo,
   quantidade: sol.quantidade,
-  quantidadeReal: Math.ceil(sol.quantidade * 1.02),
-  tipo: sol.tipo === 'material' ? 'PE_LISO' : sol.tipo === 'servico' ? 'FAB_LISO' : 'FAB_PERSONALIZADO',
+  // A quantidade a comprar vem calculada do banco (trigger), com a sobra de +3%
+  // em vidro/porcelana. Sem ela, cai na mesma conta feita aqui.
+  quantidadeReal: sol.quantidade_compra ?? quantidadeAComprarNaTela(sol.quantidade, sol.grupo_material),
+  tipo: tipoLegadoDoGrupo(sol.grupo_producao, sol.tipo),
   status: mapDbStatusToLegacy(sol.status),
   // QA-102: `prioridade` e `tenantId` sobem crus para o filtro avancado poder
   // comparar o que o painel coleta (prioridades, empresas) com a linha real.

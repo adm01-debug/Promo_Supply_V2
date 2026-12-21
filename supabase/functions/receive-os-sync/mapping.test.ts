@@ -309,3 +309,44 @@ Deno.test("gifts_item_id fora do formato uuid nao vira lixo nas observacoes", ()
   const d = buildSolicitacaoDraft(payload({ gifts_item_id: "abc" }), opts);
   assertEquals(d.observacoes.includes("item Gifts:"), false);
 });
+
+// --- Grupo de producao e grupo de material (RB-069 / RB-070) -----------------
+// Antes destes campos, toda solicitacao nascia `tipo = 'material'` e a tela
+// mostrava "PE LISO" para qualquer item -- inclusive fabricado personalizado e
+// gravacao externa. O grupo tambem decide a sobra: vidro/porcelana +3%.
+
+Deno.test("grupo de producao do payload vai para a coluna, em snake_case", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ grupo_producao: "Fabricado Personalizado" }),
+    opts,
+  );
+  assertEquals(d.grupo_producao, "fabricado_personalizado");
+  assertEquals(toInsertRow(d).grupo_producao, "fabricado_personalizado");
+});
+
+Deno.test("os quatro grupos do MANUAL sao aceitos na forma do banco", () => {
+  for (const grupo of ["pronta_entrega_liso", "fabricado_liso", "fabricado_personalizado", "gravacao_externa"]) {
+    assertEquals(buildSolicitacaoDraft(payload({ grupo_producao: grupo }), opts).grupo_producao, grupo);
+  }
+});
+
+Deno.test("gravacao externa e reconhecida com acento e caixa alta", () => {
+  const d = buildSolicitacaoDraft(payload({ grupo_producao: "GRAVAÇÃO EXTERNA" }), opts);
+  assertEquals(d.grupo_producao, "gravacao_externa");
+});
+
+Deno.test("grupo desconhecido vira null: grupo errado nao pode decidir caminho de producao", () => {
+  const d = buildSolicitacaoDraft(payload({ grupo_producao: "importado" }), opts);
+  assertEquals(d.grupo_producao, null);
+});
+
+Deno.test("payload sem grupo (Champions de hoje) nasce null, sem quebrar a entrega", () => {
+  const d = buildSolicitacaoDraft(payload({ source: "promo_champions" }), opts);
+  assertEquals(d.grupo_producao, null);
+  assertEquals(d.grupo_material, null);
+});
+
+Deno.test("grupo de material vai em minusculo: vidro e Porcelana decidem o +3%", () => {
+  assertEquals(buildSolicitacaoDraft(payload({ grupo_material: "Vidro" }), opts).grupo_material, "vidro");
+  assertEquals(buildSolicitacaoDraft(payload({ grupo_material: "Porcelana" }), opts).grupo_material, "porcelana");
+});

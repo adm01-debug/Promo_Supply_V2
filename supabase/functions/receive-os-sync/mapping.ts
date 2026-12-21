@@ -69,6 +69,19 @@ export interface OsPayload {
    * manda. Ausente = origem antiga, que so manda `tecnica`.
    */
   personalizacoes?: unknown;
+  /**
+   * Grupo de producao do item (MANUAL P18: pronta-entrega liso, fabricado liso,
+   * fabricado personalizado, gravacao externa). O Champions ainda nao manda
+   * (RB-053); quando mandar, a solicitacao nasce com o grupo certo em vez de
+   * aparecer como pronta-entrega liso na tela de compras.
+   */
+  grupo_producao?: unknown;
+  /**
+   * Grupo de material do catalogo do Gifts (vidro, porcelana, madeira, metais,
+   * tecidos, plastico flexivel/rigido). Decide a sobra de +3% em vidro e
+   * porcelana; ausente, a sobra e +2%.
+   */
+  grupo_material?: unknown;
 }
 
 export interface OsEventBody {
@@ -199,6 +212,40 @@ function resumoPersonalizacao(payload: OsPayload): string | null {
 }
 
 
+/**
+ * Os quatro caminhos de producao do MANUAL P18. Mesmos valores do CHECK de
+ * `solicitacoes.grupo_producao` na migration `20261221130000`.
+ */
+export const GRUPOS_PRODUCAO = [
+  "pronta_entrega_liso",
+  "fabricado_liso",
+  "fabricado_personalizado",
+  "gravacao_externa",
+] as const;
+
+export type GrupoProducao = (typeof GRUPOS_PRODUCAO)[number];
+
+/**
+ * Aceita o valor do payload em qualquer caixa/acento e sinônimos que as origens
+ * usam ("Fabricado Personalizado", "pronta entrega", "gravação externa").
+ * Desconhecido vira null: grupo errado e' pior que grupo ausente, porque a tela
+ * de compras decide o caminho de producao por ele.
+ */
+export function normalizarGrupoProducao(valor: unknown): GrupoProducao | null {
+  const bruto = text(valor, 80)
+    ?.toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+  if (!bruto) return null;
+  if (bruto.includes("externa")) return "gravacao_externa";
+  if (bruto.includes("personaliza")) return "fabricado_personalizado";
+  if (bruto.includes("pronta") || bruto.includes("entrega")) return "pronta_entrega_liso";
+  if (bruto.includes("fabricado")) return "fabricado_liso";
+  return null;
+}
+
 export interface SolicitacaoDraft {
   /** null = o trigger trg_assign_numero_solicitacao gera dentro do INSERT. */
   numero: string | null;
@@ -227,6 +274,10 @@ export interface SolicitacaoDraft {
   champions_item_id: string | null;
   /** SKU do Promo Gifts vindo em `payload.produto_sku`; null quando nao veio. */
   produto_sku: string | null;
+  /** null quando a origem nao manda o grupo (Champions hoje, RB-053). */
+  grupo_producao: GrupoProducao | null;
+  /** null quando a origem nao manda o grupo de material do catalogo. */
+  grupo_material: string | null;
 }
 
 export class OsPayloadError extends Error {
@@ -277,6 +328,8 @@ export function buildSolicitacaoDraft(
   const documento = origem === "promo_champions" ? "pedido" : "OS";
   const personalizacao = resumoPersonalizacao(payload);
   const giftsItemId = uuidOuNull(payload.gifts_item_id);
+  const grupoProducao = normalizarGrupoProducao(payload.grupo_producao);
+  const grupoMaterial = text(payload.grupo_material, 80)?.toLowerCase() ?? null;
 
   const descricaoPartes = [
     `Solicitacao gerada pelo ${documento} ${osNumber} no ${rotuloOrigem}.`,
@@ -321,6 +374,8 @@ export function buildSolicitacaoDraft(
     champions_pedido_id: origem === "promo_champions" ? uuidOuNull(payload.champions_pedido_id) : null,
     champions_item_id: origem === "promo_champions" ? uuidOuNull(payload.champions_item_id) : null,
     produto_sku: sku,
+    grupo_producao: grupoProducao,
+    grupo_material: grupoMaterial,
   };
 }
 /** Linha pronta para `.insert()`; o Record evita cast no handler. */

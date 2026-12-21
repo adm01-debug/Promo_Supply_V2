@@ -7,7 +7,7 @@ export const solicitacaoSchema = z.object({
   produto: z.string().min(2, "O nome do produto deve ter pelo menos 2 caracteres").max(200, "Nome do produto muito longo"),
   categoriaId: z.string().min(1, "Selecione a categoria"),
   quantidade: z.number().int().positive("A quantidade deve ser maior que zero"),
-  tipo: z.enum(['PE_LISO', 'FAB_LISO', 'FAB_PERSONALIZADO']),
+  tipo: z.enum(['PE_LISO', 'FAB_LISO', 'FAB_PERSONALIZADO', 'GRAVACAO_EXTERNA']),
   prazoEntrega: z.string().min(1, "Informe o prazo de entrega").refine((val) => {
     const date = parseDateValue(val);
     const today = new Date();
