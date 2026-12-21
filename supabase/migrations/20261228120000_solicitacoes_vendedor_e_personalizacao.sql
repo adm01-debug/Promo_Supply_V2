@@ -59,3 +59,54 @@ $$;
 CREATE INDEX IF NOT EXISTS idx_solicitacoes_vendedor_email
   ON public.solicitacoes (vendedor_email)
   WHERE vendedor_email IS NOT NULL;
+
+-- Prova final (AGENTS.md): a migration so termina bem quando as tres colunas,
+-- as duas constraints e o indice existem de fato.
+DO $$
+DECLARE
+  faltando text[] := ARRAY[]::text[];
+  coluna text;
+BEGIN
+  FOREACH coluna IN ARRAY ARRAY['vendedor_nome', 'vendedor_email', 'personalizacao'] LOOP
+    IF NOT EXISTS (
+      SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public'
+         AND table_name = 'solicitacoes'
+         AND column_name = coluna
+    ) THEN
+      faltando := array_append(faltando, format('coluna %s', coluna));
+    END IF;
+  END LOOP;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+     WHERE conname = 'solicitacoes_vendedor_email_formato'
+       AND conrelid = 'public.solicitacoes'::regclass
+  ) THEN
+    faltando := array_append(faltando, 'constraint solicitacoes_vendedor_email_formato');
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_constraint
+     WHERE conname = 'solicitacoes_personalizacao_objeto'
+       AND conrelid = 'public.solicitacoes'::regclass
+  ) THEN
+    faltando := array_append(faltando, 'constraint solicitacoes_personalizacao_objeto');
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_class c
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+     WHERE n.nspname = 'public'
+       AND c.relname = 'idx_solicitacoes_vendedor_email'
+       AND c.relkind = 'i'
+  ) THEN
+    faltando := array_append(faltando, 'indice idx_solicitacoes_vendedor_email');
+  END IF;
+
+  IF array_length(faltando, 1) IS NOT NULL THEN
+    RAISE EXCEPTION 'migration 20261228120000 incompleta: falta %',
+      array_to_string(faltando, ', ');
+  END IF;
+END
+$$;

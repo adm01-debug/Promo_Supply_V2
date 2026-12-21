@@ -303,6 +303,23 @@ export function chaveIdempotencia(payload: OsPayload): string {
   return osId;
 }
 
+/**
+ * Nome do vendedor a partir do perfil do Supply. `handle_new_user()` preenche
+ * `full_name` com o e-mail quando o cadastro nasce sem nome; e-mail nao e nome
+ * de vendedor, entao esse valor conta como ausente e o `display_name` assume.
+ */
+export function nomeDoPerfil(
+  fullName: unknown,
+  displayName: unknown,
+  email: string | null | undefined,
+): string | null {
+  const completo = text(fullName, 200);
+  const exibicao = text(displayName, 200);
+  const alvo = (email ?? "").trim().toLowerCase();
+  const completoUtil = completo && completo.toLowerCase() !== alvo ? completo : null;
+  return completoUtil ?? exibicao ?? null;
+}
+
 export interface SolicitacaoDraft {
   /** null = o trigger trg_assign_numero_solicitacao gera dentro do INSERT. */
   numero: string | null;
