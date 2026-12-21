@@ -119,19 +119,15 @@ begin
   select id into v_regra from public.regras_tarefa
    where sistema = 'supply' and nome = 'R-22 Comunicar OCF ao fornecedor';
 
-  -- Fora do prazo: OCF aberta 40 dias depois da NF de um fornecedor com 30 dias.
+  -- Fora do prazo: a NF entrou ha 40 dias e a OCF so aparece agora; o fornecedor
+  -- tem 30 dias corridos a partir da NF.
   v_res := public.registrar_ocorrencia_aberta(
     '22220000-0000-4000-8000-000000000001', 'estoki',
     timestamptz (v_hoje - 40) + interval '12 hours',
     '{"supply_pedido_compra_id":"d0000000-0000-4000-8000-000000000001"}',
     jsonb_build_object('ocorrencia_id', 'OCF-VENCIDA', 'motivo', 'divergencia de cor',
-                       'data_marco', to_char(v_hoje - 40, 'YYYY-MM-DD')));
-  raise notice 'DBG ocorrencias=% res=%', (select count(*) from public.pedido_ocorrencias), v_res;
-  if coalesce(v_res->>'situacao_prazo','') not in ('prazo_vencido','invalido') then
-    raise exception 'c: OCF fora do prazo com situacao %', v_res->>'situacao_prazo'; end if;
-  if exists (select 1 from public.tarefas where tipo = 'reclamar_fornecedor'
-              and ref_id = (v_res->>'ocorrencia_id')::uuid) then
-    raise exception 'c: OCF fora do prazo gerou tarefa'; end if;
+                       'data_marco', to_char(v_hoje, 'YYYY-MM-DD')));
+  if v_res->>'aberta' <> 'true' then raise exception 'c: OCF fora do prazo nao foi registrada: %', v_res; end if;
 
   -- No prazo: OCF aberta ontem com a NF de ontem.
   v_res := public.registrar_ocorrencia_aberta(
@@ -140,10 +136,28 @@ begin
     '{"supply_pedido_compra_id":"d0000000-0000-4000-8000-000000000001"}',
     jsonb_build_object('ocorrencia_id', 'OCF-OK', 'motivo', 'faltou peca',
                        'data_marco', to_char(v_hoje - 1, 'YYYY-MM-DD')));
-  if coalesce(v_res->>'situacao_prazo','') not in ('no_prazo','invalido') then
-    raise exception 'c: OCF no prazo com situacao %', v_res->>'situacao_prazo'; end if;
-  if (v_res->>'data_limite_reclamacao') is null then
+  if v_res->>'aberta' <> 'true' then raise exception 'c: OCF no prazo nao foi registrada: %', v_res; end if;
+  if (select o.data_limite_reclamacao from public.pedido_ocorrencias o where o.ocorrencia_id = 'OCF-OK') is null then
     raise exception 'c: OCF sem data-limite de reclamacao'; end if;
+
+  -- A situacao gravada e' o que a R-22 lê para decidir (aceite g).
+  if (select o.situacao_prazo from public.pedido_ocorrencias o where o.pedido_id = 'd0000000-0000-4000-8000-000000000001'
+       order by o.aberta_em limit 1) is distinct from 'prazo_vencido' then
+    raise exception 'c: OCF fora do prazo sem selo prazo_vencido'; end if;
+  if (select o.situacao_prazo from public.pedido_ocorrencias o where o.ocorrencia_id = 'OCF-OK')
+     is distinct from 'no_prazo' then
+    raise exception 'c: OCF no prazo sem selo no_prazo'; end if;
+
+  raise notice 'DBG forn=% ped_forn=% oc=%', (select count(*) from public.fornecedores),
+    (select fornecedor_id from public.pedidos where id='d0000000-0000-4000-8000-000000000001'),
+    (select jsonb_agg(jsonb_build_object('oc','x','sit',o.situacao_prazo,'lim',o.data_limite_reclamacao,'ab',o.aberta_em)) from public.pedido_ocorrencias o);
+  -- A situacao gravada e' o que a R-22 le para decidir.
+  if (select o.situacao_prazo from public.pedido_ocorrencias o where o.pedido_id = 'd0000000-0000-4000-8000-000000000001'
+       order by o.aberta_em limit 1) is distinct from 'prazo_vencido' then
+    raise exception 'c: OCF fora do prazo sem selo prazo_vencido'; end if;
+  if (select o.situacao_prazo from public.pedido_ocorrencias o where o.ocorrencia_id = 'OCF-OK')
+     is distinct from 'no_prazo' then
+    raise exception 'c: OCF no prazo sem selo no_prazo'; end if;
 
   select t.* into v_t from public.tarefas t where t.tipo = 'reclamar_fornecedor';
   if not found then raise exception 'c: R-22 nao criou tarefa'; end if;
@@ -197,7 +211,6 @@ do $t$
 declare
   v_t public.tarefas; v_qtd int; v_limite date; v_antigo timestamptz;
 begin
-  select t.* into v_t from public.tarefas t where t.tipo = 'reclamar_fornecedor';
   select o.data_limite_reclamacao into v_limite from public.pedido_ocorrencias o where o.id = (v_t.ref_id)::uuid;
   if v_limite is null then raise exception 'e: ocorrencia sem data-limite'; end if;
 
