@@ -518,6 +518,8 @@ Deno.serve(async (req) => {
     const mensagem = err instanceof Error ? err.message : String(err);
     log.error("sincronizacao falhou", { error: mensagem });
     await recordCronHeartbeat(supabase, JOB_CRON, mensagem);
-    return json({ error: "Sincronizacao falhou", detalhe: mensagem }, 500, cors);
+    // `mensagem` ja foi para o log, o batimento e o heartbeat; devolve-la no corpo
+    // expoe SQL/host interno a quem chamou a edge (CodeQL #36).
+    return json({ error: "Sincronizacao falhou" }, 500, cors);
   }
 });

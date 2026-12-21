@@ -85,4 +85,32 @@ describe("cron que chama edge grava batimento em cron_heartbeats", () => {
     expect(fonte).toContain("if (isCron) await recordCronHeartbeat(admin, JOB_CRON, message)");
     expect(fonte).toMatch(/if \(isCron\) \{[\s\S]{0,400}recordCronHeartbeat\(admin, JOB_CRON/);
   });
+
+  /**
+   * CodeQL js/stack-trace-exposure (#28, #29, #30, #35 e #36): a mensagem de
+   * excecao crua de uma edge carrega SQL, nome de tabela, host e URL de servico
+   * interno. Ela vai para o log, o batimento e a trilha -- nunca para o corpo da
+   * resposta de 500.
+   */
+  it("edge de sincronizacao nao devolve a mensagem crua da excecao", () => {
+    for (const edge of ["sincronizar-produtos-gifts", "sincronizar-cadastros-singu"]) {
+      const fonte = ler(`supabase/functions/${edge}/index.ts`);
+      expect(fonte).not.toContain("detalhe: mensagem");
+      expect(fonte).toContain('return json({ error: "Sincronizacao falhou" }, 500, cors);');
+    }
+  });
+
+  it("edge de diagnostico devolve erro fixo no 500", () => {
+    // system-simulation monta a mensagem numa constante antes do JSON.
+    expect(ler("supabase/functions/system-simulation/index.ts")).toContain(
+      'const mensagemPublica = "Simulacao falhou; detalhe no log do servidor."',
+    );
+    for (const [edge, mensagem] of [
+      ["run-audit", "Auditoria falhou; detalhe no log do servidor."],
+      ["external-db-bridge", "Internal server error"],
+    ]) {
+      const fonte = ler(`supabase/functions/${edge}/index.ts`);
+      expect(fonte).toContain(`JSON.stringify({ error: "${mensagem}" })`);
+    }
+  });
 });

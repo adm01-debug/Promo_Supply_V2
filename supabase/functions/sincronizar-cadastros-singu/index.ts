@@ -733,6 +733,8 @@ Deno.serve(async (req) => {
       if (erroAuditoria) log.warn("nao foi possivel gravar a falha em audit_logs", { error: erroAuditoria });
     }
 
-    return json({ error: "Sincronizacao falhou", detalhe: mensagem }, 500, cors);
+    // `mensagem` ja foi para o log, o batimento, o heartbeat e a trilha; devolve-la
+    // no corpo expoe SQL/host interno a quem chamou a edge (CodeQL #35).
+    return json({ error: "Sincronizacao falhou" }, 500, cors);
   }
 });
