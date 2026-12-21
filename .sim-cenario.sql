@@ -1,6 +1,6 @@
 insert into public.fornecedores(id, razao_social, cnpj, tipo, singu_company_id, prazo_reclamacao_dias, marco_inicial, prazo_em_dias_uteis) values
  ('11111111-1111-1111-1111-111111111111','Fornecedor LTP','00000000000191','fornecedor','22222222-2222-2222-2222-222222222222',30,'retirada',false),
- ('33333333-3333-3333-3333-333333333333','Gravadora SPOT','00000000000272','local','44444444-4444-4444-4444-444444444444',7,'recebimento',true)
+ ('33333333-3333-3333-3333-333333333333','Gravadora SPOT','00000000000272','local','44444444-4444-4444-4444-444444444444',7,'nf',true)
 on conflict (id) do nothing;
 insert into public.solicitacoes(id, numero, quantidade, origem_sistema, champions_pedido_id, champions_item_id, produto_sku) values
  ('55555555-5555-5555-5555-555555555555','SOL-1',10,'champions','66666666-6666-6666-6666-666666666666','77777777-7777-7777-7777-777777777777','SKU-1')

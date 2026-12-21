@@ -1532,7 +1532,7 @@ begin
   end if;
 
   for t in
-    select x.id, x.prazo
+    select x.id, x.prazo, x.ref_id
       from public.tarefas x
      where x.sistema = 'supply'
        and x.tipo = 'reclamar_fornecedor'
