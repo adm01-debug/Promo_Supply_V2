@@ -154,6 +154,30 @@ describe('pedidos por status (OrdersV1)', () => {
     expect(edge).not.toMatch(/Promise\.all\(\s*SPOT_ORDER_STATUSES/);
   });
 
+  it('nao pre-valida a sessao com ValidateSession a cada ciclo', () => {
+    // Medido em prod 2026-12-21: ValidateSession respondia 0 para um token que
+    // a chamada seguinte aceitava, cada reautenticacao abria sessao nova na
+    // SPOT (34 em 19/12) e a rajada fazia a seguinte voltar sem token e cair
+    // para erro 22. A sessao passa a ser validada pela propria chamada: o
+    // erro 22 e' o sinal de sessao morta, tratado no callSpot.
+    const edge = readFileSync(resolve(__dirname, '../../../supabase/functions/spot-api/index.ts'), 'utf8');
+    expect(edge).not.toContain('/ValidateSession?token=');
+    expect(edge).not.toMatch(/validateSession\s*\(/);
+    // Token em cache dentro da validade e' usado sem ida extra na SPOT.
+    expect(edge).toMatch(/if \(cached && age < SESSION_TTL_MS\) return cached;/);
+  });
+
+  it('so troca a sessao quando o mesmo token falha duas vezes seguidas', () => {
+    const edge = readFileSync(resolve(__dirname, '../../../supabase/functions/spot-api/index.ts'), 'utf8');
+    expect(edge).toContain('if (authFailures >= 2) {');
+    expect(edge).toContain('token = await getToken(db, logger, true);');
+  });
+
+  it('sem Token novo da SPOT, segue com a sessao em cache', () => {
+    const edge = readFileSync(resolve(__dirname, '../../../supabase/functions/spot-api/index.ts'), 'utf8');
+    expect(edge).toContain('API SPOT nao devolveu token novo');
+  });
+
   it('le a data no formato dia/mes/ano da SPOT', () => {
     expect(parseSpotDate('13/3/2026')).toBe('2026-03-13');
     expect(parseSpotDate('6/3/2026')).toBe('2026-03-06');
