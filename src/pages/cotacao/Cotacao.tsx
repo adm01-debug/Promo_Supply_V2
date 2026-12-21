@@ -1,4 +1,4 @@
-﻿import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { 
   Package, 
   RefreshCw, 
@@ -14,7 +14,8 @@ import {
   ArrowRight,
   TrendingUp,
   Filter,
-  AlertTriangle
+  AlertTriangle,
+  MessageCircle
 } from "lucide-react";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -55,6 +56,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn, formatCurrency } from "@/lib/utils";
 import { dispararFollowUpManual, podeDispararFollowUp } from "./followUpManual";
 import { OnboardingTour, useOnboardingTour, cotacaoTourSteps } from "@/components/onboarding/OnboardingTour";
+import { TransmissaoCotacaoDialog } from "@/components/compras/TransmissaoCotacaoDialog";
+import { montarMensagemCotacao, type DemandaParaCotacao } from "./transmissaoFornecedor";
+import { buildZappConversaUrl } from "@/lib/zappWeb";
 
 export interface ResumoFollowUpCotacao {
   ultimoFollowUpEm: string | null;
@@ -105,6 +109,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   const [buscaStatus, setBuscaStatus] = useState<'idle' | 'searching' | 'done'>('idle');
   const [cotacoesAPI, setCotacoesAPI] = useState<CotacaoAPI[]>([]);
   const [showManualModal, setShowManualModal] = useState(false);
+  const [showTransmissao, setShowTransmissao] = useState(false);
   const [fornecedorSelecionado, setFornecedorSelecionado] = useState<string | null>(null);
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [enviandoFollowUp, setEnviandoFollowUp] = useState(false);
@@ -200,6 +205,39 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
     );
   }, [cotacoes, fornecedorSelecionado, solicitacao?.status, pedidosPorCotacao, verificandoPedidos, erroPedidos]);
 
+  // RB-073: a mensagem de cotacao precisa do item como texto, porque a
+  // solicitacao guarda produto/observacoes dentro de descricao
+  // ("Produto: X.\nQuantidade: N.\nObservacoes da OS: ...").
+  const idsDosFornecedoresQueCotaram = useMemo(() => new Set(cotacoes.map(c => c.fornecedor_id)), [cotacoes]);
+
+  const demandaDaCotacao = useMemo<DemandaParaCotacao>(() => {
+    const descricao = String(solicitacao?.descricao ?? "");
+    const produtoDescrito = descricao.match(/Produto:\s*(.+)/i)?.[1]?.trim();
+    const observacoesDescritas = descricao.match(/Observa[^:]*:\s*([\s\S]+)/i)?.[1]?.replace(/\s+/g, " ").trim();
+    return {
+      numeroSolicitacao: solicitacao?.numero ?? null,
+      produto: produtoDescrito || String(solicitacao?.titulo ?? ""),
+      quantidade: solicitacao?.quantidade ?? null,
+      unidade: solicitacao?.unidade ?? null,
+      observacoes: observacoesDescritas || null,
+    };
+  }, [solicitacao]);
+
+  // Fornecedor sem telefone no espelho do Singu nao tem como receber a cotacao
+  // pelo Zapp: avisa em vez de abrir conversa vazia.
+  const pedirCotacaoNoZapp = useCallback((fornecedorId: string) => {
+    const fornecedor = fornecedores.find(f => f.id === fornecedorId);
+    if (!fornecedor) return;
+    const url = buildZappConversaUrl(fornecedor.telefone, {
+      ref: `fornecedor:${fornecedor.id}`,
+      texto: montarMensagemCotacao("disponibilidade", demandaDaCotacao, {}, fornecedor.nome_fantasia || fornecedor.razao_social),
+    });
+    if (!url) {
+      toast.error(`${fornecedor.nome_fantasia || fornecedor.razao_social} esta sem telefone valido no cadastro; a cotacao nao pode ir pelo Zapp.`);
+      return;
+    }
+    window.open(url, "_blank", "noopener,noreferrer");
+  }, [fornecedores, demandaDaCotacao]);
   const abrirModalManual = useCallback((cotacaoId: string | null) => {
     setCotacaoEmEdicaoId(cotacaoId);
     setChaveDoModal(k => k + 1);
@@ -420,6 +458,14 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
             <div className="flex items-center gap-3">
               <EliteButton onClick={() => abrirModalManual(null)} data-tour="cotacao-manual" className="h-11 px-8 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none shadow-lg shadow-violet-500/20 font-black text-[10px] tracking-widest uppercase">
                 <Plus className="w-4 h-4 mr-2" /> ADD QUOTE
+              </EliteButton>
+              <EliteButton
+                variant="outline"
+                onClick={() => setShowTransmissao(true)}
+                data-tour="cotacao-zapp"
+                className="h-11 px-6 rounded-xl font-black text-[10px] tracking-widest uppercase text-zinc-200"
+              >
+                <MessageCircle className="w-4 h-4 mr-2" /> PEDIR PELO ZAPP
               </EliteButton>
             </div>
           </div>
@@ -656,6 +702,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
         onOpenChange={setShowManualModal} 
         fornecedores={adaptFornecedoresToLegacy(fornecedores)}
         quantidadeSolicitada={solicitacao.quantidade}
+        onPedirCotacaoNoZapp={pedirCotacaoNoZapp}
         onSave={async (data) => {
           if (cotacaoEmEdicaoId) {
             const bloqueio = motivoBloqueioDaCotacao(cotacaoEmEdicaoId);
@@ -698,7 +745,21 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
           if (criada) setShowManualModal(false);
         }} 
       />
-      <PriceHistoryModal open={showHistoryModal} onOpenChange={setShowHistoryModal} />
+      <TransmissaoCotacaoDialog
+        open={showTransmissao}
+        onOpenChange={setShowTransmissao}
+        fornecedores={fornecedores.filter(f => f.status === "ativo").map(f => ({
+          id: f.id,
+          nome: f.nome_fantasia || f.razao_social,
+          telefone: f.telefone,
+          email: f.email,
+          cidade: f.cidade,
+          estado: f.estado,
+          segmento: f.segmento,
+        }))}
+        demanda={demandaDaCotacao}
+        jaCotaram={idsDosFornecedoresQueCotaram}
+      />      <PriceHistoryModal open={showHistoryModal} onOpenChange={setShowHistoryModal} />
       <AlertDialog
         open={cotacaoParaRecusarId !== null}
         onOpenChange={(aberto) => { if (!aberto && !recusando) setCotacaoParaRecusarId(null); }}
