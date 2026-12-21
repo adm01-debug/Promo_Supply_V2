@@ -208,7 +208,10 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   // RB-073: a mensagem de cotacao precisa do item como texto, porque a
   // solicitacao guarda produto/observacoes dentro de descricao
   // ("Produto: X.\nQuantidade: N.\nObservacoes da OS: ...").
-  const idsDosFornecedoresQueCotaram = useMemo(() => new Set(cotacoes.map(c => c.fornecedor_id)), [cotacoes]);
+  const idsDosFornecedoresQueCotaram = useMemo(
+    () => new Set(cotacoes.map(c => c.fornecedor_id).filter((id): id is string => Boolean(id))),
+    [cotacoes],
+  );
 
   const demandaDaCotacao = useMemo<DemandaParaCotacao>(() => {
     const descricao = String(solicitacao?.descricao ?? "");
@@ -759,7 +762,8 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
         }))}
         demanda={demandaDaCotacao}
         jaCotaram={idsDosFornecedoresQueCotaram}
-      />      <PriceHistoryModal open={showHistoryModal} onOpenChange={setShowHistoryModal} />
+      />
+      <PriceHistoryModal open={showHistoryModal} onOpenChange={setShowHistoryModal} />
       <AlertDialog
         open={cotacaoParaRecusarId !== null}
         onOpenChange={(aberto) => { if (!aberto && !recusando) setCotacaoParaRecusarId(null); }}
