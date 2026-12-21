@@ -10,6 +10,7 @@ export async function createSolicitacao(
   payload: OsPayload,
   tenantId: string,
   solicitanteId: string | null = null,
+  solicitanteNome: string | null = null,
 ): Promise<{ id: string; numero: string }> {
   // O numero NAO e' gerado aqui: quem preenche e' o trigger BEFORE INSERT
   // trg_assign_numero_solicitacao, dentro da transacao do INSERT. Antes, o
@@ -26,17 +27,29 @@ export async function createSolicitacao(
   // pedido pararia. Depois de um 42703 nessas colunas, a entrega segue sem
   // elas e a solicitacao nasce como antes.
   let semGrupoProducao = false;
+  // A edge function sobe pelo deploy automatico; as colunas de vendedor e
+  // personalizacao estruturada (RB-071, migration 20261228120000) vao pelo
+  // caminho da PR. Entre um e outro o INSERT falharia com coluna inexistente e
+  // a entrega do pedido pararia; depois de um 42703/PGRST204 nessas colunas a
+  // entrega segue sem elas e a solicitacao nasce como antes.
+  let semColunasNovas = false;
 
   for (let tentativa = 1; ; tentativa += 1) {
     const draft = buildSolicitacaoDraft(payload, {
       numero: numeroDeReserva,
       tenantId,
       solicitanteId,
+      solicitanteNome,
     });
     const linha = toInsertRow(draft);
     if (semGrupoProducao) {
       delete linha.grupo_producao;
       delete linha.grupo_material;
+    }
+    if (semColunasNovas) {
+      delete linha.vendedor_nome;
+      delete linha.vendedor_email;
+      delete linha.personalizacao;
     }
 
     const { data, error } = await admin
@@ -65,8 +78,9 @@ export async function createSolicitacao(
       continue;
     }
 
-    // 42703 (coluna nao existe) e PGRST204 (schema cache do PostgREST desatualizado):
-    // grupo de producao ainda nao chegou ao banco. Reenvia sem os campos uma vez.
+    // 42703 (coluna nao existe) e PGRST204 (schema cache do PostgREST
+    // desatualizado): grupo de producao ainda nao chegou ao banco.
+    // Reenvia sem os campos uma vez, para a entrega nao parar.
     if (
       (error.code === "42703" || error.code === "PGRST204") &&
       /grupo_producao|grupo_material/.test(error.message) && !semGrupoProducao
@@ -79,6 +93,24 @@ export async function createSolicitacao(
         }),
       );
       semGrupoProducao = true;
+      continue;
+    }
+
+    // 42703/PGRST204 em vendedor/personalizacao (RB-071): migration
+    // 20261228120000 ainda nao chegou ao banco. Reenvia sem os campos uma vez.
+    if (
+      (error.code === "42703" || error.code === "PGRST204") &&
+      /vendedor_nome|vendedor_email|personalizacao/.test(error.message) &&
+      !semColunasNovas
+    ) {
+      console.warn(
+        JSON.stringify({
+          evento: "solicitacao.colunas_rb071_ausentes",
+          external_ref: draft.external_ref,
+          detalhe: error.message,
+        }),
+      );
+      semColunasNovas = true;
       continue;
     }
 

@@ -350,3 +350,158 @@ Deno.test("grupo de material vai em minusculo: vidro e Porcelana decidem o +3%",
   assertEquals(buildSolicitacaoDraft(payload({ grupo_material: "Vidro" }), opts).grupo_material, "vidro");
   assertEquals(buildSolicitacaoDraft(payload({ grupo_material: "Porcelana" }), opts).grupo_material, "porcelana");
 });
+
+// --- RB-071: vendedor, prazo e personalizacao estruturada -------------------
+// O Champions manda quem vendeu, quando o cliente precisa e a personalizacao do
+// item. Antes vendedor era descartado e a personalizacao so existia como texto
+// dentro da descricao.
+
+Deno.test("vendedor em campos separados vai para as colunas novas", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ source: "promo_champions", vendedor_nome: "  Ana Souza ", vendedor_email: "Ana.Souza@Promo.com " }),
+    opts,
+  );
+  assertEquals(d.vendedor_nome, "Ana Souza");
+  assertEquals(d.vendedor_email, "ana.souza@promo.com");
+  assertEquals(d.descricao.includes("Vendedor: Ana Souza."), true);
+});
+
+Deno.test("vendedor como objeto { nome, email } tambem e aceito", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ source: "promo_champions", vendedor: { nome: "Bruno Lima", email: "bruno@promo.com" } }),
+    opts,
+  );
+  assertEquals(d.vendedor_nome, "Bruno Lima");
+  assertEquals(d.vendedor_email, "bruno@promo.com");
+});
+
+Deno.test("vendedor como texto unico: @ vira email, sem @ vira nome", () => {
+  const porEmail = buildSolicitacaoDraft(payload({ vendedor: "carla@promo.com" }), opts);
+  assertEquals(porEmail.vendedor_email, "carla@promo.com");
+  assertEquals(porEmail.vendedor_nome, null);
+
+  const porNome = buildSolicitacaoDraft(payload({ vendedor: "Carla Dias" }), opts);
+  assertEquals(porNome.vendedor_nome, "Carla Dias");
+  assertEquals(porNome.vendedor_email, null);
+});
+
+Deno.test("email invalido do vendedor vira null em vez de texto solto", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ vendedor_nome: "Ana", vendedor_email: "sem-arroba" }),
+    opts,
+  );
+  assertEquals(d.vendedor_email, null);
+  assertEquals(d.vendedor_nome, "Ana");
+});
+
+Deno.test("Champions sem campo de vendedor: solicitante_email serve de vendedor e o nome sai do perfil", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ source: "promo_champions", solicitante_email: "vendas@promo.com" }),
+    { ...opts, solicitanteNome: "Equipe Vendas" },
+  );
+  assertEquals(d.vendedor_email, "vendas@promo.com");
+  assertEquals(d.vendedor_nome, "Equipe Vendas");
+});
+
+Deno.test("Champions com vendedor proprio nao troca o nome pelo do solicitante", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ source: "promo_champions", solicitante_email: "vendas@promo.com", vendedor_nome: "Ana" }),
+    { ...opts, solicitanteNome: "Equipe Vendas" },
+  );
+  assertEquals(d.vendedor_nome, "Ana");
+  assertEquals(d.vendedor_email, "vendas@promo.com");
+});
+
+Deno.test("Design nao herda vendedor do solicitante: la quem pede e o design", () => {
+  const d = buildSolicitacaoDraft(
+    payload({ source: "promo_design", solicitante_email: "designer@promo.com" }),
+    { ...opts, solicitanteNome: "Designer" },
+  );
+  assertEquals(d.vendedor_email, null);
+  assertEquals(d.vendedor_nome, null);
+});
+
+Deno.test("sem vendedor a linha do vendedor nao aparece na descricao", () => {
+  assertEquals(buildSolicitacaoDraft(payload(), opts).descricao.includes("Vendedor:"), false);
+});
+
+Deno.test("personalizacao estruturada guarda tecnica, cor, local, pecas e gravacoes", () => {
+  const d = buildSolicitacaoDraft(
+    payload({
+      tecnica: "Hot Stamping",
+      cor: "Preto",
+      local: "Lado A",
+      quantidade_personalizada: 100,
+      personalizacoes: [{ tecnica: "Laser", local: "Clip", quantidade: 50 }],
+    }),
+    opts,
+  );
+  assertEquals(d.personalizacao, {
+    tecnica: "Hot Stamping",
+    cor: "Preto",
+    local: "Lado A",
+    quantidade_personalizada: 100,
+    gravacoes: [{ tecnica: "Laser", local: "Clip", quantidade: 50 }],
+  });
+  assertEquals(toInsertRow(d).personalizacao, d.personalizacao);
+});
+
+Deno.test("item sem personalizacao grava null, nao objeto vazio", () => {
+  const d = buildSolicitacaoDraft(payload({ tecnica: null, personalizacoes: [] }), opts);
+  assertEquals(d.personalizacao, null);
+});
+
+Deno.test("data_necessidade e apelido de prazo_entrega", () => {
+  assertEquals(
+    buildSolicitacaoDraft(payload({ prazo_entrega: null, data_necessidade: "2027-01-15" }), opts)
+      .data_necessidade,
+    "2027-01-15",
+  );
+  // prazo_entrega continua ganhando quando os dois veem
+  assertEquals(
+    buildSolicitacaoDraft(
+      payload({ prazo_entrega: "2026-12-01", data_necessidade: "2027-01-15" }),
+      opts,
+    ).data_necessidade,
+    "2026-12-01",
+  );
+});
+
+// --- RB-071: uma solicitacao por item ---------------------------------------
+
+Deno.test("contrato antigo do Champions (os_id = pedido) desmembra por item", () => {
+  const d = buildSolicitacaoDraft(
+    payload({
+      source: "promo_champions",
+      os_id: PEDIDO_CHAMPIONS,
+      champions_pedido_id: PEDIDO_CHAMPIONS,
+      champions_item_id: ITEM_CHAMPIONS,
+    }),
+    opts,
+  );
+  assertEquals(d.external_ref, `${PEDIDO_CHAMPIONS}:${ITEM_CHAMPIONS}`);
+});
+
+Deno.test("os_id = item do Champions continua sendo a chave: uma OS por item", () => {
+  assertEquals(
+    buildSolicitacaoDraft(
+      payload({
+        source: "promo_champions",
+        champions_pedido_id: PEDIDO_CHAMPIONS,
+        champions_item_id: ITEM_CHAMPIONS,
+      }),
+      opts,
+    ).external_ref,
+    OS_ID,
+  );
+});
+
+Deno.test("Design nunca desmembra: o os_id ja e a OS", () => {
+  assertEquals(
+    buildSolicitacaoDraft(
+      payload({ champions_pedido_id: PEDIDO_CHAMPIONS, champions_item_id: ITEM_CHAMPIONS }),
+      opts,
+    ).external_ref,
+    OS_ID,
+  );
+});
