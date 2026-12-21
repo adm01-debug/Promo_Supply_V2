@@ -2194,6 +2194,10 @@
     {
       "arquivo": "20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
       "sha256": "dd10e0a4bc36274ed122737b970c701849aa14b5303bbde7eef6d33bde31920f"
+    },
+    {
+      "arquivo": "20261229120000_rb040_cotacao_comercial_gravacao.sql",
+      "sha256": "aedd01b23208b3f88f2f3859426a5bd8d5e94bc9656b4c387073e1452577ef11"
     }
   ]
 }

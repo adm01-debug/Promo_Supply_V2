@@ -19,6 +19,7 @@ import {
 // Lazy load all pages
 const ComprasDashboard = lazy(() => import("@/pages/dashboard/ComprasDashboard"));
 const Cotacao = lazy(() => import("@/pages/cotacao/Cotacao"));
+const CotacoesComerciais = lazy(() => import("@/pages/cotacao/CotacoesComerciais"));
 const Solicitacoes = lazy(() => import("@/pages/solicitacoes/Solicitacoes"));
 const Pedidos = lazy(() => import("@/pages/pedidos/Pedidos"));
 const Pagamentos = lazy(() => import("@/pages/pagamentos/Pagamentos"));
@@ -125,6 +126,7 @@ export const AnimatedRoutes = () => {
           <Route element={<ProtectedRoute><Shell /></ProtectedRoute>}>
             <Route path="/" element={<Navigate to="/compras" replace />} />
             <Route path="/compras" element={<ModuleErrorBoundary module="dashboard"><RouteSkeleton variant="dashboard"><ComprasDashboard /></RouteSkeleton></ModuleErrorBoundary>} />
+            <Route path="/cotacao/comercial" element={<ProtectedRoute requiredRole={ROLES_ORDEM}><ModuleErrorBoundary module="cotacoes"><RouteSkeleton variant="table"><CotacoesComerciais /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/cotacao" element={<ProtectedRoute requiredRole={ROLES_ORDEM}><ModuleErrorBoundary module="cotacoes"><RouteSkeleton variant="table"><Cotacao /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/cotacao/:id" element={<ProtectedRoute requiredRole={ROLES_ORDEM}><ModuleErrorBoundary module="cotacoes"><RouteSkeleton variant="form"><Cotacao /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/solicitacoes" element={<ModuleErrorBoundary module="solicitacoes"><RouteSkeleton variant="table"><Solicitacoes /></RouteSkeleton></ModuleErrorBoundary>} />
