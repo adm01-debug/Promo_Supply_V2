@@ -61,7 +61,7 @@ echo "== aceites"
 psql_ -f "$DIR/e076_tarefas_compras.test.sql"
 echo "== E076 reaplicada (idempotencia)"
 psql_ -f "$MIG"
-psql_ -c "select case when (select count(*) from public.regras_tarefa where codigo like 'R-%') = 4
+psql_ -c "select case when (select count(*) from public.regras_tarefa where nome like 'R-%') = 4
                            and (select count(*) from public.tarefa_quadros where sistema = 'supply') = 1
                       then 'ok' else 'ERRO: reaplicacao duplicou quadro/regras' end" > /dev/null
 echo "OK e076_tarefas_compras"

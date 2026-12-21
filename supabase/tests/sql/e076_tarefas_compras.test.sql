@@ -200,7 +200,9 @@ do $t$
 declare
   v_t public.tarefas; v_qtd int; v_limite date; v_antigo timestamptz;
 begin
-  raise notice 'DBG ref=% tipo=% oc=%', v_t.ref_id, v_t.ref_tipo, (select jsonb_agg(jsonb_build_object('id',o.id,'oc',o.ocorrencia_id,'lim',o.data_limite_reclamacao)) from public.pedido_ocorrencias o);
+  select t.* into v_t from public.tarefas t where t.tipo = 'reclamar_fornecedor';
+  if v_t.ref_tipo is distinct from 'ocorrencia' or v_t.ref_id is null then
+    raise exception 'e: tarefa R-22 sem referencia da ocorrencia (%, %)', v_t.ref_tipo, v_t.ref_id; end if;
   select o.data_limite_reclamacao into v_limite
     from public.pedido_ocorrencias o where o.id = v_t.ref_id;
   if v_limite is null then raise exception 'e: ocorrencia sem data-limite'; end if;
