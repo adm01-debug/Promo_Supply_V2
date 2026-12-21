@@ -4,7 +4,7 @@
 > `--check` e falha se este arquivo divergir do bloco `# docs:` de cada workflow.
 > Para mudar o que está aqui, mude o bloco no YAML.
 
-**18 workflows.**
+**19 workflows.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
@@ -16,6 +16,7 @@
 | Deploy das edge functions | [`deploy-edge-functions.yml`](../../.github/workflows/deploy-edge-functions.yml) | push em main que toque supabase/functions; dispatch (uma funcao, lista ou todas) | cada edge function alterada no push esta deployada no projeto oficial, com a versao publicada subindo | o job fica vermelho e o deploy nao acontece; nenhuma funcao fica parcialmente publicada sem aviso | issue [falha-main] pelo notifica-falha-main.yml e o resumo do run com a lista do que subiu | — | — |
 | Guards offline do repositorio | [`guards.yml`](../../.github/workflows/guards.yml) | pull_request e push em main (jobs de node puro); o job do bundle so em push em main e dispatch | docs/ci/README.md e docs/mapa/MATRIZ_EDGE_TABELA.md batem com o repo, toda suite de scripts/ roda, nenhum componente novo de src/ nasce sem importador, mensagens de commit no padrao, nenhum advisory HIGH/CRITICAL em dependencia de producao e nenhum JWT service_role no bundle publicado | o check fica vermelho. A `main` TEM branch protection: o check obrigatorio e "Contratos da automacao local" (automation-local.yml); os demais o mergeador le no PR | ninguem (o resultado do check e a prova); falha em push na main abre issue pelo notifica-falha-main.yml | — | — |
 | Inventário do estado real (semanal) | [`inventario-estado-semanal.yml`](../../.github/workflows/inventario-estado-semanal.yml) | agendado (seg 10:41 UTC) e dispatch | inventario/estado (banco, rotas, edges) regerado do banco do projeto e do codigo | rotas/edges quebrados deixam o job vermelho; no agendado, banco sem secret so avisa | PR automation/inventario-estado com o inventario novo | — | — |
+| Ledger de migrations: repo x banco | [`ledger-drift.yml`](../../.github/workflows/ledger-drift.yml) | pull_request e push em main que tocam supabase/migrations/ ou o verificador; diario 04:41 UTC e dispatch manual para comparar com o banco | em PR, todo .sql de supabase/migrations/ tem linha no ledger.json fechado e o sha256 gravado bate com o arquivo; no banco, le supabase_migrations.schema_migrations pela Management API (somente leitura) e exige faltando_em_producao=0 e aplicada_sem_arquivo=0 | o check fica vermelho com as linhas ERRO <codigo> <detalhe> (ex.: ERRO fora_do_ledger <arquivo>, ERRO migration_imutavel <arquivo>); migration mesclada e nao aplicada acusa ERRO faltando_em_producao <versao> | ninguem (o resultado do check e a prova); o relatorio fica em relatorios/ledger-drift.json no runner e no resumo do run | — | — |
 | Freight Quest CI/CD | [`main.yml`](../../.github/workflows/main.yml) | push em main/develop e pull_request para main | lint, typecheck, guard de integridade e de fatos do AGENTS.md (PR e push), trava de versao do kit promo-tarefas, Vitest do front, testes Deno das edges, prova SQL do comprovante do fornecedor (RB-013) e E2E Playwright | o check fica vermelho. A `main` TEM branch protection: o check obrigatorio e "Contratos da automacao local"; os demais o mergeador le no PR | ninguem no PR; falha na main abre issue pelo notifica-falha-main.yml | — | — |
 | Notifica falha na main | [`notifica-falha-main.yml`](../../.github/workflows/notifica-falha-main.yml) | workflow_run (conclusao dos workflows deste repo na main) | issue `[falha-main]` aberta (ou comentada) quando um workflow termina em failure, startup_failure ou timed_out na main | a falha do workflow original fica sem issue de acompanhamento | o dono, pela issue `[falha-main] <workflow> falhou na main` com label `falha-main` | — | — |
 | Paridade migrations x banco (semanal) | [`paridade-banco.yml`](../../.github/workflows/paridade-banco.yml) | toda segunda 09:00 UTC (06:00 em Sao Paulo), dispatch manual e push em main que toque o verificador ou a allowlist | o job roda scripts/ci/paridade-migrations-banco.sql no banco de producao e compara a saida com o que supabase/migrations/ declara | o check fica vermelho quando sobra objeto declarado que nao existe no banco e nao esta na allowlist, ou quando ha job ativo em cron.job que nenhuma migration declara | abre issue com o label `paridade-banco` (ou comenta na issue aberta) com o relatorio e o link do run, atribuida ao dono e com mencao a ele -- o GitHub converte isso em e-mail | — | — |
@@ -84,6 +85,13 @@
 - **O que prova:** inventario/estado (banco, rotas, edges) regerado do banco do projeto e do codigo
 - **Quando falha:** rotas/edges quebrados deixam o job vermelho; no agendado, banco sem secret so avisa
 - **Quem é avisado:** PR automation/inventario-estado com o inventario novo
+
+### Ledger de migrations: repo x banco (`ledger-drift.yml`)
+
+- **Gatilho:** pull_request e push em main que tocam supabase/migrations/ ou o verificador; diario 04:41 UTC e dispatch manual para comparar com o banco
+- **O que prova:** em PR, todo .sql de supabase/migrations/ tem linha no ledger.json fechado e o sha256 gravado bate com o arquivo; no banco, le supabase_migrations.schema_migrations pela Management API (somente leitura) e exige faltando_em_producao=0 e aplicada_sem_arquivo=0
+- **Quando falha:** o check fica vermelho com as linhas ERRO <codigo> <detalhe> (ex.: ERRO fora_do_ledger <arquivo>, ERRO migration_imutavel <arquivo>); migration mesclada e nao aplicada acusa ERRO faltando_em_producao <versao>
+- **Quem é avisado:** ninguem (o resultado do check e a prova); o relatorio fica em relatorios/ledger-drift.json no runner e no resumo do run
 
 ### Freight Quest CI/CD (`main.yml`)
 
@@ -178,6 +186,9 @@
 | [`guards.yml`](../../.github/workflows/guards.yml) | **suite-orfa** | check-test-inventory vermelho significa que uma suite nova de scripts/ nao tem passo que a execute em nenhum workflow |
 | [`guards.yml`](../../.github/workflows/guards.yml) | **componente-orfao** | check-orfaos-componentes vermelho significa que um .tsx novo de src/ nao e importado por ninguem; ligue-o ou (se for trabalho em curso) registre na baseline docs/qa/baseline-orfaos-componentes.json |
 | [`guards.yml`](../../.github/workflows/guards.yml) | **bundle-so-na-main** | o job do bundle precisa de `bun run build` (minutos de Actions em repo privado), entao roda no push que vai para producao, nao em cada PR |
+| [`ledger-drift.yml`](../../.github/workflows/ledger-drift.yml) | **ledger-fechado** | migration nova exige linha no ledger.json; rode `node scripts/ci/ledger-drift.mjs --registrar` e commite o ledger junto |
+| [`ledger-drift.yml`](../../.github/workflows/ledger-drift.yml) | **imutavel** | alterar byte de migration ja gravada reprova com ERRO migration_imutavel; crie uma migration nova em vez de editar a antiga |
+| [`ledger-drift.yml`](../../.github/workflows/ledger-drift.yml) | **secret-ausente** | sem SUPABASE_ACCESS_TOKEN o job falha fechado de proposito -- afirmar paridade sem ler o banco seria mentira |
 | [`main.yml`](../../.github/workflows/main.yml) | **nome-do-arquivo** | o `name:` ainda e "Freight Quest CI/CD", herdado de outro projeto; renomear quebraria a lista de `workflows:` do notifica-falha-main.yml, que casa por nome |
 | [`main.yml`](../../.github/workflows/main.yml) | **deno-faixa-flutuante** | `deno-version: v2.x` nao e versao fixa de proposito, e por isso deno NAO esta em .github/toolchain.json. A faixa precisa ser v2.x: o runtime das edge functions e Deno 2.x e o codigo usa tipagem de TS >= 5.7 (Uint8Array generico), que o Deno 1.x rejeita com TS2315 |
 | [`main.yml`](../../.github/workflows/main.yml) | **e2e-com-placeholder** | sem os secrets VITE_*, o E2E sobe o dev server com valores de placeholder e falha nos fluxos logados |

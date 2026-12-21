@@ -253,6 +253,38 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/guards.yml (glob scripts/ci/*.unit.mjs), .github/workflows/paridade-banco.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-ledger-drift",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/ledger-drift.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/ledger-drift.mjs",
+        "--offline"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Gate de migrations da E076 mantido no fluxo existente; referências literais: .github/workflows/ledger-drift.yml. O modo --remoto exige o secret SUPABASE_ACCESS_TOKEN e leitura do banco de produção, por isso o dispatcher local não executa esta operação."
+    },
+    {
+      "id": "legacy-ledger-drift-testes",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/ledger-drift.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/ledger-drift.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/guards.yml (glob scripts/ci/*.unit.mjs), .github/workflows/ledger-drift.yml. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-c29f252692806070",
       "kind": "legacy",
       "files": [

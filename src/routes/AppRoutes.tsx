@@ -43,6 +43,7 @@ const NovaSenha = lazy(() =>
 const Seguranca = lazy(() => import("@/pages/seguranca/Seguranca"));
 const CatalogoSpot = lazy(() => import("@/pages/catalogo-spot/CatalogoSpot"));
 const CatalogoXbz = lazy(() => import("@/pages/catalogo-xbz/CatalogoXbz"));
+const Tarefas = lazy(() => import("@/pages/tarefas/Tarefas"));
 
 const QualificacaoFornecedores = lazy(() => import("@/pages/qualificacao/QualificacaoFornecedores"));
 const Orcamentos = lazy(() => import("@/pages/orcamentos/Orcamentos"));
@@ -150,6 +151,7 @@ export const AnimatedRoutes = () => {
             <Route path="/orcamentos" element={<ProtectedRoute requiredRole={ROLES_ORCAMENTO}><ModuleErrorBoundary module="default"><RouteSkeleton variant="table"><Orcamentos /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/negociacao-ia" element={<ProtectedRoute requiredRole={ROLES_ORDEM}><ModuleErrorBoundary module="cotacoes"><RouteSkeleton variant="full"><NegociacaoIA /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/kanban" element={<ModuleErrorBoundary module="solicitacoes"><RouteSkeleton variant="kanban"><KanbanWorkflow /></RouteSkeleton></ModuleErrorBoundary>} />
+            <Route path="/tarefas" element={<ProtectedRoute requiredRole={ROLES_ORDEM}><ModuleErrorBoundary module="default"><RouteSkeleton variant="kanban"><Tarefas /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/documentos-fiscais" element={<ProtectedRoute requiredRole={ROLES_ORDEM}><ModuleErrorBoundary module="default"><RouteSkeleton variant="table"><DocumentosFiscais /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/recompra-inteligente" element={<ProtectedRoute requiredRole={ROLES_ORDEM}><ModuleErrorBoundary module="pedidos"><RouteSkeleton variant="dashboard"><RecompraInteligente /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />
             <Route path="/devolucoes" element={<ProtectedRoute requiredRole={ROLES_ORDEM}><ModuleErrorBoundary module="pedidos"><RouteSkeleton variant="table"><Devolucoes /></RouteSkeleton></ModuleErrorBoundary></ProtectedRoute>} />

@@ -1,0 +1,99 @@
+# docs:
+#   gatilho: pull_request e push em main que tocam supabase/migrations/ ou o verificador; diario 04:41 UTC e dispatch manual para comparar com o banco
+#   prova: em PR, todo .sql de supabase/migrations/ tem linha no ledger.json fechado e o sha256 gravado bate com o arquivo; no banco, le supabase_migrations.schema_migrations pela Management API (somente leitura) e exige faltando_em_producao=0 e aplicada_sem_arquivo=0
+#   falha: o check fica vermelho com as linhas ERRO <codigo> <detalhe> (ex.: ERRO fora_do_ledger <arquivo>, ERRO migration_imutavel <arquivo>); migration mesclada e nao aplicada acusa ERRO faltando_em_producao <versao>
+#   avisa: ninguem (o resultado do check e a prova); o relatorio fica em relatorios/ledger-drift.json no runner e no resumo do run
+# nao-e-bug:
+#   - ledger-fechado: migration nova exige linha no ledger.json; rode `node scripts/ci/ledger-drift.mjs --registrar` e commite o ledger junto
+#   - imutavel: alterar byte de migration ja gravada reprova com ERRO migration_imutavel; crie uma migration nova em vez de editar a antiga
+#   - secret-ausente: sem SUPABASE_ACCESS_TOKEN o job falha fechado de proposito -- afirmar paridade sem ler o banco seria mentira
+# ==================================================================
+# Ledger de migrations: lista fechada + imutabilidade + drift contra o banco.
+#
+# Por que existe: `supabase db push` e o apply pelo merge rodam fora deste
+# repositorio. Sem este gate, uma migration podia ficar na main sem nunca
+# ter sido aplicada, ou ser reescrita depois de aplicada, sem ninguem ver.
+# ==================================================================
+name: "Ledger de migrations: repo x banco"
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/migrations/**'
+      - 'scripts/ci/ledger-drift.*'
+      - '.github/workflows/ledger-drift.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/migrations/**'
+      - 'scripts/ci/ledger-drift.*'
+      - '.github/workflows/ledger-drift.yml'
+  schedule:
+    # Diario, 04:41 UTC = 01:41 em Sao Paulo.
+    - cron: '41 4 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ledger-drift-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ledger-offline:
+    name: Ledger fechado e imutabilidade (sem banco)
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+
+      - name: Conferir ledger fechado e sha256 das migrations
+        run: node scripts/ci/ledger-drift.mjs --offline
+
+  ledger-drift:
+    name: Ledger do repo x supabase_migrations (producao)
+    if: ${{ github.event_name != 'pull_request' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Setup Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+
+      - name: Comparar ledger do repo com o banco (somente leitura)
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: node scripts/ci/ledger-drift.mjs --remoto --json relatorios/ledger-drift.json
+
+      - name: Publicar relatorio no resumo do run
+        if: always()
+        run: |
+          set -euo pipefail
+          if [ -f relatorios/ledger-drift.json ]; then
+            {
+              echo '### ledger-drift'
+              echo ''
+              echo '```json'
+              cat relatorios/ledger-drift.json
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
