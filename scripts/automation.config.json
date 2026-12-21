@@ -1405,6 +1405,24 @@
         "manual"
       ],
       "reason": "Dump offline do banco (pg_dump formato custom) com verificação e retenção. Sem workflow agendado ainda — depende de autorização do dono para rodar em cron (regra 8). Execução manual controlada, credenciais via env."
+    },
+    {
+      "id": "check-migrations",
+      "kind": "tool",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-migrations.mjs"
+      ],
+      "triggers": [
+        "manual",
+        "precommit",
+        "prepush",
+        "PR"
+      ],
+      "reason": "Confere o ledger de migrations (arquivo registrado, data valida, corpo nao vazio, project_ref do config.toml e sha do conteudo aplicado). Uso manual/prova local; a aplicacao em producao continua fora do CI (migrations sao regra 8)."
     }
   ],
   "ci": [
