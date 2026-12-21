@@ -67,7 +67,7 @@ wsl -d Ubuntu-24.04 -- bash -lc "cd /home/joaquim_ataides/projetos/Promo_Supply_
 | Merge | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · `delete_branch_on_merge=**false**` · `allow_auto_merge=false` | `GET /repos/...`, 2026-11-26 |
 | Visibilidade | **público** (minuto de Actions é grátis em repo público; o `contexto.yml` ocupa um runner por hora) | `GET /repos/adm01-debug/Promo_Supply_V2`, 2026-11-25 |
 | Varredura de segredo | `secret_scanning` e `secret_scanning_push_protection` **ligados** (2026-11-25); `validity_checks` e `non_provider_patterns` exigem GitHub Secret Protection pago e seguem desligados | `GET /repos/adm01-debug/Promo_Supply_V2` |
-| `.github/` | `workflows/` (18 arquivos), `dependabot.yml` e `toolchain.json`; **não existe** `copilot-instructions.md`, `CODEOWNERS` nem template de PR/issue | `ls .github/`, 2026-11-26 |
+| `.github/` | `workflows/` (19 arquivos), `dependabot.yml` e `toolchain.json`; **não existe** `copilot-instructions.md`, `CODEOWNERS` nem template de PR/issue | `ls .github/`, 2026-11-26 |
 
 Consequências práticas, não opinião:
 
@@ -82,7 +82,7 @@ Consequências práticas, não opinião:
 
 ## Workflows
 
-**Dezesseis** arquivos em `.github/workflows/` (medido em 10/12/2026). A tabela gerada (gatilho, prova,
+**Dezessete** arquivos em `.github/workflows/` (medido em 22/12/2026). A tabela gerada (gatilho, prova,
 falha, quem avisa, custo) fica em `docs/ci/README.md` — ela é a projeção do bloco `# docs:` do topo de
 cada YAML (todos têm o bloco), feita por
 `node scripts/ci/render-workflow-docs.mjs`; o `guards.yml` roda `--check` e reprova se divergir — e reprova
@@ -101,6 +101,7 @@ aquele README à mão: mude o bloco no YAML e regere.
 | `automation-local.yml` ("Automação local") | PR e push em `main`, dispatch | **única checagem obrigatória** da branch protection (`Contratos da automação local`): valida perfis, aliases e encadeamentos da automação e roda as suítes registradas em fixtures isoladas |
 | `deploy-edge-functions.yml` ("Deploy das edge functions") | push em `main` nos paths `supabase/functions/**` ou o próprio YAML; dispatch (`functions=`, `remove=`) | **publica as edge functions** no projeto oficial; as isenções de `verify_jwt` vêm de `supabase/config.toml` (ver `deploy.md`) |
 | `paridade-banco.yml` ("Paridade migrations x banco") | segunda 09:00 UTC, dispatch, push em `scripts/ci/paridade-migrations-banco.*` | compara os objetos declarados nas migrations com o banco vivo; allowlist em `scripts/ci/paridade-migrations-banco.allowlist.json` |
+| `ledger-drift.yml` ("Ledger de migrations: repo x banco") | PR e push em `main` (paths de `supabase/migrations/**` e do verificador), diário 04:41 UTC, dispatch | PR: confere `supabase/migrations/ledger.json` fechado (todo `.sql` com linha e sha256 batendo, nada fora do ledger nem ledger sem arquivo); banco: lê `supabase_migrations.schema_migrations` pela Management API (somente leitura, `SUPABASE_ACCESS_TOKEN`) e exige `faltando_em_producao=0` e `aplicada_sem_arquivo=0`; relatório em `relatorios/ledger-drift.json` |
 | `aplicar-migration-prod.yml` ("Aplicar migration no banco de producao") | dispatch manual (`migration=`, `confirmacao=APLICAR`) | único canal oficial de apply: um arquivo versionado por vez, em transação única, fail-closed sem `SUPABASE_DB_URL` (ver `banco.md`) |
 | `dependency-review.yml` ("Dependency Review") | PR para `main` | barra dependência nova com advisory na própria PR |
 | `provisionar-secret-champions-webhook.yml` | dispatch (`confirmacao=APLICAR`) | publica `PROMO_CHAMPIONS_WEBHOOK_SECRET` no projeto oficial |
