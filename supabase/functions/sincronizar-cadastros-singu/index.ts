@@ -5,10 +5,13 @@
  * porque nao existe FK entre projetos Supabase e porque relatorio de compra
  * precisa de join local com pedido/cotacao/SLA.
  *
- * Fluxo: le `vw_companies_completo` no Singu via `external-data` -> monta o lote
- * -> chama `aplicar_espelho_singu_fornecedores` aqui. A funcao do banco sabe
- * separar campo de cadastro (sobrescreve) de campo de operacao (preserva), entao
- * a rotina nao apaga status/avaliacao/prazo configurados na compra.
+ * Fluxo: le `companies` no Singu via `external-data` -> busca telefone/e-mail/
+ * endereco em `company_phones`/`company_emails`/`company_addresses` filtrados
+ * por `company_id` -> monta o lote -> chama `aplicar_espelho_singu_fornecedores`
+ * aqui. A funcao do banco sabe separar campo de cadastro (sobrescreve) de campo
+ * de operacao (preserva), entao a rotina nao apaga status/avaliacao/prazo
+ * configurados na compra. Contato que o Singu nao tem e preservado do espelho
+ * atual (o RPC sobrescreveria com null).
  *
  * Autenticacao: service role ou `x-sync-cron-key` (segredo no Vault). Nenhum
  * usuario comum dispara sincronizacao.
@@ -18,6 +21,12 @@ import { buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
+import {
+  agruparPorEmpresa,
+  type ContatosFornecedor,
+  montarContatos,
+  type RegistroContato,
+} from "./contatos.ts";
 
 /**
  * Nome do batimento em `public.cron_heartbeats`. E o jobname do pg_cron
@@ -41,6 +50,35 @@ const LOTE_ESCRITA = 200;
 const MAX_PAGINAS = 20;
 /** Tentativas por pagina quando o Singu devolve 5xx/429 (timeout do lado dele). */
 const TENTATIVAS_SINGU = 3;
+
+/**
+ * Contatos: `company_phones`/`company_emails`/`company_addresses` so respondem a
+ * `external-data` com filtro `company_id in (...)`. Medido em 21/12/2026:
+ * 100 empresas por chamada = 0,6-0,9 s e ~38/31/109 linhas. Lote maior que isso
+ * alonga a URL do PostgREST (8 KB de limite) sem ganho de tempo.
+ */
+const LOTE_CONTATOS = 100;
+/** Teto do `external-data` por chamada (o servidor corta em 500 de qualquer forma). */
+const PAGINA_CONTATOS = 500;
+/** Lotes de contato em paralelo; 2 nao pressiona o Singu que ja responde devagar. */
+const CONCORRENCIA_CONTATOS = 2;
+/** Teto de seguranca para paginar uma tabela de contato de um lote. */
+const MAX_PAGINAS_CONTATOS = 6;
+
+type CamposCadastro = Pick<
+  EmpresaLote,
+  "email" | "telefone" | "endereco" | "cidade" | "estado" | "cep"
+>;
+
+type OpcoesConsultaSingu = {
+  select?: string;
+  filtros?: Array<{ column: string; type: string; value: unknown }>;
+  range?: { from: number; to: number };
+  order?: Array<{ column: string; ascending: boolean }>;
+  tentativa?: number;
+  /** Quantas tentativas no total (inclui a primeira). Padrao: TENTATIVAS_SINGU. */
+  tentativas?: number;
+};
 
 interface EmpresaLote {
   singu_company_id: string;
@@ -69,6 +107,16 @@ function json(body: unknown, status: number, cors: Record<string, string>): Resp
   });
 }
 
+const COLUNAS_EMPRESA = [
+  "id",
+  "razao_social",
+  "nome_fantasia",
+  "cnpj",
+  "is_supplier",
+  "ramo_atividade",
+  "industry",
+].join(",");
+
 /**
  * Chama `external-data` do Singu. Ele aceita service role e aplica a allowlist
  * de tabelas do lado de la (so leitura, so tabela declarada la).
@@ -77,32 +125,44 @@ async function consultarSingu(
   singu: ChamadaSingu,
   table: string,
   from: number,
-  tentativa = 1,
+  opcoes: OpcoesConsultaSingu = {},
 ): Promise<{ data: Record<string, unknown>[]; count: number | null }> {
-  const res = await fetch(`${singu.url}/functions/v1/external-data`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: singu.key,
-      Authorization: `Bearer ${singu.key}`,
-    },
-    body: JSON.stringify({
-      action: "select",
-      table,
-      // So colunas que existem em `companies`. `vw_companies_completo` (e
-      // `company_addresses`) estouram o statement_timeout de ~19s do Singu: qualquer
-      // select nelas volta 500 e derrubava a sincronizacao inteira todo dia as 05:10.
-      // Email/telefone/cidade/estado/cep vem de company_emails/company_phones/
-      // company_addresses, que so respondem com filtro por empresa; ficam nulos aqui
-      // ate existir caminho rapido no Singu.
-      select: ["id", "razao_social", "nome_fantasia", "cnpj", "is_supplier"].join(","),
-      filters: [{ column: "is_supplier", type: "eq", value: true }],
-      range: { from, to: from + PAGINA_SINGU - 1 },
-      // `exact` conta a tabela inteira antes de paginar e estoura o mesmo timeout;
-      // o handler devolve `count` mesmo assim, entao a informacao nao se perde.
-      countMethod: "none",
-    }),
-  });
+  const tentativa = opcoes.tentativa ?? 1;
+  const tentativas = opcoes.tentativas ?? TENTATIVAS_SINGU;
+  const corpoEnvio: Record<string, unknown> = {
+    action: "select",
+    table,
+    // `vw_companies_completo` estoura o statement_timeout de ~19s do Singu: qualquer
+    // select nela volta 500. Telefone/e-mail/endereco vem das tabelas de contato,
+    // filtradas por `company_id in (...)` (ver `carregarContatosSingu`).
+    select: opcoes.select ?? COLUNAS_EMPRESA,
+    filters: opcoes.filtros ?? [{ column: "is_supplier", type: "eq", value: true }],
+    range: opcoes.range ?? { from, to: from + PAGINA_SINGU - 1 },
+    // `exact` conta a tabela inteira antes de paginar e estoura o mesmo timeout;
+    // o handler devolve `count` mesmo assim, entao a informacao nao se perde.
+    countMethod: "none",
+  };
+  if (opcoes.order) corpoEnvio.order = opcoes.order;
+
+  let res: Response;
+  try {
+    res = await fetch(`${singu.url}/functions/v1/external-data`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: singu.key,
+        Authorization: `Bearer ${singu.key}`,
+      },
+      body: JSON.stringify(corpoEnvio),
+    });
+  } catch (err) {
+    // Rede caiu no meio da leitura: mesma regra do 5xx, repete antes de desistir.
+    if (tentativa < tentativas) {
+      await new Promise((espera) => setTimeout(espera, 1500 * tentativa));
+      return consultarSingu(singu, table, from, { ...opcoes, tentativa: tentativa + 1 });
+    }
+    throw new Error(`Singu external-data rede: ${err instanceof Error ? err.message : String(err)}`);
+  }
 
   if (!res.ok) {
     const detalhe = await res.text();
@@ -111,9 +171,9 @@ async function consultarSingu(
     // rodada inteira morreu antes de qualquer escrita. 5xx/429 ai e transitorio,
     // entao repete antes de desistir; 4xx (chave/allowlist) nao melhora repetindo.
     const transitorio = res.status >= 500 || res.status === 429;
-    if (transitorio && tentativa < TENTATIVAS_SINGU) {
+    if (transitorio && tentativa < tentativas) {
       await new Promise((espera) => setTimeout(espera, 1500 * tentativa));
-      return consultarSingu(singu, table, from, tentativa + 1);
+      return consultarSingu(singu, table, from, { ...opcoes, tentativa: tentativa + 1 });
     }
     throw new Error(`Singu external-data ${res.status}: ${detalhe.slice(0, 300)}`);
   }
@@ -123,32 +183,183 @@ async function consultarSingu(
   return { data: corpo.data ?? [], count: corpo.count ?? null };
 }
 
+/**
+ * Le uma tabela de contato paginando em blocos de 500 (teto do `external-data`).
+ * `falhou` separa "empresa sem contato" de "Singu nao respondeu": no segundo caso
+ * o chamador preserva o que ja estava no espelho em vez de apagar contato bom.
+ */
+async function consultarContatosSingu(
+  singu: ChamadaSingu,
+  table: string,
+  select: string,
+  ids: string[],
+): Promise<{ linhas: Record<string, unknown>[]; falhou: boolean }> {
+  const linhas: Record<string, unknown>[] = [];
+  for (let pagina = 0; pagina < MAX_PAGINAS_CONTATOS; pagina++) {
+    const from = pagina * PAGINA_CONTATOS;
+    try {
+      const resposta = await consultarSingu(singu, table, from, {
+        select,
+        filtros: [{ column: "company_id", type: "in", value: ids }],
+        range: { from, to: from + PAGINA_CONTATOS - 1 },
+        // Ordem deterministica para paginar sem repetir/perder linha no mesmo lote.
+        order: [
+          { column: "company_id", ascending: true },
+          { column: "id", ascending: true },
+        ],
+        tentativas: 2,
+      });
+      linhas.push(...resposta.data);
+      if (resposta.data.length < PAGINA_CONTATOS) break;
+    } catch {
+      return { linhas, falhou: true };
+    }
+  }
+  return { linhas, falhou: false };
+}
+
+/**
+ * Busca telefone/e-mail/endereco das empresas no Singu, em lotes de 100 ids.
+ * Falha de contato nao lanca: conta em `falhas` e a empresa fica com o que ja
+ * estava no espelho (o cadastro sincroniza mesmo se uma tabela de contato cair).
+ */
+async function carregarContatosSingu(
+  singu: ChamadaSingu,
+  ids: string[],
+  telefonesCadastrados: Map<string, string | null>,
+): Promise<{ contatos: Map<string, ContatosFornecedor>; falhas: number }> {
+  const contatos = new Map<string, ContatosFornecedor>();
+  let falhas = 0;
+
+  const lotes: string[][] = [];
+  for (let i = 0; i < ids.length; i += LOTE_CONTATOS) lotes.push(ids.slice(i, i + LOTE_CONTATOS));
+
+  const processarLote = async (lote: string[]) => {
+    const [fones, emails, enderecos] = await Promise.all([
+      consultarContatosSingu(
+        singu,
+        "company_phones",
+        "id,company_id,numero,numero_normalizado,numero_e164,phone_type,is_primary,is_whatsapp",
+        lote,
+      ),
+      consultarContatosSingu(
+        singu,
+        "company_emails",
+        "id,company_id,email,email_type,is_primary,is_verified",
+        lote,
+      ),
+      consultarContatosSingu(
+        singu,
+        "company_addresses",
+        "id,company_id,tipo,tipo_logradouro,logradouro,numero,complemento,bairro,cidade,estado,cep,is_primary",
+        lote,
+      ),
+    ]);
+    if (fones.falhou || emails.falhou || enderecos.falhou) falhas++;
+
+    const porFone = agruparPorEmpresa(fones.linhas as RegistroContato[]);
+    const porEmail = agruparPorEmpresa(emails.linhas as RegistroContato[]);
+    const porEndereco = agruparPorEmpresa(enderecos.linhas as RegistroContato[]);
+
+    for (const id of lote) {
+      if (!porFone.has(id) && !porEmail.has(id) && !porEndereco.has(id)) continue;
+      contatos.set(
+        id,
+        montarContatos(
+          porFone.get(id) ?? [],
+          porEmail.get(id) ?? [],
+          porEndereco.get(id) ?? [],
+          telefonesCadastrados.get(id) ?? null,
+        ),
+      );
+    }
+  };
+
+  for (let i = 0; i < lotes.length; i += CONCORRENCIA_CONTATOS) {
+    await Promise.all(lotes.slice(i, i + CONCORRENCIA_CONTATOS).map(processarLote));
+  }
+  return { contatos, falhas };
+}
+
+/**
+ * Le do espelho local o que ja esta gravado. O RPC de espelho sobrescreve
+ * email/telefone/endereco com o que vier no lote (inclusive null), entao este
+ * mapa e o fallback para nao apagar contato que o comprador cadastrou/ajustou
+ * quando o Singu nao tem o dado.
+ */
+async function carregarEspelhoAtual(
+  // Cliente untyped da edge: tipar pelo supabase-js generic nao casa com o retorno de createClient().
+  // deno-lint-ignore no-explicit-any
+  supabase: { from: (tabela: string) => any },
+  tenantId: string,
+): Promise<Map<string, CamposCadastro>> {
+  const mapa = new Map<string, CamposCadastro>();
+  const TAMANHO_PAGINA = 1000;
+  const texto = (valor: unknown): string | null => {
+    if (typeof valor !== "string") return null;
+    const limpo = valor.trim();
+    return limpo === "" ? null : limpo;
+  };
+
+  for (let pagina = 0; pagina < 50; pagina++) {
+    const from = pagina * TAMANHO_PAGINA;
+    const { data, error } = await supabase
+      .from("fornecedores")
+      .select("singu_company_id, email, telefone, endereco, cidade, estado, cep")
+      .eq("tenant_id", tenantId)
+      .not("singu_company_id", "is", null)
+      .order("singu_company_id", { ascending: true })
+      .range(from, from + TAMANHO_PAGINA - 1);
+    if (error) throw new Error(`leitura do espelho atual: ${error.message}`);
+
+    const linhas = (data ?? []) as Array<Record<string, unknown>>;
+    for (const linha of linhas) {
+      const id = texto(linha.singu_company_id);
+      if (!id) continue;
+      mapa.set(id, {
+        email: texto(linha.email),
+        telefone: texto(linha.telefone),
+        endereco: texto(linha.endereco),
+        cidade: texto(linha.cidade),
+        estado: texto(linha.estado),
+        cep: texto(linha.cep),
+      });
+    }
+    if (linhas.length < TAMANHO_PAGINA) break;
+  }
+  return mapa;
+}
+
+const textoOuNulo = (valor: unknown): string | null => {
+  if (typeof valor !== "string") return null;
+  const limpo = valor.trim();
+  return limpo === "" ? null : limpo;
+};
+
 function paraLote(bruto: Record<string, unknown>): EmpresaLote | null {
   const id = typeof bruto.id === "string" ? bruto.id : null;
   if (!id) return null;
 
   // fornecedor sem razao social cai para o nome fantasia: o seletor nao pode
   // mostrar linha em branco, e a coluna razao_social aqui e NOT NULL.
-  const razao = (bruto.razao_social as string | null)?.trim()
-    || (bruto.nome_fantasia as string | null)?.trim()
-    || null;
+  const razao = textoOuNulo(bruto.razao_social) || textoOuNulo(bruto.nome_fantasia);
   if (!razao) return null;
 
   return {
     singu_company_id: id,
     razao_social: razao,
-    nome_fantasia: (bruto.nome_fantasia as string | null) ?? null,
-    cnpj: (bruto.cnpj as string | null) ?? null,
-    email: (bruto.email_principal as string | null) ?? null,
-    telefone: (bruto.telefone_principal as string | null) ?? null,
-    // `vw_companies_completo` traz cidade/estado/cep da matriz; logradouro fica
-    // em `vw_company_addresses` e sera espelhado quando houver demanda de compra.
+    nome_fantasia: textoOuNulo(bruto.nome_fantasia),
+    cnpj: textoOuNulo(bruto.cnpj),
+    // Contato vem depois, de company_phones/company_emails/company_addresses:
+    // `companies` nao tem email_principal/telefone_principal/cidade/estado/cep.
+    email: null,
+    telefone: null,
     endereco: null,
-    cidade: (bruto.cidade as string | null) ?? null,
-    estado: (bruto.estado as string | null) ?? null,
-    cep: (bruto.cep as string | null) ?? null,
+    cidade: null,
+    estado: null,
+    cep: null,
     website: null,
-    segmento: null,
+    segmento: textoOuNulo(bruto.ramo_atividade) ?? textoOuNulo(bruto.industry),
   };
 }
 
@@ -314,12 +525,46 @@ Deno.serve(async (req) => {
       }
     }
 
+    // ── Contatos e endereco (tabelas por empresa, filtradas por company_id) ──
+    // Espelho atual primeiro: o RPC sobrescreve o cadastro com o lote, entao o
+    // que ja existe e o fallback quando o Singu nao tem contato (ou a leitura
+    // de contato falha) — evita apagar contato bom a cada rodada.
+    const espelhoAtual = await carregarEspelhoAtual(supabase, tenantId);
+    const telefonesCadastrados = new Map<string, string | null>();
+    for (const [id, campos] of espelhoAtual) telefonesCadastrados.set(id, campos.telefone);
+
+    const { contatos, falhas: falhasContatos } = await carregarContatosSingu(
+      singu,
+      [...empresas.keys()],
+      telefonesCadastrados,
+    );
+    if (falhasContatos > 0) {
+      log.warn("lotes de contato com falha no Singu; espelho atual preservado neles", {
+        falhas_contato: falhasContatos,
+      });
+    }
+
+    let contatosPreenchidos = 0;
+    for (const empresa of empresas.values()) {
+      const contato = contatos.get(empresa.singu_company_id);
+      const atual = espelhoAtual.get(empresa.singu_company_id);
+      empresa.telefone = contato?.telefone ?? atual?.telefone ?? null;
+      empresa.email = contato?.email ?? atual?.email ?? null;
+      empresa.endereco = contato?.endereco ?? atual?.endereco ?? null;
+      empresa.cidade = contato?.cidade ?? atual?.cidade ?? null;
+      empresa.estado = contato?.estado ?? atual?.estado ?? null;
+      empresa.cep = contato?.cep ?? atual?.cep ?? null;
+      if (empresa.telefone) contatosPreenchidos++;
+    }
+
     const lote = [...empresas.values()];
     const leituraMs = Math.round(performance.now() - inicio);
     log.info("leitura do Singu concluida", {
       recebidas: lote.length,
       total_singu: totalSingu,
       descartadas: descartados,
+      contatos_preenchidos: contatosPreenchidos,
+      falhas_contato: falhasContatos,
     });
 
     if (simular) {
@@ -328,6 +573,8 @@ Deno.serve(async (req) => {
         lidas: lote.length,
         total_singu: totalSingu,
         descartadas: descartados,
+        contatos_preenchidos: contatosPreenchidos,
+        falhas_contato: falhasContatos,
         amostra: lote.slice(0, 5),
       }, 200, cors);
     }
@@ -453,13 +700,22 @@ Deno.serve(async (req) => {
         total_singu: totalSingu,
         duracao_ms: duracaoMs,
         leitura_ms: leituraMs,
+        contatos_preenchidos: contatosPreenchidos,
+        falhas_contato: falhasContatos,
         request_id: requestId,
       },
     });
     if (erroAuditoria) log.warn("nao foi possivel gravar audit_logs", { error: erroAuditoria });
     await recordCronHeartbeat(supabase, JOB_CRON);
 
-    return json({ ...acumulado, lidas: lote.length, total_singu: totalSingu, duracao_ms: duracaoMs }, 200, cors);
+    return json({
+      ...acumulado,
+      lidas: lote.length,
+      total_singu: totalSingu,
+      duracao_ms: duracaoMs,
+      contatos_preenchidos: contatosPreenchidos,
+      falhas_contato: falhasContatos,
+    }, 200, cors);
   } catch (err) {
     const mensagem = err instanceof Error ? err.message : String(err);
     log.error("sincronizacao falhou", { error: mensagem });
