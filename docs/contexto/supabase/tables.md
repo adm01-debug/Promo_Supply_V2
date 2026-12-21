@@ -5,6 +5,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |
 |---|---|---|---|---|---|---|
 | [public.account_lockouts](tables/public/account_lockouts.md) | table | sim | 2 | 8 | não |  |
+| [public.acesso_papeis](tables/public/acesso_papeis.md) | table | sim | 1 | 9 | não |  |
+| [public.acesso_usuario](tables/public/acesso_usuario.md) | table | sim | 1 | 11 | não |  |
 | [public.active_sessions](tables/public/active_sessions.md) | table | sim | 7 | 10 | não |  |
 | [public.alert_subscriptions](tables/public/alert_subscriptions.md) | table | sim | 1 | 13 | não |  |
 | [public.allowed_countries](tables/public/allowed_countries.md) | table | sim | 2 | 6 | não |  |
@@ -95,6 +97,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 2 | 13 | não |  |
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 1 | 10 | não |  |
 | [public.receiving_checklists](tables/public/receiving_checklists.md) | table | sim | 3 | 19 | não |  |
+| [public.regras_tarefa](tables/public/regras_tarefa.md) | table | sim | 1 | 23 | não |  |
 | [public.repurchase_suggestions](tables/public/repurchase_suggestions.md) | table | sim | 2 | 15 | não |  |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 2 | 5 | não |  |
 | [public.saved_filters](tables/public/saved_filters.md) | table | sim | 4 | 8 | não | Filtros salvos por usuários para diferentes entidades |
@@ -125,6 +128,26 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.supplier_qualification_scores](tables/public/supplier_qualification_scores.md) | table | sim | 3 | 19 | não | Nota consolidada de qualificacao do fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.system_alerts](tables/public/system_alerts.md) | table | sim | 2 | 16 | sim |  |
 | [public.table_size_snapshots](tables/public/table_size_snapshots.md) | table | sim | 1 | 9 | não |  |
+| [public.tarefa_anexos](tables/public/tarefa_anexos.md) | table | sim | 2 | 9 | não |  |
+| [public.tarefa_carteira](tables/public/tarefa_carteira.md) | table | sim | 0 | 5 | não |  |
+| [public.tarefa_checklist](tables/public/tarefa_checklist.md) | table | sim | 3 | 8 | não |  |
+| [public.tarefa_colunas](tables/public/tarefa_colunas.md) | table | sim | 1 | 7 | não |  |
+| [public.tarefa_comentarios](tables/public/tarefa_comentarios.md) | table | sim | 2 | 8 | não |  |
+| [public.tarefa_config](tables/public/tarefa_config.md) | table | sim | 1 | 4 | não |  |
+| [public.tarefa_eventos](tables/public/tarefa_eventos.md) | table | sim | 1 | 7 | não |  |
+| [public.tarefa_feriados](tables/public/tarefa_feriados.md) | table | sim | 1 | 9 | não |  |
+| [public.tarefa_inbox](tables/public/tarefa_inbox.md) | table | sim | 0 | 7 | não |  |
+| [public.tarefa_modelos_aviso](tables/public/tarefa_modelos_aviso.md) | table | sim | 1 | 9 | não |  |
+| [public.tarefa_motivos_cancelamento](tables/public/tarefa_motivos_cancelamento.md) | table | sim | 1 | 6 | não |  |
+| [public.tarefa_papeis_vagos](tables/public/tarefa_papeis_vagos.md) | table | sim | 0 | 6 | não |  |
+| [public.tarefa_quadros](tables/public/tarefa_quadros.md) | table | sim | 1 | 14 | não |  |
+| [public.tarefa_robo_execucoes](tables/public/tarefa_robo_execucoes.md) | table | sim | 1 | 15 | não |  |
+| [public.tarefa_robo_passos](tables/public/tarefa_robo_passos.md) | table | sim | 1 | 9 | não |  |
+| [public.tarefa_robo_versoes](tables/public/tarefa_robo_versoes.md) | table | sim | 1 | 4 | não |  |
+| [public.tarefa_robos](tables/public/tarefa_robos.md) | table | sim | 1 | 16 | não |  |
+| [public.tarefa_rodizio_posicao](tables/public/tarefa_rodizio_posicao.md) | table | sim | 0 | 3 | não |  |
+| [public.tarefa_times_dp](tables/public/tarefa_times_dp.md) | table | sim | 1 | 3 | não |  |
+| [public.tarefas](tables/public/tarefas.md) | table | sim | 3 | 50 | não |  |
 | [public.telemetry_logs](tables/public/telemetry_logs.md) | table | sim | 3 | 11 | não |  |
 | [public.temp_file_snapshots](tables/public/temp_file_snapshots.md) | table | sim | 1 | 6 | não |  |
 | [public.tenants](tables/public/tenants.md) | table | sim | 1 | 22 | não |  |

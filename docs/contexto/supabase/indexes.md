@@ -8,6 +8,13 @@ Uso e tamanho em `stats.md`.
 | public.account_lockouts | account_lockouts_pkey | btree | id | sim | sim |  |
 | public.account_lockouts | idx_account_lockouts_email_lower | btree |  | não | sim |  |
 | public.account_lockouts | idx_account_lockouts_locked_until | btree | locked_until | não | sim | `(locked_until IS NOT NULL)` |
+| public.acesso_papeis | acesso_papeis_colaborador_id_sistema_papel_key | btree | colaborador_id, sistema, papel | sim | sim |  |
+| public.acesso_papeis | acesso_papeis_papel_idx | btree | papel | não | sim | `ativo` |
+| public.acesso_papeis | acesso_papeis_pkey | btree | id | sim | sim |  |
+| public.acesso_usuario | acesso_usuario_auth_user_id_key | btree | auth_user_id | sim | sim |  |
+| public.acesso_usuario | acesso_usuario_chefe_idx | btree | chefe_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_departamento_idx | btree | departamento_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_pkey | btree | colaborador_id | sim | sim |  |
 | public.active_sessions | active_sessions_pkey | btree | id | sim | sim |  |
 | public.active_sessions | active_sessions_session_token_key | btree | session_token | sim | sim |  |
 | public.active_sessions | idx_active_sessions_tenant | btree | tenant_id | não | sim |  |
@@ -386,6 +393,11 @@ Uso e tamanho em `stats.md`.
 | public.receiving_checklists | idx_receiving_checklists_pedido_id | btree | pedido_id | não | sim |  |
 | public.receiving_checklists | idx_receiving_checklists_tenant_id | btree | tenant_id | não | sim |  |
 | public.receiving_checklists | receiving_checklists_pkey | btree | id | sim | sim |  |
+| public.regras_tarefa | regras_tarefa_coluna_id_idx | btree | coluna_id | não | sim |  |
+| public.regras_tarefa | regras_tarefa_conclusao_idx | btree | evento_conclusao | não | sim | `ativa` |
+| public.regras_tarefa | regras_tarefa_evento_idx | btree | evento | não | sim | `ativa` |
+| public.regras_tarefa | regras_tarefa_pkey | btree | id | sim | sim |  |
+| public.regras_tarefa | regras_tarefa_quadro_id_idx | btree | quadro_id | não | sim |  |
 | public.repurchase_suggestions | idx_repurchase_suggestions_fornecedor_id | btree | fornecedor_id | não | sim |  |
 | public.repurchase_suggestions | idx_repurchase_suggestions_produto_id | btree | produto_id | não | sim |  |
 | public.repurchase_suggestions | idx_repurchase_suggestions_tenant_status | btree | tenant_id, status, proxima_compra_estimada | não | sim |  |
@@ -509,6 +521,57 @@ Uso e tamanho em `stats.md`.
 | public.table_size_snapshots | brin_table_size_snapshots_captured | brin | captured_at | não | sim |  |
 | public.table_size_snapshots | idx_table_size_snapshots_captured | btree | schema_name, table_name, captured_at | não | sim |  |
 | public.table_size_snapshots | table_size_snapshots_pkey | btree | id | sim | sim |  |
+| public.tarefa_anexos | tarefa_anexos_pkey | btree | id | sim | sim |  |
+| public.tarefa_anexos | tarefa_anexos_tarefa_idx | btree | tarefa_id | não | sim |  |
+| public.tarefa_carteira | tarefa_carteira_pkey | btree | singu_empresa_id | sim | sim |  |
+| public.tarefa_checklist | tarefa_checklist_pkey | btree | id | sim | sim |  |
+| public.tarefa_checklist | tarefa_checklist_tarefa_idx | btree | tarefa_id, posicao | não | sim |  |
+| public.tarefa_colunas | tarefa_colunas_pkey | btree | id | sim | sim |  |
+| public.tarefa_colunas | tarefa_colunas_quadro_idx | btree | quadro_id, posicao | não | sim |  |
+| public.tarefa_comentarios | tarefa_comentarios_pkey | btree | id | sim | sim |  |
+| public.tarefa_comentarios | tarefa_comentarios_tarefa_idx | btree | tarefa_id, criado_em | não | sim |  |
+| public.tarefa_config | tarefa_config_pkey | btree | chave | sim | sim |  |
+| public.tarefa_eventos | tarefa_eventos_pkey | btree | seq | sim | sim |  |
+| public.tarefa_eventos | tarefa_eventos_tarefa_idx | btree | tarefa_id, seq | não | sim |  |
+| public.tarefa_feriados | tarefa_feriados_data_ativos_idx | btree | data | não | sim | `(removido_em IS NULL)` |
+| public.tarefa_feriados | tarefa_feriados_dp_feriado_id_uk | btree | dp_feriado_id | sim | sim | `(dp_feriado_id IS NOT NULL)` |
+| public.tarefa_feriados | tarefa_feriados_pkey | btree | id | sim | sim |  |
+| public.tarefa_feriados | tarefa_feriados_sem_id_uk | btree | data | sim | sim | `(dp_feriado_id IS NULL)` |
+| public.tarefa_inbox | tarefa_inbox_pkey | btree | evento_id | sim | sim |  |
+| public.tarefa_modelos_aviso | tarefa_modelos_aviso_pkey | btree | id | sim | sim |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_pkey | btree | id | sim | sim |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_quadro_id_idx | btree | quadro_id | não | sim |  |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_uidx | btree |  | sim | sim |  |
+| public.tarefa_papeis_vagos | tarefa_papeis_vagos_aberta_uidx | btree | papel, escopo | sim | sim | `(fechada_em IS NULL)` |
+| public.tarefa_papeis_vagos | tarefa_papeis_vagos_pkey | btree | tarefa_id | sim | sim |  |
+| public.tarefa_quadros | tarefa_quadros_pkey | btree | id | sim | sim |  |
+| public.tarefa_quadros | tarefa_quadros_sistema_idx | btree | sistema, posicao | não | sim | `ativo` |
+| public.tarefa_quadros | tarefa_quadros_slug_uidx | btree | sistema, slug | sim | sim | `(slug IS NOT NULL)` |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_chave_unica_key | btree | chave_unica | sim | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_fila_idx | btree | proxima_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'erro'::text]))` |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_pkey | btree | id | sim | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_robo_id_idx | btree | robo_id | não | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_tarefa_alerta_id_idx | btree | tarefa_alerta_id | não | sim |  |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_tarefa_idx | btree | tarefa_id, criado_em | não | sim |  |
+| public.tarefa_robo_passos | tarefa_robo_passos_execucao_idx | btree | execucao_id, tentativa, ordem | não | sim |  |
+| public.tarefa_robo_passos | tarefa_robo_passos_pkey | btree | id | sim | sim |  |
+| public.tarefa_robo_versoes | tarefa_robo_versoes_pkey | btree | robo_id, versao | sim | sim |  |
+| public.tarefa_robos | tarefa_robos_coluna_id_idx | btree | coluna_id | não | sim |  |
+| public.tarefa_robos | tarefa_robos_evento_idx | btree | evento | não | sim | `(ativo AND (gatilho = 'evento'::text))` |
+| public.tarefa_robos | tarefa_robos_pkey | btree | id | sim | sim |  |
+| public.tarefa_robos | tarefa_robos_quadro_id_idx | btree | quadro_id | não | sim |  |
+| public.tarefa_robos | tarefa_robos_quadro_idx | btree | quadro_id, gatilho | não | sim | `ativo` |
+| public.tarefa_robos | tarefa_robos_regra_id_idx | btree | regra_id | não | sim |  |
+| public.tarefa_rodizio_posicao | tarefa_rodizio_posicao_pkey | btree | chave | sim | sim |  |
+| public.tarefa_times_dp | tarefa_times_dp_pkey | btree | dp_departamento | sim | sim |  |
+| public.tarefas | tarefas_chave_idempotencia_uidx | btree | chave_idempotencia | sim | sim | `(chave_idempotencia IS NOT NULL)` |
+| public.tarefas | tarefas_coluna_id_idx | btree | coluna_id | não | sim |  |
+| public.tarefas | tarefas_coluna_retida_id_idx | btree | coluna_retida_id | não | sim |  |
+| public.tarefas | tarefas_pkey | btree | id | sim | sim |  |
+| public.tarefas | tarefas_quadro_idx | btree | quadro_id, coluna_id, posicao | não | sim |  |
+| public.tarefas | tarefas_regra_idx | btree | regra_id | não | sim |  |
+| public.tarefas | tarefas_responsavel_idx | btree | responsavel_id, status | não | sim |  |
+| public.tarefas | tarefas_time_fila_idx | btree | time_id, status | não | sim | `(responsavel_id IS NULL)` |
 | public.telemetry_logs | brin_telemetry_logs_created | brin | created_at | não | sim |  |
 | public.telemetry_logs | idx_telemetry_logs_created_at | btree | created_at | não | sim |  |
 | public.telemetry_logs | idx_telemetry_logs_level | btree | level | não | sim |  |
