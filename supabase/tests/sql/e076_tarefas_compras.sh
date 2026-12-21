@@ -6,10 +6,13 @@
 #   (a) quadro/colunas/regras instalados;
 #   (b) pagamento.efetuado cria a tarefa R-02 no comprador, uma so vez;
 #   (c) OCF no prazo cria R-22; fora do prazo nao cria; OCF repetida nao duplica;
-#   (d) varrer prazos encolhe o prazo da reclamacao ate o limite do fornecedor;
-#   (e) compra.emitida sai na fila legada e no kit; contrato incompleto vira falha;
-#   (f) coleta autorizada sai assinada para a Loggi;
-#   (g) pedido.criado/os.fechada criam R-16/R-17 e a E076 e' reaplicavel.
+#   (d) prazo de reclamacao: LTP em dias corridos, SPOT em dias uteis;
+#   (e) varrer prazos encolhe o prazo da reclamacao ate o limite do fornecedor;
+#   (f) compra.emitida sai na fila legada e no kit; contrato incompleto vira falha;
+#   (g) coleta autorizada sai assinada para a Loggi;
+#   (h) pedido.criado cria R-16 e nao duplica;
+#   (i) os.fechada cria R-17 com prazo no fim do mesmo dia util;
+#   e a E076 e' reaplicavel sem duplicar quadro/regras.
 # Nunca aponta para o banco de verdade: TMP proprio, socket proprio, trap de limpeza.
 set -euo pipefail
 
@@ -57,6 +60,12 @@ echo "== modelo de tarefas"
 psql_ -f "$MODELO"
 echo "== E076 (1a aplicacao)"
 psql_ -f "$MIG"
+# O gatilho de status vem da 20261213180000, que este harness nao aplica: a
+# funcao e' a da E076 e o gatilho e' o de producao.
+psql_ <<'SQL'
+create trigger a2_publica_compra_emitida after update of status on public.pedidos
+  for each row execute function public.publicar_compra_emitida();
+SQL
 echo "== aceites"
 psql_ -f "$DIR/e076_tarefas_compras.test.sql"
 echo "== E076 reaplicada (idempotencia)"

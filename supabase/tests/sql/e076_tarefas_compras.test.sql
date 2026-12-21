@@ -223,3 +223,159 @@ begin
   if public.tarefas_varrer_prazos(timestamptz '2026-03-07 12:00:00-03') <> 0 then
     raise exception 'e: varredura rodou no sabado'; end if;
 end $t$;
+
+-- (f) compra.emitida: a OC emitida sai na fila legada E no barramento ---------------
+-- A OC do cenario tem o contrato completo (Champions + Singu + itens + SKU).
+do $t$
+declare
+  v_n int; v_idem text;
+begin
+  update public.pedidos set status = 'enviado' where id = 'd0000000-0000-4000-8000-000000000001';
+
+  v_idem := 'compra.emitida:d0000000-0000-4000-8000-000000000001';
+  select count(*) into v_n from public.integration_outbox o
+   where o.target = 'estoki' and o.payload ->> 'idempotency_key' = v_idem;
+  if v_n <> 1 then raise exception 'f: fila legada do Estoki com % linhas (esperado 1)', v_n; end if;
+
+  if not exists (select 1 from public.outbox o
+                  where o.tipo = 'compra.emitida'
+                    and o.chave_unica = 'compra:d0000000-0000-4000-8000-000000000001') then
+    raise exception 'f: compra.emitida nao entrou no barramento';
+  end if;
+  if not exists (select 1 from public.outbox_entregas e
+                   join public.outbox o on o.evento_id = e.evento_id
+                  where o.tipo = 'compra.emitida' and e.destino = 'estoki') then
+    raise exception 'f: compra.emitida sem entrega para o estoki';
+  end if;
+
+  -- Reemitir a mesma OC (volta e emite de novo) nao duplica nada.
+  update public.pedidos set status = 'pendente' where id = 'd0000000-0000-4000-8000-000000000001';
+  update public.pedidos set status = 'enviado' where id = 'd0000000-0000-4000-8000-000000000001';
+  select count(*) into v_n from public.integration_outbox o
+   where o.payload ->> 'idempotency_key' = v_idem;
+  if v_n <> 1 then raise exception 'f: reemissao duplicou a fila legada (% linhas)', v_n; end if;
+end $t$;
+
+-- (f2) OC sem o dado do Champions: o evento nao sai e o rastro aparece --------------
+do $t$
+declare v_n int;
+begin
+  -- A OC 2 nao tem solicitacao: falta champions_pedido_id e os itens.
+  update public.pedidos set status = 'enviado' where id = 'd0000000-0000-4000-8000-000000000002';
+  select count(*) into v_n from public.integration_outbox o
+   where o.payload ->> 'idempotency_key' = 'compra.emitida:d0000000-0000-4000-8000-000000000002';
+  if v_n <> 0 then raise exception 'f2: OC incompleta foi publicada'; end if;
+  if not exists (select 1 from public.evento_publicacao_falha
+                  where motivo like 'contrato_incompleto:%'
+                    and chave_negocio = 'compra.emitida:d0000000-0000-4000-8000-000000000002') then
+    raise exception 'f2: falha do contrato nao ficou registrada';
+  end if;
+  if not exists (select 1 from public.system_alerts
+                  where alert_type = 'compra_emitida_nao_publicada'
+                    and metadata ->> 'pedido_id' = 'd0000000-0000-4000-8000-000000000002') then
+    raise exception 'f2: falta o alerta da OC sem compra.emitida';
+  end if;
+  update public.pedidos set status = 'pendente' where id = 'd0000000-0000-4000-8000-000000000002';
+end $t$;
+
+-- (g) coleta autorizada: evento assinado para a Loggi, sem duplicar -----------------
+do $t$
+declare v_res jsonb; v_n int;
+begin
+  v_res := public.supply_autorizar_coleta(
+    'd0000000-0000-4000-8000-000000000001', timestamptz '2026-03-02 09:00:00-03',
+    date '2026-03-03', 'externa', 2, 12.5);
+  if not (v_res ->> 'publicado')::boolean then raise exception 'g: coleta nao publicada: %', v_res; end if;
+  if (v_res ->> 'chave_unica') <> 'compra:d0000000-0000-4000-8000-000000000001:coleta:20260302090000' then
+    raise exception 'g: chave da coleta inesperada: %', v_res ->> 'chave_unica'; end if;
+  if not exists (select 1 from public.outbox_entregas e
+                   join public.outbox o on o.evento_id = e.evento_id
+                  where o.tipo = 'compra.coleta_autorizada' and e.destino = 'loggi'
+                    and o.chave_unica = 'compra:d0000000-0000-4000-8000-000000000001:coleta:20260302090000') then
+    raise exception 'g: coleta sem entrega para a loggi';
+  end if;
+
+  -- Mesmo instante de novo: nada duplica.
+  perform public.supply_autorizar_coleta(
+    'd0000000-0000-4000-8000-000000000001', timestamptz '2026-03-02 09:00:00-03');
+  select count(*) into v_n from public.outbox
+   where tipo = 'compra.coleta_autorizada';
+  if v_n <> 1 then raise exception 'g: coleta duplicou (% eventos)', v_n; end if;
+
+  -- Validacoes.
+  begin
+    perform public.supply_autorizar_coleta('d0000000-0000-4000-8000-000000000001', now(), null, 'aerea');
+    raise exception 'g: tipo de coleta invalido foi aceito';
+  exception when sqlstate '22023' then null;
+  end;
+  begin
+    perform public.supply_autorizar_coleta('d0000000-0000-4000-8000-000000000001', now(), null, null, 0);
+    raise exception 'g: coleta com zero volumes foi aceita';
+  exception when sqlstate '22023' then null;
+  end;
+  begin
+    perform public.supply_autorizar_coleta(null);
+    raise exception 'g: coleta sem pedido foi aceita';
+  exception when sqlstate '22023' then null;
+  end;
+  begin
+    perform public.supply_autorizar_coleta('f0000000-0000-4000-8000-00000000000f');
+    raise exception 'g: coleta de OC inexistente foi aceita';
+  exception when sqlstate 'P0002' then null;
+  end;
+end $t$;
+
+-- (h) pedido.criado: R-16 cotar e comprar, uma vez por item ------------------------
+do $t$
+declare v_res jsonb; v_t public.tarefas;
+begin
+  v_res := public.supply_processar_evento_tarefas(
+    '55550000-0000-4000-8000-000000000001', 'pedido.criado', 'champions',
+    jsonb_build_object(
+      'pedido_id', '77000000-0000-4000-8000-000000000077',
+      'champions_pedido_id', '77000000-0000-4000-8000-000000000077',
+      'champions_item_id', '88000000-0000-4000-8000-000000000088',
+      'numero', '4471',
+      'item', jsonb_build_object('descricao', 'Caneca vidro', 'quantidade', 10, 'sku', 'CAN-001')));
+
+  select t.* into v_t from public.tarefas t where t.tipo = 'cotar_comprar';
+  if not found then raise exception 'h: R-16 nao criou tarefa: %', v_res; end if;
+  if position('Caneca vidro' in v_t.titulo) = 0 then
+    raise exception 'h: titulo sem o item legivel: %', v_t.titulo; end if;
+  if v_t.responsavel_origem is distinct from 'fila' and v_t.responsavel_id is not null then
+    raise exception 'h: R-16 deveria ir para a fila do quadro (%)', v_t.responsavel_origem; end if;
+  if v_t.quadro_id is distinct from (select id from public.tarefa_quadros where sistema = 'supply' and slug = 'compras') then
+    raise exception 'h: R-16 fora do quadro Compras'; end if;
+  if v_t.prazo is null then raise exception 'h: R-16 sem prazo'; end if;
+
+  -- O mesmo pedido+item de novo: nem tarefa nem prazo novos.
+  perform public.supply_processar_evento_tarefas(
+    '55550000-0000-4000-8000-000000000002', 'pedido.criado', 'champions',
+    '{"pedido_id":"77000000-0000-4000-8000-000000000077","champions_pedido_id":"77000000-0000-4000-8000-000000000077",
+      "champions_item_id":"88000000-0000-4000-8000-000000000088","numero":"4471","item":{"descricao":"Caneca vidro","quantidade":10}}');
+  if (select count(*) from public.tarefas where tipo = 'cotar_comprar') <> 1 then
+    raise exception 'h: R-16 duplicada'; end if;
+end $t$;
+
+-- (i) os.fechada: R-17 liberar a compra do fabricado no mesmo dia util --------------
+do $t$
+declare v_t public.tarefas;
+begin
+  perform public.supply_processar_evento_tarefas(
+    '55550000-0000-4000-8000-000000000003', 'os.fechada', 'design',
+    '{"design_os_id":"OS-9001","pedido_numero":"4471","arte":"aprovada"}');
+
+  select t.* into v_t from public.tarefas t where t.tipo = 'liberar_compra_fabricado';
+  if not found then raise exception 'i: R-17 nao criou tarefa'; end if;
+  if position('OS-9001' in v_t.titulo) = 0 then
+    raise exception 'i: titulo sem a O.S.: %', v_t.titulo; end if;
+  if v_t.prazo is null or (v_t.prazo at time zone 'America/Sao_Paulo')::date
+     > public.tarefas_proximo_dia_util((now() at time zone 'America/Sao_Paulo')::date, null::date[]) then
+    raise exception 'i: R-17 com prazo fora do mesmo dia util: %', v_t.prazo; end if;
+  if (v_t.prazo at time zone 'America/Sao_Paulo')::time <> time '18:00' then
+    raise exception 'i: R-17 deveria vencer no fim do expediente: %', v_t.prazo; end if;
+
+  if not exists (select 1 from public.tarefas where chave_idempotencia like '%:os:OS-9001') then
+    raise exception 'i: chave da R-17 inesperada';
+  end if;
+end $t$;

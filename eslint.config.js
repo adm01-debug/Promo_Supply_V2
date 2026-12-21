@@ -6,7 +6,9 @@ import reactRefresh from "eslint-plugin-react-refresh";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["dist", "tests-e2e", "playwright.config.ts", "supabase/functions", "coverage"] },
+  // src/vendor: codigo vendorizado (promo-tarefas) imutavel por contrato e
+  // conferido por byte pelo check-promo-tarefas.
+  { ignores: ["dist", "tests-e2e", "playwright.config.ts", "supabase/functions", "coverage", "src/vendor"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.recommended],
     files: ["**/*.{ts,tsx}"],
