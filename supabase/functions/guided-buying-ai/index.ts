@@ -101,14 +101,14 @@ serve(async (req) => {
         \`\`\`
     `;
 
-    const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
-    if (!OPENROUTER_API_KEY) {
-      logger.error("OPENROUTER_API_KEY não configurada");
-      throw new Error("OPENROUTER_API_KEY is not configured");
+    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
+    if (!DEEPSEEK_API_KEY) {
+      logger.error("DEEPSEEK_API_KEY não configurada");
+      throw new Error("DEEPSEEK_API_KEY is not configured");
     }
 
     // Guided Buying usa o mesmo gateway unificado das outras edges de IA
-    // (OpenRouter, OpenAI-compatible) com circuit breaker + retry + fallback
+    // (DeepSeek, OpenAI-compatible) com circuit breaker + retry + fallback
     // determinístico quando a IA está indisponível.
     const { callAIGatewayWithFallback } = await import("../_shared/ai_gateway.ts");
 
@@ -119,9 +119,9 @@ serve(async (req) => {
 
     const aiResponseBody = await callAIGatewayWithFallback(
       {
-        apiKey: OPENROUTER_API_KEY,
+        apiKey: DEEPSEEK_API_KEY,
         body: {
-          model: "google/gemini-2.5-flash",
+          model: "deepseek-flash",
           messages: [
             { role: "system", content: systemPrompt },
             ...historyMessages,

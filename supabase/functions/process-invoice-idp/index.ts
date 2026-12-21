@@ -3,7 +3,7 @@ import { buildResponseHeaders } from "../_shared/http.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { EdgeLogger } from "../_shared/logger.ts";
-import { callAIGateway, AIGatewayCircuitOpenError } from "../_shared/ai_gateway.ts";
+import { callAIGateway, AIGatewayCircuitOpenError, lerTextoDoPdf } from "../_shared/ai_gateway.ts";
 import {
   extractionUnavailable,
   faltamCamposObrigatorios,
@@ -15,7 +15,7 @@ import { validarFilePathNota } from "./filePath.ts";
 
 /** Limite de 10 MB por documento — PDF/imagem de NF-e não passa disso. */
 const MAX_FILE_BYTES = 10 * 1024 * 1024;
-const MODEL = "google/gemini-2.5-flash";
+const MODEL = "deepseek-flash";
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -75,11 +75,11 @@ serve(async (req) => {
 
     logger.info("Arquivo baixado, enviando ao gateway de IA", { byteLength: fileData.size });
 
-    const apiKey = Deno.env.get("OPENROUTER_API_KEY");
+    const apiKey = Deno.env.get("DEEPSEEK_API_KEY");
     if (!apiKey) {
       // Sem gateway não há extração: devolve contrato vazio e deixa o front
       // gravar como pendente de revisão, em vez de fabricar uma nota.
-      logger.error("OPENROUTER_API_KEY não configurada");
+      logger.error("DEEPSEEK_API_KEY não configurada");
       return new Response(JSON.stringify(extractionUnavailable()), {
         status: 503,
         headers: buildResponseHeaders(cors),
@@ -90,11 +90,10 @@ serve(async (req) => {
     const mimeType = fileData.type && fileData.type !== "application/octet-stream"
       ? fileData.type
       : inferMimeType(filePath);
-    const base64 = encodeBase64(bytes);
-    const documento = buildDocumentPart(mimeType, base64);
 
     let content: string;
     try {
+      const documento = await buildDocumentPart(apiKey, mimeType, bytes);
       const response = await callAIGateway({
         apiKey,
         timeoutMs: 45_000,
@@ -162,15 +161,16 @@ serve(async (req) => {
   }
 });
 
-/** PDF vai como `file`, imagens como `image_url` — é o formato aceito pelo gateway. */
-function buildDocumentPart(mimeType: string, base64: string): Record<string, unknown> {
+/** PDF vai como texto lido pelo OCR; imagem vai direto ao modelo. */
+async function buildDocumentPart(
+  apiKey: string,
+  mimeType: string,
+  bytes: Uint8Array,
+): Promise<Record<string, unknown>> {
   if (mimeType === "application/pdf") {
-    return {
-      type: "file",
-      file: { filename: "nota-fiscal.pdf", file_data: `data:application/pdf;base64,${base64}` },
-    };
+    return { type: "text", text: `Texto da nota fiscal:\n${await lerTextoDoPdf(apiKey, bytes)}` };
   }
-  return { type: "image_url", image_url: { url: `data:${mimeType};base64,${base64}` } };
+  return { type: "image_url", image_url: { url: `data:${mimeType};base64,${encodeBase64(bytes)}` } };
 }
 
 function inferMimeType(filePath: string): string {
