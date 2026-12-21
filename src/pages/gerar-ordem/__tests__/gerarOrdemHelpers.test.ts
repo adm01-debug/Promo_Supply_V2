@@ -78,9 +78,10 @@ describe('buildWhatsAppMessage', () => {
     expect(msg).toContain('500');
   });
 
-  it('shows Grátis when frete is 0', () => {
+  it('diz que o frete e por nossa conta quando frete is 0 (RN-n8n-15)', () => {
     const msg = buildWhatsAppMessage(makeSupplier(), makeOrder(), 'OC-001', 1250, 0, 0, '');
-    expect(msg).toContain('Grátis');
+    expect(msg).toContain('por nossa conta (iremos coletar)');
+    expect(msg).not.toContain('Grátis');
   });
 
   it('shows frete value when frete > 0', () => {
@@ -133,6 +134,10 @@ describe('buildEmailMessage', () => {
     expect(assunto).toContain('Canetas Personalizadas');
   });
 
+  it('diz que o frete e por nossa conta no e-mail quando frete is 0', () => {
+    const { corpo } = buildEmailMessage(makeOrder(), 'OC-001', 1250, 1250, 0, 0, '');
+    expect(corpo).toContain('Frete: por nossa conta (iremos coletar)');
+  });
   it('includes product name in corpo', () => {
     const { corpo } = buildEmailMessage(makeOrder(), 'OC-001', 1250, 1250, 0, 0, '');
     expect(corpo).toContain('Canetas Personalizadas');
@@ -143,9 +148,9 @@ describe('buildEmailMessage', () => {
     expect(corpo).toContain('500');
   });
 
-  it('shows Grátis when frete is 0', () => {
+  it('diz que o frete e por nossa conta quando frete is 0', () => {
     const { corpo } = buildEmailMessage(makeOrder(), 'OC-001', 1250, 1250, 0, 0, '');
-    expect(corpo).toContain('Grátis');
+    expect(corpo).toContain('Frete: por nossa conta (iremos coletar)');
   });
 
   it('shows frete value when frete > 0', () => {
