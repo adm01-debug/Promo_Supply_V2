@@ -4784,6 +4784,9 @@ export type Database = {
         Row: {
           aprovador_id: string | null
           codigo_rastreamento: string | null
+          coleta_autorizada_em: string | null
+          coleta_autorizada_por: string | null
+          coleta_tipo: string | null
           comprador_id: string | null
           condicao_pagamento: string | null
           cotacao_id: string | null
@@ -4818,6 +4821,9 @@ export type Database = {
         Insert: {
           aprovador_id?: string | null
           codigo_rastreamento?: string | null
+          coleta_autorizada_em?: string | null
+          coleta_autorizada_por?: string | null
+          coleta_tipo?: string | null
           comprador_id?: string | null
           condicao_pagamento?: string | null
           cotacao_id?: string | null
@@ -4851,6 +4857,9 @@ export type Database = {
         Update: {
           aprovador_id?: string | null
           codigo_rastreamento?: string | null
+          coleta_autorizada_em?: string | null
+          coleta_autorizada_por?: string | null
+          coleta_tipo?: string | null
           comprador_id?: string | null
           condicao_pagamento?: string | null
           cotacao_id?: string | null
@@ -10633,6 +10642,17 @@ export type Database = {
           tablename: string
           using_expression: string
         }[]
+      }
+      autorizar_coleta_pedido: {
+        Args: {
+          p_disponivel_a_partir_de?: string
+          p_pedido_id: string
+          p_peso_kg: number
+          p_tipo_coleta: string
+          p_tipo_compra: string
+          p_volumes: number
+        }
+        Returns: Json
       }
       calculate_supplier_qualification_score: {
         Args: { p_fornecedor_id: string }
