@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4ef8a0fef1` · branch `main` · 2026-12-22 22:09 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `5ca98b96c0` · branch `main` · 2026-12-22 22:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -742,7 +742,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | public | insert | `audit_logs` |
 | revoke | public, anon | all | `admin_fila_eventos_saude`, `admin_fila_eventos_travadas`, `admin_fila_eventos_reenfileirar`, `admin_outbox_reenfileirar`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_feriados_do_espelho`, `tarefas_dia_util`, `tarefas_proximo_dia_util`, `tarefas_ultimo_dia_util_ate`, `tarefas_andar_dias_uteis` … +32 |
 | revoke | public, anon | execute | `get_pagamentos_kpis`, `get_fornecedores_kpis`, `get_compras_dashboard_metrics`, `get_pedidos_kpis`, `get_solicitacoes_kpis`, `update_estoque_saldo` |
-| revoke | public, anon, authenticated | all | `fill_tenant_id_from_profile`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `evento_fila_saude`, `tarefas_publicar_ponte`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_conferir_fechamento`, `tarefas_conferir_coluna`, `tarefas_varrer_atrasos` … +108 |
+| revoke | public, anon, authenticated | all | `fill_tenant_id_from_profile`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `evento_fila_saude`, `tarefas_publicar_ponte`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_conferir_fechamento`, `tarefas_conferir_coluna`, `tarefas_varrer_atrasos` … +110 |
 | revoke | public, anon, authenticated | execute | `scan_rollback_rate`, `scan_connection_saturation`, `scan_cache_hit_ratio`, `scan_long_running_queries`, `scan_unindexed_fks`, `sla_minutos_do_job`, `aprovador_pode_decidir_etapa`, `scan_pagamento_xbz_pendente`, `registrar_alerta_pagamento_xbz`, `scan_fk_without_cascade`, `scan_schema_hygiene`, `scan_slow_query_hotspots` |
 | revoke | service_role | truncate | `audit_logs` |
 

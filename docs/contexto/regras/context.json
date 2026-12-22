@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4ef8a0fef1bfbb8e011c6dc769a6b2c58c0e6b29",
+  "sha": "5ca98b96c025198371bfe35770095138d0d35380",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-22 22:09 UTC",
-  "files_total": 2478,
-  "code_files": 2259,
-  "code_lines": 373105,
+  "generated_at": "2026-12-22 22:43 UTC",
+  "files_total": 2480,
+  "code_files": 2261,
+  "code_lines": 373244,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "5a2f76b4a450b2f0",
+ "facts_hash": "c46bd288d205ba73",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -311,7 +311,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 760,
-   ".sql": 755,
+   ".sql": 757,
    ".tsx": 658,
    ".mjs": 78,
    ".py": 5,
@@ -27816,7 +27816,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+    "src": "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare c_fuso constant text := 'America/Sao_Paulo'; v_dias integer; v_agora timestamp; v_dia date; v_limite date; begin if new.prazo is not null or new.regra_id is null then return new; end if; select r.prazo_dias_uteis into v_dias from public.regras_tarefa r where r.id = new.regra_id; if v_dias is null then return new; end if; v_agora := now() at time zone c_fuso; v_dia := v_agora::date; if v_agora::time > time '18:00' then v_dia := v_dia + 1; end if; v_limite := public.tarefas_somar_dias_uteis(public.tarefas_proximo_dia_util(v_dia, null), v_dias, null::date[]); new.prazo := (v_limite + time '18:00') at time zone c_fuso; return new; end;",
@@ -35242,6 +35242,7 @@
    "supabase/migrations/20261227090000_promo_eventos_01930.sql",
    "supabase/migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
    "supabase/migrations/20261228130000_trava_coleta_externa.sql",
+   "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -35372,6 +35373,7 @@
    "supabase/rollbacks/20261221224500_revert_compra_coleta_autorizada.sql",
    "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql",
    "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
+   "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -43427,6 +43429,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "supply_tarefa_prazo_dias_uteis",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -45407,6 +45417,14 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "supply_tarefa_prazo_dias_uteis",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql"
    },
    {
     "kind": "grant",
@@ -52718,8 +52736,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 553,
-   "lines": 71024,
+   "files": 554,
+   "lines": 71095,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -52826,8 +52844,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 126,
-   "lines": 9569,
+   "files": 127,
+   "lines": 9606,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -52919,7 +52937,7 @@
   {
    "module": "supabase/tests",
    "files": 44,
-   "lines": 5443,
+   "lines": 5474,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -120379,7 +120397,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+    "src": "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare c_fuso constant text := 'America/Sao_Paulo'; v_dias integer; v_agora timestamp; v_dia date; v_limite date; begin if new.prazo is not null or new.regra_id is null then return new; end if; select r.prazo_dias_uteis into v_dias from public.regras_tarefa r where r.id = new.regra_id; if v_dias is null then return new; end if; v_agora := now() at time zone c_fuso; v_dia := v_agora::date; if v_agora::time > time '18:00' then v_dia := v_dia + 1; end if; v_limite := public.tarefas_somar_dias_uteis(public.tarefas_proximo_dia_util(v_dia, null), v_dias, null::date[]); new.prazo := (v_limite + time '18:00') at time zone c_fuso; return new; end;",
@@ -136784,6 +136802,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "supply_tarefa_prazo_dias_uteis",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -138764,6 +138790,14 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "supply_tarefa_prazo_dias_uteis",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql"
    },
    {
     "kind": "grant",
@@ -190314,6 +190348,10 @@
     "coordinator"
    ]
   },
+  "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql": {
+   "path": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
+   "lines": 71
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -190994,6 +191032,10 @@
     "coordinator"
    ]
   },
+  "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql": {
+   "path": "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
+   "lines": 37
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -191076,7 +191118,7 @@
   },
   "supabase/tests/sql/e076_tarefas_compras.test.sql": {
    "path": "supabase/tests/sql/e076_tarefas_compras.test.sql",
-   "lines": 393,
+   "lines": 424,
    "is_test": true,
    "temporal": [
     "if public.tarefas_varrer_prazos((v_limite::timestamp - interval '1 day' + interval '9 hours') at time zone 'America/Sao_Paulo') <> 0 then",
@@ -191475,10 +191517,23 @@
   }
  },
  "git": {
-  "sha": "4ef8a0fef1bfbb8e011c6dc769a6b2c58c0e6b29",
+  "sha": "5ca98b96c025198371bfe35770095138d0d35380",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "5ca98b9",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(db): prazo da tarefa de O.S. adiada nao pula um dia util depois das 18:00 (#1331)",
+    "files": [
+     "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
+     "supabase/tests/sql/e076_tarefas_compras.sh",
+     "supabase/tests/sql/e076_tarefas_compras.test.sql"
+    ]
+   },
    {
     "sha": "4ef8a0f",
     "date": "2026-12-22",
@@ -192081,21 +192136,12 @@
      "inventario/estado/edges.json",
      "inventario/estado/rotas.json"
     ]
-   },
-   {
-    "sha": "3a6d8e1",
-    "date": "2026-12-21",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1274)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    7
+    8
    ],
    [
     "bun.lock",
@@ -192110,8 +192156,16 @@
     5
    ],
    [
+    "supabase/tests/sql/e076_tarefas_compras.sh",
+    3
+   ],
+   [
+    "supabase/tests/sql/e076_tarefas_compras.test.sql",
+    3
+   ],
+   [
     "src/integrations/supabase/types.ts",
-    4
+    3
    ],
    [
     "src/components/pedidos/LiberarColetaDialog.tsx",
@@ -192154,15 +192208,7 @@
     2
    ],
    [
-    "supabase/tests/sql/e076_tarefas_compras.sh",
-    2
-   ],
-   [
     "supabase/tests/sql/e076_tarefas_compras.stub.sql",
-    2
-   ],
-   [
-    "supabase/tests/sql/e076_tarefas_compras.test.sql",
     2
    ],
    [
