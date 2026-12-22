@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 18:18 UTC
+
+- **colunas** adicionado (3): `public.pedidos.coleta_autorizada_em`, `public.pedidos.coleta_autorizada_por`, `public.pedidos.coleta_tipo`
+- **constraints** adicionado (1): `public.pedidos.pedidos_coleta_tipo_check`
+- **functions** adicionado (1): `public.autorizar_coleta_pedido(p_pedido_id uuid, p_tipo_compra text, p_tipo_coleta text, p_volumes integer, p_peso_kg numeric, p_disponivel_a_partir_de date)`
+- **functions** alterado (3): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.has_role(_user_id uuid, _role app_role)`, `public.tenant_in_my_group(_tenant_id uuid)`
+- **migrations** adicionado (1): `20261221224500_compra_coleta_autorizada`
+
 ## 2026-12-22 03:01 UTC
 
 - **colunas** adicionado (12): `public.acesso_usuario.time_id`, `public.evento_publicacao_falha.dados`, `public.evento_publicacao_falha.ids`, `public.evento_publicacao_falha.republicado_em`, `public.evento_publicacao_falha.versao`, `public.fornecedores.marco_inicial`, `public.fornecedores.prazo_em_dias_uteis`, `public.fornecedores.prazo_reclamacao_dias`, `public.pedido_ocorrencias.data_limite_reclamacao`, `public.pedido_ocorrencias.responsavel_custo`, `public.pedido_ocorrencias.situacao_prazo`, `public.regras_tarefa.prazo_dias_uteis`

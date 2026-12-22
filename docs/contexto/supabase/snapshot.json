@@ -14117,6 +14117,45 @@
         "type": "text"
       },
       {
+        "comment": "Quando Compras liberou a coleta no fornecedor (compra.coleta_autorizada). Gravada por autorizar_coleta_pedido.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coleta_autorizada_em",
+        "nullable": true,
+        "position": 32,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coleta_autorizada_por",
+        "nullable": true,
+        "position": 33,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coleta_tipo",
+        "nullable": true,
+        "position": 34,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -34586,6 +34625,23 @@
       },
       {
         "columns": [
+          "coleta_tipo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (coleta_tipo IS NULL OR (coleta_tipo = ANY (ARRAY['interna'::text, 'externa'::text])))",
+        "name": "pedidos_coleta_tipo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "comprador_id"
         ],
         "deferrable": false,
@@ -43432,6 +43488,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_pedido_id uuid, p_tipo_compra text, p_tipo_coleta text, p_volumes integer, p_peso_kg numeric, p_disponivel_a_partir_de date",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "c514c3be2400c5fc",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "autorizar_coleta_pedido",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -45251,13 +45342,18 @@
               "hits": 2
             },
             {
+              "file": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
               "hits": 4
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
+            "public.autorizar_coleta_pedido",
             "public.eventos_republicar_sem_destino",
             "public.publicar_compra_emitida",
             "public.registrar_pedido_pagamento",
@@ -47598,7 +47694,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 109,
+          "code_total_files": 110,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -47607,6 +47703,7 @@
             "public.admin_outbox_reenfileirar",
             "public.admin_scan_runs_sla_status",
             "public.aprovador_pode_decidir_etapa",
+            "public.autorizar_coleta_pedido",
             "public.clear_login_lockout",
             "public.count_legacy_storage_urls",
             "public.fechar_ocorrencia_fornecedor",
@@ -54338,11 +54435,12 @@
               "hits": 1
             }
           ],
-          "code_total_files": 42,
+          "code_total_files": 43,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
             "public.assinar_documento",
+            "public.autorizar_coleta_pedido",
             "public.check_budget_availability",
             "public.fechar_ocorrencia_fornecedor",
             "public.find_approval_rule",
@@ -71325,6 +71423,12 @@
         "statements": 4,
         "statements_sha": "7bb00c1d2fc52576",
         "version": "20261221213000"
+      },
+      {
+        "name": "compra_coleta_autorizada",
+        "statements": 9,
+        "statements_sha": "938a9a0f9de21965",
+        "version": "20261221224500"
       },
       {
         "name": "promo_tarefas_supply_compras",

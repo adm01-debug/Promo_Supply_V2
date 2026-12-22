@@ -48,6 +48,9 @@
 | 29 | `triagem_ok_em` | `timestamp with time zone` | sim |  |  | Quando o Estoki aprovou a triagem do material desta OC (triagem.ok, evento 22). RN-21/DD-48. |
 | 30 | `triagem_resumo` | `jsonb` | sim |  |  | Ultima triagem recebida do Estoki: resultado, liberacao, quantidades e ids da triagem/lote. Prova na OC. |
 | 31 | `motivo_cancelamento` | `text` | sim |  |  |  |
+| 32 | `coleta_autorizada_em` | `timestamp with time zone` | sim |  |  | Quando Compras liberou a coleta no fornecedor (compra.coleta_autorizada). Gravada por autorizar_coleta_pedido. |
+| 33 | `coleta_autorizada_por` | `uuid` | sim |  |  |  |
+| 34 | `coleta_tipo` | `text` | sim |  |  |  |
 
 
 ## Constraints
@@ -55,6 +58,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | pedidos_aprovador_id_fkey | FOREIGN KEY | `FOREIGN KEY (aprovador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pedidos_coleta_tipo_check | CHECK | `CHECK (coleta_tipo IS NULL OR (coleta_tipo = ANY (ARRAY['interna'::text, 'externa'::text])))` |  |  | sim |
 | pedidos_comprador_id_fkey | FOREIGN KEY | `FOREIGN KEY (comprador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_cotacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (cotacao_id) REFERENCES cotacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
