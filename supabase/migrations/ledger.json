@@ -2180,8 +2180,20 @@
       "sha256": "dee706c1df1172fb279dc1d87553bc0ff3476a284e739eda12a59a0167f8a1e1"
     },
     {
+      "arquivo": "20261221200000_fix_scan_stale_statistics_format.sql",
+      "sha256": "6ac8ff154cd3b032d7791f81f2948ef4bb2b0c7e9723e07b93231a25ba9a5d88"
+    },
+    {
+      "arquivo": "20261221213000_compra_emitida_pela_outbox_do_kit.sql",
+      "sha256": "971cc963b024f59a2a904d8fe01fe9de24b570099d41b37ca5746fee4c5d7c05"
+    },
+    {
       "arquivo": "20261222120000_promo_tarefas_supply_compras.sql",
-      "sha256": "2d373396b59ca599ae7c5882e601b666c93532d037ffc6592b28760bf6e59069"
+      "sha256": "9b69e97f1c759854a24b7dbf1dba378087ed515d309560a56272741263839ada"
+    },
+    {
+      "arquivo": "20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
+      "sha256": "dd10e0a4bc36274ed122737b970c701849aa14b5303bbde7eef6d33bde31920f"
     }
   ]
 }

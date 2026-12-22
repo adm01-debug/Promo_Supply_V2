@@ -8,7 +8,8 @@
 #   (c) OCF no prazo cria R-22; fora do prazo nao cria; OCF repetida nao duplica;
 #   (d) prazo de reclamacao: LTP em dias corridos, SPOT em dias uteis;
 #   (e) varrer prazos encolhe o prazo da reclamacao ate o limite do fornecedor;
-#   (f) compra.emitida sai na fila legada e no kit; contrato incompleto vira falha;
+#   (f) a E076 nao desfaz a 20261221213000: compra.emitida sai so pelo kit, com o
+#       endereco de coleta; contrato incompleto vira falha;
 #   (g) coleta autorizada sai assinada para a Loggi;
 #   (h) pedido.criado cria R-16 e nao duplica;
 #   (i) os.fechada cria R-17 com prazo no fim do mesmo dia util;
@@ -47,6 +48,7 @@ where not exists (select 1 from pg_catalog.pg_extension where extname = 'pg_cron
 SQL
 
 KIT="$RAIZ/supabase/migrations/20261211160000_promo_eventos.sql"
+EMITIDA="$RAIZ/supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql"
 MODELO="$RAIZ/supabase/migrations/20261221100000_promo_tarefas_modelo.sql"
 MIG="$RAIZ/supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
 DIR="$RAIZ/supabase/tests/sql"
@@ -58,14 +60,22 @@ echo "== kit de eventos"
 psql_ -f "$KIT"
 echo "== modelo de tarefas"
 psql_ -f "$MODELO"
+# O gatilho a2 vem de migrations que este harness nao aplica: nasce aqui sobre uma
+# funcao vazia, e a 20261221213000 (ja em producao) poe a funcao de verdade.
+psql_ <<'SQL'
+create function public.publicar_compra_emitida() returns trigger language plpgsql as 'begin return new; end';
+create trigger a2_publica_compra_emitida after insert or update of status on public.pedidos
+ for each row execute function public.publicar_compra_emitida();
+SQL
+echo "== compra.emitida pela outbox do kit (como em producao)"
+psql_ -f "$EMITIDA"
+# Arquivo com BOM e' recusado pelo aplicador do Supabase ("syntax error at or near"),
+# mas o psql aceita calado: sem esta conferencia o teste passa e a producao trava.
+if [ "$(head -c 3 "$MIG" | od -An -tx1 | tr -d ' \n')" = "efbbbf" ]; then
+  echo "ERRO: $MIG comeca com BOM (caractere invisivel) e nao aplica em producao." >&2; exit 1
+fi
 echo "== E076 (1a aplicacao)"
 psql_ -f "$MIG"
-# O gatilho de status vem da 20261213180000, que este harness nao aplica: a
-# funcao e' a da E076 e o gatilho e' o de producao.
-psql_ <<'SQL'
-create trigger a2_publica_compra_emitida after update of status on public.pedidos
-  for each row execute function public.publicar_compra_emitida();
-SQL
 echo "== aceites"
 psql_ -f "$DIR/e076_tarefas_compras.test.sql"
 echo "== E076 reaplicada (idempotencia)"

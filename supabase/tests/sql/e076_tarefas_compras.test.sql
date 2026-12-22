@@ -22,7 +22,14 @@ begin
   if not exists (select 1 from cron.job where jobname = 'tarefas-varrer-prazos' and active) then
     raise exception 'a: job tarefas-varrer-prazos nao agendado';
   end if;
-  if not exists (select 1 from public.evento_destinos where nome = 'loggi' and ativo
+  if not exists (select 1 from pg_class where oid = 'public.evento_fila_saude'::regclass
+                   and 'security_invoker=on' = any(reloptions)) then
+    raise exception 'a: evento_fila_saude perdeu o security_invoker';
+  end if;
+  if exists (select 1 from public.evento_destinos where nome in ('loggi', 'singu') and ativo) then
+    raise exception 'a: a E076 ligou um destino que estava desligado';
+  end if;
+  if not exists (select 1 from public.evento_destinos where nome = 'loggi'
                    and 'compra.coleta_autorizada' = any(tipos)) then
     raise exception 'a: destino loggi sem compra.coleta_autorizada';
   end if;
@@ -224,7 +231,7 @@ begin
     raise exception 'e: varredura rodou no sabado'; end if;
 end $t$;
 
--- (f) compra.emitida: a OC emitida sai na fila legada E no barramento ---------------
+-- (f) compra.emitida: a E076 mantem a rota da 20261221213000 (so a outbox do kit) ----
 -- A OC do cenario tem o contrato completo (Champions + Singu + itens + SKU).
 do $t$
 declare
@@ -235,11 +242,11 @@ begin
   v_idem := 'compra.emitida:d0000000-0000-4000-8000-000000000001';
   select count(*) into v_n from public.integration_outbox o
    where o.target = 'estoki' and o.payload ->> 'idempotency_key' = v_idem;
-  if v_n <> 1 then raise exception 'f: fila legada do Estoki com % linhas (esperado 1)', v_n; end if;
+  if v_n <> 0 then raise exception 'f: a OC voltou para a fila legada (% linhas)', v_n; end if;
 
   if not exists (select 1 from public.outbox o
                   where o.tipo = 'compra.emitida'
-                    and o.chave_unica = 'compra:d0000000-0000-4000-8000-000000000001') then
+                    and o.chave_unica = v_idem and o.dados ? 'fornecedor_nome') then
     raise exception 'f: compra.emitida nao entrou no barramento';
   end if;
   if not exists (select 1 from public.outbox_entregas e
@@ -251,9 +258,8 @@ begin
   -- Reemitir a mesma OC (volta e emite de novo) nao duplica nada.
   update public.pedidos set status = 'pendente' where id = 'd0000000-0000-4000-8000-000000000001';
   update public.pedidos set status = 'enviado' where id = 'd0000000-0000-4000-8000-000000000001';
-  select count(*) into v_n from public.integration_outbox o
-   where o.payload ->> 'idempotency_key' = v_idem;
-  if v_n <> 1 then raise exception 'f: reemissao duplicou a fila legada (% linhas)', v_n; end if;
+  select count(*) into v_n from public.outbox o where o.tipo = 'compra.emitida';
+  if v_n <> 1 then raise exception 'f: reemissao duplicou o evento (% linhas)', v_n; end if;
 end $t$;
 
 -- (f2) OC sem o dado do Champions: o evento nao sai e o rastro aparece --------------
@@ -282,6 +288,8 @@ end $t$;
 do $t$
 declare v_res jsonb; v_n int;
 begin
+  -- Em producao o destino loggi segue desligado; aqui ele liga para provar a entrega.
+  update public.evento_destinos set ativo = true where nome = 'loggi';
   v_res := public.supply_autorizar_coleta(
     'd0000000-0000-4000-8000-000000000001', timestamptz '2026-03-02 09:00:00-03',
     date '2026-03-03', 'externa', 2, 12.5);
@@ -370,7 +378,10 @@ begin
   if position('OS-9001' in v_t.titulo) = 0 then
     raise exception 'i: titulo sem a O.S.: %', v_t.titulo; end if;
   if v_t.prazo is null or (v_t.prazo at time zone 'America/Sao_Paulo')::date
-     > public.tarefas_proximo_dia_util((now() at time zone 'America/Sao_Paulo')::date, null::date[]) then
+     <> public.tarefas_proximo_dia_util(
+          -- Depois das 18:00 o expediente acabou: o prazo e' o proximo dia util.
+          (now() at time zone 'America/Sao_Paulo')::date
+          + ((now() at time zone 'America/Sao_Paulo')::time > time '18:00')::int, null::date[]) then
     raise exception 'i: R-17 com prazo fora do mesmo dia util: %', v_t.prazo; end if;
   if (v_t.prazo at time zone 'America/Sao_Paulo')::time <> time '18:00' then
     raise exception 'i: R-17 deveria vencer no fim do expediente: %', v_t.prazo; end if;

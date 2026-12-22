@@ -96,7 +96,12 @@ CREATE TABLE IF NOT EXISTS public.fornecedores (
   razao_social text,
   cnpj text,
   tipo text,
-  singu_company_id uuid
+  singu_company_id uuid,
+  endereco text,
+  cidade text,
+  estado text,
+  cep text,
+  telefone text
 );
 CREATE TABLE IF NOT EXISTS public.produtos (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
