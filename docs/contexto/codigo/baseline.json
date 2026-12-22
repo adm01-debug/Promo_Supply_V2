@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56293eb680a8f28d9c43ca6dcabf0874f952955b",
+  "commit": "b23304cda8c3c936df9472b523cfb8a77b854ea3",
   "branch": "main",
-  "data_commit": "2026-12-22T15:44:08-03:00",
+  "data_commit": "2026-12-22T16:15:04-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "b23304c",
+    "data": "2026-12-22",
+    "assunto": "chore(deps): bump framer-motion from 14.14.0 to 15.0.3 (#1303)"
+   },
    {
     "sha": "56293eb",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "25e0204",
     "data": "2026-12-20",
     "assunto": "fix(barramento): teste diario usa a Management API (DB_URL de CI e so leitura) (#1298)"
-   },
-   {
-    "sha": "a1d8514",
-    "data": "2026-12-20",
-    "assunto": "ci(barramento): teste diario Supply -> Estoki em producao (#1297)"
    }
   ],
-  "arquivos_mudados_7d": 552,
+  "arquivos_mudados_7d": 547,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -206,6 +206,10 @@
     "mudancas": 15
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 12
    },
@@ -214,20 +218,16 @@
     "mudancas": 12
    },
    {
-    "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "arquivo": "package-lock.json",
     "mudancas": 12
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "package.json",
-    "mudancas": 11
+    "mudancas": 12
+   },
+   {
+    "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 278
+    "commits": 277
    },
    {
     "autor": "github-actions[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 7
+    "commits": 8
    }
   ]
  },

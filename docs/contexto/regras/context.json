@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "56293eb680a8f28d9c43ca6dcabf0874f952955b",
+  "sha": "b23304cda8c3c936df9472b523cfb8a77b854ea3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-22 18:51 UTC",
+  "generated_at": "2026-12-22 19:17 UTC",
   "files_total": 2468,
   "code_files": 2250,
   "code_lines": 370402,
@@ -189177,10 +189177,21 @@
   }
  },
  "git": {
-  "sha": "56293eb680a8f28d9c43ca6dcabf0874f952955b",
+  "sha": "b23304cda8c3c936df9472b523cfb8a77b854ea3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "b23304c",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump framer-motion from 14.14.0 to 15.0.3 (#1303)",
+    "files": [
+     "bun.lock",
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "56293eb",
     "date": "2026-12-22",
@@ -189774,13 +189785,6 @@
      "src/components/security/__tests__/PasskeyManager.pendente.test.tsx",
      "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx"
     ]
-   },
-   {
-    "sha": "c42ce65",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "chore(recupera): registra os 8 commits de claude_juca07 já superados por main (#1292)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -189799,6 +189803,18 @@
    [
     "docs/agentes/github-ci.md",
     3
+   ],
+   [
+    "bun.lock",
+    2
+   ],
+   [
+    "package-lock.json",
+    2
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
@@ -189851,18 +189867,6 @@
    [
     "src/features/pedidos/hooks/usePedidos.ts",
     2
-   ],
-   [
-    ".github/workflows/teste-diario-barramento-estoki.yml",
-    2
-   ],
-   [
-    "src/components/pedidos/LiberarColetaDialog.tsx",
-    1
-   ],
-   [
-    "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx",
-    1
    ]
   ]
  }
