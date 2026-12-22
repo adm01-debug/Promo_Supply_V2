@@ -15,6 +15,7 @@ Uso e tamanho em `stats.md`.
 | public.acesso_usuario | acesso_usuario_chefe_idx | btree | chefe_id | não | sim |  |
 | public.acesso_usuario | acesso_usuario_departamento_idx | btree | departamento_id | não | sim |  |
 | public.acesso_usuario | acesso_usuario_pkey | btree | colaborador_id | sim | sim |  |
+| public.acesso_usuario | acesso_usuario_time_id_idx | btree | time_id | não | sim | `(time_id IS NOT NULL)` |
 | public.active_sessions | active_sessions_pkey | btree | id | sim | sim |  |
 | public.active_sessions | active_sessions_session_token_key | btree | session_token | sim | sim |  |
 | public.active_sessions | idx_active_sessions_tenant | btree | tenant_id | não | sim |  |
@@ -190,6 +191,7 @@ Uso e tamanho em `stats.md`.
 | public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
 | public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_publicacao_falha | evento_publicacao_falha_aberta_idx | btree | tipo, id | não | sim | `(republicado_em IS NULL)` |
 | public.evento_publicacao_falha | evento_publicacao_falha_pkey | btree | id | sim | sim |  |
 | public.evento_publicacao_falha | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  |
 | public.exchange_rates | exchange_rates_base_currency_quote_currency_rate_date_sourc_key | btree | base_currency, quote_currency, rate_date, source | sim | sim |  |
@@ -285,6 +287,7 @@ Uso e tamanho em `stats.md`.
 | public.outbox | outbox_tipo_chave_idx | btree | tipo, chave_unica | sim | sim | `(chave_unica IS NOT NULL)` |
 | public.outbox | outbox_tipo_idx | btree | tipo, ocorrido_em | não | sim |  |
 | public.outbox_entregas | idx_outbox_entregas_destino | btree | destino | não | sim |  |
+| public.outbox_entregas | outbox_entregas_destino_idx | btree | destino | não | sim |  |
 | public.outbox_entregas | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  |
 | public.outbox_entregas | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 | public.pagamentos | idx_pagamentos_aprovador_id | btree | aprovador_id | não | sim |  |

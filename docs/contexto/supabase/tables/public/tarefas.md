@@ -152,6 +152,7 @@
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| supply_tarefa_prazo_dias_uteis | BEFORE | INSERT | ROW | enabled | public.supply_tarefa_prazo_dias_uteis |
 | tarefas_antes_de_gravar | BEFORE | INSERT OR UPDATE | ROW | enabled | public.tarefas_antes_de_gravar |
 | tarefas_conferir_checklist | BEFORE | UPDATE | ROW | enabled | public.tarefas_conferir_checklist |
 | tarefas_conferir_coluna | BEFORE | INSERT OR UPDATE | ROW | enabled | public.tarefas_conferir_coluna |

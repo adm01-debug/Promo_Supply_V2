@@ -6,7 +6,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 |---|---|---|---|---|---|---|
 | [public.account_lockouts](tables/public/account_lockouts.md) | table | sim | 2 | 8 | não |  |
 | [public.acesso_papeis](tables/public/acesso_papeis.md) | table | sim | 1 | 9 | não |  |
-| [public.acesso_usuario](tables/public/acesso_usuario.md) | table | sim | 1 | 11 | não |  |
+| [public.acesso_usuario](tables/public/acesso_usuario.md) | table | sim | 1 | 12 | não |  |
 | [public.active_sessions](tables/public/active_sessions.md) | table | sim | 7 | 10 | não |  |
 | [public.alert_subscriptions](tables/public/alert_subscriptions.md) | table | sim | 1 | 13 | não |  |
 | [public.allowed_countries](tables/public/allowed_countries.md) | table | sim | 2 | 6 | não |  |
@@ -52,14 +52,14 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.estoque_movimentacoes](tables/public/estoque_movimentacoes.md) | table | sim | 2 | 11 | não |  |
 | [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não | Destinos do barramento promo-tarefas (nome, url, segredo_env). RLS sem policy de proposito: so service_role (edge eventos-despachante) le e escreve; a tela do admin ve pela RPC admin_fila_eventos_saude. |
 | [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não | Eventos recebidos de outros sistemas, por evento_id, para o consumo ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-inbox) escreve. |
-| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 7 | não | Evento publicado que nao achou destino ativo (motivo sem_destino) ou falhou ao ser enfileirado. RLS sem policy de proposito: so service_role; a contagem aparece na coluna sem_destino de evento_fila_saude e no painel Fila de eventos. |
+| [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 11 | não | Evento publicado que nao achou destino ativo (motivo sem_destino) ou falhou ao ser enfileirado. RLS sem policy de proposito: so service_role; a contagem aparece na coluna sem_destino de evento_fila_saude e no painel Fila de eventos. |
 | [public.exchange_rates](tables/public/exchange_rates.md) | table | sim | 3 | 7 | não |  |
 | [public.financial_audit_logs](tables/public/financial_audit_logs.md) | table | sim | 1 | 9 | não |  |
 | [public.fiscal_documents](tables/public/fiscal_documents.md) | table | sim | 3 | 28 | não |  |
 | [public.fiscal_events](tables/public/fiscal_events.md) | table | sim | 3 | 16 | não |  |
 | [public.fk_tenant_zero_movidas](tables/public/fk_tenant_zero_movidas.md) | table | sim | 0 | 5 | não | Registro de auditoria das linhas tiradas do tenant zero por migration (tabela, id, tenant_destino, migration). RLS sem policy de proposito: so service_role; e historico de migration, nao dado de uso. |
 | [public.fornecedor_categorias](tables/public/fornecedor_categorias.md) | table | sim | 3 | 5 | não |  |
-| [public.fornecedores](tables/public/fornecedores.md) | table | sim | 3 | 31 | sim |  |
+| [public.fornecedores](tables/public/fornecedores.md) | table | sim | 3 | 34 | sim |  |
 | [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 1 | 8 | não | Log de acesso por IP/pais para a guarda de geolocalizacao. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.geo_settings](tables/public/geo_settings.md) | table | sim | 2 | 5 | não |  |
 | [public.health_scan_runs](tables/public/health_scan_runs.md) | table | sim | 1 | 14 | não |  |
@@ -81,7 +81,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 4 | 14 | não |  |
 | [public.payment_history](tables/public/payment_history.md) | table | sim | 2 | 9 | não |  |
 | [public.pedido_itens](tables/public/pedido_itens.md) | table | sim | 3 | 19 | não |  |
-| [public.pedido_ocorrencias](tables/public/pedido_ocorrencias.md) | table | sim | 2 | 17 | não | Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34). |
+| [public.pedido_ocorrencias](tables/public/pedido_ocorrencias.md) | table | sim | 2 | 20 | não | Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34). |
 | [public.pedidos](tables/public/pedidos.md) | table | sim | 3 | 31 | sim |  |
 | [public.penalty_escalation_config](tables/public/penalty_escalation_config.md) | table | sim | 3 | 13 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 6 | não |  |
@@ -97,7 +97,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 2 | 13 | não |  |
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 1 | 10 | não |  |
 | [public.receiving_checklists](tables/public/receiving_checklists.md) | table | sim | 3 | 19 | não |  |
-| [public.regras_tarefa](tables/public/regras_tarefa.md) | table | sim | 1 | 23 | não |  |
+| [public.regras_tarefa](tables/public/regras_tarefa.md) | table | sim | 1 | 24 | não |  |
 | [public.repurchase_suggestions](tables/public/repurchase_suggestions.md) | table | sim | 2 | 15 | não |  |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 2 | 5 | não |  |
 | [public.saved_filters](tables/public/saved_filters.md) | table | sim | 4 | 8 | não | Filtros salvos por usuários para diferentes entidades |

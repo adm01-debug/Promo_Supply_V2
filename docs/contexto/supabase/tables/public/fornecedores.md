@@ -48,6 +48,9 @@
 | 29 | `singu_company_id` | `uuid` | sim |  |  | companies.id no Singu V2. Preenchido pela rotina de espelho; NULL = fornecedor avulso, sem cadastro no Singu. |
 | 30 | `singu_sincronizado_em` | `timestamp with time zone` | sim |  |  |  |
 | 31 | `origem` | `text` | não | `'manual'::text` |  | singu = copia mantida pela rotina; manual = fornecedor avulso criado no Supply. |
+| 32 | `prazo_reclamacao_dias` | `integer` | sim |  |  | Dias para reclamar de ocorrencia de fornecimento. LTP: 30; SPOT: 7. Nulo = prazo nao cadastrado (R-22 ainda comunica a OCF). |
+| 33 | `marco_inicial` | `text` | sim |  |  | Fato que inicia a contagem: retirada, entrega ou nf. |
+| 34 | `prazo_em_dias_uteis` | `boolean` | sim |  |  | true = conta em dias uteis (SPOT: 7 uteis do recebimento); false/null = dias corridos (LTP: 30 da retirada). |
 
 
 ## Constraints
@@ -56,9 +59,11 @@
 |---|---|---|---|---|---|
 | fornecedores_avaliacao_check | CHECK | `CHECK (avaliacao >= 0::numeric AND avaliacao <= 5::numeric)` |  |  | sim |
 | fornecedores_created_by_fkey | FOREIGN KEY | `FOREIGN KEY (created_by) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| fornecedores_marco_inicial_check | CHECK | `CHECK (marco_inicial IS NULL OR (marco_inicial = ANY (ARRAY['retirada'::text, 'entrega'::text, 'nf'::text])))` |  |  | sim |
 | fornecedores_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | fornecedores_origem_check | CHECK | `CHECK (origem = ANY (ARRAY['singu'::text, 'manual'::text]))` |  |  | sim |
 | fornecedores_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| fornecedores_prazo_reclamacao_dias_check | CHECK | `CHECK (prazo_reclamacao_dias IS NULL OR prazo_reclamacao_dias >= 0)` |  |  | sim |
 | fornecedores_status_check | CHECK | `CHECK (status = ANY (ARRAY['ativo'::text, 'inativo'::text, 'bloqueado'::text, 'pendente'::text]))` |  |  | sim |
 | fornecedores_telefone_e164_chk | CHECK | `CHECK (telefone IS NULL OR telefone ~ '^\+[1-9]\d{9,14}$'::text) NOT VALID` |  |  | não |
 | fornecedores_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |

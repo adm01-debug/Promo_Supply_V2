@@ -15,6 +15,10 @@ DECLARE
   v_ocorrencia_id_supply uuid;
   v_abertas integer := 0;
   v_parcela_liberada boolean := false;
+  v_data_ocorrencia date;
+  v_data_marco date;
+  v_data_limite date;
+  v_situacao_prazo text;
 BEGIN
   IF p_origem IS DISTINCT FROM 'estoki' THEN
     RAISE EXCEPTION 'origem_invalida: ocorrencia.aberta so e aceito do Estoki (veio %).', p_origem
@@ -63,7 +67,7 @@ BEGIN
     );
   END IF;
 
-  SELECT p.id, p.tenant_id, p.status INTO v_ped
+  SELECT p.id, p.tenant_id, p.status, p.fornecedor_id INTO v_ped
     FROM public.pedidos p
    WHERE p.id = v_pedido_id
      FOR UPDATE;
@@ -75,10 +79,23 @@ BEGIN
 
   v_quantidade := nullif(btrim(coalesce(p_dados ->> 'quantidade_divergente', '')), '')::numeric;
 
+  -- E076: prazo para reclamar (LTP 30 corridos da retirada; SPOT 7 uteis do
+  -- recebimento). O marco vem em dados.data_marco quando o Estoki informar; sem
+  -- ele, conta da propria data da ocorrencia. Sem prazo cadastrado no fornecedor,
+  -- as duas colunas ficam nulas (R-22 ainda comunica a OCF).
+  v_data_ocorrencia := (coalesce(p_ocorrido_em, now()) at time zone 'America/Sao_Paulo')::date;
+  v_data_marco := case
+                    when btrim(coalesce(p_dados ->> 'data_marco', '')) ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}'
+                      then substr(btrim(p_dados ->> 'data_marco'), 1, 10)::date
+                    else v_data_ocorrencia
+                  end;
+  SELECT pr.data_limite, pr.situacao_prazo INTO v_data_limite, v_situacao_prazo
+    FROM public.prazo_reclamacao(v_ped.fornecedor_id, v_data_marco, v_data_ocorrencia) pr;
+
   INSERT INTO public.pedido_ocorrencias (
     tenant_id, pedido_id, origem, ocorrencia_id, motivo, quantidade_divergente,
     champions_item_id, singu_fornecedor_id, champions_pedido_id, detalhes,
-    aberta_em, evento_id
+    aberta_em, evento_id, situacao_prazo, data_limite_reclamacao
   )
   VALUES (
     v_ped.tenant_id, v_ped.id, p_origem, v_ocorrencia_id, v_motivo, v_quantidade,
@@ -86,7 +103,7 @@ BEGIN
     nullif(btrim(coalesce(p_ids ->> 'singu_fornecedor_id', '')), ''),
     nullif(btrim(coalesce(p_ids ->> 'champions_pedido_id', '')), ''),
     coalesce(p_dados, '{}'::jsonb),
-    coalesce(p_ocorrido_em, now()), p_evento_id
+    coalesce(p_ocorrido_em, now()), p_evento_id, v_situacao_prazo, v_data_limite
   )
   ON CONFLICT ON CONSTRAINT pedido_ocorrencias_idempotente DO NOTHING
   RETURNING id INTO v_ocorrencia_id_supply;
@@ -112,6 +129,24 @@ BEGIN
   ) INTO v_parcela_liberada;
 
   UPDATE public.evento_inbox SET processado_em = now() WHERE evento_id = p_evento_id;
+
+  -- E076 (R-22): comunicar a OCF ao fornecedor. A ponte so cria a tarefa quando
+  -- a situacao_prazo nao e 'prazo_vencido' (ver regra na secao 7).
+  BEGIN
+    PERFORM public.supply_processar_evento_tarefas(
+      p_evento_id, 'ocorrencia.aberta', p_origem,
+      coalesce(p_dados, '{}'::jsonb) || jsonb_strip_nulls(jsonb_build_object(
+        'pedido_id', v_ped.id, 'compra_id', v_ped.id,
+        'ocorrencia_ref_id', v_ocorrencia_id_supply,
+        'ocorrencia_id', v_ocorrencia_id,
+        'situacao_prazo', v_situacao_prazo,
+        'data_limite_reclamacao', v_data_limite,
+        'ocorrido_em', coalesce(p_ocorrido_em, now())
+      ))
+    );
+  EXCEPTION WHEN OTHERS THEN
+    RAISE WARNING 'promo-tarefas: ocorrencia.aberta % nao gerou tarefa: %', v_ocorrencia_id_supply, SQLERRM;
+  END;
 
   RETURN jsonb_build_object(
     'repetido', false,

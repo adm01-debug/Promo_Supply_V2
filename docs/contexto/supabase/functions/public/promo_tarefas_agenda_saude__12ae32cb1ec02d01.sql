@@ -5,7 +5,7 @@ CREATE OR REPLACE FUNCTION public.promo_tarefas_agenda_saude()
  SET search_path TO ''
 AS $function$
 declare
-  v_jobs constant text[] := array['promo-tarefas-varrer-atrasos', 'promo-tarefas-robos'];
+  v_jobs constant text[] := array['promo-tarefas-varrer-atrasos', 'promo-tarefas-robos', 'tarefas-varrer-prazos'];
   v_historico text := 'null::timestamptz, null::text';
   v_juncao text := '';
 begin

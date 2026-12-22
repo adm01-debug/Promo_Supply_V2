@@ -35,6 +35,9 @@
 | 15 | `resolvida_por` | `uuid` | sim |  |  |  |
 | 16 | `resolucao` | `text` | sim |  |  |  |
 | 17 | `evento_id` | `uuid` | sim |  |  |  |
+| 18 | `situacao_prazo` | `text` | sim |  |  | no_prazo = a ocorrencia foi aberta dentro do prazo de reclamar do fornecedor; prazo_vencido = depois da data-limite (R-22 nao gera tarefa). |
+| 19 | `data_limite_reclamacao` | `date` | sim |  |  | Ultimo dia para reclamar com o fornecedor (prazo_reclamacao: LTP 30 corridos da retirada; SPOT 7 uteis do recebimento). |
+| 20 | `responsavel_custo` | `text` | sim |  |  | Quem paga a ocorrencia quando houver acordo: promo, fornecedor, transportadora ou cliente. Nulo = ainda em discussao. |
 
 
 ## Constraints
@@ -47,6 +50,8 @@
 | pedido_ocorrencias_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | pedido_ocorrencias_quantidade_positiva | CHECK | `CHECK (quantidade_divergente IS NULL OR quantidade_divergente > 0::numeric)` |  |  | sim |
 | pedido_ocorrencias_resolucao_coerente | CHECK | `CHECK (resolvida_em IS NOT NULL OR resolucao IS NULL)` |  |  | sim |
+| pedido_ocorrencias_responsavel_custo_check | CHECK | `CHECK (responsavel_custo IS NULL OR (responsavel_custo = ANY (ARRAY['promo'::text, 'fornecedor'::text, 'transportadora'::text, 'cliente'::text])))` |  |  | sim |
+| pedido_ocorrencias_situacao_prazo_check | CHECK | `CHECK (situacao_prazo IS NULL OR (situacao_prazo = ANY (ARRAY['no_prazo'::text, 'prazo_vencido'::text])))` |  |  | sim |
 
 
 ## Índices

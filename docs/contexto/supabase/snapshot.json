@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -479,9 +479,9 @@
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1797870584766,
+        "updated_at": 1797902629311,
         "verify_jwt": false,
-        "version": 24
+        "version": 25
       },
       {
         "created_at": 1796985734540,
@@ -491,9 +491,9 @@
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1797870584766,
+        "updated_at": 1797902629311,
         "verify_jwt": false,
-        "version": 54
+        "version": 55
       },
       {
         "created_at": 1785935927495,
@@ -653,15 +653,15 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1797890239305,
+        "updated_at": 1797902629311,
         "verify_jwt": false,
-        "version": 110
+        "version": 111
       },
       {
         "created_at": 1785935914012,
@@ -737,15 +737,15 @@
       },
       {
         "created_at": 1794580657952,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-api/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/spot-api/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1797891639181,
+        "updated_at": 1797902629311,
         "verify_jwt": false,
-        "version": 129
+        "version": 130
       },
       {
         "created_at": 1785935930982,
@@ -770,6 +770,30 @@
         "updated_at": 1797875616247,
         "verify_jwt": false,
         "version": 73
+      },
+      {
+        "created_at": 1797902623804,
+        "entrypoint_path": "file:///app/supabase/functions/tarefas-api/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "tarefas-api",
+        "slug": "tarefas-api",
+        "status": "ACTIVE",
+        "updated_at": 1797902629311,
+        "verify_jwt": false,
+        "version": 1
+      },
+      {
+        "created_at": 1797902627793,
+        "entrypoint_path": "file:///app/supabase/functions/tarefas-inbox/index.ts",
+        "import_map": null,
+        "import_map_path": null,
+        "name": "tarefas-inbox",
+        "slug": "tarefas-inbox",
+        "status": "ACTIVE",
+        "updated_at": 1797902629311,
+        "verify_jwt": false,
+        "version": 1
       },
       {
         "created_at": 1785935906684,
@@ -1364,6 +1388,19 @@
         "schema": "public",
         "table": "acesso_usuario",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Time do colaborador no promo-acessos (dono unico da tabela). Copia local para o de-para tarefa_times_dp; o RLS do promo-tarefas continua lendo departamento_id.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "time_id",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "acesso_usuario",
+        "type": "text"
       },
       {
         "comment": null,
@@ -8608,6 +8645,58 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "versao",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dados",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ids",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "republicado_em",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "evento_publicacao_falha",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -9918,6 +10007,45 @@
         "schema": "public",
         "table": "fornecedores",
         "type": "text"
+      },
+      {
+        "comment": "Dias para reclamar de ocorrencia de fornecimento. LTP: 30; SPOT: 7. Nulo = prazo nao cadastrado (R-22 ainda comunica a OCF).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_reclamacao_dias",
+        "nullable": true,
+        "position": 32,
+        "schema": "public",
+        "table": "fornecedores",
+        "type": "integer"
+      },
+      {
+        "comment": "Fato que inicia a contagem: retirada, entrega ou nf.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "marco_inicial",
+        "nullable": true,
+        "position": 33,
+        "schema": "public",
+        "table": "fornecedores",
+        "type": "text"
+      },
+      {
+        "comment": "true = conta em dias uteis (SPOT: 7 uteis do recebimento); false/null = dias corridos (LTP: 30 da retirada).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_em_dias_uteis",
+        "nullable": true,
+        "position": 34,
+        "schema": "public",
+        "table": "fornecedores",
+        "type": "boolean"
       },
       {
         "comment": null,
@@ -13547,6 +13675,45 @@
         "type": "uuid"
       },
       {
+        "comment": "no_prazo = a ocorrencia foi aberta dentro do prazo de reclamar do fornecedor; prazo_vencido = depois da data-limite (R-22 nao gera tarefa).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "situacao_prazo",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "text"
+      },
+      {
+        "comment": "Ultimo dia para reclamar com o fornecedor (prazo_reclamacao: LTP 30 corridos da retirada; SPOT 7 uteis do recebimento).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_limite_reclamacao",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "date"
+      },
+      {
+        "comment": "Quem paga a ocorrencia quando houver acordo: promo, fornecedor, transportadora ou cliente. Nulo = ainda em discussao.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "responsavel_custo",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -16769,6 +16936,19 @@
         "schema": "public",
         "table": "regras_tarefa",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Prazo em dias uteis ate o fim do expediente (18:00 America/Sao_Paulo). Preenchido pelo gatilho supply_tarefa_prazo_dias_uteis quando a regra nao tem sla_horas_uteis. R-17 usa 0 (mesmo dia util).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_dias_uteis",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "integer"
       },
       {
         "comment": null,
@@ -32707,6 +32887,23 @@
       },
       {
         "columns": [
+          "marco_inicial"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (marco_inicial IS NULL OR (marco_inicial = ANY (ARRAY['retirada'::text, 'entrega'::text, 'nf'::text])))",
+        "name": "fornecedores_marco_inicial_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedores",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "organization_id"
         ],
         "deferrable": false,
@@ -32756,6 +32953,23 @@
         "schema": "public",
         "table": "fornecedores",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "prazo_reclamacao_dias"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (prazo_reclamacao_dias IS NULL OR prazo_reclamacao_dias >= 0)",
+        "name": "fornecedores_prazo_reclamacao_dias_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedores",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -34319,6 +34533,40 @@
       },
       {
         "columns": [
+          "responsavel_custo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (responsavel_custo IS NULL OR (responsavel_custo = ANY (ARRAY['promo'::text, 'fornecedor'::text, 'transportadora'::text, 'cliente'::text])))",
+        "name": "pedido_ocorrencias_responsavel_custo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "situacao_prazo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (situacao_prazo IS NULL OR (situacao_prazo = ANY (ARRAY['no_prazo'::text, 'prazo_vencido'::text])))",
+        "name": "pedido_ocorrencias_situacao_prazo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_ocorrencias",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "aprovador_id"
         ],
         "deferrable": false,
@@ -35582,6 +35830,23 @@
         "schema": "public",
         "table": "regras_tarefa",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "prazo_dias_uteis"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (prazo_dias_uteis IS NULL OR prazo_dias_uteis >= 0)",
+        "name": "regras_tarefa_prazo_dias_uteis_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -41362,6 +41627,15 @@
           "jobname": "promo-tarefas-robos",
           "schedule": "* * * * *",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "select public.tarefas_varrer_prazos()",
+          "database": "postgres",
+          "jobid": 179,
+          "jobname": "tarefas-varrer-prazos",
+          "schedule": "35 11 * * 1-5",
+          "username": "postgres"
         }
       ]
     },
@@ -44847,6 +45121,36 @@
       {
         "args": "p_token text",
         "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "5d4393eeafa68e9b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_cron_valido",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_token text",
+        "callers": {
           "code": [
             {
               "file": "supabase/functions/eventos-despachante/index.ts",
@@ -44927,7 +45231,7 @@
         "volatility": "volatile"
       },
       {
-        "args": "p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text",
+        "args": "p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer",
         "callers": {
           "code": [
             {
@@ -44943,14 +45247,21 @@
               "hits": 9
             },
             {
+              "file": "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
-              "hits": 6
+              "hits": 4
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
+            "public.eventos_republicar_sem_destino",
+            "public.publicar_compra_emitida",
             "public.registrar_pedido_pagamento",
+            "public.supply_autorizar_coleta",
             "public.tarefas_publicar_ponte",
             "public.tarefas_robo_acao",
             "public.tarefas_varrer_atrasos"
@@ -44963,7 +45274,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "7a9338bb5fd2428b",
+        "definition_sha": "e6e04763ed05cb15",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -45131,6 +45442,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_tipo text, p_limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b5c81aa65f5ead09",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_republicar_sem_destino",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_limite integer",
         "callers": {
           "code": [
@@ -45168,6 +45514,36 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "p_nome text",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "4c821b677c3391c5",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_segredo_destino",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -48233,6 +48609,43 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_fornecedor_id uuid, p_data_marco date, p_data_ocorrencia date",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.registrar_ocorrencia_aberta"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Prazo para reclamar: data_limite e situacao_prazo (no_prazo | prazo_vencido). Zero linhas quando o fornecedor nao tem prazo cadastrado.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "6327eff01a5f0ed0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "prazo_reclamacao",
+        "owner": "postgres",
+        "returns": "TABLE(data_limite date, situacao_prazo text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -48252,7 +48665,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "a62e62e4a8b2cf81",
+        "definition_sha": "bfac2f9821230d70",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -48290,9 +48703,13 @@
             {
               "file": "supabase/migrations/20261215180000_compra_emitida_ao_abrir_oc.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [
@@ -48305,7 +48722,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "86285f78650ea043",
+        "definition_sha": "903ada11287548f6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -48835,7 +49252,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "e97bb36259f15fb6",
+        "definition_sha": "a3d3eb8bcc6c958f",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -48878,7 +49295,7 @@
           "search_path=public, pg_catalog, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "23e9e25e7205f1ed",
+        "definition_sha": "0c5e45fa9736993a",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -51077,6 +51494,116 @@
         "volatility": "immutable"
       },
       {
+        "args": "p_pedido_id uuid, p_autorizada_em timestamp with time zone, p_disponivel_a_partir_de date, p_tipo_coleta text, p_volumes integer, p_peso_kg numeric",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Autoriza a coleta de uma OC e publica compra.coleta_autorizada no barramento (Supply -> Loggi). So service_role.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "872aef99f2fd0e06",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "supply_autorizar_coleta",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.registrar_ocorrencia_aberta",
+            "public.registrar_pagamento_efetuado"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Ponte Supply -> promo-tarefas: traduz o payload do evento recebido para o motor do dono. So service_role.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "036d3175d8bf6fcf",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "supply_processar_evento_tarefas",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.tarefas.supply_tarefa_prazo_dias_uteis"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "87bf37e1e711ccf3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "supply_tarefa_prazo_dias_uteis",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -51950,7 +52477,8 @@
           "db": [
             "public.tarefas_horas_uteis_entre",
             "public.tarefas_prazo_horas_uteis",
-            "public.tarefas_varrer_atrasos"
+            "public.tarefas_varrer_atrasos",
+            "public.tarefas_varrer_prazos"
           ],
           "triggers": [],
           "views": []
@@ -52691,7 +53219,9 @@
           ],
           "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.supply_processar_evento_tarefas"
+          ],
           "triggers": [],
           "views": []
         },
@@ -52731,6 +53261,7 @@
           "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.supply_tarefa_prazo_dias_uteis",
             "public.tarefas_ajustar_para_janela"
           ],
           "triggers": [],
@@ -53447,7 +53978,10 @@
           ],
           "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.prazo_reclamacao",
+            "public.supply_tarefa_prazo_dias_uteis"
+          ],
           "triggers": [],
           "views": []
         },
@@ -53635,6 +54169,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "tarefas_varrer_atrasos",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_agora timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "179:tarefas-varrer-prazos"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Varredura diaria (dias uteis) das tarefas reclamar_fornecedor: encolhe o prazo para a data-limite de reclamacao da ocorrencia. So service_role.",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "f6f6d19779b73990",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_varrer_prazos",
         "owner": "postgres",
         "returns": "integer",
         "schema": "public",
@@ -58355,6 +58926,20 @@
       },
       {
         "columns": [
+          "time_id"
+        ],
+        "definition": "CREATE INDEX acesso_usuario_time_id_idx ON public.acesso_usuario USING btree (time_id) WHERE (time_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_usuario_time_id_idx",
+        "predicate": "(time_id IS NOT NULL)",
+        "schema": "public",
+        "table": "acesso_usuario"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX active_sessions_pkey ON public.active_sessions USING btree (id)",
@@ -60832,6 +61417,21 @@
       },
       {
         "columns": [
+          "tipo",
+          "id"
+        ],
+        "definition": "CREATE INDEX evento_publicacao_falha_aberta_idx ON public.evento_publicacao_falha USING btree (tipo, id) WHERE (republicado_em IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_publicacao_falha_aberta_idx",
+        "predicate": "(republicado_em IS NULL)",
+        "schema": "public",
+        "table": "evento_publicacao_falha"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX evento_publicacao_falha_pkey ON public.evento_publicacao_falha USING btree (id)",
@@ -62172,6 +62772,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_outbox_entregas_destino",
+        "predicate": null,
+        "schema": "public",
+        "table": "outbox_entregas"
+      },
+      {
+        "columns": [
+          "destino"
+        ],
+        "definition": "CREATE INDEX outbox_entregas_destino_idx ON public.outbox_entregas USING btree (destino)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "outbox_entregas_destino_idx",
         "predicate": null,
         "schema": "public",
         "table": "outbox_entregas"
@@ -70705,6 +71319,18 @@
         "statements": 4,
         "statements_sha": "3073b66ece9cdbab",
         "version": "20261221200000"
+      },
+      {
+        "name": "compra_emitida_pela_outbox_do_kit",
+        "statements": 4,
+        "statements_sha": "7bb00c1d2fc52576",
+        "version": "20261221213000"
+      },
+      {
+        "name": "promo_tarefas_supply_compras",
+        "statements": 114,
+        "statements_sha": "12196a8fe0a9c6ad",
+        "version": "20261222120000"
       },
       {
         "name": "solicitacoes_vendedor_e_personalizacao",
@@ -81074,6 +81700,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER supply_tarefa_prazo_dias_uteis BEFORE INSERT ON tarefas FOR EACH ROW EXECUTE FUNCTION supply_tarefa_prazo_dias_uteis()",
+        "events": "INSERT",
+        "function": "public.supply_tarefa_prazo_dias_uteis",
+        "level": "ROW",
+        "name": "supply_tarefa_prazo_dias_uteis",
+        "schema": "public",
+        "status": "enabled",
+        "table": "tarefas",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER tarefas_antes_de_gravar BEFORE INSERT OR UPDATE ON tarefas FOR EACH ROW EXECUTE FUNCTION tarefas_antes_de_gravar()",
         "events": "INSERT OR UPDATE",
         "function": "public.tarefas_antes_de_gravar",
@@ -81899,7 +82536,7 @@
     "views": [
       {
         "comment": null,
-        "definition": " SELECT d.nome AS destino,\n    d.ativo,\n    count(*) FILTER (WHERE e.status = 'pendente'::text) AS pendentes,\n    count(*) FILTER (WHERE (e.status = ANY (ARRAY['erro'::text, 'enviando'::text])) AND e.ultimo_erro IS NOT NULL) AS com_erro,\n    count(*) FILTER (WHERE e.status = 'morto'::text) AS mortos,\n    ( SELECT count(*) AS count\n           FROM evento_publicacao_falha f\n          WHERE f.motivo = 'sem_destino'::text) AS sem_destino,\n    COALESCE(round(EXTRACT(epoch FROM now() - min(o.ocorrido_em) FILTER (WHERE e.status = ANY (ARRAY['pendente'::text, 'erro'::text, 'enviando'::text]))) / 60.0, 2), 0::numeric) AS idade_minutos\n   FROM evento_destinos d\n     LEFT JOIN outbox_entregas e ON e.destino = d.nome\n     LEFT JOIN outbox o ON o.evento_id = e.evento_id\n  GROUP BY d.nome, d.ativo;",
+        "definition": " SELECT d.nome AS destino,\n    d.ativo,\n    count(*) FILTER (WHERE e.status = 'pendente'::text) AS pendentes,\n    count(*) FILTER (WHERE (e.status = ANY (ARRAY['erro'::text, 'enviando'::text])) AND e.ultimo_erro IS NOT NULL) AS com_erro,\n    count(*) FILTER (WHERE e.status = 'morto'::text) AS mortos,\n    ( SELECT count(*) AS count\n           FROM evento_publicacao_falha f\n          WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL) AS sem_destino,\n    COALESCE(round(EXTRACT(epoch FROM now() - min(o.ocorrido_em) FILTER (WHERE e.status = ANY (ARRAY['pendente'::text, 'erro'::text, 'enviando'::text]))) / 60.0, 2), 0::numeric) AS idade_minutos\n   FROM evento_destinos d\n     LEFT JOIN outbox_entregas e ON e.destino = d.nome\n     LEFT JOIN outbox o ON o.evento_id = e.evento_id\n  GROUP BY d.nome, d.ativo;",
         "depends_on": [
           "public.evento_destinos",
           "public.evento_publicacao_falha",

@@ -549,4 +549,6 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261221100000 | [promo_tarefas_modelo](migrations/20261221100000_promo_tarefas_modelo.sql) | 396 |
 | 20261221130000 | [grupo_producao_e_quantidade_compra](migrations/20261221130000_grupo_producao_e_quantidade_compra.sql) | 17 |
 | 20261221200000 | [fix_scan_stale_statistics_format](migrations/20261221200000_fix_scan_stale_statistics_format.sql) | 4 |
+| 20261221213000 | [compra_emitida_pela_outbox_do_kit](migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql) | 4 |
+| 20261222120000 | [promo_tarefas_supply_compras](migrations/20261222120000_promo_tarefas_supply_compras.sql) | 114 |
 | 20261228120000 | [solicitacoes_vendedor_e_personalizacao](migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql) | 7 |

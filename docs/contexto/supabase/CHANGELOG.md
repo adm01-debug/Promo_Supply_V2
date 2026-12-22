@@ -2,6 +2,21 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 03:01 UTC
+
+- **colunas** adicionado (12): `public.acesso_usuario.time_id`, `public.evento_publicacao_falha.dados`, `public.evento_publicacao_falha.ids`, `public.evento_publicacao_falha.republicado_em`, `public.evento_publicacao_falha.versao`, `public.fornecedores.marco_inicial`, `public.fornecedores.prazo_em_dias_uteis`, `public.fornecedores.prazo_reclamacao_dias`, `public.pedido_ocorrencias.data_limite_reclamacao`, `public.pedido_ocorrencias.responsavel_custo`, `public.pedido_ocorrencias.situacao_prazo`, `public.regras_tarefa.prazo_dias_uteis`
+- **constraints** adicionado (5): `public.fornecedores.fornecedores_marco_inicial_check`, `public.fornecedores.fornecedores_prazo_reclamacao_dias_check`, `public.pedido_ocorrencias.pedido_ocorrencias_responsavel_custo_check`, `public.pedido_ocorrencias.pedido_ocorrencias_situacao_prazo_check`, `public.regras_tarefa.regras_tarefa_prazo_dias_uteis_check`
+- **cron jobs** adicionado (1): `179:tarefas-varrer-prazos`
+- **edge functions** adicionado (2): `tarefas-api`, `tarefas-inbox`
+- **edge functions** alterado (4): `eventos-despachante`, `eventos-inbox`, `receive-os-sync`, `spot-api`
+- **functions** adicionado (9): `public.eventos_cron_valido(p_token text)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.eventos_republicar_sem_destino(p_tipo text, p_limite integer)`, `public.eventos_segredo_destino(p_nome text)`, `public.prazo_reclamacao(p_fornecedor_id uuid, p_data_marco date, p_data_ocorrencia date)`, `public.supply_autorizar_coleta(p_pedido_id uuid, p_autorizada_em timestamp with time zone, p_disponivel_a_partir_de date, p_tipo_coleta text, p_volumes integer, p_peso_kg numeric)`, `public.supply_processar_evento_tarefas(p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb)`, `public.supply_tarefa_prazo_dias_uteis()`, `public.tarefas_varrer_prazos(p_agora timestamp with time zone)`
+- **functions** removido (1): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text)`
+- **functions** alterado (8): `public.promo_tarefas_agenda_saude()`, `public.publicar_compra_emitida()`, `public.registrar_ocorrencia_aberta(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.registrar_pagamento_efetuado(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.tarefas_eh_dia_util(p_data date)`, `public.tarefas_processar_evento(p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb)`, `public.tarefas_proximo_dia_util(p_data date, p_feriados date[])`, `public.tarefas_somar_dias_uteis(p_inicio date, p_n integer, p_feriados date[])`
+- **indexes** adicionado (3): `public.acesso_usuario_time_id_idx`, `public.evento_publicacao_falha_aberta_idx`, `public.outbox_entregas_destino_idx`
+- **migrations** adicionado (2): `20261221213000_compra_emitida_pela_outbox_do_kit`, `20261222120000_promo_tarefas_supply_compras`
+- **triggers** adicionado (1): `public.tarefas.supply_tarefa_prazo_dias_uteis`
+- **views** alterado (1): `public.evento_fila_saude`
+
 ## 2026-12-21 23:55 UTC
 
 - **colunas** adicionado (3): `public.solicitacoes.personalizacao`, `public.solicitacoes.vendedor_email`, `public.solicitacoes.vendedor_nome`

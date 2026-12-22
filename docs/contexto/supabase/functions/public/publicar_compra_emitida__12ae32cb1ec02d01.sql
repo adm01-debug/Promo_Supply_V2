@@ -10,7 +10,7 @@ DECLARE
   v_chave   text := 'compra.emitida:' || NEW.id::text;
   v_sol     record;
   v_cot     record;
-  v_singu   text;
+  v_forn    record;
   v_itens   jsonb;
   v_faltam  text[] := '{}';
   v_motivo  text;
@@ -25,8 +25,11 @@ BEGIN
   END IF;
 
   -- Ja publicado (ex.: OC que voltou e foi emitida de novo): nada novo.
-  IF EXISTS (SELECT 1 FROM public.integration_outbox o
-              WHERE o.payload ->> 'idempotency_key' = v_chave) THEN
+  -- Olha as duas filas: a do kit e a legada, por onde a OC pode ter saido antes.
+  IF EXISTS (SELECT 1 FROM public.outbox o
+              WHERE o.tipo = c_tipo AND o.chave_unica = v_chave)
+     OR EXISTS (SELECT 1 FROM public.integration_outbox io
+                 WHERE io.payload ->> 'idempotency_key' = v_chave) THEN
     RETURN NEW;
   END IF;
 
@@ -38,12 +41,20 @@ BEGIN
       FROM public.solicitacoes s
      WHERE s.id = NEW.solicitacao_id;
 
-    SELECT f.singu_company_id::text INTO v_singu
+    SELECT f.singu_company_id::text AS singu_id,
+           NULLIF(btrim(f.razao_social), '') AS nome,
+           NULLIF(btrim(f.cnpj), '') AS cnpj,
+           NULLIF(btrim(f.endereco), '') AS endereco,
+           NULLIF(btrim(f.cidade), '') AS cidade,
+           NULLIF(btrim(f.estado), '') AS estado,
+           NULLIF(btrim(f.cep), '') AS cep,
+           NULLIF(btrim(f.telefone), '') AS telefone
+      INTO v_forn
       FROM public.fornecedores f WHERE f.id = NEW.fornecedor_id;
 
     IF v_sol.champions_pedido_id IS NULL THEN v_faltam := v_faltam || 'champions_pedido_id'::text; END IF;
     IF v_sol.champions_item_id IS NULL THEN v_faltam := v_faltam || 'itens.champions_item_id'::text; END IF;
-    IF v_singu IS NULL THEN v_faltam := v_faltam || 'singu_fornecedor_id'::text; END IF;
+    IF v_forn.singu_id IS NULL THEN v_faltam := v_faltam || 'singu_fornecedor_id'::text; END IF;
     IF NULLIF(btrim(NEW.numero), '') IS NULL THEN v_faltam := v_faltam || 'numero'::text; END IF;
     IF NEW.valor_total IS NULL THEN v_faltam := v_faltam || 'valor_total'::text; END IF;
     IF NEW.data_previsao IS NULL THEN v_faltam := v_faltam || 'previsao_chegada'::text; END IF;
@@ -109,35 +120,35 @@ BEGIN
       RETURN NEW;
     END IF;
 
-    INSERT INTO public.integration_outbox (tenant_id, target, endpoint, payload)
-    VALUES (
-      NEW.tenant_id,
-      'estoki',
-      'https://ookjbflsnoefnsixrspc.supabase.co/functions/v1/eventos-inbox',
-      jsonb_build_object(
-        'evento_id', gen_random_uuid(),
-        'tipo', c_tipo,
-        'versao', 1,
-        'origem', 'supply',
-        'ocorrido_em', now(),
-        'idempotency_key', v_chave,
-        'ids', jsonb_build_object(
-          'supply_pedido_compra_id', NEW.id::text,
-          'champions_pedido_id', v_sol.champions_pedido_id::text,
-          'champions_item_id', v_sol.champions_item_id::text,
-          'singu_fornecedor_id', v_singu
-        ),
-        'dados', jsonb_strip_nulls(jsonb_build_object(
-          'numero', NEW.numero,
-          'valor_total', NEW.valor_total,
-          -- data_previsao e' data local (Brasil): meia-noite de Sao Paulo.
-          'previsao_chegada', to_jsonb(NEW.data_previsao::timestamp AT TIME ZONE 'America/Sao_Paulo'),
-          'moeda', COALESCE(NULLIF(btrim(NEW.moeda), ''), NULLIF(btrim(NEW.currency), '')),
-          'itens', v_itens
-        ))
-      )
-    )
-    ON CONFLICT ((payload ->> 'idempotency_key')) WHERE payload ? 'idempotency_key' DO NOTHING;
+    -- A rota sai de `evento_destinos`: o mesmo fato vai para todo destino ativo
+    -- que assina compra.emitida, e nao mais so para o Estoki.
+    PERFORM public.eventos_publicar(
+      p_tipo        => c_tipo,
+      p_origem      => 'supply',
+      p_chave_unica => v_chave,
+      p_ids         => jsonb_build_object(
+        'supply_pedido_compra_id', NEW.id::text,
+        'champions_pedido_id', v_sol.champions_pedido_id::text,
+        'champions_item_id', v_sol.champions_item_id::text,
+        'singu_fornecedor_id', v_forn.singu_id
+      ),
+      p_dados       => jsonb_strip_nulls(jsonb_build_object(
+        'numero', NEW.numero,
+        'valor_total', NEW.valor_total,
+        -- data_previsao e' data local (Brasil): meia-noite de Sao Paulo.
+        'previsao_chegada', to_jsonb(NEW.data_previsao::timestamp AT TIME ZONE 'America/Sao_Paulo'),
+        'moeda', COALESCE(NULLIF(btrim(NEW.moeda), ''), NULLIF(btrim(NEW.currency), '')),
+        'itens', v_itens,
+        -- De onde sai a carga: o Loggi abre a coleta com estes campos.
+        'fornecedor_nome', v_forn.nome,
+        'fornecedor_cnpj', v_forn.cnpj,
+        'endereco_coleta', v_forn.endereco,
+        'cidade', v_forn.cidade,
+        'estado', v_forn.estado,
+        'cep', v_forn.cep,
+        'contato_telefone', v_forn.telefone
+      ))
+    );
   EXCEPTION WHEN OTHERS THEN
     -- Erro de verdade (banco, extensao, dado corrompido): nao fingir sucesso. O
     -- motivo legivel so chega a quem chamou se a transacao sobreviver; por isso

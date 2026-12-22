@@ -44,6 +44,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | idx_outbox_entregas_destino | btree | destino | não | sim |  | `CREATE INDEX idx_outbox_entregas_destino ON public.outbox_entregas USING btree (destino)` |
+| outbox_entregas_destino_idx | btree | destino | não | sim |  | `CREATE INDEX outbox_entregas_destino_idx ON public.outbox_entregas USING btree (destino)` |
 | outbox_entregas_pkey | btree | evento_id, destino | sim | sim |  | `CREATE UNIQUE INDEX outbox_entregas_pkey ON public.outbox_entregas USING btree (evento_id, destino)` |
 | outbox_entregas_vez_idx | btree | proxima_tentativa_em | não | sim | `(status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` | `CREATE INDEX outbox_entregas_vez_idx ON public.outbox_entregas USING btree (proxima_tentativa_em) WHERE (status = ANY (ARRAY['pendente'::text, 'enviando'::text, 'erro'::text]))` |
 

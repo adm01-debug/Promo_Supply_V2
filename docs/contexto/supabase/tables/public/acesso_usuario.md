@@ -27,6 +27,7 @@
 | 9 | `cargo_id` | `text` | sim |  |  |  |
 | 10 | `situacao` | `text` | sim |  |  |  |
 | 11 | `dp_atualizado_em` | `timestamp with time zone` | sim |  |  |  |
+| 12 | `time_id` | `text` | sim |  |  | Time do colaborador no promo-acessos (dono unico da tabela). Copia local para o de-para tarefa_times_dp; o RLS do promo-tarefas continua lendo departamento_id. |
 
 
 ## Constraints
@@ -45,6 +46,7 @@
 | acesso_usuario_chefe_idx | btree | chefe_id | não | sim |  | `CREATE INDEX acesso_usuario_chefe_idx ON public.acesso_usuario USING btree (chefe_id)` |
 | acesso_usuario_departamento_idx | btree | departamento_id | não | sim |  | `CREATE INDEX acesso_usuario_departamento_idx ON public.acesso_usuario USING btree (departamento_id)` |
 | acesso_usuario_pkey | btree | colaborador_id | sim | sim |  | `CREATE UNIQUE INDEX acesso_usuario_pkey ON public.acesso_usuario USING btree (colaborador_id)` |
+| acesso_usuario_time_id_idx | btree | time_id | não | sim | `(time_id IS NOT NULL)` | `CREATE INDEX acesso_usuario_time_id_idx ON public.acesso_usuario USING btree (time_id) WHERE (time_id IS NOT NULL)` |
 
 
 ## Policies (RLS)

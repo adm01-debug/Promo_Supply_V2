@@ -50,3 +50,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 174 | eventos-despachante-1min | `* * * * *` | sim | postgres | postgres | `   SELECT net.http_post(     url     := 'https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/eventos-despachante',     headers := jsonb_build_object(       'Content-Type',  'application/json',       'x-cron-secret', (         SELECT decrypted_secret FROM vault.decrypted_secrets          WHERE name = 'promo_eventos_cron' LIMIT 1       )     ),     body    := '{}'::jsonb,     timeout_milliseconds := 60000   );   ` |
 | 175 | promo-tarefas-varrer-atrasos | `15 11 * * 1-5` | sim | postgres | postgres | `select public.tarefas_varrer_atrasos()` |
 | 176 | promo-tarefas-robos | `* * * * *` | sim | postgres | postgres | `select public.tarefas_robos_rodar()` |
+| 179 | tarefas-varrer-prazos | `35 11 * * 1-5` | sim | postgres | postgres | `select public.tarefas_varrer_prazos()` |

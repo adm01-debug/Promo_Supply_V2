@@ -103,6 +103,22 @@ BEGIN
      WHERE id = v_ped.id AND producao_inicio_em IS NULL;
   END IF;
 
+  -- E076 (R-02): o pagamento confirmado abre a tarefa "Enviar comprovante ao
+  -- fornecedor pelo Zapp (uma vez)" no quadro Compras. Best-effort: o pagamento
+  -- ja foi gravado; falha na ponte vira aviso e nao desfaz o comprovante.
+  BEGIN
+    PERFORM public.supply_processar_evento_tarefas(
+      p_evento_id, 'pagamento.efetuado', p_origem,
+      coalesce(p_dados, '{}'::jsonb) || jsonb_strip_nulls(jsonb_build_object(
+        'pedido_id', v_ped.id, 'compra_id', v_ped.id,
+        'pagamento_id', v_pag.id, 'parcela', v_pag.parcela,
+        'oc', nullif(btrim(coalesce(p_dados ->> 'oc', '')), '')
+      ))
+    );
+  EXCEPTION WHEN OTHERS THEN
+    RAISE WARNING 'promo-tarefas: pagamento.efetuado % nao gerou tarefa: %', p_evento_id, SQLERRM;
+  END;
+
   RETURN jsonb_build_object(
     'repetido', false, 'comprovante_id', v_id, 'pedido_id', v_ped.id, 'tenant_id', v_ped.tenant_id,
     'envio_status', 'aguardando_arquivo', 'arquivo_pendente', true
