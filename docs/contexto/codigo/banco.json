@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 550,
+ "migrations": 551,
  "seeds": [],
  "avisos": [
   "89 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1314,6 +1314,13 @@
    "quando": "before",
    "evento": "update",
    "tabela": "sso_configurations",
+   "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_stale_alert_tolerancia_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "stale_alert_tolerancia",
    "funcao": "update_updated_at_column"
   },
   {
@@ -20887,7 +20894,9 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [],
-   "triggers": [],
+   "triggers": [
+    "trg_stale_alert_tolerancia_set_updated_at"
+   ],
    "sem_rls": false,
    "nao_usada": true
   },

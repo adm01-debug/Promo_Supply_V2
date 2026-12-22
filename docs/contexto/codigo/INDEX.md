@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ded8f0de0edd798cd5e75182ed4689c199840205` (2026-12-22T17:39:08-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5cf6589f3ba168b7bd7f2cec7a4e84192b4ef3c6` (2026-12-22T18:48:25-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1419), SQL (749), Markdown (116), JavaScript (81), Shell (29), JSON (27), YAML (21), CSS (6)
+- linguagens: TypeScript (1419), SQL (751), Markdown (116), JavaScript (81), Shell (29), JSON (27), YAML (21), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2471 |
+| arquivos_total | 2473 |
 | arquivos_codigo | 1503 |
 | linhas_codigo | 279162 |
 | rotas | 64 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 114 |
 | edge_functions | 50 |
 | tabelas | 180 |
-| migrations | 550 |
+| migrations | 551 |
 | cron_jobs | 97 |
 | testes | 702 |
 | workflows | 19 |
@@ -381,8 +381,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - deploy_edge_functions_promo_supply.sh (9)
 - docs/ci/README.md (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
-- AGENTS.md (7)
 - eslint.config.js (7)
+- src/pages/cotacao/Cotacao.tsx (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -458,6 +458,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-22 `5cf6589` fix(db): resgata trigger de updated_at em stale_alert_tolerancia (#1338)
 - 2026-12-22 `ded8f0d` docs(convencoes): registra por que as duas edges de eventos ficam fora do lock do kit (#1337)
 - 2026-12-22 `dd7f4fb` chore(db): sincronizar types.ts com o banco [auto] (#1336)
 - 2026-12-22 `22bdaa9` feat(integracoes): kit de eventos 0.11.0 -> 0.19.30 e migration de adocao (#1335)
@@ -472,7 +473,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `26c13af` chore(db): sincronizar types.ts com o banco [auto] (#1319)
 - 2026-12-21 `4d88e1a` fix(supply): quadro Compras aplica em producao sem desfazer a 20261221213000 (#1329)
 - 2026-12-21 `3790a79` fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)
-- 2026-12-21 `2e16a3a` fix(spot-api): para de reautenticar a cada ciclo e de derrubar a sessao (#1325)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

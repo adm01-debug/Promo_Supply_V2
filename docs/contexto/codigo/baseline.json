@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ded8f0de0edd798cd5e75182ed4689c199840205",
+  "commit": "5cf6589f3ba168b7bd7f2cec7a4e84192b4ef3c6",
   "branch": "main",
-  "data_commit": "2026-12-22T17:39:08-03:00",
+  "data_commit": "2026-12-22T18:48:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "5cf6589",
+    "data": "2026-12-22",
+    "assunto": "fix(db): resgata trigger de updated_at em stale_alert_tolerancia (#1338)"
+   },
    {
     "sha": "ded8f0d",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "00bbe29",
     "data": "2026-12-21",
     "assunto": "fix(compras): espelha telefone, e-mail e endereço do fornecedor do Singu (#1312)"
-   },
-   {
-    "sha": "47ae678",
-    "data": "2026-12-21",
-    "assunto": "feat(ia): funções de IA passam a usar o DeepSeek Flash (#1313)"
    }
   ],
-  "arquivos_mudados_7d": 551,
+  "arquivos_mudados_7d": 553,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 87
+    "mudancas": 86
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -250,10 +250,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 7
-   },
-   {
     "arquivo": "eslint.config.js",
     "mudancas": 7
    },
@@ -268,6 +264,10 @@
    {
     "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2471,
+  "arquivos_total": 2473,
   "arquivos_codigo": 1503,
   "linhas_codigo": 279162,
   "rotas": 64,
@@ -326,7 +326,7 @@
   "hooks": 114,
   "edge_functions": 50,
   "tabelas": 180,
-  "migrations": 550,
+  "migrations": 551,
   "cron_jobs": 97,
   "testes": 702,
   "workflows": 19,
