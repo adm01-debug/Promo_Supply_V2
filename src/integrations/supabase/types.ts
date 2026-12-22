@@ -97,6 +97,7 @@ export type Database = {
           dp_atualizado_em: string | null
           email: string
           situacao: string | null
+          time_id: string | null
           valido_ate: string | null
         }
         ComputedFields: never
@@ -111,6 +112,7 @@ export type Database = {
           dp_atualizado_em?: string | null
           email: string
           situacao?: string | null
+          time_id?: string | null
           valido_ate?: string | null
         }
         Update: {
@@ -124,6 +126,7 @@ export type Database = {
           dp_atualizado_em?: string | null
           email?: string
           situacao?: string | null
+          time_id?: string | null
           valido_ate?: string | null
         }
         Relationships: []
@@ -2921,30 +2924,42 @@ export type Database = {
         Row: {
           chave_negocio: string | null
           criado_em: string
+          dados: Json | null
           evento_id: string | null
           id: number
+          ids: Json | null
           motivo: string
           origem: string | null
+          republicado_em: string | null
           tipo: string
+          versao: number | null
         }
         ComputedFields: never
         Insert: {
           chave_negocio?: string | null
           criado_em?: string
+          dados?: Json | null
           evento_id?: string | null
           id?: number
+          ids?: Json | null
           motivo: string
           origem?: string | null
+          republicado_em?: string | null
           tipo: string
+          versao?: number | null
         }
         Update: {
           chave_negocio?: string | null
           criado_em?: string
+          dados?: Json | null
           evento_id?: string | null
           id?: number
+          ids?: Json | null
           motivo?: string
           origem?: string | null
+          republicado_em?: string | null
           tipo?: string
+          versao?: number | null
         }
         Relationships: []
       }
@@ -3330,11 +3345,14 @@ export type Database = {
           id: string
           integrado_api: boolean | null
           limite_credito: number | null
+          marco_inicial: string | null
           nome_fantasia: string | null
           observacoes: string | null
           organization_id: string | null
           origem: string
+          prazo_em_dias_uteis: boolean | null
           prazo_medio_entrega: number | null
+          prazo_reclamacao_dias: number | null
           razao_social: string
           saldo_comprometido: number | null
           segmento: string | null
@@ -3364,11 +3382,14 @@ export type Database = {
           id?: string
           integrado_api?: boolean | null
           limite_credito?: number | null
+          marco_inicial?: string | null
           nome_fantasia?: string | null
           observacoes?: string | null
           organization_id?: string | null
           origem?: string
+          prazo_em_dias_uteis?: boolean | null
           prazo_medio_entrega?: number | null
+          prazo_reclamacao_dias?: number | null
           razao_social: string
           saldo_comprometido?: number | null
           segmento?: string | null
@@ -3397,11 +3418,14 @@ export type Database = {
           id?: string
           integrado_api?: boolean | null
           limite_credito?: number | null
+          marco_inicial?: string | null
           nome_fantasia?: string | null
           observacoes?: string | null
           organization_id?: string | null
           origem?: string
+          prazo_em_dias_uteis?: boolean | null
           prazo_medio_entrega?: number | null
+          prazo_reclamacao_dias?: number | null
           razao_social?: string
           saldo_comprometido?: number | null
           segmento?: string | null
@@ -4683,6 +4707,7 @@ export type Database = {
           aberta_em: string
           champions_item_id: string | null
           champions_pedido_id: string | null
+          data_limite_reclamacao: string | null
           detalhes: NonNullable<Json>
           evento_id: string | null
           id: string
@@ -4695,7 +4720,9 @@ export type Database = {
           resolucao: string | null
           resolvida_em: string | null
           resolvida_por: string | null
+          responsavel_custo: string | null
           singu_fornecedor_id: string | null
+          situacao_prazo: string | null
           tenant_id: string
         }
         ComputedFields: never
@@ -4703,6 +4730,7 @@ export type Database = {
           aberta_em: string
           champions_item_id?: string | null
           champions_pedido_id?: string | null
+          data_limite_reclamacao?: string | null
           detalhes?: NonNullable<Json>
           evento_id?: string | null
           id?: string
@@ -4715,13 +4743,16 @@ export type Database = {
           resolucao?: string | null
           resolvida_em?: string | null
           resolvida_por?: string | null
+          responsavel_custo?: string | null
           singu_fornecedor_id?: string | null
+          situacao_prazo?: string | null
           tenant_id: string
         }
         Update: {
           aberta_em?: string
           champions_item_id?: string | null
           champions_pedido_id?: string | null
+          data_limite_reclamacao?: string | null
           detalhes?: NonNullable<Json>
           evento_id?: string | null
           id?: string
@@ -4734,7 +4765,9 @@ export type Database = {
           resolucao?: string | null
           resolvida_em?: string | null
           resolvida_por?: string | null
+          responsavel_custo?: string | null
           singu_fornecedor_id?: string | null
+          situacao_prazo?: string | null
           tenant_id?: string
         }
         Relationships: [
@@ -5870,6 +5903,7 @@ export type Database = {
           id: string
           nome: string
           prazo_campo: string | null
+          prazo_dias_uteis: number | null
           prioridade: string
           quadro_id: string | null
           responsavel: NonNullable<Json>
@@ -5896,6 +5930,7 @@ export type Database = {
           id?: string
           nome: string
           prazo_campo?: string | null
+          prazo_dias_uteis?: number | null
           prioridade?: string
           quadro_id?: string | null
           responsavel?: NonNullable<Json>
@@ -5921,6 +5956,7 @@ export type Database = {
           id?: string
           nome?: string
           prazo_campo?: string | null
+          prazo_dias_uteis?: number | null
           prioridade?: string
           quadro_id?: string | null
           responsavel?: NonNullable<Json>
@@ -6487,18 +6523,22 @@ export type Database = {
           descricao: string | null
           external_ref: string | null
           fornecedor_id: string | null
+          grupo_material: string | null
+          grupo_producao: string | null
           id: string
           justificativa: string | null
           numero: string
           observacoes: string | null
           organization_id: string | null
           origem_sistema: string | null
+          personalizacao: Json | null
           pim_product_id: string | null
           pim_variant_id: string | null
           prioridade: string
           produto_id: string | null
           produto_sku: string | null
           quantidade: number
+          quantidade_compra: number | null
           solicitante_id: string | null
           status: string
           tenant_id: string
@@ -6510,6 +6550,8 @@ export type Database = {
           updated_at: string
           valor_aprovado: number | null
           valor_estimado: number | null
+          vendedor_email: string | null
+          vendedor_nome: string | null
         }
         ComputedFields: never
         Insert: {
@@ -6528,18 +6570,22 @@ export type Database = {
           descricao?: string | null
           external_ref?: string | null
           fornecedor_id?: string | null
+          grupo_material?: string | null
+          grupo_producao?: string | null
           id?: string
           justificativa?: string | null
           numero: string
           observacoes?: string | null
           organization_id?: string | null
           origem_sistema?: string | null
+          personalizacao?: Json | null
           pim_product_id?: string | null
           pim_variant_id?: string | null
           prioridade?: string
           produto_id?: string | null
           produto_sku?: string | null
           quantidade?: number
+          quantidade_compra?: number | null
           solicitante_id?: string | null
           status?: string
           tenant_id: string
@@ -6551,6 +6597,8 @@ export type Database = {
           updated_at?: string
           valor_aprovado?: number | null
           valor_estimado?: number | null
+          vendedor_email?: string | null
+          vendedor_nome?: string | null
         }
         Update: {
           anexos?: Json | null
@@ -6568,18 +6616,22 @@ export type Database = {
           descricao?: string | null
           external_ref?: string | null
           fornecedor_id?: string | null
+          grupo_material?: string | null
+          grupo_producao?: string | null
           id?: string
           justificativa?: string | null
           numero?: string
           observacoes?: string | null
           organization_id?: string | null
           origem_sistema?: string | null
+          personalizacao?: Json | null
           pim_product_id?: string | null
           pim_variant_id?: string | null
           prioridade?: string
           produto_id?: string | null
           produto_sku?: string | null
           quantidade?: number
+          quantidade_compra?: number | null
           solicitante_id?: string | null
           status?: string
           tenant_id?: string
@@ -6591,6 +6643,8 @@ export type Database = {
           updated_at?: string
           valor_aprovado?: number | null
           valor_estimado?: number | null
+          vendedor_email?: string | null
+          vendedor_nome?: string | null
         }
         Relationships: [
           {
@@ -10753,6 +10807,7 @@ export type Database = {
       cron_intervalo_minutos: { Args: { p_schedule: string }; Returns: number }
       cron_watchdog: { Args: Record<PropertyKey, never>; Returns: undefined }
       current_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
+      eventos_cron_valido: { Args: { p_token: string }; Returns: boolean }
       eventos_despachante_autorizado: {
         Args: { p_token: string }
         Returns: boolean
@@ -10773,6 +10828,7 @@ export type Database = {
           p_ids?: Json
           p_origem: string
           p_tipo: string
+          p_versao?: number
         }
         Returns: string
       }
@@ -10799,7 +10855,12 @@ export type Database = {
         Args: { p_evento_id: string }
         Returns: boolean
       }
+      eventos_republicar_sem_destino: {
+        Args: { p_limite?: number; p_tipo?: string }
+        Returns: number
+      }
       eventos_reservar_lote: { Args: { p_limite?: number }; Returns: Json }
+      eventos_segredo_destino: { Args: { p_nome: string }; Returns: string }
       expirar_solicitacoes_assinatura: {
         Args: Record<PropertyKey, never>
         Returns: number
@@ -11019,6 +11080,17 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      prazo_reclamacao: {
+        Args: {
+          p_data_marco: string
+          p_data_ocorrencia: string
+          p_fornecedor_id: string
+        }
+        Returns: {
+          data_limite: string
+          situacao_prazo: string
+        }[]
+      }
       promo_tarefas_agenda_saude: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -11028,6 +11100,15 @@ export type Database = {
           ultima_execucao: string
           ultimo_status: string
         }[]
+      }
+      quantidade_a_comprar: {
+        Args: {
+          p_grupo_material: string
+          p_grupo_producao?: string
+          p_quantidade: number
+          p_tem_gravacao?: boolean
+        }
+        Returns: number
       }
       recalculate_department_budgets: {
         Args: { p_cost_center_id?: string }
@@ -11446,6 +11527,26 @@ export type Database = {
         Returns: Json
       }
       somente_digitos: { Args: { p_valor: string }; Returns: string }
+      supply_autorizar_coleta: {
+        Args: {
+          p_autorizada_em?: string
+          p_disponivel_a_partir_de?: string
+          p_pedido_id: string
+          p_peso_kg?: number
+          p_tipo_coleta?: string
+          p_volumes?: number
+        }
+        Returns: Json
+      }
+      supply_processar_evento_tarefas: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: Json
+      }
       tarefas_abrir_papel_vago: {
         Args: {
           p_escopo: string
@@ -11733,6 +11834,7 @@ export type Database = {
       }
       tarefas_valor: { Args: { p_campo: string; p_dados: Json }; Returns: Json }
       tarefas_varrer_atrasos: { Args: { p_agora?: string }; Returns: number }
+      tarefas_varrer_prazos: { Args: { p_agora?: string }; Returns: number }
       tenant_in_my_group: { Args: { _tenant_id: string }; Returns: boolean }
       upsert_cron_heartbeat: {
         Args: { p_error?: string; p_job_name: string; p_status: string }
