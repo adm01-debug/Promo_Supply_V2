@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3790a7923a0b380b0db3e8a8f0884b64ee991fd3` (2026-12-21T21:16:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d88e1adea252c3a0205fb19bf2c63abe86ba975` (2026-12-21T22:23:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -373,10 +373,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
-- AGENTS.md (11)
 - bun.lock (11)
 - package-lock.json (11)
 - package.json (11)
+- AGENTS.md (10)
 - docs/agentes/catalogo-e-fornecedores.md (10)
 - deploy_edge_functions_promo_supply.sh (9)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (9)
@@ -458,6 +458,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-21 `4d88e1a` fix(supply): quadro Compras aplica em producao sem desfazer a 20261221213000 (#1329)
 - 2026-12-21 `3790a79` fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)
 - 2026-12-21 `2e16a3a` fix(spot-api): para de reautenticar a cada ciclo e de derrubar a sessao (#1325)
 - 2026-12-21 `1bcebd1` feat(supply): adota o promo-tarefas no quadro Compras (E076) (#1316)
@@ -472,7 +473,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `47ae678` feat(ia): funções de IA passam a usar o DeepSeek Flash (#1313)
 - 2026-12-21 `c293259` chore: inventario do estado real [auto] (#1308)
 - 2026-12-21 `3a6d8e1` chore(db): sincronizar types.ts com o banco [auto] (#1274)
-- 2026-12-21 `fd512dd` chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
