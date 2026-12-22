@@ -2206,6 +2206,10 @@
     {
       "arquivo": "20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
       "sha256": "dd10e0a4bc36274ed122737b970c701849aa14b5303bbde7eef6d33bde31920f"
+    },
+    {
+      "arquivo": "20261228130000_trava_coleta_externa.sql",
+      "sha256": "a6f15fb76557ffe984626c90a0dc352b0e2370bedee4597c857fd5cfbe366b59"
     }
   ]
 }

@@ -89,8 +89,11 @@ export function LiberarColetaDialog({ open, onOpenChange, pedido }: Props) {
   });
 
   const jaLiberada = Boolean(coleta?.coleta_autorizada_em);
+  // P25: coleta externa é só de produto sem gravação. O banco recusa também.
+  const semExterna = tipoCompra === "gravacao_externa";
+  const externaBloqueada = semExterna && tipoColeta === "externa";
   const completo =
-    tipoCompra !== "" && tipoColeta !== "" && Number.isInteger(Number(volumes)) && Number(volumes) >= 1 && Number(peso) > 0;
+    !externaBloqueada && tipoCompra !== "" && tipoColeta !== "" && Number.isInteger(Number(volumes)) && Number(volumes) >= 1 && Number(peso) > 0;
 
   const enviar = async () => {
     const resposta = await liberar({
@@ -147,10 +150,13 @@ export function LiberarColetaDialog({ open, onOpenChange, pedido }: Props) {
                 <SelectTrigger id="coleta-tipo" aria-label="Tipo de coleta"><SelectValue placeholder="Escolha" /></SelectTrigger>
                 <SelectContent>
                   {(Object.keys(TIPOS_COLETA) as TipoColeta[]).map((t) => (
-                    <SelectItem key={t} value={t}>{TIPOS_COLETA[t]}</SelectItem>
+                    <SelectItem key={t} value={t} disabled={t === "externa" && semExterna}>{TIPOS_COLETA[t]}</SelectItem>
                   ))}
                 </SelectContent>
               </Select>
+              {externaBloqueada && (
+                <p role="alert" className="text-xs text-destructive">Produto com gravação só sai por coleta interna.</p>
+              )}
             </div>
             <div className="space-y-1">
               <Label htmlFor="coleta-volumes">Volumes</Label>
