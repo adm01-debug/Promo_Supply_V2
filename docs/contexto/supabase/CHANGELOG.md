@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 21:09 UTC
+
+- **edge functions** alterado (5): `dependency-health`, `punchout-receive`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`
+
 ## 2026-12-22 20:11 UTC
 
 - **colunas** adicionado (16): `public.contratos_produzidos.chave_negocio`, `public.contratos_produzidos.criado_em`, `public.contratos_produzidos.dono`, `public.contratos_produzidos.tipo`, `public.contratos_produzidos.versao`, `public.evento_fila_motivos.destino`, `public.evento_fila_motivos.mais_antiga`, `public.evento_fila_motivos.motivo`, `public.evento_fila_motivos.quantidade`, `public.evento_inbox_erros.erro`, `public.evento_inbox_erros.evento_id`, `public.evento_inbox_erros.primeiro_em`, `public.evento_inbox_erros.resolvido_em`, `public.evento_inbox_erros.tentativas`, `public.evento_inbox_erros.tipo`, `public.evento_inbox_erros.ultimo_em`

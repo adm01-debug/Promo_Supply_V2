@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1419)",
    "SQL (749)",
-   "Markdown (115)",
+   "Markdown (116)",
    "JavaScript (81)",
    "Shell (29)",
    "JSON (27)",
@@ -791,11 +791,11 @@
    "arquivos_md": 2
   },
   {
-   "pasta": "docs/ci",
-   "arquivos_md": 1
+   "pasta": "docs/conventions",
+   "arquivos_md": 2
   },
   {
-   "pasta": "docs/conventions",
+   "pasta": "docs/ci",
    "arquivos_md": 1
   },
   {

@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "dd7f4fb6e6cfc614c18d960519331bf6aeeae985",
+  "sha": "ded8f0de0edd798cd5e75182ed4689c199840205",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-22 20:02 UTC",
-  "files_total": 2471,
+  "generated_at": "2026-12-22 21:09 UTC",
+  "files_total": 2472,
   "code_files": 2253,
   "code_lines": 372456,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
@@ -191166,10 +191166,19 @@
   }
  },
  "git": {
-  "sha": "dd7f4fb6e6cfc614c18d960519331bf6aeeae985",
+  "sha": "ded8f0de0edd798cd5e75182ed4689c199840205",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "ded8f0d",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs(convencoes): registra por que as duas edges de eventos ficam fora do lock do kit (#1337)",
+    "files": [
+     "docs/conventions/kit-promo-tarefas-escopo.md"
+    ]
+   },
    {
     "sha": "dd7f4fb",
     "date": "2026-12-22",
@@ -191768,16 +191777,6 @@
      "src/features/pedidos/hooks/usePedidos.ts",
      "src/pages/pedidos/PedidoDetailsDialog.tsx"
     ]
-   },
-   {
-    "sha": "25e0204",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "fix(barramento): teste diario usa a Management API (DB_URL de CI e so leitura) (#1298)",
-    "files": [
-     ".github/workflows/teste-diario-barramento-estoki.yml",
-     "docs/ci/README.md"
-    ]
    }
   ],
   "hot_files": [
@@ -191846,10 +191845,6 @@
     2
    ],
    [
-    "docs/ci/README.md",
-    2
-   ],
-   [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
     2
    ],
@@ -191859,6 +191854,10 @@
    ],
    [
     "supabase/functions/receive-os-sync/mapping.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/receive-os-sync/mapping.ts",
     2
    ]
   ]

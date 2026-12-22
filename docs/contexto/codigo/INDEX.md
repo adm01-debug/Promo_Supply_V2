@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dd7f4fb6e6cfc614c18d960519331bf6aeeae985` (2026-12-22T17:02:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ded8f0de0edd798cd5e75182ed4689c199840205` (2026-12-22T17:39:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1419), SQL (749), Markdown (115), JavaScript (81), Shell (29), JSON (27), YAML (21), CSS (6)
+- linguagens: TypeScript (1419), SQL (749), Markdown (116), JavaScript (81), Shell (29), JSON (27), YAML (21), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2470 |
+| arquivos_total | 2471 |
 | arquivos_codigo | 1503 |
 | linhas_codigo | 279162 |
 | rotas | 64 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 702 |
 | workflows | 19 |
 | scripts | 57 |
-| docs_md | 115 |
+| docs_md | 116 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
@@ -379,9 +379,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/agentes/catalogo-e-fornecedores.md (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
 - deploy_edge_functions_promo_supply.sh (9)
-- AGENTS.md (8)
 - docs/ci/README.md (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
+- AGENTS.md (7)
 - eslint.config.js (7)
 
 ## Workflows
@@ -454,10 +454,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
-- subpastas de docs/: docs/pendencias (18), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/contexto (2), docs/ci (1), docs/conventions (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (18), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/contexto (2), docs/conventions (2), docs/ci (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-22 `ded8f0d` docs(convencoes): registra por que as duas edges de eventos ficam fora do lock do kit (#1337)
 - 2026-12-22 `dd7f4fb` chore(db): sincronizar types.ts com o banco [auto] (#1336)
 - 2026-12-22 `22bdaa9` feat(integracoes): kit de eventos 0.11.0 -> 0.19.30 e migration de adocao (#1335)
 - 2026-12-22 `e817e21` chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates (#1301)
@@ -472,7 +473,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `4d88e1a` fix(supply): quadro Compras aplica em producao sem desfazer a 20261221213000 (#1329)
 - 2026-12-21 `3790a79` fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)
 - 2026-12-21 `2e16a3a` fix(spot-api): para de reautenticar a cada ciclo e de derrubar a sessao (#1325)
-- 2026-12-21 `1bcebd1` feat(supply): adota o promo-tarefas no quadro Compras (E076) (#1316)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
