@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -659,9 +659,9 @@
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1797878581592,
+        "updated_at": 1797890239305,
         "verify_jwt": false,
-        "version": 107
+        "version": 110
       },
       {
         "created_at": 1785935914012,
@@ -737,15 +737,15 @@
       },
       {
         "created_at": 1794580657952,
-        "entrypoint_path": "file:///app/supabase/functions/spot-api/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-api/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1797870584766,
+        "updated_at": 1797891639181,
         "verify_jwt": false,
-        "version": 128
+        "version": 129
       },
       {
         "created_at": 1785935930982,
@@ -18656,6 +18656,45 @@
         "type": "integer"
       },
       {
+        "comment": "Nome do vendedor que fechou o pedido (RB-071; Promo Champions).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vendedor_nome",
+        "nullable": true,
+        "position": 42,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "text"
+      },
+      {
+        "comment": "E-mail do vendedor em minusculas (RB-071; Promo Champions).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vendedor_email",
+        "nullable": true,
+        "position": 43,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "text"
+      },
+      {
+        "comment": "Personalizacao estruturada do item (RB-071): tecnica, cor, local, quantidade_personalizada, gravacoes[].",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "personalizacao",
+        "nullable": true,
+        "position": 44,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "jsonb"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -36431,6 +36470,23 @@
       },
       {
         "columns": [
+          "personalizacao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (personalizacao IS NULL OR jsonb_typeof(personalizacao) = 'object'::text)",
+        "name": "solicitacoes_personalizacao_objeto",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "id"
         ],
         "deferrable": false,
@@ -36561,6 +36617,23 @@
         "deferrable": false,
         "definition": "CHECK (tipo = ANY (ARRAY['material'::text, 'servico'::text, 'equipamento'::text, 'urgente'::text, 'contrato'::text]))",
         "name": "solicitacoes_tipo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "vendedor_email"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (vendedor_email IS NULL OR POSITION(('@'::text) IN (vendedor_email)) > 1)",
+        "name": "solicitacoes_vendedor_email_formato",
         "on_delete": null,
         "on_update": null,
         "ref_columns": [],
@@ -44868,9 +44941,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 9
+            },
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.registrar_pedido_pagamento",
@@ -50333,9 +50410,13 @@
             {
               "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -50346,7 +50427,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "9058200a77b61cd0",
+        "definition_sha": "9e5d52e5e230c1e7",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -51704,8 +51785,13 @@
       {
         "args": "p_tarefa_id uuid, p_acao text, p_minutos integer",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "src/vendor/promo-tarefas/adapters/supabaseTarefasPainel.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -51853,9 +51939,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_horas_uteis_entre",
@@ -52510,9 +52600,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
@@ -52589,9 +52683,13 @@
             {
               "file": "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -52624,9 +52722,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_ajustar_para_janela"
@@ -53337,9 +53439,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -64363,6 +64469,20 @@
       },
       {
         "columns": [
+          "vendedor_email"
+        ],
+        "definition": "CREATE INDEX idx_solicitacoes_vendedor_email ON public.solicitacoes USING btree (vendedor_email) WHERE (vendedor_email IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_solicitacoes_vendedor_email",
+        "predicate": "(vendedor_email IS NOT NULL)",
+        "schema": "public",
+        "table": "solicitacoes"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX solicitacoes_pkey ON public.solicitacoes USING btree (id)",
@@ -70579,6 +70699,18 @@
         "statements": 17,
         "statements_sha": "1056a61cbaec7eba",
         "version": "20261221130000"
+      },
+      {
+        "name": "fix_scan_stale_statistics_format",
+        "statements": 4,
+        "statements_sha": "3073b66ece9cdbab",
+        "version": "20261221200000"
+      },
+      {
+        "name": "solicitacoes_vendedor_e_personalizacao",
+        "statements": 7,
+        "statements_sha": "02dafb52dfbb3304",
+        "version": "20261228120000"
       }
     ],
     "policies": [

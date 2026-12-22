@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 112,
+ "total": 113,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -292,7 +292,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 116,
+   "usado_por": 117,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -643,6 +643,29 @@
     "src/hooks/usePrefetch.ts"
    ],
    "coberto_por_testes": 10
+  },
+  {
+   "arquivo": "src/features/tarefas/useUsuarioTarefasId.ts",
+   "hooks_exportados": [
+    "useUsuarioTarefasId"
+   ],
+   "linhas": 48,
+   "dominio": "features/tarefas",
+   "tabelas": [
+    "acesso_usuario"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/tarefas/registrarTarefas.ts"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/use-mobile.tsx",

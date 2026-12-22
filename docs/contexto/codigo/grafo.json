@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 836,
- "arestas": 3719,
+ "nos": 842,
+ "arestas": 3731,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 198
+   "importado_por": 200
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -30,7 +30,7 @@
   },
   {
    "arquivo": "src/features/auth/index.ts",
-   "importado_por": 122
+   "importado_por": 123
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -121,6 +121,10 @@
    "importado_por": 19
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "importado_por": 18
+  },
+  {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
    "importado_por": 17
   },
@@ -142,10 +146,6 @@
   },
   {
    "arquivo": "src/hooks/use-toast.ts",
-   "importado_por": 16
-  },
-  {
-   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "importado_por": 16
   },
   {
@@ -221,11 +221,11 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 1,
-   "importado_por": 44
+   "importado_por": 45
   },
   {
    "modulo": "routes",
-   "depende_de": 44,
+   "depende_de": 45,
    "importado_por": 1
   },
   {
@@ -236,7 +236,7 @@
   {
    "modulo": "features/auth",
    "depende_de": 3,
-   "importado_por": 35
+   "importado_por": 36
   },
   {
    "modulo": "features/layout",

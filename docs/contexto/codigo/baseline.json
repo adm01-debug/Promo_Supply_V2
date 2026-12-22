@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d2220c0d4d8c11f86a26aaa9cd77edcd4742e7e",
+  "commit": "2e16a3aa9eb3d156569c61194628755c02827652",
   "branch": "main",
-  "data_commit": "2026-12-21T18:26:04-03:00",
+  "data_commit": "2026-12-21T18:39:54-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "2e16a3a",
+    "data": "2026-12-21",
+    "assunto": "fix(spot-api): para de reautenticar a cada ciclo e de derrubar a sessao (#1325)"
+   },
+   {
+    "sha": "1bcebd1",
+    "data": "2026-12-21",
+    "assunto": "feat(supply): adota o promo-tarefas no quadro Compras (E076) (#1316)"
+   },
+   {
+    "sha": "61e06db",
+    "data": "2026-12-21",
+    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1317)"
+   },
+   {
+    "sha": "4c556bd",
+    "data": "2026-12-21",
+    "assunto": "feat(compras): vendedor, personalizacao e idempotencia por item (RB-071) sobre grupo de producao (#1318)"
+   },
    {
     "sha": "3d2220c",
     "data": "2026-12-21",
@@ -111,37 +131,21 @@
     "sha": "4386b98",
     "data": "2026-12-17",
     "assunto": "fix(ci): deploy manual de edge volta a rodar e a divergência reprova no CI (#1269)"
-   },
-   {
-    "sha": "e7678b4",
-    "data": "2026-12-17",
-    "assunto": "feat(cotacao): marcar proposta como em analise pela tela (#1291)"
-   },
-   {
-    "sha": "131901a",
-    "data": "2026-12-17",
-    "assunto": "feat(qualificacao): cadastrar, editar e aposentar requisito pela tela (#1290)"
-   },
-   {
-    "sha": "8ec7328",
-    "data": "2026-12-17",
-    "assunto": "fix(qualificacao): nota so conta requisito que vale para o fornecedor (#1289)"
-   },
-   {
-    "sha": "59361c5",
-    "data": "2026-12-17",
-    "assunto": "feat(solicitacoes): dizer de onde a demanda veio e com que referencia (#1288)"
    }
   ],
-  "arquivos_mudados_7d": 362,
+  "arquivos_mudados_7d": 606,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
     "mudancas": 289
    },
    {
+    "pasta": "src/vendor/promo-tarefas",
+    "mudancas": 199
+   },
+   {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 95
+    "mudancas": 102
    },
    {
     "pasta": "src/pages/admin",
@@ -149,19 +153,19 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 86
+    "mudancas": 83
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 73
+    "mudancas": 74
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 63
+    "mudancas": 66
    },
    {
     "pasta": "src/lib/__tests__",
@@ -177,7 +181,7 @@
    },
    {
     "pasta": "src/pages/pedidos",
-    "mudancas": 35
+    "mudancas": 34
    },
    {
     "pasta": "src/pages/cotacao",
@@ -190,10 +194,6 @@
    {
     "pasta": "src/pages/recebimento",
     "mudancas": 27
-   },
-   {
-    "pasta": "src/components/pagamentos",
-    "mudancas": 26
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -202,12 +202,16 @@
     "mudancas": 45
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 13
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -218,32 +222,28 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "arquivo": "bun.lock",
     "mudancas": 11
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 10
+    "arquivo": "package-lock.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 11
    },
    {
     "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
     "mudancas": 10
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 10
+    "arquivo": "deploy_edge_functions_promo_supply.sh",
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "deploy_edge_functions_promo_supply.sh",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "docs/ci/README.md",
@@ -252,6 +252,10 @@
    {
     "arquivo": "docs/pendencias/edge-singu-cron-nao-gravou.md",
     "mudancas": 8
+   },
+   {
+    "arquivo": "eslint.config.js",
+    "mudancas": 7
    },
    {
     "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
@@ -263,6 +267,10 @@
    },
    {
     "arquivo": "src/pages/devolucoes/DevolucoesModals.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
     "mudancas": 7
    },
    {
@@ -278,14 +286,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "eslint.config.js",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/pagamentos/PagamentoDetailModal.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 6
    },
@@ -294,7 +294,7 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/eventos-inbox/index.ts",
+    "arquivo": "supabase/config.toml",
     "mudancas": 6
    }
   ],
@@ -314,29 +314,29 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2424,
-  "arquivos_codigo": 1489,
-  "linhas_codigo": 276316,
-  "rotas": 63,
+  "arquivos_total": 2453,
+  "arquivos_codigo": 1499,
+  "linhas_codigo": 278403,
+  "rotas": 64,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 51,
-  "modulos": 93,
-  "componentes": 375,
-  "hooks": 112,
-  "edge_functions": 48,
+  "itens_menu": 52,
+  "modulos": 95,
+  "componentes": 376,
+  "hooks": 113,
+  "edge_functions": 50,
   "tabelas": 178,
-  "migrations": 545,
-  "cron_jobs": 96,
-  "testes": 691,
-  "workflows": 18,
-  "scripts": 55,
-  "docs_md": 114
+  "migrations": 547,
+  "cron_jobs": 97,
+  "testes": 697,
+  "workflows": 19,
+  "scripts": 56,
+  "docs_md": 115
  },
  "por_pasta": {
   "eslint.config.js": {
    "arquivos": 1,
-   "linhas": 89
+   "linhas": 91
   },
   "playwright.config.ts": {
    "arquivos": 1,
@@ -371,8 +371,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 50,
-   "linhas": 12000
+   "arquivos": 52,
+   "linhas": 12464
   },
   "scripts/db-explain-analyze.ts": {
    "arquivos": 1,
@@ -436,11 +436,11 @@
   },
   "src/components": {
    "arquivos": 391,
-   "linhas": 67750
+   "linhas": 67759
   },
   "src/features": {
-   "arquivos": 127,
-   "linhas": 16646
+   "arquivos": 130,
+   "linhas": 16887
   },
   "src/hooks": {
    "arquivos": 163,
@@ -463,12 +463,12 @@
    "linhas": 62
   },
   "src/pages": {
-   "arquivos": 347,
-   "linhas": 68807
+   "arquivos": 348,
+   "linhas": 68821
   },
   "src/routes": {
    "arquivos": 2,
-   "linhas": 278
+   "linhas": 281
   },
   "src/schemas": {
    "arquivos": 2,
@@ -488,15 +488,15 @@
   },
   "src/tests": {
    "arquivos": 12,
-   "linhas": 1482
+   "linhas": 1506
   },
   "src/types": {
    "arquivos": 3,
    "linhas": 353
   },
   "supabase/functions": {
-   "arquivos": 204,
-   "linhas": 34815
+   "arquivos": 208,
+   "linhas": 36135
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -552,7 +552,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 61
+   "linhas": 71
   },
   "vitest.rls.config.ts": {
    "arquivos": 1,
@@ -621,6 +621,10 @@
    "linhas": 833
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "linhas": 827
+  },
+  {
    "arquivo": "supabase/functions/dependency-health/index.ts",
    "linhas": 824
   },
@@ -655,19 +659,15 @@
   {
    "arquivo": "supabase/functions/spot-proxy/index.ts",
    "linhas": 771
-  },
-  {
-   "arquivo": "src/components/compras/PriceComparator.tsx",
-   "linhas": 769
   }
  ],
  "qualidade": {
-  "any": 261,
-  "console_log": 104,
+  "any": 257,
+  "console_log": 107,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 62
+  "arquivos_acima_500_linhas": 63
  },
  "todos": [
   {
@@ -746,6 +746,7 @@
   ],
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [
+   "acesso_usuario",
    "active_sessions",
    "approval_delegations",
    "approval_history",
@@ -769,6 +770,7 @@
    "department_budgets",
    "devolucao_itens",
    "devolucoes",
+   "evento_publicacao_falha",
    "fornecedores",
    "licitacao_lances",
    "licitacao_propostas",
@@ -778,11 +780,13 @@
    "pagamentos",
    "payment_history",
    "pedido_itens",
+   "pedido_ocorrencias",
    "pedidos",
    "penalty_escalation_config",
    "produtos",
    "profiles",
    "receiving_checklists",
+   "regras_tarefa",
    "solicitacoes",
    "sourcing_awards",
    "sourcing_event_criteria",

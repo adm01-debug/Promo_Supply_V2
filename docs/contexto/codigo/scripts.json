@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 55,
+ "total": 56,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -167,7 +167,7 @@
   {
    "arquivo": "scripts/ci/check-orfaos-componentes.mjs",
    "descricao": "Etapa 274 (achado HIG-03, parte 2 de 2). Nada no CI reprovava um componente de `src/` sem importador: o Console de Sourcing nasceu orfao em duas PRs mergeadas em producao",
-   "linhas": 143,
+   "linhas": 154,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -249,6 +249,19 @@
    ],
    "npm_scripts": [],
    "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/ledger-drift.mjs",
+   "descricao": "* ledger-drift — confere `supabase/migrations/` contra o `ledger.json` (lista fechada) e,",
+   "linhas": 320,
+   "env": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ledger-drift.yml"
+   ],
    "orfao": false
   },
   {

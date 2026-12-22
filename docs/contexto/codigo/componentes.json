@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 375,
+ "total": 376,
  "orfaos": 4,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -3173,7 +3173,7 @@
     "DialogTrigger"
    ],
    "export_default": null,
-   "linhas": 96,
+   "linhas": 105,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -3976,7 +3976,7 @@
     "MobileSidebarTrigger"
    ],
    "export_default": null,
-   "linhas": 538,
+   "linhas": 540,
    "dominio": "features/layout",
    "hooks_locais": [
     "useAuth",
@@ -6333,12 +6333,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/tarefas/Tarefas.tsx",
+   "exports": [
+    "Tarefas"
+   ],
+   "export_default": "Tarefas",
+   "linhas": 14,
+   "dominio": "pages/tarefas",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/routes/AppRoutes.tsx",
    "exports": [
     "AnimatedRoutes"
    ],
    "export_default": null,
-   "linhas": 211,
+   "linhas": 213,
    "dominio": "routes",
    "hooks_locais": [],
    "tabelas": [],

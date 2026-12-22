@@ -3,13 +3,13 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1408)",
-   "SQL (723)",
-   "Markdown (114)",
-   "JavaScript (78)",
-   "JSON (26)",
-   "Shell (26)",
-   "YAML (20)",
+   "TypeScript (1416)",
+   "SQL (738)",
+   "Markdown (115)",
+   "JavaScript (80)",
+   "JSON (27)",
+   "Shell (27)",
+   "YAML (21)",
    "CSS (6)"
   ],
   "linguagem_principal": "TypeScript",
@@ -85,8 +85,8 @@
    "test:watch": "vitest",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json"
   },
-  "dependencias": 68,
-  "dev_dependencias": 36,
+  "dependencias": 69,
+  "dev_dependencias": 37,
   "principais": {
    "@supabase/supabase-js": "^2.120.0",
    "@tanstack/query-sync-storage-persister": "^5.108.7",
@@ -397,6 +397,40 @@
     "actions/setup-node",
     "actions/upload-artifact",
     "peter-evans/create-pull-request"
+   ]
+  },
+  {
+   "arquivo": ".github/workflows/ledger-drift.yml",
+   "nome": "Ledger de migrations: repo x banco",
+   "gatilhos": [
+    "pull_request",
+    "push",
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "41 4 * * *"
+   ],
+   "branches": [
+    "main"
+   ],
+   "jobs": [
+    "ledger-offline",
+    "ledger-drift"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [
+    "scripts/ci/ledger-drift.mjs"
+   ],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": [
+    "actions/checkout",
+    "actions/setup-node"
    ]
   },
   {
@@ -771,6 +805,10 @@
   {
    "pasta": "docs/planos",
    "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/resgate-bd-docker",
+   "arquivos_md": 1
   }
  ],
  "changelog_topo": null,
@@ -806,9 +844,11 @@
    "GITHUB_REPO_RAW_BASE",
    "PROMO_CHAMPIONS_WEBHOOK_SECRET",
    "PROMO_DESIGN_WEBHOOK_SECRET",
+   "PROMO_EVENTOS_ASSINATURA",
    "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_SUPPLY",
    "PROMO_EVENTOS_SUPPLY_ESTOKI",
+   "PROMO_TAREFAS_WEBHOOK_SECRETS",
    "PSV2_ENCRYPTION_KEY",
    "PUNCHOUT_SESSION_TTL_MINUTES",
    "RESEND_API_KEY",
@@ -991,6 +1031,7 @@
    "PROMO_CHAMPIONS_WEBHOOK_SECRET",
    "PROMO_DESIGN_WEBHOOK_SECRET",
    "PROMO_EVENTOS_CRON_SECRET",
+   "PROMO_TAREFAS_WEBHOOK_SECRETS",
    "RESEND_API_KEY",
    "SCIM_BEARER_TOKEN",
    "SEFAZ_API_TOKEN",
@@ -1007,6 +1048,8 @@
    "sincronizar-cadastros-singu",
    "sincronizar-produtos-gifts",
    "spot-api",
+   "tarefas-api",
+   "tarefas-inbox",
    "webauthn-authenticate"
   ],
   "realtime": []
@@ -1072,7 +1115,7 @@
   "guards": [
    "src/features/auth/components/ProtectedRoute.tsx"
   ],
-  "rotas_protegidas": 56,
+  "rotas_protegidas": 57,
   "rotas_publicas": [
    "/__dev/visual-comparador",
    "/__dev/xbz-network-panel",

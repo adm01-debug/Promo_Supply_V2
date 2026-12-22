@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-21 23:55 UTC
+
+- **colunas** adicionado (3): `public.solicitacoes.personalizacao`, `public.solicitacoes.vendedor_email`, `public.solicitacoes.vendedor_nome`
+- **constraints** adicionado (2): `public.solicitacoes.solicitacoes_personalizacao_objeto`, `public.solicitacoes.solicitacoes_vendedor_email_formato`
+- **edge functions** alterado (2): `receive-os-sync`, `spot-api`
+- **functions** alterado (8): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text)`, `public.scan_stale_statistics(stale_days integer, min_mod_pct numeric)`, `public.tarefas_cronometro(p_tarefa_id uuid, p_acao text, p_minutos integer)`, `public.tarefas_eh_dia_util(p_data date)`, `public.tarefas_prazo_horas_uteis(p_inicio timestamp with time zone, p_horas numeric)`, `public.tarefas_processar_evento(p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb)`, `public.tarefas_proximo_dia_util(p_data date, p_feriados date[])`, `public.tarefas_somar_dias_uteis(p_inicio date, p_n integer, p_feriados date[])`
+- **indexes** adicionado (1): `public.idx_solicitacoes_vendedor_email`
+- **migrations** adicionado (2): `20261221200000_fix_scan_stale_statistics_format`, `20261228120000_solicitacoes_vendedor_e_personalizacao`
+
 ## 2026-12-21 20:49 UTC
 
 - **colunas** adicionado (3): `public.solicitacoes.grupo_material`, `public.solicitacoes.grupo_producao`, `public.solicitacoes.quantidade_compra`

@@ -1860,7 +1860,7 @@
    "modulo": "components/ui",
    "arquivos": 57,
    "testes": 7,
-   "linhas": 6717,
+   "linhas": 6726,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2129,6 +2129,7 @@
     "features/layout",
     "features/pedidos",
     "features/solicitacoes",
+    "features/tarefas",
     "hooks",
     "pages/admin",
     "pages/auditoria",
@@ -2330,7 +2331,7 @@
    "modulo": "features/layout",
    "arquivos": 33,
    "testes": 16,
-   "linhas": 5549,
+   "linhas": 5551,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2852,6 +2853,67 @@
    ],
    "depende_de_modulos": [],
    "pacotes_externos": []
+  },
+  {
+   "modulo": "features/tarefas",
+   "arquivos": 2,
+   "testes": 1,
+   "linhas": 85,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [
+    "useAuth",
+    "useUsuarioTarefasId"
+   ],
+   "hooks_definidos": [
+    "useUsuarioTarefasId"
+   ],
+   "edges": [
+    "security-event",
+    "telemetry"
+   ],
+   "tabelas": [
+    "acesso_usuario",
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "acesso_usuario"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages/tarefas"
+   ],
+   "depende_de_modulos": [
+    "features/auth",
+    "integrations/supabase"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query"
+   ]
   },
   {
    "modulo": "hooks",
@@ -3547,6 +3609,7 @@
     "features/layout",
     "features/pedidos",
     "features/solicitacoes",
+    "features/tarefas",
     "hooks",
     "integrations/lovable",
     "lib",
@@ -7543,10 +7606,64 @@
    ]
   },
   {
+   "modulo": "pages/tarefas",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 14,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "useAuth",
+    "useUsuarioTarefasId"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "security-event",
+    "telemetry"
+   ],
+   "tabelas": [
+    "acesso_usuario",
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
+   "papeis": [
+    "admin"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "features/tarefas"
+   ],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "routes",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 278,
+   "linhas": 281,
    "itens_menu": [
     "Fornec.",
     "Aprovações",
@@ -7574,6 +7691,7 @@
     "Pedidos",
     "Recebimento",
     "Recompra",
+    "Tarefas",
     "Executivo"
    ],
    "telas": [
@@ -7607,7 +7725,8 @@
     "/sourcing/:id",
     "/sourcing/:id/auction",
     "/sourcing/novo",
-    "/supplier-performance"
+    "/supplier-performance",
+    "/tarefas"
    ],
    "rotas_http": [],
    "componentes": 1,
@@ -7750,6 +7869,7 @@
     "useUndoableAction",
     "useUnsavedChangesWarning",
     "useUpcomingDeliveries",
+    "useUsuarioTarefasId",
     "useWebAuthn",
     "useWorkflowDLQ",
     "useXbzCarrinhoLog",
@@ -7793,6 +7913,7 @@
    ],
    "tabelas": [
     "account_lockouts",
+    "acesso_usuario",
     "active_sessions",
     "alert_subscriptions",
     "allowed_countries",
@@ -8031,7 +8152,8 @@
     "pages/relatorios",
     "pages/seguranca",
     "pages/solicitacoes",
-    "pages/sourcing"
+    "pages/sourcing",
+    "pages/tarefas"
    ],
    "pacotes_externos": [
     "react-router-dom"

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3d2220c0d4` · branch `main` · 2026-12-21 22:39 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2e16a3aa9e` · branch `main` · 2026-12-21 23:57 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -48,6 +48,8 @@
 | `budget_transactions` | enabled | authenticated: tenant_id = current_tenant_id() AND ( has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'finance'::app_role) OR<br>authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) |
 | `categorias` | enabled | public: has_role(auth.uid(), 'admin'::app_role)<br>public: organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())<br>authenticated: tenant_in_my_group(tenant_id)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) |
 | `category_strategies` | enabled | public: organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: organization_id = public.get_my_organization() | authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: organization_id = public.get_my_organization() | authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: organization_id = public.get_my_organization() | authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: organization_id = public.get_my_organization() |
+| `chave_mestra_alvo` | enabled | — | — | — | — |
+| `chave_mestra_registro` | enabled | — | — | — | — |
 | `checkpoint_snapshots` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | — | — | — |
 | `comprovantes_fornecedor` | não encontrado | ? | ? | ? | ? |
 | `contact_notes` | enabled | authenticated: auth.uid() = author_id OR public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')<br>authenticated: public.tenant_in_my_group(tenant_id) | public: auth.uid() IS NOT NULL AND auth.uid() = author_id<br>authenticated: public.tenant_in_my_group(tenant_id) | public: auth.uid() = author_id<br>authenticated: public.tenant_in_my_group(tenant_id) | public: auth.uid() = author_id OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id) |
@@ -235,7 +237,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = nenhuma migration do repo liga ou desliga RLS nessa tabela (ex.: tabela conhecida só pelo arquivo de tipos) — NÃO VERIFICADO; política listada numa linha `não encontrado` só vale se o RLS estiver ligado no banco real.
 
-## Onde o RLS é IGNORADO (service_role) — 83 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 85 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -314,6 +316,8 @@
 - `supabase/functions/spot-api/index.ts`
 - `supabase/functions/spot-proxy/index.ts`
 - `supabase/functions/system-simulation/index.ts`
+- `supabase/functions/tarefas-api/index.ts`
+- `supabase/functions/tarefas-inbox/index.ts`
 - `supabase/functions/telemetry/index.ts`
 - `supabase/functions/webauthn-authenticate/index.ts`
 - `supabase/functions/webauthn-register/index.ts`
@@ -384,13 +388,16 @@
 - `enforce_audit_integrity`
 - `ensure_audit_logs_partition`
 - `ensure_telemetry_logs_partition`
+- `eventos_cron_valido`
 - `eventos_finalizar`
 - `eventos_publicar`
 - `eventos_receber`
 - `eventos_reenfileirar`
 - `eventos_reenviar_janela`
 - `eventos_reprocessar_entrada`
+- `eventos_republicar_sem_destino`
 - `eventos_reservar_lote`
+- `eventos_segredo_destino`
 - `exec_sql`
 - `execute_read_query`
 - `expirar_solicitacoes_assinatura`
@@ -439,6 +446,7 @@
 - `log_security_event`
 - `maintain_monthly_partitions`
 - `pg_activity_watchdog`
+- `prazo_reclamacao`
 - `promo_tarefas_agenda_saude`
 - `publicar_compra_emitida`
 - `recalcular_solicitacao_ao_informar_valor`
@@ -496,6 +504,9 @@
 - `set_savings_goal`
 - `simulate_scan_sla_loop`
 - `solicitar_pagamento_pedido`
+- `supply_autorizar_coleta`
+- `supply_processar_evento_tarefas`
+- `supply_tarefa_prazo_dias_uteis`
 - `sync_budget_on_payment`
 - `tarefas_abrir_papel_vago`
 - `tarefas_api_atualizar`
@@ -548,6 +559,7 @@
 - `tarefas_robos_rodar`
 - `tarefas_rodizio_escolher`
 - `tarefas_varrer_atrasos`
+- `tarefas_varrer_prazos`
 - `tenant_in_my_group`
 - `tenants_in_my_group`
 - `tg_solicitacao_quantidade_compra`
@@ -585,6 +597,8 @@
 - `spot-api`
 - `sincronizar-cadastros-singu`
 - `sincronizar-produtos-gifts`
+- `tarefas-inbox`
+- `tarefas-api`
 
 ## Rotas protegidas no front
 
@@ -641,6 +655,7 @@
 | /sourcing/:id/auction | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |
 | /sourcing/novo | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |
 | /supplier-performance | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |
+| /tarefas | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |
 
 Guards usados: Protected, ProtectedRoute
 
@@ -657,27 +672,27 @@ Middleware matcher (Next.js): nenhum
 | grant | anon, authenticated | execute | `has_role`, `has_permission`, `get_user_role`, `is_ip_blocked`, `log_login_attempt` |
 | grant | anon, authenticated | select, insert | `audit_logs_legacy_20260712`, `telemetry_logs_legacy_20260712` |
 | grant | anon, authenticated, service_role | all | `public`, `public` |
-| grant | anon, authenticated, service_role | execute | `record_failed_login`, `is_account_locked`, `log_login_attempt`, `is_account_locked`, `get_email_lockout_status`, `log_login_attempt`, `check_login_access`, `auth.uid`, `storage.foldername`, `auth.uid`, `auth.uid`, `storage.foldername`, `auth.uid` |
+| grant | anon, authenticated, service_role | execute | `record_failed_login`, `is_account_locked`, `log_login_attempt`, `is_account_locked`, `get_email_lockout_status`, `log_login_attempt`, `check_login_access`, `auth.uid`, `storage.foldername`, `auth.uid`, `auth.uid`, `storage.foldername`, `auth.uid`, `auth.uid` |
 | grant | authenticated | all | `user_tenants`, `signature_requests`, `signature_records`, `rate_limit_logs`, `geo_access_logs` |
 | grant | authenticated | execute | `generate_sequential_number`, `find_approval_rule`, `get_effective_approver`, `is_account_locked`, `record_failed_login`, `clear_login_lockout`, `check_budget_availability`, `log_login_attempt`, `has_role`, `has_permission`, `get_user_role`, `update_estoque_saldo`, `get_pagamentos_kpis`, `get_fornecedores_kpis`, `get_compras_dashboard_metrics` … +67 |
 | grant | authenticated | insert | `telemetry_logs` |
-| grant | authenticated | select | `system_alerts`, `webhook_events`, `wal_rate_snapshots`, `checkpoint_snapshots`, `deadlock_snapshots`, `v_system_health_overview`, `health_scan_runs`, `security_definer_baseline`, `mv_dashboard_kpis`, `audit_logs_legacy_20260712`, `table_size_snapshots`, `xbz_pedidos`, `xbz_pedido_status_history`, `xbz_produtos`, `xbz_produto_fiscal` … +36 |
-| grant | authenticated | select, insert | `audit_logs`, `audit_logs`, `telemetry_logs`, `audit_logs`, `signature_records`, `signature_requests`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
+| grant | authenticated | select | `system_alerts`, `webhook_events`, `wal_rate_snapshots`, `checkpoint_snapshots`, `deadlock_snapshots`, `v_system_health_overview`, `health_scan_runs`, `security_definer_baseline`, `mv_dashboard_kpis`, `audit_logs_legacy_20260712`, `table_size_snapshots`, `xbz_pedidos`, `xbz_pedido_status_history`, `xbz_produtos`, `xbz_produto_fiscal` … +41 |
+| grant | authenticated | select, insert | `audit_logs`, `audit_logs`, `telemetry_logs`, `audit_logs`, `signature_records`, `signature_requests`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos`, `tarefa_checklist`, `tarefa_comentarios`, `tarefa_anexos` |
 | grant | authenticated | select, insert, update | `integration_outbox`, `signature_requests`, `workflow_dlq` |
 | grant | authenticated | select, insert, update, delete | `produto_fornecedores`, `repurchase_suggestions`, `produto_fornecedores`, `repurchase_suggestions`, `erp_connections`, `punchout_catalogs`, `aliquotas_tributarias`, `alert_subscriptions`, `secret_rotation_schedule`, `xbz_credentials`, `public` |
 | grant | authenticated | update | `system_alerts` |
 | grant | authenticated | update, delete, truncate | `budget_audit_logs`, `financial_audit_logs`, `qualification_history` |
 | grant | authenticated | usage, select | `controle_intocada_seq` |
-| grant | authenticated, service_role | execute | `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group`, `tenants_in_my_group`, `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group` … +88 |
+| grant | authenticated, service_role | execute | `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group`, `tenants_in_my_group`, `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group` … +119 |
 | grant | authenticated, service_role | select | `cron_job_staleness`, `prazo_aceite_por_fornecedor`, `produtos` |
 | grant | ci_snapshot | execute | `_invoke_edge_function` |
 | grant | postgres | select | `mv_dashboard_kpis` |
-| grant | service_role | all | `telemetry_logs`, `system_alerts`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `erp_connections`, `punchout_catalogs`, `aliquotas_tributarias`, `webhook_events`, `integration_outbox`, `wal_rate_snapshots`, `checkpoint_snapshots` … +43 |
-| grant | service_role | execute | `update_estoque_saldo`, `exec_sql`, `exec_sql`, `log_security_event`, `log_audit_event`, `count_legacy_storage_urls`, `cleanup_expired_challenges`, `cleanup_old_telemetry`, `grant_tenant_access_on_insert`, `grant_tenant_access_on_insert`, `cleanup_old_security_logs`, `cleanup_old_audit_logs`, `_invoke_edge_function`, `cleanup_old_webhook_events`, `cleanup_old_integration_outbox` … +175 |
-| grant | service_role | select | `v_system_health_overview`, `evento_fila_saude`, `stale_alert_tolerancia` |
+| grant | service_role | all | `telemetry_logs`, `system_alerts`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `erp_connections`, `punchout_catalogs`, `aliquotas_tributarias`, `webhook_events`, `integration_outbox`, `wal_rate_snapshots`, `checkpoint_snapshots` … +46 |
+| grant | service_role | execute | `update_estoque_saldo`, `exec_sql`, `exec_sql`, `log_security_event`, `log_audit_event`, `count_legacy_storage_urls`, `cleanup_expired_challenges`, `cleanup_old_telemetry`, `grant_tenant_access_on_insert`, `grant_tenant_access_on_insert`, `cleanup_old_security_logs`, `cleanup_old_audit_logs`, `_invoke_edge_function`, `cleanup_old_webhook_events`, `cleanup_old_integration_outbox` … +213 |
+| grant | service_role | select | `v_system_health_overview`, `evento_fila_saude`, `stale_alert_tolerancia`, `evento_fila_saude`, `vw_chaves_sem_dono`, `evento_fila_saude` |
 | grant | service_role | select, insert, delete | `fk_tenant_zero_movidas` |
 | grant | service_role | select, insert, update, delete | `cron_watchdog_seen` |
-| grant | service_role | usage | `evento_publicacao_falha_id_seq` |
+| grant | service_role | usage | `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq` |
 | grant | service_role | usage, select | `wal_rate_snapshots_id_seq`, `checkpoint_snapshots_id_seq` |
 | grant | service_role | usage, select, update | `public` |
 | grant | service_role, authenticated | execute | `check_rate_limit` |
@@ -694,7 +709,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | insert | `audit_logs` |
 | revoke | anon | select | `supplier_compliance_summary`, `v_system_health_overview`, `mv_dashboard_kpis` |
 | revoke | anon | update, delete, truncate | `budget_audit_logs`, `financial_audit_logs`, `qualification_history` |
-| revoke | anon, authenticated | all | `telemetry_logs_legacy_20260712`, `mv_dashboard_kpis`, `claim_outbox_batch`, `claim_alerts_batch`, `hook_password_verification_attempt`, `fk_tenant_zero_movidas`, `evento_publicacao_falha_id_seq`, `acesso_usuario`, `tarefa_feriados`, `tarefa_motivos_cancelamento`, `pedido_ocorrencias` |
+| revoke | anon, authenticated | all | `telemetry_logs_legacy_20260712`, `mv_dashboard_kpis`, `claim_outbox_batch`, `claim_alerts_batch`, `hook_password_verification_attempt`, `fk_tenant_zero_movidas`, `evento_publicacao_falha_id_seq`, `acesso_usuario`, `tarefa_feriados`, `tarefa_motivos_cancelamento`, `evento_publicacao_falha_id_seq`, `vw_chaves_sem_dono`, `evento_publicacao_falha_id_seq`, `acesso_usuario`, `tarefa_feriados` … +2 |
 | revoke | anon, authenticated | delete, update, truncate, references, trigger | `audit_logs_legacy_20260712`, `telemetry_logs_legacy_20260712` |
 | revoke | anon, authenticated | update, delete, truncate | `audit_logs` |
 | revoke | authenticated | all | `exec_sql`, `user_tenants` |
@@ -705,12 +720,12 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, anon | all | `signature_requests`, `signature_records`, `rate_limit_logs`, `geo_access_logs` |
 | revoke | authenticated, anon | execute | `log_security_event`, `log_audit_event` |
 | revoke | authenticated, anon | select | `mv_dashboard_kpis` |
-| revoke | public | all | `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `scan_fk_without_cascade_listar`, `scan_fk_without_cascade_listar`, `scan_fk_orfaos_listar`, `fk_tenant_zero_movidas`, `tarefas_pode_configurar`, `tarefas_regra_salvar`, `tarefas_regra_remover`, `tarefas_robo_salvar`, `tarefas_robo_ligar`, `tarefas_pode_configurar_algum`, `tarefas_pode_aprovar_aviso`, `tarefas_modelo_aviso_salvar` … +2 |
+| revoke | public | all | `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `scan_fk_without_cascade_listar`, `scan_fk_without_cascade_listar`, `scan_fk_orfaos_listar`, `fk_tenant_zero_movidas`, `tarefas_pode_configurar`, `tarefas_regra_salvar`, `tarefas_regra_remover`, `tarefas_robo_salvar`, `tarefas_robo_ligar`, `tarefas_pode_configurar_algum`, `tarefas_pode_aprovar_aviso`, `tarefas_modelo_aviso_salvar` … +12 |
 | revoke | public | execute | `get_pagamentos_kpis`, `get_fornecedores_kpis`, `get_compras_dashboard_metrics`, `get_pedidos_kpis`, `get_solicitacoes_kpis`, `log_security_event`, `log_audit_event` |
 | revoke | public | insert | `audit_logs` |
-| revoke | public, anon | all | `admin_fila_eventos_saude`, `admin_fila_eventos_travadas`, `admin_fila_eventos_reenfileirar`, `admin_outbox_reenfileirar`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_feriados_do_espelho`, `tarefas_dia_util`, `tarefas_proximo_dia_util`, `tarefas_ultimo_dia_util_ate`, `tarefas_andar_dias_uteis` … +9 |
+| revoke | public, anon | all | `admin_fila_eventos_saude`, `admin_fila_eventos_travadas`, `admin_fila_eventos_reenfileirar`, `admin_outbox_reenfileirar`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_feriados_do_espelho`, `tarefas_dia_util`, `tarefas_proximo_dia_util`, `tarefas_ultimo_dia_util_ate`, `tarefas_andar_dias_uteis` … +30 |
 | revoke | public, anon | execute | `get_pagamentos_kpis`, `get_fornecedores_kpis`, `get_compras_dashboard_metrics`, `get_pedidos_kpis`, `get_solicitacoes_kpis`, `update_estoque_saldo` |
-| revoke | public, anon, authenticated | all | `fill_tenant_id_from_profile`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `evento_fila_saude`, `tarefas_publicar_ponte`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_conferir_fechamento`, `tarefas_conferir_coluna`, `tarefas_varrer_atrasos` … +26 |
+| revoke | public, anon, authenticated | all | `fill_tenant_id_from_profile`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `evento_fila_saude`, `tarefas_publicar_ponte`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_conferir_fechamento`, `tarefas_conferir_coluna`, `tarefas_varrer_atrasos` … +87 |
 | revoke | public, anon, authenticated | execute | `scan_rollback_rate`, `scan_connection_saturation`, `scan_cache_hit_ratio`, `scan_long_running_queries`, `scan_unindexed_fks`, `sla_minutos_do_job`, `aprovador_pode_decidir_etapa`, `scan_pagamento_xbz_pendente`, `registrar_alerta_pagamento_xbz`, `scan_fk_without_cascade`, `scan_schema_hygiene`, `scan_slow_query_hotspots` |
 | revoke | service_role | truncate | `audit_logs` |
 
@@ -731,8 +746,8 @@ Middleware matcher (Next.js): nenhum
 
 ## Multi-tenancy
 
-- Chave de tenant: **`tenant_id`** presente em 95 tabela(s): `solicitacoes`, `cotacoes`, `fornecedores`, `profiles`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts`, `notifications`, `categorias`, `produtos`, `pedidos`, `pedido_itens`, `pagamentos`, `active_sessions`, `contact_notes`, `approval_rules`, `approval_delegations`, `approval_workflows`, `approval_steps`, `approval_history`, `spot_pedidos`, `department_budgets`, `fiscal_documents`, `repurchase_suggestions`, `contract_penalties`, `receiving_checklists`, `penalty_escalation_config`, `supplier_bonifications`, `devolucoes`, `devolucao_itens`, `creditos_fornecedor`, `payment_history`, `licitacoes`, `licitacao_propostas`, `licitacao_lances`, `category_strategies`, `sourcing_events`, `sourcing_event_lots`, `sourcing_event_questions`, `sourcing_event_criteria`, `sourcing_invitations`, `sourcing_responses`, `sourcing_response_items`, `auction_bids`, `sourcing_awards`, `cost_centers`, `budget_transactions`, `user_tenants`, `unspsc_codes`, `sso_configurations`, `scim_provisioning_log`, `punchout_catalogs`, `punchout_sessions`, `erp_connections`, `erp_sync_log`, `fiscal_events`, `sourcing_projects`, `savings_tracker`, `workflow_templates`, `workflow_nodes`, `workflow_edges`, `workflow_instances`, `workflow_approvals`, `workflow_logs`, `workflow_sod_rules`, `workflow_audit_log`, `fornecedor_categorias`, `produto_fornecedores`, `system_alerts`, `telemetry_logs`, `audit_logs`, `xbz_credentials`, `xbz_pedidos`, `xbz_pedido_status_history`, `xbz_carrinho_log`, `signature_requests`, `signature_records`, `pedido_ocorrencias`, `xbz_produtos`, `xbz_produto_fiscal`, `approval_hierarchy`, `sourcing_pipeline`, `sourcing_response_answers`, `spend_forecasts`, `workflow_tasks`, `integration_outbox`, `comprovantes_fornecedor`, `supplier_documents`, `supplier_qualification_scores`, `vinculo_usuario_tenant`, `delegacoes`, `travas`, `workflow_dlq`
-- Cobertura: 45% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
+- Chave de tenant: **`tenant_id`** presente em 95 tabela(s): `solicitacoes`, `cotacoes`, `fornecedores`, `profiles`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts`, `notifications`, `categorias`, `produtos`, `pedidos`, `pedido_itens`, `pagamentos`, `active_sessions`, `contact_notes`, `approval_rules`, `approval_delegations`, `approval_workflows`, `approval_steps`, `approval_history`, `spot_pedidos`, `department_budgets`, `fiscal_documents`, `repurchase_suggestions`, `contract_penalties`, `receiving_checklists`, `penalty_escalation_config`, `supplier_bonifications`, `devolucoes`, `devolucao_itens`, `creditos_fornecedor`, `payment_history`, `licitacoes`, `licitacao_propostas`, `licitacao_lances`, `category_strategies`, `sourcing_events`, `sourcing_event_lots`, `sourcing_event_questions`, `sourcing_event_criteria`, `sourcing_invitations`, `sourcing_responses`, `sourcing_response_items`, `auction_bids`, `sourcing_awards`, `cost_centers`, `budget_transactions`, `user_tenants`, `unspsc_codes`, `sso_configurations`, `scim_provisioning_log`, `punchout_catalogs`, `punchout_sessions`, `erp_connections`, `erp_sync_log`, `fiscal_events`, `sourcing_projects`, `savings_tracker`, `workflow_templates`, `workflow_nodes`, `workflow_edges`, `workflow_instances`, `workflow_approvals`, `workflow_logs`, `workflow_sod_rules`, `workflow_audit_log`, `fornecedor_categorias`, `produto_fornecedores`, `system_alerts`, `telemetry_logs`, `audit_logs`, `xbz_credentials`, `xbz_pedidos`, `xbz_pedido_status_history`, `xbz_carrinho_log`, `signature_requests`, `signature_records`, `pedido_ocorrencias`, `xbz_produtos`, `xbz_produto_fiscal`, `approval_hierarchy`, `sourcing_pipeline`, `sourcing_response_answers`, `spend_forecasts`, `workflow_tasks`, `comprovantes_fornecedor`, `integration_outbox`, `supplier_documents`, `supplier_qualification_scores`, `vinculo_usuario_tenant`, `delegacoes`, `travas`, `workflow_dlq`
+- Cobertura: 44% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
 
 ## Soft delete (registros 'apagados' continuam na tabela — filtre!)
 
@@ -762,8 +777,8 @@ Middleware matcher (Next.js): nenhum
 | `acesso_papeis` | `ativo` |
 | `tarefa_modelos_aviso` | `ativo` |
 | `tarefa_robos` | `ativo` |
-| `qualification_requirements` | `is_active` |
 | `cron.job` | `active` |
+| `qualification_requirements` | `is_active` |
 | `blocked_countries` | `is_active` |
 
 ## Auditoria (colunas de rastreio)
@@ -907,6 +922,8 @@ Middleware matcher (Next.js): nenhum
 | `tarefa_robos` | `atualizado_em`, `criado_em` |
 | `tarefa_robo_execucoes` | `criado_em` |
 | `tarefa_robo_passos` | `criado_em` |
+| `chave_mestra_registro` | `criado_em` |
+| `chave_mestra_alvo` | `criado_em` |
 | `spot_produtos` | `created_at`, `updated_at` |
 | `spot_skus` | `created_at`, `updated_at` |
 | `spot_customization_options` | `created_at`, `updated_at` |
@@ -920,13 +937,13 @@ Middleware matcher (Next.js): nenhum
 | `spend_forecasts` | `created_at` |
 | `workflow_tasks` | `created_at` |
 | `storage.objects` | `created_at` |
-| `integration_outbox` | `created_at`, `created_by`, `updated_at` |
+| `vault.secrets` | `created_at` |
 | `comprovantes_fornecedor` | `created_at`, `updated_at` |
+| `integration_outbox` | `created_at`, `created_by`, `updated_at` |
 | `audit_logs_ancora` | `atualizado_em` |
 | `qualification_requirements` | `created_at`, `updated_at` |
 | `supplier_documents` | `created_at`, `updated_at` |
 | `supplier_qualification_scores` | `created_at`, `updated_at` |
-| `vault.secrets` | `created_at` |
 | `geo_access_logs` | `created_at` |
 | `qualification_history` | `created_at` |
 | `stale_alert_tolerancia` | `updated_at` |

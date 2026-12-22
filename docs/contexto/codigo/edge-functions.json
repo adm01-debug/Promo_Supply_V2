@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 48,
+ "total": 50,
  "verify_jwt_false": [
   "dependency-health",
   "eventos-despachante",
@@ -13,6 +13,8 @@
   "sincronizar-cadastros-singu",
   "sincronizar-produtos-gifts",
   "spot-api",
+  "tarefas-api",
+  "tarefas-inbox",
   "webauthn-authenticate"
  ],
  "shared": [
@@ -54,6 +56,8 @@
   "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.ts",
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+  "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+  "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
   "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
   "supabase/functions/_shared/promo-tarefas/envelope.ts",
   "supabase/functions/_shared/promo-tarefas/eventos.ts",
@@ -1230,7 +1234,7 @@
    "nome": "receive-os-sync",
    "entrada": "supabase/functions/receive-os-sync/index.ts",
    "arquivos": 3,
-   "linhas": 741,
+   "linhas": 963,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1499,7 +1503,7 @@
    "nome": "spot-api",
    "entrada": "supabase/functions/spot-api/index.ts",
    "arquivos": 1,
-   "linhas": 609,
+   "linhas": 621,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1616,6 +1620,63 @@
    "chamada_pelo_front": [
     "src/pages/admin-telemetria/AdminTelemetria.tsx"
    ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "tarefas-api",
+   "entrada": "supabase/functions/tarefas-api/index.ts",
+   "arquivos": 1,
+   "linhas": 20,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_TAREFAS_WEBHOOK_SECRETS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "api.ts",
+    "assinatura.ts",
+    "bancoSupabase.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "tarefas-inbox",
+   "entrada": "supabase/functions/tarefas-inbox/index.ts",
+   "arquivos": 1,
+   "linhas": 23,
+   "verify_jwt": false,
+   "metodos": [],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [
+    "PROMO_EVENTOS_ASSINATURA",
+    "PROMO_TAREFAS_WEBHOOK_SECRETS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "assinatura.ts",
+    "bancoSupabase.ts",
+    "inbox.ts"
+   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,

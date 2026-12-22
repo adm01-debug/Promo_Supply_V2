@@ -57,6 +57,9 @@
 | 39 | `grupo_producao` | `text` | sim |  |  | Grupo de producao do item (MANUAL P18): pronta_entrega_liso \| fabricado_liso \| fabricado_personalizado \| gravacao_externa. Null = legado (solicitacao anterior a 21/12/2026) ou origem que ainda nao manda o grupo (Champions, RB-053). |
 | 40 | `grupo_material` | `text` | sim |  |  | Grupo de material do catalogo do Promo Gifts V4 (madeira, metais, tecidos, plastico flexivel/rigido, vidro, porcelana). Decide a sobra de +3% (vidro/porcelana) em vez de +2%. Null = nao veio. |
 | 41 | `quantidade_compra` | `integer` | sim |  |  | Quantidade a comprar = quantidade vendida + sobra de perdas (2%, ou 3% em vidro/porcelana, minimo 1 peca a mais quando ha gravacao). Calculada por tg_solicitacao_quantidade_compra; valor diferente da vendida significa quantidade fixada pelo comprador. |
+| 42 | `vendedor_nome` | `text` | sim |  |  | Nome do vendedor que fechou o pedido (RB-071; Promo Champions). |
+| 43 | `vendedor_email` | `text` | sim |  |  | E-mail do vendedor em minusculas (RB-071; Promo Champions). |
+| 44 | `personalizacao` | `jsonb` | sim |  |  | Personalizacao estruturada do item (RB-071): tecnica, cor, local, quantidade_personalizada, gravacoes[]. |
 
 
 ## Constraints
@@ -70,6 +73,7 @@
 | solicitacoes_grupo_producao_check | CHECK | `CHECK (grupo_producao IS NULL OR (grupo_producao = ANY (ARRAY['pronta_entrega_liso'::text, 'fabricado_liso'::text, 'fabricado_personalizado'::text, 'gravacao_externa'::text])))` |  |  | sim |
 | solicitacoes_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | solicitacoes_origem_sistema_check | CHECK | `CHECK (origem_sistema IS NULL OR (origem_sistema = ANY (ARRAY['promo_design'::text, 'promo_champions'::text])))` |  |  | sim |
+| solicitacoes_personalizacao_objeto | CHECK | `CHECK (personalizacao IS NULL OR jsonb_typeof(personalizacao) = 'object'::text)` |  |  | sim |
 | solicitacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | solicitacoes_prioridade_check | CHECK | `CHECK (prioridade = ANY (ARRAY['baixa'::text, 'media'::text, 'alta'::text, 'urgente'::text]))` |  |  | sim |
 | solicitacoes_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE SET NULL` | SET NULL | CASCADE | sim |
@@ -78,6 +82,7 @@
 | solicitacoes_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'em_cotacao'::text, 'aprovada'::text, 'rejeitada'::text, 'em_andamento'::text, 'concluida'::text, 'cancelada'::text]))` |  |  | sim |
 | solicitacoes_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | solicitacoes_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['material'::text, 'servico'::text, 'equipamento'::text, 'urgente'::text, 'contrato'::text]))` |  |  | sim |
+| solicitacoes_vendedor_email_formato | CHECK | `CHECK (vendedor_email IS NULL OR POSITION(('@'::text) IN (vendedor_email)) > 1)` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -108,6 +113,7 @@
 | idx_solicitacoes_produto_id | btree | produto_id | não | sim |  | `CREATE INDEX idx_solicitacoes_produto_id ON public.solicitacoes USING btree (produto_id)` |
 | idx_solicitacoes_solicitante | btree | solicitante_id | não | sim |  | `CREATE INDEX idx_solicitacoes_solicitante ON public.solicitacoes USING btree (solicitante_id)` |
 | idx_solicitacoes_tenant_priority | btree | tenant_id, prioridade | não | sim |  | `CREATE INDEX idx_solicitacoes_tenant_priority ON public.solicitacoes USING btree (tenant_id, prioridade)` |
+| idx_solicitacoes_vendedor_email | btree | vendedor_email | não | sim | `(vendedor_email IS NOT NULL)` | `CREATE INDEX idx_solicitacoes_vendedor_email ON public.solicitacoes USING btree (vendedor_email) WHERE (vendedor_email IS NOT NULL)` |
 | solicitacoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX solicitacoes_pkey ON public.solicitacoes USING btree (id)` |
 | uq_solicitacoes_tenant_numero | btree | tenant_id, numero | sim | sim |  | `CREATE UNIQUE INDEX uq_solicitacoes_tenant_numero ON public.solicitacoes USING btree (tenant_id, numero)` |
 

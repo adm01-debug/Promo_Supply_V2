@@ -5,25 +5,25 @@
   "vitest",
   "playwright"
  ],
- "total": 691,
+ "total": 697,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 634
+  "unit": 638
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 509
+   "arquivos": 510
   },
   {
    "padrao": "outro",
-   "arquivos": 69
+   "arquivos": 70
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 64
+   "arquivos": 66
   },
   {
    "padrao": "tests-e2e/",
@@ -245,6 +245,15 @@
     "scripts/ci/inventario-types/lib.mjs"
    ],
    "casos": 21
+  },
+  {
+   "arquivo": "scripts/ci/ledger-drift.unit.mjs",
+   "tipo": "unit",
+   "linhas": 133,
+   "testa": [
+    "scripts/ci/ledger-drift.mjs"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "scripts/ci/maintenance.unit.mjs",
@@ -2082,6 +2091,17 @@
     "src/features/sourcing/questionario.ts"
    ],
    "casos": 16
+  },
+  {
+   "arquivo": "src/features/tarefas/__tests__/tarefasDoSupply.test.tsx",
+   "tipo": "unit",
+   "linhas": 154,
+   "testa": [
+    "src/features/tarefas/registrarTarefas.ts",
+    "src/features/tarefas/useUsuarioTarefasId.ts",
+    "src/pages/tarefas/Tarefas.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/approvalAprovadores.test.ts",
@@ -5105,11 +5125,11 @@
   {
    "arquivo": "src/tests/spot/spotApi.test.ts",
    "tipo": "unit",
-   "linhas": 365,
+   "linhas": 389,
    "testa": [
     "supabase/functions/_shared/spot_api.ts"
    ],
-   "casos": 45
+   "casos": 48
   },
   {
    "arquivo": "src/tests/workflowEngineAcoesDoContrato.test.ts",
@@ -5263,11 +5283,29 @@
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
    "tipo": "unit",
-   "linhas": 805,
+   "linhas": 1189,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/contrato.ts"
    ],
-   "casos": 60
+   "casos": 75
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
@@ -5685,21 +5723,21 @@
   {
    "arquivo": "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
    "tipo": "unit",
-   "linhas": 208,
+   "linhas": 341,
    "testa": [
     "supabase/functions/receive-os-sync/create-solicitacao.ts",
     "supabase/functions/receive-os-sync/mapping.ts"
    ],
-   "casos": 9
+   "casos": 15
   },
   {
    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
    "tipo": "unit",
-   "linhas": 352,
+   "linhas": 524,
    "testa": [
     "supabase/functions/receive-os-sync/mapping.ts"
    ],
-   "casos": 39
+   "casos": 56
   },
   {
    "arquivo": "supabase/functions/run-audit/rls_test.ts",
@@ -5929,6 +5967,8 @@
   "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
   "supabase/tests/sql/documento_qualificacao.stub.sql",
   "supabase/tests/sql/documento_qualificacao.test.sql",
+  "supabase/tests/sql/e076_tarefas_compras.stub.sql",
+  "supabase/tests/sql/e076_tarefas_compras.test.sql",
   "supabase/tests/sql/fila_eventos_admin.stub.sql",
   "supabase/tests/sql/fila_eventos_admin.test.sql",
   "supabase/tests/sql/fk_sem_indice.stub.sql",
@@ -5971,6 +6011,7 @@
   "scripts/ci/gerar-matriz-edge-tabela.mjs": 1,
   "scripts/ci/inventario-types/lib.mjs": 6,
   "scripts/ci/inventario-types/pg.mjs": 2,
+  "scripts/ci/ledger-drift.mjs": 1,
   "scripts/ci/paridade-migrations-banco.mjs": 1,
   "scripts/ci/sla-code-scanning.mjs": 1,
   "scripts/ci/workflow-test-support.mjs": 3,
@@ -6122,6 +6163,8 @@
   "src/features/solicitacoes/pessoasDaEmpresa.ts": 1,
   "src/features/solicitacoes/schemas/solicitacao.schemas.ts": 1,
   "src/features/sourcing/questionario.ts": 1,
+  "src/features/tarefas/registrarTarefas.ts": 1,
+  "src/features/tarefas/useUsuarioTarefasId.ts": 1,
   "src/hooks/approvalAprovadores.ts": 1,
   "src/hooks/catalogoPaginacao.ts": 1,
   "src/hooks/criticalAlertsSeverity.ts": 1,
@@ -6343,6 +6386,7 @@
   "src/pages/sourcing/RFxCreate.tsx": 2,
   "src/pages/sourcing/RFxDetails.tsx": 1,
   "src/pages/sourcing/Sourcing.tsx": 1,
+  "src/pages/tarefas/Tarefas.tsx": 1,
   "src/routes/papeisPorRota.ts": 2,
   "src/schemas/solicitacao.schema.ts": 1,
   "src/services/auditService.ts": 2,
@@ -6370,7 +6414,7 @@
   "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
   "supabase/functions/_shared/promo-tarefas/envelope.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/eventos.ts": 5,
+  "supabase/functions/_shared/promo-tarefas/eventos.ts": 7,
   "supabase/functions/_shared/promo-tarefas/horasUteis.ts": 1,
   "supabase/functions/_shared/promo-tarefas/http.ts": 1,
   "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
@@ -6493,6 +6537,8 @@
    "sincronizar-produtos-gifts",
    "spot-api",
    "system-simulation",
+   "tarefas-api",
+   "tarefas-inbox",
    "webauthn-authenticate",
    "webauthn-register",
    "weekly-report",

@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 545,
+ "migrations": 547,
  "seeds": [],
  "avisos": [
-  "87 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "88 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -240,6 +240,7 @@
   "current_tenant_id",
   "enforce_audit_integrity",
   "ensure_single_default_filter",
+  "eventos_cron_valido",
   "eventos_despachante_autorizado",
   "eventos_finalizar",
   "eventos_publicar",
@@ -247,7 +248,9 @@
   "eventos_reenfileirar",
   "eventos_reenviar_janela",
   "eventos_reprocessar_entrada",
+  "eventos_republicar_sem_destino",
   "eventos_reservar_lote",
+  "eventos_segredo_destino",
   "expirar_solicitacoes_assinatura",
   "fechar_ocorrencia_fornecedor",
   "fill_tenant_id_from_profile",
@@ -308,6 +311,7 @@
   "pedido_ocorrencias_segura_parcela",
   "perfil_no_meu_grupo",
   "pg_activity_watchdog",
+  "prazo_reclamacao",
   "promo_tarefas_agenda_saude",
   "publicar_compra_emitida",
   "quantidade_a_comprar",
@@ -363,6 +367,9 @@
   "solicitacao_retem_orcamento",
   "solicitar_pagamento_pedido",
   "somente_digitos",
+  "supply_autorizar_coleta",
+  "supply_processar_evento_tarefas",
+  "supply_tarefa_prazo_dias_uteis",
   "sync_budget_on_payment",
   "system_alerts_severity_canonica",
   "tarefas_abrir_papel_vago",
@@ -433,6 +440,7 @@
   "tarefas_ultimo_dia_util_ate",
   "tarefas_valor",
   "tarefas_varrer_atrasos",
+  "tarefas_varrer_prazos",
   "tenant_in_my_group",
   "tg_fornecedores_validate_cnpj",
   "tg_normalize_phone",
@@ -1380,6 +1388,13 @@
    "funcao": "tarefas_robo_guardar_versao"
   },
   {
+   "nome": "supply_tarefa_prazo_dias_uteis",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "tarefas",
+   "funcao": "supply_tarefa_prazo_dias_uteis"
+  },
+  {
    "nome": "tarefas_antes_de_gravar",
    "quando": "before",
    "evento": "insert or update",
@@ -2033,6 +2048,11 @@
    "migration": "20261121232500_corrige_quota_cron_spot_stock.sql"
   },
   {
+   "nome": "tarefas-varrer-prazos",
+   "agenda": "35 11 * * 1-5",
+   "migration": "20261222120000_promo_tarefas_supply_compras.sql"
+  },
+  {
    "nome": "weekly-procurement-report",
    "agenda": "0 11 * * 1",
    "migration": "20261121153000_religa_crons_negocio_vault.sql",
@@ -2371,6 +2391,13 @@
      "default": null,
      "ref": null
     },
+    "time_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "valido_ate": {
      "tipo": "timestamptz",
      "nn": false,
@@ -2398,6 +2425,11 @@
      "nome": "acesso_usuario_departamento_idx",
      "colunas": "departamento_id",
      "unico": false
+    },
+    {
+     "nome": "acesso_usuario_time_id_idx",
+     "colunas": "time_id",
+     "unico": false
     }
    ],
    "fks": [],
@@ -2416,14 +2448,16 @@
     "valido_ate": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "time_id"
+    ],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "active_sessions": {
    "colunas": {
@@ -9182,6 +9216,13 @@
      "default": "now()",
      "ref": null
     },
+    "dados": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "evento_id": {
      "tipo": "uuid",
      "nn": false,
@@ -9193,6 +9234,13 @@
      "tipo": "bigserial",
      "nn": false,
      "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "ids": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
      "default": null,
      "ref": null
     },
@@ -9210,9 +9258,23 @@
      "default": null,
      "ref": null
     },
+    "republicado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "tipo": {
      "tipo": "text",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "versao": {
+     "tipo": "int",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -9221,6 +9283,11 @@
    "rls": true,
    "policies": [],
    "indices": [
+    {
+     "nome": "evento_publicacao_falha_aberta_idx",
+     "colunas": "tipo, id",
+     "unico": false
+    },
     {
      "nome": "evento_publicacao_falha_vez_idx",
      "colunas": "criado_em desc",
@@ -9239,7 +9306,12 @@
     "tipo": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "versao",
+     "dados",
+     "ids",
+     "republicado_em"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -10219,6 +10291,13 @@
      "default": "NULL",
      "ref": null
     },
+    "marco_inicial": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "nome": {
      "tipo": "text",
      "nn": true,
@@ -10254,11 +10333,25 @@
      "default": "'manual'",
      "ref": null
     },
+    "prazo_em_dias_uteis": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "prazo_medio_entrega": {
      "tipo": "integer",
      "nn": false,
      "pk": false,
      "default": "7",
+     "ref": null
+    },
+    "prazo_reclamacao_dias": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "razao_social": {
@@ -10455,7 +10548,10 @@
     "so_na_migration": [
      "nome",
      "categoria",
-     "ativo"
+     "ativo",
+     "prazo_reclamacao_dias",
+     "marco_inicial",
+     "prazo_em_dias_uteis"
     ],
     "so_no_types": []
    },
@@ -12729,6 +12825,11 @@
      "unico": false
     },
     {
+     "nome": "outbox_entregas_destino_idx",
+     "colunas": "destino",
+     "unico": false
+    },
+    {
      "nome": "outbox_entregas_vez_idx",
      "colunas": "proxima_tentativa_em",
      "unico": false
@@ -13652,6 +13753,13 @@
      "default": null,
      "ref": null
     },
+    "data_limite_reclamacao": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "detalhes": {
      "tipo": "jsonb",
      "nn": true,
@@ -13736,7 +13844,21 @@
      "default": null,
      "ref": null
     },
+    "responsavel_custo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "singu_fornecedor_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "situacao_prazo": {
      "tipo": "text",
      "nn": false,
      "pk": false,
@@ -13807,7 +13929,11 @@
     "tenant_id": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "situacao_prazo",
+     "data_limite_reclamacao",
+     "responsavel_custo"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -16524,6 +16650,13 @@
      "default": null,
      "ref": null
     },
+    "prazo_dias_uteis": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "prioridade": {
      "tipo": "text",
      "nn": true,
@@ -16643,7 +16776,9 @@
     "titulo_modelo": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "prazo_dias_uteis"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -18186,6 +18321,13 @@
      "default": null,
      "ref": null
     },
+    "personalizacao": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "pim_product_id": {
      "tipo": "uuid",
      "nn": false,
@@ -18353,6 +18495,20 @@
      "pk": false,
      "default": null,
      "ref": null
+    },
+    "vendedor_email": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "vendedor_nome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
     }
    },
    "rls": true,
@@ -18477,6 +18633,11 @@
      "nome": "idx_solicitacoes_vendedor",
      "colunas": "vendedor",
      "unico": false
+    },
+    {
+     "nome": "idx_solicitacoes_vendedor_email",
+     "colunas": "vendedor_email",
+     "unico": false
     }
    ],
    "fks": [
@@ -18543,7 +18704,10 @@
      "valor_total",
      "grupo_producao",
      "grupo_material",
-     "quantidade_compra"
+     "quantidade_compra",
+     "vendedor_nome",
+     "vendedor_email",
+     "personalizacao"
     ],
     "so_no_types": []
    },
@@ -23869,6 +24033,7 @@
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
+    "supply_tarefa_prazo_dias_uteis",
     "tarefas_antes_de_gravar",
     "tarefas_conferir_checklist",
     "tarefas_conferir_coluna",

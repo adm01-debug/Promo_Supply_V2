@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 63,
+  "urls": 64,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
-  "itens_menu": 51,
-  "lazy": 84
+  "itens_menu": 52,
+  "lazy": 85
  },
  "urls": [
   {
@@ -2820,6 +2820,33 @@
    "arquivos_puxados": 1
   },
   {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
+    "Tarefas"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/tarefas",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
    "protegida": false,
    "wrappers": [
     "Suspense"
@@ -3295,6 +3322,15 @@
    "resolve_para": "src/pages/solicitacoes/Solicitacoes.tsx"
   },
   {
+   "rotulo": "Tarefas",
+   "destino": "/tarefas",
+   "grupo": "Operações",
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/features/layout/components/AppSidebar.tsx",
+   "resolve_para": "src/routes/papeisPorRota.ts"
+  },
+  {
    "rotulo": "Dashboard",
    "destino": "/compras",
    "grupo": "Visão Geral",
@@ -3392,6 +3428,7 @@
   "SupplierAlertsPanel": "src/components/compras/SupplierAlertsPanel.tsx",
   "SupplierPerformance": "src/pages/fornecedores/SupplierPerformance.tsx",
   "SupplierRankingPanel": "src/components/compras/SupplierRankingPanel.tsx",
+  "Tarefas": "src/pages/tarefas/Tarefas.tsx",
   "TrendAnalysisCharts": "src/components/compras/TrendAnalysisCharts.tsx",
   "TrilhaFinanceiraPanel": "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx",
   "Usuarios": "src/pages/admin/Usuarios.tsx",

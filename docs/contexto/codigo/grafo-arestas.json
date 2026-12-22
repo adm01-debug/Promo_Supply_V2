@@ -2240,6 +2240,14 @@
    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
    "src/features/solicitacoes/schemas/solicitacao.schemas.ts"
   ],
+  "src/features/tarefas/registrarTarefas.ts": [
+   "src/features/tarefas/useUsuarioTarefasId.ts",
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/features/tarefas/useUsuarioTarefasId.ts": [
+   "src/features/auth/index.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/hooks/approvalAprovadores.ts": [
    "src/hooks/approvalWorkflowTypes.ts"
   ],
@@ -4385,6 +4393,9 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/useLicitacoes.ts"
   ],
+  "src/pages/tarefas/Tarefas.tsx": [
+   "src/features/tarefas/registrarTarefas.ts"
+  ],
   "src/routes/AppRoutes.tsx": [
    "src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx",
    "src/components/navigation/RouteSkeleton.tsx",
@@ -4450,6 +4461,7 @@
    "src/pages/sourcing/RFxCreate.tsx",
    "src/pages/sourcing/RFxDetails.tsx",
    "src/pages/sourcing/Sourcing.tsx",
+   "src/pages/tarefas/Tarefas.tsx",
    "src/routes/papeisPorRota.ts"
   ],
   "src/routes/papeisPorRota.ts": [
@@ -4884,6 +4896,16 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/_shared/simulation-engine.ts"
+  ],
+  "supabase/functions/tarefas-api/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/api.ts",
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
+  ],
+  "supabase/functions/tarefas-inbox/index.ts": [
+   "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
+   "supabase/functions/_shared/promo-tarefas/inbox.ts"
   ],
   "supabase/functions/telemetry/index.ts": [
    "supabase/functions/_shared/contracts.ts",

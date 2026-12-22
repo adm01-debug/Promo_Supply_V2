@@ -36,9 +36,9 @@ BEGIN
     IF r.last_analyze IS NULL AND r.last_autoanalyze IS NULL AND v_reltuples > 1000 THEN
       v_reason := format('Nunca analisada (%s rows)', v_reltuples);
     ELSIF v_days_since > stale_days AND v_reltuples > 1000 THEN
-      v_reason := format('Última análise há %.1f dias', v_days_since);
+      v_reason := format('Última análise há %s dias', ROUND(v_days_since, 1));
     ELSIF v_mod_pct > min_mod_pct AND v_reltuples > 10000 THEN
-      v_reason := format('%.1f%% de linhas modificadas desde último ANALYZE', v_mod_pct);
+      v_reason := format('%s%% de linhas modificadas desde último ANALYZE', ROUND(v_mod_pct, 1));
     END IF;
 
     IF v_reason IS NULL THEN CONTINUE; END IF;
