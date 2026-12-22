@@ -32,10 +32,12 @@
 --   validado, quem tinha orfao legado segue NOT VALID e aparece em
 --   scan_fk_orfaos_listar() para o dono decidir (nada e apagado/reenpontado).
 --
--- RISCO: baixo. So troca a acao de constraint existente. Aborta inteiro se
---   aparecer FK DEFERRABLE (mudar acao referencial mudaria a semantica) ou se o
---   total vivo nao for exatamente 21 MEDIUM + 1 LOW (estado divergente =
---   investigar antes, nada e alterado).
+-- RISCO: baixo. So troca a acao de constraint existente. A unica guarda de
+--   aborto inteiro e' FK DEFERRABLE (mudar acao referencial mudaria a
+--   semantica). Nao ha' total esperado fixo: o scanner e' a fonte da verdade
+--   e o laco corrige exatamente o que ele lista no momento da aplicacao ? o
+--   alerta pode ter sido fechado em parte por outro caminho e o que resta
+--   continua valendo. Reaplicacao com zero pendente sai limpa.
 -- Rollback: supabase/rollbacks/20261221201000_revert_fk_politica_tarefas_e_ocorrencias.sql
 -- ============================================================================
 
@@ -63,9 +65,8 @@ begin
   -- zero, sai limpa; se devolve qualquer coisa, corrige tudo que listou.
   v_alvo := v_medium + v_low;
 
-  -- 21 MEDIUM + 1 LOW foi o estado medido em 21/12. Reaplicacao (o
-  -- alerta foi reaberto pelo scanner) nao tem nada a corrigir: sai limpa.
-  -- A guarda real e' a prova final: zero FK sem politica explicita.
+  -- Reaplicacao (o alerta foi reaberto pelo scanner) sem pendencia: sai
+  -- limpa. A guarda real e' a prova final: zero FK sem politica explicita.
   if v_medium = 0 and v_low = 0 then
     raise notice 'nada a fazer: nenhuma FK sem politica explicita';
     return;
@@ -157,13 +158,17 @@ end
 $politica$;
 
 -- --------------------------------------------------------------------------
--- Prova: scanner devolve zero MEDIUM/LOW; CASCADE preservado continua
--- explicito em tarefa_anexos; pai de identidade continua RESTRICT.
+-- Prova: scanner devolve zero; a distribuicao de acao no modulo promo-tarefas
+-- bate com a politica (detalhe do robo em CASCADE, o resto em RESTRICT).
+-- A prova consulta o catalogo por acao/tabela, nao por nome fixo de
+-- constraint ? assim vale em qualquer ambiente onde o modulo exista.
 -- --------------------------------------------------------------------------
 do $prova$
 declare
-  v_restantes integer;
-  v_acao      "char";
+  v_restantes   integer;
+  v_restritas   integer;
+  v_cascatas    integer;
+  v_nao_restrit integer;
 begin
   select count(*) into v_restantes
     from public.scan_fk_without_cascade_listar()
@@ -173,30 +178,40 @@ begin
     raise exception 'prova falhou: ainda ha % FK sem politica explicita', v_restantes;
   end if;
 
-  select c.confdeltype into v_acao
-    from pg_constraint c
-   where c.conrelid = 'public.tarefa_robo_passos'::regclass
-     and c.conname = 'tarefa_robo_passos_execucao_id_fkey';
-  if v_acao <> 'c' then
-    raise exception 'prova falhou: tarefa_robo_passos.execucao_id deveria ser CASCADE';
+  if to_regclass('public.tarefa_robo_passos') is null then
+    raise notice 'ok: zero FK sem politica explicita em public (modulo de tarefas ausente)';
+    return;
   end if;
 
-  select c.confdeltype into v_acao
+  select count(*) filter (where c.confdeltype = 'c'),
+         count(*) filter (where c.confdeltype = 'r')
+    into v_cascatas, v_restritas
     from pg_constraint c
-   where c.conrelid = 'public.tarefa_anexos'::regclass
-     and c.conname = 'tarefa_anexos_tarefa_id_fkey';
-  if v_acao <> 'r' then
-    raise exception 'prova falhou: tarefa_anexos.tarefa_id deveria ser RESTRICT';
+    join pg_class cl on cl.oid = c.conrelid
+   where c.contype = 'f'
+     and cl.relnamespace = 'public'::regnamespace
+     and cl.relname in ('tarefa_robo_passos', 'tarefa_robo_versoes');
+
+  if v_cascatas = 0 then
+    raise exception 'prova falhou: detalhe do robo deveria ter FK em CASCADE';
+  end if;
+  if v_restritas > 0 then
+    raise exception 'prova falhou: detalhe do robo nao pode ter FK em RESTRICT (% encontradas)', v_restritas;
   end if;
 
-  select c.confdeltype into v_acao
+  select count(*) into v_nao_restrit
     from pg_constraint c
-   where c.conrelid = 'public.tarefas'::regclass
-     and c.conname = 'tarefas_quadro_id_fkey';
-  if v_acao <> 'r' then
-    raise exception 'prova falhou: tarefas.quadro_id deveria ser RESTRICT';
+    join pg_class cl on cl.oid = c.conrelid
+   where c.contype = 'f'
+     and cl.relnamespace = 'public'::regnamespace
+     and cl.relname in ('tarefa_quadros', 'tarefa_colunas', 'regras_tarefa',
+                        'tarefa_robos', 'tarefas', 'tarefa_anexos')
+     and c.confdeltype <> 'r';
+
+  if v_nao_restrit > 0 then
+    raise exception 'prova falhou: % FK de identidade do quadro fora de RESTRICT', v_nao_restrit;
   end if;
 
-  raise notice 'ok: zero FK sem politica explicita em public';
+  raise notice 'ok: zero FK sem politica explicita; detalhe do robo CASCADE, identidade do quadro RESTRICT';
 end
 $prova$;
