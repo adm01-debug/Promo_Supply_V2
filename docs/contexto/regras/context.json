@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2e16a3aa9eb3d156569c61194628755c02827652",
+  "sha": "3790a7923a0b380b0db3e8a8f0884b64ee991fd3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-21 23:57 UTC",
-  "files_total": 2454,
-  "code_files": 2238,
-  "code_lines": 369266,
+  "generated_at": "2026-12-22 01:13 UTC",
+  "files_total": 2459,
+  "code_files": 2242,
+  "code_lines": 369785,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "fb39a86177a441d8",
+ "facts_hash": "3a481e9d09600d13",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -311,7 +311,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 759,
-   ".sql": 738,
+   ".sql": 742,
    ".tsx": 656,
    ".mjs": 77,
    ".py": 5,
@@ -435,6 +435,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+     },
+     {
+      "name": "produto_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/compra_emitida_malha.stub.sql"
      },
      {
       "name": "anexos",
@@ -586,13 +593,6 @@
      {
       "name": "prioridade",
       "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "produto_id",
-      "type": "string | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -26178,19 +26178,22 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
+    "src": "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE c_tipo constant text := 'compra.emitida'; v_chave text := 'compra.emitida:' || NEW.id::text; v_sol record; v_cot record; v_singu text; v_itens jsonb; v_faltam text[] := '{}'; BEGIN IF NEW.status NOT IN ('enviado', 'em_transito') OR OLD.status NOT IN ('pendente', 'aprovado') THEN RETURN NEW; END IF; IF EXISTS (SELECT 1 FROM public.integration_outbox o WHERE o.payload ->> 'idempotency_key' = v_chave) THEN RETURN NEW; END IF; BEGIN SELECT s.origem_sistema, s.champions_pedido_id, s.champions_item_id, s.quantidade, NULLIF(btrim(s.produto_sku), '') AS produto_sku INTO v_sol FROM public.solicitacoes s WHERE s.id = NEW.solicitacao_id; SELECT f.singu_company_id::text INTO v_singu FROM public. …",
+    "body": "DECLARE c_tipo constant text := 'compra.emitida'; c_emis constant text[] := ARRAY['enviado', 'em_transito']::text[]; v_chave text := 'compra.emitida:' || NEW.id::text; v_sol record; v_cot record; v_singu text; v_itens jsonb; v_faltam text[] := '{}'; v_motivo text; BEGIN IF NOT (NEW.status = ANY (c_emis)) THEN RETURN NEW; END IF; IF TG_OP = 'UPDATE' AND NEW.status IS NOT DISTINCT FROM OLD.status THEN RETURN NEW; END IF; IF EXISTS (SELECT 1 FROM public.integration_outbox o WHERE o.payload ->> 'idempotency_key' = v_chave) THEN RETURN NEW; END IF; BEGIN SELECT s.origem_sistema, s.champions_pedido_id, s.champions_item_id, s.quantidade, s.produto_id, s.produto_sku INTO v_sol FROM public.solicitaco …",
     "raises": [],
     "tables": [
+     "OLD",
      "cotacoes",
      "evento_publicacao_falha",
      "fornecedores",
      "integration_outbox",
      "jsonb_array_elements",
      "pedido_itens",
+     "produtos",
      "solicitacoes",
+     "system_alerts",
      "v_cot",
      "v_itens",
      "v_singu",
@@ -34384,6 +34387,7 @@
    "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
    "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
    "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql",
+   "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql",
    "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
    "supabase/migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -34509,6 +34513,7 @@
    "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql",
    "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
    "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql",
+   "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql",
    "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
@@ -34516,6 +34521,8 @@
    "supabase/tests/sql/catalogo_produtos_resumo.test.sql",
    "supabase/tests/sql/compra_emitida.stub.sql",
    "supabase/tests/sql/compra_emitida.test.sql",
+   "supabase/tests/sql/compra_emitida_malha.stub.sql",
+   "supabase/tests/sql/compra_emitida_malha.test.sql",
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "supabase/tests/sql/comprovante_fornecedor.test.sql",
    "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
@@ -41965,6 +41972,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "publicar_compra_emitida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -44089,6 +44104,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publicar_compra_emitida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql"
    },
    {
     "kind": "grant",
@@ -51263,8 +51286,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 547,
-   "lines": 69434,
+   "files": 548,
+   "lines": 69678,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51370,8 +51393,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 121,
-   "lines": 9186,
+   "files": 122,
+   "lines": 9357,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51462,8 +51485,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 40,
-   "lines": 5212,
+   "files": 42,
+   "lines": 5316,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51476,6 +51499,8 @@
     "supabase/tests/sql/catalogo_produtos_resumo.test.sql",
     "supabase/tests/sql/compra_emitida.stub.sql",
     "supabase/tests/sql/compra_emitida.test.sql",
+    "supabase/tests/sql/compra_emitida_malha.stub.sql",
+    "supabase/tests/sql/compra_emitida_malha.test.sql",
     "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "supabase/tests/sql/comprovante_fornecedor.test.sql",
     "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
@@ -117450,19 +117475,22 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql",
+    "src": "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE c_tipo constant text := 'compra.emitida'; v_chave text := 'compra.emitida:' || NEW.id::text; v_sol record; v_cot record; v_singu text; v_itens jsonb; v_faltam text[] := '{}'; BEGIN IF NEW.status NOT IN ('enviado', 'em_transito') OR OLD.status NOT IN ('pendente', 'aprovado') THEN RETURN NEW; END IF; IF EXISTS (SELECT 1 FROM public.integration_outbox o WHERE o.payload ->> 'idempotency_key' = v_chave) THEN RETURN NEW; END IF; BEGIN SELECT s.origem_sistema, s.champions_pedido_id, s.champions_item_id, s.quantidade, NULLIF(btrim(s.produto_sku), '') AS produto_sku INTO v_sol FROM public.solicitacoes s WHERE s.id = NEW.solicitacao_id; SELECT f.singu_company_id::text INTO v_singu FROM public. …",
+    "body": "DECLARE c_tipo constant text := 'compra.emitida'; c_emis constant text[] := ARRAY['enviado', 'em_transito']::text[]; v_chave text := 'compra.emitida:' || NEW.id::text; v_sol record; v_cot record; v_singu text; v_itens jsonb; v_faltam text[] := '{}'; v_motivo text; BEGIN IF NOT (NEW.status = ANY (c_emis)) THEN RETURN NEW; END IF; IF TG_OP = 'UPDATE' AND NEW.status IS NOT DISTINCT FROM OLD.status THEN RETURN NEW; END IF; IF EXISTS (SELECT 1 FROM public.integration_outbox o WHERE o.payload ->> 'idempotency_key' = v_chave) THEN RETURN NEW; END IF; BEGIN SELECT s.origem_sistema, s.champions_pedido_id, s.champions_item_id, s.quantidade, s.produto_id, s.produto_sku INTO v_sol FROM public.solicitaco …",
     "raises": [],
     "tables": [
+     "OLD",
      "cotacoes",
      "evento_publicacao_falha",
      "fornecedores",
      "integration_outbox",
      "jsonb_array_elements",
      "pedido_itens",
+     "produtos",
      "solicitacoes",
+     "system_alerts",
      "v_cot",
      "v_itens",
      "v_singu",
@@ -134048,6 +134076,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "publicar_compra_emitida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -136172,6 +136208,14 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "publicar_compra_emitida",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql"
    },
    {
     "kind": "grant",
@@ -187561,6 +187605,10 @@
     "AND created_at > now() - interval '24 hours'"
    ]
   },
+  "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql": {
+   "path": "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql",
+   "lines": 244
+  },
   "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql": {
    "path": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
    "lines": 1973,
@@ -188220,6 +188268,10 @@
     "AND created_at > now() - interval '24 hours'"
    ]
   },
+  "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql": {
+   "path": "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql",
+   "lines": 171
+  },
   "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql": {
    "path": "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql",
    "lines": 10
@@ -188252,6 +188304,16 @@
   "supabase/tests/sql/compra_emitida.test.sql": {
    "path": "supabase/tests/sql/compra_emitida.test.sql",
    "lines": 197,
+   "is_test": true
+  },
+  "supabase/tests/sql/compra_emitida_malha.stub.sql": {
+   "path": "supabase/tests/sql/compra_emitida_malha.stub.sql",
+   "lines": 17,
+   "is_test": true
+  },
+  "supabase/tests/sql/compra_emitida_malha.test.sql": {
+   "path": "supabase/tests/sql/compra_emitida_malha.test.sql",
+   "lines": 87,
    "is_test": true
   },
   "supabase/tests/sql/comprovante_fornecedor.stub.sql": {
@@ -188685,10 +188747,23 @@
   }
  },
  "git": {
-  "sha": "2e16a3aa9eb3d156569c61194628755c02827652",
+  "sha": "3790a7923a0b380b0db3e8a8f0884b64ee991fd3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "3790a79",
+    "date": "2026-12-21",
+    "author": "adm01-debug",
+    "subject": "fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)",
+    "files": [
+     "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql",
+     "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql",
+     "supabase/tests/sql/compra_emitida_malha.sh",
+     "supabase/tests/sql/compra_emitida_malha.stub.sql",
+     "supabase/tests/sql/compra_emitida_malha.test.sql"
+    ]
+   },
    {
     "sha": "2e16a3a",
     "date": "2026-12-21",
@@ -189295,23 +189370,6 @@
      "src/pages/solicitacoes/solicitacoesHelpers.ts",
      "src/types/legacyTypes.ts"
     ]
-   },
-   {
-    "sha": "bc28a0a",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(cotacao): proposta em moeda estrangeira deixa de ser lida como real (#1287)",
-    "files": [
-     "src/components/compras/RankingCotacoes.tsx",
-     "src/components/compras/__tests__/rankingCotacoesMoeda.test.tsx",
-     "src/features/cotacoes/hooks/useCotacoes.ts",
-     "src/pages/cotacao/Cotacao.tsx",
-     "src/pages/cotacao/__tests__/cotacaoAvisoMoeda.test.tsx",
-     "src/pages/cotacao/__tests__/cotacaoHelpers.test.ts",
-     "src/pages/cotacao/__tests__/moedaDaCotacao.test.ts",
-     "src/pages/cotacao/cotacaoHelpers.ts",
-     "src/pages/cotacao/moedaDaCotacao.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -189321,10 +189379,6 @@
    ],
    [
     "docs/agentes/github-ci.md",
-    3
-   ],
-   [
-    "src/pages/cotacao/Cotacao.tsx",
     3
    ],
    [
@@ -189385,6 +189439,10 @@
    ],
    [
     "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    2
+   ],
+   [
+    "src/pages/cotacao/Cotacao.tsx",
     2
    ],
    [

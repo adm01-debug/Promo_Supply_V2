@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 697,
+ "total": 699,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
@@ -5962,6 +5962,8 @@
   "supabase/tests/sql/catalogo_produtos_resumo.test.sql",
   "supabase/tests/sql/compra_emitida.stub.sql",
   "supabase/tests/sql/compra_emitida.test.sql",
+  "supabase/tests/sql/compra_emitida_malha.stub.sql",
+  "supabase/tests/sql/compra_emitida_malha.test.sql",
   "supabase/tests/sql/comprovante_fornecedor.stub.sql",
   "supabase/tests/sql/comprovante_fornecedor.test.sql",
   "supabase/tests/sql/comprovante_parcela_pendente.test.sql",

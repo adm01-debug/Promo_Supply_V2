@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2e16a3aa9eb3d156569c61194628755c02827652",
+  "commit": "3790a7923a0b380b0db3e8a8f0884b64ee991fd3",
   "branch": "main",
-  "data_commit": "2026-12-21T18:39:54-03:00",
+  "data_commit": "2026-12-21T21:16:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3790a79",
+    "data": "2026-12-21",
+    "assunto": "fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)"
+   },
    {
     "sha": "2e16a3a",
     "data": "2026-12-21",
@@ -126,14 +131,9 @@
     "sha": "d14e66e",
     "data": "2026-12-17",
     "assunto": "fix(spot,alertas): janela por tipo no stale_alerts, upsert e sessao do spot estaveis (#1250)"
-   },
-   {
-    "sha": "4386b98",
-    "data": "2026-12-17",
-    "assunto": "fix(ci): deploy manual de edge volta a rodar e a divergência reprova no CI (#1269)"
    }
   ],
-  "arquivos_mudados_7d": 606,
+  "arquivos_mudados_7d": 610,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 66
+    "mudancas": 69
    },
    {
     "pasta": "src/lib/__tests__",
@@ -206,10 +206,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "AGENTS.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 12
    },
@@ -220,6 +216,10 @@
    {
     "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "mudancas": 12
+   },
+   {
+    "arquivo": "AGENTS.md",
+    "mudancas": 11
    },
    {
     "arquivo": "bun.lock",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2453,
+  "arquivos_total": 2458,
   "arquivos_codigo": 1499,
   "linhas_codigo": 278403,
   "rotas": 64,
@@ -326,9 +326,9 @@
   "hooks": 113,
   "edge_functions": 50,
   "tabelas": 178,
-  "migrations": 547,
+  "migrations": 548,
   "cron_jobs": 97,
-  "testes": 697,
+  "testes": 699,
   "workflows": 19,
   "scripts": 56,
   "docs_md": 115

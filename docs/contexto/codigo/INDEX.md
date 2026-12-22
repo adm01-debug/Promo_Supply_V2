@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2e16a3aa9eb3d156569c61194628755c02827652` (2026-12-21T18:39:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3790a7923a0b380b0db3e8a8f0884b64ee991fd3` (2026-12-21T21:16:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1416), SQL (738), Markdown (115), JavaScript (80), JSON (27), Shell (27), YAML (21), CSS (6)
+- linguagens: TypeScript (1416), SQL (742), Markdown (115), JavaScript (80), Shell (28), JSON (27), YAML (21), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2453 |
+| arquivos_total | 2458 |
 | arquivos_codigo | 1499 |
 | linhas_codigo | 278403 |
 | rotas | 64 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 113 |
 | edge_functions | 50 |
 | tabelas | 178 |
-| migrations | 547 |
+| migrations | 548 |
 | cron_jobs | 97 |
-| testes | 697 |
+| testes | 699 |
 | workflows | 19 |
 | scripts | 56 |
 | docs_md | 115 |
@@ -370,10 +370,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
 - src/integrations/supabase/types.ts (13)
-- AGENTS.md (12)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
+- AGENTS.md (11)
 - bun.lock (11)
 - package-lock.json (11)
 - package.json (11)
@@ -458,6 +458,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-21 `3790a79` fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)
 - 2026-12-21 `2e16a3a` fix(spot-api): para de reautenticar a cada ciclo e de derrubar a sessao (#1325)
 - 2026-12-21 `1bcebd1` feat(supply): adota o promo-tarefas no quadro Compras (E076) (#1316)
 - 2026-12-21 `61e06db` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1317)
@@ -472,7 +473,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `c293259` chore: inventario do estado real [auto] (#1308)
 - 2026-12-21 `3a6d8e1` chore(db): sincronizar types.ts com o banco [auto] (#1274)
 - 2026-12-21 `fd512dd` chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)
-- 2026-12-20 `84586bc` feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
