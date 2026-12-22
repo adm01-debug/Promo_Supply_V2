@@ -12,7 +12,8 @@
 #       endereco de coleta; contrato incompleto vira falha;
 #   (g) coleta autorizada sai assinada para a Loggi;
 #   (h) pedido.criado cria R-16 e nao duplica;
-#   (i) os.fechada cria R-17 com prazo no fim do mesmo dia util;
+#   (i) os.fechada cria R-17 com prazo no fim do mesmo dia util, e depois das
+#       18:00 no fim do proximo dia util (um so'), nos dois lados do relogio;
 #   e a E076 e' reaplicavel sem duplicar quadro/regras.
 # Nunca aponta para o banco de verdade: TMP proprio, socket proprio, trap de limpeza.
 set -euo pipefail
@@ -51,6 +52,8 @@ KIT="$RAIZ/supabase/migrations/20261211160000_promo_eventos.sql"
 EMITIDA="$RAIZ/supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql"
 MODELO="$RAIZ/supabase/migrations/20261221100000_promo_tarefas_modelo.sql"
 MIG="$RAIZ/supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
+# 20261230120000 reescreve o gatilho do prazo da R-17 (o "+1" duplo depois das 18:00).
+R17="$RAIZ/supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql"
 DIR="$RAIZ/supabase/tests/sql"
 
 echo "== stub do Supply"
@@ -76,10 +79,13 @@ if [ "$(head -c 3 "$MIG" | od -An -tx1 | tr -d ' \n')" = "efbbbf" ]; then
 fi
 echo "== E076 (1a aplicacao)"
 psql_ -f "$MIG"
+echo "== 20261230120000 (prazo da R-17 sem o +1 duplo depois das 18:00)"
+psql_ -f "$R17"
 echo "== aceites"
 psql_ -f "$DIR/e076_tarefas_compras.test.sql"
 echo "== E076 reaplicada (idempotencia)"
 psql_ -f "$MIG"
+psql_ -f "$R17"
 psql_ -c "select case when (select count(*) from public.regras_tarefa where nome like 'R-%') = 4
                            and (select count(*) from public.tarefa_quadros where sistema = 'supply') = 1
                       then 'ok' else 'ERRO: reaplicacao duplicou quadro/regras' end" > /dev/null
