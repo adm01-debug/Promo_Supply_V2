@@ -2184,6 +2184,14 @@
       "sha256": "6ac8ff154cd3b032d7791f81f2948ef4bb2b0c7e9723e07b93231a25ba9a5d88"
     },
     {
+      "arquivo": "20261221200500_trigger_updated_at_stale_alert_tolerancia.sql",
+      "sha256": "a2326c89b1b9811ee4498241b75a2f7e6f0e4764a72f909d72e4107e7e1e6a0c"
+    },
+    {
+      "arquivo": "20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
+      "sha256": "e15360e1b205af3a2a277930e29b560c4a055fcc703374a370fca9fb7b663f7a"
+    },
+    {
       "arquivo": "20261221213000_compra_emitida_pela_outbox_do_kit.sql",
       "sha256": "971cc963b024f59a2a904d8fe01fe9de24b570099d41b37ca5746fee4c5d7c05"
     },
