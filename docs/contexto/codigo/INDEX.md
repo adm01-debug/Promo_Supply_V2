@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `22bdaa917b09d65805369ed34651f8fc68294a91` (2026-12-22T16:48:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dd7f4fb6e6cfc614c18d960519331bf6aeeae985` (2026-12-22T17:02:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2470 |
 | arquivos_codigo | 1503 |
-| linhas_codigo | 279056 |
+| linhas_codigo | 279162 |
 | rotas | 64 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -372,7 +372,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (15)
 - package-lock.json (15)
 - package.json (15)
-- src/integrations/supabase/types.ts (14)
+- src/integrations/supabase/types.ts (15)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
@@ -458,6 +458,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-22 `dd7f4fb` chore(db): sincronizar types.ts com o banco [auto] (#1336)
 - 2026-12-22 `22bdaa9` feat(integracoes): kit de eventos 0.11.0 -> 0.19.30 e migration de adocao (#1335)
 - 2026-12-22 `e817e21` chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates (#1301)
 - 2026-12-22 `be619af` chore(deps-dev): bump the desenvolvimento group across 1 directory with 9 updates (#1326)
@@ -472,7 +473,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `3790a79` fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)
 - 2026-12-21 `2e16a3a` fix(spot-api): para de reautenticar a cada ciclo e de derrubar a sessao (#1325)
 - 2026-12-21 `1bcebd1` feat(supply): adota o promo-tarefas no quadro Compras (E076) (#1316)
-- 2026-12-21 `61e06db` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1317)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

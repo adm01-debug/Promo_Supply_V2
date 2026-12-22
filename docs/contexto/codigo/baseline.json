@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "22bdaa917b09d65805369ed34651f8fc68294a91",
+  "commit": "dd7f4fb6e6cfc614c18d960519331bf6aeeae985",
   "branch": "main",
-  "data_commit": "2026-12-22T16:48:25-03:00",
+  "data_commit": "2026-12-22T17:02:06-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "dd7f4fb",
+    "data": "2026-12-22",
+    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1336)"
+   },
    {
     "sha": "22bdaa9",
     "data": "2026-12-22",
@@ -126,11 +131,6 @@
     "sha": "c293259",
     "data": "2026-12-21",
     "assunto": "chore: inventario do estado real [auto] (#1308)"
-   },
-   {
-    "sha": "3a6d8e1",
-    "data": "2026-12-21",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1274)"
    }
   ],
   "arquivos_mudados_7d": 550,
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 276
+    "commits": 275
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 13
+    "commits": 14
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2470,
   "arquivos_codigo": 1503,
-  "linhas_codigo": 279056,
+  "linhas_codigo": 279162,
   "rotas": 64,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -456,7 +456,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 12284
+   "linhas": 12390
   },
   "src/lib": {
    "arquivos": 109,
@@ -566,7 +566,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 12223
+   "linhas": 12329
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

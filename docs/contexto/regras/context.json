@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "22bdaa917b09d65805369ed34651f8fc68294a91",
+  "sha": "dd7f4fb6e6cfc614c18d960519331bf6aeeae985",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-22 19:49 UTC",
+  "generated_at": "2026-12-22 20:02 UTC",
   "files_total": 2471,
   "code_files": 2253,
-  "code_lines": 372350,
+  "code_lines": 372456,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "cbaa3242123a3abb",
+ "facts_hash": "c90d278aeebb141f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -51768,7 +51768,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 12284,
+   "lines": 12390,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -163670,7 +163670,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12223,
+   "lines": 12329,
    "exports": [
     "type Json",
     "type Database",
@@ -191166,10 +191166,19 @@
   }
  },
  "git": {
-  "sha": "22bdaa917b09d65805369ed34651f8fc68294a91",
+  "sha": "dd7f4fb6e6cfc614c18d960519331bf6aeeae985",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "dd7f4fb",
+    "date": "2026-12-22",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1336)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "22bdaa9",
     "date": "2026-12-22",
@@ -191769,17 +191778,6 @@
      ".github/workflows/teste-diario-barramento-estoki.yml",
      "docs/ci/README.md"
     ]
-   },
-   {
-    "sha": "a1d8514",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "ci(barramento): teste diario Supply -> Estoki em producao (#1297)",
-    "files": [
-     ".github/workflows/teste-diario-barramento-estoki.yml",
-     "docs/agentes/github-ci.md",
-     "docs/ci/README.md"
-    ]
    }
   ],
   "hot_files": [
@@ -191796,16 +191794,12 @@
     5
    ],
    [
-    "supabase/migrations/ledger.json",
+    "src/integrations/supabase/types.ts",
     4
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "docs/ci/README.md",
-    3
+    "supabase/migrations/ledger.json",
+    4
    ],
    [
     ".promo-tarefas.lock",
@@ -191852,7 +191846,7 @@
     2
    ],
    [
-    "docs/agentes/github-ci.md",
+    "docs/ci/README.md",
     2
    ],
    [
@@ -191861,6 +191855,10 @@
    ],
    [
     "supabase/functions/receive-os-sync/create-solicitacao.ts",
+    2
+   ],
+   [
+    "supabase/functions/receive-os-sync/mapping.test.ts",
     2
    ]
   ]

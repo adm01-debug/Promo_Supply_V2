@@ -6465,6 +6465,17 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261227090000_promo_eventos_01930.sql",
+   "colunas_types": {
+    "chave_negocio": "string | null",
+    "criado_em": "string",
+    "dono": "string",
+    "tipo": "string",
+    "versao": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -9328,6 +9339,19 @@
     "evento_id->evento_inbox"
    ],
    "criada_em": "20261227090000_promo_eventos_01930.sql",
+   "colunas_types": {
+    "erro": "string",
+    "evento_id": "string",
+    "primeiro_em": "string",
+    "resolvido_em": "string | null",
+    "tentativas": "number",
+    "tipo": "string",
+    "ultimo_em": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
