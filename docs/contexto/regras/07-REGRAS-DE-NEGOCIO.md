@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `544bac5fe6` · branch `main` · 2026-12-22 22:49 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4b3742466f` · branch `main` · 2026-12-22 23:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3155,7 +3155,7 @@ _nenhum item encontrado_
 | `-- dedupe com `created_at > now() - interval '1 hour'`. Enquanto o spill` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `AND s.captured_at <= now() - interval '10 minutes'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| … +88 linhas — lista completa em `context.json` | |
+| … +90 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 

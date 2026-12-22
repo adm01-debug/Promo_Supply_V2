@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)",
    "feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)",
    "fix(db): prazo da tarefa de O.S. adiada nao pula um dia util depois das 18:00 (#1331)",
    "fix(db): politica explicita de FK sem trava de contagem (#1339)",
-   "fix(compras): coleta externa recusada para produto com gravação (#1332)",
-   "fix(db): resgata trigger de updated_at em stale_alert_tolerancia (#1338)"
+   "fix(compras): coleta externa recusada para produto com gravação (#1332)"
   ]
  },
  "pr_template": null,

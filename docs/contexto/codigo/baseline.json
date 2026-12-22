@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "544bac5fe6bc99288652bdf6cdd9bc9ebc08a4b3",
+  "commit": "4b3742466f16753ea21cddfa1ea18739f53467d0",
   "branch": "main",
-  "data_commit": "2026-12-22T19:49:09-03:00",
+  "data_commit": "2026-12-22T20:47:40-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "4b37424",
+    "data": "2026-12-22",
+    "assunto": "fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)"
+   },
    {
     "sha": "544bac5",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "3d2220c",
     "data": "2026-12-21",
     "assunto": "fix(db): scan_stale_statistics usa ROUND + %s no format() e para de derrubar o health scan (#1320)"
-   },
-   {
-    "sha": "1eef060",
-    "data": "2026-12-21",
-    "assunto": "feat(compras): grupo de producao real e quantidade a comprar no servidor (RB-069, RB-070) (#1309)"
    }
   ],
-  "arquivos_mudados_7d": 566,
+  "arquivos_mudados_7d": 567,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -202,10 +202,6 @@
     "mudancas": 45
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
-   },
-   {
     "arquivo": "bun.lock",
     "mudancas": 15
    },
@@ -215,6 +211,10 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 15
    },
    {
@@ -238,11 +238,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "deploy_edge_functions_promo_supply.sh",
-    "mudancas": 9
+    "arquivo": "supabase/migrations/ledger.json",
+    "mudancas": 10
    },
    {
-    "arquivo": "supabase/migrations/ledger.json",
+    "arquivo": "deploy_edge_functions_promo_supply.sh",
     "mudancas": 9
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2485,
+  "arquivos_total": 2486,
   "arquivos_codigo": 1507,
   "linhas_codigo": 280136,
   "rotas": 65,
@@ -326,7 +326,7 @@
   "hooks": 115,
   "edge_functions": 50,
   "tabelas": 180,
-  "migrations": 555,
+  "migrations": 556,
   "cron_jobs": 97,
   "testes": 703,
   "workflows": 19,
