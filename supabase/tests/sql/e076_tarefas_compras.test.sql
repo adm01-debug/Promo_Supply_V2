@@ -366,6 +366,10 @@ begin
 end $t$;
 
 -- (i) os.fechada: R-17 liberar a compra do fabricado no mesmo dia util --------------
+-- O prazo muda com a hora da prova: antes das 18:00 e' hoje, depois e' o proximo dia
+-- util. O relogio real vale na primeira chamada; a segunda usa o gancho da
+-- 20261230120000, que empurra o relogio para depois das 18:00, para a prova dos dois
+-- lados nao depender da hora em que o CI roda.
 do $t$
 declare v_t public.tarefas;
 begin
@@ -389,4 +393,28 @@ begin
   if not exists (select 1 from public.tarefas where chave_idempotencia like '%:os:OS-9001') then
     raise exception 'i: chave da R-17 inesperada';
   end if;
+
+  -- Mesma regra com o relogio depois das 18:00: expediente acabado, o prazo e' o
+  -- fim do expediente do proximo dia util, e um so' (o +1 duplo pulava dois).
+  -- A chave da R-17 e' por O.S., entao a prova desfaz o fato e reemite o evento.
+  delete from public.tarefa_eventos
+   where tarefa_id in (select id from public.tarefas where chave_idempotencia like '%:os:OS-9001');
+  delete from public.tarefas where chave_idempotencia like '%:os:OS-9001';
+  perform set_config('supplyprova.r17_adiado', 'sim', true);
+  perform public.supply_processar_evento_tarefas(
+    '55550000-0000-4000-8000-000000000003', 'os.fechada', 'design',
+    '{"design_os_id":"OS-9001","pedido_numero":"4471","arte":"aprovada"}');
+
+  select t.* into v_t from public.tarefas t where t.tipo = 'liberar_compra_fabricado';
+  if not found then raise exception 'i: R-17 nao criou tarefa adiada'; end if;
+  if position('OS-9001' in v_t.titulo) = 0 then
+    raise exception 'i: titulo sem a O.S. adiada: %', v_t.titulo; end if;
+  if (v_t.prazo at time zone 'America/Sao_Paulo')::date <>
+       public.tarefas_somar_dias_uteis(
+         public.tarefas_proximo_dia_util((now() at time zone 'America/Sao_Paulo')::date, null::date[]),
+         1, null::date[]) then
+    raise exception 'i: R-17 adiada deveria cair no proximo dia util, veio %', v_t.prazo; end if;
+  if (v_t.prazo at time zone 'America/Sao_Paulo')::time <> time '18:00' then
+    raise exception 'i: R-17 adiada deveria vencer no fim do expediente: %', v_t.prazo; end if;
+  perform set_config('supplyprova.r17_adiado', '', true);
 end $t$;

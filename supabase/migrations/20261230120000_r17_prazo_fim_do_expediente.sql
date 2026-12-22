@@ -56,6 +56,15 @@ revoke all on function public.supply_tarefa_prazo_dias_uteis() from public, anon
 comment on function public.supply_tarefa_prazo_dias_uteis() is
   'Antes do insert em tarefas do Supply, converte regras_tarefa.prazo_dias_uteis no fim do expediente (18:00 America/Sao_Paulo). Depois das 18:00 conta do proximo dia util.';
 
-insert into supabase_migrations.schema_migrations (version, name)
-  values ('20261230120000', 'r17_prazo_fim_do_expediente')
-  on conflict do nothing;
+-- Auto-registro no ledger, como as migrations manuais: sem a linha o proximo
+-- `supabase db push` tentaria aplicar de novo. Nas provas SQL o schema
+-- supabase_migrations nao existe, e ai o bloco nao faz nada.
+do $ledger$
+begin
+  if exists (select 1 from pg_catalog.pg_namespace where nspname = 'supabase_migrations') then
+    insert into supabase_migrations.schema_migrations (version, name)
+      values ('20261230120000', 'r17_prazo_fim_do_expediente')
+      on conflict do nothing;
+  end if;
+end
+$ledger$;
