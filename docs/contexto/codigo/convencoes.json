@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): politica explicita de FK sem trava de contagem (#1339)",
    "fix(compras): coleta externa recusada para produto com gravação (#1332)",
    "fix(db): resgata trigger de updated_at em stale_alert_tolerancia (#1338)",
    "docs(convencoes): registra por que as duas edges de eventos ficam fora do lock do kit (#1337)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#1336)",
-   "feat(integracoes): kit de eventos 0.11.0 -> 0.19.30 e migration de adocao (#1335)"
+   "chore(db): sincronizar types.ts com o banco [auto] (#1336)"
   ]
  },
  "pr_template": null,

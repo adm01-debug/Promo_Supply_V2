@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "312c5d44464e64ba66e36f025a5a76968a8be1ac",
+  "sha": "4ef8a0fef1bfbb8e011c6dc769a6b2c58c0e6b29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-22 21:49 UTC",
-  "files_total": 2476,
-  "code_files": 2257,
-  "code_lines": 372821,
+  "generated_at": "2026-12-22 22:09 UTC",
+  "files_total": 2478,
+  "code_files": 2259,
+  "code_lines": 373105,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c636f88c56ffe980",
+ "facts_hash": "5a2f76b4a450b2f0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -311,7 +311,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 760,
-   ".sql": 753,
+   ".sql": 755,
    ".tsx": 658,
    ".mjs": 78,
    ".py": 5,
@@ -35235,6 +35235,7 @@
    "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
    "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql",
    "supabase/migrations/20261221200500_trigger_updated_at_stale_alert_tolerancia.sql",
+   "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
    "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql",
    "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
    "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
@@ -35366,6 +35367,7 @@
    "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
    "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql",
    "supabase/rollbacks/20261221200500_revert_trigger_updated_at_stale_alert_tolerancia.sql",
+   "supabase/rollbacks/20261221201000_revert_fk_politica_tarefas_e_ocorrencias.sql",
    "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql",
    "supabase/rollbacks/20261221224500_revert_compra_coleta_autorizada.sql",
    "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql",
@@ -46980,6 +46982,14 @@
     "stmt": "execute format('alter table public.tarefa_feriados drop constraint %I', v_pk);"
    },
    {
+    "src": "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
+    "stmt": "execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s.%I (%s) ON DELETE %s ON UPDATE CASCADE NOT VALID', r.tabela, r.conname, r.conname, r.filho_cols, r.pai_schema, r …"
+   },
+   {
+    "src": "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
+    "stmt": "execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);"
+   },
+   {
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "stmt": "execute format('alter table public.tarefa_feriados drop constraint %I', v_pk);"
    },
@@ -47034,6 +47044,14 @@
    {
     "src": "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql",
     "stmt": "execute format('alter table public.%I add constraint %I foreign key (tenant_id) references public.tenants(id) on delete restrict on update cascade not valid', r.tabela, r.conname);"
+   },
+   {
+    "src": "supabase/rollbacks/20261221201000_revert_fk_politica_tarefas_e_ocorrencias.sql",
+    "stmt": "execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s.%I (%s) ON DELETE NO ACTION ON UPDATE NO ACTION NOT VALID', r.tabela, r.conname, r.conname, r.filho_cols, r.pai_ …"
+   },
+   {
+    "src": "supabase/rollbacks/20261221201000_revert_fk_politica_tarefas_e_ocorrencias.sql",
+    "stmt": "execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);"
    }
   ]
  },
@@ -52700,8 +52718,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 552,
-   "lines": 70806,
+   "files": 553,
+   "lines": 71024,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -52808,8 +52826,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 125,
-   "lines": 9503,
+   "files": 126,
+   "lines": 9569,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -142169,6 +142187,13 @@
    },
    {
     "kind": "ddl dinâmico",
+    "msg": "2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s.%I (%s) ON DELETE %s ON UPDATE CASCADE NOT VALID', r.tabela, r.conname, r.conname, r.filho_cols, r.pai_schema, r …` · `execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);`",
+    "where": [
+     "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
     "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.tarefa_feriados drop constraint %I', v_pk);`",
     "where": [
      "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -142235,6 +142260,13 @@
     "msg": "2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.%I drop constraint %I', r.tabela, r.conname);` · `execute format('alter table public.%I add constraint %I foreign key (tenant_id) references public.tenants(id) on delete restrict on update cascade not valid', r.tabela, r.conname);`",
     "where": [
      "supabase/rollbacks/20261208200000_revert_valida_fk_e_tenant_zero.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
+    "msg": "2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s.%I (%s) ON DELETE NO ACTION ON UPDATE NO ACTION NOT VALID', r.tabela, r.conname, r.conname, r.filho_cols, r.pai_ …` · `execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);`",
+    "where": [
+     "supabase/rollbacks/20261221201000_revert_fk_politica_tarefas_e_ocorrencias.sql"
     ]
    },
    {
@@ -190236,6 +190268,10 @@
    "path": "supabase/migrations/20261221200500_trigger_updated_at_stale_alert_tolerancia.sql",
    "lines": 70
   },
+  "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql": {
+   "path": "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
+   "lines": 218
+  },
   "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql": {
    "path": "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql",
    "lines": 244
@@ -190933,6 +190969,10 @@
    "path": "supabase/rollbacks/20261221200500_revert_trigger_updated_at_stale_alert_tolerancia.sql",
    "lines": 10
   },
+  "supabase/rollbacks/20261221201000_revert_fk_politica_tarefas_e_ocorrencias.sql": {
+   "path": "supabase/rollbacks/20261221201000_revert_fk_politica_tarefas_e_ocorrencias.sql",
+   "lines": 66
+  },
   "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql": {
    "path": "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql",
    "lines": 171
@@ -191435,10 +191475,21 @@
   }
  },
  "git": {
-  "sha": "312c5d44464e64ba66e36f025a5a76968a8be1ac",
+  "sha": "4ef8a0fef1bfbb8e011c6dc769a6b2c58c0e6b29",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "4ef8a0f",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(db): politica explicita de FK sem trava de contagem (#1339)",
+    "files": [
+     "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20261221201000_revert_fk_politica_tarefas_e_ocorrencias.sql"
+    ]
+   },
    {
     "sha": "312c5d4",
     "date": "2026-12-22",
@@ -192039,21 +192090,12 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "fd512dd",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)",
-    "files": [
-     "supabase/migrations/20261221100000_promo_tarefas_modelo.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    6
+    7
    ],
    [
     "bun.lock",
