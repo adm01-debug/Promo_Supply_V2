@@ -1,7 +1,7 @@
 {
   "aviso": "Gerado pelo vendor-sync do adm01-debug/promo-tarefas. Não edite a cópia nem este arquivo.",
-  "versao": "0.19.30",
-  "commit": "3017a4c29b46946b46e7d9fb0c5144f53ecc3e3b",
+  "versao": "0.19.31",
+  "commit": "2b46ee7bb1f58c18d5433deb017e2fc26da260a7",
   "pastas": {
     "src": {
       "destino": "src/vendor/promo-tarefas",
@@ -250,13 +250,27 @@
         "index.ts": "004a0c22edb19ec9c40384dfaaa00f38a6421478e0b0b15d1abfc6f031070fcc"
       }
     },
+    "edge/eventos-despachante": {
+      "destino": "supabase/functions/eventos-despachante",
+      "hash": "b6798a3ec802282bbdd6a3292cca382ee577b7a7764c61f551128aa9d76137b4",
+      "arquivos": {
+        "index.ts": "04d6800c1af40196b48e0312d4aa92d1ff1ceec0f48443dcf1308183b30bc363"
+      }
+    },
+    "edge/eventos-inbox": {
+      "destino": "supabase/functions/eventos-inbox",
+      "hash": "b9a21ed2dae32ba893c7e640ea69079d709cf148c92fa6210c77f519630d3059",
+      "arquivos": {
+        "index.ts": "78eda4f06dfd2c73b0ec781ba26b344d227798f0ff72ff00b6a7d80de68ca312"
+      }
+    },
     "sql": {
       "destino": "supabase/promo-tarefas",
-      "hash": "e6d9217bb9ce62de9992443386a5cfaf630a91c57b249926bc3a771d0e9d281d",
+      "hash": "8260bebef88ef4f598b9a02ddb2ba06bb4eae2659b7babda56d4e997c1b836ab",
       "arquivos": {
         "modelo_chaves_mestras.sql": "570d3b0b5b7eb859dd02c9f1ffbba5b45fc5461227b6da109231db16f451e988",
         "promo_acessos_modelo.sql": "889e91463074b08d80ae76ecd72644e047400e56b2521b81f44930daf6efd2d8",
-        "promo_eventos_modelo.sql": "5b24df680d7ac56789c5a715c0f2b7f18bd8f564a20cec71e482ee97596f2430",
+        "promo_eventos_modelo.sql": "b8f19a24cb77be95898c3c676f932ad2386f007443712d516f615a4eeac4d4cb",
         "promo_tarefas_modelo.sql": "5118bc5a52710d5496db4bad104a3789aa55af7d32895e1ac06a4cf829c8b8e1"
       }
     }
