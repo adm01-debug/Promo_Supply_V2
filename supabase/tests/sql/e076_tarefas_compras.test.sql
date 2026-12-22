@@ -396,10 +396,11 @@ begin
 
   -- Mesma regra com o relogio depois das 18:00: expediente acabado, o prazo e' o
   -- fim do expediente do proximo dia util, e um so' (o +1 duplo pulava dois).
-  -- A chave da R-17 e' por O.S., entao a prova desfaz o fato e reemite o evento.
+  -- O evento e076 e' processado uma vez so' (inbox): o caso adiado usa o evento 004.
   delete from public.tarefa_eventos
    where tarefa_id in (select id from public.tarefas where chave_idempotencia like '%:os:OS-9001');
   delete from public.tarefas where chave_idempotencia like '%:os:OS-9001';
+  delete from public.evento_inbox where evento_id = '55550000-0000-4000-8000-000000000003';
   perform set_config('supplyprova.r17_adiado', 'sim', true);
   perform public.supply_processar_evento_tarefas(
     '55550000-0000-4000-8000-000000000003', 'os.fechada', 'design',
