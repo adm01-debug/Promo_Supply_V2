@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 702,
+ "total": 703,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 639
+  "unit": 640
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 511
+   "arquivos": 512
   },
   {
    "padrao": "outro",
@@ -4066,6 +4066,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "src/pages/cotacao/cotacaoComercial.ts"
+   ],
+   "casos": 14
+  },
+  {
    "arquivo": "src/pages/cotacao/__tests__/cotacaoComparadores.test.ts",
    "tipo": "unit",
    "linhas": 146,
@@ -6339,6 +6348,7 @@
   "src/pages/cotacao/Cotacao.tsx": 5,
   "src/pages/cotacao/CotacoesExpiradasPanel.tsx": 1,
   "src/pages/cotacao/CotacoesRejeitadasPanel.tsx": 1,
+  "src/pages/cotacao/cotacaoComercial.ts": 1,
   "src/pages/cotacao/cotacaoHelpers.ts": 7,
   "src/pages/cotacao/followUpManual.ts": 1,
   "src/pages/cotacao/moedaDaCotacao.ts": 1,
@@ -6494,6 +6504,7 @@
    "src/components/ui/celebration.tsx",
    "src/components/ui/undo-toast.tsx",
    "src/features/auth/hooks/useAuthContext.ts",
+   "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
    "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/features/empresas/index.ts",
    "src/features/layout/transitions/index.ts",

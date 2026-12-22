@@ -9,12 +9,12 @@
   ],
   "componentes": [
    "src/components (229)",
-   "src/pages (112)",
+   "src/pages (113)",
    "src/features (33)"
   ],
   "hooks": [
    "src/hooks (80)",
-   "src/features (16)",
+   "src/features (17)",
    "src/components (9)"
   ],
   "servicos_logica": [
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (511)",
+   "co-localizado (__tests__) (512)",
    "outro (70)",
    "co-localizado (*.test) (66)"
   ],
@@ -46,9 +46,9 @@
   "edge_functions": "kebab-case (98%)",
   "tabelas": "snake_case (88%)"
  },
- "barrels_index": 4,
+ "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (377)"
+  ".tsx (378)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)",
    "fix(db): prazo da tarefa de O.S. adiada nao pula um dia util depois das 18:00 (#1331)",
    "fix(db): politica explicita de FK sem trava de contagem (#1339)",
    "fix(compras): coleta externa recusada para produto com gravação (#1332)",
-   "fix(db): resgata trigger de updated_at em stale_alert_tolerancia (#1338)",
-   "docs(convencoes): registra por que as duas edges de eventos ficam fora do lock do kit (#1337)"
+   "fix(db): resgata trigger de updated_at em stale_alert_tolerancia (#1338)"
   ]
  },
  "pr_template": null,

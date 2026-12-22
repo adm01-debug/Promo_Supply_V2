@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5ca98b96c025198371bfe35770095138d0d35380",
+  "commit": "544bac5fe6bc99288652bdf6cdd9bc9ebc08a4b3",
   "branch": "main",
-  "data_commit": "2026-12-22T19:42:54-03:00",
+  "data_commit": "2026-12-22T19:49:09-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "544bac5",
+    "data": "2026-12-22",
+    "assunto": "feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)"
+   },
    {
     "sha": "5ca98b9",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "1eef060",
     "data": "2026-12-21",
     "assunto": "feat(compras): grupo de producao real e quantidade a comprar no servidor (RB-069, RB-070) (#1309)"
-   },
-   {
-    "sha": "452cb75",
-    "data": "2026-12-21",
-    "assunto": "fix: erros internos das edges, retry do Singu, types.ts e hook approved() (#1315)"
    }
   ],
-  "arquivos_mudados_7d": 559,
+  "arquivos_mudados_7d": 566,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -180,12 +180,12 @@
     "mudancas": 39
    },
    {
-    "pasta": "src/pages/pedidos",
-    "mudancas": 35
+    "pasta": "src/pages/cotacao",
+    "mudancas": 37
    },
    {
-    "pasta": "src/pages/cotacao",
-    "mudancas": 33
+    "pasta": "src/pages/pedidos",
+    "mudancas": 35
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -202,6 +202,10 @@
     "mudancas": 45
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 16
+   },
+   {
     "arquivo": "bun.lock",
     "mudancas": 15
    },
@@ -211,10 +215,6 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 15
-   },
-   {
-    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 15
    },
    {
@@ -242,6 +242,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/migrations/ledger.json",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 8
    },
@@ -250,15 +254,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/migrations/ledger.json",
+    "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "eslint.config.js",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 7
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2479,
-  "arquivos_codigo": 1503,
-  "linhas_codigo": 279168,
-  "rotas": 64,
+  "arquivos_total": 2485,
+  "arquivos_codigo": 1507,
+  "linhas_codigo": 280136,
+  "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 52,
   "modulos": 95,
-  "componentes": 377,
-  "hooks": 114,
+  "componentes": 378,
+  "hooks": 115,
   "edge_functions": 50,
   "tabelas": 180,
-  "migrations": 554,
+  "migrations": 555,
   "cron_jobs": 97,
-  "testes": 702,
+  "testes": 703,
   "workflows": 19,
   "scripts": 57,
   "docs_md": 116
@@ -443,8 +443,8 @@
    "linhas": 68026
   },
   "src/features": {
-   "arquivos": 130,
-   "linhas": 16887
+   "arquivos": 131,
+   "linhas": 17073
   },
   "src/hooks": {
    "arquivos": 164,
@@ -456,7 +456,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 12390
+   "linhas": 12396
   },
   "src/lib": {
    "arquivos": 109,
@@ -467,12 +467,12 @@
    "linhas": 62
   },
   "src/pages": {
-   "arquivos": 348,
-   "linhas": 68824
+   "arquivos": 351,
+   "linhas": 69598
   },
   "src/routes": {
    "arquivos": 2,
-   "linhas": 281
+   "linhas": 283
   },
   "src/schemas": {
    "arquivos": 2,
@@ -566,7 +566,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 12329
+   "linhas": 12335
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -594,7 +594,7 @@
   },
   {
    "arquivo": "src/pages/cotacao/Cotacao.tsx",
-   "linhas": 1015
+   "linhas": 1030
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",

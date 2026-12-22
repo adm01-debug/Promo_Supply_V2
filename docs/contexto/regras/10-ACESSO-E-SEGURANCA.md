@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `5ca98b96c0` · branch `main` · 2026-12-22 22:43 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `544bac5fe6` · branch `main` · 2026-12-22 22:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -648,6 +648,7 @@
 | /contratos | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |
 | /cotacao | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |
 | /cotacao/:id | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |
+| /cotacao/comercial | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |
 | /dashboard-executivo | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |
 | /dentro2 | ProtectedRoute | c | `scripts/ci/inventario-types/rotas.unit.mjs` |
 | /devolucoes | ProtectedRoute |  | `src/routes/AppRoutes.tsx` |

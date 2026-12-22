@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 114,
+ "total": 115,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -292,7 +292,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 118,
+   "usado_por": 119,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -356,6 +356,34 @@
     "src/features/cotacoes/index.ts"
    ],
    "coberto_por_testes": 3
+  },
+  {
+   "arquivo": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+   "hooks_exportados": [
+    "useCotacoesComerciais"
+   ],
+   "linhas": 185,
+   "dominio": "features/cotacoes",
+   "tabelas": [
+    "cotacoes"
+   ],
+   "rpcs": [
+    "generate_sequential_number"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMemo",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/cotacoes/index.ts"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/features/cotacoes/hooks/useCotacoesComPedido.ts",
@@ -1552,12 +1580,13 @@
     "useRealtimeSubscription"
    ],
    "canais_realtime": [],
-   "usado_por": 9,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/components/compras/AISupplierSuggestion.tsx",
     "src/features/layout/components/SupplierChat.tsx",
     "src/pages/admin/PunchOutCatalogs.tsx",
     "src/pages/cotacao/Cotacao.tsx",
+    "src/pages/cotacao/CotacoesComerciais.tsx",
     "src/pages/devolucoes/DevolucoesModals.tsx",
     "src/pages/fornecedores/Fornecedores.tsx",
     "src/pages/fornecedores/fornecedorHelpers.ts",

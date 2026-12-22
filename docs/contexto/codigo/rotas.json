@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 64,
+  "urls": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 52,
-  "lazy": 85
+  "lazy": 86
  },
  "urls": [
   {
@@ -1710,6 +1710,33 @@
     "ProtectedRoute",
     "ModuleErrorBoundary",
     "RouteSkeleton",
+    "CotacoesComerciais"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/cotacao/comercial",
+   "componente": "ROLES_ORDEM",
+   "arquivo": "src/routes/papeisPorRota.ts",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 1
+  },
+  {
+   "protegida": true,
+   "wrappers": [
+    "ProtectedRoute",
+    "ModuleErrorBoundary",
+    "RouteSkeleton",
     "DashboardExecutivo"
    ],
    "pai": null,
@@ -3371,6 +3398,7 @@
   "Contratos": "src/pages/contratos/Contratos.tsx",
   "CostCenterPerformanceAnalysis": "src/components/compras/CostCenterPerformanceAnalysis.tsx",
   "Cotacao": "src/pages/cotacao/Cotacao.tsx",
+  "CotacoesComerciais": "src/pages/cotacao/CotacoesComerciais.tsx",
   "DashboardExecutivo": "src/pages/dashboard/DashboardExecutivo.tsx",
   "DashboardInsights": "src/components/compras/DashboardInsights.tsx",
   "DateFnsUsagePanel": "src/components/admin/DateFnsUsagePanel.tsx",

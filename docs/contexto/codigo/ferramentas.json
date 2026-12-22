@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1419)",
-   "SQL (757)",
+   "TypeScript (1423)",
+   "SQL (759)",
    "Markdown (116)",
    "JavaScript (81)",
    "Shell (29)",
@@ -1115,7 +1115,7 @@
   "guards": [
    "src/features/auth/components/ProtectedRoute.tsx"
   ],
-  "rotas_protegidas": 57,
+  "rotas_protegidas": 58,
   "rotas_publicas": [
    "/__dev/visual-comparador",
    "/__dev/xbz-network-panel",

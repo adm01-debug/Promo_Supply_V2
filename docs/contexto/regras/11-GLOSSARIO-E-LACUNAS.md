@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `5ca98b96c0` · branch `main` · 2026-12-22 22:43 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `544bac5fe6` · branch `main` · 2026-12-22 22:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -50,7 +50,7 @@
 | `contracts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
 | `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `cost_centers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `cotacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 32 colunas | migration |
+| `cotacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 35 colunas | migration |
 | `creditos_fornecedor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `cron.job` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `cron_heartbeats` | Health monitoring for scheduled cron edge functions. Each job upserts a row after each run. | 8 colunas | migration |
@@ -259,6 +259,7 @@
 | `MotivoDaAlcada` (TS) | ate_limite_auto_aprovacao \| evento_ate_limite \| pedido_repetido_preco_estavel \| faixa_assistente_e_coordenador \| faixa_coordenador \| faixa_coordenador_e_diretor \| acima_do_limite_do_diretor |  | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | `DecisaoSolicitacao` (TS) | aprovada \| rejeitada |  | `src/features/aprovacoes/decidirSolicitacao.ts` |
 | `AppRole` (TS) | admin \| diretor \| coordinator \| assistente \| buyer \| finance \| viewer \| supplier |  | `src/features/auth/types/authRoles.ts` |
+| `TIPOS_COMERCIAIS_DB` (TS) | 'comercial', 'servico_gravacao' |  | `src/features/cotacoes/hooks/useCotacoesComerciais.ts` |
 | `SearchCategory` (TS) | all \| pages \| solicitacoes \| pedidos \| fornecedores \| pagamentos \| contratos |  | `src/features/layout/components/search/searchConfig.ts` |
 | `TransitionName` (TS) | fade \| slide-left \| slide-right \| slide-up \| slide-down \| zoom-in \| zoom-out \| flip-x \| flip-y \| parallax \| blur-scale \| none |  | `src/features/layout/transitions/presets.ts` |
 | `StatusEtapaAprovacao` (TS) | concluida \| atual \| pendente \| rejeitada \| pulada |  | `src/features/solicitacoes/fluxoAprovacao.ts` |
@@ -306,8 +307,7 @@
 | `FiltroResultadoLog` (TS) | todos \| sucesso \| erro |  | `src/pages/catalogo-xbz/xbzAuditoria.ts` |
 | `FiltroPagamentoEspelho` (TS) | todos \| pago \| pendente |  | `src/pages/catalogo-xbz/xbzEspelho.ts` |
 | `PagamentoStatus` (TS) | pago \| pendente \| desconhecido |  | `src/pages/catalogo-xbz/xbzHelpers.ts` |
-| `XBZ_PERIODOS` (TS) | { value: 1, label: 'Recente (~2 meses)' }, { value: 2, label: 'Médio (~3 meses)' }, { value: 3, label: 'Longo (~6 meses)' }, |  | `src/pages/catalogo-xbz/xbzHelpers.ts` |
-| … +40 linhas — lista completa em `context.json` | | | |
+| … +43 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

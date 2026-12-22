@@ -275,7 +275,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 194,
+   "usado_por": 195,
    "usado_por_modulos": [
     "components/admin",
     "components/auditoria",
@@ -340,7 +340,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 12329,
+   "linhas": 12335,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -349,7 +349,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -771,7 +771,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 116,
+   "usado_por": 118,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -1112,7 +1112,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 88,
+   "usado_por": 89,
    "usado_por_modulos": [
     "components/compras",
     "components/feedback",
@@ -1948,7 +1948,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 252,
+   "usado_por": 253,
    "usado_por_modulos": [
     "components/accessibility",
     "components/admin",
@@ -2144,7 +2144,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_modulos": [
     "features/cotacoes",
     "features/pedidos",

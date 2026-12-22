@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 554,
+ "migrations": 555,
  "seeds": [],
  "avisos": [
   "90 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -6709,6 +6709,13 @@
      "default": "0",
      "ref": null
     },
+    "descricao_item": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "follow_up_status": {
      "tipo": "text",
      "nn": false,
@@ -6849,6 +6856,20 @@
      "default": "1.0",
      "ref": null
     },
+    "tecnica_gravacao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'material'",
+     "ref": null
+    },
     "updated_at": {
      "tipo": "timestamp with time zone",
      "nn": true,
@@ -6941,6 +6962,11 @@
      "nome": "idx_cotacoes_solicitacao_fornecedor",
      "colunas": "solicitacao_id, fornecedor_id",
      "unico": false
+    },
+    {
+     "nome": "idx_cotacoes_tipo_item",
+     "colunas": "organization_id, tipo, lower(btrim(coalesce(descricao_item, tecnica_gravacao",
+     "unico": false
     }
    ],
    "fks": [
@@ -6959,6 +6985,7 @@
     "currency": "string",
     "data_avaliacao": "string | null",
     "desconto_percentual": "number | null",
+    "descricao_item": "string | null",
     "follow_up_status": "string | null",
     "fornecedor_id": "string | null",
     "id": "string",
@@ -6978,7 +7005,9 @@
     "solicitacao_id": "string | null",
     "status": "string",
     "taxa_conversao": "number | null",
+    "tecnica_gravacao": "string | null",
     "tenant_id": "string",
+    "tipo": "string",
     "updated_at": "string",
     "validade_proposta": "string | null",
     "valor_frete": "number | null",
@@ -6993,7 +7022,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 16,
+   "usada_no_front": 17,
    "usada_em_edges": [
     "check-cotacao-followup",
     "check-expiry-alerts",
@@ -27890,7 +27919,7 @@
   {
    "nome": "generate_sequential_number",
    "definida": true,
-   "usada_em": 11
+   "usada_em": 12
   },
   {
    "nome": "get_compras_dashboard_metrics",

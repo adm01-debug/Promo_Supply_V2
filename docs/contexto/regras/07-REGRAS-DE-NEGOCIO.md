@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `5ca98b96c0` · branch `main` · 2026-12-22 22:43 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `544bac5fe6` · branch `main` · 2026-12-22 22:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -425,7 +425,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `solicitacoes` | `(tabela)` | constraint solicitacoes_origem_sistema_check CHECK (origem_sistema IS NULL OR origem_sistema IN ('promo_design', 'promo_champions')) |
 | `cotacoes` | `id` | PK; default gen_random_uuid() |
 | `cotacoes` | `numero` | obrigatório; único |
-| `cotacoes` | `solicitacao_id` | FK → solicitacoes.id ON DELETE CASCADE |
+| `cotacoes` | `solicitacao_id` | obrigatório; FK → solicitacoes.id ON DELETE CASCADE |
 | `cotacoes` | `fornecedor_id` | FK → fornecedores.id |
 | `cotacoes` | `valor_unitario` | obrigatório |
 | `cotacoes` | `quantidade` | default 1 |
@@ -448,6 +448,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `cotacoes` | `organization_id` | FK → organizations.id |
 | `cotacoes` | `tenant_id` | obrigatório; FK → tenants.id |
 | `cotacoes` | `currency` | default 'BRL'; FK → currencies.code |
+| `cotacoes` | `tipo` | obrigatório |
 | `fornecedores` | `id` | PK; default gen_random_uuid() |
 | `fornecedores` | `codigo` | obrigatório |
 | `fornecedores` | `created_at` | obrigatório |
@@ -704,8 +705,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `account_lockouts` | `lockout_count` | default 0 |
 | `account_lockouts` | `created_at` | default now() |
 | `account_lockouts` | `updated_at` | default now() |
-| `user_tour_preferences` | `id` | PK; default gen_random_uuid() |
-| … +1355 linhas — lista completa em `context.json` | | |
+| … +1356 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1393,7 +1393,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `PE_LISO` | escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/types/legacyTypes.ts` |
 | `tipo` | `ajuste` | compara, escreve | `src/pages/estoque/GestaoEstoque.tsx`<br>`src/pages/estoque/movimentacaoEstoque.ts` |
 | `tipo` | `bloqueado` | escreve | `src/features/layout/destinoNotificacao.ts` |
-| `tipo` | `comercial` | compara | `supabase/functions/sincronizar-cadastros-singu/contatos.ts` |
+| `tipo` | `comercial` | compara, escreve | `src/features/cotacoes/hooks/useCotacoesComerciais.ts`<br>`src/pages/cotacao/CotacoesComerciais.tsx`<br>`src/pages/cotacao/cotacaoComercial.ts`<br>`supabase/functions/sincronizar-cadastros-singu/contatos.ts` |
 | `tipo` | `corporativo` | compara | `supabase/functions/sincronizar-cadastros-singu/contatos.ts` |
 | `tipo` | `credito_devolucao` | compara, escreve | `src/hooks/useDevolucoes.ts`<br>`src/pages/devolucoes/Devolucoes.tsx` |
 | `tipo` | `devolucao` | escreve | `src/pages/devolucoes/DevolucoesModals.tsx` |
@@ -1412,6 +1412,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `sac` | compara | `supabase/functions/sincronizar-cadastros-singu/contatos.ts` |
 | `tipo` | `saida` | compara, escreve | `src/pages/estoque/GestaoEstoque.tsx`<br>`src/pages/estoque/movimentacaoEstoque.ts` |
 | `tipo` | `servico` | compara | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
+| `tipo` | `servico_gravacao` | compara | `src/features/cotacoes/hooks/useCotacoesComerciais.ts`<br>`src/pages/cotacao/cotacaoComercial.ts` |
 | `tipo` | `string` | compara | `supabase/functions/eventos-inbox/roteador.ts` |
 | `tipo` | `tecnica_preco` | compara | `src/pages/licitacoes/licitacaoScore.ts` |
 | `tipo` | `tipo_invalido` | escreve | `supabase/functions/_shared/promo-tarefas/eventos.ts` |
@@ -1426,8 +1427,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `user` | compara, escreve | `src/features/layout/components/GuidedBuyingAssistant.tsx`<br>`src/hooks/useGuidedBuying.ts`<br>`supabase/functions/ai-demand-prediction/index.ts`<br>`supabase/functions/ai-negotiation/index.ts`<br>`supabase/functions/ai-supplier-risk/index.ts`<br>… +4 |
 | `role` | `viewer` | escreve | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | `qualification_status` | `approved` | compara | `src/pages/portal-fornecedor/PortalFornecedor.tsx` |
-| `qualification_status` | `blocked` | compara | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/pages/portal-fornecedor/PortalFornecedor.tsx` |
-| … +36 linhas — lista completa em `context.json` | | | |
+| … +37 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1466,6 +1466,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | MotivoDaAlcada | ate_limite_auto_aprovacao \| evento_ate_limite \| pedido_repetido_preco_estavel \| faixa_assistente_e_coordenador \| faixa_coordenador \| faixa_coordenador_e_diretor \| acima_do_limite_do_diretor | `src/features/aprovacoes/alcadaSolicitacao.ts` |
 | DecisaoSolicitacao | aprovada \| rejeitada | `src/features/aprovacoes/decidirSolicitacao.ts` |
 | AppRole | admin \| diretor \| coordinator \| assistente \| buyer \| finance \| viewer \| supplier | `src/features/auth/types/authRoles.ts` |
+| TIPOS_COMERCIAIS_DB | 'comercial', 'servico_gravacao' | `src/features/cotacoes/hooks/useCotacoesComerciais.ts` |
 | SearchCategory | all \| pages \| solicitacoes \| pedidos \| fornecedores \| pagamentos \| contratos | `src/features/layout/components/search/searchConfig.ts` |
 | TransitionName | fade \| slide-left \| slide-right \| slide-up \| slide-down \| zoom-in \| zoom-out \| flip-x \| flip-y \| parallax \| blur-scale \| none | `src/features/layout/transitions/presets.ts` |
 | StatusEtapaAprovacao | concluida \| atual \| pendente \| rejeitada \| pulada | `src/features/solicitacoes/fluxoAprovacao.ts` |
@@ -1519,6 +1520,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | XbzTrendDirection | unknown \| degrading \| stable \| improving | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
 | AcaoOrcamento | criado \| alterado \| removido \| desconhecida | `src/pages/compliance/budgetAudit.ts` |
 | CAMPOS_VALOR | 'valor_total', 'valor_comprometido', 'valor_utilizado' | `src/pages/compliance/budgetAudit.ts` |
+| TIPOS_COMERCIAIS | 'comercial', 'servico_gravacao' | `src/pages/cotacao/cotacaoComercial.ts` |
+| TECNICAS_DE_GRAVACAO | 'Hot Stamping', 'Silk Screen', 'Serigrafia', 'Tampografia', 'Laser', 'Gravacao a fogo', 'Bordado', 'Sublimacao', 'UV Digital', 'Transfer', 'DTF', 'Plotter de recorte', 'Vinil adesivo', 'Alto relevo', 'Baixo relevo', 'Deboss', 'Emboss', 'Costura', 'Laminacao', 'Verniz localizado', 'Estampagem digital … | `src/pages/cotacao/cotacaoComercial.ts` |
 | ModeloTransmissao | disponibilidade \| preco_quantidade \| estoque_cores \| proposta_rapida \| lote_sequencia \| condicoes_pagamento \| gravacao | `src/pages/cotacao/transmissaoFornecedor.ts` |
 | MotivoConciliacao | vinculo-unico \| sem-candidato \| valor-em-outro-fornecedor \| ambiguo \| fornecedor-desconhecido | `src/pages/documentos/conciliacaoFiscal.ts` |
 | ModoAoExistir | atualizar \| ignorar | `src/pages/documentos/persistenciaFiscal.ts` |
@@ -1786,6 +1789,7 @@ _nenhum item encontrado_
 | `xbz-pass` | type=password | `src/pages/catalogo-xbz/XbzCredenciaisDialog.tsx` |
 | `campo-configuracoescentrocusto-orcamento-total-r` | type=number | `src/pages/configuracoes/ConfiguracoesCentroCusto.tsx` |
 | `campo-configuracoescentrocusto-alcada-de-aprovacao-r` | type=number | `src/pages/configuracoes/ConfiguracoesCentroCusto.tsx` |
+| `cc-validade` | type=date | `src/pages/cotacao/CotacoesComerciais.tsx` |
 | `validade-renovacao` | type=date, min=validadeSugeridaRenovacao(new Date(), 0) | `src/pages/cotacao/CotacoesExpiradasPanel.tsx` |
 | `revisao-data` | type=date | `src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx` |
 | `campo-gestaoestoque-estoque-minimo` | min, type=number | `src/pages/estoque/GestaoEstoque.tsx` |
@@ -2247,6 +2251,18 @@ _nenhum item encontrado_
 - **saldoExibidoDoCentroCusto(saldo: SaldoDoCentroCusto | undefined, tetoCadastrado: number | null | undefined,)** — `src/pages/configuracoes/ConfiguracoesCentroCusto.tsx`
   ```
   const teto = Number(tetoCadastrado ?? 0); if (!saldo) return { apurado: false, temOrcamento: false, teto, disponivel: null as number | null }; const temOrcamento = saldo.has_budget !== false && Number(saldo.budget_total ?? 0) > 0; return { apurado: true, temOrcamento, teto: temOrcamento ? Number(saldo.budget_total ?? 0) : teto, disponivel: temOrcamento ? Number(saldo.budget_available ?? 0) : null, };
+  ```
+- **paraRanking(c: CotacaoComercial)** — `src/pages/cotacao/CotacoesComerciais.tsx`
+  ```
+  return { id: c.id, fornecedor: nomeDoFornecedor(c), tipo: c.tipo, descricao_item: c.descricao_item, tecnica: c.tecnica_gravacao, valor_total: Number(c.valor_total) || 0, prazo_entrega: Number(c.prazo_entrega) || 0, condicao_pagamento: c.condicao_pagamento, selecionada: c.selecionada, created_at: c.created_at, };
+  ```
+- **validarNovaProposta(p: Partial<NovaProposta>)** — `src/pages/cotacao/cotacaoComercial.ts`
+  ```
+  if (p.tipo !== 'comercial' && p.tipo !== 'servico_gravacao') { return { ok: false, erro: 'Escolha o tipo da cotacao: comercial ou gravacao.' }; } if (p.tipo === 'comercial' && !(p.descricao_item ?? '').trim()) { return { ok: false, erro: 'Diga qual produto esta sendo cotado (fora do catalogo).' }; } if (p.tipo === 'servico_gravacao' && !(p.tecnica ?? '').trim()) { return { ok: false, erro: 'Escolha a tecnica de gravacao cotada.' }; } if (!(p.fornecedor_id ?? '').trim()) { return { ok: false, err …
+  ```
+- **totalDaProposta(p: Pick<NovaProposta, 'quantidade' | 'valor_unitario' | 'valor_frete'>)** — `src/pages/cotacao/cotacaoComercial.ts`
+  ```
+  const total = p.valor_unitario * p.quantidade + (p.valor_frete || 0); return Math.round(total * 100) / 100;
   ```
 - **podeReabrirCotacao(statusCotacao?: string | null)** — `src/pages/cotacao/cotacaoHelpers.ts`
   ```
@@ -3508,6 +3524,11 @@ _nenhum item encontrado_
 | Nada foi excluído: cotação inexistente ou sem permissão. | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Nada foi gravado: cotação inexistente ou sem permissão. | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | Você precisa estar logado em uma organização | `src/features/cotacoes/hooks/useCotacoes.ts` |
+| Cotação comercial indisponível: a atualização do banco (RB-040) ainda não foi aplicada. | `src/features/cotacoes/hooks/useCotacoesComerciais.ts` |
+| Erro ao excluir:  | `src/features/cotacoes/hooks/useCotacoesComerciais.ts` |
+| Erro ao salvar cotação:  | `src/features/cotacoes/hooks/useCotacoesComerciais.ts` |
+| Nada foi excluído: cotação inexistente ou sem permissão. | `src/features/cotacoes/hooks/useCotacoesComerciais.ts` |
+| Você precisa estar logado em uma organização | `src/features/cotacoes/hooks/useCotacoesComerciais.ts` |
 | Atalho em uso | `src/features/layout/components/ClearFiltersShortcutEditor.tsx` |
 | Combinação inválida | `src/features/layout/components/ClearFiltersShortcutEditor.tsx` |
 | Link desta notificação bloqueado por segurança. | `src/features/layout/components/RealNotificationCenter.tsx` |
@@ -3547,12 +3568,7 @@ _nenhum item encontrado_
 | Erro ao excluir delegação | `src/hooks/useApprovalRules.ts` |
 | Erro ao excluir regra | `src/hooks/useApprovalRules.ts` |
 | Erro ao salvar delegação | `src/hooks/useApprovalRules.ts` |
-| Erro ao salvar regra | `src/hooks/useApprovalRules.ts` |
-| ${motivo}. A solicitação segue SEM aprovação de alçada — reprocesse em Aprovações depois de cadastrar a regra. | `src/hooks/useApprovalWorkflow.ts` |
-| Aprovação não gravada: você não tem permissão para aprovar esta etapa. | `src/hooks/useApprovalWorkflow.ts` |
-| Esta etapa já foi decidida. | `src/hooks/useApprovalWorkflow.ts` |
-| Este fluxo de aprovação já foi encerrado. | `src/hooks/useApprovalWorkflow.ts` |
-| … +594 linhas — lista completa em `context.json` | |
+| … +599 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3608,7 +3624,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6485 testes em 580 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6503 testes em 581 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3718,6 +3734,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/contratoMultasAnexos.test.tsx` | 18 | ContractDetailsModal - multas (CRUD-05) · aplicar ao pagamento grava status, applied_to_payment e pagamento_id so em multa aberta · dispensar exige motivo e grava status waived com o motivo na descricao · lanca multa manual com tipo manual, status pending e tenant … |
 | `src/components/compras/enhanced-kpi/__tests__/colorClasses.test.ts` | 18 | colorClasses · has 11 color entries · covers all KpiColor values · every entry has bg, text, border, gradient strings … |
 | `src/lib/__tests__/safeTruncate.test.ts` | 18 | safeTruncate (frontend) · retorna a string original quando cabe no limite · respeita o limite em ASCII · nunca deixa lone high surrogate ao cortar entre surrogate pair … |
+| `src/pages/cotacao/__tests__/cotacaoComercial.test.ts` | 18 | validarNovaProposta · aceita comercial completo · exige descricao no comercial · exige tecnica na gravacao e nao exige descricao … |
 | `src/pages/cotacao/__tests__/cotacaoRecusa.test.ts` | 18 | rotuloStatusCotacao · cobre todos os valores do CHECK · sem status assume pendente e nao quebra com valor desconhecido · podeReabrirCotacao … |
 | `src/pages/recebimento/__tests__/recebimentoChecklist.test.tsx` | 18 | validarChecklist · ignora o rascunho desligado · exige motivo quando rejeitado · recusa nota fora de 1 a 5 … |
 | `src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx` | 18 | AuctionRoom — lances vem de auction_bids (J11-12) · pede os lances pelo id do evento de sourcing · mostra os lances de auction_bids (amount/bid_time), nao campos de licitacao · sem lance nenhum, Melhor Lance fica vazio em vez de exibir o budget … |
@@ -3911,8 +3928,7 @@ _nenhum item encontrado_
 | `src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx` | 7 | GerarOrdem — congelamento fiscal (J10-17) · produto com NCM, IPI e codigo do fornecedor libera a emissao · consulta o PIM pela variante da solicitacao, nao so pelo produto · produto achado SEM NCM bloqueia a OC e diz o que falta … |
 | `src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts` | 7 | rotuloCondicaoPagamento (QA J4-12) · usa a condicao da cotacao quando existe · sem condicao, diz que nao foi informada em vez de inventar uma · documentos que vao ao fornecedor nao cravam a condicao (QA J4-12) … |
 | `src/pages/historico/__tests__/historicoColors.test.ts` | 7 | COLORS · is an array · has 5 color entries · every entry is a non-empty string … |
-| `src/pages/licitacoes/__tests__/licitacaoScore.test.ts` | 7 | licitacaoScore · score de preco: 100 no estimado, cai 1 ponto por 1% acima, nunca passa de 100 nem fica negativo · menor_preco ignora a nota tecnica · melhor_tecnica usa so a nota tecnica … |
-| … +280 linhas — lista completa em `context.json` | | |
+| … +281 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4260,4 +4276,4 @@ _nenhum item encontrado_
 | deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu. | `src/pages/cotacao/Cotacao.tsx` |
 | marcarEmAnalise ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
 | rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
-| … +266 linhas — lista completa em `context.json` | |
+| … +268 linhas — lista completa em `context.json` | |

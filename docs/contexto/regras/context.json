@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "5ca98b96c025198371bfe35770095138d0d35380",
+  "sha": "544bac5fe6bc99288652bdf6cdd9bc9ebc08a4b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-22 22:43 UTC",
-  "files_total": 2480,
-  "code_files": 2261,
-  "code_lines": 373244,
+  "generated_at": "2026-12-22 22:49 UTC",
+  "files_total": 2486,
+  "code_files": 2267,
+  "code_lines": 374412,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c46bd288d205ba73",
+ "facts_hash": "52ac6e9720ac9fb8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -310,9 +310,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 760,
-   ".sql": 757,
-   ".tsx": 658,
+   ".ts": 763,
+   ".sql": 759,
+   ".tsx": 659,
    ".mjs": 78,
    ".py": 5,
    ".js": 3
@@ -742,7 +742,7 @@
      },
      {
       "name": "solicitacao_id",
-      "type": "UUID REFERENCES public.solicitacoes(id) ON DELETE CASCADE",
+      "type": "UUID REFERENCES public.solicitacoes(id) ON DELETE CASCADE not null",
       "fk": "solicitacoes.id ON DELETE CASCADE",
       "generated": "",
       "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
@@ -949,6 +949,27 @@
       "fk": "",
       "generated": "",
       "src": "supabase/migrations/20260517191414_1e4aaa29-68ed-4bff-aadc-8fb3604bbe40.sql"
+     },
+     {
+      "name": "descricao_item",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tecnica_gravacao",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tipo",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
@@ -24456,7 +24477,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261113122616_compra_completa_scores_e_status.sql",
+    "src": "supabase/rollbacks/20261229120000_revert_rb040_cotacao_comercial_gravacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_min_total NUMERIC; v_max_total NUMERIC; v_min_prazo NUMERIC; v_max_prazo NUMERIC; v_weights_preco NUMERIC := 0.6; v_weights_prazo NUMERIC := 0.2; v_weights_qualidade NUMERIC := 0.2; BEGIN SELECT MIN(x.valor_total), MAX(x.valor_total), MIN(x.prazo_entrega), MAX(x.prazo_entrega) INTO v_min_total, v_max_total, v_min_prazo, v_max_prazo FROM ( SELECT c.valor_total, c.prazo_entrega::numeric AS prazo_entrega FROM public.cotacoes c WHERE c.solicitacao_id = NEW.solicitacao_id AND c.id IS DISTINCT FROM NEW.id UNION ALL SELECT NEW.valor_total, NEW.prazo_entrega::numeric ) x; NEW.score_preco := CASE WHEN NEW.valor_total IS NULL THEN NULL WHEN v_max_total = v_min_total THEN 100 ELSE ROUND((1 - …",
@@ -33440,6 +33461,14 @@
     "src": "supabase/migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql"
    },
    {
+    "name": "idx_cotacoes_tipo_item",
+    "table": "cotacoes",
+    "columns": "organization_id, tipo, lower(btrim(coalesce(descricao_item, tecnica_gravacao",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -35242,6 +35271,7 @@
    "supabase/migrations/20261227090000_promo_eventos_01930.sql",
    "supabase/migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
    "supabase/migrations/20261228130000_trava_coleta_externa.sql",
+   "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql",
    "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -35373,6 +35403,7 @@
    "supabase/rollbacks/20261221224500_revert_compra_coleta_autorizada.sql",
    "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql",
    "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
+   "supabase/rollbacks/20261229120000_revert_rb040_cotacao_comercial_gravacao.sql",
    "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
@@ -46742,6 +46773,9 @@
    "column:solicitacoes.vendedor_nome": "Nome do vendedor que fechou o pedido (RB-071; Promo Champions).",
    "column:solicitacoes.vendedor_email": "E-mail do vendedor em minusculas (RB-071; Promo Champions).",
    "column:solicitacoes.personalizacao": "Personalizacao estruturada do item (RB-071): tecnica, cor, local, quantidade_personalizada, gravacoes[].",
+   "column:cotacoes.tipo": "RB-040: material | comercial | servico_gravacao",
+   "column:cotacoes.descricao_item": "RB-040: produto fora do catalogo (comercial) ou peca gravada (servico_gravacao)",
+   "column:cotacoes.tecnica_gravacao": "RB-040: tecnica da gravadora; agrupa o historico por gravacao",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -49146,6 +49180,13 @@
     "file": "src/routes/AppRoutes.tsx"
    },
    {
+    "path": "/cotacao/comercial",
+    "component": "ModuleErrorBoundary",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/routes/AppRoutes.tsx"
+   },
+   {
     "path": "/dashboard-executivo",
     "component": "ModuleErrorBoundary",
     "guard": "ProtectedRoute",
@@ -49732,6 +49773,10 @@
    {
     "name": "useCotacoesComPedido",
     "file": "src/features/cotacoes/hooks/useCotacoesComPedido.ts"
+   },
+   {
+    "name": "useCotacoesComerciais",
+    "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts"
    },
    {
     "name": "useEmpresaFilter",
@@ -50363,6 +50408,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/routes/AppRoutes.tsx"
    },
    {
     "guard": "ProtectedRoute",
@@ -51260,8 +51309,8 @@
   },
   {
    "module": "src/features/cotacoes",
-   "files": 6,
-   "lines": 979,
+   "files": 7,
+   "lines": 1165,
    "tables": [
     "cotacoes",
     "pedidos",
@@ -51269,7 +51318,8 @@
    ],
    "exports": [
     "useCotacoes.ts: Cotacao, CreateCotacaoInput, CotacaoFilters, mensagemExclusaoCotacaoComPedido, useCotacoes",
-    "useCotacoesComPedido.ts: useCotacoesComPedido"
+    "useCotacoesComPedido.ts: useCotacoesComPedido",
+    "useCotacoesComerciais.ts: CotacaoComercial, TIPOS_COMERCIAIS_DB, TipoCotacaoComercialDB, CreateCotacaoComercialInput, colunaComercialAusente, useCotacoesComerciais"
    ],
    "docs": [
     "useCotacoes.escrita.test.tsx: TST-06 (etapa 282): o caminho de ESCRITA de useCotacoes nunca era exercitado. O RLS filtra a linha em silencio (0 linhas, sem erro), entao updateCotacao, selectCotacao e deleteCotacao comemoravam sucesso sem gravar nada - e no caso da selecao a solicitacao ficava com a vencedora antiga desmarcada e …",
@@ -51292,6 +51342,7 @@
     "src/features/cotacoes/index.ts",
     "src/features/cotacoes/hooks/useCotacoes.ts",
     "src/features/cotacoes/hooks/useCotacoesComPedido.ts",
+    "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
     "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
     "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
     "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx"
@@ -51915,7 +51966,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 12390,
+   "lines": 12396,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -52104,8 +52155,8 @@
   },
   {
    "module": "src/pages",
-   "files": 348,
-   "lines": 68824,
+   "files": 351,
+   "lines": 69598,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -52350,7 +52401,7 @@
   {
    "module": "src/routes",
    "files": 2,
-   "lines": 281,
+   "lines": 283,
    "tables": [],
    "exports": [
     "AppRoutes.tsx: AnimatedRoutes",
@@ -52736,8 +52787,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 554,
-   "lines": 71095,
+   "files": 555,
+   "lines": 71221,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -52844,8 +52895,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 127,
-   "lines": 9606,
+   "files": 128,
+   "lines": 9680,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -53445,6 +53496,7 @@
      "src/components/compras/PriceComparator.tsx",
      "src/components/compras/SupplierEcosystemSection.tsx",
      "src/features/cotacoes/hooks/useCotacoes.ts",
+     "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
      "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/useBuyerPerformanceData.ts",
      "src/hooks/usePrefetch.ts",
@@ -53465,7 +53517,8 @@
      "src/hooks/usePriceVariance.ts"
     ],
     "insert": [
-     "src/features/cotacoes/hooks/useCotacoes.ts"
+     "src/features/cotacoes/hooks/useCotacoes.ts",
+     "src/features/cotacoes/hooks/useCotacoesComerciais.ts"
     ],
     "update": [
      "src/features/cotacoes/hooks/useCotacoes.ts",
@@ -53474,7 +53527,8 @@
      "supabase/functions/cotacao-followup-request/index.ts"
     ],
     "delete": [
-     "src/features/cotacoes/hooks/useCotacoes.ts"
+     "src/features/cotacoes/hooks/useCotacoes.ts",
+     "src/features/cotacoes/hooks/useCotacoesComerciais.ts"
     ]
    },
    "creditos_fornecedor": {
@@ -55228,6 +55282,7 @@
     "status",
     "taxa_conversao",
     "tenant_id",
+    "tipo",
     "updated_at",
     "validade_proposta",
     "valor_frete",
@@ -56706,6 +56761,7 @@
    "generate_sequential_number": [
     "src/components/compras/NovaSolicitacaoModal.tsx",
     "src/features/cotacoes/hooks/useCotacoes.ts",
+    "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
     "src/features/pedidos/hooks/usePedidos.ts",
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "src/hooks/useDevolucoes.ts",
@@ -58108,6 +58164,11 @@
     "rules": "type=number"
    },
    {
+    "file": "src/pages/cotacao/CotacoesComerciais.tsx",
+    "field": "cc-validade",
+    "rules": "type=date"
+   },
+   {
     "file": "src/pages/cotacao/CotacoesExpiradasPanel.tsx",
     "field": "validade-renovacao",
     "rules": "type=date, min=validadeSugeridaRenovacao(new Date(), 0)"
@@ -58283,6 +58344,11 @@
     "file": "src/features/auth/types/authRoles.ts",
     "name": "AppRole",
     "values": "admin | diretor | coordinator | assistente | buyer | finance | viewer | supplier"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+    "name": "TIPOS_COMERCIAIS_DB",
+    "values": "'comercial', 'servico_gravacao'"
    },
    {
     "file": "src/features/layout/components/search/searchConfig.ts",
@@ -58548,6 +58614,16 @@
     "file": "src/pages/compliance/budgetAudit.ts",
     "name": "CAMPOS_VALOR",
     "values": "'valor_total', 'valor_comprometido', 'valor_utilizado'"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "name": "TIPOS_COMERCIAIS",
+    "values": "'comercial', 'servico_gravacao'"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "name": "TECNICAS_DE_GRAVACAO",
+    "values": "'Hot Stamping', 'Silk Screen', 'Serigrafia', 'Tampografia', 'Laser', 'Gravacao a fogo', 'Bordado', 'Sublimacao', 'UV Digital', 'Transfer', 'DTF', 'Plotter de recorte', 'Vinil adesivo', 'Alto relevo', 'Baixo relevo', 'Deboss', 'Emboss', 'Costura', 'Laminacao', 'Verniz localizado', 'Estampagem digital …"
    },
    {
     "file": "src/pages/cotacao/transmissaoFornecedor.ts",
@@ -59748,6 +59824,26 @@
    },
    {
     "file": "src/features/cotacoes/hooks/useCotacoes.ts",
+    "msg": "Você precisa estar logado em uma organização"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+    "msg": "Cotação comercial indisponível: a atualização do banco (RB-040) ainda não foi aplicada."
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+    "msg": "Erro ao excluir: "
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+    "msg": "Erro ao salvar cotação: "
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+    "msg": "Nada foi excluído: cotação inexistente ou sem permissão."
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
     "msg": "Você precisa estar logado em uma organização"
    },
    {
@@ -63711,6 +63807,14 @@
     "text": "insert voltou erro/permissao negada (createCotacao -> null)."
    },
    {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "text": "Menor total; empate desempata pelo prazo mais curto. */"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "text": "Menor prazo (> 0); empate desempata pelo menor total. Sem prazo, fica fora. */"
+   },
+   {
     "file": "src/pages/cotacao/cotacaoHelpers.ts",
     "text": "risco/prazo: so calcula o que os dados das cotacoes permitem afirmar."
    },
@@ -64871,7 +64975,7 @@
    {
     "table": "cotacoes",
     "column": "solicitacao_id",
-    "rule": "FK → solicitacoes.id ON DELETE CASCADE"
+    "rule": "obrigatório; FK → solicitacoes.id ON DELETE CASCADE"
    },
    {
     "table": "cotacoes",
@@ -64982,6 +65086,11 @@
     "table": "cotacoes",
     "column": "currency",
     "rule": "default 'BRL'; FK → currencies.code"
+   },
+   {
+    "table": "cotacoes",
+    "column": "tipo",
+    "rule": "obrigatório"
    },
    {
     "table": "fornecedores",
@@ -77010,6 +77119,30 @@
     "kind": "compara"
    },
    {
+    "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+    "field": "tipo",
+    "value": "servico_gravacao",
+    "kind": "compara"
+   },
+   {
     "file": "src/features/layout/destinoNotificacao.ts",
     "field": "tipo",
     "value": "interno",
@@ -79227,6 +79360,84 @@
     "file": "src/pages/cotacao/Cotacao.tsx",
     "field": "status",
     "value": "ativo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/CotacoesComerciais.tsx",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/cotacao/CotacoesComerciais.tsx",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/CotacoesComerciais.tsx",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/CotacoesComerciais.tsx",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "field": "tipo",
+    "value": "servico_gravacao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "field": "tipo",
+    "value": "servico_gravacao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "field": "tipo",
+    "value": "servico_gravacao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "field": "tipo",
+    "value": "servico_gravacao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "field": "tipo",
+    "value": "comercial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "field": "tipo",
+    "value": "servico_gravacao",
     "kind": "compara"
    },
    {
@@ -83112,6 +83323,24 @@
     "name": "saldoExibidoDoCentroCusto",
     "params": "saldo: SaldoDoCentroCusto | undefined, tetoCadastrado: number | null | undefined,",
     "body": "const teto = Number(tetoCadastrado ?? 0); if (!saldo) return { apurado: false, temOrcamento: false, teto, disponivel: null as number | null }; const temOrcamento = saldo.has_budget !== false && Number(saldo.budget_total ?? 0) > 0; return { apurado: true, temOrcamento, teto: temOrcamento ? Number(saldo.budget_total ?? 0) : teto, disponivel: temOrcamento ? Number(saldo.budget_available ?? 0) : null, };"
+   },
+   {
+    "file": "src/pages/cotacao/CotacoesComerciais.tsx",
+    "name": "paraRanking",
+    "params": "c: CotacaoComercial",
+    "body": "return { id: c.id, fornecedor: nomeDoFornecedor(c), tipo: c.tipo, descricao_item: c.descricao_item, tecnica: c.tecnica_gravacao, valor_total: Number(c.valor_total) || 0, prazo_entrega: Number(c.prazo_entrega) || 0, condicao_pagamento: c.condicao_pagamento, selecionada: c.selecionada, created_at: c.created_at, };"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "name": "validarNovaProposta",
+    "params": "p: Partial<NovaProposta>",
+    "body": "if (p.tipo !== 'comercial' && p.tipo !== 'servico_gravacao') { return { ok: false, erro: 'Escolha o tipo da cotacao: comercial ou gravacao.' }; } if (p.tipo === 'comercial' && !(p.descricao_item ?? '').trim()) { return { ok: false, erro: 'Diga qual produto esta sendo cotado (fora do catalogo).' }; } if (p.tipo === 'servico_gravacao' && !(p.tecnica ?? '').trim()) { return { ok: false, erro: 'Escolha a tecnica de gravacao cotada.' }; } if (!(p.fornecedor_id ?? '').trim()) { return { ok: false, err …"
+   },
+   {
+    "file": "src/pages/cotacao/cotacaoComercial.ts",
+    "name": "totalDaProposta",
+    "params": "p: Pick<NovaProposta, 'quantidade' | 'valor_unitario' | 'valor_frete'>",
+    "body": "const total = p.valor_unitario * p.quantidade + (p.valor_frete || 0); return Math.round(total * 100) / 100;"
    },
    {
     "file": "src/pages/cotacao/cotacaoHelpers.ts",
@@ -102526,6 +102755,78 @@
     "name": "traduz a FK de pedido (23503) e ignora outros erros"
    },
    {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "validarNovaProposta"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "aceita comercial completo"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "exige descricao no comercial"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "exige tecnica na gravacao e nao exige descricao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "recusa tipo de solicitacao de material e numeros invalidos"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "totalDaProposta"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "multiplica pelo numero de pecas e soma o frete"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "arredonda centavos sem sobra de float"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "chaveDaProposta"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "agrupa comercial pelo produto e gravacao pela tecnica"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "ignora material e item sem chave"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "normaliza caixa e espacos"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "agruparPropostas"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "devolve os dois rankings por item, como o criterio do RB-040 pede"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "separa comercial de gravacao e agrupa gravacao por tecnica"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "descarta proposta sem preco e material de solicitacao"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "sem prazo informado fica fora do ranking de rapidez, mas nao do de preco"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+    "name": "resumo traz quantidade, menor e media"
+   },
+   {
     "file": "src/pages/cotacao/__tests__/cotacaoComparadores.test.ts",
     "name": "fetchRegisteredQuotes"
    },
@@ -117037,7 +117338,7 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261113122616_compra_completa_scores_e_status.sql",
+    "src": "supabase/rollbacks/20261229120000_revert_rb040_cotacao_comercial_gravacao.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_min_total NUMERIC; v_max_total NUMERIC; v_min_prazo NUMERIC; v_max_prazo NUMERIC; v_weights_preco NUMERIC := 0.6; v_weights_prazo NUMERIC := 0.2; v_weights_qualidade NUMERIC := 0.2; BEGIN SELECT MIN(x.valor_total), MAX(x.valor_total), MIN(x.prazo_entrega), MAX(x.prazo_entrega) INTO v_min_total, v_max_total, v_min_prazo, v_max_prazo FROM ( SELECT c.valor_total, c.prazo_entrega::numeric AS prazo_entrega FROM public.cotacoes c WHERE c.solicitacao_id = NEW.solicitacao_id AND c.id IS DISTINCT FROM NEW.id UNION ALL SELECT NEW.valor_total, NEW.prazo_entrega::numeric ) x; NEW.score_preco := CASE WHEN NEW.valor_total IS NULL THEN NULL WHEN v_max_total = v_min_total THEN 100 ELSE ROUND((1 - …",
@@ -125278,6 +125579,17 @@
       "escreve:src/pages/fornecedores/fornecedorHelpers.ts",
       "escreve:src/types/legacyTypes.ts"
      ],
+     "comercial": [
+      "compara:src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+      "compara:src/pages/cotacao/CotacoesComerciais.tsx",
+      "compara:src/pages/cotacao/cotacaoComercial.ts",
+      "compara:supabase/functions/sincronizar-cadastros-singu/contatos.ts",
+      "escreve:src/pages/cotacao/CotacoesComerciais.tsx"
+     ],
+     "servico_gravacao": [
+      "compara:src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+      "compara:src/pages/cotacao/cotacaoComercial.ts"
+     ],
      "interno": [
       "compara:src/features/layout/components/RealNotificationCenter.tsx",
       "compara:src/features/layout/destinoNotificacao.ts",
@@ -125367,9 +125679,6 @@
      ],
      "string": [
       "compara:supabase/functions/eventos-inbox/roteador.ts"
-     ],
-     "comercial": [
-      "compara:supabase/functions/sincronizar-cadastros-singu/contatos.ts"
      ],
      "corporativo": [
       "compara:supabase/functions/sincronizar-cadastros-singu/contatos.ts"
@@ -139344,6 +139653,10 @@
    {
     "guard": "ProtectedRoute",
     "file": "src/routes/AppRoutes.tsx"
+   },
+   {
+    "guard": "ProtectedRoute",
+    "file": "src/routes/AppRoutes.tsx"
    }
   ],
   "protected_routes": [
@@ -139570,6 +139883,13 @@
    },
    {
     "path": "/cotacao/:id",
+    "component": "ModuleErrorBoundary",
+    "guard": "ProtectedRoute",
+    "roles": [],
+    "file": "src/routes/AppRoutes.tsx"
+   },
+   {
+    "path": "/cotacao/comercial",
     "component": "ModuleErrorBoundary",
     "guard": "ProtectedRoute",
     "roles": [],
@@ -155592,7 +155912,7 @@
   },
   "src/features/cotacoes/index.ts": {
    "path": "src/features/cotacoes/index.ts",
-   "lines": 3
+   "lines": 4
   },
   "src/features/cotacoes/hooks/useCotacoes.ts": {
    "path": "src/features/cotacoes/hooks/useCotacoes.ts",
@@ -155777,6 +156097,80 @@
    },
    "hooks": [
     "useCotacoesComPedido"
+   ]
+  },
+  "src/features/cotacoes/hooks/useCotacoesComerciais.ts": {
+   "path": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+   "lines": 185,
+   "exports": [
+    "type CotacaoComercial",
+    "const TIPOS_COMERCIAIS_DB",
+    "type TipoCotacaoComercialDB",
+    "interface CreateCotacaoComercialInput",
+    "function colunaComercialAusente",
+    "function useCotacoesComerciais"
+   ],
+   "tables": [
+    {
+     "table": "cotacoes",
+     "op": "select"
+    },
+    {
+     "table": "cotacoes",
+     "op": "insert,select"
+    },
+    {
+     "table": "cotacoes",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "cotacoes": [
+     "id",
+     "organization_id",
+     "tipo"
+    ]
+   },
+   "rpc": [
+    "generate_sequential_number"
+   ],
+   "errors": [
+    "Cotação comercial indisponível: a atualização do banco (RB-040) ainda não foi aplicada.",
+    "Erro ao excluir: ",
+    "Erro ao salvar cotação: ",
+    "Nada foi excluído: cotação inexistente ou sem permissão.",
+    "Você precisa estar logado em uma organização"
+   ],
+   "enums": [
+    {
+     "name": "TIPOS_COMERCIAIS_DB",
+     "values": "'comercial', 'servico_gravacao'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "servico_gravacao",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useCotacoesComerciais"
    ]
   },
   "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx": {
@@ -163979,7 +164373,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12329,
+   "lines": 12335,
    "exports": [
     "type Json",
     "type Database",
@@ -171890,7 +172284,7 @@
   },
   "src/pages/cotacao/Cotacao.tsx": {
    "path": "src/pages/cotacao/Cotacao.tsx",
-   "lines": 1015,
+   "lines": 1030,
    "exports": [
     "interface ResumoFollowUpCotacao",
     "function resumoFollowUpDaCotacao"
@@ -171899,6 +172293,7 @@
     "cotacao-followup-request"
    ],
    "navigates": [
+    "/cotacao/comercial",
     "/cotacao?id=",
     "/solicitacoes"
    ],
@@ -171931,6 +172326,51 @@
     "invoke("
    ]
   },
+  "src/pages/cotacao/CotacoesComerciais.tsx": {
+   "path": "src/pages/cotacao/CotacoesComerciais.tsx",
+   "lines": 419,
+   "exports": [
+    "function CotacoesComerciais"
+   ],
+   "navigates": [
+    "/cotacao"
+   ],
+   "html_constraints": [
+    {
+     "field": "cc-validade",
+     "rules": "type=date"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "compara"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "paraRanking",
+     "params": "c: CotacaoComercial",
+     "body": "return { id: c.id, fornecedor: nomeDoFornecedor(c), tipo: c.tipo, descricao_item: c.descricao_item, tecnica: c.tecnica_gravacao, valor_total: Number(c.valor_total) || 0, prazo_entrega: Number(c.prazo_entrega) || 0, condicao_pagamento: c.condicao_pagamento, selecionada: c.selecionada, created_at: c.created_at, };"
+    }
+   ]
+  },
   "src/pages/cotacao/CotacoesExpiradasPanel.tsx": {
    "path": "src/pages/cotacao/CotacoesExpiradasPanel.tsx",
    "lines": 112,
@@ -171949,6 +172389,98 @@
    "lines": 112,
    "exports": [
     "function CotacoesRejeitadasPanel"
+   ]
+  },
+  "src/pages/cotacao/cotacaoComercial.ts": {
+   "path": "src/pages/cotacao/cotacaoComercial.ts",
+   "lines": 212,
+   "exports": [
+    "const TIPOS_COMERCIAIS",
+    "type TipoDeCotacaoComercial",
+    "const TECNICAS_DE_GRAVACAO",
+    "interface NovaProposta",
+    "type Validacao",
+    "function validarNovaProposta",
+    "function totalDaProposta",
+    "interface PropostaParaRanking",
+    "interface GrupoDeCotacao",
+    "function normalizarChave",
+    "function chaveDaProposta",
+    "function agruparPropostas",
+    "function resumoDoGrupo"
+   ],
+   "enums": [
+    {
+     "name": "TIPOS_COMERCIAIS",
+     "values": "'comercial', 'servico_gravacao'"
+    },
+    {
+     "name": "TECNICAS_DE_GRAVACAO",
+     "values": "'Hot Stamping', 'Silk Screen', 'Serigrafia', 'Tampografia', 'Laser', 'Gravacao a fogo', 'Bordado', 'Sublimacao', 'UV Digital', 'Transfer', 'DTF', 'Plotter de recorte', 'Vinil adesivo', 'Alto relevo', 'Baixo relevo', 'Deboss', 'Emboss', 'Costura', 'Laminacao', 'Verniz localizado', 'Estampagem digital …"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "servico_gravacao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "servico_gravacao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "servico_gravacao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "servico_gravacao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "comercial",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "servico_gravacao",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Menor total; empate desempata pelo prazo mais curto. */",
+    "Menor prazo (> 0); empate desempata pelo menor total. Sem prazo, fica fora. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "validarNovaProposta",
+     "params": "p: Partial<NovaProposta>",
+     "body": "if (p.tipo !== 'comercial' && p.tipo !== 'servico_gravacao') { return { ok: false, erro: 'Escolha o tipo da cotacao: comercial ou gravacao.' }; } if (p.tipo === 'comercial' && !(p.descricao_item ?? '').trim()) { return { ok: false, erro: 'Diga qual produto esta sendo cotado (fora do catalogo).' }; } if (p.tipo === 'servico_gravacao' && !(p.tecnica ?? '').trim()) { return { ok: false, erro: 'Escolha a tecnica de gravacao cotada.' }; } if (!(p.fornecedor_id ?? '').trim()) { return { ok: false, err …"
+    },
+    {
+     "name": "totalDaProposta",
+     "params": "p: Pick<NovaProposta, 'quantidade' | 'valor_unitario' | 'valor_frete'>",
+     "body": "const total = p.valor_unitario * p.quantidade + (p.valor_frete || 0); return Math.round(total * 100) / 100;"
+    }
    ]
   },
   "src/pages/cotacao/cotacaoHelpers.ts": {
@@ -172225,6 +172757,31 @@
     "lista vazia de pedidos nao bloqueia",
     "mensagemExclusaoCotacaoComPedido",
     "traduz a FK de pedido (23503) e ignora outros erros"
+   ]
+  },
+  "src/pages/cotacao/__tests__/cotacaoComercial.test.ts": {
+   "path": "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+   "lines": 128,
+   "is_test": true,
+   "tests": [
+    "validarNovaProposta",
+    "aceita comercial completo",
+    "exige descricao no comercial",
+    "exige tecnica na gravacao e nao exige descricao",
+    "recusa tipo de solicitacao de material e numeros invalidos",
+    "totalDaProposta",
+    "multiplica pelo numero de pecas e soma o frete",
+    "arredonda centavos sem sobra de float",
+    "chaveDaProposta",
+    "agrupa comercial pelo produto e gravacao pela tecnica",
+    "ignora material e item sem chave",
+    "normaliza caixa e espacos",
+    "agruparPropostas",
+    "devolve os dois rankings por item, como o criterio do RB-040 pede",
+    "separa comercial de gravacao e agrupa gravacao por tecnica",
+    "descarta proposta sem preco e material de solicitacao",
+    "sem prazo informado fica fora do ranking de rapidez, mas nao do de preco",
+    "resumo traz quantidade, menor e media"
    ]
   },
   "src/pages/cotacao/__tests__/cotacaoComparadores.test.ts": {
@@ -177830,7 +178387,7 @@
   },
   "src/routes/AppRoutes.tsx": {
    "path": "src/routes/AppRoutes.tsx",
-   "lines": 213,
+   "lines": 215,
    "exports": [
     "const AnimatedRoutes"
    ],
@@ -177848,6 +178405,12 @@
      "path": "/compras",
      "component": "ModuleErrorBoundary",
      "guard": "",
+     "roles": []
+    },
+    {
+     "path": "/cotacao/comercial",
+     "component": "ModuleErrorBoundary",
+     "guard": "ProtectedRoute",
      "roles": []
     },
     {
@@ -178215,6 +178778,7 @@
     }
    ],
    "guards": [
+    "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
     "ProtectedRoute",
@@ -190348,6 +190912,10 @@
     "coordinator"
    ]
   },
+  "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql": {
+   "path": "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql",
+   "lines": 126
+  },
   "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql": {
    "path": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
    "lines": 71
@@ -191032,6 +191600,10 @@
     "coordinator"
    ]
   },
+  "supabase/rollbacks/20261229120000_revert_rb040_cotacao_comercial_gravacao.sql": {
+   "path": "supabase/rollbacks/20261229120000_revert_rb040_cotacao_comercial_gravacao.sql",
+   "lines": 74
+  },
   "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql": {
    "path": "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
    "lines": 37
@@ -191517,10 +192089,29 @@
   }
  },
  "git": {
-  "sha": "5ca98b96c025198371bfe35770095138d0d35380",
+  "sha": "544bac5fe6bc99288652bdf6cdd9bc9ebc08a4b3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "544bac5",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)",
+    "files": [
+     "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+     "src/features/cotacoes/index.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/cotacao/Cotacao.tsx",
+     "src/pages/cotacao/CotacoesComerciais.tsx",
+     "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
+     "src/pages/cotacao/cotacaoComercial.ts",
+     "src/routes/AppRoutes.tsx",
+     "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20261229120000_revert_rb040_cotacao_comercial_gravacao.sql"
+    ]
+   },
    {
     "sha": "5ca98b9",
     "date": "2026-12-22",
@@ -192125,23 +192716,12 @@
      "supabase/functions/process-invoice-idp/index.ts",
      "supabase/functions/process-solicitacao-neural/index.ts"
     ]
-   },
-   {
-    "sha": "c293259",
-    "date": "2026-12-21",
-    "author": "github-actions[bot]",
-    "subject": "chore: inventario do estado real [auto] (#1308)",
-    "files": [
-     "inventario/estado/banco.json",
-     "inventario/estado/edges.json",
-     "inventario/estado/rotas.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    8
+    9
    ],
    [
     "bun.lock",
@@ -192156,6 +192736,10 @@
     5
    ],
    [
+    "src/integrations/supabase/types.ts",
+    4
+   ],
+   [
     "supabase/tests/sql/e076_tarefas_compras.sh",
     3
    ],
@@ -192164,8 +192748,12 @@
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
+    "src/pages/cotacao/Cotacao.tsx",
+    2
+   ],
+   [
+    "src/routes/AppRoutes.tsx",
+    2
    ],
    [
     "src/components/pedidos/LiberarColetaDialog.tsx",
@@ -192209,14 +192797,6 @@
    ],
    [
     "supabase/tests/sql/e076_tarefas_compras.stub.sql",
-    2
-   ],
-   [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    2
-   ],
-   [
-    "supabase/functions/receive-os-sync/create-solicitacao.ts",
     2
    ]
   ]
