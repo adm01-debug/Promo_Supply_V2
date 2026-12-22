@@ -1369,20 +1369,12 @@ begin
     return new;
   end if;
   v_agora := now() at time zone c_fuso;
-  -- So na prova (e076): o relogio empurrado para depois das 18:00, para o CI nao
-  -- depender da hora em que roda. Fora da prova a configuracao nao existe.
-  if coalesce(current_setting('supplyprova.r17_adiado', true), '') = 'sim' then
-    v_agora := v_agora::date + time '18:30';
+  v_dia := v_agora::date;
+  -- Depois das 18:00 o expediente ja acabou: o relogio comeca no proximo dia util.
+  if v_agora::time > time '18:00' then
+    v_dia := v_dia + 1;
   end if;
-  -- O prazo e' o fim do expediente do mesmo dia util (R-17 usa 0). Depois das
-  -- 18:00 o expediente ja acabou: o relogio comeca no proximo dia util.
-  -- A soma de dias e' exclusiva (n = 0 devolve o proprio dia), entao nao ha
-  -- "+1" aqui: somar um dia e depois pedir o proximo dia util pulava dois.
-  v_dia := public.tarefas_proximo_dia_util(v_agora::date, null);
-  if v_dia = v_agora::date and v_agora::time > time '18:00' then
-    v_dia := public.tarefas_somar_dias_uteis(v_dia, 1, null::date[]);
-  end if;
-  v_limite := public.tarefas_somar_dias_uteis(v_dia, v_dias, null::date[]);
+  v_limite := public.tarefas_somar_dias_uteis(public.tarefas_proximo_dia_util(v_dia, null), v_dias, null::date[]);
   new.prazo := (v_limite + time '18:00') at time zone c_fuso;
   return new;
 end;
