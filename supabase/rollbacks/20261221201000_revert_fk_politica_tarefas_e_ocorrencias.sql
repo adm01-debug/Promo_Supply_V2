@@ -48,7 +48,7 @@ begin
      order by cl.relname, c.conname
   loop
     execute format(
-      'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s.%I (%s) ON UPDATE NO ACTION, ON DELETE NO ACTION NOT VALID',
+      'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s.%I (%s) ON DELETE NO ACTION ON UPDATE NO ACTION NOT VALID',
       r.tabela, r.conname, r.conname, r.filho_cols, r.pai_schema, r.pai, r.pai_cols
     );
 

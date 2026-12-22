@@ -2184,6 +2184,10 @@
       "sha256": "6ac8ff154cd3b032d7791f81f2948ef4bb2b0c7e9723e07b93231a25ba9a5d88"
     },
     {
+      "arquivo": "20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
+      "sha256": "ed3c95414e45a594cd5db81e88ab79237664ac47f463f270dbd8278cb8e1e77b"
+    },
+    {
       "arquivo": "20261221213000_compra_emitida_pela_outbox_do_kit.sql",
       "sha256": "971cc963b024f59a2a904d8fe01fe9de24b570099d41b37ca5746fee4c5d7c05"
     },
