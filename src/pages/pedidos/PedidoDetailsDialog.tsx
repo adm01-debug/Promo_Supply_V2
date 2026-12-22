@@ -32,6 +32,7 @@ import { resolveStoredFileUrl } from "@/lib/storageFiles";
 import { OrderPreviewModal } from "@/components/compras/OrderPreviewModal";
 import { NovaDevolucaoModal } from "@/pages/devolucoes/DevolucoesModals";
 import { PedirPagamentoBotao } from "@/components/pedidos/SolicitarPagamentoDialog";
+import { LiberarColetaBotao } from "@/components/pedidos/LiberarColetaDialog";
 import { ComprovantesPagamentoPedido } from "@/components/pedidos/ComprovantesPagamentoPedido";
 import { TriagemRecebimentoCard } from "@/components/pedidos/TriagemRecebimentoCard";
 import { OcorrenciasFornecedorPedido } from "@/components/pedidos/OcorrenciasFornecedorPedido";
@@ -820,6 +821,8 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
            <Button variant="ghost" onClick={() => onOpenChange(false)} className="rounded-xl font-black text-[10px] uppercase tracking-widest text-zinc-500 hover:text-white hover:bg-white/5">FECHAR BRIEFING</Button>
            {/* RB-008: Compras pede o pagamento; o Financeiro aprova e paga. */}
            <PedirPagamentoBotao pedido={pedido} />
+           {/* RB-083: Compras libera a coleta; o Loggi planeja. */}
+           <LiberarColetaBotao pedido={pedido} />
            <Button onClick={() => setShowRedespachoModal(true)} className="rounded-xl px-8 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none font-black text-[10px] uppercase tracking-widest shadow-lg shadow-violet-500/20">AUTORIZAR REDESPACHO</Button>
         </div>
       </DialogContent>

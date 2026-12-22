@@ -2184,16 +2184,36 @@
       "sha256": "6ac8ff154cd3b032d7791f81f2948ef4bb2b0c7e9723e07b93231a25ba9a5d88"
     },
     {
+      "arquivo": "20261221200500_trigger_updated_at_stale_alert_tolerancia.sql",
+      "sha256": "a2326c89b1b9811ee4498241b75a2f7e6f0e4764a72f909d72e4107e7e1e6a0c"
+    },
+    {
+      "arquivo": "20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
+      "sha256": "ed3c95414e45a594cd5db81e88ab79237664ac47f463f270dbd8278cb8e1e77b"
+    },
+    {
       "arquivo": "20261221213000_compra_emitida_pela_outbox_do_kit.sql",
       "sha256": "971cc963b024f59a2a904d8fe01fe9de24b570099d41b37ca5746fee4c5d7c05"
+    },
+    {
+      "arquivo": "20261221224500_compra_coleta_autorizada.sql",
+      "sha256": "2ca32eadff60e8a22d991a8bbcb2b83a23c2b88cdccf92ee37c7a1ff68f7b023"
     },
     {
       "arquivo": "20261222120000_promo_tarefas_supply_compras.sql",
       "sha256": "9b69e97f1c759854a24b7dbf1dba378087ed515d309560a56272741263839ada"
     },
     {
+      "arquivo": "20261227090000_promo_eventos_01930.sql",
+      "sha256": "ddcd05950fc8dbc14ccefc55adc7c62a7c42c2e8f8963dd85a502b2b61997859"
+    },
+    {
       "arquivo": "20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
       "sha256": "dd10e0a4bc36274ed122737b970c701849aa14b5303bbde7eef6d33bde31920f"
+    },
+    {
+      "arquivo": "20261228130000_trava_coleta_externa.sql",
+      "sha256": "a6f15fb76557ffe984626c90a0dc352b0e2370bedee4597c857fd5cfbe366b59"
     },
     {
       "arquivo": "20261230120000_r17_prazo_fim_do_expediente.sql",

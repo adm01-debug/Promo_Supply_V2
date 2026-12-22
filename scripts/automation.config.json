@@ -129,6 +129,23 @@
       "reason": "DEC-01/RB-008: cópia do promo-tarefas (vendor-sync); confere o hash do .promo-tarefas.lock. Coberto no CI por src/test/vendor/promo-tarefas-lock.test.ts (vitest). O dispatcher não executa esta operação."
     },
     {
+      "id": "promo-tarefas-check-migrations",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-migrations.mjs",
+        "--ledger",
+        "supabase/migrations/ledger.json"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "DEC-01/RB-008: copy of promo-tarefas (vendor-sync 0.19.30) that closes the ledger; it is the ledger tool the kit ships and is not a CI gate in this repo. The dispatcher does not run this operation."
+    },
+    {
       "id": "legacy-cac78e0a4578fcbb",
       "kind": "legacy",
       "files": [
