@@ -1,4 +1,4 @@
-﻿-- E076 -- Promo Supply V2 adota o promo-tarefas (quadro Compras) e o kit de eventos
+-- E076 -- Promo Supply V2 adota o promo-tarefas (quadro Compras) e o kit de eventos
 -- =============================================================================
 -- RB-025 (adotar o promo-tarefas no Supply, quadro Compras) + RB-078 (regras R-16,
 -- R-17 e R-22) + R-02 (comprovante ao fornecedor). Anexo TAREFAS-KANBAN-CALENDARIO.md
@@ -69,11 +69,11 @@
 --   (j) `pedido.criado` e `os.fechada` nao tem produtor no Supply: vem do
 --       Champions e do Design pelo encanamento de eventos. As regras R-16 e R-17
 --       ficam armadas; o evento precisa ser publicado pelos donos.
---   (k) `compra.emitida` continua saindo pela integration_outbox legada (Estoki)
---       e agora TAMBEM sai pelo barramento (eventos_publicar, chave 'compra:{oc}').
---       Dupla entrega e segura: o receptor do Estoki
---       (lote_previsto_de_compra_emitida) usa advisory lock por OC e
---       ON CONFLICT DO NOTHING.
+--   (k) `compra.emitida` nao muda aqui: sai so pela outbox do kit desde a
+--       20261221213000, com o endereco de coleta que o Loggi exige.
+--   (l) o destino `loggi` ganha o tipo compra.coleta_autorizada, mas `ativo` fica
+--       como esta em producao (false): ligar o Loggi depende da chave nos dois
+--       lados e e decisao separada (20261221213000).
 -- =============================================================================
 
 -- -----------------------------------------------------------------------------
@@ -120,7 +120,7 @@ $do$;
 --   * eventos_publicar de 6 argumentos (versao); a de 5 sai antes, senao toda
 --     chamada de 5 argumentos fica ambigua;
 --   * eventos_republicar_sem_destino, eventos_cron_valido, eventos_segredo_destino.
--- Quem publica (publicar_compra_emitida abaixo) passa a usar a janela de versao.
+-- Quem publica (publicar_compra_emitida, da 20261221213000) cai na versao padrao 1.
 
 -- =============================================================================
 -- promo-tarefas — kit de EVENTOS, migration-MODELO (RB-004 · Parte 7 §3)
@@ -672,7 +672,8 @@ grant execute on function public.eventos_segredo_destino(text) to service_role;
 --     definição, então o número repete em todas as linhas de propósito.
 --     `idade_minutos` é a idade da mensagem mais velha ainda por entregar.
 -- -----------------------------------------------------------------------------
-create or replace view public.evento_fila_saude as
+-- security_invoker: sem ele o `or replace` desfaz a 20261220090000 e reabre o lint.
+create or replace view public.evento_fila_saude with (security_invoker = on) as
 select d.nome                                                           as destino,
        d.ativo,
        count(*) filter (where e.status = 'pendente')                    as pendentes,
@@ -1611,185 +1612,9 @@ revoke all on function public.promo_tarefas_agenda_saude() from public, anon, au
 grant execute on function public.promo_tarefas_agenda_saude() to service_role;
 
 -- -----------------------------------------------------------------------------
--- 9. compra.emitida passa a sair tambem pelo kit (chave 'compra:{oc}')
+-- 9. compra.emitida: nada aqui. Quem publica e a 20261221213000 (outbox do kit),
+--    ja aplicada em producao; recriar a funcao aqui devolveria a versao antiga.
 -- -----------------------------------------------------------------------------
--- Funcao real do Supply com dois acrescimos: monta v_ids/v_dados uma vez e,
--- depois da integration_outbox legada (Estoki), publica pelo barramento do kit
--- com a chave de negocio 'compra:{oc}'. O receptor do Estoki e idempotente
--- (advisory lock por OC + ON CONFLICT DO NOTHING), entao a dupla entrega e
--- segura. Guarda de versao: so publica se eventos_publicar de 6 argumentos existe.
-
-CREATE OR REPLACE FUNCTION public.publicar_compra_emitida()
- RETURNS trigger
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-DECLARE
-  c_tipo    constant text := 'compra.emitida';
-  c_emis    constant text[] := ARRAY['enviado', 'em_transito']::text[];
-  v_chave   text := 'compra.emitida:' || NEW.id::text;
-  v_sol     record;
-  v_cot     record;
-  v_singu   text;
-  v_itens   jsonb;
-  v_ids     jsonb;
-  v_dados   jsonb;
-  v_faltam  text[] := '{}';
-  v_motivo  text;
-BEGIN
-  IF NOT (NEW.status = ANY (c_emis)) THEN
-    RETURN NEW;
-  END IF;
-  -- Em UPDATE so publica na transicao de emissao; status que nao mudou nao e'
-  -- emissao nova.
-  IF TG_OP = 'UPDATE' AND NEW.status IS NOT DISTINCT FROM OLD.status THEN
-    RETURN NEW;
-  END IF;
-
-  -- Ja publicado (ex.: OC que voltou e foi emitida de novo): nada novo.
-  IF EXISTS (SELECT 1 FROM public.integration_outbox o
-              WHERE o.payload ->> 'idempotency_key' = v_chave) THEN
-    RETURN NEW;
-  END IF;
-
-  -- Falha aqui nunca bloqueia a OC: vira rastro em evento_publicacao_falha.
-  BEGIN
-    SELECT s.origem_sistema, s.champions_pedido_id, s.champions_item_id, s.quantidade,
-           s.produto_id, s.produto_sku
-      INTO v_sol
-      FROM public.solicitacoes s
-     WHERE s.id = NEW.solicitacao_id;
-
-    SELECT f.singu_company_id::text INTO v_singu
-      FROM public.fornecedores f WHERE f.id = NEW.fornecedor_id;
-
-    IF v_sol.champions_pedido_id IS NULL THEN v_faltam := v_faltam || 'champions_pedido_id'::text; END IF;
-    IF v_sol.champions_item_id IS NULL THEN v_faltam := v_faltam || 'itens.champions_item_id'::text; END IF;
-    IF v_singu IS NULL THEN v_faltam := v_faltam || 'singu_fornecedor_id'::text; END IF;
-    IF NULLIF(btrim(NEW.numero), '') IS NULL THEN v_faltam := v_faltam || 'numero'::text; END IF;
-    IF NEW.valor_total IS NULL THEN v_faltam := v_faltam || 'valor_total'::text; END IF;
-    IF NEW.data_previsao IS NULL THEN v_faltam := v_faltam || 'previsao_chegada'::text; END IF;
-
-    IF array_length(v_faltam, 1) IS NULL THEN
-      -- Itens da OC; cada um leva o pedido e o item do Champions de origem (N2)
-      -- e o SKU do produto, unica chave que o Estoki usa para achar o item.
-      SELECT jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
-               'champions_pedido_id', v_sol.champions_pedido_id::text,
-               'champions_item_id', v_sol.champions_item_id::text,
-               'supply_pedido_item_id', i.id::text,
-               'descricao', i.descricao,
-               'quantidade', i.quantidade,
-               'unidade', i.unidade,
-               'valor_unitario', i.valor_unitario,
-               'sku', p.codigo
-             )) ORDER BY i.created_at, i.id)
-        INTO v_itens
-        FROM public.pedido_itens i
-        LEFT JOIN public.produtos p ON p.id = i.produto_id
-       WHERE i.pedido_id = NEW.id;
-
-      -- OC sem linha em pedido_itens (a maioria hoje): a quantidade comprada
-      -- e' a da cotacao vencedora, ou a da solicitacao.
-      IF v_itens IS NULL THEN
-        SELECT c.quantidade, c.valor_unitario INTO v_cot
-          FROM public.cotacoes c WHERE c.id = NEW.cotacao_id;
-        IF COALESCE(v_cot.quantidade, v_sol.quantidade) IS NOT NULL THEN
-          v_itens := jsonb_build_array(jsonb_strip_nulls(jsonb_build_object(
-            'champions_pedido_id', v_sol.champions_pedido_id::text,
-            'champions_item_id', v_sol.champions_item_id::text,
-            'quantidade', COALESCE(v_cot.quantidade, v_sol.quantidade),
-            'valor_unitario', v_cot.valor_unitario,
-            'sku', COALESCE(NULLIF(btrim(v_sol.produto_sku), ''),
-                            (SELECT p.codigo FROM public.produtos p WHERE p.id = v_sol.produto_id))
-          )));
-        END IF;
-      END IF;
-
-      IF v_itens IS NULL OR EXISTS (SELECT 1 FROM jsonb_array_elements(v_itens) e
-                                     WHERE NOT (e.value ? 'quantidade')) THEN
-        v_faltam := v_faltam || 'itens.quantidade'::text;
-      END IF;
-      -- Sem SKU o Estoki recusaria o lote inteiro: fica aqui como dado faltando.
-      IF v_itens IS NOT NULL AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements(v_itens) e
-                                              WHERE e.value ? 'sku') THEN
-        v_faltam := v_faltam || 'itens.sku'::text;
-      END IF;
-    END IF;
-
-    IF array_length(v_faltam, 1) IS NOT NULL THEN
-      v_motivo := 'contrato_incompleto:' || array_to_string(v_faltam, ',');
-      INSERT INTO public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo)
-      VALUES (c_tipo, v_chave, 'supply', v_motivo);
-      INSERT INTO public.system_alerts (tenant_id, alert_type, severity, title, description, source, metadata)
-      VALUES (NEW.tenant_id, 'compra_emitida_nao_publicada', 'MEDIUM',
-              'OC ' || COALESCE(NEW.numero, NEW.id::text) || ' sem compra.emitida',
-              'A OC foi emitida e o evento nao saiu: ' || v_motivo ||
-              '. O Estoki nao recebe lote previsto ate o dado ser completado.',
-              'publicar_compra_emitida',
-              jsonb_build_object('pedido_id', NEW.id, 'numero', NEW.numero,
-                                 'solicitacao_id', NEW.solicitacao_id, 'motivo', v_motivo));
-      RETURN NEW;
-    END IF;
-
-    v_ids := jsonb_strip_nulls(jsonb_build_object(
-      'supply_pedido_compra_id', NEW.id::text,
-      'champions_pedido_id', v_sol.champions_pedido_id::text,
-      'champions_item_id', v_sol.champions_item_id::text,
-      'singu_fornecedor_id', v_singu
-    ));
-    v_dados := jsonb_strip_nulls(jsonb_build_object(
-      'numero', NEW.numero,
-      'valor_total', NEW.valor_total,
-      -- data_previsao e' data local (Brasil): meia-noite de Sao Paulo.
-      'previsao_chegada', to_jsonb(NEW.data_previsao::timestamp AT TIME ZONE 'America/Sao_Paulo'),
-      'moeda', COALESCE(NULLIF(btrim(NEW.moeda), ''), NULLIF(btrim(NEW.currency), '')),
-      'itens', v_itens
-    ));
-
-    INSERT INTO public.integration_outbox (tenant_id, target, endpoint, payload)
-    VALUES (
-      NEW.tenant_id,
-      'estoki',
-      'https://ookjbflsnoefnsixrspc.supabase.co/functions/v1/eventos-inbox',
-      jsonb_build_object(
-        'evento_id', gen_random_uuid(),
-        'tipo', c_tipo,
-        'versao', 1,
-        'origem', 'supply',
-        'ocorrido_em', now(),
-        'idempotency_key', v_chave,
-        'ids', v_ids,
-        'dados', v_dados
-      )
-    )
-    ON CONFLICT ((payload ->> 'idempotency_key')) WHERE payload ? 'idempotency_key' DO NOTHING;
-
-    -- E076: o mesmo fato sai pelo barramento do kit (outbox + outbox_entregas),
-    -- chave de negocio 'compra:{oc}'. O receptor do Estoki e idempotente
-    -- (advisory lock por OC + ON CONFLICT DO NOTHING), entao a via legada acima
-    -- pode coexistir. Guarda de versao: sem a de 6 argumentos, nao publica.
-    IF to_regprocedure('public.eventos_publicar(text,text,jsonb,jsonb,text,integer)') IS NOT NULL THEN
-      PERFORM public.eventos_publicar(
-        p_tipo => c_tipo,
-        p_origem => 'supply',
-        p_dados => v_dados,
-        p_ids => v_ids,
-        p_chave_unica => 'compra:' || NEW.id::text,
-        p_versao => 1);
-    END IF;
-  EXCEPTION WHEN OTHERS THEN
-    -- Erro de verdade (banco, extensao, dado corrompido): nao fingir sucesso. O
-    -- motivo legivel so chega a quem chamou se a transacao sobreviver; por isso
-    -- o RAISE carrega o texto do erro original.
-    RAISE WARNING 'compra.emitida falhou para a OC %: %', NEW.numero, SQLERRM;
-    RAISE;
-  END;
-
-  RETURN NEW;
-END;
-$function$;
-
 
 -- -----------------------------------------------------------------------------
 -- 10. Liberacao da coleta: publica compra.coleta_autorizada (Supply -> Loggi)
@@ -1894,12 +1719,9 @@ comment on function public.supply_autorizar_coleta(uuid, timestamptz, date, text
 -- a esta — nao se publica para destino que ainda nao existe.
 insert into public.evento_destinos (nome, url, tipos, segredo_env, ativo)
 values ('loggi', 'https://jvfhclubfpxrtrrazrgr.supabase.co/functions/v1/eventos-inbox',
-        array['compra.coleta_autorizada']::text[], 'PROMO_EVENTOS_LOGGI', true)
+        array['compra.coleta_autorizada']::text[], 'PROMO_EVENTOS_LOGGI', false)
 on conflict (nome) do update
-  set url = excluded.url,
-      segredo_env = excluded.segredo_env,
-      ativo = true,
-      tipos = (select array_agg(distinct x order by x)
+  set tipos = (select array_agg(distinct x order by x)
                  from unnest(public.evento_destinos.tipos || excluded.tipos) as x);
 
 -- Estoki: mantem o cadastro existente e so garante o tipo compra.emitida.
@@ -1956,7 +1778,7 @@ begin
   if to_regclass('public.evento_fila_saude') is null then
     raise exception 'ERRO view_fila_saude_ausente';
   end if;
-  if not exists (select 1 from public.evento_destinos where nome = 'loggi' and ativo and 'compra.coleta_autorizada' = any(tipos)) then
+  if not exists (select 1 from public.evento_destinos where nome = 'loggi' and 'compra.coleta_autorizada' = any(tipos)) then
     raise exception 'ERRO destino_loggi_ausente';
   end if;
   if not exists (select 1 from public.evento_destinos where nome = 'estoki' and 'compra.emitida' = any(tipos)) then
