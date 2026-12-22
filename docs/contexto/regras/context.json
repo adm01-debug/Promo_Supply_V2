@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a2e53ba9531520a419501f49f6e8fa23b058b085",
+  "sha": "56293eb680a8f28d9c43ca6dcabf0874f952955b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-22 18:41 UTC",
+  "generated_at": "2026-12-22 18:51 UTC",
   "files_total": 2468,
   "code_files": 2250,
   "code_lines": 370402,
@@ -189177,10 +189177,19 @@
   }
  },
  "git": {
-  "sha": "a2e53ba9531520a419501f49f6e8fa23b058b085",
+  "sha": "56293eb680a8f28d9c43ca6dcabf0874f952955b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "56293eb",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "chore(db): registra a 20261221224500 no ledger (#1334)",
+    "files": [
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "a2e53ba",
     "date": "2026-12-22",
@@ -189772,25 +189781,16 @@
     "author": "adm01-debug",
     "subject": "chore(recupera): registra os 8 commits de claude_juca07 já superados por main (#1292)",
     "files": []
-   },
-   {
-    "sha": "d14e66e",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(spot,alertas): janela por tipo no stale_alerts, upsert e sessao do spot estaveis (#1250)",
-    "files": [
-     "src/tests/spot/spotApi.test.ts",
-     "supabase/functions/_shared/spot_api.ts",
-     "supabase/functions/spot-api/index.ts",
-     "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
-     "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/ci/README.md",
     4
+   ],
+   [
+    "supabase/migrations/ledger.json",
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -189813,10 +189813,6 @@
     2
    ],
    [
-    "supabase/migrations/ledger.json",
-    2
-   ],
-   [
     "supabase/tests/sql/e076_tarefas_compras.sh",
     2
    ],
@@ -189826,14 +189822,6 @@
    ],
    [
     "supabase/tests/sql/e076_tarefas_compras.test.sql",
-    2
-   ],
-   [
-    "src/tests/spot/spotApi.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/spot-api/index.ts",
     2
    ],
    [
@@ -189867,6 +189855,14 @@
    [
     ".github/workflows/teste-diario-barramento-estoki.yml",
     2
+   ],
+   [
+    "src/components/pedidos/LiberarColetaDialog.tsx",
+    1
+   ],
+   [
+    "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx",
+    1
    ]
   ]
  }

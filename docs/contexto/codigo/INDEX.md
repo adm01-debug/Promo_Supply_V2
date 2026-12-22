@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a2e53ba9531520a419501f49f6e8fa23b058b085` (2026-12-22T15:35:53-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `56293eb680a8f28d9c43ca6dcabf0874f952955b` (2026-12-22T15:44:08-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -458,6 +458,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-22 `56293eb` chore(db): registra a 20261221224500 no ledger (#1334)
 - 2026-12-22 `a2e53ba` chore(db): sincronizar types.ts com o banco [auto] (#1333)
 - 2026-12-22 `648b993` feat(compras): comprador libera a coleta e o Loggi e o Financeiro são avisados (#1323)
 - 2026-12-22 `f5d4f3f` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1330)
@@ -472,7 +473,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `1eef060` feat(compras): grupo de producao real e quantidade a comprar no servidor (RB-069, RB-070) (#1309)
 - 2026-12-21 `452cb75` fix: erros internos das edges, retry do Singu, types.ts e hook approved() (#1315)
 - 2026-12-21 `2c31de2` chore(db): sincronizar types.ts com o banco [auto] (#1310)
-- 2026-12-21 `1820a13` feat(compras): cotacao e OC ao fornecedor pelo Zapp (RB-073) (#1314)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

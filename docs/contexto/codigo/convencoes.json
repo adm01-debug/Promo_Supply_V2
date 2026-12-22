@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): registra a 20261221224500 no ledger (#1334)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1333)",
    "feat(compras): comprador libera a coleta e o Loggi e o Financeiro são avisados (#1323)",
    "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1330)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#1319)",
-   "fix(supply): quadro Compras aplica em producao sem desfazer a 20261221213000 (#1329)"
+   "chore(db): sincronizar types.ts com o banco [auto] (#1319)"
   ]
  },
  "pr_template": null,
