@@ -30,7 +30,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| evento_inbox_erros_evento_id_fkey | FOREIGN KEY | `FOREIGN KEY (evento_id) REFERENCES evento_inbox(evento_id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| evento_inbox_erros_evento_id_fkey | FOREIGN KEY | `FOREIGN KEY (evento_id) REFERENCES evento_inbox(evento_id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | evento_inbox_erros_pkey | PRIMARY KEY | `PRIMARY KEY (evento_id)` |  |  | sim |
 
 

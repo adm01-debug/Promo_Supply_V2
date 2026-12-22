@@ -44,21 +44,21 @@
 | tarefa_robos_check1 | CHECK | `CHECK (gatilho = 'evento'::text OR quadro_id IS NOT NULL)` |  |  | sim |
 | tarefa_robos_check2 | CHECK | `CHECK (gatilho <> 'campo_mudou'::text OR (campo = ANY (ARRAY['status'::text, 'prioridade'::text, 'responsavel_id'::text, 'prazo'::text, 'etiquetas'::text, 'titulo'::text, 'descricao'::text, 'coluna_id'::text, 'motivo_espera'::text, 'resultado'::text])))` |  |  | sim |
 | tarefa_robos_check3 | CHECK | `CHECK (gatilho <> 'evento'::text OR length(btrim(COALESCE(evento, ''::text))) > 0 AND regra_id IS NOT NULL AND length(btrim(COALESCE(chave_negocio, ''::text))) > 0)` |  |  | sim |
-| tarefa_robos_coluna_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id)` | NO ACTION | NO ACTION | sim |
+| tarefa_robos_coluna_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | tarefa_robos_condicao_check | CHECK | `CHECK (tarefas_condicao_valida(condicao))` |  |  | sim |
 | tarefa_robos_gatilho_check | CHECK | `CHECK (gatilho = ANY (ARRAY['entrar_coluna'::text, 'sair_coluna'::text, 'criada'::text, 'comentario'::text, 'campo_mudou'::text, 'prazo_vencido'::text, 'evento'::text]))` |  |  | sim |
 | tarefa_robos_nome_check | CHECK | `CHECK (length(btrim(nome)) > 0)` |  |  | sim |
 | tarefa_robos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| tarefa_robos_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)` | NO ACTION | NO ACTION | sim |
-| tarefa_robos_regra_id_fkey | FOREIGN KEY | `FOREIGN KEY (regra_id) REFERENCES regras_tarefa(id)` | NO ACTION | NO ACTION | sim |
+| tarefa_robos_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| tarefa_robos_regra_id_fkey | FOREIGN KEY | `FOREIGN KEY (regra_id) REFERENCES regras_tarefa(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.tarefa_robo_execucoes | tarefa_robo_execucoes_robo_id_fkey | robo_id | NO ACTION |
-| public.tarefa_robo_versoes | tarefa_robo_versoes_robo_id_fkey | robo_id | NO ACTION |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_robo_id_fkey | robo_id | RESTRICT |
+| public.tarefa_robo_versoes | tarefa_robo_versoes_robo_id_fkey | robo_id | CASCADE |
 
 
 ## Índices

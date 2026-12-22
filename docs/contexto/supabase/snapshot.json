@@ -32805,10 +32805,10 @@
           "evento_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (evento_id) REFERENCES evento_inbox(evento_id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (evento_id) REFERENCES evento_inbox(evento_id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "evento_inbox_erros_evento_id_fkey",
-        "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "evento_id"
         ],
@@ -34799,10 +34799,10 @@
           "pedido_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE RESTRICT",
+        "definition": "FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "pedido_ocorrencias_pedido_id_fkey",
         "on_delete": "RESTRICT",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -36118,10 +36118,10 @@
           "coluna_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id)",
+        "definition": "FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "regras_tarefa_coluna_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -36222,10 +36222,10 @@
           "quadro_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)",
+        "definition": "FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "regras_tarefa_quadro_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -38836,10 +38836,10 @@
           "tarefa_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id)",
+        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_anexos_tarefa_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -38889,10 +38889,10 @@
           "tarefa_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id)",
+        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_checklist_tarefa_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -38942,10 +38942,10 @@
           "quadro_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)",
+        "definition": "FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_colunas_quadro_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39014,10 +39014,10 @@
           "tarefa_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id)",
+        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_comentarios_tarefa_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39101,10 +39101,10 @@
           "tarefa_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id)",
+        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_eventos_tarefa_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39256,10 +39256,10 @@
           "quadro_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)",
+        "definition": "FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_motivos_cancelamento_quadro_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39292,10 +39292,10 @@
           "tarefa_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id)",
+        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_papeis_vagos_tarefa_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39466,10 +39466,10 @@
           "robo_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (robo_id) REFERENCES tarefa_robos(id)",
+        "definition": "FOREIGN KEY (robo_id) REFERENCES tarefa_robos(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_robo_execucoes_robo_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39502,10 +39502,10 @@
           "tarefa_alerta_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tarefa_alerta_id) REFERENCES tarefas(id)",
+        "definition": "FOREIGN KEY (tarefa_alerta_id) REFERENCES tarefas(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_robo_execucoes_tarefa_alerta_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39521,10 +39521,10 @@
           "tarefa_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id)",
+        "definition": "FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_robo_execucoes_tarefa_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39540,10 +39540,10 @@
           "execucao_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (execucao_id) REFERENCES tarefa_robo_execucoes(id)",
+        "definition": "FOREIGN KEY (execucao_id) REFERENCES tarefa_robo_execucoes(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "tarefa_robo_passos_execucao_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39611,10 +39611,10 @@
           "robo_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (robo_id) REFERENCES tarefa_robos(id)",
+        "definition": "FOREIGN KEY (robo_id) REFERENCES tarefa_robos(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "tarefa_robo_versoes_robo_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "CASCADE",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39738,10 +39738,10 @@
           "coluna_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id)",
+        "definition": "FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_robos_coluna_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39825,10 +39825,10 @@
           "quadro_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)",
+        "definition": "FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_robos_quadro_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39844,10 +39844,10 @@
           "regra_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (regra_id) REFERENCES regras_tarefa(id)",
+        "definition": "FOREIGN KEY (regra_id) REFERENCES regras_tarefa(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefa_robos_regra_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39967,10 +39967,10 @@
           "coluna_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id)",
+        "definition": "FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefas_coluna_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -39986,10 +39986,10 @@
           "coluna_retida_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (coluna_retida_id) REFERENCES tarefa_colunas(id)",
+        "definition": "FOREIGN KEY (coluna_retida_id) REFERENCES tarefa_colunas(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefas_coluna_retida_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -40073,10 +40073,10 @@
           "quadro_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)",
+        "definition": "FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefas_quadro_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -40092,10 +40092,10 @@
           "regra_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (regra_id) REFERENCES regras_tarefa(id)",
+        "definition": "FOREIGN KEY (regra_id) REFERENCES regras_tarefa(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "tarefas_regra_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -43789,9 +43789,13 @@
             {
               "file": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261228130000_trava_coleta_externa.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -43802,7 +43806,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c514c3be2400c5fc",
+        "definition_sha": "7ce59ba65c39d52b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -45783,9 +45787,13 @@
             {
               "file": "supabase/migrations/20261227090000_promo_eventos_01930.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261228130000_trava_coleta_externa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.autorizar_coleta_pedido",
@@ -48184,7 +48192,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 110,
+          "code_total_files": 111,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -50590,9 +50598,13 @@
             {
               "file": "supabase/migrations/20261209150000_secdef_revisa_as_duas_funcoes_novas.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -50696,9 +50708,13 @@
             {
               "file": "supabase/migrations/20261214190000_scanner_fk_atualiza_e_fecha_alerta_resolvido.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.scan_fk_without_cascade"
@@ -54930,7 +54946,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 43,
+          "code_total_files": 44,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
@@ -55748,7 +55764,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 39,
+          "code_total_files": 40,
           "cron": [],
           "db": [
             "public.scan_schema_hygiene"
@@ -55800,6 +55816,7 @@
             "public.sourcing_responses.trg_sourcing_responses_set_updated_at",
             "public.spot_pedidos.trg_spot_pedidos_set_updated_at",
             "public.sso_configurations.update_sso_configurations_updated_at",
+            "public.stale_alert_tolerancia.trg_stale_alert_tolerancia_set_updated_at",
             "public.supplier_bonifications.trg_supplier_bonifications_set_updated_at",
             "public.supplier_documents.trg_supplier_documents_set_updated_at",
             "public.supplier_qualification_scores.trg_supplier_qualification_scores_set_updated_at",
@@ -71998,6 +72015,18 @@
         "version": "20261221200000"
       },
       {
+        "name": "trigger_updated_at_stale_alert_tolerancia",
+        "statements": 3,
+        "statements_sha": "f0d2a93f2b7377eb",
+        "version": "20261221200500"
+      },
+      {
+        "name": "fk_politica_tarefas_e_ocorrencias",
+        "statements": 2,
+        "statements_sha": "df69cf9b679531eb",
+        "version": "20261221201000"
+      },
+      {
         "name": "compra_emitida_pela_outbox_do_kit",
         "statements": 4,
         "statements_sha": "7bb00c1d2fc52576",
@@ -72026,6 +72055,12 @@
         "statements": 7,
         "statements_sha": "02dafb52dfbb3304",
         "version": "20261228120000"
+      },
+      {
+        "name": "trava_coleta_externa",
+        "statements": 4,
+        "statements_sha": "a592448b9fd7f064",
+        "version": "20261228130000"
       }
     ],
     "policies": [
@@ -82240,6 +82275,17 @@
         "schema": "public",
         "status": "enabled",
         "table": "sso_configurations",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_stale_alert_tolerancia_set_updated_at BEFORE UPDATE ON stale_alert_tolerancia FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "trg_stale_alert_tolerancia_set_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "stale_alert_tolerancia",
         "timing": "BEFORE"
       },
       {

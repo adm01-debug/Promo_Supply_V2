@@ -33,7 +33,7 @@
 |---|---|---|---|---|---|
 | tarefa_anexos_arquivo_check | CHECK | `CHECK (tamanho_bytes >= 1 AND tamanho_bytes <= 26214400 AND hash_sha256 ~ '^[0-9a-f]{64}$'::text AND length(btrim(COALESCE(nome, ''::text))) >= 1 AND length(btrim(COALESCE(nome, ''::text))) <= 255 AND caminho ~~ (tarefa_id::text \|\| '/%'::text)) NOT VALID` |  |  | não |
 | tarefa_anexos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| tarefa_anexos_tarefa_id_fkey | FOREIGN KEY | `FOREIGN KEY (tarefa_id) REFERENCES tarefas(id)` | NO ACTION | NO ACTION | sim |
+| tarefa_anexos_tarefa_id_fkey | FOREIGN KEY | `FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

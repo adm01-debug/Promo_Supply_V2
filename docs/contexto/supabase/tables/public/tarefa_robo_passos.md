@@ -31,7 +31,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| tarefa_robo_passos_execucao_id_fkey | FOREIGN KEY | `FOREIGN KEY (execucao_id) REFERENCES tarefa_robo_execucoes(id)` | NO ACTION | NO ACTION | sim |
+| tarefa_robo_passos_execucao_id_fkey | FOREIGN KEY | `FOREIGN KEY (execucao_id) REFERENCES tarefa_robo_execucoes(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | tarefa_robo_passos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | tarefa_robo_passos_status_check | CHECK | `CHECK (status = ANY (ARRAY['ok'::text, 'pulado'::text, 'sem_destino'::text, 'erro'::text, 'desfeito'::text]))` |  |  | sim |
 

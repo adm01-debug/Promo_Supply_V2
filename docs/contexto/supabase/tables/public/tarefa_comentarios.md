@@ -32,7 +32,7 @@
 |---|---|---|---|---|---|
 | tarefa_comentarios_autor_check | CHECK | `CHECK (autor_tipo = 'pessoa'::text AND autor_id IS NOT NULL OR autor_tipo = 'robo'::text AND robo_id IS NOT NULL)` |  |  | sim |
 | tarefa_comentarios_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| tarefa_comentarios_tarefa_id_fkey | FOREIGN KEY | `FOREIGN KEY (tarefa_id) REFERENCES tarefas(id)` | NO ACTION | NO ACTION | sim |
+| tarefa_comentarios_tarefa_id_fkey | FOREIGN KEY | `FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | tarefa_comentarios_texto_check | CHECK | `CHECK (length(btrim(texto)) > 0)` |  |  | sim |
 
 

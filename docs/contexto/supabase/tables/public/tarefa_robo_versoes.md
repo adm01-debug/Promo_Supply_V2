@@ -27,7 +27,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | tarefa_robo_versoes_pkey | PRIMARY KEY | `PRIMARY KEY (robo_id, versao)` |  |  | sim |
-| tarefa_robo_versoes_robo_id_fkey | FOREIGN KEY | `FOREIGN KEY (robo_id) REFERENCES tarefa_robos(id)` | NO ACTION | NO ACTION | sim |
+| tarefa_robo_versoes_robo_id_fkey | FOREIGN KEY | `FOREIGN KEY (robo_id) REFERENCES tarefa_robos(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 
 
 ## Índices

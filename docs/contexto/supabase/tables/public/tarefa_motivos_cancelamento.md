@@ -30,7 +30,7 @@
 |---|---|---|---|---|---|
 | tarefa_motivos_cancelamento_motivo_check | CHECK | `CHECK (length(btrim(motivo)) >= 1 AND length(btrim(motivo)) <= 80)` |  |  | sim |
 | tarefa_motivos_cancelamento_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| tarefa_motivos_cancelamento_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)` | NO ACTION | NO ACTION | sim |
+| tarefa_motivos_cancelamento_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Índices

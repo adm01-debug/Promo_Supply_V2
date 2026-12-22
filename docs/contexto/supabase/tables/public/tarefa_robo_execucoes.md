@@ -39,17 +39,17 @@
 |---|---|---|---|---|---|
 | tarefa_robo_execucoes_chave_unica_key | UNIQUE | `UNIQUE (chave_unica)` |  |  | sim |
 | tarefa_robo_execucoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| tarefa_robo_execucoes_robo_id_fkey | FOREIGN KEY | `FOREIGN KEY (robo_id) REFERENCES tarefa_robos(id)` | NO ACTION | NO ACTION | sim |
+| tarefa_robo_execucoes_robo_id_fkey | FOREIGN KEY | `FOREIGN KEY (robo_id) REFERENCES tarefa_robos(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | tarefa_robo_execucoes_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'ok'::text, 'erro'::text, 'morta'::text, 'ignorada'::text]))` |  |  | sim |
-| tarefa_robo_execucoes_tarefa_alerta_id_fkey | FOREIGN KEY | `FOREIGN KEY (tarefa_alerta_id) REFERENCES tarefas(id)` | NO ACTION | NO ACTION | sim |
-| tarefa_robo_execucoes_tarefa_id_fkey | FOREIGN KEY | `FOREIGN KEY (tarefa_id) REFERENCES tarefas(id)` | NO ACTION | NO ACTION | sim |
+| tarefa_robo_execucoes_tarefa_alerta_id_fkey | FOREIGN KEY | `FOREIGN KEY (tarefa_alerta_id) REFERENCES tarefas(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| tarefa_robo_execucoes_tarefa_id_fkey | FOREIGN KEY | `FOREIGN KEY (tarefa_id) REFERENCES tarefas(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.tarefa_robo_passos | tarefa_robo_passos_execucao_id_fkey | execucao_id | NO ACTION |
+| public.tarefa_robo_passos | tarefa_robo_passos_execucao_id_fkey | execucao_id | CASCADE |
 
 
 ## Índices

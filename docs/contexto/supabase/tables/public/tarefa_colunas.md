@@ -31,7 +31,7 @@
 |---|---|---|---|---|---|
 | tarefa_colunas_limite_cartoes_check | CHECK | `CHECK (limite_cartoes IS NULL OR limite_cartoes > 0)` |  |  | sim |
 | tarefa_colunas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| tarefa_colunas_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)` | NO ACTION | NO ACTION | sim |
+| tarefa_colunas_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | tarefa_colunas_status_check | CHECK | `CHECK (status = ANY (ARRAY['backlog'::text, 'todo'::text, 'doing'::text, 'waiting'::text, 'done'::text, 'cancelled'::text]))` |  |  | sim |
 
 
@@ -39,10 +39,10 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.regras_tarefa | regras_tarefa_coluna_id_fkey | coluna_id | NO ACTION |
-| public.tarefa_robos | tarefa_robos_coluna_id_fkey | coluna_id | NO ACTION |
-| public.tarefas | tarefas_coluna_id_fkey | coluna_id | NO ACTION |
-| public.tarefas | tarefas_coluna_retida_id_fkey | coluna_retida_id | NO ACTION |
+| public.regras_tarefa | regras_tarefa_coluna_id_fkey | coluna_id | RESTRICT |
+| public.tarefa_robos | tarefa_robos_coluna_id_fkey | coluna_id | RESTRICT |
+| public.tarefas | tarefas_coluna_id_fkey | coluna_id | RESTRICT |
+| public.tarefas | tarefas_coluna_retida_id_fkey | coluna_retida_id | RESTRICT |
 
 
 ## Índices

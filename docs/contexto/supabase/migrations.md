@@ -549,8 +549,11 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261221100000 | [promo_tarefas_modelo](migrations/20261221100000_promo_tarefas_modelo.sql) | 396 |
 | 20261221130000 | [grupo_producao_e_quantidade_compra](migrations/20261221130000_grupo_producao_e_quantidade_compra.sql) | 17 |
 | 20261221200000 | [fix_scan_stale_statistics_format](migrations/20261221200000_fix_scan_stale_statistics_format.sql) | 4 |
+| 20261221200500 | [trigger_updated_at_stale_alert_tolerancia](migrations/20261221200500_trigger_updated_at_stale_alert_tolerancia.sql) | 3 |
+| 20261221201000 | [fk_politica_tarefas_e_ocorrencias](migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql) | 2 |
 | 20261221213000 | [compra_emitida_pela_outbox_do_kit](migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql) | 4 |
 | 20261221224500 | [compra_coleta_autorizada](migrations/20261221224500_compra_coleta_autorizada.sql) | 9 |
 | 20261222120000 | [promo_tarefas_supply_compras](migrations/20261222120000_promo_tarefas_supply_compras.sql) | 114 |
 | 20261227090000 | [promo_eventos_01930](migrations/20261227090000_promo_eventos_01930.sql) | 86 |
 | 20261228120000 | [solicitacoes_vendedor_e_personalizacao](migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql) | 7 |
+| 20261228130000 | [trava_coleta_externa](migrations/20261228130000_trava_coleta_externa.sql) | 4 |

@@ -49,13 +49,13 @@
 | regras_tarefa_check | CHECK | `CHECK (conclusao <> 'por_evento'::text OR evento_conclusao IS NOT NULL)` |  |  | sim |
 | regras_tarefa_check1 | CHECK | `CHECK (evento_conclusao IS NULL OR chave_negocio IS NOT NULL)` |  |  | sim |
 | regras_tarefa_checklist_modelo_check | CHECK | `CHECK (jsonb_typeof(checklist_modelo) = 'array'::text)` |  |  | sim |
-| regras_tarefa_coluna_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id)` | NO ACTION | NO ACTION | sim |
+| regras_tarefa_coluna_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | regras_tarefa_conclusao_check | CHECK | `CHECK (conclusao = ANY (ARRAY['manual'::text, 'por_evento'::text, 'no_dono'::text]))` |  |  | sim |
 | regras_tarefa_condicao_valida | CHECK | `CHECK (tarefas_condicao_valida(condicao)) NOT VALID` |  |  | não |
 | regras_tarefa_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | regras_tarefa_prazo_dias_uteis_check | CHECK | `CHECK (prazo_dias_uteis IS NULL OR prazo_dias_uteis >= 0)` |  |  | sim |
 | regras_tarefa_prioridade_check | CHECK | `CHECK (prioridade = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'urgent'::text]))` |  |  | sim |
-| regras_tarefa_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)` | NO ACTION | NO ACTION | sim |
+| regras_tarefa_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | regras_tarefa_responsavel_valido | CHECK | `CHECK (tarefas_responsavel_valido(responsavel)) NOT VALID` |  |  | não |
 | regras_tarefa_sla_horas_uteis_check | CHECK | `CHECK (sla_horas_uteis IS NULL OR sla_horas_uteis > 0::numeric)` |  |  | sim |
 
@@ -64,8 +64,8 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.tarefa_robos | tarefa_robos_regra_id_fkey | regra_id | NO ACTION |
-| public.tarefas | tarefas_regra_id_fkey | regra_id | NO ACTION |
+| public.tarefa_robos | tarefa_robos_regra_id_fkey | regra_id | RESTRICT |
+| public.tarefas | tarefas_regra_id_fkey | regra_id | RESTRICT |
 
 
 ## Índices

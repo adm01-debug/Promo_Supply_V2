@@ -108,7 +108,7 @@
 | public.estoque | produto_id | public.produtos | id | CASCADE | CASCADE |
 | public.estoque_movimentacoes | estoque_id | public.estoque | id | CASCADE | CASCADE |
 | public.estoque_movimentacoes | usuario_id | auth.users | id | RESTRICT | CASCADE |
-| public.evento_inbox_erros | evento_id | public.evento_inbox | evento_id | CASCADE | NO ACTION |
+| public.evento_inbox_erros | evento_id | public.evento_inbox | evento_id | RESTRICT | CASCADE |
 | public.exchange_rates | base_currency | public.currencies | code | RESTRICT | CASCADE |
 | public.exchange_rates | quote_currency | public.currencies | code | RESTRICT | CASCADE |
 | public.financial_audit_logs | user_id | auth.users | id | RESTRICT | CASCADE |
@@ -157,7 +157,7 @@
 | public.pedido_itens | produto_id | public.produtos | id | RESTRICT | CASCADE |
 | public.pedido_itens | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.pedido_itens | unspsc_code | public.unspsc_codes | code | RESTRICT | CASCADE |
-| public.pedido_ocorrencias | pedido_id | public.pedidos | id | RESTRICT | NO ACTION |
+| public.pedido_ocorrencias | pedido_id | public.pedidos | id | RESTRICT | CASCADE |
 | public.pedidos | aprovador_id | auth.users | id | RESTRICT | CASCADE |
 | public.pedidos | comprador_id | auth.users | id | RESTRICT | CASCADE |
 | public.pedidos | cotacao_id | public.cotacoes | id | RESTRICT | CASCADE |
@@ -193,8 +193,8 @@
 | public.receiving_checklists | inspector_id | auth.users | id | RESTRICT | CASCADE |
 | public.receiving_checklists | pedido_id | public.pedidos | id | RESTRICT | CASCADE |
 | public.receiving_checklists | tenant_id | public.tenants | id | RESTRICT | CASCADE |
-| public.regras_tarefa | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
-| public.regras_tarefa | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
+| public.regras_tarefa | coluna_id | public.tarefa_colunas | id | RESTRICT | CASCADE |
+| public.regras_tarefa | quadro_id | public.tarefa_quadros | id | RESTRICT | CASCADE |
 | public.repurchase_suggestions | fornecedor_id | public.fornecedores | id | RESTRICT | CASCADE |
 | public.repurchase_suggestions | produto_id | public.produtos | id | RESTRICT | CASCADE |
 | public.repurchase_suggestions | tenant_id | public.tenants | id | RESTRICT | CASCADE |
@@ -261,25 +261,25 @@
 | public.supplier_documents | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.supplier_qualification_scores | fornecedor_id | public.fornecedores | id | CASCADE | CASCADE |
 | public.supplier_qualification_scores | tenant_id | public.tenants | id | RESTRICT | CASCADE |
-| public.tarefa_anexos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
-| public.tarefa_checklist | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
-| public.tarefa_colunas | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
-| public.tarefa_comentarios | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
-| public.tarefa_eventos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
-| public.tarefa_motivos_cancelamento | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
-| public.tarefa_papeis_vagos | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
-| public.tarefa_robo_execucoes | robo_id | public.tarefa_robos | id | NO ACTION | NO ACTION |
-| public.tarefa_robo_execucoes | tarefa_alerta_id | public.tarefas | id | NO ACTION | NO ACTION |
-| public.tarefa_robo_execucoes | tarefa_id | public.tarefas | id | NO ACTION | NO ACTION |
-| public.tarefa_robo_passos | execucao_id | public.tarefa_robo_execucoes | id | NO ACTION | NO ACTION |
-| public.tarefa_robo_versoes | robo_id | public.tarefa_robos | id | NO ACTION | NO ACTION |
-| public.tarefa_robos | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
-| public.tarefa_robos | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
-| public.tarefa_robos | regra_id | public.regras_tarefa | id | NO ACTION | NO ACTION |
-| public.tarefas | coluna_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
-| public.tarefas | coluna_retida_id | public.tarefa_colunas | id | NO ACTION | NO ACTION |
-| public.tarefas | quadro_id | public.tarefa_quadros | id | NO ACTION | NO ACTION |
-| public.tarefas | regra_id | public.regras_tarefa | id | NO ACTION | NO ACTION |
+| public.tarefa_anexos | tarefa_id | public.tarefas | id | RESTRICT | CASCADE |
+| public.tarefa_checklist | tarefa_id | public.tarefas | id | RESTRICT | CASCADE |
+| public.tarefa_colunas | quadro_id | public.tarefa_quadros | id | RESTRICT | CASCADE |
+| public.tarefa_comentarios | tarefa_id | public.tarefas | id | RESTRICT | CASCADE |
+| public.tarefa_eventos | tarefa_id | public.tarefas | id | RESTRICT | CASCADE |
+| public.tarefa_motivos_cancelamento | quadro_id | public.tarefa_quadros | id | RESTRICT | CASCADE |
+| public.tarefa_papeis_vagos | tarefa_id | public.tarefas | id | RESTRICT | CASCADE |
+| public.tarefa_robo_execucoes | robo_id | public.tarefa_robos | id | RESTRICT | CASCADE |
+| public.tarefa_robo_execucoes | tarefa_alerta_id | public.tarefas | id | RESTRICT | CASCADE |
+| public.tarefa_robo_execucoes | tarefa_id | public.tarefas | id | RESTRICT | CASCADE |
+| public.tarefa_robo_passos | execucao_id | public.tarefa_robo_execucoes | id | CASCADE | CASCADE |
+| public.tarefa_robo_versoes | robo_id | public.tarefa_robos | id | CASCADE | CASCADE |
+| public.tarefa_robos | coluna_id | public.tarefa_colunas | id | RESTRICT | CASCADE |
+| public.tarefa_robos | quadro_id | public.tarefa_quadros | id | RESTRICT | CASCADE |
+| public.tarefa_robos | regra_id | public.regras_tarefa | id | RESTRICT | CASCADE |
+| public.tarefas | coluna_id | public.tarefa_colunas | id | RESTRICT | CASCADE |
+| public.tarefas | coluna_retida_id | public.tarefa_colunas | id | RESTRICT | CASCADE |
+| public.tarefas | quadro_id | public.tarefa_quadros | id | RESTRICT | CASCADE |
+| public.tarefas | regra_id | public.regras_tarefa | id | RESTRICT | CASCADE |
 | public.tenants | default_currency | public.currencies | code | RESTRICT | CASCADE |
 | public.tenants | organization_id | public.organizations | id | SET NULL | CASCADE |
 | public.unspsc_codes | parent_code | public.unspsc_codes | code | RESTRICT | CASCADE |

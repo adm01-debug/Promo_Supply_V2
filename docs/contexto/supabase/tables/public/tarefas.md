@@ -74,14 +74,14 @@
 |---|---|---|---|---|---|
 | tarefas_check | CHECK | `CHECK (status <> 'waiting'::text OR length(btrim(COALESCE(motivo_espera, ''::text))) > 0)` |  |  | sim |
 | tarefas_check1 | CHECK | `CHECK (fim_previsto IS NULL OR inicio_previsto IS NULL OR fim_previsto >= inicio_previsto)` |  |  | sim |
-| tarefas_coluna_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id)` | NO ACTION | NO ACTION | sim |
-| tarefas_coluna_retida_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_retida_id) REFERENCES tarefa_colunas(id)` | NO ACTION | NO ACTION | sim |
+| tarefas_coluna_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| tarefas_coluna_retida_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_retida_id) REFERENCES tarefa_colunas(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | tarefas_conclusao_check | CHECK | `CHECK (conclusao = ANY (ARRAY['manual'::text, 'por_evento'::text, 'no_dono'::text]))` |  |  | sim |
 | tarefas_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | tarefas_prazo_finito | CHECK | `CHECK (prazo IS NULL OR isfinite(prazo)) NOT VALID` |  |  | não |
 | tarefas_prioridade_check | CHECK | `CHECK (prioridade = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'urgent'::text]))` |  |  | sim |
-| tarefas_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id)` | NO ACTION | NO ACTION | sim |
-| tarefas_regra_id_fkey | FOREIGN KEY | `FOREIGN KEY (regra_id) REFERENCES regras_tarefa(id)` | NO ACTION | NO ACTION | sim |
+| tarefas_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| tarefas_regra_id_fkey | FOREIGN KEY | `FOREIGN KEY (regra_id) REFERENCES regras_tarefa(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | tarefas_responsavel_origem_check | CHECK | `CHECK (responsavel_origem IS NULL OR (responsavel_origem = ANY (ARRAY['fixo'::text, 'campo'::text, 'papel'::text, 'chefe_imediato'::text, 'rodizio'::text, 'carteira'::text, 'fila'::text, 'manual'::text])))` |  |  | sim |
 | tarefas_status_check | CHECK | `CHECK (status = ANY (ARRAY['backlog'::text, 'todo'::text, 'doing'::text, 'waiting'::text, 'done'::text, 'cancelled'::text]))` |  |  | sim |
 | tarefas_tempo_check | CHECK | `CHECK ((estimativa_minutos IS NULL OR estimativa_minutos > 0) AND tempo_gasto_minutos >= 0 AND (resultado IS NULL OR length(resultado) <= 4000))` |  |  | sim |
@@ -92,13 +92,13 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.tarefa_anexos | tarefa_anexos_tarefa_id_fkey | tarefa_id | NO ACTION |
-| public.tarefa_checklist | tarefa_checklist_tarefa_id_fkey | tarefa_id | NO ACTION |
-| public.tarefa_comentarios | tarefa_comentarios_tarefa_id_fkey | tarefa_id | NO ACTION |
-| public.tarefa_eventos | tarefa_eventos_tarefa_id_fkey | tarefa_id | NO ACTION |
-| public.tarefa_papeis_vagos | tarefa_papeis_vagos_tarefa_id_fkey | tarefa_id | NO ACTION |
-| public.tarefa_robo_execucoes | tarefa_robo_execucoes_tarefa_alerta_id_fkey | tarefa_alerta_id | NO ACTION |
-| public.tarefa_robo_execucoes | tarefa_robo_execucoes_tarefa_id_fkey | tarefa_id | NO ACTION |
+| public.tarefa_anexos | tarefa_anexos_tarefa_id_fkey | tarefa_id | RESTRICT |
+| public.tarefa_checklist | tarefa_checklist_tarefa_id_fkey | tarefa_id | RESTRICT |
+| public.tarefa_comentarios | tarefa_comentarios_tarefa_id_fkey | tarefa_id | RESTRICT |
+| public.tarefa_eventos | tarefa_eventos_tarefa_id_fkey | tarefa_id | RESTRICT |
+| public.tarefa_papeis_vagos | tarefa_papeis_vagos_tarefa_id_fkey | tarefa_id | RESTRICT |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_tarefa_alerta_id_fkey | tarefa_alerta_id | RESTRICT |
+| public.tarefa_robo_execucoes | tarefa_robo_execucoes_tarefa_id_fkey | tarefa_id | RESTRICT |
 
 
 ## Índices

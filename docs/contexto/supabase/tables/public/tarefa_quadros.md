@@ -49,11 +49,11 @@
 
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
-| public.regras_tarefa | regras_tarefa_quadro_id_fkey | quadro_id | NO ACTION |
-| public.tarefa_colunas | tarefa_colunas_quadro_id_fkey | quadro_id | NO ACTION |
-| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_quadro_id_fkey | quadro_id | NO ACTION |
-| public.tarefa_robos | tarefa_robos_quadro_id_fkey | quadro_id | NO ACTION |
-| public.tarefas | tarefas_quadro_id_fkey | quadro_id | NO ACTION |
+| public.regras_tarefa | regras_tarefa_quadro_id_fkey | quadro_id | RESTRICT |
+| public.tarefa_colunas | tarefa_colunas_quadro_id_fkey | quadro_id | RESTRICT |
+| public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_quadro_id_fkey | quadro_id | RESTRICT |
+| public.tarefa_robos | tarefa_robos_quadro_id_fkey | quadro_id | RESTRICT |
+| public.tarefas | tarefas_quadro_id_fkey | quadro_id | RESTRICT |
 
 
 ## Índices

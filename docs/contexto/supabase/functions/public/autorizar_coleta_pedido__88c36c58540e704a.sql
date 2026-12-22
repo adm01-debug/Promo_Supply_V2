@@ -44,6 +44,10 @@ BEGIN
     IF COALESCE(p_tipo_coleta, '') NOT IN ('interna', 'externa') THEN
       RAISE EXCEPTION 'Tipo de coleta deve ser interna (São Paulo) ou externa (transportadora).' USING ERRCODE = '22023';
     END IF;
+    IF p_tipo_compra = 'gravacao_externa' AND p_tipo_coleta = 'externa' THEN
+      RAISE EXCEPTION 'Coleta externa é só para produto sem gravação. Escolha coleta interna.'
+        USING ERRCODE = '22023';
+    END IF;
     IF COALESCE(p_volumes, 0) < 1 THEN
       RAISE EXCEPTION 'Informe quantos volumes o fornecedor vai entregar.' USING ERRCODE = '22023';
     END IF;

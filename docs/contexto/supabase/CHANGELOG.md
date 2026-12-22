@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 22:10 UTC
+
+- **constraints** alterado (23): `public.evento_inbox_erros.evento_inbox_erros_evento_id_fkey`, `public.pedido_ocorrencias.pedido_ocorrencias_pedido_id_fkey`, `public.regras_tarefa.regras_tarefa_coluna_id_fkey`, `public.regras_tarefa.regras_tarefa_quadro_id_fkey`, `public.tarefa_anexos.tarefa_anexos_tarefa_id_fkey`, `public.tarefa_checklist.tarefa_checklist_tarefa_id_fkey`, `public.tarefa_colunas.tarefa_colunas_quadro_id_fkey`, `public.tarefa_comentarios.tarefa_comentarios_tarefa_id_fkey`, `public.tarefa_eventos.tarefa_eventos_tarefa_id_fkey`, `public.tarefa_motivos_cancelamento.tarefa_motivos_cancelamento_quadro_id_fkey`, `public.tarefa_papeis_vagos.tarefa_papeis_vagos_tarefa_id_fkey`, `public.tarefa_robo_execucoes.tarefa_robo_execucoes_robo_id_fkey`, `public.tarefa_robo_execucoes.tarefa_robo_execucoes_tarefa_alerta_id_fkey`, `public.tarefa_robo_execucoes.tarefa_robo_execucoes_tarefa_id_fkey`, `public.tarefa_robo_passos.tarefa_robo_passos_execucao_id_fkey`, `public.tarefa_robo_versoes.tarefa_robo_versoes_robo_id_fkey`, `public.tarefa_robos.tarefa_robos_coluna_id_fkey`, `public.tarefa_robos.tarefa_robos_quadro_id_fkey`, `public.tarefa_robos.tarefa_robos_regra_id_fkey`, `public.tarefas.tarefas_coluna_id_fkey`, `public.tarefas.tarefas_coluna_retida_id_fkey`, `public.tarefas.tarefas_quadro_id_fkey`, `public.tarefas.tarefas_regra_id_fkey`
+- **functions** alterado (7): `public.autorizar_coleta_pedido(p_pedido_id uuid, p_tipo_compra text, p_tipo_coleta text, p_volumes integer, p_peso_kg numeric, p_disponivel_a_partir_de date)`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.has_role(_user_id uuid, _role app_role)`, `public.scan_fk_orfaos_listar()`, `public.scan_fk_without_cascade_listar()`, `public.tenant_in_my_group(_tenant_id uuid)`, `public.update_updated_at_column()`
+- **migrations** adicionado (3): `20261221200500_trigger_updated_at_stale_alert_tolerancia`, `20261221201000_fk_politica_tarefas_e_ocorrencias`, `20261228130000_trava_coleta_externa`
+- **triggers** adicionado (1): `public.stale_alert_tolerancia.trg_stale_alert_tolerancia_set_updated_at`
+
 ## 2026-12-22 21:09 UTC
 
 - **edge functions** alterado (5): `dependency-health`, `punchout-receive`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`

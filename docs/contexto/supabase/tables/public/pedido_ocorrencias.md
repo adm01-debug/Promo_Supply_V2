@@ -46,7 +46,7 @@
 |---|---|---|---|---|---|
 | pedido_ocorrencias_idempotente | UNIQUE | `UNIQUE (tenant_id, origem, ocorrencia_id)` |  |  | sim |
 | pedido_ocorrencias_motivo_nao_vazio | CHECK | `CHECK (btrim(motivo) <> ''::text)` |  |  | sim |
-| pedido_ocorrencias_pedido_id_fkey | FOREIGN KEY | `FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON DELETE RESTRICT` | RESTRICT | NO ACTION | sim |
+| pedido_ocorrencias_pedido_id_fkey | FOREIGN KEY | `FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedido_ocorrencias_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | pedido_ocorrencias_quantidade_positiva | CHECK | `CHECK (quantidade_divergente IS NULL OR quantidade_divergente > 0::numeric)` |  |  | sim |
 | pedido_ocorrencias_resolucao_coerente | CHECK | `CHECK (resolvida_em IS NOT NULL OR resolucao IS NULL)` |  |  | sim |
