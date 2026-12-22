@@ -366,6 +366,10 @@ begin
 end $t$;
 
 -- (i) os.fechada: R-17 liberar a compra do fabricado no mesmo dia util --------------
+-- O prazo da R-17 muda com a hora da prova: antes das 18:00 e' hoje, depois e' o
+-- proximo dia util. O relogio de agora e' fixado na primeira chamada; a segunda,
+-- com o relogio empurrado para depois das 18:00, prova os dois lados, para a prova
+-- nao depender da hora em que o CI roda (depois das 18:00 ela falhava).
 do $t$
 declare v_t public.tarefas;
 begin
@@ -389,4 +393,23 @@ begin
   if not exists (select 1 from public.tarefas where chave_idempotencia like '%:os:OS-9001') then
     raise exception 'i: chave da R-17 inesperada';
   end if;
+
+  -- Mesma regra, agora com o relogio depois das 18:00: expediente acabado, o
+  -- prazo e' o fim do expediente do proximo dia util (um so', nunca dois).
+  perform set_config('supplyprova.r17_adiado', 'sim', true);
+  perform public.supply_processar_evento_tarefas(
+    '55550000-0000-4000-8000-000000000004', 'os.fechada', 'design',
+    '{"design_os_id":"OS-9002","pedido_numero":"4471","arte":"aprovada"}');
+
+  select t.* into v_t from public.tarefas t
+   where t.tipo = 'liberar_compra_fabricado' and t.chave_idempotencia like '%:os:OS-9002';
+  if not found then raise exception 'i: R-17 nao criou tarefa adiada'; end if;
+  if (v_t.prazo at time zone 'America/Sao_Paulo')::date <>
+       public.tarefas_somar_dias_uteis(
+         public.tarefas_proximo_dia_util((now() at time zone 'America/Sao_Paulo')::date, null::date[]),
+         1, null::date[]) then
+    raise exception 'i: R-17 adiada deveria cair no proximo dia util, veio %', v_t.prazo; end if;
+  if (v_t.prazo at time zone 'America/Sao_Paulo')::time <> time '18:00' then
+    raise exception 'i: R-17 adiada deveria vencer no fim do expediente: %', v_t.prazo; end if;
+  perform set_config('supplyprova.r17_adiado', '', true);
 end $t$;
