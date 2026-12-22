@@ -2208,6 +2208,10 @@
       "sha256": "ddcd05950fc8dbc14ccefc55adc7c62a7c42c2e8f8963dd85a502b2b61997859"
     },
     {
+      "arquivo": "20261227095000_promo_eventos_01931.sql",
+      "sha256": "f9a149e99eb766170864dfa416d3559e227555f5aa1b122007f244083c432967"
+    },
+    {
       "arquivo": "20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
       "sha256": "dd10e0a4bc36274ed122737b970c701849aa14b5303bbde7eef6d33bde31920f"
     },
