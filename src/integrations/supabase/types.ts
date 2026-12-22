@@ -1876,6 +1876,7 @@ export type Database = {
           condicao_pagamento: string | null
           created_at: string
           currency: string
+          descricao_item: string | null
           data_avaliacao: string | null
           desconto_percentual: number | null
           follow_up_status: string | null
@@ -1897,7 +1898,9 @@ export type Database = {
           solicitacao_id: string | null
           status: string
           taxa_conversao: number | null
+          tecnica_gravacao: string | null
           tenant_id: string
+          tipo: string
           updated_at: string
           validade_proposta: string | null
           valor_frete: number | null
@@ -1911,6 +1914,7 @@ export type Database = {
           condicao_pagamento?: string | null
           created_at?: string
           currency?: string
+          descricao_item?: string | null
           data_avaliacao?: string | null
           desconto_percentual?: number | null
           follow_up_status?: string | null
@@ -1932,7 +1936,9 @@ export type Database = {
           solicitacao_id?: string | null
           status?: string
           taxa_conversao?: number | null
+          tecnica_gravacao?: string | null
           tenant_id: string
+          tipo?: string
           updated_at?: string
           validade_proposta?: string | null
           valor_frete?: number | null
