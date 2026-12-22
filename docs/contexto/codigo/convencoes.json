@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): sincronizar types.ts com o banco [auto] (#1333)",
    "feat(compras): comprador libera a coleta e o Loggi e o Financeiro são avisados (#1323)",
    "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1330)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1319)",
-   "fix(supply): quadro Compras aplica em producao sem desfazer a 20261221213000 (#1329)",
-   "fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)"
+   "fix(supply): quadro Compras aplica em producao sem desfazer a 20261221213000 (#1329)"
   ]
  },
  "pr_template": null,

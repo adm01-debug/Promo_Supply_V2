@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "648b99393757402c465163ff240329ffee38d82d",
+  "sha": "a2e53ba9531520a419501f49f6e8fa23b058b085",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-22 17:40 UTC",
+  "generated_at": "2026-12-22 18:41 UTC",
   "files_total": 2468,
   "code_files": 2250,
-  "code_lines": 370382,
+  "code_lines": 370402,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "47f3ea362a4b52d7",
+ "facts_hash": "54aebd9f02915a54",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -2612,6 +2612,27 @@
      },
      {
       "name": "codigo_rastreamento",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "coleta_autorizada_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "coleta_autorizada_por",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "coleta_tipo",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -28526,6 +28547,17 @@
     "raises": [],
     "tables": []
    },
+   "autorizar_coleta_pedido": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "check_login_access": {
     "args": "",
     "returns": "?",
@@ -50627,7 +50659,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 12264,
+   "lines": 12284,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -56142,14 +56174,6 @@
    "zz_prova_sem_pk_20261206"
   ],
   "columns_unknown": [
-   {
-    "table": "pedidos",
-    "column": "coleta_autorizada_em"
-   },
-   {
-    "table": "pedidos",
-    "column": "coleta_tipo"
-   },
    {
     "table": "audit_logs",
     "column": "action"
@@ -119954,6 +119978,17 @@
     "raises": [],
     "tables": []
    },
+   "autorizar_coleta_pedido": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "check_login_access": {
     "args": "",
     "returns": "?",
@@ -139562,16 +139597,6 @@
      "compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql",
      "compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql"
     ]
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `coleta_autorizada_em` usada no código não existe no schema de `pedidos`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `coleta_tipo` usada no código não existe no schema de `pedidos`",
-    "where": []
    },
    {
     "kind": "coluna",
@@ -161668,7 +161693,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12203,
+   "lines": 12223,
    "exports": [
     "type Json",
     "type Database",
@@ -189152,10 +189177,19 @@
   }
  },
  "git": {
-  "sha": "648b99393757402c465163ff240329ffee38d82d",
+  "sha": "a2e53ba9531520a419501f49f6e8fa23b058b085",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "a2e53ba",
+    "date": "2026-12-22",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1333)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "648b993",
     "date": "2026-12-22",
@@ -189751,27 +189785,16 @@
      "supabase/migrations/20261216140000_stale_alerts_janela_por_tipo_xbz_20_dias.sql",
      "supabase/rollbacks/20261216140000_revert_stale_alerts_janela_por_tipo_xbz_20_dias.sql"
     ]
-   },
-   {
-    "sha": "4386b98",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(ci): deploy manual de edge volta a rodar e a divergência reprova no CI (#1269)",
-    "files": [
-     "AGENTS.md",
-     "deploy_edge_functions_promo_supply.sh",
-     "scripts/automation.config.json",
-     "scripts/ci/contagens-repo.mjs",
-     "scripts/ci/contagens-repo.unit.mjs",
-     "scripts/ci/deploy-edge-no-jwt.unit.mjs",
-     "scripts/ci/scripts-operacionais.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/ci/README.md",
     4
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "docs/agentes/github-ci.md",
@@ -189783,10 +189806,6 @@
    ],
    [
     "docs/resgate-bd-docker/README.md",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -189818,15 +189837,7 @@
     2
    ],
    [
-    "deploy_edge_functions_promo_supply.sh",
-    2
-   ],
-   [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
     2
    ],
    [
@@ -189847,6 +189858,14 @@
    ],
    [
     "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    2
+   ],
+   [
+    "src/features/pedidos/hooks/usePedidos.ts",
+    2
+   ],
+   [
+    ".github/workflows/teste-diario-barramento-estoki.yml",
     2
    ]
   ]

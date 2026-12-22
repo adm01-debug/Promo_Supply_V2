@@ -14263,6 +14263,9 @@
    "colunas_types": {
     "aprovador_id": "string | null",
     "codigo_rastreamento": "string | null",
+    "coleta_autorizada_em": "string | null",
+    "coleta_autorizada_por": "string | null",
+    "coleta_tipo": "string | null",
     "comprador_id": "string | null",
     "condicao_pagamento": "string | null",
     "cotacao_id": "string | null",
@@ -14294,11 +14297,7 @@
     "valor_total": "number"
    },
    "drift": {
-    "so_na_migration": [
-     "coleta_autorizada_em",
-     "coleta_autorizada_por",
-     "coleta_tipo"
-    ],
+    "so_na_migration": [],
     "so_no_types": [
      "motivo_cancelamento"
     ]

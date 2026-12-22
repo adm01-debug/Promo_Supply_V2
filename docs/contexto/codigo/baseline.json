@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "648b99393757402c465163ff240329ffee38d82d",
+  "commit": "a2e53ba9531520a419501f49f6e8fa23b058b085",
   "branch": "main",
-  "data_commit": "2026-12-22T14:22:29-03:00",
+  "data_commit": "2026-12-22T15:35:53-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "a2e53ba",
+    "data": "2026-12-22",
+    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1333)"
+   },
    {
     "sha": "648b993",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "b74abc0",
     "data": "2026-12-20",
     "assunto": "ci(segredos): workflow para publicar PROMO_EVENTOS_ESTOKI (Supply -> Estoki) (#1296)"
-   },
-   {
-    "sha": "14ebd01",
-    "data": "2026-12-18",
-    "assunto": "fix(triagem): liberacao=total exige quantidade e reprovada consistentes (#1293)"
    }
   ],
-  "arquivos_mudados_7d": 554,
+  "arquivos_mudados_7d": 552,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -238,12 +238,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": "deploy_edge_functions_promo_supply.sh",
     "mudancas": 9
    },
    {
-    "arquivo": "deploy_edge_functions_promo_supply.sh",
-    "mudancas": 9
+    "arquivo": "AGENTS.md",
+    "mudancas": 8
    },
    {
     "arquivo": "docs/ci/README.md",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 279
+    "commits": 278
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 14
+    "commits": 15
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2467,
   "arquivos_codigo": 1502,
-  "linhas_codigo": 278842,
+  "linhas_codigo": 278862,
   "rotas": 64,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -452,7 +452,7 @@
   },
   "src/integrations": {
    "arquivos": 3,
-   "linhas": 12264
+   "linhas": 12284
   },
   "src/lib": {
    "arquivos": 109,
@@ -562,7 +562,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 12203
+   "linhas": 12223
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
