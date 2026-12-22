@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b23304cda8c3c936df9472b523cfb8a77b854ea3` (2026-12-22T16:15:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e817e215d3ed1ccbd353f45a64b7635260d588db` (2026-12-22T16:16:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -369,12 +369,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
-- src/integrations/supabase/types.ts (15)
-- bun.lock (12)
+- bun.lock (15)
+- package-lock.json (15)
+- package.json (15)
+- src/integrations/supabase/types.ts (14)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
-- package-lock.json (12)
-- package.json (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
 - docs/agentes/catalogo-e-fornecedores.md (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
@@ -458,6 +458,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-22 `e817e21` chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates (#1301)
+- 2026-12-22 `be619af` chore(deps-dev): bump the desenvolvimento group across 1 directory with 9 updates (#1326)
+- 2026-12-22 `0e3aefb` chore(deps): bump @hookform/resolvers from 3.10.0 to 7.0.22 (#1304)
 - 2026-12-22 `b23304c` chore(deps): bump framer-motion from 14.14.0 to 15.0.3 (#1303)
 - 2026-12-22 `56293eb` chore(db): registra a 20261221224500 no ledger (#1334)
 - 2026-12-22 `a2e53ba` chore(db): sincronizar types.ts com o banco [auto] (#1333)
@@ -470,9 +473,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-21 `1bcebd1` feat(supply): adota o promo-tarefas no quadro Compras (E076) (#1316)
 - 2026-12-21 `61e06db` docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1317)
 - 2026-12-21 `4c556bd` feat(compras): vendedor, personalizacao e idempotencia por item (RB-071) sobre grupo de producao (#1318)
-- 2026-12-21 `3d2220c` fix(db): scan_stale_statistics usa ROUND + %s no format() e para de derrubar o health scan (#1320)
-- 2026-12-21 `1eef060` feat(compras): grupo de producao real e quantidade a comprar no servidor (RB-069, RB-070) (#1309)
-- 2026-12-21 `452cb75` fix: erros internos das edges, retry do Singu, types.ts e hook approved() (#1315)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

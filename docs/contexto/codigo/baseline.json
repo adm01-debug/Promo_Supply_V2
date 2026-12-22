@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b23304cda8c3c936df9472b523cfb8a77b854ea3",
+  "commit": "e817e215d3ed1ccbd353f45a64b7635260d588db",
   "branch": "main",
-  "data_commit": "2026-12-22T16:15:04-03:00",
+  "data_commit": "2026-12-22T16:16:34-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "e817e21",
+    "data": "2026-12-22",
+    "assunto": "chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates (#1301)"
+   },
+   {
+    "sha": "be619af",
+    "data": "2026-12-22",
+    "assunto": "chore(deps-dev): bump the desenvolvimento group across 1 directory with 9 updates (#1326)"
+   },
+   {
+    "sha": "0e3aefb",
+    "data": "2026-12-22",
+    "assunto": "chore(deps): bump @hookform/resolvers from 3.10.0 to 7.0.22 (#1304)"
+   },
    {
     "sha": "b23304c",
     "data": "2026-12-22",
@@ -116,21 +131,6 @@
     "sha": "fd512dd",
     "data": "2026-12-21",
     "assunto": "chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)"
-   },
-   {
-    "sha": "84586bc",
-    "data": "2026-12-20",
-    "assunto": "feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)"
-   },
-   {
-    "sha": "377fe4d",
-    "data": "2026-12-20",
-    "assunto": "fix: pedido cancelado exige motivo e nao pode ser excluido (RB-019) (#1299)"
-   },
-   {
-    "sha": "25e0204",
-    "data": "2026-12-20",
-    "assunto": "fix(barramento): teste diario usa a Management API (DB_URL de CI e so leitura) (#1298)"
    }
   ],
   "arquivos_mudados_7d": 547,
@@ -202,12 +202,20 @@
     "mudancas": 45
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "bun.lock",
     "mudancas": 15
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 12
+    "arquivo": "package-lock.json",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 14
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -215,14 +223,6 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 12
    },
    {
@@ -301,15 +301,15 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 277
+    "commits": 275
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 15
+    "commits": 14
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 11
    }
   ]
  },

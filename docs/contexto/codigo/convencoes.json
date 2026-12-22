@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates (#1301)",
+   "chore(deps-dev): bump the desenvolvimento group across 1 directory with 9 updates (#1326)",
+   "chore(deps): bump @hookform/resolvers from 3.10.0 to 7.0.22 (#1304)",
    "chore(deps): bump framer-motion from 14.14.0 to 15.0.3 (#1303)",
-   "chore(db): registra a 20261221224500 no ledger (#1334)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#1333)",
-   "feat(compras): comprador libera a coleta e o Loggi e o Financeiro são avisados (#1323)",
-   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1330)"
+   "chore(db): registra a 20261221224500 no ledger (#1334)"
   ]
  },
  "pr_template": null,

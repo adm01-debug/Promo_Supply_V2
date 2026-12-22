@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b23304cda8c3c936df9472b523cfb8a77b854ea3",
+  "sha": "e817e215d3ed1ccbd353f45a64b7635260d588db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-22 19:17 UTC",
+  "generated_at": "2026-12-22 19:20 UTC",
   "files_total": 2468,
   "code_files": 2250,
   "code_lines": 370402,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "54aebd9f02915a54",
+ "facts_hash": "a7f0a3d75f70e414",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -18,17 +18,17 @@
   ],
   "deps": {
    "@radix-ui/react-dialog": {
-    "version": "^1.3.4",
+    "version": "^1.3.6",
     "role": "Radix UI / shadcn",
     "in": "package.json"
    },
    "@supabase/supabase-js": {
-    "version": "^2.120.0",
+    "version": "^2.120.1",
     "role": "Supabase (DB/Auth/Storage/Functions)",
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "^5.108.7",
+    "version": "^5.108.9",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -38,7 +38,7 @@
     "in": "package.json"
    },
    "i18next": {
-    "version": "^27.2.11",
+    "version": "^27.2.15",
     "role": "i18n",
     "in": "package.json"
    },
@@ -48,7 +48,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.89.0",
+    "version": "^1.94.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -63,7 +63,7 @@
     "in": "package.json"
    },
    "react-router-dom": {
-    "version": "^7.18.6",
+    "version": "^7.18.8",
     "role": "Roteamento (React Router)",
     "in": "package.json"
    },
@@ -83,7 +83,7 @@
     "in": "package.json"
    },
    "@playwright/test": {
-    "version": "^1.65.2",
+    "version": "^1.66.1",
     "role": "E2E Playwright",
     "in": "package.json"
    },
@@ -93,7 +93,7 @@
     "in": "package.json"
    },
    "vite": {
-    "version": "^8.4.1",
+    "version": "^8.4.4",
     "role": "Bundler Vite",
     "in": "package.json"
    },
@@ -189177,10 +189177,43 @@
   }
  },
  "git": {
-  "sha": "b23304cda8c3c936df9472b523cfb8a77b854ea3",
+  "sha": "e817e215d3ed1ccbd353f45a64b7635260d588db",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "e817e21",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates (#1301)",
+    "files": [
+     "bun.lock",
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "be619af",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump the desenvolvimento group across 1 directory with 9 updates (#1326)",
+    "files": [
+     "bun.lock",
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "0e3aefb",
+    "date": "2026-12-22",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump @hookform/resolvers from 3.10.0 to 7.0.22 (#1304)",
+    "files": [
+     "bun.lock",
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "b23304c",
     "date": "2026-12-22",
@@ -189752,42 +189785,21 @@
      "docs/agentes/github-ci.md",
      "docs/ci/README.md"
     ]
-   },
-   {
-    "sha": "14ebd01",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix(triagem): liberacao=total exige quantidade e reprovada consistentes (#1293)",
-    "files": [
-     "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
-     "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
-     "supabase/tests/sql/triagem_ok.sh",
-     "supabase/tests/sql/triagem_ok.test.sql"
-    ]
-   },
-   {
-    "sha": "2d268d5",
-    "date": "2026-12-18",
-    "author": "adm01-debug",
-    "subject": "fix: aponta link do WhatsApp para o endereço vivo do Zapp (#1295)",
-    "files": [
-     "src/lib/__tests__/zappWeb.test.ts",
-     "src/lib/zappWeb.ts"
-    ]
-   },
-   {
-    "sha": "299a3bb",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(auth): tela de passkey para de avisar verificacao pendente (#1294)",
-    "files": [
-     "src/components/security/PasskeyManager.tsx",
-     "src/components/security/__tests__/PasskeyManager.pendente.test.tsx",
-     "src/components/security/__tests__/passkeyNaoPrometeLogin.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "bun.lock",
+    5
+   ],
+   [
+    "package-lock.json",
+    5
+   ],
+   [
+    "package.json",
+    5
+   ],
    [
     "docs/ci/README.md",
     4
@@ -189803,18 +189815,6 @@
    [
     "docs/agentes/github-ci.md",
     3
-   ],
-   [
-    "bun.lock",
-    2
-   ],
-   [
-    "package-lock.json",
-    2
-   ],
-   [
-    "package.json",
-    2
    ],
    [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
