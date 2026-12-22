@@ -2188,6 +2188,10 @@
       "sha256": "971cc963b024f59a2a904d8fe01fe9de24b570099d41b37ca5746fee4c5d7c05"
     },
     {
+      "arquivo": "20261221224500_compra_coleta_autorizada.sql",
+      "sha256": "2ca32eadff60e8a22d991a8bbcb2b83a23c2b88cdccf92ee37c7a1ff68f7b023"
+    },
+    {
       "arquivo": "20261222120000_promo_tarefas_supply_compras.sql",
       "sha256": "9b69e97f1c759854a24b7dbf1dba378087ed515d309560a56272741263839ada"
     },
