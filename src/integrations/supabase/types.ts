@@ -1770,6 +1770,31 @@ export type Database = {
           },
         ]
       }
+      contratos_produzidos: {
+        Row: {
+          chave_negocio: string | null
+          criado_em: string
+          dono: string
+          tipo: string
+          versao: number
+        }
+        ComputedFields: never
+        Insert: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dono: string
+          tipo: string
+          versao?: number
+        }
+        Update: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dono?: string
+          tipo?: string
+          versao?: number
+        }
+        Relationships: []
+      }
       cost_centers: {
         Row: {
           approval_threshold: number | null
@@ -2919,6 +2944,45 @@ export type Database = {
           tipo?: string
         }
         Relationships: []
+      }
+      evento_inbox_erros: {
+        Row: {
+          erro: string
+          evento_id: string
+          primeiro_em: string
+          resolvido_em: string | null
+          tentativas: number
+          tipo: string
+          ultimo_em: string
+        }
+        ComputedFields: never
+        Insert: {
+          erro: string
+          evento_id: string
+          primeiro_em?: string
+          resolvido_em?: string | null
+          tentativas?: number
+          tipo: string
+          ultimo_em?: string
+        }
+        Update: {
+          erro?: string
+          evento_id?: string
+          primeiro_em?: string
+          resolvido_em?: string | null
+          tentativas?: number
+          tipo?: string
+          ultimo_em?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evento_inbox_erros_evento_id_fkey"
+            columns: ["evento_id"]
+            isOneToOne: true
+            referencedRelation: "evento_inbox"
+            referencedColumns: ["evento_id"]
+          },
+        ]
       }
       evento_publicacao_falha: {
         Row: {
@@ -10211,6 +10275,16 @@ export type Database = {
       }
     }
     Views: {
+      evento_fila_motivos: {
+        Row: {
+          destino: string | null
+          mais_antiga: string | null
+          motivo: string | null
+          quantidade: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       evento_fila_saude: {
         Row: {
           ativo: boolean | null
@@ -10827,10 +10901,29 @@ export type Database = {
       cron_intervalo_minutos: { Args: { p_schedule: string }; Returns: number }
       cron_watchdog: { Args: Record<PropertyKey, never>; Returns: undefined }
       current_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
+      evento_inbox_processar: {
+        Args: { p_evento_id: string; p_processar?: string }
+        Returns: Json
+      }
       eventos_cron_valido: { Args: { p_token: string }; Returns: boolean }
       eventos_despachante_autorizado: {
         Args: { p_token: string }
         Returns: boolean
+      }
+      eventos_destino_ativar: {
+        Args: { p_ativo: boolean; p_nome: string }
+        Returns: boolean
+      }
+      eventos_destino_salvar: {
+        Args: {
+          p_ativo?: boolean
+          p_max_tentativas?: number
+          p_nome: string
+          p_segredo_env: string
+          p_tipos: string[]
+          p_url: string
+        }
+        Returns: string
       }
       eventos_finalizar: {
         Args: {
@@ -10852,17 +10945,30 @@ export type Database = {
         }
         Returns: string
       }
-      eventos_receber: {
-        Args: {
-          p_dados: Json
-          p_evento_id: string
-          p_ids: Json
-          p_ocorrido_em: string
-          p_origem: string
-          p_tipo: string
-        }
-        Returns: boolean
-      }
+      eventos_receber:
+        | {
+            Args: {
+              p_dados: Json
+              p_evento_id: string
+              p_ids: Json
+              p_ocorrido_em: string
+              p_origem: string
+              p_tipo: string
+            }
+            Returns: boolean
+          }
+        | {
+            Args: {
+              p_dados: Json
+              p_evento_id: string
+              p_ids: Json
+              p_ocorrido_em: string
+              p_origem: string
+              p_processar?: string
+              p_tipo: string
+            }
+            Returns: boolean
+          }
       eventos_reenfileirar: {
         Args: { p_destino?: string; p_evento_id: string }
         Returns: number
