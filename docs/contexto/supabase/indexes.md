@@ -126,6 +126,7 @@ Uso e tamanho em `stats.md`.
 | public.contracts | idx_contracts_organization_id | btree | organization_id | não | sim |  |
 | public.contracts | idx_contracts_supplier_created | btree | supplier_id, created_at | não | sim |  |
 | public.contracts | uq_contracts_tenant_contract_number | btree | tenant_id, contract_number | sim | sim |  |
+| public.contratos_produzidos | contratos_produzidos_pkey | btree | tipo | sim | sim |  |
 | public.cost_centers | cost_centers_pkey | btree | id | sim | sim |  |
 | public.cost_centers | idx_cost_centers_manager | btree | manager_id | não | sim |  |
 | public.cost_centers | idx_cost_centers_parent | btree | parent_id | não | sim |  |
@@ -191,6 +192,8 @@ Uso e tamanho em `stats.md`.
 | public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
 | public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_inbox_erros | evento_inbox_erros_abertos_idx | btree | ultimo_em | não | sim | `(resolvido_em IS NULL)` |
+| public.evento_inbox_erros | evento_inbox_erros_pkey | btree | evento_id | sim | sim |  |
 | public.evento_publicacao_falha | evento_publicacao_falha_aberta_idx | btree | tipo, id | não | sim | `(republicado_em IS NULL)` |
 | public.evento_publicacao_falha | evento_publicacao_falha_pkey | btree | id | sim | sim |  |
 | public.evento_publicacao_falha | evento_publicacao_falha_vez_idx | btree | criado_em | não | sim |  |

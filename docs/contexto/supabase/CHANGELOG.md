@@ -2,6 +2,22 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 20:11 UTC
+
+- **colunas** adicionado (16): `public.contratos_produzidos.chave_negocio`, `public.contratos_produzidos.criado_em`, `public.contratos_produzidos.dono`, `public.contratos_produzidos.tipo`, `public.contratos_produzidos.versao`, `public.evento_fila_motivos.destino`, `public.evento_fila_motivos.mais_antiga`, `public.evento_fila_motivos.motivo`, `public.evento_fila_motivos.quantidade`, `public.evento_inbox_erros.erro`, `public.evento_inbox_erros.evento_id`, `public.evento_inbox_erros.primeiro_em`, `public.evento_inbox_erros.resolvido_em`, `public.evento_inbox_erros.tentativas`, `public.evento_inbox_erros.tipo`, `public.evento_inbox_erros.ultimo_em`
+- **constraints** adicionado (5): `public.contratos_produzidos.contratos_produzidos_pkey`, `public.contratos_produzidos.contratos_produzidos_tipo_check`, `public.contratos_produzidos.contratos_produzidos_versao_check`, `public.evento_inbox_erros.evento_inbox_erros_evento_id_fkey`, `public.evento_inbox_erros.evento_inbox_erros_pkey`
+- **edge functions** alterado (37): `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `cotacao-followup-request`, `dependency-health`, `erp-credential-encrypt`, `escalate-solicitacao`, `eventos-despachante`, `eventos-inbox`, `fiscal-orchestrator`, `generate-contract-pdf`, `maintain-partitions`, `migrate-storage-paths`, `process-invoice-idp`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `scim-v2`, `security-event`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `tarefas-api`, `tarefas-inbox`, `webauthn-authenticate`, `webauthn-register`, `weekly-report`, `workflow-engine`, `xbz-proxy`, `xbz-sync-pedidos`
+- **functions** adicionado (5): `public.evento_inbox_ao_receber()`, `public.evento_inbox_processar(p_evento_id uuid, p_processar text)`, `public.eventos_destino_ativar(p_nome text, p_ativo boolean)`, `public.eventos_destino_salvar(p_nome text, p_url text, p_tipos text[], p_segredo_env text, p_ativo boolean, p_max_tentativas integer)`, `public.eventos_receber(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb, p_processar text)`
+- **functions** alterado (5): `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.eventos_receber(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.eventos_reprocessar_entrada(p_evento_id uuid)`, `public.eventos_republicar_sem_destino(p_tipo text, p_limite integer)`, `public.tarefas_processar_evento(p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb)`
+- **grants** adicionado (3): `public.contratos_produzidos:service_role`, `public.evento_fila_motivos:service_role`, `public.evento_inbox_erros:service_role`
+- **indexes** adicionado (3): `public.contratos_produzidos_pkey`, `public.evento_inbox_erros_abertos_idx`, `public.evento_inbox_erros_pkey`
+- **lints** adicionado (4): `rls_no_policies:public.contratos_produzidos`, `rls_no_policies:public.evento_inbox_erros`, `view_security_definer:public.evento_fila_motivos`, `view_security_definer:public.evento_fila_saude`
+- **migrations** adicionado (1): `20261227090000_promo_eventos_01930`
+- **tabelas** adicionado (2): `public.contratos_produzidos`, `public.evento_inbox_erros`
+- **triggers** adicionado (1): `public.evento_inbox.trg_evento_inbox_processar`
+- **views** adicionado (1): `public.evento_fila_motivos`
+- **views** alterado (1): `public.evento_fila_saude`
+
 ## 2026-12-22 18:18 UTC
 
 - **colunas** adicionado (3): `public.pedidos.coleta_autorizada_em`, `public.pedidos.coleta_autorizada_por`, `public.pedidos.coleta_tipo`

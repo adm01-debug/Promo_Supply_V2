@@ -40,6 +40,7 @@
 | tabela | constraint | colunas | on delete |
 |---|---|---|---|
 | public.comprovantes_fornecedor | comprovantes_fornecedor_evento_id_fkey | evento_id | RESTRICT |
+| public.evento_inbox_erros | evento_inbox_erros_evento_id_fkey | evento_id | CASCADE |
 
 
 ## Índices
@@ -58,7 +59,9 @@
 
 ## Triggers
 
-_nenhum_
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_evento_inbox_processar | AFTER | INSERT | ROW | enabled | public.evento_inbox_ao_receber |
 
 
 ## Grants

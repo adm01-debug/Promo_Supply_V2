@@ -108,6 +108,7 @@
 | public.estoque | produto_id | public.produtos | id | CASCADE | CASCADE |
 | public.estoque_movimentacoes | estoque_id | public.estoque | id | CASCADE | CASCADE |
 | public.estoque_movimentacoes | usuario_id | auth.users | id | RESTRICT | CASCADE |
+| public.evento_inbox_erros | evento_id | public.evento_inbox | evento_id | CASCADE | NO ACTION |
 | public.exchange_rates | base_currency | public.currencies | code | RESTRICT | CASCADE |
 | public.exchange_rates | quote_currency | public.currencies | code | RESTRICT | CASCADE |
 | public.financial_audit_logs | user_id | auth.users | id | RESTRICT | CASCADE |

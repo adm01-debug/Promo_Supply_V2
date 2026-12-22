@@ -4,7 +4,7 @@
 |---|---|
 | nome | weekly-report |
 | status | ACTIVE |
-| versão | 62 |
+| versão | 63 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/weekly-report/index.ts |
 | import_map |  |
