@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 548,
+ "migrations": 549,
  "seeds": [],
  "avisos": [
   "88 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -206,6 +206,7 @@
   "auto_transition_solicitacao_on_pedido_created",
   "auto_transition_solicitacao_on_workflow_approved",
   "auto_update_supplier_score_on_delivery",
+  "autorizar_coleta_pedido",
   "calc_checklist_overall_score",
   "calculate_cotacao_scores",
   "calculate_supplier_qualification_score",
@@ -13957,6 +13958,27 @@
      "default": null,
      "ref": null
     },
+    "coleta_autorizada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "coleta_autorizada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "coleta_tipo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "comprador_id": {
      "tipo": "uuid",
      "nn": false,
@@ -14272,12 +14294,16 @@
     "valor_total": "number"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "coleta_autorizada_em",
+     "coleta_autorizada_por",
+     "coleta_tipo"
+    ],
     "so_no_types": [
      "motivo_cancelamento"
     ]
    },
-   "usada_no_front": 27,
+   "usada_no_front": 28,
    "usada_em_edges": [
     "check-sla-alerts",
     "escalate-solicitacao",

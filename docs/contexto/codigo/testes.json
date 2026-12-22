@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 699,
+ "total": 702,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 638
+  "unit": 639
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 510
+   "arquivos": 511
   },
   {
    "padrao": "outro",
@@ -1389,6 +1389,15 @@
     "src/components/pedidos/diferencaDoComprovante.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/components/pedidos/LiberarColetaDialog.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/pedidos/__tests__/ocorrenciasFornecedorPedido.test.tsx",
@@ -5960,6 +5969,8 @@
   "supabase/tests/sql/anexos_da_solicitacao.test.sql",
   "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
   "supabase/tests/sql/catalogo_produtos_resumo.test.sql",
+  "supabase/tests/sql/coleta_autorizada.stub.sql",
+  "supabase/tests/sql/coleta_autorizada.test.sql",
   "supabase/tests/sql/compra_emitida.stub.sql",
   "supabase/tests/sql/compra_emitida.test.sql",
   "supabase/tests/sql/compra_emitida_malha.stub.sql",
@@ -6109,6 +6120,7 @@
   "src/components/pagamentos/PagamentoMobileCard.tsx": 1,
   "src/components/pagamentos/threeWayMatch.ts": 1,
   "src/components/pedidos/ComprovantesPagamentoPedido.tsx": 1,
+  "src/components/pedidos/LiberarColetaDialog.tsx": 1,
   "src/components/pedidos/OcorrenciasFornecedorPedido.tsx": 1,
   "src/components/pedidos/PedidoMobileCard.tsx": 1,
   "src/components/pedidos/SolicitarPagamentoDialog.tsx": 1,
@@ -6504,6 +6516,7 @@
    "src/hooks/useFormDirty.ts",
    "src/hooks/useGlobalUndo.ts",
    "src/hooks/useGuidedBuying.ts",
+   "src/hooks/useLiberarColeta.ts",
    "src/hooks/useMobileGestures.ts",
    "src/hooks/useNavigation.tsx",
    "src/hooks/useNProgress.ts",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `26c13afecc` · branch `main` · 2026-12-22 16:15 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `648b993937` · branch `main` · 2026-12-22 17:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -265,6 +265,7 @@
 | `CATEGORIAS_ATIVAS_QUERY_KEY` (TS) | 'categorias-ativas' |  | `src/hooks/useCategoryStrategies.ts` |
 | `EnvioComprovante` (TS) | aguardando_arquivo \| pendente_envio \| enviado |  | `src/hooks/useComprovantesFornecedor.ts` |
 | `FeedbackType` (TS) | success \| error \| warning \| info \| notification \| click \| approval \| rejection |  | `src/hooks/useFeedback.ts` |
+| `TipoColeta` (TS) | interna \| externa |  | `src/hooks/useLiberarColeta.ts` |
 | `STATUS_COTACAO_PENDENTE` (TS) | 'pendente', 'analisando' |  | `src/hooks/useSidebarBadges.ts` |
 | `SOURCING_PROJECTS_KEY` (TS) | 'sourcing-projects' |  | `src/hooks/useSourcingPipeline.ts` |
 | `SAVINGS_TRACKER_KEY` (TS) | 'savings-tracker' |  | `src/hooks/useSourcingPipeline.ts` |
@@ -306,8 +307,7 @@
 | `XbzNetworkLevel` (TS) | collecting \| below \| warning \| healthy |  | `src/pages/catalogo-xbz/xbzNetworkHealth.ts` |
 | `XbzTrendDirection` (TS) | unknown \| degrading \| stable \| improving |  | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
 | `AcaoOrcamento` (TS) | criado \| alterado \| removido \| desconhecida |  | `src/pages/compliance/budgetAudit.ts` |
-| `CAMPOS_VALOR` (TS) | 'valor_total', 'valor_comprometido', 'valor_utilizado' |  | `src/pages/compliance/budgetAudit.ts` |
-| … +35 linhas — lista completa em `context.json` | | | |
+| … +36 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -429,6 +429,8 @@
 | status | valor `finalizada` para `v_old_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>`compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql` |
 | status | valor `cancelada` para `v_new_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>`compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql` |
 | status | valor `finalizada` para `v_new_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>`compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql` |
+| coluna | coluna `coleta_autorizada_em` usada no código não existe no schema de `pedidos` |  |
+| coluna | coluna `coleta_tipo` usada no código não existe no schema de `pedidos` |  |
 | coluna | coluna `action` usada no código não existe no schema de `audit_logs` |  |
 | coluna | coluna `actor_id` usada no código não existe no schema de `audit_logs` |  |
 | coluna | coluna `resource_id` usada no código não existe no schema de `audit_logs` |  |

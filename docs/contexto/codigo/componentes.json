@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 376,
+ "total": 377,
  "orfaos": 4,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -2493,6 +2493,26 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/pedidos/LiberarColetaDialog.tsx",
+   "exports": [
+    "LiberarColetaBotao",
+    "LiberarColetaDialog"
+   ],
+   "export_default": null,
+   "linhas": 181,
+   "dominio": "components/pedidos",
+   "hooks_locais": [
+    "useAuth",
+    "useLiberarColeta"
+   ],
+   "tabelas": [
+    "pedidos"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
    "exports": [
     "OcorrenciasFornecedorPedido"
@@ -3026,7 +3046,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 214,
+   "usado_por": 215,
    "orfao": false
   },
   {
@@ -3178,7 +3198,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 81,
+   "usado_por": 82,
    "orfao": false
   },
   {
@@ -3427,7 +3447,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 100,
+   "usado_por": 101,
    "orfao": false
   },
   {
@@ -3455,7 +3475,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 76,
+   "usado_por": 77,
    "orfao": false
   },
   {
@@ -3556,7 +3576,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 71,
+   "usado_por": 72,
    "orfao": false
   },
   {
@@ -5954,7 +5974,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 875,
+   "linhas": 878,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useAuth",

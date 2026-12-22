@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "26c13afecc67192455b8406ea8721e76f4468088",
+  "sha": "648b99393757402c465163ff240329ffee38d82d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-22 16:15 UTC",
-  "files_total": 2459,
-  "code_files": 2242,
-  "code_lines": 369725,
+  "generated_at": "2026-12-22 17:40 UTC",
+  "files_total": 2468,
+  "code_files": 2250,
+  "code_lines": 370382,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "800425a8a11fc75f",
+ "facts_hash": "47f3ea362a4b52d7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -310,9 +310,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 759,
-   ".sql": 742,
-   ".tsx": 656,
+   ".ts": 760,
+   ".sql": 747,
+   ".tsx": 658,
    ".mjs": 77,
    ".py": 5,
    ".js": 3
@@ -28283,6 +28283,20 @@
      "_parts"
     ]
    },
+   "recusa": {
+    "args": "p_sql text, p_trecho text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/coleta_autorizada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN BEGIN EXECUTE p_sql; EXCEPTION WHEN OTHERS THEN IF strpos(SQLERRM, p_trecho) = 0 THEN RAISE EXCEPTION 'motivo errado: % (esperado %)', SQLERRM, p_trecho; END IF; RETURN; END; RAISE EXCEPTION 'deveria recusar: %', p_trecho; END",
+    "raises": [
+     "motivo errado: % (esperado %)",
+     "deveria recusar: %"
+    ],
+    "tables": []
+   },
    "u": {
     "args": "p text",
     "returns": "uuid",
@@ -34500,6 +34514,7 @@
    "supabase/migrations/20261221130000_grupo_producao_e_quantidade_compra.sql",
    "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql",
    "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql",
+   "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
    "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
    "supabase/migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -34626,11 +34641,14 @@
    "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
    "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql",
    "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql",
+   "supabase/rollbacks/20261221224500_revert_compra_coleta_autorizada.sql",
    "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.test.sql",
+   "supabase/tests/sql/coleta_autorizada.stub.sql",
+   "supabase/tests/sql/coleta_autorizada.test.sql",
    "supabase/tests/sql/compra_emitida.stub.sql",
    "supabase/tests/sql/compra_emitida.test.sql",
    "supabase/tests/sql/compra_emitida_malha.stub.sql",
@@ -42092,6 +42110,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -45232,6 +45266,16 @@
     "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
    },
    {
+    "function": "recusa",
+    "msg": "motivo errado: % (esperado %)",
+    "src": "supabase/tests/sql/coleta_autorizada.test.sql"
+   },
+   {
+    "function": "recusa",
+    "msg": "deveria recusar: %",
+    "src": "supabase/tests/sql/coleta_autorizada.test.sql"
+   },
+   {
     "function": "espera_excecao",
     "msg": "%: excecao errada (%)",
     "src": "supabase/tests/sql/prazo_prometido.test.sql"
@@ -45414,6 +45458,7 @@
    "column:solicitacoes.grupo_producao": "Grupo de producao do item (MANUAL P18): pronta_entrega_liso | fabricado_liso | fabricado_personalizado | gravacao_externa. Null = legado (solicitacao anterior a 21/12/2026) ou origem que ainda nao manda o grupo (Champions, RB-053).",
    "column:solicitacoes.grupo_material": "Grupo de material do catalogo do Promo Gifts V4 (madeira, metais, tecidos, plastico flexivel/rigido, vidro, porcelana). Decide a sobra de +3% (vidro/porcelana) em vez de +2%. Null = nao veio.",
    "column:solicitacoes.quantidade_compra": "Quantidade a comprar = quantidade vendida + sobra de perdas (2%, ou 3% em vidro/porcelana, minimo 1 peca a mais quando ha gravacao). Calculada por tg_solicitacao_quantidade_compra; valor diferente da vendida significa quantidade fixada pelo comprador.",
+   "column:pedidos.coleta_autorizada_em": "Quando Compras liberou a coleta no fornecedor (compra.coleta_autorizada). Gravada por autorizar_coleta_pedido.",
    "column:acesso_usuario.time_id": "Time do colaborador no promo-acessos (dono unico da tabela). Copia local para o de-para tarefa_times_dp; o RLS do promo-tarefas continua lendo departamento_id.",
    "column:fornecedores.prazo_reclamacao_dias": "Dias para reclamar de ocorrencia de fornecimento. LTP: 30; SPOT: 7. Nulo = prazo nao cadastrado (R-22 ainda comunica a OCF).",
    "column:fornecedores.marco_inicial": "Fato que inicia a contagem: retirada, entrega ou nf.",
@@ -48338,7 +48383,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 431,
+  "components_count": 433,
   "hooks": [
    {
     "name": "useContacts",
@@ -48651,6 +48696,10 @@
    {
     "name": "useKeyboardShortcuts",
     "file": "src/hooks/useKeyboardShortcuts.ts"
+   },
+   {
+    "name": "useLiberarColeta",
+    "file": "src/hooks/useLiberarColeta.ts"
    },
    {
     "name": "useLicitacoes",
@@ -49289,8 +49338,8 @@
   },
   {
    "module": "docs",
-   "files": 19,
-   "lines": 851,
+   "files": 20,
+   "lines": 858,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -49310,6 +49359,7 @@
     "docs/qa/verificacoes/20261128180000_diag_alcada_auto_aprovacao.sql",
     "docs/qa/verificacoes/20261128180500_diag_alcada_fonte_configuravel.sql",
     "docs/resgate-bd-docker/162776fcf9b3.sql",
+    "docs/resgate-bd-docker/1b476e5b434d.sql",
     "docs/resgate-bd-docker/37119a67c007.sql",
     "docs/resgate-bd-docker/61df9507cd6d.sql",
     "docs/resgate-bd-docker/6a2ea99301e6.sql",
@@ -49600,8 +49650,8 @@
   },
   {
    "module": "src/components",
-   "files": 391,
-   "lines": 67759,
+   "files": 393,
+   "lines": 68020,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -50310,8 +50360,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 163,
-   "lines": 26505,
+   "files": 164,
+   "lines": 26578,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -50510,6 +50560,7 @@
     "src/hooks/useGuidedBuying.ts",
     "src/hooks/useImageCompression.ts",
     "src/hooks/useKeyboardShortcuts.ts",
+    "src/hooks/useLiberarColeta.ts",
     "src/hooks/useLicitacoes.ts",
     "src/hooks/useMFA.ts",
     "src/hooks/useMobileGestures.ts",
@@ -50544,8 +50595,7 @@
     "src/hooks/useSpotIntegration.ts",
     "src/hooks/useSupplierQualification.ts",
     "src/hooks/useSupplierSlaConfig.ts",
-    "src/hooks/useTourPreferences.ts",
-    "src/hooks/useUnsavedChangesWarning.ts"
+    "src/hooks/useTourPreferences.ts"
    ]
   },
   {
@@ -50767,7 +50817,7 @@
   {
    "module": "src/pages",
    "files": 348,
-   "lines": 68821,
+   "lines": 68824,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -51398,8 +51448,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 548,
-   "lines": 69500,
+   "files": 549,
+   "lines": 69694,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51505,8 +51555,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 122,
-   "lines": 9357,
+   "files": 123,
+   "lines": 9367,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51597,8 +51647,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 42,
-   "lines": 5332,
+   "files": 44,
+   "lines": 5441,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -51609,6 +51659,8 @@
     "supabase/tests/sql/anexos_da_solicitacao.test.sql",
     "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
     "supabase/tests/sql/catalogo_produtos_resumo.test.sql",
+    "supabase/tests/sql/coleta_autorizada.stub.sql",
+    "supabase/tests/sql/coleta_autorizada.test.sql",
     "supabase/tests/sql/compra_emitida.stub.sql",
     "supabase/tests/sql/compra_emitida.test.sql",
     "supabase/tests/sql/compra_emitida_malha.stub.sql",
@@ -52716,6 +52768,7 @@
      "src/components/mobile/BottomNavigation.tsx",
      "src/components/pagamentos/AvisoConferenciaDocumentos.tsx",
      "src/components/pagamentos/ThreeWayMatchPanel.tsx",
+     "src/components/pedidos/LiberarColetaDialog.tsx",
      "src/features/cotacoes/hooks/useCotacoesComPedido.ts",
      "src/features/empresas/hooks/useEmpresaFilter.ts",
      "src/features/pedidos/hooks/usePedidos.ts",
@@ -54182,6 +54235,8 @@
     "valor_unitario"
    ],
    "pedidos": [
+    "coleta_autorizada_em",
+    "coleta_tipo",
     "comprador_id",
     "condicao_pagamento",
     "cotacao_id",
@@ -56088,6 +56143,14 @@
   ],
   "columns_unknown": [
    {
+    "table": "pedidos",
+    "column": "coleta_autorizada_em"
+   },
+   {
+    "table": "pedidos",
+    "column": "coleta_tipo"
+   },
+   {
     "table": "audit_logs",
     "column": "action"
    },
@@ -56662,6 +56725,21 @@
     "rules": "type=number"
    },
    {
+    "file": "src/components/pedidos/LiberarColetaDialog.tsx",
+    "field": "coleta-volumes",
+    "rules": "type=number, min=1, step=1"
+   },
+   {
+    "file": "src/components/pedidos/LiberarColetaDialog.tsx",
+    "field": "coleta-peso",
+    "rules": "type=number, min=0.01, step=0.01"
+   },
+   {
+    "file": "src/components/pedidos/LiberarColetaDialog.tsx",
+    "field": "coleta-disponivel",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/security/BlockedIPsPanel.tsx",
     "field": "expires",
     "rules": "type=number, min=1, max=8760"
@@ -56967,6 +57045,11 @@
     "file": "src/hooks/useFeedback.ts",
     "name": "FeedbackType",
     "values": "success | error | warning | info | notification | click | approval | rejection"
+   },
+   {
+    "file": "src/hooks/useLiberarColeta.ts",
+    "name": "TipoColeta",
+    "values": "interna | externa"
    },
    {
     "file": "src/hooks/useSidebarBadges.ts",
@@ -58176,6 +58259,10 @@
     "msg": "Pagamento nao encontrado: recarregue a lista."
    },
    {
+    "file": "src/components/pedidos/LiberarColetaDialog.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
     "msg": " className="
    },
@@ -58862,6 +58949,14 @@
    {
     "file": "src/hooks/useGuidedBuying.ts",
     "msg": "Resposta inválida do assistente"
+   },
+   {
+    "file": "src/hooks/useLiberarColeta.ts",
+    "msg": "Coleta liberada, mas o Loggi ainda não recebe este aviso. Combine a coleta com a Logística."
+   },
+   {
+    "file": "src/hooks/useLiberarColeta.ts",
+    "msg": "Coleta não liberada: "
    },
    {
     "file": "src/hooks/useLicitacoes.ts",
@@ -60938,6 +61033,10 @@
     "value": "coordinator"
    },
    {
+    "file": "src/components/pedidos/LiberarColetaDialog.tsx",
+    "value": "coordinator"
+   },
+   {
     "file": "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
     "value": "coordinator"
    },
@@ -61076,6 +61175,18 @@
    {
     "file": "supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql",
     "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
+    "value": "buyer"
+   },
+   {
+    "file": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
+    "value": "coordinator"
    }
   ],
   "comments": [
@@ -88259,6 +88370,26 @@
    {
     "file": "src/components/pedidos/__tests__/diferencaDoComprovante.test.ts",
     "name": "conta quantas parcelas sairam diferentes do pedido"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx",
+    "name": "RB-083 · botao LIBERAR COLETA"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx",
+    "name": "so aparece para Compras e em OC emitida"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx",
+    "name": "nao libera sem volumes, peso e tipos"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx",
+    "name": "coleta ja liberada reenvia o aviso e diz quando o Loggi nao recebe"
+   },
+   {
+    "file": "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx",
+    "name": "recusa do banco aparece e nao vira sucesso"
    },
    {
     "file": "src/components/pedidos/__tests__/ocorrenciasFornecedorPedido.test.tsx",
@@ -119580,6 +119711,20 @@
      "_parts"
     ]
    },
+   "recusa": {
+    "args": "p_sql text, p_trecho text",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/coleta_autorizada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN BEGIN EXECUTE p_sql; EXCEPTION WHEN OTHERS THEN IF strpos(SQLERRM, p_trecho) = 0 THEN RAISE EXCEPTION 'motivo errado: % (esperado %)', SQLERRM, p_trecho; END IF; RETURN; END; RAISE EXCEPTION 'deveria recusar: %', p_trecho; END",
+    "raises": [
+     "motivo errado: % (esperado %)",
+     "deveria recusar: %"
+    ],
+    "tables": []
+   },
    "u": {
     "args": "p text",
     "returns": "uuid",
@@ -120896,6 +121041,16 @@
     "function": "registrar_triagem_ok",
     "msg": "triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado.",
     "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "recusa",
+    "msg": "motivo errado: % (esperado %)",
+    "src": "supabase/tests/sql/coleta_autorizada.test.sql"
+   },
+   {
+    "function": "recusa",
+    "msg": "deveria recusar: %",
+    "src": "supabase/tests/sql/coleta_autorizada.test.sql"
    },
    {
     "function": "espera_excecao",
@@ -134204,6 +134359,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -139394,6 +139565,16 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `coleta_autorizada_em` usada no código não existe no schema de `pedidos`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `coleta_tipo` usada no código não existe no schema de `pedidos`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `action` usada no código não existe no schema de `audit_logs`",
     "where": []
    },
@@ -140063,6 +140244,10 @@
   "docs/resgate-bd-docker/162776fcf9b3.sql": {
    "path": "docs/resgate-bd-docker/162776fcf9b3.sql",
    "lines": 9
+  },
+  "docs/resgate-bd-docker/1b476e5b434d.sql": {
+   "path": "docs/resgate-bd-docker/1b476e5b434d.sql",
+   "lines": 7
   },
   "docs/resgate-bd-docker/37119a67c007.sql": {
    "path": "docs/resgate-bd-docker/37119a67c007.sql",
@@ -150568,6 +150753,47 @@
     "coordinator"
    ]
   },
+  "src/components/pedidos/LiberarColetaDialog.tsx": {
+   "path": "src/components/pedidos/LiberarColetaDialog.tsx",
+   "lines": 181,
+   "exports": [
+    "function LiberarColetaBotao",
+    "function LiberarColetaDialog"
+   ],
+   "tables": [
+    {
+     "table": "pedidos",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "pedidos": [
+     "coleta_autorizada_em",
+     "coleta_tipo",
+     "id"
+    ]
+   },
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "coleta-volumes",
+     "rules": "type=number, min=1, step=1"
+    },
+    {
+     "field": "coleta-peso",
+     "rules": "type=number, min=0.01, step=0.01"
+    },
+    {
+     "field": "coleta-disponivel",
+     "rules": "type=date"
+    }
+   ],
+   "role_checks": [
+    "coordinator"
+   ]
+  },
   "src/components/pedidos/OcorrenciasFornecedorPedido.tsx": {
    "path": "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
    "lines": 143,
@@ -150824,6 +151050,18 @@
     "um centavo ja e divergencia",
     "comprovante sem valor_solicitado nao inventa divergencia",
     "conta quantas parcelas sairam diferentes do pedido"
+   ]
+  },
+  "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx": {
+   "path": "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx",
+   "lines": 80,
+   "is_test": true,
+   "tests": [
+    "RB-083 · botao LIBERAR COLETA",
+    "so aparece para Compras e em OC emitida",
+    "nao libera sem volumes, peso e tipos",
+    "coleta ja liberada reenvia o aviso e diz quando o Loggi nao recebe",
+    "recusa do banco aparece e nao vira sucesso"
    ]
   },
   "src/components/pedidos/__tests__/ocorrenciasFornecedorPedido.test.tsx": {
@@ -157793,6 +158031,29 @@
    ],
    "hooks": [
     "useKeyboardShortcuts"
+   ]
+  },
+  "src/hooks/useLiberarColeta.ts": {
+   "path": "src/hooks/useLiberarColeta.ts",
+   "lines": 73,
+   "exports": [
+    "type TipoColeta",
+    "interface LiberarColetaInput",
+    "interface RespostaColeta",
+    "function useLiberarColeta"
+   ],
+   "errors": [
+    "Coleta liberada, mas o Loggi ainda não recebe este aviso. Combine a coleta com a Logística.",
+    "Coleta não liberada: "
+   ],
+   "enums": [
+    {
+     "name": "TipoColeta",
+     "values": "interna | externa"
+    }
+   ],
+   "hooks": [
+    "useLiberarColeta"
    ]
   },
   "src/hooks/useLicitacoes.ts": {
@@ -172613,7 +172874,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 875,
+   "lines": 878,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -187730,6 +187991,15 @@
    "path": "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql",
    "lines": 244
   },
+  "supabase/migrations/20261221224500_compra_coleta_autorizada.sql": {
+   "path": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
+   "lines": 194,
+   "role_checks": [
+    "admin",
+    "buyer",
+    "coordinator"
+   ]
+  },
   "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql": {
    "path": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
    "lines": 1795,
@@ -188393,6 +188663,10 @@
    "path": "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql",
    "lines": 171
   },
+  "supabase/rollbacks/20261221224500_revert_compra_coleta_autorizada.sql": {
+   "path": "supabase/rollbacks/20261221224500_revert_compra_coleta_autorizada.sql",
+   "lines": 10
+  },
   "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql": {
    "path": "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql",
    "lines": 10
@@ -188415,6 +188689,16 @@
   "supabase/tests/sql/catalogo_produtos_resumo.test.sql": {
    "path": "supabase/tests/sql/catalogo_produtos_resumo.test.sql",
    "lines": 92,
+   "is_test": true
+  },
+  "supabase/tests/sql/coleta_autorizada.stub.sql": {
+   "path": "supabase/tests/sql/coleta_autorizada.stub.sql",
+   "lines": 13,
+   "is_test": true
+  },
+  "supabase/tests/sql/coleta_autorizada.test.sql": {
+   "path": "supabase/tests/sql/coleta_autorizada.test.sql",
+   "lines": 96,
    "is_test": true
   },
   "supabase/tests/sql/compra_emitida.stub.sql": {
@@ -188868,10 +189152,37 @@
   }
  },
  "git": {
-  "sha": "26c13afecc67192455b8406ea8721e76f4468088",
+  "sha": "648b99393757402c465163ff240329ffee38d82d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "648b993",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "feat(compras): comprador libera a coleta e o Loggi e o Financeiro são avisados (#1323)",
+    "files": [
+     "src/components/pedidos/LiberarColetaDialog.tsx",
+     "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx",
+     "src/hooks/useLiberarColeta.ts",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx",
+     "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
+     "supabase/rollbacks/20261221224500_revert_compra_coleta_autorizada.sql",
+     "supabase/tests/sql/coleta_autorizada.sh",
+     "supabase/tests/sql/coleta_autorizada.stub.sql",
+     "supabase/tests/sql/coleta_autorizada.test.sql"
+    ]
+   },
+   {
+    "sha": "f5d4f3f",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1330)",
+    "files": [
+     "docs/resgate-bd-docker/1b476e5b434d.sql",
+     "docs/resgate-bd-docker/README.md"
+    ]
+   },
    {
     "sha": "26c13af",
     "date": "2026-12-22",
@@ -189455,35 +189766,6 @@
      "scripts/ci/deploy-edge-no-jwt.unit.mjs",
      "scripts/ci/scripts-operacionais.unit.mjs"
     ]
-   },
-   {
-    "sha": "e7678b4",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(cotacao): marcar proposta como em analise pela tela (#1291)",
-    "files": [
-     "src/components/compras/RankingCotacoes.tsx",
-     "src/components/compras/__tests__/rankingCotacoesAnalise.test.tsx",
-     "src/features/cotacoes/hooks/useCotacoes.ts",
-     "src/pages/cotacao/Cotacao.tsx",
-     "src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts",
-     "src/pages/cotacao/__tests__/cotacaoEmAnaliseTela.test.tsx",
-     "src/pages/cotacao/cotacaoHelpers.ts"
-    ]
-   },
-   {
-    "sha": "131901a",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "feat(qualificacao): cadastrar, editar e aposentar requisito pela tela (#1290)",
-    "files": [
-     "src/components/compras/EditarRequisitoQualificacao.tsx",
-     "src/hooks/useSupplierQualification.ts",
-     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
-     "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
-     "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
-     "src/pages/qualificacao/requisitoQualificacao.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -189494,6 +189776,14 @@
    [
     "docs/agentes/github-ci.md",
     3
+   ],
+   [
+    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    2
+   ],
+   [
+    "docs/resgate-bd-docker/README.md",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -189557,14 +189847,6 @@
    ],
    [
     "supabase/functions/sincronizar-cadastros-singu/index.ts",
-    2
-   ],
-   [
-    "src/pages/cotacao/Cotacao.tsx",
-    2
-   ],
-   [
-    "src/features/pedidos/hooks/usePedidos.ts",
     2
    ]
   ]

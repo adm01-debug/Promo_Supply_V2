@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1416)",
-   "SQL (742)",
+   "TypeScript (1419)",
+   "SQL (747)",
    "Markdown (115)",
    "JavaScript (80)",
-   "Shell (28)",
+   "Shell (29)",
    "JSON (27)",
    "YAML (21)",
    "CSS (6)"
@@ -1070,7 +1070,7 @@
    },
    {
     "papel": "buyer",
-    "ocorrencias": 3
+    "ocorrencias": 4
    },
    {
     "papel": "assistant",

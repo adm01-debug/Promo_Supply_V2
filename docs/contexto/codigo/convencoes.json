@@ -8,12 +8,12 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (228)",
+   "src/components (229)",
    "src/pages (112)",
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (79)",
+   "src/hooks (80)",
    "src/features (16)",
    "src/components (9)"
   ],
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (510)",
+   "co-localizado (__tests__) (511)",
    "outro (70)",
    "co-localizado (*.test) (66)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 4,
  "extensao_componentes": [
-  ".tsx (376)"
+  ".tsx (377)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(compras): comprador libera a coleta e o Loggi e o Financeiro são avisados (#1323)",
+   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1330)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1319)",
    "fix(supply): quadro Compras aplica em producao sem desfazer a 20261221213000 (#1329)",
-   "fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)",
-   "fix(spot-api): para de reautenticar a cada ciclo e de derrubar a sessao (#1325)",
-   "feat(supply): adota o promo-tarefas no quadro Compras (E076) (#1316)"
+   "fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)"
   ]
  },
  "pr_template": null,

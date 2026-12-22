@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `26c13afecc` · branch `main` · 2026-12-22 16:15 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `648b993937` · branch `main` · 2026-12-22 17:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -996,6 +996,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_triagem_ok` | triagem_incompleta: `quantidade_recebida` = % e negativo. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
 | `registrar_triagem_ok` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
 | `registrar_triagem_ok` | triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
+| `recusa` | motivo errado: % (esperado %) | `supabase/tests/sql/coleta_autorizada.test.sql` |
+| `recusa` | deveria recusar: % | `supabase/tests/sql/coleta_autorizada.test.sql` |
 | `espera_excecao` | %: excecao errada (%) | `supabase/tests/sql/prazo_prometido.test.sql` |
 | `espera_excecao` | %: deveria recusar com % | `supabase/tests/sql/prazo_prometido.test.sql` |
 
@@ -1449,6 +1451,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | CATEGORIAS_ATIVAS_QUERY_KEY | 'categorias-ativas' | `src/hooks/useCategoryStrategies.ts` |
 | EnvioComprovante | aguardando_arquivo \| pendente_envio \| enviado | `src/hooks/useComprovantesFornecedor.ts` |
 | FeedbackType | success \| error \| warning \| info \| notification \| click \| approval \| rejection | `src/hooks/useFeedback.ts` |
+| TipoColeta | interna \| externa | `src/hooks/useLiberarColeta.ts` |
 | STATUS_COTACAO_PENDENTE | 'pendente', 'analisando' | `src/hooks/useSidebarBadges.ts` |
 | SOURCING_PROJECTS_KEY | 'sourcing-projects' | `src/hooks/useSourcingPipeline.ts` |
 | SAVINGS_TRACKER_KEY | 'savings-tracker' | `src/hooks/useSourcingPipeline.ts` |
@@ -1739,6 +1742,9 @@ _nenhum item encontrado_
 | `valorEstimado` | type=number, min=0, step=0.01 | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
 | `file-upload` | multiple, accept=image/*,.pdf,.doc,.docx,.xls,.xlsx, disabled=isCompressing | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
 | `lance-valor` | type=number | `src/components/licitacoes/ReverseAuctionRoom.tsx` |
+| `coleta-volumes` | type=number, min=1, step=1 | `src/components/pedidos/LiberarColetaDialog.tsx` |
+| `coleta-peso` | type=number, min=0.01, step=0.01 | `src/components/pedidos/LiberarColetaDialog.tsx` |
+| `coleta-disponivel` | type=date | `src/components/pedidos/LiberarColetaDialog.tsx` |
 | `expires` | type=number, min=1, max=8760 | `src/components/security/BlockedIPsPanel.tsx` |
 | `secret-dias` | type=number, min=DIAS_ROTACAO_MINIMO, max=DIAS_ROTACAO_MAXIMO | `src/components/security/SecretRotationPanel.tsx` |
 | `secret-ultima` | type=date | `src/components/security/SecretRotationPanel.tsx` |
@@ -3425,6 +3431,7 @@ _nenhum item encontrado_
 | Crédito não aplicado | `src/components/pagamentos/PagamentoDetailModal.tsx` |
 | Nada foi gravado no crédito: registro inexistente, sem permissão ou saldo alterado em outra aba. | `src/components/pagamentos/PagamentoDetailModal.tsx` |
 | Pagamento nao encontrado: recarregue a lista. | `src/components/pagamentos/PagamentoDetailModal.tsx` |
+|  className= | `src/components/pedidos/LiberarColetaDialog.tsx` |
 |  className= | `src/components/pedidos/SolicitarPagamentoDialog.tsx` |
 | Sem Conexão | `src/components/pwa/PWAInstallPrompt.tsx` |
 | Erro ao liberar conta:  | `src/components/security/AccountLockoutsPanel.tsx` |
@@ -3519,8 +3526,7 @@ _nenhum item encontrado_
 | Aprovação não gravada: você não tem permissão para aprovar esta etapa. | `src/hooks/useApprovalWorkflow.ts` |
 | Esta etapa já foi decidida. | `src/hooks/useApprovalWorkflow.ts` |
 | Este fluxo de aprovação já foi encerrado. | `src/hooks/useApprovalWorkflow.ts` |
-| Etapa fora de ordem: agora é a vez da etapa ${workflow.etapa_atual}. | `src/hooks/useApprovalWorkflow.ts` |
-| … +591 linhas — lista completa em `context.json` | |
+| … +594 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3530,6 +3536,7 @@ _nenhum item encontrado_
 | `coordinator` | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | `granted` | `src/components/notifications/NotificationSettingsPanel.tsx` |
 | `coordinator` | `src/components/pedidos/ComprovantesPagamentoPedido.tsx` |
+| `coordinator` | `src/components/pedidos/LiberarColetaDialog.tsx` |
 | `coordinator` | `src/components/pedidos/OcorrenciasFornecedorPedido.tsx` |
 | `coordinator` | `src/components/pedidos/SolicitarPagamentoDialog.tsx` |
 | `admin` | `src/components/security/PermissionMatrix.tsx` |
@@ -3565,8 +3572,11 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `finance` | `supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql` |
 | `admin` | `supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql` |
+| `admin` | `supabase/migrations/20261221224500_compra_coleta_autorizada.sql` |
+| `buyer` | `supabase/migrations/20261221224500_compra_coleta_autorizada.sql` |
+| `coordinator` | `supabase/migrations/20261221224500_compra_coleta_autorizada.sql` |
 
-## K. Testes como especificação (6480 testes em 579 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6485 testes em 580 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3870,7 +3880,7 @@ _nenhum item encontrado_
 | `src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts` | 7 | rotuloCondicaoPagamento (QA J4-12) · usa a condicao da cotacao quando existe · sem condicao, diz que nao foi informada em vez de inventar uma · documentos que vao ao fornecedor nao cravam a condicao (QA J4-12) … |
 | `src/pages/historico/__tests__/historicoColors.test.ts` | 7 | COLORS · is an array · has 5 color entries · every entry is a non-empty string … |
 | `src/pages/licitacoes/__tests__/licitacaoScore.test.ts` | 7 | licitacaoScore · score de preco: 100 no estimado, cai 1 ponto por 1% acima, nunca passa de 100 nem fica negativo · menor_preco ignora a nota tecnica · melhor_tecnica usa so a nota tecnica … |
-| … +279 linhas — lista completa em `context.json` | | |
+| … +280 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
