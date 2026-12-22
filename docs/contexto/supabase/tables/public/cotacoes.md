@@ -48,6 +48,9 @@
 | 30 | `currency` | `character(3)` | não | `'BRL'::bpchar` |  |  |
 | 31 | `last_follow_up_at` | `timestamp with time zone` | sim |  |  |  |
 | 32 | `follow_up_status` | `text` | sim |  |  |  |
+| 33 | `tipo` | `text` | não | `'material'::text` |  | RB-040: material \| comercial \| servico_gravacao |
+| 34 | `descricao_item` | `text` | sim |  |  | RB-040: produto fora do catalogo (comercial) ou peca gravada (servico_gravacao) |
+| 35 | `tecnica_gravacao` | `text` | sim |  |  | RB-040: tecnica da gravadora; agrupa o historico por gravacao |
 
 
 ## Constraints
@@ -55,13 +58,17 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | cotacoes_avaliador_id_fkey | FOREIGN KEY | `FOREIGN KEY (avaliador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| cotacoes_comercial_exige_descricao | CHECK | `CHECK (tipo <> 'comercial'::text OR NULLIF(btrim(descricao_item), ''::text) IS NOT NULL)` |  |  | sim |
 | cotacoes_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | cotacoes_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| cotacoes_gravacao_exige_tecnica | CHECK | `CHECK (tipo <> 'servico_gravacao'::text OR NULLIF(btrim(tecnica_gravacao), ''::text) IS NOT NULL)` |  |  | sim |
+| cotacoes_material_exige_solicitacao | CHECK | `CHECK (tipo <> 'material'::text OR solicitacao_id IS NOT NULL)` |  |  | sim |
 | cotacoes_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | cotacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | cotacoes_solicitacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | cotacoes_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'analisando'::text, 'aprovada'::text, 'rejeitada'::text, 'expirada'::text]))` |  |  | sim |
 | cotacoes_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| cotacoes_tipo_check | CHECK | `CHECK (tipo = ANY (ARRAY['material'::text, 'comercial'::text, 'servico_gravacao'::text]))` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -84,6 +91,7 @@
 | idx_cotacoes_fornecedor_created | btree | fornecedor_id, created_at | não | sim |  | `CREATE INDEX idx_cotacoes_fornecedor_created ON public.cotacoes USING btree (fornecedor_id, created_at DESC)` |
 | idx_cotacoes_org_status | btree | organization_id, status | não | sim |  | `CREATE INDEX idx_cotacoes_org_status ON public.cotacoes USING btree (organization_id, status)` |
 | idx_cotacoes_solicitacao_fornecedor | btree | solicitacao_id, fornecedor_id | não | sim |  | `CREATE INDEX idx_cotacoes_solicitacao_fornecedor ON public.cotacoes USING btree (solicitacao_id, fornecedor_id)` |
+| idx_cotacoes_tipo_item | btree | organization_id, tipo | não | sim | `(tipo <> 'material'::text)` | `CREATE INDEX idx_cotacoes_tipo_item ON public.cotacoes USING btree (organization_id, tipo, lower(btrim(COALESCE(descricao_item, tecnica_gravacao)))) WHERE (tipo <> 'material'::text)` |
 | uq_cotacoes_tenant_numero | btree | tenant_id, numero | sim | sim |  | `CREATE UNIQUE INDEX uq_cotacoes_tenant_numero ON public.cotacoes USING btree (tenant_id, numero)` |
 
 

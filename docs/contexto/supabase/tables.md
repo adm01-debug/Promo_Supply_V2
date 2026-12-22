@@ -34,7 +34,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.contracts](tables/public/contracts.md) | table | sim | 5 | 31 | sim |  |
 | [public.contratos_produzidos](tables/public/contratos_produzidos.md) | table | sim | 0 | 5 | não |  |
 | [public.cost_centers](tables/public/cost_centers.md) | table | sim | 4 | 14 | não |  |
-| [public.cotacoes](tables/public/cotacoes.md) | table | sim | 3 | 32 | sim |  |
+| [public.cotacoes](tables/public/cotacoes.md) | table | sim | 3 | 35 | sim |  |
 | [public.creditos_fornecedor](tables/public/creditos_fornecedor.md) | table | sim | 2 | 16 | sim |  |
 | [public.cron_heartbeats](tables/public/cron_heartbeats.md) | table | sim | 2 | 8 | não | Health monitoring for scheduled cron edge functions. Each job upserts a row after each run. |
 | [public.cron_watchdog_seen](tables/public/cron_watchdog_seen.md) | table | sim | 0 | 3 | não | Primeira vez que cron_watchdog() viu cada job do pg_cron (jobid, jobname, first_seen), para nao acusar de atrasado um job recem-criado. RLS sem policy de proposito: so service_role; o que o watchdog conclui aparece no painel Rotinas (cron_heartbeats + system_alerts). |

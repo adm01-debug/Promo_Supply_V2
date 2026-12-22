@@ -557,3 +557,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261227090000 | [promo_eventos_01930](migrations/20261227090000_promo_eventos_01930.sql) | 86 |
 | 20261228120000 | [solicitacoes_vendedor_e_personalizacao](migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql) | 7 |
 | 20261228130000 | [trava_coleta_externa](migrations/20261228130000_trava_coleta_externa.sql) | 4 |
+| 20261229120000 | [rb040_cotacao_comercial_gravacao](migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql) | 8 |

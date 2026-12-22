@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-22 23:12 UTC
+
+- **colunas** adicionado (3): `public.cotacoes.descricao_item`, `public.cotacoes.tecnica_gravacao`, `public.cotacoes.tipo`
+- **constraints** adicionado (4): `public.cotacoes.cotacoes_comercial_exige_descricao`, `public.cotacoes.cotacoes_gravacao_exige_tecnica`, `public.cotacoes.cotacoes_material_exige_solicitacao`, `public.cotacoes.cotacoes_tipo_check`
+- **functions** alterado (4): `public.calculate_cotacao_scores()`, `public.generate_sequential_number(prefix text, table_name text)`, `public.tarefas_proximo_dia_util(p_data date, p_feriados date[])`, `public.tarefas_somar_dias_uteis(p_inicio date, p_n integer, p_feriados date[])`
+- **indexes** adicionado (1): `public.idx_cotacoes_tipo_item`
+- **migrations** adicionado (1): `20261229120000_rb040_cotacao_comercial_gravacao`
+
 ## 2026-12-22 22:10 UTC
 
 - **constraints** alterado (23): `public.evento_inbox_erros.evento_inbox_erros_evento_id_fkey`, `public.pedido_ocorrencias.pedido_ocorrencias_pedido_id_fkey`, `public.regras_tarefa.regras_tarefa_coluna_id_fkey`, `public.regras_tarefa.regras_tarefa_quadro_id_fkey`, `public.tarefa_anexos.tarefa_anexos_tarefa_id_fkey`, `public.tarefa_checklist.tarefa_checklist_tarefa_id_fkey`, `public.tarefa_colunas.tarefa_colunas_quadro_id_fkey`, `public.tarefa_comentarios.tarefa_comentarios_tarefa_id_fkey`, `public.tarefa_eventos.tarefa_eventos_tarefa_id_fkey`, `public.tarefa_motivos_cancelamento.tarefa_motivos_cancelamento_quadro_id_fkey`, `public.tarefa_papeis_vagos.tarefa_papeis_vagos_tarefa_id_fkey`, `public.tarefa_robo_execucoes.tarefa_robo_execucoes_robo_id_fkey`, `public.tarefa_robo_execucoes.tarefa_robo_execucoes_tarefa_alerta_id_fkey`, `public.tarefa_robo_execucoes.tarefa_robo_execucoes_tarefa_id_fkey`, `public.tarefa_robo_passos.tarefa_robo_passos_execucao_id_fkey`, `public.tarefa_robo_versoes.tarefa_robo_versoes_robo_id_fkey`, `public.tarefa_robos.tarefa_robos_coluna_id_fkey`, `public.tarefa_robos.tarefa_robos_quadro_id_fkey`, `public.tarefa_robos.tarefa_robos_regra_id_fkey`, `public.tarefas.tarefas_coluna_id_fkey`, `public.tarefas.tarefas_coluna_retida_id_fkey`, `public.tarefas.tarefas_quadro_id_fkey`, `public.tarefas.tarefas_regra_id_fkey`

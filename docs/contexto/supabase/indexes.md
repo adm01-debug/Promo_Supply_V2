@@ -139,6 +139,7 @@ Uso e tamanho em `stats.md`.
 | public.cotacoes | idx_cotacoes_fornecedor_created | btree | fornecedor_id, created_at | não | sim |  |
 | public.cotacoes | idx_cotacoes_org_status | btree | organization_id, status | não | sim |  |
 | public.cotacoes | idx_cotacoes_solicitacao_fornecedor | btree | solicitacao_id, fornecedor_id | não | sim |  |
+| public.cotacoes | idx_cotacoes_tipo_item | btree | organization_id, tipo | não | sim | `(tipo <> 'material'::text)` |
 | public.cotacoes | uq_cotacoes_tenant_numero | btree | tenant_id, numero | sim | sim |  |
 | public.creditos_fornecedor | creditos_fornecedor_pkey | btree | id | sim | sim |  |
 | public.creditos_fornecedor | idx_creditos_fornecedor | btree | fornecedor_id | não | sim |  |

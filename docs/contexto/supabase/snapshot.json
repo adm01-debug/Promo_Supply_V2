@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -6143,6 +6143,45 @@
         "name": "follow_up_status",
         "nullable": true,
         "position": 32,
+        "schema": "public",
+        "table": "cotacoes",
+        "type": "text"
+      },
+      {
+        "comment": "RB-040: material | comercial | servico_gravacao",
+        "default": "'material'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 33,
+        "schema": "public",
+        "table": "cotacoes",
+        "type": "text"
+      },
+      {
+        "comment": "RB-040: produto fora do catalogo (comercial) ou peca gravada (servico_gravacao)",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "descricao_item",
+        "nullable": true,
+        "position": 34,
+        "schema": "public",
+        "table": "cotacoes",
+        "type": "text"
+      },
+      {
+        "comment": "RB-040: tecnica da gravadora; agrupa o historico por gravacao",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tecnica_gravacao",
+        "nullable": true,
+        "position": 35,
         "schema": "public",
         "table": "cotacoes",
         "type": "text"
@@ -31649,6 +31688,24 @@
       },
       {
         "columns": [
+          "tipo",
+          "descricao_item"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo <> 'comercial'::text OR NULLIF(btrim(descricao_item), ''::text) IS NOT NULL)",
+        "name": "cotacoes_comercial_exige_descricao",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cotacoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "currency"
         ],
         "deferrable": false,
@@ -31683,6 +31740,42 @@
         "schema": "public",
         "table": "cotacoes",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tipo",
+          "tecnica_gravacao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo <> 'servico_gravacao'::text OR NULLIF(btrim(tecnica_gravacao), ''::text) IS NOT NULL)",
+        "name": "cotacoes_gravacao_exige_tecnica",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cotacoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tipo",
+          "solicitacao_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo <> 'material'::text OR solicitacao_id IS NOT NULL)",
+        "name": "cotacoes_material_exige_solicitacao",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cotacoes",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -31774,6 +31867,23 @@
         "schema": "public",
         "table": "cotacoes",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tipo"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo = ANY (ARRAY['material'::text, 'comercial'::text, 'servico_gravacao'::text]))",
+        "name": "cotacoes_tipo_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "cotacoes",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -43896,7 +44006,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "69dec1b82af93584",
+        "definition_sha": "c86864704414d9a7",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -46520,6 +46630,10 @@
               "hits": 1
             },
             {
+              "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+              "hits": 1
+            },
+            {
               "file": "src/features/pedidos/hooks/usePedidos.ts",
               "hits": 1
             },
@@ -46584,7 +46698,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 18,
+          "code_total_files": 19,
           "cron": [],
           "db": [
             "public.assign_numero_sequencial",
@@ -53864,9 +53978,13 @@
             {
               "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.supply_tarefa_prazo_dias_uteis",
@@ -54582,9 +54700,13 @@
             {
               "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.prazo_reclamacao",
@@ -61303,6 +61425,21 @@
         "method": "btree",
         "name": "idx_cotacoes_solicitacao_fornecedor",
         "predicate": null,
+        "schema": "public",
+        "table": "cotacoes"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "tipo"
+        ],
+        "definition": "CREATE INDEX idx_cotacoes_tipo_item ON public.cotacoes USING btree (organization_id, tipo, lower(btrim(COALESCE(descricao_item, tecnica_gravacao)))) WHERE (tipo <> 'material'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_cotacoes_tipo_item",
+        "predicate": "(tipo <> 'material'::text)",
         "schema": "public",
         "table": "cotacoes"
       },
@@ -72061,6 +72198,12 @@
         "statements": 4,
         "statements_sha": "a592448b9fd7f064",
         "version": "20261228130000"
+      },
+      {
+        "name": "rb040_cotacao_comercial_gravacao",
+        "statements": 8,
+        "statements_sha": "e1f8d025a4161d3b",
+        "version": "20261229120000"
       }
     ],
     "policies": [
