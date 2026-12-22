@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "5cf6589f3ba168b7bd7f2cec7a4e84192b4ef3c6",
+  "sha": "312c5d44464e64ba66e36f025a5a76968a8be1ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "generated_at": "2026-12-22 21:49 UTC",
-  "files_total": 2474,
-  "code_files": 2255,
-  "code_lines": 372536,
+  "files_total": 2476,
+  "code_files": 2257,
+  "code_lines": 372821,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "783226cada543ab8",
+ "facts_hash": "c636f88c56ffe980",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -311,7 +311,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 760,
-   ".sql": 751,
+   ".sql": 753,
    ".tsx": 658,
    ".mjs": 78,
    ".py": 5,
@@ -28772,6 +28772,42 @@
      "produtos"
     ]
    },
+   "autorizar_coleta_pedido": {
+    "args": "p_pedido_id uuid, p_tipo_compra text, p_tipo_coleta text, p_volumes integer, p_peso_kg numeric, p_disponivel_a_partir_de date DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_tipo constant text := 'compra.coleta_autorizada'; v_uid uuid := auth.uid(); v_ped public.pedidos%ROWTYPE; v_ja boolean; v_pago numeric; v_entrada numeric; v_champions text; v_singu text; v_evento uuid; v_destinos text[]; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Sessão obrigatória para liberar a coleta.' USING ERRCODE = '42501'; END IF; SELECT * INTO v_ped FROM public.pedidos WHERE id = p_pedido_id FOR UPDATE; IF NOT FOUND OR NOT public.tenant_in_my_group(v_ped.tenant_id) THEN RAISE EXCEPTION 'Pedido de compra não encontrado.' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(v_uid, 'buyer'::app_role) OR public.has_role(v_uid, 'coordinator'::app_role) OR public.has_role(v …",
+    "raises": [
+     "Sessão obrigatória para liberar a coleta.",
+     "Pedido de compra não encontrado.",
+     "Só Compras (comprador, coordenador ou admin) libera a coleta.",
+     "A coleta só é liberada em ordem de compra emitida (enviada ao fornecedor).",
+     "Informe o tipo de compra.",
+     "Tipo de coleta deve ser interna (São Paulo) ou externa (transportadora).",
+     "Informe quantos volumes o fornecedor vai entregar.",
+     "Informe o peso total em kg.",
+     "Importadora só libera a coleta depois do pagamento integral confirmado pelo Financeiro.",
+     "Nenhum sistema está ligado para receber a liberação da coleta. Nada foi gravado."
+    ],
+    "tables": [
+     "evento_destinos",
+     "fornecedores",
+     "outbox",
+     "outbox_entregas",
+     "pagamentos",
+     "pedidos",
+     "solicitacoes",
+     "v_champions",
+     "v_destinos",
+     "v_evento",
+     "v_pago",
+     "v_ped",
+     "v_singu"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -29029,17 +29065,6 @@
     "tables": []
    },
    "audit_rls_policies": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "autorizar_coleta_pedido": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -35215,6 +35240,7 @@
    "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
    "supabase/migrations/20261227090000_promo_eventos_01930.sql",
    "supabase/migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
+   "supabase/migrations/20261228130000_trava_coleta_externa.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -35343,6 +35369,7 @@
    "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql",
    "supabase/rollbacks/20261221224500_revert_compra_coleta_autorizada.sql",
    "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql",
+   "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -43382,6 +43409,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228130000_trava_coleta_externa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261228130000_trava_coleta_externa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -45348,6 +45391,22 @@
     "src": "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "auth.uid",
@@ -46407,6 +46466,56 @@
     "function": "registrar_triagem_ok",
     "msg": "triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado.",
     "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Sessão obrigatória para liberar a coleta.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Pedido de compra não encontrado.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Só Compras (comprador, coordenador ou admin) libera a coleta.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "A coleta só é liberada em ordem de compra emitida (enviada ao fornecedor).",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Informe o tipo de compra.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Tipo de coleta deve ser interna (São Paulo) ou externa (transportadora).",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Informe quantos volumes o fornecedor vai entregar.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Informe o peso total em kg.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Importadora só libera a coleta depois do pagamento integral confirmado pelo Financeiro.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Nenhum sistema está ligado para receber a liberação da coleta. Nada foi gravado.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
    },
    {
     "function": "recusa",
@@ -50794,7 +50903,7 @@
   {
    "module": "src/components",
    "files": 393,
-   "lines": 68020,
+   "lines": 68026,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -52591,8 +52700,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 551,
-   "lines": 70655,
+   "files": 552,
+   "lines": 70806,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -52699,8 +52808,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 124,
-   "lines": 9377,
+   "files": 125,
+   "lines": 9503,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -52792,7 +52901,7 @@
   {
    "module": "supabase/tests",
    "files": 44,
-   "lines": 5441,
+   "lines": 5443,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -62329,6 +62438,30 @@
    },
    {
     "file": "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
+    "value": "coordinator"
+   },
+   {
+    "file": "supabase/migrations/20261228130000_trava_coleta_externa.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261228130000_trava_coleta_externa.sql",
+    "value": "buyer"
+   },
+   {
+    "file": "supabase/migrations/20261228130000_trava_coleta_externa.sql",
+    "value": "coordinator"
+   },
+   {
+    "file": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
+    "value": "buyer"
+   },
+   {
+    "file": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
     "value": "coordinator"
    }
   ],
@@ -121184,6 +121317,42 @@
      "produtos"
     ]
    },
+   "autorizar_coleta_pedido": {
+    "args": "p_pedido_id uuid, p_tipo_compra text, p_tipo_coleta text, p_volumes integer, p_peso_kg numeric, p_disponivel_a_partir_de date DEFAULT NULL",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE c_tipo constant text := 'compra.coleta_autorizada'; v_uid uuid := auth.uid(); v_ped public.pedidos%ROWTYPE; v_ja boolean; v_pago numeric; v_entrada numeric; v_champions text; v_singu text; v_evento uuid; v_destinos text[]; BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'Sessão obrigatória para liberar a coleta.' USING ERRCODE = '42501'; END IF; SELECT * INTO v_ped FROM public.pedidos WHERE id = p_pedido_id FOR UPDATE; IF NOT FOUND OR NOT public.tenant_in_my_group(v_ped.tenant_id) THEN RAISE EXCEPTION 'Pedido de compra não encontrado.' USING ERRCODE = '42501'; END IF; IF NOT (public.has_role(v_uid, 'buyer'::app_role) OR public.has_role(v_uid, 'coordinator'::app_role) OR public.has_role(v …",
+    "raises": [
+     "Sessão obrigatória para liberar a coleta.",
+     "Pedido de compra não encontrado.",
+     "Só Compras (comprador, coordenador ou admin) libera a coleta.",
+     "A coleta só é liberada em ordem de compra emitida (enviada ao fornecedor).",
+     "Informe o tipo de compra.",
+     "Tipo de coleta deve ser interna (São Paulo) ou externa (transportadora).",
+     "Informe quantos volumes o fornecedor vai entregar.",
+     "Informe o peso total em kg.",
+     "Importadora só libera a coleta depois do pagamento integral confirmado pelo Financeiro.",
+     "Nenhum sistema está ligado para receber a liberação da coleta. Nada foi gravado."
+    ],
+    "tables": [
+     "evento_destinos",
+     "fornecedores",
+     "outbox",
+     "outbox_entregas",
+     "pagamentos",
+     "pedidos",
+     "solicitacoes",
+     "v_champions",
+     "v_destinos",
+     "v_evento",
+     "v_pago",
+     "v_ped",
+     "v_singu"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -121441,17 +121610,6 @@
     "tables": []
    },
    "audit_rls_policies": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "autorizar_coleta_pedido": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -122604,6 +122762,56 @@
     "function": "registrar_triagem_ok",
     "msg": "triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado.",
     "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Sessão obrigatória para liberar a coleta.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Pedido de compra não encontrado.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Só Compras (comprador, coordenador ou admin) libera a coleta.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "A coleta só é liberada em ordem de compra emitida (enviada ao fornecedor).",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Informe o tipo de compra.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Tipo de coleta deve ser interna (São Paulo) ou externa (transportadora).",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Informe quantos volumes o fornecedor vai entregar.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Informe o peso total em kg.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Importadora só libera a coleta depois do pagamento integral confirmado pelo Financeiro.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "autorizar_coleta_pedido",
+    "msg": "Nenhum sistema está ligado para receber a liberação da coleta. Nada foi gravado.",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
    },
    {
     "function": "recusa",
@@ -128489,6 +128697,7 @@
    "auto_transition_solicitacao_on_pedido_created",
    "auto_transition_solicitacao_on_workflow_approved",
    "auto_update_supplier_score_on_delivery",
+   "autorizar_coleta_pedido",
    "calculate_cotacao_scores",
    "calculate_supplier_qualification_score",
    "check_budget_availability",
@@ -136541,6 +136750,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261228130000_trava_coleta_externa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261228130000_trava_coleta_externa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -138505,6 +138730,22 @@
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "autorizar_coleta_pedido",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
    },
    {
     "kind": "grant",
@@ -152759,7 +153000,7 @@
   },
   "src/components/pedidos/LiberarColetaDialog.tsx": {
    "path": "src/components/pedidos/LiberarColetaDialog.tsx",
-   "lines": 181,
+   "lines": 187,
    "exports": [
     "function LiberarColetaBotao",
     "function LiberarColetaDialog"
@@ -190028,6 +190269,15 @@
    "path": "supabase/migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
    "lines": 113
   },
+  "supabase/migrations/20261228130000_trava_coleta_externa.sql": {
+   "path": "supabase/migrations/20261228130000_trava_coleta_externa.sql",
+   "lines": 151,
+   "role_checks": [
+    "admin",
+    "buyer",
+    "coordinator"
+   ]
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -190695,6 +190945,15 @@
    "path": "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql",
    "lines": 10
   },
+  "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql": {
+   "path": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
+   "lines": 126,
+   "role_checks": [
+    "admin",
+    "buyer",
+    "coordinator"
+   ]
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -190722,7 +190981,7 @@
   },
   "supabase/tests/sql/coleta_autorizada.test.sql": {
    "path": "supabase/tests/sql/coleta_autorizada.test.sql",
-   "lines": 96,
+   "lines": 98,
    "is_test": true
   },
   "supabase/tests/sql/compra_emitida.stub.sql": {
@@ -191176,10 +191435,24 @@
   }
  },
  "git": {
-  "sha": "5cf6589f3ba168b7bd7f2cec7a4e84192b4ef3c6",
+  "sha": "312c5d44464e64ba66e36f025a5a76968a8be1ac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "312c5d4",
+    "date": "2026-12-22",
+    "author": "adm01-debug",
+    "subject": "fix(compras): coleta externa recusada para produto com gravação (#1332)",
+    "files": [
+     "src/components/pedidos/LiberarColetaDialog.tsx",
+     "supabase/migrations/20261228130000_trava_coleta_externa.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
+     "supabase/tests/sql/coleta_autorizada.sh",
+     "supabase/tests/sql/coleta_autorizada.test.sql"
+    ]
+   },
    {
     "sha": "5cf6589",
     "date": "2026-12-22",
@@ -191775,22 +192048,12 @@
     "files": [
      "supabase/migrations/20261221100000_promo_tarefas_modelo.sql"
     ]
-   },
-   {
-    "sha": "84586bc",
-    "date": "2026-12-20",
-    "author": "adm01-debug",
-    "subject": "feat: empresa compradora na OC, levada ao pedido de pagamento (RB-021) (#1300)",
-    "files": [
-     "src/features/pedidos/hooks/usePedidos.ts",
-     "src/pages/gerar-ordem/GerarOrdem.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    5
+    6
    ],
    [
     "bun.lock",
@@ -191807,6 +192070,18 @@
    [
     "src/integrations/supabase/types.ts",
     4
+   ],
+   [
+    "src/components/pedidos/LiberarColetaDialog.tsx",
+    2
+   ],
+   [
+    "supabase/tests/sql/coleta_autorizada.sh",
+    2
+   ],
+   [
+    "supabase/tests/sql/coleta_autorizada.test.sql",
+    2
    ],
    [
     ".promo-tarefas.lock",
@@ -191854,18 +192129,6 @@
    ],
    [
     "supabase/functions/receive-os-sync/create-solicitacao.ts",
-    2
-   ],
-   [
-    "supabase/functions/receive-os-sync/mapping.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/receive-os-sync/mapping.ts",
-    2
-   ],
-   [
-    "src/pages/gerar-ordem/GerarOrdem.tsx",
     2
    ]
   ]

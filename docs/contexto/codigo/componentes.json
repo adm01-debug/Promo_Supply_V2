@@ -2499,7 +2499,7 @@
     "LiberarColetaDialog"
    ],
    "export_default": null,
-   "linhas": 181,
+   "linhas": 187,
    "dominio": "components/pedidos",
    "hooks_locais": [
     "useAuth",

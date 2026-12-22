@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5cf6589f3ba168b7bd7f2cec7a4e84192b4ef3c6",
+  "commit": "312c5d44464e64ba66e36f025a5a76968a8be1ac",
   "branch": "main",
-  "data_commit": "2026-12-22T18:48:25-03:00",
+  "data_commit": "2026-12-22T18:48:39-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "312c5d4",
+    "data": "2026-12-22",
+    "assunto": "fix(compras): coleta externa recusada para produto com gravação (#1332)"
+   },
    {
     "sha": "5cf6589",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "1820a13",
     "data": "2026-12-21",
     "assunto": "feat(compras): cotacao e OC ao fornecedor pelo Zapp (RB-073) (#1314)"
-   },
-   {
-    "sha": "00bbe29",
-    "data": "2026-12-21",
-    "assunto": "fix(compras): espelha telefone, e-mail e endereço do fornecedor do Singu (#1312)"
    }
   ],
-  "arquivos_mudados_7d": 553,
+  "arquivos_mudados_7d": 555,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 75
+    "mudancas": 77
    },
    {
     "pasta": "src/components/ui",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2473,
+  "arquivos_total": 2475,
   "arquivos_codigo": 1503,
-  "linhas_codigo": 279162,
+  "linhas_codigo": 279168,
   "rotas": 64,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 114,
   "edge_functions": 50,
   "tabelas": 180,
-  "migrations": 551,
+  "migrations": 552,
   "cron_jobs": 97,
   "testes": 702,
   "workflows": 19,
@@ -440,7 +440,7 @@
   },
   "src/components": {
    "arquivos": 393,
-   "linhas": 68020
+   "linhas": 68026
   },
   "src/features": {
    "arquivos": 130,

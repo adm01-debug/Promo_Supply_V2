@@ -1558,7 +1558,7 @@
    "modulo": "components/pedidos",
    "arquivos": 8,
    "testes": 8,
-   "linhas": 1284,
+   "linhas": 1290,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

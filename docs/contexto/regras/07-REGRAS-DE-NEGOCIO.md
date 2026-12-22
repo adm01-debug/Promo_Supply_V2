@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `5cf6589f3b` · branch `main` · 2026-12-22 21:49 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `312c5d4446` · branch `main` · 2026-12-22 21:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1011,6 +1011,16 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_triagem_ok` | triagem_incompleta: `quantidade_recebida` = % e negativo. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
 | `registrar_triagem_ok` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
 | `registrar_triagem_ok` | triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
+| `autorizar_coleta_pedido` | Sessão obrigatória para liberar a coleta. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `autorizar_coleta_pedido` | Pedido de compra não encontrado. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `autorizar_coleta_pedido` | Só Compras (comprador, coordenador ou admin) libera a coleta. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `autorizar_coleta_pedido` | A coleta só é liberada em ordem de compra emitida (enviada ao fornecedor). | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `autorizar_coleta_pedido` | Informe o tipo de compra. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `autorizar_coleta_pedido` | Tipo de coleta deve ser interna (São Paulo) ou externa (transportadora). | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `autorizar_coleta_pedido` | Informe quantos volumes o fornecedor vai entregar. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `autorizar_coleta_pedido` | Informe o peso total em kg. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `autorizar_coleta_pedido` | Importadora só libera a coleta depois do pagamento integral confirmado pelo Financeiro. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `autorizar_coleta_pedido` | Nenhum sistema está ligado para receber a liberação da coleta. Nada foi gravado. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `recusa` | motivo errado: % (esperado %) | `supabase/tests/sql/coleta_autorizada.test.sql` |
 | `recusa` | deveria recusar: % | `supabase/tests/sql/coleta_autorizada.test.sql` |
 | `espera_excecao` | %: excecao errada (%) | `supabase/tests/sql/prazo_prometido.test.sql` |
@@ -3591,6 +3601,12 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261221224500_compra_coleta_autorizada.sql` |
 | `buyer` | `supabase/migrations/20261221224500_compra_coleta_autorizada.sql` |
 | `coordinator` | `supabase/migrations/20261221224500_compra_coleta_autorizada.sql` |
+| `admin` | `supabase/migrations/20261228130000_trava_coleta_externa.sql` |
+| `buyer` | `supabase/migrations/20261228130000_trava_coleta_externa.sql` |
+| `coordinator` | `supabase/migrations/20261228130000_trava_coleta_externa.sql` |
+| `admin` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
 ## K. Testes como especificação (6485 testes em 580 arquivos — nomes completos em `context.json`)
 
