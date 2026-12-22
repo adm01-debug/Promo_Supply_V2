@@ -10,7 +10,10 @@ export interface ComprovanteFornecedor {
   id: string;
   parcela: number;
   total_parcelas: number;
+  /** O que o Financeiro pagou de fato nesta parcela. */
   valor: number;
+  /** O que a OC pediu nesta parcela; pode ser maior que `valor` (pagamento a menor). */
+  valor_solicitado: number;
   data_pagamento: string;
   envio_status: EnvioComprovante;
   enviado_em: string | null;
@@ -47,7 +50,7 @@ export function useComprovantesFornecedor(pedidoId: string | undefined) {
     enabled: !!pedidoId,
     queryFn: async () => {
       const { data, error } = await tabela()
-        .select('id, parcela, total_parcelas, valor, data_pagamento, envio_status, enviado_em, arquivo_caminho, arquivo_erro')
+        .select('id, parcela, total_parcelas, valor, valor_solicitado, data_pagamento, envio_status, enviado_em, arquivo_caminho, arquivo_erro')
         .eq('pedido_id', pedidoId as string)
         .order('parcela');
       if (error) throw new Error(error.message);

@@ -1,6 +1,7 @@
-﻿import { useState, useCallback, useMemo, useEffect, useRef } from "react";
+﻿import { useState, useCallback, useMemo, useEffect, useRef, useReducer } from "react";
 import { useAccountFilters } from "@/hooks/useAccountFilters";
 import { useClearFiltersFlow } from "@/hooks/useClearFiltersFlow";
+import { SavedFiltersMenu } from "@/components/filtros/SavedFiltersMenu";
 import { 
   ClipboardList,
   LayoutGrid,
@@ -111,6 +112,59 @@ const Solicitacoes = () => {
     if (!hydratedRef.current) return;
     acctRef.current.patchFilters({ searchTerm, statusFilter, tipoFilter, advancedFilters });
   }, [searchTerm, statusFilter, tipoFilter, advancedFilters]);
+
+  // `useClearFiltersFlow` ja estava importado (`:3`) e nunca era montado: a tela nao
+  // tinha como limpar os filtros de uma vez, e o atalho global configuravel (evento
+  // `request-clear-filters`, disparado por useKeyboardShortcuts e editado em
+  // ClearFiltersShortcutEditor) nao fazia nada aqui -- so este hook escuta o evento.
+  // `EnhancedSearch` guarda o texto em estado proprio e nao aceita `value`, entao a
+  // limpeza remonta o campo pela `key` em vez de mexer no componente compartilhado.
+  const [buscaKey, remontarBusca] = useReducer((n: number) => n + 1, 0);
+
+  const filtrosAvancadosAtivos = useMemo(() => {
+    const f = advancedFilters;
+    return (
+      !!f.dateRange?.from || !!f.dateRange?.to ||
+      f.valorMin !== initialFilters.valorMin || f.valorMax !== initialFilters.valorMax ||
+      (f.empresas?.length ?? 0) > 0 || (f.vendedores?.length ?? 0) > 0 ||
+      (f.fornecedores?.length ?? 0) > 0 || (f.tipos?.length ?? 0) > 0 ||
+      (f.prioridades?.length ?? 0) > 0 || (f.status?.length ?? 0) > 0
+    );
+  }, [advancedFilters]);
+
+  const temFiltroAtivo =
+    searchTerm.trim() !== "" || statusFilter !== "todas" || tipoFilter !== "todos" || filtrosAvancadosAtivos;
+
+  const { requestClear, ConfirmDialog } = useClearFiltersFlow({
+    scope: 'solicitacoes',
+    screenLabel: 'Solicitacoes',
+    describeActiveFilters: () => [
+      { key: 'searchTerm', label: 'Busca', value: searchTerm },
+      { key: 'statusFilter', label: 'Status', value: statusFilter },
+      { key: 'tipoFilter', label: 'Tipo', value: tipoFilter },
+      {
+        key: 'advancedFilters',
+        label: 'Filtros avancados',
+        value: filtrosAvancadosAtivos ? 'ativos' : '',
+      },
+    ],
+    takeSnapshot: () => ({ searchTerm, statusFilter, tipoFilter, advancedFilters }),
+    applySnapshot: (snap) => {
+      setSearchTerm(snap.searchTerm);
+      setStatusFilter(snap.statusFilter);
+      setTipoFilter(snap.tipoFilter);
+      setAdvancedFilters(snap.advancedFilters);
+      remontarBusca();
+    },
+    performClear: () => {
+      setSearchTerm("");
+      setStatusFilter("todas");
+      setTipoFilter("todos");
+      setAdvancedFilters(initialFilters);
+      remontarBusca();
+      return [];
+    },
+  });
 
   const { empresaIds } = useEmpresaFilter();
   // QA-102: o painel de filtro avancado coleta EMPRESAS POR NOME
@@ -438,6 +492,7 @@ const Solicitacoes = () => {
               <div className="md:col-span-2">
                 <span className="text-[10px] font-black uppercase text-zinc-500 tracking-[0.2em] ml-1 mb-2 block">Busca Inteligente Global</span>
                 <EnhancedSearch
+                  key={buscaKey}
                   placeholder="ID, item ou nome da empresa..."
                   onSearch={(q) => setSearchTerm(q)}
                   className="bg-white/[0.03] border-white/10 h-12 rounded-xl text-white font-bold"
@@ -473,6 +528,29 @@ const Solicitacoes = () => {
                    Meus Itens
                  </Button>
                  <FiltrosAvancados filters={advancedFilters} onFiltersChange={setAdvancedFilters} onApply={() => {}} />
+                 <SavedFiltersMenu
+                   entityType="solicitacoes"
+                   className="h-12 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest bg-white/[0.03] border-white/10 text-zinc-400"
+                   takeSnapshot={() => ({ searchTerm, statusFilter, tipoFilter, advancedFilters })}
+                   applySnapshot={(snap) => {
+                     setSearchTerm(typeof snap.searchTerm === "string" ? snap.searchTerm : "");
+                     setStatusFilter(typeof snap.statusFilter === "string" ? snap.statusFilter : "todas");
+                     setTipoFilter(typeof snap.tipoFilter === "string" ? snap.tipoFilter : "todos");
+                     setAdvancedFilters((snap.advancedFilters as AdvancedFilters | undefined) ?? initialFilters);
+                     remontarBusca();
+                   }}
+                   aplicarPadraoAoAbrir={!acct.loading && !temFiltroAtivo}
+                 />
+                 {temFiltroAtivo && (
+                   <Button
+                     variant="ghost"
+                     onClick={requestClear}
+                     data-testid="solicitacoes-limpar-filtros"
+                     className="h-12 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest text-zinc-400 hover:text-white hover:bg-white/5"
+                   >
+                     Limpar filtros
+                   </Button>
+                 )}
               </div>
             </div>
           </motion.div>
@@ -597,6 +675,8 @@ const Solicitacoes = () => {
           />
         </div>
       </ElitePageWrapper>
+
+      {ConfirmDialog}
     </ModuleErrorBoundary>
   );
 };

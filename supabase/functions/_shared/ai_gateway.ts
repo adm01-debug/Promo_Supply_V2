@@ -1,5 +1,5 @@
 /**
- * INT-01 extended: chamada unificada ao OpenRouter (OpenAI-compatible) com
+ * INT-01 extended: chamada unificada ao DeepSeek (OpenAI-compatible) com
  * circuit breaker + retry (5xx/429/timeout) + timeout de 30s.
  *
  * Sob falha sustentada (5 erros seguidos) abre o breaker por 30s,
@@ -9,7 +9,9 @@ import { fetchWithTimeout } from "./http.ts";
 import { retry } from "./retry.ts";
 import { getBreaker } from "./circuit_breaker.ts";
 
-const GATEWAY_URL = "https://openrouter.ai/api/v1/chat/completions";
+const GATEWAY_URL = "https://api.deepseek.com/chat/completions";
+
+const OCR_URL = "https://api.deepseek.com/v1/tools/ocr";
 
 export class AIGatewayCircuitOpenError extends Error {
   constructor() {
@@ -38,7 +40,9 @@ export async function callAIGateway(opts: CallAIGatewayOptions): Promise<Respons
           Authorization: `Bearer ${opts.apiKey}`,
           "Content-Type": "application/json",
         },
-        body: JSON.stringify(opts.body),
+        // O raciocínio vem ligado por padrão no DeepSeek e é cobrado como saída.
+        // Quem precisar dele manda `thinking` no próprio body.
+        body: JSON.stringify({ thinking: { type: "disabled" }, ...(opts.body as Record<string, unknown>) }),
       }),
       {
         retries: opts.retries ?? 2,
@@ -54,6 +58,27 @@ export async function callAIGateway(opts: CallAIGatewayOptions): Promise<Respons
     breaker.recordFailure();
     throw err;
   }
+}
+
+/** Texto de um PDF. O chat do DeepSeek só recebe imagem; documento passa pelo leitor (OCR). */
+export async function lerTextoDoPdf(apiKey: string, bytes: Uint8Array, timeoutMs = 45_000): Promise<string> {
+  const form = new FormData();
+  form.append("purpose", "text_recognition");
+  form.append("file", new Blob([bytes as BlobPart], { type: "application/pdf" }), "documento.pdf");
+  const res = await fetchWithTimeout(OCR_URL, {
+    method: "POST",
+    timeoutMs,
+    headers: { Authorization: `Bearer ${apiKey}` },
+    body: form,
+  });
+  if (!res.ok) {
+    await res.text().catch(() => null);
+    throw new Error(`ocr_${res.status}`);
+  }
+  const { pages } = await res.json() as { pages?: { text?: string }[] };
+  const texto = (pages ?? []).map((p) => p.text ?? "").join("\n\n").trim();
+  if (!texto) throw new Error("ocr_sem_texto");
+  return texto;
 }
 
 export function circuitOpenResponse(corsHeaders: Record<string, string>): Response {

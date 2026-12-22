@@ -48,6 +48,89 @@ export type Database = {
         }
         Relationships: []
       }
+      acesso_papeis: {
+        Row: {
+          ativo: boolean
+          atualizado_em: string
+          colaborador_id: string
+          desde: string | null
+          id: string
+          origem_evento_id: string | null
+          papel: string
+          sistema: string
+          valido_ate: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          atualizado_em?: string
+          colaborador_id: string
+          desde?: string | null
+          id?: string
+          origem_evento_id?: string | null
+          papel: string
+          sistema: string
+          valido_ate?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          atualizado_em?: string
+          colaborador_id?: string
+          desde?: string | null
+          id?: string
+          origem_evento_id?: string | null
+          papel?: string
+          sistema?: string
+          valido_ate?: string | null
+        }
+        Relationships: []
+      }
+      acesso_usuario: {
+        Row: {
+          ativo: boolean
+          atualizado_em: string
+          auth_user_id: string | null
+          cargo_id: string | null
+          chefe_id: string | null
+          colaborador_id: string
+          departamento_id: string | null
+          dp_atualizado_em: string | null
+          email: string
+          situacao: string | null
+          time_id: string | null
+          valido_ate: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          atualizado_em?: string
+          auth_user_id?: string | null
+          cargo_id?: string | null
+          chefe_id?: string | null
+          colaborador_id: string
+          departamento_id?: string | null
+          dp_atualizado_em?: string | null
+          email: string
+          situacao?: string | null
+          time_id?: string | null
+          valido_ate?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          atualizado_em?: string
+          auth_user_id?: string | null
+          cargo_id?: string | null
+          chefe_id?: string | null
+          colaborador_id?: string
+          departamento_id?: string | null
+          dp_atualizado_em?: string | null
+          email?: string
+          situacao?: string | null
+          time_id?: string | null
+          valido_ate?: string | null
+        }
+        Relationships: []
+      }
       active_sessions: {
         Row: {
           created_at: string
@@ -2841,30 +2924,42 @@ export type Database = {
         Row: {
           chave_negocio: string | null
           criado_em: string
+          dados: Json | null
           evento_id: string | null
           id: number
+          ids: Json | null
           motivo: string
           origem: string | null
+          republicado_em: string | null
           tipo: string
+          versao: number | null
         }
         ComputedFields: never
         Insert: {
           chave_negocio?: string | null
           criado_em?: string
+          dados?: Json | null
           evento_id?: string | null
           id?: number
+          ids?: Json | null
           motivo: string
           origem?: string | null
+          republicado_em?: string | null
           tipo: string
+          versao?: number | null
         }
         Update: {
           chave_negocio?: string | null
           criado_em?: string
+          dados?: Json | null
           evento_id?: string | null
           id?: number
+          ids?: Json | null
           motivo?: string
           origem?: string | null
+          republicado_em?: string | null
           tipo?: string
+          versao?: number | null
         }
         Relationships: []
       }
@@ -3250,11 +3345,14 @@ export type Database = {
           id: string
           integrado_api: boolean | null
           limite_credito: number | null
+          marco_inicial: string | null
           nome_fantasia: string | null
           observacoes: string | null
           organization_id: string | null
           origem: string
+          prazo_em_dias_uteis: boolean | null
           prazo_medio_entrega: number | null
+          prazo_reclamacao_dias: number | null
           razao_social: string
           saldo_comprometido: number | null
           segmento: string | null
@@ -3284,11 +3382,14 @@ export type Database = {
           id?: string
           integrado_api?: boolean | null
           limite_credito?: number | null
+          marco_inicial?: string | null
           nome_fantasia?: string | null
           observacoes?: string | null
           organization_id?: string | null
           origem?: string
+          prazo_em_dias_uteis?: boolean | null
           prazo_medio_entrega?: number | null
+          prazo_reclamacao_dias?: number | null
           razao_social: string
           saldo_comprometido?: number | null
           segmento?: string | null
@@ -3317,11 +3418,14 @@ export type Database = {
           id?: string
           integrado_api?: boolean | null
           limite_credito?: number | null
+          marco_inicial?: string | null
           nome_fantasia?: string | null
           observacoes?: string | null
           organization_id?: string | null
           origem?: string
+          prazo_em_dias_uteis?: boolean | null
           prazo_medio_entrega?: number | null
+          prazo_reclamacao_dias?: number | null
           razao_social?: string
           saldo_comprometido?: number | null
           segmento?: string | null
@@ -4256,6 +4360,7 @@ export type Database = {
           observacoes: string | null
           organization_id: string | null
           parcela: number | null
+          parcela_retida_em: string | null
           pedido_id: string | null
           percentual: number | null
           prioridade: string | null
@@ -4289,6 +4394,7 @@ export type Database = {
           observacoes?: string | null
           organization_id?: string | null
           parcela?: number | null
+          parcela_retida_em?: string | null
           pedido_id?: string | null
           percentual?: number | null
           prioridade?: string | null
@@ -4321,6 +4427,7 @@ export type Database = {
           observacoes?: string | null
           organization_id?: string | null
           parcela?: number | null
+          parcela_retida_em?: string | null
           pedido_id?: string | null
           percentual?: number | null
           prioridade?: string | null
@@ -4595,10 +4702,91 @@ export type Database = {
           },
         ]
       }
+      pedido_ocorrencias: {
+        Row: {
+          aberta_em: string
+          champions_item_id: string | null
+          champions_pedido_id: string | null
+          data_limite_reclamacao: string | null
+          detalhes: NonNullable<Json>
+          evento_id: string | null
+          id: string
+          motivo: string
+          ocorrencia_id: string
+          origem: string
+          pedido_id: string
+          quantidade_divergente: number | null
+          recebida_em: string
+          resolucao: string | null
+          resolvida_em: string | null
+          resolvida_por: string | null
+          responsavel_custo: string | null
+          singu_fornecedor_id: string | null
+          situacao_prazo: string | null
+          tenant_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          aberta_em: string
+          champions_item_id?: string | null
+          champions_pedido_id?: string | null
+          data_limite_reclamacao?: string | null
+          detalhes?: NonNullable<Json>
+          evento_id?: string | null
+          id?: string
+          motivo: string
+          ocorrencia_id: string
+          origem?: string
+          pedido_id: string
+          quantidade_divergente?: number | null
+          recebida_em?: string
+          resolucao?: string | null
+          resolvida_em?: string | null
+          resolvida_por?: string | null
+          responsavel_custo?: string | null
+          singu_fornecedor_id?: string | null
+          situacao_prazo?: string | null
+          tenant_id: string
+        }
+        Update: {
+          aberta_em?: string
+          champions_item_id?: string | null
+          champions_pedido_id?: string | null
+          data_limite_reclamacao?: string | null
+          detalhes?: NonNullable<Json>
+          evento_id?: string | null
+          id?: string
+          motivo?: string
+          ocorrencia_id?: string
+          origem?: string
+          pedido_id?: string
+          quantidade_divergente?: number | null
+          recebida_em?: string
+          resolucao?: string | null
+          resolvida_em?: string | null
+          resolvida_por?: string | null
+          responsavel_custo?: string | null
+          singu_fornecedor_id?: string | null
+          situacao_prazo?: string | null
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pedido_ocorrencias_pedido_id_fkey"
+            columns: ["pedido_id"]
+            isOneToOne: false
+            referencedRelation: "pedidos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       pedidos: {
         Row: {
           aprovador_id: string | null
           codigo_rastreamento: string | null
+          coleta_autorizada_em: string | null
+          coleta_autorizada_por: string | null
+          coleta_tipo: string | null
           comprador_id: string | null
           condicao_pagamento: string | null
           cotacao_id: string | null
@@ -4612,6 +4800,7 @@ export type Database = {
           fornecedor_id: string
           id: string
           moeda: string | null
+          motivo_cancelamento: string | null
           numero: string
           observacoes: string | null
           organization_id: string | null
@@ -4632,6 +4821,9 @@ export type Database = {
         Insert: {
           aprovador_id?: string | null
           codigo_rastreamento?: string | null
+          coleta_autorizada_em?: string | null
+          coleta_autorizada_por?: string | null
+          coleta_tipo?: string | null
           comprador_id?: string | null
           condicao_pagamento?: string | null
           cotacao_id?: string | null
@@ -4645,6 +4837,7 @@ export type Database = {
           fornecedor_id: string
           id?: string
           moeda?: string | null
+          motivo_cancelamento?: string | null
           numero: string
           observacoes?: string | null
           organization_id?: string | null
@@ -4664,6 +4857,9 @@ export type Database = {
         Update: {
           aprovador_id?: string | null
           codigo_rastreamento?: string | null
+          coleta_autorizada_em?: string | null
+          coleta_autorizada_por?: string | null
+          coleta_tipo?: string | null
           comprador_id?: string | null
           condicao_pagamento?: string | null
           cotacao_id?: string | null
@@ -4677,6 +4873,7 @@ export type Database = {
           fornecedor_id?: string
           id?: string
           moeda?: string | null
+          motivo_cancelamento?: string | null
           numero?: string
           observacoes?: string | null
           organization_id?: string | null
@@ -5698,6 +5895,103 @@ export type Database = {
           },
         ]
       }
+      regras_tarefa: {
+        Row: {
+          ativa: boolean
+          atualizado_em: string
+          campos_travados: string[]
+          chave_negocio: string | null
+          checklist_modelo: NonNullable<Json>
+          coluna_id: string | null
+          conclusao: string
+          condicao: NonNullable<Json>
+          criado_em: string
+          descricao_modelo: string | null
+          evento: string
+          evento_conclusao: string | null
+          id: string
+          nome: string
+          prazo_campo: string | null
+          prazo_dias_uteis: number | null
+          prioridade: string
+          quadro_id: string | null
+          responsavel: NonNullable<Json>
+          sistema: string
+          sla_horas_uteis: number | null
+          time_id: string
+          tipo: string
+          titulo_modelo: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativa?: boolean
+          atualizado_em?: string
+          campos_travados?: string[]
+          chave_negocio?: string | null
+          checklist_modelo?: NonNullable<Json>
+          coluna_id?: string | null
+          conclusao?: string
+          condicao?: NonNullable<Json>
+          criado_em?: string
+          descricao_modelo?: string | null
+          evento: string
+          evento_conclusao?: string | null
+          id?: string
+          nome: string
+          prazo_campo?: string | null
+          prazo_dias_uteis?: number | null
+          prioridade?: string
+          quadro_id?: string | null
+          responsavel?: NonNullable<Json>
+          sistema: string
+          sla_horas_uteis?: number | null
+          time_id: string
+          tipo: string
+          titulo_modelo: string
+        }
+        Update: {
+          ativa?: boolean
+          atualizado_em?: string
+          campos_travados?: string[]
+          chave_negocio?: string | null
+          checklist_modelo?: NonNullable<Json>
+          coluna_id?: string | null
+          conclusao?: string
+          condicao?: NonNullable<Json>
+          criado_em?: string
+          descricao_modelo?: string | null
+          evento?: string
+          evento_conclusao?: string | null
+          id?: string
+          nome?: string
+          prazo_campo?: string | null
+          prazo_dias_uteis?: number | null
+          prioridade?: string
+          quadro_id?: string | null
+          responsavel?: NonNullable<Json>
+          sistema?: string
+          sla_horas_uteis?: number | null
+          time_id?: string
+          tipo?: string
+          titulo_modelo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "regras_tarefa_coluna_id_fkey"
+            columns: ["coluna_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_colunas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "regras_tarefa_quadro_id_fkey"
+            columns: ["quadro_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_quadros"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       repurchase_suggestions: {
         Row: {
           confianca_score: number | null
@@ -6238,18 +6532,22 @@ export type Database = {
           descricao: string | null
           external_ref: string | null
           fornecedor_id: string | null
+          grupo_material: string | null
+          grupo_producao: string | null
           id: string
           justificativa: string | null
           numero: string
           observacoes: string | null
           organization_id: string | null
           origem_sistema: string | null
+          personalizacao: Json | null
           pim_product_id: string | null
           pim_variant_id: string | null
           prioridade: string
           produto_id: string | null
           produto_sku: string | null
           quantidade: number
+          quantidade_compra: number | null
           solicitante_id: string | null
           status: string
           tenant_id: string
@@ -6261,6 +6559,8 @@ export type Database = {
           updated_at: string
           valor_aprovado: number | null
           valor_estimado: number | null
+          vendedor_email: string | null
+          vendedor_nome: string | null
         }
         ComputedFields: never
         Insert: {
@@ -6279,18 +6579,22 @@ export type Database = {
           descricao?: string | null
           external_ref?: string | null
           fornecedor_id?: string | null
+          grupo_material?: string | null
+          grupo_producao?: string | null
           id?: string
           justificativa?: string | null
           numero: string
           observacoes?: string | null
           organization_id?: string | null
           origem_sistema?: string | null
+          personalizacao?: Json | null
           pim_product_id?: string | null
           pim_variant_id?: string | null
           prioridade?: string
           produto_id?: string | null
           produto_sku?: string | null
           quantidade?: number
+          quantidade_compra?: number | null
           solicitante_id?: string | null
           status?: string
           tenant_id: string
@@ -6302,6 +6606,8 @@ export type Database = {
           updated_at?: string
           valor_aprovado?: number | null
           valor_estimado?: number | null
+          vendedor_email?: string | null
+          vendedor_nome?: string | null
         }
         Update: {
           anexos?: Json | null
@@ -6319,18 +6625,22 @@ export type Database = {
           descricao?: string | null
           external_ref?: string | null
           fornecedor_id?: string | null
+          grupo_material?: string | null
+          grupo_producao?: string | null
           id?: string
           justificativa?: string | null
           numero?: string
           observacoes?: string | null
           organization_id?: string | null
           origem_sistema?: string | null
+          personalizacao?: Json | null
           pim_product_id?: string | null
           pim_variant_id?: string | null
           prioridade?: string
           produto_id?: string | null
           produto_sku?: string | null
           quantidade?: number
+          quantidade_compra?: number | null
           solicitante_id?: string | null
           status?: string
           tenant_id?: string
@@ -6342,6 +6652,8 @@ export type Database = {
           updated_at?: string
           valor_aprovado?: number | null
           valor_estimado?: number | null
+          vendedor_email?: string | null
+          vendedor_nome?: string | null
         }
         Relationships: [
           {
@@ -7281,6 +7593,28 @@ export type Database = {
           },
         ]
       }
+      stale_alert_tolerancia: {
+        Row: {
+          alert_type: string
+          horas: number
+          motivo: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          alert_type: string
+          horas: number
+          motivo: string
+          updated_at?: string
+        }
+        Update: {
+          alert_type?: string
+          horas?: number
+          motivo?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       supplier_bonifications: {
         Row: {
           bonification_type: string
@@ -7662,6 +7996,948 @@ export type Database = {
           total_bytes?: number
         }
         Relationships: []
+      }
+      tarefa_anexos: {
+        Row: {
+          caminho: string
+          criado_em: string
+          enviado_por_id: string
+          hash_sha256: string | null
+          id: string
+          nome: string | null
+          tamanho_bytes: number | null
+          tarefa_id: string
+          tipo: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          caminho: string
+          criado_em?: string
+          enviado_por_id: string
+          hash_sha256?: string | null
+          id?: string
+          nome?: string | null
+          tamanho_bytes?: number | null
+          tarefa_id: string
+          tipo?: string | null
+        }
+        Update: {
+          caminho?: string
+          criado_em?: string
+          enviado_por_id?: string
+          hash_sha256?: string | null
+          id?: string
+          nome?: string | null
+          tamanho_bytes?: number | null
+          tarefa_id?: string
+          tipo?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_anexos_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_carteira: {
+        Row: {
+          atualizado_em: string
+          origem_evento_id: string | null
+          singu_empresa_id: string
+          transferida_em: string
+          vendedor_colaborador_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          origem_evento_id?: string | null
+          singu_empresa_id: string
+          transferida_em: string
+          vendedor_colaborador_id?: string | null
+        }
+        Update: {
+          atualizado_em?: string
+          origem_evento_id?: string | null
+          singu_empresa_id?: string
+          transferida_em?: string
+          vendedor_colaborador_id?: string | null
+        }
+        Relationships: []
+      }
+      tarefa_checklist: {
+        Row: {
+          feito: boolean
+          feito_em: string | null
+          feito_por_id: string | null
+          id: string
+          item: string
+          obrigatorio: boolean
+          posicao: number
+          tarefa_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          feito?: boolean
+          feito_em?: string | null
+          feito_por_id?: string | null
+          id?: string
+          item: string
+          obrigatorio?: boolean
+          posicao?: number
+          tarefa_id: string
+        }
+        Update: {
+          feito?: boolean
+          feito_em?: string | null
+          feito_por_id?: string | null
+          id?: string
+          item?: string
+          obrigatorio?: boolean
+          posicao?: number
+          tarefa_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_checklist_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_colunas: {
+        Row: {
+          ativo: boolean
+          id: string
+          limite_cartoes: number | null
+          nome: string
+          posicao: number
+          quadro_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          id?: string
+          limite_cartoes?: number | null
+          nome: string
+          posicao?: number
+          quadro_id: string
+          status: string
+        }
+        Update: {
+          ativo?: boolean
+          id?: string
+          limite_cartoes?: number | null
+          nome?: string
+          posicao?: number
+          quadro_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_colunas_quadro_id_fkey"
+            columns: ["quadro_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_quadros"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_comentarios: {
+        Row: {
+          autor_id: string | null
+          autor_tipo: string
+          criado_em: string
+          id: string
+          mencoes: string[]
+          robo_id: string | null
+          tarefa_id: string
+          texto: string
+        }
+        ComputedFields: never
+        Insert: {
+          autor_id?: string | null
+          autor_tipo?: string
+          criado_em?: string
+          id?: string
+          mencoes?: string[]
+          robo_id?: string | null
+          tarefa_id: string
+          texto: string
+        }
+        Update: {
+          autor_id?: string | null
+          autor_tipo?: string
+          criado_em?: string
+          id?: string
+          mencoes?: string[]
+          robo_id?: string | null
+          tarefa_id?: string
+          texto?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_comentarios_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_config: {
+        Row: {
+          atualizado_em: string
+          chave: string
+          descricao: string | null
+          valor: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          chave: string
+          descricao?: string | null
+          valor: NonNullable<Json>
+        }
+        Update: {
+          atualizado_em?: string
+          chave?: string
+          descricao?: string | null
+          valor?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      tarefa_eventos: {
+        Row: {
+          autor_id: string | null
+          criado_em: string
+          dados: NonNullable<Json>
+          seq: number
+          tarefa_id: string
+          tipo: string
+          versao: number
+        }
+        ComputedFields: never
+        Insert: {
+          autor_id?: string | null
+          criado_em?: string
+          dados?: NonNullable<Json>
+          seq?: never
+          tarefa_id: string
+          tipo: string
+          versao: number
+        }
+        Update: {
+          autor_id?: string | null
+          criado_em?: string
+          dados?: NonNullable<Json>
+          seq?: never
+          tarefa_id?: string
+          tipo?: string
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_eventos_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_feriados: {
+        Row: {
+          atualizado_em: string
+          cidade: string | null
+          data: string
+          dp_feriado_id: string | null
+          id: string
+          nome: string | null
+          origem: string | null
+          removido_em: string | null
+          uf: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          cidade?: string | null
+          data: string
+          dp_feriado_id?: string | null
+          id?: string
+          nome?: string | null
+          origem?: string | null
+          removido_em?: string | null
+          uf?: string | null
+        }
+        Update: {
+          atualizado_em?: string
+          cidade?: string | null
+          data?: string
+          dp_feriado_id?: string | null
+          id?: string
+          nome?: string | null
+          origem?: string | null
+          removido_em?: string | null
+          uf?: string | null
+        }
+        Relationships: []
+      }
+      tarefa_inbox: {
+        Row: {
+          dados: NonNullable<Json>
+          evento_id: string
+          origem: string | null
+          processado_em: string | null
+          recebido_em: string
+          resultado: Json | null
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          dados?: NonNullable<Json>
+          evento_id: string
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          resultado?: Json | null
+          tipo: string
+        }
+        Update: {
+          dados?: NonNullable<Json>
+          evento_id?: string
+          origem?: string | null
+          processado_em?: string | null
+          recebido_em?: string
+          resultado?: Json | null
+          tipo?: string
+        }
+        Relationships: []
+      }
+      tarefa_modelos_aviso: {
+        Row: {
+          aprovado_em: string | null
+          aprovado_por_id: string | null
+          ativo: boolean
+          canal: string
+          criado_em: string
+          id: string
+          nome: string
+          sistema: string
+          texto: string
+        }
+        ComputedFields: never
+        Insert: {
+          aprovado_em?: string | null
+          aprovado_por_id?: string | null
+          ativo?: boolean
+          canal?: string
+          criado_em?: string
+          id?: string
+          nome: string
+          sistema: string
+          texto: string
+        }
+        Update: {
+          aprovado_em?: string | null
+          aprovado_por_id?: string | null
+          ativo?: boolean
+          canal?: string
+          criado_em?: string
+          id?: string
+          nome?: string
+          sistema?: string
+          texto?: string
+        }
+        Relationships: []
+      }
+      tarefa_motivos_cancelamento: {
+        Row: {
+          ativo: boolean
+          criado_em: string
+          id: string
+          motivo: string
+          posicao: number
+          quadro_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          criado_em?: string
+          id?: string
+          motivo: string
+          posicao?: number
+          quadro_id?: string | null
+        }
+        Update: {
+          ativo?: boolean
+          criado_em?: string
+          id?: string
+          motivo?: string
+          posicao?: number
+          quadro_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_motivos_cancelamento_quadro_id_fkey"
+            columns: ["quadro_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_quadros"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_papeis_vagos: {
+        Row: {
+          aberta_em: string
+          escopo: string
+          fechada_em: string | null
+          papel: string
+          sistema: string | null
+          tarefa_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          aberta_em?: string
+          escopo: string
+          fechada_em?: string | null
+          papel: string
+          sistema?: string | null
+          tarefa_id: string
+        }
+        Update: {
+          aberta_em?: string
+          escopo?: string
+          fechada_em?: string | null
+          papel?: string
+          sistema?: string | null
+          tarefa_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_papeis_vagos_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: true
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_quadros: {
+        Row: {
+          ativo: boolean
+          cargo_id: string | null
+          criado_em: string
+          departamento_id: string | null
+          distribuicao: string
+          exigir_resultado: string
+          id: string
+          limite_por_pessoa: number | null
+          nome: string
+          posicao: number
+          sistema: string
+          slug: string | null
+          time_id: string
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          cargo_id?: string | null
+          criado_em?: string
+          departamento_id?: string | null
+          distribuicao?: string
+          exigir_resultado?: string
+          id?: string
+          limite_por_pessoa?: number | null
+          nome: string
+          posicao?: number
+          sistema: string
+          slug?: string | null
+          time_id: string
+          tipo?: string
+        }
+        Update: {
+          ativo?: boolean
+          cargo_id?: string | null
+          criado_em?: string
+          departamento_id?: string | null
+          distribuicao?: string
+          exigir_resultado?: string
+          id?: string
+          limite_por_pessoa?: number | null
+          nome?: string
+          posicao?: number
+          sistema?: string
+          slug?: string | null
+          time_id?: string
+          tipo?: string
+        }
+        Relationships: []
+      }
+      tarefa_robo_execucoes: {
+        Row: {
+          chave_unica: string
+          criado_em: string
+          dados: NonNullable<Json>
+          gatilho: string
+          id: string
+          profundidade: number
+          proxima_em: string
+          robo_id: string
+          robo_versao: number
+          status: string
+          tarefa_alerta_id: string | null
+          tarefa_id: string
+          tentativas: number
+          terminada_em: string | null
+          ultimo_erro: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          chave_unica: string
+          criado_em?: string
+          dados?: NonNullable<Json>
+          gatilho: string
+          id?: string
+          profundidade?: number
+          proxima_em?: string
+          robo_id: string
+          robo_versao: number
+          status?: string
+          tarefa_alerta_id?: string | null
+          tarefa_id: string
+          tentativas?: number
+          terminada_em?: string | null
+          ultimo_erro?: string | null
+        }
+        Update: {
+          chave_unica?: string
+          criado_em?: string
+          dados?: NonNullable<Json>
+          gatilho?: string
+          id?: string
+          profundidade?: number
+          proxima_em?: string
+          robo_id?: string
+          robo_versao?: number
+          status?: string
+          tarefa_alerta_id?: string | null
+          tarefa_id?: string
+          tentativas?: number
+          terminada_em?: string | null
+          ultimo_erro?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_robo_execucoes_robo_id_fkey"
+            columns: ["robo_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_robos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefa_robo_execucoes_tarefa_alerta_id_fkey"
+            columns: ["tarefa_alerta_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefa_robo_execucoes_tarefa_id_fkey"
+            columns: ["tarefa_id"]
+            isOneToOne: false
+            referencedRelation: "tarefas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_robo_passos: {
+        Row: {
+          acao: string | null
+          criado_em: string
+          detalhe: NonNullable<Json>
+          erro: string | null
+          execucao_id: string
+          id: number
+          ordem: number
+          status: string
+          tentativa: number
+        }
+        ComputedFields: never
+        Insert: {
+          acao?: string | null
+          criado_em?: string
+          detalhe?: NonNullable<Json>
+          erro?: string | null
+          execucao_id: string
+          id?: never
+          ordem: number
+          status: string
+          tentativa: number
+        }
+        Update: {
+          acao?: string | null
+          criado_em?: string
+          detalhe?: NonNullable<Json>
+          erro?: string | null
+          execucao_id?: string
+          id?: never
+          ordem?: number
+          status?: string
+          tentativa?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_robo_passos_execucao_id_fkey"
+            columns: ["execucao_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_robo_execucoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_robo_versoes: {
+        Row: {
+          dados: NonNullable<Json>
+          gravado_em: string
+          robo_id: string
+          versao: number
+        }
+        ComputedFields: never
+        Insert: {
+          dados: NonNullable<Json>
+          gravado_em?: string
+          robo_id: string
+          versao: number
+        }
+        Update: {
+          dados?: NonNullable<Json>
+          gravado_em?: string
+          robo_id?: string
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_robo_versoes_robo_id_fkey"
+            columns: ["robo_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_robos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_robos: {
+        Row: {
+          acoes: NonNullable<Json>
+          ativo: boolean
+          atualizado_em: string
+          campo: string | null
+          chave_negocio: string | null
+          coluna_id: string | null
+          condicao: NonNullable<Json>
+          criado_em: string
+          evento: string | null
+          gatilho: string
+          id: string
+          nome: string
+          quadro_id: string | null
+          regra_id: string | null
+          sistema: string
+          versao: number
+        }
+        ComputedFields: never
+        Insert: {
+          acoes: NonNullable<Json>
+          ativo?: boolean
+          atualizado_em?: string
+          campo?: string | null
+          chave_negocio?: string | null
+          coluna_id?: string | null
+          condicao?: NonNullable<Json>
+          criado_em?: string
+          evento?: string | null
+          gatilho: string
+          id?: string
+          nome: string
+          quadro_id?: string | null
+          regra_id?: string | null
+          sistema: string
+          versao?: number
+        }
+        Update: {
+          acoes?: NonNullable<Json>
+          ativo?: boolean
+          atualizado_em?: string
+          campo?: string | null
+          chave_negocio?: string | null
+          coluna_id?: string | null
+          condicao?: NonNullable<Json>
+          criado_em?: string
+          evento?: string | null
+          gatilho?: string
+          id?: string
+          nome?: string
+          quadro_id?: string | null
+          regra_id?: string | null
+          sistema?: string
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefa_robos_coluna_id_fkey"
+            columns: ["coluna_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_colunas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefa_robos_quadro_id_fkey"
+            columns: ["quadro_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_quadros"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefa_robos_regra_id_fkey"
+            columns: ["regra_id"]
+            isOneToOne: false
+            referencedRelation: "regras_tarefa"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tarefa_rodizio_posicao: {
+        Row: {
+          atualizado_em: string
+          chave: string
+          ultimo_colaborador_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          chave: string
+          ultimo_colaborador_id?: string | null
+        }
+        Update: {
+          atualizado_em?: string
+          chave?: string
+          ultimo_colaborador_id?: string | null
+        }
+        Relationships: []
+      }
+      tarefa_times_dp: {
+        Row: {
+          atualizado_em: string
+          dp_departamento: string
+          time_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          dp_departamento: string
+          time_id: string
+        }
+        Update: {
+          atualizado_em?: string
+          dp_departamento?: string
+          time_id?: string
+        }
+        Relationships: []
+      }
+      tarefas: {
+        Row: {
+          avisado_em: string | null
+          campos_travados: string[]
+          chave_idempotencia: string | null
+          coluna_id: string | null
+          coluna_retida_id: string | null
+          compra_id: string | null
+          concluida_em: string | null
+          conclusao: string
+          created_at: string
+          criado_por_id: string | null
+          cronometro_iniciado_em: string | null
+          descricao: string | null
+          estimativa_minutos: number | null
+          etiquetas: string[]
+          evento_conclusao: string | null
+          fim_previsto: string | null
+          id: string
+          iniciada_em: string | null
+          inicio_previsto: string | null
+          item_id: string | null
+          lembrar_em: string | null
+          motivo_cancelamento: string | null
+          motivo_espera: string | null
+          origem_evento: string | null
+          origem_evento_id: string | null
+          os_id: string | null
+          pedido_id: string | null
+          posicao: number
+          prazo: string | null
+          prioridade: string
+          quadro_id: string | null
+          recurso_id: string | null
+          ref_id: string | null
+          ref_tipo: string | null
+          regra_id: string | null
+          responsavel_id: string | null
+          responsavel_origem: string | null
+          resultado: string | null
+          sistema: string
+          sla_horas_uteis: number | null
+          status: string
+          status_mudou_em: string
+          tarefa_mae_id: string | null
+          tarefa_mae_sistema: string | null
+          tempo_gasto_minutos: number
+          time_id: string | null
+          tipo: string
+          titulo: string
+          updated_at: string
+          versao: number
+        }
+        ComputedFields: never
+        Insert: {
+          avisado_em?: string | null
+          campos_travados?: string[]
+          chave_idempotencia?: string | null
+          coluna_id?: string | null
+          coluna_retida_id?: string | null
+          compra_id?: string | null
+          concluida_em?: string | null
+          conclusao?: string
+          created_at?: string
+          criado_por_id?: string | null
+          cronometro_iniciado_em?: string | null
+          descricao?: string | null
+          estimativa_minutos?: number | null
+          etiquetas?: string[]
+          evento_conclusao?: string | null
+          fim_previsto?: string | null
+          id?: string
+          iniciada_em?: string | null
+          inicio_previsto?: string | null
+          item_id?: string | null
+          lembrar_em?: string | null
+          motivo_cancelamento?: string | null
+          motivo_espera?: string | null
+          origem_evento?: string | null
+          origem_evento_id?: string | null
+          os_id?: string | null
+          pedido_id?: string | null
+          posicao?: number
+          prazo?: string | null
+          prioridade?: string
+          quadro_id?: string | null
+          recurso_id?: string | null
+          ref_id?: string | null
+          ref_tipo?: string | null
+          regra_id?: string | null
+          responsavel_id?: string | null
+          responsavel_origem?: string | null
+          resultado?: string | null
+          sistema: string
+          sla_horas_uteis?: number | null
+          status?: string
+          status_mudou_em?: string
+          tarefa_mae_id?: string | null
+          tarefa_mae_sistema?: string | null
+          tempo_gasto_minutos?: number
+          time_id?: string | null
+          tipo?: string
+          titulo: string
+          updated_at?: string
+          versao?: number
+        }
+        Update: {
+          avisado_em?: string | null
+          campos_travados?: string[]
+          chave_idempotencia?: string | null
+          coluna_id?: string | null
+          coluna_retida_id?: string | null
+          compra_id?: string | null
+          concluida_em?: string | null
+          conclusao?: string
+          created_at?: string
+          criado_por_id?: string | null
+          cronometro_iniciado_em?: string | null
+          descricao?: string | null
+          estimativa_minutos?: number | null
+          etiquetas?: string[]
+          evento_conclusao?: string | null
+          fim_previsto?: string | null
+          id?: string
+          iniciada_em?: string | null
+          inicio_previsto?: string | null
+          item_id?: string | null
+          lembrar_em?: string | null
+          motivo_cancelamento?: string | null
+          motivo_espera?: string | null
+          origem_evento?: string | null
+          origem_evento_id?: string | null
+          os_id?: string | null
+          pedido_id?: string | null
+          posicao?: number
+          prazo?: string | null
+          prioridade?: string
+          quadro_id?: string | null
+          recurso_id?: string | null
+          ref_id?: string | null
+          ref_tipo?: string | null
+          regra_id?: string | null
+          responsavel_id?: string | null
+          responsavel_origem?: string | null
+          resultado?: string | null
+          sistema?: string
+          sla_horas_uteis?: number | null
+          status?: string
+          status_mudou_em?: string
+          tarefa_mae_id?: string | null
+          tarefa_mae_sistema?: string | null
+          tempo_gasto_minutos?: number
+          time_id?: string | null
+          tipo?: string
+          titulo?: string
+          updated_at?: string
+          versao?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tarefas_coluna_id_fkey"
+            columns: ["coluna_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_colunas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefas_coluna_retida_id_fkey"
+            columns: ["coluna_retida_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_colunas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefas_quadro_id_fkey"
+            columns: ["quadro_id"]
+            isOneToOne: false
+            referencedRelation: "tarefa_quadros"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tarefas_regra_id_fkey"
+            columns: ["regra_id"]
+            isOneToOne: false
+            referencedRelation: "regras_tarefa"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       telemetry_logs: {
         Row: {
@@ -9210,6 +10486,37 @@ export type Database = {
       }
       _invoke_spot_sync: { Args: { _action: string }; Returns: number }
       _invoke_xbz_sync: { Args: Record<PropertyKey, never>; Returns: number }
+      admin_fila_eventos_reenfileirar: {
+        Args: { p_destino: string; p_evento_id: string }
+        Returns: Json
+      }
+      admin_fila_eventos_saude: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          ativo: boolean
+          com_erro: number
+          destino: string
+          idade_minutos: number
+          mortos: number
+          pendentes: number
+          sem_destino: number
+        }[]
+      }
+      admin_fila_eventos_travadas: {
+        Args: { p_limite?: number }
+        Returns: {
+          destino: string
+          evento_id: string
+          ocorrido_em: string
+          origem: string
+          proxima_tentativa_em: string
+          status: string
+          tentativas: number
+          tipo: string
+          ultimo_erro: string
+        }[]
+      }
+      admin_outbox_reenfileirar: { Args: { p_id: string }; Returns: Json }
       admin_scan_runs_sla_status: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -9336,9 +10643,32 @@ export type Database = {
           using_expression: string
         }[]
       }
+      autorizar_coleta_pedido: {
+        Args: {
+          p_disponivel_a_partir_de?: string
+          p_pedido_id: string
+          p_peso_kg: number
+          p_tipo_coleta: string
+          p_tipo_compra: string
+          p_volumes: number
+        }
+        Returns: Json
+      }
       calculate_supplier_qualification_score: {
         Args: { p_fornecedor_id: string }
         Returns: number
+      }
+      catalogo_produtos_resumo: {
+        Args: { p_organization_id: string }
+        Returns: {
+          ativos: number
+          com_referencia: number
+          do_gifts: number
+          espelho_mais_antigo: string
+          espelho_mais_recente: string
+          preco_medio: number
+          total: number
+        }[]
       }
       check_budget_availability: {
         Args: { p_cost_center_id: string; p_data?: string; p_valor: number }
@@ -9497,6 +10827,7 @@ export type Database = {
       cron_intervalo_minutos: { Args: { p_schedule: string }; Returns: number }
       cron_watchdog: { Args: Record<PropertyKey, never>; Returns: undefined }
       current_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
+      eventos_cron_valido: { Args: { p_token: string }; Returns: boolean }
       eventos_despachante_autorizado: {
         Args: { p_token: string }
         Returns: boolean
@@ -9517,6 +10848,7 @@ export type Database = {
           p_ids?: Json
           p_origem: string
           p_tipo: string
+          p_versao?: number
         }
         Returns: string
       }
@@ -9543,10 +10875,19 @@ export type Database = {
         Args: { p_evento_id: string }
         Returns: boolean
       }
+      eventos_republicar_sem_destino: {
+        Args: { p_limite?: number; p_tipo?: string }
+        Returns: number
+      }
       eventos_reservar_lote: { Args: { p_limite?: number }; Returns: Json }
+      eventos_segredo_destino: { Args: { p_nome: string }; Returns: string }
       expirar_solicitacoes_assinatura: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      fechar_ocorrencia_fornecedor: {
+        Args: { p_ocorrencia_id: string; p_resolucao?: string }
+        Returns: Json
       }
       find_approval_rule: {
         Args: { p_categoria_id?: string; p_valor: number }
@@ -9747,12 +11088,46 @@ export type Database = {
       }
       mask_sensitive_data: { Args: { data: Json }; Returns: Json }
       normalize_phone_br: { Args: { _raw: string }; Returns: string }
+      ocorrencias_abertas_do_pedido: {
+        Args: { p_pedido_id: string }
+        Returns: number
+      }
       perfil_no_meu_grupo: {
         Args: { _org_id: string; _tenant_id: string }
         Returns: boolean
       }
       pg_activity_watchdog: {
         Args: Record<PropertyKey, never>
+        Returns: number
+      }
+      prazo_reclamacao: {
+        Args: {
+          p_data_marco: string
+          p_data_ocorrencia: string
+          p_fornecedor_id: string
+        }
+        Returns: {
+          data_limite: string
+          situacao_prazo: string
+        }[]
+      }
+      promo_tarefas_agenda_saude: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          agendado: boolean
+          ativo: boolean
+          nome: string
+          ultima_execucao: string
+          ultimo_status: string
+        }[]
+      }
+      quantidade_a_comprar: {
+        Args: {
+          p_grupo_material: string
+          p_grupo_producao?: string
+          p_quantidade: number
+          p_tem_gravacao?: boolean
+        }
         Returns: number
       }
       recalculate_department_budgets: {
@@ -9782,6 +11157,16 @@ export type Database = {
       registrar_falha_arquivo_comprovante: {
         Args: { p_comprovante_id: string; p_erro: string }
         Returns: undefined
+      }
+      registrar_ocorrencia_aberta: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+        }
+        Returns: Json
       }
       registrar_pagamento_efetuado: {
         Args: {
@@ -10137,6 +11522,15 @@ export type Database = {
         Returns: Json
       }
       sla_minutos_do_job: { Args: { p_jobname: string }; Returns: number }
+      solicitacao_anexos: {
+        Args: { p_solicitacao_id: string }
+        Returns: {
+          caminho: string
+          enviado_em: string
+          nome: string
+          tamanho_bytes: number
+        }[]
+      }
       solicitacao_retem_orcamento: {
         Args: { p_solicitacao_id: string; p_status: string }
         Returns: boolean
@@ -10153,6 +11547,314 @@ export type Database = {
         Returns: Json
       }
       somente_digitos: { Args: { p_valor: string }; Returns: string }
+      supply_autorizar_coleta: {
+        Args: {
+          p_autorizada_em?: string
+          p_disponivel_a_partir_de?: string
+          p_pedido_id: string
+          p_peso_kg?: number
+          p_tipo_coleta?: string
+          p_volumes?: number
+        }
+        Returns: Json
+      }
+      supply_processar_evento_tarefas: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: Json
+      }
+      tarefas_abrir_papel_vago: {
+        Args: {
+          p_escopo: string
+          p_evento_id: string
+          p_papel: string
+          p_sistema: string
+          p_sistema_papel: string
+          p_time_id: string
+        }
+        Returns: string
+      }
+      tarefas_ajustar_para_janela: {
+        Args: {
+          p_abre?: string
+          p_fecha?: string
+          p_feriados?: string[]
+          p_fuso?: string
+          p_instante: string
+        }
+        Returns: string
+      }
+      tarefas_andar_dias_uteis: {
+        Args: {
+          p_dia: string
+          p_feriados: string[]
+          p_n: number
+          p_sentido: number
+        }
+        Returns: string
+      }
+      tarefas_api_atualizar: {
+        Args: {
+          p_autor_id: string
+          p_patch: Json
+          p_tarefa_id: string
+          p_versao: number
+        }
+        Returns: Json
+      }
+      tarefas_api_listar: {
+        Args: { p_desde_seq?: number; p_responsavel_id: string }
+        Returns: Json
+      }
+      tarefas_aplicar_acesso: {
+        Args: { p_dados: Json; p_evento_id: string; p_tipo: string }
+        Returns: Json
+      }
+      tarefas_aplicar_carteira: {
+        Args: { p_dados: Json; p_evento_id: string }
+        Returns: Json
+      }
+      tarefas_aplicar_colaborador: {
+        Args: { p_dados: Json; p_tipo: string }
+        Returns: Json
+      }
+      tarefas_avaliar_condicao: {
+        Args: { p_condicao: Json; p_dados: Json }
+        Returns: boolean
+      }
+      tarefas_avaliar_folha: {
+        Args: { c: Json; p_dados: Json }
+        Returns: boolean
+      }
+      tarefas_condicao_data: { Args: { p_valor: Json }; Returns: string }
+      tarefas_condicao_valida: {
+        Args: { p_cond: Json; p_nivel?: number }
+        Returns: boolean
+      }
+      tarefas_config: {
+        Args: { p_chave: string; p_padrao: Json }
+        Returns: Json
+      }
+      tarefas_cronometro: {
+        Args: { p_acao: string; p_minutos?: number; p_tarefa_id: string }
+        Returns: Json
+      }
+      tarefas_dia_util: {
+        Args: { p_data: string; p_feriados: string[] }
+        Returns: boolean
+      }
+      tarefas_dias_uteis_entre: {
+        Args: { p_a: string; p_b: string; p_feriados: string[] }
+        Returns: number
+      }
+      tarefas_disponivel: {
+        Args: { p_colaborador_id: string }
+        Returns: boolean
+      }
+      tarefas_eh_dia_util: { Args: { p_data: string }; Returns: boolean }
+      tarefas_fechar_papeis_preenchidos: {
+        Args: { p_tipo: string }
+        Returns: string[]
+      }
+      tarefas_feriados_do_espelho: {
+        Args: { p_cidade?: string; p_uf?: string }
+        Returns: string[]
+      }
+      tarefas_horas_uteis_entre: {
+        Args: { p_fim: string; p_inicio: string }
+        Returns: number
+      }
+      tarefas_meu_colaborador_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      tarefas_modelo_aviso_aprovar: {
+        Args: { p_aprovar?: boolean; p_id: string }
+        Returns: Json
+      }
+      tarefas_modelo_aviso_ligar: {
+        Args: { p_ativo: boolean; p_id: string }
+        Returns: Json
+      }
+      tarefas_modelo_aviso_salvar: { Args: { p_modelo: Json }; Returns: Json }
+      tarefas_ocupantes: {
+        Args: { p_departamento?: string; p_papel: string; p_sistema?: string }
+        Returns: string[]
+      }
+      tarefas_origem: {
+        Args: {
+          p_criado_por_id: string
+          p_regra_id: string
+          p_responsavel_id: string
+        }
+        Returns: string
+      }
+      tarefas_pode: {
+        Args: {
+          p_acao: string
+          p_criado_por_id: string
+          p_responsavel_id: string
+          p_time_id: string
+        }
+        Returns: boolean
+      }
+      tarefas_pode_aprovar_aviso: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      tarefas_pode_configurar: { Args: { p_time_id: string }; Returns: boolean }
+      tarefas_pode_configurar_algum: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      tarefas_pode_mudar_prazo: {
+        Args: { p_criado_por_id: string; p_responsavel_id: string }
+        Returns: boolean
+      }
+      tarefas_pode_na_tarefa: {
+        Args: { p_acao: string; p_tarefa_id: string }
+        Returns: boolean
+      }
+      tarefas_pode_no_anexo: {
+        Args: { p_acao: string; p_caminho: string }
+        Returns: boolean
+      }
+      tarefas_pode_ver_quadro: {
+        Args: { p_quadro_id: string }
+        Returns: boolean
+      }
+      tarefas_prazo_horas_uteis: {
+        Args: { p_horas: number; p_inicio: string }
+        Returns: string
+      }
+      tarefas_preencher_modelo: {
+        Args: { p_dados: Json; p_modelo: string }
+        Returns: string
+      }
+      tarefas_processar_evento: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_origem: string
+          p_tipo: string
+        }
+        Returns: Json
+      }
+      tarefas_proximo_dia_util: {
+        Args: { p_data: string; p_feriados: string[] }
+        Returns: string
+      }
+      tarefas_publicar_ponte: {
+        Args: {
+          p_prazo_anterior: string
+          p_status_anterior: string
+          t: Omit<
+            Database["public"]["Tables"]["tarefas"]["Row"],
+            Database["public"]["Tables"]["tarefas"]["ComputedFields"]
+          >
+        }
+        Returns: string
+      }
+      tarefas_regra_remover: {
+        Args: { p_apagar?: boolean; p_id: string }
+        Returns: Json
+      }
+      tarefas_regra_salvar: { Args: { p_regra: Json }; Returns: Json }
+      tarefas_resolver_responsavel: {
+        Args: {
+          p_base?: string
+          p_dados: Json
+          p_quadro_id?: string
+          p_resp: Json
+          p_time_id: string
+        }
+        Returns: Json
+      }
+      tarefas_responsavel_valido: { Args: { p_resp: Json }; Returns: boolean }
+      tarefas_robo_acao: {
+        Args: {
+          a: Json
+          p_exec: Omit<
+            Database["public"]["Tables"]["tarefa_robo_execucoes"]["Row"],
+            Database["public"]["Tables"]["tarefa_robo_execucoes"]["ComputedFields"]
+          >
+          p_ordem: number
+          p_robo: Omit<
+            Database["public"]["Tables"]["tarefa_robos"]["Row"],
+            Database["public"]["Tables"]["tarefa_robos"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
+      tarefas_robo_acao_valida: { Args: { a: Json }; Returns: boolean }
+      tarefas_robo_enfileirar: {
+        Args: {
+          p_chave: string
+          p_dados?: Json
+          p_gatilho: string
+          p_robo_id: string
+          p_robo_versao: number
+          p_tarefa_id: string
+        }
+        Returns: string
+      }
+      tarefas_robo_executar: {
+        Args: { p_agora?: string; p_execucao_id: string }
+        Returns: string
+      }
+      tarefas_robo_ligar: {
+        Args: { p_ativo: boolean; p_id: string }
+        Returns: Json
+      }
+      tarefas_robo_salvar: { Args: { p_robo: Json }; Returns: Json }
+      tarefas_robos_reprocessar: {
+        Args: { p_execucao_id: string }
+        Returns: boolean
+      }
+      tarefas_robos_rodar: {
+        Args: { p_agora?: string; p_limite?: number }
+        Returns: Json
+      }
+      tarefas_rodizio_escolher: {
+        Args: {
+          p_chave: string
+          p_criterio: string
+          p_membros: string[]
+          p_quadro_id: string
+          p_time_id: string
+        }
+        Returns: string
+      }
+      tarefas_somar_dias_uteis: {
+        Args: { p_feriados: string[]; p_inicio: string; p_n: number }
+        Returns: string
+      }
+      tarefas_somar_horas_uteis: {
+        Args: {
+          p_abre?: string
+          p_fecha?: string
+          p_feriados?: string[]
+          p_fuso?: string
+          p_horas: number
+          p_inicio: string
+        }
+        Returns: string
+      }
+      tarefas_subtrair_dias_uteis: {
+        Args: { p_feriados: string[]; p_fim: string; p_n: number }
+        Returns: string
+      }
+      tarefas_ultimo_dia_util_ate: {
+        Args: { p_data: string; p_feriados: string[] }
+        Returns: string
+      }
+      tarefas_valor: { Args: { p_campo: string; p_dados: Json }; Returns: Json }
+      tarefas_varrer_atrasos: { Args: { p_agora?: string }; Returns: number }
+      tarefas_varrer_prazos: { Args: { p_agora?: string }; Returns: number }
       tenant_in_my_group: { Args: { _tenant_id: string }; Returns: boolean }
       upsert_cron_heartbeat: {
         Args: { p_error?: string; p_job_name: string; p_status: string }

@@ -43,6 +43,7 @@ const KANBAN_TIPOS: readonly KanbanTipo[] = [
   "PE_LISO",
   "FAB_LISO",
   "FAB_PERSONALIZADO",
+  "GRAVACAO_EXTERNA",
 ] as const;
 
 /** Type guard for KanbanStatus — narrows unknown strings safely. */

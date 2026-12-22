@@ -1,4 +1,4 @@
-﻿import { useState, useMemo, useEffect, useCallback } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import { 
   Package, 
   RefreshCw, 
@@ -13,7 +13,9 @@ import {
   Info,
   ArrowRight,
   TrendingUp,
-  Filter
+  Filter,
+  AlertTriangle,
+  MessageCircle
 } from "lucide-react";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
@@ -25,6 +27,7 @@ import {
   AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { BuscaAutomatica } from "@/components/compras/BuscaAutomatica";
 import { RankingCotacoes } from "@/components/compras/RankingCotacoes";
@@ -43,7 +46,9 @@ import { useCotacoes, useCotacoesComPedido } from "@/features/cotacoes";
 import { useAuth } from "@/features/auth";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
-import { adaptCotacoesFromDB, adaptFornecedoresToLegacy, buildQuoteAnalysis, fetchRegisteredQuotes, montarRenovacaoDeCotacao, motivoBloqueioCotacao, separarCotacoesExpiradas, unirCotacoesPorId, type CotacaoAPI } from "./cotacaoHelpers";
+import { adaptCotacoesFromDB, adaptFornecedoresToLegacy, buildQuoteAnalysis, erroDoMotivoDeRecusa, fetchRegisteredQuotes, montarRenovacaoDeCotacao, motivoBloqueioAnalise, motivoBloqueioCotacao, motivoBloqueioRecusa, separarCotacoesExpiradas, separarCotacoesRejeitadas, unirCotacoesPorId, type CotacaoAPI } from "./cotacaoHelpers";
+import { avisoDeMoedaDasCotacoes } from "./moedaDaCotacao";
+import { CotacoesRejeitadasPanel } from "./CotacoesRejeitadasPanel";
 import { CotacoesExpiradasPanel } from "./CotacoesExpiradasPanel";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
@@ -51,6 +56,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { cn, formatCurrency } from "@/lib/utils";
 import { dispararFollowUpManual, podeDispararFollowUp } from "./followUpManual";
 import { OnboardingTour, useOnboardingTour, cotacaoTourSteps } from "@/components/onboarding/OnboardingTour";
+import { TransmissaoCotacaoDialog } from "@/components/compras/TransmissaoCotacaoDialog";
+import { montarMensagemCotacao, type DemandaParaCotacao } from "./transmissaoFornecedor";
+import { buildZappConversaUrl } from "@/lib/zappWeb";
 
 export interface ResumoFollowUpCotacao {
   ultimoFollowUpEm: string | null;
@@ -89,7 +97,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   // (100 linhas mais recentes) nao achava solicitacao antiga aberta por link.
   const { solicitacoes, loading: loadingSolicitacoes, error: erroSolicitacoes, refetch: recarregarSolicitacao } = useSolicitacoes({ id: solicitacaoId });
   const { fornecedores } = useFornecedores();
-  const { cotacoes, createCotacao, updateCotacao, deleteCotacao, selectCotacao, refetch: recarregarCotacoes } = useCotacoes({
+  const { cotacoes, createCotacao, updateCotacao, deleteCotacao, selectCotacao, rejectCotacao, reopenCotacao, marcarEmAnalise, refetch: recarregarCotacoes } = useCotacoes({
     solicitacao_id: solicitacaoId,
   });
   const { organizationId, hasRole } = useAuth();
@@ -101,6 +109,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   const [buscaStatus, setBuscaStatus] = useState<'idle' | 'searching' | 'done'>('idle');
   const [cotacoesAPI, setCotacoesAPI] = useState<CotacaoAPI[]>([]);
   const [showManualModal, setShowManualModal] = useState(false);
+  const [showTransmissao, setShowTransmissao] = useState(false);
   const [fornecedorSelecionado, setFornecedorSelecionado] = useState<string | null>(null);
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [enviandoFollowUp, setEnviandoFollowUp] = useState(false);
@@ -109,7 +118,13 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   // O modal so le a cotacao na montagem; trocar a key a cada abertura remonta com o formulario certo.
   const [chaveDoModal, setChaveDoModal] = useState(0);
   const [cotacaoParaExcluirId, setCotacaoParaExcluirId] = useState<string | null>(null);
+  const [cotacaoParaAnalisarId, setCotacaoParaAnalisarId] = useState<string | null>(null);
+  const [marcandoAnalise, setMarcandoAnalise] = useState(false);
   const [excluindo, setExcluindo] = useState(false);
+  const [mostrarRejeitadas, setMostrarRejeitadas] = useState(false);
+  const [cotacaoParaRecusarId, setCotacaoParaRecusarId] = useState<string | null>(null);
+  const [motivoRecusa, setMotivoRecusa] = useState('');
+  const [recusando, setRecusando] = useState(false);
 
   const solicitacao = useMemo(
     () => solicitacoes.find(s => s.id === solicitacaoId),
@@ -120,7 +135,14 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
   const allCotacoes = useMemo(() => unirCotacoesPorId(adaptedCotacoes, cotacoesAPI), [adaptedCotacoes, cotacoesAPI]);
   // Cotacao que o cron expirou (`check-expiry-alerts`) sai da comparacao, do
   // ranking e da analise; aparece so no painel de expiradas.
-  const { ativas: cotacoesAtivas, expiradas: cotacoesExpiradas } = useMemo(() => separarCotacoesExpiradas(allCotacoes), [allCotacoes]);
+  const { ativas: naoExpiradas, expiradas: cotacoesExpiradas } = useMemo(() => separarCotacoesExpiradas(allCotacoes), [allCotacoes]);
+  // Proposta recusada pelo comprador tambem sai da comparacao, do ranking e da
+  // analise; fica no painel de recusadas, com o motivo.
+  const { ativas: cotacoesAtivas, rejeitadas: cotacoesRejeitadas } = useMemo(() => separarCotacoesRejeitadas(naoExpiradas), [naoExpiradas]);
+  // Proposta em outra moeda: o total, o ranking e os graficos abaixo somam os
+  // valores como se todos fossem reais (formatCurrency e BRL fixo), entao o aviso
+  // vem antes do comparativo.
+  const avisoDeMoeda = useMemo(() => avisoDeMoedaDasCotacoes(cotacoesAtivas), [cotacoesAtivas]);
   const cotacoesDbAtivas = useMemo(() => cotacoes.filter(c => c.status !== 'expirada'), [cotacoes]);
   const followUp = useMemo(() => resumoFollowUpDaCotacao(cotacoesDbAtivas[0]), [cotacoesDbAtivas]);
   const podeRenovar = hasRole(['admin', 'coordinator', 'buyer']);
@@ -183,6 +205,42 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
     );
   }, [cotacoes, fornecedorSelecionado, solicitacao?.status, pedidosPorCotacao, verificandoPedidos, erroPedidos]);
 
+  // RB-073: a mensagem de cotacao precisa do item como texto, porque a
+  // solicitacao guarda produto/observacoes dentro de descricao
+  // ("Produto: X.\nQuantidade: N.\nObservacoes da OS: ...").
+  const idsDosFornecedoresQueCotaram = useMemo(
+    () => new Set(cotacoes.map(c => c.fornecedor_id).filter((id): id is string => Boolean(id))),
+    [cotacoes],
+  );
+
+  const demandaDaCotacao = useMemo<DemandaParaCotacao>(() => {
+    const descricao = String(solicitacao?.descricao ?? "");
+    const produtoDescrito = descricao.match(/Produto:\s*(.+)/i)?.[1]?.trim();
+    const observacoesDescritas = descricao.match(/Observa[^:]*:\s*([\s\S]+)/i)?.[1]?.replace(/\s+/g, " ").trim();
+    return {
+      numeroSolicitacao: solicitacao?.numero ?? null,
+      produto: produtoDescrito || String(solicitacao?.titulo ?? ""),
+      quantidade: solicitacao?.quantidade ?? null,
+      unidade: solicitacao?.unidade ?? null,
+      observacoes: observacoesDescritas || null,
+    };
+  }, [solicitacao]);
+
+  // Fornecedor sem telefone no espelho do Singu nao tem como receber a cotacao
+  // pelo Zapp: avisa em vez de abrir conversa vazia.
+  const pedirCotacaoNoZapp = useCallback((fornecedorId: string) => {
+    const fornecedor = fornecedores.find(f => f.id === fornecedorId);
+    if (!fornecedor) return;
+    const url = buildZappConversaUrl(fornecedor.telefone, {
+      ref: `fornecedor:${fornecedor.id}`,
+      texto: montarMensagemCotacao("disponibilidade", demandaDaCotacao, {}, fornecedor.nome_fantasia || fornecedor.razao_social),
+    });
+    if (!url) {
+      toast.error(`${fornecedor.nome_fantasia || fornecedor.razao_social} esta sem telefone valido no cadastro; a cotacao nao pode ir pelo Zapp.`);
+      return;
+    }
+    window.open(url, "_blank", "noopener,noreferrer");
+  }, [fornecedores, demandaDaCotacao]);
   const abrirModalManual = useCallback((cotacaoId: string | null) => {
     setCotacaoEmEdicaoId(cotacaoId);
     setChaveDoModal(k => k + 1);
@@ -216,6 +274,89 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
     });
     return Boolean(criada);
   }, [createCotacao, solicitacaoId]);
+
+  const motivoBloqueioDaAnalise = useCallback((id: string) => {
+    const doBanco = cotacoes.find(c => c.id === id);
+    if (!doBanco) return 'Cotação ainda não carregada do banco: recarregue a tela.';
+    if (verificandoPedidos) return 'Verificando se há pedido ligado à cotação…';
+    if (erroPedidos) return erroPedidos;
+    return motivoBloqueioAnalise(
+      {
+        selecionada: Boolean(doBanco.selecionada) || fornecedorSelecionado === id,
+        statusCotacao: doBanco.status,
+      },
+      solicitacao?.status,
+      pedidosPorCotacao[id],
+    );
+  }, [cotacoes, fornecedorSelecionado, solicitacao?.status, pedidosPorCotacao, verificandoPedidos, erroPedidos]);
+
+  const handleConfirmarAnalise = useCallback(async () => {
+    if (!cotacaoParaAnalisarId || marcandoAnalise) return;
+    const bloqueio = motivoBloqueioDaAnalise(cotacaoParaAnalisarId);
+    if (bloqueio) {
+      toast.error(bloqueio);
+      setCotacaoParaAnalisarId(null);
+      return;
+    }
+    setMarcandoAnalise(true);
+    try {
+      // marcarEmAnalise ja avisa erro/permissao; so fecha quando o banco gravou.
+      if (await marcarEmAnalise(cotacaoParaAnalisarId)) setCotacaoParaAnalisarId(null);
+    } finally {
+      setMarcandoAnalise(false);
+    }
+  }, [cotacaoParaAnalisarId, marcandoAnalise, motivoBloqueioDaAnalise, marcarEmAnalise]);
+
+  const motivoBloqueioDaRecusa = useCallback((id: string) => {
+    const doBanco = cotacoes.find(c => c.id === id);
+    if (!doBanco) return 'Cotação ainda não carregada do banco: recarregue a tela.';
+    if (verificandoPedidos) return 'Verificando se há pedido ligado à cotação…';
+    if (erroPedidos) return erroPedidos;
+    return motivoBloqueioRecusa(
+      {
+        selecionada: Boolean(doBanco.selecionada) || fornecedorSelecionado === id,
+        statusCotacao: doBanco.status,
+      },
+      solicitacao?.status,
+      pedidosPorCotacao[id],
+    );
+  }, [cotacoes, fornecedorSelecionado, solicitacao?.status, pedidosPorCotacao, verificandoPedidos, erroPedidos]);
+
+  const abrirRecusa = useCallback((id: string) => {
+    setMotivoRecusa('');
+    setCotacaoParaRecusarId(id);
+  }, []);
+
+  const handleConfirmarRecusa = useCallback(async () => {
+    if (!cotacaoParaRecusarId || recusando) return;
+    const bloqueio = motivoBloqueioDaRecusa(cotacaoParaRecusarId);
+    if (bloqueio) {
+      toast.error(bloqueio);
+      setCotacaoParaRecusarId(null);
+      return;
+    }
+    const problema = erroDoMotivoDeRecusa(motivoRecusa);
+    if (problema) {
+      toast.error(problema);
+      return;
+    }
+    setRecusando(true);
+    try {
+      // rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou.
+      if (await rejectCotacao(cotacaoParaRecusarId, motivoRecusa)) {
+        setCotacoesAPI(lista => lista.filter(c => c.id !== cotacaoParaRecusarId));
+        if (fornecedorSelecionado === cotacaoParaRecusarId) setFornecedorSelecionado(null);
+        setCotacaoParaRecusarId(null);
+        setMotivoRecusa('');
+      }
+    } finally {
+      setRecusando(false);
+    }
+  }, [cotacaoParaRecusarId, recusando, motivoRecusa, motivoBloqueioDaRecusa, rejectCotacao, fornecedorSelecionado]);
+
+  const handleReabrirRecusada = useCallback(async (cotacao: CotacaoAPI) => {
+    return reopenCotacao(cotacao.id);
+  }, [reopenCotacao]);
 
   const handleAiAnalyze = useCallback(async () => {
     if (!solicitacao || cotacoesAtivas.length === 0) return;
@@ -321,6 +462,14 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
               <EliteButton onClick={() => abrirModalManual(null)} data-tour="cotacao-manual" className="h-11 px-8 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none shadow-lg shadow-violet-500/20 font-black text-[10px] tracking-widest uppercase">
                 <Plus className="w-4 h-4 mr-2" /> ADD QUOTE
               </EliteButton>
+              <EliteButton
+                variant="outline"
+                onClick={() => setShowTransmissao(true)}
+                data-tour="cotacao-zapp"
+                className="h-11 px-6 rounded-xl font-black text-[10px] tracking-widest uppercase text-zinc-200"
+              >
+                <MessageCircle className="w-4 h-4 mr-2" /> PEDIR PELO ZAPP
+              </EliteButton>
             </div>
           </div>
 
@@ -403,6 +552,17 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
             )}
           </AnimatePresence>
 
+          {avisoDeMoeda.texto && (
+            <div
+              className="flex items-start gap-3 rounded-2xl border border-amber-400/30 bg-amber-500/10 p-5"
+              data-testid="aviso-moeda-cotacoes"
+              role="status"
+            >
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-400" aria-hidden="true" />
+              <p className="text-sm font-semibold text-amber-200">{avisoDeMoeda.texto}</p>
+            </div>
+          )}
+
           <StrategicQuoteTable cotacoes={cotacoesAtivas} quantidade={solicitacao.quantidade} onSelecionar={handleSelecionar} />
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -430,7 +590,11 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                       acoes={podeRenovar ? {
                         onEditar: abrirModalManual,
                         onExcluir: setCotacaoParaExcluirId,
+                        onRecusar: abrirRecusa,
+                        onAnalisar: setCotacaoParaAnalisarId,
                         motivoBloqueio: motivoBloqueioDaCotacao,
+                        motivoBloqueioRecusa: motivoBloqueioDaRecusa,
+                        motivoBloqueioAnalise: motivoBloqueioDaAnalise,
                       } : undefined}
                     />
                   ) : (
@@ -453,6 +617,14 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
                 onAlternar={() => setMostrarExpiradas(v => !v)}
                 podeRenovar={podeRenovar}
                 onRenovar={handleRenovarExpirada}
+              />
+
+              <CotacoesRejeitadasPanel
+                rejeitadas={cotacoesRejeitadas}
+                mostrar={mostrarRejeitadas}
+                onAlternar={() => setMostrarRejeitadas(v => !v)}
+                podeReabrir={podeRenovar}
+                onReabrir={handleReabrirRecusada}
               />
 
               <Card className="p-8 rounded-[2.5rem] border-white/5 bg-white/[0.02] backdrop-blur-2xl shadow-xl overflow-hidden" data-tour="cotacao-busca">
@@ -533,6 +705,7 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
         onOpenChange={setShowManualModal} 
         fornecedores={adaptFornecedoresToLegacy(fornecedores)}
         quantidadeSolicitada={solicitacao.quantidade}
+        onPedirCotacaoNoZapp={pedirCotacaoNoZapp}
         onSave={async (data) => {
           if (cotacaoEmEdicaoId) {
             const bloqueio = motivoBloqueioDaCotacao(cotacaoEmEdicaoId);
@@ -575,7 +748,58 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
           if (criada) setShowManualModal(false);
         }} 
       />
+      <TransmissaoCotacaoDialog
+        open={showTransmissao}
+        onOpenChange={setShowTransmissao}
+        fornecedores={fornecedores.filter(f => f.status === "ativo").map(f => ({
+          id: f.id,
+          nome: f.nome_fantasia || f.razao_social,
+          telefone: f.telefone,
+          email: f.email,
+          cidade: f.cidade,
+          estado: f.estado,
+          segmento: f.segmento,
+        }))}
+        demanda={demandaDaCotacao}
+        jaCotaram={idsDosFornecedoresQueCotaram}
+      />
       <PriceHistoryModal open={showHistoryModal} onOpenChange={setShowHistoryModal} />
+      <AlertDialog
+        open={cotacaoParaRecusarId !== null}
+        onOpenChange={(aberto) => { if (!aberto && !recusando) setCotacaoParaRecusarId(null); }}
+      >
+        <AlertDialogContent data-testid="confirmacao-recusa">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Recusar esta proposta?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {(() => {
+                const c = allCotacoes.find(x => x.id === cotacaoParaRecusarId);
+                return c ? `A proposta de ${c.fornecedor} (${formatCurrency(c.total)}) sai do comparativo. ` : '';
+              })()}
+              O motivo fica no histórico da compra. Dá para reabrir depois, no painel de recusadas.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="space-y-2">
+            <Label htmlFor="motivo-recusa">Motivo da recusa</Label>
+            <Textarea
+              id="motivo-recusa"
+              value={motivoRecusa}
+              onChange={(e) => setMotivoRecusa(e.target.value)}
+              placeholder="Preço acima do orçamento aprovado para esta compra"
+              rows={3}
+            />
+          </div>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={recusando}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={recusando}
+              onClick={(e) => { e.preventDefault(); void handleConfirmarRecusa(); }}
+            >
+              {recusando ? 'Recusando...' : 'Recusar proposta'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       <AlertDialog open={cotacaoParaExcluirId !== null} onOpenChange={(aberto) => { if (!aberto && !excluindo) setCotacaoParaExcluirId(null); }}>
         <AlertDialogContent>
           <AlertDialogHeader>
@@ -595,6 +819,32 @@ const CotacaoDaSolicitacao = ({ solicitacaoId }: { solicitacaoId: string }) => {
               onClick={(e) => { e.preventDefault(); void handleConfirmarExclusao(); }}
             >
               {excluindo ? 'Excluindo...' : 'Excluir'}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+      {/* 'analisando' e caminho so de ida: o trigger nao admite voltar para
+          'pendente'. Por isso confirma antes de gravar. */}
+      <AlertDialog open={cotacaoParaAnalisarId !== null} onOpenChange={(aberto) => { if (!aberto && !marcandoAnalise) setCotacaoParaAnalisarId(null); }}>
+        <AlertDialogContent data-testid="confirmacao-analise-cotacao">
+          <AlertDialogHeader>
+            <AlertDialogTitle>Marcar proposta como em análise?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {(() => {
+                const c = allCotacoes.find(x => x.id === cotacaoParaAnalisarId);
+                return c ? `A cotação de ${c.fornecedor} passa a aparecer como "Em análise" para todo mundo. ` : '';
+              })()}
+              Ela continua podendo ser escolhida ou recusada, mas não volta a "Pendente".
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={marcandoAnalise}>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={marcandoAnalise}
+              data-testid="confirmar-analise-cotacao"
+              onClick={(e) => { e.preventDefault(); void handleConfirmarAnalise(); }}
+            >
+              {marcandoAnalise ? 'Marcando...' : 'Marcar em análise'}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

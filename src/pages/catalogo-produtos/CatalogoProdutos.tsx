@@ -1,8 +1,9 @@
-import { useState, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { EliteImage } from "@/components/atoms/EliteImage";
 import {
   Package, Search, Tag, Building2, DollarSign,
-  TrendingUp, TrendingDown, Grid3X3, List, ImageIcon, Eye
+  TrendingUp, TrendingDown, Grid3X3, List, ImageIcon, Eye,
+  ChevronLeft, ChevronRight, RefreshCw, AlertTriangle
 } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -22,15 +23,24 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 import { useProdutos, type Produto } from "@/hooks/useProdutos";
+import {
+  POR_PAGINA_PADRAO,
+  numeroOuTraco,
+  paginaValida,
+  precoMedioLegivel,
+  textoDaPagina,
+  totalDePaginas,
+} from "@/hooks/catalogoPaginacao";
 import { ProductSupplierManager } from "@/components/compras/ProductSupplierManager";
+import { ProdutoPersonalizacoes } from "@/components/compras/ProdutoPersonalizacoes";
 import { useTranslation } from "react-i18next";
 import { PageHeader } from "@/components/ui/page-header";
+import { estadoDoEspelho, rotuloDaIdade, idadeEmHoras, rotuloDaOrigem } from "./espelhoDoGifts";
 
 const formatCurrency = (v: number | null) =>
   v != null ? v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "—";
 
 const CatalogoProdutos = () => {
-  const { produtos, isLoading, categorias } = useProdutos();
   const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
@@ -38,30 +48,49 @@ const CatalogoProdutos = () => {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [selected, setSelected] = useState<Produto | null>(null);
 
-  const filtered = useMemo(() => {
-    return produtos.filter((p) => {
-      const matchesSearch =
-        p.nome.toLowerCase().includes(search.toLowerCase()) ||
-        p.codigo.toLowerCase().includes(search.toLowerCase()) ||
-        (p.descricao || "").toLowerCase().includes(search.toLowerCase());
-      const matchesCategory = categoryFilter === "all" || p.categoria_id === categoryFilter;
-      return matchesSearch && matchesCategory;
-    });
-  }, [produtos, search, categoryFilter]);
+  const [pagina, setPagina] = useState(1);
 
-  const stats = useMemo(() => ({
-    total: produtos.length,
-    active: produtos.filter((p) => p.ativo).length,
-    withRef: produtos.filter((p) => (p.preco_referencia || 0) > 0).length,
-    avgPrice: produtos.length > 0
-      ? produtos.reduce((s, p) => s + (p.preco_medio || 0), 0) / produtos.filter(p => (p.preco_medio || 0) > 0).length || 0
-      : 0,
-  }), [produtos]);
+  // A busca vai ao servidor: espera o usuario parar de digitar para nao disparar
+  // uma consulta por tecla.
+  const [buscaAplicada, setBuscaAplicada] = useState("");
+  // Trocar de filtro volta para a primeira pagina: senao a pessoa fica numa
+  // pagina que o novo filtro nem tem.
+  useEffect(() => {
+    const id = setTimeout(() => {
+      setBuscaAplicada(search);
+      setPagina(1);
+    }, 300);
+    return () => clearTimeout(id);
+  }, [search]);
+
+  const {
+    produtos,
+    isLoading,
+    isFetching,
+    categorias,
+    totalFiltrado,
+    resumo,
+  } = useProdutos({
+    busca: buscaAplicada,
+    categoriaId: categoryFilter,
+    pagina,
+    porPagina: POR_PAGINA_PADRAO,
+  });
+
+  // A pagina ja vem filtrada e recortada pelo servidor.
+  const filtered = produtos;
+  const ultimaPagina = totalDePaginas(totalFiltrado, POR_PAGINA_PADRAO);
+  const irPara = (destino: number) =>
+    setPagina(paginaValida(destino, totalFiltrado, POR_PAGINA_PADRAO));
 
   const openDetails = (p: Produto) => {
     setSelected(p);
     setDetailsOpen(true);
   };
+
+  // `resumo` vem de `catalogo_produtos_resumo`, que calcula sobre o catalogo
+  // INTEIRO: a pagina de 20 produtos nao serviria para medir a idade da copia.
+  const espelho = estadoDoEspelho(resumo, new Date());
 
   const priceVariation = (p: Produto) => {
     if (!p.preco_referencia || !p.ultimo_preco || p.preco_referencia === 0) return null;
@@ -81,12 +110,34 @@ const CatalogoProdutos = () => {
         somente leitura; o vínculo com fornecedores segue editável em "Detalhes".
       </Card>
 
+      {/* Idade da cópia local. O cron `sincronizar-produtos-gifts` roda uma vez por
+          dia; se parar, o comprador cotaria sobre custo velho sem nenhum aviso. */}
+      {espelho.situacao !== "sem-espelho" && (
+        <Card
+          className={cn(
+            "p-3 text-sm flex items-start gap-2",
+            espelho.situacao === "em-dia"
+              ? "text-muted-foreground"
+              : "border-amber-500/40 bg-amber-500/5 text-amber-700 dark:text-amber-400",
+          )}
+          data-testid="espelho-do-gifts"
+        >
+          {espelho.situacao === "em-dia"
+            ? <RefreshCw className="h-4 w-4 mt-0.5 shrink-0" />
+            : <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0" />}
+          <div>
+            <p>{espelho.texto}</p>
+            {espelho.detalhe && <p className="text-xs opacity-80">{espelho.detalhe}</p>}
+          </div>
+        </Card>
+      )}
+
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Card className="p-4">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">Total</p>
-              <p className="text-2xl font-bold">{stats.total}</p>
+              <p className="text-2xl font-bold">{numeroOuTraco(resumo?.total)}</p>
             </div>
             <Package className="h-5 w-5 text-muted-foreground" />
           </div>
@@ -95,7 +146,7 @@ const CatalogoProdutos = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">Ativos</p>
-              <p className="text-2xl font-bold">{stats.active}</p>
+              <p className="text-2xl font-bold">{numeroOuTraco(resumo?.ativos)}</p>
             </div>
             <Tag className="h-5 w-5 text-muted-foreground" />
           </div>
@@ -104,7 +155,7 @@ const CatalogoProdutos = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">Com preço ref.</p>
-              <p className="text-2xl font-bold">{stats.withRef}</p>
+              <p className="text-2xl font-bold">{numeroOuTraco(resumo?.com_referencia)}</p>
             </div>
             <DollarSign className="h-5 w-5 text-muted-foreground" />
           </div>
@@ -113,7 +164,7 @@ const CatalogoProdutos = () => {
           <div className="flex items-center justify-between">
             <div>
               <p className="text-sm text-muted-foreground">Preço médio</p>
-              <p className="text-2xl font-bold">{formatCurrency(stats.avgPrice)}</p>
+              <p className="text-2xl font-bold">{precoMedioLegivel(resumo?.preco_medio)}</p>
             </div>
             <Building2 className="h-5 w-5 text-muted-foreground" />
           </div>
@@ -132,7 +183,13 @@ const CatalogoProdutos = () => {
               aria-label="Buscar produtos"
             />
           </div>
-          <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+          <Select
+            value={categoryFilter}
+            onValueChange={(v) => {
+              setCategoryFilter(v);
+              setPagina(1);
+            }}
+          >
             <SelectTrigger className="w-full md:w-56" aria-label="Filtrar por categoria">
               <SelectValue placeholder="Categoria" />
             </SelectTrigger>
@@ -281,6 +338,43 @@ const CatalogoProdutos = () => {
         </Card>
       )}
 
+      {/* Rodape honesto: antes a tela dizia que o total era o tamanho da pagina.
+          O total vem de `catalogo_produtos_resumo` e o recorte do `count` do
+          PostgREST, entao a pessoa ve quanto existe e onde esta. */}
+      {!isLoading && totalFiltrado > 0 && (
+        <Card className="p-3" data-testid="catalogo-paginacao">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <p className="text-sm text-muted-foreground" aria-live="polite">
+              {textoDaPagina(pagina, POR_PAGINA_PADRAO, totalFiltrado, filtered.length)}
+              {isFetching && <span className="ml-2 opacity-60">atualizando…</span>}
+            </p>
+            <div className="flex items-center gap-2">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => irPara(pagina - 1)}
+                disabled={pagina <= 1 || isFetching}
+                aria-label="Página anterior"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <span className="text-sm tabular-nums">
+                {pagina} / {ultimaPagina}
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => irPara(pagina + 1)}
+                disabled={pagina >= ultimaPagina || isFetching}
+                aria-label="Próxima página"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        </Card>
+      )}
+
       <Dialog open={detailsOpen} onOpenChange={setDetailsOpen}>
         <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
@@ -307,11 +401,29 @@ const CatalogoProdutos = () => {
                     {selected.ativo ? "Ativo" : "Inativo"}
                   </Badge>
                 </div>
+                {/* De onde veio esta linha e quando. Produto do PIM com copia
+                    velha e custo velho, e so aqui da para saber. */}
+                <div className="space-y-1">
+                  <p className="text-muted-foreground">Origem</p>
+                  <Badge variant={selected.origem === "gifts" ? "default" : "outline"}>
+                    {rotuloDaOrigem(selected.origem)}
+                  </Badge>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-muted-foreground">Cópia atualizada</p>
+                  <p data-testid="produto-sincronizado-em">
+                    {selected.origem === "gifts"
+                      ? rotuloDaIdade(idadeEmHoras(selected.gifts_sincronizado_em, new Date()))
+                      : "—"}
+                  </p>
+                </div>
                 <div className="space-y-1 md:col-span-2">
                   <p className="text-muted-foreground">Descrição</p>
                   <p>{selected.descricao || "—"}</p>
                 </div>
               </div>
+              <Separator />
+              <ProdutoPersonalizacoes produtoId={selected.id} />
               <Separator />
               <ProductSupplierManager
                 produtoId={selected.id}

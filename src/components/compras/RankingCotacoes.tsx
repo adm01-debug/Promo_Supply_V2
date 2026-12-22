@@ -1,7 +1,9 @@
 import { useState, useMemo, useCallback } from "react";
-import { Trophy, Check, AlertTriangle, Truck, Settings2, Sparkles, MessageSquare, ArrowUpRight, ArrowDownRight, TrendingDown, Clock, Pencil, Trash2 } from "lucide-react";
+import { Trophy, Check, AlertTriangle, Truck, Settings2, Sparkles, MessageSquare, ArrowUpRight, ArrowDownRight, TrendingDown, Clock, Pencil, Trash2, ThumbsDown, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn, formatCurrency } from '@/lib/utils';
+import { cn } from '@/lib/utils';
+import { MOEDA_PADRAO, formatarNaMoeda } from '@/pages/cotacao/moedaDaCotacao';
+import { STATUS_COTACAO_ANALISANDO, rotuloStatusCotacao } from '@/pages/cotacao/cotacaoHelpers';
 import {
   Popover,
   PopoverContent,
@@ -31,6 +33,10 @@ interface Cotacao {
   freteInfo: string;
   condicaoPagamento: string;
   total: number;
+  /** Codigo ISO da moeda da proposta; ausente = MOEDA_PADRAO (BRL). */
+  moeda?: string;
+  /** `cotacoes.status`; ausente = 'pendente'. */
+  statusCotacao?: string | null;
   alerta?: string;
   score_preco?: number;
   score_prazo?: number;
@@ -47,6 +53,14 @@ interface RankingCotacoesProps {
   acoes?: {
     onEditar: (id: string) => void;
     onExcluir: (id: string) => void;
+    /** Abre a recusa da proposta. Sem ele o botao Recusar nao aparece. */
+    onRecusar?: (id: string) => void;
+    /** Marca a proposta como 'analisando'. Sem ele o botao nao aparece. */
+    onAnalisar?: (id: string) => void;
+    /** Por que nao da para marcar analise, ou null. */
+    motivoBloqueioAnalise?: (id: string) => string | null;
+    /** Por que nao da para recusar, ou null. Cai no mesmo bloqueio de Editar quando ausente. */
+    motivoBloqueioRecusa?: (id: string) => string | null;
     /** Motivo que impede editar/excluir a cotacao, ou `null` se pode. */
     motivoBloqueio: (id: string) => string | null;
   };
@@ -306,11 +320,36 @@ export const RankingCotacoes = ({ cotacoes, quantidade, onSelecionar, selecionad
                   <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
                     <div className="space-y-1">
                       <p className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Unit Cost</p>
-                      <p className="font-bold text-zinc-200">{formatCurrency(cotacao.valorUnitario)}</p>
+                      <p className="font-bold text-zinc-200">
+                        {formatarNaMoeda(cotacao.valorUnitario, cotacao.moeda ?? MOEDA_PADRAO)}
+                      </p>
                     </div>
                     <div className="space-y-1">
                       <p className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Total Volume</p>
-                      <p className="font-black text-white text-base tracking-tighter">{formatCurrency(cotacao.total)}</p>
+                      <p className="font-black text-white text-base tracking-tighter">
+                        {formatarNaMoeda(cotacao.total, cotacao.moeda ?? MOEDA_PADRAO)}
+                      </p>
+                      {(cotacao.moeda ?? MOEDA_PADRAO) !== MOEDA_PADRAO && (
+                        <Badge
+                          variant="outline"
+                          className="text-[9px] font-black uppercase tracking-widest border-amber-500/30 text-amber-300 bg-amber-500/5"
+                          data-testid={`cotacao-moeda-${cotacao.id}`}
+                        >
+                          Em {cotacao.moeda} · sem conversão
+                        </Badge>
+                      )}
+                      {/* 'analisando' existia no CHECK, no trigger e no badge da
+                          barra lateral, mas nao aparecia em lugar nenhum da
+                          comparacao: a proposta em estudo ficava igual a intocada. */}
+                      {cotacao.statusCotacao === STATUS_COTACAO_ANALISANDO && (
+                        <Badge
+                          variant="outline"
+                          className="text-[9px] font-black uppercase tracking-widest border-sky-500/30 text-sky-300 bg-sky-500/5"
+                          data-testid={`cotacao-status-${cotacao.id}`}
+                        >
+                          {rotuloStatusCotacao(cotacao.statusCotacao)}
+                        </Badge>
+                      )}
                     </div>
                     <div className="space-y-1">
                       <p className="text-[9px] font-black uppercase tracking-widest text-zinc-500">Lead Time</p>
@@ -384,6 +423,40 @@ export const RankingCotacoes = ({ cotacoes, quantidade, onSelecionar, selecionad
                             <Pencil className="w-3.5 h-3.5 mr-1.5" />
                             Editar
                           </Button>
+                          {acoes.onAnalisar && (() => {
+                            const bloqueioAnalise = acoes.motivoBloqueioAnalise?.(cotacao.id) ?? bloqueio;
+                            return (
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                disabled={Boolean(bloqueioAnalise)}
+                                title={bloqueioAnalise ?? 'Marcar proposta como em análise'}
+                                aria-label={`Marcar em análise a cotação de ${cotacao.fornecedor}`}
+                                onClick={() => acoes.onAnalisar?.(cotacao.id)}
+                                className="h-9 px-3 rounded-xl border-sky-500/30 bg-sky-500/5 text-sky-300 hover:bg-sky-500/10 text-[10px] font-black uppercase tracking-widest"
+                              >
+                                <Search className="w-3.5 h-3.5 mr-1.5" />
+                                Em análise
+                              </Button>
+                            );
+                          })()}
+                          {acoes.onRecusar && (() => {
+                            const bloqueioRecusa = acoes.motivoBloqueioRecusa?.(cotacao.id) ?? bloqueio;
+                            return (
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                disabled={Boolean(bloqueioRecusa)}
+                                title={bloqueioRecusa ?? 'Recusar proposta'}
+                                aria-label={`Recusar cotação de ${cotacao.fornecedor}`}
+                                onClick={() => acoes.onRecusar?.(cotacao.id)}
+                                className="h-9 px-3 rounded-xl border-amber-500/30 bg-amber-500/5 text-amber-300 hover:bg-amber-500/10 text-[10px] font-black uppercase tracking-widest"
+                              >
+                                <ThumbsDown className="w-3.5 h-3.5 mr-1.5" />
+                                Recusar
+                              </Button>
+                            );
+                          })()}
                           <Button
                             variant="outline"
                             size="sm"

@@ -1,6 +1,7 @@
 import { nullishStr, nullishNum, nullishBool } from "@/lib/dbMapping";
 import { supabase } from "@/integrations/supabase/client";
 import { formatCurrency } from "@/lib/utils";
+import { moedaDaCotacao, type LinhaComMoeda } from "./moedaDaCotacao";
 
 interface FornecedorRow {
   id: string;
@@ -22,6 +23,8 @@ interface CotacaoRow {
   fornecedor_id?: string | null;
   validade_proposta?: string | null;
   observacoes?: string | null;
+  /** Motivo da recusa, gravado por `rejectCotacao`. */
+  justificativa_selecao?: string | null;
   fornecedor?: { nome_fantasia?: string | null; razao_social?: string | null } | null;
   valor_unitario?: number | null;
   quantidade?: number | null;
@@ -29,6 +32,10 @@ interface CotacaoRow {
   valor_frete?: number | null;
   condicao_pagamento?: string | null;
   valor_total?: number | null;
+  /** Moeda da proposta: `currency` e a oficial (FK para currencies), `moeda` e a legada. */
+  currency?: string | null;
+  moeda?: string | null;
+  taxa_conversao?: number | string | null;
   selecionada?: boolean | null;
   score_preco?: number | null;
   score_prazo?: number | null;
@@ -104,6 +111,11 @@ export interface CotacaoAPI {
   freteInfo: string;
   condicaoPagamento: string;
   total: number;
+  /**
+   * Codigo ISO da moeda da proposta (3 letras). Os dois adaptadores de banco
+   * sempre preenchem; ausente em view-model montado a mao, e ai vale MOEDA_PADRAO.
+   */
+  moeda?: string;
   alerta?: string;
   selecionada?: boolean;
   score_preco?: number;
@@ -116,6 +128,10 @@ export interface CotacaoAPI {
   validadeProposta?: string;
   /** Verdadeiro quando o cron expirou a cotacao: nao entra em comparacao nem selecao. */
   expirada?: boolean;
+  /** Verdadeiro quando o comprador recusou a proposta: sai da comparacao. */
+  rejeitada?: boolean;
+  /** `cotacoes.justificativa_selecao`; na recusa guarda o motivo. */
+  justificativa?: string;
 }
 
 export interface LegacyFornecedor {
@@ -165,6 +181,79 @@ export function adaptFornecedoresToLegacy(fornecedores: FornecedorRow[]): Legacy
 /** Valor que o cron `check-expiry-alerts` grava em `cotacoes.status` ao vencer a validade. */
 export const STATUS_COTACAO_EXPIRADA = 'expirada';
 
+/** Status gravado quando o comprador recusa a proposta. */
+export const STATUS_COTACAO_REJEITADA = 'rejeitada';
+
+/** Status de quem esta sendo estudado; so se chega nele a partir de 'pendente'. */
+export const STATUS_COTACAO_ANALISANDO = 'analisando';
+
+/**
+ * Rotulo de cada valor do CHECK `cotacoes_status_check`
+ * (`pendente | analisando | aprovada | rejeitada | expirada`). Sem este mapa a
+ * tela imprimia o valor cru do banco, em minusculo.
+ */
+export const ROTULO_STATUS_COTACAO: Record<string, string> = {
+  pendente: 'Pendente',
+  analisando: 'Em análise',
+  aprovada: 'Aprovada',
+  rejeitada: 'Recusada',
+  expirada: 'Expirada',
+};
+
+export function rotuloStatusCotacao(status?: string | null): string {
+  if (!status) return 'Pendente';
+  return ROTULO_STATUS_COTACAO[status] ?? status;
+}
+
+/**
+ * De onde `validate_cotacao_status_transition` admite sair para 'rejeitada'
+ * (`supabase/migrations/20261125170000_matriz_transicoes_alinhada.sql:109-110`):
+ * so 'pendente' e 'analisando'. 'aprovada' e 'expirada' sao terminais.
+ */
+const STATUS_QUE_ADMITEM_RECUSA = ['pendente', 'analisando'];
+
+/** Mesma matriz: de 'rejeitada' o unico destino e 'pendente' (reabrir). */
+export function podeReabrirCotacao(statusCotacao?: string | null): boolean {
+  return statusCotacao === STATUS_COTACAO_REJEITADA;
+}
+
+/**
+ * Na mesma matriz, 'analisando' so tem UMA entrada: 'pendente' -> 'analisando'
+ * (`supabase/migrations/20261125170000_matriz_transicoes_alinhada.sql`). De
+ * 'analisando' nao se volta para 'pendente', entao marcar analise e um caminho
+ * so de ida -- por isso a tela confirma antes.
+ */
+const STATUS_QUE_ADMITEM_ANALISE = ['pendente'];
+
+export function motivoBloqueioAnalise(
+  cotacao: { selecionada?: boolean; statusCotacao?: string | null },
+  statusSolicitacao?: string | null,
+  numerosDePedido: string[] = [],
+): string | null {
+  const congelada = motivoBloqueioCotacao(cotacao, statusSolicitacao, numerosDePedido);
+  if (congelada) return congelada;
+  const status = cotacao.statusCotacao ?? 'pendente';
+  if (!STATUS_QUE_ADMITEM_ANALISE.includes(status)) {
+    return status === STATUS_COTACAO_ANALISANDO
+      ? 'Esta proposta já está em análise.'
+      : `Cotação ${rotuloStatusCotacao(status).toLowerCase()}: o banco só admite entrar em análise a partir de pendente.`;
+  }
+  return null;
+}
+
+/** Caracteres minimos do motivo da recusa: o motivo vira historico da compra. */
+export const MOTIVO_RECUSA_MINIMO = 10;
+
+/** Mensagem do que falta no motivo, ou `null` quando esta bom. */
+export function erroDoMotivoDeRecusa(motivo: string): string | null {
+  const texto = motivo.trim();
+  if (texto.length === 0) return 'Diga por que a proposta foi recusada — fica no histórico da compra.';
+  if (texto.length < MOTIVO_RECUSA_MINIMO) {
+    return `O motivo está curto demais (mínimo de ${MOTIVO_RECUSA_MINIMO} caracteres).`;
+  }
+  return null;
+}
+
 /** Status da solicitacao em que a compra ja virou pedido (`PEDIDO_GERADO` -> `em_andamento`). */
 const STATUS_SOLICITACAO_COM_PEDIDO = ['em_andamento', 'concluida'];
 
@@ -208,6 +297,41 @@ export function separarCotacoesExpiradas(cotacoes: CotacaoAPI[]): {
   const expiradas: CotacaoAPI[] = [];
   for (const c of cotacoes) (c.expirada ? expiradas : ativas).push(c);
   return { ativas, expiradas };
+}
+
+/**
+ * Separa as cotacoes recusadas das vigentes. Recusada nao entra no comparador,
+ * no ranking nem na analise: o comprador ja disse nao para aquele preco, e o
+ * banco so deixa sair de 'rejeitada' voltando para 'pendente'.
+ */
+export function separarCotacoesRejeitadas(cotacoes: CotacaoAPI[]): {
+  ativas: CotacaoAPI[];
+  rejeitadas: CotacaoAPI[];
+} {
+  const ativas: CotacaoAPI[] = [];
+  const rejeitadas: CotacaoAPI[] = [];
+  for (const c of cotacoes) (c.rejeitada ? rejeitadas : ativas).push(c);
+  return { ativas, rejeitadas };
+}
+
+/**
+ * Por que a cotacao nao pode ser recusada, ou `null` se pode. Soma o bloqueio
+ * de congelamento (pedido ligado, vencedora, solicitacao ja virou pedido) a
+ * matriz de transicoes do banco, para a tela nao oferecer um update que o
+ * trigger recusaria.
+ */
+export function motivoBloqueioRecusa(
+  cotacao: { selecionada?: boolean; statusCotacao?: string | null },
+  statusSolicitacao?: string | null,
+  numerosDePedido: string[] = [],
+): string | null {
+  const congelada = motivoBloqueioCotacao(cotacao, statusSolicitacao, numerosDePedido);
+  if (congelada) return congelada;
+  const status = cotacao.statusCotacao ?? 'pendente';
+  if (!STATUS_QUE_ADMITEM_RECUSA.includes(status)) {
+    return `Cotação ${rotuloStatusCotacao(status).toLowerCase()}: o banco não admite recusar a partir desse estado.`;
+  }
+  return null;
 }
 
 /** `yyyy-mm-dd` (valor de `<input type="date">`) a `dias` de `hoje`, no fuso local. */
@@ -263,6 +387,8 @@ export function adaptCotacoesFromDB(cotacoes: CotacaoRow[]): CotacaoAPI[] {
       numero: c.numero ?? undefined,
       statusCotacao: c.status ?? undefined,
       expirada: c.status === STATUS_COTACAO_EXPIRADA,
+      rejeitada: c.status === STATUS_COTACAO_REJEITADA,
+      justificativa: c.justificativa_selecao ?? undefined,
       validadeProposta: c.validade_proposta ?? undefined,
       fornecedor: nullishStr(
         c.fornecedor?.nome_fantasia ?? c.fornecedor?.razao_social,
@@ -277,6 +403,7 @@ export function adaptCotacoesFromDB(cotacoes: CotacaoRow[]): CotacaoAPI[] {
       freteInfo: valorFrete > 0 ? `+${formatCurrency(valorFrete)}` : 'Incluso',
       condicaoPagamento: nullishStr(c.condicao_pagamento, 'À vista'),
       total: nullishNum(c.valor_total),
+      moeda: moedaDaCotacao(c),
       selecionada: nullishBool(c.selecionada),
       score_preco: nullishNum(c.score_preco),
       score_prazo: nullishNum(c.score_prazo),
@@ -318,7 +445,7 @@ export async function fetchRegisteredQuotes(
   if (!organizationId) return [];
   const { data, error } = await supabase
     .from('cotacoes')
-    .select('id, numero, status, validade_proposta, fornecedor_id, valor_unitario, quantidade, valor_frete, prazo_entrega, condicao_pagamento, valor_total, selecionada, score_preco, score_prazo, score_qualidade, score_total, fornecedor:fornecedores(nome_fantasia, razao_social)')
+    .select('id, numero, status, justificativa_selecao, validade_proposta, fornecedor_id, valor_unitario, quantidade, valor_frete, prazo_entrega, condicao_pagamento, valor_total, currency, moeda, selecionada, score_preco, score_prazo, score_qualidade, score_total, fornecedor:fornecedores(nome_fantasia, razao_social)')
     .eq('solicitacao_id', solicitacaoId)
     .eq('organization_id', organizationId)
     .not('valor_unitario', 'is', null);
@@ -336,6 +463,8 @@ export async function fetchRegisteredQuotes(
       numero: c.numero ?? undefined,
       statusCotacao: c.status ?? undefined,
       expirada: c.status === STATUS_COTACAO_EXPIRADA,
+      rejeitada: c.status === STATUS_COTACAO_REJEITADA,
+      justificativa: c.justificativa_selecao ?? undefined,
       validadeProposta: c.validade_proposta ?? undefined,
       fornecedor:
         registro.fornecedor?.nome_fantasia ??
@@ -350,6 +479,7 @@ export async function fetchRegisteredQuotes(
       freteInfo: frete > 0 ? `+${formatCurrency(frete)}` : 'Incluso',
       condicaoPagamento: nullishStr(c.condicao_pagamento, ''),
       total: nullishNum(c.valor_total) ?? valorUnitario * quantidade + frete,
+      moeda: moedaDaCotacao(c as LinhaComMoeda),
       selecionada: nullishBool(c.selecionada) ?? false,
       score_preco: nullishNum(c.score_preco) ?? undefined,
       score_prazo: nullishNum(c.score_prazo) ?? undefined,

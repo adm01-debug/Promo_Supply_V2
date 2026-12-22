@@ -240,6 +240,56 @@ export function readOrdersDetails(payload: unknown): Array<Record<string, unknow
   return Array.isArray(details) ? (details as Array<Record<string, unknown>>) : [];
 }
 
+/**
+ * Status aceitos por OrdersV1 (manual SPOT, p. 43 e 47). Nao existe `ALL`: a API responde
+ * ErrorCode null com lista VAZIA, sem erro (medido em 2026-12-15: ALL = 0, soma dos status = 30).
+ */
+export const SPOT_ORDER_STATUSES = [
+  "WAITING_ART_WORK",
+  "PROCESSING",
+  "WAITING_STOCK",
+  "PROCESSED",
+  "PENDING_MOCKUP_APPROVAL",
+  "INVOICED",
+  "SHIPPED",
+  "CANCELED",
+] as const;
+
+/** Teto de pedidos por consulta, segundo o manual. */
+export const SPOT_ORDERS_PAGE = 100;
+
+/** Data da SPOT (`13/3/2026`, dia/mes/ano) em ISO. Vazio ou formato desconhecido = null. */
+export function parseSpotDate(value: unknown): string | null {
+  const text = String(value ?? "").trim();
+  const br = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  const [y, m, d] = br ? [br[3], br[2], br[1]] : (text.match(/^(\d{4})-(\d{2})-(\d{2})/) ?? []).slice(1);
+  if (!y || !m || !d) return null;
+  const iso = `${y}-${m.padStart(2, "0")}-${d.padStart(2, "0")}`;
+  const date = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== iso ? null : iso;
+}
+
+/**
+ * `spot_pedidos.internal_reference` e unica, mas a SPOT aceita pedido cancelado e refeito com a MESMA referencia
+ * (medido em 2026-12-15: 3 referencias repetidas em 30 pedidos). A referencia fica com o pedido vigente: nao
+ * cancelado, depois o mais recente. Devolve primeiro quem fica sem ela, para o upsert liberar o valor antes.
+ */
+export function assignInternalReferences(
+  orders: Iterable<readonly [string, Record<string, unknown>]>,
+): Array<{ stamp: string; order: Record<string, unknown>; internalReference: string | null }> {
+  const rank = ([stamp, order]: readonly [string, Record<string, unknown>]) =>
+    `${String(order.Status ?? "").toUpperCase() === "CANCELED" ? 0 : 1}|${parseSpotDate(order.Date) ?? ""}|${stamp}`;
+  const sorted = [...orders].sort((a, b) => (rank(a) < rank(b) ? 1 : -1));
+  const used = new Set<string>();
+  const result = sorted.map(([stamp, order]) => {
+    const reference = String(order.InternalReference ?? "").trim();
+    const keeps = reference !== "" && !used.has(reference);
+    if (keeps) used.add(reference);
+    return { stamp, order, internalReference: keeps ? reference : null };
+  });
+  return [...result.filter((r) => r.internalReference === null), ...result.filter((r) => r.internalReference !== null)];
+}
+
 /** Referência interna única para OrderV1 — evita o erro 70 (duplicidade). */
 export function buildInternalReference(prefix = "PS"): string {
   return `${prefix}-${Date.now().toString(36).toUpperCase()}-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
@@ -248,6 +298,101 @@ export function buildInternalReference(prefix = "PS"): string {
 export function spotProductImageUrl(sku: string, baseUrl = "https://ws.spotgifts.com.br/Products"): string | null {
   if (typeof sku !== "string" || !sku.trim()) return null;
   return `${baseUrl}/${sku.trim().replace("-", "_")}.jpg`;
+}
+
+/**
+ * Grava um lote de pedidos em `spot_pedidos` quando a tabela tem DOIS unicos:
+ * `spot_order_id` (a chave do upsert) e `idx_spot_pedidos_internal_ref`, em
+ * `internal_reference` quando nao nula.
+ *
+ * `assignInternalReferences` evita referencia repetida DENTRO do lote, mas a
+ * disputa e com o que ja esta no banco: a SPOT aceita pedido cancelado e refeito
+ * com a MESMA referencia, e quando o novo vem antes do cancelado no lote o
+ * Postgres bate no indice e derruba o lote inteiro (23505 -> SYSTEM_ERROR
+ * `[spot-api] Falha ao gravar lote em spot_pedidos`).
+ *
+ * Quando a unica colisao e a referencia, quem chegou por ultimo sem a referencia
+ * vigente e o perdedor da disputa: grava com `internal_reference = null`, o que
+ * libera o valor para o dono real e nao descarta o pedido. Qualquer outro erro
+ * (inclusive 23505 em `spot_order_id`) continua estourando: nada de engolir
+ * falha de gravacao.
+ */
+export async function upsertBatchedSpotPedidos<T extends Record<string, unknown>>(params: {
+  db: SpotUpsertClient;
+  logger: SpotUpsertLogger;
+  table: string;
+  rows: readonly T[];
+  onConflict?: string;
+  batchSize?: number;
+}): Promise<{ saved: number; withoutReference: number }> {
+  const { logger, table, rows, onConflict = "spot_order_id", batchSize = 500 } = params;
+  // O client do Supabase tem tipagem de tabelas conhecidas; aqui so usamos
+  // `.from().upsert()`, entao a superficie estreita entra por cast.
+  const db = params.db as SpotUpsertClient;
+  let saved = 0;
+  let withoutReference = 0;
+  const isReferenceCollision = (error: { code?: string; message?: string }) =>
+    error.code === "23505" && /internal_ref/.test(error.message ?? "");
+
+  for (const batch of chunk(rows, batchSize)) {
+    const { error } = await db.from(table).upsert(batch, { onConflict });
+    if (!error) {
+      saved += batch.length;
+      continue;
+    }
+    if (!isReferenceCollision(error)) {
+      logger.error(`Falha ao gravar lote em ${table}`, { error: error.message });
+      throw new SpotUpsertError(`Falha ao gravar ${table}: ${error.message}`);
+    }
+    for (const row of batch) {
+      const { error: rowError } = await db.from(table).upsert(row, { onConflict });
+      if (!rowError) {
+        saved += 1;
+        continue;
+      }
+      if (!isReferenceCollision(rowError)) {
+        logger.error(`Falha ao gravar lote em ${table}`, { error: rowError.message });
+        throw new SpotUpsertError(`Falha ao gravar ${table}: ${rowError.message}`);
+      }
+      const { error: semRefError } = await db
+        .from(table)
+        .upsert({ ...row, internal_reference: null }, { onConflict });
+      if (semRefError) {
+        logger.error(`Falha ao gravar lote em ${table}`, { error: semRefError.message });
+        throw new SpotUpsertError(`Falha ao gravar ${table}: ${semRefError.message}`);
+      }
+      withoutReference += 1;
+      saved += 1;
+    }
+  }
+  if (withoutReference > 0) {
+    logger.warn(`${table}: referencia interna repetida na SPOT, ${withoutReference} pedido(s) ficaram sem`, {
+      internal_reference: null,
+    });
+  }
+  return { saved, withoutReference };
+}
+
+export class SpotUpsertError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "SpotUpsertError";
+  }
+}
+
+/** Superficie minima do client Supabase usada pelo upsert em lote. */
+export interface SpotUpsertClient {
+  from(table: string): {
+    upsert: (
+      values: any,
+      options?: { onConflict?: string },
+    ) => PromiseLike<{ error: { code?: string; message?: string } | null }>;
+  };
+}
+
+export interface SpotUpsertLogger {
+  error(message: string, context?: Record<string, unknown>): void;
+  warn(message: string, context?: Record<string, unknown>): void;
 }
 
 /** Divide um array grande em lotes, sem usar spread (datasets de 35k+ registros). */

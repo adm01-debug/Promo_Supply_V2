@@ -1,10 +1,11 @@
-﻿import { FileText, Building2, Calendar, DollarSign, Mail, MessageCircle, Clock, CheckCircle2, Truck, Info, Zap, Package, ShoppingBag, Palette, MapPin, ClipboardCheck, ArrowRight, AlertTriangle, type LucideIcon } from "lucide-react";
+import { FileText, Building2, Calendar, DollarSign, Mail, MessageCircle, Clock, CheckCircle2, Truck, Info, Zap, Package, ShoppingBag, Palette, MapPin, ClipboardCheck, ArrowRight, AlertTriangle, type LucideIcon } from "lucide-react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Textarea } from "@/components/ui/textarea";
 import { usePedidos } from "@/features/pedidos";
 import { useMemo, useState } from "react";
 import { format } from "date-fns/format";
@@ -20,7 +21,7 @@ import { type Pedido } from "@/features/pedidos";
 import { toast } from "@/lib/feedbackToast";
 import type { Database } from "@/integrations/supabase/types";
 import { motion, AnimatePresence } from "framer-motion";
-import { cn, formatCurrency } from "@/lib/utils";
+import { cn, formatCurrency, formatDate } from "@/lib/utils";
 import { emitHubEvent } from "@/lib/hubEvents";
 import { ProductionRoutingEngine, SourcingIntelligenceBanner } from "@/components/compras/ProductionRoutingEngine";
 import { SupplierInteractionLog, type InteracaoFornecedor } from "@/components/compras/SupplierInteractionLog";
@@ -31,9 +32,14 @@ import { resolveStoredFileUrl } from "@/lib/storageFiles";
 import { OrderPreviewModal } from "@/components/compras/OrderPreviewModal";
 import { NovaDevolucaoModal } from "@/pages/devolucoes/DevolucoesModals";
 import { PedirPagamentoBotao } from "@/components/pedidos/SolicitarPagamentoDialog";
+import { LiberarColetaBotao } from "@/components/pedidos/LiberarColetaDialog";
 import { ComprovantesPagamentoPedido } from "@/components/pedidos/ComprovantesPagamentoPedido";
 import { TriagemRecebimentoCard } from "@/components/pedidos/TriagemRecebimentoCard";
 import { OcorrenciasFornecedorPedido } from "@/components/pedidos/OcorrenciasFornecedorPedido";
+import { useAuth } from "@/features/auth";
+import {
+  erroDaPrevisao, inputParaPrevisao, previsaoAtrasada, previsaoParaInput, rotuloDaPrevisao,
+} from "./previsaoProducaoItem";
 
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   pendente: { label: 'PENDENTE', color: 'bg-amber-500/10 text-amber-400 border-amber-500/20', icon: Clock },
@@ -135,8 +141,17 @@ interface Props {
 export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
   const { updateStatus } = usePedidos();
   const queryClient = useQueryClient();
+  const { hasRole } = useAuth();
+  // Espelha a RLS de pedido_itens: "Buyers coordinators admins can manage order
+  // items" escreve; finance so le. Antes a trilha de etapas aparecia para todo
+  // mundo e o clique de quem nao pode escrever voltava 0 linha com toast de sucesso.
+  const podeGerirItens = hasRole(['admin', 'coordinator', 'buyer']);
   const [showRedespachoModal, setShowRedespachoModal] = useState(false);
   const [showPreview, setShowPreview] = useState(false);
+  // RB-019: cancelar exige motivo (o banco tambem recusa sem ele); so este status
+  // passa por um dialogo intermediario antes de chamar updateStatus.
+  const [showCancelarDialog, setShowCancelarDialog] = useState(false);
+  const [motivoCancelamento, setMotivoCancelamento] = useState('');
   // Documentos da timeline: os comprovantes que o Finance devolveu para esta OC. O arquivo vive
   // no bucket privado `comprovantes`, entao a timeline recebe o endereco assinado; comprovante
   // sem arquivo (o Financeiro ainda vai reenviar) nao vira documento.
@@ -201,17 +216,17 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
     if (!pedido?.fornecedor?.id) return;
     emitHubEvent('chat:open-fornecedor', { fornecedorId: pedido.fornecedor.id });
   };
-  
-  const handleUpdateStatus = async (newStatus: Pedido['status']) => {
+
+  const handleUpdateStatus = async (newStatus: Pedido['status'], motivo?: string) => {
     if (!pedido) return;
-    
+
     // Optimistic toast with status-specific message
     const config = statusConfig[newStatus] || statusConfig["pendente"];
     toast.info(`Atualizando pedido para ${config.label}...`, {
       icon: <config.icon className="w-4 h-4" />,
     });
 
-    const success = await updateStatus(pedido.id, newStatus);
+    const success = await updateStatus(pedido.id, newStatus, motivo);
     if (success) {
       toast.success(`Pedido ${pedido.numero} agora está ${config.label}`, {
         description: "A linha do tempo foi atualizada em tempo real.",
@@ -220,21 +235,72 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
     }
   };
 
+  const handleSolicitarCancelamento = () => {
+    setMotivoCancelamento('');
+    setShowCancelarDialog(true);
+  };
+
+  const handleConfirmarCancelamento = async () => {
+    if (!motivoCancelamento.trim()) {
+      toast.warning('Informe o motivo do cancelamento.');
+      return;
+    }
+    await handleUpdateStatus('cancelado', motivoCancelamento);
+    setShowCancelarDialog(false);
+    setMotivoCancelamento('');
+  };
+
+  const invalidarItens = () => {
+    queryClient.invalidateQueries({ queryKey: ['pedido-itens-extended', pedido?.id] });
+    queryClient.invalidateQueries({ queryKey: ['dashboard-solicitacoes'] });
+    queryClient.invalidateQueries({ queryKey: ['dashboard-pedidos'] });
+  };
+
   const handleUpdateItemProdStatus = async (itemId: string, newStatus: string) => {
     try {
-      const { error } = await supabase
+      // `.select('id')` confere que a linha mudou: a RLS devolve 0 linhas sem erro
+      // quando o papel nao pode escrever, e o toast de sucesso seria mentira.
+      const { data, error } = await supabase
         .from('pedido_itens')
         .update({ status_producao: newStatus as Database['public']['Enums']['status_producao_enum'] })
-        .eq('id', itemId);
-      
+        .eq('id', itemId)
+        .select('id');
+
       if (error) throw error;
-      
-      queryClient.invalidateQueries({ queryKey: ['pedido-itens-extended', pedido?.id] });
-      queryClient.invalidateQueries({ queryKey: ['dashboard-solicitacoes'] });
-      queryClient.invalidateQueries({ queryKey: ['dashboard-pedidos'] });
+      if (!data || data.length === 0) throw new Error('Sem permissão para alterar o item');
+
+      invalidarItens();
       toast.success('Estado de produção atualizado');
     } catch (err: unknown) {
       toast.error('Erro ao atualizar produção: ' + (err as Error).message);
+    }
+  };
+
+  /**
+   * Grava a previsao de producao do item. Campo livre no guard de congelamento
+   * fiscal de propósito (20261203010000:223), para o acompanhamento escrever
+   * depois do pedido fechado. Valor vazio limpa a previsao.
+   */
+  const handleUpdateItemPrevisao = async (itemId: string, valor: string) => {
+    const erro = erroDaPrevisao(valor, new Date());
+    if (erro) {
+      toast.error(erro);
+      return;
+    }
+    try {
+      const { data, error } = await supabase
+        .from('pedido_itens')
+        .update({ data_previsao_producao: valor.trim() ? inputParaPrevisao(valor) : null })
+        .eq('id', itemId)
+        .select('id');
+
+      if (error) throw error;
+      if (!data || data.length === 0) throw new Error('Sem permissão para alterar o item');
+
+      invalidarItens();
+      toast.success(valor.trim() ? 'Previsão de produção atualizada' : 'Previsão de produção removida');
+    } catch (err: unknown) {
+      toast.error('Erro ao atualizar a previsão: ' + (err as Error).message);
     }
   };
 
@@ -313,7 +379,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
       <DialogContent aria-describedby="dialog-desc" className="max-w-4xl max-h-[85vh] overflow-y-auto p-0 bg-[#0a0a0f] border-white/5 rounded-[2.5rem] backdrop-blur-3xl shadow-2xl">
           <p id="dialog-desc" className="sr-only">Detalhes e ações do pedido selecionado.</p>
         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-violet-600 via-fuchsia-600 to-sky-600" />
-        
+
         <DialogHeader className="p-8 pb-0">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="flex items-center gap-4">
@@ -373,9 +439,9 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                    {Object.entries(statusConfig).map(([key, cfg]) => {
                      const Icon = cfg.icon;
                      return (
-                       <DropdownMenuItem 
-                         key={key} 
-                         onClick={() => handleUpdateStatus(key as Pedido['status'])}
+                       <DropdownMenuItem
+                         key={key}
+                         onClick={() => key === 'cancelado' ? handleSolicitarCancelamento() : handleUpdateStatus(key as Pedido['status'])}
                          className="flex items-center gap-3 py-3 px-3 rounded-xl hover:bg-white/5 cursor-pointer transition-all group"
                        >
                          <div className={cn("p-2 rounded-lg border border-white/5", cfg.color.split(' ')[0])}>
@@ -431,7 +497,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                             </Button>
                           </div>
                         </div>
-                        
+
                         <SourcingIntelligenceBanner items={itens as unknown as Parameters<typeof SourcingIntelligenceBanner>[0]['items']} />
                         <SupplierInteractionLog
                           supplierName={pedido.fornecedor?.nome_fantasia || pedido.fornecedor?.razao_social}
@@ -446,7 +512,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                         <Zap className="w-4 h-4 text-violet-400" />
                         Linha do Tempo de Fulfillment Neural
                       </h3>
-                      
+
                       <div className="relative">
                         {/* Status Timeline */}
                         <div className="space-y-8 relative">
@@ -454,25 +520,25 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                             const isCompleted = statusSteps.findIndex(s => s.id === pedido.status) >= index;
                             const isCurrent = pedido.status === step.id;
                             const isCancelled = pedido.status === 'cancelado';
-                            
+
                             return (
                               <div key={step.id} className="relative flex items-start gap-4">
                                 {index < statusSteps.length - 1 && (
-                                  <div 
+                                  <div
                                     className={cn(
                                       "absolute left-5 top-10 w-[2px] h-[calc(100%+8px)] transition-all duration-500",
                                       isCompleted && !isCurrent ? "bg-gradient-to-b from-violet-500 to-fuchsia-500" : "bg-white/5"
-                                    )} 
+                                    )}
                                   />
                                 )}
-                                
+
                                 <div className={cn(
                                   "relative z-10 w-10 h-10 rounded-xl flex items-center justify-center border transition-all duration-500 shadow-lg",
-                                  isCurrent ? cn("scale-110 border-white/20", step.bg, "shadow-violet-500/20") : 
+                                  isCurrent ? cn("scale-110 border-white/20", step.bg, "shadow-violet-500/20") :
                                   isCompleted ? "bg-white/5 border-white/10" : "bg-zinc-900/50 border-white/5 opacity-40"
                                 )}>
                                   <step.icon className={cn("w-5 h-5", isCurrent ? "text-white" : isCompleted ? step.color : "text-zinc-600")} />
-                                  
+
                                   {isCurrent && (
                                     <motion.div
                                       layoutId="active-glow"
@@ -482,7 +548,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                                     />
                                   )}
                                 </div>
-                                
+
                                 <div className="pt-1.5 flex-1">
                                   <div className="flex items-center justify-between">
                                     <p className={cn(
@@ -536,6 +602,17 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                       <p className="text-xs text-zinc-300 font-bold leading-relaxed">{pedido.observacoes}</p>
                     </Card>
                   )}
+                  {pedido.status === 'cancelado' && (pedido as { motivo_cancelamento?: string | null }).motivo_cancelamento && (
+                    <Card className="p-6 bg-rose-500/5 border-rose-500/20 rounded-3xl backdrop-blur-2xl">
+                      <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-rose-400 mb-3 flex items-center gap-2">
+                        <AlertTriangle className="w-4 h-4" />
+                        Motivo do Cancelamento
+                      </h3>
+                      <p className="text-xs text-zinc-300 font-bold leading-relaxed">
+                        {(pedido as { motivo_cancelamento?: string | null }).motivo_cancelamento}
+                      </p>
+                    </Card>
+                  )}
                 </TabsContent>
 
                 <TabsContent value="itens" className="mt-0 space-y-6 focus-visible:ring-0">
@@ -543,7 +620,10 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                     {itens.map((item) => {
                       const tipo = item.produto?.tipo_produto || 'fabricado';
                       const statusProd = item.status_producao || 'pendente';
-                      
+                      const previsao = item.data_previsao_producao as string | null;
+                      const atrasado = previsaoAtrasada(previsao, statusProd, new Date());
+                      const rotuloPrevisao = rotuloDaPrevisao(previsao, statusProd, new Date());
+
                       const tipoConfig = {
                         importado: { icon: ShoppingBag, label: 'PRONTA ENTREGA (IMPORT)', color: 'text-sky-400', bg: 'bg-sky-500/10' },
                         fabricado: { icon: Package, label: 'LISO (FABRICAÇÃO)', color: 'text-amber-400', bg: 'bg-amber-500/10' },
@@ -605,9 +685,36 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                                 {prodSteps.map((step, idx) => {
                                   const isActive = statusProd === step.id;
                                   const isPast = prodSteps.findIndex(s => s.id === statusProd) > idx;
+                                  // Quem nao escreve em pedido_itens (finance) ve a trilha, nao clica
+                                  // nela: o clique voltava 0 linha da RLS com toast de sucesso.
+                                  const marcador = (
+                                    <>
+                                      <div className={cn(
+                                        "w-5 h-5 rounded-full border-2 transition-all flex items-center justify-center",
+                                        podeGerirItens && "hover:scale-125",
+                                        isActive ? "bg-violet-500 border-white scale-125 shadow-[0_0_15px_rgba(139,92,246,0.5)]" :
+                                        isPast ? "bg-emerald-500 border-emerald-500/50" : "bg-zinc-800 border-white/10"
+                                      )}>
+                                        {isPast && <CheckCircle2 className="w-2.5 h-2.5 text-white" />}
+                                      </div>
+                                      <span className={cn(
+                                        "absolute -bottom-8 text-[7px] font-black whitespace-nowrap uppercase tracking-tighter transition-all",
+                                        isActive ? "opacity-100 translate-y-0 text-white" : "opacity-0 translate-y-1 group-hover/step:opacity-100 group-hover/step:translate-y-0 text-zinc-600"
+                                      )}>
+                                        {step.label}
+                                      </span>
+                                    </>
+                                  );
+                                  if (!podeGerirItens) {
+                                    return (
+                                      <div key={step.id} className="relative z-10 flex flex-col items-center group/step">
+                                        {marcador}
+                                      </div>
+                                    );
+                                  }
                                   return (
-                                    <div 
-                                      key={step.id} 
+                                    <div
+                                      key={step.id}
                                       role="button"
                                       tabIndex={0}
                                       aria-label={`Marcar etapa ${step.label} do item`}
@@ -620,22 +727,44 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                                         }
                                       }}
                                     >
-                                      <div className={cn(
-                                        "w-5 h-5 rounded-full border-2 transition-all hover:scale-125 flex items-center justify-center",
-                                        isActive ? "bg-violet-500 border-white scale-125 shadow-[0_0_15px_rgba(139,92,246,0.5)]" : 
-                                        isPast ? "bg-emerald-500 border-emerald-500/50" : "bg-zinc-800 border-white/10"
-                                      )}>
-                                        {isPast && <CheckCircle2 className="w-2.5 h-2.5 text-white" />}
-                                      </div>
-                                      <span className={cn(
-                                        "absolute -bottom-8 text-[7px] font-black whitespace-nowrap uppercase tracking-tighter transition-all",
-                                        isActive ? "opacity-100 translate-y-0 text-white" : "opacity-0 translate-y-1 group-hover/step:opacity-100 group-hover/step:translate-y-0 text-zinc-600"
-                                      )}>
-                                        {step.label}
-                                      </span>
+                                      {marcador}
                                     </div>
                                   );
                                 })}
+                              </div>
+                              <div
+                                className="mt-12 flex flex-wrap items-center gap-3"
+                                data-testid={`previsao-producao-${item.id}`}
+                              >
+                                <span className="text-[9px] font-black uppercase tracking-[0.2em] text-zinc-600">
+                                  Previsão de produção
+                                </span>
+                                {podeGerirItens ? (
+                                  <input
+                                    type="date"
+                                    className="h-8 rounded-lg border border-white/10 bg-white/[0.03] px-2 text-xs font-bold text-white"
+                                    aria-label={`Previsão de produção de ${item.descricao}`}
+                                    value={previsaoParaInput(previsao)}
+                                    onChange={(e) => handleUpdateItemPrevisao(item.id, e.target.value)}
+                                  />
+                                ) : (
+                                  <span className="text-xs font-bold text-white">
+                                    {previsao ? formatDate(previsao) : 'Sem previsão'}
+                                  </span>
+                                )}
+                                {rotuloPrevisao && (
+                                  <Badge
+                                    variant="outline"
+                                    className={cn(
+                                      "px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-widest",
+                                      atrasado
+                                        ? "border-red-500/40 text-red-400 bg-destructive/10"
+                                        : "border-white/10 text-zinc-400",
+                                    )}
+                                  >
+                                    {rotuloPrevisao}
+                                  </Badge>
+                                )}
                               </div>
                             </div>
                           </div>
@@ -692,6 +821,8 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
            <Button variant="ghost" onClick={() => onOpenChange(false)} className="rounded-xl font-black text-[10px] uppercase tracking-widest text-zinc-500 hover:text-white hover:bg-white/5">FECHAR BRIEFING</Button>
            {/* RB-008: Compras pede o pagamento; o Financeiro aprova e paga. */}
            <PedirPagamentoBotao pedido={pedido} />
+           {/* RB-083: Compras libera a coleta; o Loggi planeja. */}
+           <LiberarColetaBotao pedido={pedido} />
            <Button onClick={() => setShowRedespachoModal(true)} className="rounded-xl px-8 bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none font-black text-[10px] uppercase tracking-widest shadow-lg shadow-violet-500/20">AUTORIZAR REDESPACHO</Button>
         </div>
       </DialogContent>
@@ -706,6 +837,41 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
         onOpenChange={setShowPreview}
         pedido={pedido}
       />
+      <Dialog open={showCancelarDialog} onOpenChange={setShowCancelarDialog}>
+        <DialogContent aria-describedby="motivo-cancelamento-desc" className="max-w-md bg-[#0a0a0f] border-white/5 rounded-3xl">
+          <DialogHeader>
+            <DialogTitle className="text-white uppercase text-sm font-black tracking-widest">
+              Cancelar pedido {pedido.numero}
+            </DialogTitle>
+          </DialogHeader>
+          <p id="motivo-cancelamento-desc" className="text-xs text-zinc-500">
+            Pedido cancelado nao pode mais ser excluido. O motivo fica registrado no pedido.
+          </p>
+          <Textarea
+            value={motivoCancelamento}
+            onChange={(e) => setMotivoCancelamento(e.target.value)}
+            placeholder="Motivo do cancelamento"
+            aria-label="Motivo do cancelamento"
+            className="bg-white/[0.03] border-white/10 text-white min-h-[96px]"
+          />
+          <div className="flex justify-end gap-3 pt-2">
+            <Button
+              variant="ghost"
+              onClick={() => setShowCancelarDialog(false)}
+              className="rounded-xl font-black text-[10px] uppercase tracking-widest text-zinc-500 hover:text-white hover:bg-white/5"
+            >
+              VOLTAR
+            </Button>
+            <Button
+              onClick={handleConfirmarCancelamento}
+              disabled={!motivoCancelamento.trim()}
+              className="rounded-xl bg-rose-600 hover:bg-rose-500 border-none font-black text-[10px] uppercase tracking-widest"
+            >
+              CONFIRMAR CANCELAMENTO
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </Dialog>
   );
 };

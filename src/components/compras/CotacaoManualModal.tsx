@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Save } from "lucide-react";
+import { MessageCircle, Save } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -100,6 +100,11 @@ interface CotacaoManualModalProps {
    */
   quantidadeSolicitada?: number;
   /**
+   * Abre o Zapp com o pedido de cotacao ja escrito para o fornecedor
+   * escolhido no formulario (RB-073). Sem telefone valido fica desabilitado.
+   */
+  onPedirCotacaoNoZapp?: (fornecedorId: string) => void;
+  /**
    * Cotacao a editar: preenche o formulario e troca o titulo. O estado inicial
    * vem so desta prop na montagem; para abrir outra cotacao, remonte o modal
    * com outra `key`.
@@ -113,6 +118,7 @@ export const CotacaoManualModal = ({
   onSave, 
   fornecedores,
   quantidadeSolicitada,
+  onPedirCotacaoNoZapp,
   cotacao,
 }: CotacaoManualModalProps) => {
   const [formData, setFormData] = useState(() => formDaCotacao(cotacao));
@@ -331,7 +337,20 @@ export const CotacaoManualModal = ({
           </div>
 
           {/* Ações */}
-          <div className="flex justify-end gap-3 pt-4 border-t border-border">
+          <div className="flex flex-wrap justify-end gap-3 pt-4 border-t border-border">
+            {onPedirCotacaoNoZapp && (
+              <Button
+                type="button"
+                variant="outline"
+                className="mr-auto"
+                disabled={!formData.fornecedor}
+                onClick={() => onPedirCotacaoNoZapp(formData.fornecedor)}
+                data-testid="cotacao-pedir-no-zapp"
+              >
+                <MessageCircle className="w-4 h-4 mr-2" />
+                Pedir cotação no Zapp
+              </Button>
+            )}
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
               Cancelar
             </Button>

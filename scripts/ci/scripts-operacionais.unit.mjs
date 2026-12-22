@@ -840,7 +840,17 @@ test('deploy: tudo certo sai 0 — publica cada função uma vez, JWT desligado 
     assert.equal(deploys.length, amb.lista.length);
     assert.ok(!deploys.some((l) => l.includes('migrate-helper')));
     const semJwt = deploys.filter((l) => l.includes('--no-verify-jwt')).map((l) => l.split(' ')[2]).sort();
-    assert.deepEqual(semJwt, ['dependency-health', 'eventos-despachante', 'eventos-inbox', 'punchout-receive', 'receive-os-sync', 'scim-v2', 'spot-api', 'webauthn-authenticate']);
+    // A lista esperada vem do PROPRIO script, nao de um literal: este teste mede o
+    // COMPORTAMENTO (desligar JWT exatamente nas previstas e em mais nenhuma). Que a
+    // lista bata com `supabase/config.toml` e medido em
+    // `scripts/ci/deploy-edge-no-jwt.unit.mjs` — o literal que estava aqui congelava a
+    // lista defasada e por isso o CI nunca viu a divergencia que fazia o script sair 2.
+    // O fixture nao cria `config.toml`, entao o guard interno do script nao roda aqui.
+    const previstas = [...readFileSync(DEPLOY, 'utf8').match(/^NO_JWT_FUNCTIONS=\((.*)\)$/m)[1].matchAll(/"([a-z0-9-]+)"/g)]
+      .map((m) => m[1])
+      .sort();
+    assert.deepEqual(semJwt, previstas);
+    assert.ok(previstas.length >= 8, 'a lista de isencoes nao pode esvaziar sem alguem notar');
     assert.ok(deploys.every((l) => l.includes('--project-ref lmypcdfsrgfftzhxawao')));
     assert.match(amb.curl(), /Authorization: Bearer chave-publica-do-env/);
     assert.equal(amb.curl().trim().split('\n').length, 6, 'uma verificação por função crítica');

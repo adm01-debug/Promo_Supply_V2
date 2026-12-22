@@ -9,6 +9,12 @@ export interface OcorrenciaFornecedor {
   ocorrencia_id: string;
   motivo: string;
   quantidade_divergente: number | null;
+  /** Ids do item/pedido/fornecedor no sistema de origem (texto, nao uuid). */
+  champions_item_id: string | null;
+  champions_pedido_id: string | null;
+  singu_fornecedor_id: string | null;
+  /** `dados` do evento `ocorrencia.aberta@1` inteiro, como o Estoki mandou. */
+  detalhes: Record<string, unknown> | null;
   aberta_em: string;
   resolvida_em: string | null;
   resolucao: string | null;
@@ -46,7 +52,10 @@ export function usePedidoOcorrencias(pedidoId: string | undefined) {
     enabled: !!pedidoId,
     queryFn: async () => {
       const { data, error } = await tabela()
-        .select('id, ocorrencia_id, motivo, quantidade_divergente, aberta_em, resolvida_em, resolucao')
+        .select(
+          'id, ocorrencia_id, motivo, quantidade_divergente, champions_item_id, champions_pedido_id, ' +
+            'singu_fornecedor_id, detalhes, aberta_em, resolvida_em, resolucao',
+        )
         .eq('pedido_id', pedidoId as string)
         .order('aberta_em', { ascending: false });
       if (error) throw new Error(error.message);

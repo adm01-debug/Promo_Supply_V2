@@ -2,6 +2,7 @@ import { useState, useMemo, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { useAccountFilters } from "@/hooks/useAccountFilters";
 import { useClearFiltersFlow } from "@/hooks/useClearFiltersFlow";
+import { SavedFiltersMenu } from "@/components/filtros/SavedFiltersMenu";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { 
@@ -58,6 +59,13 @@ const mensagemDeErro = (error: unknown): string => {
   return typeof msg === "string" && msg ? msg : "Falha ao consultar o acompanhamento.";
 };
 
+const SLA_FILTRO_ROTULOS: Record<string, string> = {
+  todos: 'Todos',
+  atrasados: 'Atrasados',
+  criticos: 'Críticos',
+  atencao: 'Atenção',
+};
+
 const Acompanhamento = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [pedidoDetalhes, setPedidoDetalhes] = useState<AcompanhamentoPedido | null>(null);
@@ -92,6 +100,33 @@ const Acompanhamento = () => {
     if (!hydratedRef.current) return;
     acctRef.current.patchFilters({ searchTerm, filtroSLA });
   }, [searchTerm, filtroSLA]);
+
+  // `useClearFiltersFlow` ja estava importado (`:4`) e nunca era montado: o botao
+  // LIMPAR FILTROS zerava os campos direto, sem confirmacao, sem relatorio do que
+  // saiu e sem desfazer -- e o atalho global de limpar filtros (evento
+  // `request-clear-filters`, disparado por useKeyboardShortcuts e configuravel em
+  // ClearFiltersShortcutEditor) nao fazia nada nesta tela, que so o hook escuta.
+  const { requestClear, ConfirmDialog } = useClearFiltersFlow({
+    scope: 'acompanhamento',
+    screenLabel: 'Acompanhamento',
+    describeActiveFilters: () => [
+      { key: 'searchTerm', label: 'Busca', value: searchTerm },
+      { key: 'filtroStatus', label: 'Status do pedido', value: filtroStatus, format: (v) => getStatusLabel(String(v)) },
+      { key: 'filtroSLA', label: 'Filtro SLA', value: filtroSLA, format: (v) => SLA_FILTRO_ROTULOS[String(v)] ?? String(v) },
+    ],
+    takeSnapshot: () => ({ searchTerm, filtroStatus, filtroSLA }),
+    applySnapshot: (snap) => {
+      setSearchTerm(snap.searchTerm);
+      setFiltroStatus(snap.filtroStatus);
+      setFiltroSLA(snap.filtroSLA);
+    },
+    performClear: () => {
+      setSearchTerm("");
+      setFiltroStatus('todos');
+      setFiltroSLA('todos');
+      return [];
+    },
+  });
 
   useRealtimeSubscription({ tables: ['pedidos', 'solicitacoes'] });
 
@@ -736,9 +771,26 @@ const Acompanhamento = () => {
                 ))}
               </div>
             </div>
-            {(filtroStatus !== 'todos' || filtroSLA !== 'todos') && (
+            <SavedFiltersMenu
+              entityType="acompanhamento"
+              className="h-9 w-full text-[10px] font-black uppercase tracking-widest"
+              takeSnapshot={() => ({ searchTerm, filtroStatus, filtroSLA })}
+              applySnapshot={(snap) => {
+                setSearchTerm(typeof snap.searchTerm === 'string' ? snap.searchTerm : '');
+                setFiltroStatus(typeof snap.filtroStatus === 'string' ? snap.filtroStatus : 'todos');
+                setFiltroSLA(
+                  typeof snap.filtroSLA === 'string'
+                    ? (snap.filtroSLA as typeof filtroSLA)
+                    : 'todos',
+                );
+              }}
+              aplicarPadraoAoAbrir={
+                !acct.loading && searchTerm.trim() === '' && filtroStatus === 'todos' && filtroSLA === 'todos'
+              }
+            />
+            {(searchTerm.trim() !== '' || filtroStatus !== 'todos' || filtroSLA !== 'todos') && (
               <EliteButton variant="ghost" size="sm"
-                onClick={() => { setFiltroStatus('todos'); setFiltroSLA('todos'); }}
+                onClick={() => { setFiltrosAbertos(false); requestClear(); }}
                 className="h-9 text-[10px] font-black uppercase tracking-widest w-full">
                 LIMPAR FILTROS
               </EliteButton>
@@ -746,6 +798,8 @@ const Acompanhamento = () => {
           </div>
         </DialogContent>
       </Dialog>
+
+      {ConfirmDialog}
     </ModuleErrorBoundary>
   );
 };

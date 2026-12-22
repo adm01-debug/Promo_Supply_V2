@@ -34,6 +34,14 @@ export type BucketVencimento = 'vencido' | 'vence_1d' | 'vence_7d' | 'vence_30d'
 
 export const DIAS_ROTACAO_PADRAO = 90;
 
+/**
+ * Faixa que o banco aceita. secret_rotation_schedule tem
+ * CHECK (rotation_days >= 7 AND rotation_days <= 730): fora disso o INSERT
+ * falha com erro cru do Postgres, por isso a tela barra antes de gravar.
+ */
+export const DIAS_ROTACAO_MINIMO = 7;
+export const DIAS_ROTACAO_MAXIMO = 730;
+
 export function inteiro(valor: number | string | null | undefined): number | null {
   if (typeof valor === 'number') return Number.isFinite(valor) ? Math.trunc(valor) : null;
   if (typeof valor === 'string' && valor.trim() !== '') {
@@ -104,13 +112,17 @@ export const FORMULARIO_VAZIO: FormularioSegredo = {
  * Erros que impedem gravar. `last_rotated_at` e `rotation_days` sao
  * obrigatorios porque o gatilho deriva next_due_at deles: sem os dois o
  * segredo entra sem prazo e a funcao de aviso nunca o alcanca.
+ * A periodicidade usa a mesma faixa do CHECK do banco (7 a 730 dias).
  */
 export function validarSegredo(f: FormularioSegredo, agora: Date = new Date()): string[] {
   const erros: string[] = [];
   if (!f.secret_name.trim()) erros.push('Informe o nome do segredo.');
   const dias = inteiro(f.rotation_days);
-  if (dias === null || dias < 1) erros.push('A periodicidade deve ser de pelo menos 1 dia.');
-  else if (dias > 3650) erros.push('A periodicidade não pode passar de 3650 dias.');
+  if (dias === null || dias < DIAS_ROTACAO_MINIMO) {
+    erros.push(`A periodicidade deve ser de pelo menos ${DIAS_ROTACAO_MINIMO} dias.`);
+  } else if (dias > DIAS_ROTACAO_MAXIMO) {
+    erros.push(`A periodicidade não pode passar de ${DIAS_ROTACAO_MAXIMO} dias.`);
+  }
   if (!f.last_rotated_at.trim()) {
     erros.push('Informe a data da última rotação — é dela que sai o próximo vencimento.');
   } else {

@@ -80,6 +80,32 @@ describe('adaptToLegacyFormat', () => {
     expect(result.id).toBe('test-id');
   });
 
+  it('leva a origem, o SKU e as referencias externas para o cartao', () => {
+    const result = adaptToLegacyFormat(
+      makeSolicitacao({
+        origem_sistema: 'promo_champions',
+        produto_sku: 'GIFT-123',
+        champions_pedido_id: 'ped-9',
+        champions_item_id: 'item-7',
+        external_ref: 'item-7',
+      } as Partial<Solicitacao>),
+    );
+    expect(result.origemSistema).toBe('promo_champions');
+    expect(result.produtoSku).toBe('GIFT-123');
+    expect(result.referenciasExternas?.map((r) => r.chave)).toEqual([
+      'produto_sku',
+      'champions_pedido_id',
+      'champions_item_id',
+    ]);
+  });
+
+  it('solicitacao manual nao inventa origem nem referencia', () => {
+    const result = adaptToLegacyFormat(makeSolicitacao());
+    expect(result.origemSistema).toBeNull();
+    expect(result.produtoSku).toBeNull();
+    expect(result.referenciasExternas).toEqual([]);
+  });
+
   it('uses numero as itemNumber', () => {
     const result = adaptToLegacyFormat(makeSolicitacao({ numero: 'SOL-999' }));
     expect(result.itemNumber).toBe('SOL-999');
@@ -114,6 +140,35 @@ describe('adaptToLegacyFormat', () => {
   it('computes quantidadeReal as ceil(quantidade * 1.02)', () => {
     const result = adaptToLegacyFormat(makeSolicitacao({ quantidade: 100 }));
     expect(result.quantidadeReal).toBe(102);
+  });
+
+  it('usa a quantidade a comprar calculada no banco, sem refazer a conta', () => {
+    const result = adaptToLegacyFormat(
+      makeSolicitacao({ quantidade: 100, quantidade_compra: 103, grupo_material: 'vidro' }),
+    );
+    expect(result.quantidadeReal).toBe(103);
+  });
+
+  it('sem valor do banco, a tela aplica +3% em vidro e porcelana', () => {
+    expect(adaptToLegacyFormat(makeSolicitacao({ quantidade: 100, grupo_material: 'Vidro' })).quantidadeReal).toBe(103);
+    expect(adaptToLegacyFormat(makeSolicitacao({ quantidade: 100, grupo_material: 'porcelana' })).quantidadeReal).toBe(103);
+    expect(adaptToLegacyFormat(makeSolicitacao({ quantidade: 100, grupo_material: 'madeira' })).quantidadeReal).toBe(102);
+  });
+
+  it('grupo de producao do banco decide o rotulo, antes do tipo legado', () => {
+    const casos: [string, string][] = [
+      ['pronta_entrega_liso', 'PE_LISO'],
+      ['fabricado_liso', 'FAB_LISO'],
+      ['fabricado_personalizado', 'FAB_PERSONALIZADO'],
+      ['gravacao_externa', 'GRAVACAO_EXTERNA'],
+    ];
+    for (const [grupo, esperado] of casos) {
+      expect(adaptToLegacyFormat(makeSolicitacao({ tipo: 'material', grupo_producao: grupo as never })).tipo).toBe(esperado);
+    }
+  });
+
+  it('sem grupo de producao cai no tipo antigo (linhas legadas e Champions de hoje)', () => {
+    expect(adaptToLegacyFormat(makeSolicitacao({ tipo: 'servico', grupo_producao: null })).tipo).toBe('FAB_LISO');
   });
 
   it('maps tipo material to PE_LISO', () => {

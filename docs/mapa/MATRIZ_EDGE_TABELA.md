@@ -47,11 +47,13 @@
 | `scim-v2` | `scim_provisioning_log`, `sso_configurations` |
 | `security-event` | — |
 | `send-push-notification` | `profiles`, `push_subscriptions`, `user_roles`, `user_tenants` |
-| `sincronizar-cadastros-singu` | `audit_logs`, `system_alerts` |
+| `sincronizar-cadastros-singu` | `audit_logs`, `fornecedores`, `system_alerts` |
 | `sincronizar-produtos-gifts` | — |
 | `spot-api` | `spot_api_sync_log`, `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
 | `spot-proxy` | `spot_pedidos`, `spot_sessions`, `tenants`, `user_roles`, `user_tenants` |
 | `system-simulation` | — |
+| `tarefas-api` | — |
+| `tarefas-inbox` | — |
 | `telemetry` | `telemetry_logs` |
 | `tests` | — |
 | `webauthn-authenticate` | `webauthn_challenges`, `webauthn_credentials` |
@@ -79,7 +81,7 @@
 | `erp_connections` | `erp-sync` |
 | `erp_sync_log` | `erp-sync` |
 | `fiscal_events` | `fiscal-orchestrator` |
-| `fornecedores` | `guided-buying-ai` |
+| `fornecedores` | `guided-buying-ai`, `sincronizar-cadastros-singu` |
 | `health_scan_runs` | `health-dashboard` |
 | `integration_outbox` | `process-outbox` |
 | `notifications` | `check-cotacao-followup`, `cotacao-followup-request` |

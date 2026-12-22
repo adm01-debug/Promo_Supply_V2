@@ -63,4 +63,5 @@ export const PAPEIS_POR_HREF: Readonly<Record<string, AppRole[]>> = {
   "/relatorios/negociacoes": ROLES_ORDEM,
   "/sourcing": ROLES_ORDEM,
   "/supplier-performance": ROLES_ORDEM,
+  "/tarefas": ROLES_ORDEM,
 };

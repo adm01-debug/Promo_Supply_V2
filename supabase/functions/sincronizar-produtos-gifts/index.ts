@@ -21,6 +21,16 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
+import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
+
+/**
+ * Nome do batimento em `public.cron_heartbeats`. Tem de casar com o jobname do
+ * pg_cron (job 170 `sincronizar-produtos-gifts`): `cron_watchdog()` cruza
+ * `j.jobname = h.job_name OR j.command ILIKE '%' || h.job_name || '%'`, e o
+ * comando do job (`_invoke_sincronizar_produtos_gifts`) usa underscore, entao o
+ * casamento so acontece pelo jobname.
+ */
+const JOB_CRON = "sincronizar-produtos-gifts";
 
 const SELF_URL = Deno.env.get("SUPABASE_URL") ?? "";
 const SELF_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
@@ -305,6 +315,11 @@ Deno.serve(async (req) => {
   const requestId = req.headers.get("x-request-id") ?? crypto.randomUUID();
   const log = new EdgeLogger("sincronizar-produtos-gifts", requestId);
   const inicio = performance.now();
+  // Fora do try para o batimento do cron tambem alcancar o bloco catch; criar o
+  // cliente nao faz chamada de rede, so monta o objeto.
+  const supabase = createClient(SELF_URL, SELF_KEY, {
+    auth: { persistSession: false },
+  });
 
   try {
     const authHeader = req.headers.get("Authorization") ?? "";
@@ -317,10 +332,6 @@ Deno.serve(async (req) => {
     if (!ehServiceRole && !ehCron) {
       return json({ error: "Unauthorized" }, 401, cors);
     }
-
-    const supabase = createClient(SELF_URL, SELF_KEY, {
-      auth: { persistSession: false },
-    });
 
     let giftsUrl = Deno.env.get("GIFTS_SUPABASE_URL") ?? "";
     let giftsKey = Deno.env.get("GIFTS_SERVICE_KEY") ?? "";
@@ -475,11 +486,15 @@ Deno.serve(async (req) => {
 
     if (lote.length === 0) {
       log.warn("nenhum produto lido do Gifts; espelho mantido como esta", { total_gifts: totalGifts });
+      // Rodada sem leitura congela o espelho do catalogo: entra como erro para
+      // o vigia abrir alerta, em vez de passar por sucesso.
+      await recordCronHeartbeat(supabase, JOB_CRON, "Nada lido do Gifts; espelho inalterado.");
       return json({ ...acumulado, lidas: 0, total_gifts: totalGifts, aviso: "Nada lido do Gifts; espelho inalterado." }, 200, cors);
     }
 
     const duracaoMs = Math.round(performance.now() - inicio);
     log.info("sincronizacao concluida", { ...acumulado, duracao_ms: duracaoMs });
+    await recordCronHeartbeat(supabase, JOB_CRON);
 
     // audit_logs nao tem as colunas action/description: o registro sempre falhava
     // com PGRST204. log_audit_event mapeia para os enums reais e resolve o tenant.
@@ -502,6 +517,9 @@ Deno.serve(async (req) => {
   } catch (err) {
     const mensagem = err instanceof Error ? err.message : String(err);
     log.error("sincronizacao falhou", { error: mensagem });
-    return json({ error: "Sincronizacao falhou", detalhe: mensagem }, 500, cors);
+    await recordCronHeartbeat(supabase, JOB_CRON, mensagem);
+    // `mensagem` ja foi para o log, o batimento e o heartbeat; devolve-la no corpo
+    // expoe SQL/host interno a quem chamou a edge (CodeQL #36).
+    return json({ error: "Sincronizacao falhou" }, 500, cors);
   }
 });

@@ -168,3 +168,4 @@ Deno.serve(criarRoteadorDeEventos({
     'ocorrencia.aberta': criarHandlerOcorrenciaAberta({ segredos: segredosFinance, banco: bancoOcorrencia }),
   },
 }));
+

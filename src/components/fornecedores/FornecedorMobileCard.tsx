@@ -18,6 +18,7 @@ import { Button } from '@/components/ui/button';
 import { SwipeableListItem, type SwipeAction } from '@/components/mobile/SwipeableListItem';
 import { useIsMobile } from '@/hooks/use-mobile';
 import { cn } from '@/lib/utils';
+import { FornecedorStatusBadge } from '@/components/fornecedores/FornecedorStatusBadge';
 import { buildZappConversaUrl } from '@/lib/zappWeb';
 import { buildHelloChamadaUrl } from '@/lib/helloWeb';
 
@@ -32,6 +33,8 @@ interface FornecedorCardData {
   whatsapp: string;
   apiIntegrada: boolean;
   rating: number;
+  /** Status real da linha (`fornecedores_status_check`). O cartao mostra o selo. */
+  status: 'ativo' | 'inativo' | 'bloqueado' | 'pendente';
 }
 
 interface FornecedorMobileCardProps {
@@ -168,6 +171,7 @@ export function FornecedorMobileCard({
                 <Badge variant="outline" className={cn("font-medium", tipoConfig.color)}>
                   {tipoConfig.label}
                 </Badge>
+                <FornecedorStatusBadge status={fornecedor.status} />
                 {fornecedor.ramos.slice(0, 2).map(ramo => (
                   <Badge key={ramo} variant="secondary" className="text-xs bg-muted/80">
                     {ramo}

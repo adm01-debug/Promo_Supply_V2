@@ -81,6 +81,14 @@ export interface CreatePedidoInput {
   endereco_entrega?: string;
   condicao_pagamento?: string;
   observacoes?: string;
+  /**
+   * RB-021: empresa compradora da OC (tenants.id). Sem isso, a OC sempre
+   * gravava o organizationId (grupo) em pedidos.tenant_id, ignorando a
+   * empresa em foco no seletor do topo -- e registrar_pedido_pagamento monta
+   * empresa_pagadora a partir desse mesmo campo. Cai para organizationId
+   * quando o chamador nao informa (comportamento anterior preservado).
+   */
+  tenant_id?: string;
   itens?: {
     descricao: string;
     quantidade: number;
@@ -199,6 +207,7 @@ export function usePedidos(filters?: PedidoFilters) {
           return null;
         }
       }
+      const tenantIdPedido = input.tenant_id || organizationId;
       const inserirComNumeroNovo = async () => {
         const { data: numData } = await supabase.rpc('generate_sequential_number', {
           prefix: 'PED', table_name: 'pedidos'
@@ -214,7 +223,7 @@ export function usePedidos(filters?: PedidoFilters) {
             data_previsao: input.data_previsao, endereco_entrega: input.endereco_entrega,
             condicao_pagamento: input.condicao_pagamento, observacoes: input.observacoes,
             comprador_id: user.id,
-            tenant_id: organizationId,
+            tenant_id: tenantIdPedido,
             organization_id: organizationId,
           })
           .select().single();
@@ -241,8 +250,8 @@ export function usePedidos(filters?: PedidoFilters) {
 
       // Audit Log for Order Creation
       await auditHelpers.logCreate(
-        'pedido', 
-        data.id, 
+        'pedido',
+        data.id,
         `Pedido de Compra ${data.numero} gerado para fornecedor ${input.fornecedor_id}`,
         data
       );
@@ -252,7 +261,7 @@ export function usePedidos(filters?: PedidoFilters) {
           pedido_id: data.id, descricao: item.descricao, quantidade: item.quantidade,
           unidade: item.unidade || 'un', valor_unitario: item.valor_unitario,
           valor_total: item.quantidade * item.valor_unitario,
-          tenant_id: organizationId,
+          tenant_id: tenantIdPedido,
           pim_product_id: item.pim_product_id ?? null,
           pim_variant_id: item.pim_variant_id ?? null,
           codigo_fornecedor: item.codigo_fornecedor ?? null,
@@ -326,7 +335,7 @@ export function usePedidos(filters?: PedidoFilters) {
   }, [queryClient]);
 
   // Update status with transition validation
-  const updateStatus = useCallback(async (id: string, newStatus: Pedido['status']) => {
+  const updateStatus = useCallback(async (id: string, newStatus: Pedido['status'], motivoCancelamento?: string) => {
     const pedido = pedidos.find(p => p.id === id);
     logger.info('Alterando status do pedido', { id, oldStatus: pedido?.status, newStatus });
     if (!pedido) { toast.error('Pedido não encontrado'); return false; }
@@ -336,9 +345,21 @@ export function usePedidos(filters?: PedidoFilters) {
       return false;
     }
 
+    // RB-019: cancelamento exige motivo (o banco tambem recusa sem ele, via trigger).
+    if (newStatus === 'cancelado' && !motivoCancelamento?.trim()) {
+      toast.error('Informe o motivo do cancelamento.');
+      return false;
+    }
+
     const updates: Database['public']['Tables']['pedidos']['Update'] = { status: newStatus };
     if (newStatus === 'entregue') {
       updates.data_entrega = new Date().toISOString().split('T')[0];
+    }
+    if (newStatus === 'cancelado') {
+      // types.ts ainda nao tem motivo_cancelamento (so ganha no proximo apply do
+      // types-sync.yml, mesma janela do cast em usePedidosKPIs abaixo); a coluna
+      // ja existe no banco (RB-019: cancelamento exige motivo).
+      (updates as typeof updates & { motivo_cancelamento?: string }).motivo_cancelamento = motivoCancelamento!.trim();
     }
     return updatePedido(id, updates);
   }, [pedidos, updatePedido]);
@@ -503,7 +524,7 @@ export function usePedidosKPIs() {
     queryKey: ['pedidos', 'kpis', user?.id, organizationId, queryKeyPart],
     queryFn: async () => {
       if (!organizationId) return { total: 0, pendentes: 0, emTransito: 0, entregues: 0, valorTotal: 0 };
-      
+
       // QA-014: o seletor de empresa precisa recortar o KPI, nao so a lista.
       // `types.ts` e gerado pelo types-sync.yml e so ganha `p_empresa_ids`
       // depois do apply da migration 20261201220000 -- dai o cast; o helper

@@ -17,9 +17,20 @@ import {
 } from '@/lib/qualificacaoBloqueio';
 import { useSupplierQualification } from '@/hooks/useSupplierQualification';
 import { QualificationHistoryTimeline } from '@/components/compras/QualificationHistoryTimeline';
+import { EnviarDocumentoQualificacao } from '@/components/compras/EnviarDocumentoQualificacao';
+import { EditarRequisitoQualificacao } from '@/components/compras/EditarRequisitoQualificacao';
+import {
+  aplicacaoDoRequisito, erroDoMotivoDeRecusa, MOTIVO_RECUSA_MAXIMO,
+} from './documentoQualificacao';
+import { toast } from '@/lib/feedbackToast';
+import {
+  efeitoDaDesativacao, pesoPorTipo, type RequisitoDoBanco,
+} from './requisitoQualificacao';
+import { TIPOS_DE_FORNECEDOR } from './documentoQualificacao';
 import { 
   ShieldCheck, FileCheck, AlertTriangle, Clock, CheckCircle2, XCircle, 
-  FileText, Award, TrendingUp, Filter, Ban, Unlock
+  FileText, Award, TrendingUp, Filter, Ban, Unlock, ExternalLink,
+  Plus, Pencil, PowerOff, Power
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 
@@ -39,20 +50,78 @@ const docStatusConfig: Record<string, { label: string; variant: 'default' | 'sec
 
 const QualificacaoFornecedores = () => {
   const {
-    requirements, scores, documents, suppliers, loading, updateDocumentStatus,
+    requirements, todosRequisitos, salvarRequisito, alternarRequisito,
+    scores, documents, suppliers, loading, updateDocumentStatus,
+    enviarDocumento, abrirDocumento,
     nomesBloqueadores, bloquearFornecedor, desbloquearFornecedor,
   } = useSupplierQualification();
   const { hasRole } = useAuth();
   // Espelha a RLS de supplier_qualification_scores (escrita so para admin e coordenador).
   const podeBloquear = hasRole(['admin', 'coordinator']);
+  // Espelha a RLS de supplier_documents ("Admin coordinator buyer can manage
+  // supplier documents"): quem nao pode escrever nem ve os botoes.
+  const podeGerirDocumentos = hasRole(['admin', 'coordinator', 'buyer']);
+  const [alvoRecusa, setAlvoRecusa] = useState<{ docId: string; arquivo: string } | null>(null);
+  const [motivoRecusa, setMotivoRecusa] = useState('');
   const [alvoBloqueio, setAlvoBloqueio] = useState<{ scoreId: string; nome: string } | null>(null);
   const [motivo, setMotivo] = useState('');
+  // Espelha a RLS de qualification_requirements ("Admin and coordinator can
+  // manage requirements"): quem nao pode escrever nem ve os botoes.
+  const podeGerirRequisitos = hasRole(['admin', 'coordinator']);
+  const [requisitoEmEdicao, setRequisitoEmEdicao] = useState<RequisitoDoBanco | null>(null);
+  const [formularioAberto, setFormularioAberto] = useState(false);
+  const [alvoDesativacao, setAlvoDesativacao] = useState<RequisitoDoBanco | null>(null);
+  const [mostrarInativos, setMostrarInativos] = useState(false);
   const [selectedSupplier, setSelectedSupplier] = useState<string>('all');
   const [activeTab, setActiveTab] = useState('overview');
 
   const filteredScores = selectedSupplier === 'all' 
     ? scores 
     : scores.filter(s => s.fornecedor_id === selectedSupplier);
+
+  // A aba Documentos ignorava o filtro de fornecedor do topo da tela: escolher um
+  // fornecedor nao mudava nada aqui.
+  const documentosFiltrados = selectedSupplier === 'all'
+    ? documents
+    : documents.filter(d => d.fornecedor_id === selectedSupplier);
+
+  // O catalogo inteiro chega do hook; a aba mostra os ativos e, sob pedido,
+  // tambem os desativados -- que antes sumiam sem deixar como reativar.
+  const inativos = todosRequisitos.filter((r) => !r.is_active).length;
+  const requisitosVisiveis = mostrarInativos ? todosRequisitos : requirements;
+  const categoriasEmUso = Array.from(
+    new Set(todosRequisitos.map((r) => r.category).filter((c): c is string => !!c)),
+  ).sort();
+  const documentosPorRequisito = (requirementId: string) =>
+    documents.filter((d) => d.requirement_id === requirementId).length;
+
+  const nomeDoRequisito = (requirementId: string) =>
+    requirements.find(r => r.id === requirementId)?.name ?? 'Requisito removido';
+
+  const handleAbrirArquivo = async (fileUrl: string) => {
+    try {
+      const url = await abrirDocumento(fileUrl);
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } catch (e) {
+      toast.error(`Nao foi possivel abrir o documento: ${(e as Error).message}`);
+    }
+  };
+
+  const handleConfirmarRecusa = async () => {
+    if (!alvoRecusa) return;
+    const erro = erroDoMotivoDeRecusa(motivoRecusa);
+    if (erro) {
+      toast.error(erro);
+      return;
+    }
+    await updateDocumentStatus.mutateAsync({
+      docId: alvoRecusa.docId,
+      status: 'rejected',
+      notes: motivoRecusa.trim(),
+    });
+    setAlvoRecusa(null);
+    setMotivoRecusa('');
+  };
 
   const getSupplierName = (fornecedorId: string) => {
     const s = suppliers.find(f => f.id === fornecedorId);
@@ -250,14 +319,26 @@ const QualificacaoFornecedores = () => {
           </TabsContent>
 
           <TabsContent value="documents" className="space-y-4 mt-4">
-            {documents.length === 0 ? (
+            {podeGerirDocumentos && (
+              <div className="flex justify-end">
+                <EnviarDocumentoQualificacao
+                  requisitos={requirements}
+                  fornecedores={suppliers}
+                  documentos={documents}
+                  fornecedorInicial={selectedSupplier !== 'all' ? selectedSupplier : undefined}
+                  enviando={enviarDocumento.isPending}
+                  onEnviar={(envio) => enviarDocumento.mutateAsync(envio)}
+                />
+              </div>
+            )}
+            {documentosFiltrados.length === 0 ? (
               <Card className="p-8 text-center text-muted-foreground">
                 <FileText className="w-12 h-12 mx-auto mb-3 opacity-30" />
                 <p>Nenhum documento cadastrado</p>
               </Card>
             ) : (
               <div className="grid gap-3">
-                {documents.map((doc) => {
+                {documentosFiltrados.map((doc) => {
                   const ds = docStatusConfig[doc.status] || docStatusConfig["pending"];
                   return (
                     <Card key={doc.id} className="p-4">
@@ -268,13 +349,33 @@ const QualificacaoFornecedores = () => {
                             <p className="font-medium text-foreground truncate">{doc.file_name}</p>
                             <p className="text-xs text-muted-foreground">
                               {getSupplierName(doc.fornecedor_id)}
+                              {' • '}{nomeDoRequisito(doc.requirement_id)}
+                              {doc.issue_date && ` • Emissão: ${new Date(doc.issue_date).toLocaleDateString('pt-BR')}`}
                               {doc.expiry_date && ` • Validade: ${new Date(doc.expiry_date).toLocaleDateString('pt-BR')}`}
                             </p>
+                            {doc.status === 'rejected' && (
+                              <p className="text-xs text-destructive mt-1">
+                                {doc.rejection_reason
+                                  ? `Motivo: ${doc.rejection_reason}`
+                                  : 'Recusado sem motivo registrado.'}
+                              </p>
+                            )}
                           </div>
                         </div>
                         <div className="flex items-center gap-2 shrink-0">
                           <Badge variant={ds.variant}>{ds.label}</Badge>
-                          {doc.status === 'pending' && (
+                          {doc.file_url && (
+                            <Button
+                              size="sm"
+                              variant="ghost"
+                              className="gap-1"
+                              aria-label={`Abrir ${doc.file_name}`}
+                              onClick={() => handleAbrirArquivo(doc.file_url)}
+                            >
+                              <ExternalLink className="w-4 h-4" /> Abrir
+                            </Button>
+                          )}
+                          {doc.status === 'pending' && podeGerirDocumentos && (
                             <div className="flex gap-1">
                               <Button
                                 size="sm"
@@ -288,7 +389,7 @@ const QualificacaoFornecedores = () => {
                                 size="sm"
                                 variant="outline"
                                 className="text-destructive border-red-300 hover:bg-destructive/5"
-                                onClick={() => updateDocumentStatus.mutate({ docId: doc.id, status: 'rejected' })}
+                                onClick={() => setAlvoRecusa({ docId: doc.id, arquivo: doc.file_name })}
                               >
                                 Rejeitar
                               </Button>
@@ -304,27 +405,134 @@ const QualificacaoFornecedores = () => {
           </TabsContent>
 
           <TabsContent value="requirements" className="space-y-4 mt-4">
-            {requirements.length === 0 ? (
+            {/* Resumo do que a nota cobra por tipo: e o mesmo denominador de
+                calculate_supplier_qualification_score (ativo + obrigatorio +
+                tipo do fornecedor). Sem isso ninguem sabia quanto valia o total. */}
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2" data-testid="requisitos-peso-total">
+                <span className="text-xs uppercase tracking-wider text-muted-foreground">
+                  Pontos cobrados hoje:
+                </span>
+                {(Object.keys(TIPOS_DE_FORNECEDOR) as Array<keyof typeof TIPOS_DE_FORNECEDOR>).map((tipo) => (
+                  <Badge key={tipo} variant="outline" className="text-[11px]">
+                    {TIPOS_DE_FORNECEDOR[tipo]}: {pesoPorTipo(todosRequisitos)[tipo]}
+                  </Badge>
+                ))}
+              </div>
+              <div className="flex items-center gap-3">
+                {inativos > 0 && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setMostrarInativos((v) => !v)}
+                    data-testid="alternar-inativos"
+                  >
+                    {mostrarInativos ? 'Esconder' : 'Mostrar'} {inativos} inativo(s)
+                  </Button>
+                )}
+                {podeGerirRequisitos && (
+                  <Button
+                    size="sm"
+                    className="gap-2"
+                    data-testid="novo-requisito"
+                    onClick={() => { setRequisitoEmEdicao(null); setFormularioAberto(true); }}
+                  >
+                    <Plus className="w-4 h-4" /> Novo requisito
+                  </Button>
+                )}
+              </div>
+            </div>
+
+            {requisitosVisiveis.length === 0 ? (
               <Card className="p-8 text-center text-muted-foreground">
                 <FileText className="w-12 h-12 mx-auto mb-3 opacity-30" />
                 <p>Nenhum requisito configurado</p>
               </Card>
             ) : (
               <div className="grid gap-3">
-                {requirements.map((req) => (
-                  <Card key={req.id} className="p-4">
+                {requisitosVisiveis.map((req) => (
+                  <Card key={req.id} className={`p-4 ${req.is_active ? '' : 'opacity-60'}`}>
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="flex items-center gap-2">
                           <h4 className="font-medium text-foreground">{req.name}</h4>
+                          {!req.is_active && (
+                            <Badge variant="secondary" className="text-[10px]" data-testid={`requisito-inativo-${req.id}`}>
+                              Inativo
+                            </Badge>
+                          )}
                           {req.is_mandatory && <Badge variant="destructive" className="text-[10px]">Obrigatório</Badge>}
                           <Badge variant="outline" className="text-[10px]">{req.category}</Badge>
                         </div>
                         {req.description && <p className="text-xs text-muted-foreground mt-1">{req.description}</p>}
+                        {/* A quem o requisito se aplica. A nota so soma o peso quando
+                            o tipo do fornecedor esta nesta lista, entao requisito sem
+                            tipo valido nao vale para ninguem — e isso nao aparecia. */}
+                        {(() => {
+                          const aplicacao = aplicacaoDoRequisito(req.applies_to_types);
+                          return (
+                            <div
+                              className="flex flex-wrap items-center gap-1 mt-2"
+                              data-testid={`aplicacao-requisito-${req.id}`}
+                            >
+                              <span className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                                Aplica-se a:
+                              </span>
+                              {aplicacao.rotulos.map((rotulo) => (
+                                <Badge key={rotulo} variant="secondary" className="text-[10px]">{rotulo}</Badge>
+                              ))}
+                              {aplicacao.desconhecidos.map((tipo) => (
+                                <Badge key={tipo} variant="destructive" className="text-[10px]">
+                                  {tipo} (tipo inexistente)
+                                </Badge>
+                              ))}
+                              {!aplicacao.valeParaAlguem && (
+                                <span className="text-[11px] text-destructive font-medium">
+                                  nenhum fornecedor — este requisito não entra na nota de ninguém
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })()}
                       </div>
                       <div className="text-right text-sm">
                         <p className="font-semibold text-foreground">Peso: {req.weight}</p>
                         {req.validity_days && <p className="text-xs text-muted-foreground">Validade: {req.validity_days} dias</p>}
+                        {podeGerirRequisitos && (
+                          <div className="flex justify-end gap-1 mt-2">
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              className="gap-1"
+                              data-testid={`editar-requisito-${req.id}`}
+                              onClick={() => { setRequisitoEmEdicao(req); setFormularioAberto(true); }}
+                            >
+                              <Pencil className="w-3.5 h-3.5" /> Editar
+                            </Button>
+                            {req.is_active ? (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="gap-1 text-destructive"
+                                data-testid={`desativar-requisito-${req.id}`}
+                                onClick={() => setAlvoDesativacao(req)}
+                              >
+                                <PowerOff className="w-3.5 h-3.5" /> Desativar
+                              </Button>
+                            ) : (
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className="gap-1"
+                                disabled={alternarRequisito.isPending}
+                                data-testid={`reativar-requisito-${req.id}`}
+                                onClick={() => alternarRequisito.mutate({ id: req.id, ativo: true })}
+                              >
+                                <Power className="w-3.5 h-3.5" /> Reativar
+                              </Button>
+                            )}
+                          </div>
+                        )}
                       </div>
                     </div>
                   </Card>
@@ -337,6 +545,53 @@ const QualificacaoFornecedores = () => {
             <QualificationHistoryTimeline fornecedorId={selectedSupplier !== 'all' ? selectedSupplier : undefined} />
           </TabsContent>
         </Tabs>
+
+        {/* Montado só enquanto aberto: assim o formulário nasce com o
+            requisito clicado, sem efeito de sincronização. */}
+        {formularioAberto && (
+        <EditarRequisitoQualificacao
+          aberto={formularioAberto}
+          emEdicao={requisitoEmEdicao}
+          requisitos={todosRequisitos}
+          categorias={categoriasEmUso}
+          salvando={salvarRequisito.isPending}
+          onFechar={() => { setFormularioAberto(false); setRequisitoEmEdicao(null); }}
+          onSalvar={(dados) => salvarRequisito.mutateAsync(dados)}
+        />
+        )}
+
+        {/* Desativar e irreversivel do ponto de vista da nota de hoje, entao
+            confirma. Excluir nao existe de proposito: supplier_documents aponta
+            para o requisito com ON DELETE CASCADE e levaria o historico junto. */}
+        <Dialog open={!!alvoDesativacao} onOpenChange={(aberto) => !aberto && setAlvoDesativacao(null)}>
+          <DialogContent data-testid="confirmacao-desativar-requisito">
+            <DialogHeader>
+              <DialogTitle>Desativar {alvoDesativacao?.name}</DialogTitle>
+              <DialogDescription>
+                {alvoDesativacao
+                  ? efeitoDaDesativacao(alvoDesativacao, documentosPorRequisito(alvoDesativacao.id))
+                  : ''}
+              </DialogDescription>
+            </DialogHeader>
+            <p className="text-xs text-muted-foreground">
+              Desativar não apaga nada: o requisito some da cobrança e pode ser reativado aqui mesmo.
+            </p>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setAlvoDesativacao(null)}>Cancelar</Button>
+              <Button
+                variant="destructive"
+                disabled={alternarRequisito.isPending}
+                data-testid="confirmar-desativar-requisito"
+                onClick={() => {
+                  if (alvoDesativacao) alternarRequisito.mutate({ id: alvoDesativacao.id, ativo: false });
+                  setAlvoDesativacao(null);
+                }}
+              >
+                Confirmar desativação
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
 
         <Dialog open={!!alvoBloqueio} onOpenChange={(aberto) => !aberto && fecharBloqueio()}>
           <DialogContent>
@@ -364,6 +619,44 @@ const QualificacaoFornecedores = () => {
                 onClick={confirmarBloqueio}
               >
                 Confirmar bloqueio
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog
+          open={!!alvoRecusa}
+          onOpenChange={(aberto) => {
+            if (!aberto) { setAlvoRecusa(null); setMotivoRecusa(''); }
+          }}
+        >
+          <DialogContent data-testid="confirmacao-recusa-documento">
+            <DialogHeader>
+              <DialogTitle>Recusar documento</DialogTitle>
+              <DialogDescription>
+                {alvoRecusa?.arquivo} — o motivo fica gravado em `rejection_reason` e aparece no histórico do fornecedor.
+              </DialogDescription>
+            </DialogHeader>
+            <Textarea
+              value={motivoRecusa}
+              onChange={(e) => setMotivoRecusa(e.target.value)}
+              placeholder="Motivo da recusa (obrigatório)"
+              maxLength={MOTIVO_RECUSA_MAXIMO}
+              aria-label="Motivo da recusa"
+            />
+            {motivoRecusa.length > 0 && erroDoMotivoDeRecusa(motivoRecusa) && (
+              <p className="text-xs text-destructive">{erroDoMotivoDeRecusa(motivoRecusa)}</p>
+            )}
+            <DialogFooter>
+              <Button variant="outline" onClick={() => { setAlvoRecusa(null); setMotivoRecusa(''); }}>
+                Cancelar
+              </Button>
+              <Button
+                variant="destructive"
+                disabled={!!erroDoMotivoDeRecusa(motivoRecusa) || updateDocumentStatus.isPending}
+                onClick={handleConfirmarRecusa}
+              >
+                Confirmar recusa
               </Button>
             </DialogFooter>
           </DialogContent>

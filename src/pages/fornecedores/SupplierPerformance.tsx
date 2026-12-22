@@ -7,13 +7,15 @@ import {
   Shield,
   Users,
   Network,
-  Zap
+  Zap,
+  Clock
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SupplierScorecard } from "@/components/compras/SupplierScorecard";
 import { RiskHeatMap } from "@/components/compras/RiskHeatMap";
 import { SupplierRankingPanel } from "@/components/compras/SupplierRankingPanel";
 import { SupplierAlertsPanel } from "@/components/compras/SupplierAlertsPanel";
+import { PrazoAceiteFornecedorPanel } from "@/components/compras/PrazoAceiteFornecedorPanel";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { Badge } from "@/components/ui/badge";
 import { motion, AnimatePresence } from "framer-motion";
@@ -44,7 +46,7 @@ const SupplierPerformance = () => {
 
         {/* Elite Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="w-full grid grid-cols-4 h-16 p-1.5 bg-white/[0.02] border border-white/5 rounded-[1.5rem] backdrop-blur-3xl">
+          <TabsList className="w-full grid grid-cols-5 h-16 p-1.5 bg-white/[0.02] border border-white/5 rounded-[1.5rem] backdrop-blur-3xl">
             <TabsTrigger value="scorecard" className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest rounded-xl data-[state=active]:bg-white/[0.05] data-[state=active]:text-emerald-400 transition-all">
               <Award className="w-4 h-4" />
               <span className="hidden sm:inline">Scorecard</span>
@@ -60,6 +62,10 @@ const SupplierPerformance = () => {
             <TabsTrigger value="alerts" className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest rounded-xl data-[state=active]:bg-white/[0.05] data-[state=active]:text-rose-400 transition-all">
               <Shield className="w-4 h-4" />
               <span className="hidden sm:inline">Surveillance</span>
+            </TabsTrigger>
+            <TabsTrigger value="prazo-aceite" className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest rounded-xl data-[state=active]:bg-white/[0.05] data-[state=active]:text-violet-400 transition-all">
+              <Clock className="w-4 h-4" />
+              <span className="hidden sm:inline">Prazo de aceite</span>
             </TabsTrigger>
           </TabsList>
 
@@ -86,6 +92,10 @@ const SupplierPerformance = () => {
 
               <TabsContent value="alerts" className="mt-0 focus-visible:ring-0">
                 <SupplierAlertsPanel />
+              </TabsContent>
+
+              <TabsContent value="prazo-aceite" className="mt-0 focus-visible:ring-0">
+                <PrazoAceiteFornecedorPanel />
               </TabsContent>
             </motion.div>
           </AnimatePresence>

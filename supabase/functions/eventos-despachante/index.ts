@@ -19,6 +19,18 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 import { criarFilaSupabase, criarHandlerDespachante } from '../_shared/promo-tarefas/eventos.ts';
 import { criarPortaoDoDespachante } from './autorizacao.ts';
+import { recordCronHeartbeat } from '../_shared/cronHealth.ts';
+
+/**
+ * Nome do batimento em `public.cron_heartbeats`: o jobname do pg_cron
+ * (job 174 `eventos-despachante-1min`), que e como `cron_watchdog()` cruza o
+ * batimento com o run (`j.jobname = h.job_name OR j.command ILIKE ...`).
+ *
+ * Para um job de 1 minuto a trava anti-corrida de 30 min do vigia desliga o
+ * ramo de atraso; o que este batimento passa a dar e o ramo de ERRO: resposta
+ * nao-2xx do despachante vira alerta HIGH em vez de sumir no `net._http_response`.
+ */
+const JOB_CRON = 'eventos-despachante-1min';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -73,5 +85,12 @@ Deno.serve(async (req) => {
       headers: { 'Content-Type': 'application/json' },
     });
   }
-  return await despachar(autorizada);
+  const resposta = await despachar(autorizada);
+  // `resposta.ok` nao consome o corpo: o Response segue intacto para o cron.
+  await recordCronHeartbeat(
+    supabase,
+    JOB_CRON,
+    resposta.ok ? undefined : `despacho respondeu HTTP ${resposta.status}`,
+  );
+  return resposta;
 });

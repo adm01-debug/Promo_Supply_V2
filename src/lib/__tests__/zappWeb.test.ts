@@ -3,14 +3,14 @@ import { buildZappConversaUrl, zappBaseUrl } from "@/lib/zappWeb";
 
 describe("zappBaseUrl", () => {
   it("usa o endereco de producao quando VITE_ZAPP_URL nao esta definida", () => {
-    expect(zappBaseUrl()).toBe("https://zapp-web-v2.vercel.app");
+    expect(zappBaseUrl()).toBe("https://app.zappweb.app.br");
   });
 });
 
 describe("buildZappConversaUrl", () => {
   it("monta a rota da inbox com o telefone normalizado", () => {
     const url = buildZappConversaUrl("(11) 98765-4321");
-    expect(url).toBe("https://zapp-web-v2.vercel.app/?view=inbox&telefone=5511987654321&origem=supply");
+    expect(url).toBe("https://app.zappweb.app.br/?view=inbox&telefone=5511987654321&origem=supply");
   });
 
   it("nao duplica o 55 de um numero que ja vem com o pais", () => {

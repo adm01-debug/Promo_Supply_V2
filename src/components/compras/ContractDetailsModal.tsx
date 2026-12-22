@@ -91,6 +91,11 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
   const [excluindoDoc, setExcluindoDoc] = useState(false);
   const docInputRef = useRef<HTMLInputElement>(null);
   const { user, tenantId, hasRole } = useAuth();
+  // Espelha quem escreve em contract_documents e contract_penalties:
+  // "Admin coordinator finance can manage contract documents"
+  // (20260314201406_...sql:126) e a policy irma de contract_penalties
+  // (20260317202549_...sql:41). O buyer so LE (buyer_le_contract_documents,
+  // 20261112223906_comprador_le_contratos.sql:25).
   const podeGerenciar = hasRole(["admin", "coordinator", "finance"]);
 
   const fetchContractDetails = useCallback(async () => {
@@ -124,6 +129,14 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
 
   const handleUploadDocument = async (file: File) => {
     if (!user) return;
+    // O upload no bucket passa para qualquer usuario da empresa
+    // (storage_tenant_dono_insert, 20261113180001_storage_policies_por_bucket.sql:93),
+    // mas o registro em contract_documents nao: sem esta guarda o buyer subia o
+    // arquivo, levava "Erro ao enviar documento" sem motivo e o arquivo era apagado.
+    if (!podeGerenciar) {
+      toast.error('Somente administração, coordenação e financeiro anexam documentos do contrato.');
+      return;
+    }
     setUploading(true);
     try {
       const storageTenantId = await getStorageTenantId(user.id, tenantId);
@@ -147,6 +160,11 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
       if (insertError) {
         // Sem registro o arquivo ficaria órfão no bucket: desfaz o upload antes de avisar o erro.
         await supabase.storage.from('documentos').remove([filePath]);
+        // 42501 = a RLS recusou o INSERT. Dizer isso evita o usuario tentar de novo.
+        if (insertError.code === '42501') {
+          toast.error('Sem permissão para anexar documentos deste contrato.');
+          return;
+        }
         throw insertError;
       }
       toast.success('Documento enviado!');
@@ -443,27 +461,35 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
                   <p className="text-sm font-medium">Documentos anexados</p>
                   <p className="text-xs text-muted-foreground">PDF, imagens ou documentos do contrato</p>
                 </div>
-                <input
-                  ref={docInputRef}
-                  type="file"
-                  aria-label="Anexar documento ao contrato"
-                  className="hidden"
-                  onChange={(e) => {
-                    const selected = e.target.files?.[0];
-                    e.target.value = "";
-                    if (selected) void handleUploadDocument(selected);
-                  }}
-                />
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="gap-2"
-                  disabled={uploading}
-                  onClick={() => docInputRef.current?.click()}
-                >
-                  {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-                  {uploading ? "Enviando..." : "Anexar documento"}
-                </Button>
+                {podeGerenciar ? (
+                  <>
+                    <input
+                      ref={docInputRef}
+                      type="file"
+                      aria-label="Anexar documento ao contrato"
+                      className="hidden"
+                      onChange={(e) => {
+                        const selected = e.target.files?.[0];
+                        e.target.value = "";
+                        if (selected) void handleUploadDocument(selected);
+                      }}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="gap-2"
+                      disabled={uploading}
+                      onClick={() => docInputRef.current?.click()}
+                    >
+                      {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                      {uploading ? "Enviando..." : "Anexar documento"}
+                    </Button>
+                  </>
+                ) : (
+                  <p className="text-xs text-muted-foreground shrink-0" data-testid="anexo-contrato-somente-leitura">
+                    Somente administração, coordenação e financeiro anexam documentos.
+                  </p>
+                )}
               </div>
 
               {loading ? (

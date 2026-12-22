@@ -14,10 +14,12 @@
 import { normalizarTelefone } from "@/lib/negotiationOutreach";
 
 /**
- * Endereco do Zapp em producao, conferido respondendo 200 com `<title>ZAPP WEB</title>`.
+ * Endereco do Zapp em producao. `zapp-web-v2.vercel.app` responde 503
+ * DEPLOYMENT_PAUSED: o dominio vivo e `app.zappweb.app.br`, que serve o
+ * receptor do deep link (`assets/Index-*.js`, com `get("telefone")`).
  * `VITE_ZAPP_URL` sobrepoe (ambiente de homologacao ou dominio proprio).
  */
-const ZAPP_URL_PADRAO = "https://zapp-web-v2.vercel.app";
+const ZAPP_URL_PADRAO = "https://app.zappweb.app.br";
 
 export const zappBaseUrl = (): string => {
   const configurado = String(import.meta.env?.VITE_ZAPP_URL ?? "").trim();

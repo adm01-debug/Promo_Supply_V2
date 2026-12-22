@@ -2,7 +2,7 @@
  * process-solicitacao-neural
  *
  * Transforma texto livre (linguagem natural) em campos estruturados de uma
- * solicitacao de compra, via LLM (OpenRouter) ./ai_gateway.
+ * solicitacao de compra, via LLM (DeepSeek) ./ai_gateway.
  *
  * Fluxo: { input } -> LLM extrai campos -> devolve { fields: {...} } que o front
  * (NovaSolicitacaoModal.processNeuralDraft) faz merge no formData. Sem escrita
@@ -59,8 +59,8 @@ Deno.serve(async (req) => {
 
     const { input } = await validateBody(req, NeuralDraftContract, logger);
 
-    const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
-    if (!OPENROUTER_API_KEY) throw new Error("OPENROUTER_API_KEY is not configured");
+    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
+    if (!DEEPSEEK_API_KEY) throw new Error("DEEPSEEK_API_KEY is not configured");
 
     const systemPrompt = ["Voce e um assistente de compras corporativas. Transforme a descricao", 
       "em linguagem natural do usuario em um preenchimento parcial de uma solicitacao de compra.",
@@ -80,9 +80,9 @@ Deno.serve(async (req) => {
 
     const { response, usedFallback } = await callAIGatewayWithFallback(
       {
-        apiKey: OPENROUTER_API_KEY,
+        apiKey: DEEPSEEK_API_KEY,
         body: {
-          model: "google/gemini-2.5-flash",
+          model: "deepseek-flash",
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: userPrompt },

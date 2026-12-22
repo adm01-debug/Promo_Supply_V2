@@ -3,8 +3,10 @@ import { render, screen } from '@testing-library/react';
 import { PasskeyManager } from '../PasskeyManager';
 
 // Etapa QA 061 (SEC-11): o cartao anunciava "Faca login usando biometria ou chave
-// de seguranca" e deixava cadastrar passkey, enquanto o servidor recusa o login
-// (webauthn-authenticate/index.ts e fail-closed). O cadastro agora esta bloqueado.
+// de seguranca" e deixava cadastrar passkey, enquanto o servidor recusava o login
+// (webauthn-authenticate/index.ts era fail-closed). A PR #1063 implementou a
+// verificacao de assinatura COSE e reativou o login; o cadastro nao precisa
+// mais ficar bloqueado.
 
 vi.mock('@/hooks/useWebAuthn', () => ({
   useWebAuthn: () => ({
@@ -23,14 +25,13 @@ vi.mock('@/features/auth', () => ({
 }));
 
 describe('PasskeyManager / anuncio honesto (SEC-11)', () => {
-  it('nao promete login por biometria enquanto o servidor recusa', () => {
+  it('nao anuncia mais verificacao pendente no servidor (PR #1063 implementou)', () => {
     render(<PasskeyManager />);
-    expect(screen.queryByText(/Faça login usando biometria/i)).toBeNull();
-    expect(screen.getByText(/verificação de assinatura no servidor está pendente/i)).toBeTruthy();
+    expect(screen.queryByText(/verificação de assinatura no servidor está pendente/i)).toBeNull();
   });
 
-  it('botao Adicionar Passkey fica desabilitado', () => {
+  it('botao Adicionar Passkey fica habilitado', () => {
     render(<PasskeyManager />);
-    expect(screen.getByRole('button', { name: /Adicionar Passkey/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /Adicionar Passkey/i })).not.toBeDisabled();
   });
 });

@@ -4,17 +4,20 @@ import type { AppRole } from '../authRoles';
 
 // ─── authRoles ────────────────────────────────────────────────────────────────
 
-const ALL_ROLES: AppRole[] = ['admin', 'coordinator', 'buyer', 'finance', 'viewer', 'supplier'];
+// 'diretor' e 'assistente' entraram no enum app_role pela migration
+// 20261213260000 e sao os papeis da alcada de solicitacao; 'supplier' e o
+// contrario: existe no front e nao no enum do banco.
+const ALL_ROLES: AppRole[] = ['admin', 'diretor', 'coordinator', 'assistente', 'buyer', 'finance', 'viewer', 'supplier'];
 
 describe('roleLabels', () => {
-  it('covers all 6 roles', () => {
+  it('covers all 8 roles', () => {
     ALL_ROLES.forEach(role => {
       expect(roleLabels[role]).toBeDefined();
     });
   });
 
-  it('has exactly 6 entries', () => {
-    expect(Object.keys(roleLabels)).toHaveLength(6);
+  it('has exactly 8 entries', () => {
+    expect(Object.keys(roleLabels)).toHaveLength(8);
   });
 
   it('all labels are non-empty strings', () => {
@@ -47,17 +50,25 @@ describe('roleLabels', () => {
   it('supplier label is "Fornecedor"', () => {
     expect(roleLabels.supplier).toBe('Fornecedor');
   });
+
+  it('diretor label is "Diretor"', () => {
+    expect(roleLabels.diretor).toBe('Diretor');
+  });
+
+  it('assistente label is "Assistente"', () => {
+    expect(roleLabels.assistente).toBe('Assistente');
+  });
 });
 
 describe('roleColors', () => {
-  it('covers all 6 roles', () => {
+  it('covers all 8 roles', () => {
     ALL_ROLES.forEach(role => {
       expect(roleColors[role]).toBeDefined();
     });
   });
 
-  it('has exactly 6 entries', () => {
-    expect(Object.keys(roleColors)).toHaveLength(6);
+  it('has exactly 8 entries', () => {
+    expect(Object.keys(roleColors)).toHaveLength(8);
   });
 
   it('all color values are non-empty strings', () => {
@@ -89,6 +100,14 @@ describe('roleColors', () => {
 
   it('supplier color contains "orange"', () => {
     expect(roleColors.supplier).toContain('orange');
+  });
+
+  it('diretor color contains "amber"', () => {
+    expect(roleColors.diretor).toContain('amber');
+  });
+
+  it('assistente color contains "sky"', () => {
+    expect(roleColors.assistente).toContain('sky');
   });
 
   it('every color value contains at least two CSS class segments', () => {

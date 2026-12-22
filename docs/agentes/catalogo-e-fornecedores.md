@@ -56,14 +56,18 @@ Limites da API `external-data` do Singu, medidos em 12/12/2026 (não são suposi
 | Ponto | Medido |
 |---|---|
 | Tabelas permitidas | `companies`, `company_emails`, `company_phones`, `company_addresses` |
-| Tabelas que estouram `statement_timeout` (~19 s) em qualquer select | `vw_companies_completo`, `company_addresses` |
+| Tabelas que estouram `statement_timeout` (~19 s) em select sem filtro | `vw_companies_completo` (não usar nunca); `company_addresses` (não usar sem filtro) |
+| Contatos por empresa (medido em 21/12/2026) | `company_phones`/`company_emails`/`company_addresses` com `company_id in (...)` e lote de 100 ids: 0,6–0,9 s (≈38/31/109 linhas) |
 | `countMethod` | `exact`/`planned` estouram timeout; use `none` — o handler devolve `count` mesmo assim |
 | Volume | 1944 fornecedores com `is_supplier = true`; 500 linhas ≈ 86 KB |
-| Campos em `companies` | só `id, razao_social, nome_fantasia, cnpj, is_supplier` (não existe `email_principal`, `cidade`, `estado`, `cep`) |
+| Campos em `companies` | `id, razao_social, nome_fantasia, cnpj, is_supplier, ramo_atividade, industry`; contato/endereço **não** existe lá (`email_principal`, `cidade`, `estado`, `cep` não existem) — vem das tabelas de contato |
 
 Consequências para quem mexer em `supabase/functions/sincronizar-cadastros-singu`:
 
 - **nunca** peça coluna que não existe em `companies` — a API devolve 500 "column does not exist";
+- telefone/e-mail/endereço vêm de `company_phones`/`company_emails`/`company_addresses` em lotes de 100 `company_id` (máx. 2 lotes em paralelo; `external-data` aceita 500 linhas por chamada e limita a 100 requisições/minuto). A regra de escolha (WhatsApp > principal; e-mail principal > comercial; endereço principal) fica em `sincronizar-cadastros-singu/contatos.ts`;
+- o RPC do espelho grava `email/telefone/endereco/cidade/estado/cep` do lote **inclusive null**: por isso a edge lê o espelho atual antes e usa o valor existente como fallback quando o Singu não tem o contato (ou quando um lote de contato falha — a falha não derruba a sincronização de cadastro);
+- `segmento` no espelho é `ramo_atividade` (ou `industry`, se vazio) de `companies`;
 - inativação de ausentes só pode receber **o lote inteiro**, numa passada final: o RPC compara a lista
   recebida com todo o espelho, portanto um lote parcial marcaria como ausente tudo que ficou para trás
   (foi o que derrubou 1800 fornecedores numa rodada);

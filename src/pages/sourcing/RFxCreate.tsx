@@ -259,7 +259,13 @@ const RFxCreate = () => {
   } = useQuery<FornecedorConvidavel[]>({
     queryKey: ['fornecedores-by-category', formData.category_id],
     queryFn: async () => {
-      let query = supabase.from('fornecedores').select('id, razao_social, nome_fantasia, email');
+      let query = supabase
+        .from('fornecedores')
+        .select('id, razao_social, nome_fantasia, email')
+        // Fornecedor fora de 'ativo' nao pode ser convidado: o gatilho do banco grava
+        // 'bloqueado' sozinho (compliance/desempenho) e 'inativo' equivale a excluido
+        // (migration 20261207330000). Mesma regra dos demais seletores do app.
+        .eq('status', 'ativo');
       
       if (formData.category_id) {
         // Buscar fornecedores que atendem esta categoria

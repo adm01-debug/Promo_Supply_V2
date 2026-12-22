@@ -44,10 +44,10 @@ Deno.serve(async (req) => {
     if (!rl.allowed) return rateLimitedResponse(rl.retryAfterSeconds, cors);
     logger.info("Iniciando análise de risco de fornecedor", { userId });
 
-    const OPENROUTER_API_KEY = Deno.env.get("OPENROUTER_API_KEY");
-    if (!OPENROUTER_API_KEY) {
-      logger.error("OPENROUTER_API_KEY não configurada");
-      throw new Error("OPENROUTER_API_KEY is not configured");
+    const DEEPSEEK_API_KEY = Deno.env.get("DEEPSEEK_API_KEY");
+    if (!DEEPSEEK_API_KEY) {
+      logger.error("DEEPSEEK_API_KEY não configurada");
+      throw new Error("DEEPSEEK_API_KEY is not configured");
     }
 
     const { supplier, purchaseHistory, marketData } = await req.json();
@@ -89,9 +89,9 @@ Forneça uma análise de risco completa e acionável.`;
 
     const { response, usedFallback } = await callAIGatewayWithFallback(
       {
-        apiKey: OPENROUTER_API_KEY,
+        apiKey: DEEPSEEK_API_KEY,
         body: {
-          model: "google/gemini-2.5-flash",
+          model: "deepseek-flash",
           messages: [
             { role: "system", content: systemPrompt },
             { role: "user", content: userPrompt },

@@ -845,3 +845,29 @@ produto **apaga** a personalizacao (0 linhas restantes).
 
 Os dois alertas `fk_missing_cascade` de nivel MEDIUM e o `schema_hygiene_updated_at` ja nao tem defeito por
 tras -- quem os fecha e' o scanner da #1195 (auto-resolucao de chave que nao voltou).
+
+## Órfãos em `src/`: 1103 arquivos medidos, 16 órfãos reais, 3 features perdidas ligadas, 7 removidos (17/12/2026)
+
+Grafo de imports a partir de `src/main.tsx` (parser do TypeScript, não regex — um
+`import "./i18n/config"` sem `from` é invisível para regex e gerou o primeiro falso
+positivo). **617 alcançáveis, 486 órfãos, dos quais 469 são arquivos de teste: 16 órfãos
+reais.** Nenhuma rota de `AppRoutes.tsx` está sem caminho de acesso além das duas
+`/__dev/*`, e os 19 widgets de `dashboardLayoutStore` têm `case` no switch.
+
+Nenhum dos 16 órfãos de arquivo é feature perdida — são primitivos do shadcn que o app
+nunca adotou (`ui/sidebar`, `ui/chart`, `ui/form`, `ui/kbd`), uma ilha de scaffolding
+atomic design e os hooks que o dono já arquivou em `hk-dead-mortos.md`. As três features
+perdidas de verdade estavam **dentro de arquivos vivos**, como import morto que o
+`eslint` da `main` apontava: estado vazio de `/pedidos` (#1252), e o fluxo de limpar
+filtros em `/acompanhamento` (#1253) e `/solicitacoes` (#1254) — nestas duas o atalho de
+teclado configurável também não fazia nada, porque só `useClearFiltersFlow` escuta o
+evento `request-clear-filters`.
+
+Dos 16 órfãos de arquivo, 7 saíram do repo na #1256 (906 linhas: `ui/sidebar`, `ui/form`,
+`ui/kbd`, `PreloadLink` e a ilha Organism/Molecule/Atom) — só os que somam zero
+importadores, nenhum teste próprio e ausência provada do bundle, então o deploy sai igual.
+Ficaram os 5 que têm teste escrito à mão, o re-export de 1 linha e os que o dono já mandou
+não remover.
+
+Detalhe, números por pasta, tabela dos 16 com evidência e a lista NÃO VERIFICADO em
+`docs/pendencias/orfaos-src-2026-12-17.md`.

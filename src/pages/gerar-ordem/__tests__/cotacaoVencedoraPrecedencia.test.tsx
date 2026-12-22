@@ -110,8 +110,10 @@ describe('GerarOrdem - a cotacao vencedora manda, nao o ?cotacao= da URL (J4-24)
     expect(createPedido).toHaveBeenCalledWith(expect.objectContaining({
       cotacao_id: 'cot-vencedora',
       fornecedor_id: 'for-vencedor',
-      // 100 x 10 + 50 de frete da vencedora. Com a perdedora seria 9.900 + 900.
-      valor_total: 1050,
+      // A OC compra a quantidade com sobra: 100 vendidas viram 102 a comprar
+      // (+2%, MANUAL P21/P22). 102 x 10 + 50 de frete da vencedora. Com a
+      // perdedora seria 9.900 + 900 (ou 9.998 + 900 com a sobra).
+      valor_total: 1070,
       valor_frete: 50,
       condicao_pagamento: '30 DDL',
     }));

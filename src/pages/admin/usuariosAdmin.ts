@@ -16,8 +16,14 @@ import { mensagemDeErroDaEdge } from '@/lib/invokeEdge';
 
 type Cliente = typeof supabase;
 
-/** Valores do enum `app_role` no banco. `supplier` existe no front mas nao no enum. */
-export const PAPEIS_ATRIBUIVEIS = ['admin', 'coordinator', 'buyer', 'finance', 'viewer'] as const;
+/**
+ * Valores do enum `app_role` no banco, em ordem de hierarquia. `supplier` existe
+ * no front mas NAO no enum. `diretor` e `assistente` entraram pela migration
+ * `20261213260000_app_role_diretor_assistente.sql` e sao exigidos pela alcada de
+ * solicitacao (`src/features/aprovacoes/alcadaSolicitacao.ts`): sem eles aqui, a
+ * regra existe no banco e nao tem a quem atribuir.
+ */
+export const PAPEIS_ATRIBUIVEIS = ['admin', 'diretor', 'coordinator', 'assistente', 'buyer', 'finance', 'viewer'] as const;
 export type PapelAtribuivel = (typeof PAPEIS_ATRIBUIVEIS)[number];
 
 export const ehPapelAtribuivel = (valor: unknown): valor is PapelAtribuivel =>
