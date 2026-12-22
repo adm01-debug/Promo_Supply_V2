@@ -25,9 +25,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-22 12:45:00 | succeeded | 0.05 | DELETE 0 |
+| 2026-12-22 11:45:00 | succeeded | 0.04 | DELETE 0 |
 | 2026-12-22 10:45:00 | succeeded | 0.03 | DELETE 0 |
-| 2026-12-22 09:45:00 | succeeded | 0.03 | DELETE 0 |
-| 2026-12-22 08:45:00 | succeeded | 0.03 | DELETE 0 |
 
 
 ## 10 · weekly-vacuum-analyze
@@ -73,9 +73,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-22 11:15:00 | succeeded | 0.07 | 1 row |
-| 2026-12-22 11:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-22 10:45:00 | succeeded | 0.04 | 1 row |
+| 2026-12-22 13:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-22 12:45:00 | succeeded | 0.06 | 1 row |
+| 2026-12-22 12:30:00 | succeeded | 0.03 | 1 row |
 
 
 ## 19 · refresh-mv-dashboard-kpis
@@ -91,9 +91,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-22 12:15:00 | succeeded | 0.21 | 1 row |
 | 2026-12-22 11:15:00 | succeeded | 0.28 | 1 row |
 | 2026-12-22 10:15:00 | succeeded | 0.22 | 1 row |
-| 2026-12-22 09:15:00 | succeeded | 0.15 | 1 row |
 
 
 ## 110 · limpa-historico-cron-semanal
@@ -114,27 +114,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-22 11:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-22 10:30:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 10:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-22 13:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-22 12:30:00 | succeeded | 0.04 | 1 row |
+| 2026-12-22 12:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 113 · alert-dispatcher-1min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-22 11:27:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 11:26:00 | succeeded | 0.02 | 1 row |
-| 2026-12-22 11:25:00 | succeeded | 0.01 | 1 row |
+| 2026-12-22 13:10:00 | succeeded | 0.02 | 1 row |
+| 2026-12-22 13:09:00 | succeeded | 0.02 | 1 row |
+| 2026-12-22 13:08:00 | succeeded | 0.01 | 1 row |
 
 
 ## 114 · approval-escalation-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-22 11:15:00 | succeeded | 0.07 | 1 row |
-| 2026-12-22 11:00:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 10:45:00 | succeeded | 0.04 | 1 row |
+| 2026-12-22 13:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-22 12:45:00 | succeeded | 0.07 | 1 row |
+| 2026-12-22 12:30:00 | succeeded | 0.04 | 1 row |
 
 
 ## 115 · contract-expiry-check
@@ -150,18 +150,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-22 12:00:00 | succeeded | 0.05 | 1 row |
 | 2026-12-21 12:00:00 | succeeded | 0.01 | 1 row |
 | 2026-12-20 12:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-19 12:00:00 | succeeded | 0.05 | 1 row |
 
 
 ## 118 · sla-alerts-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-22 11:00:00 | succeeded | 0.03 | 1 row |
-| 2026-12-22 10:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-22 10:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-22 13:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-22 12:30:00 | succeeded | 0.04 | 1 row |
+| 2026-12-22 12:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 119 · weekly-procurement-report
@@ -182,18 +182,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-22 11:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-22 10:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-22 10:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-22 13:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-22 12:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-22 12:00:00 | succeeded | 0.05 | 1 row |
 
 
 ## 123 · cron-watchdog-15min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-22 11:15:00 | succeeded | 1.81 | 1 row |
-| 2026-12-22 11:00:00 | succeeded | 1.54 | 1 row |
-| 2026-12-22 10:45:00 | succeeded | 1.60 | 1 row |
+| 2026-12-22 13:00:00 | succeeded | 1.47 | 1 row |
+| 2026-12-22 12:45:00 | succeeded | 1.66 | 1 row |
+| 2026-12-22 12:30:00 | succeeded | 1.42 | 1 row |
 
 
 ## 124 · cleanup-spot-api-sync-log
@@ -209,9 +209,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-22 12:17:00 | succeeded | 1.16 | 1 row |
 | 2026-12-22 11:17:00 | succeeded | 1.13 | 1 row |
 | 2026-12-22 10:17:00 | succeeded | 1.03 | 1 row |
-| 2026-12-22 09:17:00 | succeeded | 0.97 | 1 row |
 
 
 ## 127 · security-definer-drift-daily
@@ -245,9 +245,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-22 12:47:00 | succeeded | 0.17 | 1 row |
+| 2026-12-22 11:47:00 | succeeded | 0.16 | 1 row |
 | 2026-12-22 10:47:00 | succeeded | 0.15 | 1 row |
-| 2026-12-22 09:47:00 | succeeded | 0.14 | 1 row |
-| 2026-12-22 08:47:00 | succeeded | 0.14 | 1 row |
 
 
 ## 156 · cleanup-login-attempts-daily
@@ -344,9 +344,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-22 11:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-22 11:10:00 | succeeded | 0.03 | 1 row |
-| 2026-12-22 11:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-22 13:10:00 | succeeded | 0.02 | 1 row |
+| 2026-12-22 13:00:00 | succeeded | 0.03 | 1 row |
+| 2026-12-22 12:50:00 | succeeded | 0.03 | 1 row |
 
 
 ## 168 · expirar-solicitacoes-assinatura-daily
@@ -380,9 +380,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-22 11:27:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 11:26:00 | succeeded | 0.02 | 1 row |
-| 2026-12-22 11:25:00 | succeeded | 0.02 | 1 row |
+| 2026-12-22 13:10:00 | succeeded | 0.03 | 1 row |
+| 2026-12-22 13:09:00 | succeeded | 0.01 | 1 row |
+| 2026-12-22 13:08:00 | succeeded | 0.01 | 1 row |
 
 
 ## 175 · promo-tarefas-varrer-atrasos
@@ -397,11 +397,13 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-22 11:27:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 11:26:00 | succeeded | 0.01 | 1 row |
-| 2026-12-22 11:25:00 | succeeded | 0.02 | 1 row |
+| 2026-12-22 13:10:00 | succeeded | 0.03 | 1 row |
+| 2026-12-22 13:09:00 | succeeded | 0.01 | 1 row |
+| 2026-12-22 13:08:00 | succeeded | 0.02 | 1 row |
 
 
 ## 179 · tarefas-varrer-prazos
 
-_nenhum_
+| início (UTC) | status | duração (s) | mensagem |
+|---|---|---|---|
+| 2026-12-22 11:35:00 | succeeded | 2.40 | 1 row |
