@@ -250,20 +250,6 @@
         "index.ts": "004a0c22edb19ec9c40384dfaaa00f38a6421478e0b0b15d1abfc6f031070fcc"
       }
     },
-    "edge/eventos-despachante": {
-      "destino": "supabase/functions/eventos-despachante",
-      "hash": "b6798a3ec802282bbdd6a3292cca382ee577b7a7764c61f551128aa9d76137b4",
-      "arquivos": {
-        "index.ts": "04d6800c1af40196b48e0312d4aa92d1ff1ceec0f48443dcf1308183b30bc363"
-      }
-    },
-    "edge/eventos-inbox": {
-      "destino": "supabase/functions/eventos-inbox",
-      "hash": "b9a21ed2dae32ba893c7e640ea69079d709cf148c92fa6210c77f519630d3059",
-      "arquivos": {
-        "index.ts": "78eda4f06dfd2c73b0ec781ba26b344d227798f0ff72ff00b6a7d80de68ca312"
-      }
-    },
     "sql": {
       "destino": "supabase/promo-tarefas",
       "hash": "8260bebef88ef4f598b9a02ddb2ba06bb4eae2659b7babda56d4e997c1b836ab",
