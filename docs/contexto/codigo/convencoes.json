@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): sincronizar types.ts com o banco [auto] (#1319)",
    "fix(supply): quadro Compras aplica em producao sem desfazer a 20261221213000 (#1329)",
    "fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)",
    "fix(spot-api): para de reautenticar a cada ciclo e de derrubar a sessao (#1325)",
-   "feat(supply): adota o promo-tarefas no quadro Compras (E076) (#1316)",
-   "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1317)"
+   "feat(supply): adota o promo-tarefas no quadro Compras (E076) (#1316)"
   ]
  },
  "pr_template": null,

@@ -2445,12 +2445,11 @@
     "dp_atualizado_em": "string | null",
     "email": "string",
     "situacao": "string | null",
+    "time_id": "string | null",
     "valido_ate": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "time_id"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -9299,19 +9298,18 @@
    "colunas_types": {
     "chave_negocio": "string | null",
     "criado_em": "string",
+    "dados": "Json | null",
     "evento_id": "string | null",
     "id": "number",
+    "ids": "Json | null",
     "motivo": "string",
     "origem": "string | null",
-    "tipo": "string"
+    "republicado_em": "string | null",
+    "tipo": "string",
+    "versao": "number | null"
    },
    "drift": {
-    "so_na_migration": [
-     "versao",
-     "dados",
-     "ids",
-     "republicado_em"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -10527,11 +10525,14 @@
     "id": "string",
     "integrado_api": "boolean | null",
     "limite_credito": "number | null",
+    "marco_inicial": "string | null",
     "nome_fantasia": "string | null",
     "observacoes": "string | null",
     "organization_id": "string | null",
     "origem": "string",
+    "prazo_em_dias_uteis": "boolean | null",
     "prazo_medio_entrega": "number | null",
+    "prazo_reclamacao_dias": "number | null",
     "razao_social": "string",
     "saldo_comprometido": "number | null",
     "segmento": "string | null",
@@ -10548,10 +10549,7 @@
     "so_na_migration": [
      "nome",
      "categoria",
-     "ativo",
-     "prazo_reclamacao_dias",
-     "marco_inicial",
-     "prazo_em_dias_uteis"
+     "ativo"
     ],
     "so_no_types": []
    },
@@ -13913,6 +13911,7 @@
     "aberta_em": "string",
     "champions_item_id": "string | null",
     "champions_pedido_id": "string | null",
+    "data_limite_reclamacao": "string | null",
     "detalhes": "NonNullable<Json>",
     "evento_id": "string | null",
     "id": "string",
@@ -13925,15 +13924,13 @@
     "resolucao": "string | null",
     "resolvida_em": "string | null",
     "resolvida_por": "string | null",
+    "responsavel_custo": "string | null",
     "singu_fornecedor_id": "string | null",
+    "situacao_prazo": "string | null",
     "tenant_id": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "situacao_prazo",
-     "data_limite_reclamacao",
-     "responsavel_custo"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -16766,6 +16763,7 @@
     "id": "string",
     "nome": "string",
     "prazo_campo": "string | null",
+    "prazo_dias_uteis": "number | null",
     "prioridade": "string",
     "quadro_id": "string | null",
     "responsavel": "NonNullable<Json>",
@@ -16776,9 +16774,7 @@
     "titulo_modelo": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "prazo_dias_uteis"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -18667,18 +18663,22 @@
     "descricao": "string | null",
     "external_ref": "string | null",
     "fornecedor_id": "string | null",
+    "grupo_material": "string | null",
+    "grupo_producao": "string | null",
     "id": "string",
     "justificativa": "string | null",
     "numero": "string",
     "observacoes": "string | null",
     "organization_id": "string | null",
     "origem_sistema": "string | null",
+    "personalizacao": "Json | null",
     "pim_product_id": "string | null",
     "pim_variant_id": "string | null",
     "prioridade": "string",
     "produto_id": "string | null",
     "produto_sku": "string | null",
     "quantidade": "number",
+    "quantidade_compra": "number | null",
     "solicitante_id": "string | null",
     "status": "string",
     "tenant_id": "string",
@@ -18689,7 +18689,9 @@
     "unidade": "string | null",
     "updated_at": "string",
     "valor_aprovado": "number | null",
-    "valor_estimado": "number | null"
+    "valor_estimado": "number | null",
+    "vendedor_email": "string | null",
+    "vendedor_nome": "string | null"
    },
    "drift": {
     "so_na_migration": [
@@ -18701,13 +18703,7 @@
      "prazo_entrega",
      "fornecedor_selecionado",
      "valor_unitario",
-     "valor_total",
-     "grupo_producao",
-     "grupo_material",
-     "quantidade_compra",
-     "vendedor_nome",
-     "vendedor_email",
-     "personalizacao"
+     "valor_total"
     ],
     "so_no_types": []
    },

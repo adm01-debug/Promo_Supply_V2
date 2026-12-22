@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4d88e1adea252c3a0205fb19bf2c63abe86ba975",
+  "sha": "26c13afecc67192455b8406ea8721e76f4468088",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-22 02:26 UTC",
+  "generated_at": "2026-12-22 16:15 UTC",
   "files_total": 2459,
   "code_files": 2242,
-  "code_lines": 369623,
+  "code_lines": 369725,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c5ca9b773a51a702",
+ "facts_hash": "800425a8a11fc75f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -549,6 +549,20 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "grupo_material",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "grupo_producao",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "justificativa",
       "type": "string | null",
       "fk": "",
@@ -572,6 +586,13 @@
      {
       "name": "origem_sistema",
       "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "personalizacao",
+      "type": "Json | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -607,6 +628,13 @@
      {
       "name": "quantidade",
       "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "quantidade_compra",
+      "type": "number | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -670,6 +698,20 @@
      {
       "name": "valor_estimado",
       "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "vendedor_email",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "vendedor_nome",
+      "type": "string | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -1050,6 +1092,13 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "marco_inicial",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "observacoes",
       "type": "string | null",
       "fk": "",
@@ -1066,6 +1115,20 @@
      {
       "name": "origem",
       "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "prazo_em_dias_uteis",
+      "type": "boolean | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "prazo_reclamacao_dias",
+      "type": "number | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -12999,8 +13062,22 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "dados",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "evento_id",
       "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ids",
+      "type": "Json | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -13020,8 +13097,22 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "republicado_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "tipo",
       "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "versao",
+      "type": "number | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -13064,6 +13155,13 @@
      },
      {
       "name": "champions_pedido_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "data_limite_reclamacao",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -13140,7 +13238,21 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "responsavel_custo",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "singu_fornecedor_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "situacao_prazo",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -50465,7 +50577,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 12162,
+   "lines": 12264,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -121767,6 +121879,14 @@
      "type": "string not null"
     },
     {
+     "table": "pedido_ocorrencias",
+     "column": "situacao_prazo",
+     "enum": "",
+     "allowed": [],
+     "default": "",
+     "type": "string | null"
+    },
+    {
      "table": "acesso_usuario",
      "column": "situacao",
      "enum": "",
@@ -139764,6 +139884,7 @@
    "`spot_api_sync_log.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`xbz_api_cache.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`outbox_entregas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`pedido_ocorrencias.situacao_prazo` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`acesso_usuario.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`comprovantes_fornecedor.envio_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`supplier_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -161286,7 +161407,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12101,
+   "lines": 12203,
    "exports": [
     "type Json",
     "type Database",
@@ -188747,10 +188868,19 @@
   }
  },
  "git": {
-  "sha": "4d88e1adea252c3a0205fb19bf2c63abe86ba975",
+  "sha": "26c13afecc67192455b8406ea8721e76f4468088",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "26c13af",
+    "date": "2026-12-22",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1319)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "4d88e1a",
     "date": "2026-12-21",
@@ -189354,19 +189484,6 @@
      "src/pages/qualificacao/__tests__/requisitoQualificacaoTela.test.tsx",
      "src/pages/qualificacao/requisitoQualificacao.ts"
     ]
-   },
-   {
-    "sha": "8ec7328",
-    "date": "2026-12-17",
-    "author": "adm01-debug",
-    "subject": "fix(qualificacao): nota so conta requisito que vale para o fornecedor (#1289)",
-    "files": [
-     "supabase/migrations/20261220190000_nota_qualificacao_so_conta_requisito_valido.sql",
-     "supabase/rollbacks/20261220190000_revert_nota_qualificacao_so_conta_requisito_valido.sql",
-     "supabase/tests/sql/nota_qualificacao_requisito_valido.sh",
-     "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
-     "supabase/tests/sql/nota_qualificacao_requisito_valido.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -189377,6 +189494,10 @@
    [
     "docs/agentes/github-ci.md",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
@@ -189444,10 +189565,6 @@
    ],
    [
     "src/features/pedidos/hooks/usePedidos.ts",
-    2
-   ],
-   [
-    ".github/workflows/teste-diario-barramento-estoki.yml",
     2
    ]
   ]

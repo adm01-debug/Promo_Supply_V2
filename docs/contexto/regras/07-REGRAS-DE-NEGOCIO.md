@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4d88e1adea` · branch `main` · 2026-12-22 02:26 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `26c13afecc` · branch `main` · 2026-12-22 16:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1058,6 +1058,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `xbz_api_cache` | `status` | **livre (sem enum/CHECK)** |  |
 | `signature_requests` | `status` | `expired`, `pending`, `rejected`, `signed` | `pending` |
 | `outbox_entregas` | `status` | **livre (sem enum/CHECK)** |  |
+| `pedido_ocorrencias` | `situacao_prazo` | **livre (sem enum/CHECK)** |  |
 | `acesso_usuario` | `situacao` | **livre (sem enum/CHECK)** |  |
 | `tarefa_colunas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` |  |
 | `tarefas` | `status` | `backlog`, `cancelled`, `doing`, `done`, `todo`, `waiting` | `todo` |
