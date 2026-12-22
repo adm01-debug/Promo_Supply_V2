@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e817e215d3` · branch `main` · 2026-12-22 19:20 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `22bdaa917b` · branch `main` · 2026-12-22 19:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -9,8 +9,10 @@
 |---|---|---|---|
 | `_fx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `account_lockouts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `acesso_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `acesso_delegacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
-| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `active_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `alert_subscriptions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `aliquotas_tributarias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
@@ -46,6 +48,7 @@
 | `contract_items` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `contract_penalties` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `contracts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
+| `contratos_produzidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `cost_centers` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `cotacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 32 colunas | migration |
 | `creditos_fornecedor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
@@ -71,6 +74,7 @@
 | `etapas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `evento_destinos` | Destinos do barramento promo-tarefas (nome, url, segredo_env). RLS sem policy de proposito: so service_role (edge eventos-despachante) le e escreve; a tela do admin ve pela RPC admin_fila_eventos_saude. | 8 colunas | migration |
 | `evento_inbox` | Eventos recebidos de outros sistemas, por evento_id, para o consumo ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-inbox) escreve. | 8 colunas | migration |
+| `evento_inbox_erros` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `evento_publicacao_falha` | Evento publicado que nao achou destino ativo (motivo sem_destino) ou falhou ao ser enfileirado. RLS sem policy de proposito: so service_role; a contagem aparece na coluna sem_destino de evento_fila_saude e no painel Fila de eventos. | 11 colunas | migration |
 | `exchange_rates` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `financial_audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -120,7 +124,7 @@
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `receiving_checklists` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `regras` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
-| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
 | `repurchase_suggestions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `role_permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `saved_filters` | Filtros salvos por usuários para diferentes entidades | 8 colunas | migration |
@@ -303,11 +307,7 @@
 | `FiltroPagamentoEspelho` (TS) | todos \| pago \| pendente |  | `src/pages/catalogo-xbz/xbzEspelho.ts` |
 | `PagamentoStatus` (TS) | pago \| pendente \| desconhecido |  | `src/pages/catalogo-xbz/xbzHelpers.ts` |
 | `XBZ_PERIODOS` (TS) | { value: 1, label: 'Recente (~2 meses)' }, { value: 2, label: 'Médio (~3 meses)' }, { value: 3, label: 'Longo (~6 meses)' }, |  | `src/pages/catalogo-xbz/xbzHelpers.ts` |
-| `XBZ_FILTROS_FINANCEIROS` (TS) | { value: 0, label: 'Todos' }, { value: 2, label: 'Somente pagos' }, { value: 3, label: 'Somente pendentes' }, |  | `src/pages/catalogo-xbz/xbzHelpers.ts` |
-| `XbzNetworkLevel` (TS) | collecting \| below \| warning \| healthy |  | `src/pages/catalogo-xbz/xbzNetworkHealth.ts` |
-| `XbzTrendDirection` (TS) | unknown \| degrading \| stable \| improving |  | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
-| `AcaoOrcamento` (TS) | criado \| alterado \| removido \| desconhecida |  | `src/pages/compliance/budgetAudit.ts` |
-| … +36 linhas — lista completa em `context.json` | | | |
+| … +40 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -542,7 +542,7 @@
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 194/215 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 198/219 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

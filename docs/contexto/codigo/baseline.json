@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e817e215d3ed1ccbd353f45a64b7635260d588db",
+  "commit": "22bdaa917b09d65805369ed34651f8fc68294a91",
   "branch": "main",
-  "data_commit": "2026-12-22T16:16:34-03:00",
+  "data_commit": "2026-12-22T16:48:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "22bdaa9",
+    "data": "2026-12-22",
+    "assunto": "feat(integracoes): kit de eventos 0.11.0 -> 0.19.30 e migration de adocao (#1335)"
+   },
    {
     "sha": "e817e21",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "3a6d8e1",
     "data": "2026-12-21",
     "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1274)"
-   },
-   {
-    "sha": "fd512dd",
-    "data": "2026-12-21",
-    "assunto": "chore(supply): adota migration-modelo do promo-tarefas (RB-025) (#1307)"
    }
   ],
-  "arquivos_mudados_7d": 547,
+  "arquivos_mudados_7d": 550,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 102
+    "mudancas": 103
    },
    {
     "pasta": "src/pages/admin",
@@ -274,15 +274,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/main.yml",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 6
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
    {
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 275
+    "commits": 276
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 14
+    "commits": 13
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2467,
-  "arquivos_codigo": 1502,
-  "linhas_codigo": 278862,
+  "arquivos_total": 2470,
+  "arquivos_codigo": 1503,
+  "linhas_codigo": 279056,
   "rotas": 64,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -325,12 +325,12 @@
   "componentes": 377,
   "hooks": 114,
   "edge_functions": 50,
-  "tabelas": 178,
-  "migrations": 549,
+  "tabelas": 180,
+  "migrations": 550,
   "cron_jobs": 97,
   "testes": 702,
   "workflows": 19,
-  "scripts": 56,
+  "scripts": 57,
   "docs_md": 115
  },
  "por_pasta": {
@@ -361,6 +361,10 @@
   "scripts/automation.unit.mjs": {
    "arquivos": 1,
    "linhas": 689
+  },
+  "scripts/check-migrations.mjs": {
+   "arquivos": 1,
+   "linhas": 193
   },
   "scripts/check-promo-tarefas.d.mts": {
    "arquivos": 1,
@@ -496,7 +500,7 @@
   },
   "supabase/functions": {
    "arquivos": 208,
-   "linhas": 36135
+   "linhas": 36136
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -622,7 +626,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "linhas": 827
+   "linhas": 828
   },
   {
    "arquivo": "supabase/functions/dependency-health/index.ts",
@@ -663,7 +667,7 @@
  ],
  "qualidade": {
   "any": 257,
-  "console_log": 107,
+  "console_log": 109,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,

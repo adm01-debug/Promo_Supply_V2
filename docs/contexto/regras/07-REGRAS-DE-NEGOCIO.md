@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e817e215d3` · branch `main` · 2026-12-22 19:20 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `22bdaa917b` · branch `main` · 2026-12-22 19:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -285,9 +285,13 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `produto_personalizacoes` | Authenticated users can view personalizacoes | SELECT | authenticated | permissive | `auth.uid() IS NOT NULL` |  |
 | `pedido_ocorrencias` | pedido_ocorrencias_tenant | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `pedido_ocorrencias` | pedido_ocorrencias_leitura | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'buyer') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance') OR public.has_role(auth.uid(), 'admin')` |  |
-| `acesso_usuario` | acesso_usuario_ler_proprio | SELECT | authenticated | permissive | `auth_user_id = auth.uid()` |  |
+| `acesso_usuario` | acesso_usuario_ler_proprio | SELECT | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` |  |
+| `acesso_usuario` | acesso_usuario_ler_time | SELECT | authenticated | permissive | `time_id is not null and time_id = (select x.time_id from public.acesso_usuario x where x.user_id = auth.uid() or x.auth_user_id = auth.uid() limit 1)` |  |
+| `acesso_usuario` | acesso_usuario_atualizar_proprio | UPDATE | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` | `user_id = auth.uid() or auth_user_id = auth.uid()` |
+| `acesso_papeis` | acesso_papeis_ler_proprio | SELECT | authenticated | permissive | `colaborador_id = public.acesso_meu_colaborador_id()` |  |
+| `acesso_delegacao` | acesso_delegacao_ler_minhas | SELECT | authenticated | permissive | `para_colaborador = public.acesso_meu_colaborador_id() or de_colaborador = public.acesso_meu_colaborador_id()` |  |
+| `acesso_auditoria` | acesso_auditoria_sem_app | SELECT | authenticated | permissive | `false` |  |
 | `tarefa_feriados` | tarefa_feriados_ler | SELECT | authenticated | permissive | `removido_em is null` |  |
-| `acesso_papeis` | acesso_papeis_ler_proprio | SELECT | authenticated | permissive | `colaborador_id = public.tarefas_meu_colaborador_id()` |  |
 | `tarefa_times_dp` | tarefa_times_dp_ler | SELECT | authenticated | permissive | `public.tarefas_meu_colaborador_id() is not null` |  |
 | `tarefa_config` | tarefa_config_ler | SELECT | authenticated | permissive | `public.tarefas_meu_colaborador_id() is not null` |  |
 | `tarefa_quadros` | tarefa_quadros_ler | SELECT | authenticated | permissive | `public.tarefas_pode_ver_quadro(id)` |  |
@@ -701,7 +705,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `account_lockouts` | `created_at` | default now() |
 | `account_lockouts` | `updated_at` | default now() |
 | `user_tour_preferences` | `id` | PK; default gen_random_uuid() |
-| … +1329 linhas — lista completa em `context.json` | | |
+| … +1355 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -901,10 +905,21 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supply_autorizar_coleta` | volumes_invalido: informe ao menos 1 volume | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
 | `supply_autorizar_coleta` | peso_invalido: peso_kg nao pode ser negativo | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
 | `supply_autorizar_coleta` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
+| `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
+| `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
+| `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `eventos_publicar` | chave_negocio_obrigatoria: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_publicar` | versao_invalida: % v% | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_reenviar_janela` | janela_invalida | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_republicar_sem_destino` | limite_invalido | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | nome_obrigatorio | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | url_invalida: % (https ou localhost/127.0.0.1) | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | tipos_obrigatorios | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | tipo_invalido: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | segredo_env_invalido: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_salvar` | max_tentativas_invalido: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_ativar` | parametro_invalido | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
+| `eventos_destino_ativar` | destino_inexistente: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `tarefas_prazo_horas_uteis` | prazo_horas_uteis_longe_demais: % horas | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_horas_uteis_entre` | horas_uteis_entre_longe_demais: % a % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_proximo_dia_util` | sem_dia_util_em_10_anos: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
@@ -1799,6 +1814,7 @@ _nenhum item encontrado_
 | `v_fornecedores_ativos` | `SELECT f.id, f.codigo, f.razao_social, f.nome_fantasia, f.cnpj, f.email, f.telefone, f.endereco, f.cidade, f.estado, f.cep, f.website, f.segmento, f.tipo, f.avaliacao, f.prazo_medio_entrega, f.origem, f.singu_company_id, f.singu_sincronizado_em, f.organization_id, f.tenant_id FROM public.fornecedore …` |
 | `v_produtos_ativos` | `SELECT p.id, p.organization_id, p.codigo, p.nome, p.descricao, p.unidade, p.categoria_id, c.nome AS categoria_nome, p.preco_medio, p.preco_referencia, p.ultimo_preco, p.estoque_minimo, p.codigo_unspsc, p.codigo_cnae, p.codigo_ncm, p.imagem_url, p.tags, p.fornecedor_preferencial_id, p.ativo, p.gifts_ …` |
 | `evento_fila_saude` | `select d.nome as destino, d.ativo, count(*) filter (where e.status = 'pendente') as pendentes, count(*) filter (where e.status in ('erro', 'enviando') and e.ultimo_erro is not null) as com_erro, count(*) filter (where e.status = 'morto') as mortos, (select count(*) from public.evento_publicacao_falh …` |
+| `evento_fila_motivos` | `select 'sem_destino'::text as motivo, null::text as destino, count(*)::bigint as quantidade, min(f.criado_em) as mais_antiga from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null group by 1 union all select 'entrega_morta', e.destino, count(*), min(e.proxi …` |
 | `vw_chaves_sem_dono` | `select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()` |
 | `supplier_compliance_summary` | `select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesc …` |
 | `vault.decrypted_secrets` | `SELECT id, name, description, secret AS decrypted_secret, created_at FROM vault.secrets` |
@@ -3113,7 +3129,7 @@ _nenhum item encontrado_
 | `-- dedupe com `created_at > now() - interval '1 hour'`. Enquanto o spill` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `AND s.captured_at <= now() - interval '10 minutes'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| … +86 linhas — lista completa em `context.json` | |
+| … +88 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
