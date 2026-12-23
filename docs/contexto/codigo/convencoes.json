@@ -1,0 +1,84 @@
+{
+ "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
+ "format_version": 2,
+ "onde_ficam": {
+  "telas": [
+   "src/pages (28)",
+   "src/components (1)",
+   "src/routes (1)"
+  ],
+  "componentes": [
+   "src/components (229)",
+   "src/pages (113)",
+   "src/features (33)"
+  ],
+  "hooks": [
+   "src/hooks (80)",
+   "src/features (17)",
+   "src/components (9)"
+  ],
+  "servicos_logica": [
+   "src/lib (54)",
+   "src/stores (5)",
+   "src/integrations (3)"
+  ],
+  "testes": [
+   "co-localizado (__tests__) (512)",
+   "outro (70)",
+   "co-localizado (*.test) (66)"
+  ],
+  "edge_functions": "supabase/functions",
+  "migrations": "supabase/migrations",
+  "scripts": [
+   "scripts/ci (21)",
+   "scripts/types-sync (7)",
+   "scripts/inventario (5)"
+  ],
+  "docs": [
+   "(raiz) (4)",
+   "docs (4)"
+  ]
+ },
+ "nomenclatura": {
+  "componentes": "PascalCase (87%)",
+  "hooks": "use + PascalCase",
+  "servicos": "camelCase (96%)",
+  "edge_functions": "kebab-case (98%)",
+  "tabelas": "snake_case (88%)"
+ },
+ "barrels_index": 5,
+ "extensao_componentes": [
+  ".tsx (378)"
+ ],
+ "alias_imports": {
+  "(raiz)": {
+   "@/": "src/"
+  }
+ },
+ "commits": {
+  "convencao": "conventional commits (observado)",
+  "exemplos": [
+   "chore(db): sincronizar types.ts com o banco [auto] (#1342)",
+   "fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)",
+   "feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)",
+   "fix(db): prazo da tarefa de O.S. adiada nao pula um dia util depois das 18:00 (#1331)",
+   "fix(db): politica explicita de FK sem trava de contagem (#1339)"
+  ]
+ },
+ "pr_template": null,
+ "codeowners": null,
+ "contributing": null,
+ "instrucoes_agentes": [
+  "AGENTS.md",
+  "CLAUDE.md"
+ ],
+ "typescript": {
+  "strict": true,
+  "noImplicitAny": null,
+  "tsconfigs": [
+   "tsconfig.app.json",
+   "tsconfig.json",
+   "tsconfig.node.json"
+  ]
+ }
+}
