@@ -1,27 +1,34 @@
 -- =====================================================================
 -- Indice (jobid, start_time desc) em cron.job_run_details.
 --
--- POR QUE EXISTE: a 20261223130000 tentou criar o indice direto e falhou
--- em producao com "42501: must be owner of table job_run_details". A tabela
+-- POR QUE EXISTE: a 20261223130000 tentou criar o indice direto e falhou em
+-- producao com "42501: must be owner of table job_run_details". A tabela
 -- pertence a `supabase_admin` (dona da extensao pg_cron); o canal de
 -- aplicacao (aplicar-migration-prod.yml) conecta como `postgres`, que nao
 -- consegue emitir CREATE INDEX em tabela alheia.
 --
--- COMO: `dblink_send_query` so ABRE a conexao e dispara o comando, que roda
--- no backend proprio de dblink SEM esperar resultado nem ler catalogo. O
--- backend do canal de aplicacao nunca toca na tabela, entao o limite de
--- privilegio nao e' atingido. A conexao e' local (hostaddr 127.0.0.1:5432)
--- com a mesma credencial do canal, sem senha em texto no arquivo.
+-- COMO: `dblink` abre uma conexao LOCAL e executa o CREATE INDEX no backend
+-- da sessao dblink. O backend do canal de aplicacao nunca toca na tabela.
+-- A credencial NAO fica no arquivo: vem de um setting criado out-of-band
+-- (secret do projeto), lido com current_setting().
 --
--- Medido em producao (23/12/2026):
---   tabela          37.752 linhas, sem indice em (jobid, start_time);
---   query do alerta slow_query_hotspot media 639ms em 50 execucoes;
---   indice criado por este caminho: idx_cron_job_run_details_jobid_start.
+-- QUANDO NAO DA (medido em producao, 23/12/2026):
+--   - `create extension dblink` via Management API exige superusuario e
+--     a sessao do canal nao e' (tentado: falhou fechado);
+--   - dblink local sem senha: "2F003: password or GSSAPI delegated
+--     credentials required".
+-- Nos dois casos esta migration LEVANTA EXCECAO e nada e' aplicado -- o
+-- canal de aplicar-migration-prod.yml desfaz a transacao inteira.
 --
--- IDEMPOTENTE: `if not exists` no indice; reaplicar nao faz nada.
+-- MEDICAO DO PROBLEMA REAL (extensions.pg_stat_statements, 23/12):
+--   queryid 8483391585024654422 = leitura de runs do cron
+--   (row_number() over (partition by jobid order by start_time desc)" +
+--   "where start_time > now() - interval ...")
+--   55 chamadas, media 654,3 ms; cron.job_run_details com 37.752 linhas,
+--   apenas a chave primaria.
+--
+-- IDEMPOTENTE: `if not exists`; reaplicar nao faz nada.
 -- =====================================================================
-
-create extension if not exists dblink;
 
 do $$
 declare
@@ -40,41 +47,31 @@ begin
     return;
   end if;
 
-  v_dsn := format(
-    'hostaddr=%s port=%s dbname=%s user=%s',
-    coalesce(current_setting('supabase.db_host', true), '127.0.0.1'),
-    coalesce(current_setting('supabase.db_port', true), '5432'),
-    current_database(),
-    coalesce(nullif(current_setting('supabase.db_user', true), ''), current_user)
-  );
+  if not exists (select 1 from pg_extension where extname = 'dblink') then
+    raise exception 'extensao dblink ausente: habilite no painel do projeto (Database > Extensions) e reaplique';
+  end if;
 
-  begin
-    perform dblink_connect('cron_idx', v_dsn);
-    perform dblink_exec('cron_idx',
-      'create index if not exists idx_cron_job_run_details_jobid_start ' ||
-      'on cron.job_run_details (jobid, start_time desc)');
-    perform dblink_disconnect('cron_idx');
-    raise notice 'indice criado via dblink';
-  exception when others then
-    begin perform dblink_disconnect('cron_idx'); exception when others then null; end;
-    raise notice 'dblink indisponivel (%): o indice sera criado por acesso direto', sqlerrm;
-    execute 'create index if not exists idx_cron_job_run_details_jobid_start ' ||
-            'on cron.job_run_details (jobid, start_time desc)';
-  end;
+  v_dsn := nullif(current_setting('app.cron_index_dsn', true), '');
+  if v_dsn is null then
+    raise exception 'setting app.cron_index_dsn ausente: sem a credencial da sessao dblink nao ha como criar o indice'
+      using hint = 'alter database postgres set app.cron_index_dsn = ''hostaddr=127.0.0.1 port=5432 dbname=postgres user=supabase_admin password=<secret>''';
+  end if;
+
+  perform extensions.dblink_connect('cron_idx', v_dsn);
+  perform extensions.dblink_exec('cron_idx',
+    'create index if not exists idx_cron_job_run_details_jobid_start ' ||
+    'on cron.job_run_details (jobid, start_time desc)');
+  perform extensions.dblink_disconnect('cron_idx');
 end $$;
 
 do $$
-declare
-  v_idx boolean;
 begin
-  select exists (
+  if not exists (
     select 1 from pg_indexes
      where schemaname = 'cron'
        and tablename  = 'job_run_details'
        and indexname  = 'idx_cron_job_run_details_jobid_start'
-  ) into v_idx;
-
-  if not v_idx then
+  ) then
     raise exception 'indice idx_cron_job_run_details_jobid_start nao foi criado';
   end if;
   raise notice 'ok: idx_cron_job_run_details_jobid_start presente';
