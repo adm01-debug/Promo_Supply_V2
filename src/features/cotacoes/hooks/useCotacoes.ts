@@ -196,27 +196,26 @@ export function useCotacoes(filters?: CotacaoFilters) {
         return false;
       }
       logger.info('Selecionando cotação vencedora', { cotacaoId: id, solicitacaoId: cotacao?.solicitacao_id });
-      if (cotacao?.solicitacao_id) {
-        const { error: erroLimpeza } = await supabase.from('cotacoes').update({ selecionada: false }).eq('solicitacao_id', cotacao.solicitacao_id);
-        // Sem isso uma falha aqui deixaria a solicitacao com a vencedora antiga
-        // e a nova marcadas ao mesmo tempo, sem nenhum sinal.
-        if (erroLimpeza) {
-          logger.warn('Nao foi possivel desmarcar as outras cotacoes da solicitacao', { error: erroLimpeza, solicitacaoId: cotacao.solicitacao_id });
-        }
-      }
-      const { data: marcadas, error } = await supabase.from('cotacoes').update({ 
-        selecionada: true, 
-        status: 'aprovada',
-        justificativa_selecao: justificativa || null
-      }).eq('id', id).select('id');
+      // Uma transacao so no banco (migration 20261231140000). Antes eram dois
+      // UPDATE soltos - desmarcar as outras e marcar a nova: quando o primeiro
+      // falhava, o segundo marcava assim mesmo e a solicitacao ficava com duas
+      // vencedoras (9 solicitacoes em producao em 23/12/2026). `types.ts` e
+      // gerado e so ganha esta RPC depois do merge da migration.
+      const { error } = await (supabase.rpc as unknown as (
+        fn: string, args: Record<string, unknown>,
+      ) => Promise<{ data: unknown; error: { message: string; code?: string } | null }>)(
+        'selecionar_cotacao_vencedora',
+        { p_cotacao_id: id, p_justificativa: justificativa || null },
+      );
       if (error) {
-        logger.error('Erro ao atualizar status da cotação selecionada', { error, cotacaoId: id });
-        throw error;
-      }
-      if (!marcadas || marcadas.length === 0) {
-        logger.error('Cotacao vencedora nao gravada: 0 linhas afetadas', { cotacaoId: id });
-        toast.error('Nada foi gravado: cotação inexistente ou sem permissão.');
-        return false;
+        logger.error('Erro ao selecionar cotação vencedora', { error, cotacaoId: id });
+        // P0002 (no_data_found) e 42501: a RLS escondeu a linha ou negou a
+        // escrita. Sao os casos em que o update antigo devolvia 0 linhas.
+        if (error.code === 'P0002' || error.code === '42501') {
+          toast.error('Nada foi gravado: cotação inexistente ou sem permissão.');
+          return false;
+        }
+        throw new Error(error.message);
       }
 
       // Audit Log

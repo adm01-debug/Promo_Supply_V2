@@ -2242,6 +2242,10 @@
     {
       "arquivo": "20261230120000_r17_prazo_fim_do_expediente.sql",
       "sha256": "4bd1a550d663f992ec1732aad0c08852afd8c2920d9a8ad5a043b44413fcd9bf"
+    },
+    {
+      "arquivo": "20261231140000_cotacao_vencedora_unica.sql",
+      "sha256": "b781a4ecff5f0998d6f76553ceeb642a00c8cbbb0af5b74319b3868e6d186a64"
     }
   ]
 }
