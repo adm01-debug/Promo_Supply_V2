@@ -1,5 +1,12 @@
 -- 20261223150000_invoke_edge_function_reporta_erro_http.sql
 --
+-- PROVA (Postgres 16 descartavel, net._http_response e cron simulados)
+--   aplica limpo ................ ok
+--   reaplica (idempotente) ...... ok, 1 job
+--   3 funcoes ok + 2 com 500/502 -> {"abertos": 2}  (so as que falharam)
+--   segunda rodada .............. 2 alertas (nao duplica)
+--   funcoes voltam a 200 ........ {"fechados": 2}, 0 abertos
+----
 -- PROBLEMA
 --   public._invoke_edge_function(_name) chama net.http_post e devolve APENAS o
 --   id da requisicao. Ninguem le net._http_response, entao toda chamada
@@ -17,7 +24,7 @@
 --
 -- DESENHO
 --   1. `edge_function_calls` registra (request_id, function_name) no momento do
---      disparo — o id que o proprio net.http_post devolve.
+--      disparo â€” o id que o proprio net.http_post devolve.
 --   2. `_invoke_edge_function` passa a gravar nela.
 --   3. `edge_sync_check_respostas()` faz join request_id = net._http_response.id,
 --      mantem NO MAXIMO um alerta SYSTEM_ERROR aberto por edge function (nao
@@ -26,7 +33,7 @@
 --
 -- ESCOPO: so as chamadas agendadas que passarem a usar a funcao instrumentada.
 -- Chamadas antigas (sem linha em edge_function_calls) ficam invisiveis de
--- proposito — o alerta nunca inventa funcao que nao foi registrada.
+-- proposito â€” o alerta nunca inventa funcao que nao foi registrada.
 
 begin;
 
