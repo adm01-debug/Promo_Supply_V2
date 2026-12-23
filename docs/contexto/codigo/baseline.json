@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b3e41c2890fe068efc808d8fd26a0644b1124805",
+  "commit": "a55d886d5117bb525b6489e49067f3cb869874b3",
   "branch": "main",
-  "data_commit": "2026-12-22T21:21:31-03:00",
+  "data_commit": "2026-12-23T01:46:47-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "a55d886",
+    "data": "2026-12-23",
+    "assunto": "docs(design): auditoria visual do sistema e plano de refinamento em 150 etapas (#1345)"
+   },
    {
     "sha": "b3e41c2",
     "data": "2026-12-22",
@@ -126,14 +131,9 @@
     "sha": "61e06db",
     "data": "2026-12-21",
     "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1317)"
-   },
-   {
-    "sha": "4c556bd",
-    "data": "2026-12-21",
-    "assunto": "feat(compras): vendedor, personalizacao e idempotencia por item (RB-071) sobre grupo de producao (#1318)"
    }
   ],
-  "arquivos_mudados_7d": 567,
+  "arquivos_mudados_7d": 571,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2486,
+  "arquivos_total": 2490,
   "arquivos_codigo": 1507,
   "linhas_codigo": 280139,
   "rotas": 65,
@@ -331,7 +331,7 @@
   "testes": 703,
   "workflows": 19,
   "scripts": 57,
-  "docs_md": 116
+  "docs_md": 120
  },
  "por_pasta": {
   "eslint.config.js": {

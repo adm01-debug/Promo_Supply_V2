@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b3e41c2890fe068efc808d8fd26a0644b1124805` (2026-12-22T21:21:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a55d886d5117bb525b6489e49067f3cb869874b3` (2026-12-23T01:46:47-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1423), SQL (760), Markdown (116), JavaScript (81), Shell (29), JSON (27), YAML (21), CSS (6)
+- linguagens: TypeScript (1423), SQL (760), Markdown (120), JavaScript (81), Shell (29), JSON (27), YAML (21), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2486 |
+| arquivos_total | 2490 |
 | arquivos_codigo | 1507 |
 | linhas_codigo | 280139 |
 | rotas | 65 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 703 |
 | workflows | 19 |
 | scripts | 57 |
-| docs_md | 116 |
+| docs_md | 120 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
@@ -455,10 +455,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
-- subpastas de docs/: docs/pendencias (18), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/contexto (2), docs/conventions (2), docs/ci (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (18), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/ci (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-23 `a55d886` docs(design): auditoria visual do sistema e plano de refinamento em 150 etapas (#1345)
 - 2026-12-22 `b3e41c2` chore(db): sincronizar types.ts com o banco [auto] (#1342)
 - 2026-12-22 `4b37424` fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)
 - 2026-12-22 `544bac5` feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)
@@ -473,7 +474,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `be619af` chore(deps-dev): bump the desenvolvimento group across 1 directory with 9 updates (#1326)
 - 2026-12-22 `0e3aefb` chore(deps): bump @hookform/resolvers from 3.10.0 to 7.0.22 (#1304)
 - 2026-12-22 `b23304c` chore(deps): bump framer-motion from 14.14.0 to 15.0.3 (#1303)
-- 2026-12-22 `56293eb` chore(db): registra a 20261221224500 no ledger (#1334)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

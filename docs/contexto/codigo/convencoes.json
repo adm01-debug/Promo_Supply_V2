@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(design): auditoria visual do sistema e plano de refinamento em 150 etapas (#1345)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1342)",
    "fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)",
    "feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)",
-   "fix(db): prazo da tarefa de O.S. adiada nao pula um dia util depois das 18:00 (#1331)",
-   "fix(db): politica explicita de FK sem trava de contagem (#1339)"
+   "fix(db): prazo da tarefa de O.S. adiada nao pula um dia util depois das 18:00 (#1331)"
   ]
  },
  "pr_template": null,
