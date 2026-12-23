@@ -1,3 +1,5 @@
+import { requestIdHeaders } from "./request_id.ts";
+
 /**
  * B-05: fetch com AbortController e timeout uniforme para APIs externas.
  * Uso:
@@ -58,13 +60,19 @@ export const securityHeaders: Record<string, string> = {
 /**
  * Constrói cabeçalhos padrão para respostas JSON de edge functions.
  * Uso: return new Response(body, { headers: buildResponseHeaders(corsHeaders) })
+ *
+ * Com `requestId`, ecoa `x-request-id` na resposta (ver `_shared/request_id.ts`):
+ * o cliente que recebeu o erro consegue citar o id que aparece no log da edge.
+ * Parametro opcional — quem nao passa nada continua recebendo o mesmo conjunto.
  */
 export function buildResponseHeaders(
   extra: Record<string, string> = {},
+  requestId?: string,
 ): Record<string, string> {
   return {
     "Content-Type": "application/json; charset=utf-8",
     ...securityHeaders,
     ...extra,
+    ...(requestId ? requestIdHeaders(requestId) : {}),
   };
 }
