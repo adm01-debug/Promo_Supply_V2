@@ -3582,8 +3582,8 @@
   {
    "modulo": "integrations/supabase",
    "arquivos": 2,
-   "testes": 0,
-   "linhas": 12392,
+   "testes": 1,
+   "linhas": 12416,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3662,9 +3662,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 54,
+   "arquivos": 55,
    "testes": 0,
-   "linhas": 4434,
+   "linhas": 4479,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

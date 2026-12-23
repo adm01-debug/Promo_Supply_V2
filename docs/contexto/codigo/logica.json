@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 69,
+ "total": 70,
  "por_camada": {
   "integrations": 3,
-  "lib": 54,
+  "lib": 55,
   "python": 3,
   "schemas": 1,
   "services": 3,
@@ -258,10 +258,11 @@
    "arquivo": "src/integrations/supabase/client.ts",
    "camada": "integrations",
    "exports": [
+    "fetchComRequestId",
     "supabase"
    ],
    "export_default": null,
-   "linhas": 22,
+   "linhas": 46,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -323,7 +324,7 @@
     "services",
     "stores"
    ],
-   "coberto_por_testes": 8,
+   "coberto_por_testes": 9,
    "orfao": false
   },
   {
@@ -1101,7 +1102,7 @@
     "sanitizeContextDeep"
    ],
    "export_default": null,
-   "linhas": 217,
+   "linhas": 220,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -1433,6 +1434,32 @@
     "features/layout",
     "hooks",
     "pages/admin"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/requestId.ts",
+   "camada": "lib",
+   "exports": [
+    "REQUEST_ID_HEADER",
+    "getSessionId",
+    "nextRequestId"
+   ],
+   "export_default": null,
+   "linhas": 42,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "integrations/supabase",
+    "lib"
    ],
    "coberto_por_testes": 1,
    "orfao": false

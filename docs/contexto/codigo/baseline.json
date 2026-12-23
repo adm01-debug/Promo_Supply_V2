@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "40fffc922dc57bbae9c48043e6d1ecb66a20e88c",
+  "commit": "229be9bfe9c882b6ae684fd742b4d2bf52526bf1",
   "branch": "main",
-  "data_commit": "2026-12-23T17:37:41-03:00",
+  "data_commit": "2026-12-23T19:44:50-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "229be9b",
+    "data": "2026-12-23",
+    "assunto": "feat(obs): propagar x-request-id do front para as edges (#1365)"
+   },
    {
     "sha": "40fffc9",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "f5d4f3f",
     "data": "2026-12-22",
     "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1330)"
-   },
-   {
-    "sha": "26c13af",
-    "data": "2026-12-22",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1319)"
    }
   ],
-  "arquivos_mudados_7d": 579,
+  "arquivos_mudados_7d": 584,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 103
+    "mudancas": 107
    },
    {
     "pasta": "src/pages/admin",
@@ -270,10 +270,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/deploy.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 6
    },
@@ -296,6 +292,10 @@
    {
     "arquivo": "src/tests/spot/spotApi.test.ts",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2498,
-  "arquivos_codigo": 1507,
-  "linhas_codigo": 280216,
+  "arquivos_total": 2502,
+  "arquivos_codigo": 1511,
+  "linhas_codigo": 280476,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 182,
   "migrations": 560,
   "cron_jobs": 98,
-  "testes": 703,
+  "testes": 705,
   "workflows": 19,
   "scripts": 57,
   "docs_md": 120
@@ -455,12 +455,12 @@
    "linhas": 220
   },
   "src/integrations": {
-   "arquivos": 3,
-   "linhas": 12431
+   "arquivos": 4,
+   "linhas": 12516
   },
   "src/lib": {
-   "arquivos": 109,
-   "linhas": 10802
+   "arquivos": 110,
+   "linhas": 10847
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -499,8 +499,8 @@
    "linhas": 353
   },
   "supabase/functions": {
-   "arquivos": 208,
-   "linhas": 36152
+   "arquivos": 210,
+   "linhas": 36282
   },
   "tailwind.config.ts": {
    "arquivos": 1,

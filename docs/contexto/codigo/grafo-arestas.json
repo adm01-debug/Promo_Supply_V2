@@ -2681,6 +2681,7 @@
   ],
   "src/integrations/supabase/client.ts": [
    "src/integrations/supabase/types.ts",
+   "src/lib/requestId.ts",
    "src/lib/secureStorage.ts"
   ],
   "src/lib/creditoFornecedor.ts": [
@@ -2705,7 +2706,8 @@
   ],
   "src/lib/logger.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/featureFlags.ts"
+   "src/lib/featureFlags.ts",
+   "src/lib/requestId.ts"
   ],
   "src/lib/mfaSessao.ts": [
    "src/integrations/supabase/client.ts",
@@ -4549,11 +4551,15 @@
   "supabase/functions/_shared/contracts.ts": [
    "supabase/functions/_shared/actionUrl.ts"
   ],
+  "supabase/functions/_shared/http.ts": [
+   "supabase/functions/_shared/request_id.ts"
+  ],
   "supabase/functions/_shared/idempotency.ts": [
    "supabase/functions/_shared/security.ts"
   ],
   "supabase/functions/_shared/logger.ts": [
-   "supabase/functions/_shared/logLevel.ts"
+   "supabase/functions/_shared/logLevel.ts",
+   "supabase/functions/_shared/request_id.ts"
   ],
   "supabase/functions/_shared/notifications.ts": [
    "supabase/functions/_shared/actionUrl.ts",
@@ -4957,6 +4963,7 @@
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logLevel.ts",
    "supabase/functions/_shared/logger.ts",
+   "supabase/functions/_shared/request_id.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/_shared/validation.ts"
   ],

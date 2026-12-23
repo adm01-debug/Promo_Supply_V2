@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `40fffc922d` · branch `main` · 2026-12-23 21:31 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `229be9bfe9` · branch `main` · 2026-12-23 23:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2633,6 +2633,7 @@ _nenhum item encontrado_
 | `REFERENCE_STALE_TIME` | `5 * 60_000` | `src/lib/query-client.ts` |
 | `STATIC_STALE_TIME` | `30 * 60_000` | `src/lib/query-client.ts` |
 | `DEFAULT_GC_TIME` | `10 * 60_000` | `src/lib/query-client.ts` |
+| `REQUEST_ID_HEADER` | `'x-request-id'` | `src/lib/requestId.ts` |
 | `ERRO_ASSINATURA_RPC` | `"PGRST202"` | `src/lib/rpcEmpresaFilter.ts` |
 | `DB_VERSION` | `1` | `src/lib/secureStorage.ts` |
 | `DAY_MS` | `86_400_000` | `src/lib/sourcingAnalytics.ts` |
@@ -2749,6 +2750,8 @@ _nenhum item encontrado_
 | `ENC_LABEL` | `"enc"` | `supabase/functions/_shared/punchout_crypto.ts` |
 | `ENC_VERSION` | `"v1"` | `supabase/functions/_shared/punchout_crypto.ts` |
 | `KDF_ALGO` | `"aesgcm"` | `supabase/functions/_shared/punchout_crypto.ts` |
+| `REQUEST_ID_HEADER` | `"x-request-id"` | `supabase/functions/_shared/request_id.ts` |
+| `MAX_REQUEST_ID_LEN` | `200` | `supabase/functions/_shared/request_id.ts` |
 | `SPOT_QUOTA_RESERVE` | `2` | `supabase/functions/_shared/spot_api.ts` |
 | `SPOT_ORDERS_PAGE` | `100` | `supabase/functions/_shared/spot_api.ts` |
 | `CBOR_MAX_DEPTH` | `16` | `supabase/functions/_shared/webauthn_verify.ts` |
@@ -2846,10 +2849,7 @@ _nenhum item encontrado_
 | `CONCORRENCIA_SINGU` | `2` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `LOTE_ESCRITA` | `200` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `MAX_PAGINAS` | `20` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
-| `TENTATIVAS_SINGU` | `3` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
-| `LOTE_CONTATOS` | `100` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
-| `PAGINA_CONTATOS` | `500` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
-| … +20 linhas — lista completa em `context.json` | | |
+| … +23 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3624,7 +3624,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6505 testes em 581 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6517 testes em 583 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3886,6 +3886,7 @@ _nenhum item encontrado_
 | `src/pages/devolucoes/__tests__/DevolucaoRastreioSection.test.tsx` | 8 | DevolucaoRastreioSection · exibe NF, transportadora e rastreio gravados · mostra traco quando nada foi informado e orienta o preenchimento · nao oferece edicao antes da aprovacao … |
 | `src/pages/documentos/__tests__/conciliacaoFiscal.test.ts` | 8 | conciliacao de NF-e com pedido · nao casa a nota com pedido de outro fornecedor so porque o valor e igual · deixa sem vinculo quando o valor so existe em pedido de outro fornecedor · nao escolhe quando dois pedidos do mesmo fornecedor tem o mesmo valor … |
 | `src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts` | 8 | indicadoresDaLista — escopo declarado (QA J1-24) · total vem do servidor, nao do tamanho da pagina · pagina parcial declara o escopo do que foi somado na pagina · com tudo carregado nao ha escopo para declarar … |
+| `supabase/functions/_shared/request_id.test.ts` | 8 | propaga o x-request-id que veio do front · gera um id quando a chamada nao manda o header · gera um id novo quando o header vem vazio ou so com espaco · recusa id que sujaria a linha de log e gera um limpo … |
 | `supabase/functions/_shared/xbz_pedido_map.test.ts` | 8 | mapPedido: lê os nomes reais do consultaPedidos (80 campos) · mapPedido: campos de retirada vao para coluna propria · mapPedido: retirada agendada e pronto=true sobrevivem; ausente nao vira false · mapPedido:  … |
 | `supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts` | 8 | lerModoContrato: so aceita avisar e exigir; qualquer outra coisa e off · off: nada muda — corpo fora do contrato ainda entra (como antes da etapa) · avisar: entra, mas o defeito fica no log em vez de sumir · exigir: 422 com o motivo, e a caixa de entrada nao e tocada … |
 | `supabase/functions/escalate-solicitacao/recipients.test.ts` | 8 | gerencia: notifica admin e coordinator do tenant, sem vazar outro tenant · gerencia: o proprio autor da acao nao recebe a notificacao · comprador: usa o comprador do pedido quando existe · comprador: sem pedido cai nos buyers do tenant, ignorando outro tenant … |
@@ -3927,8 +3928,7 @@ _nenhum item encontrado_
 | `src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx` | 7 | Fornecedores - status da linha · mostra o status na lista · começa sem filtrar status, para não esconder linha que já aparecia · o menu oferece bloquear e marcar como pendente, não só desativar … |
 | `src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx` | 7 | GerarOrdem — congelamento fiscal (J10-17) · produto com NCM, IPI e codigo do fornecedor libera a emissao · consulta o PIM pela variante da solicitacao, nao so pelo produto · produto achado SEM NCM bloqueia a OC e diz o que falta … |
 | `src/pages/gerar-ordem/__tests__/condicaoPagamentoReal.test.ts` | 7 | rotuloCondicaoPagamento (QA J4-12) · usa a condicao da cotacao quando existe · sem condicao, diz que nao foi informada em vez de inventar uma · documentos que vao ao fornecedor nao cravam a condicao (QA J4-12) … |
-| `src/pages/historico/__tests__/historicoColors.test.ts` | 7 | COLORS · is an array · has 5 color entries · every entry is a non-empty string … |
-| … +281 linhas — lista completa em `context.json` | | |
+| … +283 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4276,4 +4276,4 @@ _nenhum item encontrado_
 | deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu. | `src/pages/cotacao/Cotacao.tsx` |
 | marcarEmAnalise ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
 | rejectCotacao ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
-| … +269 linhas — lista completa em `context.json` | |
+| … +270 linhas — lista completa em `context.json` | |

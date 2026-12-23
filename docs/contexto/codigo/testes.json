@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 703,
+ "total": 705,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 640
+  "unit": 642
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 512
+   "arquivos": 513
   },
   {
    "padrao": "outro",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 66
+   "arquivos": 67
   },
   {
    "padrao": "tests-e2e/",
@@ -2853,6 +2853,16 @@
    "casos": 10
   },
   {
+   "arquivo": "src/integrations/supabase/__tests__/clientRequestId.test.ts",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/lib/requestId.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/__tests__/categoriasCadastro.test.ts",
    "tipo": "unit",
    "linhas": 74,
@@ -5379,6 +5389,17 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/_shared/request_id.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "supabase/functions/_shared/http.ts",
+    "supabase/functions/_shared/logger.ts",
+    "supabase/functions/_shared/request_id.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/_shared/security.timing.test.ts",
    "tipo": "unit",
    "linhas": 97,
@@ -6238,7 +6259,7 @@
   "src/hooks/useXbzAuditoria.ts": 1,
   "src/hooks/useXbzIntegration.ts": 1,
   "src/i18n/config.ts": 1,
-  "src/integrations/supabase/client.ts": 8,
+  "src/integrations/supabase/client.ts": 9,
   "src/integrations/supabase/types.ts": 1,
   "src/lib/categoriasCadastro.ts": 1,
   "src/lib/clearFiltersShortcut.ts": 1,
@@ -6268,6 +6289,7 @@
   "src/lib/qualificacaoBloqueio.ts": 1,
   "src/lib/query-client.ts": 2,
   "src/lib/realtime.ts": 1,
+  "src/lib/requestId.ts": 1,
   "src/lib/routePrefetch.ts": 1,
   "src/lib/rpcEmpresaFilter.ts": 1,
   "src/lib/safeDisplay.ts": 1,
@@ -6428,8 +6450,9 @@
   "supabase/functions/_shared/external-bridge-allowlist.ts": 1,
   "supabase/functions/_shared/fuzzSeed.ts": 2,
   "supabase/functions/_shared/fuzzer.ts": 2,
+  "supabase/functions/_shared/http.ts": 1,
   "supabase/functions/_shared/logLevel.ts": 1,
-  "supabase/functions/_shared/logger.ts": 1,
+  "supabase/functions/_shared/logger.ts": 2,
   "supabase/functions/_shared/notifications.ts": 1,
   "supabase/functions/_shared/promo-tarefas/api.ts": 1,
   "supabase/functions/_shared/promo-tarefas/assinatura.ts": 11,
@@ -6443,6 +6466,7 @@
   "supabase/functions/_shared/promo-tarefas/http.ts": 1,
   "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
   "supabase/functions/_shared/punchout_crypto.ts": 1,
+  "supabase/functions/_shared/request_id.ts": 1,
   "supabase/functions/_shared/security.ts": 2,
   "supabase/functions/_shared/spot_api.ts": 1,
   "supabase/functions/_shared/validation.ts": 2,

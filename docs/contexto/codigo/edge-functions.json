@@ -70,6 +70,8 @@
   "supabase/functions/_shared/punchout_crypto.test.ts",
   "supabase/functions/_shared/punchout_crypto.ts",
   "supabase/functions/_shared/rate_limit.ts",
+  "supabase/functions/_shared/request_id.test.ts",
+  "supabase/functions/_shared/request_id.ts",
   "supabase/functions/_shared/retry.ts",
   "supabase/functions/_shared/security.timing.test.ts",
   "supabase/functions/_shared/security.ts",
@@ -1686,7 +1688,7 @@
    "nome": "telemetry",
    "entrada": "supabase/functions/telemetry/index.ts",
    "arquivos": 1,
-   "linhas": 110,
+   "linhas": 114,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1708,6 +1710,7 @@
     "http.ts",
     "logLevel.ts",
     "logger.ts",
+    "request_id.ts",
     "security.ts",
     "validation.ts"
    ],

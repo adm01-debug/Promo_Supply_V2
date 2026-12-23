@@ -18,14 +18,14 @@
    "src/components (9)"
   ],
   "servicos_logica": [
-   "src/lib (54)",
+   "src/lib (55)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (512)",
+   "co-localizado (__tests__) (513)",
    "outro (70)",
-   "co-localizado (*.test) (66)"
+   "co-localizado (*.test) (67)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(obs): propagar x-request-id do front para as edges (#1365)",
    "docs: corrigir numeros e afirmacoes que o codigo e o banco desmentem (#1358)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1352)",
    "fix(orcamentos): manter os centavos ao editar um orcamento (#1348)",
-   "fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)",
-   "fix(auth): liberar diretor e assistente para Aprovacoes (#1347)"
+   "fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)"
   ]
  },
  "pr_template": null,

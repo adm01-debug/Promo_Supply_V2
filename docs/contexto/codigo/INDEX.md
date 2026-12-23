@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `40fffc922dc57bbae9c48043e6d1ecb66a20e88c` (2026-12-23T17:37:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `229be9bfe9c882b6ae684fd742b4d2bf52526bf1` (2026-12-23T19:44:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1423), SQL (768), Markdown (120), JavaScript (81), Shell (29), JSON (27), YAML (21), CSS (6)
+- linguagens: TypeScript (1427), SQL (768), Markdown (120), JavaScript (81), Shell (29), JSON (27), YAML (21), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2498 |
-| arquivos_codigo | 1507 |
-| linhas_codigo | 280216 |
+| arquivos_total | 2502 |
+| arquivos_codigo | 1511 |
+| linhas_codigo | 280476 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 182 |
 | migrations | 560 |
 | cron_jobs | 98 |
-| testes | 703 |
+| testes | 705 |
 | workflows | 19 |
 | scripts | 57 |
 | docs_md | 120 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (28), src/components (1), src/routes (1)
 - componentes: src/components (229), src/pages (113), src/features (33)
 - hooks: src/hooks (80), src/features (17), src/components (9)
-- servicos_logica: src/lib (54), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (512), outro (70), co-localizado (*.test) (66)
+- servicos_logica: src/lib (55), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (513), outro (70), co-localizado (*.test) (67)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (21), scripts/types-sync (7), scripts/inventario (5)
@@ -83,7 +83,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | features/pedidos | 0 | 0 | 5 | 7 | 2 | 9 |
 | features/solicitacoes | 0 | 0 | 9 | 14 | 2 | 13 |
 | hooks | 0 | 0 | 85 | 94 | 8 | 75 |
-| lib | 0 | 0 | 54 | 84 | 10 | 62 |
+| lib | 0 | 0 | 55 | 84 | 10 | 62 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 13 | 14 | 39 | 20 | 14 | 42 |
 | pages/admin-telemetria | 1 | 1 | 3 | 3 | 2 | 3 |
@@ -460,6 +460,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `229be9b` feat(obs): propagar x-request-id do front para as edges (#1365)
 - 2026-12-23 `40fffc9` docs: corrigir numeros e afirmacoes que o codigo e o banco desmentem (#1358)
 - 2026-12-23 `16e8fa6` chore(db): sincronizar types.ts com o banco [auto] (#1352)
 - 2026-12-23 `2ec2bc0` fix(orcamentos): manter os centavos ao editar um orcamento (#1348)
@@ -474,7 +475,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `312c5d4` fix(compras): coleta externa recusada para produto com gravação (#1332)
 - 2026-12-22 `5cf6589` fix(db): resgata trigger de updated_at em stale_alert_tolerancia (#1338)
 - 2026-12-22 `ded8f0d` docs(convencoes): registra por que as duas edges de eventos ficam fora do lock do kit (#1337)
-- 2026-12-22 `dd7f4fb` chore(db): sincronizar types.ts com o banco [auto] (#1336)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
