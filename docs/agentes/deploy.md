@@ -37,8 +37,10 @@ Ler quando for confirmar um deploy, mexer em env var do front, domínio ou publi
   `supabase/functions/migrate-helper/` não existe em `HEAD` e `supabase_functions_ping` devolve **404** em
   produção (medido em 10/12/2026). `BLOCKED_FUNCTIONS=("migrate-helper")` continua no script de propósito,
   como guarda contra a função voltar por um visual edit e ser publicada sem ninguém notar.
-- **Há 46 pastas em `supabase/functions/` (44 com `index.ts`, `_shared/` e `tests/` sem) e 44 na lista do
-  script** — paridade total, medida em 10/12/2026 (`eventos-inbox`, receptor de `pagamento.efetuado` do Finance, RB-013, foi a última a entrar).
+- **A lista do script tem exatamente as pastas com `index.ts`** (`_shared/` e `tests/` ficam de fora).
+  Quantas são sai de `npm run contagens`, não de número escrito aqui; quem garante a paridade é
+  `scripts/ci/deploy-edge-no-jwt.unit.mjs`, que reprova no CI quando a lista diverge do repo ou do `config.toml`
+  (medido em 23/12/2026: a paridade estava de pé; `eventos-inbox`, receptor de `pagamento.efetuado` do Finance, RB-013, foi a última a entrar antes dessa medição).
   Rodar o script **não** publica tudo por si só se você passar `--only`; publique a função que você mexeu
   (ou deixe o workflow publicar no push) e diga na PR qual foi.
 - **`--no-verify-jwt` tem fonte única: `supabase/config.toml`.** Ele declara `verify_jwt = false` para `scim-v2`,

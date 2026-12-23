@@ -51,8 +51,8 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
 - Funcionalidade pronta = integrada ponta a ponta (rota em `src/routes/AppRoutes.tsx`, entrada na UI,
   hook/edge chamados, tabela com RLS, estados erro/loading/vazio, submit), sem mock, hardcode ou TODO. Pela
   metade não é pronto; não cabe na sessão → entregue o funcional e liste o que falta, em ordem, com arquivos.
-  Nunca deixe código morto ou feature "quase" sem dizer — o snapshot de 22/11 tem 160 tabelas em `public` e
-    código existir não prova fluxo em uso (`docs/agentes/regras-dominio.md`).
+  Nunca deixe código morto ou feature "quase" sem dizer — produção tem **174 tabelas** em `public`
+  (medido em 23/12/2026) e código existir não prova fluxo em uso (`docs/agentes/regras-dominio.md`).
 
 ## Comunicação
 - Resultado primeiro, só o que muda decisão do dono. Sem introdução, recapitulação, narração, hedging,
@@ -105,8 +105,10 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   `a1_guard_pedido_item_congelado` em produção e gravou a versão `20261203010000` em
   `supabase_migrations.schema_migrations`, com o check **`Supabase Preview` em `success`** no commit de merge
   (`2f9c052f`) e o `aplicar-migration-prod.yml` que eu havia despachado ainda **na fila** — logo não foi ele.
-  O ledger está em **paridade**: medido em 03/12/2026, **401 linhas** para os **401 arquivos** de `supabase/migrations/` na `main`
-  (`git ls-tree -r origin/main`), contra as 14 linhas para 336 arquivos medidas em 25/11/2026. A #448
+  O ledger **não está em paridade hoje**: medido em 23/12/2026, `supabase_migrations.schema_migrations` tem
+  **uma linha a menos** que os arquivos de `supabase/migrations/` na `main` (quantos são sai de
+  `npm run contagens`) — falta a versão `20261223130000`, divergência tratada na PR **#1351**, aberta.
+  Antes eram 14 linhas para 336 arquivos em 25/11/2026; a #448
   reconciliou e o App mantém, inclusive os merges de 03/12 (#663, #678, #690, #691): o merge é que aplica e grava.
   `aplicar-migration-prod.yml` (dispatch manual, 1 arquivo, transação única) continua existindo para rodar um
   arquivo fora do fluxo e **não grava no ledger**; prefira o merge, que grava. Não contorne nenhum dos dois com
