@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "312ce9a28195f5bda341dc555bfd923ca7b96cf8",
+  "commit": "6a30ea4dc3b5389edc89c480d8c9329d6526db8d",
   "branch": "main",
-  "data_commit": "2026-12-23T09:52:26-03:00",
+  "data_commit": "2026-12-23T12:53:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "6a30ea4",
+    "data": "2026-12-23",
+    "assunto": "fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)"
+   },
    {
     "sha": "312ce9a",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "2e16a3a",
     "data": "2026-12-21",
     "assunto": "fix(spot-api): para de reautenticar a cada ciclo e de derrubar a sessao (#1325)"
-   },
-   {
-    "sha": "1bcebd1",
-    "data": "2026-12-21",
-    "assunto": "feat(supply): adota o promo-tarefas no quadro Compras (E076) (#1316)"
    }
   ],
-  "arquivos_mudados_7d": 570,
+  "arquivos_mudados_7d": 575,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -206,15 +206,15 @@
     "mudancas": 16
    },
    {
-    "arquivo": "bun.lock",
-    "mudancas": 14
-   },
-   {
     "arquivo": "package-lock.json",
-    "mudancas": 14
+    "mudancas": 15
    },
    {
     "arquivo": "package.json",
+    "mudancas": 15
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 14
    },
    {
@@ -230,15 +230,15 @@
     "mudancas": 12
    },
    {
+    "arquivo": "supabase/migrations/ledger.json",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
     "mudancas": 10
    },
    {
     "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/migrations/ledger.json",
     "mudancas": 10
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/tests/spot/spotApi.test.ts",
     "mudancas": 6
    },
    {
-    "arquivo": "supabase/functions/eventos-inbox/index.ts",
+    "arquivo": "supabase/config.toml",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2490,
+  "arquivos_total": 2498,
   "arquivos_codigo": 1507,
-  "linhas_codigo": 280139,
+  "linhas_codigo": 280166,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -325,9 +325,9 @@
   "componentes": 378,
   "hooks": 115,
   "edge_functions": 50,
-  "tabelas": 180,
-  "migrations": 556,
-  "cron_jobs": 97,
+  "tabelas": 182,
+  "migrations": 560,
+  "cron_jobs": 98,
   "testes": 703,
   "workflows": 19,
   "scripts": 57,
@@ -492,7 +492,7 @@
   },
   "src/tests": {
    "arquivos": 12,
-   "linhas": 1506
+   "linhas": 1517
   },
   "src/types": {
    "arquivos": 3,
@@ -500,7 +500,7 @@
   },
   "supabase/functions": {
    "arquivos": 208,
-   "linhas": 36136
+   "linhas": 36152
   },
   "tailwind.config.ts": {
    "arquivos": 1,

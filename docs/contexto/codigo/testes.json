@@ -5143,11 +5143,11 @@
   {
    "arquivo": "src/tests/spot/spotApi.test.ts",
    "tipo": "unit",
-   "linhas": 389,
+   "linhas": 400,
    "testa": [
     "supabase/functions/_shared/spot_api.ts"
    ],
-   "casos": 48
+   "casos": 49
   },
   {
    "arquivo": "src/tests/workflowEngineAcoesDoContrato.test.ts",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `312ce9a28195f5bda341dc555bfd923ca7b96cf8` (2026-12-23T09:52:26-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6a30ea4dc3b5389edc89c480d8c9329d6526db8d` (2026-12-23T12:53:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1423), SQL (760), Markdown (120), JavaScript (81), Shell (29), JSON (27), YAML (21), CSS (6)
+- linguagens: TypeScript (1423), SQL (768), Markdown (120), JavaScript (81), Shell (29), JSON (27), YAML (21), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2490 |
+| arquivos_total | 2498 |
 | arquivos_codigo | 1507 |
-| linhas_codigo | 280139 |
+| linhas_codigo | 280166 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -45,9 +45,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 378 |
 | hooks | 115 |
 | edge_functions | 50 |
-| tabelas | 180 |
-| migrations | 556 |
-| cron_jobs | 97 |
+| tabelas | 182 |
+| migrations | 560 |
+| cron_jobs | 98 |
 | testes | 703 |
 | workflows | 19 |
 | scripts | 57 |
@@ -63,7 +63,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - migrations: supabase/migrations
 - scripts: scripts/ci (21), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
-- nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (88%)"}
+- nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -271,6 +271,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `cotacao-followup-check` 0 12 * * * → edge check-cotacao-followup (20261121153000_religa_crons_negocio_vault.sql)
 - `cron-watchdog` */5 * * * * (20260711183343_43dc2b31-4f1c-4e2d-bea9-1da967fe29e5.sql)
 - `cron-watchdog-15min` */15 * * * * (20261122130000_corrige_cron_watchdog_nomes_mortos.sql)
+- `edge-sync-check-respostas` */5 * * * * (20261223150000_invoke_edge_function_reporta_erro_http.sql)
 - `ensure-audit-logs-next-partition` 0 4 25 * * (20260712223300_6f689f47-2c15-468b-b667-679e47facc11.sql)
 - `ensure-telemetry-logs-next-partition` 0 4 25 * * (20260712222930_cd4547af-7aac-44d8-8ac2-48991a40dfbf.sql)
 - `eventos-despachante-1min` * * * * * → edge eventos-despachante (20261215120000_outbox_do_kit_e_despachante.sql)
@@ -371,15 +372,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
 - src/integrations/supabase/types.ts (16)
+- package-lock.json (15)
+- package.json (15)
 - bun.lock (14)
-- package-lock.json (14)
-- package.json (14)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
+- supabase/migrations/ledger.json (11)
 - docs/agentes/catalogo-e-fornecedores.md (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
-- supabase/migrations/ledger.json (10)
 - deploy_edge_functions_promo_supply.sh (9)
 - docs/ci/README.md (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
@@ -459,6 +460,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `6a30ea4` fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)
 - 2026-12-23 `312ce9a` fix(auth): liberar diretor e assistente para Aprovacoes (#1347)
 - 2026-12-23 `a55d886` docs(design): auditoria visual do sistema e plano de refinamento em 150 etapas (#1345)
 - 2026-12-22 `b3e41c2` chore(db): sincronizar types.ts com o banco [auto] (#1342)
@@ -473,7 +475,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `22bdaa9` feat(integracoes): kit de eventos 0.11.0 -> 0.19.30 e migration de adocao (#1335)
 - 2026-12-22 `e817e21` chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates (#1301)
 - 2026-12-22 `be619af` chore(deps-dev): bump the desenvolvimento group across 1 directory with 9 updates (#1326)
-- 2026-12-22 `0e3aefb` chore(deps): bump @hookform/resolvers from 3.10.0 to 7.0.22 (#1304)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

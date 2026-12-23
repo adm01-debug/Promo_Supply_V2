@@ -44,7 +44,7 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (96%)",
   "edge_functions": "kebab-case (98%)",
-  "tabelas": "snake_case (88%)"
+  "tabelas": "snake_case (87%)"
  },
  "barrels_index": 5,
  "extensao_componentes": [
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)",
    "fix(auth): liberar diretor e assistente para Aprovacoes (#1347)",
    "docs(design): auditoria visual do sistema e plano de refinamento em 150 etapas (#1345)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1342)",
-   "fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)",
-   "feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)"
+   "fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)"
   ]
  },
  "pr_template": null,

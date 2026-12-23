@@ -1503,7 +1503,7 @@
    "nome": "spot-api",
    "entrada": "supabase/functions/spot-api/index.ts",
    "arquivos": 1,
-   "linhas": 621,
+   "linhas": 637,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

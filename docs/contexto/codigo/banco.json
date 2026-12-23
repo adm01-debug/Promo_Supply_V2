@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 556,
+ "migrations": 560,
  "seeds": [],
  "avisos": [
-  "91 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "92 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -240,6 +240,7 @@
   "cron_intervalo_minutos",
   "cron_watchdog",
   "current_tenant_id",
+  "edge_sync_check_respostas",
   "enforce_audit_integrity",
   "ensure_single_default_filter",
   "evento_inbox_ao_receber",
@@ -1777,6 +1778,11 @@
    "nome": "cron-watchdog-15min",
    "agenda": "*/15 * * * *",
    "migration": "20261122130000_corrige_cron_watchdog_nomes_mortos.sql"
+  },
+  {
+   "nome": "edge-sync-check-respostas",
+   "agenda": "*/5 * * * *",
+   "migration": "20261223150000_invoke_edge_function_reporta_erro_http.sql"
   },
   {
    "nome": "ensure-audit-logs-next-partition",
@@ -7223,6 +7229,25 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "cron.job_run_details": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "idx_cron_job_run_details_jobid_start",
+     "colunas": "jobid, start_time desc",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": null,
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
   "cron_heartbeats": {
    "colunas": {
     "error_count": {
@@ -8549,6 +8574,80 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "edge_function_calls": {
+   "colunas": {
+    "checked_at": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fired_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "function_name": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "outcome": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "request_id": {
+     "tipo": "bigint",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "status_code": {
+     "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "edge_function_calls_admin_le",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_edge_function_calls_funcao_fired",
+     "colunas": "function_name, fired_at desc",
+     "unico": false
+    },
+    {
+     "nome": "idx_edge_function_calls_pendentes",
+     "colunas": "function_name, fired_at desc",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20261223150000_invoke_edge_function_reporta_erro_http.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "erp_connections": {
    "colunas": {
