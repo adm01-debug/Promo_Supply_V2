@@ -8643,6 +8643,18 @@
    ],
    "fks": [],
    "criada_em": "20261223150000_invoke_edge_function_reporta_erro_http.sql",
+   "colunas_types": {
+    "checked_at": "string | null",
+    "fired_at": "string",
+    "function_name": "string",
+    "outcome": "string | null",
+    "request_id": "number",
+    "status_code": "number | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],

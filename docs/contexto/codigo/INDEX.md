@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2ec2bc09e5daeaf0b10ad1373e9211e16cdda7f7` (2026-12-23T12:54:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `16e8fa6af545eeb6fc9baeeec9d87d23c2742a51` (2026-12-23T15:37:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2498 |
 | arquivos_codigo | 1507 |
-| linhas_codigo | 280184 |
+| linhas_codigo | 280216 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -370,8 +370,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/pendencias/_indice.md (45)
-- src/integrations/supabase/types.ts (16)
+- docs/pendencias/_indice.md (44)
+- src/integrations/supabase/types.ts (17)
 - package-lock.json (15)
 - package.json (15)
 - bun.lock (14)
@@ -460,6 +460,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `16e8fa6` chore(db): sincronizar types.ts com o banco [auto] (#1352)
 - 2026-12-23 `2ec2bc0` fix(orcamentos): manter os centavos ao editar um orcamento (#1348)
 - 2026-12-23 `6a30ea4` fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)
 - 2026-12-23 `312ce9a` fix(auth): liberar diretor e assistente para Aprovacoes (#1347)
@@ -474,7 +475,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `ded8f0d` docs(convencoes): registra por que as duas edges de eventos ficam fora do lock do kit (#1337)
 - 2026-12-22 `dd7f4fb` chore(db): sincronizar types.ts com o banco [auto] (#1336)
 - 2026-12-22 `22bdaa9` feat(integracoes): kit de eventos 0.11.0 -> 0.19.30 e migration de adocao (#1335)
-- 2026-12-22 `e817e21` chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates (#1301)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

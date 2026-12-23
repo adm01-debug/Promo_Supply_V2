@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2ec2bc09e5` · branch `main` · 2026-12-23 16:48 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `16e8fa6af5` · branch `main` · 2026-12-23 18:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -705,7 +705,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `account_lockouts` | `lockout_count` | default 0 |
 | `account_lockouts` | `created_at` | default now() |
 | `account_lockouts` | `updated_at` | default now() |
-| … +1356 linhas — lista completa em `context.json` | | |
+| … +1359 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 

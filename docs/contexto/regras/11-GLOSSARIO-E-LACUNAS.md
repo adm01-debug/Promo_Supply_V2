@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2ec2bc09e5` · branch `main` · 2026-12-23 16:48 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `16e8fa6af5` · branch `main` · 2026-12-23 18:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -65,6 +65,7 @@
 | `dependency_health_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `devolucao_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `devolucoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 24 colunas | migration |
+| `edge_function_calls` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | types.ts |
 | `entity_versions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `erp_connections` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `erp_field_mappings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -306,8 +307,7 @@
 | `CacheFreshness` (TS) | fresh \| stale \| missing |  | `src/pages/catalogo-spot/useSpotCatalog.ts` |
 | `FiltroResultadoLog` (TS) | todos \| sucesso \| erro |  | `src/pages/catalogo-xbz/xbzAuditoria.ts` |
 | `FiltroPagamentoEspelho` (TS) | todos \| pago \| pendente |  | `src/pages/catalogo-xbz/xbzEspelho.ts` |
-| `PagamentoStatus` (TS) | pago \| pendente \| desconhecido |  | `src/pages/catalogo-xbz/xbzHelpers.ts` |
-| … +43 linhas — lista completa em `context.json` | | | |
+| … +44 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -544,7 +544,7 @@
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 198/219 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 199/220 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2ec2bc09e5daeaf0b10ad1373e9211e16cdda7f7",
+  "sha": "16e8fa6af545eeb6fc9baeeec9d87d23c2742a51",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-23 16:48 UTC",
+  "generated_at": "2026-12-23 18:53 UTC",
   "files_total": 2499,
   "code_files": 2276,
-  "code_lines": 376312,
+  "code_lines": 376344,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "68140aea8291a615",
+ "facts_hash": "028f45b45b44b744",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -18482,6 +18482,56 @@
     "comment": "",
     "origin": "types.ts"
    },
+   "edge_function_calls": {
+    "columns": [
+     {
+      "name": "checked_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "fired_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "function_name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "outcome",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "request_id",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "status_code",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "geo_access_logs": {
     "columns": [
      {
@@ -29141,6 +29191,17 @@
     "tables": []
    },
    "cron_intervalo_minutos": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "edge_sync_check_respostas": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -52390,7 +52451,7 @@
   {
    "module": "src/integrations",
    "files": 3,
-   "lines": 12399,
+   "lines": 12431,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -57848,6 +57909,7 @@
    "contratos_produzidos",
    "cron_watchdog_seen",
    "delegacoes",
+   "edge_function_calls",
    "entity_versions",
    "erp_field_mappings",
    "etapas",
@@ -73458,6 +73520,21 @@
    {
     "table": "blocked_countries",
     "column": "is_active",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "edge_function_calls",
+    "column": "fired_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "edge_function_calls",
+    "column": "function_name",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "edge_function_calls",
+    "column": "request_id",
     "rule": "obrigatório"
    },
    {
@@ -122485,6 +122562,17 @@
     "raises": [],
     "tables": []
    },
+   "edge_sync_check_respostas": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "eventos_despachante_autorizado": {
     "args": "",
     "returns": "?",
@@ -127295,6 +127383,13 @@
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app",
      "authenticated: public.tenant_in_my_group(tenant_id)"
     ]
+   },
+   "edge_function_calls": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "entity_versions": {
     "rls": "enabled",
@@ -141730,6 +141825,7 @@
    "travas": [],
    "mistas": [],
    "blocked_countries": [],
+   "edge_function_calls": [],
    "geo_access_logs": [
     "created_at"
    ],
@@ -143515,7 +143611,7 @@
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "198/219 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
+   "199/220 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -165190,7 +165286,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12338,
+   "lines": 12370,
    "exports": [
     "type Json",
     "type Database",
@@ -192978,10 +193074,19 @@
   }
  },
  "git": {
-  "sha": "2ec2bc09e5daeaf0b10ad1373e9211e16cdda7f7",
+  "sha": "16e8fa6af545eeb6fc9baeeec9d87d23c2742a51",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "16e8fa6",
+    "date": "2026-12-23",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1352)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "2ec2bc0",
     "date": "2026-12-23",
@@ -193573,16 +193678,6 @@
      "supabase/migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
      "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql"
     ]
-   },
-   {
-    "sha": "3d2220c",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(db): scan_stale_statistics usa ROUND + %s no format() e para de derrubar o health scan (#1320)",
-    "files": [
-     "supabase/migrations/20261221200000_fix_scan_stale_statistics_format.sql",
-     "supabase/rollbacks/20261221200000_revert_fix_scan_stale_statistics_format.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -193591,16 +193686,16 @@
     11
    ],
    [
+    "src/integrations/supabase/types.ts",
+    6
+   ],
+   [
     "package-lock.json",
     6
    ],
    [
     "package.json",
     6
-   ],
-   [
-    "src/integrations/supabase/types.ts",
-    5
    ],
    [
     "bun.lock",
