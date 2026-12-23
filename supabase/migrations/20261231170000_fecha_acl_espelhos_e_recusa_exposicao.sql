@@ -337,6 +337,18 @@ as $$
            -- devolve o prazo ja cadastrado do fornecedor (nenhum dado de outro dono).
            when e.proname in ('prazo_reclamacao')
                 then 'ok - devolve cadastro publico de prazo'
+           -- calculo puro de prazo em hora util (feriado fixo + fim de semana).
+           -- Nao le tabela: o corpo so usa literais e o fuso de Sao Paulo.
+           when e.proname in ('tarefas_prazo_horas_uteis')
+                then 'ok - pura, sem acesso a dados'
+           -- gerador de numero sequencial. A superficie de injecao esta fechada no
+           -- corpo: prefixo com regex (^[a-z_][a-z0-9_]*$) e formato %I no EXECUTE.
+           -- Os 3 chamadores do front (NovaSolicitacaoModal.tsx:336,
+           -- pedidoComplementar.ts:187, usePedidos.ts:213) usam prefixo e tabela
+           -- fixos no codigo. Risco residual: leitura de contagem de outra tabela
+           -- publica por quem tem sessao - metadado de sequencia, nao dado de negocio.
+           when e.proname in ('generate_sequential_number')
+                then 'ok - gerador com prefixo sanitizado'
            else 'REVISAR - exposta e sem checagem'
          end                                                                     as veredito
     from expostas e
