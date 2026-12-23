@@ -2659,6 +2659,34 @@ export type Database = {
           },
         ]
       }
+      edge_function_calls: {
+        Row: {
+          checked_at: string | null
+          fired_at: string
+          function_name: string
+          outcome: string | null
+          request_id: number
+          status_code: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string | null
+          fired_at?: string
+          function_name: string
+          outcome?: string | null
+          request_id: number
+          status_code?: number | null
+        }
+        Update: {
+          checked_at?: string | null
+          fired_at?: string
+          function_name?: string
+          outcome?: string | null
+          request_id?: number
+          status_code?: number | null
+        }
+        Relationships: []
+      }
       erp_connections: {
         Row: {
           auth_type: string
@@ -10910,6 +10938,10 @@ export type Database = {
       cron_intervalo_minutos: { Args: { p_schedule: string }; Returns: number }
       cron_watchdog: { Args: Record<PropertyKey, never>; Returns: undefined }
       current_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
+      edge_sync_check_respostas: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       evento_inbox_processar: {
         Args: { p_evento_id: string; p_processar?: string }
         Returns: Json
