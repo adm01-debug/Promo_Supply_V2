@@ -303,12 +303,40 @@ as $$
            when e.checa then 'ok - checa papel'
            -- funcoes de LOGIN: precisam rodar antes de haver sessao; o corpo valida
            -- o vinculo (auth.email() = email alvo ou service_role).
+           --   is_account_locked / get_email_lockout_status -> useAccountLockout.ts:59,95
+           --     e Auth.tsx:210 (a tela precisa saber do bloqueio ANTES do login).
            when e.proname in ('check_login_access', 'log_login_attempt', 'record_failed_login',
-                              'get_public_settings', 'track_visitor', 'record_analytics_event')
+                              'get_public_settings', 'track_visitor', 'record_analytics_event',
+                              'is_account_locked', 'get_email_lockout_status')
                 then 'ok - fluxo de login/publico'
            -- diagnostico read-only que o runbook do admin manda rodar.
            when e.proname like '%_listar' or e.proname like 'scan_%'
                 then 'ok - diagnostico read-only'
+           -- barramento de eventos: o grant a authenticated e DELIBERADO
+           -- (20261227090000_promo_eventos_01930.sql:309-315). O kit roda dentro de
+           -- funcoes security definer disparadas pelo app (trigger
+           -- a2_publica_compra_emitida em pedidos); sem o EXECUTE o caminho inteiro
+           -- morre em permission denied. Escrever na outbox continua so por aqui: a
+           -- tabela nao tem GRANT para o app. Medido em producao: 8 chamadores,
+           -- todos security definer, 0 chamadas diretas do front.
+           when e.proname in ('eventos_publicar')
+                then 'ok - infra com grant deliberado'
+           -- helpers que delegam a checagem por dentro, medida no corpo de producao:
+           --   tarefas_pode_na_tarefa/no_anexo/ver_quadro -> chamam tarefas_pode()
+           --   guard_solicitacao_exige_orcamento        -> chama tarefas_pode()
+           --   _pode_* (prefixo)                        -> helper de permissao
+           when e.proname like 'tarefas_pode%'
+             or e.proname like 'guard\_%'
+             or e.proname like '\_pode\_%'
+                then 'ok - delega a tarefas_pode/guard'
+           -- funcoes PURAS (sem acesso a tabela): calculam sobre os parametros.
+           --   tarefas_eh_dia_util, tarefas_horas_uteis_entre -> calendario
+           --   fx_convert  -> cotacao ja gravada (CambioCotacoes.tsx:138)
+           when e.proname in ('tarefas_eh_dia_util', 'tarefas_horas_uteis_entre', 'fx_convert')
+                then 'ok - pura, sem acesso a dados'
+           -- devolve o prazo ja cadastrado do fornecedor (nenhum dado de outro dono).
+           when e.proname in ('prazo_reclamacao')
+                then 'ok - devolve cadastro publico de prazo'
            else 'REVISAR - exposta e sem checagem'
          end                                                                     as veredito
     from expostas e
