@@ -2242,6 +2242,10 @@
     {
       "arquivo": "20261230120000_r17_prazo_fim_do_expediente.sql",
       "sha256": "4bd1a550d663f992ec1732aad0c08852afd8c2920d9a8ad5a043b44413fcd9bf"
+    },
+    {
+      "arquivo": "20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+      "sha256": "b1804bc14668b262d30b671ad169f0641826f7257093f5656f0849872ae4150b"
     }
   ]
 }
