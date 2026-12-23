@@ -2212,6 +2212,10 @@
       "sha256": "0d6612eb3123b1beecb00abb5f3729c035701150c3d447a512f05d3ef2419db7"
     },
     {
+      "arquivo": "20261223140000_health_scans_fecham_alerta_quando_voltam_a_passar.sql",
+      "sha256": "3b4ee001b838be64e043bf67e87f2cc5ba16256ccfb3e9872235eccb69ea2136"
+    },
+    {
       "arquivo": "20261227090000_promo_eventos_01930.sql",
       "sha256": "ddcd05950fc8dbc14ccefc55adc7c62a7c42c2e8f8963dd85a502b2b61997859"
     },
