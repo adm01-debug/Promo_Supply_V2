@@ -96,3 +96,25 @@ singu   | compra.emitida                                    | FALSE
 `eventos_publicar` registra `sem_destino` e o evento nao e entregue. Reativar
 exige que o receptor (`/functions/v1/eventos-inbox` de cada um) responda - e
 pendencia daqueles repositorios, nao deste.
+## 5. O arquivo-modelo do kit foi provado isoladamente
+
+`supabase/promo-tarefas/promo_eventos_modelo.sql` é o que outro sistema copy-pastea
+para entrar no barramento. Ele foi aplicado **sozinho** (sem nenhuma migration) em
+PostgreSQL 16 descartável e provado de ponta a ponta:
+
+| cenário | resultado |
+|---|---|
+| aplicação do arquivo inteiro num banco vazio | OK — 7 tabelas, 14 funções, 0 erro |
+| `eventos_destino_salvar` com segredo fora do padrão `PROMO_EVENTOS_*` | recusa `segredo_env_invalido` |
+| publicação com destino ativo | 1 linha na outbox + 1 entrega para `singu` |
+| mesma `chave_unica` 2x | 1 linha (mesmo UUID devolvido) |
+| `eventos_receber` 2x com o mesmo `evento_id` | `true` depois `false`, inbox com 1 linha |
+| publicação de tipo sem destino | `sem_destino_ativo`, 1 linha em `evento_publicacao_falha` |
+| destino criado depois + `eventos_republicar_sem_destino()` | 11 pendências republicadas, falhas abertas = 0 |
+| `evento_fila_saude` | uma linha por destino ativo, sem pendência |
+
+> Nota: a migration `20261222120000_promo_tarefas_supply_compras.sql` **não** fecha
+> sozinha (falta `versao`/`dados`/`ids` em `evento_publicacao_falha` e o índice
+> `outbox_tipo_chave_idx`), mas ela foi **superada** pela
+> `20261227090000_promo_eventos_01930.sql`, que traz tudo. O arquivo-modelo está
+> correto e é a referência a ser seguida.
