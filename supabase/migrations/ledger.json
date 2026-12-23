@@ -2204,6 +2204,10 @@
       "sha256": "9b69e97f1c759854a24b7dbf1dba378087ed515d309560a56272741263839ada"
     },
     {
+      "arquivo": "20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
+      "sha256": "c792f05ea55ed3722710f11d243ab91a52dd9aa2359379793cb14771019f5661"
+    },
+    {
       "arquivo": "20261227090000_promo_eventos_01930.sql",
       "sha256": "ddcd05950fc8dbc14ccefc55adc7c62a7c42c2e8f8963dd85a502b2b61997859"
     },
