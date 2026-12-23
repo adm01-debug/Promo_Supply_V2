@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 18:23 UTC
+
+- **functions** alterado (1): `public.run_all_health_scans()`
+- **migrations** adicionado (1): `20261223140000_health_scans_fecham_alerta_quando_voltam_a_passar`
+
 ## 2026-12-23 17:31 UTC
 
 - **colunas** adicionado (6): `public.edge_function_calls.checked_at`, `public.edge_function_calls.fired_at`, `public.edge_function_calls.function_name`, `public.edge_function_calls.outcome`, `public.edge_function_calls.request_id`, `public.edge_function_calls.status_code`

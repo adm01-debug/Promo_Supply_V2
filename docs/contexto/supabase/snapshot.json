@@ -50631,7 +50631,7 @@
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "8ddecba36e864554",
+        "definition_sha": "70ce5d621e869cef",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -72723,6 +72723,11 @@
         "statements": 6,
         "statements_sha": "e0d8d1d2013611ee",
         "version": "20261223120000"
+      },
+      {
+        "name": "health_scans_fecham_alerta_quando_voltam_a_passar",
+        "statements": null,
+        "version": "20261223140000"
       },
       {
         "name": "invoke_edge_function_reporta_erro_http",
