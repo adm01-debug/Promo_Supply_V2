@@ -53,7 +53,8 @@ const Orcamentos = () => {
       departamento: b.departamento || '',
       ano: b.ano ? String(b.ano) : String(new Date().getFullYear()),
       mes: b.mes ? String(b.mes) : '',
-      valor_total: String(Number(b.valor_total) || 0),
+      // O salvar le a virgula como decimal e descarta o ponto: com "1234.56" gravaria 123456.
+      valor_total: String(Number(b.valor_total) || 0).replace('.', ','),
     });
 
   const salvarEdicao = () => {
