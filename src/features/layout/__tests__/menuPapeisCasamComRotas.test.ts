@@ -87,7 +87,7 @@ describe("QA-016/017 — menu e rota exigem o mesmo papel", () => {
   });
 
   it("Aprovacoes e Auditoria deixam de aparecer para comprador", () => {
-    expect(PAPEIS_POR_HREF["/aprovacoes"]).toEqual(["admin", "coordinator", "finance"]);
+    expect(PAPEIS_POR_HREF["/aprovacoes"]).toEqual(["admin", "coordinator", "finance", "diretor", "assistente"]);
     expect(PAPEIS_POR_HREF["/auditoria"]).toEqual(["admin"]);
     expect(PAPEIS_POR_HREF["/aprovacoes"]).not.toContain("buyer");
     expect(PAPEIS_POR_HREF["/auditoria"]).not.toContain("buyer");
