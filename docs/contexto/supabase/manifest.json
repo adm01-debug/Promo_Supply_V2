@@ -1,0 +1,13 @@
+{
+  "carried": [],
+  "entrada": "README.md",
+  "erros": [
+    {
+      "error": "HTTP 400 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
+      "section": "api.custom_hostname"
+    }
+  ],
+  "gerado_em": "2026-12-23T00:31:40Z",
+  "gerador": "scripts/supabase_snapshot/snapshot.py",
+  "produtor": "supabase-snapshot"
+}

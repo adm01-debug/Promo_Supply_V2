@@ -1,0 +1,100 @@
+# public.organizations
+
+| propriedade | valor |
+|---|---|
+| tipo | table |
+| owner | postgres |
+| RLS habilitado | sim |
+| RLS forçado (owner) | não |
+| policies | 1 |
+| realtime (publication) | não |
+| replica identity | default |
+| vem de extensão | não |
+
+
+## Colunas
+
+| # | coluna | tipo | nullable | default | identity/generated | comentário |
+|---|---|---|---|---|---|---|
+| 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
+| 2 | `name` | `text` | não |  |  |  |
+| 3 | `slug` | `text` | não |  |  |  |
+| 4 | `logo_url` | `text` | sim |  |  |  |
+| 5 | `settings` | `jsonb` | sim | `'{}'::jsonb` |  |  |
+| 6 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
+| 7 | `updated_at` | `timestamp with time zone` | sim | `now()` |  |  |
+| 8 | `cnpj_matriz` | `text` | sim |  |  |  |
+| 9 | `razao_social` | `text` | sim |  |  |  |
+
+
+## Constraints
+
+| nome | tipo | definição | on delete | on update | validada |
+|---|---|---|---|---|---|
+| organizations_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| organizations_slug_key | UNIQUE | `UNIQUE (slug)` |  |  | sim |
+
+
+## Referenciada por (FKs de outras tabelas)
+
+| tabela | constraint | colunas | on delete |
+|---|---|---|---|
+| public.approval_delegations | approval_delegations_organization_id_fkey | organization_id | RESTRICT |
+| public.approval_rules | approval_rules_organization_id_fkey | organization_id | RESTRICT |
+| public.approval_steps | approval_steps_organization_id_fkey | organization_id | RESTRICT |
+| public.approval_workflows | approval_workflows_organization_id_fkey | organization_id | RESTRICT |
+| public.audit_logs | audit_logs_organization_id_fkey | organization_id | RESTRICT |
+| public.categorias | categorias_organization_id_fkey | organization_id | RESTRICT |
+| public.category_strategies | category_strategies_organization_id_fkey | organization_id | RESTRICT |
+| public.contracts | contracts_organization_id_fkey | organization_id | RESTRICT |
+| public.cotacoes | cotacoes_organization_id_fkey | organization_id | RESTRICT |
+| public.dashboard_filter_favorites | dashboard_filter_favorites_organization_id_fkey | organization_id | RESTRICT |
+| public.department_budgets | department_budgets_organization_id_fkey | organization_id | RESTRICT |
+| public.fiscal_documents | fiscal_documents_organization_id_fkey | organization_id | RESTRICT |
+| public.fornecedores | fornecedores_organization_id_fkey | organization_id | RESTRICT |
+| public.licitacoes | licitacoes_organization_id_fkey | organization_id | RESTRICT |
+| public.pagamentos | pagamentos_organization_id_fkey | organization_id | RESTRICT |
+| public.pedidos | pedidos_organization_id_fkey | organization_id | RESTRICT |
+| public.produto_personalizacoes | produto_personalizacoes_organization_id_fkey | organization_id | RESTRICT |
+| public.produtos | produtos_organization_id_fkey | organization_id | RESTRICT |
+| public.profiles | profiles_current_organization_id_fkey | current_organization_id | RESTRICT |
+| public.solicitacoes | solicitacoes_organization_id_fkey | organization_id | RESTRICT |
+| public.sourcing_events | sourcing_events_organization_id_fkey | organization_id | RESTRICT |
+| public.tenants | tenants_organization_id_fkey | organization_id | SET NULL |
+| public.user_organizations | user_organizations_organization_id_fkey | organization_id | CASCADE |
+
+
+## Índices
+
+| nome | método | colunas | único | válido | predicado | definição |
+|---|---|---|---|---|---|---|
+| organizations_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX organizations_pkey ON public.organizations USING btree (id)` |
+| organizations_slug_key | btree | slug | sim | sim |  | `CREATE UNIQUE INDEX organizations_slug_key ON public.organizations USING btree (slug)` |
+
+
+## Policies (RLS)
+
+### `Users can see their organizations`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | public |
+| USING | `((id = get_user_grupo_id()) OR (id IN ( SELECT uo.organization_id    FROM user_organizations uo   WHERE (uo.user_id = ( SELECT auth.uid() AS uid)))))` |
+| WITH CHECK |  |
+
+
+## Triggers
+
+| nome | timing | eventos | nível | status | função |
+|---|---|---|---|---|---|
+| trg_organizations_set_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+
+
+## Grants
+
+| role | privilégios |
+|---|---|
+| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
