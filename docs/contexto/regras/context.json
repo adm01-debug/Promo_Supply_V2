@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a55d886d5117bb525b6489e49067f3cb869874b3",
+  "sha": "312ce9a28195f5bda341dc555bfd923ca7b96cf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-23 05:12 UTC",
+  "generated_at": "2026-12-23 12:55 UTC",
   "files_total": 2491,
   "code_files": 2268,
   "code_lines": 375324,
@@ -192706,10 +192706,20 @@
   }
  },
  "git": {
-  "sha": "a55d886d5117bb525b6489e49067f3cb869874b3",
+  "sha": "312ce9a28195f5bda341dc555bfd923ca7b96cf8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "312ce9a",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(auth): liberar diretor e assistente para Aprovacoes (#1347)",
+    "files": [
+     "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
+     "src/routes/papeisPorRota.ts"
+    ]
+   },
    {
     "sha": "a55d886",
     "date": "2026-12-23",
@@ -193311,13 +193321,6 @@
      "supabase/functions/sincronizar-produtos-gifts/index.ts",
      "supabase/functions/system-simulation/index.ts"
     ]
-   },
-   {
-    "sha": "2c31de2",
-    "date": "2026-12-21",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1310)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -193358,6 +193361,10 @@
     3
    ],
    [
+    "src/routes/papeisPorRota.ts",
+    2
+   ],
+   [
     "src/routes/AppRoutes.tsx",
     2
    ],
@@ -193395,10 +193402,6 @@
    ],
    [
     "supabase/tests/sql/e076_tarefas_compras.stub.sql",
-    2
-   ],
-   [
-    "supabase/functions/receive-os-sync/create-solicitacao.ts",
     2
    ]
   ]

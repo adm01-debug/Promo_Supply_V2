@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a55d886d5117bb525b6489e49067f3cb869874b3` (2026-12-23T01:46:47-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `312ce9a28195f5bda341dc555bfd923ca7b96cf8` (2026-12-23T09:52:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -371,9 +371,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (45)
 - src/integrations/supabase/types.ts (16)
-- bun.lock (15)
-- package-lock.json (15)
-- package.json (15)
+- bun.lock (14)
+- package-lock.json (14)
+- package.json (14)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
@@ -459,6 +459,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `312ce9a` fix(auth): liberar diretor e assistente para Aprovacoes (#1347)
 - 2026-12-23 `a55d886` docs(design): auditoria visual do sistema e plano de refinamento em 150 etapas (#1345)
 - 2026-12-22 `b3e41c2` chore(db): sincronizar types.ts com o banco [auto] (#1342)
 - 2026-12-22 `4b37424` fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)
@@ -473,7 +474,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `e817e21` chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates (#1301)
 - 2026-12-22 `be619af` chore(deps-dev): bump the desenvolvimento group across 1 directory with 9 updates (#1326)
 - 2026-12-22 `0e3aefb` chore(deps): bump @hookform/resolvers from 3.10.0 to 7.0.22 (#1304)
-- 2026-12-22 `b23304c` chore(deps): bump framer-motion from 14.14.0 to 15.0.3 (#1303)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
