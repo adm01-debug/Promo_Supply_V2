@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "16e8fa6af545eeb6fc9baeeec9d87d23c2742a51",
+  "commit": "40fffc922dc57bbae9c48043e6d1ecb66a20e88c",
   "branch": "main",
-  "data_commit": "2026-12-23T15:37:41-03:00",
+  "data_commit": "2026-12-23T17:37:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "40fffc9",
+    "data": "2026-12-23",
+    "assunto": "docs: corrigir numeros e afirmacoes que o codigo e o banco desmentem (#1358)"
+   },
    {
     "sha": "16e8fa6",
     "data": "2026-12-23",
@@ -126,14 +131,9 @@
     "sha": "26c13af",
     "data": "2026-12-22",
     "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1319)"
-   },
-   {
-    "sha": "4d88e1a",
-    "data": "2026-12-21",
-    "assunto": "fix(supply): quadro Compras aplica em producao sem desfazer a 20261221213000 (#1329)"
    }
   ],
-  "arquivos_mudados_7d": 577,
+  "arquivos_mudados_7d": 579,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/agentes/deploy.md",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/tests/spot/spotApi.test.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 6
    }
   ],

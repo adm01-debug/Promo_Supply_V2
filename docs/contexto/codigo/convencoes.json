@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs: corrigir numeros e afirmacoes que o codigo e o banco desmentem (#1358)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1352)",
    "fix(orcamentos): manter os centavos ao editar um orcamento (#1348)",
    "fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)",
-   "fix(auth): liberar diretor e assistente para Aprovacoes (#1347)",
-   "docs(design): auditoria visual do sistema e plano de refinamento em 150 etapas (#1345)"
+   "fix(auth): liberar diretor e assistente para Aprovacoes (#1347)"
   ]
  },
  "pr_template": null,

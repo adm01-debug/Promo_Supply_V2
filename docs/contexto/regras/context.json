@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "16e8fa6af545eeb6fc9baeeec9d87d23c2742a51",
+  "sha": "40fffc922dc57bbae9c48043e6d1ecb66a20e88c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-23 18:53 UTC",
+  "generated_at": "2026-12-23 21:31 UTC",
   "files_total": 2499,
   "code_files": 2276,
   "code_lines": 376344,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "028f45b45b44b744",
+ "facts_hash": "f96d6669a28aa097",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -143615,7 +143615,7 @@
   ]
  },
  "manual": [],
- "readme": "# Welcome to your Lovable project\n\n## 📑 Promo Supply - Gestão de Compras\n\nPromo Supply é um sistema completo de gestão de compras, fornecedores e contratos empresariais, focado em eficiência, transparência e blindagem operacional.\n\n### 🚀 Tecnologias\n- **Vite** + **React** + **TypeScript**\n- **Tailwind CSS** + **shadcn/ui**\n- **Supabase** (Auth, DB, Storage, Edge Functions)\n- **TanStack Query** (Caching & State)\n- **i18next** (Multi-idioma: PT-BR, EN, ES)\n- **Framer Motion** (Animações fluidas)\n\n### 🛠️ Estrutura do Projeto\n- `src/components`: Componentes modulares e reutilizáveis\n- `src/pages`: Páginas da aplicação e dashboards\n- `src/features`: Domínios de negócio (aprovacoes, cotacoes, pedidos, solicitacoes, layout, etc.) com seus componentes e lógica\n- `src/hooks`: Lógica de negócio e integração com API em hooks customizados\n- `src/lib`: Utilitários, configurações de segurança e helpers globais\n- `supabase`: Esquema do banco de dados, migrações e funções de borda\n- `DOCS/`: Central de documentação técnica detalhada\n\n### 📘 Documentação Técnica\nPara uma compreensão profunda da arquitetura, padrões de código e decisões técnicas, consulte:\n- [Guia de Arquitetura](./DOCS/ARCHITECTURE_GUIDE.md) - Mapa de pastas, fluxo de dados e contratos de API.\n- [Guia de Excelência de Engenharia](./DOCS/ENGINEERING_EXCELLENCE.md) - Padrões de segurança, performance e UX.\n- [Decisões de Arquitetura (ADRs)](./DOCS/ADR/) - Histórico de decisões críticas do projeto.\n\nA documentação também está disponível dentro do sistema no painel administrativo.\n\n\n### 🔒 Segurança e Compliance\n- **RBAC:** Controle de acesso baseado em perfis (Admin, Coordenador, Comprador, Financeiro, Viewer).\n- **Audit Log:** Rastreabilidade total de ações críticas via `auditService`.\n- **MFA (TOTP):** ativo no projeto Supabase (`mfa_totp_enroll_enabled` e `mfa_totp_verify_enabled` = true); o\n  cadastro fica em `/seguranca`.\n- **Passkeys:** o cadastro funciona e guarda a credencial, mas **o login por passkey está desativado**: a\n  verificação da assinatura no servidor não foi escrita (`supabase/functions/webauthn-authenticate/index.ts:184`,\n  que falha fechado de propósito), e o WebAuthn nativo do Supabase está desligado no projeto\n  (`mfa_web_authn_enroll_enabled` e `mfa_web_authn_verify_enabled` = false). Use e-mail/senha.\n- **Account Lockout (aplicado pelo navegador):** 5 falhas / 15 min → bloqueio de 1h, com o estado no banco\n  (`is_account_locked`, `record_failed_login`, `clear_login_lockout`). A checagem é feita pelo cliente **antes**\n  de chamar o login, então quem chama a API de autenticação direto não é barrado por ela: o hook de servidor\n  `hook_password_verification_attempt` existe no banco mas está **desligado** no projeto\n  (`hook_password_verification_attempt_enabled` = false) e não há captcha (`security_captcha_enabled` = false).\n- **CSP & Headers:** Configurações rígidas de segurança no `index.html`.\n\n### ⚡ Desenvolvimento\n```sh\n# Instalação\nbun install\n\n# Execução (Dev)\nbun run dev\n\n# Build (Produção)\nbun run build\n\n# Testes\nbun run test\n```\n\n### 🌍 Internacionalização\nO sistema detecta automaticamente o idioma do navegador, persistindo a preferência do usuário no `localStorage`.\n\n---\nStatus: sistema em produção ativa com evolução contínua (veja `DOCS/pendencias/_indice.md` para o catálogo de pendências e `docs/pendencias/` para detalhes).",
+ "readme": "# Welcome to your Lovable project\n\n## 📑 Promo Supply - Gestão de Compras\n\nPromo Supply é um sistema completo de gestão de compras, fornecedores e contratos empresariais, focado em eficiência, transparência e blindagem operacional.\n\n### 🚀 Tecnologias\n- **Vite** + **React** + **TypeScript**\n- **Tailwind CSS** + **shadcn/ui**\n- **Supabase** (Auth, DB, Storage, Edge Functions)\n- **TanStack Query** (Caching & State)\n- **i18next** (Multi-idioma: PT-BR, EN, ES)\n- **Framer Motion** (Animações fluidas)\n\n### 🛠️ Estrutura do Projeto\n- `src/components`: Componentes modulares e reutilizáveis\n- `src/pages`: Páginas da aplicação e dashboards\n- `src/features`: Domínios de negócio (aprovacoes, cotacoes, pedidos, solicitacoes, layout, etc.) com seus componentes e lógica\n- `src/hooks`: Lógica de negócio e integração com API em hooks customizados\n- `src/lib`: Utilitários, configurações de segurança e helpers globais\n- `supabase`: Esquema do banco de dados, migrações e funções de borda\n- `DOCS/`: Central de documentação técnica detalhada\n\n### 📘 Documentação Técnica\nPara uma compreensão profunda da arquitetura, padrões de código e decisões técnicas, consulte:\n- [Guia de Arquitetura](./DOCS/ARCHITECTURE_GUIDE.md) - Mapa de pastas, fluxo de dados e contratos de API.\n- [Guia de Excelência de Engenharia](./DOCS/ENGINEERING_EXCELLENCE.md) - Padrões de segurança, performance e UX.\n- [Decisões de Arquitetura (ADRs)](./DOCS/ADR/) - Histórico de decisões críticas do projeto.\n\nA documentação também está disponível dentro do sistema no painel administrativo.\n\n\n### 🔒 Segurança e Compliance\n- **RBAC:** Controle de acesso baseado em perfis — são **7** no enum `public.app_role` (medido em\n  23/12/2026): `admin`, `coordinator`, `buyer`, `finance`, `viewer`, `diretor`, `assistente`.\n- **Audit Log:** Rastreabilidade total de ações críticas via `auditService`.\n- **MFA (TOTP):** ativo no projeto Supabase (`mfa_totp_enroll_enabled` e `mfa_totp_verify_enabled` = true); o\n  cadastro fica em `/seguranca`.\n- **Passkeys:** cadastro **e login** funcionam. A verificação criptográfica da assinatura roda no servidor\n  (`supabase/functions/webauthn-authenticate/index.ts:190` chama `verifyAssertion` de\n  `supabase/functions/_shared/webauthn_verify.ts`, com testes em `_shared/webauthn_verify_test.ts`); foi a\n  PR #1063 que a implementou e reativou o botão de login.\n- **Account Lockout (aplicado pelo navegador):** 5 falhas / 15 min → bloqueio com backoff exponencial a cada\n  novo bloqueio (1, 2, 4, 8, 16 min, **teto de 30 min** — `record_failed_login`), com o estado no banco\n  (`is_account_locked`, `record_failed_login`, `clear_login_lockout`). A checagem é feita pelo cliente **antes**\n  de chamar o login, então quem chama a API de autenticação direto não é barrado por ela: o hook de servidor\n  `hook_password_verification_attempt` existe no banco mas está **desligado** no projeto\n  (`hook_password_verification_attempt_enabled` = false) e não há captcha (`security_captcha_enabled` = false).\n- **CSP & Headers:** Configurações rígidas de segurança no `index.html`.\n\n### ⚡ Desenvolvimento\n\n**Antes de rodar qualquer coisa, leia:** `cp .env.example .env` e preencha com as credenciais do projeto\nSupabase oficial (`lmypcdfsrgfftzhxawao`). **Não existe banco local e não há desvio:** o `.env` aponta para\n**PRODUÇÃO**, então `bun run dev`, `npm run test:rls` e o E2E falam com o banco de produção — diagnóstico ali\né só leitura. O `.env` não é versionado (`.gitignore`); só `.env.example` entra no repo, e este repo é público.\n\n```sh\n# Instalação\nbun install\n\n# Execução (Dev)\nbun run dev\n\n# Build (Produção)\nbun run build\n\n# Testes\nbun run test\n```\n\n### 🌍 Internacionalização\nO sistema detecta automaticamente o idioma do navegador, persistindo a preferência do usuário no `localStorage`.\n\n---\nStatus: sistema em produção ativa com evolução contínua (veja `docs/pendencias/_indice.md` para o catálogo de pendências e `docs/pendencias/` para detalhes).",
  "code_files": {
   "eslint.config.js": {
    "path": "eslint.config.js",
@@ -193074,10 +193074,22 @@
   }
  },
  "git": {
-  "sha": "16e8fa6af545eeb6fc9baeeec9d87d23c2742a51",
+  "sha": "40fffc922dc57bbae9c48043e6d1ecb66a20e88c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "40fffc9",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs: corrigir numeros e afirmacoes que o codigo e o banco desmentem (#1358)",
+    "files": [
+     "AGENTS.md",
+     "README.md",
+     "docs/agentes/deploy.md",
+     "docs/agentes/regras-dominio.md"
+    ]
+   },
    {
     "sha": "16e8fa6",
     "date": "2026-12-23",
@@ -193662,21 +193674,6 @@
      "docs/resgate-bd-docker/754fee2d136a.sql",
      "docs/resgate-bd-docker/README.md",
      "docs/resgate-bd-docker/a006adf5d1ea.sql"
-    ]
-   },
-   {
-    "sha": "4c556bd",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(compras): vendedor, personalizacao e idempotencia por item (RB-071) sobre grupo de producao (#1318)",
-    "files": [
-     "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
-     "supabase/functions/receive-os-sync/create-solicitacao.ts",
-     "supabase/functions/receive-os-sync/index.ts",
-     "supabase/functions/receive-os-sync/mapping.test.ts",
-     "supabase/functions/receive-os-sync/mapping.ts",
-     "supabase/migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
-     "supabase/rollbacks/20261228120000_revert_solicitacoes_vendedor_e_personalizacao.sql"
     ]
    }
   ],

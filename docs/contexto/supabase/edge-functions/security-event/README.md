@@ -4,7 +4,7 @@
 |---|---|
 | nome | security-event |
 | status | ACTIVE |
-| versão | 22 |
+| versão | 23 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/security-event/index.ts |
 | import_map |  |

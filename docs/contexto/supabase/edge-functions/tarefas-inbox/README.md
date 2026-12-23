@@ -4,7 +4,7 @@
 |---|---|
 | nome | tarefas-inbox |
 | status | ACTIVE |
-| versão | 4 |
+| versão | 5 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/tarefas-inbox/index.ts |
 | import_map |  |
