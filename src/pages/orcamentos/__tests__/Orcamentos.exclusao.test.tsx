@@ -9,12 +9,13 @@ import Orcamentos from '../Orcamentos';
 
 const del = vi.hoisted(() => ({ mutate: vi.fn() }));
 const upd = vi.hoisted(() => ({ mutate: vi.fn(), isPending: false }));
+const orcamento = vi.hoisted(() => ({ valorTotal: 10000 }));
 
 vi.mock('@/hooks/useBudgetManagement', () => ({
   useBudgetManagement: () => ({
     budgets: [{
       id: 'b1', cost_center_id: 'cc1', centro_custo: 'Marketing', departamento: 'Marketing',
-      ano: 2026, mes: null, valor_total: 10000, valor_utilizado: 1000,
+      ano: 2026, mes: null, valor_total: orcamento.valorTotal, valor_utilizado: 1000,
     }],
     loading: false,
     createBudget: { mutate: vi.fn(), isPending: false },
@@ -31,7 +32,7 @@ vi.mock('@/features/layout/components/ModuleErrorBoundary', () => ({
 }));
 
 describe('Orcamentos - exclusao com confirmacao', () => {
-  beforeEach(() => { vi.clearAllMocks(); });
+  beforeEach(() => { vi.clearAllMocks(); orcamento.valorTotal = 10000; });
 
   it('nao apaga no clique da lixeira e pede confirmacao', async () => {
     render(<MemoryRouter><Orcamentos /></MemoryRouter>);
@@ -68,6 +69,22 @@ describe('Orcamentos - exclusao com confirmacao', () => {
 
     await waitFor(() => expect(upd.mutate).toHaveBeenCalledWith(
       expect.objectContaining({ id: 'b1', valor_total: 25000, departamento: 'Marketing', ano: 2026, mes: null }),
+      expect.anything(),
+    ));
+  });
+
+  it.each([[1234.56, '1234,56'], [1500.5, '1500,5']])('salvar sem mexer no valor mantem os centavos de %s', async (valor, noCampo) => {
+    orcamento.valorTotal = valor;
+    render(<MemoryRouter><Orcamentos /></MemoryRouter>);
+    fireEvent.click(screen.getByRole('button', { name: /editar orçamento/i }));
+
+    const titulo = await screen.findByText(/editar orçamento/i);
+    const dialogo = titulo.closest('[role="dialog"]') as HTMLElement;
+    expect((dialogo.querySelectorAll('input')[2] as HTMLInputElement).value).toBe(noCampo);
+    fireEvent.click(screen.getByRole('button', { name: /salvar/i }));
+
+    await waitFor(() => expect(upd.mutate).toHaveBeenCalledWith(
+      expect.objectContaining({ id: 'b1', valor_total: valor }),
       expect.anything(),
     ));
   });
