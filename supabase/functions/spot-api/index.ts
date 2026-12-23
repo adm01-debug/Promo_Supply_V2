@@ -396,6 +396,13 @@ async function callSpot<T = Record<string, unknown>>(
               persistente.spot = undefined;
               throw persistente;
             }
+            const recusado = token;
+            // Invalida ANTES de pedir outro: se a SPOT responder sem Token, o
+            // fallback de `authenticate` devolveria justamente o token recusado.
+            if (recusado) {
+              await db.from("spot_sessions").update({ is_valid: false })
+                .eq("session_cookie", recusado).eq("is_valid", true);
+            }
             token = await getToken(db, logger, true);
             // Reaproveita o retry do backoff exponencial em vez de reexecutar na
             // hora: a SPOT rejeita a chamada seguinte quando o token trocou ha
