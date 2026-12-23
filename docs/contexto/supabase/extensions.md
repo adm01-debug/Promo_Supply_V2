@@ -3,6 +3,7 @@
 | extensão | versão instalada | versão disponível | schema |
 |---|---|---|---|
 | btree_gist | 1.7 | 1.7 | public |
+| dblink | 1.2 | 1.2 | extensions |
 | pg_cron | 1.6.4 | 1.6.4 | pg_catalog |
 | pg_net | 0.20.4 | 0.20.4 | extensions |
 | pg_stat_statements | 1.11 | 1.11 | extensions |

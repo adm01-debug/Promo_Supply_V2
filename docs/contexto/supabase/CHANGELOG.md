@@ -2,6 +2,21 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-23 17:31 UTC
+
+- **colunas** adicionado (6): `public.edge_function_calls.checked_at`, `public.edge_function_calls.fired_at`, `public.edge_function_calls.function_name`, `public.edge_function_calls.outcome`, `public.edge_function_calls.request_id`, `public.edge_function_calls.status_code`
+- **constraints** adicionado (1): `public.edge_function_calls.edge_function_calls_pkey`
+- **cron jobs** adicionado (1): `180:edge-sync-check-respostas`
+- **extensions** adicionado (1): `dblink`
+- **functions** adicionado (1): `public.edge_sync_check_respostas()`
+- **functions** alterado (1): `public._invoke_edge_function(_name text)`
+- **grants** adicionado (2): `public.edge_function_calls:authenticated`, `public.edge_function_calls:service_role`
+- **indexes** adicionado (3): `public.edge_function_calls_pkey`, `public.idx_edge_function_calls_funcao_fired`, `public.idx_edge_function_calls_pendentes`
+- **lints** adicionado (1): `policy_auth_fn_not_wrapped:public.edge_function_calls.edge_function_calls_admin_le`
+- **migrations** adicionado (1): `20261223150000_invoke_edge_function_reporta_erro_http`
+- **policies (RLS)** adicionado (1): `public.edge_function_calls.edge_function_calls_admin_le`
+- **tabelas** adicionado (1): `public.edge_function_calls`
+
 ## 2026-12-23 16:48 UTC
 
 - **edge functions** alterado (1): `spot-api`

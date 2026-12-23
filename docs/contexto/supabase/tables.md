@@ -47,6 +47,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dependency_health_history](tables/public/dependency_health_history.md) | table | sim | 2 | 7 | não |  |
 | [public.devolucao_itens](tables/public/devolucao_itens.md) | table | sim | 3 | 14 | não |  |
 | [public.devolucoes](tables/public/devolucoes.md) | table | sim | 3 | 24 | sim |  |
+| [public.edge_function_calls](tables/public/edge_function_calls.md) | table | sim | 1 | 6 | não | Correlacao request_id -> edge function, gravada por _invoke_edge_function no disparo. Permite ler net._http_response e saber QUAL funcao falhou. |
 | [public.erp_connections](tables/public/erp_connections.md) | table | sim | 1 | 11 | não |  |
 | [public.erp_sync_log](tables/public/erp_sync_log.md) | table | sim | 3 | 13 | não |  |
 | [public.estoque](tables/public/estoque.md) | table | sim | 4 | 12 | não |  |

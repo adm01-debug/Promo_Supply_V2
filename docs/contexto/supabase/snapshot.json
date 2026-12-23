@@ -7748,6 +7748,84 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "request_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "edge_function_calls",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "function_name",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "edge_function_calls",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fired_at",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "edge_function_calls",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "checked_at",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "edge_function_calls",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status_code",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "edge_function_calls",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "outcome",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "edge_function_calls",
+        "type": "text"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -32524,6 +32602,23 @@
       },
       {
         "columns": [
+          "request_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (request_id)",
+        "name": "edge_function_calls_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "edge_function_calls",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "auth_type"
         ],
         "deferrable": false,
@@ -42097,6 +42192,15 @@
           "jobname": "tarefas-varrer-prazos",
           "schedule": "35 11 * * 1-5",
           "username": "postgres"
+        },
+        {
+          "active": true,
+          "command": "select public.edge_sync_check_respostas()",
+          "database": "postgres",
+          "jobid": 180,
+          "jobname": "edge-sync-check-respostas",
+          "schedule": "*/5 * * * *",
+          "username": "postgres"
         }
       ]
     },
@@ -42106,6 +42210,12 @@
         "name": "btree_gist",
         "schema": "public",
         "version": "1.7"
+      },
+      {
+        "available_version": "1.2",
+        "name": "dblink",
+        "schema": "extensions",
+        "version": "1.2"
       },
       {
         "available_version": "1.6.4",
@@ -42208,12 +42318,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Chama a edge function agendada e registra request_id -> function_name, para que edge_sync_check_respostas() consiga reportar erro HTTP.",
         "config": [
           "search_path=public, extensions"
         ],
         "definition": null,
-        "definition_sha": "b9e90c68bd573f72",
+        "definition_sha": "2480b007b3e53d14",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -45541,6 +45651,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261223150000_invoke_edge_function_reporta_erro_http.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [
+            "180:edge-sync-check-respostas"
+          ],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, extensions"
+        ],
+        "definition": null,
+        "definition_sha": "6b6f83922e6f19d9",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "edge_sync_check_respostas",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -58157,6 +58304,18 @@
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "edge_function_calls"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "edge_function_calls"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "erp_connections"
         },
         {
@@ -62292,6 +62451,50 @@
         "predicate": null,
         "schema": "public",
         "table": "devolucoes"
+      },
+      {
+        "columns": [
+          "request_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX edge_function_calls_pkey ON public.edge_function_calls USING btree (request_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "edge_function_calls_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "edge_function_calls"
+      },
+      {
+        "columns": [
+          "function_name",
+          "fired_at"
+        ],
+        "definition": "CREATE INDEX idx_edge_function_calls_funcao_fired ON public.edge_function_calls USING btree (function_name, fired_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_edge_function_calls_funcao_fired",
+        "predicate": null,
+        "schema": "public",
+        "table": "edge_function_calls"
+      },
+      {
+        "columns": [
+          "function_name",
+          "fired_at"
+        ],
+        "definition": "CREATE INDEX idx_edge_function_calls_pendentes ON public.edge_function_calls USING btree (function_name, fired_at DESC) WHERE (checked_at IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_edge_function_calls_pendentes",
+        "predicate": "(checked_at IS NULL)",
+        "schema": "public",
+        "table": "edge_function_calls"
       },
       {
         "columns": [
@@ -69354,6 +69557,12 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.edge_function_calls.edge_function_calls_admin_le",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.storage_fiscal_dono_delete",
         "severity": "BAIXA"
       },
@@ -72516,6 +72725,11 @@
         "version": "20261223120000"
       },
       {
+        "name": "invoke_edge_function_reporta_erro_http",
+        "statements": null,
+        "version": "20261223150000"
+      },
+      {
         "name": "promo_eventos_01930",
         "statements": 86,
         "statements_sha": "eb5efc637f00f994",
@@ -74099,6 +74313,18 @@
         "table": "devolucoes",
         "using": "tenant_in_my_group(tenant_id)",
         "with_check": "tenant_in_my_group(tenant_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "edge_function_calls_admin_le",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "edge_function_calls",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -78747,6 +78973,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "devolucoes",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Correlacao request_id -> edge function, gravada por _invoke_edge_function no disparo. Permite ler net._http_response e saber QUAL funcao falhou.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "edge_function_calls",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

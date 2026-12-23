@@ -51,3 +51,4 @@ Horários em UTC. Execuções recentes em `cron-runs.md`.
 | 175 | promo-tarefas-varrer-atrasos | `15 11 * * 1-5` | sim | postgres | postgres | `select public.tarefas_varrer_atrasos()` |
 | 176 | promo-tarefas-robos | `* * * * *` | sim | postgres | postgres | `select public.tarefas_robos_rodar()` |
 | 179 | tarefas-varrer-prazos | `35 11 * * 1-5` | sim | postgres | postgres | `select public.tarefas_varrer_prazos()` |
+| 180 | edge-sync-check-respostas | `*/5 * * * *` | sim | postgres | postgres | `select public.edge_sync_check_respostas()` |

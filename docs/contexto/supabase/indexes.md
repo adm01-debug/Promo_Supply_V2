@@ -177,6 +177,9 @@ Uso e tamanho em `stats.md`.
 | public.devolucoes | idx_devolucoes_solicitante_id | btree | solicitante_id | não | sim |  |
 | public.devolucoes | idx_devolucoes_status | btree | status | não | sim |  |
 | public.devolucoes | uq_devolucoes_tenant_numero | btree | tenant_id, numero | sim | sim |  |
+| public.edge_function_calls | edge_function_calls_pkey | btree | request_id | sim | sim |  |
+| public.edge_function_calls | idx_edge_function_calls_funcao_fired | btree | function_name, fired_at | não | sim |  |
+| public.edge_function_calls | idx_edge_function_calls_pendentes | btree | function_name, fired_at | não | sim | `(checked_at IS NULL)` |
 | public.erp_connections | erp_connections_pkey | btree | id | sim | sim |  |
 | public.erp_connections | idx_erp_connections_tenant | btree | tenant_id | não | sim |  |
 | public.erp_sync_log | erp_sync_log_pkey | btree | id | sim | sim |  |
