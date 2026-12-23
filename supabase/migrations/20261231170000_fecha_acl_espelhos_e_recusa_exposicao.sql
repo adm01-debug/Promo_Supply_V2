@@ -82,6 +82,176 @@ exception
 end $$;
 
 -- -----------------------------------------------------------------------------
+-- -----------------------------------------------------------------------------
+-- 3. alerts_*: metricas de TODOS os alertas do sistema, sem filtro de tenant e
+--    sem conferir papel. Revogar `authenticated` quebraria o painel (o front chama
+--    as tres direto em src/pages/admin/HealthDashboard.tsx:228,234,240), entao o
+--    guard vai no corpo, igual ao resolve_alert. A tela ja e
+--    `ProtectedRoute requiredRole="admin"` (src/routes/AppRoutes.tsx:181): banco e
+--    UI passam a concordar. Escrita de sistema (cron/edge com service_role) passa.
+-- -----------------------------------------------------------------------------
+do $$
+declare
+  v_fn text;
+  v_ass text[];
+  v_i int;
+begin
+  for v_i in 1..3 loop
+    v_ass := array['public.alerts_mttr_by_type(integer)',
+                   'public.alerts_noisy_scanners(integer)',
+                   'public.alerts_severity_timeseries(integer)'];
+    v_fn := v_ass[v_i];
+    if to_regprocedure(v_fn) is not null then
+      execute format('alter function %s set search_path to ''public''', v_fn);
+    end if;
+  end loop;
+end $$;
+
+create or replace function public.alerts_mttr_by_type(days integer default 7)
+returns table (
+  alert_type text,
+  severity text,
+  resolved_count bigint,
+  avg_minutes numeric,
+  p50_minutes numeric
+)
+language plpgsql
+security definer
+set search_path to 'public'
+as $fn$
+begin
+  if auth.uid() is null then
+    raise exception 'auth required' using errcode = '42501';
+  end if;
+  if not public.has_role(auth.uid(), 'admin') then
+    raise exception 'admin role required' using errcode = '42501';
+  end if;
+
+  return query
+  select a.alert_type,
+         upper(a.severity) as severity,
+         count(*)::bigint as resolved_count,
+         round(avg(extract(epoch from (a.resolved_at - a.created_at)) / 60.0)::numeric, 2) as avg_minutes,
+         round((percentile_cont(0.5) within group (order by extract(epoch from (a.resolved_at - a.created_at))) / 60.0)::numeric, 2) as p50_minutes
+    from public.system_alerts a
+   where a.resolved_at is not null
+     and a.created_at >= now() - make_interval(days => greatest(coalesce(days, 7), 1))
+   group by a.alert_type, upper(a.severity)
+   order by resolved_count desc;
+end;
+$fn$;
+
+create or replace function public.alerts_noisy_scanners(days integer default 1)
+returns table (
+  alert_type text,
+  total bigint,
+  unresolved bigint,
+  distinct_severities bigint,
+  first_seen timestamptz,
+  last_seen timestamptz
+)
+language plpgsql
+security definer
+set search_path to 'public'
+as $fn$
+begin
+  if auth.uid() is null then
+    raise exception 'auth required' using errcode = '42501';
+  end if;
+  if not public.has_role(auth.uid(), 'admin') then
+    raise exception 'admin role required' using errcode = '42501';
+  end if;
+
+  return query
+  select a.alert_type,
+         count(*)::bigint as total,
+         count(*) filter (where a.resolved_at is null)::bigint as unresolved,
+         count(distinct upper(a.severity))::bigint as distinct_severities,
+         min(a.created_at) as first_seen,
+         max(a.created_at) as last_seen
+    from public.system_alerts a
+   where a.created_at >= now() - make_interval(days => greatest(coalesce(days, 1), 1))
+   group by a.alert_type
+   order by total desc;
+end;
+$fn$;
+
+create or replace function public.alerts_severity_timeseries(days integer default 7)
+returns table (dia date, severity text, total bigint)
+language plpgsql
+security definer
+set search_path to 'public'
+as $fn$
+begin
+  if auth.uid() is null then
+    raise exception 'auth required' using errcode = '42501';
+  end if;
+  if not public.has_role(auth.uid(), 'admin') then
+    raise exception 'admin role required' using errcode = '42501';
+  end if;
+
+  return query
+  with d as (
+    select generate_series(
+      (current_date - (greatest(coalesce(days, 7), 1) - 1))::date,
+      current_date,
+      interval '1 day'
+    )::date as dt
+  ),
+  s as (
+    select unnest(array['EMERGENCY','CRITICAL','HIGH','MEDIUM','LOW','INFO']) as sev
+  )
+  select d.dt as dia,
+         s.sev as severity,
+         count(a.*)::bigint as total
+    from d cross join s
+    left join public.system_alerts a
+           on a.created_at::date = d.dt
+          and upper(a.severity) = s.sev
+   group by d.dt, s.sev
+   order by d.dt, s.sev;
+end;
+$fn$;
+
+-- -----------------------------------------------------------------------------
+-- 4. A trava para o futuro: criar_funcao_trava_acl(...)
+--    Qualquer SECURITY DEFINER nova deve chamar esta funcao ao final do proprio
+--    corpo. Ela fecha o default de PUBLIC (que volta a cada `create or replace`) e
+--    libera so o papel pedido. E a unica forma de impedir o drift sem depender de
+--    alguem lembrar do `revoke all`.
+-- -----------------------------------------------------------------------------
+create or replace function public.criar_funcao_trava_acl(
+  p_regprocedure text,
+  p_papeis text[] default array['service_role','authenticated']
+)
+returns void
+language plpgsql
+security definer
+set search_path to 'public'
+as $fn$
+declare
+  v_papel text;
+begin
+  if current_user not in ('postgres','supabase_admin') then
+    raise exception 'apenas postgres/supabase_admin' using errcode = '42501';
+  end if;
+  if to_regprocedure(p_regprocedure) is null then
+    raise exception 'funcao % nao existe', p_regprocedure;
+  end if;
+
+  execute format('revoke all on function %s from public', p_regprocedure);
+  foreach v_papel in array p_papeis loop
+    if v_papel not in ('anon','authenticated','service_role') then
+      raise exception 'papel inesperado: %', v_papel;
+    end if;
+    execute format('grant execute on function %s to %I', p_regprocedure, v_papel);
+  end loop;
+end;
+$fn$;
+
+revoke all on function public.criar_funcao_trava_acl(text, text[]) from public, anon, authenticated;
+grant execute on function public.criar_funcao_trava_acl(text, text[]) to service_role;
+
 -- 2. Verificador: uma consulta que responde "algum SECURITY DEFINER esta exposto a
 --    anon/authenticated sem que o corpo checasse papel?". Serve para o alerta de
 --    drift e para o check de CI. Nao chama nada de negocio.
@@ -98,7 +268,16 @@ stable
 security definer
 set search_path to 'public', 'pg_catalog'
 as $$
-  with expostas as (
+  with c_re_guarda as (
+    -- Padroes de guarda que existem de verdade no banco (lidos em producao):
+    --   has_role(auth.uid(),'admin')        -> 40+ funcoes
+    --   raise exception ... 42501           -> get_*_kpis, tarefas_pode_*, resolve_alert
+    --   get_user_grupo_id() / tenant_in_my_group() / user_belongs_to_tenant()
+    --   IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id()
+    --   IF auth.uid() IS NULL               -> exige sessao
+    select '(raise exception[^$]*42501|sem permissao|sem_permissao|has_permission|has_role|get_user_role|auth\.uid\(\)|get_user_grupo_id|tenant_in_my_group|user_belongs_to_tenant|current_organization_id|v_eu is null|v_eu IS NULL)'::text as re
+  ),
+  expostas as (
     select p.oid,
            p.proname,
            p.oid::regprocedure::text                         as sig,
@@ -120,11 +299,10 @@ as $$
   )
   select e.sig,
          e.papeis,
-         e.corpo ~* '(raise exception[^$]*42501|sem permissao|has_permission|get_user_role|auth\.uid\(\))' as checa,
+         e.corpo ~* c_re_guarda as checa,
          case
            when cardinality(e.papeis) = 0                                        then 'fechada'
-           when e.corpo ~* '(raise exception[^$]*42501|sem permissao|has_permission|get_user_role|auth\.uid\(\))'
-                then 'ok - checa papel'
+           when e.corpo ~* c_re_guarda then 'ok - checa papel'
            -- funcoes de LOGIN: precisam rodar antes de haver sessao; o corpo valida
            -- o vinculo (auth.email() = email alvo ou service_role).
            when e.proname in ('check_login_access', 'log_login_attempt', 'record_failed_login',
@@ -136,6 +314,7 @@ as $$
            else 'REVISAR - exposta e sem checagem'
          end                                                                     as veredito
     from expostas e
+    cross join c_re_guarda g
 $$;
 
 revoke all on function public.verifica_acl_secdef() from public, anon, authenticated;
