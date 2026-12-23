@@ -93,6 +93,12 @@ jobs:
         # A baseline versionada guarda os 12 orfaos que ja existiam; o que nascer agora reprova.
         run: node scripts/ci/check-orfaos-componentes.mjs
 
+      - name: Link relativo quebrado em .md
+        # Os .md sao a fonte que todo agente le antes de agir. Arquivo movido deixava o link
+        # apontando para o vazio e nada reclamava; o agente seguinte tratava o tema como
+        # inexistente. Verifica so alvo relativo de arquivo -- URL externa nao e checada.
+        run: node scripts/ci/links-markdown.mjs
+
       - name: docs/ci/README.md bate com os blocos `# docs:` dos workflows
         run: node scripts/ci/render-workflow-docs.mjs --check
 

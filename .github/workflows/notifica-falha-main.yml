@@ -32,6 +32,19 @@ on:
       # Deploy que falha em silencio foi o que deixou a producao rodando codigo
       # de duas versoes atras; o aviso aqui e o que fecha esse buraco.
       - Deploy das edge functions
+      # Faltavam os tres abaixo (medido em 23/12/2026: dos 19 workflows do repo, so estes
+      # quatro rodam na main sem estarem vigiados; o quarto, "Dependency Review", so dispara
+      # em pull_request e nunca casaria o filtro `branches: [main]` daqui).
+      #
+      # "Automação local" e o unico check OBRIGATORIO da branch protection da main
+      # (job "Contratos da automacao local"): ele falhar na main e o pior caso possivel --
+      # o contrato que bloqueia merge parou de valer e ninguem e avisado.
+      - Automação local
+      # O ledger diz se cada migration do repo foi aplicada no banco. Quebrou em silencio,
+      # "sem issue" passa a significar "repo e banco em paridade" sem ninguem ter conferido.
+      - "Ledger de migrations: repo x banco"
+      # Agendado diario: e o caso classico de falhar por semanas sem ninguem olhar a aba Actions.
+      - Teste diario barramento Supply -> Estoki
     branches: [main]
     types: [completed]
 
