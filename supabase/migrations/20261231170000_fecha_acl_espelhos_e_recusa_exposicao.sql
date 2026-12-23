@@ -268,20 +268,18 @@ stable
 security definer
 set search_path to 'public', 'pg_catalog'
 as $$
-  with c_re_guarda as (
-    -- Padroes de guarda que existem de verdade no banco (lidos em producao):
-    --   has_role(auth.uid(),'admin')        -> 40+ funcoes
-    --   raise exception ... 42501           -> get_*_kpis, tarefas_pode_*, resolve_alert
-    --   get_user_grupo_id() / tenant_in_my_group() / user_belongs_to_tenant()
-    --   IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id()
-    --   IF auth.uid() IS NULL               -> exige sessao
-    select '(raise exception[^$]*42501|sem permissao|sem_permissao|has_permission|has_role|get_user_role|auth\.uid\(\)|get_user_grupo_id|tenant_in_my_group|user_belongs_to_tenant|current_organization_id|v_eu is null|v_eu IS NULL)'::text as re
-  ),
-  expostas as (
+  with expostas as (
     select p.oid,
            p.proname,
            p.oid::regprocedure::text                         as sig,
            pg_get_functiondef(p.oid)                         as corpo,
+           -- Padroes de guarda que existem de verdade no banco (lidos em producao):
+           --   has_role(auth.uid(),'admin')        -> 40+ funcoes
+           --   raise exception ... 42501           -> get_*_kpis, tarefas_pode_*, resolve_alert
+           --   get_user_grupo_id() / tenant_in_my_group() / user_belongs_to_tenant()
+           --   IF p_organization_id IS DISTINCT FROM public.get_user_grupo_id()
+           --   IF auth.uid() IS NULL               -> exige sessao
+           pg_get_functiondef(p.oid) ~* '(raise exception[^$]*42501|sem permissao|sem_permissao|has_permission|has_role|get_user_role|auth\.uid\(\)|get_user_grupo_id|tenant_in_my_group|user_belongs_to_tenant|current_organization_id|v_eu is null|v_eu IS NULL)' as checa,
            array(
              select x from unnest(array['anon', 'authenticated']) as x
               where has_function_privilege(x, p.oid, 'execute')
@@ -299,10 +297,10 @@ as $$
   )
   select e.sig,
          e.papeis,
-         e.corpo ~* c_re_guarda as checa,
+         e.checa,
          case
            when cardinality(e.papeis) = 0                                        then 'fechada'
-           when e.corpo ~* c_re_guarda then 'ok - checa papel'
+           when e.checa then 'ok - checa papel'
            -- funcoes de LOGIN: precisam rodar antes de haver sessao; o corpo valida
            -- o vinculo (auth.email() = email alvo ou service_role).
            when e.proname in ('check_login_access', 'log_login_attempt', 'record_failed_login',
@@ -314,7 +312,6 @@ as $$
            else 'REVISAR - exposta e sem checagem'
          end                                                                     as veredito
     from expostas e
-    cross join c_re_guarda g
 $$;
 
 revoke all on function public.verifica_acl_secdef() from public, anon, authenticated;
