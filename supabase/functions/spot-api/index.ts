@@ -403,8 +403,7 @@ async function callSpot<T = Record<string, unknown>>(
               await db.from("spot_sessions").update({ is_valid: false })
                 .eq("session_cookie", recusado).eq("is_valid", true);
             }
-            token = await getToken(db, logger, true);
-            // Reaproveita o retry do backoff exponencial em vez de reexecutar na
+            token = await getToken(db, logger, true);            // Reaproveita o retry do backoff exponencial em vez de reexecutar na
             // hora: a SPOT rejeita a chamada seguinte quando o token trocou ha
             // milissegundos, e a reautenticacao em rajada devolvia HTTP 502.
             const authError = error as Error & { spot?: unknown };
