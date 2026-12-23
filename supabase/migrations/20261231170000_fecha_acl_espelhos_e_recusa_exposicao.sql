@@ -111,6 +111,11 @@ as $$
       join pg_namespace n on n.oid = p.pronamespace
      where n.nspname = 'public'
        and p.prosecdef
+       -- O classificador so descreve funcoes que o projeto tem. Em banco que nao e o
+       -- Supabase (ou Supabase local sem os roles criados) as duas condicoes abaixo
+       -- impedem o erro "role anon does not exist" e a migration aplica limpa.
+       and exists (select 1 from pg_roles where rolname = 'anon')
+       and exists (select 1 from pg_roles where rolname = 'authenticated')
        and p.proname not in ('verifica_acl_secdef')
   )
   select e.sig,
