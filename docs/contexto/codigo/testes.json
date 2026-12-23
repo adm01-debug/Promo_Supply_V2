@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 705,
+ "total": 707,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 642
+  "unit": 644
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 70
+   "arquivos": 72
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -254,6 +254,24 @@
     "scripts/ci/ledger-drift.mjs"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "scripts/ci/links-markdown.unit.mjs",
+   "tipo": "unit",
+   "linhas": 108,
+   "testa": [
+    "scripts/ci/links-markdown.mjs"
+   ],
+   "casos": 9
+  },
+  {
+   "arquivo": "scripts/ci/lint-ratchet.unit.mjs",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "scripts/ci/lint-ratchet.mjs"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "scripts/ci/maintenance.unit.mjs",
@@ -1688,7 +1706,7 @@
   {
    "arquivo": "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
    "tipo": "unit",
-   "linhas": 263,
+   "linhas": 276,
    "testa": [
     "src/features/cotacoes/hooks/useCotacoes.ts"
    ],
@@ -6055,6 +6073,8 @@
   "scripts/ci/inventario-types/lib.mjs": 6,
   "scripts/ci/inventario-types/pg.mjs": 2,
   "scripts/ci/ledger-drift.mjs": 1,
+  "scripts/ci/links-markdown.mjs": 1,
+  "scripts/ci/lint-ratchet.mjs": 1,
   "scripts/ci/paridade-migrations-banco.mjs": 1,
   "scripts/ci/sla-code-scanning.mjs": 1,
   "scripts/ci/workflow-test-support.mjs": 3,

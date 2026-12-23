@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `229be9bfe9` · branch `main` · 2026-12-23 23:03 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3072cae92e` · branch `main` · 2026-12-23 23:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -905,6 +905,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supply_autorizar_coleta` | volumes_invalido: informe ao menos 1 volume | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
 | `supply_autorizar_coleta` | peso_invalido: peso_kg nao pode ser negativo | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
 | `supply_autorizar_coleta` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
+| `selecionar_cotacao_vencedora` | Cotacao % inexistente ou sem permissao | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
+| `selecionar_cotacao_vencedora` | Cotacao expirada: renove a validade com o fornecedor antes de selecionar. | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
+| `selecionar_cotacao_vencedora` | Cotacao % nao gravada: sem permissao de escrita | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -1267,7 +1270,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `analisando` | escreve | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | `status` | `applied` | compara, escreve, filtra | `src/components/compras/contract/ContractPenaltiesTab.tsx`<br>`src/components/compras/contract/contractPenaltyActions.ts`<br>`supabase/functions/generate-contract-pdf/index.ts` |
 | `status` | `approved` | compara, escreve | `src/components/security/PasswordResetRequestsPanel.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/pages/aprovacoes/aprovacoesData.ts`<br>… +1 |
-| `status` | `aprovada` | compara, escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/pedidos/hooks/usePedidos.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>… +7 |
+| `status` | `aprovada` | compara, escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/pedidos/hooks/usePedidos.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>… +6 |
 | `status` | `aprovado` | compara, escreve, filtra | `src/components/compras/OrderPreviewModal.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/lib/pedidoPagamento.ts`<br>`src/pages/documentos/DocumentosFiscais.tsx`<br>… +3 |
 | `status` | `atencao` | compara, escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | `status` | `ativo` | compara, escreve, filtra | `src/components/compras/ContractModal.tsx`<br>`src/components/compras/DashboardInsights.tsx`<br>`src/components/compras/PriceComparator.tsx`<br>`src/components/compras/RiskHeatMap.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>… +23 |
@@ -3309,6 +3312,9 @@ _nenhum item encontrado_
 | Argumento desconhecido: ${argv[i]} | `scripts/ci/check-bundle-secrets.mjs` |
 | array ${nome} nao encontrado no script | `scripts/ci/deploy-edge-no-jwt.unit.mjs` |
 | Management API nao devolveu lista | `scripts/ci/ledger-drift.mjs` |
+| baseline sem campo  | `scripts/ci/lint-ratchet.mjs` |
+| entrada do relatorio sem warningCount numerico | `scripts/ci/lint-ratchet.mjs` |
+| relatorio do eslint nao e uma lista | `scripts/ci/lint-ratchet.mjs` |
 | campo repetido no bloco # docs: ${m[1]} | `scripts/ci/render-workflow-docs.mjs` |
 | linha nao reconhecida no bloco # docs:  | `scripts/ci/render-workflow-docs.mjs` |
 | relation  | `scripts/ci/scripts-operacionais.unit.mjs` |
@@ -3565,10 +3571,7 @@ _nenhum item encontrado_
 | Solicitação não encontrada | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Transição inválida: ${sol.status} → ${newStatus} | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Você precisa estar logado em uma organização | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| Erro ao excluir delegação | `src/hooks/useApprovalRules.ts` |
-| Erro ao excluir regra | `src/hooks/useApprovalRules.ts` |
-| Erro ao salvar delegação | `src/hooks/useApprovalRules.ts` |
-| … +599 linhas — lista completa em `context.json` | |
+| … +602 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

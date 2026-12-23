@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "229be9bfe9c882b6ae684fd742b4d2bf52526bf1",
+  "sha": "3072cae92e3c0c7ea79d014028ba0e1f3a5a151d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-23 23:03 UTC",
-  "files_total": 2503,
-  "code_files": 2280,
-  "code_lines": 376604,
+  "generated_at": "2026-12-23 23:46 UTC",
+  "files_total": 2511,
+  "code_files": 2285,
+  "code_lines": 377359,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "686713950e3a819f",
+ "facts_hash": "ede1d2ed93b599d9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -175,6 +175,14 @@
     ]
    },
    {
+    "file": ".github/workflows/backup-sentinela.yml",
+    "name": "Sentinela de ponto de restauracao (semanal)",
+    "triggers": [
+     "schedule",
+     "workflow_dispatch"
+    ]
+   },
+   {
     "file": ".github/workflows/branch-hygiene-audit.yml",
     "name": "Branch Hygiene Audit",
     "triggers": [
@@ -310,10 +318,10 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 768,
+   ".sql": 769,
    ".ts": 767,
    ".tsx": 659,
-   ".mjs": 78,
+   ".mjs": 82,
    ".py": 5,
    ".js": 3
   },
@@ -27986,6 +27994,24 @@
      "evento_destinos"
     ]
    },
+   "selecionar_cotacao_vencedora": {
+    "args": "p_cotacao_id uuid, p_justificativa text DEFAULT NULL",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_solicitacao uuid; v_status text; v_desmarcadas integer := 0; BEGIN SELECT c.solicitacao_id, c.status INTO v_solicitacao, v_status FROM public.cotacoes c WHERE c.id = p_cotacao_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Cotacao % inexistente ou sem permissao', p_cotacao_id USING ERRCODE = 'no_data_found'; END IF; IF v_status = 'expirada' THEN RAISE EXCEPTION 'Cotacao expirada: renove a validade com o fornecedor antes de selecionar.' USING ERRCODE = 'check_violation'; END IF; IF v_solicitacao IS NOT NULL THEN UPDATE public.cotacoes c SET selecionada = false WHERE c.solicitacao_id = v_solicitacao AND c.id <> p_cotacao_id AND c.selecionada IS TRUE; GET DIAGNOSTICS v_desmarcadas …",
+    "raises": [
+     "Cotacao % inexistente ou sem permissao",
+     "Cotacao expirada: renove a validade com o fornecedor antes de selecionar.",
+     "Cotacao % nao gravada: sem permissao de escrita"
+    ],
+    "tables": [
+     "cotacoes",
+     "v_solicitacao"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -35409,6 +35435,7 @@
    "supabase/migrations/20261228130000_trava_coleta_externa.sql",
    "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql",
    "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
+   "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -43936,6 +43963,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "selecionar_cotacao_vencedora",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "selecionar_cotacao_vencedora",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -46471,6 +46514,21 @@
     "function": "supply_autorizar_coleta",
     "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
     "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
+   },
+   {
+    "function": "selecionar_cotacao_vencedora",
+    "msg": "Cotacao % inexistente ou sem permissao",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
+   },
+   {
+    "function": "selecionar_cotacao_vencedora",
+    "msg": "Cotacao expirada: renove a validade com o fornecedor antes de selecionar.",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
+   },
+   {
+    "function": "selecionar_cotacao_vencedora",
+    "msg": "Cotacao % nao gravada: sem permissao de escrita",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
    },
    {
     "function": "acesso_pode",
@@ -50163,6 +50221,11 @@
    },
    {
     "kind": "GitHub Actions cron",
+    "detail": "37 11 * * 4",
+    "file": ".github/workflows/backup-sentinela.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
     "detail": "34 9 * * 1",
     "file": ".github/workflows/branch-hygiene-audit.yml"
    },
@@ -51100,7 +51163,7 @@
   {
    "module": "(raiz)",
    "files": 7,
-   "lines": 947,
+   "lines": 958,
    "tables": [],
    "exports": [
     "eslint.config.js: tseslint",
@@ -51207,8 +51270,8 @@
   },
   {
    "module": "scripts",
-   "files": 91,
-   "lines": 32185,
+   "files": 95,
+   "lines": 32740,
    "tables": [
     "a",
     "a_tabela",
@@ -51287,6 +51350,8 @@
     "edge-tenant-guard.unit.mjs: listarFontesEdge, chamadasGetTenantId",
     "gerar-matriz-edge-tabela.mjs: extrairTabelas, tabelasDeShared, montarMatriz, renderizar, main",
     "ledger-drift.mjs: sha256, corpoUtil, versaoDoArquivo, validarLedger, compararProducao, registrarNovas",
+    "links-markdown.mjs: RAIZ, ALVOS_CITADOS, alvosRelativos, semBlocosDeCodigo, arquivosMarkdown, linksQuebradosDoArquivo",
+    "lint-ratchet.mjs: RAIZ, BASELINE_PADRAO, contarAvisos, contarErros, lerBaseline, serializarBaseline",
     "paridade-migrations-banco.mjs: TIPOS, limparSql, semComentarios, aplicarJobsDeclarados, truncarIdentificador, aplicarMigration",
     "sla-code-scanning.mjs: SLA_DIAS, nivel, avaliarSla, relatorio",
     "workflow-test-support.mjs: jobsOf, jobOf, stepsOf, valueOf, nestedValue, permission",
@@ -51300,9 +51365,7 @@
     "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
     "psql-leitura.mjs: REF_OFICIAL, montarAmbientePsql, criarMascara, exigirComandoUnico, executarSqlLeitura, consultarJson",
     "seguranca-processo.mjs: RAIZ_REPO, RAIZES_PERMITIDAS, resolverExecutavel, estaDentro, resolverCaminhoPermitido",
-    "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren",
-    "run.mjs: parseArgs, networkPrefix, allowedSourceFiles, prettierCandidates, main",
-    "generate.py: is_app_code, log, read_text, redact, rel, is_archived_sql"
+    "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -51396,6 +51459,10 @@
     "scripts/ci/inventario-types.unit.mjs",
     "scripts/ci/ledger-drift.mjs",
     "scripts/ci/ledger-drift.unit.mjs",
+    "scripts/ci/links-markdown.mjs",
+    "scripts/ci/links-markdown.unit.mjs",
+    "scripts/ci/lint-ratchet.mjs",
+    "scripts/ci/lint-ratchet.unit.mjs",
     "scripts/ci/maintenance.unit.mjs",
     "scripts/ci/paridade-migrations-banco.mjs",
     "scripts/ci/paridade-migrations-banco.sql",
@@ -51427,11 +51494,7 @@
     "scripts/inventario/mudou-conteudo.mjs",
     "scripts/lib/psql-leitura.mjs",
     "scripts/lib/psql-leitura.test.mjs",
-    "scripts/lib/seguranca-processo.mjs",
-    "scripts/lib/seguranca-processo.test.mjs",
-    "scripts/maintenance/lib.mjs",
-    "scripts/maintenance/maintenance.unit.mjs",
-    "scripts/maintenance/run.mjs"
+    "scripts/lib/seguranca-processo.mjs"
    ]
   },
   {
@@ -51795,7 +51858,7 @@
   {
    "module": "src/features/cotacoes",
    "files": 7,
-   "lines": 1165,
+   "lines": 1177,
    "tables": [
     "cotacoes",
     "pedidos",
@@ -53275,8 +53338,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 560,
-   "lines": 72909,
+   "files": 561,
+   "lines": 73086,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59454,6 +59517,18 @@
    {
     "file": "scripts/ci/ledger-drift.mjs",
     "msg": "Management API nao devolveu lista"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.mjs",
+    "msg": "baseline sem campo "
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.mjs",
+    "msg": "entrada do relatorio sem warningCount numerico"
+   },
+   {
+    "file": "scripts/ci/lint-ratchet.mjs",
+    "msg": "relatorio do eslint nao e uma lista"
    },
    {
     "file": "scripts/ci/render-workflow-docs.mjs",
@@ -77593,12 +77668,6 @@
    {
     "file": "src/features/cotacoes/hooks/useCotacoes.ts",
     "field": "status",
-    "value": "aprovada",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/features/cotacoes/hooks/useCotacoes.ts",
-    "field": "status",
     "value": "rejeitada",
     "kind": "escreve"
    },
@@ -92132,7 +92201,7 @@
    },
    {
     "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
-    "name": "selectCotacao grava a vencedora com status aprovada e desmarca as outras da solicitacao"
+    "name": "selectCotacao grava a vencedora numa unica operacao de banco, sem o par desmarca-marca"
    },
    {
     "file": "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
@@ -121417,6 +121486,24 @@
      "evento_destinos"
     ]
    },
+   "selecionar_cotacao_vencedora": {
+    "args": "p_cotacao_id uuid, p_justificativa text DEFAULT NULL",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
+    "security_definer": false,
+    "search_path": true,
+    "body": "DECLARE v_solicitacao uuid; v_status text; v_desmarcadas integer := 0; BEGIN SELECT c.solicitacao_id, c.status INTO v_solicitacao, v_status FROM public.cotacoes c WHERE c.id = p_cotacao_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'Cotacao % inexistente ou sem permissao', p_cotacao_id USING ERRCODE = 'no_data_found'; END IF; IF v_status = 'expirada' THEN RAISE EXCEPTION 'Cotacao expirada: renove a validade com o fornecedor antes de selecionar.' USING ERRCODE = 'check_violation'; END IF; IF v_solicitacao IS NOT NULL THEN UPDATE public.cotacoes c SET selecionada = false WHERE c.solicitacao_id = v_solicitacao AND c.id <> p_cotacao_id AND c.selecionada IS TRUE; GET DIAGNOSTICS v_desmarcadas …",
+    "raises": [
+     "Cotacao % inexistente ou sem permissao",
+     "Cotacao expirada: renove a validade com o fornecedor antes de selecionar.",
+     "Cotacao % nao gravada: sem permissao de escrita"
+    ],
+    "tables": [
+     "cotacoes",
+     "v_solicitacao"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -123200,6 +123287,21 @@
     "function": "supply_autorizar_coleta",
     "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
     "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
+   },
+   {
+    "function": "selecionar_cotacao_vencedora",
+    "msg": "Cotacao % inexistente ou sem permissao",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
+   },
+   {
+    "function": "selecionar_cotacao_vencedora",
+    "msg": "Cotacao expirada: renove a validade com o fornecedor antes de selecionar.",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
+   },
+   {
+    "function": "selecionar_cotacao_vencedora",
+    "msg": "Cotacao % nao gravada: sem permissao de escrita",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
    },
    {
     "function": "acesso_pode",
@@ -125658,7 +125760,6 @@
       "compara:supabase/migrations/20260315150651_927a71bc-ebad-480f-b1c4-efe83c949cc4.sql",
       "compara:supabase/migrations/20260512140447_e400c3b4-3bd7-46e3-927b-7002ba410886.sql",
       "escreve:src/features/aprovacoes/decidirSolicitacao.ts",
-      "escreve:src/features/cotacoes/hooks/useCotacoes.ts",
       "escreve:src/pages/devolucoes/DevolucoesModals.tsx"
      ],
      "em_cotacao": [
@@ -138085,6 +138186,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "selecionar_cotacao_vencedora",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "selecionar_cotacao_vencedora",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -143733,7 +143850,7 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 71,
+   "lines": 82,
    "exports": [
     "default defineConfig"
    ],
@@ -145403,6 +145520,59 @@
      "value": "'create table public.b (id int);\\n'"
     }
    ]
+  },
+  "scripts/ci/links-markdown.mjs": {
+   "path": "scripts/ci/links-markdown.mjs",
+   "lines": 178,
+   "exports": [
+    "const RAIZ",
+    "const ALVOS_CITADOS",
+    "function alvosRelativos",
+    "function semBlocosDeCodigo",
+    "function arquivosMarkdown",
+    "function linksQuebradosDoArquivo",
+    "function linksQuebrados",
+    "function principal"
+   ],
+   "doc": "!/usr/bin/env node Link relativo quebrado em .md do repositorio. Os .md daqui sao a fonte que todo agente le antes de agir (AGENTS.md, docs/agentes/, docs/pendencias/). Arquivo renomeado ou movido deixava o link apontando para o vazio e nada no CI reclamava: o agente seguinte abria um caminho inexis …"
+  },
+  "scripts/ci/links-markdown.unit.mjs": {
+   "path": "scripts/ci/links-markdown.unit.mjs",
+   "lines": 108
+  },
+  "scripts/ci/lint-ratchet.mjs": {
+   "path": "scripts/ci/lint-ratchet.mjs",
+   "lines": 142,
+   "exports": [
+    "const RAIZ",
+    "const BASELINE_PADRAO",
+    "function contarAvisos",
+    "function contarErros",
+    "function lerBaseline",
+    "function serializarBaseline",
+    "function avaliar",
+    "function principal"
+   ],
+   "errors": [
+    "baseline sem campo ",
+    "entrada do relatorio sem warningCount numerico",
+    "relatorio do eslint nao e uma lista"
+   ],
+   "rule_comments": [
+    "e catraca que nao leu nada nao pode se declarar OK."
+   ],
+   "doc": "!/usr/bin/env node Catraca dos avisos do ESLint: o numero pode cair, nunca subir. `bun run lint` (eslint .) sai 0 com qualquer quantidade de WARNING — so error reprova. Medido em 23/12/2026 na main: 727 avisos e 0 erros. Sem teto, cada PR podia somar mais alguns e ninguem via; zerar de uma vez nao e …",
+   "calc_fns": [
+    {
+     "name": "valor",
+     "params": "flag",
+     "body": "const i = argv.indexOf(flag); return i === -1 ? null : argv[i + 1];"
+    }
+   ]
+  },
+  "scripts/ci/lint-ratchet.unit.mjs": {
+   "path": "scripts/ci/lint-ratchet.unit.mjs",
+   "lines": 127
   },
   "scripts/ci/maintenance.unit.mjs": {
    "path": "scripts/ci/maintenance.unit.mjs",
@@ -156899,7 +157069,7 @@
   },
   "src/features/cotacoes/hooks/useCotacoes.ts": {
    "path": "src/features/cotacoes/hooks/useCotacoes.ts",
-   "lines": 420,
+   "lines": 419,
    "exports": [
     "type Cotacao",
     "interface CreateCotacaoInput",
@@ -156915,14 +157085,6 @@
     {
      "table": "cotacoes",
      "op": "insert,select"
-    },
-    {
-     "table": "cotacoes",
-     "op": "select,update"
-    },
-    {
-     "table": "cotacoes",
-     "op": "update"
     },
     {
      "table": "cotacoes",
@@ -157003,11 +157165,6 @@
     "Você precisa estar logado em uma organização"
    ],
    "status_values": [
-    {
-     "field": "status",
-     "value": "aprovada",
-     "kind": "escreve"
-    },
     {
      "field": "status",
      "value": "rejeitada",
@@ -157158,7 +157315,7 @@
   },
   "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx": {
    "path": "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
-   "lines": 263,
+   "lines": 276,
    "is_test": true,
    "doc": "TST-06 (etapa 282): o caminho de ESCRITA de useCotacoes nunca era exercitado. O RLS filtra a linha em silencio (0 linhas, sem erro), entao updateCotacao, selectCotacao e deleteCotacao comemoravam sucesso sem gravar nada - e no caso da selecao a solicitacao ficava com a vencedora antiga desmarcada e …",
    "tests": [
@@ -157169,7 +157326,7 @@
     "deleteCotacao com FK de pedido (23503) avisa em PT-BR em vez do texto cru do Postgres",
     "selectCotacao recusada pelo RLS retorna false, nao anuncia vencedor e nao grava auditoria",
     "selectCotacao recusa cotacao expirada pelo cron sem tocar no banco",
-    "selectCotacao grava a vencedora com status aprovada e desmarca as outras da solicitacao",
+    "selectCotacao grava a vencedora numa unica operacao de banco, sem o par desmarca-marca",
     "selectCotacao com workflow de alcada pendente nao anuncia aprovacao da solicitacao",
     "createCotacao grava o total calculado e o escopo da organizacao",
     "createCotacao com erro do banco retorna null e nao anuncia sucesso"
@@ -192032,6 +192189,10 @@
    "path": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
    "lines": 71
   },
+  "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql": {
+   "path": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
+   "lines": 177
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -193217,10 +193378,62 @@
   }
  },
  "git": {
-  "sha": "229be9bfe9c882b6ae684fd742b4d2bf52526bf1",
+  "sha": "3072cae92e3c0c7ea79d014028ba0e1f3a5a151d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "3072cae",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "ci(guards): catraca de lint, gate de cobertura e vigia de falha na main (#1360)",
+    "files": [
+     ".github/workflows/guards.yml",
+     ".github/workflows/main.yml",
+     ".github/workflows/notifica-falha-main.yml",
+     "DOCS/ESTADO/00_INDICE.md",
+     "scripts/automation.config.json",
+     "scripts/ci/links-markdown.mjs",
+     "scripts/ci/links-markdown.unit.mjs",
+     "scripts/ci/lint-ratchet.baseline.json",
+     "scripts/ci/lint-ratchet.mjs",
+     "scripts/ci/lint-ratchet.unit.mjs",
+     "vitest.config.ts"
+    ]
+   },
+   {
+    "sha": "5293306",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(integracao): mapa da substituicao do Bitrix no Supply e prova do barramento de eventos (#1362)",
+    "files": [
+     "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md"
+    ]
+   },
+   {
+    "sha": "6824b40",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "ci: sentinela de backup e smoke pos-deploy das edges (#1364)",
+    "files": [
+     ".github/workflows/backup-sentinela.yml",
+     ".github/workflows/deploy-edge-functions.yml",
+     "docs/agentes/github-ci.md",
+     "docs/ci/README.md"
+    ]
+   },
+   {
+    "sha": "488f379",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(db): impedir mais de uma cotacao vencedora por solicitacao (#1363)",
+    "files": [
+     "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
+     "src/features/cotacoes/hooks/useCotacoes.ts",
+     "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "229be9b",
     "date": "2026-12-23",
@@ -193533,298 +193746,12 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "4d88e1a",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(supply): quadro Compras aplica em producao sem desfazer a 20261221213000 (#1329)",
-    "files": [
-     "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/tests/sql/e076_tarefas_compras.sh",
-     "supabase/tests/sql/e076_tarefas_compras.stub.sql",
-     "supabase/tests/sql/e076_tarefas_compras.test.sql"
-    ]
-   },
-   {
-    "sha": "3790a79",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(compras): compra.emitida volta para a malha e alcança Loggi e Singu (#1322)",
-    "files": [
-     "supabase/migrations/20261221213000_compra_emitida_pela_outbox_do_kit.sql",
-     "supabase/rollbacks/20261221213000_revert_compra_emitida_pela_outbox_do_kit.sql",
-     "supabase/tests/sql/compra_emitida_malha.sh",
-     "supabase/tests/sql/compra_emitida_malha.stub.sql",
-     "supabase/tests/sql/compra_emitida_malha.test.sql"
-    ]
-   },
-   {
-    "sha": "2e16a3a",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "fix(spot-api): para de reautenticar a cada ciclo e de derrubar a sessao (#1325)",
-    "files": [
-     "src/tests/spot/spotApi.test.ts",
-     "supabase/functions/spot-api/index.ts"
-    ]
-   },
-   {
-    "sha": "1bcebd1",
-    "date": "2026-12-21",
-    "author": "adm01-debug",
-    "subject": "feat(supply): adota o promo-tarefas no quadro Compras (E076) (#1316)",
-    "files": [
-     ".github/workflows/ledger-drift.yml",
-     ".promo-tarefas.lock",
-     "bun.lock",
-     "deploy_edge_functions_promo_supply.sh",
-     "docs/agentes/github-ci.md",
-     "docs/ci/README.md",
-     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-     "docs/qa/baseline-orfaos-componentes.json",
-     "eslint.config.js",
-     "package-lock.json",
-     "package.json",
-     "scripts/automation.config.json",
-     "scripts/ci/check-orfaos-componentes.mjs",
-     "scripts/ci/ledger-drift.mjs",
-     "scripts/ci/ledger-drift.unit.mjs",
-     "src/components/ui/dialog.tsx",
-     "src/features/layout/components/AppSidebar.tsx",
-     "src/features/tarefas/__tests__/tarefasDoSupply.test.tsx",
-     "src/features/tarefas/registrarTarefas.ts",
-     "src/features/tarefas/useUsuarioTarefasId.ts",
-     "src/pages/tarefas/Tarefas.tsx",
-     "src/routes/AppRoutes.tsx",
-     "src/routes/papeisPorRota.ts",
-     "src/vendor/promo-tarefas/adapter.ts",
-     "src/vendor/promo-tarefas/adapters/__tests__/supabaseModelosAviso.test.ts",
-     "src/vendor/promo-tarefas/adapters/__tests__/supabaseRegrasTarefa.test.ts",
-     "src/vendor/promo-tarefas/adapters/__tests__/supabaseRobosTarefa.test.ts",
-     "src/vendor/promo-tarefas/adapters/__tests__/supabaseTarefas.test.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseConversationTasks.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseModelosAviso.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseRegrasTarefa.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseRobosTarefa.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseTarefas.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseTarefasPainel.ts",
-     "src/vendor/promo-tarefas/components/tasks/TasksEmptyState.tsx",
-     "src/vendor/promo-tarefas/components/tasks/TasksModule.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.coerencia.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.criacao.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.descarte.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.destino.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.integracao.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.lembrete.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.otimista.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.prazo.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.previa.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.responsivo.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.responsivoEQuickAdd.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.rodape.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/PainelColaboracao.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/QuickAdd.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/QuickAddCompacto.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TarefasExemplo.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksAgendaMode.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksBoardMode.a11y.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksBoardMode.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksListMode.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.entrada.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.gutter.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.perda.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.quadros.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.regras.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.robos.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/TasksModule.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemCard.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.fuso.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.integracao.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.painel.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.planejamento.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.rodape.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/agendaGroups.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/barraCapturaDisposicao.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/cabecalhoNovaTarefa.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/cardAcoes.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/contagensReaisVsFiltradas.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/contratosVisiveis.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/etapa100FaixaCompactaAbasD3.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/kpiDependencias.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/kpiStripTarefas.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/movimentoEContraste.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/newTaskDialog.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/prazoCompleto.test.ts",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/primitivosCompartilhados.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/quadroArrastarTecladoRolagem.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/quadroCapturaConcluidoToggleVazios.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/quadroLarguraFocoContraste.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/quadroResponsivoAbas.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/taskComponents.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/agenda/TasksAgendaMode.tsx",
-     "src/vendor/promo-tarefas/components/tasks/avisos/ModelosAvisoDialog.tsx",
-     "src/vendor/promo-tarefas/components/tasks/avisos/__tests__/ModelosAvisoDialog.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/BoardColumn.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/MoveToMenu.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/QuadroSelector.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/TasksBoardMode.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/__tests__/BoardColumn.politica-coluna.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/__tests__/BoardColumn.subtitulo-limite.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/board/__tests__/resolveDragEnd.limites.test.ts",
-     "src/vendor/promo-tarefas/components/tasks/board/boardInteracao.ts",
-     "src/vendor/promo-tarefas/components/tasks/board/resolveDragEnd.ts",
-     "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.tsx",
-     "src/vendor/promo-tarefas/components/tasks/exemplo/dadosDeExemplo.ts",
-     "src/vendor/promo-tarefas/components/tasks/list/TasksListMode.tsx",
-     "src/vendor/promo-tarefas/components/tasks/list/prazoCompleto.ts",
-     "src/vendor/promo-tarefas/components/tasks/list/taskRowCells.tsx",
-     "src/vendor/promo-tarefas/components/tasks/regras/RegraFormDialog.tsx",
-     "src/vendor/promo-tarefas/components/tasks/regras/RegrasTarefaView.tsx",
-     "src/vendor/promo-tarefas/components/tasks/regras/__tests__/RegrasTarefaView.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/robos/RoboFormDialog.tsx",
-     "src/vendor/promo-tarefas/components/tasks/robos/RobosTarefaView.tsx",
-     "src/vendor/promo-tarefas/components/tasks/robos/__tests__/RobosTarefaView.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/AgingDot.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/BoardColumnSkeleton.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/CancelarTarefaDialog.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/ContactAvatar.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/ContactChip.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/ContactCombobox.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/DateLabel.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/DueChip.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/ModeSwitcher.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/NewTaskDialog.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/PriorityChip.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/PriorityPill.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/QuickAdd.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/RemindChip.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/StatusPill.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/TaskCheckbox.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/TasksFilterBar.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/TasksHeaderMenu.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/TasksKpiStrip.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/TasksUiContext.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/WorkItemCard.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/WorkItemCardSkeleton.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/WorkItemSheet.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/cardActions.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/localDateTime.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/CoerenciaLembrete.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/DestinationBlock.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/InfoBox.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/NewTaskFooter.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/PrazoField.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/PrioritySegment.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/RemindField.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/TaskPreview.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/TaskTitleField.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/rascunhoDaCaptura.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/pointerMedia.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/PainelColaboracao.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/PainelRodape.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/PlanejamentoSection.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/painel.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/planejamento.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/rodape.ts",
-     "src/vendor/promo-tarefas/components/tasks/shared/tasksUi.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/checklistObrigatorio.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/colaboracao.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/colunasPorTime.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/diasUteis.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/fixturesEquipe.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/horasUteis.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/prazoUtil.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/quadroAvancado.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/quadrosELimites.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/recorrencia.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useMyWorkItems.idempotencia.test.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useMyWorkItems.paginacao.test.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useMyWorkItems.test.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useTasksFilters.test.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useWorkItemDraft.test.tsx",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/useWorkItemNotifications.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemAggregates.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemBoardGroups.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemFilters.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemFormat.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemMachine.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/__tests__/workItemPresets.test.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/checklistObrigatorio.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/colaboracao.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/colunasPorTime.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/horasUteis.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/prazoUtil.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/quadroAvancado.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/recorrencia.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useAvisosTarefa.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useMyTasks.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useMyWorkItems.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/usePerda.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useQuadros.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useRegrasTarefa.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useRobosTarefa.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useTasksFilters.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useWorkItemDraft.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/useWorkItemNotifications.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItem.types.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemAggregates.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemBoardGroups.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemExtra.types.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemFilters.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemFormat.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemLabels.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemMachine.ts",
-     "src/vendor/promo-tarefas/hooks/tasks/workItemPresets.ts",
-     "src/vendor/promo-tarefas/hospedeiro/PageHeader.tsx",
-     "src/vendor/promo-tarefas/hospedeiro/contactService.ts",
-     "src/vendor/promo-tarefas/hospedeiro/logger.ts",
-     "src/vendor/promo-tarefas/hospedeiro/useContactsSearch.ts",
-     "src/vendor/promo-tarefas/hospedeiro/useNavigationHistory.ts",
-     "src/vendor/promo-tarefas/hospedeiro/useNotifications.ts",
-     "src/vendor/promo-tarefas/hospedeiro/useSendProduct.ts",
-     "src/vendor/promo-tarefas/index.ts",
-     "src/vendor/promo-tarefas/lib/avatar-colors.ts",
-     "src/vendor/promo-tarefas/lib/calls/phone.ts",
-     "src/vendor/promo-tarefas/lib/fetchAllRows.ts",
-     "src/vendor/promo-tarefas/lib/formatters.ts",
-     "src/vendor/promo-tarefas/lib/localDay.ts",
-     "src/vendor/promo-tarefas/lib/motion.ts",
-     "src/vendor/promo-tarefas/lib/secureRandom.ts",
-     "src/vendor/promo-tarefas/lib/undoToast.ts",
-     "src/vendor/promo-tarefas/test/cssDoHospedeiro.ts",
-     "src/vendor/promo-tarefas/test/mocks/supabase.ts",
-     "src/vendor/promo-tarefas/test/mocks/tarefas.ts",
-     "supabase/config.toml",
-     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.ts",
-     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-     "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
-     "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
-     "supabase/functions/_shared/promo-tarefas/eventos.ts",
-     "supabase/functions/tarefas-api/index.ts",
-     "supabase/functions/tarefas-inbox/index.ts",
-     "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-     "supabase/tests/sql/e076_tarefas_compras.sh",
-     "supabase/tests/sql/e076_tarefas_compras.stub.sql",
-     "supabase/tests/sql/e076_tarefas_compras.test.sql",
-     "tsconfig.app.json",
-     "vitest.config.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    11
+    10
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -193832,46 +193759,26 @@
    ],
    [
     "package-lock.json",
-    6
-   ],
-   [
-    "package.json",
-    6
-   ],
-   [
-    "bun.lock",
     5
    ],
    [
+    "package.json",
+    5
+   ],
+   [
+    "bun.lock",
+    4
+   ],
+   [
+    "scripts/automation.config.json",
+    2
+   ],
+   [
     ".promo-tarefas.lock",
-    3
+    2
    ],
    [
     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    3
-   ],
-   [
-    "supabase/tests/sql/e076_tarefas_compras.sh",
-    3
-   ],
-   [
-    "supabase/tests/sql/e076_tarefas_compras.test.sql",
-    3
-   ],
-   [
-    "src/tests/spot/spotApi.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/spot-api/index.ts",
-    2
-   ],
-   [
-    "src/routes/papeisPorRota.ts",
-    2
-   ],
-   [
-    "src/routes/AppRoutes.tsx",
     2
    ],
    [
@@ -193887,20 +193794,40 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
+    ".github/workflows/guards.yml",
+    1
    ],
    [
-    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-    2
+    ".github/workflows/main.yml",
+    1
    ],
    [
-    "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-    2
+    ".github/workflows/notifica-falha-main.yml",
+    1
    ],
    [
-    "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
-    2
+    "DOCS/ESTADO/00_INDICE.md",
+    1
+   ],
+   [
+    "scripts/ci/links-markdown.mjs",
+    1
+   ],
+   [
+    "scripts/ci/links-markdown.unit.mjs",
+    1
+   ],
+   [
+    "scripts/ci/lint-ratchet.baseline.json",
+    1
+   ],
+   [
+    "scripts/ci/lint-ratchet.mjs",
+    1
+   ],
+   [
+    "scripts/ci/lint-ratchet.unit.mjs",
+    1
    ]
   ]
  }

@@ -11,6 +11,9 @@
   "scripts/ci/inventario-types/pg.mjs": [
    "scripts/ci/inventario-types/lib.mjs"
   ],
+  "scripts/ci/links-markdown.mjs": [
+   "scripts/lib/seguranca-processo.mjs"
+  ],
   "scripts/db-explain-analyze.ts": [
    "scripts/lib/psql-leitura.mjs"
   ],

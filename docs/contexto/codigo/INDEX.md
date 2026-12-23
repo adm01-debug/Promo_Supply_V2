@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `229be9bfe9c882b6ae684fd742b4d2bf52526bf1` (2026-12-23T19:44:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3072cae92e3c0c7ea79d014028ba0e1f3a5a151d` (2026-12-23T20:08:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1427), SQL (768), Markdown (120), JavaScript (81), Shell (29), JSON (27), YAML (21), CSS (6)
+- linguagens: TypeScript (1427), SQL (769), Markdown (121), JavaScript (85), Shell (29), JSON (28), YAML (22), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2502 |
-| arquivos_codigo | 1511 |
-| linhas_codigo | 280476 |
+| arquivos_total | 2510 |
+| arquivos_codigo | 1515 |
+| linhas_codigo | 281054 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,22 +46,22 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 115 |
 | edge_functions | 50 |
 | tabelas | 182 |
-| migrations | 560 |
+| migrations | 561 |
 | cron_jobs | 98 |
-| testes | 705 |
-| workflows | 19 |
-| scripts | 57 |
-| docs_md | 120 |
+| testes | 707 |
+| workflows | 20 |
+| scripts | 59 |
+| docs_md | 121 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
 - componentes: src/components (229), src/pages (113), src/features (33)
 - hooks: src/hooks (80), src/features (17), src/components (9)
 - servicos_logica: src/lib (55), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (513), outro (70), co-localizado (*.test) (67)
+- testes: co-localizado (__tests__) (513), outro (72), co-localizado (*.test) (67)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/ci (21), scripts/types-sync (7), scripts/inventario (5)
+- scripts: scripts/ci (23), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
 - nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -378,17 +378,18 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
-- supabase/migrations/ledger.json (11)
+- supabase/migrations/ledger.json (12)
 - docs/agentes/catalogo-e-fornecedores.md (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
-- deploy_edge_functions_promo_supply.sh (9)
-- docs/ci/README.md (8)
+- docs/ci/README.md (9)
+- deploy_edge_functions_promo_supply.sh (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/cotacao/Cotacao.tsx (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
+- `backup-sentinela.yml` — Sentinela de ponto de restauracao (semanal) (schedule, workflow_dispatch; cron 37 11 * * 4)
 - `branch-hygiene-audit.yml` — Branch Hygiene Audit (schedule, workflow_dispatch; cron 34 9 * * 1)
 - `contexto.yml` — Contexto para agentes de IA (1h) (push, schedule, workflow_dispatch; cron 3 * * * *)
 - `dependency-review.yml` — Dependency Review (pull_request)
@@ -456,10 +457,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
-- subpastas de docs/: docs/pendencias (18), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/ci (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (18), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/ci (1), docs/integracao (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-23 `3072cae` ci(guards): catraca de lint, gate de cobertura e vigia de falha na main (#1360)
+- 2026-12-23 `5293306` docs(integracao): mapa da substituicao do Bitrix no Supply e prova do barramento de eventos (#1362)
+- 2026-12-23 `6824b40` ci: sentinela de backup e smoke pos-deploy das edges (#1364)
+- 2026-12-23 `488f379` fix(db): impedir mais de uma cotacao vencedora por solicitacao (#1363)
 - 2026-12-23 `229be9b` feat(obs): propagar x-request-id do front para as edges (#1365)
 - 2026-12-23 `40fffc9` docs: corrigir numeros e afirmacoes que o codigo e o banco desmentem (#1358)
 - 2026-12-23 `16e8fa6` chore(db): sincronizar types.ts com o banco [auto] (#1352)
@@ -471,10 +476,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-22 `4b37424` fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)
 - 2026-12-22 `544bac5` feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)
 - 2026-12-22 `5ca98b9` fix(db): prazo da tarefa de O.S. adiada nao pula um dia util depois das 18:00 (#1331)
-- 2026-12-22 `4ef8a0f` fix(db): politica explicita de FK sem trava de contagem (#1339)
-- 2026-12-22 `312c5d4` fix(compras): coleta externa recusada para produto com gravação (#1332)
-- 2026-12-22 `5cf6589` fix(db): resgata trigger de updated_at em stale_alert_tolerancia (#1338)
-- 2026-12-22 `ded8f0d` docs(convencoes): registra por que as duas edges de eventos ficam fora do lock do kit (#1337)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

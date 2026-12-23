@@ -2179,7 +2179,7 @@
    "modulo": "features/cotacoes",
    "arquivos": 4,
    "testes": 3,
-   "linhas": 651,
+   "linhas": 650,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

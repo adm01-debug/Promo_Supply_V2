@@ -4,9 +4,9 @@
 |---|---|
 | nome | eventos-inbox |
 | status | ACTIVE |
-| versão | 59 |
+| versão | 60 |
 | verify_jwt | não |
-| entrypoint | file:///app/supabase/functions/eventos-inbox/index.ts |
+| entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts |
 | import_map |  |
 | URL | https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/eventos-inbox |
 | fonte no repo | `supabase/functions/eventos-inbox/` |

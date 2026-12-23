@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "229be9bfe9c882b6ae684fd742b4d2bf52526bf1",
+  "commit": "3072cae92e3c0c7ea79d014028ba0e1f3a5a151d",
   "branch": "main",
-  "data_commit": "2026-12-23T19:44:50-03:00",
+  "data_commit": "2026-12-23T20:08:00-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3072cae",
+    "data": "2026-12-23",
+    "assunto": "ci(guards): catraca de lint, gate de cobertura e vigia de falha na main (#1360)"
+   },
+   {
+    "sha": "5293306",
+    "data": "2026-12-23",
+    "assunto": "docs(integracao): mapa da substituicao do Bitrix no Supply e prova do barramento de eventos (#1362)"
+   },
+   {
+    "sha": "6824b40",
+    "data": "2026-12-23",
+    "assunto": "ci: sentinela de backup e smoke pos-deploy das edges (#1364)"
+   },
+   {
+    "sha": "488f379",
+    "data": "2026-12-23",
+    "assunto": "fix(db): impedir mais de uma cotacao vencedora por solicitacao (#1363)"
+   },
    {
     "sha": "229be9b",
     "data": "2026-12-23",
@@ -111,29 +131,9 @@
     "sha": "b23304c",
     "data": "2026-12-22",
     "assunto": "chore(deps): bump framer-motion from 14.14.0 to 15.0.3 (#1303)"
-   },
-   {
-    "sha": "56293eb",
-    "data": "2026-12-22",
-    "assunto": "chore(db): registra a 20261221224500 no ledger (#1334)"
-   },
-   {
-    "sha": "a2e53ba",
-    "data": "2026-12-22",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1333)"
-   },
-   {
-    "sha": "648b993",
-    "data": "2026-12-22",
-    "assunto": "feat(compras): comprador libera a coleta e o Loggi e o Financeiro são avisados (#1323)"
-   },
-   {
-    "sha": "f5d4f3f",
-    "data": "2026-12-22",
-    "assunto": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1330)"
    }
   ],
-  "arquivos_mudados_7d": 584,
+  "arquivos_mudados_7d": 598,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 85
+    "mudancas": 84
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -231,7 +231,7 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
@@ -242,11 +242,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "deploy_edge_functions_promo_supply.sh",
+    "arquivo": "docs/ci/README.md",
     "mudancas": 9
    },
    {
-    "arquivo": "docs/ci/README.md",
+    "arquivo": "deploy_edge_functions_promo_supply.sh",
     "mudancas": 8
    },
    {
@@ -270,11 +270,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": ".github/workflows/main.yml",
+    "mudancas": 6
+   },
+   {
     "arquivo": "docs/agentes/github-ci.md",
     "mudancas": 6
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
    {
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/tests/spot/spotApi.test.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2502,
-  "arquivos_codigo": 1511,
-  "linhas_codigo": 280476,
+  "arquivos_total": 2510,
+  "arquivos_codigo": 1515,
+  "linhas_codigo": 281054,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 115,
   "edge_functions": 50,
   "tabelas": 182,
-  "migrations": 560,
+  "migrations": 561,
   "cron_jobs": 98,
-  "testes": 705,
-  "workflows": 19,
-  "scripts": 57,
-  "docs_md": 120
+  "testes": 707,
+  "workflows": 20,
+  "scripts": 59,
+  "docs_md": 121
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -375,8 +375,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 52,
-   "linhas": 12464
+   "arquivos": 56,
+   "linhas": 13019
   },
   "scripts/db-explain-analyze.ts": {
    "arquivos": 1,
@@ -444,7 +444,7 @@
   },
   "src/features": {
    "arquivos": 131,
-   "linhas": 17073
+   "linhas": 17085
   },
   "src/hooks": {
    "arquivos": 164,
@@ -556,7 +556,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 71
+   "linhas": 82
   },
   "vitest.rls.config.ts": {
    "arquivos": 1,
@@ -667,7 +667,7 @@
  ],
  "qualidade": {
   "any": 257,
-  "console_log": 109,
+  "console_log": 112,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 57,
+ "total": 59,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -270,6 +270,28 @@
    "npm_scripts": [],
    "workflows": [
     "ledger-drift.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/links-markdown.mjs",
+   "descricao": "Link relativo quebrado em .md do repositorio. Os .md daqui sao a fonte que todo agente le antes de agir (AGENTS.md, docs/agentes/,",
+   "linhas": 178,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "guards.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/lint-ratchet.mjs",
+   "descricao": "Catraca dos avisos do ESLint: o numero pode cair, nunca subir. Medido em 23/12/2026 na main: 727 avisos e 0 erros. Sem teto, cada PR podia somar mais",
+   "linhas": 142,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "main.yml"
    ],
    "orfao": false
   },

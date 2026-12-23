@@ -4,12 +4,12 @@
  "stack": {
   "linguagens": [
    "TypeScript (1427)",
-   "SQL (768)",
-   "Markdown (120)",
-   "JavaScript (81)",
+   "SQL (769)",
+   "Markdown (121)",
+   "JavaScript (85)",
    "Shell (29)",
-   "JSON (27)",
-   "YAML (21)",
+   "JSON (28)",
+   "YAML (22)",
    "CSS (6)"
   ],
   "linguagem_principal": "TypeScript",
@@ -190,6 +190,29 @@
    ]
   },
   {
+   "arquivo": ".github/workflows/backup-sentinela.yml",
+   "nome": "Sentinela de ponto de restauracao (semanal)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "37 11 * * 4"
+   ],
+   "branches": [],
+   "jobs": [
+    "sentinela"
+   ],
+   "permissoes": [],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN",
+    "VITE_SUPABASE_PROJECT_ID"
+   ],
+   "actions": []
+  },
+  {
    "arquivo": ".github/workflows/branch-hygiene-audit.yml",
    "nome": "Branch Hygiene Audit",
    "gatilhos": [
@@ -310,7 +333,9 @@
    "npm_scripts": [],
    "secrets": [
     "SUPABASE_ACCESS_TOKEN",
-    "VITE_SUPABASE_PROJECT_ID"
+    "VITE_SUPABASE_PROJECT_ID",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
    ],
    "actions": [
     "actions/checkout",
@@ -345,6 +370,7 @@
     "scripts/ci/check-test-inventory.mjs",
     "scripts/ci/commit-msg-lint.mjs",
     "scripts/ci/gerar-matriz-edge-tabela.mjs",
+    "scripts/ci/links-markdown.mjs",
     "scripts/ci/render-workflow-docs.mjs"
    ],
    "npm_scripts": [
@@ -456,11 +482,12 @@
    "scripts_usados": [
     "scripts/check-promo-tarefas.mjs",
     "scripts/ci/check-agents-md-integrity.mjs",
+    "scripts/ci/lint-ratchet.mjs",
     "scripts/rls-audit.ts"
    ],
    "npm_scripts": [
     "lint",
-    "test",
+    "test:coverage",
     "test:rls",
     "typecheck"
    ],
@@ -800,6 +827,10 @@
   },
   {
    "pasta": "docs/ci",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/integracao",
    "arquivos_md": 1
   },
   {
