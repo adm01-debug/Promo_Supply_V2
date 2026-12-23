@@ -4547,11 +4547,11 @@
   {
    "arquivo": "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 92,
    "testa": [
     "src/pages/orcamentos/Orcamentos.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/pages/pagamentos/__tests__/pagamentosA11y.test.tsx",

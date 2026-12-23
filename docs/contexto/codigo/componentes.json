@@ -5935,7 +5935,7 @@
     "Orcamentos"
    ],
    "export_default": "Orcamentos",
-   "linhas": 423,
+   "linhas": 424,
    "dominio": "pages/orcamentos",
    "hooks_locais": [
     "useBudgetManagement",
