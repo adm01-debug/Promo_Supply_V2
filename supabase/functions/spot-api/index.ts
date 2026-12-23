@@ -182,8 +182,9 @@ async function authenticate(db: SupabaseClient, logger: EdgeLogger): Promise<str
   if (err) throw new HttpError(502, err.message);
   const token = String(json?.Token ?? "");
   // A SPOT recusa AuthenticateClient em rajada (ver 20261221) e responde sem
-  // Token. Sessao valida em `spot_sessions` ainda serve: e' a que os ciclos
-  // anteriores usaram.
+  // Token. Sessao valida em `spot_sessions` ainda serve — mas so a que a SPOT
+  // ainda nao recusou: quem gera erro 22/13/12 fica com is_valid = false e nao
+  // volta por aqui.
   if (!token) {
     const { data: fallback } = await db
       .from("spot_sessions")
@@ -336,6 +337,7 @@ async function callSpot<T = Record<string, unknown>>(
 
   let token = await getToken(db, logger);
   let authFailures = 0;
+  const REAUTH_PER_CALL = 1;
 
   const execute = async (currentToken: string): Promise<T> => {
     const attemptStarted = Date.now();
@@ -379,14 +381,22 @@ async function callSpot<T = Record<string, unknown>>(
         } catch (error: unknown) {
           const spot = (error as { spot?: ReturnType<typeof describeSpotError> }).spot;
           if (spot?.reauth) {
-            // O erro 22 e' recusa momentanea do lado da SPOT: o token esta bom
-            // (20261221). Por isso so troca a sessao se o MESMO token ja falhou
-            // duas vezes, e o retry seguinte repete com o token atual.
+            // Erro 22/13/12 = a SPOT recusou o token que mandamos. A troca
+            // espera dois erros para nao reautenticar em rajada, mas
+            // `authFailures` e' local da chamada: como cada ciclo do cron faz
+            // UMA chamada, o contador nunca chegava a 2 e o token invalido
+            // ficava em cache — 32 ciclos seguidos falharam com erro 22
+            // (20261223). Renova na primeira vez e, no maximo, uma vez por
+            // chamada; o terceiro erro 22 vira falha de verdade.
             authFailures += 1;
-            if (authFailures >= 2) {
-              token = await getToken(db, logger, true);
-              authFailures = 0;
+            if (authFailures > REAUTH_PER_CALL) {
+              const persistente = new Error(
+                "SPOT recusou o token mesmo apos reautenticar ? AccessKey ou conta SPOT",
+              ) as Error & { spot?: unknown };
+              persistente.spot = undefined;
+              throw persistente;
             }
+            token = await getToken(db, logger, true);
             // Reaproveita o retry do backoff exponencial em vez de reexecutar na
             // hora: a SPOT rejeita a chamada seguinte quando o token trocou ha
             // milissegundos, e a reautenticacao em rajada devolvia HTTP 502.
