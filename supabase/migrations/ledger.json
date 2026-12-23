@@ -2240,6 +2240,10 @@
       "sha256": "4bd1a550d663f992ec1732aad0c08852afd8c2920d9a8ad5a043b44413fcd9bf"
     },
     {
+      "arquivo": "20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+      "sha256": "b1804bc14668b262d30b671ad169f0641826f7257093f5656f0849872ae4150b"
+    },
+    {
       "arquivo": "20261231093000_travas_privilegio_truncate_net_auditoria.sql",
       "sha256": "d36f8735077d1c60cc463e94217c2829ea71097c347cdc16f6f8797cbff94fb0"
     },
