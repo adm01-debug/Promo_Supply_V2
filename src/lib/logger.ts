@@ -4,6 +4,7 @@
  */
 
 import { featureFlags } from '@/lib/featureFlags';
+import { getSessionId } from '@/lib/requestId';
 
 type LogLevel = 'info' | 'warn' | 'error' | 'debug';
 
@@ -79,7 +80,9 @@ class Logger {
   private telemetryWindowStart = 0;
 
   private constructor() {
-    this.requestId = crypto.randomUUID();
+    // Mesmo id que prefixa o `x-request-id` de cada chamada ao Supabase
+    // (src/lib/requestId.ts): sem isso o log do front e o da edge nao se cruzam.
+    this.requestId = getSessionId();
   }
 
   public static getInstance(): Logger {
