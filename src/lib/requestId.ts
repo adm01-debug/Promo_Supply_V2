@@ -14,12 +14,21 @@
 export const REQUEST_ID_HEADER = 'x-request-id';
 
 const novoId = (): string => {
-  // `crypto.randomUUID` nao existe em contexto inseguro (http:// fora de localhost)
-  // nem em jsdom antigo; sem o fallback o client inteiro quebraria ao montar.
+  // `crypto.randomUUID` so existe em contexto seguro (https ou localhost); sem
+  // fallback o client inteiro quebraria ao montar em http://. `getRandomValues`
+  // nao tem essa restricao. Nada de `Math.random` aqui: o id entra em cabecalho
+  // e em log, e o CodeQL (js/insecure-randomness) trata isso como contexto de
+  // seguranca — alem de ser aleatoriedade pior de graca.
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
     return crypto.randomUUID();
   }
-  return `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+  if (typeof crypto !== 'undefined' && typeof crypto.getRandomValues === 'function') {
+    const bytes = crypto.getRandomValues(new Uint8Array(16));
+    return Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  // Sem Web Crypto nenhum: id so por tempo. Nao e segredo — e chave de busca em
+  // log — entao basta nao colidir dentro da propria aba.
+  return `t${Date.now().toString(36)}`;
 };
 
 const SESSION_ID = novoId();
