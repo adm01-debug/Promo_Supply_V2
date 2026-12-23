@@ -18,6 +18,14 @@
 -- migration (exige rodar fora de transacao); a tabela tem 14 MB, entao o lock
 -- de alguns milissegundos e irrelevante.
 --
+-- Prova em Postgres 16 descartavel (/tmp/cronidx2), tabela replicada com as
+-- 36.621 linhas reais e 6 jobs:
+--   query exata do alerta -> antes: Sort + Seq Scan | depois: Index Scan using
+--     idx_cron_job_run_details_jobid_start, EXECUTION TIME 7.6 ms
+--   com filtro start_time > now()-7d -> Index Only Scan, 3.0 ms
+--   idempotente (2a aplicacao nao falha), rollback remove o indice, count
+--   inalterado em 36.621.
+--
 -- Rollback:
 --   supabase/rollbacks/20261223130000_revert_indice_cron_job_run_details.sql
 
