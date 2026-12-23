@@ -2244,8 +2244,12 @@
       "sha256": "4bd1a550d663f992ec1732aad0c08852afd8c2920d9a8ad5a043b44413fcd9bf"
     },
     {
+      "arquivo": "20261231140000_cotacao_vencedora_unica.sql",
+      "sha256": "b781a4ecff5f0998d6f76553ceeb642a00c8cbbb0af5b74319b3868e6d186a64"
+    },
+    {
       "arquivo": "20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
-      "sha256": "883b9c631ccad659d2265319e6589493d49d270c034bd932402de3ea88874286"
+      "sha256": "77bbf581b2358b026e8cb7db87d099dd8be4da4f3617cbfc25de58bbf3a4bf50"
     }
   ]
 }
