@@ -1,11 +1,16 @@
 -- security(db): quatro travas de privilegio medidas em producao em 23/12/2026.
--- (a) TRUNCATE concedido a authenticated em 133 tabelas de public: TRUNCATE nao passa por RLS.
+-- (a) TRUNCATE concedido a authenticated em 133 objetos de public (128 tabelas + 5 views):
+--     TRUNCATE nao passa por RLS.
 -- (b) schema net (pg_net) com USAGE para PUBLIC/anon/authenticated: SSRF com a credencial do navegador.
 -- (c) workflow_audit_log aceita UPDATE/DELETE de admin/coordenador: trilha de auditoria adulteravel.
 -- (d) tenant_isolation_produtos e a unica PERMISSIVE entre 72 policies tenant_isolation*.
 -- Idempotente: pode ser reexecutada.
 
 -- (a) revoga SO TRUNCATE, preservando SELECT/INSERT/UPDATE/DELETE/REFERENCES/TRIGGER.
+-- Sem filtro de relkind: o conjunto do loop tem de ser exatamente o que a prova no fim
+-- conta em information_schema.role_table_grants, que inclui as 5 views. TRUNCATE em view
+-- nao e executavel, mas a concessao existe e tem de sair junto, senao a prova levanta
+-- exception e a transacao inteira volta atras.
 do $$
 declare
   r record;
@@ -18,7 +23,6 @@ begin
     where g.table_schema = 'public'
       and g.privilege_type = 'TRUNCATE'
       and g.grantee in ('anon', 'authenticated')
-      and c.relkind in ('r', 'p')
   loop
     execute format('revoke truncate on table %s from %I', r.tabela, r.grantee);
   end loop;
