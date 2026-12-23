@@ -3,7 +3,20 @@
  * Extracted from OnboardingTour to keep that component focused on rendering.
  */
 
-import type { TourStep } from './OnboardingTour';
+import type { ElementType } from 'react';
+
+export interface TourStep {
+  target: string;
+  title: string;
+  content: string;
+  position?: "top" | "bottom" | "left" | "right";
+  icon?: ElementType;
+  highlight?: "primary" | "success" | "warning" | "info";
+  action?: {
+    label: string;
+    onClick: () => void;
+  };
+}
 
 // Dashboard tour
 export const dashboardTourSteps: TourStep[] = [

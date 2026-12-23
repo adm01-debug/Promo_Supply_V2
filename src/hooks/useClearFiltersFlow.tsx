@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState, useRef, type ReactNode } from 'react';
 import { toast } from '@/lib/feedbackToast';
-import { ConfirmClearFiltersDialog } from '@/components/filters/ConfirmClearFiltersDialog';
+import { ConfirmClearFiltersDialog } from '@/components/filtros/ConfirmClearFiltersDialog';
 import { useUndoStore } from '@/stores/undoStore';
 import {
   buildClearReport,

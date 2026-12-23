@@ -47,6 +47,7 @@ import {
   History
 } from "lucide-react";
 import { useFornecedores, useFornecedoresKPIs } from "@/hooks/useFornecedores";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useCategorias } from "@/hooks/useCategorias";
 import { useFornecedorCategoriaIds, useSalvarFornecedorCategorias } from "@/hooks/useFornecedorCategorias";
 import { toast } from "@/lib/feedbackToast";
@@ -91,8 +92,10 @@ const Fornecedores = () => {
     : undefined;
 
   const [alternandoId, setAlternandoId] = useState<string | null>(null);
+  // Sem o debounce a tela disparava uma consulta por tecla digitada.
+  const searchDebounced = useDebouncedValue(search, 300);
   const { fornecedores: dbFornecedores, totalCount, loading, createFornecedor, updateFornecedor } = useFornecedores({
-    search: search || undefined,
+    search: searchDebounced || undefined,
     tipo: tipoServidor,
     status: statusParaConsulta(statusFilter),
     page,
@@ -114,7 +117,7 @@ const Fornecedores = () => {
   // salvar mandaria "nenhuma categoria" e apagaria os vinculos que o banco tem.
   const vinculosIndisponiveis = !!selectedFornecedor && !carregandoVinculos && categoriaIdsDoFornecedor === undefined;
 
-  useEffect(() => { setPage(1); }, [search, tipoFilter, statusFilter]);
+  useEffect(() => { setPage(1); }, [searchDebounced, tipoFilter, statusFilter]);
 
   const fornecedores = useMemo(() => dbFornecedores.map(adaptToLegacy), [dbFornecedores]);
 
