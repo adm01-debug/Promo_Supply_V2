@@ -2216,6 +2216,10 @@
       "sha256": "3b4ee001b838be64e043bf67e87f2cc5ba16256ccfb3e9872235eccb69ea2136"
     },
     {
+      "arquivo": "20261223150000_invoke_edge_function_reporta_erro_http.sql",
+      "sha256": "a99e3c043e7fabd8e48376b6ae7278cde5f10b59ca92bdabd0d668759d466c13"
+    },
+    {
       "arquivo": "20261227090000_promo_eventos_01930.sql",
       "sha256": "ddcd05950fc8dbc14ccefc55adc7c62a7c42c2e8f8963dd85a502b2b61997859"
     },
