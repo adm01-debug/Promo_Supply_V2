@@ -86,7 +86,21 @@ function arquivosDaRef(sha) {
 // indice), mas o Windows/WSL as trata como a mesma. Um arquivo que a ref guarda
 // em `DOCS/x.md` e que hoje vive em `docs/x.md` NAO esta perdido — so mudou de
 // caixa. Sem isso, 38 arquivos de documentacao apareciam como ausentes.
-function existeNaMain(caminho) {
+// Um arquivo citado por uma ref pode estar ausente da main por tres razoes muito
+// diferentes, e confundi-las gera alarme falso em massa:
+//   a) NUNCA esteve na main         -> trabalho a resgatar (o que importa);
+//   b) esteve e foi REMOVIDO com PR -> codigo orfao retirado de proposito;
+//   c) mudou so a caixa DOCS/docs   -> tratado em existeNaMain.
+// Sem separar (b), 408 refs citando `Atom.tsx` pareciam perda, quando a main o
+// apagou na #1256 por ser orfao que nenhuma linha alcançava.
+function situacaoNaMain(caminho) {
+  if (existeNaMain(caminho)) return 'presente';
+  const removido = git(
+    ['log', '--format=%h %s', '--diff-filter=D', '-1', MAIN, '--', caminho],
+    { permitirFalha: true },
+  );
+  return removido && removido.trim() ? { removido: removido.trim() } : 'nunca';
+}
   if (git(['cat-file', '-e', `${MAIN}:${caminho}`], { permitirFalha: true }) !== null) return true;
   // Um replace so: encadear os dois desfaz o primeiro (docs/ volta a DOCS/).
   const alternado = caminho.startsWith('DOCS/')
