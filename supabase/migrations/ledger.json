@@ -2286,6 +2286,10 @@
     {
       "arquivo": "20261231191000_eventos_publicar_so_servico.sql",
       "sha256": "caa82b2e28a430f727f13d3dceae727909b550f2c282b1b666069471b36efa94"
+    },
+    {
+      "arquivo": "20270101100000_indice_listagem_fornecedores.sql",
+      "sha256": "79b683a68724af4a228354fe7535f06286ee542a2e13787e6ef5c3b6710c4fcc"
     }
   ]
 }
