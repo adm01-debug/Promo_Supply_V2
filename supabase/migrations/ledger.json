@@ -2250,6 +2250,10 @@
     {
       "arquivo": "20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
       "sha256": "77bbf581b2358b026e8cb7db87d099dd8be4da4f3617cbfc25de58bbf3a4bf50"
+    },
+    {
+      "arquivo": "20261231180000_promo_eventos_02000.sql",
+      "sha256": "5ac4b4e3e01e36f19ef61d6d7d743890ab0c9b0b209962646a88faf8a6e564c0"
     }
   ]
 }

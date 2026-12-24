@@ -1,5 +1,6 @@
 import { assertEquals } from 'https://deno.land/std@0.168.0/testing/asserts.ts';
 import { cabecalhosAssinados } from '../_shared/promo-tarefas/assinatura.ts';
+import { criarHandlerRecebedor, type Envelope } from '../_shared/promo-tarefas/eventos.ts';
 import { criarRoteadorDeEventos, semTamanho, tipoDoCorpo, type HandlerDeEvento } from './roteador.ts';
 
 const SEGREDO = 'segredo-de-teste';
@@ -105,4 +106,48 @@ Deno.test('semTamanho tira content-length e host, mantem a assinatura', () => {
   assertEquals(cab.get('host'), null);
   assertEquals(cab.get('x-timestamp'), '1');
   assertEquals(cab.get('x-webhook-signature'), 'abc');
+});
+
+// Teste de rota do kit (0.20.0): o aviso `kit.rota.teste` de qualquer emissor chega a caixa de
+// entrada pelo recebedor padrao do kit, sem passar por handler de negocio.
+Deno.test('roteador entrega kit.rota.teste ao recebedor do kit e recusa quem nao assina', async () => {
+  const recebidos: Envelope[] = [];
+  const pagamento = handlerEco();
+  const roteador = criarRoteadorDeEventos({
+    segredos: [SEGREDO],
+    agoraMs: () => AGORA,
+    handlers: {
+      'pagamento.efetuado': pagamento.handler,
+      'kit.rota.teste': criarHandlerRecebedor({
+        segredos: [SEGREDO],
+        agoraMs: () => AGORA,
+        caixa: {
+          receber(e) {
+            recebidos.push(e);
+            return Promise.resolve(true);
+          },
+        },
+      }),
+    },
+  });
+  const id = '5b0a6f0e-1c1d-4a0e-9a53-0a6f3f2b1c22';
+  const corpo = JSON.stringify({
+    evento_id: id,
+    tipo: 'kit.rota.teste',
+    versao: 1,
+    origem: 'finance',
+    ocorrido_em: '2026-12-15T14:04:00Z',
+    ids: { rota_teste_id: id, correlacao_id: id },
+    dados: { destino: 'supply' },
+  });
+
+  const ok = await roteador(await post(corpo));
+  assertEquals(ok.status, 200);
+  assertEquals(await ok.json(), { ok: true, repetido: false });
+  assertEquals(recebidos.map((e) => [e.tipo, e.origem, e.ids.rota_teste_id]), [['kit.rota.teste', 'finance', id]]);
+  assertEquals(pagamento.corpos.length, 0);
+
+  const semChave = await roteador(await post(corpo, { segredo: 'outra-chave' }));
+  assertEquals(semChave.status, 401);
+  assertEquals(recebidos.length, 1);
 });
