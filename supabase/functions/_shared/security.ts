@@ -1,4 +1,5 @@
 import { createClient, type User } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { LOCAL_DEV_ORIGIN, originAllowed, parseAllowedOrigins } from "./allowed_origins.ts";
 
 /**
  * Contrato estrutural mínimo do client Supabase usado pelas helpers de
@@ -44,38 +45,9 @@ export type SupabaseClientLike = {
 
 /**
  * B-01: CORS allowlist derivada de env `ALLOWED_ORIGINS` (CSV).
- * Sem o env, só o dev local (`localhost`/`127.0.0.1`/`[::1]`) recebe
- * `Allow-Origin` — nunca `*`: perder o secret numa rotação não pode abrir as
- * edges para qualquer site (auditoria 05/12 item #5).
- * Aceita curinga simples via prefixo `*.` (ex.: `*.lovable.app`).
+ * A lista vive em `allowed_origins.ts` — mesma fonte usada para validar o
+ * `return_url` do punchout.
  */
-const parseAllowedOrigins = (): string[] => {
-  const raw = Deno.env.get("ALLOWED_ORIGINS") ?? "";
-  return raw.split(",").map((s) => s.trim()).filter(Boolean);
-};
-
-const originAllowed = (origin: string, allowlist: string[]): boolean => {
-  return allowlist.some((entry) => {
-    if (entry === "*") return true;
-    if (entry === origin) return true;
-    if (entry.startsWith("*.")) {
-      const suffix = entry.slice(1); // ".lovable.app"
-      try {
-        // Só o subdomínio conta: ".lovable.app" casa "app.lovable.app", nunca
-        // "evil-lovable.app" nem "notlovable.app" (o ramo antigo, host.endsWith(suffix.slice(1)),
-        // aceitava qualquer host terminado em "lovable.app" sem o ponto).
-        const host = new URL(origin).host;
-        return host.endsWith(suffix) && host.length > suffix.length;
-      } catch {
-        return false;
-      }
-    }
-    return false;
-  });
-};
-
-/** Origens de desenvolvimento local, as únicas liberadas sem `ALLOWED_ORIGINS`. */
-const LOCAL_DEV_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
 const BASE_CORS_HEADERS: Record<string, string> = {
   "Access-Control-Allow-Headers":

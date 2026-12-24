@@ -1,4 +1,5 @@
 import { buildCorsHeaders } from "../_shared/security.ts";
+import { isAllowedReturnUrl } from "../_shared/allowed_origins.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { withIdempotency } from "../_shared/idempotency.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
@@ -49,10 +50,21 @@ serve(async (req) => {
   const bodyText = await req.text();
   const parsed = JSON.parse(bodyText || "{}") as { catalog_id?: unknown; return_url?: unknown };
   const catalogId = typeof parsed.catalog_id === "string" ? parsed.catalog_id.trim() : "";
-  const returnUrl = typeof parsed.return_url === "string" ? parsed.return_url : null;
+  const returnUrl = typeof parsed.return_url === "string" ? parsed.return_url.trim() : "";
 
   if (!catalogId) {
     return new Response(JSON.stringify({ error: "catalog_id is required" }), {
+      status: 400,
+      headers: buildResponseHeaders(cors),
+    });
+  }
+
+  // SEC-PUNCHOUT: o `return_url` vem do corpo da requisicao e vira o `Location`
+  // do 303 do punchout-receive. Sem conferir o host contra a allowlist do CORS,
+  // qualquer chamador autenticado escolhe para onde o navegador do comprador
+  // volta com o id da solicitacao (open redirect / vazamento de sessao).
+  if (!isAllowedReturnUrl(returnUrl)) {
+    return new Response(JSON.stringify({ error: "return_url not allowed" }), {
       status: 400,
       headers: buildResponseHeaders(cors),
     });

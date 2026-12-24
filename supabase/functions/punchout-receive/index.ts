@@ -1,4 +1,5 @@
 import { buildCorsHeaders, timingSafeEqualStr } from "../_shared/security.ts";
+import { isAllowedReturnUrl } from "../_shared/allowed_origins.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
@@ -196,6 +197,17 @@ serve(async (req) => {
     if (isPunchOutSessionExpired(session.created_at)) {
       return new Response(JSON.stringify({ error: "Session expired" }), {
         status: 410,
+        headers: buildResponseHeaders(cors),
+      });
+    }
+
+    // SEC-PUNCHOUT (defesa em profundidade): o `return_url` gravado na sessao
+    // vira o `Location` do 303 abaixo. O punchout-setup ja recusa host fora da
+    // allowlist, mas sessoes antigas (ou gravadas por outro caminho) nao passaram
+    // por essa checagem — revalida antes de redirecionar o navegador.
+    if (!isAllowedReturnUrl(session.return_url)) {
+      return new Response(JSON.stringify({ error: "return_url not allowed" }), {
+        status: 400,
         headers: buildResponseHeaders(cors),
       });
     }
