@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 17:45 UTC
+
+- **functions** alterado (1): `public.edge_sync_check_respostas()`
+- **migrations** adicionado (1): `20261230130000_edge_sync_check_respostas_usa_alert_type`
+
 ## 2026-12-24 16:50 UTC
 
 - **colunas** adicionado (23): `public.fornecedor_homologacao.aprovado_em`, `public.fornecedor_homologacao.aprovado_por`, `public.fornecedor_homologacao.created_at`, `public.fornecedor_homologacao.desfecho`, `public.fornecedor_homologacao.fornecedor_id`, `public.fornecedor_homologacao.id`, `public.fornecedor_homologacao.observacao`, `public.fornecedor_homologacao.provisorio_expira_em`, `public.fornecedor_homologacao.provisorio_limite`, `public.fornecedor_homologacao.tenant_id`, `public.fornecedor_homologacao.updated_at`, `public.fornecedor_homologacao_checklist.conferido_em`, `public.fornecedor_homologacao_checklist.conferido_por`, `public.fornecedor_homologacao_checklist.created_at`, `public.fornecedor_homologacao_checklist.evidencia`, `public.fornecedor_homologacao_checklist.fornecedor_id`, `public.fornecedor_homologacao_checklist.id`, `public.fornecedor_homologacao_checklist.item`, `public.fornecedor_homologacao_checklist.observacao`, `public.fornecedor_homologacao_checklist.processos`, `public.fornecedor_homologacao_checklist.resultado`, `public.fornecedor_homologacao_checklist.tenant_id`, `public.fornecedor_homologacao_checklist.updated_at`

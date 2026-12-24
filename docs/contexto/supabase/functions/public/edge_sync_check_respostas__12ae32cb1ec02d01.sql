@@ -41,7 +41,7 @@ begin
   end loop;
 
   -- 2) Um alerta por funcao. Abre quando a ultima tentativa falhou.
-  insert into public.system_alerts (severity, category, title, message, metadata)
+  insert into public.system_alerts (severity, alert_type, title, message, metadata)
   select 'HIGH', 'SYSTEM_ERROR',
          'Edge function ' || f.function_name || ' respondendo erro',
          format('A chamada agendada da edge function %s falhou (%s) em %s.',
@@ -67,7 +67,7 @@ begin
   ) f
   where not exists (
     select 1 from public.system_alerts a
-    where a.category = 'SYSTEM_ERROR'
+    where a.alert_type = 'SYSTEM_ERROR'
       and a.resolved_at is null
       and a.metadata->>'origem' = 'edge_sync_check_respostas'
       and a.metadata->>'function_name' = f.function_name
@@ -78,8 +78,9 @@ begin
   -- 3) Fecha sozinho quando a funcao volta a 2xx.
   update public.system_alerts a
      set resolved_at = now(),
-         resolution_note = 'Edge function voltou a responder 2xx'
-   where a.category = 'SYSTEM_ERROR'
+         metadata = coalesce(a.metadata, '{}'::jsonb)
+                    || jsonb_build_object('resolution_note', 'Edge function voltou a responder 2xx')
+   where a.alert_type = 'SYSTEM_ERROR'
      and a.resolved_at is null
      and a.metadata->>'origem' = 'edge_sync_check_respostas'
      and exists (

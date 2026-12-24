@@ -46237,7 +46237,7 @@
           "search_path=public, extensions"
         ],
         "definition": null,
-        "definition_sha": "6b6f83922e6f19d9",
+        "definition_sha": "5c27c90280b34a71",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -73613,6 +73613,12 @@
         "name": "r17_prazo_fim_do_expediente",
         "statements": null,
         "version": "20261230120000"
+      },
+      {
+        "name": "edge_sync_check_respostas_usa_alert_type",
+        "statements": 4,
+        "statements_sha": "58440040f2d7ec04",
+        "version": "20261230130000"
       },
       {
         "name": "travas_privilegio_truncate_net_auditoria",
