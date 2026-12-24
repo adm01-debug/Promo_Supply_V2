@@ -1,7 +1,7 @@
 {
   "aviso": "Gerado pelo vendor-sync do adm01-debug/promo-tarefas. Não edite a cópia nem este arquivo.",
-  "versao": "0.20.0",
-  "commit": "8056ade94f541a4f84b3ec363739ebd9aab61cb0",
+  "versao": "0.20.1",
+  "commit": "77d993fc325879e96af1a667989adebd12fbe180",
   "pastas": {
     "src": {
       "destino": "src/vendor/promo-tarefas",
@@ -253,11 +253,11 @@
     },
     "sql": {
       "destino": "supabase/promo-tarefas",
-      "hash": "d0b6e85d04f5dc482814a9a10acd6b7aa0d19e5c37cdb73635729c6d7c8ff7e3",
+      "hash": "1e48264ab0986c51278039126ef6828fca295f9bee9f025ccfbf234e0f539928",
       "arquivos": {
         "modelo_chaves_mestras.sql": "570d3b0b5b7eb859dd02c9f1ffbba5b45fc5461227b6da109231db16f451e988",
         "promo_acessos_modelo.sql": "889e91463074b08d80ae76ecd72644e047400e56b2521b81f44930daf6efd2d8",
-        "promo_eventos_modelo.sql": "a1782673115f1153e467f45e77c19efbff2ccfaa13f96f253b7e0198dddabc31",
+        "promo_eventos_modelo.sql": "61da18e2c336c796dbd0b06bad6b7dd99506bb5f67bf909c9ed93378bbb4b05b",
         "promo_tarefas_modelo.sql": "5118bc5a52710d5496db4bad104a3789aa55af7d32895e1ac06a4cf829c8b8e1"
       }
     }

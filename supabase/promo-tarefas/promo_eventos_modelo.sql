@@ -383,6 +383,14 @@ grant execute on function public.eventos_finalizar(uuid, text, boolean, text) to
 -- processa o evento AQUI, na mesma transacao, em vez de deixar a inbox cheia de
 -- `processado_em` nulo. Default nulo = `tarefas_processar_evento`, que ja e nula
 -- nos sistemas que so recebem (o kit devolve `repetido`, sem tratador).
+--
+-- Assinatura unica (0.20.1): ate a 0.19.29 a funcao tinha 6 argumentos. O
+-- `create or replace` abaixo, com 7, NAO troca a antiga: cria uma segunda. Quem
+-- vinha de modelo anterior ficava com as duas, e a edge `eventos-inbox`, que
+-- chama com os 6 nomes, caia na antiga (sem tratador na mesma transacao e sem o
+-- atalho do teste de rota) ou em chamada ambigua. A antiga sai aqui; chamada
+-- com 6 argumentos continua valendo pelo padrao de `p_processar`.
+drop function if exists public.eventos_receber(uuid, text, text, timestamptz, jsonb, jsonb);
 create or replace function public.eventos_receber(
   p_evento_id uuid,
   p_tipo text,
