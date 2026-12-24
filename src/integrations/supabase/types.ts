@@ -11785,6 +11785,10 @@ export type Database = {
           xid_age: number
         }[]
       }
+      selecionar_cotacao_vencedora: {
+        Args: { p_cotacao_id: string; p_justificativa?: string }
+        Returns: number
+      }
       set_savings_goal: {
         Args: {
           p_alerta_percentual: number

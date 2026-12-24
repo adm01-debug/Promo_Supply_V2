@@ -27,8 +27,8 @@ Dos 793 arquivos, **772 existem na `main`** — as divergências são evolução
 | `20261207123000_rollback.sql` | Rollback da migration superada | — |
 | `20261223130000_revert_indice_cron_job_run_details.sql` | Rollback da retirada | — |
 | `_arquivo-agentes/2026-12-15/supply-mensagens-zapp/**` (6) | Snapshot de quarentena | pasta de arquivo morto, não builda. |
-| `.env` | **Segredo** | não deve ser versionado; rotacionar se exposto. |
-| `supabase/functions/migrate-helper/index.ts` | **Descartada com prova** | `config.toml` da main: "segue bloqueada no script de deploy"; workflow `deploy-edge-functions.yml:152` "NUNCA publicar, nem por ação --only: migrate-helper devolve a service_role". Não existe entre as 50 funções deployadas. |
+| `.env` | **Segredo** | não deve ser versionado. |
+| `supabase/functions/migrate-helper/index.ts` | **Descartada com prova** | `config.toml` da main: "segue bloqueada no script de deploy"; `deploy-edge-functions.yml:152`: "NUNCA publicar, nem por ação --only: migrate-helper devolve a service_role". Não existe entre as 50 funções deployadas. |
 | `src/pages/historico/__tests__/HistoricoCompras.drilldown.test.tsx` | **Superado** | `__tests__/drilldownFilter.test.ts` (na main) cobre os mesmos 3 casos + 6 outros (`mesDoCliqueNoGrafico`). |
 | `System.Drawing.Drawing2D.GraphicsPath`, 2 caminhos Windows | Lixo de captura de tela | — |
 

@@ -1547,6 +1547,21 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referencias literais: .github/workflows/guards.yml (glob scripts/ci/*.unit.mjs). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "guard-varredura-perda-tags",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/varredura-perda-tags.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/varredura-perda-tags.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Conferencia de perda de trabalho guardado nas tags arquivo/*: compara cada arquivo da ref contra a main e separa presente, removido de proposito e a resgatar. Rodado sob demanda ao auditar refs de backup; nunca apaga nada e sai com exit 0. O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

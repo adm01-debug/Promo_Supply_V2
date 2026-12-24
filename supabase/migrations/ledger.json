@@ -2240,6 +2240,14 @@
       "sha256": "4bd1a550d663f992ec1732aad0c08852afd8c2920d9a8ad5a043b44413fcd9bf"
     },
     {
+      "arquivo": "20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+      "sha256": "b1804bc14668b262d30b671ad169f0641826f7257093f5656f0849872ae4150b"
+    },
+    {
+      "arquivo": "20261230140000_integridade_pedido_itens_e_buckets.sql",
+      "sha256": "a4d87ef5215dfdc49f1972b008a49f1be642d97c351aa36f7409c6d5a5441551"
+    },
+    {
       "arquivo": "20261231093000_travas_privilegio_truncate_net_auditoria.sql",
       "sha256": "d36f8735077d1c60cc463e94217c2829ea71097c347cdc16f6f8797cbff94fb0"
     },
@@ -2256,12 +2264,28 @@
       "sha256": "abd4282f3ac9cc054a643c1ec0d86927653a107b4efc36591bbc05968dcef4ce"
     },
     {
+      "arquivo": "20261231165000_destrava_tipo_de_retorno_dos_alerts.sql",
+      "sha256": "bd38a64ed3fb855e4b5e4a8e4647f5edfd9e5102a5ea1d859443698ae0b7ec85"
+    },
+    {
       "arquivo": "20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
       "sha256": "77bbf581b2358b026e8cb7db87d099dd8be4da4f3617cbfc25de58bbf3a4bf50"
     },
     {
+      "arquivo": "20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
+      "sha256": "24056f612ff78923331748d808a47387ea8c899277e4f73224dd7333f3ec263b"
+    },
+    {
       "arquivo": "20261231180000_promo_eventos_02001.sql",
       "sha256": "c935886833b2478ac173c722359261e8e8123abce8d67ffb47a8b0b2895e12fb"
+    },
+    {
+      "arquivo": "20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
+      "sha256": "12e7ad08c641f3f08d6112de40ba5596741d3ff418fee6dc03a45258f2baa720"
+    },
+    {
+      "arquivo": "20261231191000_eventos_publicar_so_servico.sql",
+      "sha256": "caa82b2e28a430f727f13d3dceae727909b550f2c282b1b666069471b36efa94"
     }
   ]
 }
