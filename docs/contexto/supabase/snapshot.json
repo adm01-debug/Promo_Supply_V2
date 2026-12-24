@@ -48565,7 +48565,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 113,
+          "code_total_files": 114,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -55614,7 +55614,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 45,
+          "code_total_files": 46,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
@@ -57883,7 +57883,7 @@
       "tables": [
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "account_lockouts"
         },
@@ -57919,7 +57919,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "active_sessions"
         },
@@ -57931,7 +57931,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "alert_subscriptions"
         },
@@ -57943,7 +57943,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "allowed_countries"
         },
@@ -57955,7 +57955,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "approval_delegations"
         },
@@ -57967,7 +57967,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "approval_history"
         },
@@ -57979,7 +57979,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "approval_rules"
         },
@@ -57991,7 +57991,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "approval_steps"
         },
@@ -58003,7 +58003,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "approval_workflows"
         },
@@ -58015,7 +58015,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "auction_bids"
         },
@@ -58045,7 +58045,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "blocked_countries"
         },
@@ -58057,7 +58057,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "blocked_ips"
         },
@@ -58081,7 +58081,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "budget_transactions"
         },
@@ -58093,7 +58093,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "categorias"
         },
@@ -58105,7 +58105,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "category_strategies"
         },
@@ -58117,7 +58117,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "checkpoint_snapshots"
         },
@@ -58141,7 +58141,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "contact_notes"
         },
@@ -58153,7 +58153,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "contract_documents"
         },
@@ -58165,7 +58165,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "contract_history"
         },
@@ -58177,7 +58177,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "contract_items"
         },
@@ -58189,7 +58189,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "contract_penalties"
         },
@@ -58201,7 +58201,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "contracts"
         },
@@ -58219,7 +58219,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "cost_centers"
         },
@@ -58231,7 +58231,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "cotacoes"
         },
@@ -58243,7 +58243,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "creditos_fornecedor"
         },
@@ -58255,7 +58255,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "cron_heartbeats"
         },
@@ -58273,7 +58273,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "currencies"
         },
@@ -58285,7 +58285,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "dashboard_filter_favorites"
         },
@@ -58297,7 +58297,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "dashboard_layouts"
         },
@@ -58309,7 +58309,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "deadlock_snapshots"
         },
@@ -58321,7 +58321,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "department_budgets"
         },
@@ -58333,7 +58333,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "dependency_health"
         },
@@ -58345,7 +58345,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "dependency_health_history"
         },
@@ -58357,7 +58357,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "devolucao_itens"
         },
@@ -58369,7 +58369,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "devolucoes"
         },
@@ -58381,7 +58381,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "edge_function_calls"
         },
@@ -58393,7 +58393,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "erp_connections"
         },
@@ -58405,7 +58405,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "erp_sync_log"
         },
@@ -58417,7 +58417,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "estoque"
         },
@@ -58429,7 +58429,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "estoque_movimentacoes"
         },
@@ -58477,7 +58477,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "exchange_rates"
         },
@@ -58501,7 +58501,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "fiscal_documents"
         },
@@ -58513,7 +58513,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "fiscal_events"
         },
@@ -58531,7 +58531,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "fornecedor_categorias"
         },
@@ -58543,7 +58543,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "fornecedores"
         },
@@ -58567,7 +58567,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "geo_settings"
         },
@@ -58579,7 +58579,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "health_scan_runs"
         },
@@ -58591,7 +58591,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "integration_outbox"
         },
@@ -58603,7 +58603,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "ip_whitelist"
         },
@@ -58615,7 +58615,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "licitacao_lances"
         },
@@ -58627,7 +58627,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "licitacao_propostas"
         },
@@ -58639,7 +58639,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "licitacoes"
         },
@@ -58651,7 +58651,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "login_attempts"
         },
@@ -58663,7 +58663,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "mfa_settings"
         },
@@ -58675,7 +58675,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "negotiation_analyses"
         },
@@ -58687,7 +58687,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "notification_preferences"
         },
@@ -58699,7 +58699,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "notifications"
         },
@@ -58711,7 +58711,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "order_contracts"
         },
@@ -58723,7 +58723,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "organizations"
         },
@@ -58747,7 +58747,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "pagamentos"
         },
@@ -58759,7 +58759,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "password_reset_requests"
         },
@@ -58771,7 +58771,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "payment_history"
         },
@@ -58783,7 +58783,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "pedido_itens"
         },
@@ -58807,7 +58807,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "pedidos"
         },
@@ -58819,7 +58819,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "penalty_escalation_config"
         },
@@ -58831,7 +58831,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "permissions"
         },
@@ -58843,7 +58843,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "prazo_aceite_por_fornecedor"
         },
@@ -58855,7 +58855,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "produto_fornecedores"
         },
@@ -58867,7 +58867,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "produto_personalizacoes"
         },
@@ -58879,7 +58879,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "produtos"
         },
@@ -58891,7 +58891,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "profiles"
         },
@@ -58903,7 +58903,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "punchout_catalogs"
         },
@@ -58915,7 +58915,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "punchout_sessions"
         },
@@ -58927,7 +58927,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "push_subscriptions"
         },
@@ -58951,7 +58951,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "qualification_requirements"
         },
@@ -58963,7 +58963,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "query_telemetry"
         },
@@ -58987,7 +58987,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "receiving_checklists"
         },
@@ -59011,7 +59011,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "repurchase_suggestions"
         },
@@ -59023,7 +59023,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "role_permissions"
         },
@@ -59035,7 +59035,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "saved_filters"
         },
@@ -59047,7 +59047,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "savings_tracker"
         },
@@ -59059,7 +59059,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "scim_provisioning_log"
         },
@@ -59071,7 +59071,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "secret_rotation_schedule"
         },
@@ -59083,7 +59083,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "security_definer_baseline"
         },
@@ -59095,7 +59095,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "security_logs"
         },
@@ -59131,7 +59131,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "solicitacoes"
         },
@@ -59143,7 +59143,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "sourcing_awards"
         },
@@ -59155,7 +59155,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "sourcing_event_criteria"
         },
@@ -59167,7 +59167,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "sourcing_event_lots"
         },
@@ -59179,7 +59179,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "sourcing_event_questions"
         },
@@ -59191,7 +59191,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "sourcing_events"
         },
@@ -59203,7 +59203,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "sourcing_invitations"
         },
@@ -59215,7 +59215,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "sourcing_projects"
         },
@@ -59227,7 +59227,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "sourcing_response_items"
         },
@@ -59239,7 +59239,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "sourcing_responses"
         },
@@ -59251,7 +59251,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "spot_api_sync_log"
         },
@@ -59263,7 +59263,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "spot_pedidos"
         },
@@ -59275,7 +59275,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "spot_sessions"
         },
@@ -59287,7 +59287,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "sso_configurations"
         },
@@ -59305,7 +59305,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "supplier_bonifications"
         },
@@ -59317,7 +59317,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "supplier_compliance_summary"
         },
@@ -59329,7 +59329,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "supplier_documents"
         },
@@ -59341,7 +59341,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "supplier_qualification_scores"
         },
@@ -59353,7 +59353,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "system_alerts"
         },
@@ -59365,7 +59365,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "table_size_snapshots"
         },
@@ -59593,7 +59593,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "telemetry_logs"
         },
@@ -59605,7 +59605,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "temp_file_snapshots"
         },
@@ -59617,7 +59617,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "tenants"
         },
@@ -59629,7 +59629,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "unspsc_codes"
         },
@@ -59641,7 +59641,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "user_filter_preferences"
         },
@@ -59653,7 +59653,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "user_organizations"
         },
@@ -59665,7 +59665,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "user_roles"
         },
@@ -59689,7 +59689,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "user_tour_preferences"
         },
@@ -59701,7 +59701,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "v_fornecedores_ativos"
         },
@@ -59713,7 +59713,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "v_produtos_ativos"
         },
@@ -59725,7 +59725,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "v_system_health_overview"
         },
@@ -59737,7 +59737,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "wal_rate_snapshots"
         },
@@ -59749,7 +59749,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "webauthn_challenges"
         },
@@ -59761,7 +59761,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "webauthn_credentials"
         },
@@ -59773,7 +59773,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "webhook_events"
         },
@@ -59785,7 +59785,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "workflow_approvals"
         },
@@ -59797,7 +59797,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER",
           "schema": "public",
           "table": "workflow_audit_log"
         },
@@ -59809,7 +59809,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "workflow_dlq"
         },
@@ -59821,7 +59821,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "workflow_edges"
         },
@@ -59833,7 +59833,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "workflow_instances"
         },
@@ -59845,7 +59845,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "workflow_logs"
         },
@@ -59857,7 +59857,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "workflow_nodes"
         },
@@ -59869,7 +59869,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "workflow_sod_rules"
         },
@@ -59881,7 +59881,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "workflow_templates"
         },
@@ -59899,7 +59899,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "xbz_carrinho_log"
         },
@@ -59911,7 +59911,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "xbz_credentials"
         },
@@ -59923,7 +59923,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "xbz_pedido_status_history"
         },
@@ -59935,7 +59935,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
           "table": "xbz_pedidos"
         },
@@ -72849,6 +72849,12 @@
         "version": "20261230120000"
       },
       {
+        "name": "travas_privilegio_truncate_net_auditoria",
+        "statements": 10,
+        "statements_sha": "2803cdc6a011358a",
+        "version": "20261231093000"
+      },
+      {
         "name": "restaura_execute_ci_snapshot_nas_invoke",
         "statements": 2,
         "statements_sha": "749d43e92d366128",
@@ -75456,8 +75462,20 @@
       },
       {
         "cmd": "SELECT",
-        "name": "tenant_isolation_produtos",
+        "name": "produtos_select_grupo",
         "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "produtos",
+        "using": "tenant_in_my_group(tenant_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "tenant_isolation_produtos",
+        "permissive": "RESTRICTIVE",
         "roles": [
           "authenticated"
         ],
@@ -77377,7 +77395,7 @@
         "with_check": "tenant_in_my_group(tenant_id)"
       },
       {
-        "cmd": "ALL",
+        "cmd": "INSERT",
         "name": "workflow_audit_log_escrita_gestao",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -77385,7 +77403,7 @@
         ],
         "schema": "public",
         "table": "workflow_audit_log",
-        "using": "(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)))",
+        "using": null,
         "with_check": "(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)))"
       },
       {

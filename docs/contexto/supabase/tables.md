@@ -90,7 +90,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 6 | não |  |
 | [public.produto_fornecedores](tables/public/produto_fornecedores.md) | table | sim | 2 | 12 | não |  |
 | [public.produto_personalizacoes](tables/public/produto_personalizacoes.md) | table | sim | 1 | 18 | não | Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4. |
-| [public.produtos](tables/public/produtos.md) | table | sim | 3 | 28 | não |  |
+| [public.produtos](tables/public/produtos.md) | table | sim | 4 | 28 | não |  |
 | [public.profiles](tables/public/profiles.md) | table | sim | 6 | 14 | não |  |
 | [public.punchout_catalogs](tables/public/punchout_catalogs.md) | table | sim | 1 | 12 | não |  |
 | [public.punchout_sessions](tables/public/punchout_sessions.md) | table | sim | 3 | 13 | não |  |

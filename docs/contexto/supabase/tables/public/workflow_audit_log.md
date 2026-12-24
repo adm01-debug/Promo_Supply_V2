@@ -64,10 +64,10 @@
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | INSERT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)))` |
+| USING |  |
 | WITH CHECK | `(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)))` |
 
 ### `workflow_audit_log_select_grupo`
@@ -92,5 +92,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
