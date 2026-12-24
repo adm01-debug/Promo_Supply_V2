@@ -2250,6 +2250,14 @@
     {
       "arquivo": "20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
       "sha256": "77bbf581b2358b026e8cb7db87d099dd8be4da4f3617cbfc25de58bbf3a4bf50"
+    },
+    {
+      "arquivo": "20261231180000_promo_eventos_02000.sql",
+      "sha256": "46a02857ea30f68592c14e02513dfe5af8a476981684f10c5269f502da5f2d08"
+    },
+    {
+      "arquivo": "20261231181000_teste_de_rota_diario.sql",
+      "sha256": "5531927cd8719e5b2690961eaa2d06decc360b9c16391a1cc9a44f25d2fb3266"
     }
   ]
 }
