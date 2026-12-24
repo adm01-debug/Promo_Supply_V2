@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 560,
+ "migrations": 562,
  "seeds": [],
  "avisos": [
-  "93 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "96 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -237,6 +237,7 @@
   "cleanup_old_webhook_events",
   "clear_login_lockout",
   "count_legacy_storage_urls",
+  "criar_funcao_trava_acl",
   "cron_intervalo_minutos",
   "cron_watchdog",
   "current_tenant_id",
@@ -474,6 +475,7 @@
   "validate_pagamento_status_transition",
   "validate_pedido_status_transition",
   "validate_solicitacao_status_transition",
+  "verifica_acl_secdef",
   "verificar_integridade_audit_logs",
   "verify_xbz_cron_key",
   "xbz_api_body",

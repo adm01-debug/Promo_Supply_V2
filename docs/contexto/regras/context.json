@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0663c4c7a16a3ee8fbaaacf1ce793ecbe38f8f2b",
+  "sha": "1b2b06c3947a288adaf26d112ab7f78236844e26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 03:39 UTC",
-  "files_total": 2516,
-  "code_files": 2287,
-  "code_lines": 377701,
+  "generated_at": "2026-12-24 04:57 UTC",
+  "files_total": 2518,
+  "code_files": 2289,
+  "code_lines": 378146,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "76cd4f56c49203fd",
+ "facts_hash": "2d5adddb15f06327",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -319,7 +319,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 769,
-   ".sql": 767,
+   ".sql": 769,
    ".tsx": 659,
    ".mjs": 84,
    ".py": 5,
@@ -25337,14 +25337,17 @@
     ]
    },
    "alerts_severity_timeseries": {
-    "args": "days integer DEFAULT 7",
-    "returns": "TABLE(day date, severity text, cnt bigint)",
-    "lang": "sql",
-    "src": "supabase/migrations/20260712202305_7ead624d-983e-4fe3-80c8-ca36fd0a3f8d.sql",
+    "args": "days integer default 7",
+    "returns": "table (dia date, severity text, total bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH d AS ( SELECT generate_series( (current_date - (days - 1))::date, current_date, interval '1 day' )::date AS day ), s AS ( SELECT unnest(ARRAY['EMERGENCY','CRITICAL','HIGH','MEDIUM','LOW','INFO']) AS severity ) SELECT d.day, s.severity, COALESCE(COUNT(a.id), 0)::bigint AS cnt FROM d CROSS JOIN s LEFT JOIN public.system_alerts a ON a.created_at::date = d.day AND upper(a.severity) = s.severity GROUP BY d.day, s.severity ORDER BY d.day, s.severity;",
-    "raises": [],
+    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query with d as ( select generate_series( (current_date - (greatest(coalesce(days, 7), 1) - 1))::date, current_date, interval '1 day' )::date as dt ), s as ( select unnest(array['EMERGENCY','CRITICAL','HIGH','MEDIUM','LOW','INFO']) as sev ) select d.dt as dia, s.sev as severity, count(a.*)::bigint as total from d cross join s left join public.system_alerts a on a.created_at::date = d.dt and upper(a.severity) = s.sev group by d.dt, s.sev order by d.dt, s.sev; end;",
+    "raises": [
+     "auth required",
+     "admin role required"
+    ],
     "tables": [
      "d",
      "s",
@@ -25352,27 +25355,33 @@
     ]
    },
    "alerts_mttr_by_type": {
-    "args": "days integer DEFAULT 7",
-    "returns": "TABLE(\n  alert_type text,\n  severity text,\n  resolved_count bigint,\n  avg_minutes numeric,\n  p50_minutes numeric,\n  p95_minutes numeric,\n  max_minutes numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20260712202451_2e39197f-4a28-4a0d-9cc8-6b27a0491d6a.sql",
+    "args": "days integer default 7",
+    "returns": "table (\n  alert_type text,\n  severity text,\n  resolved_count bigint,\n  avg_minutes numeric,\n  p50_minutes numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT alert_type, upper(severity) AS severity, COUNT(*)::bigint AS resolved_count, ROUND(AVG(EXTRACT(EPOCH FROM (resolved_at - created_at)) / 60.0)::numeric, 2) AS avg_minutes, ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY EXTRACT(EPOCH FROM (resolved_at - created_at)) / 60.0)::numeric, 2) AS p50_minutes, ROUND(PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY EXTRACT(EPOCH FROM (resolved_at - created_at)) / 60.0)::numeric, 2) AS p95_minutes, ROUND(MAX(EXTRACT(EPOCH FROM (resolved_at - created_at)) / 60.0)::numeric, 2) AS max_minutes FROM public.system_alerts WHERE resolved_at IS NOT NULL AND created_at >= now() - make_interval(days => days) GROUP BY alert_type, upper(severity) ORDER BY reso …",
-    "raises": [],
+    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query select a.alert_type, upper(a.severity) as severity, count(*)::bigint as resolved_count, round(avg(extract(epoch from (a.resolved_at - a.created_at)) / 60.0)::numeric, 2) as avg_minutes, round((percentile_cont(0.5) within group (order by extract(epoch from (a.resolved_at - a.created_at))) / 60.0)::numeric, 2) as p50_minutes from public.system_alerts a where a.resolved_at is not null and a.created_at >= now() - make_interval(days => greatest(coalesce(days, 7), 1)) gr …",
+    "raises": [
+     "auth required",
+     "admin role required"
+    ],
     "tables": [
      "system_alerts"
     ]
    },
    "alerts_noisy_scanners": {
-    "args": "days integer DEFAULT 1",
-    "returns": "TABLE(\n  alert_type text,\n  total bigint,\n  unresolved bigint,\n  distinct_severities bigint,\n  first_seen timestamptz,\n  last_seen timestamptz\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20260712202451_2e39197f-4a28-4a0d-9cc8-6b27a0491d6a.sql",
+    "args": "days integer default 1",
+    "returns": "table (\n  alert_type text,\n  total bigint,\n  unresolved bigint,\n  distinct_severities bigint,\n  first_seen timestamptz,\n  last_seen timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT alert_type, COUNT(*)::bigint AS total, COUNT(*) FILTER (WHERE resolved_at IS NULL)::bigint AS unresolved, COUNT(DISTINCT upper(severity))::bigint AS distinct_severities, MIN(created_at) AS first_seen, MAX(created_at) AS last_seen FROM public.system_alerts WHERE created_at >= now() - make_interval(days => days) GROUP BY alert_type ORDER BY total DESC LIMIT 15;",
-    "raises": [],
+    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query select a.alert_type, count(*)::bigint as total, count(*) filter (where a.resolved_at is null)::bigint as unresolved, count(distinct upper(a.severity))::bigint as distinct_severities, min(a.created_at) as first_seen, max(a.created_at) as last_seen from public.system_alerts a where a.created_at >= now() - make_interval(days => greatest(coalesce(days, 1), 1)) group by a.alert_type order by total desc; end;",
+    "raises": [
+     "auth required",
+     "admin role required"
+    ],
     "tables": [
      "system_alerts"
     ]
@@ -28010,6 +28019,40 @@
     "tables": [
      "cotacoes",
      "v_solicitacao"
+    ]
+   },
+   "criar_funcao_trava_acl": {
+    "args": "p_regprocedure text, p_papeis text[] default array['service_role','authenticated']",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_papel text; begin if current_user not in ('postgres','supabase_admin') then raise exception 'apenas postgres/supabase_admin' using errcode = '42501'; end if; if to_regprocedure(p_regprocedure) is null then raise exception 'funcao % nao existe', p_regprocedure; end if; execute format('revoke all on function %s from public', p_regprocedure); foreach v_papel in array p_papeis loop if v_papel not in ('anon','authenticated','service_role') then raise exception 'papel inesperado: %', v_papel; end if; execute format('grant execute on function %s to %I', p_regprocedure, v_papel); end loop; end;",
+    "raises": [
+     "apenas postgres/supabase_admin",
+     "funcao % nao existe",
+     "papel inesperado: %"
+    ],
+    "tables": [
+     "public"
+    ]
+   },
+   "verifica_acl_secdef": {
+    "args": "",
+    "returns": "table (\n  funcao          text,\n  papeis_expostos text[],\n  checa_papel     boolean,\n  veredito        text\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "with expostas as ( select p.oid, p.proname, p.oid::regprocedure::text as sig, pg_get_functiondef(p.oid) as corpo, pg_get_functiondef(p.oid) ~* '(raise exception[^$]*42501|sem permissao|sem_permissao|has_permission|has_role|get_user_role|auth\\.uid\\(\\)|get_user_grupo_id|tenant_in_my_group|user_belongs_to_tenant|current_organization_id|v_eu is null|v_eu IS NULL)' as checa, array( select x from unnest(array['anon', 'authenticated']) as x where has_function_privilege(x, p.oid, 'execute') ) as papeis from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prosecdef and exists (select 1 from pg_roles where rolname = 'anon') and exists (select 1 from pg_roles wh …",
+    "raises": [],
+    "tables": [
+     "expostas",
+     "pg_namespace",
+     "pg_proc",
+     "pg_roles",
+     "unnest"
     ]
    },
    "chaves_mestras_aplicar": {
@@ -35426,7 +35469,9 @@
    "supabase/migrations/20261228130000_trava_coleta_externa.sql",
    "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql",
    "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
+   "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
    "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
+   "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -43951,6 +43996,54 @@
     "src": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql"
    },
    {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_edge_function",
+    "objkind": "function",
+    "roles": "ci_snapshot",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_spot_sync",
+    "objkind": "function",
+    "roles": "ci_snapshot",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_xbz_sync",
+    "objkind": "function",
+    "roles": "ci_snapshot",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_sincronizar_singu",
+    "objkind": "function",
+    "roles": "ci_snapshot",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_sincronizar_produtos_gifts",
+    "objkind": "function",
+    "roles": "ci_snapshot",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_invoke_edge_function",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "selecionar_cotacao_vencedora",
@@ -43965,6 +44058,38 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "criar_funcao_trava_acl",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "criar_funcao_trava_acl",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verifica_acl_secdef",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verifica_acl_secdef",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
    },
    {
     "kind": "revoke",
@@ -46521,6 +46646,51 @@
     "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
    },
    {
+    "function": "alerts_mttr_by_type",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_mttr_by_type",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_noisy_scanners",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_noisy_scanners",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_severity_timeseries",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_severity_timeseries",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "criar_funcao_trava_acl",
+    "msg": "apenas postgres/supabase_admin",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "criar_funcao_trava_acl",
+    "msg": "funcao % nao existe",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "criar_funcao_trava_acl",
+    "msg": "papel inesperado: %",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
     "function": "acesso_pode",
     "msg": "acesso_pode_sem_entidade_ou_acao",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
@@ -47573,6 +47743,18 @@
    {
     "src": "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
     "stmt": "execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);"
+   },
+   {
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "stmt": "execute format('revoke all on function %s from public, anon, authenticated', r.sig);"
+   },
+   {
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "stmt": "execute format('grant execute on function %s to service_role', r.sig);"
+   },
+   {
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "stmt": "execute format('alter function %s set search_path to ''public''', v_fn);"
    },
    {
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -53329,8 +53511,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 560,
-   "lines": 73029,
+   "files": 562,
+   "lines": 73474,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -85621,6 +85803,10 @@
    {
     "file": "supabase/migrations/20261227095000_promo_eventos_01931.sql",
     "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   },
+   {
+    "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "line": "interval '1 day'"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -118848,14 +119034,17 @@
     ]
    },
    "alerts_severity_timeseries": {
-    "args": "days integer DEFAULT 7",
-    "returns": "TABLE(day date, severity text, cnt bigint)",
-    "lang": "sql",
-    "src": "supabase/migrations/20260712202305_7ead624d-983e-4fe3-80c8-ca36fd0a3f8d.sql",
+    "args": "days integer default 7",
+    "returns": "table (dia date, severity text, total bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "WITH d AS ( SELECT generate_series( (current_date - (days - 1))::date, current_date, interval '1 day' )::date AS day ), s AS ( SELECT unnest(ARRAY['EMERGENCY','CRITICAL','HIGH','MEDIUM','LOW','INFO']) AS severity ) SELECT d.day, s.severity, COALESCE(COUNT(a.id), 0)::bigint AS cnt FROM d CROSS JOIN s LEFT JOIN public.system_alerts a ON a.created_at::date = d.day AND upper(a.severity) = s.severity GROUP BY d.day, s.severity ORDER BY d.day, s.severity;",
-    "raises": [],
+    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query with d as ( select generate_series( (current_date - (greatest(coalesce(days, 7), 1) - 1))::date, current_date, interval '1 day' )::date as dt ), s as ( select unnest(array['EMERGENCY','CRITICAL','HIGH','MEDIUM','LOW','INFO']) as sev ) select d.dt as dia, s.sev as severity, count(a.*)::bigint as total from d cross join s left join public.system_alerts a on a.created_at::date = d.dt and upper(a.severity) = s.sev group by d.dt, s.sev order by d.dt, s.sev; end;",
+    "raises": [
+     "auth required",
+     "admin role required"
+    ],
     "tables": [
      "d",
      "s",
@@ -118863,27 +119052,33 @@
     ]
    },
    "alerts_mttr_by_type": {
-    "args": "days integer DEFAULT 7",
-    "returns": "TABLE(\n  alert_type text,\n  severity text,\n  resolved_count bigint,\n  avg_minutes numeric,\n  p50_minutes numeric,\n  p95_minutes numeric,\n  max_minutes numeric\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20260712202451_2e39197f-4a28-4a0d-9cc8-6b27a0491d6a.sql",
+    "args": "days integer default 7",
+    "returns": "table (\n  alert_type text,\n  severity text,\n  resolved_count bigint,\n  avg_minutes numeric,\n  p50_minutes numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT alert_type, upper(severity) AS severity, COUNT(*)::bigint AS resolved_count, ROUND(AVG(EXTRACT(EPOCH FROM (resolved_at - created_at)) / 60.0)::numeric, 2) AS avg_minutes, ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY EXTRACT(EPOCH FROM (resolved_at - created_at)) / 60.0)::numeric, 2) AS p50_minutes, ROUND(PERCENTILE_CONT(0.95) WITHIN GROUP (ORDER BY EXTRACT(EPOCH FROM (resolved_at - created_at)) / 60.0)::numeric, 2) AS p95_minutes, ROUND(MAX(EXTRACT(EPOCH FROM (resolved_at - created_at)) / 60.0)::numeric, 2) AS max_minutes FROM public.system_alerts WHERE resolved_at IS NOT NULL AND created_at >= now() - make_interval(days => days) GROUP BY alert_type, upper(severity) ORDER BY reso …",
-    "raises": [],
+    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query select a.alert_type, upper(a.severity) as severity, count(*)::bigint as resolved_count, round(avg(extract(epoch from (a.resolved_at - a.created_at)) / 60.0)::numeric, 2) as avg_minutes, round((percentile_cont(0.5) within group (order by extract(epoch from (a.resolved_at - a.created_at))) / 60.0)::numeric, 2) as p50_minutes from public.system_alerts a where a.resolved_at is not null and a.created_at >= now() - make_interval(days => greatest(coalesce(days, 7), 1)) gr …",
+    "raises": [
+     "auth required",
+     "admin role required"
+    ],
     "tables": [
      "system_alerts"
     ]
    },
    "alerts_noisy_scanners": {
-    "args": "days integer DEFAULT 1",
-    "returns": "TABLE(\n  alert_type text,\n  total bigint,\n  unresolved bigint,\n  distinct_severities bigint,\n  first_seen timestamptz,\n  last_seen timestamptz\n)",
-    "lang": "sql",
-    "src": "supabase/migrations/20260712202451_2e39197f-4a28-4a0d-9cc8-6b27a0491d6a.sql",
+    "args": "days integer default 1",
+    "returns": "table (\n  alert_type text,\n  total bigint,\n  unresolved bigint,\n  distinct_severities bigint,\n  first_seen timestamptz,\n  last_seen timestamptz\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "SELECT alert_type, COUNT(*)::bigint AS total, COUNT(*) FILTER (WHERE resolved_at IS NULL)::bigint AS unresolved, COUNT(DISTINCT upper(severity))::bigint AS distinct_severities, MIN(created_at) AS first_seen, MAX(created_at) AS last_seen FROM public.system_alerts WHERE created_at >= now() - make_interval(days => days) GROUP BY alert_type ORDER BY total DESC LIMIT 15;",
-    "raises": [],
+    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query select a.alert_type, count(*)::bigint as total, count(*) filter (where a.resolved_at is null)::bigint as unresolved, count(distinct upper(a.severity))::bigint as distinct_severities, min(a.created_at) as first_seen, max(a.created_at) as last_seen from public.system_alerts a where a.created_at >= now() - make_interval(days => greatest(coalesce(days, 1), 1)) group by a.alert_type order by total desc; end;",
+    "raises": [
+     "auth required",
+     "admin role required"
+    ],
     "tables": [
      "system_alerts"
     ]
@@ -121523,6 +121718,40 @@
      "v_solicitacao"
     ]
    },
+   "criar_funcao_trava_acl": {
+    "args": "p_regprocedure text, p_papeis text[] default array['service_role','authenticated']",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_papel text; begin if current_user not in ('postgres','supabase_admin') then raise exception 'apenas postgres/supabase_admin' using errcode = '42501'; end if; if to_regprocedure(p_regprocedure) is null then raise exception 'funcao % nao existe', p_regprocedure; end if; execute format('revoke all on function %s from public', p_regprocedure); foreach v_papel in array p_papeis loop if v_papel not in ('anon','authenticated','service_role') then raise exception 'papel inesperado: %', v_papel; end if; execute format('grant execute on function %s to %I', p_regprocedure, v_papel); end loop; end;",
+    "raises": [
+     "apenas postgres/supabase_admin",
+     "funcao % nao existe",
+     "papel inesperado: %"
+    ],
+    "tables": [
+     "public"
+    ]
+   },
+   "verifica_acl_secdef": {
+    "args": "",
+    "returns": "table (\n  funcao          text,\n  papeis_expostos text[],\n  checa_papel     boolean,\n  veredito        text\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "with expostas as ( select p.oid, p.proname, p.oid::regprocedure::text as sig, pg_get_functiondef(p.oid) as corpo, pg_get_functiondef(p.oid) ~* '(raise exception[^$]*42501|sem permissao|sem_permissao|has_permission|has_role|get_user_role|auth\\.uid\\(\\)|get_user_grupo_id|tenant_in_my_group|user_belongs_to_tenant|current_organization_id|v_eu is null|v_eu IS NULL)' as checa, array( select x from unnest(array['anon', 'authenticated']) as x where has_function_privilege(x, p.oid, 'execute') ) as papeis from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.prosecdef and exists (select 1 from pg_roles where rolname = 'anon') and exists (select 1 from pg_roles wh …",
+    "raises": [],
+    "tables": [
+     "expostas",
+     "pg_namespace",
+     "pg_proc",
+     "pg_roles",
+     "unnest"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -123321,6 +123550,51 @@
     "function": "selecionar_cotacao_vencedora",
     "msg": "Cotacao % nao gravada: sem permissao de escrita",
     "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
+   },
+   {
+    "function": "alerts_mttr_by_type",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_mttr_by_type",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_noisy_scanners",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_noisy_scanners",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_severity_timeseries",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_severity_timeseries",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "criar_funcao_trava_acl",
+    "msg": "apenas postgres/supabase_admin",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "criar_funcao_trava_acl",
+    "msg": "funcao % nao existe",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "criar_funcao_trava_acl",
+    "msg": "papel inesperado: %",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
    },
    {
     "function": "acesso_pode",
@@ -129825,6 +130099,7 @@
    "clear_login_lockout",
    "count_legacy_storage_urls",
    "create_secret",
+   "criar_funcao_trava_acl",
    "cron_watchdog",
    "current_tenant_id",
    "enforce_audit_integrity",
@@ -130020,6 +130295,7 @@
    "update_licitacao_best_bid",
    "upsert_cron_heartbeat",
    "user_belongs_to_tenant",
+   "verifica_acl_secdef",
    "verificar_integridade_audit_logs",
    "verify_xbz_cron_key",
    "xbz_api_body",
@@ -138200,6 +138476,54 @@
     "src": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql"
    },
    {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_edge_function",
+    "objkind": "function",
+    "roles": "ci_snapshot",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_spot_sync",
+    "objkind": "function",
+    "roles": "ci_snapshot",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_xbz_sync",
+    "objkind": "function",
+    "roles": "ci_snapshot",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_sincronizar_singu",
+    "objkind": "function",
+    "roles": "ci_snapshot",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "_invoke_sincronizar_produtos_gifts",
+    "objkind": "function",
+    "roles": "ci_snapshot",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "_invoke_edge_function",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "selecionar_cotacao_vencedora",
@@ -138214,6 +138538,38 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "criar_funcao_trava_acl",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "criar_funcao_trava_acl",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "verifica_acl_secdef",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "verifica_acl_secdef",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
    },
    {
     "kind": "revoke",
@@ -143664,6 +144020,13 @@
    },
    {
     "kind": "ddl dinâmico",
+    "msg": "3 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('revoke all on function %s from public, anon, authenticated', r.sig);` · `execute format('grant execute on function %s to service_role', r.sig);` · `execute format('alter function %s set search_path to ''public''', v_fn);`",
+    "where": [
+     "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
     "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.tarefa_feriados drop constraint %I', v_pk);`",
     "where": [
      "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -143741,21 +144104,21 @@
    },
    {
     "kind": "segurança",
-    "msg": "função `log_budget_changes` é SECURITY DEFINER sem `set search_path` na definição; `supabase/migrations/20260531123936_21233c39-85c5-494f-bf4e-599e7756bdc9.sql` aplica `ALTER FUNCTION … SET search_path` em runtime depois dela — NÃO VERIFICADO se cobre esta função",
+    "msg": "função `log_budget_changes` é SECURITY DEFINER sem `set search_path` na definição; `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` aplica `ALTER FUNCTION … SET search_path` em runtime depois dela — NÃO VERIFICADO se cobre esta função",
     "where": [
      "supabase/migrations/20260512141452_3be6aedb-f8fa-4312-b1be-610e86b46974.sql"
     ]
    },
    {
     "kind": "segurança",
-    "msg": "função `audit_pagamento_changes` é SECURITY DEFINER sem `set search_path` na definição; `supabase/migrations/20260531123936_21233c39-85c5-494f-bf4e-599e7756bdc9.sql` aplica `ALTER FUNCTION … SET search_path` em runtime depois dela — NÃO VERIFICADO se cobre esta função",
+    "msg": "função `audit_pagamento_changes` é SECURITY DEFINER sem `set search_path` na definição; `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` aplica `ALTER FUNCTION … SET search_path` em runtime depois dela — NÃO VERIFICADO se cobre esta função",
     "where": [
      "supabase/migrations/20260512143218_6a3c9f90-f3f0-47c5-acb6-3aa5ab4de6cd.sql"
     ]
    },
    {
     "kind": "segurança",
-    "msg": "função `update_cost_center_budget_totals` é SECURITY DEFINER sem `set search_path` na definição; `supabase/migrations/20260531123936_21233c39-85c5-494f-bf4e-599e7756bdc9.sql` aplica `ALTER FUNCTION … SET search_path` em runtime depois dela — NÃO VERIFICADO se cobre esta função",
+    "msg": "função `update_cost_center_budget_totals` é SECURITY DEFINER sem `set search_path` na definição; `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` aplica `ALTER FUNCTION … SET search_path` em runtime depois dela — NÃO VERIFICADO se cobre esta função",
     "where": [
      "supabase/migrations/20260512143450_5e734e19-0c49-4b8b-ba15-dfc0d412b863.sql"
     ]
@@ -192263,9 +192626,20 @@
    "path": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
    "lines": 71
   },
+  "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql": {
+   "path": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
+   "lines": 84
+  },
   "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql": {
    "path": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
    "lines": 177
+  },
+  "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql": {
+   "path": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+   "lines": 361,
+   "temporal": [
+    "interval '1 day'"
+   ]
   },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -193448,10 +193822,39 @@
   }
  },
  "git": {
-  "sha": "0663c4c7a16a3ee8fbaaacf1ce793ecbe38f8f2b",
+  "sha": "1b2b06c3947a288adaf26d112ab7f78236844e26",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1b2b06c",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "docs(estado): corrige 'SEM CHAMADOR' em 6 edges que tem chamador real (#1375)",
+    "files": [
+     "DOCS/ESTADO/L10_EDGE_FUNCTIONS.md"
+    ]
+   },
+   {
+    "sha": "0a4e64f",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): fecha espelho exposto, guarda de admin nos alertas e verificador de ACL (#1366)",
+    "files": [
+     "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
+   {
+    "sha": "ddb87f3",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(db): restaura o EXECUTE de ci_snapshot nos _invoke_* que os crons usam (#1361)",
+    "files": [
+     "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "0663c4c",
     "date": "2026-12-23",
@@ -193793,60 +194196,15 @@
      "supabase/promo-tarefas/promo_eventos_modelo.sql",
      "supabase/promo-tarefas/promo_tarefas_modelo.sql"
     ]
-   },
-   {
-    "sha": "e817e21",
-    "date": "2026-12-22",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates (#1301)",
-    "files": [
-     "bun.lock",
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "be619af",
-    "date": "2026-12-22",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump the desenvolvimento group across 1 directory with 9 updates (#1326)",
-    "files": [
-     "bun.lock",
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "0e3aefb",
-    "date": "2026-12-22",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump @hookform/resolvers from 3.10.0 to 7.0.22 (#1304)",
-    "files": [
-     "bun.lock",
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    10
-   ],
-   [
-    "bun.lock",
-    4
+    12
    ],
    [
     "src/integrations/supabase/types.ts",
-    4
-   ],
-   [
-    "package-lock.json",
-    4
-   ],
-   [
-    "package.json",
     4
    ],
    [
@@ -193872,6 +194230,18 @@
    [
     "supabase/promo-tarefas/promo_eventos_modelo.sql",
     2
+   ],
+   [
+    "DOCS/ESTADO/L10_EDGE_FUNCTIONS.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
+    1
    ],
    [
     "supabase/migrations/20261223130000_indice_cron_job_run_details_start_time.sql.retirada",

@@ -563,3 +563,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261228130000 | [trava_coleta_externa](migrations/20261228130000_trava_coleta_externa.sql) | 4 |
 | 20261229120000 | [rb040_cotacao_comercial_gravacao](migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql) | 8 |
 | 20261230120000 | [r17_prazo_fim_do_expediente](migrations/20261230120000_r17_prazo_fim_do_expediente.sql) | 0 |
+| 20261231100000 | [restaura_execute_ci_snapshot_nas_invoke](migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql) | 2 |
+| 20261231140000 | [cotacao_vencedora_unica](migrations/20261231140000_cotacao_vencedora_unica.sql) | 6 |

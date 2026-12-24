@@ -425,15 +425,15 @@
       },
       {
         "created_at": 1785935910356,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/dependency-health/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/dependency-health/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1798075295092,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 150
+        "version": 151
       },
       {
         "created_at": 1795210713630,
@@ -473,27 +473,27 @@
       },
       {
         "created_at": 1797330000090,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-despachante/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-despachante/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1798066776987,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 33
+        "version": 34
       },
       {
         "created_at": 1796985734540,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798066780441,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 63
+        "version": 64
       },
       {
         "created_at": 1785935927495,
@@ -629,15 +629,15 @@
       },
       {
         "created_at": 1785935851193,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-receive/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/punchout-receive/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1798075333049,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 139
+        "version": 140
       },
       {
         "created_at": 1785935848102,
@@ -653,15 +653,15 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1798075337714,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 119
+        "version": 120
       },
       {
         "created_at": 1785935914012,
@@ -677,15 +677,15 @@
       },
       {
         "created_at": 1785935900512,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/scim-v2/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/scim-v2/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1798075342190,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 142
+        "version": 143
       },
       {
         "created_at": 1796961668003,
@@ -713,39 +713,39 @@
       },
       {
         "created_at": 1797010584152,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-cadastros-singu/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1798075348828,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 84
+        "version": 85
       },
       {
         "created_at": 1797026436469,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-produtos-gifts/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1798075350989,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 67
+        "version": 68
       },
       {
         "created_at": 1794580657952,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-api/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/spot-api/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1798075353176,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 140
+        "version": 141
       },
       {
         "created_at": 1785935930982,
@@ -773,27 +773,27 @@
       },
       {
         "created_at": 1797902623804,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-api/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/tarefas-api/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-api",
         "slug": "tarefas-api",
         "status": "ACTIVE",
-        "updated_at": 1798066858684,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 8
+        "version": 9
       },
       {
         "created_at": 1797902627793,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-inbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/tarefas-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-inbox",
         "slug": "tarefas-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798066862385,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 9
+        "version": 10
       },
       {
         "created_at": 1785935906684,
@@ -809,15 +809,15 @@
       },
       {
         "created_at": 1785935896372,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-authenticate/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/webauthn-authenticate/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1798075366154,
+        "updated_at": 1798079625313,
         "verify_jwt": false,
-        "version": 134
+        "version": 135
       },
       {
         "created_at": 1785935893295,
@@ -42301,9 +42301,13 @@
             {
               "file": "supabase/migrations/20261223150000_invoke_edge_function_reporta_erro_http.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [
             "18:outbox-worker-1min",
             "113:alert-dispatcher-1min",
@@ -42353,9 +42357,13 @@
             {
               "file": "supabase/migrations/20261216090000_cron_comando_estatico_sem_uuid_literal.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "170:sincronizar-produtos-gifts"
           ],
@@ -42398,9 +42406,13 @@
             {
               "file": "supabase/migrations/20261216090000_cron_comando_estatico_sem_uuid_literal.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "169:sincronizar-fornecedores-singu"
           ],
@@ -42451,9 +42463,13 @@
             {
               "file": "supabase/migrations/20261127170000_reduz_frequencia_cron_spot_stock.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [
             "121:spot-api-sync-orders-30min"
           ],
@@ -42504,9 +42520,13 @@
             {
               "file": "supabase/migrations/20261216090000_cron_comando_estatico_sem_uuid_literal.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [
             "112:xbz-sync-pedidos-30min"
           ],
@@ -42850,9 +42870,13 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -42893,9 +42917,13 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -42936,9 +42964,13 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -47749,9 +47781,13 @@
             {
               "file": "supabase/migrations/20261207340000_rls_admin_profiles_user_roles_escopo_tenant.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 19,
+          "code_total_files": 20,
           "cron": [],
           "db": [
             "public.get_compras_dashboard_metrics",
@@ -48529,7 +48565,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 112,
+          "code_total_files": 113,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -52129,6 +52165,41 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_cotacao_id uuid, p_justificativa text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Marca a cotacao vencedora e desmarca as demais da mesma solicitacao numa transacao unica. SECURITY INVOKER: respeita a RLS de cotacoes.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f246d78ad379177e",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "selecionar_cotacao_vencedora",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_tenant_id uuid, p_meta_mensal numeric, p_alerta_percentual integer",
         "callers": {
           "code": [
@@ -53898,9 +53969,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_pode_na_tarefa"
@@ -55539,7 +55614,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 44,
+          "code_total_files": 45,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
@@ -56519,9 +56594,13 @@
             {
               "file": "supabase/migrations/20261220150000_documento_qualificacao_visivel_para_comprador.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.set_savings_goal",
@@ -72768,6 +72847,18 @@
         "name": "r17_prazo_fim_do_expediente",
         "statements": null,
         "version": "20261230120000"
+      },
+      {
+        "name": "restaura_execute_ci_snapshot_nas_invoke",
+        "statements": 2,
+        "statements_sha": "749d43e92d366128",
+        "version": "20261231100000"
+      },
+      {
+        "name": "cotacao_vencedora_unica",
+        "statements": 6,
+        "statements_sha": "3df26bbb9f54668c",
+        "version": "20261231140000"
       }
     ],
     "policies": [

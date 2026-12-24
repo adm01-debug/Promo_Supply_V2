@@ -7,27 +7,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 02:00:00 | succeeded | 0.15 | DELETE 57 |
 | 2026-12-23 02:00:00 | succeeded | 0.10 | DELETE 55 |
 | 2026-12-22 02:00:00 | succeeded | 0.11 | DELETE 58 |
-| 2026-12-21 02:00:00 | succeeded | 0.11 | DELETE 55 |
 
 
 ## 2 · cleanup-system-alerts
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 02:10:00 | succeeded | 0.09 | 1 row |
 | 2026-12-23 02:10:00 | succeeded | 0.04 | 1 row |
 | 2026-12-22 02:10:00 | succeeded | 0.04 | 1 row |
-| 2026-12-21 02:10:00 | succeeded | 0.04 | 1 row |
 
 
 ## 5 · cleanup-rate-limit-logs
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:45:00 | succeeded | 0.04 | DELETE 0 |
-| 2026-12-24 00:45:00 | succeeded | 0.09 | DELETE 31 |
-| 2026-12-23 23:45:00 | succeeded | 0.04 | DELETE 0 |
+| 2026-12-24 04:45:00 | succeeded | 0.02 | DELETE 0 |
+| 2026-12-24 03:45:00 | succeeded | 0.03 | DELETE 0 |
+| 2026-12-24 02:45:00 | succeeded | 0.03 | DELETE 0 |
 
 
 ## 10 · weekly-vacuum-analyze
@@ -55,45 +55,45 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:30:00 | succeeded | 0.03 | 1 row |
 | 2026-12-23 03:30:00 | succeeded | 0.05 | 1 row |
 | 2026-12-22 03:30:00 | succeeded | 0.04 | 1 row |
-| 2026-12-21 03:30:00 | succeeded | 0.05 | 1 row |
 
 
 ## 17 · lgpd_retention_daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:15:00 | succeeded | 0.24 | 1 row |
 | 2026-12-23 03:15:00 | succeeded | 0.17 | 1 row |
 | 2026-12-22 03:15:00 | succeeded | 0.18 | 1 row |
-| 2026-12-21 03:15:00 | succeeded | 0.29 | 1 row |
 
 
 ## 18 · outbox-worker-1min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:45:00 | succeeded | 0.04 | 1 row |
-| 2026-12-24 01:30:00 | succeeded | 0.04 | 1 row |
-| 2026-12-24 01:15:00 | succeeded | 0.03 | 1 row |
+| 2026-12-24 05:00:00 | succeeded | 0.06 | 1 row |
+| 2026-12-24 04:45:00 | succeeded | 0.03 | 1 row |
+| 2026-12-24 04:30:00 | succeeded | 0.04 | 1 row |
 
 
 ## 19 · refresh-mv-dashboard-kpis
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 04:20:00 | succeeded | 0.19 | 1 row |
 | 2026-12-23 04:20:00 | succeeded | 0.23 | 1 row |
 | 2026-12-22 04:20:00 | succeeded | 0.14 | 1 row |
-| 2026-12-21 04:20:00 | succeeded | 0.20 | 1 row |
 
 
 ## 24 · xbz-sync-watchdog-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:15:00 | succeeded | 0.26 | 1 row |
-| 2026-12-24 00:15:00 | succeeded | 0.27 | 1 row |
-| 2026-12-23 23:15:00 | succeeded | 0.17 | 1 row |
+| 2026-12-24 04:15:00 | succeeded | 0.14 | 1 row |
+| 2026-12-24 03:15:00 | succeeded | 0.26 | 1 row |
+| 2026-12-24 02:15:00 | succeeded | 0.17 | 1 row |
 
 
 ## 110 · limpa-historico-cron-semanal
@@ -114,27 +114,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:30:00 | succeeded | 0.03 | 1 row |
-| 2026-12-24 01:00:00 | succeeded | 0.05 | 1 row |
-| 2026-12-24 00:30:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 05:00:00 | succeeded | 0.05 | 1 row |
+| 2026-12-24 04:30:00 | succeeded | 0.03 | 1 row |
+| 2026-12-24 04:00:00 | succeeded | 0.01 | 1 row |
 
 
 ## 113 · alert-dispatcher-1min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:57:00 | failed | 0.00 | ERROR:  permission denied for function _invoke_edge_function  |
-| 2026-12-24 01:56:00 | failed | 0.00 | ERROR:  permission denied for function _invoke_edge_function  |
-| 2026-12-24 01:55:00 | failed | 0.00 | ERROR:  permission denied for function _invoke_edge_function  |
+| 2026-12-24 05:04:00 | succeeded | 0.18 | 1 row |
+| 2026-12-24 05:03:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 05:02:00 | succeeded | 0.07 | 1 row |
 
 
 ## 114 · approval-escalation-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:45:00 | failed | 0.02 | ERROR:  permission denied for function _invoke_edge_function  |
-| 2026-12-24 01:30:00 | failed | 0.01 | ERROR:  permission denied for function _invoke_edge_function  |
-| 2026-12-24 01:15:00 | failed | 0.01 | ERROR:  permission denied for function _invoke_edge_function  |
+| 2026-12-24 05:00:00 | succeeded | 0.08 | 1 row |
+| 2026-12-24 04:45:00 | succeeded | 0.03 | 1 row |
+| 2026-12-24 04:30:00 | succeeded | 0.04 | 1 row |
 
 
 ## 115 · contract-expiry-check
@@ -159,9 +159,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:30:00 | failed | 0.01 | ERROR:  permission denied for function _invoke_edge_function  |
-| 2026-12-24 01:00:00 | failed | 0.03 | ERROR:  permission denied for function _invoke_edge_function  |
-| 2026-12-24 00:30:00 | failed | 0.02 | ERROR:  permission denied for function _invoke_edge_function  |
+| 2026-12-24 05:00:00 | succeeded | 0.08 | 1 row |
+| 2026-12-24 04:30:00 | succeeded | 0.04 | 1 row |
+| 2026-12-24 04:00:00 | succeeded | 0.02 | 1 row |
 
 
 ## 119 · weekly-procurement-report
@@ -182,36 +182,36 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 01:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-24 00:30:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 05:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-24 04:30:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 04:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 123 · cron-watchdog-15min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:45:00 | succeeded | 2.01 | 1 row |
-| 2026-12-24 01:30:00 | succeeded | 1.77 | 1 row |
-| 2026-12-24 01:15:00 | succeeded | 1.86 | 1 row |
+| 2026-12-24 05:00:00 | succeeded | 1.97 | 1 row |
+| 2026-12-24 04:45:00 | succeeded | 1.92 | 1 row |
+| 2026-12-24 04:30:00 | succeeded | 1.97 | 1 row |
 
 
 ## 124 · cleanup-spot-api-sync-log
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:40:00 | succeeded | 0.03 | 1 row |
 | 2026-12-23 03:40:00 | succeeded | 0.02 | 1 row |
 | 2026-12-22 03:40:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 03:40:00 | succeeded | 0.03 | 1 row |
 
 
 ## 126 · run-all-health-scans-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:17:00 | succeeded | 1.19 | 1 row |
-| 2026-12-24 00:17:00 | succeeded | 1.46 | 1 row |
-| 2026-12-23 23:17:00 | succeeded | 1.15 | 1 row |
+| 2026-12-24 04:17:00 | succeeded | 1.18 | 1 row |
+| 2026-12-24 03:17:00 | succeeded | 0.93 | 1 row |
+| 2026-12-24 02:17:00 | succeeded | 1.17 | 1 row |
 
 
 ## 127 · security-definer-drift-daily
@@ -236,126 +236,126 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:35:00 | succeeded | 0.06 | 1 row |
 | 2026-12-23 03:35:00 | succeeded | 0.05 | 1 row |
 | 2026-12-22 03:35:00 | succeeded | 0.05 | 1 row |
-| 2026-12-21 03:35:00 | succeeded | 0.04 | 1 row |
 
 
 ## 131 · scan-runs-sla-hourly
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:47:00 | succeeded | 0.17 | 1 row |
-| 2026-12-24 00:47:00 | succeeded | 0.27 | 1 row |
-| 2026-12-23 23:47:00 | succeeded | 0.12 | 1 row |
+| 2026-12-24 04:47:00 | succeeded | 0.19 | 1 row |
+| 2026-12-24 03:47:00 | succeeded | 0.15 | 1 row |
+| 2026-12-24 02:47:00 | succeeded | 0.15 | 1 row |
 
 
 ## 156 · cleanup-login-attempts-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:05:00 | succeeded | 0.04 | 1 row |
 | 2026-12-23 03:05:00 | succeeded | 0.04 | 1 row |
 | 2026-12-22 03:05:00 | succeeded | 0.04 | 1 row |
-| 2026-12-21 03:05:00 | succeeded | 0.04 | 1 row |
 
 
 ## 157 · cleanup-query-telemetry-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:10:00 | succeeded | 0.03 | 1 row |
 | 2026-12-23 03:10:00 | succeeded | 0.04 | 1 row |
 | 2026-12-22 03:10:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 03:10:00 | succeeded | 0.03 | 1 row |
 
 
 ## 158 · cleanup-security-logs-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:15:00 | succeeded | 0.02 | 1 row |
 | 2026-12-23 03:15:00 | succeeded | 0.02 | 1 row |
 | 2026-12-22 03:15:00 | succeeded | 0.03 | 1 row |
-| 2026-12-21 03:15:00 | succeeded | 0.04 | 1 row |
 
 
 ## 159 · cleanup-telemetry-logs-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:20:00 | succeeded | 0.07 | 1 row |
 | 2026-12-23 03:20:00 | succeeded | 0.07 | 1 row |
 | 2026-12-22 03:20:00 | succeeded | 0.06 | 1 row |
-| 2026-12-21 03:20:00 | succeeded | 0.05 | 1 row |
 
 
 ## 160 · cleanup-wal-rate-snapshots-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:25:00 | succeeded | 0.04 | 1 row |
 | 2026-12-23 03:25:00 | succeeded | 0.10 | 1 row |
 | 2026-12-22 03:25:00 | succeeded | 0.03 | 1 row |
-| 2026-12-21 03:25:00 | succeeded | 0.05 | 1 row |
 
 
 ## 161 · cleanup-webhook-events-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:28:00 | succeeded | 0.01 | 1 row |
 | 2026-12-23 03:28:00 | succeeded | 0.03 | 1 row |
 | 2026-12-22 03:28:00 | succeeded | 0.04 | 1 row |
-| 2026-12-21 03:28:00 | succeeded | 0.03 | 1 row |
 
 
 ## 162 · cleanup-geo-access-logs-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:32:00 | succeeded | 0.03 | 1 row |
 | 2026-12-23 03:32:00 | succeeded | 0.04 | 1 row |
 | 2026-12-22 03:32:00 | succeeded | 0.03 | 1 row |
-| 2026-12-21 03:32:00 | succeeded | 0.04 | 1 row |
 
 
 ## 163 · cleanup-deadlock-snapshots-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:36:00 | succeeded | 0.02 | 1 row |
 | 2026-12-23 03:36:00 | succeeded | 0.03 | 1 row |
 | 2026-12-22 03:36:00 | succeeded | 0.03 | 1 row |
-| 2026-12-21 03:36:00 | succeeded | 0.04 | 1 row |
 
 
 ## 164 · cleanup-expired-challenges-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:02:00 | succeeded | 0.02 | 1 row |
 | 2026-12-23 03:02:00 | succeeded | 0.05 | 1 row |
 | 2026-12-22 03:02:00 | succeeded | 0.04 | 1 row |
-| 2026-12-21 03:02:00 | succeeded | 0.04 | 1 row |
 
 
 ## 165 · cleanup-expired-password-resets-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:42:00 | succeeded | 0.04 | 1 row |
 | 2026-12-23 03:42:00 | succeeded | 0.05 | 1 row |
 | 2026-12-22 03:42:00 | succeeded | 0.03 | 1 row |
-| 2026-12-21 03:42:00 | succeeded | 0.07 | 1 row |
 
 
 ## 166 · pg-activity-watchdog-10min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:50:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 01:40:00 | succeeded | 0.03 | 1 row |
-| 2026-12-24 01:30:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 05:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-24 04:50:00 | succeeded | 0.03 | 1 row |
+| 2026-12-24 04:40:00 | succeeded | 0.02 | 1 row |
 
 
 ## 168 · expirar-solicitacoes-assinatura-daily
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 03:38:00 | succeeded | 0.02 | 1 row |
 | 2026-12-23 03:38:00 | succeeded | 0.03 | 1 row |
 | 2026-12-22 03:38:00 | succeeded | 0.02 | 1 row |
-| 2026-12-21 03:38:00 | succeeded | 0.03 | 1 row |
 
 
 ## 169 · sincronizar-fornecedores-singu
@@ -380,9 +380,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:57:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 01:56:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 01:55:00 | succeeded | 0.01 | 1 row |
+| 2026-12-24 05:04:00 | succeeded | 0.13 | 1 row |
+| 2026-12-24 05:03:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 05:02:00 | succeeded | 0.04 | 1 row |
 
 
 ## 175 · promo-tarefas-varrer-atrasos
@@ -398,9 +398,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:57:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 01:56:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 01:55:00 | succeeded | 0.01 | 1 row |
+| 2026-12-24 05:04:00 | succeeded | 0.27 | 1 row |
+| 2026-12-24 05:03:00 | succeeded | 0.01 | 1 row |
+| 2026-12-24 05:02:00 | succeeded | 0.02 | 1 row |
 
 
 ## 179 · tarefas-varrer-prazos
@@ -415,6 +415,6 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 01:55:00 | failed | 0.11 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |
-| 2026-12-24 01:50:00 | failed | 0.13 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |
-| 2026-12-24 01:45:00 | failed | 0.15 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |
+| 2026-12-24 05:00:00 | failed | 0.15 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |
+| 2026-12-24 04:55:00 | failed | 0.15 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |
+| 2026-12-24 04:50:00 | failed | 0.13 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |

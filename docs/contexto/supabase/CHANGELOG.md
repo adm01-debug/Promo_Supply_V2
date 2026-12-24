@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 05:04 UTC
+
+- **edge functions** alterado (12): `dependency-health`, `eventos-despachante`, `eventos-inbox`, `punchout-receive`, `receive-os-sync`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `tarefas-api`, `tarefas-inbox`, `webauthn-authenticate`
+- **functions** adicionado (1): `public.selecionar_cotacao_vencedora(p_cotacao_id uuid, p_justificativa text)`
+- **functions** alterado (13): `public._invoke_edge_function(_name text)`, `public._invoke_sincronizar_produtos_gifts()`, `public._invoke_sincronizar_singu()`, `public._invoke_spot_sync(_action text)`, `public._invoke_xbz_sync()`, `public.alerts_mttr_by_type(days integer)`, `public.alerts_noisy_scanners(days integer)`, `public.alerts_severity_timeseries(days integer)`, `public.get_user_grupo_id()`, `public.has_role(_user_id uuid, _role app_role)`, `public.tarefas_pode(p_acao text, p_responsavel_id uuid, p_criado_por_id uuid, p_time_id text)`, `public.tenant_in_my_group(_tenant_id uuid)`, `public.user_belongs_to_tenant(_user_id uuid, _tenant_id uuid)`
+- **migrations** adicionado (2): `20261231100000_restaura_execute_ci_snapshot_nas_invoke`, `20261231140000_cotacao_vencedora_unica`
+
 ## 2026-12-24 01:58 UTC
 
 - **edge functions** alterado (50): `admin-usuarios`, `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-approval-escalations`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `cotacao-followup-request`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `eventos-despachante`, `eventos-inbox`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `health-dashboard`, `maintain-partitions`, `migrate-storage-paths`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `security-event`, `send-push-notification`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `spot-proxy`, `system-simulation` … (+10)

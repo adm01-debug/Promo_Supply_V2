@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(estado): corrige 'SEM CHAMADOR' em 6 edges que tem chamador real (#1375)",
+   "fix(seguranca): fecha espelho exposto, guarda de admin nos alertas e verificador de ACL (#1366)",
+   "fix(db): restaura o EXECUTE de ci_snapshot nos _invoke_* que os crons usam (#1361)",
    "fix(db): aposenta a migration do indice do cron que nunca pode ser aplicada (#1351)",
-   "refactor(front): fechar ciclos de import, unificar filtros e debouncar a busca (#1357)",
-   "docs(pendencias): prova byte a byte que refs locais pr/* e origin-arquivo/* nao tem trabalho perdido (#1368)",
-   "security(app): remover unsafe-eval do CSP e validar return_url do punchout (#1355)",
-   "fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)"
+   "refactor(front): fechar ciclos de import, unificar filtros e debouncar a busca (#1357)"
   ]
  },
  "pr_template": null,

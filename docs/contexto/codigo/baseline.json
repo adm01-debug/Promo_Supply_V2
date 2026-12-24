@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0663c4c7a16a3ee8fbaaacf1ce793ecbe38f8f2b",
+  "commit": "1b2b06c3947a288adaf26d112ab7f78236844e26",
   "branch": "main",
-  "data_commit": "2026-12-23T23:32:57-03:00",
+  "data_commit": "2026-12-24T00:58:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1b2b06c",
+    "data": "2026-12-24",
+    "assunto": "docs(estado): corrige 'SEM CHAMADOR' em 6 edges que tem chamador real (#1375)"
+   },
+   {
+    "sha": "0a4e64f",
+    "data": "2026-12-23",
+    "assunto": "fix(seguranca): fecha espelho exposto, guarda de admin nos alertas e verificador de ACL (#1366)"
+   },
+   {
+    "sha": "ddb87f3",
+    "data": "2026-12-23",
+    "assunto": "fix(db): restaura o EXECUTE de ci_snapshot nos _invoke_* que os crons usam (#1361)"
+   },
    {
     "sha": "0663c4c",
     "data": "2026-12-23",
@@ -116,24 +131,9 @@
     "sha": "4ef8a0f",
     "data": "2026-12-22",
     "assunto": "fix(db): politica explicita de FK sem trava de contagem (#1339)"
-   },
-   {
-    "sha": "312c5d4",
-    "data": "2026-12-22",
-    "assunto": "fix(compras): coleta externa recusada para produto com gravação (#1332)"
-   },
-   {
-    "sha": "5cf6589",
-    "data": "2026-12-22",
-    "assunto": "fix(db): resgata trigger de updated_at em stale_alert_tolerancia (#1338)"
-   },
-   {
-    "sha": "ded8f0d",
-    "data": "2026-12-22",
-    "assunto": "docs(convencoes): registra por que as duas edges de eventos ficam fora do lock do kit (#1337)"
    }
   ],
-  "arquivos_mudados_7d": 616,
+  "arquivos_mudados_7d": 607,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 13
+    "mudancas": 15
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2515,
+  "arquivos_total": 2517,
   "arquivos_codigo": 1519,
   "linhas_codigo": 281456,
   "rotas": 65,
@@ -326,7 +326,7 @@
   "hooks": 115,
   "edge_functions": 50,
   "tabelas": 181,
-  "migrations": 560,
+  "migrations": 562,
   "cron_jobs": 98,
   "testes": 709,
   "workflows": 20,
