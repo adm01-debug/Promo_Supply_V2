@@ -2240,6 +2240,10 @@
       "sha256": "4bd1a550d663f992ec1732aad0c08852afd8c2920d9a8ad5a043b44413fcd9bf"
     },
     {
+      "arquivo": "20261231093000_travas_privilegio_truncate_net_auditoria.sql",
+      "sha256": "d36f8735077d1c60cc463e94217c2829ea71097c347cdc16f6f8797cbff94fb0"
+    },
+    {
       "arquivo": "20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
       "sha256": "613b65522f3423607dfdca2bde185e23cba85b41eea7d7667e8580a51558790a"
     },
