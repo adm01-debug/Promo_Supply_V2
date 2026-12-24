@@ -221,6 +221,12 @@ Uso e tamanho em `stats.md`.
 | public.fornecedor_categorias | fornecedor_categorias_fornecedor_id_categoria_id_key | btree | fornecedor_id, categoria_id | sim | sim |  |
 | public.fornecedor_categorias | fornecedor_categorias_pkey | btree | id | sim | sim |  |
 | public.fornecedor_categorias | idx_fornecedor_categorias_categoria_id | btree | categoria_id | não | sim |  |
+| public.fornecedor_homologacao | fornecedor_homologacao_pkey | btree | id | sim | sim |  |
+| public.fornecedor_homologacao | fornecedor_homologacao_um_por_fornecedor | btree | fornecedor_id | sim | sim |  |
+| public.fornecedor_homologacao | idx_fornecedor_homologacao_tenant | btree | tenant_id, desfecho | não | sim |  |
+| public.fornecedor_homologacao_checklist | fornecedor_homologacao_checklist_pkey | btree | id | sim | sim |  |
+| public.fornecedor_homologacao_checklist | fornecedor_homologacao_checklist_um_por_item | btree | fornecedor_id, item | sim | sim |  |
+| public.fornecedor_homologacao_checklist | idx_fornecedor_homologacao_checklist_fornecedor | btree | fornecedor_id | não | sim |  |
 | public.fornecedores | fornecedores_pkey | btree | id | sim | sim |  |
 | public.fornecedores | idx_fornecedores_created_by | btree | created_by | não | sim |  |
 | public.fornecedores | idx_fornecedores_email_lower | btree |  | não | sim | `(email IS NOT NULL)` |

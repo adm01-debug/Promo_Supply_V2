@@ -62,6 +62,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.fiscal_events](tables/public/fiscal_events.md) | table | sim | 3 | 16 | não |  |
 | [public.fk_tenant_zero_movidas](tables/public/fk_tenant_zero_movidas.md) | table | sim | 0 | 5 | não | Registro de auditoria das linhas tiradas do tenant zero por migration (tabela, id, tenant_destino, migration). RLS sem policy de proposito: so service_role; e historico de migration, nao dado de uso. |
 | [public.fornecedor_categorias](tables/public/fornecedor_categorias.md) | table | sim | 3 | 5 | não |  |
+| [public.fornecedor_homologacao](tables/public/fornecedor_homologacao.md) | table | sim | 3 | 11 | não | RB-020: desfecho da homologacao do fornecedor (homologado, nao homologado ou provisorio RN-22), com aprovador e validade. |
+| [public.fornecedor_homologacao_checklist](tables/public/fornecedor_homologacao_checklist.md) | table | sim | 3 | 12 | não | RB-020: um item do checklist de homologacao de fornecedor (Receita, Escavador, financeiro, Street View, Google, Reclame Aqui, visita) com resultado e evidencia. |
 | [public.fornecedores](tables/public/fornecedores.md) | table | sim | 3 | 34 | sim |  |
 | [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 1 | 8 | não | Log de acesso por IP/pais para a guarda de geolocalizacao. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.geo_settings](tables/public/geo_settings.md) | table | sim | 2 | 5 | não |  |

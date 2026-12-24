@@ -82,6 +82,8 @@
 | public.erp_sync_log | erp_sync_log_tenant_id_fkey | tenant_id | CASCADE |
 | public.fiscal_documents | fiscal_documents_tenant_id_fkey | tenant_id | RESTRICT |
 | public.fiscal_events | fiscal_events_tenant_id_fkey | tenant_id | RESTRICT |
+| public.fornecedor_homologacao | fornecedor_homologacao_tenant_id_fkey | tenant_id | NO ACTION |
+| public.fornecedor_homologacao_checklist | fornecedor_homologacao_checklist_tenant_id_fkey | tenant_id | NO ACTION |
 | public.fornecedores | fornecedores_tenant_id_fkey | tenant_id | RESTRICT |
 | public.licitacao_lances | licitacao_lances_tenant_id_fkey | tenant_id | RESTRICT |
 | public.licitacao_propostas | licitacao_propostas_tenant_id_fkey | tenant_id | RESTRICT |

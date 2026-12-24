@@ -425,15 +425,15 @@
       },
       {
         "created_at": 1785935910356,
-        "entrypoint_path": "file:///app/supabase/functions/dependency-health/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/dependency-health/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126364667,
         "verify_jwt": false,
-        "version": 153
+        "version": 154
       },
       {
         "created_at": 1795210713630,
@@ -473,27 +473,27 @@
       },
       {
         "created_at": 1797330000090,
-        "entrypoint_path": "file:///app/supabase/functions/eventos-despachante/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-despachante/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126371804,
         "verify_jwt": false,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1796985734540,
-        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126374081,
         "verify_jwt": false,
-        "version": 66
+        "version": 67
       },
       {
         "created_at": 1785935927495,
@@ -629,15 +629,15 @@
       },
       {
         "created_at": 1785935851193,
-        "entrypoint_path": "file:///app/supabase/functions/punchout-receive/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-receive/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126394142,
         "verify_jwt": false,
-        "version": 142
+        "version": 143
       },
       {
         "created_at": 1785935848102,
@@ -653,15 +653,15 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126399229,
         "verify_jwt": false,
-        "version": 122
+        "version": 123
       },
       {
         "created_at": 1785935914012,
@@ -677,15 +677,15 @@
       },
       {
         "created_at": 1785935900512,
-        "entrypoint_path": "file:///app/supabase/functions/scim-v2/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/scim-v2/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126403198,
         "verify_jwt": false,
-        "version": 145
+        "version": 146
       },
       {
         "created_at": 1796961668003,
@@ -713,39 +713,39 @@
       },
       {
         "created_at": 1797010584152,
-        "entrypoint_path": "file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-cadastros-singu/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126408485,
         "verify_jwt": false,
-        "version": 87
+        "version": 88
       },
       {
         "created_at": 1797026436469,
-        "entrypoint_path": "file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-produtos-gifts/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126410495,
         "verify_jwt": false,
-        "version": 70
+        "version": 71
       },
       {
         "created_at": 1794580657952,
-        "entrypoint_path": "file:///app/supabase/functions/spot-api/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-api/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126412540,
         "verify_jwt": false,
-        "version": 143
+        "version": 144
       },
       {
         "created_at": 1785935930982,
@@ -773,27 +773,27 @@
       },
       {
         "created_at": 1797902623804,
-        "entrypoint_path": "file:///app/supabase/functions/tarefas-api/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-api/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-api",
         "slug": "tarefas-api",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126418039,
         "verify_jwt": false,
-        "version": 11
+        "version": 12
       },
       {
         "created_at": 1797902627793,
-        "entrypoint_path": "file:///app/supabase/functions/tarefas-inbox/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-inbox",
         "slug": "tarefas-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126420509,
         "verify_jwt": false,
-        "version": 12
+        "version": 13
       },
       {
         "created_at": 1785935906684,
@@ -809,15 +809,15 @@
       },
       {
         "created_at": 1785935896372,
-        "entrypoint_path": "file:///app/supabase/functions/webauthn-authenticate/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-authenticate/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1798079625313,
+        "updated_at": 1798126424268,
         "verify_jwt": false,
-        "version": 137
+        "version": 138
       },
       {
         "created_at": 1785935893295,
@@ -9929,6 +9929,305 @@
         "schema": "public",
         "table": "fornecedor_categorias",
         "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fornecedor_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "desfecho",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacao",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provisorio_limite",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "provisorio_expira_em",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aprovado_por",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aprovado_em",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fornecedor_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "item",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'pendente'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resultado",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "evidencia",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacao",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "processos",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conferido_por",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conferido_em",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 12,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -33390,6 +33689,238 @@
       },
       {
         "columns": [
+          "desfecho"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (desfecho = ANY (ARRAY['homologado'::text, 'nao_homologado'::text, 'provisorio'::text]))",
+        "name": "fornecedor_homologacao_desfecho_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fornecedor_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE",
+        "name": "fornecedor_homologacao_fornecedor_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "fornecedores",
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "fornecedor_homologacao_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "desfecho",
+          "provisorio_limite",
+          "provisorio_expira_em"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (desfecho <> 'provisorio'::text OR provisorio_limite IS NOT NULL AND provisorio_limite > 0::numeric AND provisorio_limite <= 5000::numeric AND provisorio_expira_em IS NOT NULL)",
+        "name": "fornecedor_homologacao_provisorio_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tenant_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "name": "fornecedor_homologacao_tenant_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "tenants",
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fornecedor_id"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (fornecedor_id)",
+        "name": "fornecedor_homologacao_um_por_fornecedor",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fornecedor_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE",
+        "name": "fornecedor_homologacao_checklist_fornecedor_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "fornecedores",
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "item"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (item = ANY (ARRAY['receita'::text, 'escavador'::text, 'financeiro'::text, 'street_view'::text, 'google'::text, 'reclame_aqui'::text, 'visita'::text]))",
+        "name": "fornecedor_homologacao_checklist_item_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "fornecedor_homologacao_checklist_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "processos"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (processos IS NULL OR jsonb_typeof(processos) = 'array'::text)",
+        "name": "fornecedor_homologacao_checklist_processos_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "resultado"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (resultado = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'reprovado'::text, 'nao_se_aplica'::text]))",
+        "name": "fornecedor_homologacao_checklist_resultado_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tenant_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "name": "fornecedor_homologacao_checklist_tenant_id_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "tenants",
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fornecedor_id",
+          "item"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (fornecedor_id, item)",
+        "name": "fornecedor_homologacao_checklist_um_por_item",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
           "avaliacao"
         ],
         "deferrable": false,
@@ -45820,9 +46351,13 @@
             {
               "file": "supabase/migrations/20261227095000_promo_eventos_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -45865,9 +46400,13 @@
             {
               "file": "supabase/migrations/20261227095000_promo_eventos_01931.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.evento_inbox_ao_receber",
@@ -46127,9 +46666,13 @@
             {
               "file": "supabase/migrations/20261228130000_trava_coleta_externa.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
             "public.autorizar_coleta_pedido",
@@ -46191,9 +46734,13 @@
             {
               "file": "supabase/migrations/20261227095000_promo_eventos_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -46246,9 +46793,13 @@
             {
               "file": "supabase/migrations/20261227095000_promo_eventos_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -46402,9 +46953,13 @@
             {
               "file": "supabase/migrations/20261227095000_promo_eventos_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -46575,6 +47130,44 @@
         "name": "fechar_ocorrencia_fornecedor",
         "owner": "postgres",
         "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.fornecedor_homologacao.trg_fill_tenant_id_from_fornecedor_homologacao",
+            "public.fornecedor_homologacao_checklist.trg_fill_tenant_id_from_fornecedor_homologacao_checklist"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "3eb2d0d752dbf45f",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "fill_tenant_id_from_fornecedor_homologacao",
+        "owner": "postgres",
+        "returns": "trigger",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -48565,7 +49158,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 114,
+          "code_total_files": 115,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -48581,6 +49174,7 @@
             "public.get_db_health_snapshot",
             "public.get_pagamentos_kpis",
             "public.guard_solicitacao_escrita",
+            "public.homologar_fornecedor",
             "public.marcar_comprovante_enviado",
             "public.resolve_alert",
             "public.solicitar_pagamento_pedido",
@@ -48608,6 +49202,45 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_fornecedor_id uuid, p_desfecho text, p_observacao text, p_provisorio_limite numeric, p_provisorio_expira_em date",
+        "callers": {
+          "code": [
+            {
+              "file": "src/hooks/useHomologacaoFornecedor.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "bcf1d5bfa7558a8d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "homologar_fornecedor",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "event jsonb",
@@ -54401,9 +55034,13 @@
             {
               "file": "supabase/migrations/20261227095000_promo_eventos_01931.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.evento_inbox_processar",
@@ -55614,7 +56251,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 46,
+          "code_total_files": 47,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
@@ -55627,6 +56264,7 @@
             "public.get_dashboard_kpis",
             "public.get_effective_approver",
             "public.get_solicitacoes_compradores",
+            "public.homologar_fornecedor",
             "public.perfil_no_meu_grupo",
             "public.resolve_alert",
             "public.solicitar_pagamento_pedido"
@@ -58540,6 +59178,30 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "fornecedor_categorias"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "fornecedor_homologacao"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "fornecedor_homologacao"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "fornecedor_homologacao_checklist"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "fornecedor_homologacao_checklist"
         },
         {
           "grantee": "authenticated",
@@ -63161,6 +63823,92 @@
         "predicate": null,
         "schema": "public",
         "table": "fornecedor_categorias"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX fornecedor_homologacao_pkey ON public.fornecedor_homologacao USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "fornecedor_homologacao_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao"
+      },
+      {
+        "columns": [
+          "fornecedor_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX fornecedor_homologacao_um_por_fornecedor ON public.fornecedor_homologacao USING btree (fornecedor_id)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "fornecedor_homologacao_um_por_fornecedor",
+        "predicate": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao"
+      },
+      {
+        "columns": [
+          "tenant_id",
+          "desfecho"
+        ],
+        "definition": "CREATE INDEX idx_fornecedor_homologacao_tenant ON public.fornecedor_homologacao USING btree (tenant_id, desfecho)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_fornecedor_homologacao_tenant",
+        "predicate": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX fornecedor_homologacao_checklist_pkey ON public.fornecedor_homologacao_checklist USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "fornecedor_homologacao_checklist_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist"
+      },
+      {
+        "columns": [
+          "fornecedor_id",
+          "item"
+        ],
+        "definition": "CREATE UNIQUE INDEX fornecedor_homologacao_checklist_um_por_item ON public.fornecedor_homologacao_checklist USING btree (fornecedor_id, item)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "fornecedor_homologacao_checklist_um_por_item",
+        "predicate": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist"
+      },
+      {
+        "columns": [
+          "fornecedor_id"
+        ],
+        "definition": "CREATE INDEX idx_fornecedor_homologacao_checklist_fornecedor ON public.fornecedor_homologacao_checklist USING btree (fornecedor_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_fornecedor_homologacao_checklist_fornecedor",
+        "predicate": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist"
       },
       {
         "columns": [
@@ -69628,6 +70376,12 @@
         "severity": "BAIXA"
       },
       {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['tenant_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.fornecedor_homologacao_checklist.fornecedor_homologacao_checklist_tenant_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.acesso_usuario.acesso_usuario_ler_proprio",
@@ -69637,6 +70391,18 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.edge_function_calls.edge_function_calls_admin_le",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.fornecedor_homologacao.fornecedor_homologacao_aprovador",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.fornecedor_homologacao_checklist.fornecedor_homologacao_checklist_compras",
         "severity": "BAIXA"
       },
       {
@@ -72865,6 +73631,12 @@
         "statements": 6,
         "statements_sha": "3df26bbb9f54668c",
         "version": "20261231140000"
+      },
+      {
+        "name": "rb020_homologacao_checklist",
+        "statements": 33,
+        "statements_sha": "fa2734622871d489",
+        "version": "20261231160000"
       }
     ],
     "policies": [
@@ -74701,6 +75473,78 @@
         ],
         "schema": "public",
         "table": "fornecedor_categorias",
+        "using": "tenant_in_my_group(tenant_id)",
+        "with_check": "tenant_in_my_group(tenant_id)"
+      },
+      {
+        "cmd": "ALL",
+        "name": "fornecedor_homologacao_aprovador",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))",
+        "with_check": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "fornecedor_homologacao_leitura",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "using": "tenant_in_my_group(tenant_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "tenant_isolation_fornecedor_homologacao",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "using": "tenant_in_my_group(tenant_id)",
+        "with_check": "tenant_in_my_group(tenant_id)"
+      },
+      {
+        "cmd": "ALL",
+        "name": "fornecedor_homologacao_checklist_compras",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "using": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))",
+        "with_check": "(has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'buyer'::app_role))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "fornecedor_homologacao_checklist_leitura",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
+        "using": "tenant_in_my_group(tenant_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "tenant_isolation_fornecedor_homologacao_checklist",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fornecedor_homologacao_checklist",
         "using": "tenant_in_my_group(tenant_id)",
         "with_check": "tenant_in_my_group(tenant_id)"
       },
@@ -79322,6 +80166,36 @@
         "schema": "public"
       },
       {
+        "comment": "RB-020: desfecho da homologacao do fornecedor (homologado, nao homologado ou provisorio RN-22), com aprovador e validade.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "fornecedor_homologacao",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "RB-020: um item do checklist de homologacao de fornecedor (Receita, Escavador, financeiro, Street View, Google, Reclame Aqui, visita) com resultado e evidencia.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "fornecedor_homologacao_checklist",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -81897,6 +82771,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "fornecedor_categorias",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_fill_tenant_id_from_fornecedor_homologacao BEFORE INSERT ON fornecedor_homologacao FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_fornecedor_homologacao()",
+        "events": "INSERT",
+        "function": "public.fill_tenant_id_from_fornecedor_homologacao",
+        "level": "ROW",
+        "name": "trg_fill_tenant_id_from_fornecedor_homologacao",
+        "schema": "public",
+        "status": "enabled",
+        "table": "fornecedor_homologacao",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_fill_tenant_id_from_fornecedor_homologacao_checklist BEFORE INSERT ON fornecedor_homologacao_checklist FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_fornecedor_homologacao()",
+        "events": "INSERT",
+        "function": "public.fill_tenant_id_from_fornecedor_homologacao",
+        "level": "ROW",
+        "name": "trg_fill_tenant_id_from_fornecedor_homologacao_checklist",
+        "schema": "public",
+        "status": "enabled",
+        "table": "fornecedor_homologacao_checklist",
         "timing": "BEFORE"
       },
       {

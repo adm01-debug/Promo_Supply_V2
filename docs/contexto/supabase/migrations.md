@@ -566,3 +566,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261231093000 | [travas_privilegio_truncate_net_auditoria](migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql) | 10 |
 | 20261231100000 | [restaura_execute_ci_snapshot_nas_invoke](migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql) | 2 |
 | 20261231140000 | [cotacao_vencedora_unica](migrations/20261231140000_cotacao_vencedora_unica.sql) | 6 |
+| 20261231160000 | [rb020_homologacao_checklist](migrations/20261231160000_rb020_homologacao_checklist.sql) | 33 |
