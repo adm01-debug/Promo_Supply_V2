@@ -138,12 +138,12 @@ Portanto só existem dois estados possíveis, ambos ruins:
 | send-push-notification | ⬛ | `supabase/functions/_shared/notifications.ts:219` (`fetch .../functions/v1/send-push-notification`), coberto por `_shared/notifications.test.ts:181` e `:307` | lê `push_subscriptions` `:147`; insere `notifications` `:165`; deleta `push_subscriptions` `:216` | `VAPID_PUBLIC_KEY` + `VAPID_PRIVATE_KEY` `:129-130` (falha explícita 500 `:132-138`) | Sim — `verifyAuthUser` `:23-39` + rate limit `:124`. **Push em si não funciona — ver G-4** |
 | spot-api | ⬛ | `src/pages/catalogo-spot/useSpotCatalog.ts:321` (`functions.invoke('spot-api')`); cron `migrations/20261112171742_cron_edge_projeto_correto_vault.sql:112` | `spot_sessions` `:143,:145,:157`; `spot_api_sync_log` `:201,:221`; `spot_produtos` `:373`; `spot_skus` `:401`; `spot_customization_options` `:445`; `spot_estoque` `:469`; `spot_pedidos` `:505,:543` | `SPOT_API_BASE_URL` `:34` (default), `SPOT_API_ACCESS_KEY` `:35` (falha explícita 500 `:133`), `SPOT_CRON_KEY` `:92` | Sim — 3 caminhos: chave de cron com comparação em tempo constante `:82-96`, service role key `:105`, JWT + `user_roles` `:110-123` |
 
-> **Atualização 2026-12-10:** `spot_produtos`, `spot_skus`, `spot_customization_options` e `spot_estoque`
-> (citadas na coluna de tabelas da linha `spot-api` acima) não existem mais em `public` — confirmado por
-> `SELECT` em `information_schema.tables`. A tabela de código continua correta (o arquivo ainda referencia
-> esses nomes). A fun??o **? invocada** (ver a coluna 'Quem chama' acima), ent?o se algum caminho dela
-> tocar essas tabelas ele falhar? em produ??o. `spot_sessions`, `spot_api_sync_log` e `spot_pedidos` continuam
-> existindo. Revisar os `INSERT`/`SELECT` das tabelas removidas ? pend?ncia aberta, n?o hip?tese.
+> **Atualizacao 2026-12-10, corrigida em 2026-12-24:** `spot_produtos`, `spot_skus`,
+> `spot_customization_options` e `spot_estoque` nao existem mais em `public`. As acoes `syncCatalog`,
+> `syncCustomization` e `syncStock` **sairam do codigo** (INT-01, etapas 163-166): o catalogo de compras
+> passou a vir do PIM (`v_compras_catalogo`, via `external-db-bridge`). Os nomes aparecem so em comentario
+> de `spot-api/index.ts:11-12` e `:62-63` - nenhum `from`/`insert`/`update` usa essas tabelas. Nao ha risco
+> aberto aqui; a versao anterior desta nota dizia que a funcao 'falharia' e estava errada.
 | spot-proxy | ✅ | `src/hooks/useSpotIntegration.ts:51` | `spot_sessions` `:94,:105,:113,:121,:204,:211`; `spot_pedidos` upsert `:600`; lê `user_roles` `:79` | `SPOT_USERNAME` + `SPOT_PASSWORD` `:131-132` (falha explícita `:134-136`); **ausentes de `.env.example`** | Sim — JWT `:70` + `user_roles ∈ {admin,coordinator,buyer}` `:79-87` + rate limit `:790` |
 | system-simulation | 🟨 | CI: `.github/workflows/ci.yml:75` (`curl -f -X POST .../system-simulation`); UI: `src/pages/admin-telemetria/AdminTelemetria.tsx:65`; load test `src/tests/load/backend-stress.yml:19`; script `package.json:20` | Nenhum direto — dispara HTTP para `ai-negotiation`/`workflow-engine`/`erp-sync` `:78` | `SUPABASE_SERVICE_ROLE_KEY` `:19`, `SUPABASE_ANON_KEY` `:74` | Sim — `requireAdmin` `:12`. **Mas o CI manda a service role key onde se espera JWT de usuário — ver G-5** |
 | telemetry | ✅ | `src/lib/logger.ts:117` | insere `telemetry_logs` `:81` | `SUPABASE_SERVICE_ROLE_KEY` `:57` | Sim — exige `Authorization` `:30` + `auth.getUser()` `:36`, apesar de `--no-verify-jwt` (`deploy:95`) |
