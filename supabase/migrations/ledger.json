@@ -2286,6 +2286,10 @@
     {
       "arquivo": "20261231191000_eventos_publicar_so_servico.sql",
       "sha256": "caa82b2e28a430f727f13d3dceae727909b550f2c282b1b666069471b36efa94"
+    },
+    {
+      "arquivo": "20270101090000_truncate_fora_do_default_acl.sql",
+      "sha256": "267298be32e0b1d883a41930c99ad5ddb559e89a48bf531cd3ba694b85db57f0"
     }
   ]
 }
