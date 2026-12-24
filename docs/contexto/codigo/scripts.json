@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 60,
+ "total": 61,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -361,6 +361,15 @@
    "npm_scripts": [],
    "workflows": [],
    "orfao": true
+  },
+  {
+   "arquivo": "scripts/ci/varredura-perda-tags.mjs",
+   "descricao": "Varredura mecanica de perda de trabalho em refs de arquivo (tags/branches). Para cada ref `arquivo/*` ou `arquivo-local/*`, lista os arquivos que ela",
+   "linhas": 225,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
+   "orfao": false
   },
   {
    "arquivo": "scripts/ci/workflow-test-support.mjs",

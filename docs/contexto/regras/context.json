@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "143d12582395a26e19c1b91ebbfd028966df7543",
+  "sha": "7c9591cbde2b47bf1535c394aa922c7daa461847",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 22:19 UTC",
-  "files_total": 2534,
-  "code_files": 2303,
-  "code_lines": 381397,
+  "generated_at": "2026-12-24 23:12 UTC",
+  "files_total": 2538,
+  "code_files": 2304,
+  "code_lines": 381622,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "e174116b4c81039a",
+ "facts_hash": "dc05967a8446584d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -329,7 +329,7 @@
    ".sql": 779,
    ".ts": 772,
    ".tsx": 660,
-   ".mjs": 84,
+   ".mjs": 85,
    ".py": 5,
    ".js": 3
   },
@@ -52275,8 +52275,8 @@
   },
   {
    "module": "scripts",
-   "files": 97,
-   "lines": 33010,
+   "files": 98,
+   "lines": 33235,
    "tables": [
     "a",
     "a_tabela",
@@ -52485,6 +52485,7 @@
     "scripts/ci/sonda-edges-negocio.sql",
     "scripts/ci/supabase-snapshot.unit.mjs",
     "scripts/ci/toolchain-schedule.unit.mjs",
+    "scripts/ci/varredura-perda-tags.mjs",
     "scripts/ci/workflow-test-support.mjs",
     "scripts/ci/workflow-yaml-guard.mjs",
     "scripts/ci/workflow-yaml-guard.unit.mjs",
@@ -52500,8 +52501,7 @@
     "scripts/inventario/gerar-banco.mjs",
     "scripts/inventario/gerar-repo.mjs",
     "scripts/inventario/gerar-rotas.mjs",
-    "scripts/inventario/mudou-conteudo.mjs",
-    "scripts/lib/psql-leitura.mjs"
+    "scripts/inventario/mudou-conteudo.mjs"
    ]
   },
   {
@@ -147863,6 +147863,11 @@
     "PATH"
    ]
   },
+  "scripts/ci/varredura-perda-tags.mjs": {
+   "path": "scripts/ci/varredura-perda-tags.mjs",
+   "lines": 225,
+   "doc": "!/usr/bin/env node Varredura mecanica de perda de trabalho em refs de arquivo (tags/branches). Para cada ref `arquivo/*` ou `arquivo-local/*`, lista os arquivos que ela carrega, confronta um a um com `main` e reporta SO o que nao existe la. E o teste que derrubou a falsa impressao de que 339 tags gu …"
+  },
   "scripts/ci/workflow-test-support.mjs": {
    "path": "scripts/ci/workflow-test-support.mjs",
    "lines": 134,
@@ -195731,10 +195736,31 @@
   }
  },
  "git": {
-  "sha": "143d12582395a26e19c1b91ebbfd028966df7543",
+  "sha": "7c9591cbde2b47bf1535c394aa922c7daa461847",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "7c9591c",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): bundle e manifesto das 441 tags arquivo/* (#1390)",
+    "files": [
+     "docs/AUTOMACAO_LOCAL.md",
+     "docs/auditoria/CONSOLIDACAO_TAGS_261225.md",
+     "docs/auditoria/MANIFESTO_TAGS_ARQUIVO_261225.txt",
+     "docs/auditoria/VARREDURA_TAGS_VEREDITO_261225.md",
+     "scripts/automation.config.json",
+     "scripts/ci/varredura-perda-tags.mjs"
+    ]
+   },
+   {
+    "sha": "bfee21a",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(obs): propagar x-request-id do front para as edges (#1387)",
+    "files": []
+   },
    {
     "sha": "143d125",
     "date": "2026-12-24",
@@ -196069,25 +196095,6 @@
      "docs/agentes/deploy.md",
      "docs/agentes/regras-dominio.md"
     ]
-   },
-   {
-    "sha": "16e8fa6",
-    "date": "2026-12-23",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1352)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "2ec2bc0",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(orcamentos): manter os centavos ao editar um orcamento (#1348)",
-    "files": [
-     "src/pages/orcamentos/Orcamentos.tsx",
-     "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -196096,7 +196103,7 @@
     12
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "scripts/automation.config.json",
     3
    ],
    [
@@ -196105,6 +196112,10 @@
    ],
    [
     "src/hooks/useHomologacaoFornecedor.ts",
+    2
+   ],
+   [
+    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -196120,8 +196131,24 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
+    "docs/AUTOMACAO_LOCAL.md",
+    1
+   ],
+   [
+    "docs/auditoria/CONSOLIDACAO_TAGS_261225.md",
+    1
+   ],
+   [
+    "docs/auditoria/MANIFESTO_TAGS_ARQUIVO_261225.txt",
+    1
+   ],
+   [
+    "docs/auditoria/VARREDURA_TAGS_VEREDITO_261225.md",
+    1
+   ],
+   [
+    "scripts/ci/varredura-perda-tags.mjs",
+    1
    ],
    [
     "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
@@ -196149,26 +196176,6 @@
    ],
    [
     "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
-    1
-   ],
-   [
-    ".promo-tarefas.lock",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.rodape.test.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/__tests__/movimentoEContraste.test.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/__tests__/quadroLarguraFocoContraste.test.tsx",
     1
    ]
   ]

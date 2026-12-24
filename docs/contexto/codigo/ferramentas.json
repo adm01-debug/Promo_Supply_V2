@@ -5,8 +5,8 @@
   "linguagens": [
    "TypeScript (1433)",
    "SQL (779)",
-   "Markdown (124)",
-   "JavaScript (87)",
+   "Markdown (126)",
+   "JavaScript (88)",
    "Shell (29)",
    "JSON (28)",
    "YAML (23)",
@@ -803,7 +803,7 @@
   {
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Supply_V2",
-   "linhas": 124
+   "linhas": 125
   },
   {
    "arquivo": "docs/auditoria-implementacao-261120.md",
@@ -843,16 +843,16 @@
    "arquivos_md": 4
   },
   {
+   "pasta": "docs/auditoria",
+   "arquivos_md": 3
+  },
+  {
    "pasta": "docs/contexto",
    "arquivos_md": 2
   },
   {
    "pasta": "docs/conventions",
    "arquivos_md": 2
-  },
-  {
-   "pasta": "docs/auditoria",
-   "arquivos_md": 1
   },
   {
    "pasta": "docs/ci",
