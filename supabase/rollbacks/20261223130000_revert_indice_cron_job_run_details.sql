@@ -1,2 +1,0 @@
--- Reverte 20261223130000_indice_cron_job_run_details_start_time.sql
-drop index if exists cron.idx_cron_job_run_details_jobid_start;

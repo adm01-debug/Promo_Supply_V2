@@ -12,21 +12,24 @@
 # o que prova (o que so quebra quando o caminho novo morre):
 #   1. eventos_publicar() cria o evento e a entrega no kit;
 #   2. o cron `eventos-despachante-1min` reserva a entrega (status `enviando`);
-#   3. a edge chama o destino e chama eventos_finalizar() - a entrega sai de
-#      `enviando` para `entregue`, `erro` ou `morto`.
+#   3. a edge assina com HMAC e chama o destino; o receptor aceita (HTTP 2xx) e
+#      a edge chama eventos_finalizar() - a entrega vai a `entregue`.
 #
 # nao-e-bug:
 #   - destino de eco: a sonda usa o destino `sonda-eco`, que aponta para o
-#     proprio receptor do Supply. Nao entra em loggi/singu/estoki/finance e nao
-#     polui fila de negocio.
-#   - tipo com contrato: o tipo e `compra.emitida` com o payload EXATO de
-#     publicar_compra_emitida(), porque o receptor de negocio valida contrato e
-#     recusa qualquer tipo inventado. Ids sao uuid novos por dia.
-#   - resposta diferente de 2xx: nao e falha deste teste. O receptor pode recusar
-#     os uuid de teste (`ids_invalidos`); o que este teste exige e que a entrega
-#     tenha sido DESPACHADA e FINALIZADA. Falha do barramento = entrega fica
-#     `pendente`/`enviando` e o job fica vermelho.
-#   - limpa: evento, entregas e destino da sonda saem no fim do job.
+#     proprio receptor do Supply (edge `eventos-inbox`). Nao entra em
+#     loggi/singu/estoki/finance e nao polui fila de negocio. O destino e
+#     removido no fim do job.
+#   - tipo com contrato: o tipo e `pedido.prazo_iniciado` com o envelope exato
+#     do Promo Champions (IdsSchema/DadosSchema de prazoIniciado.ts), porque o
+#     receptor valida contrato e recusa tipo inventado (prova de 26/12:
+#     `compra.emitida` -> 422 tipo_nao_suportado; `pedido.prazo_iniciado` ->
+#     entregue na 1a tentativa).
+#   - pedido de ensaio: a sonda aponta para o pedido real `PED-2026-2122`, que e
+#     reescrevivel pela mesma entrega todo dia (mesma data_previsao). Se ele
+#     sumir, o passo procura outro pedido emitido/aprovado/concluido.
+#   - so `entregue` passa: `erro` e `morto` provam que o despachante tentou, mas
+#     nao provam segredo valido no destino - foi o que mascarou a sonda de 26/12.
 # ==================================================================
 name: Teste diario barramento (kit promo-eventos)
 
@@ -48,7 +51,7 @@ concurrency:
 
 jobs:
   despachar:
-    name: Publicar sonda e exigir despacho finalizado
+    name: Publicar sonda e exigir entrega finalizada com sucesso
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -69,36 +72,37 @@ jobs:
             cat resposta.json
           }
           declare -f sql > sql.sh
-          dia="$(date -u +%Y%m%d)"
-          chave="compra.emitida:${dia}"
-          sql "delete from public.outbox where chave_unica = '${chave}';" >/dev/null
-          # Destino de eco no proprio Supply: prova o caminho inteiro sem outro sistema.
+
+          # Pedido real alvo do ensaio; cai para outro se o fixo nao existir mais.
+          pedido="$(sql "select id from public.pedidos where id = '05f6e216-3fb2-4d1a-8808-a7a351eac295'
+                         union all
+                         select id from public.pedidos
+                          where status in ('emitido', 'aprovado', 'concluido')
+                          order by 1 limit 1;" | jq -r '.[0].id // empty')"
+          [[ "${pedido}" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::nenhum pedido elegivel para a sonda"; exit 1; }
+          echo "pedido=${pedido}" >> "$GITHUB_OUTPUT"
+
           sql "select public.eventos_destino_salvar(
                  p_nome           := 'sonda-eco',
                  p_url            := 'https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/eventos-inbox',
-                 p_tipos          := array['compra.emitida'],
+                 p_tipos          := array['pedido.prazo_iniciado'],
                  p_segredo_env    := 'PROMO_EVENTOS_SUPPLY',
                  p_ativo          := true,
                  p_max_tentativas := 3
                ) as r;" >/dev/null
+
+          chave="sonda.prazo:$(date -u +%Y%m%d)"
           sql "select public.eventos_publicar(
-                 p_tipo       := 'compra.emitida',
-                 p_origem     := 'supply-sonda-ci',
+                 p_tipo       := 'pedido.prazo_iniciado',
+                 p_origem     := 'champions',
                  p_dados      := jsonb_build_object(
-                                   'numero', 'TESTE-BARRAMENTO-${dia}',
-                                   'valor_total', 1,
-                                   'moeda', 'BRL',
-                                   'previsao_chegada', to_jsonb(((now() at time zone 'America/Sao_Paulo')::date + 7)::timestamp
-                                                                at time zone 'America/Sao_Paulo'),
-                                   'itens', jsonb_build_array(jsonb_build_object(
-                                     'champions_pedido_id', gen_random_uuid(),
-                                     'champions_item_id', gen_random_uuid(),
-                                     'quantidade', 1, 'valor_unitario', 1, 'sku', '00001-AZU'))),
+                                   'contagem_iniciada_em', now(),
+                                   'entrega_prometida_ate', to_char((now() at time zone 'America/Sao_Paulo')::date + 10, 'YYYY-MM-DD'),
+                                   'despacho_limite_sugerido', to_char((now() at time zone 'America/Sao_Paulo')::date + 7, 'YYYY-MM-DD'),
+                                   'prioridade', 'normal'),
                  p_ids        := jsonb_build_object(
-                                   'supply_pedido_compra_id', gen_random_uuid(),
-                                   'champions_pedido_id', gen_random_uuid(),
-                                   'champions_item_id', gen_random_uuid(),
-                                   'singu_fornecedor_id', gen_random_uuid()),
+                                   'supply_pedido_compra_id', '${pedido}',
+                                   'champions_pedido_id', 'sonda-barramento'),
                  p_chave_unica:= '${chave}',
                  p_versao     := 1
                ) as evento_id;" > publicar.json
@@ -108,11 +112,12 @@ jobs:
             exit 1
           fi
           echo "evento=${evento}" >> "$GITHUB_OUTPUT"
-          echo "Sonda ${chave} publicada (evento ${evento})." | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Sonda ${chave} publicada (evento ${evento}, pedido ${pedido})." | tee -a "$GITHUB_STEP_SUMMARY"
           sql "select count(*) as n from public.outbox_entregas where evento_id = '${evento}' and destino = 'sonda-eco';" > entrega.json
           jq -e '.[0].n > 0' entrega.json >/dev/null \
             || { echo "::error::sonda publicada mas nenhuma entrega criada para sonda-eco"; exit 1; }
-      - name: Esperar o despachante finalizar (ate 4 min)
+
+      - name: Esperar o despachante entregar (ate 4 min)
         env:
           EVENTO: ${{ steps.sonda.outputs.evento }}
         run: |
@@ -121,17 +126,23 @@ jobs:
           for _ in $(seq 1 24); do
             estado="$(sql "select concat_ws('|', status, tentativas, coalesce(ultimo_erro, '')) as e
               from public.outbox_entregas where evento_id = '${EVENTO}' and destino = 'sonda-eco';" | jq -r '.[0].e // "sumiu"')"
-            if [[ "${estado%%|*}" =~ ^(entregue|erro|morto)$ ]]; then
-              echo "Despacho concluido: ${estado}" | tee -a "$GITHUB_STEP_SUMMARY"
-              echo "Barramento novo despachou e finalizou a entrega." | tee -a "$GITHUB_STEP_SUMMARY"
-              exit 0
-            fi
+            case "${estado%%|*}" in
+              entregue)
+                echo "Despacho concluido: ${estado}" | tee -a "$GITHUB_STEP_SUMMARY"
+                echo "Barramento novo despachou, assinou e o receptor aceitou." | tee -a "$GITHUB_STEP_SUMMARY"
+                exit 0 ;;
+              erro|morto)
+                echo "::error::entrega finalizada como falha: ${estado} - barramento vivo, mas o destino recusou (segredo/contrato)"
+                sql "select destino, status, tentativas, ultimo_erro from public.outbox_entregas where evento_id = '${EVENTO}';" | head -c 800
+                exit 1 ;;
+            esac
             sleep 10
           done
           echo "::error::entrega nao foi despachada/finalizada em 4 min (ficou em '${estado}') - barramento novo parado"
           sql "select destino, status, tentativas, ultimo_erro from public.outbox_entregas where evento_id = '${EVENTO}';" | head -c 800
           exit 1
-      - name: Tirar a sonda da fila
+
+      - name: Tirar a sonda e o destino da fila
         if: always() && steps.sonda.outputs.evento != ''
         env:
           EVENTO: ${{ steps.sonda.outputs.evento }}
@@ -139,3 +150,4 @@ jobs:
           source sql.sh
           sql "delete from public.outbox_entregas where evento_id = '${EVENTO}';
                delete from public.outbox where evento_id = '${EVENTO}' returning evento_id;" >/dev/null
+          sql "delete from public.evento_destinos where nome = 'sonda-eco';" >/dev/null
