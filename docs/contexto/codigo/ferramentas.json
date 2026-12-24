@@ -5,8 +5,8 @@
   "linguagens": [
    "TypeScript (1429)",
    "SQL (769)",
-   "Markdown (121)",
-   "JavaScript (85)",
+   "Markdown (122)",
+   "JavaScript (87)",
    "Shell (29)",
    "JSON (28)",
    "YAML (22)",
@@ -366,6 +366,7 @@
    "scripts_usados": [
     "scripts/ci/audit-prod.mjs",
     "scripts/ci/check-bundle-secrets.mjs",
+    "scripts/ci/check-ciclos-import.mjs",
     "scripts/ci/check-orfaos-componentes.mjs",
     "scripts/ci/check-test-inventory.mjs",
     "scripts/ci/commit-msg-lint.mjs",
@@ -799,7 +800,7 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/pendencias",
-   "arquivos_md": 18
+   "arquivos_md": 19
   },
   {
    "pasta": "docs/agentes",

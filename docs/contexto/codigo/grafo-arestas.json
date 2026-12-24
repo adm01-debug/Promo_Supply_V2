@@ -1218,7 +1218,7 @@
    "src/components/ui/button.tsx",
    "src/lib/logger.ts"
   ],
-  "src/components/filters/ConfirmClearFiltersDialog.tsx": [
+  "src/components/filtros/ConfirmClearFiltersDialog.tsx": [
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/label.tsx"
@@ -1331,9 +1331,6 @@
   "src/components/onboarding/TourVisualComponents.tsx": [
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
-  ],
-  "src/components/onboarding/tourStepDefinitions.ts": [
-   "src/components/onboarding/OnboardingTour.tsx"
   ],
   "src/components/organisms/EliteCardGrid.tsx": [
    "src/lib/utils.ts"
@@ -2368,7 +2365,7 @@
    "src/lib/tenant.ts"
   ],
   "src/hooks/useClearFiltersFlow.tsx": [
-   "src/components/filters/ConfirmClearFiltersDialog.tsx",
+   "src/components/filtros/ConfirmClearFiltersDialog.tsx",
    "src/lib/feedbackToast.ts",
    "src/lib/filterClearReporter.ts",
    "src/stores/undoStore.ts"
@@ -2689,9 +2686,6 @@
   ],
   "src/lib/creditoFornecedor.ts": [
    "src/lib/statusTransitionsBanco.ts"
-  ],
-  "src/lib/deliveryType.ts": [
-   "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts"
   ],
   "src/lib/eventosSeguranca.ts": [
    "src/integrations/supabase/client.ts",
@@ -3178,7 +3172,7 @@
   ],
   "src/pages/aprovacoes/aprovacoesData.ts": [
    "src/features/aprovacoes/index.ts",
-   "src/hooks/useApprovalWorkflow.ts"
+   "src/hooks/approvalWorkflowTypes.ts"
   ],
   "src/pages/auditoria/Auditoria.tsx": [
    "src/components/auditoria/AuditIntegrityPanel.tsx",
@@ -3807,6 +3801,7 @@
    "src/features/layout/components/ModuleErrorBoundary.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useCategorias.ts",
+   "src/hooks/useDebouncedValue.ts",
    "src/hooks/useFornecedorCategorias.ts",
    "src/hooks/useFornecedores.ts",
    "src/lib/feedbackToast.ts",

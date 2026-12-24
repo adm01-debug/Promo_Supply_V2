@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 708,
+ "total": 709,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 645
+  "unit": 646
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 72
+   "arquivos": 73
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -102,6 +102,15 @@
     "scripts/ci/check-bundle-secrets.mjs"
    ],
    "casos": 35
+  },
+  {
+   "arquivo": "scripts/ci/check-ciclos-import.unit.mjs",
+   "tipo": "unit",
+   "linhas": 100,
+   "testa": [
+    "scripts/ci/check-ciclos-import.mjs"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "scripts/ci/check-lockfiles-sync.unit.mjs",
@@ -6074,6 +6083,7 @@
   "scripts/ci/branch-podaveis.mjs": 1,
   "scripts/ci/bump-toolchain.mjs": 1,
   "scripts/ci/check-bundle-secrets.mjs": 1,
+  "scripts/ci/check-ciclos-import.mjs": 1,
   "scripts/ci/check-orfaos-componentes.mjs": 1,
   "scripts/ci/check-test-inventory.mjs": 1,
   "scripts/ci/commit-msg-lint.mjs": 1,

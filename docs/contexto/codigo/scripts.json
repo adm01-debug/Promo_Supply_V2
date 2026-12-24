@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 59,
+ "total": 60,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -166,6 +166,17 @@
    "arquivo": "scripts/ci/check-bundle-secrets.mjs",
    "descricao": "Guarda que o bundle publicado (dist/) nao expoe o JWT service_role do Supabase. Incidente de 20/08 (porta da V3): a variavel de ambiente errada",
    "linhas": 224,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [
+    "guards.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/check-ciclos-import.mjs",
+   "descricao": "Monta o grafo de imports estaticos de `src/` e reprova quando ha ciclo. Ciclo de import nao quebra o build do Vite, mas deixa o modulo meio-inicializado em runtime (constante",
+   "linhas": 170,
    "env": [],
    "npm_scripts": [],
    "workflows": [

@@ -554,6 +554,7 @@
    "arquivo": "src/lib/deliveryType.ts",
    "camada": "lib",
    "exports": [
+    "DeliveryEventType",
     "resolveDeliveryType"
    ],
    "export_default": null,

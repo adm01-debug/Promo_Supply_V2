@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1b1b6ba663` · branch `main` · 2026-12-24 01:58 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `37d37a0db0` · branch `main` · 2026-12-24 02:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -276,6 +276,7 @@
 | `SOURCING_PROJECTS_KEY` (TS) | 'sourcing-projects' |  | `src/hooks/useSourcingPipeline.ts` |
 | `SAVINGS_TRACKER_KEY` (TS) | 'savings-tracker' |  | `src/hooks/useSourcingPipeline.ts` |
 | `WorkflowDLQOperationType` (TS) | create_workflow \| approve_step \| reject_step \| escalate |  | `src/hooks/useWorkflowDLQ.ts` |
+| `DeliveryEventType` (TS) | delivery \| pickup \| partial |  | `src/lib/deliveryType.ts` |
 | `ESTADOS_ACEITE` (TS) | "aceito", "parcial", "recusado", "avariado" |  | `src/lib/devolucaoAceite.ts` |
 | `EventoSeguranca` (TS) | login \| logout |  | `src/lib/eventosSeguranca.ts` |
 | `KanbanSlaStatus` (TS) | ok \| warning \| critical |  | `src/lib/kanbanSla.ts` |
@@ -306,8 +307,7 @@
 | `SituacaoDoEspelho` (TS) | sem-espelho \| nunca \| atrasado \| em-dia |  | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
 | `CacheFreshness` (TS) | fresh \| stale \| missing |  | `src/pages/catalogo-spot/useSpotCatalog.ts` |
 | `FiltroResultadoLog` (TS) | todos \| sucesso \| erro |  | `src/pages/catalogo-xbz/xbzAuditoria.ts` |
-| `FiltroPagamentoEspelho` (TS) | todos \| pago \| pendente |  | `src/pages/catalogo-xbz/xbzEspelho.ts` |
-| … +44 linhas — lista completa em `context.json` | | | |
+| … +45 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

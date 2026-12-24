@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1b1b6ba663` · branch `main` · 2026-12-24 01:58 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `37d37a0db0` · branch `main` · 2026-12-24 02:13 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1159,7 +1159,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `critical` | compara | `src/components/compras/BuyerPerformanceAlerts.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>`src/hooks/useApprovalNotifications.ts` |
 | `type` | `delegation` | escreve | `src/components/compras/DynamicApprovalMatrix.tsx` |
 | `type` | `delete` | compara | `src/hooks/useOfflineSync.ts` |
-| `type` | `delivery` | escreve | `src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
 | `type` | `delivery_delay` | escreve | `src/types/contract.ts` |
 | `type` | `disabled` | escreve | `supabase/functions/_shared/ai_gateway.ts` |
 | `type` | `end` | compara | `src/lib/workflowEtapas.ts` |
@@ -1430,7 +1429,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `user` | compara, escreve | `src/features/layout/components/GuidedBuyingAssistant.tsx`<br>`src/hooks/useGuidedBuying.ts`<br>`supabase/functions/ai-demand-prediction/index.ts`<br>`supabase/functions/ai-negotiation/index.ts`<br>`supabase/functions/ai-supplier-risk/index.ts`<br>… +4 |
 | `role` | `viewer` | escreve | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | `qualification_status` | `approved` | compara | `src/pages/portal-fornecedor/PortalFornecedor.tsx` |
-| … +37 linhas — lista completa em `context.json` | | | |
+| `qualification_status` | `blocked` | compara | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/pages/portal-fornecedor/PortalFornecedor.tsx` |
+| … +36 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1485,6 +1485,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SOURCING_PROJECTS_KEY | 'sourcing-projects' | `src/hooks/useSourcingPipeline.ts` |
 | SAVINGS_TRACKER_KEY | 'savings-tracker' | `src/hooks/useSourcingPipeline.ts` |
 | WorkflowDLQOperationType | create_workflow \| approve_step \| reject_step \| escalate | `src/hooks/useWorkflowDLQ.ts` |
+| DeliveryEventType | delivery \| pickup \| partial | `src/lib/deliveryType.ts` |
 | ESTADOS_ACEITE | "aceito", "parcial", "recusado", "avariado" | `src/lib/devolucaoAceite.ts` |
 | EventoSeguranca | login \| logout | `src/lib/eventosSeguranca.ts` |
 | KanbanSlaStatus | ok \| warning \| critical | `src/lib/kanbanSla.ts` |

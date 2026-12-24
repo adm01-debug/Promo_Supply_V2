@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 853,
- "arestas": 3777,
+ "nos": 854,
+ "arestas": 3776,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -166,31 +166,8 @@
   }
  ],
  "ciclos": {
-  "total": 3,
-  "maiores": [
-   {
-    "tamanho": 3,
-    "arquivos": [
-     "src/hooks/useApprovalHistory.ts",
-     "src/hooks/useApprovalWorkflow.ts",
-     "src/pages/aprovacoes/aprovacoesData.ts"
-    ]
-   },
-   {
-    "tamanho": 2,
-    "arquivos": [
-     "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
-     "src/lib/deliveryType.ts"
-    ]
-   },
-   {
-    "tamanho": 2,
-    "arquivos": [
-     "src/components/onboarding/OnboardingTour.tsx",
-     "src/components/onboarding/tourStepDefinitions.ts"
-    ]
-   }
-  ]
+  "total": 0,
+  "maiores": []
  },
  "orfaos": [
   "public/push-handler.js",
@@ -205,13 +182,13 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "lib",
-   "depende_de": 20,
+   "depende_de": 19,
    "importado_por": 70
   },
   {
    "modulo": "components/ui",
    "depende_de": 2,
-   "importado_por": 62
+   "importado_por": 61
   },
   {
    "modulo": "hooks",
@@ -231,7 +208,7 @@
   {
    "modulo": "components/compras",
    "depende_de": 19,
-   "importado_por": 21
+   "importado_por": 20
   },
   {
    "modulo": "features/auth",

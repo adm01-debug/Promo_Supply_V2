@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1b1b6ba663a4d2dcc8b9aa04fe4ceaa6f78ab88e` (2026-12-23T22:10:56-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `37d37a0db08412435d115263945ad7ac8fb8cb9b` (2026-12-23T22:52:16-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1429), SQL (769), Markdown (121), JavaScript (85), Shell (29), JSON (28), YAML (22), CSS (6)
+- linguagens: TypeScript (1429), SQL (769), Markdown (122), JavaScript (87), Shell (29), JSON (28), YAML (22), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,34 +34,34 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2512 |
-| arquivos_codigo | 1517 |
-| linhas_codigo | 281181 |
+| arquivos_total | 2515 |
+| arquivos_codigo | 1519 |
+| linhas_codigo | 281456 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 52 |
-| modulos | 95 |
+| modulos | 94 |
 | componentes | 378 |
 | hooks | 115 |
 | edge_functions | 50 |
 | tabelas | 182 |
 | migrations | 561 |
 | cron_jobs | 98 |
-| testes | 708 |
+| testes | 709 |
 | workflows | 20 |
-| scripts | 59 |
-| docs_md | 121 |
+| scripts | 60 |
+| docs_md | 122 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
 - componentes: src/components (229), src/pages (113), src/features (33)
 - hooks: src/hooks (80), src/features (17), src/components (9)
 - servicos_logica: src/lib (55), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (513), outro (72), co-localizado (*.test) (68)
+- testes: co-localizado (__tests__) (513), outro (73), co-localizado (*.test) (68)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
-- scripts: scripts/ci (23), scripts/types-sync (7), scripts/inventario (5)
+- scripts: scripts/ci (24), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
 - nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
@@ -71,7 +71,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 2 | 6 |
-| components/compras | 0 | 1 | 121 | 109 | 11 | 70 |
+| components/compras | 0 | 1 | 121 | 110 | 11 | 70 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 10 | 13 | 2 | 9 |
 | components/pedidos | 0 | 0 | 8 | 16 | 2 | 12 |
@@ -79,11 +79,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 57 | 9 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 6 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 2 | 4 |
-| features/layout | 0 | 0 | 33 | 106 | 11 | 66 |
+| features/layout | 0 | 0 | 33 | 107 | 11 | 66 |
 | features/pedidos | 0 | 0 | 5 | 7 | 2 | 9 |
 | features/solicitacoes | 0 | 0 | 9 | 14 | 2 | 13 |
 | hooks | 0 | 0 | 85 | 94 | 8 | 75 |
-| lib | 0 | 0 | 55 | 84 | 10 | 62 |
+| lib | 0 | 0 | 55 | 85 | 10 | 62 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 13 | 14 | 39 | 20 | 14 | 42 |
 | pages/admin-telemetria | 1 | 1 | 3 | 3 | 2 | 3 |
@@ -363,7 +363,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
 - arquivos_nao_lidos_por_tamanho: 0
 - env_usadas_nao_declaradas: 0
-- ciclos_de_import: 3
+- ciclos_de_import: 0
 - possiveis_segredos_no_codigo: 4 — ex.: scripts/ci/inventario-types/banco.unit.mjs:18, scripts/ci/inventario-types/banco.unit.mjs:227, scripts/ci/inventario-types/identidade.unit.mjs:285
 
 ## Grafo de código (graphify)
@@ -380,8 +380,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
 - supabase/migrations/ledger.json (12)
 - docs/agentes/catalogo-e-fornecedores.md (10)
+- docs/ci/README.md (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
-- docs/ci/README.md (9)
 - deploy_edge_functions_promo_supply.sh (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/cotacao/Cotacao.tsx (8)
@@ -457,10 +457,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
-- subpastas de docs/: docs/pendencias (18), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/ci (1), docs/integracao (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (19), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/ci (1), docs/integracao (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-23 `37d37a0` refactor(front): fechar ciclos de import, unificar filtros e debouncar a busca (#1357)
+- 2026-12-23 `75c2446` docs(pendencias): prova byte a byte que refs locais pr/* e origin-arquivo/* nao tem trabalho perdido (#1368)
 - 2026-12-23 `1b1b6ba` security(app): remover unsafe-eval do CSP e validar return_url do punchout (#1355)
 - 2026-12-23 `eb2d536` fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)
 - 2026-12-23 `7c6c53d` fix(ci): regenera bun.lock com os overrides de seguranca da #1346 (#1350)
@@ -474,8 +476,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `2ec2bc0` fix(orcamentos): manter os centavos ao editar um orcamento (#1348)
 - 2026-12-23 `6a30ea4` fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)
 - 2026-12-23 `312ce9a` fix(auth): liberar diretor e assistente para Aprovacoes (#1347)
-- 2026-12-23 `a55d886` docs(design): auditoria visual do sistema e plano de refinamento em 150 etapas (#1345)
-- 2026-12-22 `b3e41c2` chore(db): sincronizar types.ts com o banco [auto] (#1342)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

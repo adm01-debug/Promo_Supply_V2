@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1b1b6ba663a4d2dcc8b9aa04fe4ceaa6f78ab88e",
+  "sha": "37d37a0db08412435d115263945ad7ac8fb8cb9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 01:58 UTC",
-  "files_total": 2513,
-  "code_files": 2287,
-  "code_lines": 377486,
+  "generated_at": "2026-12-24 02:13 UTC",
+  "files_total": 2516,
+  "code_files": 2289,
+  "code_lines": 377761,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7a6853ac7ed86c20",
+ "facts_hash": "98068521b92cf44b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -321,7 +321,7 @@
    ".ts": 769,
    ".sql": 769,
    ".tsx": 659,
-   ".mjs": 82,
+   ".mjs": 84,
    ".py": 5,
    ".js": 3
   },
@@ -51270,8 +51270,8 @@
   },
   {
    "module": "scripts",
-   "files": 95,
-   "lines": 32740,
+   "files": 97,
+   "lines": 33010,
    "tables": [
     "a",
     "a_tabela",
@@ -51341,6 +51341,7 @@
     "bump-toolchain.mjs: partes, maisNova",
     "check-agents-md-integrity.mjs: VISIBILIDADE, ARQUIVOS_DE_VISIBILIDADE, linhaQueAlegaPrivado, linhaDeVisibilidade, problemasDeVisibilidade, WORKFLOWS_DIR",
     "check-bundle-secrets.mjs: extrairChavesSecretas, extrairTokens, decodificarPayload, ehArquivoVarrido, listarArquivosVarridos, varrer",
+    "check-ciclos-import.mjs: RAIZ, VENDOR, varrerArquivos, extrairEspecificadores, resolverEspecificador, montarGrafo",
     "check-lockfiles-sync.unit.mjs: partes, comparar, satisfaz, versoesNoBunLock",
     "check-orfaos-componentes.mjs: RAIZ, BASELINE, varrer, ehComponente, analisar, comparar",
     "check-test-inventory.mjs: RAIZ, ALLOWLIST_NODE, comandoExecutadoNoWorkflow, codigoExecutavelDeWorkflow, semComentarioDeShell, padroesNodeDeWorkflow",
@@ -51364,8 +51365,7 @@
     "gerar-rotas.mjs: resolverImport, extrairImports, extrairChamadas, MAX_SALTOS_FEATURE, fechoDaTela, papeisDaTag",
     "mudou-conteudo.mjs: PADRAO, semCarimbos, mudou",
     "psql-leitura.mjs: REF_OFICIAL, montarAmbientePsql, criarMascara, exigirComandoUnico, executarSqlLeitura, consultarJson",
-    "seguranca-processo.mjs: RAIZ_REPO, RAIZES_PERMITIDAS, resolverExecutavel, estaDentro, resolverCaminhoPermitido",
-    "lib.mjs: MaintenanceError, fail, digest, exists, safeEnv, stopChildren"
+    "seguranca-processo.mjs: RAIZ_REPO, RAIZES_PERMITIDAS, resolverExecutavel, estaDentro, resolverCaminhoPermitido"
    ],
    "docs": [
     "automation.mjs: !/usr/bin/env node",
@@ -51405,6 +51405,8 @@
    "imports_modules": [
     "src/a",
     "src/b",
+    "src/base",
+    "src/c",
     "src/components",
     "src/config",
     "src/hooks",
@@ -51441,6 +51443,8 @@
     "scripts/ci/check-agents-md-integrity.mjs",
     "scripts/ci/check-bundle-secrets.mjs",
     "scripts/ci/check-bundle-secrets.unit.mjs",
+    "scripts/ci/check-ciclos-import.mjs",
+    "scripts/ci/check-ciclos-import.unit.mjs",
     "scripts/ci/check-lockfiles-sync.unit.mjs",
     "scripts/ci/check-migrations-unicas.unit.mjs",
     "scripts/ci/check-orfaos-componentes.mjs",
@@ -51492,9 +51496,7 @@
     "scripts/inventario/gerar-repo.mjs",
     "scripts/inventario/gerar-rotas.mjs",
     "scripts/inventario/mudou-conteudo.mjs",
-    "scripts/lib/psql-leitura.mjs",
-    "scripts/lib/psql-leitura.test.mjs",
-    "scripts/lib/seguranca-processo.mjs"
+    "scripts/lib/psql-leitura.mjs"
    ]
   },
   {
@@ -51536,7 +51538,7 @@
   {
    "module": "src/components",
    "files": 393,
-   "lines": 68026,
+   "lines": 68028,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -52554,7 +52556,7 @@
     "creditoFornecedor.ts: CreditoAtual, CreditoAbatido, calcularAbatimentoCredito, statusAlvoAbatimento, statusAbatimentoAlcancavel, creditoVencido",
     "dateUtils.ts: parseLocalDate, formatDateBR",
     "dbMapping.ts: nullToUndefined, undefinedToNull, nullishOr, nullishStr, nullishNum, nullishBool",
-    "deliveryType.ts: resolveDeliveryType",
+    "deliveryType.ts: DeliveryEventType, resolveDeliveryType",
     "devolucaoAceite.ts: ESTADOS_ACEITE, EstadoAceite, ESTADO_ACEITE_LABELS, ItemAceite, quantidadeAceitaDoItem, itemTemTriagem",
     "devolucaoFotos.ts: MAX_FOTOS_POR_ITEM, TAMANHO_MAXIMO_FOTO_BYTES, validarArquivoFoto, fotosParaArray, mesclarFotos, removerFoto",
     "devolucaoRastreio.ts: RastreioDevolucaoInput, RastreioDevolucaoGravavel, RastreioDevolucaoErros, STATUS_EDITAVEIS_RASTREIO, devolucaoAceitaRastreio, validarRastreioDevolucao",
@@ -52615,7 +52617,6 @@
     "vitest"
    ],
    "imports_modules": [
-    "src/components",
     "src/hooks",
     "src/integrations",
     "src/routes",
@@ -52707,7 +52708,7 @@
   {
    "module": "src/pages",
    "files": 351,
-   "lines": 69616,
+   "lines": 69619,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -58977,6 +58978,11 @@
     "file": "src/hooks/useWorkflowDLQ.ts",
     "name": "WorkflowDLQOperationType",
     "values": "create_workflow | approve_step | reject_step | escalate"
+   },
+   {
+    "file": "src/lib/deliveryType.ts",
+    "name": "DeliveryEventType",
+    "values": "delivery | pickup | partial"
    },
    {
     "file": "src/lib/devolucaoAceite.ts",
@@ -76596,12 +76602,6 @@
     "file": "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
     "field": "status",
     "value": "scheduled",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
-    "field": "type",
-    "value": "delivery",
     "kind": "escreve"
    },
    {
@@ -125159,9 +125159,6 @@
       "compara:src/components/compras/approval/WorkflowDLQPanel.tsx",
       "compara:src/hooks/useApprovalWorkflow.ts"
      ],
-     "delivery": [
-      "escreve:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts"
-     ],
      "positive": [
       "compara:src/components/compras/executive/ExecutiveAIInsights.tsx",
       "escreve:src/components/compras/executive/ExecutiveAIInsights.tsx"
@@ -145151,6 +145148,32 @@
    ],
    "uses_service_role": true
   },
+  "scripts/ci/check-ciclos-import.mjs": {
+   "path": "scripts/ci/check-ciclos-import.mjs",
+   "lines": 170,
+   "exports": [
+    "const RAIZ",
+    "const VENDOR",
+    "function varrerArquivos",
+    "function extrairEspecificadores",
+    "function resolverEspecificador",
+    "function montarGrafo",
+    "function encontrarCiclos",
+    "function analisar"
+   ],
+   "params": [
+    {
+     "name": "VENDOR",
+     "value": "'src/vendor/'"
+    }
+   ],
+   "doc": "!/usr/bin/env node Monta o grafo de imports estaticos de `src/` e reprova quando ha ciclo. Ciclo de import nao quebra o build do Vite, mas deixa o modulo meio-inicializado em runtime (constante `undefined` no primeiro acesso, dependendo de quem carrega primeiro) e e o tipo de bug que so aparece em p …"
+  },
+  "scripts/ci/check-ciclos-import.unit.mjs": {
+   "path": "scripts/ci/check-ciclos-import.unit.mjs",
+   "lines": 100,
+   "doc": "Suite do guard de ciclos de import. Fixture em diretorio temporario para provar as decisoes que o grafo toma: `import type` CONTA como aresta (a dependencia entre modulos e o que se quer aciclico), `import()` dinamico NAO conta (e a fronteira preguicosa das rotas), `src/vendor/` fica fora (copia sel …"
+  },
   "scripts/ci/check-lockfiles-sync.unit.mjs": {
    "path": "scripts/ci/check-lockfiles-sync.unit.mjs",
    "lines": 256,
@@ -152309,11 +152332,6 @@
      "kind": "escreve"
     },
     {
-     "field": "type",
-     "value": "delivery",
-     "kind": "escreve"
-    },
-    {
      "field": "status",
      "value": "entregue",
      "kind": "compara"
@@ -153567,8 +153585,8 @@
     "/"
    ]
   },
-  "src/components/filters/ConfirmClearFiltersDialog.tsx": {
-   "path": "src/components/filters/ConfirmClearFiltersDialog.tsx",
+  "src/components/filtros/ConfirmClearFiltersDialog.tsx": {
+   "path": "src/components/filtros/ConfirmClearFiltersDialog.tsx",
    "lines": 94,
    "exports": [
     "const ConfirmClearFiltersDialog"
@@ -153929,9 +153947,8 @@
   },
   "src/components/onboarding/OnboardingTour.tsx": {
    "path": "src/components/onboarding/OnboardingTour.tsx",
-   "lines": 478,
+   "lines": 467,
    "exports": [
-    "interface TourStep",
     "const OnboardingTour"
    ],
    "status_values": [
@@ -153980,8 +153997,9 @@
   },
   "src/components/onboarding/tourStepDefinitions.ts": {
    "path": "src/components/onboarding/tourStepDefinitions.ts",
-   "lines": 174,
+   "lines": 187,
    "exports": [
+    "interface TourStep",
     "const dashboardTourSteps",
     "const cotacaoTourSteps",
     "const fornecedorTourSteps",
@@ -165715,7 +165733,14 @@
    "path": "src/lib/deliveryType.ts",
    "lines": 18,
    "exports": [
+    "type DeliveryEventType",
     "function resolveDeliveryType"
+   ],
+   "enums": [
+    {
+     "name": "DeliveryEventType",
+     "values": "delivery | pickup | partial"
+    }
    ]
   },
   "src/lib/devolucaoAceite.ts": {
@@ -175421,7 +175446,7 @@
   },
   "src/pages/fornecedores/Fornecedores.tsx": {
    "path": "src/pages/fornecedores/Fornecedores.tsx",
-   "lines": 540,
+   "lines": 543,
    "exports": [
     "default Fornecedores"
    ],
@@ -193448,10 +193473,40 @@
   }
  },
  "git": {
-  "sha": "1b1b6ba663a4d2dcc8b9aa04fe4ceaa6f78ab88e",
+  "sha": "37d37a0db08412435d115263945ad7ac8fb8cb9b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "37d37a0",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "refactor(front): fechar ciclos de import, unificar filtros e debouncar a busca (#1357)",
+    "files": [
+     ".github/workflows/guards.yml",
+     "docs/ci/README.md",
+     "scripts/automation.config.json",
+     "scripts/ci/check-ciclos-import.mjs",
+     "scripts/ci/check-ciclos-import.unit.mjs",
+     "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
+     "src/components/filtros/ConfirmClearFiltersDialog.tsx",
+     "src/components/onboarding/OnboardingTour.tsx",
+     "src/components/onboarding/tourStepDefinitions.ts",
+     "src/hooks/useClearFiltersFlow.tsx",
+     "src/lib/deliveryType.ts",
+     "src/pages/aprovacoes/aprovacoesData.ts",
+     "src/pages/fornecedores/Fornecedores.tsx"
+    ]
+   },
+   {
+    "sha": "75c2446",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "docs(pendencias): prova byte a byte que refs locais pr/* e origin-arquivo/* nao tem trabalho perdido (#1368)",
+    "files": [
+     "docs/pendencias/varredura-refs-locais-2026-12-23.md"
+    ]
+   },
    {
     "sha": "1b1b6ba",
     "date": "2026-12-23",
@@ -193795,37 +193850,15 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "56293eb",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "chore(db): registra a 20261221224500 no ledger (#1334)",
-    "files": [
-     "supabase/migrations/ledger.json"
-    ]
-   },
-   {
-    "sha": "a2e53ba",
-    "date": "2026-12-22",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1333)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    10
+    9
    ],
    [
     "bun.lock",
-    5
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     5
    ],
    [
@@ -193837,7 +193870,19 @@
     5
    ],
    [
+    "src/integrations/supabase/types.ts",
+    4
+   ],
+   [
     "scripts/automation.config.json",
+    3
+   ],
+   [
+    ".github/workflows/guards.yml",
+    2
+   ],
+   [
+    "docs/ci/README.md",
     2
    ],
    [
@@ -193849,51 +193894,43 @@
     2
    ],
    [
-    "index.html",
+    "scripts/ci/check-ciclos-import.mjs",
     1
    ],
    [
-    "supabase/functions/_shared/allowed_origins.ts",
+    "scripts/ci/check-ciclos-import.unit.mjs",
     1
    ],
    [
-    "supabase/functions/_shared/security.ts",
+    "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
     1
    ],
    [
-    "supabase/functions/punchout-receive/index.ts",
+    "src/components/filtros/ConfirmClearFiltersDialog.tsx",
     1
    ],
    [
-    "supabase/functions/punchout-setup/index.ts",
+    "src/components/onboarding/OnboardingTour.tsx",
     1
    ],
    [
-    "supabase/functions/punchout-setup/return-url.test.ts",
+    "src/components/onboarding/tourStepDefinitions.ts",
     1
    ],
    [
-    "vercel.json",
+    "src/hooks/useClearFiltersFlow.tsx",
     1
    ],
    [
-    ".github/workflows/types-sync.yml",
+    "src/lib/deliveryType.ts",
     1
    ],
    [
-    ".github/workflows/guards.yml",
+    "src/pages/aprovacoes/aprovacoesData.ts",
     1
    ],
    [
-    ".github/workflows/main.yml",
-    1
-   ],
-   [
-    ".github/workflows/notifica-falha-main.yml",
-    1
-   ],
-   [
-    "DOCS/ESTADO/00_INDICE.md",
+    "src/pages/fornecedores/Fornecedores.tsx",
     1
    ]
   ]

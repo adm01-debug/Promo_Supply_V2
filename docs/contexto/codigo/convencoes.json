@@ -24,13 +24,13 @@
   ],
   "testes": [
    "co-localizado (__tests__) (513)",
-   "outro (72)",
+   "outro (73)",
    "co-localizado (*.test) (68)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
   "scripts": [
-   "scripts/ci (23)",
+   "scripts/ci (24)",
    "scripts/types-sync (7)",
    "scripts/inventario (5)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(front): fechar ciclos de import, unificar filtros e debouncar a busca (#1357)",
+   "docs(pendencias): prova byte a byte que refs locais pr/* e origin-arquivo/* nao tem trabalho perdido (#1368)",
    "security(app): remover unsafe-eval do CSP e validar return_url do punchout (#1355)",
    "fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)",
-   "fix(ci): regenera bun.lock com os overrides de seguranca da #1346 (#1350)",
-   "ci(guards): catraca de lint, gate de cobertura e vigia de falha na main (#1360)",
-   "docs(integracao): mapa da substituicao do Bitrix no Supply e prova do barramento de eventos (#1362)"
+   "fix(ci): regenera bun.lock com os overrides de seguranca da #1346 (#1350)"
   ]
  },
  "pr_template": null,

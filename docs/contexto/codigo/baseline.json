@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1b1b6ba663a4d2dcc8b9aa04fe4ceaa6f78ab88e",
+  "commit": "37d37a0db08412435d115263945ad7ac8fb8cb9b",
   "branch": "main",
-  "data_commit": "2026-12-23T22:10:56-03:00",
+  "data_commit": "2026-12-23T22:52:16-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "37d37a0",
+    "data": "2026-12-23",
+    "assunto": "refactor(front): fechar ciclos de import, unificar filtros e debouncar a busca (#1357)"
+   },
+   {
+    "sha": "75c2446",
+    "data": "2026-12-23",
+    "assunto": "docs(pendencias): prova byte a byte que refs locais pr/* e origin-arquivo/* nao tem trabalho perdido (#1368)"
+   },
    {
     "sha": "1b1b6ba",
     "data": "2026-12-23",
@@ -121,23 +131,13 @@
     "sha": "dd7f4fb",
     "data": "2026-12-22",
     "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1336)"
-   },
-   {
-    "sha": "22bdaa9",
-    "data": "2026-12-22",
-    "assunto": "feat(integracoes): kit de eventos 0.11.0 -> 0.19.30 e migration de adocao (#1335)"
-   },
-   {
-    "sha": "e817e21",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates (#1301)"
    }
   ],
-  "arquivos_mudados_7d": 606,
+  "arquivos_mudados_7d": 616,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 283
+    "mudancas": 284
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -238,12 +238,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "arquivo": "docs/ci/README.md",
     "mudancas": 10
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 9
+    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "mudancas": 10
    },
    {
     "arquivo": "deploy_edge_functions_promo_supply.sh",
@@ -259,6 +259,10 @@
    },
    {
     "arquivo": "eslint.config.js",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 7
    },
    {
@@ -279,10 +283,6 @@
    },
    {
     "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 6
    },
    {
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2512,
-  "arquivos_codigo": 1517,
-  "linhas_codigo": 281181,
+  "arquivos_total": 2515,
+  "arquivos_codigo": 1519,
+  "linhas_codigo": 281456,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 52,
-  "modulos": 95,
+  "modulos": 94,
   "componentes": 378,
   "hooks": 115,
   "edge_functions": 50,
   "tabelas": 182,
   "migrations": 561,
   "cron_jobs": 98,
-  "testes": 708,
+  "testes": 709,
   "workflows": 20,
-  "scripts": 59,
-  "docs_md": 121
+  "scripts": 60,
+  "docs_md": 122
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -375,8 +375,8 @@
    "linhas": 177
   },
   "scripts/ci": {
-   "arquivos": 56,
-   "linhas": 13019
+   "arquivos": 58,
+   "linhas": 13289
   },
   "scripts/db-explain-analyze.ts": {
    "arquivos": 1,
@@ -440,7 +440,7 @@
   },
   "src/components": {
    "arquivos": 393,
-   "linhas": 68026
+   "linhas": 68028
   },
   "src/features": {
    "arquivos": 131,
@@ -468,7 +468,7 @@
   },
   "src/pages": {
    "arquivos": 351,
-   "linhas": 69616
+   "linhas": 69619
   },
   "src/routes": {
    "arquivos": 2,
@@ -667,7 +667,7 @@
  ],
  "qualidade": {
   "any": 257,
-  "console_log": 112,
+  "console_log": 113,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
@@ -822,7 +822,7 @@
   ],
   "arquivos_nao_lidos_por_tamanho": [],
   "env_usadas_nao_declaradas": [],
-  "ciclos_de_import": 3,
+  "ciclos_de_import": 0,
   "possiveis_segredos_no_codigo": [
    "scripts/ci/inventario-types/banco.unit.mjs:18",
    "scripts/ci/inventario-types/banco.unit.mjs:227",

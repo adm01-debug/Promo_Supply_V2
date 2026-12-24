@@ -2001,13 +2001,13 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/filters/ConfirmClearFiltersDialog.tsx",
+   "arquivo": "src/components/filtros/ConfirmClearFiltersDialog.tsx",
    "exports": [
     "ConfirmClearFiltersDialog"
    ],
    "export_default": null,
    "linhas": 94,
-   "dominio": "components/filters",
+   "dominio": "components/filtros",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
@@ -2274,11 +2274,10 @@
   {
    "arquivo": "src/components/onboarding/OnboardingTour.tsx",
    "exports": [
-    "OnboardingTour",
-    "TourStep"
+    "OnboardingTour"
    ],
    "export_default": null,
-   "linhas": 478,
+   "linhas": 467,
    "dominio": "components/onboarding",
    "hooks_locais": [
     "useHapticFeedback",
@@ -2287,7 +2286,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 6,
+   "usado_por": 5,
    "orfao": false
   },
   {
@@ -5667,10 +5666,11 @@
     "Fornecedores"
    ],
    "export_default": "Fornecedores",
-   "linhas": 540,
+   "linhas": 543,
    "dominio": "pages/fornecedores",
    "hooks_locais": [
     "useCategorias",
+    "useDebouncedValue",
     "useFornecedorCategoriaIds",
     "useFornecedores",
     "useFornecedoresKPIs",

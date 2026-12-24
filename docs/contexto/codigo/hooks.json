@@ -48,10 +48,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/compras/DeliveryCalendar.tsx",
-    "src/lib/deliveryType.ts"
+    "src/components/compras/DeliveryCalendar.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -129,7 +128,7 @@
    "hooks_exportados": [
     "useOnboardingTour"
    ],
-   "linhas": 478,
+   "linhas": 467,
    "dominio": "components/onboarding",
    "tabelas": [],
    "rpcs": [],
@@ -142,9 +141,8 @@
     "useSwipeGesture"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 5,
    "usado_por_arquivos": [
-    "src/components/onboarding/tourStepDefinitions.ts",
     "src/pages/cotacao/Cotacao.tsx",
     "src/pages/dashboard/DashboardExecutivo.tsx",
     "src/pages/fornecedores/Fornecedores.tsx",
@@ -964,7 +962,7 @@
     "useWorkflowDLQ"
    ],
    "canais_realtime": [],
-   "usado_por": 8,
+   "usado_por": 7,
    "usado_por_arquivos": [
     "src/components/compras/DynamicApprovalMatrix.tsx",
     "src/components/compras/PendingApprovalsList.tsx",
@@ -972,8 +970,7 @@
     "src/components/compras/approval/ApprovalRuleModal.tsx",
     "src/components/compras/approval/WorkflowDLQPanel.tsx",
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "src/pages/aprovacoes/Aprovacoes.tsx",
-    "src/pages/aprovacoes/aprovacoesData.ts"
+    "src/pages/aprovacoes/Aprovacoes.tsx"
    ],
    "coberto_por_testes": 6
   },
@@ -1339,9 +1336,10 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/pages/catalogo-spot/SpotCatalogTab.tsx"
+    "src/pages/catalogo-spot/SpotCatalogTab.tsx",
+    "src/pages/fornecedores/Fornecedores.tsx"
    ],
    "coberto_por_testes": 0
   },
