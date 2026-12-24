@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `37d37a0db08412435d115263945ad7ac8fb8cb9b` (2026-12-23T22:52:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0663c4c7a16a3ee8fbaaacf1ce793ecbe38f8f2b` (2026-12-23T23:32:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1429), SQL (769), Markdown (122), JavaScript (87), Shell (29), JSON (28), YAML (22), CSS (6)
+- linguagens: TypeScript (1429), SQL (767), Markdown (123), JavaScript (87), Shell (29), JSON (28), YAML (22), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -45,13 +45,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 378 |
 | hooks | 115 |
 | edge_functions | 50 |
-| tabelas | 182 |
-| migrations | 561 |
+| tabelas | 181 |
+| migrations | 560 |
 | cron_jobs | 98 |
 | testes | 709 |
 | workflows | 20 |
 | scripts | 60 |
-| docs_md | 122 |
+| docs_md | 123 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
@@ -63,7 +63,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - migrations: supabase/migrations
 - scripts: scripts/ci (24), scripts/types-sync (7), scripts/inventario (5)
 - docs: (raiz) (4), docs (4)
-- nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (87%)"}
+- nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (88%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -375,10 +375,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (15)
 - package-lock.json (15)
 - package.json (15)
+- supabase/migrations/ledger.json (13)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
-- supabase/migrations/ledger.json (12)
 - docs/agentes/catalogo-e-fornecedores.md (10)
 - docs/ci/README.md (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
@@ -461,6 +461,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `0663c4c` fix(db): aposenta a migration do indice do cron que nunca pode ser aplicada (#1351)
 - 2026-12-23 `37d37a0` refactor(front): fechar ciclos de import, unificar filtros e debouncar a busca (#1357)
 - 2026-12-23 `75c2446` docs(pendencias): prova byte a byte que refs locais pr/* e origin-arquivo/* nao tem trabalho perdido (#1368)
 - 2026-12-23 `1b1b6ba` security(app): remover unsafe-eval do CSP e validar return_url do punchout (#1355)
@@ -475,7 +476,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `16e8fa6` chore(db): sincronizar types.ts com o banco [auto] (#1352)
 - 2026-12-23 `2ec2bc0` fix(orcamentos): manter os centavos ao editar um orcamento (#1348)
 - 2026-12-23 `6a30ea4` fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)
-- 2026-12-23 `312ce9a` fix(auth): liberar diretor e assistente para Aprovacoes (#1347)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

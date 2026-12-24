@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 561,
+ "migrations": 560,
  "seeds": [],
  "avisos": [
   "93 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -7229,25 +7229,6 @@
    ],
    "sem_rls": false,
    "nao_usada": false
-  },
-  "cron.job_run_details": {
-   "colunas": {},
-   "rls": false,
-   "policies": [],
-   "indices": [
-    {
-     "nome": "idx_cron_job_run_details_jobid_start",
-     "colunas": "jobid, start_time desc",
-     "unico": false
-    }
-   ],
-   "fks": [],
-   "criada_em": null,
-   "usada_no_front": 0,
-   "usada_em_edges": [],
-   "triggers": [],
-   "sem_rls": false,
-   "nao_usada": true
   },
   "cron_heartbeats": {
    "colunas": {

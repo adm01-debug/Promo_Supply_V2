@@ -44,7 +44,7 @@
   "hooks": "use + PascalCase",
   "servicos": "camelCase (96%)",
   "edge_functions": "kebab-case (98%)",
-  "tabelas": "snake_case (87%)"
+  "tabelas": "snake_case (88%)"
  },
  "barrels_index": 5,
  "extensao_componentes": [
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): aposenta a migration do indice do cron que nunca pode ser aplicada (#1351)",
    "refactor(front): fechar ciclos de import, unificar filtros e debouncar a busca (#1357)",
    "docs(pendencias): prova byte a byte que refs locais pr/* e origin-arquivo/* nao tem trabalho perdido (#1368)",
    "security(app): remover unsafe-eval do CSP e validar return_url do punchout (#1355)",
-   "fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)",
-   "fix(ci): regenera bun.lock com os overrides de seguranca da #1346 (#1350)"
+   "fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)"
   ]
  },
  "pr_template": null,
