@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "b6890674e2f5c9b5faf3b43b045e70f9a0a5af22",
+  "sha": "c41bee6265e6471d53dc2675ab3ac51a8c0023dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 17:22 UTC",
-  "files_total": 2527,
-  "code_files": 2297,
-  "code_lines": 380681,
+  "generated_at": "2026-12-24 18:01 UTC",
+  "files_total": 2528,
+  "code_files": 2298,
+  "code_lines": 380841,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "6cafda0c8133d9b2",
+ "facts_hash": "89d79ffa9b7c5693",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 773,
+   ".sql": 774,
    ".ts": 772,
    ".tsx": 660,
    ".mjs": 84,
@@ -35758,6 +35758,7 @@
    "supabase/migrations/20261228130000_trava_coleta_externa.sql",
    "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql",
    "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
+   "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
    "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
    "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
    "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
@@ -44287,6 +44288,22 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "edge_sync_check_respostas",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "edge_sync_check_respostas",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql"
    },
    {
     "kind": "revoke",
@@ -54255,8 +54272,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 565,
-   "lines": 75012,
+   "files": 566,
+   "lines": 75172,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -86703,6 +86720,26 @@
    {
     "file": "supabase/migrations/20261227095000_promo_eventos_01931.sql",
     "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   },
+   {
+    "file": "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+    "line": "and c.fired_at > now() - interval '2 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+    "line": "and c.fired_at > now() - interval '30 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+    "line": "and fired_at > now() - interval '24 hours'"
+   },
+   {
+    "file": "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+    "line": "delete from public.edge_function_calls where fired_at < now() - interval '7 days';"
+   },
+   {
+    "file": "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+    "line": "elsif v_pendente.fired_at < now() - interval '10 minutes' then"
    },
    {
     "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
@@ -139506,6 +139543,22 @@
     "objkind": "function",
     "roles": "public, anon, authenticated",
     "src": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "edge_sync_check_respostas",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "edge_sync_check_respostas",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql"
    },
    {
     "kind": "revoke",
@@ -194245,6 +194298,17 @@
    "path": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
    "lines": 71
   },
+  "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql": {
+   "path": "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+   "lines": 160,
+   "temporal": [
+    "and c.fired_at > now() - interval '2 hours'",
+    "and c.fired_at > now() - interval '30 minutes'",
+    "and fired_at > now() - interval '24 hours'",
+    "delete from public.edge_function_calls where fired_at < now() - interval '7 days';",
+    "elsif v_pendente.fired_at < now() - interval '10 minutes' then"
+   ]
+  },
   "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql": {
    "path": "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
    "lines": 139
@@ -195465,10 +195529,20 @@
   }
  },
  "git": {
-  "sha": "b6890674e2f5c9b5faf3b43b045e70f9a0a5af22",
+  "sha": "c41bee6265e6471d53dc2675ab3ac51a8c0023dd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "c41bee6",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(db): edge_sync_check_respostas grava em alert_type (#1376)",
+    "files": [
+     "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "b689067",
     "date": "2026-12-24",
@@ -195840,17 +195914,6 @@
      "supabase/tests/sql/e076_tarefas_compras.sh",
      "supabase/tests/sql/e076_tarefas_compras.test.sql"
     ]
-   },
-   {
-    "sha": "4ef8a0f",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(db): politica explicita de FK sem trava de contagem (#1339)",
-    "files": [
-     "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20261221201000_revert_fk_politica_tarefas_e_ocorrencias.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -195895,6 +195958,10 @@
     2
    ],
    [
+    "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+    1
+   ],
+   [
     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx",
     1
    ],
@@ -195928,10 +195995,6 @@
    ],
    [
     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
     1
    ]
   ]
