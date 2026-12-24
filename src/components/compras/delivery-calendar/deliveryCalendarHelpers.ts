@@ -14,7 +14,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { resolveDeliveryType } from "@/lib/deliveryType";
+import { resolveDeliveryType, type DeliveryEventType } from "@/lib/deliveryType";
 
 export interface DeliveryEvent {
   id: string;
@@ -24,7 +24,7 @@ export interface DeliveryEvent {
   quantity: number;
   date: Date;
   status: 'scheduled' | 'in_transit' | 'delivered' | 'delayed';
-  type: 'delivery' | 'pickup' | 'partial';
+  type: DeliveryEventType;
 }
 
 export const statusConfig = {

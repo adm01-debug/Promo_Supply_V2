@@ -9,19 +9,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useSwipeGesture, useHapticFeedback } from "@/hooks/useMobileGestures";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Spotlight, StepIndicators, CompletionModal } from "./TourVisualComponents";
-
-export interface TourStep {
-  target: string;
-  title: string;
-  content: string;
-  position?: "top" | "bottom" | "left" | "right";
-  icon?: React.ElementType;
-  highlight?: "primary" | "success" | "warning" | "info";
-  action?: {
-    label: string;
-    onClick: () => void;
-  };
-}
+import type { TourStep } from './tourStepDefinitions';
 
 interface OnboardingTourProps {
   steps: TourStep[];
@@ -469,6 +457,7 @@ export const OnboardingTour = ({ steps, isOpen, onComplete, onSkip }: Onboarding
 export { useTourPreferences as useOnboardingTour } from '@/hooks/useTourPreferences';
 
 // Re-export tour step definitions from dedicated file
+export type { TourStep } from './tourStepDefinitions';
 export {
   dashboardTourSteps,
   cotacaoTourSteps,
