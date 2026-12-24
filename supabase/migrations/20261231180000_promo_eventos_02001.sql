@@ -1,8 +1,8 @@
 -- =============================================================================
--- Kit de EVENTOS do promo-tarefas: 0.19.31 -> 0.20.0 (teste de rota).
+-- Kit de EVENTOS do promo-tarefas: 0.19.31 -> 0.20.1 (teste de rota).
 --
--- Cópia integral de `sql/promo_eventos_modelo.sql` do kit na versão 0.20.0
--- (squash 8056ade9, PR #78 do Promo_Tarefas_Integra-o_Sistemas), como o próprio
+-- Cópia integral de `sql/promo_eventos_modelo.sql` do kit na versão 0.20.1
+-- (squash 77d993fc, PR #80 do Promo_Tarefas_Integra-o_Sistemas), como o próprio
 -- modelo manda. Não edite aqui: mudança no modelo vem do kit, numa nova migration.
 --
 -- Por quê: destino cadastrado, senha gravada e cron ativo não provam que a rota
@@ -18,6 +18,11 @@
 --     tratador (nem o de tarefas) o enxerga.
 --   - visões `evento_rota_saude` (quem envia) e `evento_rota_entrada` (quem
 --     recebe), só para service_role.
+--   - `eventos_receber` volta a ter UMA assinatura. Este banco veio da 0.11.0, em
+--     que a função tinha 6 argumentos; a 20261227090000 criou a de 7 ao lado em
+--     vez de trocar (medido em produção em 24/12/2026: as duas existem). O modelo
+--     0.20.1 remove a antiga. Ninguém chamava a de 6 por nome de tipo: a edge
+--     chama pelos nomes dos argumentos e passa a cair na única que sobra.
 --
 -- O que NÃO muda: nenhum teste é agendado aqui. Quem recebe em versão anterior do
 -- kit guarda o aviso de teste como tipo desconhecido (o Finance abre uma linha em
@@ -27,7 +32,7 @@
 --
 -- Idempotente (o modelo é reaplicável: `create or replace`, `if not exists`).
 -- Verificação no kit: `PROMO_TAREFAS_MOTOR=local bash scripts/testar-banco.sh`,
--- 160 testes ok e bancada da malha 28 ok / 0 falha.
+-- 161 testes ok e bancada da malha 28 ok / 0 falha.
 -- =============================================================================
 
 -- =============================================================================
@@ -415,6 +420,14 @@ grant execute on function public.eventos_finalizar(uuid, text, boolean, text) to
 -- processa o evento AQUI, na mesma transacao, em vez de deixar a inbox cheia de
 -- `processado_em` nulo. Default nulo = `tarefas_processar_evento`, que ja e nula
 -- nos sistemas que so recebem (o kit devolve `repetido`, sem tratador).
+--
+-- Assinatura unica (0.20.1): ate a 0.19.29 a funcao tinha 6 argumentos. O
+-- `create or replace` abaixo, com 7, NAO troca a antiga: cria uma segunda. Quem
+-- vinha de modelo anterior ficava com as duas, e a edge `eventos-inbox`, que
+-- chama com os 6 nomes, caia na antiga (sem tratador na mesma transacao e sem o
+-- atalho do teste de rota) ou em chamada ambigua. A antiga sai aqui; chamada
+-- com 6 argumentos continua valendo pelo padrao de `p_processar`.
+drop function if exists public.eventos_receber(uuid, text, text, timestamptz, jsonb, jsonb);
 create or replace function public.eventos_receber(
   p_evento_id uuid,
   p_tipo text,
@@ -1043,14 +1056,17 @@ grant usage on sequence public.evento_publicacao_falha_id_seq to service_role;
 do $prova$
 begin
   if to_regprocedure('public.eventos_rota_testar(text,text)') is null then
-    raise exception 'kit 0.20.0: eventos_rota_testar ausente';
+    raise exception 'kit 0.20.1: eventos_rota_testar ausente';
   end if;
   if to_regclass('public.evento_rota_saude') is null or to_regclass('public.evento_rota_entrada') is null then
-    raise exception 'kit 0.20.0: visoes de saude da rota ausentes';
+    raise exception 'kit 0.20.1: visoes de saude da rota ausentes';
+  end if;
+  if (select count(*) from pg_proc where pronamespace = 'public'::regnamespace and proname = 'eventos_receber') <> 1 then
+    raise exception 'kit 0.20.1: eventos_receber deveria ter uma assinatura so';
   end if;
   if has_function_privilege('authenticated', 'public.eventos_rota_testar(text,text)', 'execute')
      or has_function_privilege('anon', 'public.eventos_rota_testar(text,text)', 'execute') then
-    raise exception 'kit 0.20.0: eventos_rota_testar exposta ao app';
+    raise exception 'kit 0.20.1: eventos_rota_testar exposta ao app';
   end if;
 end
 $prova$;
