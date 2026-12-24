@@ -85,7 +85,7 @@ export const useHomologacaoFornecedor = () => {
             resultado: entrada.resultado,
             evidencia: entrada.evidencia?.trim() || null,
             observacao: entrada.observacao?.trim() || null,
-            processos: entrada.processos ?? null,
+            processos: (entrada.processos ?? null) as never,
             conferido_por: user.id,
             conferido_em: new Date().toISOString(),
             updated_at: new Date().toISOString(),
@@ -115,9 +115,9 @@ export const useHomologacaoFornecedor = () => {
       const { data, error } = await supabase.rpc('homologar_fornecedor', {
         p_fornecedor_id: entrada.fornecedor_id,
         p_desfecho: entrada.desfecho,
-        p_observacao: entrada.observacao ?? null,
-        p_provisorio_limite: entrada.provisorio_limite ?? null,
-        p_provisorio_expira_em: entrada.provisorio_expira_em ?? null,
+        p_observacao: entrada.observacao ?? undefined,
+        p_provisorio_limite: entrada.provisorio_limite ?? undefined,
+        p_provisorio_expira_em: entrada.provisorio_expira_em ?? undefined,
       });
       if (error) throw error;
       return data;

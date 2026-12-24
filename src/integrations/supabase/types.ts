@@ -3454,7 +3454,7 @@ export type Database = {
           observacao?: string | null
           provisorio_expira_em?: string | null
           provisorio_limite?: number | null
-          tenant_id: string
+          tenant_id?: string
           updated_at?: string
         }
         Update: {
@@ -3514,7 +3514,7 @@ export type Database = {
           observacao?: string | null
           processos?: Json | null
           resultado?: string
-          tenant_id: string
+          tenant_id?: string
           updated_at?: string
         }
         Update: {
