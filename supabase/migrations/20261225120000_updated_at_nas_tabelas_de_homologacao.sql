@@ -45,3 +45,73 @@ comment on trigger trg_fornecedor_homologacao_set_updated_at
 comment on trigger trg_fornecedor_homologacao_checklist_set_updated_at
   on public.fornecedor_homologacao_checklist is
   'Mantem updated_at coerente no checklist de homologacao.';
+
+-- ============================================================================
+-- Mesmas tabelas: politica de FK explicita
+-- ============================================================================
+-- A `20261231160000_rb020_homologacao_checklist.sql` criou as duas tabelas
+-- deixando `ON DELETE NO ACTION` (o padrao implicito) e `ON UPDATE NO ACTION`
+-- em todas as chaves. Medido no banco em 25/12/2026:
+--
+--   fornecedor_homologacao           tenant_id -> tenants      NO ACTION / NO ACTION
+--   fornecedor_homologacao_checklist tenant_id -> tenants      NO ACTION / NO ACTION
+--   fornecedor_homologacao*          fornecedor_id -> fornecedores  CASCADE / NO ACTION
+--
+-- E exatamente o que o alerta `fk_missing_cascade` (HIGH, dedup_key
+-- fk_no_cascade:HIGH) aponta, e a `20261221201000_fk_politica_tarefas_e_ocorrencias`
+-- nao cobriu por tratar de tarefas e ocorrencias.
+--
+-- Politica, seguindo o padrao ja aplicado nas outras tabelas do repo:
+--   tenant_id: ON DELETE RESTRICT  -> tenant e o pai raiz; apagar tenant com
+--               homologacao dentro tem que falhar alto, nunca varrer em silencio.
+--   fornecedor_id: mantem CASCADE no DELETE (homologacao nao existe sem o
+--               fornecedor que ela homologa).
+--   ON UPDATE CASCADE em todas: id de tenant e de fornecedor e UUID e nao muda,
+--               mas deixar NO ACTION e FK sem politica declarada, que e o que
+--               o scanner acusa. CASCADE aqui nao tem efeito pratico e elimina
+--               a ambiguidade.
+-- Coluna `tenant_id` e NOT NULL nas duas: SET NULL nao seria opcao.
+
+alter table public.fornecedor_homologacao
+  drop constraint fornecedor_homologacao_tenant_id_fkey,
+  add constraint fornecedor_homologacao_tenant_id_fkey
+    foreign key (tenant_id) references public.tenants (id)
+    on delete restrict on update cascade;
+
+alter table public.fornecedor_homologacao
+  drop constraint fornecedor_homologacao_fornecedor_id_fkey,
+  add constraint fornecedor_homologacao_fornecedor_id_fkey
+    foreign key (fornecedor_id) references public.fornecedores (id)
+    on delete cascade on update cascade;
+
+alter table public.fornecedor_homologacao_checklist
+  drop constraint fornecedor_homologacao_checklist_tenant_id_fkey,
+  add constraint fornecedor_homologacao_checklist_tenant_id_fkey
+    foreign key (tenant_id) references public.tenants (id)
+    on delete restrict on update cascade;
+
+alter table public.fornecedor_homologacao_checklist
+  drop constraint fornecedor_homologacao_checklist_fornecedor_id_fkey,
+  add constraint fornecedor_homologacao_checklist_fornecedor_id_fkey
+    foreign key (fornecedor_id) references public.fornecedores (id)
+    on delete cascade on update cascade;
+
+-- Prova: se sobrar FK sem politica declarada nessas duas tabelas, o apply falha.
+do $$
+declare
+  v_restantes text;
+begin
+  select string_agg(conname, ', ')
+    into v_restantes
+  from pg_constraint c
+  join pg_class cl on cl.oid = c.conrelid
+  join pg_namespace n on n.oid = cl.relnamespace
+  where c.contype = 'f'
+    and n.nspname = 'public'
+    and cl.relname in ('fornecedor_homologacao', 'fornecedor_homologacao_checklist')
+    and (c.confdeltype = 'a' or c.confupdtype = 'a');
+
+  if v_restantes is not null then
+    raise exception 'FK ainda sem politica de DELETE/UPDATE explicita: %', v_restantes;
+  end if;
+end $$;
