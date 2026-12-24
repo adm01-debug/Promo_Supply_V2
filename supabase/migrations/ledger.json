@@ -2278,6 +2278,14 @@
     {
       "arquivo": "20261231180000_promo_eventos_02001.sql",
       "sha256": "c935886833b2478ac173c722359261e8e8123abce8d67ffb47a8b0b2895e12fb"
+    },
+    {
+      "arquivo": "20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
+      "sha256": "12e7ad08c641f3f08d6112de40ba5596741d3ff418fee6dc03a45258f2baa720"
+    },
+    {
+      "arquivo": "20261231191000_eventos_publicar_so_servico.sql",
+      "sha256": "caa82b2e28a430f727f13d3dceae727909b550f2c282b1b666069471b36efa94"
     }
   ]
 }
