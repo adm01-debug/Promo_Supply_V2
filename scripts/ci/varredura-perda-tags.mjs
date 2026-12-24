@@ -41,14 +41,16 @@ function git(args, opcoes = {}) {
 }
 
 // Refs de arquivo: tags `arquivo/*`, `arquivo-local/*` e branches homonimas.
+// `**` e obrigatorio: `*` so casa um nivel e as tags usam `arquivo/2026-12-03/nome`,
+// `arquivo/20261223/...` e `arquivo/nome` — com `*` a varredura veria 13 de 441.
 function listarRefs() {
   const saida = git([
     'for-each-ref',
     '--format=%(objectname) %(refname:short)',
-    'refs/tags/arquivo/*',
-    'refs/tags/arquivo-local/*',
-    'refs/heads/arquivo/*',
-    'refs/remotes/origin/arquivo/*',
+    'refs/tags/arquivo/**',
+    'refs/tags/arquivo-local/**',
+    'refs/heads/arquivo/**',
+    'refs/remotes/origin/arquivo/**',
   ]);
   return saida
     .split('\n')
@@ -60,15 +62,24 @@ function listarRefs() {
     });
 }
 
-// Arquivos que a ref toca em relacao a main (so o nome, nao o conteudo).
+// Arquivos que a ref introduz em relacao a main — so o que ela ACRESCENTA ou
+// MODIFICA, nao o que ja existia. Comparar com `main...ref` foi o erro da
+// primeira versao: o diff de tres pontos lista tudo que mudou desde o ancestral
+// comum, entao uma ref de novembro devolve o repositorio inteiro e toda renomeacao
+// (DOCS/ -> docs/) vira "ausente" sem estar perdida. Dois pontos (`main..ref`)
+// devolve so o que a ref tem a mais que a main.
 function arquivosDaRef(sha) {
-  const saida = git(['diff', '--name-only', `${MAIN}...${sha}`], { permitirFalha: true });
-  if (saida === null) {
-    // Commit sem ancestral comum com a main: comparar contra arvore vazia.
-    const alt = git(['ls-tree', '-r', '--name-only', sha], { permitirFalha: true });
-    return alt ? alt.split('\n').filter(Boolean) : [];
-  }
-  return saida.split('\n').filter(Boolean);
+  const saida = git(['diff', '--name-status', MAIN, sha], { permitirFalha: true });
+  if (saida === null) return [];
+  return saida
+    .split('\n')
+    .filter(Boolean)
+    .map((l) => l.split('\t'))
+    // A = adicionado, M = modificado, D = removido na ref (nao interessa:
+    // remover e o oposto de carregar trabalho novo), R/C = rename/copy.
+    .filter(([st]) => st === 'A' || st === 'M' || st.startsWith('R') || st.startsWith('C'))
+    .map((partes) => partes[partes.length - 1])
+    .filter(Boolean);
 }
 
 function existeNaMain(caminho) {
