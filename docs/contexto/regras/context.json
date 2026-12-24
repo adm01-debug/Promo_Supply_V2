@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1b2b06c3947a288adaf26d112ab7f78236844e26",
+  "sha": "d04e5294989d100bd59d26a830917312bc80f59f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 04:57 UTC",
-  "files_total": 2518,
-  "code_files": 2289,
-  "code_lines": 378146,
+  "generated_at": "2026-12-24 07:18 UTC",
+  "files_total": 2519,
+  "code_files": 2290,
+  "code_lines": 378285,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "2d5adddb15f06327",
+ "facts_hash": "a69348eb098dadf7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -318,8 +318,8 @@
   ],
   "package_manager": "bun",
   "languages": {
+   ".sql": 770,
    ".ts": 769,
-   ".sql": 769,
    ".tsx": 659,
    ".mjs": 84,
    ".py": 5,
@@ -21526,6 +21526,16 @@
     "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
    },
    {
+    "name": "produtos_select_grupo",
+    "table": "produtos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -35469,6 +35479,7 @@
    "supabase/migrations/20261228130000_trava_coleta_externa.sql",
    "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql",
    "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
+   "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
    "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
    "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
    "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
@@ -43996,6 +44007,14 @@
     "src": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "update, delete",
+    "object": "workflow_audit_log",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "_invoke_edge_function",
@@ -47743,6 +47762,10 @@
    {
     "src": "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
     "stmt": "execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);"
+   },
+   {
+    "src": "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
+    "stmt": "execute format('revoke truncate on table %s from %I', r.tabela, r.grantee);"
    },
    {
     "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
@@ -53511,8 +53534,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 562,
-   "lines": 73474,
+   "files": 563,
+   "lines": 73613,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -115223,6 +115246,16 @@
     "src": "supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
    },
    {
+    "name": "produtos_select_grupo",
+    "table": "produtos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -128510,6 +128543,7 @@
     "SELECT": [
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))",
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
+     "authenticated: tenant_in_my_group(tenant_id)",
      "authenticated: public.tenant_in_my_group(tenant_id)",
      "authenticated: true"
     ],
@@ -138476,6 +138510,14 @@
     "src": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "update, delete",
+    "object": "workflow_audit_log",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "_invoke_edge_function",
@@ -144016,6 +144058,13 @@
     "msg": "2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s.%I (%s) ON DELETE %s ON UPDATE CASCADE NOT VALID', r.tabela, r.conname, r.conname, r.filho_cols, r.pai_schema, r …` · `execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);`",
     "where": [
      "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
+    "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('revoke truncate on table %s from %I', r.tabela, r.grantee);`",
+    "where": [
+     "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql"
     ]
    },
    {
@@ -192626,6 +192675,10 @@
    "path": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
    "lines": 71
   },
+  "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql": {
+   "path": "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
+   "lines": 139
+  },
   "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql": {
    "path": "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
    "lines": 84
@@ -193822,10 +193875,20 @@
   }
  },
  "git": {
-  "sha": "1b2b06c3947a288adaf26d112ab7f78236844e26",
+  "sha": "d04e5294989d100bd59d26a830917312bc80f59f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "d04e529",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "security(db): fecha TRUNCATE sem RLS, pg_net exposto e auditoria adulteravel (#1378)",
+    "files": [
+     "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "1b2b06c",
     "date": "2026-12-24",
@@ -194179,23 +194242,6 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "22bdaa9",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(integracoes): kit de eventos 0.11.0 -> 0.19.30 e migration de adocao (#1335)",
-    "files": [
-     ".promo-tarefas.lock",
-     "scripts/automation.config.json",
-     "scripts/check-migrations.mjs",
-     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-     "supabase/migrations/20261227090000_promo_eventos_01930.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/promo-tarefas/promo_acessos_modelo.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -194206,10 +194252,6 @@
    [
     "src/integrations/supabase/types.ts",
     4
-   ],
-   [
-    "scripts/automation.config.json",
-    3
    ],
    [
     "supabase/rollbacks/20261223130000_revert_indice_cron_job_run_details.sql",
@@ -194224,12 +194266,12 @@
     2
    ],
    [
-    ".promo-tarefas.lock",
+    "scripts/automation.config.json",
     2
    ],
    [
-    "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    2
+    "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
+    1
    ],
    [
     "DOCS/ESTADO/L10_EDGE_FUNCTIONS.md",
@@ -194277,6 +194319,10 @@
    ],
    [
     "src/hooks/useClearFiltersFlow.tsx",
+    1
+   ],
+   [
+    "src/lib/deliveryType.ts",
     1
    ]
   ]

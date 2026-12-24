@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 562,
+ "migrations": 563,
  "seeds": [],
  "avisos": [
-  "96 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "97 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -15389,10 +15389,16 @@
      "tipo": "permissive"
     },
     {
-     "nome": "tenant_isolation_produtos",
+     "nome": "produtos_select_grupo",
      "comando": "select",
      "para": "authenticated",
      "tipo": "permissive"
+    },
+    {
+     "nome": "tenant_isolation_produtos",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
     }
    ],
    "indices": [
@@ -26111,7 +26117,7 @@
     },
     {
      "nome": "workflow_audit_log_escrita_gestao",
-     "comando": "all",
+     "comando": "insert",
      "para": "authenticated",
      "tipo": "permissive"
     },
