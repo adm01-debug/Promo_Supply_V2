@@ -2240,7 +2240,7 @@
       "sha256": "4bd1a550d663f992ec1732aad0c08852afd8c2920d9a8ad5a043b44413fcd9bf"
     },
     {
-      "arquivo": "20261230130000_integridade_pedido_itens_e_buckets.sql",
+      "arquivo": "20261230140000_integridade_pedido_itens_e_buckets.sql",
       "sha256": "a4d87ef5215dfdc49f1972b008a49f1be642d97c351aa36f7409c6d5a5441551"
     },
     {
