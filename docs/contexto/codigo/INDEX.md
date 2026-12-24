@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6474faf341b383a2b6902ed27ab067afca755af9` (2026-12-24T12:22:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b6890674e2f5c9b5faf3b43b045e70f9a0a5af22` (2026-12-24T13:51:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2526 |
 | arquivos_codigo | 1523 |
-| linhas_codigo | 282296 |
+| linhas_codigo | 282301 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `b689067` fix(qualificacao): validade do provisorio conta dias de calendario, nao milissegundos (#1384)
 - 2026-12-24 `6474faf` chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)
 - 2026-12-24 `d6d5e14` feat(compras): checklist de homologacao de fornecedor (RB-020 do Bitrix) (#1379)
 - 2026-12-24 `5b25abe` chore(ci): teste diario de vida do barramento do kit promo-eventos (#1372)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `eb2d536` fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)
 - 2026-12-23 `7c6c53d` fix(ci): regenera bun.lock com os overrides de seguranca da #1346 (#1350)
 - 2026-12-23 `3072cae` ci(guards): catraca de lint, gate de cobertura e vigia de falha na main (#1360)
-- 2026-12-23 `5293306` docs(integracao): mapa da substituicao do Bitrix no Supply e prova do barramento de eventos (#1362)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6474faf341b383a2b6902ed27ab067afca755af9",
+  "commit": "b6890674e2f5c9b5faf3b43b045e70f9a0a5af22",
   "branch": "main",
-  "data_commit": "2026-12-24T12:22:00-03:00",
+  "data_commit": "2026-12-24T13:51:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "b689067",
+    "data": "2026-12-24",
+    "assunto": "fix(qualificacao): validade do provisorio conta dias de calendario, nao milissegundos (#1384)"
+   },
    {
     "sha": "6474faf",
     "data": "2026-12-24",
@@ -126,11 +131,6 @@
     "sha": "a55d886",
     "data": "2026-12-23",
     "assunto": "docs(design): auditoria visual do sistema e plano de refinamento em 150 etapas (#1345)"
-   },
-   {
-    "sha": "b3e41c2",
-    "data": "2026-12-22",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1342)"
    }
   ],
   "arquivos_mudados_7d": 446,
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2526,
   "arquivos_codigo": 1523,
-  "linhas_codigo": 282296,
+  "linhas_codigo": 282301,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -468,7 +468,7 @@
   },
   "src/pages": {
    "arquivos": 353,
-   "linhas": 69833
+   "linhas": 69838
   },
   "src/routes": {
    "arquivos": 2,

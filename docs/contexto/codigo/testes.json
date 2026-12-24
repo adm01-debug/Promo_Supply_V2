@@ -4804,7 +4804,7 @@
   {
    "arquivo": "src/pages/qualificacao/__tests__/homologacao.test.ts",
    "tipo": "unit",
-   "linhas": 88,
+   "linhas": 93,
    "testa": [
     "src/pages/qualificacao/homologacao.ts"
    ],

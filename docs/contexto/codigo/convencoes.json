@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(qualificacao): validade do provisorio conta dias de calendario, nao milissegundos (#1384)",
    "chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)",
    "feat(compras): checklist de homologacao de fornecedor (RB-020 do Bitrix) (#1379)",
    "chore(ci): teste diario de vida do barramento do kit promo-eventos (#1372)",
-   "security(db): fecha TRUNCATE sem RLS, pg_net exposto e auditoria adulteravel (#1378)",
-   "docs(estado): corrige 'SEM CHAMADOR' em 6 edges que tem chamador real (#1375)"
+   "security(db): fecha TRUNCATE sem RLS, pg_net exposto e auditoria adulteravel (#1378)"
   ]
  },
  "pr_template": null,
