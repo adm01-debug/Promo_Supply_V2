@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3072cae92e3c0c7ea79d014028ba0e1f3a5a151d",
+  "commit": "eb2d53607fc2250c18118b8920e8d20cd5de32d0",
   "branch": "main",
-  "data_commit": "2026-12-23T20:08:00-03:00",
+  "data_commit": "2026-12-23T22:10:52-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "eb2d536",
+    "data": "2026-12-23",
+    "assunto": "fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)"
+   },
+   {
+    "sha": "7c6c53d",
+    "data": "2026-12-23",
+    "assunto": "fix(ci): regenera bun.lock com os overrides de seguranca da #1346 (#1350)"
+   },
    {
     "sha": "3072cae",
     "data": "2026-12-23",
@@ -121,23 +131,13 @@
     "sha": "be619af",
     "data": "2026-12-22",
     "assunto": "chore(deps-dev): bump the desenvolvimento group across 1 directory with 9 updates (#1326)"
-   },
-   {
-    "sha": "0e3aefb",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump @hookform/resolvers from 3.10.0 to 7.0.22 (#1304)"
-   },
-   {
-    "sha": "b23304c",
-    "data": "2026-12-22",
-    "assunto": "chore(deps): bump framer-motion from 14.14.0 to 15.0.3 (#1303)"
    }
   ],
-  "arquivos_mudados_7d": 598,
+  "arquivos_mudados_7d": 599,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 287
+    "mudancas": 283
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -206,16 +206,16 @@
     "mudancas": 17
    },
    {
+    "arquivo": "bun.lock",
+    "mudancas": 15
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 15
    },
    {
     "arquivo": "package.json",
     "mudancas": 15
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 14
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/compras/NovaSolicitacaoModal.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "arquivo": "src/tests/spot/spotApi.test.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 6
    }
   ],

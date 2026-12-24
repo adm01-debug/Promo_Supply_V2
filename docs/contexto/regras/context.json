@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "3072cae92e3c0c7ea79d014028ba0e1f3a5a151d",
+  "sha": "eb2d53607fc2250c18118b8920e8d20cd5de32d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-23 23:46 UTC",
+  "generated_at": "2026-12-24 01:34 UTC",
   "files_total": 2511,
   "code_files": 2285,
   "code_lines": 377359,
@@ -193378,10 +193378,28 @@
   }
  },
  "git": {
-  "sha": "3072cae92e3c0c7ea79d014028ba0e1f3a5a151d",
+  "sha": "eb2d53607fc2250c18118b8920e8d20cd5de32d0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "eb2d536",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)",
+    "files": [
+     ".github/workflows/types-sync.yml"
+    ]
+   },
+   {
+    "sha": "7c6c53d",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "fix(ci): regenera bun.lock com os overrides de seguranca da #1346 (#1350)",
+    "files": [
+     "bun.lock"
+    ]
+   },
    {
     "sha": "3072cae",
     "date": "2026-12-23",
@@ -193727,25 +193745,6 @@
      "supabase/tests/sql/coleta_autorizada.stub.sql",
      "supabase/tests/sql/coleta_autorizada.test.sql"
     ]
-   },
-   {
-    "sha": "f5d4f3f",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs: preserva DDL de bancos Docker orfaos (resgate de trabalho de agentes) (#1330)",
-    "files": [
-     "docs/resgate-bd-docker/1b476e5b434d.sql",
-     "docs/resgate-bd-docker/README.md"
-    ]
-   },
-   {
-    "sha": "26c13af",
-    "date": "2026-12-22",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1319)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -193754,8 +193753,12 @@
     10
    ],
    [
+    "bun.lock",
+    5
+   ],
+   [
     "src/integrations/supabase/types.ts",
-    6
+    5
    ],
    [
     "package-lock.json",
@@ -193764,10 +193767,6 @@
    [
     "package.json",
     5
-   ],
-   [
-    "bun.lock",
-    4
    ],
    [
     "scripts/automation.config.json",
@@ -193792,6 +193791,10 @@
    [
     "supabase/tests/sql/coleta_autorizada.test.sql",
     2
+   ],
+   [
+    ".github/workflows/types-sync.yml",
+    1
    ],
    [
     ".github/workflows/guards.yml",
@@ -193823,10 +193826,6 @@
    ],
    [
     "scripts/ci/lint-ratchet.mjs",
-    1
-   ],
-   [
-    "scripts/ci/lint-ratchet.unit.mjs",
     1
    ]
   ]

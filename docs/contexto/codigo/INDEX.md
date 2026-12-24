@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3072cae92e3c0c7ea79d014028ba0e1f3a5a151d` (2026-12-23T20:08:00-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `eb2d53607fc2250c18118b8920e8d20cd5de32d0` (2026-12-23T22:10:52-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -372,9 +372,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (44)
 - src/integrations/supabase/types.ts (17)
+- bun.lock (15)
 - package-lock.json (15)
 - package.json (15)
-- bun.lock (14)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
@@ -461,6 +461,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-23 `eb2d536` fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)
+- 2026-12-23 `7c6c53d` fix(ci): regenera bun.lock com os overrides de seguranca da #1346 (#1350)
 - 2026-12-23 `3072cae` ci(guards): catraca de lint, gate de cobertura e vigia de falha na main (#1360)
 - 2026-12-23 `5293306` docs(integracao): mapa da substituicao do Bitrix no Supply e prova do barramento de eventos (#1362)
 - 2026-12-23 `6824b40` ci: sentinela de backup e smoke pos-deploy das edges (#1364)
@@ -474,8 +476,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `a55d886` docs(design): auditoria visual do sistema e plano de refinamento em 150 etapas (#1345)
 - 2026-12-22 `b3e41c2` chore(db): sincronizar types.ts com o banco [auto] (#1342)
 - 2026-12-22 `4b37424` fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)
-- 2026-12-22 `544bac5` feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)
-- 2026-12-22 `5ca98b9` fix(db): prazo da tarefa de O.S. adiada nao pula um dia util depois das 18:00 (#1331)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

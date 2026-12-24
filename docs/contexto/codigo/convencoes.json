@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)",
+   "fix(ci): regenera bun.lock com os overrides de seguranca da #1346 (#1350)",
    "ci(guards): catraca de lint, gate de cobertura e vigia de falha na main (#1360)",
    "docs(integracao): mapa da substituicao do Bitrix no Supply e prova do barramento de eventos (#1362)",
-   "ci: sentinela de backup e smoke pos-deploy das edges (#1364)",
-   "fix(db): impedir mais de uma cotacao vencedora por solicitacao (#1363)",
-   "feat(obs): propagar x-request-id do front para as edges (#1365)"
+   "ci: sentinela de backup e smoke pos-deploy das edges (#1364)"
   ]
  },
  "pr_template": null,
