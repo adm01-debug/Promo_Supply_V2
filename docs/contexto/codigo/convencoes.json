@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): sincronizar types.ts com o banco [auto] (#1374)",
+   "docs(auditoria): veredito das 441 tags arquivo/ — nenhum trabalho perdido (#1385)",
+   "fix(db): destrava a migration 20261231170000, que nao aplica em producao (#1383)",
    "fix(db): constraints de sanidade em pedido_itens e fechamento dos buckets (#1377)",
-   "fix(db): edge_sync_check_respostas grava em alert_type (#1376)",
-   "fix(qualificacao): validade do provisorio conta dias de calendario, nao milissegundos (#1384)",
-   "chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)",
-   "feat(compras): checklist de homologacao de fornecedor (RB-020 do Bitrix) (#1379)"
+   "fix(db): edge_sync_check_respostas grava em alert_type (#1376)"
   ]
  },
  "pr_template": null,

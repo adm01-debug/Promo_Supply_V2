@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `532e5ffe0cd524ab7b41ed6cc5982bd25379df40` (2026-12-24T15:03:06-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `806b40ec8fb9f4ef1096a871b347d2ffe381113c` (2026-12-24T15:46:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1433), SQL (775), Markdown (123), JavaScript (87), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1433), SQL (777), Markdown (124), JavaScript (87), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2528 |
+| arquivos_total | 2531 |
 | arquivos_codigo | 1523 |
-| linhas_codigo | 282301 |
+| linhas_codigo | 282305 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 116 |
 | edge_functions | 50 |
 | tabelas | 183 |
-| migrations | 567 |
+| migrations | 569 |
 | cron_jobs | 98 |
 | testes | 710 |
 | workflows | 21 |
 | scripts | 60 |
-| docs_md | 123 |
+| docs_md | 124 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
@@ -371,16 +371,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (43)
-- supabase/migrations/ledger.json (20)
-- src/integrations/supabase/types.ts (17)
+- supabase/migrations/ledger.json (21)
+- src/integrations/supabase/types.ts (18)
 - bun.lock (15)
 - package-lock.json (15)
 - package.json (15)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
-- docs/ci/README.md (11)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - docs/agentes/catalogo-e-fornecedores.md (10)
+- docs/ci/README.md (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
 - deploy_edge_functions_promo_supply.sh (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
@@ -458,10 +458,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
-- subpastas de docs/: docs/pendencias (19), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/ci (1), docs/integracao (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (19), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/auditoria (1), docs/ci (1), docs/integracao (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-24 `806b40e` chore(db): sincronizar types.ts com o banco [auto] (#1374)
+- 2026-12-24 `9ede6e4` docs(auditoria): veredito das 441 tags arquivo/ — nenhum trabalho perdido (#1385)
+- 2026-12-24 `3538dde` fix(db): destrava a migration 20261231170000, que nao aplica em producao (#1383)
 - 2026-12-24 `532e5ff` fix(db): constraints de sanidade em pedido_itens e fechamento dos buckets (#1377)
 - 2026-12-24 `c41bee6` fix(db): edge_sync_check_respostas grava em alert_type (#1376)
 - 2026-12-24 `b689067` fix(qualificacao): validade do provisorio conta dias de calendario, nao milissegundos (#1384)
@@ -474,9 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `ddb87f3` fix(db): restaura o EXECUTE de ci_snapshot nos _invoke_* que os crons usam (#1361)
 - 2026-12-23 `0663c4c` fix(db): aposenta a migration do indice do cron que nunca pode ser aplicada (#1351)
 - 2026-12-23 `37d37a0` refactor(front): fechar ciclos de import, unificar filtros e debouncar a busca (#1357)
-- 2026-12-23 `75c2446` docs(pendencias): prova byte a byte que refs locais pr/* e origin-arquivo/* nao tem trabalho perdido (#1368)
-- 2026-12-23 `1b1b6ba` security(app): remover unsafe-eval do CSP e validar return_url do punchout (#1355)
-- 2026-12-23 `eb2d536` fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

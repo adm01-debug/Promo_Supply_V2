@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "532e5ffe0cd524ab7b41ed6cc5982bd25379df40",
+  "sha": "806b40ec8fb9f4ef1096a871b347d2ffe381113c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 18:41 UTC",
-  "files_total": 2529,
-  "code_files": 2299,
-  "code_lines": 380974,
+  "generated_at": "2026-12-24 20:11 UTC",
+  "files_total": 2532,
+  "code_files": 2301,
+  "code_lines": 381175,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "cf0907bd73e6a762",
+ "facts_hash": "76d3a181fc0501c3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 775,
+   ".sql": 777,
    ".ts": 772,
    ".tsx": 660,
    ".mjs": 84,
@@ -25536,48 +25536,14 @@
      "system_alerts"
     ]
    },
-   "alerts_severity_timeseries": {
-    "args": "days integer default 7",
-    "returns": "table (dia date, severity text, total bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query with d as ( select generate_series( (current_date - (greatest(coalesce(days, 7), 1) - 1))::date, current_date, interval '1 day' )::date as dt ), s as ( select unnest(array['EMERGENCY','CRITICAL','HIGH','MEDIUM','LOW','INFO']) as sev ) select d.dt as dia, s.sev as severity, count(a.*)::bigint as total from d cross join s left join public.system_alerts a on a.created_at::date = d.dt and upper(a.severity) = s.sev group by d.dt, s.sev order by d.dt, s.sev; end;",
-    "raises": [
-     "auth required",
-     "admin role required"
-    ],
-    "tables": [
-     "d",
-     "s",
-     "system_alerts"
-    ]
-   },
-   "alerts_mttr_by_type": {
-    "args": "days integer default 7",
-    "returns": "table (\n  alert_type text,\n  severity text,\n  resolved_count bigint,\n  avg_minutes numeric,\n  p50_minutes numeric\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query select a.alert_type, upper(a.severity) as severity, count(*)::bigint as resolved_count, round(avg(extract(epoch from (a.resolved_at - a.created_at)) / 60.0)::numeric, 2) as avg_minutes, round((percentile_cont(0.5) within group (order by extract(epoch from (a.resolved_at - a.created_at))) / 60.0)::numeric, 2) as p50_minutes from public.system_alerts a where a.resolved_at is not null and a.created_at >= now() - make_interval(days => greatest(coalesce(days, 7), 1)) gr …",
-    "raises": [
-     "auth required",
-     "admin role required"
-    ],
-    "tables": [
-     "system_alerts"
-    ]
-   },
    "alerts_noisy_scanners": {
     "args": "days integer default 1",
     "returns": "table (\n  alert_type text,\n  total bigint,\n  unresolved bigint,\n  distinct_severities bigint,\n  first_seen timestamptz,\n  last_seen timestamptz\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query select a.alert_type, count(*)::bigint as total, count(*) filter (where a.resolved_at is null)::bigint as unresolved, count(distinct upper(a.severity))::bigint as distinct_severities, min(a.created_at) as first_seen, max(a.created_at) as last_seen from public.system_alerts a where a.created_at >= now() - make_interval(days => greatest(coalesce(days, 1), 1)) group by a.alert_type order by total desc; end;",
+    "body": "declare v_papel text; begin begin v_papel := auth.role(); exception when others then v_papel := null; end; if v_papel is distinct from 'service_role' then if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; end if; return query select a.alert_type, count(*)::bigint as total, count(*) filter (where a.resolved_at is null)::bigint as unresolved, count(distinct upper(a.severity))::bigint as distinct_severities, min(a.created_at) as first_seen, max(a.created_at) as last_seen from public.system_alerts a where a.created_at >= now() - make_in …",
     "raises": [
      "auth required",
      "admin role required"
@@ -28253,6 +28219,40 @@
      "pg_proc",
      "pg_roles",
      "unnest"
+    ]
+   },
+   "alerts_mttr_by_type": {
+    "args": "days integer default 7",
+    "returns": "table (\n  alert_type text,\n  severity text,\n  resolved_count bigint,\n  avg_minutes numeric,\n  p50_minutes numeric,\n  p95_minutes numeric,\n  max_minutes numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_papel text; begin begin v_papel := auth.role(); exception when others then v_papel := null; end; if v_papel is distinct from 'service_role' then if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; end if; return query select a.alert_type, upper(a.severity) as severity, count(*)::bigint as resolved_count, round(avg(extract(epoch from (a.resolved_at - a.created_at)) / 60.0)::numeric, 2) as avg_minutes, round(percentile_cont(0.5) within group (order by extract(epoch from (a.resolved_at - a.created_at)) / 60.0)::numeric, 2) as p …",
+    "raises": [
+     "auth required",
+     "admin role required"
+    ],
+    "tables": [
+     "system_alerts"
+    ]
+   },
+   "alerts_severity_timeseries": {
+    "args": "days integer default 7",
+    "returns": "table (day date, severity text, cnt bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_papel text; begin begin v_papel := auth.role(); exception when others then v_papel := null; end; if v_papel is distinct from 'service_role' then if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; end if; return query with d as ( select generate_series( (current_date - (days - 1))::date, current_date, interval '1 day' )::date as dt ), s as ( select unnest(array['EMERGENCY','CRITICAL','HIGH','MEDIUM','LOW','INFO']) as sev ) select d.dt, s.sev, coalesce(count(a.id), 0)::bigint from d cross join s left join public.system_alerts …",
+    "raises": [
+     "auth required",
+     "admin role required"
+    ],
+    "tables": [
+     "d",
+     "s",
+     "system_alerts"
     ]
    },
    "eventos_rota_testar": {
@@ -35769,7 +35769,9 @@
    "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
    "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
    "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql",
+   "supabase/migrations/20261231165000_destrava_tipo_de_retorno_dos_alerts.sql",
    "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+   "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
    "supabase/migrations/20261231180000_promo_eventos_02001.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -44466,6 +44468,54 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "alerts_mttr_by_type",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alerts_severity_timeseries",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alerts_noisy_scanners",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alerts_mttr_by_type",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alerts_severity_timeseries",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alerts_noisy_scanners",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "eventos_publicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -47386,36 +47436,6 @@
     "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
    },
    {
-    "function": "alerts_mttr_by_type",
-    "msg": "auth required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
-    "function": "alerts_mttr_by_type",
-    "msg": "admin role required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
-    "function": "alerts_noisy_scanners",
-    "msg": "auth required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
-    "function": "alerts_noisy_scanners",
-    "msg": "admin role required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
-    "function": "alerts_severity_timeseries",
-    "msg": "auth required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
-    "function": "alerts_severity_timeseries",
-    "msg": "admin role required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
     "function": "criar_funcao_trava_acl",
     "msg": "apenas postgres/supabase_admin",
     "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
@@ -47429,6 +47449,36 @@
     "function": "criar_funcao_trava_acl",
     "msg": "papel inesperado: %",
     "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_mttr_by_type",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "alerts_mttr_by_type",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "alerts_severity_timeseries",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "alerts_severity_timeseries",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "alerts_noisy_scanners",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "alerts_noisy_scanners",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
    },
    {
     "function": "acesso_pode",
@@ -53455,7 +53505,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 12645,
+   "lines": 12649,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -54278,8 +54328,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 567,
-   "lines": 75305,
+   "files": 569,
+   "lines": 75502,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -86769,6 +86819,10 @@
    },
    {
     "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "line": "interval '1 day'"
+   },
+   {
+    "file": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
     "line": "interval '1 day'"
    },
    {
@@ -120050,48 +120104,14 @@
      "system_alerts"
     ]
    },
-   "alerts_severity_timeseries": {
-    "args": "days integer default 7",
-    "returns": "table (dia date, severity text, total bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query with d as ( select generate_series( (current_date - (greatest(coalesce(days, 7), 1) - 1))::date, current_date, interval '1 day' )::date as dt ), s as ( select unnest(array['EMERGENCY','CRITICAL','HIGH','MEDIUM','LOW','INFO']) as sev ) select d.dt as dia, s.sev as severity, count(a.*)::bigint as total from d cross join s left join public.system_alerts a on a.created_at::date = d.dt and upper(a.severity) = s.sev group by d.dt, s.sev order by d.dt, s.sev; end;",
-    "raises": [
-     "auth required",
-     "admin role required"
-    ],
-    "tables": [
-     "d",
-     "s",
-     "system_alerts"
-    ]
-   },
-   "alerts_mttr_by_type": {
-    "args": "days integer default 7",
-    "returns": "table (\n  alert_type text,\n  severity text,\n  resolved_count bigint,\n  avg_minutes numeric,\n  p50_minutes numeric\n)",
-    "lang": "plpgsql",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query select a.alert_type, upper(a.severity) as severity, count(*)::bigint as resolved_count, round(avg(extract(epoch from (a.resolved_at - a.created_at)) / 60.0)::numeric, 2) as avg_minutes, round((percentile_cont(0.5) within group (order by extract(epoch from (a.resolved_at - a.created_at))) / 60.0)::numeric, 2) as p50_minutes from public.system_alerts a where a.resolved_at is not null and a.created_at >= now() - make_interval(days => greatest(coalesce(days, 7), 1)) gr …",
-    "raises": [
-     "auth required",
-     "admin role required"
-    ],
-    "tables": [
-     "system_alerts"
-    ]
-   },
    "alerts_noisy_scanners": {
     "args": "days integer default 1",
     "returns": "table (\n  alert_type text,\n  total bigint,\n  unresolved bigint,\n  distinct_severities bigint,\n  first_seen timestamptz,\n  last_seen timestamptz\n)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "begin if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; return query select a.alert_type, count(*)::bigint as total, count(*) filter (where a.resolved_at is null)::bigint as unresolved, count(distinct upper(a.severity))::bigint as distinct_severities, min(a.created_at) as first_seen, max(a.created_at) as last_seen from public.system_alerts a where a.created_at >= now() - make_interval(days => greatest(coalesce(days, 1), 1)) group by a.alert_type order by total desc; end;",
+    "body": "declare v_papel text; begin begin v_papel := auth.role(); exception when others then v_papel := null; end; if v_papel is distinct from 'service_role' then if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; end if; return query select a.alert_type, count(*)::bigint as total, count(*) filter (where a.resolved_at is null)::bigint as unresolved, count(distinct upper(a.severity))::bigint as distinct_severities, min(a.created_at) as first_seen, max(a.created_at) as last_seen from public.system_alerts a where a.created_at >= now() - make_in …",
     "raises": [
      "auth required",
      "admin role required"
@@ -122769,6 +122789,40 @@
      "unnest"
     ]
    },
+   "alerts_mttr_by_type": {
+    "args": "days integer default 7",
+    "returns": "table (\n  alert_type text,\n  severity text,\n  resolved_count bigint,\n  avg_minutes numeric,\n  p50_minutes numeric,\n  p95_minutes numeric,\n  max_minutes numeric\n)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_papel text; begin begin v_papel := auth.role(); exception when others then v_papel := null; end; if v_papel is distinct from 'service_role' then if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; end if; return query select a.alert_type, upper(a.severity) as severity, count(*)::bigint as resolved_count, round(avg(extract(epoch from (a.resolved_at - a.created_at)) / 60.0)::numeric, 2) as avg_minutes, round(percentile_cont(0.5) within group (order by extract(epoch from (a.resolved_at - a.created_at)) / 60.0)::numeric, 2) as p …",
+    "raises": [
+     "auth required",
+     "admin role required"
+    ],
+    "tables": [
+     "system_alerts"
+    ]
+   },
+   "alerts_severity_timeseries": {
+    "args": "days integer default 7",
+    "returns": "table (day date, severity text, cnt bigint)",
+    "lang": "plpgsql",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_papel text; begin begin v_papel := auth.role(); exception when others then v_papel := null; end; if v_papel is distinct from 'service_role' then if auth.uid() is null then raise exception 'auth required' using errcode = '42501'; end if; if not public.has_role(auth.uid(), 'admin') then raise exception 'admin role required' using errcode = '42501'; end if; end if; return query with d as ( select generate_series( (current_date - (days - 1))::date, current_date, interval '1 day' )::date as dt ), s as ( select unnest(array['EMERGENCY','CRITICAL','HIGH','MEDIUM','LOW','INFO']) as sev ) select d.dt, s.sev, coalesce(count(a.id), 0)::bigint from d cross join s left join public.system_alerts …",
+    "raises": [
+     "auth required",
+     "admin role required"
+    ],
+    "tables": [
+     "d",
+     "s",
+     "system_alerts"
+    ]
+   },
    "eventos_rota_testar": {
     "args": "p_origem text, p_destino text default null",
     "returns": "jsonb",
@@ -124599,36 +124653,6 @@
     "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
    },
    {
-    "function": "alerts_mttr_by_type",
-    "msg": "auth required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
-    "function": "alerts_mttr_by_type",
-    "msg": "admin role required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
-    "function": "alerts_noisy_scanners",
-    "msg": "auth required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
-    "function": "alerts_noisy_scanners",
-    "msg": "admin role required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
-    "function": "alerts_severity_timeseries",
-    "msg": "auth required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
-    "function": "alerts_severity_timeseries",
-    "msg": "admin role required",
-    "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
-   },
-   {
     "function": "criar_funcao_trava_acl",
     "msg": "apenas postgres/supabase_admin",
     "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
@@ -124642,6 +124666,36 @@
     "function": "criar_funcao_trava_acl",
     "msg": "papel inesperado: %",
     "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "function": "alerts_mttr_by_type",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "alerts_mttr_by_type",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "alerts_severity_timeseries",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "alerts_severity_timeseries",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "alerts_noisy_scanners",
+    "msg": "auth required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "alerts_noisy_scanners",
+    "msg": "admin role required",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
    },
    {
     "function": "acesso_pode",
@@ -139737,6 +139791,54 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alerts_mttr_by_type",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alerts_severity_timeseries",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alerts_noisy_scanners",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alerts_mttr_by_type",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alerts_severity_timeseries",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alerts_noisy_scanners",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
    },
    {
     "kind": "revoke",
@@ -167537,7 +167639,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12499,
+   "lines": 12503,
    "exports": [
     "type Json",
     "type Database",
@@ -194359,9 +194461,20 @@
     "coordinator"
    ]
   },
+  "supabase/migrations/20261231165000_destrava_tipo_de_retorno_dos_alerts.sql": {
+   "path": "supabase/migrations/20261231165000_destrava_tipo_de_retorno_dos_alerts.sql",
+   "lines": 21
+  },
   "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql": {
    "path": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
    "lines": 361,
+   "temporal": [
+    "interval '1 day'"
+   ]
+  },
+  "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql": {
+   "path": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
+   "lines": 176,
    "temporal": [
     "interval '1 day'"
    ]
@@ -195559,10 +195672,39 @@
   }
  },
  "git": {
-  "sha": "532e5ffe0cd524ab7b41ed6cc5982bd25379df40",
+  "sha": "806b40ec8fb9f4ef1096a871b347d2ffe381113c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "806b40e",
+    "date": "2026-12-24",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1374)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
+   {
+    "sha": "9ede6e4",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): veredito das 441 tags arquivo/ — nenhum trabalho perdido (#1385)",
+    "files": [
+     "docs/auditoria/TAGS_ARQUIVO_AUDITORIA_261224.md"
+    ]
+   },
+   {
+    "sha": "3538dde",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(db): destrava a migration 20261231170000, que nao aplica em producao (#1383)",
+    "files": [
+     "supabase/migrations/20261231165000_destrava_tipo_de_retorno_dos_alerts.sql",
+     "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "532e5ff",
     "date": "2026-12-24",
@@ -195901,56 +196043,16 @@
      "docs/auditoria-design/PADRAO-ALVO.md",
      "docs/auditoria-design/PLANO-150.md"
     ]
-   },
-   {
-    "sha": "b3e41c2",
-    "date": "2026-12-22",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1342)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "4b37424",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)",
-    "files": [
-     ".promo-tarefas.lock",
-     "supabase/migrations/20261227095000_promo_eventos_01931.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql"
-    ]
-   },
-   {
-    "sha": "544bac5",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)",
-    "files": [
-     "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
-     "src/features/cotacoes/index.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/cotacao/Cotacao.tsx",
-     "src/pages/cotacao/CotacoesComerciais.tsx",
-     "src/pages/cotacao/__tests__/cotacaoComercial.test.ts",
-     "src/pages/cotacao/cotacaoComercial.ts",
-     "src/routes/AppRoutes.tsx",
-     "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20261229120000_revert_rb040_cotacao_comercial_gravacao.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    12
+    11
    ],
    [
     "src/integrations/supabase/types.ts",
-    4
+    3
    ],
    [
     "docs/ci/README.md",
@@ -195958,14 +196060,6 @@
    ],
    [
     "src/pages/qualificacao/__tests__/homologacao.test.ts",
-    2
-   ],
-   [
-    ".promo-tarefas.lock",
-    2
-   ],
-   [
-    "supabase/promo-tarefas/promo_eventos_modelo.sql",
     2
    ],
    [
@@ -195985,11 +196079,27 @@
     2
    ],
    [
+    "docs/auditoria/TAGS_ARQUIVO_AUDITORIA_261224.md",
+    1
+   ],
+   [
+    "supabase/migrations/20261231165000_destrava_tipo_de_retorno_dos_alerts.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261230140000_integridade_pedido_itens_e_buckets.sql",
     1
    ],
    [
     "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+    1
+   ],
+   [
+    ".promo-tarefas.lock",
     1
    ],
    [
@@ -196014,14 +196124,6 @@
    ],
    [
     "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.test.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/index.ts",
     1
    ]
   ]

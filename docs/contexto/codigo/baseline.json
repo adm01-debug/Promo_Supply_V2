@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "532e5ffe0cd524ab7b41ed6cc5982bd25379df40",
+  "commit": "806b40ec8fb9f4ef1096a871b347d2ffe381113c",
   "branch": "main",
-  "data_commit": "2026-12-24T15:03:06-03:00",
+  "data_commit": "2026-12-24T15:46:48-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "806b40e",
+    "data": "2026-12-24",
+    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1374)"
+   },
+   {
+    "sha": "9ede6e4",
+    "data": "2026-12-24",
+    "assunto": "docs(auditoria): veredito das 441 tags arquivo/ — nenhum trabalho perdido (#1385)"
+   },
+   {
+    "sha": "3538dde",
+    "data": "2026-12-24",
+    "assunto": "fix(db): destrava a migration 20261231170000, que nao aplica em producao (#1383)"
+   },
    {
     "sha": "532e5ff",
     "data": "2026-12-24",
@@ -116,24 +131,9 @@
     "sha": "40fffc9",
     "data": "2026-12-23",
     "assunto": "docs: corrigir numeros e afirmacoes que o codigo e o banco desmentem (#1358)"
-   },
-   {
-    "sha": "16e8fa6",
-    "data": "2026-12-23",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1352)"
-   },
-   {
-    "sha": "2ec2bc0",
-    "data": "2026-12-23",
-    "assunto": "fix(orcamentos): manter os centavos ao editar um orcamento (#1348)"
-   },
-   {
-    "sha": "6a30ea4",
-    "data": "2026-12-23",
-    "assunto": "fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)"
    }
   ],
-  "arquivos_mudados_7d": 448,
+  "arquivos_mudados_7d": 451,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "bun.lock",
@@ -230,15 +230,15 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/ci/README.md",
-    "mudancas": 11
-   },
-   {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 11
    },
    {
     "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "docs/ci/README.md",
     "mudancas": 10
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2528,
+  "arquivos_total": 2531,
   "arquivos_codigo": 1523,
-  "linhas_codigo": 282301,
+  "linhas_codigo": 282305,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,12 +326,12 @@
   "hooks": 116,
   "edge_functions": 50,
   "tabelas": 183,
-  "migrations": 567,
+  "migrations": 569,
   "cron_jobs": 98,
   "testes": 710,
   "workflows": 21,
   "scripts": 60,
-  "docs_md": 123
+  "docs_md": 124
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -456,7 +456,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 12645
+   "linhas": 12649
   },
   "src/lib": {
    "arquivos": 110,
@@ -566,7 +566,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 12499
+   "linhas": 12503
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

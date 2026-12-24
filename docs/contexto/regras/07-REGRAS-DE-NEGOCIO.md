@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `532e5ffe0c` · branch `main` · 2026-12-24 18:41 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `806b40ec8f` · branch `main` · 2026-12-24 20:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -909,15 +909,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `selecionar_cotacao_vencedora` | Cotacao % inexistente ou sem permissao | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
 | `selecionar_cotacao_vencedora` | Cotacao expirada: renove a validade com o fornecedor antes de selecionar. | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
 | `selecionar_cotacao_vencedora` | Cotacao % nao gravada: sem permissao de escrita | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
-| `alerts_mttr_by_type` | auth required | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
-| `alerts_mttr_by_type` | admin role required | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
-| `alerts_noisy_scanners` | auth required | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
-| `alerts_noisy_scanners` | admin role required | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
-| `alerts_severity_timeseries` | auth required | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
-| `alerts_severity_timeseries` | admin role required | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
 | `criar_funcao_trava_acl` | apenas postgres/supabase_admin | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
 | `criar_funcao_trava_acl` | funcao % nao existe | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
 | `criar_funcao_trava_acl` | papel inesperado: % | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
+| `alerts_mttr_by_type` | auth required | `supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql` |
+| `alerts_mttr_by_type` | admin role required | `supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql` |
+| `alerts_severity_timeseries` | auth required | `supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql` |
+| `alerts_severity_timeseries` | admin role required | `supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql` |
+| `alerts_noisy_scanners` | auth required | `supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql` |
+| `alerts_noisy_scanners` | admin role required | `supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -3183,7 +3183,7 @@ _nenhum item encontrado_
 | `-- dedupe com `created_at > now() - interval '1 hour'`. Enquanto o spill` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `AND s.captured_at <= now() - interval '10 minutes'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| … +103 linhas — lista completa em `context.json` | |
+| … +104 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
