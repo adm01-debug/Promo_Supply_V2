@@ -135,6 +135,13 @@ for (const ref of refs) {
 // `.gitignore:33` ignora `docs/contexto/*` (gerado na branch `contexto` pelo
 // contexto.yml, nunca em main), e 1157 dos 1172 "ausentes" vinham so de la.
 function ehIgnorado(caminho) {
+  // `_arquivo-agentes/<data>/<nome>/untracked/<caminho real>` e pasta de backup:
+  // o script guardou ali a foto do trabalho nao commitado. O arquivo de verdade
+  // vive no caminho apos `untracked/`, entao e ELE que precisa ser procurado na
+  // main. Sem isso, `zappMensagens.ts` (presente e em uso na main) aparecia como
+  // ausente porque o backup esta num diretorio que a main nunca tera.
+  const m = caminho.match(/^_arquivo-agentes\/[^/]+\/[^/]+\/untracked\/(.+)$/);
+  if (m) return !existeNaMain(m[1]);
   return git(['check-ignore', '-q', '--no-index', caminho], { permitirFalha: true }) !== null;
 }
 
