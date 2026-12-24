@@ -4599,6 +4599,9 @@
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "supabase/functions/_shared/promo-tarefas/http.ts"
   ],
+  "supabase/functions/_shared/security.ts": [
+   "supabase/functions/_shared/allowed_origins.ts"
+  ],
   "supabase/functions/_shared/validation.ts": [
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/security.ts"
@@ -4854,6 +4857,7 @@
    "supabase/functions/_shared/security.ts"
   ],
   "supabase/functions/punchout-receive/index.ts": [
+   "supabase/functions/_shared/allowed_origins.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/logLevel.ts",
@@ -4864,6 +4868,7 @@
    "supabase/functions/punchout-receive/solicitation.ts"
   ],
   "supabase/functions/punchout-setup/index.ts": [
+   "supabase/functions/_shared/allowed_origins.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/security.ts"

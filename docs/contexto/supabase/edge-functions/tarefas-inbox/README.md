@@ -4,7 +4,7 @@
 |---|---|
 | nome | tarefas-inbox |
 | status | ACTIVE |
-| versão | 6 |
+| versão | 9 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-inbox/index.ts |
 | import_map |  |

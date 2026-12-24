@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "eb2d53607fc2250c18118b8920e8d20cd5de32d0",
+  "sha": "1b1b6ba663a4d2dcc8b9aa04fe4ceaa6f78ab88e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 01:34 UTC",
-  "files_total": 2511,
-  "code_files": 2285,
-  "code_lines": 377359,
+  "generated_at": "2026-12-24 01:58 UTC",
+  "files_total": 2513,
+  "code_files": 2287,
+  "code_lines": 377486,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ede1d2ed93b599d9",
+ "facts_hash": "7a6853ac7ed86c20",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -318,8 +318,8 @@
   ],
   "package_manager": "bun",
   "languages": {
+   ".ts": 769,
    ".sql": 769,
-   ".ts": 767,
    ".tsx": 659,
    ".mjs": 82,
    ".py": 5,
@@ -53141,8 +53141,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 210,
-   "lines": 36282,
+   "files": 212,
+   "lines": 36409,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -53200,6 +53200,7 @@
    "exports": [
     "actionUrl.ts: ActionUrlResultado, validarActionUrl",
     "ai_gateway.ts: AIGatewayCircuitOpenError, CallAIGatewayOptions, callAIGateway, lerTextoDoPdf, circuitOpenResponse, callAIGatewayWithFallback",
+    "allowed_origins.ts: parseAllowedOrigins, originAllowed, LOCAL_DEV_ORIGIN, isAllowedReturnUrl",
     "circuit_breaker.ts: BreakerOptions, getBreaker",
     "contracts.ts: NegotiationContract, WorkflowContract, ERPSyncContract, FiscalContract, TelemetryContract, DemandPredictionContract",
     "cronHealth.ts: recordCronHeartbeat",
@@ -53236,16 +53237,15 @@
     "bancoSupabase.ts: ClienteRpc, criarBancoSupabase",
     "chaveNegocio.ts: TIPOS_COM_CICLO, conferirFormatoDeclarado, padraoDaChave, formatoDaChave, conferirChaveNegocio, chaveVenda",
     "contrato.ts: KEYWORDS_SUPORTADAS, FORMATOS_SUPORTADOS, ResultadoContrato, chaveDoContrato, registroDo, tiposRegistrados",
-    "contratos.gerado.ts: EventoRegistrado, Registro, REGISTRO, ESQUEMAS",
-    "envelope.ts: CABECALHO_CONTRATO, CHAVE_PADRAO, MapaDeChaves, lerChaves, todasAsChaves, chaveNomeada"
+    "contratos.gerado.ts: EventoRegistrado, Registro, REGISTRO, ESQUEMAS"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao DeepSeek (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
+    "allowed_origins.ts: B-01: allowlist de origens derivada do env `ALLOWED_ORIGINS` (CSV). Extraido de `security.ts` para ser a fonte unica da allowlist: o CORS (`buildCorsHeaders`) e a validacao de `return_url` do punchout usam a mesma lista. O modulo nao importa nada de fora de proposito — assim da para testar a regra s …",
     "circuit_breaker.ts: INT-01: Circuit breaker leve em memória por instância de edge function. Estados: CLOSED → (falhas ≥ threshold) → OPEN → (após cooldown) → HALF_OPEN → CLOSED Uso: const cb = getBreaker(\"spot\", { failureThreshold: 5, cooldownMs: 30_000 }); if (!cb.canRequest()) throw new Error(\"circuit_open\"); try { c …",
     "contracts.ts: @ts-ignore - Deno remote import",
     "cors-allowlist.test.ts: Allowlist de CORS (QA 045): cobre o furo do comparador de curinga e o comportamento de buildCorsHeaders com e sem ALLOWED_ORIGINS. Rodar: deno test supabase/functions/_shared/cors-allowlist.test.ts",
-    "cors-sem-constante.test.ts: QA 046 (EDGA-06): nenhuma edge function pode responder CORS por conta propria. Antes desta etapa, 37 handlers usavam a constante `corsHeaders` de `_shared/security.ts`, que devolve `Access-Control-Allow-Origin: *` e por isso ignora a allowlist `ALLOWED_ORIGINS`. Um `access-control-allow-origin: *` f …",
-    "cronHealth.ts: F-052: Cron heartbeat utility. Call `recordCronHeartbeat` at the end of every cron edge function to register last-run state. Uses `upsert_cron_heartbeat` RPC (SECURITY DEFINER) so the service-role client can write without bypassing RLS explicitly. Usage: import { recordCronHeartbeat } from \"../_shar …"
+    "cors-sem-constante.test.ts: QA 046 (EDGA-06): nenhuma edge function pode responder CORS por conta propria. Antes desta etapa, 37 handlers usavam a constante `corsHeaders` de `_shared/security.ts`, que devolve `Access-Control-Allow-Origin: *` e por isso ignora a allowlist `ALLOWED_ORIGINS`. Um `access-control-allow-origin: *` f …"
    ],
    "deps": [
     "https:",
@@ -53257,6 +53257,7 @@
     "supabase/functions/_shared/actionUrl.test.ts",
     "supabase/functions/_shared/actionUrl.ts",
     "supabase/functions/_shared/ai_gateway.ts",
+    "supabase/functions/_shared/allowed_origins.ts",
     "supabase/functions/_shared/circuit_breaker.ts",
     "supabase/functions/_shared/contracts.ts",
     "supabase/functions/_shared/cors-allowlist.test.ts",
@@ -53332,8 +53333,7 @@
     "supabase/functions/_shared/promo-tarefas/inbox.ts",
     "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
     "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
-    "supabase/functions/admin-usuarios/acoes.ts",
-    "supabase/functions/admin-usuarios/acoes_test.ts"
+    "supabase/functions/admin-usuarios/acoes.ts"
    ]
   },
   {
@@ -56656,9 +56656,10 @@
     "supabase/functions/alert-dispatcher/index.ts"
    ],
    "ALLOWED_ORIGINS": [
+    "supabase/functions/_shared/allowed_origins.ts",
     "supabase/functions/_shared/cors-allowlist.test.ts",
-    "supabase/functions/_shared/security.ts",
-    "supabase/functions/dependency-health/index.test.ts"
+    "supabase/functions/dependency-health/index.test.ts",
+    "supabase/functions/punchout-setup/return-url.test.ts"
    ],
    "ANTHROPIC_API_KEY": [
     "scripts/regras_negocio/generate.py"
@@ -64739,6 +64740,22 @@
     "text": "Warning must be >= critical"
    },
    {
+    "file": "supabase/functions/_shared/allowed_origins.ts",
+    "text": "(`buildCorsHeaders`) e a validacao de `return_url` do punchout usam a mesma"
+   },
+   {
+    "file": "supabase/functions/_shared/allowed_origins.ts",
+    "text": "testar a regra sem rede."
+   },
+   {
+    "file": "supabase/functions/_shared/allowed_origins.ts",
+    "text": "`*`: perder o secret numa rotacao nao pode abrir as edges para qualquer site"
+   },
+   {
+    "file": "supabase/functions/_shared/allowed_origins.ts",
+    "text": "A regra e a mesma do CORS: so origem da allowlist, e so http(s)."
+   },
+   {
     "file": "supabase/functions/_shared/contracts.ts",
     "text": "`priority`, `action_url` e `action_label` sem nenhuma validacao (index.ts"
    },
@@ -64849,10 +64866,6 @@
    {
     "file": "supabase/functions/_shared/security.ts",
     "text": "(`user_tenants`) — o header, se presente, é apenas logado como aviso e"
-   },
-   {
-    "file": "supabase/functions/_shared/security.ts",
-    "text": "`Allow-Origin` — nunca `*`: perder o secret numa rotação não pode abrir as"
    },
    {
     "file": "supabase/functions/_shared/security.ts",
@@ -111506,6 +111519,26 @@
    {
     "file": "supabase/functions/punchout-receive/solicitation.test.ts",
     "name": "título longo é truncado para caber na coluna"
+   },
+   {
+    "file": "supabase/functions/punchout-setup/return-url.test.ts",
+    "name": "return_url de host estranho e recusado"
+   },
+   {
+    "file": "supabase/functions/punchout-setup/return-url.test.ts",
+    "name": "return_url da origem legitima passa"
+   },
+   {
+    "file": "supabase/functions/punchout-setup/return-url.test.ts",
+    "name": "curinga da allowlist vale para subdominio, nao para sufixo colado"
+   },
+   {
+    "file": "supabase/functions/punchout-setup/return-url.test.ts",
+    "name": "sem ALLOWED_ORIGINS so o dev local passa"
+   },
+   {
+    "file": "supabase/functions/punchout-setup/return-url.test.ts",
+    "name": "as duas edges do punchout validam o return_url"
    },
    {
     "file": "supabase/functions/punchout-setup/seguranca.test.ts",
@@ -181294,6 +181327,26 @@
    ],
    "doc": "INT-01 extended: chamada unificada ao DeepSeek (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency."
   },
+  "supabase/functions/_shared/allowed_origins.ts": {
+   "path": "supabase/functions/_shared/allowed_origins.ts",
+   "lines": 64,
+   "exports": [
+    "const parseAllowedOrigins",
+    "const originAllowed",
+    "const LOCAL_DEV_ORIGIN",
+    "const isAllowedReturnUrl"
+   ],
+   "env": [
+    "ALLOWED_ORIGINS"
+   ],
+   "rule_comments": [
+    "(`buildCorsHeaders`) e a validacao de `return_url` do punchout usam a mesma",
+    "testar a regra sem rede.",
+    "`*`: perder o secret numa rotacao nao pode abrir as edges para qualquer site",
+    "A regra e a mesma do CORS: so origem da allowlist, e so http(s)."
+   ],
+   "doc": "B-01: allowlist de origens derivada do env `ALLOWED_ORIGINS` (CSV). Extraido de `security.ts` para ser a fonte unica da allowlist: o CORS (`buildCorsHeaders`) e a validacao de `return_url` do punchout usam a mesma lista. O modulo nao importa nada de fora de proposito — assim da para testar a regra s …"
+  },
   "supabase/functions/_shared/circuit_breaker.ts": {
    "path": "supabase/functions/_shared/circuit_breaker.ts",
    "lines": 58,
@@ -182220,7 +182273,7 @@
   },
   "supabase/functions/_shared/security.ts": {
    "path": "supabase/functions/_shared/security.ts",
-   "lines": 429,
+   "lines": 401,
    "exports": [
     "type SupabaseClientLike",
     "const buildCorsHeaders",
@@ -182252,7 +182305,6 @@
     "has_role"
    ],
    "env": [
-    "ALLOWED_ORIGINS",
     "CRON_SECRET",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -182280,7 +182332,6 @@
    "rule_comments": [
     "* Contrato estrutural mínimo do client Supabase usado pelas helpers de",
     "(`user_tenants`) — o header, se presente, é apenas logado como aviso e",
-    "`Allow-Origin` — nunca `*`: perder o secret numa rotação não pode abrir as",
     "Mantido apenas para não quebrar callers legados durante a migração.",
     "minimo que usamos. O cast na fronteira evita casar tipos nominais (a classe",
     "alternar entre múltiplas empresas do grupo, deve passar `preferredTenantId`"
@@ -186886,7 +186937,7 @@
   },
   "supabase/functions/punchout-receive/index.ts": {
    "path": "supabase/functions/punchout-receive/index.ts",
-   "lines": 265,
+   "lines": 277,
    "tables": [
     {
      "table": "punchout_sessions",
@@ -187084,7 +187135,7 @@
   },
   "supabase/functions/punchout-setup/index.ts": {
    "path": "supabase/functions/punchout-setup/index.ts",
-   "lines": 144,
+   "lines": 156,
    "tables": [
     {
      "table": "punchout_catalogs",
@@ -187128,6 +187179,25 @@
     "The PunchOut shared secret must never be returned to the browser."
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/punchout-setup/return-url.test.ts": {
+   "path": "supabase/functions/punchout-setup/return-url.test.ts",
+   "lines": 67,
+   "is_test": true,
+   "env": [
+    "ALLOWED_ORIGINS"
+   ],
+   "rule_comments": [
+    "* Falha se a validacao sair de qualquer uma das duas edges ou se a regra parar"
+   ],
+   "doc": "SEC-PUNCHOUT: o `return_url` chegava no corpo do punchout-setup sem nenhuma conferencia de host e era gravado na sessao; o punchout-receive montava com ele o `Location` de um 303. Qualquer chamador autenticado escolhia para onde o navegador do comprador voltava com o id da solicitacao (open redirect …",
+   "tests": [
+    "return_url de host estranho e recusado",
+    "return_url da origem legitima passa",
+    "curinga da allowlist vale para subdominio, nao para sufixo colado",
+    "sem ALLOWED_ORIGINS so o dev local passa",
+    "as duas edges do punchout validam o return_url"
+   ]
   },
   "supabase/functions/punchout-setup/seguranca.test.ts": {
    "path": "supabase/functions/punchout-setup/seguranca.test.ts",
@@ -193378,10 +193448,25 @@
   }
  },
  "git": {
-  "sha": "eb2d53607fc2250c18118b8920e8d20cd5de32d0",
+  "sha": "1b1b6ba663a4d2dcc8b9aa04fe4ceaa6f78ab88e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1b1b6ba",
+    "date": "2026-12-23",
+    "author": "adm01-debug",
+    "subject": "security(app): remover unsafe-eval do CSP e validar return_url do punchout (#1355)",
+    "files": [
+     "index.html",
+     "supabase/functions/_shared/allowed_origins.ts",
+     "supabase/functions/_shared/security.ts",
+     "supabase/functions/punchout-receive/index.ts",
+     "supabase/functions/punchout-setup/index.ts",
+     "supabase/functions/punchout-setup/return-url.test.ts",
+     "vercel.json"
+    ]
+   },
    {
     "sha": "eb2d536",
     "date": "2026-12-23",
@@ -193728,23 +193813,6 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "648b993",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "feat(compras): comprador libera a coleta e o Loggi e o Financeiro são avisados (#1323)",
-    "files": [
-     "src/components/pedidos/LiberarColetaDialog.tsx",
-     "src/components/pedidos/__tests__/liberarColetaBotao.test.tsx",
-     "src/hooks/useLiberarColeta.ts",
-     "src/pages/pedidos/PedidoDetailsDialog.tsx",
-     "supabase/migrations/20261221224500_compra_coleta_autorizada.sql",
-     "supabase/rollbacks/20261221224500_revert_compra_coleta_autorizada.sql",
-     "supabase/tests/sql/coleta_autorizada.sh",
-     "supabase/tests/sql/coleta_autorizada.stub.sql",
-     "supabase/tests/sql/coleta_autorizada.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -193781,16 +193849,32 @@
     2
    ],
    [
-    "src/components/pedidos/LiberarColetaDialog.tsx",
-    2
+    "index.html",
+    1
    ],
    [
-    "supabase/tests/sql/coleta_autorizada.sh",
-    2
+    "supabase/functions/_shared/allowed_origins.ts",
+    1
    ],
    [
-    "supabase/tests/sql/coleta_autorizada.test.sql",
-    2
+    "supabase/functions/_shared/security.ts",
+    1
+   ],
+   [
+    "supabase/functions/punchout-receive/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/punchout-setup/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/punchout-setup/return-url.test.ts",
+    1
+   ],
+   [
+    "vercel.json",
+    1
    ],
    [
     ".github/workflows/types-sync.yml",
@@ -193810,22 +193894,6 @@
    ],
    [
     "DOCS/ESTADO/00_INDICE.md",
-    1
-   ],
-   [
-    "scripts/ci/links-markdown.mjs",
-    1
-   ],
-   [
-    "scripts/ci/links-markdown.unit.mjs",
-    1
-   ],
-   [
-    "scripts/ci/lint-ratchet.baseline.json",
-    1
-   ],
-   [
-    "scripts/ci/lint-ratchet.mjs",
     1
    ]
   ]

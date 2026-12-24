@@ -4,7 +4,7 @@
 |---|---|
 | nome | sincronizar-produtos-gifts |
 | status | ACTIVE |
-| versão | 63 |
+| versão | 67 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-produtos-gifts/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | eventos-inbox |
 | status | ACTIVE |
-| versão | 60 |
+| versão | 63 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts |
 | import_map |  |
