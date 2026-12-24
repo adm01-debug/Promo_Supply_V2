@@ -17,10 +17,10 @@ import {
   type ItemHomologacao, type ResultadoItem,
 } from '@/pages/qualificacao/homologacao';
 import {
-  useHomologacaoFornecedor, type HomologacaoFornecedor,
+  useHomologacaoFornecedor, type HomologacaoFornecedor as HomologacaoFornecedorLinha,
 } from '@/hooks/useHomologacaoFornecedor';
 
-interface Props {
+interface HomologacaoProps {
   /** Fornecedor filtrado no topo da tela ('all' = todos). */
   fornecedorId: string;
   fornecedores: { id: string; razao_social: string; nome_fantasia: string | null }[];
@@ -30,7 +30,7 @@ interface Props {
   podeConferir: boolean;
 }
 
-const desfechoBadge = (h: HomologacaoFornecedor | null) => {
+const desfechoBadge = (h: HomologacaoFornecedorLinha | null) => {
   if (!h) return <Badge variant="secondary"><Clock className="h-3 w-3 mr-1" />A homologar</Badge>;
   if (provisorioVencido(h)) {
     return <Badge variant="destructive"><Clock className="h-3 w-3 mr-1" />Provisório vencido</Badge>;
@@ -51,7 +51,7 @@ const desfechoBadge = (h: HomologacaoFornecedor | null) => {
 /** RB-020: checklist de homologação do fornecedor dentro da qualificação. */
 export const HomologacaoFornecedor = ({
   fornecedorId, fornecedores, podeHomologar, podeConferir,
-}: Props) => {
+}: HomologacaoProps) => {
   const {
     linhasDoFornecedor, homologacaoDoFornecedor, salvarItem, homologar, loading,
   } = useHomologacaoFornecedor();
