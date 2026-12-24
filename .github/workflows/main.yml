@@ -54,6 +54,19 @@ jobs:
       - name: Linting
         run: bun run lint
 
+      - name: Catraca de avisos do ESLint (o numero so pode cair)
+        # `eslint .` sai 0 com qualquer quantidade de WARNING -- so error reprova. Medido em
+        # 23/12/2026 na main: 727 avisos, 0 erros, teto nenhum. Sem catraca, cada PR somava
+        # avisos novos sem ninguem ver. O relatorio e gerado aqui e lido pelo script, que
+        # falha fechado (exit 2) se o arquivo nao existir ou nao for JSON -- o `|| status=$?`
+        # existe porque o eslint sai 1 quando ha erro, e quem reprova erro e o passo acima.
+        run: |
+          set -euo pipefail
+          status=0
+          bunx eslint . -f json -o "$RUNNER_TEMP/eslint-report.json" || status=$?
+          echo "eslint saiu com $status"
+          node scripts/ci/lint-ratchet.mjs --input "$RUNNER_TEMP/eslint-report.json"
+
       - name: Type Check
         run: bun run typecheck
 
@@ -99,8 +112,12 @@ jobs:
       - name: Install dependencies
         run: bun install
 
-      - name: Run Vitest (Frontend)
-        run: bun run test
+      - name: Run Vitest (Frontend) com gate de cobertura
+        # `test:coverage` existia no package.json e nenhum workflow o executava, entao os
+        # thresholds do vitest.config.ts nunca eram cobrados e a cobertura podia cair a cada
+        # PR em silencio. Substitui `bun run test` em vez de somar um passo: e a MESMA suite,
+        # so com o relatorio de cobertura ligado -- rodar os dois pagaria o dobro de minuto.
+        run: bun run test:coverage
 
       # Suite de isolamento multi-tenant (tests-rls/): verifica que as 18 tabelas
       # sensiveis recusam leitura anonima. O script `test:rls` existia no

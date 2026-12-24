@@ -1,11 +1,13 @@
 # docs:
 #   gatilho: push em main que toque supabase/functions; dispatch (uma funcao, lista ou todas)
-#   prova: cada edge function alterada no push esta deployada no projeto oficial, com a versao publicada subindo
-#   falha: o job fica vermelho e o deploy nao acontece; nenhuma funcao fica parcialmente publicada sem aviso
+#   prova: cada edge function alterada no push esta deployada no projeto oficial, com a versao publicada subindo, e responde ao smoke OPTIONS pelo gateway depois do deploy
+#   falha: o job fica vermelho e o deploy nao acontece; nenhuma funcao fica parcialmente publicada sem aviso; function publicada que nao responde ao smoke tambem deixa o run vermelho
 #   avisa: issue [falha-main] pelo notifica-falha-main.yml e o resumo do run com a lista do que subiu
 # nao-e-bug:
 #   - nada-a-deployar: push que so mexe em supabase/functions/tests/ ou em arquivo solto sai VERDE sem deployar (nao sao functions; function e pasta com index.ts)
 #   - deploy-total: mudanca em supabase/functions/_shared/ deploya TODAS as functions de proposito, porque o codigo compartilhado entra no bundle de cada uma
+#   - smoke-4xx: no smoke, HTTP 401/403/405/400 conta como RESPONDEU — prova que a function bootou e a rota existe; so 5xx, sem resposta e 404 'not found' do gateway reprovam
+#   - smoke-nao-testa-regra: o smoke manda OPTIONS e nao exercita autenticacao nem regra de negocio; function que responde pode continuar errada por dentro
 # ==================================================================
 # PROMO SUPPLY - Deploy automatico das edge functions
 # ==================================================================
@@ -269,5 +271,86 @@ jobs:
 
           if (( ${#erro[@]} > 0 )); then
             echo "::error::Falha ao deletar: ${erro[*]}"
+            exit 1
+          fi
+      # Ate aqui o workflow so provava que o `supabase functions deploy` saiu 0 — e um
+      # deploy aceito ainda pode subir uma function que nao BOOTA (import quebrado,
+      # erro de sintaxe no bundle, _shared que nao resolve). O gateway responde a essas
+      # com 5xx/BOOT_ERROR e ninguem via, porque nada era chamado depois do deploy.
+      # O smoke usa OPTIONS (preflight): nao escreve nada, nao dispara regra de negocio
+      # e e' o unico metodo que TODA function publicada aceita receber sem efeito.
+      - name: Smoke pos-deploy (cada function publicada responde)
+        if: steps.alvo.outputs.lista != ''
+        env:
+          BASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          ANON_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
+          LISTA: ${{ steps.alvo.outputs.lista }}
+        run: |
+          # Falha fechada, como o passo de credenciais do deploy: smoke que nao roda em
+          # silencio e' pior que smoke nenhum — dah a impressao de que alguem conferiu.
+          faltando=()
+          [[ -n "${BASE_URL}" ]] || faltando+=("VITE_SUPABASE_URL")
+          [[ -n "${ANON_KEY}" ]] || faltando+=("VITE_SUPABASE_PUBLISHABLE_KEY")
+          if (( ${#faltando[@]} > 0 )); then
+            echo "::error::Secret ausente para o smoke: ${faltando[*]}. O deploy ja aconteceu, mas nada foi verificado depois dele."
+            exit 1
+          fi
+          base="${BASE_URL%/}"
+
+          ok=(); erro=()
+          for fn in ${LISTA}; do
+            echo "::group::smoke ${fn}"
+            codigo='000'; corpo=''
+            # Ate 3 tentativas: logo depois do deploy a rota pode levar alguns segundos
+            # para propagar, e um 404 de propagacao nao e' function quebrada.
+            for tentativa in 1 2 3; do
+              codigo="$(curl -sS -o corpo.txt -w '%{http_code}' -m 25 -X OPTIONS \
+                -H "Authorization: Bearer ${ANON_KEY}" \
+                -H "apikey: ${ANON_KEY}" \
+                -H 'Origin: http://localhost' \
+                -H 'Access-Control-Request-Method: POST' \
+                -H 'Access-Control-Request-Headers: authorization, content-type' \
+                "${base}/functions/v1/${fn}" || echo 000)"
+              corpo="$(head -c 300 corpo.txt 2>/dev/null | tr '\n' ' ' || true)"
+              # Classificacao (e por que ela e' assim):
+              #  - 000 / 5xx          -> FALHA: sem resposta, ou a function nao bootou.
+              #  - 404 "not found"    -> FALHA: o gateway nao achou a function recem-publicada.
+              #  - 401/403/405/4xx    -> OK: a function RESPONDEU. O smoke prova que ela esta'
+              #                         de pe', nao que a regra de negocio dela esta' certa.
+              if [[ "${codigo}" == '000' || "${codigo}" =~ ^5[0-9][0-9]$ ]]; then
+                :
+              elif [[ "${codigo}" == '404' ]] && grep -qi 'not found' corpo.txt; then
+                :
+              else
+                break
+              fi
+              echo "tentativa ${tentativa}: HTTP ${codigo} ${corpo}"
+              [[ "${tentativa}" == '3' ]] || sleep 10
+            done
+
+            if [[ "${codigo}" == '000' || "${codigo}" =~ ^5[0-9][0-9]$ ]] \
+               || { [[ "${codigo}" == '404' ]] && grep -qi 'not found' corpo.txt; }; then
+              echo "::error::${fn} nao respondeu ao smoke (HTTP ${codigo}): ${corpo}"
+              erro+=("${fn}:${codigo}")
+            else
+              echo "${fn}: HTTP ${codigo}"
+              ok+=("${fn}:${codigo}")
+            fi
+            rm -f corpo.txt
+            echo '::endgroup::'
+          done
+
+          {
+            echo '### Smoke pos-deploy'
+            echo
+            echo "- Responderam (${#ok[@]}): ${ok[*]:-nenhuma}"
+            echo "- Nao responderam (${#erro[@]}): ${erro[*]:-nenhuma}"
+            echo
+            echo 'Prova: a function publicada responde pelo gateway (nao esta em BOOT_ERROR e a rota existe).'
+            echo 'NAO prova: autenticacao, regra de negocio nem resposta correta — o smoke so manda OPTIONS.'
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+          if (( ${#erro[@]} > 0 )); then
+            echo "::error::Smoke pos-deploy falhou: ${erro[*]}"
             exit 1
           fi
