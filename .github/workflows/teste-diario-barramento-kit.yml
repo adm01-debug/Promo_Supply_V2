@@ -1,3 +1,8 @@
+# docs:
+#   gatilho: agendado todo dia 09:53 UTC e dispatch manual
+#   prova: o evento de teste do tipo pedido.prazo_iniciado sai do outbox do kit promo-eventos, o cron eventos-despachante-1min o reserva e a entrega termina com status 'entregue' na sonda-eco
+#   falha: evento nao entregue dentro da janela de espera deixa o job vermelho e mostra o status e o erro da ultima tentativa da entrega
+#   avisa: ninguem; o run vermelho e a prova (o teste nao cria pedido de compra nem entrega a sistema externo)
 # ==================================================================
 # PROMO SUPPLY - Teste diario de vida do BARRAMENTO NOVO (kit promo-eventos)
 # ==================================================================
@@ -16,21 +21,10 @@
 #      a edge chama eventos_finalizar() - a entrega vai a `entregue`.
 #
 # nao-e-bug:
-#   - destino de eco: a sonda usa o destino `sonda-eco`, que aponta para o
-#     proprio receptor do Supply (edge `eventos-inbox`). Nao entra em
-#     loggi/singu/estoki/finance e nao polui fila de negocio. O destino e
-#     removido no fim do job.
-#   - tipo com contrato: o tipo e `pedido.prazo_iniciado` com o envelope exato
-#     do Promo Champions (IdsSchema/DadosSchema de prazoIniciado.ts), porque o
-#     receptor valida contrato e recusa tipo inventado (prova de 26/12:
-#     `compra.emitida` -> 422 tipo_nao_suportado; `pedido.prazo_iniciado` ->
-#     entregue na 1a tentativa).
-#   - pedido de ensaio: a sonda aponta para o pedido real `PED-2026-2122`, que e
-#     reescrevivel pela mesma entrega todo dia (mesma data_previsao). Se ele
-#     sumir, o passo procura outro pedido emitido/aprovado/concluido.
-#   - so `entregue` passa: `erro` e `morto` provam que o despachante tentou, mas
-#     nao provam segredo valido no destino - foi o que mascarou a sonda de 26/12.
-# ==================================================================
+#   - destino-de-eco: a sonda usa o destino `sonda-eco`, que aponta para o proprio receptor do Supply (edge `eventos-inbox`); nao entra em loggi/singu/estoki/finance e e removido no fim do job
+#   - tipo-com-contrato: o tipo e `pedido.prazo_iniciado` com o envelope do Promo Champions (prazoIniciado.ts), porque o receptor valida contrato e recusa tipo inventado
+#   - sem-pedido-real: o teste nao cria pedido de compra nem toca em dado de negocio; publica so o evento sintetico e apaga a entrega no fim, entregue ou nao
+
 name: Teste diario barramento (kit promo-eventos)
 
 on:
