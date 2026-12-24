@@ -994,6 +994,21 @@ const EscolhaDaSolicitacao = () => {
         <EliteButton variant="outline" onClick={() => navigate('/solicitacoes')} className="rounded-xl h-12 px-8 border-white/10 text-zinc-400 font-black tracking-widest uppercase text-[10px]">
           <Filter className="w-4 h-4 mr-2" /> Ver todas as solicitações
         </EliteButton>
+
+        {/* RB-040: produto fora do catalogo e preco de gravadora nao passam por
+            solicitacao de material -- tem entrada propria, com ranking e historico. */}
+        <button
+          type="button"
+          onClick={() => navigate('/cotacao/comercial')}
+          className="w-full text-left rounded-2xl border border-white/10 bg-white/[0.02] p-4 hover:bg-white/[0.05] transition-colors"
+        >
+          <p className="text-[11px] font-black uppercase tracking-[0.2em] text-amber-400">
+            Cotacao comercial e de gravacao
+          </p>
+          <p className="mt-1 text-sm text-zinc-400">
+            Precisa de preco para produto fora do catalogo ou para uma gravadora? Registre aqui, sem solicitacao.
+          </p>
+        </button>
       </div>
     </ElitePageWrapper>
   );

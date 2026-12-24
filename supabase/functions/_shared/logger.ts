@@ -5,6 +5,7 @@
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { safeTruncate } from "./logLevel.ts";
+import { resolveRequestId } from "./request_id.ts";
 
 const MAX_LOG_MESSAGE_LEN = 45000;
 const MAX_ERR_MESSAGE_LEN = 500;
@@ -34,6 +35,16 @@ export class EdgeLogger {
   constructor(functionName: string, requestId?: string) {
     this.functionName = functionName;
     this.requestId = requestId || crypto.randomUUID();
+  }
+
+  /**
+   * Logger ja amarrado ao `x-request-id` que o front mandou (ou a um id novo
+   * quando a chamada nao trouxe nenhum). Use no lugar de
+   * `new EdgeLogger(nome, req.headers.get("x-request-id") || crypto.randomUUID())`,
+   * que e o que as edges repetiam a mao — sem validar o valor recebido.
+   */
+  static fromRequest(functionName: string, req: Request): EdgeLogger {
+    return new EdgeLogger(functionName, resolveRequestId(req));
   }
 
   private async log(level: LogLevel, message: string, context?: Record<string, unknown>) {

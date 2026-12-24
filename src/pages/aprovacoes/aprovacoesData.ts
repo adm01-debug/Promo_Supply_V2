@@ -15,7 +15,7 @@ import type {
   BottleneckItem,
   StatusDistributionItem,
 } from "@/features/aprovacoes";
-import type { ApprovalHistory, ApprovalStep } from "@/hooks/useApprovalWorkflow";
+import type { ApprovalHistory, ApprovalStep } from "@/hooks/approvalWorkflowTypes";
 
 export const JANELA_MESES: Record<string, number> = { "1m": 1, "3m": 3, "6m": 6, "12m": 12 };
 

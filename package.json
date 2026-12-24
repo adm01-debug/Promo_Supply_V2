@@ -10,7 +10,11 @@
     "minimatch@>=7.4.0 <=11.0.7": "^11.0.8",
     "workbox-build": {
       "glob": "^15.0.0"
-    }
+    },
+    "domutils": "^4.1.0",
+    "css-what": "^8.1.0",
+    "terser": "^5.51.3",
+    "postcss-selector-parser": "^6.1.6"
   },
   "scripts": {
     "maintenance:doctor": "sh scripts/maintenance/run.sh doctor --root .",

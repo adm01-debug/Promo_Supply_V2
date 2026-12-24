@@ -1,4 +1,4 @@
-import type { DeliveryEvent } from '@/components/compras/delivery-calendar/deliveryCalendarHelpers';
+export type DeliveryEventType = 'delivery' | 'pickup' | 'partial';
 
 /**
  * Modalidade do envio, derivada do proprio pedido: sem transportadora e sem frete cobrado, a
@@ -9,7 +9,7 @@ export function resolveDeliveryType(pedido: {
   transportadora?: string | null;
   valor_frete?: number | null;
   multiItem?: boolean;
-}): DeliveryEvent['type'] {
+}): DeliveryEventType {
   const temTransportadora = Boolean(pedido.transportadora && pedido.transportadora.trim() !== '');
   const freteCobrado = (pedido.valor_frete ?? 0) > 0;
   if (!temTransportadora && !freteCobrado) return 'pickup';

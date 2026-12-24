@@ -31,15 +31,17 @@ A documentação também está disponível dentro do sistema no painel administr
 
 
 ### 🔒 Segurança e Compliance
-- **RBAC:** Controle de acesso baseado em perfis (Admin, Coordenador, Comprador, Financeiro, Viewer).
+- **RBAC:** Controle de acesso baseado em perfis — são **7** no enum `public.app_role` (medido em
+  23/12/2026): `admin`, `coordinator`, `buyer`, `finance`, `viewer`, `diretor`, `assistente`.
 - **Audit Log:** Rastreabilidade total de ações críticas via `auditService`.
 - **MFA (TOTP):** ativo no projeto Supabase (`mfa_totp_enroll_enabled` e `mfa_totp_verify_enabled` = true); o
   cadastro fica em `/seguranca`.
-- **Passkeys:** o cadastro funciona e guarda a credencial, mas **o login por passkey está desativado**: a
-  verificação da assinatura no servidor não foi escrita (`supabase/functions/webauthn-authenticate/index.ts:184`,
-  que falha fechado de propósito), e o WebAuthn nativo do Supabase está desligado no projeto
-  (`mfa_web_authn_enroll_enabled` e `mfa_web_authn_verify_enabled` = false). Use e-mail/senha.
-- **Account Lockout (aplicado pelo navegador):** 5 falhas / 15 min → bloqueio de 1h, com o estado no banco
+- **Passkeys:** cadastro **e login** funcionam. A verificação criptográfica da assinatura roda no servidor
+  (`supabase/functions/webauthn-authenticate/index.ts:190` chama `verifyAssertion` de
+  `supabase/functions/_shared/webauthn_verify.ts`, com testes em `_shared/webauthn_verify_test.ts`); foi a
+  PR #1063 que a implementou e reativou o botão de login.
+- **Account Lockout (aplicado pelo navegador):** 5 falhas / 15 min → bloqueio com backoff exponencial a cada
+  novo bloqueio (1, 2, 4, 8, 16 min, **teto de 30 min** — `record_failed_login`), com o estado no banco
   (`is_account_locked`, `record_failed_login`, `clear_login_lockout`). A checagem é feita pelo cliente **antes**
   de chamar o login, então quem chama a API de autenticação direto não é barrado por ela: o hook de servidor
   `hook_password_verification_attempt` existe no banco mas está **desligado** no projeto
@@ -47,6 +49,12 @@ A documentação também está disponível dentro do sistema no painel administr
 - **CSP & Headers:** Configurações rígidas de segurança no `index.html`.
 
 ### ⚡ Desenvolvimento
+
+**Antes de rodar qualquer coisa, leia:** `cp .env.example .env` e preencha com as credenciais do projeto
+Supabase oficial (`lmypcdfsrgfftzhxawao`). **Não existe banco local e não há desvio:** o `.env` aponta para
+**PRODUÇÃO**, então `bun run dev`, `npm run test:rls` e o E2E falam com o banco de produção — diagnóstico ali
+é só leitura. O `.env` não é versionado (`.gitignore`); só `.env.example` entra no repo, e este repo é público.
+
 ```sh
 # Instalação
 bun install
@@ -65,4 +73,4 @@ bun run test
 O sistema detecta automaticamente o idioma do navegador, persistindo a preferência do usuário no `localStorage`.
 
 ---
-Status: sistema em produção ativa com evolução contínua (veja `DOCS/pendencias/_indice.md` para o catálogo de pendências e `docs/pendencias/` para detalhes).
+Status: sistema em produção ativa com evolução contínua (veja `docs/pendencias/_indice.md` para o catálogo de pendências e `docs/pendencias/` para detalhes).

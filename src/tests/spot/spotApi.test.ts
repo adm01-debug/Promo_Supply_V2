@@ -167,10 +167,21 @@ describe('pedidos por status (OrdersV1)', () => {
     expect(edge).toMatch(/if \(cached && age < SESSION_TTL_MS\) return cached;/);
   });
 
-  it('so troca a sessao quando o mesmo token falha duas vezes seguidas', () => {
+  // A regra antiga ("duas falhas seguidas") nunca era atingida: `authFailures`
+  // vivia dentro de `callSpot` e `getOrders` faz um callSpot por status, entao o
+  // contador zerava a cada chamada e o token recusado voltava eternamente.
+  it('troca a sessao logo na primeira recusa do token', () => {
     const edge = readFileSync(resolve(__dirname, '../../../supabase/functions/spot-api/index.ts'), 'utf8');
-    expect(edge).toContain('if (authFailures >= 2) {');
+    expect(edge).toContain('const REAUTH_PER_CALL = 1;');
     expect(edge).toContain('token = await getToken(db, logger, true);');
+  });
+
+  it('invalida o token recusado antes de pedir outro', () => {
+    const edge = readFileSync(resolve(__dirname, '../../../supabase/functions/spot-api/index.ts'), 'utf8');
+    const posInvalidacao = edge.indexOf('update({ is_valid: false })');
+    const posNovoToken = edge.indexOf('token = await getToken(db, logger, true);');
+    expect(posInvalidacao).toBeGreaterThan(-1);
+    expect(posNovoToken).toBeGreaterThan(posInvalidacao);
   });
 
   it('sem Token novo da SPOT, segue com a sessao em cache', () => {

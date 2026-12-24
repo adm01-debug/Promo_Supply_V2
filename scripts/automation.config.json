@@ -129,6 +129,23 @@
       "reason": "DEC-01/RB-008: cópia do promo-tarefas (vendor-sync); confere o hash do .promo-tarefas.lock. Coberto no CI por src/test/vendor/promo-tarefas-lock.test.ts (vitest). O dispatcher não executa esta operação."
     },
     {
+      "id": "promo-tarefas-check-migrations",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-migrations.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-migrations.mjs",
+        "--ledger",
+        "supabase/migrations/ledger.json"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "DEC-01/RB-008: copy of promo-tarefas (vendor-sync 0.19.30) that closes the ledger; it is the ledger tool the kit ships and is not a CI gate in this repo. The dispatcher does not run this operation."
+    },
+    {
       "id": "legacy-cac78e0a4578fcbb",
       "kind": "legacy",
       "files": [
@@ -454,6 +471,37 @@
         "manual"
       ],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/guards.yml, .github/workflows/main.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-bc6319dcabae4345",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/check-ciclos-import.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/check-ciclos-import.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/guards.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-1fcd0e4f025cc9d7",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/check-ciclos-import.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/check-ciclos-import.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/guards.yml (glob scripts/ci/*.unit.mjs). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-a3f4fa34f0d3bfc2",
@@ -1437,6 +1485,68 @@
         "manual"
       ],
       "reason": "Dump offline do banco (pg_dump formato custom) com verificação e retenção. Sem workflow agendado ainda — depende de autorização do dono para rodar em cron (regra 8). Execução manual controlada, credenciais via env."
+    },
+    {
+      "id": "guard-lint-ratchet",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/lint-ratchet.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/lint-ratchet.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Catraca de avisos do ESLint: le o relatorio JSON gerado pelo passo e compara com scripts/ci/lint-ratchet.baseline.json. Referencias literais: .github/workflows/main.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "guard-lint-ratchet-testes",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/lint-ratchet.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/lint-ratchet.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referencias literais: .github/workflows/guards.yml (glob scripts/ci/*.unit.mjs). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "guard-links-markdown",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/links-markdown.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/ci/links-markdown.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Guard de link relativo quebrado nos .md do repositorio. Referencias literais: .github/workflows/guards.yml. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "guard-links-markdown-testes",
+      "kind": "legacy",
+      "files": [
+        "scripts/ci/links-markdown.unit.mjs"
+      ],
+      "manual": [
+        "node",
+        "--test",
+        "scripts/ci/links-markdown.unit.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Legado mantido no fluxo existente; referencias literais: .github/workflows/guards.yml (glob scripts/ci/*.unit.mjs). O dispatcher nao executa esta operacao."
     }
   ],
   "ci": [

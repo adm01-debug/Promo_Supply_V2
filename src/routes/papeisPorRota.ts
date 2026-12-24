@@ -16,7 +16,7 @@ import type { AppRole } from "@/features/auth/types/authRoles";
 export const ROLES_ORDEM: AppRole[] = ["admin", "coordinator", "buyer", "finance"];
 export const ROLES_FINANCEIRO: AppRole[] = ["admin", "coordinator", "finance", "buyer"];
 export const ROLES_CONTRATO: AppRole[] = ["admin", "coordinator", "finance", "buyer"];
-export const ROLES_APROVACAO: AppRole[] = ["admin", "coordinator", "finance"];
+export const ROLES_APROVACAO: AppRole[] = ["admin", "coordinator", "finance", "diretor", "assistente"];
 export const ROLES_ORCAMENTO: AppRole[] = ["admin", "coordinator", "finance"];
 export const ROLES_ADMIN: AppRole[] = ["admin"];
 export const ROLES_LICITACAO: AppRole[] = ["admin", "coordinator"];

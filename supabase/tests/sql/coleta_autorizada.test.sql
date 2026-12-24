@@ -40,6 +40,8 @@ SELECT pg_temp.recusa($$SELECT public.autorizar_coleta_pedido('eeeeeeee-0000-000
 SELECT pg_temp.recusa($$SELECT public.autorizar_coleta_pedido('eeeeeeee-0000-0000-0000-000000000001','liso','motoboy',3,12.5)$$, 'Tipo de coleta');
 SELECT pg_temp.recusa($$SELECT public.autorizar_coleta_pedido('eeeeeeee-0000-0000-0000-000000000001','liso','interna',0,12.5)$$, 'volumes');
 SELECT pg_temp.recusa($$SELECT public.autorizar_coleta_pedido('eeeeeeee-0000-0000-0000-000000000001','liso','interna',3,0)$$, 'peso');
+-- P25: coleta externa so de produto sem gravacao.
+SELECT pg_temp.recusa($$SELECT public.autorizar_coleta_pedido('eeeeeeee-0000-0000-0000-000000000001','gravacao_externa','externa',3,12.5)$$, 'sem gravação');
 
 -- Importadora: sem pagamento, com metade paga e so depois com tudo pago.
 SELECT pg_temp.recusa($$SELECT public.autorizar_coleta_pedido('eeeeeeee-0000-0000-0000-000000000003','importadora','externa',2,8)$$, 'pagamento integral');

@@ -1770,6 +1770,31 @@ export type Database = {
           },
         ]
       }
+      contratos_produzidos: {
+        Row: {
+          chave_negocio: string | null
+          criado_em: string
+          dono: string
+          tipo: string
+          versao: number
+        }
+        ComputedFields: never
+        Insert: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dono: string
+          tipo: string
+          versao?: number
+        }
+        Update: {
+          chave_negocio?: string | null
+          criado_em?: string
+          dono?: string
+          tipo?: string
+          versao?: number
+        }
+        Relationships: []
+      }
       cost_centers: {
         Row: {
           approval_threshold: number | null
@@ -1853,6 +1878,7 @@ export type Database = {
           currency: string
           data_avaliacao: string | null
           desconto_percentual: number | null
+          descricao_item: string | null
           follow_up_status: string | null
           fornecedor_id: string | null
           id: string
@@ -1872,7 +1898,9 @@ export type Database = {
           solicitacao_id: string | null
           status: string
           taxa_conversao: number | null
+          tecnica_gravacao: string | null
           tenant_id: string
+          tipo: string
           updated_at: string
           validade_proposta: string | null
           valor_frete: number | null
@@ -1888,6 +1916,7 @@ export type Database = {
           currency?: string
           data_avaliacao?: string | null
           desconto_percentual?: number | null
+          descricao_item?: string | null
           follow_up_status?: string | null
           fornecedor_id?: string | null
           id?: string
@@ -1907,7 +1936,9 @@ export type Database = {
           solicitacao_id?: string | null
           status?: string
           taxa_conversao?: number | null
+          tecnica_gravacao?: string | null
           tenant_id: string
+          tipo?: string
           updated_at?: string
           validade_proposta?: string | null
           valor_frete?: number | null
@@ -1922,6 +1953,7 @@ export type Database = {
           currency?: string
           data_avaliacao?: string | null
           desconto_percentual?: number | null
+          descricao_item?: string | null
           follow_up_status?: string | null
           fornecedor_id?: string | null
           id?: string
@@ -1941,7 +1973,9 @@ export type Database = {
           solicitacao_id?: string | null
           status?: string
           taxa_conversao?: number | null
+          tecnica_gravacao?: string | null
           tenant_id?: string
+          tipo?: string
           updated_at?: string
           validade_proposta?: string | null
           valor_frete?: number | null
@@ -2625,6 +2659,34 @@ export type Database = {
           },
         ]
       }
+      edge_function_calls: {
+        Row: {
+          checked_at: string | null
+          fired_at: string
+          function_name: string
+          outcome: string | null
+          request_id: number
+          status_code: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          checked_at?: string | null
+          fired_at?: string
+          function_name: string
+          outcome?: string | null
+          request_id: number
+          status_code?: number | null
+        }
+        Update: {
+          checked_at?: string | null
+          fired_at?: string
+          function_name?: string
+          outcome?: string | null
+          request_id?: number
+          status_code?: number | null
+        }
+        Relationships: []
+      }
       erp_connections: {
         Row: {
           auth_type: string
@@ -2919,6 +2981,45 @@ export type Database = {
           tipo?: string
         }
         Relationships: []
+      }
+      evento_inbox_erros: {
+        Row: {
+          erro: string
+          evento_id: string
+          primeiro_em: string
+          resolvido_em: string | null
+          tentativas: number
+          tipo: string
+          ultimo_em: string
+        }
+        ComputedFields: never
+        Insert: {
+          erro: string
+          evento_id: string
+          primeiro_em?: string
+          resolvido_em?: string | null
+          tentativas?: number
+          tipo: string
+          ultimo_em?: string
+        }
+        Update: {
+          erro?: string
+          evento_id?: string
+          primeiro_em?: string
+          resolvido_em?: string | null
+          tentativas?: number
+          tipo?: string
+          ultimo_em?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evento_inbox_erros_evento_id_fkey"
+            columns: ["evento_id"]
+            isOneToOne: true
+            referencedRelation: "evento_inbox"
+            referencedColumns: ["evento_id"]
+          },
+        ]
       }
       evento_publicacao_falha: {
         Row: {
@@ -3324,6 +3425,125 @@ export type Database = {
             columns: ["fornecedor_id"]
             isOneToOne: false
             referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fornecedor_homologacao: {
+        Row: {
+          aprovado_em: string | null
+          aprovado_por: string | null
+          created_at: string
+          desfecho: string
+          fornecedor_id: string
+          id: string
+          observacao: string | null
+          provisorio_expira_em: string | null
+          provisorio_limite: number | null
+          tenant_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          aprovado_em?: string | null
+          aprovado_por?: string | null
+          created_at?: string
+          desfecho: string
+          fornecedor_id: string
+          id?: string
+          observacao?: string | null
+          provisorio_expira_em?: string | null
+          provisorio_limite?: number | null
+          tenant_id?: string
+          updated_at?: string
+        }
+        Update: {
+          aprovado_em?: string | null
+          aprovado_por?: string | null
+          created_at?: string
+          desfecho?: string
+          fornecedor_id?: string
+          id?: string
+          observacao?: string | null
+          provisorio_expira_em?: string | null
+          provisorio_limite?: number | null
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornecedor_homologacao_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: true
+            referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_homologacao_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fornecedor_homologacao_checklist: {
+        Row: {
+          conferido_em: string | null
+          conferido_por: string | null
+          created_at: string
+          evidencia: string | null
+          fornecedor_id: string
+          id: string
+          item: string
+          observacao: string | null
+          processos: Json | null
+          resultado: string
+          tenant_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          conferido_em?: string | null
+          conferido_por?: string | null
+          created_at?: string
+          evidencia?: string | null
+          fornecedor_id: string
+          id?: string
+          item: string
+          observacao?: string | null
+          processos?: Json | null
+          resultado?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Update: {
+          conferido_em?: string | null
+          conferido_por?: string | null
+          created_at?: string
+          evidencia?: string | null
+          fornecedor_id?: string
+          id?: string
+          item?: string
+          observacao?: string | null
+          processos?: Json | null
+          resultado?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornecedor_homologacao_checklist_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_homologacao_checklist_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
             referencedColumns: ["id"]
           },
         ]
@@ -10211,6 +10431,16 @@ export type Database = {
       }
     }
     Views: {
+      evento_fila_motivos: {
+        Row: {
+          destino: string | null
+          mais_antiga: string | null
+          motivo: string | null
+          quantidade: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       evento_fila_saude: {
         Row: {
           ativo: boolean | null
@@ -10827,10 +11057,33 @@ export type Database = {
       cron_intervalo_minutos: { Args: { p_schedule: string }; Returns: number }
       cron_watchdog: { Args: Record<PropertyKey, never>; Returns: undefined }
       current_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
+      edge_sync_check_respostas: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      evento_inbox_processar: {
+        Args: { p_evento_id: string; p_processar?: string }
+        Returns: Json
+      }
       eventos_cron_valido: { Args: { p_token: string }; Returns: boolean }
       eventos_despachante_autorizado: {
         Args: { p_token: string }
         Returns: boolean
+      }
+      eventos_destino_ativar: {
+        Args: { p_ativo: boolean; p_nome: string }
+        Returns: boolean
+      }
+      eventos_destino_salvar: {
+        Args: {
+          p_ativo?: boolean
+          p_max_tentativas?: number
+          p_nome: string
+          p_segredo_env: string
+          p_tipos: string[]
+          p_url: string
+        }
+        Returns: string
       }
       eventos_finalizar: {
         Args: {
@@ -10852,17 +11105,30 @@ export type Database = {
         }
         Returns: string
       }
-      eventos_receber: {
-        Args: {
-          p_dados: Json
-          p_evento_id: string
-          p_ids: Json
-          p_ocorrido_em: string
-          p_origem: string
-          p_tipo: string
-        }
-        Returns: boolean
-      }
+      eventos_receber:
+        | {
+            Args: {
+              p_dados: Json
+              p_evento_id: string
+              p_ids: Json
+              p_ocorrido_em: string
+              p_origem: string
+              p_tipo: string
+            }
+            Returns: boolean
+          }
+        | {
+            Args: {
+              p_dados: Json
+              p_evento_id: string
+              p_ids: Json
+              p_ocorrido_em: string
+              p_origem: string
+              p_processar?: string
+              p_tipo: string
+            }
+            Returns: boolean
+          }
       eventos_reenfileirar: {
         Args: { p_destino?: string; p_evento_id: string }
         Returns: number
@@ -11029,6 +11295,16 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      homologar_fornecedor: {
+        Args: {
+          p_desfecho: string
+          p_fornecedor_id: string
+          p_observacao?: string
+          p_provisorio_expira_em?: string
+          p_provisorio_limite?: number
+        }
+        Returns: Json
       }
       hook_password_verification_attempt: {
         Args: { event: Json }

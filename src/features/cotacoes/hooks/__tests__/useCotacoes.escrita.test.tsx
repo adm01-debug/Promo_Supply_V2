@@ -23,6 +23,8 @@ const h = vi.hoisted(() => {
     operacoes: [] as { op: string; valores?: unknown }[],
         // Status devolvido pela releitura de solicitacoes feita apos a selecao.
         statusSolicitacao: 'aprovada' as string,
+    // Resposta da RPC transacional `selecionar_cotacao_vencedora`.
+    rpcSelecao: { data: 0, error: null } as { data: unknown; error: { message: string; code?: string } | null },
   };
   return {
     estado,
@@ -84,7 +86,13 @@ vi.mock('@/integrations/supabase/client', () => {
         estado.ultima = null;
         return cadeia();
       },
-      rpc: vi.fn(async () => ({ data: 'COT-0007', error: null })),
+      rpc: vi.fn(async (fn: string, args?: Record<string, unknown>) => {
+        if (fn === 'selecionar_cotacao_vencedora') {
+          estado.operacoes.push({ op: 'rpc', valores: { fn, ...args } });
+          return estado.rpcSelecao;
+        }
+        return { data: 'COT-0007', error: null };
+      }),
     },
   };
 });
@@ -113,6 +121,7 @@ describe('useCotacoes - escrita negada pelo RLS nao vira sucesso', () => {
     h.estado.ultima = null;
     h.estado.operacoes = [];
         h.estado.statusSolicitacao = 'aprovada';
+    h.estado.rpcSelecao = { data: 0, error: null };
   });
 
   it('updateCotacao com 0 linhas afetadas retorna false e nao anuncia sucesso', async () => {
@@ -164,6 +173,8 @@ describe('useCotacoes - escrita negada pelo RLS nao vira sucesso', () => {
   });
 
   it('selectCotacao recusada pelo RLS retorna false, nao anuncia vencedor e nao grava auditoria', async () => {
+    // A RPC levanta no_data_found (P0002) quando a RLS esconde a linha.
+    h.estado.rpcSelecao = { data: null, error: { message: 'Cotacao inexistente ou sem permissao', code: 'P0002' } };
     const { result } = renderHook(() => useCotacoes(), { wrapper });
     await waitFor(() => expect(result.current.cotacoes).toHaveLength(1));
 
@@ -188,12 +199,14 @@ describe('useCotacoes - escrita negada pelo RLS nao vira sucesso', () => {
     await act(async () => { ok = await result.current.selectCotacao('cot-1', 'melhor preco'); });
 
     expect(ok).toBe(false);
-    expect(h.estado.operacoes.filter((o) => o.op === 'update')).toHaveLength(0);
+    expect(h.estado.operacoes.filter((o) => o.op === 'update' || o.op === 'rpc')).toHaveLength(0);
     expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('expirada'));
     expect(h.audit.logApprove).not.toHaveBeenCalled();
   });
 
-  it('selectCotacao grava a vencedora com status aprovada e desmarca as outras da solicitacao', async () => {
+  it('selectCotacao grava a vencedora numa unica operacao de banco, sem o par desmarca-marca', async () => {
+    // Dois UPDATE soltos deixavam duas vencedoras na mesma solicitacao quando o
+    // primeiro falhava: a selecao agora e uma RPC transacional so.
     h.estado.afetadas = [{ id: 'cot-1' }];
     const { result } = renderHook(() => useCotacoes(), { wrapper });
     await waitFor(() => expect(result.current.cotacoes).toHaveLength(1));
@@ -202,10 +215,10 @@ describe('useCotacoes - escrita negada pelo RLS nao vira sucesso', () => {
     await act(async () => { ok = await result.current.selectCotacao('cot-1', 'melhor preco'); });
 
     expect(ok).toBe(true);
-    const gravacao = h.estado.operacoes[h.estado.operacoes.length - 1];
-    expect(gravacao.op).toBe('update');
-    expect(gravacao.valores).toMatchObject({
-      selecionada: true, status: 'aprovada', justificativa_selecao: 'melhor preco',
+    const escritas = h.estado.operacoes.filter((o) => o.op === 'update' || o.op === 'rpc');
+    expect(escritas).toHaveLength(1);
+    expect(escritas[0].valores).toMatchObject({
+      fn: 'selecionar_cotacao_vencedora', p_cotacao_id: 'cot-1', p_justificativa: 'melhor preco',
     });
     expect(h.audit.logApprove).toHaveBeenCalled();
     expect(h.toast.success).toHaveBeenCalledWith('Fornecedor selecionado!');
