@@ -2244,6 +2244,10 @@
       "sha256": "b1804bc14668b262d30b671ad169f0641826f7257093f5656f0849872ae4150b"
     },
     {
+      "arquivo": "20261230140000_integridade_pedido_itens_e_buckets.sql",
+      "sha256": "a4d87ef5215dfdc49f1972b008a49f1be642d97c351aa36f7409c6d5a5441551"
+    },
+    {
       "arquivo": "20261231093000_travas_privilegio_truncate_net_auditoria.sql",
       "sha256": "d36f8735077d1c60cc463e94217c2829ea71097c347cdc16f6f8797cbff94fb0"
     },
