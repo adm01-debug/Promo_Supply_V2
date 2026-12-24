@@ -2256,8 +2256,16 @@
       "sha256": "abd4282f3ac9cc054a643c1ec0d86927653a107b4efc36591bbc05968dcef4ce"
     },
     {
+      "arquivo": "20261231165000_destrava_tipo_de_retorno_dos_alerts.sql",
+      "sha256": "bd38a64ed3fb855e4b5e4a8e4647f5edfd9e5102a5ea1d859443698ae0b7ec85"
+    },
+    {
       "arquivo": "20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
       "sha256": "77bbf581b2358b026e8cb7db87d099dd8be4da4f3617cbfc25de58bbf3a4bf50"
+    },
+    {
+      "arquivo": "20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
+      "sha256": "24056f612ff78923331748d808a47387ea8c899277e4f73224dd7333f3ec263b"
     },
     {
       "arquivo": "20261231180000_promo_eventos_02001.sql",
