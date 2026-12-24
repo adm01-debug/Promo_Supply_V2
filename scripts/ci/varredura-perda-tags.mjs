@@ -86,21 +86,7 @@ function arquivosDaRef(sha) {
 // indice), mas o Windows/WSL as trata como a mesma. Um arquivo que a ref guarda
 // em `DOCS/x.md` e que hoje vive em `docs/x.md` NAO esta perdido — so mudou de
 // caixa. Sem isso, 38 arquivos de documentacao apareciam como ausentes.
-// Um arquivo citado por uma ref pode estar ausente da main por tres razoes muito
-// diferentes, e confundi-las gera alarme falso em massa:
-//   a) NUNCA esteve na main         -> trabalho a resgatar (o que importa);
-//   b) esteve e foi REMOVIDO com PR -> codigo orfao retirado de proposito;
-//   c) mudou so a caixa DOCS/docs   -> tratado em existeNaMain.
-// Sem separar (b), 408 refs citando `Atom.tsx` pareciam perda, quando a main o
-// apagou na #1256 por ser orfao que nenhuma linha alcançava.
-function situacaoNaMain(caminho) {
-  if (existeNaMain(caminho)) return 'presente';
-  const removido = git(
-    ['log', '--format=%h %s', '--diff-filter=D', '-1', MAIN, '--', caminho],
-    { permitirFalha: true },
-  );
-  return removido && removido.trim() ? { removido: removido.trim() } : 'nunca';
-}
+function existeNaMain(caminho) {
   if (git(['cat-file', '-e', `${MAIN}:${caminho}`], { permitirFalha: true }) !== null) return true;
   // Um replace so: encadear os dois desfaz o primeiro (docs/ volta a DOCS/).
   const alternado = caminho.startsWith('DOCS/')
@@ -112,6 +98,22 @@ function situacaoNaMain(caminho) {
     alternado !== null &&
     git(['cat-file', '-e', `${MAIN}:${alternado}`], { permitirFalha: true }) !== null
   );
+}
+
+// Um arquivo citado por uma ref pode estar ausente da main por tres razoes muito
+// diferentes, e confundi-las gera alarme falso em massa:
+//   a) NUNCA esteve na main         -> trabalho a resgatar (o que importa);
+//   b) esteve e foi REMOVIDO com PR -> codigo orfao retirado de proposito;
+//   c) mudou so a caixa DOCS/docs   -> tratado em existeNaMain.
+// Sem separar (b), 408 refs citando `Atom.tsx` pareciam perda, quando a main o
+// apagou na #1256 por ser orfao que nenhuma linha alcancava.
+function situacaoNaMain(caminho) {
+  if (existeNaMain(caminho)) return 'presente';
+  const removido = git(
+    ['log', '--format=%h %s', '--diff-filter=D', '-1', MAIN, '--', caminho],
+    { permitirFalha: true },
+  );
+  return removido && removido.trim() ? { removido: removido.trim() } : 'nunca';
 }
 
 const refs = listarRefs();
@@ -129,21 +131,32 @@ for (const ref of refs) {
 }
 
 // Um so teste por caminho distinto — 793 testes, nao um por ref.
-const ausentes = new Map();
+const classificados = new Map();
 for (const caminho of todosArquivos) {
-  if (!existeNaMain(caminho)) {
-    ausentes.set(
-      caminho,
-      porRef.filter((r) => r.arquivos.includes(caminho)).map((r) => r.nome),
-    );
+  const situacao = situacaoNaMain(caminho);
+  if (situacao !== 'presente') {
+    classificados.set(caminho, {
+      situacao,
+      refs: porRef.filter((r) => r.arquivos.includes(caminho)).map((r) => r.nome),
+    });
   }
 }
+
+const nuncaIncorporados = [...classificados.entries()].filter(([, v]) => v.situacao === 'nunca');
+const removidosDeProposito = [...classificados.entries()].filter(
+  ([, v]) => v.situacao !== 'nunca',
+);
 
 const resumo = {
   refs: refs.length,
   arquivosDistintos: todosArquivos.size,
-  existemNaMain: todosArquivos.size - ausentes.size,
-  ausentes: [...ausentes.entries()].map(([caminho, deRefs]) => ({ caminho, refs: deRefs })),
+  existemNaMain: todosArquivos.size - classificados.size,
+  removidosDeProposito: removidosDeProposito.map(([caminho, v]) => ({
+    caminho,
+    removidoEm: v.situacao.removido,
+    refs: v.refs,
+  })),
+  aResgatar: nuncaIncorporados.map(([caminho, v]) => ({ caminho, refs: v.refs })),
 };
 
 if (JSON_OUT) {
@@ -159,19 +172,33 @@ if (JSON_OUT) {
   linhas.push(`| Refs varridas | ${resumo.refs} |`);
   linhas.push(`| Arquivos distintos | ${resumo.arquivosDistintos} |`);
   linhas.push(`| Existem na main | ${resumo.existemNaMain} |`);
-  linhas.push(`| **Ausentes na main** | **${resumo.ausentes.length}** |`);
+  linhas.push(`| Removidos de proposito por PR | ${resumo.removidosDeProposito.length} |`);
+  linhas.push(`| **A resgatar (nunca na main)** | **${resumo.aResgatar.length}** |`);
   linhas.push('');
-  if (resumo.ausentes.length === 0) {
-    linhas.push('Nenhum trabalho perdido: todo arquivo citado por essas refs existe na main.');
+
+  if (resumo.aResgatar.length === 0) {
+    linhas.push('Nenhum trabalho perdido: todo arquivo citado por essas refs existe na main');
+    linhas.push('ou foi removido de la por uma PR explicita.');
   } else {
-    linhas.push('## Arquivos ausentes na main');
+    linhas.push('## A resgatar — nunca estiveram na main');
     linhas.push('');
-    linhas.push('Cada um precisa de veredito manual: incorporado, superado ou trabalho a resgatar.');
+    linhas.push('Estes precisam de veredito: implementar, superar ou descartar com prova.');
     linhas.push('');
-    linhas.push('| Arquivo | Vem de |');
+    linhas.push('| Arquivo | Refs |');
     linhas.push('| --- | --- |');
-    for (const { caminho, refs: de } of resumo.ausentes) {
-      linhas.push(`| \`${caminho}\` | ${de.length} ref(s) |`);
+    for (const { caminho, refs: de } of resumo.aResgatar) {
+      linhas.push(`| \`${caminho}\` | ${de.length} |`);
+    }
+  }
+
+  if (resumo.removidosDeProposito.length > 0) {
+    linhas.push('');
+    linhas.push('## Removidos de proposito (nao sao perda)');
+    linhas.push('');
+    linhas.push('| Arquivo | Removido em | Refs |');
+    linhas.push('| --- | --- | --- |');
+    for (const { caminho, removidoEm, refs: de } of resumo.removidosDeProposito) {
+      linhas.push(`| \`${caminho}\` | ${removidoEm} | ${de.length} |`);
     }
   }
   process.stdout.write(`${linhas.join('\n')}\n`);
