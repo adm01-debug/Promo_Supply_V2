@@ -82,8 +82,22 @@ function arquivosDaRef(sha) {
     .filter(Boolean);
 }
 
+// A main tem `DOCS/` E `docs/` como pastas distintas no git (case-sensitive no
+// indice), mas o Windows/WSL as trata como a mesma. Um arquivo que a ref guarda
+// em `DOCS/x.md` e que hoje vive em `docs/x.md` NAO esta perdido — so mudou de
+// caixa. Sem isso, 38 arquivos de documentacao apareciam como ausentes.
 function existeNaMain(caminho) {
-  return git(['cat-file', '-e', `${MAIN}:${caminho}`], { permitirFalha: true }) !== null;
+  if (git(['cat-file', '-e', `${MAIN}:${caminho}`], { permitirFalha: true }) !== null) return true;
+  // Um replace so: encadear os dois desfaz o primeiro (docs/ volta a DOCS/).
+  const alternado = caminho.startsWith('DOCS/')
+    ? `docs/${caminho.slice(5)}`
+    : caminho.startsWith('docs/')
+      ? `DOCS/${caminho.slice(5)}`
+      : null;
+  return (
+    alternado !== null &&
+    git(['cat-file', '-e', `${MAIN}:${alternado}`], { permitirFalha: true }) !== null
+  );
 }
 
 const refs = listarRefs();
