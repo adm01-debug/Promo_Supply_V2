@@ -2208,10 +2208,6 @@
       "sha256": "c792f05ea55ed3722710f11d243ab91a52dd9aa2359379793cb14771019f5661"
     },
     {
-      "arquivo": "20261223130000_indice_cron_job_run_details_start_time.sql",
-      "sha256": "0d6612eb3123b1beecb00abb5f3729c035701150c3d447a512f05d3ef2419db7"
-    },
-    {
       "arquivo": "20261223140000_health_scans_fecham_alerta_quando_voltam_a_passar.sql",
       "sha256": "3b4ee001b838be64e043bf67e87f2cc5ba16256ccfb3e9872235eccb69ea2136"
     },
@@ -2244,8 +2240,12 @@
       "sha256": "4bd1a550d663f992ec1732aad0c08852afd8c2920d9a8ad5a043b44413fcd9bf"
     },
     {
-      "arquivo": "20261230140000_integridade_pedido_itens_e_buckets.sql",
+      "arquivo": "20261230130000_integridade_pedido_itens_e_buckets.sql",
       "sha256": "a4d87ef5215dfdc49f1972b008a49f1be642d97c351aa36f7409c6d5a5441551"
+    },
+    {
+      "arquivo": "20261231093000_travas_privilegio_truncate_net_auditoria.sql",
+      "sha256": "d36f8735077d1c60cc463e94217c2829ea71097c347cdc16f6f8797cbff94fb0"
     },
     {
       "arquivo": "20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
@@ -2256,8 +2256,16 @@
       "sha256": "b781a4ecff5f0998d6f76553ceeb642a00c8cbbb0af5b74319b3868e6d186a64"
     },
     {
+      "arquivo": "20261231160000_rb020_homologacao_checklist.sql",
+      "sha256": "abd4282f3ac9cc054a643c1ec0d86927653a107b4efc36591bbc05968dcef4ce"
+    },
+    {
       "arquivo": "20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
       "sha256": "77bbf581b2358b026e8cb7db87d099dd8be4da4f3617cbfc25de58bbf3a4bf50"
+    },
+    {
+      "arquivo": "20261231180000_promo_eventos_02001.sql",
+      "sha256": "c935886833b2478ac173c722359261e8e8123abce8d67ffb47a8b0b2895e12fb"
     }
   ]
 }

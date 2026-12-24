@@ -48,6 +48,9 @@
   // scripts/check-promo-tarefas.mjs): os testes de la sao do repo origem e
   // nao compilam aqui. A integracao e tipada pelos arquivos de src que usam o kit.
   "exclude": [
-    "src/vendor/**/__tests__/**"
+    "src/vendor/**/__tests__/**",
+    // Desde o kit 0.19.33 ha teste do kit fora de __tests__ (exemplo/TarefasExemplo.test.tsx).
+    "src/vendor/**/*.test.ts",
+    "src/vendor/**/*.test.tsx"
   ]
 }
