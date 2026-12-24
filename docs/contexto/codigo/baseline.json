@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5b25abeeb60f81e5ebca6e69c60358965801bda3",
+  "commit": "6474faf341b383a2b6902ed27ab067afca755af9",
   "branch": "main",
-  "data_commit": "2026-12-24T12:21:23-03:00",
+  "data_commit": "2026-12-24T12:22:00-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "6474faf",
+    "data": "2026-12-24",
+    "assunto": "chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)"
+   },
+   {
+    "sha": "d6d5e14",
+    "data": "2026-12-24",
+    "assunto": "feat(compras): checklist de homologacao de fornecedor (RB-020 do Bitrix) (#1379)"
+   },
    {
     "sha": "5b25abe",
     "data": "2026-12-24",
@@ -121,31 +131,21 @@
     "sha": "b3e41c2",
     "data": "2026-12-22",
     "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1342)"
-   },
-   {
-    "sha": "4b37424",
-    "data": "2026-12-22",
-    "assunto": "fix(eventos): inbox processa o evento -- tratador de 4 args (kit 0.19.31) (#1344)"
-   },
-   {
-    "sha": "544bac5",
-    "data": "2026-12-22",
-    "assunto": "feat(cotacao): cotacao comercial e de gravacao (RB-040) (#1327)"
    }
   ],
-  "arquivos_mudados_7d": 435,
+  "arquivos_mudados_7d": 446,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 284
+    "mudancas": 285
    },
    {
     "pasta": "src/vendor/promo-tarefas",
-    "mudancas": 199
+    "mudancas": 207
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 109
+    "mudancas": 111
    },
    {
     "pasta": "src/pages/admin",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 16
+    "mudancas": 18
    },
    {
     "arquivo": "bun.lock",
@@ -270,6 +270,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/eventos-inbox/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/tests/spot/spotApi.test.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2519,
-  "arquivos_codigo": 1519,
-  "linhas_codigo": 281456,
+  "arquivos_total": 2526,
+  "arquivos_codigo": 1523,
+  "linhas_codigo": 282296,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 52,
   "modulos": 94,
-  "componentes": 378,
-  "hooks": 115,
+  "componentes": 379,
+  "hooks": 116,
   "edge_functions": 50,
-  "tabelas": 181,
-  "migrations": 563,
+  "tabelas": 183,
+  "migrations": 565,
   "cron_jobs": 98,
-  "testes": 709,
+  "testes": 710,
   "workflows": 21,
   "scripts": 60,
   "docs_md": 123
@@ -439,16 +439,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 393,
-   "linhas": 68028
+   "arquivos": 394,
+   "linhas": 68311
   },
   "src/features": {
    "arquivos": 131,
    "linhas": 17085
   },
   "src/hooks": {
-   "arquivos": 164,
-   "linhas": 26578
+   "arquivos": 165,
+   "linhas": 26725
   },
   "src/i18n": {
    "arquivos": 3,
@@ -456,7 +456,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 12516
+   "linhas": 12645
   },
   "src/lib": {
    "arquivos": 110,
@@ -467,8 +467,8 @@
    "linhas": 62
   },
   "src/pages": {
-   "arquivos": 351,
-   "linhas": 69619
+   "arquivos": 353,
+   "linhas": 69833
   },
   "src/routes": {
    "arquivos": 2,
@@ -500,7 +500,7 @@
   },
   "supabase/functions": {
    "arquivos": 212,
-   "linhas": 36409
+   "linhas": 36476
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -566,7 +566,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 12370
+   "linhas": 12499
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -621,12 +621,12 @@
    "linhas": 846
   },
   {
-   "arquivo": "src/pages/admin/WorkflowAdmin.tsx",
-   "linhas": 833
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "linhas": 840
   },
   {
-   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "linhas": 828
+   "arquivo": "src/pages/admin/WorkflowAdmin.tsx",
+   "linhas": 833
   },
   {
    "arquivo": "supabase/functions/dependency-health/index.ts",

@@ -540,6 +540,19 @@
    "src/lib/dateUtils.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/compras/HomologacaoFornecedor.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/progress.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/useHomologacaoFornecedor.ts",
+   "src/pages/qualificacao/homologacao.ts"
+  ],
   "src/components/compras/IAAdvisor.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx"
@@ -2464,6 +2477,12 @@
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts"
   ],
+  "src/hooks/useHomologacaoFornecedor.ts": [
+   "src/features/auth/index.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/feedbackToast.ts",
+   "src/pages/qualificacao/homologacao.ts"
+  ],
   "src/hooks/useImageCompression.ts": [
    "src/lib/imageCompression.ts"
   ],
@@ -4158,6 +4177,7 @@
   "src/pages/qualificacao/QualificacaoFornecedores.tsx": [
    "src/components/compras/EditarRequisitoQualificacao.tsx",
    "src/components/compras/EnviarDocumentoQualificacao.tsx",
+   "src/components/compras/HomologacaoFornecedor.tsx",
    "src/components/compras/QualificationHistoryTimeline.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4742,6 +4762,7 @@
   ],
   "supabase/functions/eventos-inbox/index.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
    "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
    "supabase/functions/eventos-inbox/prazoIniciado.ts",

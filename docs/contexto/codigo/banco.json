@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 563,
+ "migrations": 565,
  "seeds": [],
  "avisos": [
-  "97 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "98 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -159,6 +159,8 @@
  "views": [
   "evento_fila_motivos",
   "evento_fila_saude",
+  "evento_rota_entrada",
+  "evento_rota_saude",
   "mv_dashboard_kpis",
   "prazo_aceite_por_fornecedor",
   "supplier_compliance_summary",
@@ -258,9 +260,11 @@
   "eventos_reprocessar_entrada",
   "eventos_republicar_sem_destino",
   "eventos_reservar_lote",
+  "eventos_rota_testar",
   "eventos_segredo_destino",
   "expirar_solicitacoes_assinatura",
   "fechar_ocorrencia_fornecedor",
+  "fill_tenant_id_from_fornecedor_homologacao",
   "fill_tenant_id_from_profile",
   "fill_tenant_id_from_supplier",
   "find_approval_rule",
@@ -297,6 +301,7 @@
   "handle_new_user",
   "handle_pedido_budget_realization",
   "has_role",
+  "homologar_fornecedor",
   "hook_password_verification_attempt",
   "is_account_locked",
   "is_ip_blocked",
@@ -801,6 +806,20 @@
    "evento": "update",
    "tabela": "fiscal_events",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_fill_tenant_id_from_fornecedor_homologacao",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "fornecedor_homologacao",
+   "funcao": "fill_tenant_id_from_fornecedor_homologacao"
+  },
+  {
+   "nome": "trg_fill_tenant_id_from_fornecedor_homologacao_checklist",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "fornecedor_homologacao_checklist",
+   "funcao": "fill_tenant_id_from_fornecedor_homologacao"
   },
   {
    "nome": "trg_auto_block_low_score",
@@ -10455,6 +10474,290 @@
    "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "fornecedor_homologacao": {
+   "colunas": {
+    "aprovado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "aprovado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "desfecho": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fornecedor_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "fornecedores"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "observacao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "provisorio_expira_em": {
+     "tipo": "date",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "provisorio_limite": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tenants"
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "fornecedor_homologacao_aprovador",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "fornecedor_homologacao_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tenant_isolation_fornecedor_homologacao",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_fornecedor_homologacao_tenant",
+     "colunas": "tenant_id, desfecho",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "fornecedor_id->fornecedores",
+    "tenant_id->tenants"
+   ],
+   "criada_em": "20261231160000_rb020_homologacao_checklist.sql",
+   "colunas_types": {
+    "aprovado_em": "string | null",
+    "aprovado_por": "string | null",
+    "created_at": "string",
+    "desfecho": "string",
+    "fornecedor_id": "string",
+    "id": "string",
+    "observacao": "string | null",
+    "provisorio_expira_em": "string | null",
+    "provisorio_limite": "number | null",
+    "tenant_id": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_fill_tenant_id_from_fornecedor_homologacao"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "fornecedor_homologacao_checklist": {
+   "colunas": {
+    "conferido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "conferido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "evidencia": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fornecedor_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "fornecedores"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "item": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "observacao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "processos": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resultado": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'pendente'",
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tenants"
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "fornecedor_homologacao_checklist_compras",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "fornecedor_homologacao_checklist_leitura",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tenant_isolation_fornecedor_homologacao_checklist",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_fornecedor_homologacao_checklist_fornecedor",
+     "colunas": "fornecedor_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "fornecedor_id->fornecedores",
+    "tenant_id->tenants"
+   ],
+   "criada_em": "20261231160000_rb020_homologacao_checklist.sql",
+   "colunas_types": {
+    "conferido_em": "string | null",
+    "conferido_por": "string | null",
+    "created_at": "string",
+    "evidencia": "string | null",
+    "fornecedor_id": "string",
+    "id": "string",
+    "item": "string",
+    "observacao": "string | null",
+    "processos": "Json | null",
+    "resultado": "string",
+    "tenant_id": "string",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [
+    "trg_fill_tenant_id_from_fornecedor_homologacao_checklist"
+   ],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -28091,6 +28394,11 @@
    "nome": "has_role",
    "definida": true,
    "usada_em": 8
+  },
+  {
+   "nome": "homologar_fornecedor",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "is_account_locked",

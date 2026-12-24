@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 115,
+ "total": 116,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -290,7 +290,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 119,
+   "usado_por": 120,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -1692,6 +1692,34 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/features/layout/components/GuidedBuyingAssistant.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useHomologacaoFornecedor.ts",
+   "hooks_exportados": [
+    "useHomologacaoFornecedor"
+   ],
+   "linhas": 147,
+   "dominio": "hooks",
+   "tabelas": [
+    "fornecedor_homologacao",
+    "fornecedor_homologacao_checklist"
+   ],
+   "rpcs": [
+    "homologar_fornecedor"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/compras/HomologacaoFornecedor.tsx"
    ],
    "coberto_por_testes": 0
   },

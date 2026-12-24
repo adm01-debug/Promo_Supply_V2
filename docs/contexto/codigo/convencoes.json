@@ -8,12 +8,12 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (229)",
+   "src/components (230)",
    "src/pages (113)",
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (80)",
+   "src/hooks (81)",
    "src/features (17)",
    "src/components (9)"
   ],
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (513)",
+   "co-localizado (__tests__) (514)",
    "outro (73)",
    "co-localizado (*.test) (68)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (378)"
+  ".tsx (379)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)",
+   "feat(compras): checklist de homologacao de fornecedor (RB-020 do Bitrix) (#1379)",
    "chore(ci): teste diario de vida do barramento do kit promo-eventos (#1372)",
    "security(db): fecha TRUNCATE sem RLS, pg_net exposto e auditoria adulteravel (#1378)",
-   "docs(estado): corrige 'SEM CHAMADOR' em 6 edges que tem chamador real (#1375)",
-   "fix(seguranca): fecha espelho exposto, guarda de admin nos alertas e verificador de ACL (#1366)",
-   "fix(db): restaura o EXECUTE de ci_snapshot nos _invoke_* que os crons usam (#1361)"
+   "docs(estado): corrige 'SEM CHAMADOR' em 6 edges que tem chamador real (#1375)"
   ]
  },
  "pr_template": null,

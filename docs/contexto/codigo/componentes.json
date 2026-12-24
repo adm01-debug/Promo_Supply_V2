@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 378,
+ "total": 379,
  "orfaos": 4,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -1175,6 +1175,22 @@
    "tabelas": [
     "pedidos"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/compras/HomologacaoFornecedor.tsx",
+   "exports": [
+    "HomologacaoFornecedor"
+   ],
+   "export_default": "HomologacaoFornecedor",
+   "linhas": 283,
+   "dominio": "components/compras",
+   "hooks_locais": [
+    "useHomologacaoFornecedor"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -3010,7 +3026,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 211,
+   "usado_por": 212,
    "orfao": false
   },
   {
@@ -3045,7 +3061,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 215,
+   "usado_por": 216,
    "orfao": false
   },
   {
@@ -3079,7 +3095,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 196,
+   "usado_por": 197,
    "orfao": false
   },
   {
@@ -3197,7 +3213,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 82,
+   "usado_por": 83,
    "orfao": false
   },
   {
@@ -3446,7 +3462,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 102,
+   "usado_por": 103,
    "orfao": false
   },
   {
@@ -3474,7 +3490,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 78,
+   "usado_por": 79,
    "orfao": false
   },
   {
@@ -3537,7 +3553,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "orfao": false
   },
   {
@@ -3575,7 +3591,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 73,
+   "usado_por": 74,
    "orfao": false
   },
   {
@@ -3802,7 +3818,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 38,
+   "usado_por": 39,
    "orfao": false
   },
   {
@@ -6085,7 +6101,7 @@
     "QualificacaoFornecedores"
    ],
    "export_default": "QualificacaoFornecedores",
-   "linhas": 670,
+   "linhas": 681,
    "dominio": "pages/qualificacao",
    "hooks_locais": [
     "useAuth",

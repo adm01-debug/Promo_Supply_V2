@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "5b25abeeb60f81e5ebca6e69c60358965801bda3",
+  "sha": "6474faf341b383a2b6902ed27ab067afca755af9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 16:00 UTC",
-  "files_total": 2520,
-  "code_files": 2290,
-  "code_lines": 378285,
+  "generated_at": "2026-12-24 16:22 UTC",
+  "files_total": 2527,
+  "code_files": 2297,
+  "code_lines": 380676,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "732f8e9295cbee4d",
+ "facts_hash": "2d57a669c33c5300",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,9 +326,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 770,
-   ".ts": 769,
-   ".tsx": 659,
+   ".sql": 773,
+   ".ts": 772,
+   ".tsx": 660,
    ".mjs": 84,
    ".py": 5,
    ".js": 3
@@ -18548,6 +18548,183 @@
     "comment": "",
     "origin": "types.ts"
    },
+   "fornecedor_homologacao": {
+    "columns": [
+     {
+      "name": "aprovado_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "aprovado_por",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "desfecho",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "fornecedor_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "observacao",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "provisorio_expira_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "provisorio_limite",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tenant_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "fornecedor_homologacao_checklist": {
+    "columns": [
+     {
+      "name": "conferido_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "conferido_por",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "evidencia",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "fornecedor_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "item",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "observacao",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "processos",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "resultado",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tenant_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "geo_access_logs": {
     "columns": [
      {
@@ -26667,7 +26844,7 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_novo boolean; begin insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb)) on conflict (evento_id) do nothing; v_novo := found; if v_novo then begin perform public.evento_inbox_processar(p_evento_id, p_processar); exception when others then null; end; end if; return v_novo; end;",
+    "body": "declare v_novo boolean; begin if p_tipo = 'kit.rota.teste' then insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados, processado_em) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb), now()) on conflict (evento_id) do nothing; return found; end if; insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb)) on conflict (evento_id) do nothing; v_novo := found; if v_novo then begin perform public.evento_inbox_processar(p_evento_id, p_processar); exception when othe …",
     "raises": [],
     "tables": [
      "evento_inbox"
@@ -28073,6 +28250,25 @@
      "unnest"
     ]
    },
+   "eventos_rota_testar": {
+    "args": "p_origem text, p_destino text default null",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare d record; v_origem text := nullif(btrim(coalesce(p_origem, '')), ''); v_id uuid; v_ret jsonb := '[]'::jsonb; begin if v_origem is null then raise exception 'origem_obrigatoria' using errcode = '22023'; end if; if p_destino is not null and not exists (select 1 from public.evento_destinos x where x.nome = p_destino) then raise exception 'destino_inexistente: %', p_destino using errcode = '22023'; end if; for d in select x.nome, x.ativo from public.evento_destinos x where p_destino is null or x.nome = p_destino order by x.nome loop if not d.ativo then v_ret := v_ret || jsonb_build_object('destino', d.nome, 'resultado', 'desligado'); continue; end if; v_id := null; select o.evento_id int …",
+    "raises": [
+     "origem_obrigatoria",
+     "destino_inexistente: %"
+    ],
+    "tables": [
+     "evento_destinos",
+     "outbox",
+     "outbox_entregas",
+     "v_id"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -29311,6 +29507,17 @@
     "tables": []
    },
    "fechar_ocorrencia_fornecedor": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "homologar_fornecedor": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -33673,6 +33880,62 @@
     "src": "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql"
    },
    {
+    "name": "outbox_tipo_idx",
+    "table": "outbox",
+    "columns": "tipo, ocorrido_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "name": "outbox_tipo_chave_idx",
+    "table": "outbox",
+    "columns": "tipo, chave_unica",
+    "unique": true,
+    "where": "where chave_unica is not null",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "name": "outbox_entregas_vez_idx",
+    "table": "outbox_entregas",
+    "columns": "proxima_tentativa_em",
+    "unique": false,
+    "where": "where status in ('pendente', 'enviando', 'erro')",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "name": "outbox_entregas_destino_idx",
+    "table": "outbox_entregas",
+    "columns": "destino",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "name": "evento_publicacao_falha_vez_idx",
+    "table": "evento_publicacao_falha",
+    "columns": "criado_em desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "name": "evento_inbox_erros_abertos_idx",
+    "table": "evento_inbox_erros",
+    "columns": "ultimo_em desc",
+    "unique": false,
+    "where": "where resolvido_em is null",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "name": "evento_publicacao_falha_aberta_idx",
+    "table": "evento_publicacao_falha",
+    "columns": "tipo, id",
+    "unique": false,
+    "where": "where republicado_em is null",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -34908,6 +35171,14 @@
     "body": "select 'sem_destino'::text as motivo, null::text as destino, count(*)::bigint as quantidade, min(f.criado_em) as mais_antiga from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null group by 1 union all select 'entrega_morta', e.destino, count(*), min(e.proxima_tentativa_em) from public.outbox_entregas e where e.status = 'morto' group by e.destino union all select 'entrega_com_erro', e.destino, count(*), min(e.proxima_tentativa_em) from public.outbox_entregas e where e.status = 'erro' group by e.destino union all select 'inbox_com_erro', null, count(*), …",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
+   "evento_rota_saude": {
+    "body": "select d.nome as destino, d.ativo, case when not d.ativo then 'desligado' when t.status is null then 'sem_teste' when t.status = 'entregue' then 'ok' when t.status in ('pendente', 'enviando') and t.ultimo_erro is null then 'aguardando' else 'falhando' end as situacao, t.pedido_em as ultimo_teste_em, t.status as ultimo_teste_status, t.entregue_em as ultimo_teste_entregue_em, t.ultimo_erro as ultimo_teste_erro, r.ultima_entrega_real_em from public.evento_destinos d left join lateral ( select o.ocorrido_em as pedido_em, e.status, e.entregue_em, e.ultimo_erro from public.outbox_entregas e join pub …",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   "evento_rota_entrada": {
+    "body": "select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
    "vw_chaves_sem_dono": {
     "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
     "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
@@ -35490,7 +35761,9 @@
    "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
    "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
    "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
+   "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql",
    "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+   "supabase/migrations/20261231180000_promo_eventos_02001.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -35626,6 +35899,7 @@
    "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
    "supabase/rollbacks/20261229120000_revert_rb040_cotacao_comercial_gravacao.sql",
    "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
+   "supabase/rollbacks/20261231160000_revert_rb020_homologacao_checklist.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -44087,6 +44361,54 @@
     "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "fornecedor_homologacao_checklist",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "fornecedor_homologacao",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "fornecedor_homologacao_checklist",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "fornecedor_homologacao",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "homologar_fornecedor",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "homologar_fornecedor",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "criar_funcao_trava_acl",
@@ -44117,6 +44439,326 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_ao_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "contratos_produzidos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
    },
    {
     "kind": "revoke",
@@ -44450,6 +45092,54 @@
     "kind": "grant",
     "privs": "select",
     "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_entrada",
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -46793,6 +47483,16 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    {
+    "function": "eventos_rota_testar",
+    "msg": "origem_obrigatoria",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "function": "eventos_rota_testar",
+    "msg": "destino_inexistente: %",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
     "function": "tarefas_prazo_horas_uteis",
     "msg": "prazo_horas_uteis_longe_demais: % horas",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -47506,6 +48206,8 @@
    "column:cotacoes.tipo": "RB-040: material | comercial | servico_gravacao",
    "column:cotacoes.descricao_item": "RB-040: produto fora do catalogo (comercial) ou peca gravada (servico_gravacao)",
    "column:cotacoes.tecnica_gravacao": "RB-040: tecnica da gravadora; agrupa o historico por gravacao",
+   "table:fornecedor_homologacao_checklist": "RB-020: um item do checklist de homologacao de fornecedor (Receita, Escavador, financeiro, Street View, Google, Reclame Aqui, visita) com resultado e evidencia.",
+   "table:fornecedor_homologacao": "RB-020: desfecho da homologacao do fornecedor (homologado, nao homologado ou provisorio RN-22), com aprovador e validade.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
   },
@@ -50468,7 +51170,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 433,
+  "components_count": 434,
   "hooks": [
    {
     "name": "useContacts",
@@ -50773,6 +51475,10 @@
    {
     "name": "useGuidedBuying",
     "file": "src/hooks/useGuidedBuying.ts"
+   },
+   {
+    "name": "useHomologacaoFornecedor",
+    "file": "src/hooks/useHomologacaoFornecedor.ts"
    },
    {
     "name": "useImageCompression",
@@ -51745,8 +52451,8 @@
   },
   {
    "module": "src/components",
-   "files": 393,
-   "lines": 68028,
+   "files": 394,
+   "lines": 68311,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -51947,6 +52653,7 @@
     "src/components/compras/FiltrosAvancados.tsx",
     "src/components/compras/FornecedorModal.tsx",
     "src/components/compras/HistoricoComprasModal.tsx",
+    "src/components/compras/HomologacaoFornecedor.tsx",
     "src/components/compras/IAAdvisor.tsx",
     "src/components/compras/KPITargetsConfig.tsx",
     "src/components/compras/KanbanBoard.tsx",
@@ -51963,8 +52670,7 @@
     "src/components/compras/PriceComparator.tsx",
     "src/components/compras/PriceHistoryModal.tsx",
     "src/components/compras/ProductSupplierManager.tsx",
-    "src/components/compras/ProductionRoutingEngine.tsx",
-    "src/components/compras/ProdutoPersonalizacoes.tsx"
+    "src/components/compras/ProductionRoutingEngine.tsx"
    ]
   },
   {
@@ -52457,8 +53163,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 164,
-   "lines": 26578,
+   "files": 165,
+   "lines": 26725,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -52486,6 +53192,8 @@
     "estoque",
     "estoque_movimentacoes",
     "fornecedor_categorias",
+    "fornecedor_homologacao",
+    "fornecedor_homologacao_checklist",
     "fornecedores",
     "geo_settings",
     "ip_whitelist",
@@ -52655,6 +53363,7 @@
     "src/hooks/useGeoRestriction.ts",
     "src/hooks/useGlobalUndo.ts",
     "src/hooks/useGuidedBuying.ts",
+    "src/hooks/useHomologacaoFornecedor.ts",
     "src/hooks/useImageCompression.ts",
     "src/hooks/useKeyboardShortcuts.ts",
     "src/hooks/useLiberarColeta.ts",
@@ -52691,8 +53400,7 @@
     "src/hooks/useSourcingWorkflow.ts",
     "src/hooks/useSpotIntegration.ts",
     "src/hooks/useSupplierQualification.ts",
-    "src/hooks/useSupplierSlaConfig.ts",
-    "src/hooks/useTourPreferences.ts"
+    "src/hooks/useSupplierSlaConfig.ts"
    ]
   },
   {
@@ -52724,7 +53432,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 12516,
+   "lines": 12645,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -52915,8 +53623,8 @@
   },
   {
    "module": "src/pages",
-   "files": 351,
-   "lines": 69619,
+   "files": 353,
+   "lines": 69833,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -53351,7 +54059,7 @@
   {
    "module": "supabase/functions",
    "files": 212,
-   "lines": 36409,
+   "lines": 36476,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -53547,8 +54255,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 563,
-   "lines": 73613,
+   "files": 565,
+   "lines": 75012,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -53640,7 +54348,7 @@
   {
    "module": "supabase/promo-tarefas",
    "files": 4,
-   "lines": 5894,
+   "lines": 6038,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -53655,8 +54363,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 131,
-   "lines": 9833,
+   "files": 132,
+   "lines": 9841,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -54531,6 +55239,19 @@
     ],
     "delete": [
      "src/hooks/useFornecedorCategorias.ts"
+    ]
+   },
+   "fornecedor_homologacao": {
+    "select": [
+     "src/hooks/useHomologacaoFornecedor.ts"
+    ]
+   },
+   "fornecedor_homologacao_checklist": {
+    "select": [
+     "src/hooks/useHomologacaoFornecedor.ts"
+    ],
+    "upsert": [
+     "src/hooks/useHomologacaoFornecedor.ts"
     ]
    },
    "fornecedores": {
@@ -56190,6 +56911,9 @@
     "fornecedor_id",
     "id"
    ],
+   "fornecedor_homologacao_checklist": [
+    "id"
+   ],
    "fornecedores": [
     "api_endpoint",
     "avaliacao",
@@ -57594,6 +58318,9 @@
     "supabase/functions/health-dashboard/index.ts",
     "supabase/functions/migrate-storage-paths/index.ts",
     "supabase/functions/punchout-encrypt/index.ts"
+   ],
+   "homologar_fornecedor": [
+    "src/hooks/useHomologacaoFornecedor.ts"
    ],
    "is_account_locked": [
     "src/hooks/useAccountLockout.ts",
@@ -59438,6 +60165,16 @@
     "values": "'application/pdf', 'image/png', 'image/jpeg', 'image/webp',"
    },
    {
+    "file": "src/pages/qualificacao/homologacao.ts",
+    "name": "ResultadoItem",
+    "values": "pendente | aprovado | reprovado | nao_se_aplica"
+   },
+   {
+    "file": "src/pages/qualificacao/homologacao.ts",
+    "name": "Desfecho",
+    "values": "homologado | nao_homologado | provisorio"
+   },
+   {
     "file": "src/pages/recebimento/recebimentoChecklist.ts",
     "name": "CriterioChecklist",
     "values": "quantity_score | packaging_score | conformity_score | documentation_score"
@@ -61112,6 +61849,22 @@
    {
     "file": "src/hooks/useGuidedBuying.ts",
     "msg": "Resposta inválida do assistente"
+   },
+   {
+    "file": "src/hooks/useHomologacaoFornecedor.ts",
+    "msg": "Erro ao gravar o checklist: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useHomologacaoFornecedor.ts",
+    "msg": "Erro ao homologar: ${e.message}"
+   },
+   {
+    "file": "src/hooks/useHomologacaoFornecedor.ts",
+    "msg": "Sem permissao para conferir o checklist"
+   },
+   {
+    "file": "src/hooks/useHomologacaoFornecedor.ts",
+    "msg": "Sessao expirada"
    },
    {
     "file": "src/hooks/useLiberarColeta.ts",
@@ -63364,6 +64117,14 @@
     "value": "coordinator"
    },
    {
+    "file": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql",
+    "value": "coordinator"
+   },
+   {
     "file": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
     "value": "admin"
    },
@@ -64068,6 +64829,10 @@
    {
     "file": "src/hooks/useFornecedores.ts",
     "text": "CNPJ validation helper"
+   },
+   {
+    "file": "src/hooks/useHomologacaoFornecedor.ts",
+    "text": "o papel nao pode escrever, por isso todo update confere `.select('id')`."
    },
    {
     "file": "src/hooks/useLicitacoes.ts",
@@ -64830,6 +65595,10 @@
     "text": "Minimo do motivo da recusa; mesma faixa usada no bloqueio de fornecedor. */"
    },
    {
+    "file": "src/pages/qualificacao/homologacao.ts",
+    "text": "o limite da RN-22 -- acima disso nao passa."
+   },
+   {
     "file": "src/pages/qualificacao/requisitoQualificacao.ts",
     "text": "* O banco nao tem CHECK de peso nem de nome, entao a validacao de peso >= 1 e"
    },
@@ -65350,6 +66119,10 @@
     "text": "aparece na env desta funcao. A RPC confere o token apenas contra"
    },
    {
+    "file": "supabase/functions/eventos-inbox/index.ts",
+    "text": "de negócio: `eventos_receber` grava na `evento_inbox` já processado e nada mais acontece."
+   },
+   {
     "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
     "text": "* Regra de negocio: RN-34 — enquanto houver ocorrencia de fornecedor aberta na OC, a parcela do"
    },
@@ -65384,6 +66157,10 @@
    {
     "file": "supabase/functions/eventos-inbox/roteador.ts",
     "text": "(`/functions/v1/eventos-inbox`), e cada tipo tem seu proprio efeito de negocio. Antes so"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/roteador_test.ts",
+    "text": "entrada pelo recebedor padrao do kit, sem passar por handler de negocio."
    },
    {
     "file": "supabase/functions/eventos-inbox/triagemOk.ts",
@@ -73847,6 +74624,71 @@
     "rule": "obrigatório"
    },
    {
+    "table": "fornecedor_homologacao",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao",
+    "column": "desfecho",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao",
+    "column": "fornecedor_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao",
+    "column": "tenant_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao",
+    "column": "updated_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao_checklist",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao_checklist",
+    "column": "fornecedor_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao_checklist",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao_checklist",
+    "column": "item",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao_checklist",
+    "column": "resultado",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao_checklist",
+    "column": "tenant_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "fornecedor_homologacao_checklist",
+    "column": "updated_at",
+    "rule": "obrigatório"
+   },
+   {
     "table": "geo_access_logs",
     "column": "blocked",
     "rule": "obrigatório"
@@ -74802,6 +75644,16 @@
     "file": "src/pages/qualificacao/documentoQualificacao.ts",
     "name": "MOTIVO_RECUSA_MAXIMO",
     "value": "500"
+   },
+   {
+    "file": "src/pages/qualificacao/homologacao.ts",
+    "name": "PROVISORIO_LIMITE",
+    "value": "5000"
+   },
+   {
+    "file": "src/pages/qualificacao/homologacao.ts",
+    "name": "PROVISORIO_DIAS",
+    "value": "15"
    },
    {
     "file": "src/pages/qualificacao/requisitoQualificacao.ts",
@@ -83811,6 +84663,12 @@
     "body": ""
    },
    {
+    "file": "src/hooks/useHomologacaoFornecedor.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "queryClient.invalidateQueries({ queryKey: ['homologacao-checklist'] }); queryClient.invalidateQueries({ queryKey: ['homologacao-fornecedor'] });"
+   },
+   {
     "file": "src/hooks/usePagamentos.ts",
     "name": "canTransition",
     "params": "from: string, to: string",
@@ -84277,6 +85135,12 @@
     "name": "invalidarItens",
     "params": "",
     "body": "queryClient.invalidateQueries({ queryKey: ['pedido-itens-extended', pedido?.id] }); queryClient.invalidateQueries({ queryKey: ['dashboard-solicitacoes'] }); queryClient.invalidateQueries({ queryKey: ['dashboard-pedidos'] });"
+   },
+   {
+    "file": "src/pages/qualificacao/homologacao.ts",
+    "name": "podeHomologar",
+    "params": "linhas: LinhaChecklist[]",
+    "body": "return desfechoPermitido(linhas) === 'homologado';"
    },
    {
     "file": "src/pages/recebimento/entradaEstoque.ts",
@@ -85843,6 +86707,14 @@
    {
     "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
     "line": "interval '1 day'"
+   },
+   {
+    "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+    "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
+   },
+   {
+    "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+    "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -106877,6 +107749,42 @@
     "name": "requisito so com tipo inexistente tambem avisa que nao vale para ninguem"
    },
    {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "RB-020 checklist de homologacao"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "checklist incompleto nao deixa aprovar"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "checklist completo e sem reprovacao libera homologado"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "item reprovado forca nao homologado mesmo faltando conferir o resto"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "item dispensado conta como conferido"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "provisorio com valor acima de R$ 5.000 nao libera (RN-22)"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "provisorio vencido para de liberar"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "homologado libera qualquer valor e nao homologado nunca"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "provisorio nasce com validade de 15 dias"
+   },
+   {
     "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
     "name": "erroDoRequisito"
    },
@@ -110862,7 +111770,7 @@
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-    "name": "o registro tem os 63 contratos da espinha e dos acrescimos"
+    "name": "o registro tem os 64 contratos da espinha e dos acrescimos"
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
@@ -120392,7 +121300,7 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_novo boolean; begin insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb)) on conflict (evento_id) do nothing; v_novo := found; if v_novo then begin perform public.evento_inbox_processar(p_evento_id, p_processar); exception when others then null; end; end if; return v_novo; end;",
+    "body": "declare v_novo boolean; begin if p_tipo = 'kit.rota.teste' then insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados, processado_em) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb), now()) on conflict (evento_id) do nothing; return found; end if; insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb)) on conflict (evento_id) do nothing; v_novo := found; if v_novo then begin perform public.evento_inbox_processar(p_evento_id, p_processar); exception when othe …",
     "raises": [],
     "tables": [
      "evento_inbox"
@@ -121798,6 +122706,25 @@
      "unnest"
     ]
    },
+   "eventos_rota_testar": {
+    "args": "p_origem text, p_destino text default null",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare d record; v_origem text := nullif(btrim(coalesce(p_origem, '')), ''); v_id uuid; v_ret jsonb := '[]'::jsonb; begin if v_origem is null then raise exception 'origem_obrigatoria' using errcode = '22023'; end if; if p_destino is not null and not exists (select 1 from public.evento_destinos x where x.nome = p_destino) then raise exception 'destino_inexistente: %', p_destino using errcode = '22023'; end if; for d in select x.nome, x.ativo from public.evento_destinos x where p_destino is null or x.nome = p_destino order by x.nome loop if not d.ativo then v_ret := v_ret || jsonb_build_object('destino', d.nome, 'resultado', 'desligado'); continue; end if; v_id := null; select o.evento_id int …",
+    "raises": [
+     "origem_obrigatoria",
+     "destino_inexistente: %"
+    ],
+    "tables": [
+     "evento_destinos",
+     "outbox",
+     "outbox_entregas",
+     "v_id"
+    ]
+   },
    "chaves_mestras_aplicar": {
     "args": "",
     "returns": "table (tabela text, coluna text, acao text)",
@@ -123046,6 +123973,17 @@
     "raises": [],
     "tables": []
    },
+   "homologar_fornecedor": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "hook_password_verification_attempt": {
     "args": "",
     "returns": "?",
@@ -123718,6 +124656,16 @@
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    {
+    "function": "eventos_rota_testar",
+    "msg": "origem_obrigatoria",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "function": "eventos_rota_testar",
+    "msg": "destino_inexistente: %",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
     "function": "tarefas_prazo_horas_uteis",
     "msg": "prazo_horas_uteis_longe_demais: % horas",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -124273,6 +125221,14 @@
    },
    "evento_fila_motivos": {
     "body": "select 'sem_destino'::text as motivo, null::text as destino, count(*)::bigint as quantidade, min(f.criado_em) as mais_antiga from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null group by 1 union all select 'entrega_morta', e.destino, count(*), min(e.proxima_tentativa_em) from public.outbox_entregas e where e.status = 'morto' group by e.destino union all select 'entrega_com_erro', e.destino, count(*), min(e.proxima_tentativa_em) from public.outbox_entregas e where e.status = 'erro' group by e.destino union all select 'inbox_com_erro', null, count(*), …",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   "evento_rota_saude": {
+    "body": "select d.nome as destino, d.ativo, case when not d.ativo then 'desligado' when t.status is null then 'sem_teste' when t.status = 'entregue' then 'ok' when t.status in ('pendente', 'enviando') and t.ultimo_erro is null then 'aguardando' else 'falhando' end as situacao, t.pedido_em as ultimo_teste_em, t.status as ultimo_teste_status, t.entregue_em as ultimo_teste_entregue_em, t.ultimo_erro as ultimo_teste_erro, r.ultima_entrega_real_em from public.evento_destinos d left join lateral ( select o.ocorrido_em as pedido_em, e.status, e.entregue_em, e.ultimo_erro from public.outbox_entregas e join pub …",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   "evento_rota_entrada": {
+    "body": "select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
    "vw_chaves_sem_dono": {
@@ -128099,6 +129055,20 @@
      "authenticated: public.tenant_in_my_group(tenant_id)"
     ]
    },
+   "fornecedor_homologacao": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "fornecedor_homologacao_checklist": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "fornecedores": {
     "rls": "enabled",
     "SELECT": [
@@ -129947,6 +130917,20 @@
     ]
    },
    {
+    "table": "fornecedor_homologacao",
+    "issue": "acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
+    "files": [
+     "src/hooks/useHomologacaoFornecedor.ts"
+    ]
+   },
+   {
+    "table": "fornecedor_homologacao_checklist",
+    "issue": "acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
+    "files": [
+     "src/hooks/useHomologacaoFornecedor.ts"
+    ]
+   },
+   {
     "table": "geo_access_logs",
     "issue": "acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
     "files": [
@@ -130165,6 +131149,7 @@
    "eventos_reprocessar_entrada",
    "eventos_republicar_sem_destino",
    "eventos_reservar_lote",
+   "eventos_rota_testar",
    "eventos_segredo_destino",
    "exec_sql",
    "execute_read_query",
@@ -138595,6 +139580,54 @@
     "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
    },
    {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "fornecedor_homologacao_checklist",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete",
+    "object": "fornecedor_homologacao",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "fornecedor_homologacao_checklist",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "fornecedor_homologacao",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "homologar_fornecedor",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "homologar_fornecedor",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql"
+   },
+   {
     "kind": "revoke",
     "privs": "all",
     "object": "criar_funcao_trava_acl",
@@ -138625,6 +139658,326 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_ao_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "contratos_produzidos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
    },
    {
     "kind": "revoke",
@@ -138958,6 +140311,54 @@
     "kind": "grant",
     "privs": "select",
     "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_entrada",
     "objkind": "table",
     "roles": "service_role",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -141693,6 +143094,8 @@
    "vinculo_usuario_tenant",
    "delegacoes",
    "travas",
+   "fornecedor_homologacao",
+   "fornecedor_homologacao_checklist",
    "workflow_dlq"
   ],
   "tenant_missing": [],
@@ -142440,6 +143843,14 @@
    "mistas": [],
    "blocked_countries": [],
    "edge_function_calls": [],
+   "fornecedor_homologacao": [
+    "created_at",
+    "updated_at"
+   ],
+   "fornecedor_homologacao_checklist": [
+    "created_at",
+    "updated_at"
+   ],
    "geo_access_logs": [
     "created_at"
    ],
@@ -143762,6 +145173,20 @@
    },
    {
     "kind": "rls",
+    "msg": "`fornecedor_homologacao`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
+    "where": [
+     "src/hooks/useHomologacaoFornecedor.ts"
+    ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`fornecedor_homologacao_checklist`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
+    "where": [
+     "src/hooks/useHomologacaoFornecedor.ts"
+    ]
+   },
+   {
+    "kind": "rls",
     "msg": "`geo_access_logs`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
     "where": [
      "src/components/security/GeoAccessLogsPanel.tsx"
@@ -144239,7 +145664,7 @@
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "199/220 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
+   "201/222 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -149555,6 +150980,13 @@
      "valor_total"
     ]
    }
+  },
+  "src/components/compras/HomologacaoFornecedor.tsx": {
+   "path": "src/components/compras/HomologacaoFornecedor.tsx",
+   "lines": 283,
+   "exports": [
+    "const HomologacaoFornecedor"
+   ]
   },
   "src/components/compras/IAAdvisor.tsx": {
    "path": "src/components/compras/IAAdvisor.tsx",
@@ -162303,6 +163735,56 @@
     "useGuidedBuying"
    ]
   },
+  "src/hooks/useHomologacaoFornecedor.ts": {
+   "path": "src/hooks/useHomologacaoFornecedor.ts",
+   "lines": 147,
+   "exports": [
+    "interface LinhaHomologacao",
+    "interface HomologacaoFornecedor",
+    "const useHomologacaoFornecedor"
+   ],
+   "tables": [
+    {
+     "table": "fornecedor_homologacao_checklist",
+     "op": "select"
+    },
+    {
+     "table": "fornecedor_homologacao",
+     "op": "select"
+    },
+    {
+     "table": "fornecedor_homologacao_checklist",
+     "op": "select,upsert"
+    }
+   ],
+   "table_cols": {
+    "fornecedor_homologacao_checklist": [
+     "id"
+    ]
+   },
+   "rpc": [
+    "homologar_fornecedor"
+   ],
+   "errors": [
+    "Erro ao gravar o checklist: ${e.message}",
+    "Erro ao homologar: ${e.message}",
+    "Sem permissao para conferir o checklist",
+    "Sessao expirada"
+   ],
+   "rule_comments": [
+    "o papel nao pode escrever, por isso todo update confere `.select('id')`."
+   ],
+   "hooks": [
+    "useHomologacaoFornecedor"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "queryClient.invalidateQueries({ queryKey: ['homologacao-checklist'] }); queryClient.invalidateQueries({ queryKey: ['homologacao-fornecedor'] });"
+    }
+   ]
+  },
   "src/hooks/useImageCompression.ts": {
    "path": "src/hooks/useImageCompression.ts",
    "lines": 205,
@@ -165976,7 +167458,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12370,
+   "lines": 12499,
    "exports": [
     "type Json",
     "type Database",
@@ -177996,7 +179478,7 @@
   },
   "src/pages/qualificacao/QualificacaoFornecedores.tsx": {
    "path": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
-   "lines": 670,
+   "lines": 681,
    "exports": [
     "default QualificacaoFornecedores"
    ],
@@ -178106,6 +179588,59 @@
    ],
    "rule_comments": [
     "Minimo do motivo da recusa; mesma faixa usada no bloqueio de fornecedor. */"
+   ]
+  },
+  "src/pages/qualificacao/homologacao.ts": {
+   "path": "src/pages/qualificacao/homologacao.ts",
+   "lines": 115,
+   "exports": [
+    "const ITENS_HOMOLOGACAO",
+    "type ItemHomologacao",
+    "type ResultadoItem",
+    "type Desfecho",
+    "const PROVISORIO_LIMITE",
+    "const PROVISORIO_DIAS",
+    "const RESULTADOS",
+    "interface LinhaChecklist",
+    "function itensPendentes",
+    "function itensReprovados",
+    "function desfechoPermitido",
+    "function podeHomologar",
+    "function motivoBloqueioHomologacao",
+    "function inicioDoProvisorio",
+    "function provisorioVencido",
+    "function fornecedorLiberado"
+   ],
+   "enums": [
+    {
+     "name": "ResultadoItem",
+     "values": "pendente | aprovado | reprovado | nao_se_aplica"
+    },
+    {
+     "name": "Desfecho",
+     "values": "homologado | nao_homologado | provisorio"
+    }
+   ],
+   "params": [
+    {
+     "name": "PROVISORIO_LIMITE",
+     "value": "5000"
+    },
+    {
+     "name": "PROVISORIO_DIAS",
+     "value": "15"
+    }
+   ],
+   "rule_comments": [
+    "o limite da RN-22 -- acima disso nao passa."
+   ],
+   "doc": "RB-020: regras do checklist de homologacao de fornecedor. O plano Bitrix->Supply pede a homologacao como tarefa com checklist obrigatorio (Receita, Escavador, consulta financeira, Street View, Google, Reclame Aqui, visita) e desfecho explicito. As regras que decidem o que pode ser aprovado ficam aqu …",
+   "calc_fns": [
+    {
+     "name": "podeHomologar",
+     "params": "linhas: LinhaChecklist[]",
+     "body": "return desfechoPermitido(linhas) === 'homologado';"
+    }
    ]
   },
   "src/pages/qualificacao/requisitoQualificacao.ts": {
@@ -178233,6 +179768,22 @@
     "tipo que nao existe em fornecedores_tipo_check e denunciado na tela",
     "requisito sem nenhum tipo valido avisa que nao entra na nota de ninguem",
     "requisito so com tipo inexistente tambem avisa que nao vale para ninguem"
+   ]
+  },
+  "src/pages/qualificacao/__tests__/homologacao.test.ts": {
+   "path": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+   "lines": 88,
+   "is_test": true,
+   "tests": [
+    "RB-020 checklist de homologacao",
+    "checklist incompleto nao deixa aprovar",
+    "checklist completo e sem reprovacao libera homologado",
+    "item reprovado forca nao homologado mesmo faltando conferir o resto",
+    "item dispensado conta como conferido",
+    "provisorio com valor acima de R$ 5.000 nao libera (RN-22)",
+    "provisorio vencido para de liberar",
+    "homologado libera qualquer valor e nao homologado nunca",
+    "provisorio nasce com validade de 15 dias"
    ]
   },
   "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts": {
@@ -183673,7 +185224,7 @@
    ],
    "doc": "Contrato de evento (E013): o registro central reprova o que hoje chega errado. Teste puro — sem banco, sem rede: deno test --node-modules-dir=none edge/_shared/promo-tarefas/contrato.test.ts",
    "tests": [
-    "o registro tem os 63 contratos da espinha e dos acrescimos",
+    "o registro tem os 64 contratos da espinha e dos acrescimos",
     "cada contrato diz quem e o dono e para quem vai",
     "tipo ou versao sem contrato registrado levanta erro (nunca passa calado)",
     "pedido.criado com todos os ids e aprovado",
@@ -183785,7 +185336,7 @@
   },
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": {
    "path": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "lines": 828,
+   "lines": 840,
    "exports": [
     "interface EventoRegistrado",
     "interface Registro",
@@ -186218,7 +187769,7 @@
   },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
-   "lines": 172,
+   "lines": 181,
    "rpc": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
@@ -186232,6 +187783,9 @@
     "PROMO_EVENTOS_SUPPLY_ESTOKI",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "rule_comments": [
+    "de negócio: `eventos_receber` grava na `evento_inbox` já processado e nada mais acontece."
    ],
    "doc": "Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21); recebe `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC. `ocorrencia.aberta` do Estoki e retém …",
    "uses_service_role": true
@@ -186506,12 +188060,15 @@
   },
   "supabase/functions/eventos-inbox/roteador_test.ts": {
    "path": "supabase/functions/eventos-inbox/roteador_test.ts",
-   "lines": 108,
+   "lines": 154,
    "params": [
     {
      "name": "SEGREDO",
      "value": "'segredo-de-teste'"
     }
+   ],
+   "rule_comments": [
+    "entrada pelo recebedor padrao do kit, sem passar por handler de negocio."
    ]
   },
   "supabase/functions/eventos-inbox/triagemOk.ts": {
@@ -192700,11 +194257,27 @@
    "path": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
    "lines": 177
   },
+  "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql": {
+   "path": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql",
+   "lines": 326,
+   "role_checks": [
+    "admin",
+    "coordinator"
+   ]
+  },
   "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql": {
    "path": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
    "lines": 361,
    "temporal": [
     "interval '1 day'"
+   ]
+  },
+  "supabase/migrations/20261231180000_promo_eventos_02001.sql": {
+   "path": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+   "lines": 1073,
+   "temporal": [
+    "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,",
+    "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
    ]
   },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
@@ -192717,7 +194290,7 @@
   },
   "supabase/promo-tarefas/promo_eventos_modelo.sql": {
    "path": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-   "lines": 873,
+   "lines": 1017,
    "temporal": [
     "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,",
     "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
@@ -193407,6 +194980,10 @@
    "path": "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
    "lines": 37
   },
+  "supabase/rollbacks/20261231160000_revert_rb020_homologacao_checklist.sql": {
+   "path": "supabase/rollbacks/20261231160000_revert_rb020_homologacao_checklist.sql",
+   "lines": 8
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -193888,10 +195465,52 @@
   }
  },
  "git": {
-  "sha": "5b25abeeb60f81e5ebca6e69c60358965801bda3",
+  "sha": "6474faf341b383a2b6902ed27ab067afca755af9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "6474faf",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)",
+    "files": [
+     ".promo-tarefas.lock",
+     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx",
+     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.rodape.test.tsx",
+     "src/vendor/promo-tarefas/components/tasks/__tests__/movimentoEContraste.test.tsx",
+     "src/vendor/promo-tarefas/components/tasks/__tests__/quadroLarguraFocoContraste.test.tsx",
+     "src/vendor/promo-tarefas/components/tasks/agenda/TasksAgendaMode.tsx",
+     "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.test.tsx",
+     "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.tsx",
+     "src/vendor/promo-tarefas/index.ts",
+     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
+     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+     "supabase/functions/eventos-inbox/index.ts",
+     "supabase/functions/eventos-inbox/roteador_test.ts",
+     "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/promo-tarefas/promo_eventos_modelo.sql",
+     "tsconfig.app.json"
+    ]
+   },
+   {
+    "sha": "d6d5e14",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "feat(compras): checklist de homologacao de fornecedor (RB-020 do Bitrix) (#1379)",
+    "files": [
+     "src/components/compras/HomologacaoFornecedor.tsx",
+     "src/hooks/useHomologacaoFornecedor.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
+     "src/pages/qualificacao/__tests__/homologacao.test.ts",
+     "src/pages/qualificacao/homologacao.ts",
+     "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20261231160000_revert_rb020_homologacao_checklist.sql"
+    ]
+   },
    {
     "sha": "5b25abe",
     "date": "2026-12-24",
@@ -194237,40 +195856,28 @@
      "supabase/tests/sql/coleta_autorizada.sh",
      "supabase/tests/sql/coleta_autorizada.test.sql"
     ]
-   },
-   {
-    "sha": "5cf6589",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(db): resgata trigger de updated_at em stale_alert_tolerancia (#1338)",
-    "files": [
-     "supabase/migrations/20261221200500_trigger_updated_at_stale_alert_tolerancia.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20261221200500_revert_trigger_updated_at_stale_alert_tolerancia.sql"
-    ]
-   },
-   {
-    "sha": "ded8f0d",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "docs(convencoes): registra por que as duas edges de eventos ficam fora do lock do kit (#1337)",
-    "files": [
-     "docs/conventions/kit-promo-tarefas-escopo.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    12
+    13
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    4
    ],
    [
     "docs/ci/README.md",
     3
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
+    ".promo-tarefas.lock",
+    2
+   ],
+   [
+    "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    2
    ],
    [
     "docs/agentes/github-ci.md",
@@ -194289,55 +195896,47 @@
     2
    ],
    [
-    ".github/workflows/teste-diario-barramento-kit.yml",
+    "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
+    "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.rodape.test.tsx",
     1
    ],
    [
-    "DOCS/ESTADO/L10_EDGE_FUNCTIONS.md",
+    "src/vendor/promo-tarefas/components/tasks/__tests__/movimentoEContraste.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+    "src/vendor/promo-tarefas/components/tasks/__tests__/quadroLarguraFocoContraste.test.tsx",
     1
    ],
    [
-    "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
+    "src/vendor/promo-tarefas/components/tasks/agenda/TasksAgendaMode.tsx",
     1
    ],
    [
-    "supabase/migrations/20261223130000_indice_cron_job_run_details_start_time.sql.retirada",
+    "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.test.tsx",
     1
    ],
    [
-    "supabase/migrations/RETIRADA_20261223130000.md",
+    "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.tsx",
     1
    ],
    [
-    "scripts/ci/check-ciclos-import.mjs",
+    "src/vendor/promo-tarefas/index.ts",
     1
    ],
    [
-    "scripts/ci/check-ciclos-import.unit.mjs",
+    "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
     1
    ],
    [
-    "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
+    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
     1
    ],
    [
-    "src/components/filtros/ConfirmClearFiltersDialog.tsx",
-    1
-   ],
-   [
-    "src/components/onboarding/OnboardingTour.tsx",
-    1
-   ],
-   [
-    "src/components/onboarding/tourStepDefinitions.ts",
+    "supabase/functions/eventos-inbox/index.ts",
     1
    ]
   ]
