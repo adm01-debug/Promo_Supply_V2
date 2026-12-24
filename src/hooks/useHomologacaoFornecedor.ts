@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import type { Json, TablesInsert } from '@/integrations/supabase/types';
 import { toast } from '@/lib/feedbackToast';
 import { useAuth } from '@/features/auth';
 import type { Desfecho, ItemHomologacao, ResultadoItem } from '@/pages/qualificacao/homologacao';
@@ -85,11 +86,13 @@ export const useHomologacaoFornecedor = () => {
             resultado: entrada.resultado,
             evidencia: entrada.evidencia?.trim() || null,
             observacao: entrada.observacao?.trim() || null,
-            processos: (entrada.processos ?? null) as never,
+            processos: (entrada.processos ?? null) as Json,
             conferido_por: user.id,
             conferido_em: new Date().toISOString(),
             updated_at: new Date().toISOString(),
-          },
+            // `tenant_id` nao vai daqui: o gatilho `fill_tenant_id_from_fornecedor_homologacao`
+            // preenche. O tipo gerado do banco o exige (NOT NULL sem default), dai o cast.
+          } as TablesInsert<'fornecedor_homologacao_checklist'>,
           { onConflict: 'fornecedor_id,item' },
         )
         .select('id');
