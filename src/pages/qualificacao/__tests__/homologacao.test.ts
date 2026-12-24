@@ -79,10 +79,15 @@ describe('RB-020 checklist de homologacao', () => {
   });
 
   it('provisorio nasce com validade de 15 dias', () => {
-    const prazo = new Date(inicioDoProvisorio());
-    const hoje = new Date();
-    const dias = Math.round((prazo.getTime() - hoje.getTime()) / 86_400_000);
+    // Compara datas de calendario em UTC, nao instantes: `inicioDoProvisorio`
+    // devolve AAAA-MM-DD, e a fracao do dia ja passada fazia a diferenca em
+    // milissegundos arredondar para 14 a qualquer hora depois do meio-dia UTC.
+    const dia = (d: Date) => d.toISOString().slice(0, 10);
+    const em15Dias = new Date();
+    em15Dias.setUTCDate(em15Dias.getUTCDate() + 15);
 
-    expect(dias).toBe(15);
+    expect(inicioDoProvisorio()).toBe(dia(em15Dias));
+    expect(provisorioVencido({ desfecho: 'provisorio', provisorio_expira_em: inicioDoProvisorio() })).toBe(false);
+    expect(provisorioVencido({ desfecho: 'provisorio', provisorio_expira_em: dia(em15Dias) }, dia(em15Dias))).toBe(false);
   });
 });
