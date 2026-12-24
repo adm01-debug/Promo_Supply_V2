@@ -56,6 +56,17 @@ export default defineConfig({
         'src/components/ui/**',
         'src/vendor/**',
       ],
+      // Catraca de cobertura. Valores MEDIDOS em 23/12/2026 nesta configuracao
+      // (524 arquivos, 5102 testes): statements 54.72, branches 47.75, functions 48.33,
+      // lines 56.71 -- arredondados para baixo. Nao sao meta, sao o chao de hoje: o
+      // `coverage` ja estava configurado e nenhum workflow o executava, entao a cobertura
+      // podia cair a cada PR sem ninguem ver. Subiu de verdade? suba o numero aqui.
+      thresholds: {
+        statements: 54,
+        branches: 47,
+        functions: 48,
+        lines: 56,
+      },
     },
   },
   resolve: {

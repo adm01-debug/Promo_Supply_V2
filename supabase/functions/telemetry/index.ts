@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { EdgeLogger } from "../_shared/logger.ts";
+import { requestIdHeaders, resolveRequestId } from "../_shared/request_id.ts";
 import { validateBody, errorResponse } from "../_shared/validation.ts";
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { TelemetryContract } from "../_shared/contracts.ts";
@@ -14,7 +15,10 @@ serve(async (req) => {
     return new Response("ok", { headers: cors });
   }
 
-  const requestId = req.headers.get('x-request-id') || crypto.randomUUID();
+  // Id vindo do front (src/integrations/supabase/client.ts) ou um novo: e ele
+  // que amarra o log desta edge a linha de `telemetry_logs` e ao log do browser.
+  const requestId = resolveRequestId(req);
+  const corsComId = { ...cors, ...requestIdHeaders(requestId) };
   const logger = new EdgeLogger("telemetry", requestId);
 
   try {
@@ -33,7 +37,7 @@ serve(async (req) => {
     if (!authHeader) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
-        headers: buildResponseHeaders(cors),
+        headers: buildResponseHeaders(cors, requestId),
       });
     }
     const { data: authData } = await supabaseClient.auth.getUser();
@@ -41,7 +45,7 @@ serve(async (req) => {
     if (!user) {
       return new Response(JSON.stringify({ error: "Unauthorized" }), {
         status: 401,
-        headers: buildResponseHeaders(cors),
+        headers: buildResponseHeaders(cors, requestId),
       });
     }
 
@@ -50,7 +54,7 @@ serve(async (req) => {
     try {
       rawBody = await req.json();
     } catch (_e) {
-      return errorResponse(new Error("Invalid JSON body"), logger, cors);
+      return errorResponse(new Error("Invalid JSON body"), logger, corsComId);
     }
 
     const entries: any[] = Array.isArray(rawBody?.batch) ? rawBody.batch : [rawBody];
@@ -89,7 +93,7 @@ serve(async (req) => {
 
     if (rows.length === 0) {
       return new Response(JSON.stringify({ success: true, inserted: 0, requestId }), {
-        headers: buildResponseHeaders(cors),
+        headers: buildResponseHeaders(cors, requestId),
         status: 200,
       });
     }
@@ -101,10 +105,10 @@ serve(async (req) => {
     }
 
     return new Response(JSON.stringify({ success: true, inserted: rows.length, requestId }), {
-      headers: buildResponseHeaders(cors),
+      headers: buildResponseHeaders(cors, requestId),
       status: 200,
     });
   } catch (error) {
-    return errorResponse(error, logger, cors);
+    return errorResponse(error, logger, corsComId);
   }
 });

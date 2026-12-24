@@ -1,0 +1,188 @@
+# docs:
+#   gatilho: toda quinta 11:37 UTC (08:37 em Sao Paulo) e dispatch manual
+#   prova: o projeto oficial tem ponto de restauracao gerenciado hoje — PITR ligado ou um backup do Supabase concluido nos ultimos BACKUP_MAX_DIAS dias, lido da Management API
+#   falha: o job fica vermelho quando a API nao responde, quando nao ha PITR e quando nenhum backup recente existe; o run NAO cria backup nenhum
+#   avisa: abre issue com o label `backup-sentinela` (ou comenta na aberta), atribuida ao dono e com mencao a ele -- o GitHub converte isso em e-mail
+# nao-e-bug:
+#   - nao-faz-backup: a sentinela so LE a Management API; criar backup exige credencial e decisao de custo do dono (plano com PITR ou destino off-site)
+#   - nao-prova-offsite: backup gerenciado mora na propria Supabase; a sentinela nao prova copia fora dela, nem que scripts/backup/backup-db.sh rodou, nem que alguem ja restaurou um dump
+#   - pitr-ligado-passa: com pitr_enabled=true o job sai verde sem exigir snapshot na lista, porque o PITR e' um ponto de restauracao continuo
+# ==================================================================
+# PROMO SUPPLY - Sentinela de ponto de restauracao
+# ==================================================================
+# Por que existe: scripts/backup/backup-db.sh existe desde 11/12/2026 e NENHUM
+# workflow o executa (`grep -rl backup-db.sh .github/workflows` nao devolve nada).
+# O proprio cabecalho do script registra a medicao daquele dia no projeto
+# lmypcdfsrgfftzhxawao: walg_enabled=true, pitr_enabled=false e a lista de backups
+# do Supabase VAZIA. Ou seja: o banco de producao pode estar sem nenhum ponto de
+# restauracao e ninguem descobre ate precisar restaurar.
+#
+# Esta sentinela nao conserta isso -- criar backup custa dinheiro e e' decisao do
+# dono. Ela faz a unica coisa honesta que da' para automatizar com o que o repo ja
+# tem autorizado (SUPABASE_ACCESS_TOKEN, o mesmo secret do deploy das edges): toda
+# semana le' o estado de backup do projeto e ABRE ISSUE quando nao ha ponto de
+# restauracao recente. "Nenhuma issue" passa a significar "existe para onde voltar".
+#
+# O que ela NAO prova esta' no bloco `nao-e-bug:` acima e e' repetido no corpo da
+# issue -- o aviso so vale se o dono souber o tamanho dele.
+# ==================================================================
+
+name: Sentinela de ponto de restauracao (semanal)
+
+on:
+  schedule:
+    # Quinta-feira, 11:37 UTC = 08:37 em Sao Paulo = 03:37 no Pacifico.
+    # Minuto 37 (nao 0) e fora da janela 06h-09h do Pacifico de proposito: no minuto
+    # cheio e naquela faixa a fila do Actions atrasa runs agendados.
+    - cron: '37 11 * * 4'
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+concurrency:
+  group: backup-sentinela
+  cancel-in-progress: false
+
+permissions: {}
+
+env:
+  # Backup gerenciado do Supabase e' diario nos planos que o tem. 8 dias cobre a
+  # folga de uma execucao semanal sem transformar atraso de um dia em alarme falso.
+  BACKUP_MAX_DIAS: '8'
+
+jobs:
+  sentinela:
+    name: Conferir ponto de restauracao do projeto oficial
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write
+    steps:
+      - name: Ler estado de backup na Management API
+        id: ler
+        env:
+          ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          PROJECT_REF: ${{ secrets.VITE_SUPABASE_PROJECT_ID }}
+        run: |
+          # Falha fechada: sem credencial nao da' para afirmar nada sobre backup, e
+          # sair verde aqui seria dizer "tem ponto de restauracao" sem ter olhado.
+          faltando=()
+          [[ -n "${ACCESS_TOKEN}" ]] || faltando+=("SUPABASE_ACCESS_TOKEN")
+          [[ -n "${PROJECT_REF}" ]] || faltando+=("VITE_SUPABASE_PROJECT_ID")
+          if (( ${#faltando[@]} > 0 )); then
+            {
+              echo "status=falha"
+              echo "motivo=secret ausente: ${faltando[*]}"
+            } >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          # Somente leitura: GET no endpoint de backups do projeto.
+          codigo="$(curl -sS -o backups.json -w '%{http_code}' -m 60 \
+            -H "Authorization: Bearer ${ACCESS_TOKEN}" \
+            -H 'Accept: application/json' \
+            "https://api.supabase.com/v1/projects/${PROJECT_REF}/database/backups" || echo 000)"
+
+          if [[ ! "${codigo}" =~ ^2[0-9][0-9]$ ]]; then
+            # O corpo pode conter detalhe do erro, nunca o token (que vai no header).
+            detalhe="$(head -c 300 backups.json 2>/dev/null | tr '\n' ' ' || true)"
+            {
+              echo "status=falha"
+              echo "motivo=Management API respondeu HTTP ${codigo}: ${detalhe}"
+            } >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          if ! jq -e . backups.json >/dev/null 2>&1; then
+            {
+              echo "status=falha"
+              echo "motivo=resposta da Management API nao e' JSON valido"
+            } >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+
+          pitr="$(jq -r '.pitr_enabled // false' backups.json)"
+          walg="$(jq -r '.walg_enabled // false' backups.json)"
+          total="$(jq -r '(.backups // []) | length' backups.json)"
+          limite="$(date -u -d "${BACKUP_MAX_DIAS} days ago" +%Y-%m-%dT%H:%M:%SZ)"
+          # Conta so backup concluido: linha em progresso ou com erro nao e' ponto
+          # de restauracao. Sem `status` na linha, o backup conta (a API ja' so lista
+          # os que existem) -- o criterio duro aqui e' a data.
+          recentes="$(jq -r --arg limite "${limite}" '
+            [ (.backups // [])[]
+              | select(((.status // "COMPLETED") | ascii_upcase) == "COMPLETED")
+              | select((.inserted_at // "") >= $limite) ] | length' backups.json)"
+          ultimo="$(jq -r '[ (.backups // [])[] | .inserted_at // empty ] | sort | last // "nenhum"' backups.json)"
+
+          {
+            echo "pitr=${pitr}"
+            echo "walg=${walg}"
+            echo "total=${total}"
+            echo "recentes=${recentes}"
+            echo "ultimo=${ultimo}"
+          } >> "${GITHUB_OUTPUT}"
+
+          if [[ "${pitr}" == 'true' ]]; then
+            echo "status=ok" >> "${GITHUB_OUTPUT}"
+            echo "motivo=PITR ligado: ponto de restauracao continuo" >> "${GITHUB_OUTPUT}"
+          elif [[ "${recentes}" -gt 0 ]]; then
+            echo "status=ok" >> "${GITHUB_OUTPUT}"
+            echo "motivo=${recentes} backup(s) concluido(s) nos ultimos ${BACKUP_MAX_DIAS} dia(s); mais recente em ${ultimo}" >> "${GITHUB_OUTPUT}"
+          else
+            echo "status=falha" >> "${GITHUB_OUTPUT}"
+            echo "motivo=sem PITR e nenhum backup concluido nos ultimos ${BACKUP_MAX_DIAS} dia(s) (backups listados: ${total}; mais recente: ${ultimo})" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Resumo do run
+        env:
+          STATUS: ${{ steps.ler.outputs.status }}
+          MOTIVO: ${{ steps.ler.outputs.motivo }}
+          PITR: ${{ steps.ler.outputs.pitr }}
+          WALG: ${{ steps.ler.outputs.walg }}
+          TOTAL: ${{ steps.ler.outputs.total }}
+          ULTIMO: ${{ steps.ler.outputs.ultimo }}
+        run: |
+          {
+            echo '### Sentinela de ponto de restauracao'
+            echo
+            echo "- Resultado: **${STATUS}** — ${MOTIVO}"
+            echo "- pitr_enabled: \`${PITR:-?}\` · walg_enabled: \`${WALG:-?}\` · backups listados: \`${TOTAL:-?}\` · mais recente: \`${ULTIMO:-?}\`"
+            echo
+            echo 'Prova: existe (ou nao) ponto de restauracao GERENCIADO pelo Supabase no projeto oficial.'
+            echo 'NAO prova: copia off-site fora da Supabase, execucao de `scripts/backup/backup-db.sh`, nem teste de restore.'
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Abrir ou atualizar issue de backup ausente
+        if: steps.ler.outputs.status != 'ok'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          MOTIVO: ${{ steps.ler.outputs.motivo }}
+        run: |
+          gh label create backup-sentinela --color B60205 \
+            --description "Projeto sem ponto de restauracao recente" 2>/dev/null || true
+          # A mencao e o assignee sao o canal de aviso: o GitHub manda e-mail ao dono.
+          # Sem isso a issue fica so na aba Issues, que o dono nao acompanha.
+          corpo="$(printf '@%s\n\n**O banco de producao pode estar sem ponto de restauracao.**\n\nMotivo: %s\n\nO que esta sentinela prova: existe (ou nao) backup GERENCIADO pelo Supabase no projeto oficial (PITR ligado, ou snapshot concluido nos ultimos %s dias), lido da Management API em somente leitura.\n\nO que ela NAO prova: que existe copia fora da Supabase, que `scripts/backup/backup-db.sh` rodou alguma vez, nem que algum dump ja foi restaurado com sucesso.\n\nDecisao que e' do dono (a sentinela nao toma): ligar PITR/backup gerenciado no plano do projeto, ou rodar `scripts/backup/backup-db.sh` com `BACKUP_RCLONE_REMOTE` para um destino off-site.\n\nRun: %s/%s/actions/runs/%s\n' \
+            "$GITHUB_REPOSITORY_OWNER" "$MOTIVO" "$BACKUP_MAX_DIAS" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")"
+          atual="$(gh issue list --label backup-sentinela --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [ -n "$atual" ]; then
+            gh issue comment "$atual" --body "$corpo"
+          else
+            # `--assignee` nao pode derrubar o job: perder o aviso por causa do assignee
+            # seria pior que o assignee faltar. A mencao no corpo ja garante o e-mail.
+            gh issue create --title "Sentinela de backup: sem ponto de restauracao recente" \
+              --label backup-sentinela --assignee "$GITHUB_REPOSITORY_OWNER" --body "$corpo" \
+              || gh issue create --title "Sentinela de backup: sem ponto de restauracao recente" \
+                   --label backup-sentinela --body "$corpo"
+          fi
+
+      - name: Falhar quando nao houver ponto de restauracao
+        if: steps.ler.outputs.status != 'ok'
+        env:
+          MOTIVO: ${{ steps.ler.outputs.motivo }}
+        run: |
+          echo "::error::${MOTIVO}"
+          exit 1

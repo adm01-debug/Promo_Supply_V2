@@ -1,0 +1,120 @@
+# Substituição do Bitrix24 — mapa de dependências e estado da migração
+
+Medido em **23/12/2026** no repositório `Promo_Supply_V2` e no banco de produção
+(`lmypcdfsrgfftzhxawao`). Toda afirmação abaixo tem a consulta ou o comando ao lado.
+
+## 1. O que ainda depende do Bitrix24 no ecossistema
+
+Varredura por arquivo em `~/projetos` (excluindo `node_modules`, `dist`, `.git`):
+
+| repositório | arquivos citando Bitrix |
+|---|---|
+| Promo_Gifts_V4 | 813 |
+| Zapp_Web_V2 | 572 |
+| Promo_Finance_V2 | 536 |
+| Brindes_Sicoob_V2 | 520 |
+| Promo_Ecossistema | 425 |
+| Promo_Champions_V2.1 | 374 |
+| Fast_Gravacoes_V2 | 373 |
+| Singu_V2 | 299 |
+| Fator_X_V2 | 263 |
+| Promo_Supply_V2 | 150 |
+
+**O Supply não integra mais com o Bitrix24.**
+
+```
+select table_name, column_name from information_schema.columns
+ where table_schema='public' and column_name ilike '%bitrix%'   -- 0 linhas
+select relname from pg_class where relname ilike '%bitrix%'    -- 0 tabelas
+```
+
+No código só restam menções a **campo legado** de contrato de evento
+(`bitrix_deal_id` em `contrato.test.ts`, `bitrix_contact_id` e `importacao_bitrix`
+nas descrições dos contratos gerados) — campos que **outros sistemas** produzem.
+Nenhuma chamada de API, nenhum webhook e nenhuma credencial do Bitrix no Supply.
+
+### Fila de integração
+
+```
+select target, count(*) from public.integration_outbox group by 1  -- 0 linhas
+```
+
+A tabela `integration_outbox` está vazia (histórico inteiro, não só 7 dias). O
+processador `supabase/functions/process-outbox/index.ts` aceita `target: 'bitrix'`
+como string livre, mas **nenhum produtor no Supply enfileira para ele**.
+
+## 2. O substituto: barramento de eventos próprio (kit `promo-eventos`)
+
+| antes (Bitrix) | agora (nosso) |
+|---|---|
+| webhook do Bitrix dispara automação | `public.eventos_publicar()` grava em `public.outbox` |
+| Bitrix chama de volta o site | `public.eventos_receber()` grava em `public.evento_inbox` (chave: `evento_id`) |
+| regra no BizProc | `public.supply_processar_evento_tarefas()` (tarefas no quadro Compras) |
+| campos do deal | `evento_destinos` (estoki, finance, singu, loggi) |
+
+Catálogo: **55 tipos de evento** versionados em
+`supabase/functions/_shared/promo-tarefas/contratos.gerado.ts`.
+
+### Prova de funcionamento (PostgreSQL 16 descartável, 23/12/2026)
+
+Replicado o schema real das 5 tabelas do kit e as duas funções de borda, com o
+comportamento medido em produção:
+
+| # | comportamento | resultado |
+|---|---|---|
+| 1 | tipo sem destino ativo -> registra em `evento_publicacao_falha` e **nao** grava na outbox | OK - `sem_destino=1`, outbox inalterada, warning `sem_destino_ativo` |
+| 2 | tipo com destino ativo -> 1 linha na outbox + 1 entrega `pendente` | OK - `singu=pendente` |
+| 3 | mesma `chave_unica` publicada 2x -> continua 1 evento | OK - UUID identico devolvido |
+| 4 | publicacao sem chave de negocio -> recusa | OK - `chave_negocio_obrigatoria` |
+| 5 | mesmo `evento_id` recebido 2x na inbox -> 1 linha | OK - `true` / `false` |
+
+## 3. Estado da migração de dados
+
+```
+select count(*) from public.outbox;            -- 0
+select count(*) from public.evento_inbox;      -- 1 (sonda e2e de 15/12)
+select count(*) from public.pedidos
+ where created_at > now() - interval '30 days'; -- 0
+```
+
+Nao ha **nada a migrar** no Supply para este barramento: o Supply nunca gerou
+dado de pedido no periodo e a trilha antiga do Bitrix nao existe no banco. A
+migracao de dado real do Bitrix pertence aos sistemas que ainda o usam
+(Singu, Promo_Finance, Zapp, Promo_Gifts) - ver secao 4.
+
+## 4. Destinos com entrega parada (pendência de outro sistema)
+
+```
+nome    | tipos                                             | ativo
+estoki  | compra.emitida                                    | true
+finance | pagamento.solicitado, compra.coleta_autorizada   | true
+loggi   | compra.coleta_autorizada, compra.emitida          | FALSE
+singu   | compra.emitida                                    | FALSE
+```
+
+`loggi` e `singu` estao **desativados**. Enquanto estiverem assim,
+`eventos_publicar` registra `sem_destino` e o evento nao e entregue. Reativar
+exige que o receptor (`/functions/v1/eventos-inbox` de cada um) responda - e
+pendencia daqueles repositorios, nao deste.
+## 5. O arquivo-modelo do kit foi provado isoladamente
+
+`supabase/promo-tarefas/promo_eventos_modelo.sql` é o que outro sistema copy-pastea
+para entrar no barramento. Ele foi aplicado **sozinho** (sem nenhuma migration) em
+PostgreSQL 16 descartável e provado de ponta a ponta:
+
+| cenário | resultado |
+|---|---|
+| aplicação do arquivo inteiro num banco vazio | OK — 7 tabelas, 14 funções, 0 erro |
+| `eventos_destino_salvar` com segredo fora do padrão `PROMO_EVENTOS_*` | recusa `segredo_env_invalido` |
+| publicação com destino ativo | 1 linha na outbox + 1 entrega para `singu` |
+| mesma `chave_unica` 2x | 1 linha (mesmo UUID devolvido) |
+| `eventos_receber` 2x com o mesmo `evento_id` | `true` depois `false`, inbox com 1 linha |
+| publicação de tipo sem destino | `sem_destino_ativo`, 1 linha em `evento_publicacao_falha` |
+| destino criado depois + `eventos_republicar_sem_destino()` | 11 pendências republicadas, falhas abertas = 0 |
+| `evento_fila_saude` | uma linha por destino ativo, sem pendência |
+
+> Nota: a migration `20261222120000_promo_tarefas_supply_compras.sql` **não** fecha
+> sozinha (falta `versao`/`dados`/`ids` em `evento_publicacao_falha` e o índice
+> `outbox_tipo_chave_idx`), mas ela foi **superada** pela
+> `20261227090000_promo_eventos_01930.sql`, que traz tudo. O arquivo-modelo está
+> correto e é a referência a ser seguida.

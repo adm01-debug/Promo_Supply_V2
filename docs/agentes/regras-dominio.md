@@ -9,7 +9,7 @@ executivo é `ESTADO_ATUAL.md`.
 - Medido em **16/08/2026** (e não reconferido desde então): 99 das 162 tabelas de produção estavam vazias e
   73% do volume do banco era telemetria do próprio sistema. Dado de negócio real naquele dia: 11
   solicitações, 61 cotações, 34 pedidos, 3 pagamentos. Código existir neste repo **não** significa fluxo em
-  uso — e número de tabela no documento também não: o snapshot de 22/11 já mede 160 tabelas em `public`.
+  uso — e número de tabela no documento também não: produção mede 174 tabelas em `public` em 23/12/2026.
 - Por isso, aqui "pronto" nunca é "o componente existe": é o fio fechado **e** rodando com dado real.
   Os percentuais de `ESTADO_ATUAL.md` ("48,5% implementado") contam unidades incomparáveis (telas,
   componentes, hooks, edges) e estão inflados — a própria meta-auditoria (`DOCS/ESTADO/L15_META_AUDITORIA.md`)

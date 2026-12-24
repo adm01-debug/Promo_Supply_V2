@@ -521,38 +521,42 @@ jobs:
           # Via env, nao interpolado dentro do script: mantem o SHA fora do
           # corpo do JS avaliado.
           PR_HEAD_SHA: ${{ steps.pull-request.outputs.pull-request-head-sha }}
+          PR_NUMBER: ${{ steps.pull-request.outputs.pull-request-number }}
         with:
           script: |
+            // Medido no run 51391192197 (PR #1352, 23/12/2026): os runs de um PR
+            // nascido com GITHUB_TOKEN chegam com head_branch "refs/pull/<n>/head",
+            // nao com o nome da branch. Filtrar o servidor por
+            // head_branch: 'automation/types-sync' devolvia lista vazia sempre, e
+            // o laco de 6x10s esperava um run que ja tinha saido de
+            // action_required para queued. Resultado: o check obrigatorio
+            // "Contratos da automacao local" ficava action_required e o PR nunca
+            // mergeava.
+            //
+            // Corrigido: busca sem filtro de branch/sha e decide no cliente,
+            // aprovando SOMENTE runs action_required cujo head_sha seja deste PR
+            // E cuja branch seja desta PR. Run de outra branch no mesmo SHA
+            // continua de fora -- a guarda que motivou o filtro original fica.
             const headSha = process.env.PR_HEAD_SHA;
+            const prNumber = process.env.PR_NUMBER;
             if (!headSha) {
               core.warning('create-pull-request nao devolveu o head sha; nada a destravar.');
               return;
             }
             const owner = context.repo.owner;
             const repo = context.repo.repo;
-            let pendentes = [];
-            // Os runs aparecem alguns segundos depois do push do PR.
-            for (let tentativa = 1; tentativa <= 6; tentativa += 1) {
-              const { data } = await github.rest.actions.listWorkflowRunsForRepo({
-                owner,
-                repo,
-                head_sha: headSha,
-                // Sem `head_branch`, qualquer run `action_required` do MESMO
-                // commit entraria no laco e seria aprovado — um run de outra
-                // branch no mesmo SHA faria o token liberar check que nao e do
-                // PR de tipos.
-                head_branch: 'automation/types-sync',
-                status: 'action_required',
-                per_page: 20,
-              });
-              pendentes = data.workflow_runs || [];
-              if (pendentes.length > 0) break;
-              await new Promise((resolve) => setTimeout(resolve, 10000));
-            }
-            if (pendentes.length === 0) {
-              core.info('Nenhum run aguardando aprovacao: ou os checks ja dispararam, ou nao ha nada a liberar.');
-              return;
-            }
+            const branchesDestePr = new Set(['automation/types-sync', `refs/pull/${prNumber}/head`]);
+            const doPr = (run) => run.head_sha === headSha && branchesDestePr.has(run.head_branch);
+
+            const { data } = await github.rest.actions.listWorkflowRunsForRepo({
+              owner,
+              repo,
+              per_page: 100,
+            });
+            const runsDoPr = (data.workflow_runs || []).filter(doPr);
+            const pendentes = runsDoPr.filter((run) => run.status === 'action_required');
+            const jaSeguiram = runsDoPr.filter((run) => run.status !== 'action_required');
+
             const liberados = [];
             const recusados = [];
             for (const run of pendentes) {
@@ -568,6 +572,16 @@ jobs:
               `- head sha: \`${headSha}\``,
               `- liberados: ${liberados.length > 0 ? liberados.join(', ') : 'nenhum'}`,
             ];
+            if (pendentes.length === 0 && jaSeguiram.length > 0) {
+              // Nao fingir que estava tudo bem: e util saber que este passo nao
+              // teve o que aprovar porque os runs ja estavam andando.
+              linhas.push(
+                `- ja haviam saido de action_required: ${jaSeguiram.map((run) => `${run.name} (${run.status})`).join(', ')}`,
+              );
+            }
+            if (runsDoPr.length === 0) {
+              linhas.push('- nenhum run deste PR encontrado ainda na API; se o PR estiver travado, aprovar na aba Actions.');
+            }
             if (recusados.length > 0) {
               linhas.push(`- recusados pelo GITHUB_TOKEN: ${recusados.join(', ')}`);
               linhas.push('- acao: aprovar os runs na aba Actions.');
