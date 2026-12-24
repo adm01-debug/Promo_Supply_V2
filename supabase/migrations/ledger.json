@@ -2253,11 +2253,7 @@
     },
     {
       "arquivo": "20261231180000_promo_eventos_02000.sql",
-      "sha256": "46a02857ea30f68592c14e02513dfe5af8a476981684f10c5269f502da5f2d08"
-    },
-    {
-      "arquivo": "20261231181000_teste_de_rota_diario.sql",
-      "sha256": "5531927cd8719e5b2690961eaa2d06decc360b9c16391a1cc9a44f25d2fb3266"
+      "sha256": "5ac4b4e3e01e36f19ef61d6d7d743890ab0c9b0b209962646a88faf8a6e564c0"
     }
   ]
 }

@@ -19,6 +19,12 @@
 --   - visões `evento_rota_saude` (quem envia) e `evento_rota_entrada` (quem
 --     recebe), só para service_role.
 --
+-- O que NÃO muda: nenhum teste é agendado aqui. Quem recebe em versão anterior do
+-- kit guarda o aviso de teste como tipo desconhecido (o Finance abre uma linha em
+-- `evento_inbox_erros` a cada um). O agendamento diário entra depois que Estoki e
+-- Finance estiverem na 0.20.0; até lá o teste é sob demanda:
+--   select public.eventos_rota_testar('supply', '<destino>');
+--
 -- Idempotente (o modelo é reaplicável: `create or replace`, `if not exists`).
 -- Verificação no kit: `PROMO_TAREFAS_MOTOR=local bash scripts/testar-banco.sh`,
 -- 160 testes ok e bancada da malha 28 ok / 0 falha.
