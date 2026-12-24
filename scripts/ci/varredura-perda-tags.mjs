@@ -138,10 +138,13 @@ function ehIgnorado(caminho) {
   // `_arquivo-agentes/<data>/<nome>/untracked/<caminho real>` e pasta de backup:
   // o script guardou ali a foto do trabalho nao commitado. O arquivo de verdade
   // vive no caminho apos `untracked/`, entao e ELE que precisa ser procurado na
-  // main. Sem isso, `zappMensagens.ts` (presente e em uso na main) aparecia como
+  // main. Se ja esta la, o backup cumpriu o papel e nao ha o que resgatar.
+  // Sem isso, `zappMensagens.ts` (presente e em uso na main) aparecia como
   // ausente porque o backup esta num diretorio que a main nunca tera.
   const m = caminho.match(/^_arquivo-agentes\/[^/]+\/[^/]+\/untracked\/(.+)$/);
-  if (m) return !existeNaMain(m[1]);
+  if (m) return existeNaMain(m[1]);
+  // Os manifestos e diffs do mesmo diretorio sao a propria foto — nada a resgatar.
+  if (caminho.startsWith('_arquivo-agentes/')) return true;
   return git(['check-ignore', '-q', '--no-index', caminho], { permitirFalha: true }) !== null;
 }
 
