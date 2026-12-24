@@ -1,5 +1,5 @@
 # Manifesto de consolidacao das tags arquivo/* - 25/12/2026
-# Gerado por: git for-each-ref refs/tags (441 refs)
+# Gerado por: git for-each-ref refs/tags
 # Proposito: prova de conteudo do bundle publicado no Release antes da remocao das refs.
 # Formato: <sha256 do tar do conteudo>  <sha do objeto>  <nome da ref>
 
