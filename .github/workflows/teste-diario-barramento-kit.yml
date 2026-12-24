@@ -1,0 +1,104 @@
+# ==================================================================
+# PROMO SUPPLY - Teste diario de vida do BARRAMENTO NOVO (kit promo-eventos)
+# ==================================================================
+# Por que existe: em 21/12/2026 o Supply passou a publicar `compra.emitida` no
+# `outbox` do kit promo-eventos (trigger a2_publica_compra_emitida), despachado
+# pelo cron `eventos-despachante-1min` -> edge `eventos-despachante`. O
+# `teste-diario-barramento-estoki.yml` continua provando o caminho LEGADO
+# (`integration_outbox` -> edge `process-outbox`), que ja nao e o de producao.
+# Sem este arquivo, o caminho novo fica sem prova diaria: se o despachante
+# parar de entregar, ninguem percebe.
+#
+# prova: um evento sonda `sonda.barramento` com destino `estoki` sai `pendente`
+#        no outbox_entregas e chega a `entregue` em ate 4 min.
+# limpa: o evento sonda e apagado no fim do job, entregue ou nao.
+# nao-e-bug:
+#   - destino real: a sonda usa o destino `estoki` de verdade (ativo), entao ela
+#     prova o caminho inteiro inclusive o segredo e o receptor do Estoki
+#   - tipo sem produtor: `sonda.barramento` so existe aqui, nunca sai de pedido
+#   - sem-oc-real: nao cria pedido, publica direto por eventos_publicar()
+# ==================================================================
+name: Teste diario barramento (kit promo-eventos)
+
+on:
+  schedule:
+    - cron: '47 10 * * *'
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teste-diario-barramento-kit
+  cancel-in-progress: false
+
+jobs:
+  entregar:
+    name: Publicar sonda e exigir entrega
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PROJECT_REF: lmypcdfsrgfftzhxawao
+      ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - name: Publicar a sonda no outbox do kit
+        id: sonda
+        run: |
+          [[ -n "${ACCESS_TOKEN}" ]] || { echo "::error::secret SUPABASE_ACCESS_TOKEN ausente"; exit 1; }
+          sql() {
+            local codigo
+            codigo="$(curl -sS -o resposta.json -w '%{http_code}' -X POST \
+              "https://api.supabase.com/v1/projects/${PROJECT_REF}/database/query" \
+              -H "Authorization: Bearer ${ACCESS_TOKEN}" -H 'Content-Type: application/json' \
+              --data "$(jq -n --arg q "$1" '{query: $q}')")"
+            [[ "${codigo}" =~ ^20[01]$ ]] || { echo "::error::Management API respondeu ${codigo}: $(head -c 400 resposta.json)"; return 1; }
+            cat resposta.json
+          }
+          declare -f sql > sql.sh
+          dia="$(date -u +%Y%m%d)"
+          chave="sonda.barramento:${dia}"
+          # Idempotente: rodar 2x no dia reaproveita o mesmo evento.
+          sql "delete from public.outbox where tipo = 'sonda.barramento' and chave_unica = '${chave}';
+               select public.eventos_publicar(
+                 p_tipo       := 'sonda.barramento',
+                 p_origem     := 'supply-sonda-ci',
+                 p_dados      := jsonb_build_object('dia', '${dia}', 'finalidade', 'prova-diaria-do-barramento'),
+                 p_ids        := jsonb_build_object('sonda', '${dia}'),
+                 p_chave_unica:= '${chave}',
+                 p_versao     := 1
+               ) as evento_id;" > publicar.json
+          evento="$(jq -r '.[1].evento_id // .[0].evento_id // empty' publicar.json)"
+          [[ "${evento}" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::eventos_publicar nao devolveu evento_id: $(head -c 400 publicar.json)"; exit 1; }
+          echo "evento=${evento}" >> "$GITHUB_OUTPUT"
+          echo "Sonda ${chave} publicada (evento ${evento})." | tee -a "$GITHUB_STEP_SUMMARY"
+          # Sem destino ativo o kit grava em evento_publicacao_falha e nao cria entrega.
+          sql "select count(*) as entregas from public.outbox_entregas where evento_id = '${evento}';" \
+            | jq -e '.[0].entregas != null and .[0].entregas > 0' >/dev/null \
+            || { echo "::error::sonda publicada mas sem entrega criada - nenhum destino ativo aceita sonda.barramento"; exit 1; }
+      - name: Esperar a entrega (ate 4 min)
+        env:
+          EVENTO: ${{ steps.sonda.outputs.evento }}
+        run: |
+          source sql.sh
+          estado=""
+          for _ in $(seq 1 24); do
+            estado="$(sql "select concat_ws('|', status, tentativas, coalesce(ultimo_erro, '')) as e
+              from public.outbox_entregas where evento_id = '${EVENTO}' order by destino limit 1;" | jq -r '.[0].e // "sumiu"')"
+            [[ "${estado%%|*}" == "entregue" ]] && { echo "Entregue: ${estado}" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; }
+            sleep 10
+          done
+          echo "::error::sonda nao foi entregue em 4 min: ${estado}"
+          sql "select destino, status, tentativas, ultimo_erro from public.outbox_entregas where evento_id = '${EVENTO}';" | head -c 800
+          exit 1
+      - name: Tirar a sonda da fila
+        if: always() && steps.sonda.outputs.evento != ''
+        env:
+          EVENTO: ${{ steps.sonda.outputs.evento }}
+        run: |
+          source sql.sh
+          sql "delete from public.outbox_entregas where evento_id = '${EVENTO}';
+               delete from public.outbox where evento_id = '${EVENTO}' and tipo = 'sonda.barramento' returning evento_id;"
