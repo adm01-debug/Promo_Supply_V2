@@ -1,0 +1,153 @@
+# ==================================================================
+# PROMO SUPPLY - Teste diario de vida do BARRAMENTO NOVO (kit promo-eventos)
+# ==================================================================
+# Por que existe: em 21/12/2026 o Supply passou a publicar `compra.emitida` no
+# `outbox` do kit promo-eventos (trigger a2_publica_compra_emitida + funcao
+# publicar_compra_emitida), despachado pelo cron `eventos-despachante-1min`
+# -> edge `eventos-despachante`. O `teste-diario-barramento-estoki.yml` prova
+# outro caminho: `integration_outbox` -> edge `process-outbox`, que e o LEGADO.
+# Sem este arquivo o caminho novo fica sem prova diaria: se o despachante parar
+# de reservar ou de finalizar, ninguem percebe.
+#
+# o que prova (o que so quebra quando o caminho novo morre):
+#   1. eventos_publicar() cria o evento e a entrega no kit;
+#   2. o cron `eventos-despachante-1min` reserva a entrega (status `enviando`);
+#   3. a edge assina com HMAC e chama o destino; o receptor aceita (HTTP 2xx) e
+#      a edge chama eventos_finalizar() - a entrega vai a `entregue`.
+#
+# nao-e-bug:
+#   - destino de eco: a sonda usa o destino `sonda-eco`, que aponta para o
+#     proprio receptor do Supply (edge `eventos-inbox`). Nao entra em
+#     loggi/singu/estoki/finance e nao polui fila de negocio. O destino e
+#     removido no fim do job.
+#   - tipo com contrato: o tipo e `pedido.prazo_iniciado` com o envelope exato
+#     do Promo Champions (IdsSchema/DadosSchema de prazoIniciado.ts), porque o
+#     receptor valida contrato e recusa tipo inventado (prova de 26/12:
+#     `compra.emitida` -> 422 tipo_nao_suportado; `pedido.prazo_iniciado` ->
+#     entregue na 1a tentativa).
+#   - pedido de ensaio: a sonda aponta para o pedido real `PED-2026-2122`, que e
+#     reescrevivel pela mesma entrega todo dia (mesma data_previsao). Se ele
+#     sumir, o passo procura outro pedido emitido/aprovado/concluido.
+#   - so `entregue` passa: `erro` e `morto` provam que o despachante tentou, mas
+#     nao provam segredo valido no destino - foi o que mascarou a sonda de 26/12.
+# ==================================================================
+name: Teste diario barramento (kit promo-eventos)
+
+on:
+  schedule:
+    - cron: '47 10 * * *'
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash --noprofile --norc -euo pipefail {0}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: teste-diario-barramento-kit
+  cancel-in-progress: false
+
+jobs:
+  despachar:
+    name: Publicar sonda e exigir entrega finalizada com sucesso
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PROJECT_REF: lmypcdfsrgfftzhxawao
+      ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - name: Publicar a sonda no outbox do kit
+        id: sonda
+        run: |
+          [[ -n "${ACCESS_TOKEN}" ]] || { echo "::error::secret SUPABASE_ACCESS_TOKEN ausente"; exit 1; }
+          sql() {
+            local codigo
+            codigo="$(curl -sS -o resposta.json -w '%{http_code}' -X POST \
+              "https://api.supabase.com/v1/projects/${PROJECT_REF}/database/query" \
+              -H "Authorization: Bearer ${ACCESS_TOKEN}" -H 'Content-Type: application/json' \
+              --data "$(jq -n --arg q "$1" '{query: $q}')")"
+            [[ "${codigo}" =~ ^20[01]$ ]] || { echo "::error::Management API respondeu ${codigo}: $(head -c 400 resposta.json)"; return 1; }
+            cat resposta.json
+          }
+          declare -f sql > sql.sh
+
+          # Pedido real alvo do ensaio; cai para outro se o fixo nao existir mais.
+          pedido="$(sql "select id from public.pedidos where id = '05f6e216-3fb2-4d1a-8808-a7a351eac295'
+                         union all
+                         select id from public.pedidos
+                          where status in ('emitido', 'aprovado', 'concluido')
+                          order by 1 limit 1;" | jq -r '.[0].id // empty')"
+          [[ "${pedido}" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::nenhum pedido elegivel para a sonda"; exit 1; }
+          echo "pedido=${pedido}" >> "$GITHUB_OUTPUT"
+
+          sql "select public.eventos_destino_salvar(
+                 p_nome           := 'sonda-eco',
+                 p_url            := 'https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/eventos-inbox',
+                 p_tipos          := array['pedido.prazo_iniciado'],
+                 p_segredo_env    := 'PROMO_EVENTOS_SUPPLY',
+                 p_ativo          := true,
+                 p_max_tentativas := 3
+               ) as r;" >/dev/null
+
+          chave="sonda.prazo:$(date -u +%Y%m%d)"
+          sql "select public.eventos_publicar(
+                 p_tipo       := 'pedido.prazo_iniciado',
+                 p_origem     := 'champions',
+                 p_dados      := jsonb_build_object(
+                                   'contagem_iniciada_em', now(),
+                                   'entrega_prometida_ate', to_char((now() at time zone 'America/Sao_Paulo')::date + 10, 'YYYY-MM-DD'),
+                                   'despacho_limite_sugerido', to_char((now() at time zone 'America/Sao_Paulo')::date + 7, 'YYYY-MM-DD'),
+                                   'prioridade', 'normal'),
+                 p_ids        := jsonb_build_object(
+                                   'supply_pedido_compra_id', '${pedido}',
+                                   'champions_pedido_id', 'sonda-barramento'),
+                 p_chave_unica:= '${chave}',
+                 p_versao     := 1
+               ) as evento_id;" > publicar.json
+          evento="$(jq -r '.[0].evento_id // empty' publicar.json)"
+          if [[ ! "${evento}" =~ ^[0-9a-f-]{36}$ ]]; then
+            echo "::error::eventos_publicar nao devolveu evento_id: $(head -c 400 publicar.json)"
+            exit 1
+          fi
+          echo "evento=${evento}" >> "$GITHUB_OUTPUT"
+          echo "Sonda ${chave} publicada (evento ${evento}, pedido ${pedido})." | tee -a "$GITHUB_STEP_SUMMARY"
+          sql "select count(*) as n from public.outbox_entregas where evento_id = '${evento}' and destino = 'sonda-eco';" > entrega.json
+          jq -e '.[0].n > 0' entrega.json >/dev/null \
+            || { echo "::error::sonda publicada mas nenhuma entrega criada para sonda-eco"; exit 1; }
+
+      - name: Esperar o despachante entregar (ate 4 min)
+        env:
+          EVENTO: ${{ steps.sonda.outputs.evento }}
+        run: |
+          source sql.sh
+          estado=""
+          for _ in $(seq 1 24); do
+            estado="$(sql "select concat_ws('|', status, tentativas, coalesce(ultimo_erro, '')) as e
+              from public.outbox_entregas where evento_id = '${EVENTO}' and destino = 'sonda-eco';" | jq -r '.[0].e // "sumiu"')"
+            case "${estado%%|*}" in
+              entregue)
+                echo "Despacho concluido: ${estado}" | tee -a "$GITHUB_STEP_SUMMARY"
+                echo "Barramento novo despachou, assinou e o receptor aceitou." | tee -a "$GITHUB_STEP_SUMMARY"
+                exit 0 ;;
+              erro|morto)
+                echo "::error::entrega finalizada como falha: ${estado} - barramento vivo, mas o destino recusou (segredo/contrato)"
+                sql "select destino, status, tentativas, ultimo_erro from public.outbox_entregas where evento_id = '${EVENTO}';" | head -c 800
+                exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "::error::entrega nao foi despachada/finalizada em 4 min (ficou em '${estado}') - barramento novo parado"
+          sql "select destino, status, tentativas, ultimo_erro from public.outbox_entregas where evento_id = '${EVENTO}';" | head -c 800
+          exit 1
+
+      - name: Tirar a sonda e o destino da fila
+        if: always() && steps.sonda.outputs.evento != ''
+        env:
+          EVENTO: ${{ steps.sonda.outputs.evento }}
+        run: |
+          source sql.sh
+          sql "delete from public.outbox_entregas where evento_id = '${EVENTO}';
+               delete from public.outbox where evento_id = '${EVENTO}' returning evento_id;" >/dev/null
+          sql "delete from public.evento_destinos where nome = 'sonda-eco';" >/dev/null
