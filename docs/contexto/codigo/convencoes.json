@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(ci): teste diario de vida do barramento do kit promo-eventos (#1372)",
    "security(db): fecha TRUNCATE sem RLS, pg_net exposto e auditoria adulteravel (#1378)",
    "docs(estado): corrige 'SEM CHAMADOR' em 6 edges que tem chamador real (#1375)",
    "fix(seguranca): fecha espelho exposto, guarda de admin nos alertas e verificador de ACL (#1366)",
-   "fix(db): restaura o EXECUTE de ci_snapshot nos _invoke_* que os crons usam (#1361)",
-   "fix(db): aposenta a migration do indice do cron que nunca pode ser aplicada (#1351)"
+   "fix(db): restaura o EXECUTE de ci_snapshot nos _invoke_* que os crons usam (#1361)"
   ]
  },
  "pr_template": null,

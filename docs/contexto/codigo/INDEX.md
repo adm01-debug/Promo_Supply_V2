@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d04e5294989d100bd59d26a830917312bc80f59f` (2026-12-24T03:14:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5b25abeeb60f81e5ebca6e69c60358965801bda3` (2026-12-24T12:21:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1429), SQL (770), Markdown (123), JavaScript (87), Shell (29), JSON (28), YAML (22), CSS (6)
+- linguagens: TypeScript (1429), SQL (770), Markdown (123), JavaScript (87), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2518 |
+| arquivos_total | 2519 |
 | arquivos_codigo | 1519 |
 | linhas_codigo | 281456 |
 | rotas | 65 |
@@ -49,7 +49,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | migrations | 563 |
 | cron_jobs | 98 |
 | testes | 709 |
-| workflows | 20 |
+| workflows | 21 |
 | scripts | 60 |
 | docs_md | 123 |
 
@@ -376,11 +376,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (15)
 - package-lock.json (15)
 - package.json (15)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
+- docs/ci/README.md (11)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - docs/agentes/catalogo-e-fornecedores.md (10)
-- docs/ci/README.md (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
 - deploy_edge_functions_promo_supply.sh (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
@@ -406,6 +406,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `provisionar-secret-spot-api-key.yml` — Provisionar SPOT_API_ACCESS_KEY da edge spot-api (workflow_dispatch)
 - `provisionar-vapid.yml` — Provisionar VAPID na edge de push (workflow_dispatch)
 - `teste-diario-barramento-estoki.yml` — Teste diario barramento Supply -> Estoki (schedule, workflow_dispatch; cron 17 10 * * *)
+- `teste-diario-barramento-kit.yml` — Teste diario barramento (kit promo-eventos) (schedule, workflow_dispatch; cron 47 10 * * *)
 - `types-sync.yml` — types-sync (push, schedule, workflow_dispatch; cron 7 * * * *)
 
 ## Scripts npm
@@ -461,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `5b25abe` chore(ci): teste diario de vida do barramento do kit promo-eventos (#1372)
 - 2026-12-24 `d04e529` security(db): fecha TRUNCATE sem RLS, pg_net exposto e auditoria adulteravel (#1378)
 - 2026-12-24 `1b2b06c` docs(estado): corrige 'SEM CHAMADOR' em 6 edges que tem chamador real (#1375)
 - 2026-12-23 `0a4e64f` fix(seguranca): fecha espelho exposto, guarda de admin nos alertas e verificador de ACL (#1366)
@@ -475,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `5293306` docs(integracao): mapa da substituicao do Bitrix no Supply e prova do barramento de eventos (#1362)
 - 2026-12-23 `6824b40` ci: sentinela de backup e smoke pos-deploy das edges (#1364)
 - 2026-12-23 `488f379` fix(db): impedir mais de uma cotacao vencedora por solicitacao (#1363)
-- 2026-12-23 `229be9b` feat(obs): propagar x-request-id do front para as edges (#1365)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

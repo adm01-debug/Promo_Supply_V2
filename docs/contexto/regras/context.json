@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d04e5294989d100bd59d26a830917312bc80f59f",
+  "sha": "5b25abeeb60f81e5ebca6e69c60358965801bda3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 07:18 UTC",
-  "files_total": 2519,
+  "generated_at": "2026-12-24 16:00 UTC",
+  "files_total": 2520,
   "code_files": 2290,
   "code_lines": 378285,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "a69348eb098dadf7",
+ "facts_hash": "732f8e9295cbee4d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -301,6 +301,14 @@
    {
     "file": ".github/workflows/teste-diario-barramento-estoki.yml",
     "name": "Teste diario barramento Supply -> Estoki",
+    "triggers": [
+     "schedule",
+     "workflow_dispatch"
+    ]
+   },
+   {
+    "file": ".github/workflows/teste-diario-barramento-kit.yml",
+    "name": "Teste diario barramento (kit promo-eventos)",
     "triggers": [
      "schedule",
      "workflow_dispatch"
@@ -50448,6 +50456,11 @@
     "kind": "GitHub Actions cron",
     "detail": "17 10 * * *",
     "file": ".github/workflows/teste-diario-barramento-estoki.yml"
+   },
+   {
+    "kind": "GitHub Actions cron",
+    "detail": "47 10 * * *",
+    "file": ".github/workflows/teste-diario-barramento-kit.yml"
    },
    {
     "kind": "GitHub Actions cron",
@@ -193875,10 +193888,21 @@
   }
  },
  "git": {
-  "sha": "d04e5294989d100bd59d26a830917312bc80f59f",
+  "sha": "5b25abeeb60f81e5ebca6e69c60358965801bda3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "5b25abe",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "chore(ci): teste diario de vida do barramento do kit promo-eventos (#1372)",
+    "files": [
+     ".github/workflows/teste-diario-barramento-kit.yml",
+     "docs/agentes/github-ci.md",
+     "docs/ci/README.md"
+    ]
+   },
    {
     "sha": "d04e529",
     "date": "2026-12-24",
@@ -194233,15 +194257,6 @@
     "files": [
      "docs/conventions/kit-promo-tarefas-escopo.md"
     ]
-   },
-   {
-    "sha": "dd7f4fb",
-    "date": "2026-12-22",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1336)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -194250,8 +194265,16 @@
     12
    ],
    [
+    "docs/ci/README.md",
+    3
+   ],
+   [
     "src/integrations/supabase/types.ts",
-    4
+    3
+   ],
+   [
+    "docs/agentes/github-ci.md",
+    2
    ],
    [
     "supabase/rollbacks/20261223130000_revert_indice_cron_job_run_details.sql",
@@ -194262,12 +194285,12 @@
     2
    ],
    [
-    "docs/ci/README.md",
+    "scripts/automation.config.json",
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
+    ".github/workflows/teste-diario-barramento-kit.yml",
+    1
    ],
    [
     "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
@@ -194315,14 +194338,6 @@
    ],
    [
     "src/components/onboarding/tourStepDefinitions.ts",
-    1
-   ],
-   [
-    "src/hooks/useClearFiltersFlow.tsx",
-    1
-   ],
-   [
-    "src/lib/deliveryType.ts",
     1
    ]
   ]

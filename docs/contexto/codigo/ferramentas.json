@@ -9,7 +9,7 @@
    "JavaScript (87)",
    "Shell (29)",
    "JSON (28)",
-   "YAML (22)",
+   "YAML (23)",
    "CSS (6)"
   ],
   "linguagem_principal": "TypeScript",
@@ -697,6 +697,30 @@
    "branches": [],
    "jobs": [
     "enviar"
+   ],
+   "permissoes": [
+    "contents: read"
+   ],
+   "scripts_usados": [],
+   "npm_scripts": [],
+   "secrets": [
+    "SUPABASE_ACCESS_TOKEN"
+   ],
+   "actions": []
+  },
+  {
+   "arquivo": ".github/workflows/teste-diario-barramento-kit.yml",
+   "nome": "Teste diario barramento (kit promo-eventos)",
+   "gatilhos": [
+    "schedule",
+    "workflow_dispatch"
+   ],
+   "crons": [
+    "47 10 * * *"
+   ],
+   "branches": [],
+   "jobs": [
+    "despachar"
    ],
    "permissoes": [
     "contents: read"
