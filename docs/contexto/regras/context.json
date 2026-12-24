@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "806b40ec8fb9f4ef1096a871b347d2ffe381113c",
+  "sha": "2de24f7f30fa06627d9cf2d92e368af7a7471d57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 20:11 UTC",
-  "files_total": 2532,
-  "code_files": 2301,
-  "code_lines": 381175,
+  "generated_at": "2026-12-24 21:02 UTC",
+  "files_total": 2533,
+  "code_files": 2302,
+  "code_lines": 381389,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "76d3a181fc0501c3",
+ "facts_hash": "b322c28a5ecda2fd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 777,
+   ".sql": 778,
    ".ts": 772,
    ".tsx": 660,
    ".mjs": 84,
@@ -28083,13 +28083,13 @@
     ]
    },
    "supply_autorizar_coleta": {
-    "args": "p_pedido_id uuid, p_autorizada_em timestamptz default now(",
+    "args": "p_pedido_id uuid, p_autorizada_em timestamp with time zone DEFAULT now(",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare c_uuid constant text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_ped record; v_ids jsonb; v_dados jsonb; v_chave text; v_evento uuid; v_singu text; v_champ text; v_autorizada timestamptz := coalesce(p_autorizada_em, now()); begin if p_pedido_id is null then raise exception 'coleta_sem_pedido' using errcode = '22023'; end if; if p_tipo_coleta is not null and p_tipo_coleta not in ('interna', 'externa') then raise exception 'tipo_coleta_invalido: % (use interna ou externa)', p_tipo_coleta using errcode = '22023'; end if; if p_volumes is not null and p_volumes < 1 then raise exception 'volumes_invalido: informe ao menos 1 volume' using errcode = '22023'; end if …",
+    "body": "declare c_uuid constant text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_ped record; v_ids jsonb; v_dados jsonb; v_chave text; v_evento uuid; v_pub text; v_singu text; v_champ text; v_autorizada timestamptz := coalesce(p_autorizada_em, now()); begin if p_pedido_id is null then raise exception 'coleta_sem_pedido' using errcode = '22023'; end if; if p_tipo_coleta is not null and p_tipo_coleta not in ('interna', 'externa') then raise exception 'tipo_coleta_invalido: % (use interna ou externa)', p_tipo_coleta using errcode = '22023'; end if; if p_volumes is not null and p_volumes < 1 then raise exception 'volumes_invalido: informe ao menos 1 volume' using errcode = '22 …",
     "raises": [
      "coleta_sem_pedido",
      "tipo_coleta_invalido: % (use interna ou externa)",
@@ -35773,6 +35773,7 @@
    "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
    "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
    "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+   "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -47396,31 +47397,6 @@
     "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
    },
    {
-    "function": "supply_autorizar_coleta",
-    "msg": "coleta_sem_pedido",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
-   },
-   {
-    "function": "supply_autorizar_coleta",
-    "msg": "tipo_coleta_invalido: % (use interna ou externa)",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
-   },
-   {
-    "function": "supply_autorizar_coleta",
-    "msg": "volumes_invalido: informe ao menos 1 volume",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
-   },
-   {
-    "function": "supply_autorizar_coleta",
-    "msg": "peso_invalido: peso_kg nao pode ser negativo",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
-   },
-   {
-    "function": "supply_autorizar_coleta",
-    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
-   },
-   {
     "function": "selecionar_cotacao_vencedora",
     "msg": "Cotacao % inexistente ou sem permissao",
     "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
@@ -47479,6 +47455,31 @@
     "function": "alerts_noisy_scanners",
     "msg": "admin role required",
     "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "supply_autorizar_coleta",
+    "msg": "coleta_sem_pedido",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
+   },
+   {
+    "function": "supply_autorizar_coleta",
+    "msg": "tipo_coleta_invalido: % (use interna ou externa)",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
+   },
+   {
+    "function": "supply_autorizar_coleta",
+    "msg": "volumes_invalido: informe ao menos 1 volume",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
+   },
+   {
+    "function": "supply_autorizar_coleta",
+    "msg": "peso_invalido: peso_kg nao pode ser negativo",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
+   },
+   {
+    "function": "supply_autorizar_coleta",
+    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
    },
    {
     "function": "acesso_pode",
@@ -53237,7 +53238,7 @@
   {
    "module": "src/hooks",
    "files": 165,
-   "lines": 26725,
+   "lines": 26728,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -54328,8 +54329,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 569,
-   "lines": 75502,
+   "files": 570,
+   "lines": 75713,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -64195,6 +64196,18 @@
    },
    {
     "file": "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql",
+    "value": "coordinator"
+   },
+   {
+    "file": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
+    "value": "buyer"
+   },
+   {
+    "file": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
     "value": "coordinator"
    },
    {
@@ -122651,13 +122664,13 @@
     ]
    },
    "supply_autorizar_coleta": {
-    "args": "p_pedido_id uuid, p_autorizada_em timestamptz default now(",
+    "args": "p_pedido_id uuid, p_autorizada_em timestamp with time zone DEFAULT now(",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare c_uuid constant text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_ped record; v_ids jsonb; v_dados jsonb; v_chave text; v_evento uuid; v_singu text; v_champ text; v_autorizada timestamptz := coalesce(p_autorizada_em, now()); begin if p_pedido_id is null then raise exception 'coleta_sem_pedido' using errcode = '22023'; end if; if p_tipo_coleta is not null and p_tipo_coleta not in ('interna', 'externa') then raise exception 'tipo_coleta_invalido: % (use interna ou externa)', p_tipo_coleta using errcode = '22023'; end if; if p_volumes is not null and p_volumes < 1 then raise exception 'volumes_invalido: informe ao menos 1 volume' using errcode = '22023'; end if …",
+    "body": "declare c_uuid constant text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_ped record; v_ids jsonb; v_dados jsonb; v_chave text; v_evento uuid; v_pub text; v_singu text; v_champ text; v_autorizada timestamptz := coalesce(p_autorizada_em, now()); begin if p_pedido_id is null then raise exception 'coleta_sem_pedido' using errcode = '22023'; end if; if p_tipo_coleta is not null and p_tipo_coleta not in ('interna', 'externa') then raise exception 'tipo_coleta_invalido: % (use interna ou externa)', p_tipo_coleta using errcode = '22023'; end if; if p_volumes is not null and p_volumes < 1 then raise exception 'volumes_invalido: informe ao menos 1 volume' using errcode = '22 …",
     "raises": [
      "coleta_sem_pedido",
      "tipo_coleta_invalido: % (use interna ou externa)",
@@ -124613,31 +124626,6 @@
     "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
    },
    {
-    "function": "supply_autorizar_coleta",
-    "msg": "coleta_sem_pedido",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
-   },
-   {
-    "function": "supply_autorizar_coleta",
-    "msg": "tipo_coleta_invalido: % (use interna ou externa)",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
-   },
-   {
-    "function": "supply_autorizar_coleta",
-    "msg": "volumes_invalido: informe ao menos 1 volume",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
-   },
-   {
-    "function": "supply_autorizar_coleta",
-    "msg": "peso_invalido: peso_kg nao pode ser negativo",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
-   },
-   {
-    "function": "supply_autorizar_coleta",
-    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
-    "src": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
-   },
-   {
     "function": "selecionar_cotacao_vencedora",
     "msg": "Cotacao % inexistente ou sem permissao",
     "src": "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql"
@@ -124696,6 +124684,31 @@
     "function": "alerts_noisy_scanners",
     "msg": "admin role required",
     "src": "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql"
+   },
+   {
+    "function": "supply_autorizar_coleta",
+    "msg": "coleta_sem_pedido",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
+   },
+   {
+    "function": "supply_autorizar_coleta",
+    "msg": "tipo_coleta_invalido: % (use interna ou externa)",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
+   },
+   {
+    "function": "supply_autorizar_coleta",
+    "msg": "volumes_invalido: informe ao menos 1 volume",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
+   },
+   {
+    "function": "supply_autorizar_coleta",
+    "msg": "peso_invalido: peso_kg nao pode ser negativo",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
+   },
+   {
+    "function": "supply_autorizar_coleta",
+    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
+    "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
    },
    {
     "function": "acesso_pode",
@@ -163918,7 +163931,7 @@
   },
   "src/hooks/useHomologacaoFornecedor.ts": {
    "path": "src/hooks/useHomologacaoFornecedor.ts",
-   "lines": 147,
+   "lines": 150,
    "exports": [
     "interface LinhaHomologacao",
     "interface HomologacaoFornecedor",
@@ -194487,6 +194500,15 @@
     "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
    ]
   },
+  "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql": {
+   "path": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
+   "lines": 211,
+   "role_checks": [
+    "admin",
+    "buyer",
+    "coordinator"
+   ]
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -195672,10 +195694,29 @@
   }
  },
  "git": {
-  "sha": "806b40ec8fb9f4ef1096a871b347d2ffe381113c",
+  "sha": "2de24f7f30fa06627d9cf2d92e368af7a7471d57",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "2de24f7",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(compras): upsert do checklist compila com o types.ts gerado do banco (#1388)",
+    "files": [
+     "src/hooks/useHomologacaoFornecedor.ts"
+    ]
+   },
+   {
+    "sha": "7a0b532",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(coleta): autorizacao de coleta aceita o retorno em text do publicar (#1389)",
+    "files": [
+     "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "806b40e",
     "date": "2026-12-24",
@@ -196021,34 +196062,12 @@
      "supabase/rollbacks/20261223140000_revert_health_scans_fecham_alerta.sql",
      "supabase/rollbacks/20261223150000_revert_invoke_edge_function_reporta_erro.sql"
     ]
-   },
-   {
-    "sha": "312ce9a",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(auth): liberar diretor e assistente para Aprovacoes (#1347)",
-    "files": [
-     "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
-     "src/routes/papeisPorRota.ts"
-    ]
-   },
-   {
-    "sha": "a55d886",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(design): auditoria visual do sistema e plano de refinamento em 150 etapas (#1345)",
-    "files": [
-     "docs/auditoria-design/AUDITORIA.md",
-     "docs/auditoria-design/BRIEFING.md",
-     "docs/auditoria-design/PADRAO-ALVO.md",
-     "docs/auditoria-design/PLANO-150.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    11
+    12
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -196057,6 +196076,10 @@
    [
     "docs/ci/README.md",
     3
+   ],
+   [
+    "src/hooks/useHomologacaoFornecedor.ts",
+    2
    ],
    [
     "src/pages/qualificacao/__tests__/homologacao.test.ts",
@@ -196077,6 +196100,10 @@
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
+    1
    ],
    [
     "docs/auditoria/TAGS_ARQUIVO_AUDITORIA_261224.md",
@@ -196116,14 +196143,6 @@
    ],
    [
     "src/vendor/promo-tarefas/components/tasks/__tests__/quadroLarguraFocoContraste.test.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/agenda/TasksAgendaMode.tsx",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.test.tsx",
     1
    ]
   ]

@@ -2480,6 +2480,7 @@
   "src/hooks/useHomologacaoFornecedor.ts": [
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
    "src/lib/feedbackToast.ts",
    "src/pages/qualificacao/homologacao.ts"
   ],

@@ -1700,7 +1700,7 @@
    "hooks_exportados": [
     "useHomologacaoFornecedor"
    ],
-   "linhas": 147,
+   "linhas": 150,
    "dominio": "hooks",
    "tabelas": [
     "fornecedor_homologacao",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "806b40ec8fb9f4ef1096a871b347d2ffe381113c",
+  "commit": "2de24f7f30fa06627d9cf2d92e368af7a7471d57",
   "branch": "main",
-  "data_commit": "2026-12-24T15:46:48-03:00",
+  "data_commit": "2026-12-24T17:15:19-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "2de24f7",
+    "data": "2026-12-24",
+    "assunto": "fix(compras): upsert do checklist compila com o types.ts gerado do banco (#1388)"
+   },
+   {
+    "sha": "7a0b532",
+    "data": "2026-12-24",
+    "assunto": "fix(coleta): autorizacao de coleta aceita o retorno em text do publicar (#1389)"
+   },
    {
     "sha": "806b40e",
     "data": "2026-12-24",
@@ -121,19 +131,9 @@
     "sha": "488f379",
     "data": "2026-12-23",
     "assunto": "fix(db): impedir mais de uma cotacao vencedora por solicitacao (#1363)"
-   },
-   {
-    "sha": "229be9b",
-    "data": "2026-12-23",
-    "assunto": "feat(obs): propagar x-request-id do front para as edges (#1365)"
-   },
-   {
-    "sha": "40fffc9",
-    "data": "2026-12-23",
-    "assunto": "docs: corrigir numeros e afirmacoes que o codigo e o banco desmentem (#1358)"
    }
   ],
-  "arquivos_mudados_7d": 451,
+  "arquivos_mudados_7d": 452,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
-    "arquivo": "docs/auditoria-revalidacao-2026-11-29.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "src/tests/spot/spotApi.test.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/config.toml",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2531,
+  "arquivos_total": 2532,
   "arquivos_codigo": 1523,
-  "linhas_codigo": 282305,
+  "linhas_codigo": 282308,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 116,
   "edge_functions": 50,
   "tabelas": 183,
-  "migrations": 569,
+  "migrations": 570,
   "cron_jobs": 98,
   "testes": 710,
   "workflows": 21,
@@ -448,7 +448,7 @@
   },
   "src/hooks": {
    "arquivos": 165,
-   "linhas": 26725
+   "linhas": 26728
   },
   "src/i18n": {
    "arquivos": 3,

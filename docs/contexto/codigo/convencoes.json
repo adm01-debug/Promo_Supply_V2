@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(compras): upsert do checklist compila com o types.ts gerado do banco (#1388)",
+   "fix(coleta): autorizacao de coleta aceita o retorno em text do publicar (#1389)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1374)",
    "docs(auditoria): veredito das 441 tags arquivo/ — nenhum trabalho perdido (#1385)",
-   "fix(db): destrava a migration 20261231170000, que nao aplica em producao (#1383)",
-   "fix(db): constraints de sanidade em pedido_itens e fechamento dos buckets (#1377)",
-   "fix(db): edge_sync_check_respostas grava em alert_type (#1376)"
+   "fix(db): destrava a migration 20261231170000, que nao aplica em producao (#1383)"
   ]
  },
  "pr_template": null,

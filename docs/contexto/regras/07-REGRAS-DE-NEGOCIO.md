@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `806b40ec8f` · branch `main` · 2026-12-24 20:11 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2de24f7f30` · branch `main` · 2026-12-24 21:02 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -901,11 +901,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `aplicar_espelho_singu_fornecedores` | organization_id e tenant_id sao obrigatorios | `supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql` |
 | `aplicar_espelho_singu_fornecedores` | p_lote precisa ser um array json | `supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql` |
 | `tarefas_varrer_prazos` | varrer_prazos_sem_data | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
-| `supply_autorizar_coleta` | coleta_sem_pedido | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
-| `supply_autorizar_coleta` | tipo_coleta_invalido: % (use interna ou externa) | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
-| `supply_autorizar_coleta` | volumes_invalido: informe ao menos 1 volume | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
-| `supply_autorizar_coleta` | peso_invalido: peso_kg nao pode ser negativo | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
-| `supply_autorizar_coleta` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
 | `selecionar_cotacao_vencedora` | Cotacao % inexistente ou sem permissao | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
 | `selecionar_cotacao_vencedora` | Cotacao expirada: renove a validade com o fornecedor antes de selecionar. | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
 | `selecionar_cotacao_vencedora` | Cotacao % nao gravada: sem permissao de escrita | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
@@ -918,6 +913,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `alerts_severity_timeseries` | admin role required | `supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql` |
 | `alerts_noisy_scanners` | auth required | `supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql` |
 | `alerts_noisy_scanners` | admin role required | `supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql` |
+| `supply_autorizar_coleta` | coleta_sem_pedido | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
+| `supply_autorizar_coleta` | tipo_coleta_invalido: % (use interna ou externa) | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
+| `supply_autorizar_coleta` | volumes_invalido: informe ao menos 1 volume | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
+| `supply_autorizar_coleta` | peso_invalido: peso_kg nao pode ser negativo | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
+| `supply_autorizar_coleta` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
 | `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
@@ -3650,6 +3650,9 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/migrations/20261228130000_trava_coleta_externa.sql` |
 | `admin` | `supabase/migrations/20261231160000_rb020_homologacao_checklist.sql` |
 | `coordinator` | `supabase/migrations/20261231160000_rb020_homologacao_checklist.sql` |
+| `admin` | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
+| `buyer` | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
+| `coordinator` | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
 | `admin` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
