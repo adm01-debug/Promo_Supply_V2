@@ -3429,6 +3429,125 @@ export type Database = {
           },
         ]
       }
+      fornecedor_homologacao: {
+        Row: {
+          aprovado_em: string | null
+          aprovado_por: string | null
+          created_at: string
+          desfecho: string
+          fornecedor_id: string
+          id: string
+          observacao: string | null
+          provisorio_expira_em: string | null
+          provisorio_limite: number | null
+          tenant_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          aprovado_em?: string | null
+          aprovado_por?: string | null
+          created_at?: string
+          desfecho: string
+          fornecedor_id: string
+          id?: string
+          observacao?: string | null
+          provisorio_expira_em?: string | null
+          provisorio_limite?: number | null
+          tenant_id?: string
+          updated_at?: string
+        }
+        Update: {
+          aprovado_em?: string | null
+          aprovado_por?: string | null
+          created_at?: string
+          desfecho?: string
+          fornecedor_id?: string
+          id?: string
+          observacao?: string | null
+          provisorio_expira_em?: string | null
+          provisorio_limite?: number | null
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornecedor_homologacao_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: true
+            referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_homologacao_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      fornecedor_homologacao_checklist: {
+        Row: {
+          conferido_em: string | null
+          conferido_por: string | null
+          created_at: string
+          evidencia: string | null
+          fornecedor_id: string
+          id: string
+          item: string
+          observacao: string | null
+          processos: Json | null
+          resultado: string
+          tenant_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          conferido_em?: string | null
+          conferido_por?: string | null
+          created_at?: string
+          evidencia?: string | null
+          fornecedor_id: string
+          id?: string
+          item: string
+          observacao?: string | null
+          processos?: Json | null
+          resultado?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Update: {
+          conferido_em?: string | null
+          conferido_por?: string | null
+          created_at?: string
+          evidencia?: string | null
+          fornecedor_id?: string
+          id?: string
+          item?: string
+          observacao?: string | null
+          processos?: Json | null
+          resultado?: string
+          tenant_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornecedor_homologacao_checklist_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_homologacao_checklist_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fornecedores: {
         Row: {
           api_endpoint: string | null
@@ -11176,6 +11295,16 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      homologar_fornecedor: {
+        Args: {
+          p_desfecho: string
+          p_fornecedor_id: string
+          p_observacao?: string
+          p_provisorio_expira_em?: string
+          p_provisorio_limite?: number
+        }
+        Returns: Json
       }
       hook_password_verification_attempt: {
         Args: { event: Json }
