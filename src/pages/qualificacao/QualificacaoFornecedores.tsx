@@ -19,6 +19,7 @@ import { useSupplierQualification } from '@/hooks/useSupplierQualification';
 import { QualificationHistoryTimeline } from '@/components/compras/QualificationHistoryTimeline';
 import { EnviarDocumentoQualificacao } from '@/components/compras/EnviarDocumentoQualificacao';
 import { EditarRequisitoQualificacao } from '@/components/compras/EditarRequisitoQualificacao';
+import { HomologacaoFornecedor } from '@/components/compras/HomologacaoFornecedor';
 import {
   aplicacaoDoRequisito, erroDoMotivoDeRecusa, MOTIVO_RECUSA_MAXIMO,
 } from './documentoQualificacao';
@@ -214,6 +215,7 @@ const QualificacaoFornecedores = () => {
             <TabsTrigger value="overview">Visão Geral</TabsTrigger>
             <TabsTrigger value="documents">Documentos ({documents.length})</TabsTrigger>
             <TabsTrigger value="requirements">Requisitos ({requirements.length})</TabsTrigger>
+            <TabsTrigger value="homologacao">Homologação</TabsTrigger>
             <TabsTrigger value="history">Histórico</TabsTrigger>
           </TabsList>
 
@@ -539,6 +541,15 @@ const QualificacaoFornecedores = () => {
                 ))}
               </div>
             )}
+          </TabsContent>
+
+          <TabsContent value="homologacao" className="space-y-4 mt-4">
+            <HomologacaoFornecedor
+              fornecedorId={selectedSupplier}
+              fornecedores={suppliers}
+              podeHomologar={podeGerirRequisitos}
+              podeConferir={podeGerirDocumentos}
+            />
           </TabsContent>
 
           <TabsContent value="history" className="space-y-4 mt-4">
