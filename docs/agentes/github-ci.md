@@ -67,7 +67,7 @@ wsl -d Ubuntu-24.04 -- bash -lc "cd /home/joaquim_ataides/projetos/Promo_Supply_
 | Merge | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · `delete_branch_on_merge=**false**` · `allow_auto_merge=false` | `GET /repos/...`, 2026-11-26 |
 | Visibilidade | **público** (minuto de Actions é grátis em repo público; o `contexto.yml` ocupa um runner por hora) | `GET /repos/adm01-debug/Promo_Supply_V2`, 2026-11-25 |
 | Varredura de segredo | `secret_scanning` e `secret_scanning_push_protection` **ligados** (2026-11-25); `validity_checks` e `non_provider_patterns` exigem GitHub Secret Protection pago e seguem desligados | `GET /repos/adm01-debug/Promo_Supply_V2` |
-| `.github/` | `workflows/` (20 arquivos), `dependabot.yml` e `toolchain.json`; **não existe** `copilot-instructions.md`, `CODEOWNERS` nem template de PR/issue | `ls .github/`, 2026-11-26 |
+| `.github/` | `workflows/` (21 arquivos), `dependabot.yml` e `toolchain.json`; **não existe** `copilot-instructions.md`, `CODEOWNERS` nem template de PR/issue | `ls .github/`, 2026-11-26 |
 
 Consequências práticas, não opinião:
 
@@ -107,6 +107,7 @@ aquele README à mão: mude o bloco no YAML e regere.
 | `dependency-review.yml` ("Dependency Review") | PR para `main` | barra dependência nova com advisory na própria PR |
 | `provisionar-secret-champions-webhook.yml` | dispatch (`confirmacao=APLICAR`) | publica `PROMO_CHAMPIONS_WEBHOOK_SECRET` no projeto oficial |
 | `provisionar-secret-eventos-estoki.yml` | dispatch (`confirmacao=APLICAR`) | publica `PROMO_EVENTOS_ESTOKI` (assinatura da compra.emitida para o Estoki) no projeto oficial |
+| `teste-diario-barramento-kit.yml` | schedule 09:53 UTC + dispatch | p?e um `pedido.prazo_iniciado` de teste na fila do barramento do kit e exige que a sonda-eco receba o evento com `entregue`; n?o confere conte?do nem entrega a sistema externo, s? prova que o barramento est? vivo |
 | `teste-diario-barramento-estoki.yml` | schedule 10:17 UTC + dispatch | põe uma compra.emitida de teste na fila e exige entrega ao Estoki; o Estoki_V2 confere o lote às 10:47 UTC e apaga o teste |
 | `provisionar-secret-design-sync.yml` | dispatch (`confirmacao=APLICAR`) | publica `PROMO_DESIGN_WEBHOOK_SECRET` no projeto oficial |
 | `provisionar-secret-spot-api-key.yml` | dispatch (`confirmacao=APLICAR`) | publica `SPOT_API_ACCESS_KEY` (credencial SPOT, lida do Vault do Promo_Gifts_V4) no projeto oficial |

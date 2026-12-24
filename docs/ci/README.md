@@ -4,7 +4,7 @@
 > `--check` e falha se este arquivo divergir do bloco `# docs:` de cada workflow.
 > Para mudar o que está aqui, mude o bloco no YAML.
 
-**20 workflows.**
+**21 workflows.**
 
 | Workflow | Arquivo | Gatilho | O que prova | Quando falha | Quem é avisado | Custo/sem (min) | Falha (7 d) |
 |---|---|---|---|---|---|---|---|
@@ -27,6 +27,7 @@
 | Provisionar SPOT_API_ACCESS_KEY da edge spot-api | [`provisionar-secret-spot-api-key.yml`](../../.github/workflows/provisionar-secret-spot-api-key.yml) | dispatch manual com confirmacao APLICAR; so roda quando o dono decidir publicar a credencial | a Management API responde 200/201 no POST, o GET seguinte lista SPOT_API_ACCESS_KEY e o AuthenticateClient da SPOT devolve Token | 403/erro da API deixa o job vermelho e nenhum valor e' gravado parcialmente (uma chamada, um payload) | o resumo do run lista apenas NOMES de secrets, nunca valores | — | — |
 | Provisionar VAPID na edge de push | [`provisionar-vapid.yml`](../../.github/workflows/provisionar-vapid.yml) | dispatch manual com confirmacao APLICAR; roda so quando o dono decidir publicar as chaves | a Management API responde 200 para o post de secrets e o GET seguinte lista VAPID_PUBLIC_KEY e VAPID_PRIVATE_KEY no projeto oficial | 403/erro da API deixa o job vermelho e NENHUMA chave e' gravada parcialmente (uma chamada, um payload) | o resumo do run lista os nomes das secrets publicadas (nunca os valores) e o ref do projeto | — | — |
 | Teste diario barramento Supply -> Estoki | [`teste-diario-barramento-estoki.yml`](../../.github/workflows/teste-diario-barramento-estoki.yml) | agendado todo dia 10:17 UTC e dispatch manual | a compra de teste TESTE-BARRAMENTO-AAAAMMDD sai da integration_outbox com status 'delivered' | entrega nao confirmada em 3 min deixa o job vermelho e mostra o last_error da fila | as 10:47 UTC o barramento-supply-estoki.yml do Estoki_V2 confere o lote 'aguardando' e apaga o teste | — | — |
+| Teste diario barramento (kit promo-eventos) | [`teste-diario-barramento-kit.yml`](../../.github/workflows/teste-diario-barramento-kit.yml) | agendado todo dia 09:53 UTC e dispatch manual | o evento de teste do tipo pedido.prazo_iniciado sai do outbox do kit promo-eventos, o cron eventos-despachante-1min o reserva e a entrega termina com status 'entregue' na sonda-eco | evento nao entregue dentro da janela de espera deixa o job vermelho e mostra o status e o erro da ultima tentativa da entrega | ninguem; o run vermelho e a prova (o teste nao cria pedido de compra nem entrega a sistema externo) | — | — |
 | types-sync | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | push na main que toque supabase/migrations ou scripts/types-sync; a cada hora (minuto 7); dispatch | src/integrations/supabase/types.ts gerado do banco oficial bate com o commitado (Gates 1 e 2) | PR em `automation/types-sync` ou issue `[types-sync]`; nunca passa com tipo divergente | PR de types e issue de gate | — | — |
 
 ## Detalhe
@@ -164,6 +165,13 @@
 - **Quando falha:** entrega nao confirmada em 3 min deixa o job vermelho e mostra o last_error da fila
 - **Quem é avisado:** as 10:47 UTC o barramento-supply-estoki.yml do Estoki_V2 confere o lote 'aguardando' e apaga o teste
 
+### Teste diario barramento (kit promo-eventos) (`teste-diario-barramento-kit.yml`)
+
+- **Gatilho:** agendado todo dia 09:53 UTC e dispatch manual
+- **O que prova:** o evento de teste do tipo pedido.prazo_iniciado sai do outbox do kit promo-eventos, o cron eventos-despachante-1min o reserva e a entrega termina com status 'entregue' na sonda-eco
+- **Quando falha:** evento nao entregue dentro da janela de espera deixa o job vermelho e mostra o status e o erro da ultima tentativa da entrega
+- **Quem é avisado:** ninguem; o run vermelho e a prova (o teste nao cria pedido de compra nem entrega a sistema externo)
+
 ### types-sync (`types-sync.yml`)
 
 - **Gatilho:** push na main que toque supabase/migrations ou scripts/types-sync; a cada hora (minuto 7); dispatch
@@ -225,6 +233,9 @@
 | [`teste-diario-barramento-estoki.yml`](../../.github/workflows/teste-diario-barramento-estoki.yml) | **linha-apagada** | a linha de teste sai da fila no fim do job, entregue ou nao, para nao ser reenviada |
 | [`teste-diario-barramento-estoki.yml`](../../.github/workflows/teste-diario-barramento-estoki.yml) | **sem-oc-real** | o teste nao cria pedido de compra; poe na fila o mesmo payload que publicar_compra_emitida() gera |
 | [`teste-diario-barramento-estoki.yml`](../../.github/workflows/teste-diario-barramento-estoki.yml) | **management-api** | SUPABASE_DB_URL e' o usuario so leitura de CI (ci_snapshot); a escrita na fila vai pela Management API |
+| [`teste-diario-barramento-kit.yml`](../../.github/workflows/teste-diario-barramento-kit.yml) | **destino-de-eco** | a sonda usa o destino `sonda-eco`, que aponta para o proprio receptor do Supply (edge `eventos-inbox`); nao entra em loggi/singu/estoki/finance e e removido no fim do job |
+| [`teste-diario-barramento-kit.yml`](../../.github/workflows/teste-diario-barramento-kit.yml) | **tipo-com-contrato** | o tipo e `pedido.prazo_iniciado` com o envelope do Promo Champions (prazoIniciado.ts), porque o receptor valida contrato e recusa tipo inventado |
+| [`teste-diario-barramento-kit.yml`](../../.github/workflows/teste-diario-barramento-kit.yml) | **sem-pedido-real** | o teste nao cria pedido de compra nem toca em dado de negocio; publica so o evento sintetico e apaga a entrega no fim, entregue ou nao |
 | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | **banco-pulado** | sem o secret SUPABASE_ACCESS_TOKEN o job sai VERDE com aviso no agendamento e no push; no workflow_dispatch falha de proposito, para a pessoa ver |
 | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | **sem-pr-novo** | "nada mudou" quando o PR de sync ja esta aberto com o mesmo types.ts — create-pull-request nao cria commit identico |
 | [`types-sync.yml`](../../.github/workflows/types-sync.yml) | **debounce** | se o PR de sync tem commit com menos de 20 min, o run e pulado (cadencia horaria + push nao deve empilhar commit) |
