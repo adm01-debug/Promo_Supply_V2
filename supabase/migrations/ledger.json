@@ -2286,6 +2286,10 @@
     {
       "arquivo": "20261231191000_eventos_publicar_so_servico.sql",
       "sha256": "caa82b2e28a430f727f13d3dceae727909b550f2c282b1b666069471b36efa94"
+    },
+    {
+      "arquivo": "20261225120000_updated_at_nas_tabelas_de_homologacao.sql",
+      "sha256": "095a28cb06326375a2e8e2a3d40e33f71df8f8b1e93f1b0eb0ff64f783530fb8"
     }
   ]
 }
