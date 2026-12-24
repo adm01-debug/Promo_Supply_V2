@@ -7,6 +7,14 @@ AS $function$
 declare
   v_novo boolean;
 begin
+  -- Teste de rota (4.3): prova assinatura e caminho, nao e fato de negocio. Fica
+  -- na inbox ja processado, para nenhum tratador (nem o de tarefas) o enxergar.
+  if p_tipo = 'kit.rota.teste' then
+    insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados, processado_em)
+    values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb), now())
+    on conflict (evento_id) do nothing;
+    return found;
+  end if;
   insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
   values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb))
   on conflict (evento_id) do nothing;

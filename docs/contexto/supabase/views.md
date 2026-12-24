@@ -74,6 +74,70 @@ SELECT d.nome AS destino,
   GROUP BY d.nome, d.ativo;
 ```
 
+## public.evento_rota_entrada (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | public.evento_inbox |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT origem,
+    max(recebido_em) AS ultimo_teste_recebido_em,
+    count(*) AS testes_recebidos
+   FROM evento_inbox i
+  WHERE tipo = 'kit.rota.teste'::text
+  GROUP BY origem;
+```
+
+## public.evento_rota_saude (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de | public.evento_destinos, public.outbox, public.outbox_entregas |
+| populada | n/a |
+| comentário |  |
+
+
+```sql
+SELECT d.nome AS destino,
+    d.ativo,
+        CASE
+            WHEN NOT d.ativo THEN 'desligado'::text
+            WHEN t.status IS NULL THEN 'sem_teste'::text
+            WHEN t.status = 'entregue'::text THEN 'ok'::text
+            WHEN (t.status = ANY (ARRAY['pendente'::text, 'enviando'::text])) AND t.ultimo_erro IS NULL THEN 'aguardando'::text
+            ELSE 'falhando'::text
+        END AS situacao,
+    t.pedido_em AS ultimo_teste_em,
+    t.status AS ultimo_teste_status,
+    t.entregue_em AS ultimo_teste_entregue_em,
+    t.ultimo_erro AS ultimo_teste_erro,
+    r.ultima_entrega_real_em
+   FROM evento_destinos d
+     LEFT JOIN LATERAL ( SELECT o.ocorrido_em AS pedido_em,
+            e.status,
+            e.entregue_em,
+            e.ultimo_erro
+           FROM outbox_entregas e
+             JOIN outbox o ON o.evento_id = e.evento_id
+          WHERE e.destino = d.nome AND o.tipo = 'kit.rota.teste'::text
+          ORDER BY o.ocorrido_em DESC
+         LIMIT 1) t ON true
+     LEFT JOIN LATERAL ( SELECT max(e.entregue_em) AS ultima_entrega_real_em
+           FROM outbox_entregas e
+             JOIN outbox o ON o.evento_id = e.evento_id
+          WHERE e.destino = d.nome AND e.status = 'entregue'::text AND o.tipo <> 'kit.rota.teste'::text) r ON true;
+```
+
 ## public.mv_dashboard_kpis (materialized)
 
 | campo | valor |

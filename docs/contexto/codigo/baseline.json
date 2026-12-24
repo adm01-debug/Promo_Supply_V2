@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2de24f7f30fa06627d9cf2d92e368af7a7471d57",
+  "commit": "143d12582395a26e19c1b91ebbfd028966df7543",
   "branch": "main",
-  "data_commit": "2026-12-24T17:15:19-03:00",
+  "data_commit": "2026-12-24T17:26:09-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "143d125",
+    "data": "2026-12-24",
+    "assunto": "chore(eventos): publicar no barramento fica so com o papel de servico (#1391)"
+   },
    {
     "sha": "2de24f7",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "6824b40",
     "data": "2026-12-23",
     "assunto": "ci: sentinela de backup e smoke pos-deploy das edges (#1364)"
-   },
-   {
-    "sha": "488f379",
-    "data": "2026-12-23",
-    "assunto": "fix(db): impedir mais de uma cotacao vencedora por solicitacao (#1363)"
    }
   ],
-  "arquivos_mudados_7d": 452,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2532,
+  "arquivos_total": 2533,
   "arquivos_codigo": 1523,
   "linhas_codigo": 282308,
   "rotas": 65,
@@ -326,7 +326,7 @@
   "hooks": 116,
   "edge_functions": 50,
   "tabelas": 183,
-  "migrations": 570,
+  "migrations": 571,
   "cron_jobs": 98,
   "testes": 710,
   "workflows": 21,

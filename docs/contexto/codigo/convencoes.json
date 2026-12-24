@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(eventos): publicar no barramento fica so com o papel de servico (#1391)",
    "fix(compras): upsert do checklist compila com o types.ts gerado do banco (#1388)",
    "fix(coleta): autorizacao de coleta aceita o retorno em text do publicar (#1389)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1374)",
-   "docs(auditoria): veredito das 441 tags arquivo/ — nenhum trabalho perdido (#1385)",
-   "fix(db): destrava a migration 20261231170000, que nao aplica em producao (#1383)"
+   "docs(auditoria): veredito das 441 tags arquivo/ — nenhum trabalho perdido (#1385)"
   ]
  },
  "pr_template": null,

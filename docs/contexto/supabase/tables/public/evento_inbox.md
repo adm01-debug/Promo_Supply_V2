@@ -12,6 +12,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
+| usada por views | public.evento_rota_entrada |
 
 
 ## Colunas

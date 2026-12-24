@@ -17,7 +17,7 @@
 | # | coluna | tipo | nullable | default | identity/generated | comentário |
 |---|---|---|---|---|---|---|
 | 1 | `id` | `uuid` | não | `gen_random_uuid()` |  |  |
-| 2 | `pedido_id` | `uuid` | sim |  |  |  |
+| 2 | `pedido_id` | `uuid` | não |  |  |  |
 | 3 | `produto_id` | `uuid` | sim |  |  |  |
 | 4 | `descricao` | `text` | não |  |  |  |
 | 5 | `quantidade` | `integer` | não | `1` |  |  |
@@ -44,8 +44,12 @@
 | pedido_itens_pedido_id_fkey | FOREIGN KEY | `FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | pedido_itens_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | pedido_itens_produto_id_fkey | FOREIGN KEY | `FOREIGN KEY (produto_id) REFERENCES produtos(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pedido_itens_quantidade_positiva | CHECK | `CHECK (quantidade > 0)` |  |  | sim |
 | pedido_itens_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pedido_itens_total_bate_com_unitario | CHECK | `CHECK (round(valor_total::numeric, 2) = round(quantidade::numeric * valor_unitario, 2))` |  |  | sim |
 | pedido_itens_unspsc_code_fkey | FOREIGN KEY | `FOREIGN KEY (unspsc_code) REFERENCES unspsc_codes(code) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pedido_itens_valor_total_nao_negativo | CHECK | `CHECK (valor_total >= 0::numeric)` |  |  | sim |
+| pedido_itens_valor_unitario_nao_negativo | CHECK | `CHECK (valor_unitario >= 0::numeric)` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2de24f7f30fa06627d9cf2d92e368af7a7471d57` (2026-12-24T17:15:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `143d12582395a26e19c1b91ebbfd028966df7543` (2026-12-24T17:26:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1433), SQL (778), Markdown (124), JavaScript (87), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1433), SQL (779), Markdown (124), JavaScript (87), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2532 |
+| arquivos_total | 2533 |
 | arquivos_codigo | 1523 |
 | linhas_codigo | 282308 |
 | rotas | 65 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 116 |
 | edge_functions | 50 |
 | tabelas | 183 |
-| migrations | 570 |
+| migrations | 571 |
 | cron_jobs | 98 |
 | testes | 710 |
 | workflows | 21 |
@@ -371,7 +371,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (43)
-- supabase/migrations/ledger.json (22)
+- supabase/migrations/ledger.json (23)
 - src/integrations/supabase/types.ts (18)
 - bun.lock (15)
 - package-lock.json (15)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `143d125` chore(eventos): publicar no barramento fica so com o papel de servico (#1391)
 - 2026-12-24 `2de24f7` fix(compras): upsert do checklist compila com o types.ts gerado do banco (#1388)
 - 2026-12-24 `7a0b532` fix(coleta): autorizacao de coleta aceita o retorno em text do publicar (#1389)
 - 2026-12-24 `806b40e` chore(db): sincronizar types.ts com o banco [auto] (#1374)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `d04e529` security(db): fecha TRUNCATE sem RLS, pg_net exposto e auditoria adulteravel (#1378)
 - 2026-12-24 `1b2b06c` docs(estado): corrige 'SEM CHAMADOR' em 6 edges que tem chamador real (#1375)
 - 2026-12-23 `0a4e64f` fix(seguranca): fecha espelho exposto, guarda de admin nos alertas e verificador de ACL (#1366)
-- 2026-12-23 `ddb87f3` fix(db): restaura o EXECUTE de ci_snapshot nos _invoke_* que os crons usam (#1361)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

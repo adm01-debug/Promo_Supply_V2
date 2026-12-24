@@ -14,6 +14,7 @@ DECLARE
   v_champions text;
   v_singu     text;
   v_evento    uuid;
+  v_pub       text;
   v_destinos  text[];
 BEGIN
   IF v_uid IS NULL THEN
@@ -76,7 +77,7 @@ BEGIN
     SELECT f.singu_company_id::text INTO v_singu
       FROM public.fornecedores f WHERE f.id = v_ped.fornecedor_id;
 
-    v_evento := public.eventos_publicar(
+    v_pub := public.eventos_publicar(
       c_tipo,
       'supply',
       jsonb_strip_nulls(jsonb_build_object(
@@ -93,9 +94,11 @@ BEGIN
       )),
       c_tipo || ':' || v_ped.id::text
     );
-    IF v_evento IS NULL THEN
+    -- kit 0.19.30+: o retorno e text; 'sem_destino_ativo' quando nenhum destino ativo assina o tipo.
+    IF v_pub IS NULL OR v_pub = 'sem_destino_ativo' THEN
       RAISE EXCEPTION 'Nenhum sistema está ligado para receber a liberação da coleta. Nada foi gravado.';
     END IF;
+    v_evento := v_pub::uuid;
   ELSE
     SELECT o.evento_id INTO v_evento
       FROM public.outbox o

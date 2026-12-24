@@ -2,6 +2,21 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-24 22:18 UTC
+
+- **colunas** adicionado (11): `public.evento_rota_entrada.origem`, `public.evento_rota_entrada.testes_recebidos`, `public.evento_rota_entrada.ultimo_teste_recebido_em`, `public.evento_rota_saude.ativo`, `public.evento_rota_saude.destino`, `public.evento_rota_saude.situacao`, `public.evento_rota_saude.ultima_entrega_real_em`, `public.evento_rota_saude.ultimo_teste_em`, `public.evento_rota_saude.ultimo_teste_entregue_em`, `public.evento_rota_saude.ultimo_teste_erro`, `public.evento_rota_saude.ultimo_teste_status`
+- **colunas** alterado (1): `public.pedido_itens.pedido_id`
+- **constraints** adicionado (4): `public.pedido_itens.pedido_itens_quantidade_positiva`, `public.pedido_itens.pedido_itens_total_bate_com_unitario`, `public.pedido_itens.pedido_itens_valor_total_nao_negativo`, `public.pedido_itens.pedido_itens_valor_unitario_nao_negativo`
+- **edge functions** alterado (12): `dependency-health`, `eventos-despachante`, `eventos-inbox`, `punchout-receive`, `receive-os-sync`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `tarefas-api`, `tarefas-inbox`, `webauthn-authenticate`
+- **functions** adicionado (3): `public.criar_funcao_trava_acl(p_regprocedure text, p_papeis text[])`, `public.eventos_rota_testar(p_origem text, p_destino text)`, `public.verifica_acl_secdef()`
+- **functions** removido (1): `public.eventos_receber(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`
+- **functions** alterado (13): `public.alerts_mttr_by_type(days integer)`, `public.alerts_noisy_scanners(days integer)`, `public.alerts_severity_timeseries(days integer)`, `public.autorizar_coleta_pedido(p_pedido_id uuid, p_tipo_compra text, p_tipo_coleta text, p_volumes integer, p_peso_kg numeric, p_disponivel_a_partir_de date)`, `public.edge_sync_check_respostas()`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.eventos_receber(p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb, p_processar text)`, `public.get_user_grupo_id()`, `public.has_role(_user_id uuid, _role app_role)`, `public.supply_autorizar_coleta(p_pedido_id uuid, p_autorizada_em timestamp with time zone, p_disponivel_a_partir_de date, p_tipo_coleta text, p_volumes integer, p_peso_kg numeric)`, `public.tarefas_pode(p_acao text, p_responsavel_id uuid, p_criado_por_id uuid, p_time_id text)`, `public.tenant_in_my_group(_tenant_id uuid)`, `public.user_belongs_to_tenant(_user_id uuid, _tenant_id uuid)`
+- **grants** adicionado (2): `public.evento_rota_entrada:service_role`, `public.evento_rota_saude:service_role`
+- **lints** adicionado (2): `view_security_definer:public.evento_rota_entrada`, `view_security_definer:public.evento_rota_saude`
+- **migrations** adicionado (7): `20261230140000_integridade_pedido_itens_e_buckets`, `20261231165000_destrava_tipo_de_retorno_dos_alerts`, `20261231170000_fecha_acl_espelhos_e_recusa_exposicao`, `20261231175000_alerts_no_formato_do_painel_com_guarda`, `20261231180000_promo_eventos_02001`, `20261231190000_coleta_aceita_retorno_text_do_publicar`, `20261231191000_eventos_publicar_so_servico`
+- **storage buckets** alterado (3): `comprovantes`, `documentos`, `fiscal-documents`
+- **views** adicionado (2): `public.evento_rota_entrada`, `public.evento_rota_saude`
+
 ## 2026-12-24 17:45 UTC
 
 - **functions** alterado (1): `public.edge_sync_check_respostas()`

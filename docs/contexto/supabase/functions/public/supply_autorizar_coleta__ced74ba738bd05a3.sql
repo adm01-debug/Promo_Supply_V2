@@ -11,6 +11,7 @@ declare
   v_dados jsonb;
   v_chave text;
   v_evento uuid;
+  v_pub text;
   v_singu text;
   v_champ text;
   v_autorizada timestamptz := coalesce(p_autorizada_em, now());
@@ -56,13 +57,15 @@ begin
   v_chave := 'compra:' || v_ped.id::text || ':coleta:'
              || to_char(v_autorizada at time zone 'America/Sao_Paulo', 'YYYYMMDDHH24MISS');
 
-  v_evento := public.eventos_publicar(
+  v_pub := public.eventos_publicar(
     p_tipo => 'compra.coleta_autorizada',
     p_origem => 'supply',
     p_dados => v_dados,
     p_ids => v_ids,
     p_chave_unica => v_chave,
     p_versao => 1);
+  -- kit 0.19.30+: o retorno e text; 'sem_destino_ativo' quando nenhum destino ativo assina o tipo.
+  v_evento := case when v_pub is null or v_pub = 'sem_destino_ativo' then null else v_pub::uuid end;
 
   return jsonb_build_object(
     'pedido_id', v_ped.id, 'oc', v_ped.numero, 'chave_unica', v_chave,

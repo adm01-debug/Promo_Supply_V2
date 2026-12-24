@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "MIGRATIONS_FAILED"
+        "status": "FUNCTIONS_DEPLOYED"
       }
     ],
     "custom_hostname": null,
@@ -425,15 +425,15 @@
       },
       {
         "created_at": 1785935910356,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/dependency-health/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/dependency-health/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1798126364667,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 154
+        "version": 155
       },
       {
         "created_at": 1795210713630,
@@ -473,27 +473,27 @@
       },
       {
         "created_at": 1797330000090,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-despachante/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-despachante/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1798126371804,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1796985734540,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798126374081,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 67
+        "version": 68
       },
       {
         "created_at": 1785935927495,
@@ -629,15 +629,15 @@
       },
       {
         "created_at": 1785935851193,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-receive/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/punchout-receive/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1798126394142,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 143
+        "version": 144
       },
       {
         "created_at": 1785935848102,
@@ -653,15 +653,15 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1798126399229,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 123
+        "version": 124
       },
       {
         "created_at": 1785935914012,
@@ -677,15 +677,15 @@
       },
       {
         "created_at": 1785935900512,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/scim-v2/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/scim-v2/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1798126403198,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 146
+        "version": 147
       },
       {
         "created_at": 1796961668003,
@@ -713,39 +713,39 @@
       },
       {
         "created_at": 1797010584152,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-cadastros-singu/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1798126408485,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 88
+        "version": 89
       },
       {
         "created_at": 1797026436469,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-produtos-gifts/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1798126410495,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 71
+        "version": 72
       },
       {
         "created_at": 1794580657952,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-api/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/spot-api/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1798126412540,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 144
+        "version": 145
       },
       {
         "created_at": 1785935930982,
@@ -773,27 +773,27 @@
       },
       {
         "created_at": 1797902623804,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-api/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/tarefas-api/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-api",
         "slug": "tarefas-api",
         "status": "ACTIVE",
-        "updated_at": 1798126418039,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 12
+        "version": 13
       },
       {
         "created_at": 1797902627793,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-inbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/tarefas-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-inbox",
         "slug": "tarefas-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798126420509,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 13
+        "version": 14
       },
       {
         "created_at": 1785935906684,
@@ -809,15 +809,15 @@
       },
       {
         "created_at": 1785935896372,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-authenticate/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/webauthn-authenticate/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1798126424268,
+        "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 138
+        "version": 139
       },
       {
         "created_at": 1785935893295,
@@ -9022,6 +9022,149 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_rota_entrada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_teste_recebido_em",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_rota_entrada",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "testes_recebidos",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_rota_entrada",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "destino",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "situacao",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_teste_em",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_teste_status",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_teste_entregue_em",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_teste_erro",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultima_entrega_real_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "evento_rota_saude",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -13850,7 +13993,7 @@
         "identity": null,
         "is_enum": false,
         "name": "pedido_id",
-        "nullable": true,
+        "nullable": false,
         "position": 2,
         "schema": "public",
         "table": "pedido_itens",
@@ -35458,6 +35601,23 @@
       },
       {
         "columns": [
+          "quantidade"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (quantidade > 0)",
+        "name": "pedido_itens_quantidade_positiva",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_itens",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "tenant_id"
         ],
         "deferrable": false,
@@ -35477,6 +35637,25 @@
       },
       {
         "columns": [
+          "valor_total",
+          "quantidade",
+          "valor_unitario"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (round(valor_total::numeric, 2) = round(quantidade::numeric * valor_unitario, 2))",
+        "name": "pedido_itens_total_bate_com_unitario",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_itens",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "unspsc_code"
         ],
         "deferrable": false,
@@ -35492,6 +35671,40 @@
         "schema": "public",
         "table": "pedido_itens",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "valor_total"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (valor_total >= 0::numeric)",
+        "name": "pedido_itens_valor_total_nao_negativo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_itens",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "valor_unitario"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (valor_unitario >= 0::numeric)",
+        "name": "pedido_itens_valor_unitario_nao_negativo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedido_itens",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -43418,12 +43631,12 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ac537a144a3799c8",
+        "definition_sha": "c23da4966b9305a9",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
-        "language": "sql",
+        "language": "plpgsql",
         "leakproof": false,
         "name": "alerts_mttr_by_type",
         "owner": "postgres",
@@ -43465,12 +43678,12 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "9a84fb41b7413b5c",
+        "definition_sha": "21c1cd257e8c9f93",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
-        "language": "sql",
+        "language": "plpgsql",
         "leakproof": false,
         "name": "alerts_noisy_scanners",
         "owner": "postgres",
@@ -43478,7 +43691,7 @@
         "schema": "public",
         "security_definer": true,
         "strict": false,
-        "volatility": "stable"
+        "volatility": "volatile"
       },
       {
         "args": "days integer",
@@ -43497,11 +43710,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261231165000_destrava_tipo_de_retorno_dos_alerts.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -43512,12 +43729,12 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "b29c3f9ddcce099c",
+        "definition_sha": "51c6a8aec6657705",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
-        "language": "sql",
+        "language": "plpgsql",
         "leakproof": false,
         "name": "alerts_severity_timeseries",
         "owner": "postgres",
@@ -44597,7 +44814,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7ce59ba65c39d52b",
+        "definition_sha": "dacd27514e845966",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -45934,6 +46151,41 @@
         "volatility": "stable"
       },
       {
+        "args": "p_regprocedure text, p_papeis text[]",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "87603771c680424c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "criar_funcao_trava_acl",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_schedule text",
         "callers": {
           "code": [
@@ -46222,9 +46474,13 @@
             {
               "file": "supabase/migrations/20261223150000_invoke_edge_function_reporta_erro_http.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [
             "180:edge-sync-check-respostas"
           ],
@@ -46670,9 +46926,13 @@
             {
               "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 11,
+          "code_total_files": 12,
           "cron": [],
           "db": [
             "public.autorizar_coleta_pedido",
@@ -46693,7 +46953,7 @@
         ],
         "definition": null,
         "definition_sha": "6c9d5e1aefc2a993",
-        "execute_api_roles": "authenticated, service_role",
+        "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
         "kind": "function",
@@ -46702,65 +46962,6 @@
         "name": "eventos_publicar",
         "owner": "postgres",
         "returns": "text",
-        "schema": "public",
-        "security_definer": true,
-        "strict": false,
-        "volatility": "volatile"
-      },
-      {
-        "args": "p_evento_id uuid, p_tipo text, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
-        "callers": {
-          "code": [
-            {
-              "file": "supabase/functions/_shared/promo-tarefas/eventos.ts",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261211160000_promo_eventos.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261214170000_baseline_secdef_aceita_14_funcoes_auditadas.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261227090000_promo_eventos_01930.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261227095000_promo_eventos_01931.sql",
-              "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
-              "hits": 1
-            }
-          ],
-          "code_total_files": 7,
-          "cron": [],
-          "db": [],
-          "triggers": [],
-          "views": []
-        },
-        "comment": null,
-        "config": [
-          "search_path=\"\""
-        ],
-        "definition": null,
-        "definition_sha": "67ef5dd318d96e70",
-        "execute_api_roles": "service_role",
-        "execute_public": false,
-        "is_trigger_fn": false,
-        "kind": "function",
-        "language": "plpgsql",
-        "leakproof": false,
-        "name": "eventos_receber",
-        "owner": "postgres",
-        "returns": "boolean",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -46810,7 +47011,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "28051db093a5f5e3",
+        "definition_sha": "b65aea80c20fc0b6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -47017,6 +47218,41 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "eventos_reservar_lote",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_origem text, p_destino text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "3c37b60dcd74fa8a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_rota_testar",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -48394,7 +48630,8 @@
             "public.guard_solicitacao_escrita",
             "public.perfil_no_meu_grupo",
             "public.tenant_in_my_group",
-            "public.update_estoque_saldo"
+            "public.update_estoque_saldo",
+            "public.verifica_acl_secdef"
           ],
           "triggers": [],
           "views": []
@@ -49158,7 +49395,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 115,
+          "code_total_files": 117,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -49166,6 +49403,9 @@
             "public.admin_fila_eventos_travadas",
             "public.admin_outbox_reenfileirar",
             "public.admin_scan_runs_sla_status",
+            "public.alerts_mttr_by_type",
+            "public.alerts_noisy_scanners",
+            "public.alerts_severity_timeseries",
             "public.aprovador_pode_decidir_etapa",
             "public.autorizar_coleta_pedido",
             "public.clear_login_lockout",
@@ -49178,6 +49418,7 @@
             "public.marcar_comprovante_enviado",
             "public.resolve_alert",
             "public.solicitar_pagamento_pedido",
+            "public.verifica_acl_secdef",
             "public.verificar_integridade_audit_logs"
           ],
           "triggers": [],
@@ -53177,7 +53418,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "872aef99f2fd0e06",
+        "definition_sha": "79b60b062ee92bab",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -54611,7 +54852,8 @@
           "code_total_files": 3,
           "cron": [],
           "db": [
-            "public.tarefas_pode_na_tarefa"
+            "public.tarefas_pode_na_tarefa",
+            "public.verifica_acl_secdef"
           ],
           "triggers": [],
           "views": []
@@ -56251,7 +56493,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 47,
+          "code_total_files": 48,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
@@ -56267,7 +56509,8 @@
             "public.homologar_fornecedor",
             "public.perfil_no_meu_grupo",
             "public.resolve_alert",
-            "public.solicitar_pagamento_pedido"
+            "public.solicitar_pagamento_pedido",
+            "public.verifica_acl_secdef"
           ],
           "triggers": [],
           "views": []
@@ -57242,7 +57485,8 @@
           "cron": [],
           "db": [
             "public.set_savings_goal",
-            "public.solicitacao_anexos"
+            "public.solicitacao_anexos",
+            "public.verifica_acl_secdef"
           ],
           "triggers": [],
           "views": []
@@ -57467,6 +57711,41 @@
         "security_definer": false,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Lista funcoes SECURITY DEFINER de public expostas a anon/authenticated e diz se o corpo checa papel. Criterio: 0 linhas com veredito REVISAR.",
+        "config": [
+          "search_path=public, pg_catalog"
+        ],
+        "definition": null,
+        "definition_sha": "f550a8685bfcaf70",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "verifica_acl_secdef",
+        "owner": "postgres",
+        "returns": "TABLE(funcao text, papeis_expostos text[], checa_papel boolean, veredito text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "",
@@ -59112,6 +59391,18 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "evento_publicacao_falha"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "evento_rota_entrada"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "evento_rota_saude"
         },
         {
           "grantee": "authenticated",
@@ -70274,6 +70565,18 @@
         "severity": "ALTA"
       },
       {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.evento_rota_entrada",
+        "severity": "ALTA"
+      },
+      {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.evento_rota_saude",
+        "severity": "ALTA"
+      },
+      {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.audit_logs_ancora",
@@ -73621,6 +73924,12 @@
         "version": "20261230130000"
       },
       {
+        "name": "integridade_pedido_itens_e_buckets",
+        "statements": 4,
+        "statements_sha": "96a821306b1c5992",
+        "version": "20261230140000"
+      },
+      {
         "name": "travas_privilegio_truncate_net_auditoria",
         "statements": 10,
         "statements_sha": "2803cdc6a011358a",
@@ -73643,6 +73952,42 @@
         "statements": 33,
         "statements_sha": "fa2734622871d489",
         "version": "20261231160000"
+      },
+      {
+        "name": "destrava_tipo_de_retorno_dos_alerts",
+        "statements": 2,
+        "statements_sha": "883b049831b5f86c",
+        "version": "20261231165000"
+      },
+      {
+        "name": "fecha_acl_espelhos_e_recusa_exposicao",
+        "statements": 12,
+        "statements_sha": "7b066f4386964c9b",
+        "version": "20261231170000"
+      },
+      {
+        "name": "alerts_no_formato_do_painel_com_guarda",
+        "statements": 11,
+        "statements_sha": "07eed4132f422a9e",
+        "version": "20261231175000"
+      },
+      {
+        "name": "promo_eventos_02001",
+        "statements": 96,
+        "statements_sha": "877ae3d548703db5",
+        "version": "20261231180000"
+      },
+      {
+        "name": "coleta_aceita_retorno_text_do_publicar",
+        "statements": 2,
+        "statements_sha": "2bc651d13fe80b40",
+        "version": "20261231190000"
+      },
+      {
+        "name": "eventos_publicar_so_servico",
+        "statements": 2,
+        "statements_sha": "8edfd6aa797a0bce",
+        "version": "20261231191000"
       }
     ],
     "policies": [
@@ -79256,15 +79601,26 @@
     },
     "storage": [
       {
-        "allowed_mime_types": null,
+        "allowed_mime_types": [
+          "application/pdf",
+          "image/png",
+          "image/jpeg"
+        ],
         "created_at": "2026-09-11T13:52:59.867103+00:00",
-        "file_size_limit": null,
+        "file_size_limit": 10485760,
         "id": "comprovantes",
         "name": "comprovantes",
         "public": false
       },
       {
-        "allowed_mime_types": null,
+        "allowed_mime_types": [
+          "image/*",
+          "application/pdf",
+          "application/msword",
+          "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+          "application/vnd.ms-excel",
+          "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        ],
         "created_at": "2026-09-11T13:53:00.027510+00:00",
         "file_size_limit": 10485760,
         "id": "documentos",
@@ -79272,9 +79628,12 @@
         "public": false
       },
       {
-        "allowed_mime_types": null,
+        "allowed_mime_types": [
+          "application/pdf",
+          "image/*"
+        ],
         "created_at": "2026-09-11T13:53:00.330793+00:00",
-        "file_size_limit": null,
+        "file_size_limit": 10485760,
         "id": "fiscal-documents",
         "name": "fiscal-documents",
         "public": false
@@ -85082,6 +85441,36 @@
         ],
         "kind": "view",
         "name": "evento_fila_saude",
+        "options": null,
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
+      },
+      {
+        "comment": null,
+        "definition": " SELECT origem,\n    max(recebido_em) AS ultimo_teste_recebido_em,\n    count(*) AS testes_recebidos\n   FROM evento_inbox i\n  WHERE tipo = 'kit.rota.teste'::text\n  GROUP BY origem;",
+        "depends_on": [
+          "public.evento_inbox"
+        ],
+        "kind": "view",
+        "name": "evento_rota_entrada",
+        "options": null,
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
+      },
+      {
+        "comment": null,
+        "definition": " SELECT d.nome AS destino,\n    d.ativo,\n        CASE\n            WHEN NOT d.ativo THEN 'desligado'::text\n            WHEN t.status IS NULL THEN 'sem_teste'::text\n            WHEN t.status = 'entregue'::text THEN 'ok'::text\n            WHEN (t.status = ANY (ARRAY['pendente'::text, 'enviando'::text])) AND t.ultimo_erro IS NULL THEN 'aguardando'::text\n            ELSE 'falhando'::text\n        END AS situacao,\n    t.pedido_em AS ultimo_teste_em,\n    t.status AS ultimo_teste_status,\n    t.entregue_em AS ultimo_teste_entregue_em,\n    t.ultimo_erro AS ultimo_teste_erro,\n    r.ultima_entrega_real_em\n   FROM evento_destinos d\n     LEFT JOIN LATERAL ( SELECT o.ocorrido_em AS pedido_em,\n            e.status,\n            e.entregue_em,\n            e.ultimo_erro\n           FROM outbox_entregas e\n             JOIN outbox o ON o.evento_id = e.evento_id\n          WHERE e.destino = d.nome AND o.tipo = 'kit.rota.teste'::text\n          ORDER BY o.ocorrido_em DESC\n         LIMIT 1) t ON true\n     LEFT JOIN LATERAL ( SELECT max(e.entregue_em) AS ultima_entrega_real_em\n           FROM outbox_entregas e\n             JOIN outbox o ON o.evento_id = e.evento_id\n          WHERE e.destino = d.nome AND e.status = 'entregue'::text AND o.tipo <> 'kit.rota.teste'::text) r ON true;",
+        "depends_on": [
+          "public.evento_destinos",
+          "public.outbox",
+          "public.outbox_entregas"
+        ],
+        "kind": "view",
+        "name": "evento_rota_saude",
         "options": null,
         "owner": "postgres",
         "populated": null,

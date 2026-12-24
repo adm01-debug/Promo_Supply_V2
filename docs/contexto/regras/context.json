@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2de24f7f30fa06627d9cf2d92e368af7a7471d57",
+  "sha": "143d12582395a26e19c1b91ebbfd028966df7543",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 21:02 UTC",
-  "files_total": 2533,
-  "code_files": 2302,
-  "code_lines": 381389,
+  "generated_at": "2026-12-24 22:19 UTC",
+  "files_total": 2534,
+  "code_files": 2303,
+  "code_lines": 381397,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "b322c28a5ecda2fd",
+ "facts_hash": "e174116b4c81039a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 778,
+   ".sql": 779,
    ".ts": 772,
    ".tsx": 660,
    ".mjs": 84,
@@ -35774,6 +35774,7 @@
    "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
    "supabase/migrations/20261231180000_promo_eventos_02001.sql",
    "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
+   "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -44833,6 +44834,22 @@
     "objkind": "sequence",
     "roles": "service_role",
     "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql"
    },
    {
     "kind": "revoke",
@@ -54329,8 +54346,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 570,
-   "lines": 75713,
+   "files": 571,
+   "lines": 75721,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -140176,6 +140193,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -194509,6 +194542,10 @@
     "coordinator"
    ]
   },
+  "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql": {
+   "path": "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
+   "lines": 8
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -195694,10 +195731,20 @@
   }
  },
  "git": {
-  "sha": "2de24f7f30fa06627d9cf2d92e368af7a7471d57",
+  "sha": "143d12582395a26e19c1b91ebbfd028966df7543",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "143d125",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "chore(eventos): publicar no barramento fica so com o papel de servico (#1391)",
+    "files": [
+     "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "2de24f7",
     "date": "2026-12-24",
@@ -196041,27 +196088,6 @@
      "src/pages/orcamentos/Orcamentos.tsx",
      "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx"
     ]
-   },
-   {
-    "sha": "6a30ea4",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)",
-    "files": [
-     "package-lock.json",
-     "package.json",
-     "src/tests/spot/spotApi.test.ts",
-     "supabase/functions/spot-api/index.ts",
-     "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
-     "supabase/migrations/20261223130000_indice_cron_job_run_details_start_time.sql",
-     "supabase/migrations/20261223140000_health_scans_fecham_alerta_quando_voltam_a_passar.sql",
-     "supabase/migrations/20261223150000_invoke_edge_function_reporta_erro_http.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20261223120000_revert_baseline_secdef_68_funcoes.sql",
-     "supabase/rollbacks/20261223130000_revert_indice_cron_job_run_details.sql",
-     "supabase/rollbacks/20261223140000_revert_health_scans_fecham_alerta.sql",
-     "supabase/rollbacks/20261223150000_revert_invoke_edge_function_reporta_erro.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -196090,16 +196116,16 @@
     2
    ],
    [
-    "supabase/rollbacks/20261223130000_revert_indice_cron_job_run_details.sql",
-    2
-   ],
-   [
     ".github/workflows/guards.yml",
     2
    ],
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
+    1
    ],
    [
     "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",

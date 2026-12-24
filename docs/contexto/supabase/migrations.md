@@ -564,7 +564,14 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261229120000 | [rb040_cotacao_comercial_gravacao](migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql) | 8 |
 | 20261230120000 | [r17_prazo_fim_do_expediente](migrations/20261230120000_r17_prazo_fim_do_expediente.sql) | 0 |
 | 20261230130000 | [edge_sync_check_respostas_usa_alert_type](migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql) | 4 |
+| 20261230140000 | [integridade_pedido_itens_e_buckets](migrations/20261230140000_integridade_pedido_itens_e_buckets.sql) | 4 |
 | 20261231093000 | [travas_privilegio_truncate_net_auditoria](migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql) | 10 |
 | 20261231100000 | [restaura_execute_ci_snapshot_nas_invoke](migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql) | 2 |
 | 20261231140000 | [cotacao_vencedora_unica](migrations/20261231140000_cotacao_vencedora_unica.sql) | 6 |
 | 20261231160000 | [rb020_homologacao_checklist](migrations/20261231160000_rb020_homologacao_checklist.sql) | 33 |
+| 20261231165000 | [destrava_tipo_de_retorno_dos_alerts](migrations/20261231165000_destrava_tipo_de_retorno_dos_alerts.sql) | 2 |
+| 20261231170000 | [fecha_acl_espelhos_e_recusa_exposicao](migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql) | 12 |
+| 20261231175000 | [alerts_no_formato_do_painel_com_guarda](migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql) | 11 |
+| 20261231180000 | [promo_eventos_02001](migrations/20261231180000_promo_eventos_02001.sql) | 96 |
+| 20261231190000 | [coleta_aceita_retorno_text_do_publicar](migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql) | 2 |
+| 20261231191000 | [eventos_publicar_so_servico](migrations/20261231191000_eventos_publicar_so_servico.sql) | 2 |
