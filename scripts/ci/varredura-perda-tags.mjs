@@ -131,8 +131,16 @@ for (const ref of refs) {
 }
 
 // Um so teste por caminho distinto — 793 testes, nao um por ref.
+// Arquivo ignorado pelo repositorio nao e trabalho: e artefato de build. O
+// `.gitignore:33` ignora `docs/contexto/*` (gerado na branch `contexto` pelo
+// contexto.yml, nunca em main), e 1157 dos 1172 "ausentes" vinham so de la.
+function ehIgnorado(caminho) {
+  return git(['check-ignore', '-q', '--no-index', caminho], { permitirFalha: true }) !== null;
+}
+
 const classificados = new Map();
 for (const caminho of todosArquivos) {
+  if (ehIgnorado(caminho)) continue;
   const situacao = situacaoNaMain(caminho);
   if (situacao !== 'presente') {
     classificados.set(caminho, {
