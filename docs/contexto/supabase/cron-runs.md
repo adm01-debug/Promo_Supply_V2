@@ -25,9 +25,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 13:45:00 | succeeded | 0.04 | DELETE 0 |
 | 2026-12-24 12:45:00 | succeeded | 0.04 | DELETE 0 |
 | 2026-12-24 11:45:00 | succeeded | 0.03 | DELETE 0 |
-| 2026-12-24 10:45:00 | succeeded | 0.04 | DELETE 0 |
 
 
 ## 10 · weekly-vacuum-analyze
@@ -73,9 +73,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 13:15:00 | succeeded | 0.04 | 1 row |
-| 2026-12-24 13:00:00 | succeeded | 0.03 | 1 row |
-| 2026-12-24 12:45:00 | succeeded | 0.05 | 1 row |
+| 2026-12-24 14:15:00 | succeeded | 0.04 | 1 row |
+| 2026-12-24 14:00:00 | succeeded | 0.05 | 1 row |
+| 2026-12-24 13:45:00 | succeeded | 0.05 | 1 row |
 
 
 ## 19 · refresh-mv-dashboard-kpis
@@ -91,9 +91,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 14:15:00 | succeeded | 0.21 | 1 row |
 | 2026-12-24 13:15:00 | succeeded | 0.24 | 1 row |
 | 2026-12-24 12:15:00 | succeeded | 0.28 | 1 row |
-| 2026-12-24 11:15:00 | succeeded | 0.28 | 1 row |
 
 
 ## 110 · limpa-historico-cron-semanal
@@ -114,27 +114,27 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 14:00:00 | succeeded | 0.04 | 1 row |
+| 2026-12-24 13:30:00 | succeeded | 0.01 | 1 row |
 | 2026-12-24 13:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-24 12:30:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 12:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 113 · alert-dispatcher-1min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 13:21:00 | succeeded | 0.03 | 1 row |
-| 2026-12-24 13:20:00 | succeeded | 0.03 | 1 row |
-| 2026-12-24 13:19:00 | succeeded | 0.03 | 1 row |
+| 2026-12-24 14:24:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 14:23:00 | succeeded | 0.03 | 1 row |
+| 2026-12-24 14:22:00 | succeeded | 0.09 | 1 row |
 
 
 ## 114 · approval-escalation-check
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 13:15:00 | succeeded | 0.04 | 1 row |
-| 2026-12-24 13:00:00 | succeeded | 0.06 | 1 row |
-| 2026-12-24 12:45:00 | succeeded | 0.04 | 1 row |
+| 2026-12-24 14:15:00 | succeeded | 0.03 | 1 row |
+| 2026-12-24 14:00:00 | succeeded | 0.01 | 1 row |
+| 2026-12-24 13:45:00 | succeeded | 0.05 | 1 row |
 
 
 ## 115 · contract-expiry-check
@@ -159,9 +159,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 14:00:00 | succeeded | 0.05 | 1 row |
+| 2026-12-24 13:30:00 | succeeded | 0.03 | 1 row |
 | 2026-12-24 13:00:00 | succeeded | 0.04 | 1 row |
-| 2026-12-24 12:30:00 | succeeded | 0.05 | 1 row |
-| 2026-12-24 12:00:00 | succeeded | 0.03 | 1 row |
 
 
 ## 119 · weekly-procurement-report
@@ -182,18 +182,18 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 14:00:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 13:30:00 | succeeded | 0.01 | 1 row |
 | 2026-12-24 13:00:00 | succeeded | 0.03 | 1 row |
-| 2026-12-24 12:30:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 12:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 123 · cron-watchdog-15min
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 13:15:00 | succeeded | 2.11 | 1 row |
-| 2026-12-24 13:00:00 | succeeded | 2.03 | 1 row |
-| 2026-12-24 12:45:00 | succeeded | 2.34 | 1 row |
+| 2026-12-24 14:15:00 | succeeded | 2.29 | 1 row |
+| 2026-12-24 14:00:00 | succeeded | 1.99 | 1 row |
+| 2026-12-24 13:45:00 | succeeded | 1.95 | 1 row |
 
 
 ## 124 · cleanup-spot-api-sync-log
@@ -209,9 +209,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 14:17:00 | succeeded | 1.27 | 1 row |
 | 2026-12-24 13:17:00 | succeeded | 1.29 | 1 row |
 | 2026-12-24 12:17:00 | succeeded | 0.55 | 1 row |
-| 2026-12-24 11:17:00 | succeeded | 1.25 | 1 row |
 
 
 ## 127 · security-definer-drift-daily
@@ -245,9 +245,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
+| 2026-12-24 13:47:00 | succeeded | 0.17 | 1 row |
 | 2026-12-24 12:47:00 | succeeded | 0.16 | 1 row |
 | 2026-12-24 11:47:00 | succeeded | 0.19 | 1 row |
-| 2026-12-24 10:47:00 | succeeded | 0.18 | 1 row |
 
 
 ## 156 · cleanup-login-attempts-daily
@@ -344,9 +344,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 13:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 13:10:00 | succeeded | 0.03 | 1 row |
-| 2026-12-24 13:00:00 | succeeded | 0.05 | 1 row |
+| 2026-12-24 14:20:00 | succeeded | 0.03 | 1 row |
+| 2026-12-24 14:10:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 14:00:00 | succeeded | 0.04 | 1 row |
 
 
 ## 168 · expirar-solicitacoes-assinatura-daily
@@ -380,9 +380,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 13:21:00 | succeeded | 0.01 | 1 row |
-| 2026-12-24 13:20:00 | succeeded | 0.03 | 1 row |
-| 2026-12-24 13:19:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 14:24:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 14:23:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 14:22:00 | succeeded | 0.06 | 1 row |
 
 
 ## 175 · promo-tarefas-varrer-atrasos
@@ -398,9 +398,9 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 13:21:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 13:20:00 | succeeded | 0.02 | 1 row |
-| 2026-12-24 13:19:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 14:24:00 | succeeded | 0.01 | 1 row |
+| 2026-12-24 14:23:00 | succeeded | 0.02 | 1 row |
+| 2026-12-24 14:22:00 | succeeded | 0.13 | 1 row |
 
 
 ## 179 · tarefas-varrer-prazos
@@ -416,6 +416,6 @@
 
 | início (UTC) | status | duração (s) | mensagem |
 |---|---|---|---|
-| 2026-12-24 13:20:00 | failed | 0.22 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |
-| 2026-12-24 13:15:00 | failed | 0.18 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |
-| 2026-12-24 13:10:00 | failed | 0.07 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |
+| 2026-12-24 14:20:00 | failed | 0.21 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |
+| 2026-12-24 14:15:00 | failed | 0.21 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |
+| 2026-12-24 14:10:00 | failed | 0.11 | ERROR:  column "category" of relation "system_alerts" does not exist LINE 1: insert into public.system_alerts (severity, category, title,...                                                     ^ QUERY:  insert into public.system_alerts (severity, category, title, message, metadata)   select 'HIGH',  |
