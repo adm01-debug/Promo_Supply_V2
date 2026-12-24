@@ -2240,10 +2240,13 @@
       "sha256": "4bd1a550d663f992ec1732aad0c08852afd8c2920d9a8ad5a043b44413fcd9bf"
     },
     {
+<<<<<<< HEAD
       "arquivo": "20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
       "sha256": "b1804bc14668b262d30b671ad169f0641826f7257093f5656f0849872ae4150b"
     },
     {
+=======
+>>>>>>> 301a5b91f (fix(db): renomear migration para versao livre e nao colidir no ledger)
       "arquivo": "20261230140000_integridade_pedido_itens_e_buckets.sql",
       "sha256": "a4d87ef5215dfdc49f1972b008a49f1be642d97c351aa36f7409c6d5a5441551"
     },
