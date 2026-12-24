@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c41bee6265` · branch `main` · 2026-12-24 18:01 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `532e5ffe0c` · branch `main` · 2026-12-24 18:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -593,7 +593,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pedidos` | `valor_total` | obrigatório |
 | `pedidos` | `(tabela)` | CONSTRAINT pedidos_producao_inicio_origem_check CHECK (producao_inicio_origem IS NULL OR producao_inicio_origem IN ('aceite_fornecedor', 'pagamento_confirmado')) |
 | `pedido_itens` | `id` | PK; default gen_random_uuid() |
-| `pedido_itens` | `pedido_id` | FK → pedidos.id ON DELETE CASCADE |
+| `pedido_itens` | `pedido_id` | obrigatório; FK → pedidos.id ON DELETE CASCADE |
 | `pedido_itens` | `produto_id` | FK → produtos.id |
 | `pedido_itens` | `descricao` | obrigatório |
 | `pedido_itens` | `quantidade` | default 1 |
@@ -605,6 +605,10 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `pedido_itens` | `tenant_id` | obrigatório; FK → tenants.id |
 | `pedido_itens` | `unspsc_code` | FK → unspsc_codes.code |
 | `pedido_itens` | `status_producao` | default 'pendente' |
+| `pedido_itens` | `(tabela)` | constraint pedido_itens_quantidade_positiva check (quantidade > 0) |
+| `pedido_itens` | `(tabela)` | constraint pedido_itens_valor_unitario_nao_negativo check (valor_unitario >= 0) |
+| `pedido_itens` | `(tabela)` | constraint pedido_itens_valor_total_nao_negativo check (valor_total >= 0) |
+| `pedido_itens` | `(tabela)` | constraint pedido_itens_total_bate_com_unitario check (round(valor_total::numeric, 2) = round((quantidade * valor_unitario)::numeric, 2)) |
 | `pagamentos` | `id` | PK; default gen_random_uuid() |
 | `pagamentos` | `created_at` | obrigatório |
 | `pagamentos` | `data_vencimento` | obrigatório |
@@ -702,11 +706,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `password_reset_requests` | `reset_token` | único |
 | `account_lockouts` | `id` | PK; default gen_random_uuid() |
 | `account_lockouts` | `email` | obrigatório; único |
-| `account_lockouts` | `failed_attempts` | default 0 |
-| `account_lockouts` | `lockout_count` | default 0 |
-| `account_lockouts` | `created_at` | default now() |
-| `account_lockouts` | `updated_at` | default now() |
-| … +1372 linhas — lista completa em `context.json` | | |
+| … +1376 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 

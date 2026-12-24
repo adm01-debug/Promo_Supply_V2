@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c41bee6265e6471d53dc2675ab3ac51a8c0023dd",
+  "sha": "532e5ffe0cd524ab7b41ed6cc5982bd25379df40",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 18:01 UTC",
-  "files_total": 2528,
-  "code_files": 2298,
-  "code_lines": 380841,
+  "generated_at": "2026-12-24 18:41 UTC",
+  "files_total": 2529,
+  "code_files": 2299,
+  "code_lines": 380974,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "89d79ffa9b7c5693",
+ "facts_hash": "cf0907bd73e6a762",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 774,
+   ".sql": 775,
    ".ts": 772,
    ".tsx": 660,
    ".mjs": 84,
@@ -2820,7 +2820,7 @@
      },
      {
       "name": "pedido_id",
-      "type": "UUID REFERENCES public.pedidos(id) ON DELETE CASCADE",
+      "type": "UUID REFERENCES public.pedidos(id) ON DELETE CASCADE not null",
       "fk": "pedidos.id ON DELETE CASCADE",
       "generated": "",
       "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql"
@@ -2945,7 +2945,12 @@
       "src": "supabase/migrations/20261121160000_pim_refs_compras.sql"
      }
     ],
-    "constraints": [],
+    "constraints": [
+     "constraint pedido_itens_quantidade_positiva check (quantidade > 0)",
+     "constraint pedido_itens_valor_unitario_nao_negativo check (valor_unitario >= 0)",
+     "constraint pedido_itens_valor_total_nao_negativo check (valor_total >= 0)",
+     "constraint pedido_itens_total_bate_com_unitario check (round(valor_total::numeric, 2) = round((quantidade * valor_unitario)::numeric, 2))"
+    ],
     "src": "supabase/migrations/20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql",
     "comment": "",
     "origin": "migration"
@@ -35759,6 +35764,7 @@
    "supabase/migrations/20261229120000_rb040_cotacao_comercial_gravacao.sql",
    "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
    "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
+   "supabase/migrations/20261230140000_integridade_pedido_itens_e_buckets.sql",
    "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
    "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
    "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
@@ -54272,8 +54278,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 566,
-   "lines": 75172,
+   "files": 567,
+   "lines": 75305,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -67403,7 +67409,7 @@
    {
     "table": "pedido_itens",
     "column": "pedido_id",
-    "rule": "FK → pedidos.id ON DELETE CASCADE"
+    "rule": "obrigatório; FK → pedidos.id ON DELETE CASCADE"
    },
    {
     "table": "pedido_itens",
@@ -67459,6 +67465,26 @@
     "table": "pedido_itens",
     "column": "status_producao",
     "rule": "default 'pendente'"
+   },
+   {
+    "table": "pedido_itens",
+    "column": "(tabela)",
+    "rule": "constraint pedido_itens_quantidade_positiva check (quantidade > 0)"
+   },
+   {
+    "table": "pedido_itens",
+    "column": "(tabela)",
+    "rule": "constraint pedido_itens_valor_unitario_nao_negativo check (valor_unitario >= 0)"
+   },
+   {
+    "table": "pedido_itens",
+    "column": "(tabela)",
+    "rule": "constraint pedido_itens_valor_total_nao_negativo check (valor_total >= 0)"
+   },
+   {
+    "table": "pedido_itens",
+    "column": "(tabela)",
+    "rule": "constraint pedido_itens_total_bate_com_unitario check (round(valor_total::numeric, 2) = round((quantidade * valor_unitario)::numeric, 2))"
    },
    {
     "table": "pagamentos",
@@ -194309,6 +194335,10 @@
     "elsif v_pendente.fired_at < now() - interval '10 minutes' then"
    ]
   },
+  "supabase/migrations/20261230140000_integridade_pedido_itens_e_buckets.sql": {
+   "path": "supabase/migrations/20261230140000_integridade_pedido_itens_e_buckets.sql",
+   "lines": 133
+  },
   "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql": {
    "path": "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
    "lines": 139
@@ -195529,10 +195559,20 @@
   }
  },
  "git": {
-  "sha": "c41bee6265e6471d53dc2675ab3ac51a8c0023dd",
+  "sha": "532e5ffe0cd524ab7b41ed6cc5982bd25379df40",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "532e5ff",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "fix(db): constraints de sanidade em pedido_itens e fechamento dos buckets (#1377)",
+    "files": [
+     "supabase/migrations/20261230140000_integridade_pedido_itens_e_buckets.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "c41bee6",
     "date": "2026-12-24",
@@ -195901,19 +195941,6 @@
      "supabase/migrations/ledger.json",
      "supabase/rollbacks/20261229120000_revert_rb040_cotacao_comercial_gravacao.sql"
     ]
-   },
-   {
-    "sha": "5ca98b9",
-    "date": "2026-12-22",
-    "author": "adm01-debug",
-    "subject": "fix(db): prazo da tarefa de O.S. adiada nao pula um dia util depois das 18:00 (#1331)",
-    "files": [
-     "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
-     "supabase/tests/sql/e076_tarefas_compras.sh",
-     "supabase/tests/sql/e076_tarefas_compras.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -195958,6 +195985,10 @@
     2
    ],
    [
+    "supabase/migrations/20261230140000_integridade_pedido_itens_e_buckets.sql",
+    1
+   ],
+   [
     "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
     1
    ],
@@ -195991,10 +196022,6 @@
    ],
    [
     "src/vendor/promo-tarefas/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
     1
    ]
   ]

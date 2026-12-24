@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c41bee6265e6471d53dc2675ab3ac51a8c0023dd` (2026-12-24T14:38:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `532e5ffe0cd524ab7b41ed6cc5982bd25379df40` (2026-12-24T15:03:06-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1433), SQL (774), Markdown (123), JavaScript (87), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1433), SQL (775), Markdown (123), JavaScript (87), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2527 |
+| arquivos_total | 2528 |
 | arquivos_codigo | 1523 |
 | linhas_codigo | 282301 |
 | rotas | 65 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 116 |
 | edge_functions | 50 |
 | tabelas | 183 |
-| migrations | 566 |
+| migrations | 567 |
 | cron_jobs | 98 |
 | testes | 710 |
 | workflows | 21 |
@@ -371,8 +371,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (43)
-- supabase/migrations/ledger.json (19)
-- src/integrations/supabase/types.ts (18)
+- supabase/migrations/ledger.json (20)
+- src/integrations/supabase/types.ts (17)
 - bun.lock (15)
 - package-lock.json (15)
 - package.json (15)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-24 `532e5ff` fix(db): constraints de sanidade em pedido_itens e fechamento dos buckets (#1377)
 - 2026-12-24 `c41bee6` fix(db): edge_sync_check_respostas grava em alert_type (#1376)
 - 2026-12-24 `b689067` fix(qualificacao): validade do provisorio conta dias de calendario, nao milissegundos (#1384)
 - 2026-12-24 `6474faf` chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-23 `75c2446` docs(pendencias): prova byte a byte que refs locais pr/* e origin-arquivo/* nao tem trabalho perdido (#1368)
 - 2026-12-23 `1b1b6ba` security(app): remover unsafe-eval do CSP e validar return_url do punchout (#1355)
 - 2026-12-23 `eb2d536` fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)
-- 2026-12-23 `7c6c53d` fix(ci): regenera bun.lock com os overrides de seguranca da #1346 (#1350)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

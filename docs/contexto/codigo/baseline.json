@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c41bee6265e6471d53dc2675ab3ac51a8c0023dd",
+  "commit": "532e5ffe0cd524ab7b41ed6cc5982bd25379df40",
   "branch": "main",
-  "data_commit": "2026-12-24T14:38:36-03:00",
+  "data_commit": "2026-12-24T15:03:06-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "532e5ff",
+    "data": "2026-12-24",
+    "assunto": "fix(db): constraints de sanidade em pedido_itens e fechamento dos buckets (#1377)"
+   },
    {
     "sha": "c41bee6",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "6a30ea4",
     "data": "2026-12-23",
     "assunto": "fix(db): baseline SECURITY DEFINER aceita as 68 funcoes do kit 0.19.31 (#1346)"
-   },
-   {
-    "sha": "312ce9a",
-    "data": "2026-12-23",
-    "assunto": "fix(auth): liberar diretor e assistente para Aprovacoes (#1347)"
    }
   ],
-  "arquivos_mudados_7d": 447,
+  "arquivos_mudados_7d": 448,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "bun.lock",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2527,
+  "arquivos_total": 2528,
   "arquivos_codigo": 1523,
   "linhas_codigo": 282301,
   "rotas": 65,
@@ -326,7 +326,7 @@
   "hooks": 116,
   "edge_functions": 50,
   "tabelas": 183,
-  "migrations": 566,
+  "migrations": 567,
   "cron_jobs": 98,
   "testes": 710,
   "workflows": 21,
