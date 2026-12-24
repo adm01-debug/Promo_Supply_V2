@@ -8,8 +8,10 @@
 // PROMO_EVENTOS_SUPPLY (Finance, `pagamento.efetuado`, e Promo Champions, `pedido.prazo_iniciado`)
 // e PROMO_EVENTOS_SUPPLY_ESTOKI (Estoki, `triagem.ok`); varios separados por virgula = rotacao. Segredo ausente = aquele tipo recusa
 // tudo (500). Compartilhar um segredo so deixava o Finance assinar triagem e vice-versa.
+// `kit.rota.teste` (teste de rota do kit) entra com o segredo de qualquer emissor e so fica registrado.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
 import { lerSegredos } from '../_shared/promo-tarefas/assinatura.ts';
+import { criarCaixaSupabase, criarHandlerRecebedor } from '../_shared/promo-tarefas/eventos.ts';
 import {
   BUCKET_COMPROVANTES,
   criarHandlerPagamentoEfetuado,
@@ -166,6 +168,13 @@ Deno.serve(criarRoteadorDeEventos({
     // destino `supply` do Estoki (o mesmo de `pedido.prazo_iniciado`), como diz ocorrenciaAberta.ts:
     // usar segredosEstoki aqui fazia o evento morrer em 401 sem a variavel PROMO_EVENTOS_SUPPLY_ESTOKI.
     'ocorrencia.aberta': criarHandlerOcorrenciaAberta({ segredos: segredosFinance, banco: bancoOcorrencia }),
+    // Teste de rota do kit (0.20.0): quem envia prova que o aviso assinado chega aqui. Não é fato
+    // de negócio: `eventos_receber` grava na `evento_inbox` já processado e nada mais acontece.
+    // Aceita o segredo de qualquer emissor, porque todo emissor testa a própria rota.
+    'kit.rota.teste': criarHandlerRecebedor({
+      segredos: [...new Set([...segredosFinance, ...segredosEstoki])],
+      caixa: criarCaixaSupabase(supabase),
+    }),
   },
 }));
 
