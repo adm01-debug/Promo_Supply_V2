@@ -4,7 +4,7 @@
 |---|---|
 | nome | tarefas-api |
 | status | ACTIVE |
-| versão | 9 |
+| versão | 11 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/tarefas-api/index.ts |
 | import_map |  |

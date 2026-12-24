@@ -4,7 +4,7 @@
 |---|---|
 | nome | xbz-proxy |
 | status | ACTIVE |
-| versão | 76 |
+| versão | 78 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/xbz-proxy/index.ts |
 | import_map |  |
