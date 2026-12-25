@@ -99,3 +99,71 @@ node scripts/ci/varredura-perda-tags.mjs --main origin/main --json
 
 O script nunca apaga nada e sai com exit 0 mesmo quando encontra item a resgatar
 — ele relata. A decisao sobre apagar ref continua humana e registrada.
+﻿
+---
+
+## Adendo — auditoria de 25/12/2026 (2ª rodada)
+
+Três frentes conferidas depois da varredura das tags. Resultado: **nenhum
+trabalho de outro agente perdido**, e um defeito real encontrado no caminho.
+
+### A. As 19 branches remotas
+
+Só **2** nunca tiveram PR: `resgate/20261223/claude/chore-aplicar-migrations-qa-*`
+e `.../chore-sonda-paridade-migrations-*`. A primeira carrega 4 migrations
+(`find_approval_rule_escopo_tenant`, `remove_trigger_duplicado_pedidos`,
+`matriz_transicoes_alinhada`, `alinha_transicoes_pagamento_pedido`).
+
+**Conferidas em produção, uma a uma — todas já aplicadas:**
+
+| Objeto | Estado verificado no banco |
+|---|---|
+| `find_approval_rule` | tem `tenant_in_my_group` e `valor_min ASC` |
+| trigger duplicado de pedidos | removido; só `validate_pedido_status` sobra |
+| `validate_pagamento_status_transition` | aceita `parcial` vindo de `aprovado` |
+| matriz de `validate_pedido_status_transition` | idêntica à migration |
+
+Nenhuma tinha PR porque foram aplicadas em nov/2026 e os arquivos não voltaram
+para o repo. É resgate **documental**, não funcional.
+
+### B. As 4 PRs fechadas sem merge (#1367, #1356, #1354, #1353)
+
+Fechadas em `2026-12-24T04:57` pelo mesmo usuário. Verifiquei o efeito de cada
+uma **no banco de produção**:
+
+- `pedido_itens` tem os **4 CHECKs** previstos
+- TRUNCATE para `authenticated` caiu para **2 tabelas**
+- `system_alerts` tem **16 colunas**
+- `fornecedor_homologacao` e `fornecedor_homologacao_checklist` existem
+
+**Nada perdido:** cada uma foi incorporada por outra PR.
+
+### C. Achado: TRUNCATE aberto nas tabelas de homologação → PR #1407
+
+As **2 tabelas** que ainda tinham TRUNCATE aberto para `authenticated` eram
+justamente as criadas pela #1367 (fechada) — nasceram com os GRANTs padrão do
+Supabase. RLS estava ativo, mas **TRUNCATE não passa por RLS**: qualquer usuário
+logado esvaziava as duas.
+
+Corrigido em `20270104100000_homologacao_fornecedor_sem_truncate.sql`, com
+efeito validado em produção via transação revertida. Padrão copiado de
+`20261207280000_assinatura_e_logs_sem_escrita_livre.sql`.
+
+### D. Spill em disco: causa raiz fechada → PR #1408
+
+O `temp_file_spill` que dispara várias vezes por dia não vem do nosso código.
+Vem do **`postgres_exporter`** (infraestrutura do Supabase): duas consultas dele
+somam **2,64 MB** de temp por ciclo, contra os **2,77 MB** medidos por salto.
+
+Os **21 scanners** do `run_all_health_scans` somam **0 MB** de temp. Detalhes
+completos em `docs/auditoria/TEMP_SPILL_CAUSA_RAIZ_261225.md`.
+
+O alerta foi corrigido para apontar a origem e parar de mandar "aumentar
+work_mem", que nunca resolveria.
+
+### Padrão que ficou registrado
+
+**Toda tabela nova no Supabase nasce com TRUNCATE, TRIGGER, REFERENCES e
+MAINTAIN liberados para `authenticated`.** RLS não cobre TRUNCATE. Qualquer
+migration que crie tabela precisa revogar explicitamente — as 2 de homologação
+escaparam porque nasceram em PR que depois foi fechada.

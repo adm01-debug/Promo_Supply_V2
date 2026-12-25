@@ -2304,6 +2304,22 @@
       "sha256": "1172ec822a77498fc3b4255ce536e2e233eb7433db2211d43e7514378297b239"
     },
     {
+      "arquivo": "20270104090000_buyer_le_contratos_isolado_por_tenant.sql",
+      "sha256": "aa6e93049779070b53ae4f2f339359c72a0ad5dea1dbb7a425e3ce2ca600904b"
+    },
+    {
+      "arquivo": "20270104100000_homologacao_fornecedor_sem_truncate.sql",
+      "sha256": "5d31924927dc132cd9cf6ec1aeb8ee657a54a144a9db73879a288a3132809450"
+    },
+    {
+      "arquivo": "20270105100000_temp_spill_aponta_a_origem.sql",
+      "sha256": "bdcd63ddbcc772b41b07417c4b06bdda93a9558618208c7f0104c4145a1ea0af"
+    },
+    {
+      "arquivo": "20270106090000_truncate_fora_do_default_acl.sql",
+      "sha256": "267298be32e0b1d883a41930c99ad5ddb559e89a48bf531cd3ba694b85db57f0"
+      },
+      {
       "arquivo": "20270109090000_pausa_rotinas_de_expurgo.sql",
       "sha256": "c88e4a598a25dd028013e1e79d427dadde0cb7f61785caa243a282b4f05effa5"
     }
