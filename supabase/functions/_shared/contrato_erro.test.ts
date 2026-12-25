@@ -95,8 +95,8 @@ Deno.test("422: campo aninhado usa caminho com ponto", () => {
 
 Deno.test("422: erro na raiz vira _root e nao string vazia", () => {
   const r = Alvo.safeParse("nao e objeto");
-  assertEquals(r.success, false);
-  const campos = camposDeIssuesZod((r as { error: { errors: never[] } }).error.errors);
+  if (r.success) throw new Error("esperava reprovar");
+  const campos = camposDeIssuesZod(r.error.errors);
   assertEquals(campos[0].field, "_root");
   assertNotEquals(campos[0].field, "");
 });
@@ -111,8 +111,8 @@ Deno.test("422: mensagem do Zod com virgula nao parte o campo em dois", () => {
   // Regressao direta do bug de `errorResponse`: a lista era `message.split(", ")`.
   const comVirgula = z.object({ tipo: z.enum(["a", "b", "c"]) });
   const r = comVirgula.safeParse({ tipo: "z" });
-  assertEquals(r.success, false);
-  const campos = camposDeIssuesZod((r as { error: { errors: never[] } }).error.errors);
+  if (r.success) throw new Error("esperava reprovar");
+  const campos = camposDeIssuesZod(r.error.errors);
   assertEquals(campos.length, 1);
   assertEquals(campos[0].field, "tipo");
   assertEquals(campos[0].message.includes(","), true);
