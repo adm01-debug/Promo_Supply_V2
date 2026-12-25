@@ -240,6 +240,8 @@ const GerarOrdem = () => {
 
   // O numero da OC e gerado por trigger no insert; so existe depois de gravar.
   const [ordemNumero, setOrdemNumero] = useState<string | null>(null);
+  // Mensagem e PDF sao gerados depois do insert; antes disso nao ha numero de OC.
+  const numeroParaMensagem = ordemNumero ?? 'Ordem ainda nao emitida';
 
   // Calculos financeiros — frete e desconto vem da cotacao vencedora; o `|| 12`
     // era placeholder de maquete e o frete fixo de 150 inventava valor na OC.
@@ -270,14 +272,14 @@ const GerarOrdem = () => {
   const gerarMensagemWhatsApp = () => {
     setMensagemWhatsApp(buildWhatsAppMessage(
       { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social },
-      solicitacao, ordemNumero, total, frete, desconto, observacoes,
+      solicitacao, numeroParaMensagem, total, frete, desconto, observacoes,
       condicaoPagamentoDaCotacao,
     ));
   };
 
   const gerarMensagemEmail = () => {
     const { assunto, corpo } = buildEmailMessage(
-      solicitacao, ordemNumero, subtotal, total, frete, desconto, observacoes,
+      solicitacao, numeroParaMensagem, subtotal, total, frete, desconto, observacoes,
       {
         empresa:
           empresaEntrega?.nome_fantasia ||
@@ -453,7 +455,7 @@ const GerarOrdem = () => {
 
   const previewPDF = () => {
     const doc = generateOrderPDF({
-      numero: ordemNumero,
+      numero: numeroParaMensagem,
       data: new Date().toLocaleDateString('pt-BR'),
       fornecedor: fornecedor as Partial<LegacyFornecedor>,
       solicitante: { email: user?.email },
