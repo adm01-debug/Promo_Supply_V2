@@ -770,7 +770,7 @@ const GerarOrdem = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Condição</span>
-                  <span className="font-medium">{condicaoPagamentoDaCotacao ?? "N\u00e3o informada na cota\u00e7\u00e3o"}</span>
+                  <span className="font-medium">{condicaoPagamentoDaCotacao ?? 'Sem condicao na cotacao'}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Prazo Entrega</span>
