@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 02:38 UTC
+
+- **colunas** removido (7): `public._temp_probe.app`, `public._temp_probe.backend_type`, `public._temp_probe.dt`, `public._temp_probe.pid`, `public._temp_probe.q`, `public._temp_probe.state`, `public._temp_probe.usename`
+- **functions** alterado (1): `public.edge_sync_check_respostas()`
+- **grants** removido (2): `public._temp_probe:authenticated`, `public._temp_probe:service_role`
+- **lints** removido (2): `no_primary_key:public._temp_probe`, `rls_no_policies:public._temp_probe`
+- **migrations** adicionado (1): `20270102090000_baseline_secdef_edge_sync_check_respostas`
+- **tabelas** removido (1): `public._temp_probe`
+
 ## 2026-12-25 00:43 UTC
 
 - **colunas** adicionado (7): `public._temp_probe.app`, `public._temp_probe.backend_type`, `public._temp_probe.dt`, `public._temp_probe.pid`, `public._temp_probe.q`, `public._temp_probe.state`, `public._temp_probe.usename`

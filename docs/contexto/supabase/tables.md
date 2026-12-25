@@ -4,7 +4,6 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |
 |---|---|---|---|---|---|---|
-| [public._temp_probe](tables/public/temp_probe.md) | table | sim | 0 | 7 | não |  |
 | [public.account_lockouts](tables/public/account_lockouts.md) | table | sim | 2 | 8 | não |  |
 | [public.acesso_papeis](tables/public/acesso_papeis.md) | table | sim | 1 | 9 | não |  |
 | [public.acesso_usuario](tables/public/acesso_usuario.md) | table | sim | 1 | 12 | não |  |

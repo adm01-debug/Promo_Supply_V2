@@ -575,3 +575,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261231180000 | [promo_eventos_02001](migrations/20261231180000_promo_eventos_02001.sql) | 96 |
 | 20261231190000 | [coleta_aceita_retorno_text_do_publicar](migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql) | 2 |
 | 20261231191000 | [eventos_publicar_so_servico](migrations/20261231191000_eventos_publicar_so_servico.sql) | 2 |
+| 20270102090000 | [baseline_secdef_edge_sync_check_respostas](migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql) | 1 |
