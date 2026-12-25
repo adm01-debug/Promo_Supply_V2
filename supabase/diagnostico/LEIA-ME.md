@@ -26,6 +26,8 @@ do Claude (24/11 a 26/11) e nunca chegaram à `main`. Ficam aqui, e não em
 | `20261128210100_diag_funcoes_orcamento.sql` | `claude/diag-migrations-aplicadas-261126-2115-88ee6c7` | Imprime `pg_get_functiondef` das 4 funções de orçamento e `pg_get_triggerdef` dos gatilhos ligados a elas. |
 | `20261128220000_diag_orcamento_estado.sql` | `claude/diag-orcamento-261126-2210-f5ae583` | Retrato de colunas, defaults e dados de `department_budgets` e `cost_centers`. |
 
+| `sonda_estado_banco.sql` | `chore-aplicar-migrations-qa-261124-1612` e `chore-sonda-paridade-migrations-261124-1604` | Conferência somente leitura do estado de produção: `find_approval_rule` com escopo de tenant, gatilho duplicado em `public.pedidos`, sobrecargas de `get_cost_center_performance_report` e corpos das 3 funções de transição. Veio de um `aplicar-migration-prod.yml` de 29 e 65 linhas que só existia para rodar estas consultas; o workflow atual (291 linhas) não tem sonda. Aqui as consultas ficam **sem** reintroduzir o canal antigo, que não tinha as travas do atual. |
+
 ## Como rodar
 
 Pelo painel SQL do Supabase, em leitura, ou por `POST /rest/v1/rpc/...` se o script for
