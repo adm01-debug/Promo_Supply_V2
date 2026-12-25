@@ -4436,11 +4436,11 @@
   {
    "arquivo": "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
    "tipo": "unit",
-   "linhas": 159,
+   "linhas": 174,
    "testa": [
     "src/pages/gerar-ordem/GerarOrdem.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1ff2d013db` · branch `main` · 2026-12-25 18:16 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f542e66ed4` · branch `main` · 2026-12-25 18:33 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3659,7 +3659,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6537 testes em 586 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6538 testes em 586 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4311,4 +4311,4 @@ _nenhum item encontrado_
 | campo que nao mudou nao entra -- a tela nao deve inventar linha de mudanca. | `src/pages/compliance/budgetAudit.ts` |
 | deleteCotacao ja avisa erro/permissao; so fecha o dialogo se o banco excluiu. | `src/pages/cotacao/Cotacao.tsx` |
 | marcarEmAnalise ja avisa erro/permissao; so fecha quando o banco gravou. | `src/pages/cotacao/Cotacao.tsx` |
-| … +277 linhas — lista completa em `context.json` | |
+| … +276 linhas — lista completa em `context.json` | |

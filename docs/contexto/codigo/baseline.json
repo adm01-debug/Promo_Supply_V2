@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1ff2d013dbb01c9030e8db0b73030586ff9aa558",
+  "commit": "f542e66ed419e2f3ea923ca74b696f65a7ce4c4c",
   "branch": "main",
-  "data_commit": "2026-12-25T14:45:09-03:00",
+  "data_commit": "2026-12-25T15:16:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "f542e66",
+    "data": "2026-12-25",
+    "assunto": "fix(gerar-ordem): OC nao usa mais o valor estimado como preco (E049) (#1428)"
+   },
    {
     "sha": "1ff2d01",
     "data": "2026-12-25",
@@ -126,11 +131,6 @@
     "sha": "dcea2a0",
     "data": "2026-12-24",
     "assunto": "chore(db): registrar edge_sync_check_respostas no baseline SECURITY DEFINER (#1397)"
-   },
-   {
-    "sha": "814033e",
-    "data": "2026-12-24",
-    "assunto": "docs(auditoria): prova byte a byte de que as 1.176 branches remotas nao tem trabalho perdido (#1395)"
    }
   ],
   "arquivos_mudados_7d": 506,
@@ -250,15 +250,15 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 7
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 7
    },
    {
@@ -286,16 +286,16 @@
     "mudancas": 6
    },
    {
+    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/devolucoes/DevolucoesModals.tsx",
     "mudancas": 6
    },
    {
     "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
     "mudancas": 6
-   },
-   {
-    "arquivo": "deploy_edge_functions_promo_supply.sh",
-    "mudancas": 5
    }
   ],
   "autores_30d": [
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2583,
   "arquivos_codigo": 1525,
-  "linhas_codigo": 282853,
+  "linhas_codigo": 282868,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -468,7 +468,7 @@
   },
   "src/pages": {
    "arquivos": 353,
-   "linhas": 69989
+   "linhas": 70004
   },
   "src/routes": {
    "arquivos": 2,
