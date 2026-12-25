@@ -743,9 +743,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1798137607643,
+        "updated_at": 1798189454562,
         "verify_jwt": false,
-        "version": 148
+        "version": 151
       },
       {
         "created_at": 1785935930982,

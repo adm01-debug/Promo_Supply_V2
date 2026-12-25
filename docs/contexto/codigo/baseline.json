@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0823e90c3393aafd8dd1dc5447bf8b44acf679aa",
+  "commit": "8cf4ff10b14aa363c1d90aabd6f06ed9228b986b",
   "branch": "main",
-  "data_commit": "2026-12-25T05:21:51-03:00",
+  "data_commit": "2026-12-25T06:03:35-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "8cf4ff1",
+    "data": "2026-12-25",
+    "assunto": "docs(bitrix): registrar a prova de entrega nos 4 destinos do barramento (#1409)"
+   },
    {
     "sha": "0823e90",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "5b25abe",
     "data": "2026-12-24",
     "assunto": "chore(ci): teste diario de vida do barramento do kit promo-eventos (#1372)"
-   },
-   {
-    "sha": "d04e529",
-    "data": "2026-12-24",
-    "assunto": "security(db): fecha TRUNCATE sem RLS, pg_net exposto e auditoria adulteravel (#1378)"
    }
   ],
-  "arquivos_mudados_7d": 467,
+  "arquivos_mudados_7d": 464,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",

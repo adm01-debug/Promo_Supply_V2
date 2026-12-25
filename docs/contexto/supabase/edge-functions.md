@@ -41,7 +41,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | send-push-notification | send-push-notification | ACTIVE | 86 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/send-push-notification/index.ts |
 | sincronizar-cadastros-singu | sincronizar-cadastros-singu | ACTIVE | 92 | não | file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts |
 | sincronizar-produtos-gifts | sincronizar-produtos-gifts | ACTIVE | 75 | não | file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts |
-| spot-api | spot-api | ACTIVE | 148 | não | file:///app/supabase/functions/spot-api/index.ts |
+| spot-api | spot-api | ACTIVE | 151 | não | file:///app/supabase/functions/spot-api/index.ts |
 | spot-proxy | spot-proxy | ACTIVE | 71 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-proxy/index.ts |
 | system-simulation | system-simulation | ACTIVE | 84 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts |
 | tarefas-api | tarefas-api | ACTIVE | 16 | não | file:///app/supabase/functions/tarefas-api/index.ts |

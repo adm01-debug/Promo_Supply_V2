@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0823e90c3393aafd8dd1dc5447bf8b44acf679aa",
+  "sha": "8cf4ff10b14aa363c1d90aabd6f06ed9228b986b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 08:23 UTC",
+  "generated_at": "2026-12-25 09:12 UTC",
   "files_total": 2556,
   "code_files": 2307,
   "code_lines": 382128,
@@ -195807,10 +195807,20 @@
   }
  },
  "git": {
-  "sha": "0823e90c3393aafd8dd1dc5447bf8b44acf679aa",
+  "sha": "8cf4ff10b14aa363c1d90aabd6f06ed9228b986b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "8cf4ff1",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(bitrix): registrar a prova de entrega nos 4 destinos do barramento (#1409)",
+    "files": [
+     "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
+     "docs/pendencias/job-outbox-worker.md"
+    ]
+   },
    {
     "sha": "0823e90",
     "date": "2026-12-25",
@@ -196131,27 +196141,6 @@
      "supabase/migrations/ledger.json",
      "supabase/rollbacks/20261223130000_revert_indice_cron_job_run_details.sql"
     ]
-   },
-   {
-    "sha": "37d37a0",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "refactor(front): fechar ciclos de import, unificar filtros e debouncar a busca (#1357)",
-    "files": [
-     ".github/workflows/guards.yml",
-     "docs/ci/README.md",
-     "scripts/automation.config.json",
-     "scripts/ci/check-ciclos-import.mjs",
-     "scripts/ci/check-ciclos-import.unit.mjs",
-     "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
-     "src/components/filtros/ConfirmClearFiltersDialog.tsx",
-     "src/components/onboarding/OnboardingTour.tsx",
-     "src/components/onboarding/tourStepDefinitions.ts",
-     "src/hooks/useClearFiltersFlow.tsx",
-     "src/lib/deliveryType.ts",
-     "src/pages/aprovacoes/aprovacoesData.ts",
-     "src/pages/fornecedores/Fornecedores.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -196160,16 +196149,12 @@
     14
    ],
    [
-    "src/integrations/supabase/types.ts",
+    "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
     3
    ],
    [
-    "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
-    2
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "src/hooks/useHomologacaoFornecedor.ts",
@@ -196180,8 +196165,8 @@
     2
    ],
    [
-    "docs/ci/README.md",
-    2
+    "docs/pendencias/job-outbox-worker.md",
+    1
    ],
    [
     "src/tests/spot/spotApi.test.ts",
@@ -196233,6 +196218,10 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/etapas/onda-7-funcoes-novas.md",
+    1
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/etapas/onda-8-docs-acessibilidade-limpeza.md",
     1
    ]
   ]

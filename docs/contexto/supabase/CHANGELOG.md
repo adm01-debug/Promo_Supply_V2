@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 09:12 UTC
+
+- **edge functions** alterado (1): `spot-api`
+
 ## 2026-12-25 06:57 UTC
 
 - **constraints** alterado (4): `public.fornecedor_homologacao.fornecedor_homologacao_fornecedor_id_fkey`, `public.fornecedor_homologacao.fornecedor_homologacao_tenant_id_fkey`, `public.fornecedor_homologacao_checklist.fornecedor_homologacao_checklist_fornecedor_id_fkey`, `public.fornecedor_homologacao_checklist.fornecedor_homologacao_checklist_tenant_id_fkey`

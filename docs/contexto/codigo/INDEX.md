@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0823e90c3393aafd8dd1dc5447bf8b44acf679aa` (2026-12-25T05:21:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8cf4ff10b14aa363c1d90aabd6f06ed9228b986b` (2026-12-25T06:03:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `8cf4ff1` docs(bitrix): registrar a prova de entrega nos 4 destinos do barramento (#1409)
 - 2026-12-25 `0823e90` fix(spot): espacar chamadas para a SPOT nao derrubar a sessao no meio do ciclo (#1406)
 - 2026-12-25 `c154133` docs: plano de execução em 200 etapas a partir das auditorias Planejado × Implementado (#1405)
 - 2026-12-25 `b79846f` docs(auditoria): atualiza a auditoria técnica das 20 dimensões em 25/12/2026 (#1403)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `bfee21a` feat(obs): propagar x-request-id do front para as edges (#1387)
 - 2026-12-24 `143d125` chore(eventos): publicar no barramento fica so com o papel de servico (#1391)
 - 2026-12-24 `2de24f7` fix(compras): upsert do checklist compila com o types.ts gerado do banco (#1388)
-- 2026-12-24 `7a0b532` fix(coleta): autorizacao de coleta aceita o retorno em text do publicar (#1389)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
