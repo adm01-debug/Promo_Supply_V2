@@ -234,6 +234,35 @@ async function getToken(db: SupabaseClient, logger: EdgeLogger, forceNew = false
   return authenticate(db, logger);
 }
 
+/**
+ * Cria uma sessao nova esperando a SPOT liberar a anterior.
+ *
+ * A SPOT aceita `AuthenticateClient` e devolve um Token novo, mas deixa o
+ * anterior levar erro 22 por alguns instantes — e um erro 22 nao pede
+ * reautenticacao de novo, entao o ciclo do cron morria no meio das 8
+ * consultas de status e perdia justamente os status que faltavam
+ * (20261225: 40 de 59 ciclos em 24h entregaram menos que 8).
+ *
+ * Medido em 25/12: 8 consultas com 2s entre elas e a sessao antiga
+ * aguentaram; 2 ciclos iniciados no mesmo minuto e nao. Esperar 3s cobre
+ * qualquer uso isolado (8 x 2s) sem estourar `maxDuration` (8 x 5s = 40s
+ * de espera, + ~8s de rede).
+ */
+const MIN_SPOT_INTERVAL_MS = 3000;
+let lastSpotCallAt = 0;
+
+async function authenticatePaced(db: SupabaseClient, logger: EdgeLogger): Promise<string> {
+  for (;;) {
+    const wait = lastSpotCallAt + MIN_SPOT_INTERVAL_MS - Date.now();
+    if (wait <= 0) break;
+    await new Promise((r) => setTimeout(r, wait));
+  }
+  // Reserva o slot ANTES da chamada, nao depois: dois ciclos concorrentes no
+  // mesmo isolate nao pegam o mesmo horario e saem em rajada.
+  lastSpotCallAt = Date.now();
+  return authenticate(db, logger);
+}
+
 
 /* ------------------------------------------------------------------ *
  * Chamada com guarda de quota + tratamento de erros oficiais
@@ -345,6 +374,11 @@ async function callSpot<T = Record<string, unknown>>(
     try {
       const params = new URLSearchParams({ token: currentToken, lang: LANG, ...(opts.query ?? {}) });
       const url = `${BASE_URL}/${endpoint}?${params.toString()}`;
+      // Mesmo intervalo da reautenticacao: com 8 chamadas em serie (getOrders)
+      // a SPOT derrubava a sessao por volume, nao por token invalido.
+      const pacing = lastSpotCallAt + MIN_SPOT_INTERVAL_MS - Date.now();
+      if (pacing > 0) await new Promise((r) => setTimeout(r, pacing));
+      lastSpotCallAt = Date.now();
       const res = await fetch(url, {
         method: opts.method ?? "GET",
         headers: opts.body ? { "Content-Type": "application/json" } : undefined,
@@ -403,7 +437,8 @@ async function callSpot<T = Record<string, unknown>>(
               await db.from("spot_sessions").update({ is_valid: false })
                 .eq("session_cookie", recusado).eq("is_valid", true);
             }
-            token = await getToken(db, logger, true);            // Reaproveita o retry do backoff exponencial em vez de reexecutar na
+            token = await authenticatePaced(db, logger);
+            // Reaproveita o retry do backoff exponencial em vez de reexecutar na
             // hora: a SPOT rejeita a chamada seguinte quando o token trocou ha
             // milissegundos, e a reautenticacao em rajada devolvia HTTP 502.
             const authError = error as Error & { spot?: unknown };
