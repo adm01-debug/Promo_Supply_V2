@@ -201,10 +201,10 @@ const GerarOrdem = () => {
         Number(solicitacaoData?.quantidade ?? 0) || quantidadeCotacao,
         dadosCompra?.grupo_material ?? null,
       );
-    // O preco vem da cotacao vencedora. O valor estimado da solicitacao e' chute
-    // do solicitante, nao preco negociado, e servia apenas de fallback.
-    const valorUnitario = Number(selectedCotacao?.valor_unitario ?? 0)
-      || (Number(solicitacaoData?.valor_estimado ?? 0) / Math.max(Number(solicitacaoData?.quantidade ?? 1), 1));
+    // D08 = bloquear: o preco da OC so pode vir da cotacao vencedora. O valor
+    // estimado da solicitacao e' chute do solicitante; usa-lo aqui emitia OC
+    // com preco "estimado" no lugar do preco fechado com o fornecedor.
+    const valorUnitario = Number(selectedCotacao?.valor_unitario ?? 0);
 
     // Create a unified data shape
   const solicitacao = {
