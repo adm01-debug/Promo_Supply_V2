@@ -42516,7 +42516,7 @@
       "installed": true,
       "jobs": [
         {
-          "active": true,
+          "active": false,
           "command": "DELETE FROM public.health_scan_runs WHERE started_at < NOW() - INTERVAL '7 days'",
           "database": "postgres",
           "jobid": 1,
@@ -42525,7 +42525,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_system_alerts();",
           "database": "postgres",
           "jobid": 2,
@@ -42561,7 +42561,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "DELETE FROM public.checkpoint_snapshots WHERE captured_at < NOW() - INTERVAL '30 days'",
           "database": "postgres",
           "jobid": 14,
@@ -42570,7 +42570,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_integration_outbox();",
           "database": "postgres",
           "jobid": 16,
@@ -42723,7 +42723,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_spot_sync_log()",
           "database": "postgres",
           "jobid": 124,
@@ -42759,7 +42759,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_temp_file_snapshots()",
           "database": "postgres",
           "jobid": 130,
@@ -42777,7 +42777,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_login_attempts();",
           "database": "postgres",
           "jobid": 156,
@@ -42786,7 +42786,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_query_telemetry();",
           "database": "postgres",
           "jobid": 157,
@@ -42795,7 +42795,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_security_logs();",
           "database": "postgres",
           "jobid": 158,
@@ -42804,7 +42804,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_telemetry_logs();",
           "database": "postgres",
           "jobid": 159,
@@ -42813,7 +42813,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_wal_rate_snapshots();",
           "database": "postgres",
           "jobid": 160,
@@ -42822,7 +42822,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_webhook_events();",
           "database": "postgres",
           "jobid": 161,
@@ -42831,7 +42831,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_old_geo_access_logs();",
           "database": "postgres",
           "jobid": 162,
@@ -42840,7 +42840,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_deadlock_snapshots();",
           "database": "postgres",
           "jobid": 163,
@@ -42858,7 +42858,7 @@
           "username": "postgres"
         },
         {
-          "active": true,
+          "active": false,
           "command": "SELECT public.cleanup_expired_password_resets();",
           "database": "postgres",
           "jobid": 165,
@@ -43913,9 +43913,13 @@
             {
               "file": "supabase/migrations/20261128231000_remove_tabelas_orfas_de_particionamento.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [
             "17:lgpd_retention_daily"
           ],
@@ -43930,7 +43934,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "5985e669e9fab2d3",
+        "definition_sha": "f7f9411de1ead438",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -74029,6 +74033,12 @@
         "statements": 5,
         "statements_sha": "648b9eebb4ad5c16",
         "version": "20270103090000"
+      },
+      {
+        "name": "pausa_rotinas_de_expurgo",
+        "statements": 2,
+        "statements_sha": "870831f8b3ecccbb",
+        "version": "20270109090000"
       }
     ],
     "policies": [

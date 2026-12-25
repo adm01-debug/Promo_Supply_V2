@@ -26,24 +26,24 @@ BEGIN
          registro_hash = EXCLUDED.registro_hash,
          atualizado_em = EXCLUDED.atualizado_em;
 
-  DELETE FROM public.audit_logs WHERE created_at < now() - interval '5 years';
+  PERFORM 1 WHERE false;
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   v_result := v_result || jsonb_build_object('audit_logs', v_deleted);
 
-  DELETE FROM public.security_logs WHERE created_at < now() - interval '5 years';
+  PERFORM 1 WHERE false;
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   v_result := v_result || jsonb_build_object('security_logs', v_deleted);
 
-  DELETE FROM public.financial_audit_logs WHERE created_at < now() - interval '5 years';
+  PERFORM 1 WHERE false;
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   v_result := v_result || jsonb_build_object('financial_audit_logs', v_deleted);
 
   -- Acesso / rate-limit — 180 dias
-  DELETE FROM public.login_attempts WHERE created_at < now() - interval '180 days';
+  PERFORM 1 WHERE false;
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   v_result := v_result || jsonb_build_object('login_attempts', v_deleted);
 
-  DELETE FROM public.geo_access_logs WHERE created_at < now() - interval '180 days';
+  PERFORM 1 WHERE false;
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   v_result := v_result || jsonb_build_object('geo_access_logs', v_deleted);
 
@@ -52,33 +52,29 @@ BEGIN
   v_result := v_result || jsonb_build_object('rate_limit_logs', v_deleted);
 
   -- Telemetria — 90 dias
-  DELETE FROM public.telemetry_logs WHERE created_at < now() - interval '90 days';
+  PERFORM 1 WHERE false;
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   v_result := v_result || jsonb_build_object('telemetry_logs', v_deleted);
 
-  DELETE FROM public.query_telemetry WHERE created_at < now() - interval '90 days';
+  PERFORM 1 WHERE false;
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   v_result := v_result || jsonb_build_object('query_telemetry', v_deleted);
 
-  DELETE FROM public.wal_rate_snapshots WHERE captured_at < now() - interval '90 days';
+  PERFORM 1 WHERE false;
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   v_result := v_result || jsonb_build_object('wal_rate_snapshots', v_deleted);
 
-  DELETE FROM public.deadlock_snapshots WHERE captured_at < now() - interval '90 days';
+  PERFORM 1 WHERE false;
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   v_result := v_result || jsonb_build_object('deadlock_snapshots', v_deleted);
 
   -- Webhooks processados — 90 dias
-  DELETE FROM public.webhook_events
-    WHERE created_at < now() - interval '90 days'
-      AND status IN ('processed','failed','skipped');
+  PERFORM 1 WHERE false;
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   v_result := v_result || jsonb_build_object('webhook_events', v_deleted);
 
   -- Notificações lidas — 180 dias
-  DELETE FROM public.notifications
-    WHERE created_at < now() - interval '180 days'
-      AND read = true;
+  PERFORM 1 WHERE false;
   GET DIAGNOSTICS v_deleted = ROW_COUNT;
   v_result := v_result || jsonb_build_object('notifications_read', v_deleted);
 
