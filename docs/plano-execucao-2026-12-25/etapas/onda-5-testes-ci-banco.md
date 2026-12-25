@@ -3,7 +3,7 @@
 > Parte do [PLANO_200_ETAPAS.md](../PLANO_200_ETAPAS.md). Códigos `CP-*`, `RB-*` e `ST` estão nas Regras globais (seção 4 do plano).
 
 **Objetivo de negócio:** o sistema passa a ter rede de proteção — teste que roda sozinho, backup fora do fornecedor e banco que aguenta crescer — antes de mexer no fluxo de compra (Onda 6) e nas funções novas (Onda 7).
-**Depende de:** E002, E003 e, para CI, de E006 (senha de QA nova). **Paralelismo:** E110→E111/E112/E117/E118; E121→E122; as demais são independentes. **Fecha com:** E131.
+**Depende de:** E002, E003 e, para CI, de E006 (senha de QA nova). **Paralelismo:** E110→E111→E112 (mesmo workflow); E111→E117/E118; E121→E122; as demais são independentes. **Fecha com:** E131.
 
 ### E110 — Decisão e preparo de um banco de teste separado da produção
 - **Rastreio:** B3-652, B4-887
@@ -27,7 +27,7 @@
 
 ### E111 — CI: credenciais de QA no cofre e testes das funções em modo estrito
 - **Rastreio:** B1-318
-- **Onda / ordem:** Onda 5 · depende de: E006, E110 · paralelo com: E112, E113
+- **Onda / ordem:** Onda 5 · depende de: E006, E110 · paralelo com: E113
 - **Objetivo de negócio:** os 13 testes que hoje são pulados em silêncio passam a rodar — ou a falhar de forma visível.
 - **Tipo · Risco · Esforço · Aprovação humana:** ci · R3 · P · sim
 - **Decisão pendente:** D18
@@ -47,7 +47,7 @@
 
 ### E112 — CI: teste de isolamento entre empresas rodando de verdade
 - **Rastreio:** B3-634, B3-656, B3-670, B3-674, B3-675, B4-859
-- **Onda / ordem:** Onda 5 · depende de: E110 · paralelo com: E111, E113
+- **Onda / ordem:** Onda 5 · depende de: E110, E111 · paralelo com: E113
 - **Objetivo de negócio:** toda mudança é testada automaticamente contra o risco de uma empresa ver dado de outra.
 - **Tipo · Risco · Esforço · Aprovação humana:** ci · R3 · M · sim
 - **Decisão pendente:** D18
