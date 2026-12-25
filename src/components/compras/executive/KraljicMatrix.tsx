@@ -238,7 +238,7 @@ export const KraljicMatrix = () => {
 
         {categories.length > 0 && (
         <div className="mt-4 flex flex-col gap-2 p-4 bg-white/[0.02] rounded-[2rem] border border-white/5">
-          <p className="text-[10px] font-black uppercase text-violet-400 tracking-[0.2em] mb-1">AI Strategic Advisory</p>
+          <p className="text-[10px] font-black uppercase text-violet-400 tracking-[0.2em] mb-1">Regra de Portfólio</p>
           <p className="text-[11px] leading-relaxed text-zinc-400 font-medium">
             Analisando as {categories.length} categorias mapeadas. 
             {categories.some(c => c.quadrant === 'bottleneck' && c.risk === 'critical') ? 

@@ -197,7 +197,7 @@ export const DashboardInsights = () => {
                       <insight.icon className="w-4 h-4" />
                     </div>
                     <Badge variant="outline" className="text-[10px] uppercase font-bold tracking-wider">
-                      Impacto {idx === 0 ? 'Alto' : 'Médio'}
+                      Impacto {insight.type === 'opportunity' ? 'Alto' : 'Informativo'}
                     </Badge>
                   </div>
                   <h3 className="font-bold text-sm mb-1">{insight.title}</h3>

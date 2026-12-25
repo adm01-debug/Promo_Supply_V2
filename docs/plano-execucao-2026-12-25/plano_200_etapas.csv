@@ -35,13 +35,13 @@ E033,"Relatórios: gráfico de economia, SLA do fornecedor e distribuição reai
 E034,"Histórico de compras: rótulo do gráfico, ""Benchmark IA"" e anúncio de previsão",2,B3-379 B3-380 B3-383,codigo,R1,P,E002,E033 E036,,não,concluida,copilot,1422,n/a,2026-12-25
 E035,Histórico de compras: detalhamento alcançável e limpeza de estado morto,2,B3-381 B3-382 B4-796 B4-833,codigo,R1,P,E034,E037 E038,,não,concluida,copilot,ja-feito,n/a,2026-12-25
 E036,Dashboard de Compras: salvar o layout arrumado e os filtros favoritos,2,B3-348 B4-738,codigo,R1,M,E002,E033 E034,,não,concluida,copilot,ja-feito,n/a,2026-12-25
-E037,Painel executivo: insights com valores calculados e botões com destino,2,B3-472 B3-586 B3-611 B4-767,codigo,R1,M,E002,E035 E038,,não,liberada,,,,
-E038,Painel executivo: filtro de categoria e fornecedor filtrando de verdade,2,B3-473 B4-763,codigo,R1,M,E002,E035 E037,,não,liberada,,,,
-E039,Painel executivo: projeção de crescimento e matriz de Kraljic sem exemplo fixo,2,B3-474 B3-475 B4-739 B4-772,codigo,R1,P,E002,E040 E041,,não,liberada,,,,
-E040,"Painel executivo: ""período anterior"" calculado, não multiplicado",2,B2-337,codigo,R1,M,E002,E039 E041,,não,liberada,,,,
-E041,"Insights do dashboard: conformidade real, impacto calculado e botão com destino",2,B3-447 B3-594,codigo,R1,P,E002,E039 E040,,não,liberada,,,,
-E042,Matriz de risco de fornecedores: critérios declarados em vez de fórmula escondida,2,B3-461 B4-773,codigo,R1,P,E002,E043 E045,,não,liberada,,,,
-E043,Clima de compras: variação comparada com o período anterior,2,B3-460 B4-778,codigo,R1,P,E002,E042 E045,,não,liberada,,,,
+E037,Painel executivo: insights com valores calculados e botões com destino,2,B3-472 B3-586 B3-611 B4-767,codigo,R1,M,E002,E035 E038,,não,concluida,copilot,1423,n/a,2026-12-25
+E038,Painel executivo: filtro de categoria e fornecedor filtrando de verdade,2,B3-473 B4-763,codigo,R1,M,E002,E035 E037,,não,concluida,copilot,1423,n/a,2026-12-25
+E039,Painel executivo: projeção de crescimento e matriz de Kraljic sem exemplo fixo,2,B3-474 B3-475 B4-739 B4-772,codigo,R1,P,E002,E040 E041,,não,concluida,copilot,1423,n/a,2026-12-25
+E040,"Painel executivo: ""período anterior"" calculado, não multiplicado",2,B2-337,codigo,R1,M,E002,E039 E041,,não,concluida,copilot,1423,n/a,2026-12-25
+E041,"Insights do dashboard: conformidade real, impacto calculado e botão com destino",2,B3-447 B3-594,codigo,R1,P,E002,E039 E040,,não,concluida,copilot,1423,n/a,2026-12-25
+E042,Matriz de risco de fornecedores: critérios declarados em vez de fórmula escondida,2,B3-461 B4-773,codigo,R1,P,E002,E043 E045,,não,concluida,copilot,1423,n/a,2026-12-25
+E043,Clima de compras: variação comparada com o período anterior,2,B3-460 B4-778,codigo,R1,P,E002,E042 E045,,não,concluida,copilot,1423,n/a,2026-12-25
 E044,"Metas (KPI, economia, comprador): uma só fonte e alerta funcionando",2,B3-412 B3-445 B3-455 B3-462 B3-569 B3-571 B4-818,codigo,R3,M,E002 E005,E046 E047,D31,sim,bloqueada (D31),,,,
 E045,Busca automática e sugestão de IA mostrando fornecedores reais,2,B3-372 B3-444 B4-779 PEN-09,codigo,R1,M,E002,E042 E043,,não,liberada,,,,
 E046,Operações em massa: desfazer para todas as ações e fim da economia inventada,2,B3-442 B3-450 B3-572,codigo,R1,M,E002,E044 E047,,não,liberada,,,,
