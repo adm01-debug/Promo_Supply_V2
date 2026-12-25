@@ -165,8 +165,25 @@ Nomes conferidos na mao (era facil errar): a funcao de saude e
 (`42501: So admin ve a fila de eventos`).
 
 **Conclusao.** A substituicao do Bitrix24 no Supply esta **completa em producao**.
-O que resta nao e funcionalidade faltando: e a credencial dos dois destinos
-desligados, descrita na secao 4.
+
+> **Fechamento de 25/12/2026 — secao 4 desatualizada.** Os quatro destinos
+> (`estoki`, `finance`, `loggi`, `singu`) estao com `ativo = true`, e os quatro
+> segredos `PROMO_EVENTOS_*` existem no projeto do Supply. O bloqueio descrito na
+> secao 4 (destinos desligados + `PROMO_EVENTOS_SINGU` ausente) **nao existe mais**.
+>
+> Prova de execucao real, nao de configuracao: `eventos_rota_testar(...)` enfileirou
+> 4 eventos `kit.rota.teste` e o despachante os entregou **todos na primeira
+> tentativa, sem erro**:
+>
+> | destino | status | tentativas |
+> |---|---|---|
+> | estoki | `entregue` | 1 |
+> | finance | `entregue` | 1 |
+> | loggi | `entregue` | 1 |
+> | singu | `entregue` | 1 |
+>
+> Ou seja: o caminho Supply -> HMAC -> `eventos-inbox` do receptor funciona de
+> ponta a ponta nos quatro destinos, inclusive nos dois que estavam desligados.
 
 ## 10. Dependencia que o mapeamento anterior nao pegou: XBZ via n8n/Bitrix
 
@@ -195,7 +212,7 @@ O caminho do Supply e mais seguro (permissao por portal, rate limit, PUT correto
 
 ## 11. O barramento esta vivo — prova de execucao (26/12/2026)
 
-Depois da conferencia de schema, faltava provar que o barramento **executa**. Medido em producao:
+Depois da conferencia de schema, faltava provar que o barramento **entrega**. Medido em producao:
 
 | verificacao | resultado |
 |---|---|
