@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c56fba15685de550f9c3521723b85e5756c67eb6",
+  "commit": "f20e61b2dcdb945ec3a38ae690b0e79e480880ab",
   "branch": "main",
-  "data_commit": "2026-12-25T03:07:51-03:00",
+  "data_commit": "2026-12-25T04:09:07-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "f20e61b",
+    "data": "2026-12-25",
+    "assunto": "docs(bitrix): registrar singu e loggi ligados e provados no barramento (#1402)"
+   },
    {
     "sha": "c56fba1",
     "data": "2026-12-25",
@@ -126,11 +131,6 @@
     "sha": "ddb87f3",
     "data": "2026-12-23",
     "assunto": "fix(db): restaura o EXECUTE de ci_snapshot nos _invoke_* que os crons usam (#1361)"
-   },
-   {
-    "sha": "0663c4c",
-    "data": "2026-12-23",
-    "assunto": "fix(db): aposenta a migration do indice do cron que nunca pode ser aplicada (#1351)"
    }
   ],
   "arquivos_mudados_7d": 453,

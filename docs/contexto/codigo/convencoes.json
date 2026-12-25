@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(bitrix): registrar singu e loggi ligados e provados no barramento (#1402)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1394)",
    "fix(db): updated_at e politica de FK nas tabelas de homologacao (fecha 3 alertas) (#1393)",
    "fix(db): scan_lenta le pg_stat_statements uma vez so (#1398)",
-   "fix(eventos): despachante lê o segredo no Vault e confere a substituição do Bitrix em produção (#1399)",
-   "chore(db): registrar edge_sync_check_respostas no baseline SECURITY DEFINER (#1397)"
+   "fix(eventos): despachante lê o segredo no Vault e confere a substituição do Bitrix em produção (#1399)"
   ]
  },
  "pr_template": null,

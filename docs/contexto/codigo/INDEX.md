@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c56fba15685de550f9c3521723b85e5756c67eb6` (2026-12-25T03:07:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f20e61b2dcdb945ec3a38ae690b0e79e480880ab` (2026-12-25T04:09:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `f20e61b` docs(bitrix): registrar singu e loggi ligados e provados no barramento (#1402)
 - 2026-12-25 `c56fba1` chore(db): sincronizar types.ts com o banco [auto] (#1394)
 - 2026-12-25 `3881673` fix(db): updated_at e politica de FK nas tabelas de homologacao (fecha 3 alertas) (#1393)
 - 2026-12-25 `1d71a24` fix(db): scan_lenta le pg_stat_statements uma vez so (#1398)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `806b40e` chore(db): sincronizar types.ts com o banco [auto] (#1374)
 - 2026-12-24 `9ede6e4` docs(auditoria): veredito das 441 tags arquivo/ — nenhum trabalho perdido (#1385)
 - 2026-12-24 `3538dde` fix(db): destrava a migration 20261231170000, que nao aplica em producao (#1383)
-- 2026-12-24 `532e5ff` fix(db): constraints de sanidade em pedido_itens e fechamento dos buckets (#1377)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
