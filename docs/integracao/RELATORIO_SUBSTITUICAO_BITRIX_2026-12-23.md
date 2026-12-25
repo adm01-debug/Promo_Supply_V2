@@ -261,6 +261,22 @@ despachada pelo caminho real:
 A 4a tentativa e comportamento correto, nao defeito: as 3 primeiras aconteceram
 antes do segredo novo entrar em vigor, e o backoff do despachante as cobriu.
 
+**Destino `loggi` (mesmo procedimento, feito na sequencia).** `PROMO_EVENTOS_LOGGI`
+no Supply e `PROMO_EVENTOS_WEBHOOK_SECRETS` no `Loggi_Flow_V2`
+(`jvfhclubfpxrtrrazrgr`) trocados pelo mesmo valor novo, conferido por sha256 igual
+dos dois lados. `evento_destinos.ativo = true`. Prova com sonda `compra.emitida`:
+
+| medicao | resultado |
+|---|---|
+| `estoki` | `entregue`, `tentativas = 1` |
+| `singu` | `entregue`, `tentativas = 1` |
+| `loggi` | `entregue`, `tentativas = 1` |
+| inbox da Loggi | `compra.emitida` de `supply-sonda` gravado |
+| sonda removida | `outbox_restante = 0` no Supply, `0` no inbox da Loggi |
+
+Com isso os **quatro destinos estao ativos** e os tres que assinam `compra.emitida`
+entregaram no mesmo despacho.
+
 **Limpeza.** A sonda foi removida dos dois bancos (`outbox_restante = 0 no Supply`,
 `restantes = 0 no Singu`). O par de segredos foi registrado apenas no arquivo de
 credenciais do dono, sem valor em repositorio.
@@ -272,4 +288,4 @@ credenciais do dono, sem valor em repositorio.
 | `estoki` | true | entregando |
 | `finance` | true | entregando |
 | `singu` | **true** | provado ponta a ponta nesta secao |
-| `loggi` | false | `PROMO_EVENTOS_LOGGI` existe no Supply; falta o par do lado `Loggi_Flow_V2` (`jvfhclubfpxrtrrazrgr`) — mesmo procedimento da secao 12, nao feito |
+| `loggi` | **true** | par fechado e provado em 26/12/2026: `compra.emitida` entregue na 1a tentativa e gravado no `evento_inbox` da Loggi |
