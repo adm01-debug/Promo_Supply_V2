@@ -688,7 +688,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                               <p className="text-[10px] text-zinc-500 font-black uppercase mt-1 tracking-widest">
                                 Quantidade: {item.quantidade} {item.unidade} • Lead Time: {item.produto?.lead_time_dias || 0} Dias
                               </p>
-                              {item.descricao?.toLowerCase().includes('boné') && (
+                              {statusProd === 'primeira_peca' && (
                                 <Badge variant="outline" className="mt-3 px-3 py-1 rounded-lg font-black text-[9px] uppercase tracking-widest border-rose-500/20 text-rose-400 bg-rose-500/5">
                                   <AlertTriangle className="w-3.5 h-3.5 mr-2" />
                                   Crítico: Auditoria de 1ª Peça Necessária
