@@ -173,13 +173,26 @@ describe('pedidos por status (OrdersV1)', () => {
   it('troca a sessao logo na primeira recusa do token', () => {
     const edge = readFileSync(resolve(__dirname, '../../../supabase/functions/spot-api/index.ts'), 'utf8');
     expect(edge).toContain('const REAUTH_PER_CALL = 1;');
-    expect(edge).toContain('token = await getToken(db, logger, true);');
+    expect(edge).toContain('token = await authenticatePaced(db, logger);');
+  });
+
+  // 2026-12-25: a SPOT devolvia Token novo mas o antigo levava erro 22 por
+  // alguns instantes; o ciclo morria no meio das 8 consultas e so 19 de 59
+  // ciclos em 24h entregavam os 8 status.
+  it('espaca autenticacao e chamadas para a SPOT nao derrubar a sessao', () => {
+    const edge = readFileSync(resolve(__dirname, '../../../supabase/functions/spot-api/index.ts'), 'utf8');
+    expect(edge).toContain('const MIN_SPOT_INTERVAL_MS = 3000;');
+    // O slot e' reservado antes da chamada, senao dois ciclos concorrentes
+    // pegam o mesmo horario e saem em rajada.
+    expect(edge).toMatch(/lastSpotCallAt = Date\.now\(\);\s*
+\s*return authenticate/);
+    expect(edge).toMatch(/const pacing = lastSpotCallAt \+ MIN_SPOT_INTERVAL_MS - Date\.now\(\);/);
   });
 
   it('invalida o token recusado antes de pedir outro', () => {
     const edge = readFileSync(resolve(__dirname, '../../../supabase/functions/spot-api/index.ts'), 'utf8');
     const posInvalidacao = edge.indexOf('update({ is_valid: false })');
-    const posNovoToken = edge.indexOf('token = await getToken(db, logger, true);');
+    const posNovoToken = edge.indexOf('token = await authenticatePaced(db, logger);');
     expect(posInvalidacao).toBeGreaterThan(-1);
     expect(posNovoToken).toBeGreaterThan(posInvalidacao);
   });
