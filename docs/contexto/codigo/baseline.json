@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "819ba645afcc75d71de70437908e65bbf78ab839",
+  "commit": "9d21e22259093dae84c3780c670a9a3945476070",
   "branch": "main",
-  "data_commit": "2026-12-25T15:40:11-03:00",
+  "data_commit": "2026-12-25T16:04:20-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "9d21e22",
+    "data": "2026-12-25",
+    "assunto": "fix(db): fecha TRUNCATE no default ACL e unifica as 4 travas de seguranca pendentes (#1410)"
+   },
    {
     "sha": "819ba64",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "1d71a24",
     "data": "2026-12-25",
     "assunto": "fix(db): scan_lenta le pg_stat_statements uma vez so (#1398)"
-   },
-   {
-    "sha": "53f124f",
-    "data": "2026-12-25",
-    "assunto": "fix(eventos): despachante lê o segredo no Vault e confere a substituição do Bitrix em produção (#1399)"
    }
   ],
-  "arquivos_mudados_7d": 506,
+  "arquivos_mudados_7d": 514,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "supabase/migrations/ledger.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "pasta": "src/pages/recebimento",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -242,16 +242,16 @@
     "mudancas": 9
    },
    {
-    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/pendencias/edge-singu-cron-nao-gravou.md",
     "mudancas": 8
    },
    {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
     "mudancas": 8
+   },
+   {
+    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2583,
+  "arquivos_total": 2591,
   "arquivos_codigo": 1525,
   "linhas_codigo": 282870,
   "rotas": 65,
@@ -326,12 +326,12 @@
   "hooks": 116,
   "edge_functions": 50,
   "tabelas": 183,
-  "migrations": 576,
+  "migrations": 580,
   "cron_jobs": 98,
   "testes": 711,
   "workflows": 21,
   "scripts": 61,
-  "docs_md": 159
+  "docs_md": 160
  },
  "por_pasta": {
   "eslint.config.js": {

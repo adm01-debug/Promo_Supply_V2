@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "819ba645afcc75d71de70437908e65bbf78ab839",
+  "sha": "9d21e22259093dae84c3780c670a9a3945476070",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 18:47 UTC",
-  "files_total": 2584,
-  "code_files": 2315,
-  "code_lines": 382629,
+  "generated_at": "2026-12-25 19:30 UTC",
+  "files_total": 2592,
+  "code_files": 2322,
+  "code_lines": 383098,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "3bef855ece514bcd",
+ "facts_hash": "a4b83b1fb2e62138",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 789,
+   ".sql": 796,
    ".ts": 772,
    ".tsx": 661,
    ".mjs": 85,
@@ -21276,36 +21276,6 @@
     "src": "supabase/migrations/20261112170347_rls_tenant_isolation_restrictive.sql"
    },
    {
-    "name": "buyer_le_contracts",
-    "table": "contracts",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261112223906_comprador_le_contratos.sql"
-   },
-   {
-    "name": "buyer_le_contract_items",
-    "table": "contract_items",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261112223906_comprador_le_contratos.sql"
-   },
-   {
-    "name": "buyer_le_contract_documents",
-    "table": "contract_documents",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261112223906_comprador_le_contratos.sql"
-   },
-   {
     "name": "profiles_tenant_isolation",
     "table": "profiles",
     "cmd": "SELECT",
@@ -21724,6 +21694,36 @@
     "using": "tenant_in_my_group(tenant_id)",
     "check": "",
     "src": "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql"
+   },
+   {
+    "name": "buyer_le_contracts",
+    "table": "contracts",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql"
+   },
+   {
+    "name": "buyer_le_contract_items",
+    "table": "contract_items",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql"
+   },
+   {
+    "name": "buyer_le_contract_documents",
+    "table": "contract_documents",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -35793,6 +35793,10 @@
    "supabase/migrations/20270101100000_indice_listagem_fornecedores.sql",
    "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
    "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
+   "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql",
+   "supabase/migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql",
+   "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql",
+   "supabase/migrations/20270106090000_truncate_fora_do_default_acl.sql",
    "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -35930,6 +35934,8 @@
    "supabase/rollbacks/20261229120000_revert_rb040_cotacao_comercial_gravacao.sql",
    "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
    "supabase/rollbacks/20261231160000_revert_rb020_homologacao_checklist.sql",
+   "supabase/rollbacks/20270105100000_revert_temp_spill_aponta_a_origem.sql",
+   "supabase/rollbacks/20270106090000_revert_truncate_default_acl.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -44888,6 +44894,46 @@
    },
    {
     "kind": "revoke",
+    "privs": "truncate, trigger, references, maintain",
+    "object": "fornecedor_homologacao",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "truncate, trigger, references, maintain",
+    "object": "fornecedor_homologacao_checklist",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_temp_files_spill",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_temp_files_spill",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_temp_files_spill",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
@@ -52263,8 +52309,8 @@
   },
   {
    "module": "docs",
-   "files": 20,
-   "lines": 858,
+   "files": 21,
+   "lines": 865,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -52276,6 +52322,7 @@
     "docs/qa/reverts/20261125160000_remove_trigger_duplicado_pedidos_revert.sql",
     "docs/qa/reverts/20261125162000_rpc_orcamento_por_tenant_revert.sql",
     "docs/qa/reverts/20261125170000_matriz_transicoes_alinhada_revert.sql",
+    "docs/qa/reverts/20270104100000_homologacao_fornecedor_sem_truncate_revert.sql",
     "docs/qa/verificacoes/20261128120000_cron_watchdog_le_heartbeats_validacao.sql",
     "docs/qa/verificacoes/20261128160000_diag_contracts_supplier_id.sql",
     "docs/qa/verificacoes/20261128160100_diag_contracts_funcoes.sql",
@@ -54398,8 +54445,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 576,
-   "lines": 76230,
+   "files": 580,
+   "lines": 76668,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -54506,8 +54553,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 132,
-   "lines": 9841,
+   "files": 134,
+   "lines": 9865,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -86947,6 +86994,14 @@
     "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
    },
    {
+    "file": "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql",
+    "line": "AND s.captured_at <= now() - interval '10 minutes'"
+   },
+   {
+    "file": "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql",
+    "line": "AND s.captured_at >= now() - interval '3 hours'"
+   },
+   {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
     "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
    },
@@ -115989,36 +116044,6 @@
     "src": "supabase/migrations/20261112170347_rls_tenant_isolation_restrictive.sql"
    },
    {
-    "name": "buyer_le_contracts",
-    "table": "contracts",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261112223906_comprador_le_contratos.sql"
-   },
-   {
-    "name": "buyer_le_contract_items",
-    "table": "contract_items",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261112223906_comprador_le_contratos.sql"
-   },
-   {
-    "name": "buyer_le_contract_documents",
-    "table": "contract_documents",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "public.has_role(auth.uid(), 'buyer'::app_role)",
-    "check": "",
-    "src": "supabase/migrations/20261112223906_comprador_le_contratos.sql"
-   },
-   {
     "name": "profiles_tenant_isolation",
     "table": "profiles",
     "cmd": "SELECT",
@@ -116437,6 +116462,36 @@
     "using": "tenant_in_my_group(tenant_id)",
     "check": "",
     "src": "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql"
+   },
+   {
+    "name": "buyer_le_contracts",
+    "table": "contracts",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql"
+   },
+   {
+    "name": "buyer_le_contract_items",
+    "table": "contract_items",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql"
+   },
+   {
+    "name": "buyer_le_contract_documents",
+    "table": "contract_documents",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)",
+    "check": "",
+    "src": "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -128770,7 +128825,7 @@
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::a",
      "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')",
      "authenticated: public.tenant_in_my_group(tenant_id)",
-     "authenticated: public.has_role(auth.uid(), 'buyer'::app_role)"
+     "authenticated: public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)"
     ],
     "INSERT": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::a",
@@ -128808,7 +128863,7 @@
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::a",
      "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')",
      "authenticated: public.tenant_in_my_group(tenant_id)",
-     "authenticated: public.has_role(auth.uid(), 'buyer'::app_role)"
+     "authenticated: public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)"
     ],
     "INSERT": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::a",
@@ -128849,7 +128904,7 @@
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
      "authenticated: public.tenant_in_my_group(tenant_id)",
-     "authenticated: public.has_role(auth.uid(), 'buyer'::app_role)"
+     "authenticated: public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)"
     ],
     "INSERT": [
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
@@ -140348,6 +140403,46 @@
    },
    {
     "kind": "revoke",
+    "privs": "truncate, trigger, references, maintain",
+    "object": "fornecedor_homologacao",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "truncate, trigger, references, maintain",
+    "object": "fornecedor_homologacao_checklist",
+    "objkind": "table",
+    "roles": "authenticated, anon",
+    "src": "supabase/migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_temp_files_spill",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_temp_files_spill",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "scan_temp_files_spill",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
@@ -146162,6 +146257,10 @@
   "docs/qa/reverts/20261125170000_matriz_transicoes_alinhada_revert.sql": {
    "path": "docs/qa/reverts/20261125170000_matriz_transicoes_alinhada_revert.sql",
    "lines": 103
+  },
+  "docs/qa/reverts/20270104100000_homologacao_fornecedor_sem_truncate_revert.sql": {
+   "path": "docs/qa/reverts/20270104100000_homologacao_fornecedor_sem_truncate_revert.sql",
+   "lines": 7
   },
   "docs/qa/verificacoes/20261128120000_cron_watchdog_le_heartbeats_validacao.sql": {
    "path": "docs/qa/verificacoes/20261128120000_cron_watchdog_le_heartbeats_validacao.sql",
@@ -194796,6 +194895,26 @@
    "path": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
    "lines": 228
   },
+  "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql": {
+   "path": "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql",
+   "lines": 35
+  },
+  "supabase/migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql": {
+   "path": "supabase/migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql",
+   "lines": 41
+  },
+  "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql": {
+   "path": "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql",
+   "lines": 235,
+   "temporal": [
+    "AND s.captured_at <= now() - interval '10 minutes'",
+    "AND s.captured_at >= now() - interval '3 hours'"
+   ]
+  },
+  "supabase/migrations/20270106090000_truncate_fora_do_default_acl.sql": {
+   "path": "supabase/migrations/20270106090000_truncate_fora_do_default_acl.sql",
+   "lines": 127
+  },
   "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql": {
    "path": "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
    "lines": 70
@@ -195504,6 +195623,14 @@
    "path": "supabase/rollbacks/20261231160000_revert_rb020_homologacao_checklist.sql",
    "lines": 8
   },
+  "supabase/rollbacks/20270105100000_revert_temp_spill_aponta_a_origem.sql": {
+   "path": "supabase/rollbacks/20270105100000_revert_temp_spill_aponta_a_origem.sql",
+   "lines": 11
+  },
+  "supabase/rollbacks/20270106090000_revert_truncate_default_acl.sql": {
+   "path": "supabase/rollbacks/20270106090000_revert_truncate_default_acl.sql",
+   "lines": 13
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -195985,10 +196112,28 @@
   }
  },
  "git": {
-  "sha": "819ba645afcc75d71de70437908e65bbf78ab839",
+  "sha": "9d21e22259093dae84c3780c670a9a3945476070",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "9d21e22",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(db): fecha TRUNCATE no default ACL e unifica as 4 travas de seguranca pendentes (#1410)",
+    "files": [
+     "docs/auditoria/TEMP_SPILL_CAUSA_RAIZ_261225.md",
+     "docs/auditoria/VARREDURA_TAGS_VEREDITO_261225.md",
+     "docs/qa/reverts/20270104100000_homologacao_fornecedor_sem_truncate_revert.sql",
+     "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql",
+     "supabase/migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql",
+     "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql",
+     "supabase/migrations/20270106090000_truncate_fora_do_default_acl.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270105100000_revert_temp_spill_aponta_a_origem.sql",
+     "supabase/rollbacks/20270106090000_revert_truncate_default_acl.sql"
+    ]
+   },
    {
     "sha": "819ba64",
     "date": "2026-12-25",
@@ -196315,25 +196460,15 @@
     "author": "adm01-debug",
     "subject": "feat(obs): propagar x-request-id do front para as edges (#1387)",
     "files": []
-   },
-   {
-    "sha": "143d125",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore(eventos): publicar no barramento fica so com o papel de servico (#1391)",
-    "files": [
-     "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
-     "supabase/migrations/ledger.json"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "supabase/migrations/ledger.json",
     6
    ],
    [
-    "supabase/migrations/ledger.json",
+    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     6
    ],
    [
@@ -196345,12 +196480,48 @@
     3
    ],
    [
+    "docs/auditoria/VARREDURA_TAGS_VEREDITO_261225.md",
+    2
+   ],
+   [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
     2
    ],
    [
     "docs/auditoria/MANIFESTO_TAGS_ARQUIVO_261225.txt",
     2
+   ],
+   [
+    "docs/auditoria/TEMP_SPILL_CAUSA_RAIZ_261225.md",
+    1
+   ],
+   [
+    "docs/qa/reverts/20270104100000_homologacao_fornecedor_sem_truncate_revert.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20270106090000_truncate_fora_do_default_acl.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20270105100000_revert_temp_spill_aponta_a_origem.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20270106090000_revert_truncate_default_acl.sql",
+    1
    ],
    [
     "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
@@ -196370,42 +196541,6 @@
    ],
    [
     "src/components/compras/executive/KraljicMatrix.tsx",
-    1
-   ],
-   [
-    "src/components/compras/BulkOperationsPreview.tsx",
-    1
-   ],
-   [
-    "src/components/compras/BuscaAutomatica.tsx",
-    1
-   ],
-   [
-    "src/components/compras/__tests__/buscaAutomaticaFornecedorReal.test.tsx",
-    1
-   ],
-   [
-    "src/services/auditService.ts",
-    1
-   ],
-   [
-    "src/components/compras/StrategicQuoteTable.tsx",
-    1
-   ],
-   [
-    "src/pages/historico/HistoricoSourcingTab.tsx",
-    1
-   ],
-   [
-    "src/pages/negociacao-ia/NegociacaoIA.tsx",
-    1
-   ],
-   [
-    "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/ai-negotiation/index.ts",
     1
    ]
   ]

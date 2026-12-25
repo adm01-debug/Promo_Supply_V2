@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(db): fecha TRUNCATE no default ACL e unifica as 4 travas de seguranca pendentes (#1410)",
    "fix(gerar-ordem): numero da OC como string para o WhatsApp, e-mail e PDF (#1429)",
    "fix(gerar-ordem): OC nao usa mais o valor estimado como preco (E049) (#1428)",
    "fix(pedidos): mostra o erro dos itens e baixa a catraca de lint (#1427)",
-   "feat(painel-executivo): declarar a origem do risco, da regra de portfólio e do impacto (E039/E041/E042) (#1424)",
-   "fix(compras): tira dado inventado de busca, OC, resumo em massa e auditoria do pedido (#1425)"
+   "feat(painel-executivo): declarar a origem do risco, da regra de portfólio e do impacto (E039/E041/E042) (#1424)"
   ]
  },
  "pr_template": null,

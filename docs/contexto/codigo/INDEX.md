@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `819ba645afcc75d71de70437908e65bbf78ab839` (2026-12-25T15:40:11-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9d21e22259093dae84c3780c670a9a3945476070` (2026-12-25T16:04:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1434), SQL (789), Markdown (159), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1434), SQL (796), Markdown (160), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2583 |
+| arquivos_total | 2591 |
 | arquivos_codigo | 1525 |
 | linhas_codigo | 282870 |
 | rotas | 65 |
@@ -46,12 +46,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 116 |
 | edge_functions | 50 |
 | tabelas | 183 |
-| migrations | 576 |
+| migrations | 580 |
 | cron_jobs | 98 |
 | testes | 711 |
 | workflows | 21 |
 | scripts | 61 |
-| docs_md | 159 |
+| docs_md | 160 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
@@ -371,7 +371,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (43)
-- supabase/migrations/ledger.json (28)
+- supabase/migrations/ledger.json (29)
 - src/integrations/supabase/types.ts (17)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
@@ -381,9 +381,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
-- docs/agentes/catalogo-e-fornecedores.md (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/cotacao/Cotacao.tsx (8)
+- docs/agentes/catalogo-e-fornecedores.md (7)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (7)
 
 ## Workflows
@@ -458,10 +458,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
-- subpastas de docs/: docs/plano-execucao-2026-12-25 (29), docs/pendencias (19), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/integracao (2), docs/ci (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/plano-execucao-2026-12-25 (29), docs/pendencias (19), docs/agentes (11), docs/qa (9), docs/auditoria (6), docs/arsenal-auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/integracao (2), docs/ci (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-25 `9d21e22` fix(db): fecha TRUNCATE no default ACL e unifica as 4 travas de seguranca pendentes (#1410)
 - 2026-12-25 `819ba64` fix(gerar-ordem): numero da OC como string para o WhatsApp, e-mail e PDF (#1429)
 - 2026-12-25 `f542e66` fix(gerar-ordem): OC nao usa mais o valor estimado como preco (E049) (#1428)
 - 2026-12-25 `1ff2d01` fix(pedidos): mostra o erro dos itens e baixa a catraca de lint (#1427)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `0b185ba` docs(auditoria): prova de que o Supply nao depende do Bitrix e veredito das 27 branches (#1416)
 - 2026-12-25 `c41f2f4` perf(db): indice para a listagem de fornecedores por organizacao (#1415)
 - 2026-12-25 `acbd32d` chore(auditoria): manifesto das tags passa a cobrir as 466 refs (#1414)
-- 2026-12-25 `e70c3b0` chore(diag): resgata os 4 scripts de diagnostico que so existiam nas branches resgate (#1413)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
