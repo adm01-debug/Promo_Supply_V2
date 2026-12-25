@@ -2286,6 +2286,10 @@
     {
       "arquivo": "20261231191000_eventos_publicar_so_servico.sql",
       "sha256": "caa82b2e28a430f727f13d3dceae727909b550f2c282b1b666069471b36efa94"
+    },
+    {
+      "arquivo": "20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
+      "sha256": "30c75290b0fa70a8684399a3b434287c35a0840dbf3d402e43214a5c11c8b1e9"
     }
   ]
 }
