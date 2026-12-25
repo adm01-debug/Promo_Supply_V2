@@ -20,6 +20,8 @@ import { formatDateBR } from "@/lib/dateUtils";
 import { formatCurrency, formatCurrencyCompact } from "@/lib/utils";
 
 interface LegacyComprador {
+  /** Presente no `Comprador` do relatorio de negociacoes; nao usado aqui. */
+  id?: string;
   nome: string;
   economia: number;
   percentual: number;
