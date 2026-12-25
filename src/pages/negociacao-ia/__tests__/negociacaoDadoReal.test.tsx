@@ -69,6 +69,23 @@ vi.mock('@tanstack/react-query', async (importOriginal) => {
   };
 });
 
+// O Radix Select nao monta no jsdom (SelectContentImpl quebra). Este mock
+// mantem o contrato usado pela tela: value, onValueChange, trigger e itens.
+vi.mock('@/components/ui/select', () => ({
+  Select: ({ value, onValueChange, children }: { value: string; onValueChange: (v: string) => void; children: React.ReactNode }) => (
+    <select data-testid="select-solicitacao" value={value} onChange={(e) => onValueChange(e.target.value)}>
+      <option value="">Selecione uma solicitacao...</option>
+      {children}
+    </select>
+  ),
+  SelectTrigger: () => null,
+  SelectValue: () => null,
+  SelectContent: ({ children }: { children: React.ReactNode }) => <>{children}</>,
+  SelectItem: ({ value, children }: { value: string; children: React.ReactNode }) => (
+    <option value={value}>{typeof children === 'string' ? children : 'Solicitacao'}</option>
+  ),
+}));
+
 vi.mock('@/features/auth', () => ({ useAuth: () => ({ user: { id: 'u1' }, profile: null, session: null, loading: false }) }));
 vi.mock('@/features/cotacoes', () => ({ useCotacoes: () => ({ cotacoes: [], selectCotacao: vi.fn() }) }));
 
@@ -109,10 +126,7 @@ describe('NegociacaoIA - indicadores', () => {
     renderPage();
     // Seleciona a solicitacao: sem ela os controles e o botao ficam desabilitados.
     await screen.findByText(/Otimiza.*Avan/i);
-    console.log('A', !!screen.queryByRole('combobox'));
-    fireEvent.click(screen.getByRole('combobox'));
-    console.log('B', document.body.textContent?.slice(0,1200));
-    fireEvent.click(await screen.findByRole('option', { name: /Solicitacao/ }));
+    fireEvent.change(screen.getByTestId('select-solicitacao'), { target: { value: 's1' } });
 
     const b = await screen.findByRole('button', { name: /Gerar Estrat/i });
     await waitFor(() => expect((b as HTMLButtonElement).disabled).toBe(false));
@@ -122,6 +136,6 @@ describe('NegociacaoIA - indicadores', () => {
     expect(await screen.findByText(/sem confian/i)).toBeTruthy();
     expect(screen.queryByText(/85% confian/i)).toBeNull();
     expect(screen.queryByText(/T\u00e1tico/)).toBeNull();
-    expect(screen.queryByText(/Reduzir escopo/)).toBeTruthy();
+    expect(screen.getAllByText(/Reduzir escopo/).length).toBeGreaterThan(0);
   });
 });
