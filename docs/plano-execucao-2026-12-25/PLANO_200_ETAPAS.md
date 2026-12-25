@@ -23,7 +23,7 @@ Há mais de uma auditoria. As três fontes abaixo foram lidas inteiras; onde div
 |---|---|---|---|
 | `docs/auditoria-implementacao-261120.md` (PR #175) | 1.285 | 224.416 | auditoria original, 20/11 |
 | `docs/auditoria-revalidacao-2026-11-29.md` | 1.312 | 447.398 | revalidação item a item; o Anexo B tem 730 linhas e é a base do inventário; Anexos F, G e H trazem fechamentos até 12/12 |
-| `docs/pendencias/` (20 arquivos) | 2.607 | 226.624 | caderno vivo até 23/12: fechamentos, decisões e pendências posteriores |
+| `docs/pendencias/` (20 arquivos) | 2.607 | 226.723 | caderno vivo até 23/12: fechamentos, decisões e pendências posteriores |
 
 Não entraram no escopo: `docs/qa/*` (já absorvido pela seção B.1 da revalidação), `docs/auditoria-design/*` (tem plano próprio), `DOCS/ESTADO/*` e `docs/prod-readiness.md` (superados) e as auditorias técnicas de dezembro (outro trabalho).
 
@@ -60,7 +60,7 @@ Cada resposta é gravada pela etapa E005 em `execucao/DECISOES.md`. "Prazo" est�
 - (A) Trocar e ligar: sem custo; 3 etapas; risco baixo, só atualizar os cofres que usam a senha. (B) Deixar como está: sem custo; a senha segue legível no histórico público.
 - Recomendação: (A), hoje.
 - Etapas bloqueadas: E006, E007, E008
-- Se não houver resposta: nada muda e o risco fica registrado como aberto em E029.
+- Se não houver resposta: a senha não é trocada e o risco fica registrado como aberto em E029; E007 ainda pode tirar o texto do arquivo, se você aprovar só isso.
 
 **D02 — Fechar o cadastro público, deixando entrar só quem for convidado?**
 - Itens afetados: B1-264, B1-265, B1-266
@@ -203,12 +203,12 @@ Cada resposta é gravada pela etapa E005 em `execucao/DECISOES.md`. "Prazo" est�
 - Etapas bloqueadas: E132, E133, E134, E136, E137, E138, E139
 - Se não houver resposta: a alçada segue como rótulo; da fila importada, só a medição.
 
-**D22 — O que uma devolução muda no estoque, no pedido e no pagamento?**
+**D22 — O que uma devolução muda no estoque, no pedido e no pagamento, e o que faz o botão "Autorizar redespacho"?**
 - Itens afetados: B1-291, B3-576
-- (A) Ao receber a devolução, dar baixa no estoque do local informado, marcar o pedido e abrir crédito com o fornecedor: sem custo; 3 etapas. (B) Só registrar: estoque e financeiro continuam manuais.
+- (A) Ao receber a devolução, dar baixa no estoque do local informado, marcar o pedido e abrir crédito com o fornecedor; o botão passa a se chamar "Devolução / troca", que é o que ele abre: sem custo; 3 etapas. (B) Só registrar: estoque e financeiro continuam manuais. Reenvio de mercadoria de verdade seria um projeto próprio.
 - Recomendação: (A).
 - Etapas bloqueadas: E141, E142, E143
-- Se não houver resposta: não iniciar.
+- Se não houver resposta: só E143, que acerta o nome do botão; E141 e E142 não começam.
 
 **D23 — Em que momento o orçamento do centro de custo é consumido?**
 - Itens afetados: B4-731
@@ -277,15 +277,15 @@ Cada resposta é gravada pela etapa E005 em `execucao/DECISOES.md`. "Prazo" est�
 
 ### As 9 regras
 
-1. Uma etapa por vez por agente. Antes de começar, marque a etapa no CSV como `em andamento` com agente, data e hora; não pegue etapa já marcada por outro.
-2. Antes de começar, liste as PRs abertas. Se alguma toca os mesmos arquivos, **pare e reporte**; não trabalhe em cima dela.
-3. Branch nova a partir da `main` atualizada, com nome único: `<prefixo>/<tipo>-E<NNN>-<slug>-<AAMMDD-HHMM>` (tipo = fix, feat, chore, infra ou docs). Nunca commit na `main`. Nunca escrever em branch de outro agente.
-4. Diff mínimo: só o que a etapa pede. Outro problema vai para "Achados fora de escopo" (seção 9), sem correção.
-5. Commits curtos com prefixo do tipo. A PR traz a etapa (`E<NNN>`), os IDs da auditoria, o que mudou e o que foi verificado de verdade.
-6. Risco R3 (DDL, deleção, RLS, segredo, CI, infra, custo, arquitetura): abrir a PR e **não mergear** sem aprovação humana registrada.
-7. Nunca afirmar que testou ou validou algo que não rodou. O que não deu para verificar fica `não verificado — motivo`.
-8. Ao concluir: marcar os checkboxes, anexar as evidências, atualizar a matriz e o status da etapa.
-9. As restrições do dono prevalecem sobre este plano.
+1. Uma etapa por vez por agente. Marque a etapa como "em andamento — <agente> — <data/hora>" antes de começar; não pegue etapa já marcada por outro.
+2. Antes de começar: liste PRs abertas no repositório. Se existir PR aberta tocando os mesmos arquivos, **pare e reporte** — não trabalhe em cima dela.
+3. Branch nova a partir da base atualizada, nome único: `<prefixo>/<tipo>-E<NNN>-<slug>-<AAMMDD-HHMM>` (tipo = fix | feat | chore | infra | docs). Nunca commit na branch base. Nunca escrever em branch de outro agente.
+4. Diff mínimo: só o que a etapa pede. Achou outro problema? Anote em "Achados fora de escopo" do plano. Não corrija.
+5. Commits curtos com prefixo do tipo. PR com: etapa (`E<NNN>`), IDs da auditoria, o que mudou, o que foi verificado de verdade.
+6. Risco R3 (DDL, deleção, RLS, segredo, CI, infra, custo, arquitetura): abrir PR e **não mergear** sem aprovação humana registrada.
+7. Nunca afirmar que testou/validou algo que não rodou. Se não conseguiu verificar, marque o item como `não verificado — motivo`.
+8. Ao concluir: marque os checkboxes, anexe evidências, atualize o inventário e o status da etapa (`✅ concluída` / `⛔ bloqueada — motivo` / `↩️ revertida`).
+9. Respeite as RESTRIÇÕES DO DONO declaradas nos parâmetros; elas prevalecem sobre este plano.
 
 ### Restrições do dono
 
@@ -313,7 +313,7 @@ Cada resposta é gravada pela etapa E005 em `execucao/DECISOES.md`. "Prazo" est�
 | Status da etapa | coluna `status` de `plano_200_etapas.csv` |
 | Situação do item da auditoria ("Inventário atualizado") | coluna `situacao` de `matriz_rastreabilidade.csv` |
 
-Status da etapa: `liberada`, `em andamento`, `✅ concluída`, `⛔ bloqueada — motivo`, `↩️ revertida`, `encerrada por decisão`. Situação do item: `aberto`, `parcial`, `bloqueado (Dxx)`, `resolvido (Exxx)`, `encerrado por decisão`, `excluido`.
+Status da etapa, como se escreve no CSV: `liberada`, `em andamento` (com agente e data/hora na coluna `agente`), `concluída` (o ✅ da regra 8), `bloqueada (Dxx)` ou `bloqueada (motivo)` (o ⛔), `revertida` (o ↩️) e `encerrada por decisão`. Situação do item: `aberto`, `parcial`, `bloqueado (Dxx)`, `resolvido (Exxx)`, `encerrado por decisão`, `excluido`.
 
 Quando duas etapas dividem o mesmo ID, a primeira prepara e a última dá a baixa; por isso algumas não trazem a linha "Inventário atualizado".
 
@@ -334,7 +334,7 @@ O último item de cada checklist cita um destes códigos. Todos os pontos precis
 - **RB-R1:** reverter a PR e conferir o novo deploy, ou promover o deploy anterior na Vercel.
 - **RB-R2:** RB-R1 e publicar a versão anterior da função, ou desagendar a rotina.
 - **RB-R3:** aplicar a reversão versionada em `supabase/rollbacks/` pelo mesmo canal; em configuração, voltar ao valor anterior anotado; em segredo, cadastrar outro.
-- **ST:** parar, gravar o erro exato na evidência, marcar `⛔ bloqueada — motivo` no CSV e avisar o dono se depender de decisão ou acesso. Não pular a trava, não ampliar o escopo e não começar outra etapa em cima dela.
+- **ST:** parar, gravar o erro exato na evidência, marcar `bloqueada (motivo)` no CSV e avisar o dono se depender de decisão ou acesso. Não pular a trava, não ampliar o escopo e não começar outra etapa em cima dela.
 
 ### Sinais e códigos
 
