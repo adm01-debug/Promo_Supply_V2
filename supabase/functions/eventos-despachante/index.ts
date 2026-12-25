@@ -52,8 +52,18 @@ const portao = criarPortaoDoDespachante({
   conferirNoBanco,
 });
 
-const segredoDe = (nome: string) =>
-  nome.startsWith('PROMO_EVENTOS_') ? Deno.env.get(nome) : undefined;
+// Segredo do destino: env var da edge ou, se o projeto nao puder gravar env,
+// o Vault com o nome lower(segredo_env) (`eventos_segredo_destino`). Sem o
+// ramo do Vault a funcao do kit ficava inalcancavel e o destino morria em
+// `sem_segredo` sem ninguem ver — a fila voltava para pendente para sempre.
+const segredoDe = async (nome: string): Promise<string | undefined> => {
+  if (!nome.startsWith('PROMO_EVENTOS_')) return undefined;
+  const daEnv = Deno.env.get(nome);
+  if (daEnv) return daEnv;
+  const { data, error } = await supabase.rpc('eventos_segredo_destino', { p_nome: nome });
+  if (error) return undefined;
+  return typeof data === 'string' && data.length > 0 ? data : undefined;
+};
 
 const despachar = portao
   ? criarHandlerDespachante({
