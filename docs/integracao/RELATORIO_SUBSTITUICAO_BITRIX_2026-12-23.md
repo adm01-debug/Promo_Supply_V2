@@ -93,9 +93,33 @@ singu   | compra.emitida                                    | FALSE
 ```
 
 `loggi` e `singu` estao **desativados**. Enquanto estiverem assim,
-`eventos_publicar` registra `sem_destino` e o evento nao e entregue. Reativar
-exige que o receptor (`/functions/v1/eventos-inbox` de cada um) responda - e
-pendencia daqueles repositorios, nao deste.
+`eventos_publicar` registra `sem_destino` e o evento nao e entregue.
+
+> **Correcao de 26/12/2026.** A frase acima dizia que reativar dependia dos
+> repositorios receptores. **Nao depende mais** — os dois ja estao prontos e
+> foram conferidos em producao:
+>
+> | receptor | project ref | `eventos-inbox` | resposta sem assinatura |
+> |---|---|---|---|
+> | `Loggi_Flow_V2` | `jvfhclubfpxrtrrazrgr` | presente | `HTTP 401 {"erro":"sem_assinatura"}` |
+> | `Singu_V2` | `pgxfvjmuubtbowutlide` | presente | `HTTP 401 {"erro":"sem_assinatura"}` |
+>
+> `401 sem_assinatura` e a resposta **correta** de quem esta de pe exigindo HMAC.
+> O contrato e identico ao do Supply: HMAC-SHA256 hex sobre `${x-timestamp}.${corpo}`
+> em `x-webhook-signature: sha256=<hex>`.
+>
+> O que falta e **so credencial**, e ela mora em dois lugares distintos:
+>
+> 1. no **Supply**, a env var que o despachante le — `PROMO_EVENTOS_LOGGI`
+>    **existe**, `PROMO_EVENTOS_SINGU` **nao existe** (conferido em
+>    `GET /v1/projects/lmypcdfsrgfftzhxawao/secrets`);
+> 2. em **cada receptor**, a env var `PROMO_EVENTOS_WEBHOOK_SECRETS` que o
+>    `eventos-inbox` valida (nome diferente do que o Supply envia por destino,
+>    ver `supabase/functions/eventos-inbox/index.ts:24` nos dois repos).
+>
+> Ligar `singu` ou `loggi` sem fechar os dois lados gera `assinatura_invalida`
+> na entrega. Nao e mudanca inocua: vai como migration com prova, nao como
+> `update` avulso. Ate la `ativo = false` e o estado correto.
 ## 5. O arquivo-modelo do kit foi provado isoladamente
 
 `supabase/promo-tarefas/promo_eventos_modelo.sql` é o que outro sistema copy-pastea
@@ -118,3 +142,53 @@ PostgreSQL 16 descartável e provado de ponta a ponta:
 > `outbox_tipo_chave_idx`), mas ela foi **superada** pela
 > `20261227090000_promo_eventos_01930.sql`, que traz tudo. O arquivo-modelo está
 > correto e é a referência a ser seguida.
+
+## 9. Conferencia em producao do kit (26/12/2026)
+
+O relatorio acima foi escrito a partir do repositorio. Esta secao confere o mesmo
+estado **no banco de producao** (`lmypcdfsrgfftzhxawao`), fechando a lacuna entre
+"esta no codigo" e "esta rodando":
+
+| verificacao | consulta | resultado |
+|---|---|---|
+| tabelas do kit | `pg_tables where tablename ilike 'evento%'` | **6** presentes |
+| funcoes do kit | `pg_proc` no schema `public` com prefixo `evento`/`admin_fila` | **19** presentes |
+| migration do kit aplicada | `supabase_migrations.schema_migrations` | `20261227090000` **aplicada** |
+| colunas/tabelas com `bitrix` no nome | `information_schema` | **0** e **0** |
+| fila viva | `outbox`, `integration_outbox` | ambas **vazias** (nada parado) |
+| recebidos | `evento_inbox` | **3**, todas processadas |
+| saude da fila | `admin_fila_eventos_saude()` | so `sonda.barramento` com 1 nao republicada |
+
+Nomes conferidos na mao (era facil errar): a funcao de saude e
+**`admin_fila_eventos_saude()`**, nao `evento_fila_saude`; a coluna e
+**`republicado_em`**, nao `resolvido_em`. `admin_fila_eventos_saude()` exige admin
+(`42501: So admin ve a fila de eventos`).
+
+**Conclusao.** A substituicao do Bitrix24 no Supply esta **completa em producao**.
+O que resta nao e funcionalidade faltando: e a credencial dos dois destinos
+desligados, descrita na secao 4.
+
+## 10. Dependencia que o mapeamento anterior nao pegou: XBZ via n8n/Bitrix
+
+`DOCS/INTEGRACOES/XBZ.md` (linhas 91, 94 e 95) registra que tres operacoes da API
+da XBZ eram chamadas **em producao pelo n8n do Bitrix**: `ProdutosListar`,
+`PedidoEnviar` e `PedidoCancelar`. Isso e trabalho de negocio real (emitir e
+cancelar pedido de compra) passando por fora do ecossistema — precisava de
+equivalente antes de qualquer desligamento.
+
+Conferido no codigo do Supply: **as tres ja existem aqui**.
+
+| operacao do n8n/Bitrix | equivalente no Supply | evidencia |
+|---|---|---|
+| `PedidoEnviar` | `WebPedidoEnviar` com permissao por portal | `_shared/xbz_client.ts:336`, `xbz-proxy/index.ts:348`, `catalogo-xbz/CatalogoXbz.tsx:37` |
+| `PedidoCancelar` | `xbzCancelarPedido()` — **PUT** (a v5 documentava GET e dava 405) | `_shared/xbz_client.ts:581-583`, `xbz-proxy/index.ts:33,63,84` |
+| `ProdutosListar` | `WebConsultaProdutos` + `WebConsultaPedidos` | `_shared/xbz_client.ts` (operacoes `Web*`) |
+
+O `xbz_client` cobre **10 operacoes** `Web*`: carrinho (inserir/visualizar),
+consulta de pedidos e produtos, exibicao de preco/precos/quantidade, habilitar
+acesso ao portal, ignorar restricoes e enviar pedido — mais o cancelamento.
+`cancelarPedido` tem rate limit proprio (5 req/60 s) por ser irreversivel
+(`xbz-proxy/index.ts:84,291`).
+
+**Conclusao:** nao ha funcionalidade de negocio perdida com a saida do n8n/Bitrix.
+O caminho do Supply e mais seguro (permissao por portal, rate limit, PUT correto).
