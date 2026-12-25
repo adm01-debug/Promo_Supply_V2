@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "46b1df1612bbb4b33246a8145e4820bb00e680dd",
+  "sha": "1ff2d013dbb01c9030e8db0b73030586ff9aa558",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 17:40 UTC",
+  "generated_at": "2026-12-25 18:16 UTC",
   "files_total": 2584,
   "code_files": 2315,
-  "code_lines": 382604,
+  "code_lines": 382612,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "d26769302cbec91a",
+ "facts_hash": "9b1da15c7e67da9a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -53750,7 +53750,7 @@
   {
    "module": "src/pages",
    "files": 353,
-   "lines": 69981,
+   "lines": 69989,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -179275,7 +179275,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 929,
+   "lines": 937,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -195982,10 +195982,20 @@
   }
  },
  "git": {
-  "sha": "46b1df1612bbb4b33246a8145e4820bb00e680dd",
+  "sha": "1ff2d013dbb01c9030e8db0b73030586ff9aa558",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1ff2d01",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(pedidos): mostra o erro dos itens e baixa a catraca de lint (#1427)",
+    "files": [
+     "scripts/ci/lint-ratchet.baseline.json",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx"
+    ]
+   },
    {
     "sha": "46b1df1",
     "date": "2026-12-25",
@@ -196311,15 +196321,6 @@
      "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
      "supabase/migrations/ledger.json"
     ]
-   },
-   {
-    "sha": "806b40e",
-    "date": "2026-12-24",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1374)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -196336,12 +196337,16 @@
     3
    ],
    [
+    "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    2
+   ],
+   [
     "docs/auditoria/MANIFESTO_TAGS_ARQUIVO_261225.txt",
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
+    "scripts/ci/lint-ratchet.baseline.json",
+    1
    ],
    [
     "src/components/compras/DashboardInsights.tsx",
@@ -196369,10 +196374,6 @@
    ],
    [
     "src/pages/gerar-ordem/GerarOrdem.tsx",
-    1
-   ],
-   [
-    "src/pages/pedidos/PedidoDetailsDialog.tsx",
     1
    ],
    [

@@ -5990,7 +5990,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 929,
+   "linhas": 937,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useAuth",

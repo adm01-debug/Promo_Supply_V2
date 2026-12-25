@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "46b1df1612bbb4b33246a8145e4820bb00e680dd",
+  "commit": "1ff2d013dbb01c9030e8db0b73030586ff9aa558",
   "branch": "main",
-  "data_commit": "2026-12-25T14:06:24-03:00",
+  "data_commit": "2026-12-25T14:45:09-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1ff2d01",
+    "data": "2026-12-25",
+    "assunto": "fix(pedidos): mostra o erro dos itens e baixa a catraca de lint (#1427)"
+   },
    {
     "sha": "46b1df1",
     "data": "2026-12-25",
@@ -126,11 +131,6 @@
     "sha": "814033e",
     "data": "2026-12-24",
     "assunto": "docs(auditoria): prova byte a byte de que as 1.176 branches remotas nao tem trabalho perdido (#1395)"
-   },
-   {
-    "sha": "7c9591c",
-    "data": "2026-12-24",
-    "assunto": "docs(auditoria): bundle e manifesto das 441 tags arquivo/* (#1390)"
    }
   ],
   "arquivos_mudados_7d": 506,
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/pages/pedidos",
-    "mudancas": 34
+    "mudancas": 35
    },
    {
     "pasta": "supabase/migrations/ledger.json",
@@ -235,7 +235,7 @@
    },
    {
     "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2583,
   "arquivos_codigo": 1525,
-  "linhas_codigo": 282845,
+  "linhas_codigo": 282853,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -468,7 +468,7 @@
   },
   "src/pages": {
    "arquivos": 353,
-   "linhas": 69981
+   "linhas": 69989
   },
   "src/routes": {
    "arquivos": 2,
@@ -606,7 +606,7 @@
   },
   {
    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "linhas": 929
+   "linhas": 937
   },
   {
    "arquivo": "src/pages/admin/HealthDashboard.tsx",

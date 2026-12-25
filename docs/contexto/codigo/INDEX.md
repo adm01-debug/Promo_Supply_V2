@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `46b1df1612bbb4b33246a8145e4820bb00e680dd` (2026-12-25T14:06:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1ff2d013dbb01c9030e8db0b73030586ff9aa558` (2026-12-25T14:45:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2583 |
 | arquivos_codigo | 1525 |
-| linhas_codigo | 282845 |
+| linhas_codigo | 282853 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -379,7 +379,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (10)
 - docs/ci/README.md (10)
 - package.json (10)
-- src/pages/pedidos/PedidoDetailsDialog.tsx (9)
+- src/pages/pedidos/PedidoDetailsDialog.tsx (10)
 - docs/agentes/catalogo-e-fornecedores.md (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/cotacao/Cotacao.tsx (8)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `1ff2d01` fix(pedidos): mostra o erro dos itens e baixa a catraca de lint (#1427)
 - 2026-12-25 `46b1df1` feat(painel-executivo): declarar a origem do risco, da regra de portfólio e do impacto (E039/E041/E042) (#1424)
 - 2026-12-25 `3d05912` fix(compras): tira dado inventado de busca, OC, resumo em massa e auditoria do pedido (#1425)
 - 2026-12-25 `18c1d5b` fix(negociacao): remove dado inventado na IA, no benchmark e no grafico (#1422)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `e70c3b0` chore(diag): resgata os 4 scripts de diagnostico que so existiam nas branches resgate (#1413)
 - 2026-12-25 `bd449f7` chore(db): pausa rotinas de expurgo (#1421)
 - 2026-12-25 `8cf4ff1` docs(bitrix): registrar a prova de entrega nos 4 destinos do barramento (#1409)
-- 2026-12-25 `0823e90` fix(spot): espacar chamadas para a SPOT nao derrubar a sessao no meio do ciclo (#1406)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
