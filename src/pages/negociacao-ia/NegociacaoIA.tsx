@@ -34,6 +34,7 @@ interface NegotiationAnalysis {
   economia_estimada?: number;
   oportunidade_score?: number;
   contexto_mercado?: string;
+  modelo_ia?: string;
   sugestoes: {
     fornecedor: string;
     estrategia: string;
@@ -132,7 +133,8 @@ const NegociacaoIA = () => {
         analise_texto: result.analise_detalhada || result.resumo,
         sugestoes: result.sugestoes as unknown as Json,
         economia_estimada: result.economia_estimada || 0,
-        modelo_ia: "gemini-2.5-flash",
+        // O modelo gravado e o que a edge devolveu, nao um literal do front.
+        modelo_ia: result.modelo_ia ?? null,
         created_by: user?.id,
       });
       if (insertError) throw insertError;
@@ -341,7 +343,10 @@ const NegociacaoIA = () => {
                             fornecedor: (c as { fornecedor?: { nome_fantasia?: string; razao_social?: string; avaliacao?: number } | null }).fornecedor?.nome_fantasia || (c as { fornecedor?: { razao_social?: string } | null }).fornecedor?.razao_social || "Fornecedor",
                             total: Number(c.valor_total),
                             lead_time: Number(c.prazo_entrega),
-                            rating: (c as { fornecedor?: { avaliacao?: number } | null }).fornecedor?.avaliacao || 4.2
+                            // Sem avaliacao cadastrada o fornecedor nao entra no
+                            // ranking de qualidade -- 4.2 inventado o colocava
+                            // empatado com quem tem nota real.
+                            rating: (c as { fornecedor?: { avaliacao?: number } | null }).fornecedor?.avaliacao ?? null
                           }))} 
                           quantidade={solicitacoes?.find(s => s.id === selectedSolicitacao)?.quantidade || 1} 
                           onSelecionar={handleSelecionarEstrategia}
@@ -484,14 +489,18 @@ const NegociacaoIA = () => {
                                 <div className="space-y-1">
                                   <h4 className="font-black text-sm tracking-tight text-white uppercase">{s.fornecedor}</h4>
                                   <div className="flex items-center gap-2">
-                                    <div className="flex items-center gap-1">
-                                      <div className="h-1 w-12 bg-muted rounded-full overflow-hidden">
-                                        <div className="h-full bg-primary" style={{ width: `${s.confianca_negociacao || 85}%` }} />
+                                    {typeof s.confianca_negociacao === "number" ? (
+                                      <div className="flex items-center gap-1">
+                                        <div className="h-1 w-12 bg-muted rounded-full overflow-hidden">
+                                          <div className="h-full bg-primary" style={{ width: `${Math.max(0, Math.min(100, s.confianca_negociacao))}%` }} />
+                                        </div>
+                                        <span className="text-[9px] font-black text-zinc-500 uppercase tracking-tighter">{s.confianca_negociacao}% confiança</span>
                                       </div>
-                                      <span className="text-[9px] font-black text-zinc-500 uppercase tracking-tighter">{(s.confianca_negociacao || 85)}% confiança</span>
-                                    </div>
+                                    ) : (
+                                      <span className="text-[9px] font-black text-zinc-600 uppercase tracking-tighter" title="A IA não devolveu confiança para esta sugestão">sem confiança</span>
+                                    )}
                                     <span className="text-zinc-700">•</span>
-                                    <span className="text-[9px] font-black text-primary uppercase tracking-widest">{s.tipo_negociacao || 'Tático'}</span>
+                                    <span className="text-[9px] font-black text-primary uppercase tracking-widest">{s.tipo_negociacao || s.estrategia || 'Sem classificação'}</span>
                                   </div>
                                 </div>
                                 {s.risco && (

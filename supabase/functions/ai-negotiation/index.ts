@@ -9,6 +9,15 @@ import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 
 
 import { callAIGateway, AIGatewayCircuitOpenError, circuitOpenResponse } from "../_shared/ai_gateway.ts";
+
+/**
+ * Nome unico do modelo pago do AI Gateway. A tela grava `modelo_ia` com o nome
+ * que a edge devolve; se cada lado escrever o proprio literal (aqui
+ * "deepseek-flash", no front "gemini-2.5-flash"), o historico fica mentindo
+ * sobre qual modelo gerou a analise.
+ */
+const MODELO_AI_GATEWAY = "deepseek-flash";
+
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
@@ -69,7 +78,7 @@ Valor estimado pela empresa: R$ ${solicitacao?.valor_estimado || 'N/A'}`;
     const response = await callAIGateway({
       apiKey: DEEPSEEK_API_KEY!,
       body: {
-        model: "deepseek-flash",
+        model: MODELO_AI_GATEWAY,
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
@@ -140,8 +149,13 @@ Valor estimado pela empresa: R$ ${solicitacao?.valor_estimado || 'N/A'}`;
 
     logger.info("Análise concluída com sucesso", { requestId });
 
+    // `supabase.functions.invoke` ja desembrulha este envelope em `data`, e o
+    // front le `sugestoes`/`economia_estimada` dele direto. Devolver a analise
+    // aninhada em `data` fazia o front receber `{ data: {...} }` sem nenhum
+    // desses campos e gravar `sugestoes: undefined` em negotiation_analyses.
     return new Response(JSON.stringify({ 
-      data: analysis, 
+      ...analysis,
+      modelo_ia: MODELO_AI_GATEWAY,
       requestId,
       status: "success",
       timestamp: new Date().toISOString()
