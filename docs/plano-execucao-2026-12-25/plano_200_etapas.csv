@@ -1,9 +1,9 @@
 etapa,titulo,onda,ids_auditoria,tipo,risco,esforco,depende_de,paralelizavel_com,decisao,aprovacao_humana,status,agente,pr,deploy,data_conclusao
-E001,Criar o livro de execução e fixar as referências do plano,Preparação,estrutural,docs,R0,P,,,,não,liberada,,,,
-E002,"Linha de base de qualidade (typecheck, lint, testes, guards, deno)",Preparação,B5-908,leitura,R0,M,E001,E003 E004 E005,,não,liberada,,,,
-E003,Fotografar a produção em modo leitura,Preparação,B3-390 B3-523 B5-909 B5-973,leitura,R0,M,E001,E002 E004 E005,,não,liberada,,,,
-E004,Mapear PRs e branches abertas que tocam arquivos do plano,Preparação,estrutural,leitura,R0,P,E001,E002 E003 E005,,não,liberada,,,,
-E005,Registrar as respostas do dono às decisões D01–D31,Preparação,estrutural,docs,R0,P,E001,E002 E003 E004,,sim,liberada,,,,
+E001,Criar o livro de execução e fixar as referências do plano,Preparação,estrutural,docs,R0,P,,,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E002,"Linha de base de qualidade (typecheck, lint, testes, guards, deno)",Preparação,B5-908,leitura,R0,M,E001,E003 E004 E005,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E003,Fotografar a produção em modo leitura,Preparação,B3-390 B3-523 B5-909 B5-973,leitura,R0,M,E001,E002 E004 E005,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E004,Mapear PRs e branches abertas que tocam arquivos do plano,Preparação,estrutural,leitura,R0,P,E001,E002 E003 E005,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E005,Registrar as respostas do dono às decisões D01–D31,Preparação,estrutural,docs,R0,P,E001,E002 E003 E004,,sim,aberta (aguarda resposta do dono),copilot,copilot/chore-execucao-plano-200-261225-1200,,
 E006,[Dono] Trocar a senha da conta de QA que ficou exposta,1,B1-263,config,R3,P,E001,E008 E009,D01,sim,bloqueada (D01),,,,
 E007,Remover a credencial em claro do arquivo de QA,1,B1-263,docs,R3,P,E006,E010,D01,sim,bloqueada (D01),,,,
 E008,Ligar a varredura de segredos e a proteção de push no repositório,1,B5-970,config,R3,P,E001,E006 E009,D01,sim,bloqueada (D01),,,,
