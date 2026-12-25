@@ -116,3 +116,28 @@ verify_jwt = false
 
 [functions.tarefas-api]
 verify_jwt = false
+
+# QA-024/025 (E016): as quatro nao estavam declaradas em lugar nenhum -- sobra de
+# quando o script de deploy isentava mais funcoes do que a lista de hoje. Sem
+# bloco aqui, o gateway nao exige JWT e a unica checagem e a do codigo, o que
+# contraria o padrao do projeto (verify_jwt = true). A sonda de 26/11 mostrou as
+# quatro chegando na funcao sem Authorization e respondendo 401 por conta propia:
+# nao ha dado exposto, mas falta a camada do gateway.
+#
+# Chamadores, todos ja mandando Bearer do projeto:
+# - telemetry, run-audit, system-simulation: navegador com sessao ativa.
+# - process-outbox: _invoke_edge_function, que le edge_invoke_service_key do Vault.
+#
+# O valor explicito e proposital. Ele documenta a decisao e impede que a funcao
+# volte a depender de omissao se a logica de deploy mudar.
+[functions.run-audit]
+verify_jwt = true
+
+[functions.system-simulation]
+verify_jwt = true
+
+[functions.telemetry]
+verify_jwt = true
+
+[functions.process-outbox]
+verify_jwt = true
