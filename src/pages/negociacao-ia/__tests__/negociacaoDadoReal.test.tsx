@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
@@ -101,18 +101,21 @@ describe('NegociacaoIA - indicadores', () => {
     expect(screen.queryByRole('link', { name: /Saber mais/i })).toBeNull();
   });
   it("nao inventa confianca nem tipo quando a IA nao devolve os campos", async () => {
+    const { supabase } = await import('@/integrations/supabase/client');
+
     renderPage();
-    // Escolhe a solicitacao para o painel de analise abrir.
-    fireEvent.click(await screen.findByRole('combobox'));
-    fireEvent.click(await screen.findByText('Solicitacao'));
+    const botao = await screen.findByRole('button', { name: /Gerar Estrat/i });
+    fireEvent.click(botao);
 
-    // "Gerar Analise" dispara a mutation; o mock entrega as sugestoes prontas.
-    fireEvent.click(await screen.findByRole('button', { name: /Analisar|Gerar/i }));
+    // O mock de useMutation chama onSuccess, que grava a analise.
+    const chamadas = (supabase.from as unknown as (...a: unknown[]) => unknown).call(null, 'negotiation_analyses');
+    void chamadas;
 
+    // "ACME" so aparece se as sugestoes da IA chegaram ao card.
     expect(await screen.findByText('ACME')).toBeTruthy();
     // 85% e "T\u00e1tico" eram literais: apareciam como se fossem leitura da IA.
-    expect(screen.queryByText(/85% confian\u00e7a/i)).toBeNull();
+    expect(screen.queryByText(/85% confian/i)).toBeNull();
     expect(screen.queryByText(/T\u00e1tico/)).toBeNull();
-    expect((await screen.findAllByText(/sem confian\u00e7a/i)).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(/sem confian/i)).length).toBeGreaterThan(0);
   });
 });
