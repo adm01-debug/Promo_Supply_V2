@@ -2298,6 +2298,10 @@
     {
       "arquivo": "20270103090000_scan_lenta_le_pss_uma_vez.sql",
       "sha256": "1172ec822a77498fc3b4255ce536e2e233eb7433db2211d43e7514378297b239"
+    },
+    {
+      "arquivo": "20270104100000_homologacao_fornecedor_sem_truncate.sql",
+      "sha256": "5d31924927dc132cd9cf6ec1aeb8ee657a54a144a9db73879a288a3132809450"
     }
   ]
 }
