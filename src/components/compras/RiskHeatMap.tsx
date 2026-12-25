@@ -161,6 +161,21 @@ export const RiskHeatMap = () => {
         ))}
       </div>
 
+      {/* Quem le "risco alto" precisa saber de onde veio a nota: os pesos e as
+          entradas deste calculo sao regra fixa, nao analise de IA. */}
+      <details className="group px-2">
+        <summary className="cursor-pointer text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 group-open:text-zinc-300">
+          Como a nota de risco é calculada
+        </summary>
+        <div className="mt-3 space-y-1 text-[11px] leading-relaxed text-zinc-400 font-medium">
+          <p>Nota geral = 15% financeiro + 25% operacional + 20% qualidade + 20% entrega + 10% concentração (pesos renormalizados).</p>
+          <p>Financeiro e qualidade saem da avaliação do cadastro do fornecedor; sem avaliação, a nota fica 100 e o componente aparece como &quot;sem dado&quot;.</p>
+          <p>Entrega usa a pontualidade real dos pedidos entregues no período; sem entrega registrada, também 100.</p>
+          <p>Concentração = 3× a fatia do fornecedor no gasto total, limitado a 100.</p>
+          <p>Faixas: até 25 baixo · até 50 moderado · até 75 alto · acima de 75 crítico.</p>
+        </div>
+      </details>
+
       <Card className="p-8 bg-white/[0.02] border-white/5 rounded-[2.5rem] backdrop-blur-3xl overflow-hidden shadow-2xl">
         <h3 className="text-xs font-black uppercase tracking-[0.2em] text-zinc-500 mb-8 flex items-center gap-3">
           <Zap className="w-4 h-4 text-amber-400" />
