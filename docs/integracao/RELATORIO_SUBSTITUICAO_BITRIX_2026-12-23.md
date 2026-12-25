@@ -167,3 +167,28 @@ Nomes conferidos na mao (era facil errar): a funcao de saude e
 **Conclusao.** A substituicao do Bitrix24 no Supply esta **completa em producao**.
 O que resta nao e funcionalidade faltando: e a credencial dos dois destinos
 desligados, descrita na secao 4.
+
+## 10. Dependencia que o mapeamento anterior nao pegou: XBZ via n8n/Bitrix
+
+`DOCS/INTEGRACOES/XBZ.md` (linhas 91, 94 e 95) registra que tres operacoes da API
+da XBZ eram chamadas **em producao pelo n8n do Bitrix**: `ProdutosListar`,
+`PedidoEnviar` e `PedidoCancelar`. Isso e trabalho de negocio real (emitir e
+cancelar pedido de compra) passando por fora do ecossistema — precisava de
+equivalente antes de qualquer desligamento.
+
+Conferido no codigo do Supply: **as tres ja existem aqui**.
+
+| operacao do n8n/Bitrix | equivalente no Supply | evidencia |
+|---|---|---|
+| `PedidoEnviar` | `WebPedidoEnviar` com permissao por portal | `_shared/xbz_client.ts:336`, `xbz-proxy/index.ts:348`, `catalogo-xbz/CatalogoXbz.tsx:37` |
+| `PedidoCancelar` | `xbzCancelarPedido()` — **PUT** (a v5 documentava GET e dava 405) | `_shared/xbz_client.ts:581-583`, `xbz-proxy/index.ts:33,63,84` |
+| `ProdutosListar` | `WebConsultaProdutos` + `WebConsultaPedidos` | `_shared/xbz_client.ts` (operacoes `Web*`) |
+
+O `xbz_client` cobre **10 operacoes** `Web*`: carrinho (inserir/visualizar),
+consulta de pedidos e produtos, exibicao de preco/precos/quantidade, habilitar
+acesso ao portal, ignorar restricoes e enviar pedido — mais o cancelamento.
+`cancelarPedido` tem rate limit proprio (5 req/60 s) por ser irreversivel
+(`xbz-proxy/index.ts:84,291`).
+
+**Conclusao:** nao ha funcionalidade de negocio perdida com a saida do n8n/Bitrix.
+O caminho do Supply e mais seguro (permissao por portal, rate limit, PUT correto).
