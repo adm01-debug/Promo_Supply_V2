@@ -2216,6 +2216,10 @@
       "sha256": "a99e3c043e7fabd8e48376b6ae7278cde5f10b59ca92bdabd0d668759d466c13"
     },
     {
+      "arquivo": "20261225120000_updated_at_nas_tabelas_de_homologacao.sql",
+      "sha256": "c19b830300e6d651e1a82ee5e709a5b854a6cd908208991f2ddad30cd491c06a"
+    },
+    {
       "arquivo": "20261227090000_promo_eventos_01930.sql",
       "sha256": "ddcd05950fc8dbc14ccefc55adc7c62a7c42c2e8f8963dd85a502b2b61997859"
     },
