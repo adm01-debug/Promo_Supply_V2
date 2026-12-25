@@ -3,7 +3,7 @@
 > Parte do [PLANO_200_ETAPAS.md](../PLANO_200_ETAPAS.md). Códigos `CP-*`, `RB-*` e `ST` estão nas Regras globais (seção 4 do plano).
 
 **Objetivo de negócio:** entregar (ou encerrar de vez, por decisão) o que foi planejado e não começou: pedido na SPOT pela API, PunchOut, portal do fornecedor, resultados de IA guardados e contrato em PDF.
-**Depende de:** Ondas 5 e 6 e das decisões D25–D28. **Paralelismo:** SPOT é uma fila com ramos (E152→E153→E155; E152→E154; E152→E156→E157→E158/E159/E160/E161; E162→E163); PunchOut, portal, IA e PDF são independentes. **Fecha com:** E171.
+**Depende de:** Ondas 5 e 6 e das decisões D25–D28. **Paralelismo:** SPOT é uma fila com ramos (E152→E153→E155; E152→E154; E152→E156→E157→E158→E159; E157→E160; E157→E161→E163; E162→E163); PunchOut, portal, IA e PDF são independentes. **Fecha com:** E171.
 **Regra da onda:** tudo aqui é esforço grande e depende de escolha do dono; sem a decisão, a etapa não começa e o item fica `bloqueado (Dxx)`.
 
 ### E152 — SPOT: registrar a decisão e as pré-condições do pedido pela API
@@ -68,7 +68,7 @@
 
 ### E155 — SPOT: limpar ações sem uso, ligar o botão de sincronizar e corrigir os textos
 - **Rastreio:** B3-394, B3-398, B3-399, B3-400, B4-725, B5-1004
-- **Onda / ordem:** Onda 7 · depende de: E153 · paralelo com: E157, E162
+- **Onda / ordem:** Onda 7 · depende de: E153 · paralelo com: E162
 - **Objetivo de negócio:** a área SPOT do sistema mostra só o que funciona e diz a verdade sobre de onde vêm os dados.
 - **Tipo · Risco · Esforço · Aprovação humana:** edge · R2 · M · sim
 - **Decisão pendente:** D25
@@ -108,7 +108,7 @@
 
 ### E157 — SPOT: pedido validado antes de sair, homologação obrigatória e sem envio em dobro
 - **Rastreio:** B3-636, B5-991, B5-992
-- **Onda / ordem:** Onda 7 · depende de: E156 · paralelo com: E155, E162
+- **Onda / ordem:** Onda 7 · depende de: E156 · paralelo com: E162
 - **Objetivo de negócio:** nenhum pedido errado ou duplicado chega ao fornecedor por falha do sistema.
 - **Tipo · Risco · Esforço · Aprovação humana:** edge · R2 · M · sim
 - **Decisão pendente:** D25
@@ -129,7 +129,7 @@
 
 ### E158 — SPOT: detalhe, rastreio e cancelamento do pedido
 - **Rastreio:** B5-995
-- **Onda / ordem:** Onda 7 · depende de: E157 · paralelo com: E159, E160
+- **Onda / ordem:** Onda 7 · depende de: E157 · paralelo com: E160
 - **Objetivo de negócio:** o comprador acompanha e cancela o pedido SPOT sem abrir o portal do fornecedor.
 - **Tipo · Risco · Esforço · Aprovação humana:** edge · R2 · G · sim
 - **Decisão pendente:** D25
@@ -149,7 +149,7 @@
 
 ### E159 — SPOT: enviar a arte depois e aprovar maquetes
 - **Rastreio:** B5-994
-- **Onda / ordem:** Onda 7 · depende de: E157 · paralelo com: E158, E160
+- **Onda / ordem:** Onda 7 · depende de: E157, E158 · paralelo com: E160
 - **Objetivo de negócio:** a aprovação da arte de gravação acontece dentro do sistema, com fila do que está esperando.
 - **Tipo · Risco · Esforço · Aprovação humana:** edge · R3 · G · sim
 - **Decisão pendente:** D25
@@ -189,7 +189,7 @@
 
 ### E161 — SPOT: trazer para o sistema os pedidos feitos direto no portal
 - **Rastreio:** B5-999
-- **Onda / ordem:** Onda 7 · depende de: E156, E157 · paralelo com: E163, E164
+- **Onda / ordem:** Onda 7 · depende de: E156, E157 · paralelo com: E164
 - **Objetivo de negócio:** pedido feito por fora não fica invisível para o financeiro e para o acompanhamento.
 - **Tipo · Risco · Esforço · Aprovação humana:** edge · R2 · M · sim
 - **Decisão pendente:** D25
@@ -228,7 +228,7 @@
 
 ### E163 — SPOT: conferir o estoque na hora de emitir o pedido
 - **Rastreio:** B5-1000
-- **Onda / ordem:** Onda 7 · depende de: E157, E162 · paralelo com: E161, E164
+- **Onda / ordem:** Onda 7 · depende de: E157, E161, E162 · paralelo com: E164
 - **Objetivo de negócio:** não se emite pedido de item que acabou de zerar no fornecedor.
 - **Tipo · Risco · Esforço · Aprovação humana:** edge · R2 · M · sim
 - **Decisão pendente:** D25
@@ -310,7 +310,7 @@
 
 ### E167 — Previsão de demanda por IA: guardar o resultado
 - **Rastreio:** B3-551
-- **Onda / ordem:** Onda 7 · depende de: E003 · paralelo com: E168, E169
+- **Onda / ordem:** Onda 7 · depende de: E003 · paralelo com: E168, E169, E170
 - **Objetivo de negócio:** a previsão gerada pode ser consultada depois e comparada com o que aconteceu.
 - **Tipo · Risco · Esforço · Aprovação humana:** edge · R2 · M · não
 - **Decisão pendente:** nenhuma
@@ -350,7 +350,7 @@
 
 ### E169 — Risco de fornecedor por IA: resposta validada antes de usar
 - **Rastreio:** B3-657, B4-874
-- **Onda / ordem:** Onda 7 · depende de: E002 · paralelo com: E167, E168
+- **Onda / ordem:** Onda 7 · depende de: E002 · paralelo com: E167, E168, E170
 - **Objetivo de negócio:** uma resposta malformada da IA não quebra a tela nem vira "risco" errado.
 - **Tipo · Risco · Esforço · Aprovação humana:** edge · R2 · P · não
 - **Decisão pendente:** nenhuma
