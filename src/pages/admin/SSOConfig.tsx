@@ -14,6 +14,11 @@ import { toast } from '@/lib/feedbackToast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 
+// Endpoints do SP e do SCIM derivam do projeto Supabase ativo. Literal fixo
+// mentia em homologacao e o `origin` da tela apontava para a Vercel, nao para
+// a funcao de provisionamento.
+const SUPABASE_URL = import.meta.env.VITE_SUPABASE_URL;
+
 export default function SSOConfig() {
   const { tenantId, isAdmin } = useAuth();
   const queryClient = useQueryClient();
@@ -244,7 +249,7 @@ export default function SSOConfig() {
                     <Badge variant={scimConfigured ? "default" : "outline"} className="text-[10px] uppercase">{scimConfigured ? "Ativo" : "Sem token"}</Badge>
                   </div>
                   <code className="text-xs break-all block p-2 bg-background rounded border">
-                    {window.location.origin}/functions/v1/scim-v2
+                    {SUPABASE_URL}/functions/v1/scim-v2
                   </code>
                   <div className="mt-4 space-y-3">
                     <Button variant="outline" size="sm" className="w-full" onClick={generateScimToken}>
@@ -325,11 +330,11 @@ export default function SSOConfig() {
             <div className="space-y-3">
               <div>
                 <p className="text-[10px] text-muted-foreground uppercase font-bold">ACS URL (Assertion Consumer Service)</p>
-                <p className="text-xs font-mono break-all mt-1">https://lmypcdfsrgfftzhxawao.supabase.co/auth/v1/sso/saml/acs</p>
+                <p className="text-xs font-mono break-all mt-1">{SUPABASE_URL}/auth/v1/sso/saml/acs</p>
               </div>
               <div>
                 <p className="text-[10px] text-muted-foreground uppercase font-bold">Entity ID (Audience Restriction)</p>
-                <p className="text-xs font-mono break-all mt-1">https://lmypcdfsrgfftzhxawao.supabase.co/auth/v1/sso/saml/metadata</p>
+                <p className="text-xs font-mono break-all mt-1">{SUPABASE_URL}/auth/v1/sso/saml/metadata</p>
               </div>
             </div>
           </div>
