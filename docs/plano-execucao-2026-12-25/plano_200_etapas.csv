@@ -11,14 +11,14 @@ E009,Verificar se o cadastro público pela API segue aberto,1,B1-264 B1-265 B1-2
 E010,[Dono] Desligar o cadastro público no painel de Auth,1,B1-265 B1-266,config,R3,P,E009,E007 E011,D02,sim,bloqueada (D02),,,,
 E011,Novo usuário sem convite não entra na empresa de produção,1,B1-264,migration,R3,M,E009,E010,D02,sim,bloqueada (D02),,,,
 E012,Bloqueio por senha errada valendo também no servidor,1,B1-277 B2-333 B3-620,config,R3,M,E003 E005,E013 E017,D03,sim,bloqueada (D03),,,,
-E013,Bucket de imagens de produto: fechar a listagem para anônimos,1,B1-278,migration,R3,P,E003,E012 E019,,sim,liberada,,,,
+E013,Bucket de imagens de produto: fechar a listagem para anônimos,1,B1-278,migration,R3,P,E003,E012 E019,,sim,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
 E014,CORS: verificar as origens aceitas pelas funções em produção,1,B4-719,leitura,R0,P,E003,E016 E017,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
 E015,CORS: restringir as funções que ainda aceitam qualquer origem,1,B4-719,edge,R3,P,E014,E018 E026,,sim,dispensada (E014: nenhuma edge usa origem *),copilot,copilot/chore-execucao-plano-200-261225-1200,,
-E016,Exigir login no portão de entrada de 4 funções de servidor,1,B1-319 B4-865,edge,R3,P,E003,E014 E019,,sim,liberada,,,,
+E016,Exigir login no portão de entrada de 4 funções de servidor,1,B1-319 B4-865,edge,R3,P,E003,E014 E019,,sim,concluida (aguarda deploy das 4),copilot,copilot/fix-e016-jwt-gateway-261225-1200,,2026-12-25
 E017,Menu: Aprovações e Auditoria só para quem tem o papel,1,B1-268 B1-269,codigo,R1,P,E002,E012 E014,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
-E018,Indicadores de Compras e Pedidos respeitando a empresa selecionada,1,B1-267,codigo,R1,M,E002 E003,E015 E026,,não,liberada,,,,
-E019,Consulta de orçamento por centro de custo checando a empresa de quem pede,1,B1-302,migration,R3,P,E003,E013 E016,,sim,liberada,,,,
-E020,Endereços de retorno do login: revisar a lista permitida,1,B5-951,config,R3,P,E003,E021 E023,,sim,liberada,,,,
+E018,Indicadores de Compras e Pedidos respeitando a empresa selecionada,1,B1-267,codigo,R1,M,E002 E003,E015 E026,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E019,Consulta de orçamento por centro de custo checando a empresa de quem pede,1,B1-302,migration,R3,P,E003,E013 E016,,sim,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E020,Endereços de retorno do login: revisar a lista permitida,1,B5-951,config,R3,P,E003,E021 E023,,sim,"aberta (lista revisada, aplicacao no painel com o dono)",copilot,copilot/chore-execucao-plano-200-261225-1200,,
 E021,Passkey: provar de ponta a ponta e dar baixa,1,B3-393 B3-483 B3-541 B3-559 B4-714 B4-888 B5-971,leitura,R0,M,E003,E020 E023,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
 E022,Segundo fator obrigatório para administradores,1,B3-484 OBS-F-02,codigo,R3,M,E005,E024 E026,D04,sim,bloqueada (D04),,,,
 E023,Permissão granular: mapear onde ela realmente vale,1,B4-717 B3-493,leitura,R0,P,E002,E020 E021,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
