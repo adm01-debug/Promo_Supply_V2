@@ -2298,6 +2298,10 @@
     {
       "arquivo": "20270103090000_scan_lenta_le_pss_uma_vez.sql",
       "sha256": "1172ec822a77498fc3b4255ce536e2e233eb7433db2211d43e7514378297b239"
+    },
+    {
+      "arquivo": "20270108090000_promo_acessos_gancho_permissao.sql",
+      "sha256": "26df7c66af50a2309e99df68bbc6a80881cff8ab31891e893f19fbf5da335034"
     }
   ]
 }
