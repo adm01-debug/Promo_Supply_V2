@@ -142,3 +142,28 @@ PostgreSQL 16 descartável e provado de ponta a ponta:
 > `outbox_tipo_chave_idx`), mas ela foi **superada** pela
 > `20261227090000_promo_eventos_01930.sql`, que traz tudo. O arquivo-modelo está
 > correto e é a referência a ser seguida.
+
+## 9. Conferencia em producao do kit (26/12/2026)
+
+O relatorio acima foi escrito a partir do repositorio. Esta secao confere o mesmo
+estado **no banco de producao** (`lmypcdfsrgfftzhxawao`), fechando a lacuna entre
+"esta no codigo" e "esta rodando":
+
+| verificacao | consulta | resultado |
+|---|---|---|
+| tabelas do kit | `pg_tables where tablename ilike 'evento%'` | **6** presentes |
+| funcoes do kit | `pg_proc` no schema `public` com prefixo `evento`/`admin_fila` | **19** presentes |
+| migration do kit aplicada | `supabase_migrations.schema_migrations` | `20261227090000` **aplicada** |
+| colunas/tabelas com `bitrix` no nome | `information_schema` | **0** e **0** |
+| fila viva | `outbox`, `integration_outbox` | ambas **vazias** (nada parado) |
+| recebidos | `evento_inbox` | **3**, todas processadas |
+| saude da fila | `admin_fila_eventos_saude()` | so `sonda.barramento` com 1 nao republicada |
+
+Nomes conferidos na mao (era facil errar): a funcao de saude e
+**`admin_fila_eventos_saude()`**, nao `evento_fila_saude`; a coluna e
+**`republicado_em`**, nao `resolvido_em`. `admin_fila_eventos_saude()` exige admin
+(`42501: So admin ve a fila de eventos`).
+
+**Conclusao.** A substituicao do Bitrix24 no Supply esta **completa em producao**.
+O que resta nao e funcionalidade faltando: e a credencial dos dois destinos
+desligados, descrita na secao 4.
