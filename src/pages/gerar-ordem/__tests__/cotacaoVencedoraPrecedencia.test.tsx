@@ -13,10 +13,11 @@ import React from 'react';
 const createPedido = vi.fn(async () => ({ id: 'p1', numero: 'PED-000123' }));
 const navigate = vi.fn();
 let paramCotacao: string | null = null;
+let precoVencedora = 10;
 
 const COTACAO_VENCEDORA = {
   id: 'cot-vencedora', solicitacao_id: 's1', fornecedor_id: 'for-vencedor',
-  valor_unitario: 10, quantidade: 100, valor_frete: 50, desconto_percentual: 0,
+  get valor_unitario() { return precoVencedora; }, quantidade: 100, valor_frete: 50, desconto_percentual: 0,
   selecionada: true, condicao_pagamento: '30 DDL',
 };
 const COTACAO_PERDEDORA = {
@@ -93,6 +94,7 @@ describe('GerarOrdem - a cotacao vencedora manda, nao o ?cotacao= da URL (J4-24)
     createPedido.mockClear();
     navigate.mockClear();
     paramCotacao = null;
+    precoVencedora = 10;
   });
 
   it('com ?cotacao= da perdedora, emite a OC para o fornecedor e o preco da vencedora', async () => {
@@ -117,6 +119,19 @@ describe('GerarOrdem - a cotacao vencedora manda, nao o ?cotacao= da URL (J4-24)
       valor_frete: 50,
       condicao_pagamento: '30 DDL',
     }));
+  });
+
+  it('com cotacao vencedora sem preco, nao cai no valor estimado e trava a emissao (E049/D08)', async () => {
+    precoVencedora = 0;
+    renderizar();
+
+    const botao = await screen.findByRole('button', { name: /Finalizar e Salvar OC/i });
+    await waitFor(() => expect(botao).toBeDisabled());
+    expect(botao.getAttribute('title')).toMatch(/preco definidos/i);
+
+    // o valor estimado da solicitacao (1000 por 100 un = 10) nao pode virar preco da OC
+    await act(async () => { fireEvent.click(botao); });
+    expect(createPedido).not.toHaveBeenCalled();
   });
 
   it('a mensagem ao fornecedor leva a condicao da vencedora, nao a do ?cotacao= da URL', async () => {
