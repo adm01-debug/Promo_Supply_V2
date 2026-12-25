@@ -19,8 +19,8 @@ Gerado automaticamente a cada hora pelo workflow `contexto` (job `banco`). **Nã
 
 | categoria | quantidade |
 |---|---|
-| tabelas | 176 |
-| colunas | 2207 |
+| tabelas | 177 |
+| colunas | 2214 |
 | views | 10 |
 | functions | 327 |
 | triggers | 256 |
@@ -35,7 +35,7 @@ Gerado automaticamente a cada hora pelo workflow `contexto` (job `banco`). **Nã
 | edge functions | 50 |
 | webhooks | 0 |
 | lints ALTA | 4 |
-| lints total | 61 |
+| lints total | 63 |
 
 ## Estado das fontes do mapa de referências
 

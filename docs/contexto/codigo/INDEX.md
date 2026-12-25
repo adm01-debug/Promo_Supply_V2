@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7c9591cbde2b47bf1535c394aa922c7daa461847` (2026-12-24T18:50:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `814033e3a1a0bde5343df8040d643c7c0a46cbd7` (2026-12-24T20:40:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1433), SQL (779), Markdown (126), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1433), SQL (779), Markdown (127), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2537 |
+| arquivos_total | 2538 |
 | arquivos_codigo | 1524 |
 | linhas_codigo | 282533 |
 | rotas | 65 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 710 |
 | workflows | 21 |
 | scripts | 61 |
-| docs_md | 126 |
+| docs_md | 127 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
@@ -458,10 +458,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
-- subpastas de docs/: docs/pendencias (19), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria-design (4), docs/auditoria (3), docs/contexto (2), docs/conventions (2), docs/ci (1), docs/integracao (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/pendencias (19), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria (4), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/ci (1), docs/integracao (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-24 `814033e` docs(auditoria): prova byte a byte de que as 1.176 branches remotas nao tem trabalho perdido (#1395)
 - 2026-12-24 `7c9591c` docs(auditoria): bundle e manifesto das 441 tags arquivo/* (#1390)
 - 2026-12-24 `bfee21a` feat(obs): propagar x-request-id do front para as edges (#1387)
 - 2026-12-24 `143d125` chore(eventos): publicar no barramento fica so com o papel de servico (#1391)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `6474faf` chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)
 - 2026-12-24 `d6d5e14` feat(compras): checklist de homologacao de fornecedor (RB-020 do Bitrix) (#1379)
 - 2026-12-24 `5b25abe` chore(ci): teste diario de vida do barramento do kit promo-eventos (#1372)
-- 2026-12-24 `d04e529` security(db): fecha TRUNCATE sem RLS, pg_net exposto e auditoria adulteravel (#1378)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

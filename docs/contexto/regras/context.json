@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "7c9591cbde2b47bf1535c394aa922c7daa461847",
+  "sha": "814033e3a1a0bde5343df8040d643c7c0a46cbd7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-24 23:12 UTC",
-  "files_total": 2538,
+  "generated_at": "2026-12-25 00:44 UTC",
+  "files_total": 2539,
   "code_files": 2304,
   "code_lines": 381622,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
@@ -195736,10 +195736,19 @@
   }
  },
  "git": {
-  "sha": "7c9591cbde2b47bf1535c394aa922c7daa461847",
+  "sha": "814033e3a1a0bde5343df8040d643c7c0a46cbd7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "814033e",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): prova byte a byte de que as 1.176 branches remotas nao tem trabalho perdido (#1395)",
+    "files": [
+     "docs/auditoria/AUDITORIA_BRANCHES_261225.md"
+    ]
+   },
    {
     "sha": "7c9591c",
     "date": "2026-12-24",
@@ -196083,18 +196092,6 @@
      "supabase/functions/_shared/request_id.ts",
      "supabase/functions/telemetry/index.ts"
     ]
-   },
-   {
-    "sha": "40fffc9",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs: corrigir numeros e afirmacoes que o codigo e o banco desmentem (#1358)",
-    "files": [
-     "AGENTS.md",
-     "README.md",
-     "docs/agentes/deploy.md",
-     "docs/agentes/regras-dominio.md"
-    ]
    }
   ],
   "hot_files": [
@@ -196129,6 +196126,10 @@
    [
     ".github/workflows/guards.yml",
     2
+   ],
+   [
+    "docs/auditoria/AUDITORIA_BRANCHES_261225.md",
+    1
    ],
    [
     "docs/AUTOMACAO_LOCAL.md",
@@ -196172,10 +196173,6 @@
    ],
    [
     "supabase/migrations/20261230140000_integridade_pedido_itens_e_buckets.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
     1
    ]
   ]

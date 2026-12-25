@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 00:43 UTC
+
+- **colunas** adicionado (7): `public._temp_probe.app`, `public._temp_probe.backend_type`, `public._temp_probe.dt`, `public._temp_probe.pid`, `public._temp_probe.q`, `public._temp_probe.state`, `public._temp_probe.usename`
+- **grants** adicionado (2): `public._temp_probe:authenticated`, `public._temp_probe:service_role`
+- **lints** adicionado (2): `no_primary_key:public._temp_probe`, `rls_no_policies:public._temp_probe`
+- **tabelas** adicionado (1): `public._temp_probe`
+
 ## 2026-12-24 22:18 UTC
 
 - **colunas** adicionado (11): `public.evento_rota_entrada.origem`, `public.evento_rota_entrada.testes_recebidos`, `public.evento_rota_entrada.ultimo_teste_recebido_em`, `public.evento_rota_saude.ativo`, `public.evento_rota_saude.destino`, `public.evento_rota_saude.situacao`, `public.evento_rota_saude.ultima_entrega_real_em`, `public.evento_rota_saude.ultimo_teste_em`, `public.evento_rota_saude.ultimo_teste_entregue_em`, `public.evento_rota_saude.ultimo_teste_erro`, `public.evento_rota_saude.ultimo_teste_status`
