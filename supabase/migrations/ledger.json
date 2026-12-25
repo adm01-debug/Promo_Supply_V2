@@ -2304,6 +2304,7 @@
       "sha256": "1172ec822a77498fc3b4255ce536e2e233eb7433db2211d43e7514378297b239"
     },
     {
+<<<<<<< HEAD
       "arquivo": "20270104090000_buyer_le_contratos_isolado_por_tenant.sql",
       "sha256": "aa6e93049779070b53ae4f2f339359c72a0ad5dea1dbb7a425e3ce2ca600904b"
     },
@@ -2326,6 +2327,10 @@
     {
       "arquivo": "20270109090000_pausa_rotinas_de_expurgo.sql",
       "sha256": "c88e4a598a25dd028013e1e79d427dadde0cb7f61785caa243a282b4f05effa5"
+=======
+      "arquivo": "20270108090000_promo_acessos_gancho_permissao.sql",
+      "sha256": "26df7c66af50a2309e99df68bbc6a80881cff8ab31891e893f19fbf5da335034"
+>>>>>>> a8c739012 (feat(db): liga o gancho de permissao do promo-acessos (E027))
     }
   ]
 }
