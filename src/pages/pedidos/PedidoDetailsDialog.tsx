@@ -304,7 +304,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
     }
   };
 
-  const { data: itens = [] } = useQuery({
+  const { data: itens = [], isError: itensComErro, refetch: refazerItens } = useQuery({
     queryKey: ['pedido-itens-extended', pedido?.id],
     queryFn: async () => {
       if (!pedido?.id) return [];
@@ -319,6 +319,29 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
       return data;
     },
     enabled: !!pedido?.id && open
+  });
+
+  // Aba "LOG DE AUDITORIA" era um texto de espera ("Inicializando vetores...").
+  // Agora le a trilha real de `audit_logs` filtrando pelo id deste pedido.
+  const {
+    data: trilhaDoPedido = [],
+    isLoading: carregandoTrilha,
+    isError: trilhaComErro,
+    refetch: refazerTrilha,
+  } = useQuery({
+    queryKey: ['pedido-audit-logs', pedido?.id],
+    queryFn: async () => {
+      if (!pedido?.id) return [];
+      const { data, error } = await supabase
+        .from('audit_logs')
+        .select('id, action_type, entity_description, user_name, user_email, created_at, new_values')
+        .eq('entity_id', pedido.id)
+        .order('created_at', { ascending: false })
+        .limit(100);
+      if (error) throw error;
+      return data ?? [];
+    },
+    enabled: !!pedido?.id && open,
   });
 
   const { data: cotacaoFollowUp, isLoading: carregandoCotacaoFollowUp } = useQuery({
@@ -806,12 +829,40 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                 </TabsContent>
 
                 <TabsContent value="history" className="mt-0 focus-visible:ring-0">
-                  <Card className="p-12 bg-white/[0.02] border-white/5 rounded-3xl backdrop-blur-2xl text-center">
-                    <Clock className="w-12 h-12 text-zinc-700 mx-auto mb-6 opacity-30" />
-                    <h4 className="text-xs font-black text-zinc-500 uppercase tracking-[0.3em]">Fluxo de Histórico Neural</h4>
-                    <p className="text-[10px] text-zinc-600 font-black uppercase tracking-widest mt-2">Inicializando vetores de log de auditoria histórica...</p>
+                  <Card className="p-6 bg-white/[0.02] border-white/5 rounded-3xl backdrop-blur-2xl">
+                    <h4 className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.3em] mb-4">Trilha de auditoria deste pedido</h4>
+                    {carregandoTrilha ? (
+                      <p className="text-[10px] text-zinc-600 font-black uppercase tracking-widest">Carregando registros...</p>
+                    ) : trilhaComErro ? (
+                      <div className="text-center space-y-3">
+                        <p role="alert" className="text-xs text-destructive">Nao foi possivel ler a trilha de auditoria.</p>
+                        <Button variant="outline" size="sm" onClick={() => void refazerTrilha()}>Tentar de novo</Button>
+                      </div>
+                    ) : trilhaDoPedido.length === 0 ? (
+                      <p className="text-[10px] text-zinc-600 font-black uppercase tracking-widest">Nenhum registro de auditoria para este pedido.</p>
+                    ) : (
+                      <ul className="space-y-3">
+                        {trilhaDoPedido.map((log) => (
+                          <li key={log.id} className="flex items-start gap-3 border-b border-white/5 pb-3 last:border-0">
+                            <Clock className="w-4 h-4 text-zinc-600 mt-0.5 shrink-0" />
+                            <div className="min-w-0">
+                              <p className="text-[11px] font-bold text-white uppercase tracking-tight">{log.action_type}</p>
+                              {log.entity_description && (
+                                <p className="text-[11px] text-zinc-400">{log.entity_description}</p>
+                              )}
+                              <p className="text-[9px] text-zinc-600 uppercase tracking-widest mt-1">
+                                {log.created_at ? format(new Date(log.created_at), 'dd/MM/yyyy HH:mm') : '-'}
+                                {' - '}
+                                {log.user_name || log.user_email || 'sistema'}
+                              </p>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </Card>
                 </TabsContent>
+
               </motion.div>
             </AnimatePresence>
           </Tabs>
