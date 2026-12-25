@@ -54,10 +54,14 @@ vi.mock('@tanstack/react-query', async (importOriginal) => {
       // analyzeMutation: dispara o onSuccess real com a analise pronta (sem rede).
       return {
         ...real_,
+        isPending: false,
         mutate: () => {
           (opcoes.onSuccess as ((d: unknown) => void) | undefined)?.(analiseGerada);
         },
-        isPending: false,
+        mutateAsync: async () => {
+          (opcoes.onSuccess as ((d: unknown) => void) | undefined)?.(analiseGerada);
+          return analiseGerada;
+        },
       };
     },
   };
@@ -99,21 +103,14 @@ describe('NegociacaoIA - indicadores', () => {
     expect(screen.queryByRole('link', { name: /Saber mais/i })).toBeNull();
   });
   it("nao inventa confianca nem tipo quando a IA nao devolve os campos", async () => {
-    const { supabase } = await import('@/integrations/supabase/client');
-
+    // O mock de useMutation entrega esta analise direto ao onSuccess da tela.
     renderPage();
-    const botao = await screen.findByRole('button', { name: /Gerar Estrat/i });
-    fireEvent.click(botao);
+    fireEvent.click(await screen.findByRole('button', { name: /Gerar Estrat/i }));
 
-    // O mock de useMutation chama onSuccess, que grava a analise.
-    const chamadas = (supabase.from as unknown as (...a: unknown[]) => unknown).call(null, 'negotiation_analyses');
-    void chamadas;
-
-    // "ACME" so aparece se as sugestoes da IA chegaram ao card.
-    expect(await screen.findByText('ACME')).toBeTruthy();
     // 85% e "T\u00e1tico" eram literais: apareciam como se fossem leitura da IA.
+    expect(await screen.findByText(/sem confian/i)).toBeTruthy();
     expect(screen.queryByText(/85% confian/i)).toBeNull();
     expect(screen.queryByText(/T\u00e1tico/)).toBeNull();
-    expect((await screen.findAllByText(/sem confian/i)).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/Reduzir escopo/)).toBeTruthy();
   });
 });
