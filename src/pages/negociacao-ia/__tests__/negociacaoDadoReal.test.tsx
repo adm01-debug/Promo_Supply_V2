@@ -45,7 +45,9 @@ vi.mock('@tanstack/react-query', async (importOriginal) => {
       const chave = String(opcoes.queryKey[0]);
       const consulta = real.useQuery({ ...opcoes, enabled: chave === 'cotacoes-for-negotiation' ? false : (opcoes.enabled ?? true) });
       if (chave === 'solicitacoes-for-negotiation') return { ...consulta, data: [solicitacao] };
-      if (chave === 'cotacoes-for-negotiation') return { ...consulta, data: [] };
+      if (chave === 'cotacoes-for-negotiation') {
+        return { ...consulta, data: [{ id: 'c1', solicitacao_id: 's1', valor_total: 900, prazo_entrega: 5, fornecedor: { razao_social: 'Alfa', nome_fantasia: 'Alfa', avaliacao: null } }] };
+      }
       return consulta;
     },
     useMutation: (opcoes: Record<string, unknown>) => {
@@ -105,7 +107,14 @@ describe('NegociacaoIA - indicadores', () => {
   it("nao inventa confianca nem tipo quando a IA nao devolve os campos", async () => {
     // O mock de useMutation entrega esta analise direto ao onSuccess da tela.
     renderPage();
-    fireEvent.click(await screen.findByRole('button', { name: /Gerar Estrat/i }));
+    // Seleciona a solicitacao: sem ela os controles e o botao ficam desabilitados.
+    await screen.findByText(/Otimiza/);
+    fireEvent.click(screen.getByRole('combobox'));
+    fireEvent.click(await screen.findByRole('option', { name: /Solicitacao/ }));
+
+    const b = await screen.findByRole('button', { name: /Gerar Estrat/i });
+    await waitFor(() => expect((b as HTMLButtonElement).disabled).toBe(false));
+    fireEvent.click(b);
 
     // 85% e "T\u00e1tico" eram literais: apareciam como se fossem leitura da IA.
     expect(await screen.findByText(/sem confian/i)).toBeTruthy();
