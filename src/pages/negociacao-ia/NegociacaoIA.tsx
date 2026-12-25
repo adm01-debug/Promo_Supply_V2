@@ -34,6 +34,7 @@ interface NegotiationAnalysis {
   economia_estimada?: number;
   oportunidade_score?: number;
   contexto_mercado?: string;
+  modelo_ia?: string;
   sugestoes: {
     fornecedor: string;
     estrategia: string;
@@ -132,7 +133,8 @@ const NegociacaoIA = () => {
         analise_texto: result.analise_detalhada || result.resumo,
         sugestoes: result.sugestoes as unknown as Json,
         economia_estimada: result.economia_estimada || 0,
-        modelo_ia: "gemini-2.5-flash",
+        // O modelo gravado e o que a edge devolveu, nao um literal do front.
+        modelo_ia: result.modelo_ia ?? null,
         created_by: user?.id,
       });
       if (insertError) throw insertError;
@@ -341,7 +343,10 @@ const NegociacaoIA = () => {
                             fornecedor: (c as { fornecedor?: { nome_fantasia?: string; razao_social?: string; avaliacao?: number } | null }).fornecedor?.nome_fantasia || (c as { fornecedor?: { razao_social?: string } | null }).fornecedor?.razao_social || "Fornecedor",
                             total: Number(c.valor_total),
                             lead_time: Number(c.prazo_entrega),
-                            rating: (c as { fornecedor?: { avaliacao?: number } | null }).fornecedor?.avaliacao || 4.2
+                            // Sem avaliacao cadastrada o fornecedor nao entra no
+                            // ranking de qualidade -- 4.2 inventado o colocava
+                            // empatado com quem tem nota real.
+                            rating: (c as { fornecedor?: { avaliacao?: number } | null }).fornecedor?.avaliacao ?? null
                           }))} 
                           quantidade={solicitacoes?.find(s => s.id === selectedSolicitacao)?.quantidade || 1} 
                           onSelecionar={handleSelecionarEstrategia}
