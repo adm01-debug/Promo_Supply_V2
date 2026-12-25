@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(painel-executivo): declarar a origem do risco, da regra de portfólio e do impacto (E039/E041/E042) (#1424)",
    "fix(compras): tira dado inventado de busca, OC, resumo em massa e auditoria do pedido (#1425)",
    "fix(negociacao): remove dado inventado na IA, no benchmark e no grafico (#1422)",
    "fix(relatorio-negociacoes): tipar comprador legado em vez de as any (E032) (#1423)",
-   "fix(edge): declara verify_jwt das 4 funcoes que estavam so na omissao (#1420)",
-   "fix(sso): deriva enderecos do SAML e do SCIM do projeto Supabase ativo (#1419)"
+   "fix(edge): declara verify_jwt das 4 funcoes que estavam so na omissao (#1420)"
   ]
  },
  "pr_template": null,

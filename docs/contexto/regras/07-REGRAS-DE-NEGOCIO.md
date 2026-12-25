@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3d05912b78` · branch `main` · 2026-12-25 17:04 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `46b1df1612` · branch `main` · 2026-12-25 17:40 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2520,6 +2520,7 @@ _nenhum item encontrado_
 | `// amostra comparavel devolve `null` em vez de alegar 100%.` | `src/components/compras/PurchaseClimateWidget.tsx` |
 | `Sum must equal 100% for precise calculation.` | `src/components/compras/RankingCotacoes.tsx` |
 | `// Sem entrega no periodo nao existe taxa de pontualidade: o 90% fixo pintava de` | `src/components/compras/RiskHeatMap.tsx` |
+| `<p>Nota geral = 15% financeiro + 25% operacional + 20% qualidade + 20% entrega + 10% concentração (pesos renormalizados).</p>` | `src/components/compras/RiskHeatMap.tsx` |
 | `const operationalRisk = Math.round(Math.max(15, deliveryRisk * 0.8 + qualityRisk * 0.2));` | `src/components/compras/RiskHeatMap.tsx` |
 | `const overallRisk = Math.round((financialRisk * 0.15 + operationalRisk * 0.25 + qualityRisk * 0.2 + deliveryRisk * 0.2 + concentrationRisk * 0.1) / 0.9);` | `src/components/compras/RiskHeatMap.tsx` |
 | `return qualidade * 0.4 + supplier.onTimeRate * 0.35 + preco * 0.25;` | `src/components/compras/SourcingHistoryConsole.tsx` |

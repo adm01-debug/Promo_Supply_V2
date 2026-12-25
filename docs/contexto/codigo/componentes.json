@@ -1552,7 +1552,7 @@
     "RiskHeatMap"
    ],
    "export_default": null,
-   "linhas": 303,
+   "linhas": 318,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
