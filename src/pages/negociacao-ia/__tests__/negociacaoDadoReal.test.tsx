@@ -28,6 +28,43 @@ vi.mock('@/integrations/supabase/client', () => {
   };
 });
 
+vi.mock('@tanstack/react-query', async (importOriginal) => {
+  const real = await importOriginal<typeof import('@tanstack/react-query')>();
+  const solicitacao = { id: 's1', titulo: 'Solicitacao', quantidade: 10 };
+  const analiseGerada = {
+    resumo: 'ok',
+    analise_detalhada: 'ok',
+    oportunidade_score: 50,
+    modelo_ia: 'deepseek-flash',
+    // sem confianca_negociacao e sem tipo_negociacao: a IA nao devolveu
+    sugestoes: [{ fornecedor: 'ACME', estrategia: 'Reduzir escopo', argumentos: ['a'] }],
+  };
+  return {
+    ...real,
+    useQuery: (opcoes: { queryKey: readonly unknown[]; enabled?: boolean }) => {
+      const chave = String(opcoes.queryKey[0]);
+      const consulta = real.useQuery({ ...opcoes, enabled: chave === 'cotacoes-for-negotiation' ? false : (opcoes.enabled ?? true) });
+      if (chave === 'solicitacoes-for-negotiation') return { ...consulta, data: [solicitacao] };
+      if (chave === 'cotacoes-for-negotiation') return { ...consulta, data: [] };
+      return consulta;
+    },
+    useMutation: (opcoes: Record<string, unknown>) => {
+      const real_ = real.useMutation(opcoes as never) as Record<string, unknown>;
+      // analyzeMutation: ao chamar, entrega a analise pronta (sem rede)
+      if (typeof opcoes.mutationFn === 'function') {
+        return {
+          ...real_,
+          mutate: () => {
+            (opcoes.onSuccess as ((d: unknown) => void) | undefined)?.(analiseGerada);
+          },
+          isPending: false,
+        };
+      }
+      return real_;
+    },
+  };
+});
+
 vi.mock('@/features/auth', () => ({ useAuth: () => ({ user: { id: 'u1' }, profile: null, session: null, loading: false }) }));
 vi.mock('@/features/cotacoes', () => ({ useCotacoes: () => ({ cotacoes: [], selectCotacao: vi.fn() }) }));
 
