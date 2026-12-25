@@ -2216,6 +2216,10 @@
       "sha256": "a99e3c043e7fabd8e48376b6ae7278cde5f10b59ca92bdabd0d668759d466c13"
     },
     {
+      "arquivo": "20261225120000_updated_at_nas_tabelas_de_homologacao.sql",
+      "sha256": "c19b830300e6d651e1a82ee5e709a5b854a6cd908208991f2ddad30cd491c06a"
+    },
+    {
       "arquivo": "20261227090000_promo_eventos_01930.sql",
       "sha256": "ddcd05950fc8dbc14ccefc55adc7c62a7c42c2e8f8963dd85a502b2b61997859"
     },
@@ -2286,6 +2290,14 @@
     {
       "arquivo": "20261231191000_eventos_publicar_so_servico.sql",
       "sha256": "caa82b2e28a430f727f13d3dceae727909b550f2c282b1b666069471b36efa94"
+    },
+    {
+      "arquivo": "20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
+      "sha256": "30c75290b0fa70a8684399a3b434287c35a0840dbf3d402e43214a5c11c8b1e9"
+    },
+    {
+      "arquivo": "20270103090000_scan_lenta_le_pss_uma_vez.sql",
+      "sha256": "1172ec822a77498fc3b4255ce536e2e233eb7433db2211d43e7514378297b239"
     }
   ]
 }

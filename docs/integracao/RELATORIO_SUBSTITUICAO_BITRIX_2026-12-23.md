@@ -93,9 +93,38 @@ singu   | compra.emitida                                    | FALSE
 ```
 
 `loggi` e `singu` estao **desativados**. Enquanto estiverem assim,
-`eventos_publicar` registra `sem_destino` e o evento nao e entregue. Reativar
-exige que o receptor (`/functions/v1/eventos-inbox` de cada um) responda - e
-pendencia daqueles repositorios, nao deste.
+`eventos_publicar` registra `sem_destino` e o evento nao e entregue.
+
+> **Correcao de 26/12/2026.** A frase acima dizia que reativar dependia dos
+> repositorios receptores. **Nao depende mais** — os dois ja estao prontos e
+> foram conferidos em producao:
+>
+> | receptor | project ref | `eventos-inbox` | resposta sem assinatura |
+> |---|---|---|---|
+> | `Loggi_Flow_V2` | `jvfhclubfpxrtrrazrgr` | presente | `HTTP 401 {"erro":"sem_assinatura"}` |
+> | `Singu_V2` | `pgxfvjmuubtbowutlide` | presente | `HTTP 401 {"erro":"sem_assinatura"}` |
+>
+> `401 sem_assinatura` e a resposta **correta** de quem esta de pe exigindo HMAC.
+> O contrato e identico ao do Supply: HMAC-SHA256 hex sobre `${x-timestamp}.${corpo}`
+> em `x-webhook-signature: sha256=<hex>`.
+>
+> O que falta e **so credencial**, e ela mora em dois lugares distintos:
+>
+> 1. no **Supply**, a env var que o despachante le — `PROMO_EVENTOS_LOGGI`
+>    **existe**, `PROMO_EVENTOS_SINGU` **nao existe** (conferido em
+>    `GET /v1/projects/lmypcdfsrgfftzhxawao/secrets`);
+> 2. em **cada receptor**, a env var `PROMO_EVENTOS_WEBHOOK_SECRETS` que o
+>    `eventos-inbox` valida (nome diferente do que o Supply envia por destino,
+>    ver `supabase/functions/eventos-inbox/index.ts:24` nos dois repos).
+>
+> Ligar `singu` ou `loggi` sem fechar os dois lados gera `assinatura_invalida`
+> na entrega. Nao e mudanca inocua: vai como migration com prova, nao como
+> `update` avulso.
+>
+> **Atualizacao de 26/12/2026.** `singu` foi **ligado e provado ponta a ponta**
+> (entrega + gravacao no inbox do receptor). O procedimento e o resultado estao na
+> **secao 12**. `loggi` continua `false`: o segredo do lado `Loggi_Flow_V2` nao foi
+> trocado ainda, e liga-lo agora reproduziria o `assinatura_invalida` descrito acima.
 ## 5. O arquivo-modelo do kit foi provado isoladamente
 
 `supabase/promo-tarefas/promo_eventos_modelo.sql` é o que outro sistema copy-pastea
@@ -118,3 +147,129 @@ PostgreSQL 16 descartável e provado de ponta a ponta:
 > `outbox_tipo_chave_idx`), mas ela foi **superada** pela
 > `20261227090000_promo_eventos_01930.sql`, que traz tudo. O arquivo-modelo está
 > correto e é a referência a ser seguida.
+
+## 9. Conferencia em producao do kit (26/12/2026)
+
+O relatorio acima foi escrito a partir do repositorio. Esta secao confere o mesmo
+estado **no banco de producao** (`lmypcdfsrgfftzhxawao`), fechando a lacuna entre
+"esta no codigo" e "esta rodando":
+
+| verificacao | consulta | resultado |
+|---|---|---|
+| tabelas do kit | `pg_tables where tablename ilike 'evento%'` | **6** presentes |
+| funcoes do kit | `pg_proc` no schema `public` com prefixo `evento`/`admin_fila` | **19** presentes |
+| migration do kit aplicada | `supabase_migrations.schema_migrations` | `20261227090000` **aplicada** |
+| colunas/tabelas com `bitrix` no nome | `information_schema` | **0** e **0** |
+| fila viva | `outbox`, `integration_outbox` | ambas **vazias** (nada parado) |
+| recebidos | `evento_inbox` | **3**, todas processadas |
+| saude da fila | `admin_fila_eventos_saude()` | so `sonda.barramento` com 1 nao republicada |
+
+Nomes conferidos na mao (era facil errar): a funcao de saude e
+**`admin_fila_eventos_saude()`**, nao `evento_fila_saude`; a coluna e
+**`republicado_em`**, nao `resolvido_em`. `admin_fila_eventos_saude()` exige admin
+(`42501: So admin ve a fila de eventos`).
+
+**Conclusao.** A substituicao do Bitrix24 no Supply esta **completa em producao**.
+O que resta nao e funcionalidade faltando: e a credencial dos dois destinos
+desligados, descrita na secao 4.
+
+## 10. Dependencia que o mapeamento anterior nao pegou: XBZ via n8n/Bitrix
+
+`DOCS/INTEGRACOES/XBZ.md` (linhas 91, 94 e 95) registra que tres operacoes da API
+da XBZ eram chamadas **em producao pelo n8n do Bitrix**: `ProdutosListar`,
+`PedidoEnviar` e `PedidoCancelar`. Isso e trabalho de negocio real (emitir e
+cancelar pedido de compra) passando por fora do ecossistema — precisava de
+equivalente antes de qualquer desligamento.
+
+Conferido no codigo do Supply: **as tres ja existem aqui**.
+
+| operacao do n8n/Bitrix | equivalente no Supply | evidencia |
+|---|---|---|
+| `PedidoEnviar` | `WebPedidoEnviar` com permissao por portal | `_shared/xbz_client.ts:336`, `xbz-proxy/index.ts:348`, `catalogo-xbz/CatalogoXbz.tsx:37` |
+| `PedidoCancelar` | `xbzCancelarPedido()` — **PUT** (a v5 documentava GET e dava 405) | `_shared/xbz_client.ts:581-583`, `xbz-proxy/index.ts:33,63,84` |
+| `ProdutosListar` | `WebConsultaProdutos` + `WebConsultaPedidos` | `_shared/xbz_client.ts` (operacoes `Web*`) |
+
+O `xbz_client` cobre **10 operacoes** `Web*`: carrinho (inserir/visualizar),
+consulta de pedidos e produtos, exibicao de preco/precos/quantidade, habilitar
+acesso ao portal, ignorar restricoes e enviar pedido — mais o cancelamento.
+`cancelarPedido` tem rate limit proprio (5 req/60 s) por ser irreversivel
+(`xbz-proxy/index.ts:84,291`).
+
+**Conclusao:** nao ha funcionalidade de negocio perdida com a saida do n8n/Bitrix.
+O caminho do Supply e mais seguro (permissao por portal, rate limit, PUT correto).
+
+## 11. O barramento esta vivo — prova de execucao (26/12/2026)
+
+Depois da conferencia de schema, faltava provar que o barramento **executa**. Medido em producao:
+
+| verificacao | resultado |
+|---|---|
+| job do `pg_cron` | `eventos-despachante-1min`, `* * * * *`, **`active = true`** |
+| comandos executados por esse job | **14.014 com `succeeded`** |
+| ultima execucao | **2026-12-25 03:54:00 UTC** (o minuto anterior a medicao) |
+| falhas em toda a historia do job | **1**, em 15/12 |
+| segredo que o job usa | lido do Vault (`decrypted_secrets where name = 'promo_eventos_cron'`) — **existe** |
+| `outbox` | 0 linhas |
+| `outbox_entregas` | 0 linhas |
+| `evento_inbox` | 3 recebidos, **3 processados** |
+
+O `x-cron-secret` do job vem do **Vault**, nao da env var. Por isso a ausencia de
+`promo_eventos_cron_secret` **nao e defeito**: `eventos-despachante/autorizacao.ts`
+documenta dois caminhos e o que esta em uso e o que confere no banco
+(`eventos_despachante_autorizado` -> `promo_eventos_cron`). A env var
+`PROMO_EVENTOS_CRON_SECRET` seria o caminho do Finance (RB-004); o Supply nao precisa dela.
+
+**Nao ha defeito de barramento no Supply.** O que existe e **ausencia de trafego**:
+nenhum evento publicado no momento da medicao, e por isso as filas estao vazias.
+Fila vazia com despachante rodando a cada minuto e o estado saudavel, nao um alerta.
+
+## 12. Destino `singu` LIGADO e provado ponta a ponta (26/12/2026)
+
+A secao 4 deixou `singu = false` porque faltava credencial nos dois lados. Ela foi
+fechada e o caminho inteiro foi exercitado em producao.
+
+**O que impedia.** Nao era codigo: era o par de segredos. O Supply publicava
+`PROMO_EVENTOS_SINGU` apontando para um valor que nao correspondia ao
+`PROMO_EVENTOS_WEBHOOK_SECRETS` do Singu, e a entrega morria em
+`http_401 {"erro":"assinatura_invalida"}`.
+
+> **Armadilha que custou uma rodada.** A Management API do Supabase (`GET
+> /v1/projects/<ref>/secrets`) devolve **sha256** do valor, nunca o valor. Todos os
+> segredos voltam com exatamente 64 caracteres hex. Usar esse texto como segredo
+> gera 401 permanente. O segredo nao se recupera: **gera-se um novo** e publica-se
+> nos dois lados. Foi o que foi feito (`secrets.token_hex(32)`), conferido por hash
+> igual nos dois projetos.
+
+**O que mudou, por projeto**
+
+| lado | projeto | o que |
+|---|---|---|
+| remetente | `lmypcdfsrgfftzhxawao` (Supply) | `PROMO_EVENTOS_SINGU` publicado (HTTP 201) |
+| remetente | `lmypcdfsrgfftzhxawao` | `evento_destinos.ativo = true` para `singu` |
+| receptor | `pgxfvjmuubtbowutlide` (Singu) | `PROMO_EVENTOS_WEBHOOK_SECRETS` trocado pelo valor novo |
+
+**Prova de entrega.** Sonda `compra.emitida` publicada via `eventos_publicar()` e
+despachada pelo caminho real:
+
+| medicao | resultado |
+|---|---|
+| `estoki` | `entregue` na 1a tentativa |
+| `singu` | `entregue` na 4a tentativa (`tentativas = 4`) |
+| inbox do Singu | `compra.emitida` gravado com `ids.champions_pedido_id` preservado |
+| retentativa automatica | o job `eventos-despachante-1min` retentou sozinho, com backoff |
+
+A 4a tentativa e comportamento correto, nao defeito: as 3 primeiras aconteceram
+antes do segredo novo entrar em vigor, e o backoff do despachante as cobriu.
+
+**Limpeza.** A sonda foi removida dos dois bancos (`outbox_restante = 0 no Supply`,
+`restantes = 0 no Singu`). O par de segredos foi registrado apenas no arquivo de
+credenciais do dono, sem valor em repositorio.
+
+**Estado final dos destinos**
+
+| destino | ativo | observacao |
+|---|---|---|
+| `estoki` | true | entregando |
+| `finance` | true | entregando |
+| `singu` | **true** | provado ponta a ponta nesta secao |
+| `loggi` | false | `PROMO_EVENTOS_LOGGI` existe no Supply; falta o par do lado `Loggi_Flow_V2` (`jvfhclubfpxrtrrazrgr`) — mesmo procedimento da secao 12, nao feito |
