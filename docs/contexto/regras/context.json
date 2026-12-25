@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c154133ca2161408fd6a43c016b040c21c07b858",
+  "sha": "0823e90c3393aafd8dd1dc5447bf8b44acf679aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 08:15 UTC",
+  "generated_at": "2026-12-25 08:23 UTC",
   "files_total": 2556,
   "code_files": 2307,
-  "code_lines": 382081,
+  "code_lines": 382128,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "127808d747c8018e",
+ "facts_hash": "511a6cb2e350b938",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -54107,7 +54107,7 @@
   {
    "module": "src/tests",
    "files": 12,
-   "lines": 1517,
+   "lines": 1529,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -54170,7 +54170,7 @@
   {
    "module": "supabase/functions",
    "files": 212,
-   "lines": 36486,
+   "lines": 36521,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -76535,6 +76535,11 @@
     "file": "supabase/functions/spot-api/index.ts",
     "name": "SESSION_TAG",
     "value": "\"spot-api-token\""
+   },
+   {
+    "file": "supabase/functions/spot-api/index.ts",
+    "name": "MIN_SPOT_INTERVAL_MS",
+    "value": "3000"
    },
    {
     "file": "supabase/functions/spot-api/index.ts",
@@ -111017,6 +111022,10 @@
    {
     "file": "src/tests/spot/spotApi.test.ts",
     "name": "troca a sessao logo na primeira recusa do token"
+   },
+   {
+    "file": "src/tests/spot/spotApi.test.ts",
+    "name": "espaca autenticacao e chamadas para a SPOT nao derrubar a sessao"
    },
    {
     "file": "src/tests/spot/spotApi.test.ts",
@@ -183346,7 +183355,7 @@
   },
   "src/tests/spot/spotApi.test.ts": {
    "path": "src/tests/spot/spotApi.test.ts",
-   "lines": 400,
+   "lines": 412,
    "is_test": true,
    "errors": [
     "nao achei ",
@@ -183356,6 +183365,10 @@
     {
      "name": "REAUTH_PER_CALL",
      "value": "1"
+    },
+    {
+     "name": "MIN_SPOT_INTERVAL_MS",
+     "value": "3000"
     }
    ],
    "rule_comments": [
@@ -183394,6 +183407,7 @@
     "nao usa ALL: a API responde lista vazia sem erro",
     "nao pre-valida a sessao com ValidateSession a cada ciclo",
     "troca a sessao logo na primeira recusa do token",
+    "espaca autenticacao e chamadas para a SPOT nao derrubar a sessao",
     "invalida o token recusado antes de pedir outro",
     "sem Token novo da SPOT, segue com a sessao em cache",
     "le a data no formato dia/mes/ano da SPOT",
@@ -190492,7 +190506,7 @@
   },
   "supabase/functions/spot-api/index.ts": {
    "path": "supabase/functions/spot-api/index.ts",
-   "lines": 637,
+   "lines": 672,
    "tables": [
     {
      "table": "tenants",
@@ -190597,6 +190611,10 @@
     {
      "name": "SESSION_TAG",
      "value": "\"spot-api-token\""
+    },
+    {
+     "name": "MIN_SPOT_INTERVAL_MS",
+     "value": "3000"
     },
     {
      "name": "REAUTH_PER_CALL",
@@ -195789,10 +195807,20 @@
   }
  },
  "git": {
-  "sha": "c154133ca2161408fd6a43c016b040c21c07b858",
+  "sha": "0823e90c3393aafd8dd1dc5447bf8b44acf679aa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "0823e90",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(spot): espacar chamadas para a SPOT nao derrubar a sessao no meio do ciclo (#1406)",
+    "files": [
+     "src/tests/spot/spotApi.test.ts",
+     "supabase/functions/spot-api/index.ts"
+    ]
+   },
    {
     "sha": "c154133",
     "date": "2026-12-25",
@@ -196124,15 +196152,6 @@
      "src/pages/aprovacoes/aprovacoesData.ts",
      "src/pages/fornecedores/Fornecedores.tsx"
     ]
-   },
-   {
-    "sha": "75c2446",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(pendencias): prova byte a byte que refs locais pr/* e origin-arquivo/* nao tem trabalho perdido (#1368)",
-    "files": [
-     "docs/pendencias/varredura-refs-locais-2026-12-23.md"
-    ]
    }
   ],
   "hot_files": [
@@ -196163,6 +196182,14 @@
    [
     "docs/ci/README.md",
     2
+   ],
+   [
+    "src/tests/spot/spotApi.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/spot-api/index.ts",
+    1
    ],
    [
     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
@@ -196206,14 +196233,6 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/etapas/onda-7-funcoes-novas.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/onda-8-docs-acessibilidade-limpeza.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
     1
    ]
   ]

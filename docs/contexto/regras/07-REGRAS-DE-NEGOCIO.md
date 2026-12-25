@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `c154133ca2` · branch `main` · 2026-12-25 08:15 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0823e90c33` · branch `main` · 2026-12-25 08:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2877,7 +2877,7 @@ _nenhum item encontrado_
 | `JOB_CRON` | `"sincronizar-fornecedores-singu"` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `PAGINA_SINGU` | `500` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `CONCORRENCIA_SINGU` | `2` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
-| … +25 linhas — lista completa em `context.json` | | |
+| … +26 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3657,7 +3657,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6531 testes em 585 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6532 testes em 585 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3666,8 +3666,8 @@ _nenhum item encontrado_
 | `src/components/accessibility/__tests__/accessibilityHelpers.test.ts` | 66 | defaultSettings · has fontSize of 100 · has lineSpacing of 1.5 · has letterSpacing of 0 … |
 | `src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts` | 62 | getTipoLabel · maps %s → %s · returns the raw value for unknown tipo · buildWhatsAppMessage … |
 | `src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts` | 62 | mapDbStatusToLegacy · maps %s → %s · mapLegacyStatusToDb · maps %s → %s … |
+| `src/tests/spot/spotApi.test.ts` | 62 | parseSpotDecimal · converte vírgula decimal (HandlingCosts  · aceita número e string com espaços · devolve null para vazio ou inválido … |
 | `src/features/layout/components/search/__tests__/searchConfig.test.ts` | 61 | fuseOptions · isCaseSensitive is false · includeScore and includeMatches are true · threshold is 0.4 … |
-| `src/tests/spot/spotApi.test.ts` | 61 | parseSpotDecimal · converte vírgula decimal (HandlingCosts  · aceita número e string com espaços · devolve null para vazio ou inválido … |
 | `src/lib/__tests__/dbMapping.test.ts` | 59 | dbMapping · nullToUndefined · converts null to undefined · passes through undefined … |
 | `src/stores/__tests__/undoStore.test.ts` | 58 | undoStore · initial state · starts with empty stacks · has maxActions = 10 … |
 | `supabase/functions/receive-os-sync/mapping.test.ts` | 56 | tipo material e status pendente: unicos valores aceitos pelo schema vivo · external_ref = os_id: chave de idempotencia da origem · numero e tenant vem do chamador, nao do payload · titulo cita a OS e o produto … |

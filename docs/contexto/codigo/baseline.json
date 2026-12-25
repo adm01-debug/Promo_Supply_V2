@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c154133ca2161408fd6a43c016b040c21c07b858",
+  "commit": "0823e90c3393aafd8dd1dc5447bf8b44acf679aa",
   "branch": "main",
-  "data_commit": "2026-12-25T04:38:34-03:00",
+  "data_commit": "2026-12-25T05:21:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "0823e90",
+    "data": "2026-12-25",
+    "assunto": "fix(spot): espacar chamadas para a SPOT nao derrubar a sessao no meio do ciclo (#1406)"
+   },
    {
     "sha": "c154133",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "d04e529",
     "data": "2026-12-24",
     "assunto": "security(db): fecha TRUNCATE sem RLS, pg_net exposto e auditoria adulteravel (#1378)"
-   },
-   {
-    "sha": "1b2b06c",
-    "data": "2026-12-24",
-    "assunto": "docs(estado): corrige 'SEM CHAMADOR' em 6 edges que tem chamador real (#1375)"
    }
   ],
-  "arquivos_mudados_7d": 469,
+  "arquivos_mudados_7d": 467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -270,11 +270,19 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/tests/spot/spotApi.test.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/eventos-inbox/index.ts",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/spot-api/index.ts",
     "mudancas": 7
    },
    {
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/tests/spot/spotApi.test.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2555,
   "arquivos_codigo": 1524,
-  "linhas_codigo": 282606,
+  "linhas_codigo": 282653,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -492,7 +492,7 @@
   },
   "src/tests": {
    "arquivos": 12,
-   "linhas": 1517
+   "linhas": 1529
   },
   "src/types": {
    "arquivos": 3,
@@ -500,7 +500,7 @@
   },
   "supabase/functions": {
    "arquivos": 212,
-   "linhas": 36486
+   "linhas": 36521
   },
   "tailwind.config.ts": {
    "arquivos": 1,
