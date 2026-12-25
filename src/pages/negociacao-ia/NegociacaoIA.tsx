@@ -489,14 +489,18 @@ const NegociacaoIA = () => {
                                 <div className="space-y-1">
                                   <h4 className="font-black text-sm tracking-tight text-white uppercase">{s.fornecedor}</h4>
                                   <div className="flex items-center gap-2">
-                                    <div className="flex items-center gap-1">
-                                      <div className="h-1 w-12 bg-muted rounded-full overflow-hidden">
-                                        <div className="h-full bg-primary" style={{ width: `${s.confianca_negociacao || 85}%` }} />
+                                    {typeof s.confianca_negociacao === "number" ? (
+                                      <div className="flex items-center gap-1">
+                                        <div className="h-1 w-12 bg-muted rounded-full overflow-hidden">
+                                          <div className="h-full bg-primary" style={{ width: `${Math.max(0, Math.min(100, s.confianca_negociacao))}%` }} />
+                                        </div>
+                                        <span className="text-[9px] font-black text-zinc-500 uppercase tracking-tighter">{s.confianca_negociacao}% confiança</span>
                                       </div>
-                                      <span className="text-[9px] font-black text-zinc-500 uppercase tracking-tighter">{(s.confianca_negociacao || 85)}% confiança</span>
-                                    </div>
+                                    ) : (
+                                      <span className="text-[9px] font-black text-zinc-600 uppercase tracking-tighter" title="A IA não devolveu confiança para esta sugestão">Confiança não informada</span>
+                                    )}
                                     <span className="text-zinc-700">•</span>
-                                    <span className="text-[9px] font-black text-primary uppercase tracking-widest">{s.tipo_negociacao || 'Tático'}</span>
+                                    <span className="text-[9px] font-black text-primary uppercase tracking-widest">{s.tipo_negociacao || s.estrategia || 'Sem classificação'}</span>
                                   </div>
                                 </div>
                                 {s.risco && (
