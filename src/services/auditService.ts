@@ -77,6 +77,7 @@ class AuditService {
     limit?: number;
     offset?: number;
     entity_type?: AuditEntityType;
+    entity_id?: string;
     action_type?: AuditActionType;
     start_date?: Date;
     end_date?: Date;
@@ -89,6 +90,9 @@ class AuditService {
         .order('created_at', { ascending: false });
 
       if (options?.entity_type) query = query.eq('entity_type', options.entity_type);
+      // Trilha de UMA entidade (aba de auditoria do pedido): sem este filtro a
+      // tela teria que baixar o log inteiro do grupo para achar o pedido.
+      if (options?.entity_id) query = query.eq('entity_id', options.entity_id);
       if (options?.action_type) query = query.eq('action_type', options.action_type);
       if (options?.start_date) query = query.gte('created_at', options.start_date.toISOString());
       if (options?.end_date) query = query.lte('created_at', options.end_date.toISOString());
