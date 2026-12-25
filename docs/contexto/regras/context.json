@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "dcea2a0811a497369eb20ee354c892d961c27e5a",
+  "sha": "53f124f0b17e891a4f08291eb4446af359e9bdaa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 02:10 UTC",
+  "generated_at": "2026-12-25 05:01 UTC",
   "files_total": 2540,
   "code_files": 2305,
-  "code_lines": 381662,
+  "code_lines": 381672,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "9f27a36e02194cc8",
+ "facts_hash": "c42320029ef917e5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -54151,7 +54151,7 @@
   {
    "module": "supabase/functions",
    "files": 212,
-   "lines": 36476,
+   "lines": 36486,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -58311,6 +58311,9 @@
    ],
    "eventos_reservar_lote": [
     "supabase/functions/_shared/promo-tarefas/eventos.ts"
+   ],
+   "eventos_segredo_destino": [
+    "supabase/functions/eventos-despachante/index.ts"
    ],
    "find_approval_rule": [
     "src/hooks/useApprovalRules.ts",
@@ -187979,9 +187982,10 @@
   },
   "supabase/functions/eventos-despachante/index.ts": {
    "path": "supabase/functions/eventos-despachante/index.ts",
-   "lines": 96,
+   "lines": 106,
    "rpc": [
-    "eventos_despachante_autorizado"
+    "eventos_despachante_autorizado",
+    "eventos_segredo_destino"
    ],
    "env": [
     "PROMO_EVENTOS_CRON_SECRET",
@@ -195741,10 +195745,20 @@
   }
  },
  "git": {
-  "sha": "dcea2a0811a497369eb20ee354c892d961c27e5a",
+  "sha": "53f124f0b17e891a4f08291eb4446af359e9bdaa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "53f124f",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(eventos): despachante lê o segredo no Vault e confere a substituição do Bitrix em produção (#1399)",
+    "files": [
+     "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
+     "supabase/functions/eventos-despachante/index.ts"
+    ]
+   },
    {
     "sha": "dcea2a0",
     "date": "2026-12-24",
@@ -196078,24 +196092,12 @@
      "docs/agentes/github-ci.md",
      "docs/ci/README.md"
     ]
-   },
-   {
-    "sha": "488f379",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(db): impedir mais de uma cotacao vencedora por solicitacao (#1363)",
-    "files": [
-     "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
-     "src/features/cotacoes/hooks/useCotacoes.ts",
-     "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
-     "supabase/migrations/ledger.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    13
+    12
    ],
    [
     "scripts/automation.config.json",
@@ -196104,6 +196106,10 @@
    [
     "docs/ci/README.md",
     3
+   ],
+   [
+    "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
+    2
    ],
    [
     "src/hooks/useHomologacaoFornecedor.ts",
@@ -196124,6 +196130,10 @@
    [
     ".github/workflows/guards.yml",
     2
+   ],
+   [
+    "supabase/functions/eventos-despachante/index.ts",
+    1
    ],
    [
     "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
@@ -196163,14 +196173,6 @@
    ],
    [
     "docs/auditoria/TAGS_ARQUIVO_AUDITORIA_261224.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261231165000_destrava_tipo_de_retorno_dos_alerts.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
     1
    ]
   ]

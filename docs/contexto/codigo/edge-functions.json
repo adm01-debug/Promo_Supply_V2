@@ -673,14 +673,15 @@
    "nome": "eventos-despachante",
    "entrada": "supabase/functions/eventos-despachante/index.ts",
    "arquivos": 2,
-   "linhas": 169,
+   "linhas": 179,
    "verify_jwt": false,
    "metodos": [
     "POST"
    ],
    "tabelas": [],
    "rpcs": [
-    "eventos_despachante_autorizado"
+    "eventos_despachante_autorizado",
+    "eventos_segredo_destino"
    ],
    "env": [
     "PROMO_EVENTOS_CRON_SECRET",

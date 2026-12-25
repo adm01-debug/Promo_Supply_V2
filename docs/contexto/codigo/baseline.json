@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dcea2a0811a497369eb20ee354c892d961c27e5a",
+  "commit": "53f124f0b17e891a4f08291eb4446af359e9bdaa",
   "branch": "main",
-  "data_commit": "2026-12-24T22:59:38-03:00",
+  "data_commit": "2026-12-25T01:54:09-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "53f124f",
+    "data": "2026-12-25",
+    "assunto": "fix(eventos): despachante lê o segredo no Vault e confere a substituição do Bitrix em produção (#1399)"
+   },
    {
     "sha": "dcea2a0",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "1b1b6ba",
     "data": "2026-12-23",
     "assunto": "security(app): remover unsafe-eval do CSP e validar return_url do punchout (#1355)"
-   },
-   {
-    "sha": "eb2d536",
-    "data": "2026-12-23",
-    "assunto": "fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)"
    }
   ],
-  "arquivos_mudados_7d": 453,
+  "arquivos_mudados_7d": 451,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2539,
   "arquivos_codigo": 1524,
-  "linhas_codigo": 282533,
+  "linhas_codigo": 282543,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -500,7 +500,7 @@
   },
   "supabase/functions": {
    "arquivos": 212,
-   "linhas": 36476
+   "linhas": 36486
   },
   "tailwind.config.ts": {
    "arquivos": 1,

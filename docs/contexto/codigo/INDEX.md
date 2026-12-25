@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dcea2a0811a497369eb20ee354c892d961c27e5a` (2026-12-24T22:59:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `53f124f0b17e891a4f08291eb4446af359e9bdaa` (2026-12-25T01:54:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2539 |
 | arquivos_codigo | 1524 |
-| linhas_codigo | 282533 |
+| linhas_codigo | 282543 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `53f124f` fix(eventos): despachante lê o segredo no Vault e confere a substituição do Bitrix em produção (#1399)
 - 2026-12-24 `dcea2a0` chore(db): registrar edge_sync_check_respostas no baseline SECURITY DEFINER (#1397)
 - 2026-12-24 `814033e` docs(auditoria): prova byte a byte de que as 1.176 branches remotas nao tem trabalho perdido (#1395)
 - 2026-12-24 `7c9591c` docs(auditoria): bundle e manifesto das 441 tags arquivo/* (#1390)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `c41bee6` fix(db): edge_sync_check_respostas grava em alert_type (#1376)
 - 2026-12-24 `b689067` fix(qualificacao): validade do provisorio conta dias de calendario, nao milissegundos (#1384)
 - 2026-12-24 `6474faf` chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)
-- 2026-12-24 `d6d5e14` feat(compras): checklist de homologacao de fornecedor (RB-020 do Bitrix) (#1379)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
