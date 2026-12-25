@@ -8,7 +8,7 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (230)",
+   "src/components (229)",
    "src/pages (113)",
    "src/features (33)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (379)"
+  ".tsx (378)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "chore(diag): resgata os 4 scripts de diagnostico que so existiam nas branches resgate (#1413)",
-   "chore(db): pausa rotinas de expurgo (#1421)",
-   "docs(bitrix): registrar a prova de entrega nos 4 destinos do barramento (#1409)",
-   "fix(spot): espacar chamadas para a SPOT nao derrubar a sessao no meio do ciclo (#1406)",
-   "docs: plano de execução em 200 etapas a partir das auditorias Planejado × Implementado (#1405)"
+   "fix(negociacao): remove dado inventado na IA, no benchmark e no grafico (#1422)",
+   "fix(relatorio-negociacoes): tipar comprador legado em vez de as any (E032) (#1423)",
+   "fix(edge): declara verify_jwt das 4 funcoes que estavam so na omissao (#1420)",
+   "fix(sso): deriva enderecos do SAML e do SCIM do projeto Supabase ativo (#1419)",
+   "chore(security): remove o HOC withPermission, que nenhuma tela usa (E024) (#1418)"
   ]
  },
  "pr_template": null,

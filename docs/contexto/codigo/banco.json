@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 575,
+ "migrations": 576,
  "seeds": [],
  "avisos": [
   "100 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -11074,6 +11074,11 @@
     {
      "nome": "idx_fornecedores_email_lower",
      "colunas": "lower(email",
+     "unico": false
+    },
+    {
+     "nome": "idx_fornecedores_org_razao",
+     "colunas": "organization_id, razao_social",
      "unico": false
     },
     {

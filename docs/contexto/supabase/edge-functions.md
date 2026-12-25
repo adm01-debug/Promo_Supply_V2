@@ -6,7 +6,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 |---|---|---|---|---|---|
 | admin-usuarios | admin-usuarios | ACTIVE | 32 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/admin-usuarios/index.ts |
 | ai-demand-prediction | ai-demand-prediction | ACTIVE | 87 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-demand-prediction/index.ts |
-| ai-negotiation | ai-negotiation | ACTIVE | 88 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-negotiation/index.ts |
+| ai-negotiation | ai-negotiation | ACTIVE | 89 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-negotiation/index.ts |
 | ai-supplier-risk | ai-supplier-risk | ACTIVE | 73 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-supplier-risk/index.ts |
 | ai-supplier-suggestion | ai-supplier-suggestion | ACTIVE | 88 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-supplier-suggestion/index.ts |
 | alert-dispatcher | alert-dispatcher | ACTIVE | 74 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/alert-dispatcher/index.ts |
@@ -29,13 +29,13 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | maintain-partitions | maintain-partitions | ACTIVE | 72 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/maintain-partitions/index.ts |
 | migrate-storage-paths | migrate-storage-paths | ACTIVE | 65 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/migrate-storage-paths/index.ts |
 | process-invoice-idp | process-invoice-idp | ACTIVE | 73 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-invoice-idp/index.ts |
-| process-outbox | process-outbox | ACTIVE | 66 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-outbox/index.ts |
+| process-outbox | process-outbox | ACTIVE | 67 | sim | file:///app/supabase/functions/process-outbox/index.ts |
 | process-solicitacao-neural | process-solicitacao-neural | ACTIVE | 76 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-solicitacao-neural/index.ts |
 | punchout-encrypt | punchout-encrypt | ACTIVE | 65 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-encrypt/index.ts |
 | punchout-receive | punchout-receive | ACTIVE | 147 | não | file:///app/supabase/functions/punchout-receive/index.ts |
 | punchout-setup | punchout-setup | ACTIVE | 66 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-setup/index.ts |
 | receive-os-sync | receive-os-sync | ACTIVE | 127 | não | file:///app/supabase/functions/receive-os-sync/index.ts |
-| run-audit | run-audit | ACTIVE | 71 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts |
+| run-audit | run-audit | ACTIVE | 72 | sim | file:///app/supabase/functions/run-audit/index.ts |
 | scim-v2 | scim-v2 | ACTIVE | 150 | não | file:///app/supabase/functions/scim-v2/index.ts |
 | security-event | security-event | ACTIVE | 33 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/security-event/index.ts |
 | send-push-notification | send-push-notification | ACTIVE | 86 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/send-push-notification/index.ts |
@@ -43,10 +43,10 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | sincronizar-produtos-gifts | sincronizar-produtos-gifts | ACTIVE | 75 | não | file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts |
 | spot-api | spot-api | ACTIVE | 151 | não | file:///app/supabase/functions/spot-api/index.ts |
 | spot-proxy | spot-proxy | ACTIVE | 71 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-proxy/index.ts |
-| system-simulation | system-simulation | ACTIVE | 84 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts |
+| system-simulation | system-simulation | ACTIVE | 85 | sim | file:///app/supabase/functions/system-simulation/index.ts |
 | tarefas-api | tarefas-api | ACTIVE | 16 | não | file:///app/supabase/functions/tarefas-api/index.ts |
 | tarefas-inbox | tarefas-inbox | ACTIVE | 17 | não | file:///app/supabase/functions/tarefas-inbox/index.ts |
-| telemetry | telemetry | ACTIVE | 85 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/telemetry/index.ts |
+| telemetry | telemetry | ACTIVE | 86 | sim | file:///app/supabase/functions/telemetry/index.ts |
 | webauthn-authenticate | webauthn-authenticate | ACTIVE | 142 | não | file:///app/supabase/functions/webauthn-authenticate/index.ts |
 | webauthn-register | webauthn-register | ACTIVE | 66 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-register/index.ts |
 | weekly-report | weekly-report | ACTIVE | 74 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/weekly-report/index.ts |

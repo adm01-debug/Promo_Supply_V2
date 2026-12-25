@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e70c3b0a5e` · branch `main` · 2026-12-25 15:13 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `18c1d5b050` · branch `main` · 2026-12-25 16:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2808,6 +2808,7 @@ _nenhum item encontrado_
 | `BAN_DURATION_ATIVO` | `"none"` | `supabase/functions/admin-usuarios/acoes.ts` |
 | `POR_PAGINA` | `1000` | `supabase/functions/admin-usuarios/index.ts` |
 | `MAX_PAGINAS` | `10` | `supabase/functions/admin-usuarios/index.ts` |
+| `MODELO_AI_GATEWAY` | `"deepseek-flash"` | `supabase/functions/ai-negotiation/index.ts` |
 | `MAX_DELIVERY_ATTEMPTS` | `5` | `supabase/functions/alert-dispatcher/dispatchStatus.ts` |
 | `MAX_UNCONFIGURED_ATTEMPTS` | `30` | `supabase/functions/alert-dispatcher/dispatchStatus.ts` |
 | `DEAD_LETTER_ALERT_TYPE` | `"alert_dispatch_dead_letter"` | `supabase/functions/alert-dispatcher/dispatchStatus.ts` |
@@ -2876,8 +2877,7 @@ _nenhum item encontrado_
 | `BAN_DURATION_DESATIVADO` | `"876000h"` | `supabase/functions/scim-v2/active.ts` |
 | `JOB_CRON` | `"sincronizar-fornecedores-singu"` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
 | `PAGINA_SINGU` | `500` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
-| `CONCORRENCIA_SINGU` | `2` | `supabase/functions/sincronizar-cadastros-singu/index.ts` |
-| … +26 linhas — lista completa em `context.json` | | |
+| … +27 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3657,7 +3657,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6532 testes em 585 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6533 testes em 585 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4048,6 +4048,7 @@ _nenhum item encontrado_
 | Falha de leitura nao pode aparecer como "nenhum anexo": a tela | `src/components/compras/SolicitacaoAnexos.tsx` |
 | `approval_history` nao pode aparecer como "nenhum fluxo iniciado" -- a tela | `src/components/compras/SolicitacaoCard.tsx` |
 | swipe passa a existir somente quando ha handler de verdade por tras dela. | `src/components/compras/SolicitacaoCard.tsx` |
+| primeiro da lista, apresentado como "Risco Minimo" sem nenhuma base. | `src/components/compras/StrategicQuoteTable.tsx` |
 | desligar uma por engano muda numero que o negocio olha. | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | aparecia sempre vazio. As cotações reais da solicitaçao trazem preço, prazo | `src/components/compras/SupplierEcosystemSection.tsx` |
 | X = pedidos entregues no prazo / pedidos entregues que tinham data de previsao E data de | `src/components/compras/SupplierIntelligenceConsole.tsx` |
@@ -4107,7 +4108,6 @@ _nenhum item encontrado_
 | Fix MFA: erro de leitura nao pode virar "Inativo". Com o portao do login | `src/components/security/MFASettings.tsx` |
 | Admin bypasses all permission checks | `src/components/security/PermissionGate.tsx` |
 | Check single permission | `src/components/security/PermissionGate.tsx` |
-| HOC for wrapping components with permission check | `src/components/security/PermissionGate.tsx` |
 | Dias inteiros até o vencimento; negativo quando já passou. */ | `src/components/security/secretRotation.ts` |
 | segredo entra sem prazo e a funcao de aviso nunca o alcanca. | `src/components/security/secretRotation.ts` |
 | * Funcao pura que decide QUEM aprova uma solicitacao e, quando a regra manda subir | `src/features/aprovacoes/alcadaSolicitacao.ts` |

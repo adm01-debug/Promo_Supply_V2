@@ -4,8 +4,8 @@
  "stack": {
   "linguagens": [
    "TypeScript (1433)",
-   "SQL (788)",
-   "Markdown (140)",
+   "SQL (789)",
+   "Markdown (159)",
    "JavaScript (88)",
    "Shell (29)",
    "JSON (28)",
@@ -823,12 +823,12 @@
  ],
  "docs_em_subpastas": [
   {
-   "pasta": "docs/pendencias",
-   "arquivos_md": 19
+   "pasta": "docs/plano-execucao-2026-12-25",
+   "arquivos_md": 29
   },
   {
-   "pasta": "docs/plano-execucao-2026-12-25",
-   "arquivos_md": 12
+   "pasta": "docs/pendencias",
+   "arquivos_md": 19
   },
   {
    "pasta": "docs/agentes",
@@ -844,7 +844,7 @@
   },
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 4
+   "arquivos_md": 5
   },
   {
    "pasta": "docs/auditoria-design",
@@ -859,11 +859,11 @@
    "arquivos_md": 2
   },
   {
-   "pasta": "docs/ci",
-   "arquivos_md": 1
+   "pasta": "docs/integracao",
+   "arquivos_md": 2
   },
   {
-   "pasta": "docs/integracao",
+   "pasta": "docs/ci",
    "arquivos_md": 1
   },
   {
@@ -1077,10 +1077,6 @@
    },
    {
     "host": "hub-harmony-unite.lovable.app",
-    "arquivos": 1
-   },
-   {
-    "host": "lmypcdfsrgfftzhxawao.supabase.co",
     "arquivos": 1
    },
    {

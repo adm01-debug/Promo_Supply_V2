@@ -479,7 +479,7 @@
    "modulo": "components/compras",
    "arquivos": 122,
    "testes": 84,
-   "linhas": 31548,
+   "linhas": 31559,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -1662,11 +1662,11 @@
    "modulo": "components/security",
    "arquivos": 19,
    "testes": 9,
-   "linhas": 4294,
+   "linhas": 4276,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 17,
+   "componentes": 16,
    "hooks_locais": [
     "useAccountLockouts",
     "useAuth",
@@ -4164,7 +4164,7 @@
    "modulo": "pages/admin",
    "arquivos": 39,
    "testes": 32,
-   "linhas": 11650,
+   "linhas": 11655,
    "itens_menu": [
     "Câmbio",
     "Dep. Health",
@@ -6334,7 +6334,7 @@
    "modulo": "pages/negociacao-ia",
    "arquivos": 1,
    "testes": 2,
-   "linhas": 716,
+   "linhas": 725,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -2,11 +2,56 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e70c3b0a5e861f4e07536461f75abde095b18d80",
+  "commit": "18c1d5b050827ced1620983474e9fbf56abd473a",
   "branch": "main",
-  "data_commit": "2026-12-25T11:40:17-03:00",
+  "data_commit": "2026-12-25T11:43:12-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "18c1d5b",
+    "data": "2026-12-25",
+    "assunto": "fix(negociacao): remove dado inventado na IA, no benchmark e no grafico (#1422)"
+   },
+   {
+    "sha": "f42a1ac",
+    "data": "2026-12-25",
+    "assunto": "fix(relatorio-negociacoes): tipar comprador legado em vez de as any (E032) (#1423)"
+   },
+   {
+    "sha": "8398be1",
+    "data": "2026-12-25",
+    "assunto": "fix(edge): declara verify_jwt das 4 funcoes que estavam so na omissao (#1420)"
+   },
+   {
+    "sha": "9e0c11a",
+    "data": "2026-12-25",
+    "assunto": "fix(sso): deriva enderecos do SAML e do SCIM do projeto Supabase ativo (#1419)"
+   },
+   {
+    "sha": "0381c38",
+    "data": "2026-12-25",
+    "assunto": "chore(security): remove o HOC withPermission, que nenhuma tela usa (E024) (#1418)"
+   },
+   {
+    "sha": "19f08a1",
+    "data": "2026-12-25",
+    "assunto": "chore(plano): abre a execucao do plano de 200 etapas com E001 a E004 (#1417)"
+   },
+   {
+    "sha": "0b185ba",
+    "data": "2026-12-25",
+    "assunto": "docs(auditoria): prova de que o Supply nao depende do Bitrix e veredito das 27 branches (#1416)"
+   },
+   {
+    "sha": "c41f2f4",
+    "data": "2026-12-25",
+    "assunto": "perf(db): indice para a listagem de fornecedores por organizacao (#1415)"
+   },
+   {
+    "sha": "acbd32d",
+    "data": "2026-12-25",
+    "assunto": "chore(auditoria): manifesto das tags passa a cobrir as 466 refs (#1414)"
+   },
    {
     "sha": "e70c3b0",
     "data": "2026-12-25",
@@ -86,58 +131,13 @@
     "sha": "143d125",
     "data": "2026-12-24",
     "assunto": "chore(eventos): publicar no barramento fica so com o papel de servico (#1391)"
-   },
-   {
-    "sha": "2de24f7",
-    "data": "2026-12-24",
-    "assunto": "fix(compras): upsert do checklist compila com o types.ts gerado do banco (#1388)"
-   },
-   {
-    "sha": "7a0b532",
-    "data": "2026-12-24",
-    "assunto": "fix(coleta): autorizacao de coleta aceita o retorno em text do publicar (#1389)"
-   },
-   {
-    "sha": "806b40e",
-    "data": "2026-12-24",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1374)"
-   },
-   {
-    "sha": "9ede6e4",
-    "data": "2026-12-24",
-    "assunto": "docs(auditoria): veredito das 441 tags arquivo/ — nenhum trabalho perdido (#1385)"
-   },
-   {
-    "sha": "3538dde",
-    "data": "2026-12-24",
-    "assunto": "fix(db): destrava a migration 20261231170000, que nao aplica em producao (#1383)"
-   },
-   {
-    "sha": "532e5ff",
-    "data": "2026-12-24",
-    "assunto": "fix(db): constraints de sanidade em pedido_itens e fechamento dos buckets (#1377)"
-   },
-   {
-    "sha": "c41bee6",
-    "data": "2026-12-24",
-    "assunto": "fix(db): edge_sync_check_respostas grava em alert_type (#1376)"
-   },
-   {
-    "sha": "b689067",
-    "data": "2026-12-24",
-    "assunto": "fix(qualificacao): validade do provisorio conta dias de calendario, nao milissegundos (#1384)"
-   },
-   {
-    "sha": "6474faf",
-    "data": "2026-12-24",
-    "assunto": "chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)"
    }
   ],
-  "arquivos_mudados_7d": 471,
+  "arquivos_mudados_7d": 499,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 281
+    "mudancas": 280
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 82
+    "mudancas": 81
    },
    {
     "pasta": "supabase/tests/sql",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/components/security",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "pasta": "src/pages/cotacao",
@@ -188,11 +188,11 @@
     "mudancas": 33
    },
    {
-    "pasta": "src/pages/recebimento",
-    "mudancas": 27
+    "pasta": "supabase/migrations/ledger.json",
+    "mudancas": 28
    },
    {
-    "pasta": "supabase/migrations/ledger.json",
+    "pasta": "src/pages/recebimento",
     "mudancas": 27
    }
   ],
@@ -203,23 +203,11 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 27
+    "mudancas": 28
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "bun.lock",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "package-lock.json",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "package.json",
-    "mudancas": 14
+    "mudancas": 17
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -230,7 +218,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
+    "arquivo": "package-lock.json",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "bun.lock",
     "mudancas": 10
    },
    {
@@ -238,8 +230,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "arquivo": "package.json",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
+    "mudancas": 9
    },
    {
     "arquivo": "docs/pendencias/edge-singu-cron-nao-gravou.md",
@@ -254,11 +250,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "deploy_edge_functions_promo_supply.sh",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "eslint.config.js",
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 7
    },
    {
@@ -296,12 +288,20 @@
    {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "supabase/functions/sincronizar-produtos-gifts/index.ts",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 273
+    "commits": 278
    },
    {
     "autor": "github-actions[bot]",
@@ -309,29 +309,29 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 11
+    "commits": 6
    }
   ]
  },
  "contagens": {
-  "arquivos_total": 2562,
+  "arquivos_total": 2582,
   "arquivos_codigo": 1524,
-  "linhas_codigo": 282653,
+  "linhas_codigo": 282750,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 52,
   "modulos": 94,
-  "componentes": 379,
+  "componentes": 378,
   "hooks": 116,
   "edge_functions": 50,
   "tabelas": 183,
-  "migrations": 575,
+  "migrations": 576,
   "cron_jobs": 98,
   "testes": 710,
   "workflows": 21,
   "scripts": 61,
-  "docs_md": 140
+  "docs_md": 159
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -440,7 +440,7 @@
   },
   "src/components": {
    "arquivos": 394,
-   "linhas": 68311
+   "linhas": 68304
   },
   "src/features": {
    "arquivos": 131,
@@ -468,7 +468,7 @@
   },
   "src/pages": {
    "arquivos": 353,
-   "linhas": 69838
+   "linhas": 69928
   },
   "src/routes": {
    "arquivos": 2,
@@ -500,7 +500,7 @@
   },
   "supabase/functions": {
    "arquivos": 212,
-   "linhas": 36521
+   "linhas": 36535
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -666,7 +666,7 @@
   }
  ],
  "qualidade": {
-  "any": 257,
+  "any": 256,
   "console_log": 113,
   "ts_ignore": 0,
   "eslint_disable": 1,

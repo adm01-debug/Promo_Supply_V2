@@ -4,9 +4,9 @@
 |---|---|
 | nome | process-outbox |
 | status | ACTIVE |
-| versão | 66 |
-| verify_jwt | não |
-| entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-outbox/index.ts |
+| versão | 67 |
+| verify_jwt | sim |
+| entrypoint | file:///app/supabase/functions/process-outbox/index.ts |
 | import_map |  |
 | URL | https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/process-outbox |
 | fonte no repo | `supabase/functions/process-outbox/` |

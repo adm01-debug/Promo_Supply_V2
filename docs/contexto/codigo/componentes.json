@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 379,
+ "total": 378,
  "orfaos": 4,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -505,7 +505,7 @@
     "BuyerDrilldownModal"
    ],
    "export_default": null,
-   "linhas": 229,
+   "linhas": 231,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1764,7 +1764,7 @@
     "StrategicQuoteTable"
    ],
    "export_default": null,
-   "linhas": 199,
+   "linhas": 208,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -2817,23 +2817,6 @@
    "linhas": 181,
    "dominio": "components/security",
    "hooks_locais": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 1,
-   "orfao": false
-  },
-  {
-   "arquivo": "src/components/security/PermissionGate.tsx",
-   "exports": [
-    "PermissionGate"
-   ],
-   "export_default": null,
-   "linhas": 76,
-   "dominio": "components/security",
-   "hooks_locais": [
-    "useAuth",
-    "usePermissions"
-   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -4829,7 +4812,7 @@
     "SSOConfig"
    ],
    "export_default": "SSOConfig",
-   "linhas": 341,
+   "linhas": 346,
    "dominio": "pages/admin",
    "hooks_locais": [
     "useAuth"
@@ -5913,7 +5896,7 @@
     "NegociacaoIA"
    ],
    "export_default": "NegociacaoIA",
-   "linhas": 716,
+   "linhas": 725,
    "dominio": "pages/negociacao-ia",
    "hooks_locais": [
     "useAuth",

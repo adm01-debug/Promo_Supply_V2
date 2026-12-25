@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 16:18 UTC
+
+- **edge functions** alterado (5): `ai-negotiation`, `process-outbox`, `run-audit`, `system-simulation`, `telemetry`
+- **indexes** adicionado (1): `public.idx_fornecedores_org_razao`
+- **migrations** adicionado (1): `20270101100000_indice_listagem_fornecedores`
+
 ## 2026-12-25 14:18 UTC
 
 - **cron jobs** alterado (15): `124:cleanup-spot-api-sync-log`, `130:cleanup-temp-file-snapshots-daily`, `14:cleanup-checkpoint-snapshots`, `156:cleanup-login-attempts-daily`, `157:cleanup-query-telemetry-daily`, `158:cleanup-security-logs-daily`, `159:cleanup-telemetry-logs-daily`, `160:cleanup-wal-rate-snapshots-daily`, `161:cleanup-webhook-events-daily`, `162:cleanup-geo-access-logs-daily`, `163:cleanup-deadlock-snapshots-daily`, `165:cleanup-expired-password-resets-daily`, `16:cleanup-integration-outbox-daily`, `1:cleanup-health-scan-runs`, `2:cleanup-system-alerts`

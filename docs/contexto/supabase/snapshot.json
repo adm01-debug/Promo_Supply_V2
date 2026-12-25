@@ -323,9 +323,9 @@
         "name": "ai-negotiation",
         "slug": "ai-negotiation",
         "status": "ACTIVE",
-        "updated_at": 1798075275230,
+        "updated_at": 1798212040162,
         "verify_jwt": true,
-        "version": 88
+        "version": 89
       },
       {
         "created_at": 1785935827299,
@@ -593,15 +593,15 @@
       },
       {
         "created_at": 1785935883056,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-outbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/process-outbox/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "process-outbox",
         "slug": "process-outbox",
         "status": "ACTIVE",
-        "updated_at": 1798075325923,
-        "verify_jwt": false,
-        "version": 66
+        "updated_at": 1798209801080,
+        "verify_jwt": true,
+        "version": 67
       },
       {
         "created_at": 1795183975258,
@@ -665,15 +665,15 @@
       },
       {
         "created_at": 1785935914012,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/run-audit/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "run-audit",
         "slug": "run-audit",
         "status": "ACTIVE",
-        "updated_at": 1798075339931,
-        "verify_jwt": false,
-        "version": 71
+        "updated_at": 1798209801080,
+        "verify_jwt": true,
+        "version": 72
       },
       {
         "created_at": 1785935900512,
@@ -761,15 +761,15 @@
       },
       {
         "created_at": 1785935919139,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/system-simulation/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1798075357692,
-        "verify_jwt": false,
-        "version": 84
+        "updated_at": 1798209801080,
+        "verify_jwt": true,
+        "version": 85
       },
       {
         "created_at": 1797902623804,
@@ -797,15 +797,15 @@
       },
       {
         "created_at": 1785935906684,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/telemetry/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/telemetry/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "telemetry",
         "slug": "telemetry",
         "status": "ACTIVE",
-        "updated_at": 1798075363985,
-        "verify_jwt": false,
-        "version": 85
+        "updated_at": 1798209801080,
+        "verify_jwt": true,
+        "version": 86
       },
       {
         "created_at": 1785935896372,
@@ -64271,6 +64271,21 @@
       {
         "columns": [
           "organization_id",
+          "razao_social"
+        ],
+        "definition": "CREATE INDEX idx_fornecedores_org_razao ON public.fornecedores USING btree (organization_id, razao_social)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_fornecedores_org_razao",
+        "predicate": null,
+        "schema": "public",
+        "table": "fornecedores"
+      },
+      {
+        "columns": [
+          "organization_id",
           "status",
           "razao_social"
         ],
@@ -74021,6 +74036,12 @@
         "statements": 2,
         "statements_sha": "8edfd6aa797a0bce",
         "version": "20261231191000"
+      },
+      {
+        "name": "indice_listagem_fornecedores",
+        "statements": 2,
+        "statements_sha": "31c4d9684bd64afa",
+        "version": "20270101100000"
       },
       {
         "name": "baseline_secdef_edge_sync_check_respostas",

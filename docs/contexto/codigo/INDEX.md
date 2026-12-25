@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e70c3b0a5e861f4e07536461f75abde095b18d80` (2026-12-25T11:40:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `18c1d5b050827ced1620983474e9fbf56abd473a` (2026-12-25T11:43:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1433), SQL (788), Markdown (140), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1433), SQL (789), Markdown (159), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,28 +34,28 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2562 |
+| arquivos_total | 2582 |
 | arquivos_codigo | 1524 |
-| linhas_codigo | 282653 |
+| linhas_codigo | 282750 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 52 |
 | modulos | 94 |
-| componentes | 379 |
+| componentes | 378 |
 | hooks | 116 |
 | edge_functions | 50 |
 | tabelas | 183 |
-| migrations | 575 |
+| migrations | 576 |
 | cron_jobs | 98 |
 | testes | 710 |
 | workflows | 21 |
 | scripts | 61 |
-| docs_md | 140 |
+| docs_md | 159 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
-- componentes: src/components (230), src/pages (113), src/features (33)
+- componentes: src/components (229), src/pages (113), src/features (33)
 - hooks: src/hooks (81), src/features (17), src/components (9)
 - servicos_logica: src/lib (55), src/stores (5), src/integrations (3)
 - testes: co-localizado (__tests__) (514), outro (73), co-localizado (*.test) (68)
@@ -338,7 +338,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Supabase, i18next, react-query, zod
-- hosts mais citados: api.resend.com, ws.spotgifts.com.br, www.spotgifts.com.br, api.deepseek.com, api.pwnedpasswords.com, app.invalid, app.zappweb.app.br, erp.empresa.com, example.okta.com, fornecedor.com.br, hello-v3.vercel.app, hooks.slack.com, hub-harmony-unite.lovable.app, lmypcdfsrgfftzhxawao.supabase.co, raw.githubusercontent.com
+- hosts mais citados: api.resend.com, ws.spotgifts.com.br, www.spotgifts.com.br, api.deepseek.com, api.pwnedpasswords.com, app.invalid, app.zappweb.app.br, erp.empresa.com, example.okta.com, fornecedor.com.br, hello-v3.vercel.app, hooks.slack.com, hub-harmony-unite.lovable.app, raw.githubusercontent.com, xml.cxml.org
 - webhooks recebidos: dependency-health, eventos-despachante, eventos-inbox, punchout-receive, receive-os-sync, scim-v2, sincronizar-cadastros-singu, sincronizar-produtos-gifts, spot-api, tarefas-api, tarefas-inbox, webauthn-authenticate
 - env de integração (só nomes): CRON_SECRET, DEEPSEEK_API_KEY, GITHUB_DISPATCH_TOKEN, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, PROMO_EVENTOS_CRON_SECRET, PROMO_TAREFAS_WEBHOOK_SECRETS, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL
 
@@ -371,20 +371,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (43)
-- supabase/migrations/ledger.json (27)
-- src/integrations/supabase/types.ts (19)
-- bun.lock (14)
-- package-lock.json (14)
-- package.json (14)
+- supabase/migrations/ledger.json (28)
+- src/integrations/supabase/types.ts (17)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
-- docs/agentes/catalogo-e-fornecedores.md (10)
+- package-lock.json (11)
+- bun.lock (10)
 - docs/ci/README.md (10)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (10)
+- package.json (10)
+- docs/agentes/catalogo-e-fornecedores.md (9)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/cotacao/Cotacao.tsx (8)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (8)
-- deploy_edge_functions_promo_supply.sh (7)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (7)
+- scripts/automation.config.json (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -458,25 +458,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
-- subpastas de docs/: docs/pendencias (19), docs/plano-execucao-2026-12-25 (12), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria (4), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/ci (1), docs/integracao (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/plano-execucao-2026-12-25 (29), docs/pendencias (19), docs/agentes (11), docs/qa (9), docs/arsenal-auditoria (5), docs/auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/integracao (2), docs/ci (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-25 `18c1d5b` fix(negociacao): remove dado inventado na IA, no benchmark e no grafico (#1422)
+- 2026-12-25 `f42a1ac` fix(relatorio-negociacoes): tipar comprador legado em vez de as any (E032) (#1423)
+- 2026-12-25 `8398be1` fix(edge): declara verify_jwt das 4 funcoes que estavam so na omissao (#1420)
+- 2026-12-25 `9e0c11a` fix(sso): deriva enderecos do SAML e do SCIM do projeto Supabase ativo (#1419)
+- 2026-12-25 `0381c38` chore(security): remove o HOC withPermission, que nenhuma tela usa (E024) (#1418)
+- 2026-12-25 `19f08a1` chore(plano): abre a execucao do plano de 200 etapas com E001 a E004 (#1417)
+- 2026-12-25 `0b185ba` docs(auditoria): prova de que o Supply nao depende do Bitrix e veredito das 27 branches (#1416)
+- 2026-12-25 `c41f2f4` perf(db): indice para a listagem de fornecedores por organizacao (#1415)
+- 2026-12-25 `acbd32d` chore(auditoria): manifesto das tags passa a cobrir as 466 refs (#1414)
 - 2026-12-25 `e70c3b0` chore(diag): resgata os 4 scripts de diagnostico que so existiam nas branches resgate (#1413)
 - 2026-12-25 `bd449f7` chore(db): pausa rotinas de expurgo (#1421)
 - 2026-12-25 `8cf4ff1` docs(bitrix): registrar a prova de entrega nos 4 destinos do barramento (#1409)
 - 2026-12-25 `0823e90` fix(spot): espacar chamadas para a SPOT nao derrubar a sessao no meio do ciclo (#1406)
 - 2026-12-25 `c154133` docs: plano de execução em 200 etapas a partir das auditorias Planejado × Implementado (#1405)
 - 2026-12-25 `b79846f` docs(auditoria): atualiza a auditoria técnica das 20 dimensões em 25/12/2026 (#1403)
-- 2026-12-25 `f20e61b` docs(bitrix): registrar singu e loggi ligados e provados no barramento (#1402)
-- 2026-12-25 `c56fba1` chore(db): sincronizar types.ts com o banco [auto] (#1394)
-- 2026-12-25 `3881673` fix(db): updated_at e politica de FK nas tabelas de homologacao (fecha 3 alertas) (#1393)
-- 2026-12-25 `1d71a24` fix(db): scan_lenta le pg_stat_statements uma vez so (#1398)
-- 2026-12-25 `53f124f` fix(eventos): despachante lê o segredo no Vault e confere a substituição do Bitrix em produção (#1399)
-- 2026-12-24 `dcea2a0` chore(db): registrar edge_sync_check_respostas no baseline SECURITY DEFINER (#1397)
-- 2026-12-24 `814033e` docs(auditoria): prova byte a byte de que as 1.176 branches remotas nao tem trabalho perdido (#1395)
-- 2026-12-24 `7c9591c` docs(auditoria): bundle e manifesto das 441 tags arquivo/* (#1390)
-- 2026-12-24 `bfee21a` feat(obs): propagar x-request-id do front para as edges (#1387)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

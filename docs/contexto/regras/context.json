@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e70c3b0a5e861f4e07536461f75abde095b18d80",
+  "sha": "18c1d5b050827ced1620983474e9fbf56abd473a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 15:13 UTC",
-  "files_total": 2563,
-  "code_files": 2313,
-  "code_lines": 382359,
+  "generated_at": "2026-12-25 16:18 UTC",
+  "files_total": 2583,
+  "code_files": 2314,
+  "code_lines": 382509,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "f58a9a89d1dcf499",
+ "facts_hash": "88ca505a9e0d4e3c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 788,
+   ".sql": 789,
    ".ts": 772,
    ".tsx": 660,
    ".mjs": 85,
@@ -33942,6 +33942,14 @@
     "src": "supabase/migrations/20261231180000_promo_eventos_02001.sql"
    },
    {
+    "name": "idx_fornecedores_org_razao",
+    "table": "fornecedores",
+    "columns": "organization_id, razao_social",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270101100000_indice_listagem_fornecedores.sql"
+   },
+   {
     "name": "chave_mestra_alvo_entidade_idx",
     "table": "chave_mestra_alvo",
     "columns": "entidade",
@@ -35782,6 +35790,7 @@
    "supabase/migrations/20261231180000_promo_eventos_02001.sql",
    "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
    "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
+   "supabase/migrations/20270101100000_indice_listagem_fornecedores.sql",
    "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
    "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
    "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
@@ -52569,7 +52578,7 @@
   {
    "module": "src/components",
    "files": 394,
-   "lines": 68311,
+   "lines": 68304,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -53741,7 +53750,7 @@
   {
    "module": "src/pages",
    "files": 353,
-   "lines": 69838,
+   "lines": 69928,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -54193,7 +54202,7 @@
   {
    "module": "supabase/functions",
    "files": 212,
-   "lines": 36521,
+   "lines": 36535,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -54389,8 +54398,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 575,
-   "lines": 76177,
+   "files": 576,
+   "lines": 76230,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -58245,6 +58254,7 @@
     "scripts/ai-context/gerar.unit.mjs",
     "scripts/maintenance/maintenance.unit.mjs",
     "src/integrations/supabase/client.ts",
+    "src/pages/admin/SSOConfig.tsx",
     "src/tests/integration/supabase-db.test.ts",
     "src/vite-env.d.ts",
     "supabase/functions/dependency-health/index.test.ts",
@@ -64444,6 +64454,10 @@
     "text": "swipe passa a existir somente quando ha handler de verdade por tras dela."
    },
    {
+    "file": "src/components/compras/StrategicQuoteTable.tsx",
+    "text": "primeiro da lista, apresentado como \"Risco Minimo\" sem nenhuma base."
+   },
+   {
     "file": "src/components/compras/SupplierBonificationsPanel.tsx",
     "text": "desligar uma por engano muda numero que o negocio olha."
    },
@@ -64678,10 +64692,6 @@
    {
     "file": "src/components/security/PermissionGate.tsx",
     "text": "Check single permission"
-   },
-   {
-    "file": "src/components/security/PermissionGate.tsx",
-    "text": "HOC for wrapping components with permission check"
    },
    {
     "file": "src/components/security/secretRotation.ts",
@@ -76133,6 +76143,11 @@
     "file": "supabase/functions/admin-usuarios/index.ts",
     "name": "MAX_PAGINAS",
     "value": "10"
+   },
+   {
+    "file": "supabase/functions/ai-negotiation/index.ts",
+    "name": "MODELO_AI_GATEWAY",
+    "value": "\"deepseek-flash\""
    },
    {
     "file": "supabase/functions/alert-dispatcher/dispatchStatus.ts",
@@ -106993,6 +107008,10 @@
    {
     "file": "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
     "name": "nao tem botao "
+   },
+   {
+    "file": "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
+    "name": "nao inventa confianca nem tipo quando a IA nao devolve os campos"
    },
    {
     "file": "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx",
@@ -150195,7 +150214,7 @@
   },
   "src/components/compras/BuyerDrilldownModal.tsx": {
    "path": "src/components/compras/BuyerDrilldownModal.tsx",
-   "lines": 229,
+   "lines": 231,
    "exports": [
     "const BuyerDrilldownModal"
    ]
@@ -152385,7 +152404,7 @@
   },
   "src/components/compras/StrategicQuoteTable.tsx": {
    "path": "src/components/compras/StrategicQuoteTable.tsx",
-   "lines": 199,
+   "lines": 208,
    "exports": [
     "const StrategicQuoteTable"
    ],
@@ -152395,6 +152414,9 @@
      "value": "spring",
      "kind": "escreve"
     }
+   ],
+   "rule_comments": [
+    "primeiro da lista, apresentado como \"Risco Minimo\" sem nenhuma base."
    ]
   },
   "src/components/compras/SupplierAlertsPanel.tsx": {
@@ -157316,15 +157338,13 @@
   },
   "src/components/security/PermissionGate.tsx": {
    "path": "src/components/security/PermissionGate.tsx",
-   "lines": 76,
+   "lines": 58,
    "exports": [
-    "const PermissionGate",
-    "function withPermission"
+    "const PermissionGate"
    ],
    "rule_comments": [
     "Admin bypasses all permission checks",
-    "Check single permission",
-    "HOC for wrapping components with permission check"
+    "Check single permission"
    ]
   },
   "src/components/security/PermissionMatrix.tsx": {
@@ -171767,7 +171787,7 @@
   },
   "src/pages/admin/SSOConfig.tsx": {
    "path": "src/pages/admin/SSOConfig.tsx",
-   "lines": 341,
+   "lines": 346,
    "exports": [
     "function SSOConfig"
    ],
@@ -171790,6 +171810,9 @@
      "tenant_id"
     ]
    },
+   "env": [
+    "VITE_SUPABASE_URL"
+   ],
    "errors": [
     ";\nimport { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from ",
     "Domínio já adicionado",
@@ -178810,7 +178833,7 @@
   },
   "src/pages/negociacao-ia/NegociacaoIA.tsx": {
    "path": "src/pages/negociacao-ia/NegociacaoIA.tsx",
-   "lines": 716,
+   "lines": 725,
    "exports": [
     "default NegociacaoIA"
    ],
@@ -178888,12 +178911,13 @@
   },
   "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx": {
    "path": "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
-   "lines": 66,
+   "lines": 142,
    "is_test": true,
    "tests": [
     "NegociacaoIA - indicadores",
     "nao exibe economia nem cambio inventados",
-    "nao tem botao "
+    "nao tem botao ",
+    "nao inventa confianca nem tipo quando a IA nao devolve os campos"
    ]
   },
   "src/pages/orcamentos/Orcamentos.tsx": {
@@ -186199,7 +186223,7 @@
   },
   "supabase/functions/ai-negotiation/index.ts": {
    "path": "supabase/functions/ai-negotiation/index.ts",
-   "lines": 157,
+   "lines": 171,
    "env": [
     "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
@@ -186209,6 +186233,12 @@
     "AI gateway error: ${response.status}",
     "Critical: AI Gateway Credentials missing",
     "Validation error: Authorization header missing"
+   ],
+   "params": [
+    {
+     "name": "MODELO_AI_GATEWAY",
+     "value": "\"deepseek-flash\""
+    }
    ],
    "status_values": [
     {
@@ -194657,6 +194687,10 @@
    "path": "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
    "lines": 8
   },
+  "supabase/migrations/20270101100000_indice_listagem_fornecedores.sql": {
+   "path": "supabase/migrations/20270101100000_indice_listagem_fornecedores.sql",
+   "lines": 53
+  },
   "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql": {
    "path": "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
    "lines": 40
@@ -195854,10 +195888,116 @@
   }
  },
  "git": {
-  "sha": "e70c3b0a5e861f4e07536461f75abde095b18d80",
+  "sha": "18c1d5b050827ced1620983474e9fbf56abd473a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "18c1d5b",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(negociacao): remove dado inventado na IA, no benchmark e no grafico (#1422)",
+    "files": [
+     "src/components/compras/StrategicQuoteTable.tsx",
+     "src/pages/historico/HistoricoSourcingTab.tsx",
+     "src/pages/negociacao-ia/NegociacaoIA.tsx",
+     "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
+     "supabase/functions/ai-negotiation/index.ts"
+    ]
+   },
+   {
+    "sha": "f42a1ac",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(relatorio-negociacoes): tipar comprador legado em vez de as any (E032) (#1423)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/components/compras/BuyerDrilldownModal.tsx",
+     "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx"
+    ]
+   },
+   {
+    "sha": "8398be1",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(edge): declara verify_jwt das 4 funcoes que estavam so na omissao (#1420)",
+    "files": [
+     "supabase/config.toml"
+    ]
+   },
+   {
+    "sha": "9e0c11a",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(sso): deriva enderecos do SAML e do SCIM do projeto Supabase ativo (#1419)",
+    "files": [
+     "src/pages/admin/SSOConfig.tsx"
+    ]
+   },
+   {
+    "sha": "0381c38",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(security): remove o HOC withPermission, que nenhuma tela usa (E024) (#1418)",
+    "files": [
+     "src/components/security/PermissionGate.tsx"
+    ]
+   },
+   {
+    "sha": "19f08a1",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(plano): abre a execucao do plano de 200 etapas com E001 a E004 (#1417)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/execucao/APROVACOES.md",
+     "docs/plano-execucao-2026-12-25/execucao/DECISOES.md",
+     "docs/plano-execucao-2026-12-25/execucao/E002.md",
+     "docs/plano-execucao-2026-12-25/execucao/E003.md",
+     "docs/plano-execucao-2026-12-25/execucao/E004.md",
+     "docs/plano-execucao-2026-12-25/execucao/E009.md",
+     "docs/plano-execucao-2026-12-25/execucao/E013.md",
+     "docs/plano-execucao-2026-12-25/execucao/E014.md",
+     "docs/plano-execucao-2026-12-25/execucao/E015.md",
+     "docs/plano-execucao-2026-12-25/execucao/E016.md",
+     "docs/plano-execucao-2026-12-25/execucao/E017.md",
+     "docs/plano-execucao-2026-12-25/execucao/E018.md",
+     "docs/plano-execucao-2026-12-25/execucao/E019.md",
+     "docs/plano-execucao-2026-12-25/execucao/E020.md",
+     "docs/plano-execucao-2026-12-25/execucao/E021.md",
+     "docs/plano-execucao-2026-12-25/execucao/E023.md",
+     "docs/plano-execucao-2026-12-25/execucao/README.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
+   {
+    "sha": "0b185ba",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): prova de que o Supply nao depende do Bitrix e veredito das 27 branches (#1416)",
+    "files": [
+     "docs/auditoria/VARREDURA_BRANCHES_VEREDITO_261225.md",
+     "docs/integracao/PROVA_SEM_BITRIX_2026-12-25.md"
+    ]
+   },
+   {
+    "sha": "c41f2f4",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "perf(db): indice para a listagem de fornecedores por organizacao (#1415)",
+    "files": [
+     "supabase/migrations/20270101100000_indice_listagem_fornecedores.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
+   {
+    "sha": "acbd32d",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(auditoria): manifesto das tags passa a cobrir as 466 refs (#1414)",
+    "files": [
+     "docs/auditoria/MANIFESTO_TAGS_ARQUIVO_261225.txt"
+    ]
+   },
    {
     "sha": "e70c3b0",
     "date": "2026-12-25",
@@ -196079,198 +196219,87 @@
      "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
      "supabase/migrations/ledger.json"
     ]
-   },
-   {
-    "sha": "532e5ff",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(db): constraints de sanidade em pedido_itens e fechamento dos buckets (#1377)",
-    "files": [
-     "supabase/migrations/20261230140000_integridade_pedido_itens_e_buckets.sql",
-     "supabase/migrations/ledger.json"
-    ]
-   },
-   {
-    "sha": "c41bee6",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(db): edge_sync_check_respostas grava em alert_type (#1376)",
-    "files": [
-     "supabase/migrations/20261230130000_edge_sync_check_respostas_usa_alert_type.sql",
-     "supabase/migrations/ledger.json"
-    ]
-   },
-   {
-    "sha": "b689067",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(qualificacao): validade do provisorio conta dias de calendario, nao milissegundos (#1384)",
-    "files": [
-     "src/pages/qualificacao/__tests__/homologacao.test.ts"
-    ]
-   },
-   {
-    "sha": "6474faf",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)",
-    "files": [
-     ".promo-tarefas.lock",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.naoModal.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/WorkItemSheet.rodape.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/movimentoEContraste.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/quadroLarguraFocoContraste.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/agenda/TasksAgendaMode.tsx",
-     "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.tsx",
-     "src/vendor/promo-tarefas/index.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-     "supabase/functions/eventos-inbox/index.ts",
-     "supabase/functions/eventos-inbox/roteador_test.ts",
-     "supabase/migrations/20261231180000_promo_eventos_02001.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "tsconfig.app.json"
-    ]
-   },
-   {
-    "sha": "d6d5e14",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(compras): checklist de homologacao de fornecedor (RB-020 do Bitrix) (#1379)",
-    "files": [
-     "src/components/compras/HomologacaoFornecedor.tsx",
-     "src/hooks/useHomologacaoFornecedor.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/qualificacao/QualificacaoFornecedores.tsx",
-     "src/pages/qualificacao/__tests__/homologacao.test.ts",
-     "src/pages/qualificacao/homologacao.ts",
-     "supabase/migrations/20261231160000_rb020_homologacao_checklist.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20261231160000_revert_rb020_homologacao_checklist.sql"
-    ]
-   },
-   {
-    "sha": "5b25abe",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore(ci): teste diario de vida do barramento do kit promo-eventos (#1372)",
-    "files": [
-     ".github/workflows/teste-diario-barramento-kit.yml",
-     "docs/agentes/github-ci.md",
-     "docs/ci/README.md"
-    ]
-   },
-   {
-    "sha": "d04e529",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "security(db): fecha TRUNCATE sem RLS, pg_net exposto e auditoria adulteravel (#1378)",
-    "files": [
-     "supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql",
-     "supabase/migrations/ledger.json"
-    ]
-   },
-   {
-    "sha": "1b2b06c",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "docs(estado): corrige 'SEM CHAMADOR' em 6 edges que tem chamador real (#1375)",
-    "files": [
-     "DOCS/ESTADO/L10_EDGE_FUNCTIONS.md"
-    ]
-   },
-   {
-    "sha": "0a4e64f",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): fecha espelho exposto, guarda de admin nos alertas e verificador de ACL (#1366)",
-    "files": [
-     "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
-     "supabase/migrations/ledger.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    13
+    8
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    3
    ],
    [
     "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
     3
    ],
    [
+    "docs/auditoria/MANIFESTO_TAGS_ARQUIVO_261225.txt",
+    2
+   ],
+   [
     "src/integrations/supabase/types.ts",
-    3
-   ],
-   [
-    "src/hooks/useHomologacaoFornecedor.ts",
     2
    ],
    [
-    "src/pages/qualificacao/__tests__/homologacao.test.ts",
-    2
-   ],
-   [
-    "supabase/diagnostico/20261121153000_smoke_edges_negocio.sql",
+    "src/components/compras/StrategicQuoteTable.tsx",
     1
    ],
    [
-    "supabase/diagnostico/20261128209999_diag_migrations_aplicadas.sql",
+    "src/pages/historico/HistoricoSourcingTab.tsx",
     1
    ],
    [
-    "supabase/diagnostico/20261128210100_diag_funcoes_orcamento.sql",
+    "src/pages/negociacao-ia/NegociacaoIA.tsx",
     1
    ],
    [
-    "supabase/diagnostico/20261128220000_diag_orcamento_estado.sql",
+    "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
     1
    ],
    [
-    "supabase/diagnostico/LEIA-ME.md",
+    "supabase/functions/ai-negotiation/index.ts",
     1
    ],
    [
-    "supabase/diagnostico/sonda_estado_banco.sql",
+    "src/components/compras/BuyerDrilldownModal.tsx",
     1
    ],
    [
-    "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
+    "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx",
     1
    ],
    [
-    "docs/pendencias/job-outbox-worker.md",
+    "supabase/config.toml",
     1
    ],
    [
-    "src/tests/spot/spotApi.test.ts",
+    "src/pages/admin/SSOConfig.tsx",
     1
    ],
    [
-    "supabase/functions/spot-api/index.ts",
+    "src/components/security/PermissionGate.tsx",
     1
    ],
    [
-    "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
+    "docs/plano-execucao-2026-12-25/execucao/APROVACOES.md",
     1
    ],
    [
-    "docs/plano-execucao-2026-12-25/etapas/00-preparacao.md",
+    "docs/plano-execucao-2026-12-25/execucao/DECISOES.md",
     1
    ],
    [
-    "docs/plano-execucao-2026-12-25/etapas/99-fechamento.md",
+    "docs/plano-execucao-2026-12-25/execucao/E002.md",
     1
    ],
    [
-    "docs/plano-execucao-2026-12-25/etapas/onda-1-seguranca.md",
+    "docs/plano-execucao-2026-12-25/execucao/E003.md",
     1
    ],
    [
-    "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-1.md",
+    "docs/plano-execucao-2026-12-25/execucao/E004.md",
     1
    ]
   ]

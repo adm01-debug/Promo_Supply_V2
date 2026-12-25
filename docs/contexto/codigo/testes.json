@@ -4575,11 +4575,11 @@
   {
    "arquivo": "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 142,
    "testa": [
     "src/pages/negociacao-ia/NegociacaoIA.tsx"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/pages/orcamentos/__tests__/Orcamentos.exclusao.test.tsx",

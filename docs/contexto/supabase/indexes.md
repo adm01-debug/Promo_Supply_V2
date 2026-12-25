@@ -230,6 +230,7 @@ Uso e tamanho em `stats.md`.
 | public.fornecedores | fornecedores_pkey | btree | id | sim | sim |  |
 | public.fornecedores | idx_fornecedores_created_by | btree | created_by | não | sim |  |
 | public.fornecedores | idx_fornecedores_email_lower | btree |  | não | sim | `(email IS NOT NULL)` |
+| public.fornecedores | idx_fornecedores_org_razao | btree | organization_id, razao_social | não | sim |  |
 | public.fornecedores | idx_fornecedores_org_status_razao | btree | organization_id, status, razao_social | não | sim |  |
 | public.fornecedores | idx_fornecedores_razao_lower | btree |  | não | sim | `(status = 'ativo'::text)` |
 | public.fornecedores | idx_fornecedores_razao_social | btree | razao_social | não | sim |  |

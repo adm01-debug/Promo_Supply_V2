@@ -179,7 +179,7 @@
    "nome": "ai-negotiation",
    "entrada": "supabase/functions/ai-negotiation/index.ts",
    "arquivos": 1,
-   "linhas": 157,
+   "linhas": 171,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
