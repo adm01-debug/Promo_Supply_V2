@@ -57,10 +57,6 @@ const GerarOrdem = () => {
   const [desconto, setDesconto] = useState(0);
   const [observacoes, setObservacoes] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  // O numero da OC so existe depois do insert: o trigger do banco gera. Antes a
-  // tela usava o literal "A DEFINIR" no PDF, no WhatsApp e no e-mail, entao a OC
-  // que ia ao fornecedor saia sem numero.
-  const [ordemNumero, setOrdemNumero] = useState<string | null>(null);
 
   const { createPedido } = usePedidos();
   const { cotacoes } = useCotacoes({ solicitacao_id: solicitacaoId || undefined });
@@ -242,6 +238,8 @@ const GerarOrdem = () => {
     };
   }, [selectedCotacao, fornecedoresData]);
 
+  // O numero da OC e gerado por trigger no insert; so existe depois de gravar.
+  const [ordemNumero, setOrdemNumero] = useState<string | null>(null);
 
   // Calculos financeiros — frete e desconto vem da cotacao vencedora; o `|| 12`
     // era placeholder de maquete e o frete fixo de 150 inventava valor na OC.
@@ -272,14 +270,14 @@ const GerarOrdem = () => {
   const gerarMensagemWhatsApp = () => {
     setMensagemWhatsApp(buildWhatsAppMessage(
       { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social },
-      solicitacao, ordemNumero ?? "Ordem ainda não emitida", total, frete, desconto, observacoes,
+      solicitacao, ordemNumero, total, frete, desconto, observacoes,
       condicaoPagamentoDaCotacao,
     ));
   };
 
   const gerarMensagemEmail = () => {
     const { assunto, corpo } = buildEmailMessage(
-      solicitacao, ordemNumero ?? "Ordem ainda não emitida", subtotal, total, frete, desconto, observacoes,
+      solicitacao, ordemNumero, subtotal, total, frete, desconto, observacoes,
       {
         empresa:
           empresaEntrega?.nome_fantasia ||
@@ -422,9 +420,6 @@ const GerarOrdem = () => {
       });
 
       if (pedido) {
-        // Numero real gerado pelo trigger: passa a ser o que aparece na tela e o
-        // que sai nos documentos.
-        if (pedido.numero) setOrdemNumero(String(pedido.numero));
         // Se houver solicitação, atualiza status
         if (solicitacaoId) {
           const { error: statusError } = await supabase
@@ -446,6 +441,7 @@ const GerarOrdem = () => {
           title: "Ordem Gerada!",
           description: `A ordem ${pedido.numero} foi gerada e persistida no banco de dados.`,
         });
+        setOrdemNumero(String(pedido.numero));
         navigate("/acompanhamento");
       }
     } catch (error) {
@@ -457,7 +453,7 @@ const GerarOrdem = () => {
 
   const previewPDF = () => {
     const doc = generateOrderPDF({
-      numero: ordemNumero ?? "Ordem ainda não emitida",
+      numero: ordemNumero,
       data: new Date().toLocaleDateString('pt-BR'),
       fornecedor: fornecedor as Partial<LegacyFornecedor>,
       solicitante: { email: user?.email },
@@ -493,7 +489,7 @@ const GerarOrdem = () => {
             </p>
           </div>
           <Badge className="text-lg px-4 py-1 bg-primary/10 text-primary border-primary/20">
-            {ordemNumero ?? "Ordem ainda não emitida"}
+            {ordemNumero ?? "Ordem ainda n\u00e3o emitida"}
           </Badge>
         </div>
 
@@ -770,7 +766,7 @@ const GerarOrdem = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Condição</span>
-                  <span className="font-medium">{condicaoPagamentoDaCotacao ?? 'Sem condicao na cotacao'}</span>
+                  <span className="font-medium">{condicaoPagamentoDaCotacao || "Sem condicao na cotacao"}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Prazo Entrega</span>

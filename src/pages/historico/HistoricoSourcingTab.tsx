@@ -153,7 +153,7 @@ export const HistoricoSourcingTab = ({ purchaseRecords, searchTerm }: Props) => 
       <Card className="p-4 bg-muted/20 border-border/40 overflow-hidden h-[180px]">
         <div className="flex items-center justify-between mb-2">
           <h4 className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
-            <BarChart className="w-3 h-3" /> Volume de Sourcing por Período
+            <BarChart className="w-3 h-3" /> Preço de Sourcing por Período
           </h4>
           <Badge variant="outline" className="text-[8px] border-primary/20 text-primary">Histórico real</Badge>
         </div>

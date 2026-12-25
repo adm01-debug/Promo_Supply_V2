@@ -16,9 +16,10 @@ interface BuscaAutomaticaProps {
 }
 
 /**
- * Os fornecedores exibidos sao os que a propria busca devolveu (resultados):
- * antes era uma lista fixa de 4 nomes e a tela dizia "consultando" para todos,
- * mesmo quando a busca nao tinha retornado nada.
+ * Nomes dos fornecedores conectados por integração de catálogo.
+ * A contagem de produtos por fornecedor não é exibida aqui de propósito: o
+ * catálogo `produto_fornecedores` ainda não está preenchido para estas praças,
+ * e número fixo na tela vira promessa falsa para o comprador.
  */
 
 export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) => {
@@ -29,17 +30,15 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
            <Search className="w-8 h-8 opacity-20" />
         </div>
         <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-xs max-w-xs mx-auto leading-relaxed">
-          Clique em "Iniciar busca automática" para cotar nos fornecedores integrados
+          Clique em "Iniciar busca automatica" para consultar os fornecedores integrados
         </p>
-        {resultados.length > 0 && (
         <div className="flex flex-wrap justify-center gap-3 mt-8">
-          {resultados.map(r => (
-            <span key={r.id} className="text-[9px] font-black uppercase tracking-widest text-zinc-600 bg-white/5 px-3 py-1.5 rounded-lg border border-white/5">
-              {r.fornecedor}
-            </span>
-          ))}
+          {resultados.length > 0 && resultados.map((r) => (
+              <span key={r.fornecedor} className="text-[9px] font-black uppercase tracking-widest text-zinc-600 bg-white/5 px-3 py-1.5 rounded-lg border border-white/5">
+                {r.fornecedor}
+              </span>
+            ))}
         </div>
-        )}
       </div>
     );
   }
@@ -63,7 +62,7 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
           {status === 'searching' ? (
             resultados.map((f, index) => (
               <motion.div
-                key={f.id}
+                key={f.fornecedor}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: index * 0.1 }}
@@ -85,7 +84,7 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-black text-white uppercase tracking-tight truncate">{f.fornecedor}</p>
                   <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mt-0.5">
-                    {f.status === 'buscando' ? 'Consultando catalogo...' : 'Aguardando resposta'}
+                    Consultando catalogo...
                   </p>
                 </div>
               </motion.div>

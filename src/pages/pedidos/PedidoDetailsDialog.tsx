@@ -321,8 +321,8 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
     enabled: !!pedido?.id && open
   });
 
-  // Aba "LOG DE AUDITORIA" era um texto de espera ("Inicializando vetores...").
-  // Agora le a trilha real de `audit_logs` filtrando pelo id deste pedido.
+  // Aba "LOG DE AUDITORIA" era um texto de espera. Agora le a trilha real
+  // de `audit_logs` filtrando pelo id deste pedido.
   const {
     data: trilhaDoPedido = [],
     isLoading: carregandoTrilha,
