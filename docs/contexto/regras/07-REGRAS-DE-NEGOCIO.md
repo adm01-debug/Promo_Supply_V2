@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `18c1d5b050` · branch `main` · 2026-12-25 16:18 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3d05912b78` · branch `main` · 2026-12-25 17:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1292,6 +1292,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `auto_resolved` | compara | `src/pages/admin/HealthDashboard.tsx` |
 | `status` | `awarded` | compara, escreve | `src/hooks/useSourcingWorkflow.ts`<br>`src/pages/sourcing/RFxDetails.tsx`<br>`src/pages/sourcing/Sourcing.tsx` |
 | `status` | `backlog` | compara, escreve | `src/pages/admin/SourcingPipeline.tsx`<br>`src/pages/admin/SourcingPipelineDialogs.tsx` |
+| `status` | `buscando` | compara | `src/components/compras/BuscaAutomatica.tsx` |
 | `status` | `cancelada` | compara, escreve | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/lib/kanbanSla.ts`<br>`src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>… +1 |
 | `status` | `cancelado` | compara, filtra | `src/components/pagamentos/PagamentoFinancialDashboard.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/components/pedidos/SolicitarPagamentoDialog.tsx`<br>`src/lib/pedidoPagamento.ts`<br>`src/pages/gerar-ordem/gerarOrdemHelpers.ts`<br>… +4 |
 | `status` | `cancelled` | compara, escreve | `src/components/compras/BulkPlanningConsole.tsx`<br>`src/hooks/useSourcingPipeline.ts`<br>`src/pages/admin/SourcingPipeline.tsx`<br>`src/pages/admin/WorkflowAdmin.tsx`<br>`src/pages/admin/punchoutSessions.ts`<br>… +2 |
@@ -1441,8 +1442,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `user` | compara, escreve | `src/features/layout/components/GuidedBuyingAssistant.tsx`<br>`src/hooks/useGuidedBuying.ts`<br>`supabase/functions/ai-demand-prediction/index.ts`<br>`supabase/functions/ai-negotiation/index.ts`<br>`supabase/functions/ai-supplier-risk/index.ts`<br>… +4 |
 | `role` | `viewer` | escreve | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | `qualification_status` | `approved` | compara | `src/pages/portal-fornecedor/PortalFornecedor.tsx` |
-| `qualification_status` | `blocked` | compara | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/pages/portal-fornecedor/PortalFornecedor.tsx` |
-| … +36 linhas — lista completa em `context.json` | | | |
+| … +37 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -3256,6 +3256,7 @@ _nenhum item encontrado_
 | 20 | `src/pages/negociacao-ia/NegociacaoIA.tsx` |
 | 50 | `src/pages/negociacao-ia/NegociacaoIA.tsx` |
 | 1 | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
+| 100 | `src/pages/pedidos/PedidoDetailsDialog.tsx` |
 | 50 | `src/pages/portal-fornecedor/portalFornecedorData.ts` |
 | 500 | `src/pages/recebimento/RecebimentoOffline.tsx` |
 | 1 | `src/pages/recebimento/pedidoComplementar.ts` |
@@ -3596,7 +3597,7 @@ _nenhum item encontrado_
 | Solicitação não encontrada | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Transição inválida: ${sol.status} → ${newStatus} | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Você precisa estar logado em uma organização | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| … +606 linhas — lista completa em `context.json` | |
+| … +607 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3657,7 +3658,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6533 testes em 585 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6537 testes em 586 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3961,7 +3962,7 @@ _nenhum item encontrado_
 | `src/pages/estoque/__tests__/gestaoEstoqueAjuste.test.tsx` | 7 | GestaoEstoque - acerto de inventario pela tela (tipo  · o formulario oferece Ajuste junto de Entrada e Saida · ajuste de falta grava quantidade negativa com tipo  · mostra para onde o saldo vai antes de gravar o ajuste … |
 | `src/pages/fornecedores/__tests__/fornecedoresStatus.test.tsx` | 7 | Fornecedores - status da linha · mostra o status na lista · começa sem filtrar status, para não esconder linha que já aparecia · o menu oferece bloquear e marcar como pendente, não só desativar … |
 | `src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx` | 7 | GerarOrdem — congelamento fiscal (J10-17) · produto com NCM, IPI e codigo do fornecedor libera a emissao · consulta o PIM pela variante da solicitacao, nao so pelo produto · produto achado SEM NCM bloqueia a OC e diz o que falta … |
-| … +285 linhas — lista completa em `context.json` | | |
+| … +286 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

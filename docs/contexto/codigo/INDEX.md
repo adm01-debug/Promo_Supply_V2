@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `18c1d5b050827ced1620983474e9fbf56abd473a` (2026-12-25T11:43:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3d05912b7846b7d0ace813758a5925b2988fddb1` (2026-12-25T13:45:21-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1433), SQL (789), Markdown (159), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1434), SQL (789), Markdown (159), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2582 |
-| arquivos_codigo | 1524 |
-| linhas_codigo | 282750 |
+| arquivos_total | 2583 |
+| arquivos_codigo | 1525 |
+| linhas_codigo | 282830 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 183 |
 | migrations | 576 |
 | cron_jobs | 98 |
-| testes | 710 |
+| testes | 711 |
 | workflows | 21 |
 | scripts | 61 |
 | docs_md | 159 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (229), src/pages (113), src/features (33)
 - hooks: src/hooks (81), src/features (17), src/components (9)
 - servicos_logica: src/lib (55), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (514), outro (73), co-localizado (*.test) (68)
+- testes: co-localizado (__tests__) (515), outro (73), co-localizado (*.test) (68)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -380,9 +380,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/ci/README.md (10)
 - package.json (10)
 - docs/agentes/catalogo-e-fornecedores.md (9)
+- src/pages/pedidos/PedidoDetailsDialog.tsx (9)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/cotacao/Cotacao.tsx (8)
-- src/pages/pedidos/PedidoDetailsDialog.tsx (8)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (7)
 - scripts/automation.config.json (7)
 
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `3d05912` fix(compras): tira dado inventado de busca, OC, resumo em massa e auditoria do pedido (#1425)
 - 2026-12-25 `18c1d5b` fix(negociacao): remove dado inventado na IA, no benchmark e no grafico (#1422)
 - 2026-12-25 `f42a1ac` fix(relatorio-negociacoes): tipar comprador legado em vez de as any (E032) (#1423)
 - 2026-12-25 `8398be1` fix(edge): declara verify_jwt das 4 funcoes que estavam so na omissao (#1420)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `8cf4ff1` docs(bitrix): registrar a prova de entrega nos 4 destinos do barramento (#1409)
 - 2026-12-25 `0823e90` fix(spot): espacar chamadas para a SPOT nao derrubar a sessao no meio do ciclo (#1406)
 - 2026-12-25 `c154133` docs: plano de execução em 200 etapas a partir das auditorias Planejado × Implementado (#1405)
-- 2026-12-25 `b79846f` docs(auditoria): atualiza a auditoria técnica das 20 dimensões em 25/12/2026 (#1403)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

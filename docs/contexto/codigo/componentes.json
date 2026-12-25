@@ -491,7 +491,7 @@
     "BuscaAutomatica"
    ],
    "export_default": null,
-   "linhas": 145,
+   "linhas": 139,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -5702,7 +5702,7 @@
     "GerarOrdem"
    ],
    "export_default": "GerarOrdem",
-   "linhas": 846,
+   "linhas": 848,
    "dominio": "pages/gerar-ordem",
    "hooks_locais": [
     "useAuth",
@@ -5990,7 +5990,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 878,
+   "linhas": 929,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useAuth",
@@ -5998,6 +5998,7 @@
     "usePedidos"
    ],
    "tabelas": [
+    "audit_logs",
     "cotacoes",
     "notifications",
     "pedido_itens"

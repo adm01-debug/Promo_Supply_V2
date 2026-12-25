@@ -4286,7 +4286,7 @@
      "audit_log_conteudo_canonico"
     ]
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "admin-usuarios",
     "dependency-health",

@@ -478,8 +478,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 122,
-   "testes": 84,
-   "linhas": 31559,
+   "testes": 85,
+   "linhas": 31553,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -5947,7 +5947,7 @@
    "modulo": "pages/gerar-ordem",
    "arquivos": 2,
    "testes": 4,
-   "linhas": 1096,
+   "linhas": 1098,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6594,7 +6594,7 @@
    "modulo": "pages/pedidos",
    "arquivos": 5,
    "testes": 11,
-   "linhas": 1686,
+   "linhas": 1737,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6683,6 +6683,7 @@
    "diretos": {
     "edges": [],
     "tabelas": [
+     "audit_logs",
      "cotacoes",
      "notifications",
      "pedido_itens"
@@ -8236,7 +8237,7 @@
    "modulo": "services",
    "arquivos": 3,
    "testes": 0,
-   "linhas": 311,
+   "linhas": 313,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

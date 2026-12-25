@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (514)",
+   "co-localizado (__tests__) (515)",
    "outro (73)",
    "co-localizado (*.test) (68)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(compras): tira dado inventado de busca, OC, resumo em massa e auditoria do pedido (#1425)",
    "fix(negociacao): remove dado inventado na IA, no benchmark e no grafico (#1422)",
    "fix(relatorio-negociacoes): tipar comprador legado em vez de as any (E032) (#1423)",
    "fix(edge): declara verify_jwt das 4 funcoes que estavam so na omissao (#1420)",
-   "fix(sso): deriva enderecos do SAML e do SCIM do projeto Supabase ativo (#1419)",
-   "chore(security): remove o HOC withPermission, que nenhuma tela usa (E024) (#1418)"
+   "fix(sso): deriva enderecos do SAML e do SCIM do projeto Supabase ativo (#1419)"
   ]
  },
  "pr_template": null,

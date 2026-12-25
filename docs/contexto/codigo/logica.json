@@ -2157,7 +2157,7 @@
     "fetchAuditLogs"
    ],
    "export_default": null,
-   "linhas": 192,
+   "linhas": 194,
    "tabelas": [
     "audit_logs"
    ],
