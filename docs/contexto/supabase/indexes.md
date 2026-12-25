@@ -8,6 +8,12 @@ Uso e tamanho em `stats.md`.
 | public.account_lockouts | account_lockouts_pkey | btree | id | sim | sim |  |
 | public.account_lockouts | idx_account_lockouts_email_lower | btree |  | não | sim |  |
 | public.account_lockouts | idx_account_lockouts_locked_until | btree | locked_until | não | sim | `(locked_until IS NOT NULL)` |
+| public.acesso_auditoria | acesso_auditoria_colaborador_idx | btree | colaborador_id, criado_em | não | sim |  |
+| public.acesso_auditoria | acesso_auditoria_entidade_idx | btree | entidade, entidade_id, criado_em | não | sim |  |
+| public.acesso_auditoria | acesso_auditoria_pkey | btree | id | sim | sim |  |
+| public.acesso_delegacao | acesso_delegacao_de_idx | btree | de_colaborador, inicio, fim | não | sim | `(revogada_em IS NULL)` |
+| public.acesso_delegacao | acesso_delegacao_para_idx | btree | para_colaborador, inicio, fim | não | sim | `(revogada_em IS NULL)` |
+| public.acesso_delegacao | acesso_delegacao_pkey | btree | id | sim | sim |  |
 | public.acesso_papeis | acesso_papeis_colaborador_id_sistema_papel_key | btree | colaborador_id, sistema, papel | sim | sim |  |
 | public.acesso_papeis | acesso_papeis_papel_idx | btree | papel | não | sim | `ativo` |
 | public.acesso_papeis | acesso_papeis_pkey | btree | id | sim | sim |  |
@@ -94,6 +100,9 @@ Uso e tamanho em `stats.md`.
 | public.category_strategies | idx_category_strategies_categoria_id | btree | categoria_id | não | sim |  |
 | public.category_strategies | idx_category_strategies_organization_id | btree | organization_id | não | sim |  |
 | public.category_strategies | idx_category_strategies_tenant_id | btree | tenant_id | não | sim |  |
+| public.chave_mestra_alvo | chave_mestra_alvo_entidade_idx | btree | entidade | não | sim |  |
+| public.chave_mestra_alvo | chave_mestra_alvo_pkey | btree | tabela | sim | sim |  |
+| public.chave_mestra_registro | chave_mestra_registro_pkey | btree | entidade | sim | sim |  |
 | public.checkpoint_snapshots | checkpoint_snapshots_pkey | btree | id | sim | sim |  |
 | public.checkpoint_snapshots | idx_checkpoint_snapshots_captured_at | btree | captured_at | não | sim |  |
 | public.comprovantes_fornecedor | comprovantes_fornecedor_chave_idempotencia_key | btree | chave_idempotencia | sim | sim |  |
@@ -224,6 +233,7 @@ Uso e tamanho em `stats.md`.
 | public.fornecedor_homologacao | fornecedor_homologacao_pkey | btree | id | sim | sim |  |
 | public.fornecedor_homologacao | fornecedor_homologacao_um_por_fornecedor | btree | fornecedor_id | sim | sim |  |
 | public.fornecedor_homologacao | idx_fornecedor_homologacao_tenant | btree | tenant_id, desfecho | não | sim |  |
+| public.fornecedor_homologacao | ix_public_fornecedor_homologacao_singu_fornecedor_id | btree | singu_fornecedor_id | não | sim |  |
 | public.fornecedor_homologacao_checklist | fornecedor_homologacao_checklist_pkey | btree | id | sim | sim |  |
 | public.fornecedor_homologacao_checklist | fornecedor_homologacao_checklist_um_por_item | btree | fornecedor_id, item | sim | sim |  |
 | public.fornecedor_homologacao_checklist | idx_fornecedor_homologacao_checklist_fornecedor | btree | fornecedor_id | não | sim |  |
@@ -237,6 +247,7 @@ Uso e tamanho em `stats.md`.
 | public.fornecedores | idx_fornecedores_status | btree | status | não | sim |  |
 | public.fornecedores | idx_fornecedores_telefone | btree | telefone | não | sim | `(telefone IS NOT NULL)` |
 | public.fornecedores | idx_fornecedores_tipo | btree | tipo | não | sim |  |
+| public.fornecedores | ix_public_fornecedores_singu_fornecedor_id | btree | singu_fornecedor_id | não | sim |  |
 | public.fornecedores | uq_fornecedores_tenant_cnpj | btree | tenant_id, cnpj | sim | sim | `(cnpj IS NOT NULL)` |
 | public.fornecedores | uq_fornecedores_tenant_codigo | btree | tenant_id, codigo | sim | sim |  |
 | public.fornecedores | uq_fornecedores_tenant_singu | btree | tenant_id, singu_company_id | sim | sim | `(singu_company_id IS NOT NULL)` |
@@ -369,6 +380,7 @@ Uso e tamanho em `stats.md`.
 | public.produtos | idx_produtos_org_ativo_nome | btree | organization_id, ativo, nome | não | sim |  |
 | public.produtos | idx_produtos_org_nome | btree | organization_id, nome | não | sim |  |
 | public.produtos | idx_produtos_unspsc | btree | codigo_unspsc | não | sim |  |
+| public.produtos | ix_public_produtos_gifts_produto_id | btree | gifts_produto_id | não | sim |  |
 | public.produtos | produtos_pkey | btree | id | sim | sim |  |
 | public.produtos | uq_produtos_organization_gifts | btree | organization_id, gifts_product_id | sim | sim | `(gifts_product_id IS NOT NULL)` |
 | public.produtos | uq_produtos_tenant_codigo | btree | tenant_id, codigo | sim | sim |  |

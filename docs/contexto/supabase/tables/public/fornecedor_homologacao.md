@@ -29,6 +29,7 @@
 | 9 | `aprovado_em` | `timestamp with time zone` | sim |  |  |  |
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 11 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 12 | `singu_fornecedor_id` | `uuid` | sim |  |  | Chave do dono: id do fornecedor no Singu. |
 
 
 ## Constraints
@@ -50,6 +51,7 @@
 | fornecedor_homologacao_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX fornecedor_homologacao_pkey ON public.fornecedor_homologacao USING btree (id)` |
 | fornecedor_homologacao_um_por_fornecedor | btree | fornecedor_id | sim | sim |  | `CREATE UNIQUE INDEX fornecedor_homologacao_um_por_fornecedor ON public.fornecedor_homologacao USING btree (fornecedor_id)` |
 | idx_fornecedor_homologacao_tenant | btree | tenant_id, desfecho | não | sim |  | `CREATE INDEX idx_fornecedor_homologacao_tenant ON public.fornecedor_homologacao USING btree (tenant_id, desfecho)` |
+| ix_public_fornecedor_homologacao_singu_fornecedor_id | btree | singu_fornecedor_id | não | sim |  | `CREATE INDEX ix_public_fornecedor_homologacao_singu_fornecedor_id ON public.fornecedor_homologacao USING btree (singu_fornecedor_id)` |
 
 
 ## Policies (RLS)
@@ -97,5 +99,5 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, INSERT, SELECT, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

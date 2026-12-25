@@ -2,6 +2,7 @@
 
 | sequence | tipo | start | incremento | cycle | pertence a |
 |---|---|---|---|---|---|
+| public.acesso_auditoria_id_seq | bigint | 1 | 1 | não | public.acesso_auditoria.id |
 | public.audit_logs_sequencia_seq | bigint | 1 | 1 | não |  |
 | public.checkpoint_snapshots_id_seq | bigint | 1 | 1 | não |  |
 | public.deadlock_snapshots_id_seq | bigint | 1 | 1 | não |  |

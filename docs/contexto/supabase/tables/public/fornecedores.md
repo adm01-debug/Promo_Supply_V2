@@ -51,6 +51,7 @@
 | 32 | `prazo_reclamacao_dias` | `integer` | sim |  |  | Dias para reclamar de ocorrencia de fornecimento. LTP: 30; SPOT: 7. Nulo = prazo nao cadastrado (R-22 ainda comunica a OCF). |
 | 33 | `marco_inicial` | `text` | sim |  |  | Fato que inicia a contagem: retirada, entrega ou nf. |
 | 34 | `prazo_em_dias_uteis` | `boolean` | sim |  |  | true = conta em dias uteis (SPOT: 7 uteis do recebimento); false/null = dias corridos (LTP: 30 da retirada). |
+| 35 | `singu_fornecedor_id` | `uuid` | sim |  |  | Chave do dono: id do fornecedor no Singu. |
 
 
 ## Constraints
@@ -118,6 +119,7 @@
 | idx_fornecedores_status | btree | status | não | sim |  | `CREATE INDEX idx_fornecedores_status ON public.fornecedores USING btree (status)` |
 | idx_fornecedores_telefone | btree | telefone | não | sim | `(telefone IS NOT NULL)` | `CREATE INDEX idx_fornecedores_telefone ON public.fornecedores USING btree (telefone) WHERE (telefone IS NOT NULL)` |
 | idx_fornecedores_tipo | btree | tipo | não | sim |  | `CREATE INDEX idx_fornecedores_tipo ON public.fornecedores USING btree (tipo)` |
+| ix_public_fornecedores_singu_fornecedor_id | btree | singu_fornecedor_id | não | sim |  | `CREATE INDEX ix_public_fornecedores_singu_fornecedor_id ON public.fornecedores USING btree (singu_fornecedor_id)` |
 | uq_fornecedores_tenant_cnpj | btree | tenant_id, cnpj | sim | sim | `(cnpj IS NOT NULL)` | `CREATE UNIQUE INDEX uq_fornecedores_tenant_cnpj ON public.fornecedores USING btree (tenant_id, cnpj) WHERE (cnpj IS NOT NULL)` |
 | uq_fornecedores_tenant_codigo | btree | tenant_id, codigo | sim | sim |  | `CREATE UNIQUE INDEX uq_fornecedores_tenant_codigo ON public.fornecedores USING btree (tenant_id, codigo)` |
 | uq_fornecedores_tenant_singu | btree | tenant_id, singu_company_id | sim | sim | `(singu_company_id IS NOT NULL)` | `CREATE UNIQUE INDEX uq_fornecedores_tenant_singu ON public.fornecedores USING btree (tenant_id, singu_company_id) WHERE (singu_company_id IS NOT NULL)` |

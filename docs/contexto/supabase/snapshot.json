@@ -1132,6 +1132,253 @@
       },
       {
         "comment": null,
+        "default": "nextval('acesso_auditoria_id_seq'::regclass)",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_id",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "entidade",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "entidade_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "acao",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "colaborador_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ator_user_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "antes",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "depois",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "de_colaborador",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "para_colaborador",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "'{}'::text[]",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "papeis",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "type": "text[]"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "inicio",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fim",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revogada_em",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -3898,6 +4145,123 @@
         "schema": "public",
         "table": "category_strategies",
         "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tabela",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "chave_mestra_alvo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "entidade",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "chave_mestra_alvo",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "chave_mestra_alvo",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "entidade",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "chave_mestra_registro",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coluna",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "chave_mestra_registro",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "chave_mestra_registro",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dono",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "chave_mestra_registro",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "comentario",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "chave_mestra_registro",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "chave_mestra_registro",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -10218,6 +10582,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "Chave do dono: id do fornecedor no Singu.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_fornecedor_id",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "fornecedor_homologacao",
+        "type": "uuid"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -10814,6 +11191,19 @@
         "schema": "public",
         "table": "fornecedores",
         "type": "boolean"
+      },
+      {
+        "comment": "Chave do dono: id do fornecedor no Singu.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_fornecedor_id",
+        "nullable": true,
+        "position": 35,
+        "schema": "public",
+        "table": "fornecedores",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -16053,6 +16443,19 @@
         "schema": "public",
         "table": "produtos",
         "type": "text"
+      },
+      {
+        "comment": "Chave do dono: id do produto no Gifts (catálogo mestre).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gifts_produto_id",
+        "nullable": true,
+        "position": 29,
+        "schema": "public",
+        "table": "produtos",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -27210,6 +27613,97 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tabela",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "vw_chaves_sem_dono",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "entidade",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "vw_chaves_sem_dono",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "coluna",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "vw_chaves_sem_dono",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dono",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "vw_chaves_sem_dono",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "sem_chave",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "vw_chaves_sem_dono",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "total",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "vw_chaves_sem_dono",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pct_sem_chave",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "vw_chaves_sem_dono",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
         "default": "nextval('wal_rate_snapshots_id_seq'::regclass)",
         "generated": null,
         "identity": null,
@@ -29755,6 +30249,76 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "acesso_auditoria_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "para_colaborador",
+          "de_colaborador"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (para_colaborador <> de_colaborador)",
+        "name": "acesso_delegacao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fim",
+          "inicio"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (fim > inicio)",
+        "name": "acesso_delegacao_check1",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "acesso_delegacao_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "colaborador_id",
           "sistema",
           "papel"
@@ -31371,6 +31935,76 @@
         "schema": "public",
         "table": "category_strategies",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "entidade"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (entidade) REFERENCES chave_mestra_registro(entidade)",
+        "name": "chave_mestra_alvo_entidade_fkey",
+        "on_delete": "NO ACTION",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "entidade"
+        ],
+        "ref_schema": "public",
+        "ref_table": "chave_mestra_registro",
+        "schema": "public",
+        "table": "chave_mestra_alvo",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tabela"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (tabela)",
+        "name": "chave_mestra_alvo_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "chave_mestra_alvo",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tabela"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tabela ~ '^[a-z_][a-z0-9_]*\\.[a-z_][a-z0-9_]*$'::text)",
+        "name": "chave_mestra_alvo_tabela_qualificada",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "chave_mestra_alvo",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "entidade"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (entidade)",
+        "name": "chave_mestra_registro_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "chave_mestra_registro",
+        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -43300,6 +43934,268 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_entidade text, p_entidade_id text, p_acao text, p_colaborador_id uuid, p_antes jsonb, p_depois jsonb, p_origem text, p_tenant_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "08b318e84833992b",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "acesso_auditar",
+        "owner": "postgres",
+        "returns": "bigint",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_time_id text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "590e3e3d01b90957",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "acesso_chefe_id",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+              "hits": 8
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.acesso_auditar",
+            "public.acesso_meus_papeis",
+            "public.acesso_pode",
+            "public.tarefas_pode",
+            "public.tarefas_pode_configurar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "2ae8cfd8f1ebfef7",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "acesso_meu_colaborador_id",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_sistema text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.acesso_tem_papel"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "cc5c8490dcbf8b13",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "acesso_meus_papeis",
+        "owner": "postgres",
+        "returns": "TABLE(sistema text, papel text, origem text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "6e84728f808a4413",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "acesso_minha_conta_id",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_entidade text, p_acao text, p_alvo uuid, p_time text, p_sistema text, p_escopo text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+              "hits": 9
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.tarefas_pode",
+            "public.tarefas_pode_configurar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "60ea048814b90f03",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "acesso_pode",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_papel text, p_sistema text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.acesso_pode"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "a7dead50a68eac22",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "acesso_tem_papel",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_evento_id uuid, p_destino text",
         "callers": {
           "code": [
@@ -45011,6 +45907,78 @@
         "security_definer": false,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270107090000_promo_chaves_mestras.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E039: para cada alvo declarado em chave_mestra_alvo, garante coluna da chave do dono, índice e comentário. Não altera dado.",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "2644b0b2c70f9fdd",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "chaves_mestras_aplicar",
+        "owner": "postgres",
+        "returns": "TABLE(tabela text, coluna text, acao text)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270107090000_promo_chaves_mestras.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": [
+            "public.vw_chaves_sem_dono"
+          ]
+        },
+        "comment": "E039: uma linha por tabela declarada, com quantos registros estão sem a chave do dono.",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "1af60af6ef59df12",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "chaves_sem_dono",
+        "owner": "postgres",
+        "returns": "TABLE(tabela text, entidade text, coluna text, dono text, sem_chave bigint, total bigint)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "p_cost_center_id uuid, p_valor numeric, p_data date",
@@ -49408,7 +50376,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 117,
+          "code_total_files": 118,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -52875,12 +53843,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Um alerta aberto por dedupe_key; fecha sozinho quando o spill cessa. Roda em run_all_health_scans.",
+        "comment": "Snapshot de temp por banco. Atribui o spill a infraestrutura (postgres_exporter) ou a aplicacao e gradua a severidade pela origem. Ver docs/auditoria/TEMP_SPILL_CAUSA_RAIZ_261225.md.",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "b07f997a27032baa",
+        "definition_sha": "b3be6a744540f79f",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -54265,9 +55233,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
@@ -54641,9 +55613,7 @@
           "db": [
             "public.tarefas_cronometro",
             "public.tarefas_modelo_aviso_aprovar",
-            "public.tarefas_pode",
             "public.tarefas_pode_aprovar_aviso",
-            "public.tarefas_pode_configurar",
             "public.tarefas_pode_configurar_algum",
             "public.tarefas_pode_mudar_prazo",
             "public.tarefas_pode_ver_quadro",
@@ -54872,9 +55842,13 @@
             {
               "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_pode_na_tarefa",
@@ -54888,7 +55862,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "7350a4504d9d8b35",
+        "definition_sha": "44dc90c531ff9523",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -54955,9 +55929,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_regra_remover",
@@ -54973,7 +55951,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "a3376bdbd6f3a5f1",
+        "definition_sha": "2347678ab8209b9c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56518,7 +57496,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 48,
+          "code_total_files": 49,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
@@ -58631,7 +59609,7 @@
         {
           "acl": [
             "postgres=arwdDxtm/postgres",
-            "authenticated=arwdDxtm/postgres",
+            "authenticated=arwdxtm/postgres",
             "service_role=arwdDxtm/postgres"
           ],
           "object_type": "tables",
@@ -58733,6 +59711,12 @@
         }
       ],
       "sequences": [
+        {
+          "grantee": "service_role",
+          "privileges": "USAGE, SELECT, UPDATE",
+          "schema": "public",
+          "sequence": "acesso_auditoria_id_seq"
+        },
         {
           "grantee": "authenticated",
           "privileges": "USAGE, SELECT, UPDATE",
@@ -58836,6 +59820,24 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "account_lockouts"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "acesso_auditoria"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "acesso_delegacao"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "acesso_delegacao"
         },
         {
           "grantee": "authenticated",
@@ -59058,6 +60060,18 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "category_strategies"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "chave_mestra_alvo"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "chave_mestra_registro"
         },
         {
           "grantee": "authenticated",
@@ -59499,7 +60513,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "fornecedor_homologacao"
         },
@@ -59511,7 +60525,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, INSERT, SELECT, UPDATE",
           "schema": "public",
           "table": "fornecedor_homologacao_checklist"
         },
@@ -60716,6 +61730,12 @@
           "table": "v_system_health_overview"
         },
         {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "vw_chaves_sem_dono"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
@@ -61119,6 +62139,97 @@
         "predicate": "(locked_until IS NOT NULL)",
         "schema": "public",
         "table": "account_lockouts"
+      },
+      {
+        "columns": [
+          "colaborador_id",
+          "criado_em"
+        ],
+        "definition": "CREATE INDEX acesso_auditoria_colaborador_idx ON public.acesso_auditoria USING btree (colaborador_id, criado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_auditoria_colaborador_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "acesso_auditoria"
+      },
+      {
+        "columns": [
+          "entidade",
+          "entidade_id",
+          "criado_em"
+        ],
+        "definition": "CREATE INDEX acesso_auditoria_entidade_idx ON public.acesso_auditoria USING btree (entidade, entidade_id, criado_em DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_auditoria_entidade_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "acesso_auditoria"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX acesso_auditoria_pkey ON public.acesso_auditoria USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_auditoria_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "acesso_auditoria"
+      },
+      {
+        "columns": [
+          "de_colaborador",
+          "inicio",
+          "fim"
+        ],
+        "definition": "CREATE INDEX acesso_delegacao_de_idx ON public.acesso_delegacao USING btree (de_colaborador, inicio, fim) WHERE (revogada_em IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_delegacao_de_idx",
+        "predicate": "(revogada_em IS NULL)",
+        "schema": "public",
+        "table": "acesso_delegacao"
+      },
+      {
+        "columns": [
+          "para_colaborador",
+          "inicio",
+          "fim"
+        ],
+        "definition": "CREATE INDEX acesso_delegacao_para_idx ON public.acesso_delegacao USING btree (para_colaborador, inicio, fim) WHERE (revogada_em IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_delegacao_para_idx",
+        "predicate": "(revogada_em IS NULL)",
+        "schema": "public",
+        "table": "acesso_delegacao"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX acesso_delegacao_pkey ON public.acesso_delegacao USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_delegacao_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "acesso_delegacao"
       },
       {
         "columns": [
@@ -62336,6 +63447,48 @@
         "predicate": null,
         "schema": "public",
         "table": "category_strategies"
+      },
+      {
+        "columns": [
+          "entidade"
+        ],
+        "definition": "CREATE INDEX chave_mestra_alvo_entidade_idx ON public.chave_mestra_alvo USING btree (entidade)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "chave_mestra_alvo_entidade_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "chave_mestra_alvo"
+      },
+      {
+        "columns": [
+          "tabela"
+        ],
+        "definition": "CREATE UNIQUE INDEX chave_mestra_alvo_pkey ON public.chave_mestra_alvo USING btree (tabela)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "chave_mestra_alvo_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "chave_mestra_alvo"
+      },
+      {
+        "columns": [
+          "entidade"
+        ],
+        "definition": "CREATE UNIQUE INDEX chave_mestra_registro_pkey ON public.chave_mestra_registro USING btree (entidade)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "chave_mestra_registro_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "chave_mestra_registro"
       },
       {
         "columns": [
@@ -64187,6 +65340,20 @@
       },
       {
         "columns": [
+          "singu_fornecedor_id"
+        ],
+        "definition": "CREATE INDEX ix_public_fornecedor_homologacao_singu_fornecedor_id ON public.fornecedor_homologacao USING btree (singu_fornecedor_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ix_public_fornecedor_homologacao_singu_fornecedor_id",
+        "predicate": null,
+        "schema": "public",
+        "table": "fornecedor_homologacao"
+      },
+      {
+        "columns": [
           "id"
         ],
         "definition": "CREATE UNIQUE INDEX fornecedor_homologacao_checklist_pkey ON public.fornecedor_homologacao_checklist USING btree (id)",
@@ -64363,6 +65530,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_fornecedores_tipo",
+        "predicate": null,
+        "schema": "public",
+        "table": "fornecedores"
+      },
+      {
+        "columns": [
+          "singu_fornecedor_id"
+        ],
+        "definition": "CREATE INDEX ix_public_fornecedores_singu_fornecedor_id ON public.fornecedores USING btree (singu_fornecedor_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ix_public_fornecedores_singu_fornecedor_id",
         "predicate": null,
         "schema": "public",
         "table": "fornecedores"
@@ -66242,6 +67423,20 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_produtos_unspsc",
+        "predicate": null,
+        "schema": "public",
+        "table": "produtos"
+      },
+      {
+        "columns": [
+          "gifts_produto_id"
+        ],
+        "definition": "CREATE INDEX ix_public_produtos_gifts_produto_id ON public.produtos USING btree (gifts_produto_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ix_public_produtos_gifts_produto_id",
         "predicate": null,
         "schema": "public",
         "table": "produtos"
@@ -70619,9 +71814,33 @@
         "severity": "ALTA"
       },
       {
+        "code": "view_security_definer",
+        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
+        "object": "public.vw_chaves_sem_dono",
+        "severity": "ALTA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.acesso_auditoria",
+        "severity": "MÉDIA"
+      },
+      {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.audit_logs_ancora",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.chave_mestra_alvo",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.chave_mestra_registro",
         "severity": "MÉDIA"
       },
       {
@@ -70730,6 +71949,24 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.acesso_usuario.acesso_usuario_ler_proprio",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.contract_documents.buyer_le_contract_documents",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.contract_items.buyer_le_contract_items",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.contracts.buyer_le_contracts",
         "severity": "BAIXA"
       },
       {
@@ -74056,6 +75293,42 @@
         "version": "20270103090000"
       },
       {
+        "name": "buyer_le_contratos_isolado_por_tenant",
+        "statements": 6,
+        "statements_sha": "f93bba7c34f6e3da",
+        "version": "20270104090000"
+      },
+      {
+        "name": "homologacao_fornecedor_sem_truncate",
+        "statements": 3,
+        "statements_sha": "2c6fb2b878312368",
+        "version": "20270104100000"
+      },
+      {
+        "name": "temp_spill_aponta_a_origem",
+        "statements": 6,
+        "statements_sha": "72488db69b0df1e8",
+        "version": "20270105100000"
+      },
+      {
+        "name": "truncate_fora_do_default_acl",
+        "statements": 4,
+        "statements_sha": "c239180f845d7529",
+        "version": "20270106090000"
+      },
+      {
+        "name": "promo_chaves_mestras",
+        "statements": 24,
+        "statements_sha": "e758bc71119e7c18",
+        "version": "20270107090000"
+      },
+      {
+        "name": "promo_acessos_gancho_permissao",
+        "statements": 45,
+        "statements_sha": "5d08c506f924ab35",
+        "version": "20270108090000"
+      },
+      {
         "name": "pausa_rotinas_de_expurgo",
         "statements": 2,
         "statements_sha": "870831f8b3ecccbb",
@@ -74085,6 +75358,18 @@
         "schema": "public",
         "table": "account_lockouts",
         "using": "((email = ( SELECT auth.email() AS email)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "acesso_delegacao_ler_minhas",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "acesso_delegacao",
+        "using": "((para_colaborador = acesso_meu_colaborador_id()) OR (de_colaborador = acesso_meu_colaborador_id()))",
         "with_check": null
       },
       {
@@ -74996,7 +76281,7 @@
         ],
         "schema": "public",
         "table": "contract_documents",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role)",
+        "using": "(has_role(auth.uid(), 'buyer'::app_role) AND tenant_in_my_group(tenant_id))",
         "with_check": null
       },
       {
@@ -75080,7 +76365,7 @@
         ],
         "schema": "public",
         "table": "contract_items",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role)",
+        "using": "(has_role(auth.uid(), 'buyer'::app_role) AND tenant_in_my_group(tenant_id))",
         "with_check": null
       },
       {
@@ -75176,7 +76461,7 @@
         ],
         "schema": "public",
         "table": "contracts",
-        "using": "has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role)",
+        "using": "(has_role(auth.uid(), 'buyer'::app_role) AND tenant_in_my_group(tenant_id))",
         "with_check": null
       },
       {
@@ -79584,6 +80869,15 @@
         "cycle": false,
         "data_type": "bigint",
         "increment": 1,
+        "name": "acesso_auditoria_id_seq",
+        "owned_by": "public.acesso_auditoria.id",
+        "schema": "public",
+        "start_value": 1
+      },
+      {
+        "cycle": false,
+        "data_type": "bigint",
+        "increment": 1,
         "name": "audit_logs_sequencia_seq",
         "owned_by": null,
         "schema": "public",
@@ -79738,6 +81032,36 @@
         "is_partition": false,
         "kind": "table",
         "name": "account_lockouts",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "E027: trilha append-only de permissao e identidade. ator_user_id vem de auth.uid(), nunca do corpo da chamada.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "acesso_auditoria",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "E027: A empresta papeis para B entre inicio e fim (ferias, afastamento). papeis vazio = todos os papeis de A. revogada_em fecha antes do fim da janela.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "acesso_delegacao",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -80023,6 +81347,36 @@
         "is_partition": false,
         "kind": "table",
         "name": "category_strategies",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "chave_mestra_alvo",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "chave_mestra_registro",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -85670,6 +87024,18 @@
         "populated": null,
         "schema": "public",
         "security_invoker": true
+      },
+      {
+        "comment": "E039: relatório do rombo de chaves — por tabela declarada, quantos registros não têm a chave do dono.",
+        "definition": " SELECT tabela,\n    entidade,\n    coluna,\n    dono,\n    sem_chave,\n    total,\n        CASE\n            WHEN total = 0 THEN 0::numeric\n            ELSE round(100.0 * sem_chave::numeric / total::numeric, 2)\n        END AS pct_sem_chave\n   FROM chaves_sem_dono() chaves_sem_dono(tabela, entidade, coluna, dono, sem_chave, total);",
+        "depends_on": [],
+        "kind": "view",
+        "name": "vw_chaves_sem_dono",
+        "options": null,
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": false
       }
     ],
     "webhooks": []

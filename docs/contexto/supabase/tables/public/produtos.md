@@ -45,6 +45,7 @@
 | 26 | `gifts_product_id` | `uuid` | sim |  |  | products.id no Promo Gifts V4. Preenchido pela rotina de espelho; NULL = produto avulso criado no Supply. |
 | 27 | `gifts_sincronizado_em` | `timestamp with time zone` | sim |  |  |  |
 | 28 | `origem` | `text` | não | `'manual'::text` |  | gifts = copia mantida pela rotina; manual = produto avulso criado no Supply. |
+| 29 | `gifts_produto_id` | `uuid` | sim |  |  | Chave do dono: id do produto no Gifts (catálogo mestre). |
 
 
 ## Constraints
@@ -82,6 +83,7 @@
 | idx_produtos_org_ativo_nome | btree | organization_id, ativo, nome | não | sim |  | `CREATE INDEX idx_produtos_org_ativo_nome ON public.produtos USING btree (organization_id, ativo, nome)` |
 | idx_produtos_org_nome | btree | organization_id, nome | não | sim |  | `CREATE INDEX idx_produtos_org_nome ON public.produtos USING btree (organization_id, nome)` |
 | idx_produtos_unspsc | btree | codigo_unspsc | não | sim |  | `CREATE INDEX idx_produtos_unspsc ON public.produtos USING btree (codigo_unspsc)` |
+| ix_public_produtos_gifts_produto_id | btree | gifts_produto_id | não | sim |  | `CREATE INDEX ix_public_produtos_gifts_produto_id ON public.produtos USING btree (gifts_produto_id)` |
 | produtos_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX produtos_pkey ON public.produtos USING btree (id)` |
 | uq_produtos_organization_gifts | btree | organization_id, gifts_product_id | sim | sim | `(gifts_product_id IS NOT NULL)` | `CREATE UNIQUE INDEX uq_produtos_organization_gifts ON public.produtos USING btree (organization_id, gifts_product_id) WHERE (gifts_product_id IS NOT NULL)` |
 | uq_produtos_tenant_codigo | btree | tenant_id, codigo | sim | sim |  | `CREATE UNIQUE INDEX uq_produtos_tenant_codigo ON public.produtos USING btree (tenant_id, codigo)` |

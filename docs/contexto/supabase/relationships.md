@@ -53,6 +53,7 @@
 | public.category_strategies | categoria_id | public.categorias | id | CASCADE | CASCADE |
 | public.category_strategies | organization_id | public.organizations | id | RESTRICT | CASCADE |
 | public.category_strategies | tenant_id | public.tenants | id | RESTRICT | CASCADE |
+| public.chave_mestra_alvo | entidade | public.chave_mestra_registro | entidade | NO ACTION | NO ACTION |
 | public.comprovantes_fornecedor | evento_id | public.evento_inbox | evento_id | RESTRICT | CASCADE |
 | public.comprovantes_fornecedor | pagamento_id | public.pagamentos | id | RESTRICT | CASCADE |
 | public.comprovantes_fornecedor | pedido_id | public.pedidos | id | RESTRICT | CASCADE |

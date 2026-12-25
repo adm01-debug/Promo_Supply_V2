@@ -350,3 +350,29 @@ SELECT alert_type,
             ELSE 6
         END), (count(*)) DESC;
 ```
+
+## public.vw_chaves_sem_dono (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | não |
+| opções |  |
+| depende de |  |
+| populada | n/a |
+| comentário | E039: relatório do rombo de chaves — por tabela declarada, quantos registros não têm a chave do dono. |
+
+
+```sql
+SELECT tabela,
+    entidade,
+    coluna,
+    dono,
+    sem_chave,
+    total,
+        CASE
+            WHEN total = 0 THEN 0::numeric
+            ELSE round(100.0 * sem_chave::numeric / total::numeric, 2)
+        END AS pct_sem_chave
+   FROM chaves_sem_dono() chaves_sem_dono(tabela, entidade, coluna, dono, sem_chave, total);
+```

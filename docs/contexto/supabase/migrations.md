@@ -579,4 +579,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270101100000 | [indice_listagem_fornecedores](migrations/20270101100000_indice_listagem_fornecedores.sql) | 2 |
 | 20270102090000 | [baseline_secdef_edge_sync_check_respostas](migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql) | 1 |
 | 20270103090000 | [scan_lenta_le_pss_uma_vez](migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql) | 5 |
+| 20270104090000 | [buyer_le_contratos_isolado_por_tenant](migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql) | 6 |
+| 20270104100000 | [homologacao_fornecedor_sem_truncate](migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql) | 3 |
+| 20270105100000 | [temp_spill_aponta_a_origem](migrations/20270105100000_temp_spill_aponta_a_origem.sql) | 6 |
+| 20270106090000 | [truncate_fora_do_default_acl](migrations/20270106090000_truncate_fora_do_default_acl.sql) | 4 |
+| 20270107090000 | [promo_chaves_mestras](migrations/20270107090000_promo_chaves_mestras.sql) | 24 |
+| 20270108090000 | [promo_acessos_gancho_permissao](migrations/20270108090000_promo_acessos_gancho_permissao.sql) | 45 |
 | 20270109090000 | [pausa_rotinas_de_expurgo](migrations/20270109090000_pausa_rotinas_de_expurgo.sql) | 2 |

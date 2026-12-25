@@ -5,6 +5,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |
 |---|---|---|---|---|---|---|
 | [public.account_lockouts](tables/public/account_lockouts.md) | table | sim | 2 | 8 | não |  |
+| [public.acesso_auditoria](tables/public/acesso_auditoria.md) | table | sim | 0 | 11 | não | E027: trilha append-only de permissao e identidade. ator_user_id vem de auth.uid(), nunca do corpo da chamada. |
+| [public.acesso_delegacao](tables/public/acesso_delegacao.md) | table | sim | 1 | 8 | não | E027: A empresta papeis para B entre inicio e fim (ferias, afastamento). papeis vazio = todos os papeis de A. revogada_em fecha antes do fim da janela. |
 | [public.acesso_papeis](tables/public/acesso_papeis.md) | table | sim | 1 | 9 | não |  |
 | [public.acesso_usuario](tables/public/acesso_usuario.md) | table | sim | 1 | 12 | não |  |
 | [public.active_sessions](tables/public/active_sessions.md) | table | sim | 7 | 10 | não |  |
@@ -24,6 +26,8 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.budget_transactions](tables/public/budget_transactions.md) | table | sim | 2 | 10 | não |  |
 | [public.categorias](tables/public/categorias.md) | table | sim | 5 | 10 | não |  |
 | [public.category_strategies](tables/public/category_strategies.md) | table | sim | 4 | 12 | não |  |
+| [public.chave_mestra_alvo](tables/public/chave_mestra_alvo.md) | table | sim | 0 | 3 | não | Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo. |
+| [public.chave_mestra_registro](tables/public/chave_mestra_registro.md) | table | sim | 0 | 6 | não | Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono. |
 | [public.checkpoint_snapshots](tables/public/checkpoint_snapshots.md) | table | sim | 1 | 12 | não | SEM PRODUTOR desde 10/12/2026: scan_checkpoint_health() foi dropada na migration 20261210020500 (abria alerta a cada chamada, sem dedupe). Tabela em 0 linhas; o cron cleanup-checkpoint-snapshots roda sobre tabela vazia. Nao recrie o scanner sem guarda de repeticao. |
 | [public.comprovantes_fornecedor](tables/public/comprovantes_fornecedor.md) | table | sim | 3 | 29 | não |  |
 | [public.contact_notes](tables/public/contact_notes.md) | table | sim | 5 | 8 | sim |  |
@@ -62,9 +66,9 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.fiscal_events](tables/public/fiscal_events.md) | table | sim | 3 | 16 | não |  |
 | [public.fk_tenant_zero_movidas](tables/public/fk_tenant_zero_movidas.md) | table | sim | 0 | 5 | não | Registro de auditoria das linhas tiradas do tenant zero por migration (tabela, id, tenant_destino, migration). RLS sem policy de proposito: so service_role; e historico de migration, nao dado de uso. |
 | [public.fornecedor_categorias](tables/public/fornecedor_categorias.md) | table | sim | 3 | 5 | não |  |
-| [public.fornecedor_homologacao](tables/public/fornecedor_homologacao.md) | table | sim | 3 | 11 | não | RB-020: desfecho da homologacao do fornecedor (homologado, nao homologado ou provisorio RN-22), com aprovador e validade. |
+| [public.fornecedor_homologacao](tables/public/fornecedor_homologacao.md) | table | sim | 3 | 12 | não | RB-020: desfecho da homologacao do fornecedor (homologado, nao homologado ou provisorio RN-22), com aprovador e validade. |
 | [public.fornecedor_homologacao_checklist](tables/public/fornecedor_homologacao_checklist.md) | table | sim | 3 | 12 | não | RB-020: um item do checklist de homologacao de fornecedor (Receita, Escavador, financeiro, Street View, Google, Reclame Aqui, visita) com resultado e evidencia. |
-| [public.fornecedores](tables/public/fornecedores.md) | table | sim | 3 | 34 | sim |  |
+| [public.fornecedores](tables/public/fornecedores.md) | table | sim | 3 | 35 | sim |  |
 | [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 1 | 8 | não | Log de acesso por IP/pais para a guarda de geolocalizacao. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.geo_settings](tables/public/geo_settings.md) | table | sim | 2 | 5 | não |  |
 | [public.health_scan_runs](tables/public/health_scan_runs.md) | table | sim | 1 | 14 | não |  |
@@ -92,7 +96,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 6 | não |  |
 | [public.produto_fornecedores](tables/public/produto_fornecedores.md) | table | sim | 2 | 12 | não |  |
 | [public.produto_personalizacoes](tables/public/produto_personalizacoes.md) | table | sim | 1 | 18 | não | Copia das tecnicas de personalizacao disponiveis por produto. Fonte: product_personalization_options do Promo Gifts V4. |
-| [public.produtos](tables/public/produtos.md) | table | sim | 4 | 28 | não |  |
+| [public.produtos](tables/public/produtos.md) | table | sim | 4 | 29 | não |  |
 | [public.profiles](tables/public/profiles.md) | table | sim | 6 | 14 | não |  |
 | [public.punchout_catalogs](tables/public/punchout_catalogs.md) | table | sim | 1 | 12 | não |  |
 | [public.punchout_sessions](tables/public/punchout_sessions.md) | table | sim | 3 | 13 | não |  |

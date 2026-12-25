@@ -74,7 +74,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role)` |
+| USING | `(has_role(auth.uid(), 'buyer'::app_role) AND tenant_in_my_group(tenant_id))` |
 | WITH CHECK |  |
 
 ### `tenant_isolation_contract_documents`
