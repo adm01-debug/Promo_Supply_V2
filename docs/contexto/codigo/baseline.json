@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bd449f7329fcf3c5b114bed8b94f426e05e27887",
+  "commit": "e70c3b0a5e861f4e07536461f75abde095b18d80",
   "branch": "main",
-  "data_commit": "2026-12-25T10:22:23-03:00",
+  "data_commit": "2026-12-25T11:40:17-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "e70c3b0",
+    "data": "2026-12-25",
+    "assunto": "chore(diag): resgata os 4 scripts de diagnostico que so existiam nas branches resgate (#1413)"
+   },
    {
     "sha": "bd449f7",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "6474faf",
     "data": "2026-12-24",
     "assunto": "chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)"
-   },
-   {
-    "sha": "d6d5e14",
-    "data": "2026-12-24",
-    "assunto": "feat(compras): checklist de homologacao de fornecedor (RB-020 do Bitrix) (#1379)"
    }
   ],
-  "arquivos_mudados_7d": 465,
+  "arquivos_mudados_7d": 471,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -211,15 +211,15 @@
    },
    {
     "arquivo": "bun.lock",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "package.json",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2556,
+  "arquivos_total": 2562,
   "arquivos_codigo": 1524,
   "linhas_codigo": 282653,
   "rotas": 65,
@@ -331,7 +331,7 @@
   "testes": 710,
   "workflows": 21,
   "scripts": 61,
-  "docs_md": 139
+  "docs_md": 140
  },
  "por_pasta": {
   "eslint.config.js": {

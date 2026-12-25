@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(diag): resgata os 4 scripts de diagnostico que so existiam nas branches resgate (#1413)",
    "chore(db): pausa rotinas de expurgo (#1421)",
    "docs(bitrix): registrar a prova de entrega nos 4 destinos do barramento (#1409)",
    "fix(spot): espacar chamadas para a SPOT nao derrubar a sessao no meio do ciclo (#1406)",
-   "docs: plano de execução em 200 etapas a partir das auditorias Planejado × Implementado (#1405)",
-   "docs(auditoria): atualiza a auditoria técnica das 20 dimensões em 25/12/2026 (#1403)"
+   "docs: plano de execução em 200 etapas a partir das auditorias Planejado × Implementado (#1405)"
   ]
  },
  "pr_template": null,

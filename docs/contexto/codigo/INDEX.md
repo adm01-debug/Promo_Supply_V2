@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bd449f7329fcf3c5b114bed8b94f426e05e27887` (2026-12-25T10:22:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e70c3b0a5e861f4e07536461f75abde095b18d80` (2026-12-25T11:40:17-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1433), SQL (783), Markdown (139), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1433), SQL (788), Markdown (140), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2556 |
+| arquivos_total | 2562 |
 | arquivos_codigo | 1524 |
 | linhas_codigo | 282653 |
 | rotas | 65 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 710 |
 | workflows | 21 |
 | scripts | 61 |
-| docs_md | 139 |
+| docs_md | 140 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
@@ -373,9 +373,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_indice.md (43)
 - supabase/migrations/ledger.json (27)
 - src/integrations/supabase/types.ts (19)
-- bun.lock (15)
-- package-lock.json (15)
-- package.json (15)
+- bun.lock (14)
+- package-lock.json (14)
+- package.json (14)
 - docs/qa/05-PROGRESSO.md (12)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (12)
 - docs/agentes/catalogo-e-fornecedores.md (10)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `e70c3b0` chore(diag): resgata os 4 scripts de diagnostico que so existiam nas branches resgate (#1413)
 - 2026-12-25 `bd449f7` chore(db): pausa rotinas de expurgo (#1421)
 - 2026-12-25 `8cf4ff1` docs(bitrix): registrar a prova de entrega nos 4 destinos do barramento (#1409)
 - 2026-12-25 `0823e90` fix(spot): espacar chamadas para a SPOT nao derrubar a sessao no meio do ciclo (#1406)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `814033e` docs(auditoria): prova byte a byte de que as 1.176 branches remotas nao tem trabalho perdido (#1395)
 - 2026-12-24 `7c9591c` docs(auditoria): bundle e manifesto das 441 tags arquivo/* (#1390)
 - 2026-12-24 `bfee21a` feat(obs): propagar x-request-id do front para as edges (#1387)
-- 2026-12-24 `143d125` chore(eventos): publicar no barramento fica so com o papel de servico (#1391)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "bd449f7329fcf3c5b114bed8b94f426e05e27887",
+  "sha": "e70c3b0a5e861f4e07536461f75abde095b18d80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 13:48 UTC",
-  "files_total": 2557,
-  "code_files": 2308,
-  "code_lines": 382198,
+  "generated_at": "2026-12-25 15:13 UTC",
+  "files_total": 2563,
+  "code_files": 2313,
+  "code_lines": 382359,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ae936b47e6dd5110",
+ "facts_hash": "f58a9a89d1dcf499",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 783,
+   ".sql": 788,
    ".ts": 772,
    ".tsx": 660,
    ".mjs": 85,
@@ -35205,6 +35205,11 @@
   "sources": [
    "DOCS/qa/reverts/20261127000000_reconcilia_ledger_migrations_revert.sql",
    "scripts/ci/paridade-migrations-banco.sql",
+   "supabase/diagnostico/20261121153000_smoke_edges_negocio.sql",
+   "supabase/diagnostico/20261128209999_diag_migrations_aplicadas.sql",
+   "supabase/diagnostico/20261128210100_diag_funcoes_orcamento.sql",
+   "supabase/diagnostico/20261128220000_diag_orcamento_estado.sql",
+   "supabase/diagnostico/sonda_estado_banco.sql",
    "supabase/migrations/20241231000000_saved_filters.sql",
    "supabase/migrations/20241231000001_entity_versions.sql",
    "supabase/migrations/20250102000000_compras_production.sql",
@@ -54166,6 +54171,23 @@
     "src/types/contract.ts",
     "src/types/legacyTypes.ts",
     "src/types/__tests__/legacyTypes.test.ts"
+   ]
+  },
+  {
+   "module": "supabase/diagnostico",
+   "files": 5,
+   "lines": 161,
+   "tables": [],
+   "exports": [],
+   "docs": [],
+   "deps": [],
+   "imports_modules": [],
+   "file_list": [
+    "supabase/diagnostico/20261121153000_smoke_edges_negocio.sql",
+    "supabase/diagnostico/20261128209999_diag_migrations_aplicadas.sql",
+    "supabase/diagnostico/20261128210100_diag_funcoes_orcamento.sql",
+    "supabase/diagnostico/20261128220000_diag_orcamento_estado.sql",
+    "supabase/diagnostico/sonda_estado_banco.sql"
    ]
   },
   {
@@ -183536,6 +183558,26 @@
     "all colors are unique"
    ]
   },
+  "supabase/diagnostico/20261121153000_smoke_edges_negocio.sql": {
+   "path": "supabase/diagnostico/20261121153000_smoke_edges_negocio.sql",
+   "lines": 35
+  },
+  "supabase/diagnostico/20261128209999_diag_migrations_aplicadas.sql": {
+   "path": "supabase/diagnostico/20261128209999_diag_migrations_aplicadas.sql",
+   "lines": 10
+  },
+  "supabase/diagnostico/20261128210100_diag_funcoes_orcamento.sql": {
+   "path": "supabase/diagnostico/20261128210100_diag_funcoes_orcamento.sql",
+   "lines": 18
+  },
+  "supabase/diagnostico/20261128220000_diag_orcamento_estado.sql": {
+   "path": "supabase/diagnostico/20261128220000_diag_orcamento_estado.sql",
+   "lines": 49
+  },
+  "supabase/diagnostico/sonda_estado_banco.sql": {
+   "path": "supabase/diagnostico/sonda_estado_banco.sql",
+   "lines": 49
+  },
   "supabase/functions/_shared/actionUrl.test.ts": {
    "path": "supabase/functions/_shared/actionUrl.test.ts",
    "lines": 61,
@@ -195812,10 +195854,24 @@
   }
  },
  "git": {
-  "sha": "bd449f7329fcf3c5b114bed8b94f426e05e27887",
+  "sha": "e70c3b0a5e861f4e07536461f75abde095b18d80",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "e70c3b0",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(diag): resgata os 4 scripts de diagnostico que so existiam nas branches resgate (#1413)",
+    "files": [
+     "supabase/diagnostico/20261121153000_smoke_edges_negocio.sql",
+     "supabase/diagnostico/20261128209999_diag_migrations_aplicadas.sql",
+     "supabase/diagnostico/20261128210100_diag_funcoes_orcamento.sql",
+     "supabase/diagnostico/20261128220000_diag_orcamento_estado.sql",
+     "supabase/diagnostico/LEIA-ME.md",
+     "supabase/diagnostico/sonda_estado_banco.sql"
+    ]
+   },
    {
     "sha": "bd449f7",
     "date": "2026-12-25",
@@ -196134,22 +196190,12 @@
      "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
      "supabase/migrations/ledger.json"
     ]
-   },
-   {
-    "sha": "ddb87f3",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(db): restaura o EXECUTE de ci_snapshot nos _invoke_* que os crons usam (#1361)",
-    "files": [
-     "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
-     "supabase/migrations/ledger.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    14
+    13
    ],
    [
     "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
@@ -196166,6 +196212,30 @@
    [
     "src/pages/qualificacao/__tests__/homologacao.test.ts",
     2
+   ],
+   [
+    "supabase/diagnostico/20261121153000_smoke_edges_negocio.sql",
+    1
+   ],
+   [
+    "supabase/diagnostico/20261128209999_diag_migrations_aplicadas.sql",
+    1
+   ],
+   [
+    "supabase/diagnostico/20261128210100_diag_funcoes_orcamento.sql",
+    1
+   ],
+   [
+    "supabase/diagnostico/20261128220000_diag_orcamento_estado.sql",
+    1
+   ],
+   [
+    "supabase/diagnostico/LEIA-ME.md",
+    1
+   ],
+   [
+    "supabase/diagnostico/sonda_estado_banco.sql",
+    1
    ],
    [
     "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
@@ -196201,30 +196271,6 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-1.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/onda-3-rotinas-integracoes.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/onda-4-botoes-orfaos.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/onda-5-testes-ci-banco.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/onda-6-fluxo-de-compra.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/onda-7-funcoes-novas.md",
     1
    ]
   ]
