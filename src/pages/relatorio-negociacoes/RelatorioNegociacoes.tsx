@@ -419,7 +419,7 @@ const RelatorioNegociacoes = () => {
       <BuyerDrilldownModal
         open={drilldownOpen}
         onOpenChange={setDrilldownOpen}
-        comprador={selectedBuyer as any}
+        comprador={selectedBuyer}
       />
     </ElitePageWrapper>
   );

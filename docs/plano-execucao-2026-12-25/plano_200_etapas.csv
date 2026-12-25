@@ -1,40 +1,40 @@
 etapa,titulo,onda,ids_auditoria,tipo,risco,esforco,depende_de,paralelizavel_com,decisao,aprovacao_humana,status,agente,pr,deploy,data_conclusao
-E001,Criar o livro de execução e fixar as referências do plano,Preparação,estrutural,docs,R0,P,,,,não,liberada,,,,
-E002,"Linha de base de qualidade (typecheck, lint, testes, guards, deno)",Preparação,B5-908,leitura,R0,M,E001,E003 E004 E005,,não,liberada,,,,
-E003,Fotografar a produção em modo leitura,Preparação,B3-390 B3-523 B5-909 B5-973,leitura,R0,M,E001,E002 E004 E005,,não,liberada,,,,
-E004,Mapear PRs e branches abertas que tocam arquivos do plano,Preparação,estrutural,leitura,R0,P,E001,E002 E003 E005,,não,liberada,,,,
-E005,Registrar as respostas do dono às decisões D01–D31,Preparação,estrutural,docs,R0,P,E001,E002 E003 E004,,sim,liberada,,,,
+E001,Criar o livro de execução e fixar as referências do plano,Preparação,estrutural,docs,R0,P,,,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E002,"Linha de base de qualidade (typecheck, lint, testes, guards, deno)",Preparação,B5-908,leitura,R0,M,E001,E003 E004 E005,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E003,Fotografar a produção em modo leitura,Preparação,B3-390 B3-523 B5-909 B5-973,leitura,R0,M,E001,E002 E004 E005,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E004,Mapear PRs e branches abertas que tocam arquivos do plano,Preparação,estrutural,leitura,R0,P,E001,E002 E003 E005,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E005,Registrar as respostas do dono às decisões D01–D31,Preparação,estrutural,docs,R0,P,E001,E002 E003 E004,,sim,aberta (aguarda resposta do dono),copilot,copilot/chore-execucao-plano-200-261225-1200,,
 E006,[Dono] Trocar a senha da conta de QA que ficou exposta,1,B1-263,config,R3,P,E001,E008 E009,D01,sim,bloqueada (D01),,,,
 E007,Remover a credencial em claro do arquivo de QA,1,B1-263,docs,R3,P,E006,E010,D01,sim,bloqueada (D01),,,,
 E008,Ligar a varredura de segredos e a proteção de push no repositório,1,B5-970,config,R3,P,E001,E006 E009,D01,sim,bloqueada (D01),,,,
-E009,Verificar se o cadastro público pela API segue aberto,1,B1-264 B1-265 B1-266,leitura,R0,P,E003,E006 E008,,não,liberada,,,,
+E009,Verificar se o cadastro público pela API segue aberto,1,B1-264 B1-265 B1-266,leitura,R0,P,E003,E006 E008,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
 E010,[Dono] Desligar o cadastro público no painel de Auth,1,B1-265 B1-266,config,R3,P,E009,E007 E011,D02,sim,bloqueada (D02),,,,
 E011,Novo usuário sem convite não entra na empresa de produção,1,B1-264,migration,R3,M,E009,E010,D02,sim,bloqueada (D02),,,,
 E012,Bloqueio por senha errada valendo também no servidor,1,B1-277 B2-333 B3-620,config,R3,M,E003 E005,E013 E017,D03,sim,bloqueada (D03),,,,
-E013,Bucket de imagens de produto: fechar a listagem para anônimos,1,B1-278,migration,R3,P,E003,E012 E019,,sim,liberada,,,,
-E014,CORS: verificar as origens aceitas pelas funções em produção,1,B4-719,leitura,R0,P,E003,E016 E017,,não,liberada,,,,
-E015,CORS: restringir as funções que ainda aceitam qualquer origem,1,B4-719,edge,R3,P,E014,E018 E026,,sim,liberada,,,,
-E016,Exigir login no portão de entrada de 4 funções de servidor,1,B1-319 B4-865,edge,R3,P,E003,E014 E019,,sim,liberada,,,,
-E017,Menu: Aprovações e Auditoria só para quem tem o papel,1,B1-268 B1-269,codigo,R1,P,E002,E012 E014,,não,liberada,,,,
-E018,Indicadores de Compras e Pedidos respeitando a empresa selecionada,1,B1-267,codigo,R1,M,E002 E003,E015 E026,,não,liberada,,,,
-E019,Consulta de orçamento por centro de custo checando a empresa de quem pede,1,B1-302,migration,R3,P,E003,E013 E016,,sim,liberada,,,,
-E020,Endereços de retorno do login: revisar a lista permitida,1,B5-951,config,R3,P,E003,E021 E023,,sim,liberada,,,,
-E021,Passkey: provar de ponta a ponta e dar baixa,1,B3-393 B3-483 B3-541 B3-559 B4-714 B4-888 B5-971,leitura,R0,M,E003,E020 E023,,não,liberada,,,,
+E013,Bucket de imagens de produto: fechar a listagem para anônimos,1,B1-278,migration,R3,P,E003,E012 E019,,sim,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E014,CORS: verificar as origens aceitas pelas funções em produção,1,B4-719,leitura,R0,P,E003,E016 E017,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E015,CORS: restringir as funções que ainda aceitam qualquer origem,1,B4-719,edge,R3,P,E014,E018 E026,,sim,dispensada (E014: nenhuma edge usa origem *),copilot,copilot/chore-execucao-plano-200-261225-1200,,
+E016,Exigir login no portão de entrada de 4 funções de servidor,1,B1-319 B4-865,edge,R3,P,E003,E014 E019,,sim,concluida (aguarda deploy das 4),copilot,copilot/fix-e016-jwt-gateway-261225-1200,,2026-12-25
+E017,Menu: Aprovações e Auditoria só para quem tem o papel,1,B1-268 B1-269,codigo,R1,P,E002,E012 E014,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E018,Indicadores de Compras e Pedidos respeitando a empresa selecionada,1,B1-267,codigo,R1,M,E002 E003,E015 E026,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E019,Consulta de orçamento por centro de custo checando a empresa de quem pede,1,B1-302,migration,R3,P,E003,E013 E016,,sim,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E020,Endereços de retorno do login: revisar a lista permitida,1,B5-951,config,R3,P,E003,E021 E023,,sim,"aberta (lista revisada, aplicacao no painel com o dono)",copilot,copilot/chore-execucao-plano-200-261225-1200,,
+E021,Passkey: provar de ponta a ponta e dar baixa,1,B3-393 B3-483 B3-541 B3-559 B4-714 B4-888 B5-971,leitura,R0,M,E003,E020 E023,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
 E022,Segundo fator obrigatório para administradores,1,B3-484 OBS-F-02,codigo,R3,M,E005,E024 E026,D04,sim,bloqueada (D04),,,,
-E023,Permissão granular: mapear onde ela realmente vale,1,B4-717 B3-493,leitura,R0,P,E002,E020 E021,,não,liberada,,,,
-E024,Remover o HOC de permissão que ninguém usa,1,B4-717 B3-493,codigo,R0,P,E023,E022 E026,,não,liberada,,,,
+E023,Permissão granular: mapear onde ela realmente vale,1,B4-717 B3-493,leitura,R0,P,E002,E020 E021,,não,concluida,copilot,copilot/chore-execucao-plano-200-261225-1200,,2026-12-25
+E024,Remover o HOC de permissão que ninguém usa,1,B4-717 B3-493,codigo,R0,P,E023,E022 E026,,não,concluida,copilot,copilot/chore-e024-remove-hoc-permissao-261225-1100,,2026-12-25
 E025,Rotinas de segurança que existem no banco mas não têm agenda,1,B4-751 B4-734,migration,R3,P,E003 E005,E027 E028,D05,sim,bloqueada (D05),,,,
-E026,SSO: endereços do SAML vindos da configuração,1,B3-360,codigo,R1,P,E002,E015 E018 E022 E024,,não,liberada,,,,
+E026,SSO: endereços do SAML vindos da configuração,1,B3-360,codigo,R1,P,E002,E015 E018 E022 E024,,não,concluida,copilot,copilot/fix-e017-menu-papeis-261225-1130,,2026-12-25
 E027,Login com Google: religar ou migrar os 2 usuários,1,B3-346 B3-388 OBS-F-03,config,R3,P,E003 E005,E025 E028,D06,sim,bloqueada (D06),,,,
 E028,Banco: restringir quem conecta e exigir conexão cifrada,1,OBS-F-01,config,R3,P,E003 E005,E025 E027,D07,sim,bloqueada (D07),,,,
 E029,Verificação da Onda 1,1,estrutural,leitura,R0,P,E006-E028,,,não,liberada,,,,
-E030,"Negociação com IA: tirar cotações e economia fixas e ligar o botão ""Saber mais""",2,B3-395 B3-421 B3-422 B3-423 B3-424 B3-575 B4-780,codigo,R1,M,E002,E031 E032,,não,liberada,,,,
-E031,Catálogo de produtos: preço médio calculado sem ambiguidade,2,B3-402,codigo,R1,P,E002,E030 E032,,não,liberada,,,,
+E030,"Negociação com IA: tirar cotações e economia fixas e ligar o botão ""Saber mais""",2,B3-395 B3-421 B3-422 B3-423 B3-424 B3-575 B4-780,codigo,R1,M,E002,E031 E032,,não,concluida,copilot,1422,n/a,2026-12-25
+E031,Catálogo de produtos: preço médio calculado sem ambiguidade,2,B3-402,codigo,R1,P,E002,E030 E032,,não,concluida,copilot,1422,n/a,2026-12-25
 E032,"Relatório de negociações: fórmula de economia, comparação e meta",2,B3-425 B3-426 B3-427 B3-428,codigo,R1,M,E002,E030 E031,,não,liberada,,,,
-E033,"Relatórios: gráfico de economia, SLA do fornecedor e distribuição reais",2,B3-430 B3-431 B3-432 B3-433 B3-434 B4-795,codigo,R1,M,E002,E034 E036,,não,liberada,,,,
-E034,"Histórico de compras: rótulo do gráfico, ""Benchmark IA"" e anúncio de previsão",2,B3-379 B3-380 B3-383,codigo,R1,P,E002,E033 E036,,não,liberada,,,,
-E035,Histórico de compras: detalhamento alcançável e limpeza de estado morto,2,B3-381 B3-382 B4-796 B4-833,codigo,R1,P,E034,E037 E038,,não,liberada,,,,
-E036,Dashboard de Compras: salvar o layout arrumado e os filtros favoritos,2,B3-348 B4-738,codigo,R1,M,E002,E033 E034,,não,liberada,,,,
+E033,"Relatórios: gráfico de economia, SLA do fornecedor e distribuição reais",2,B3-430 B3-431 B3-432 B3-433 B3-434 B4-795,codigo,R1,M,E002,E034 E036,,não,concluida,copilot,ja-feito,n/a,2026-12-25
+E034,"Histórico de compras: rótulo do gráfico, ""Benchmark IA"" e anúncio de previsão",2,B3-379 B3-380 B3-383,codigo,R1,P,E002,E033 E036,,não,concluida,copilot,1422,n/a,2026-12-25
+E035,Histórico de compras: detalhamento alcançável e limpeza de estado morto,2,B3-381 B3-382 B4-796 B4-833,codigo,R1,P,E034,E037 E038,,não,concluida,copilot,ja-feito,n/a,2026-12-25
+E036,Dashboard de Compras: salvar o layout arrumado e os filtros favoritos,2,B3-348 B4-738,codigo,R1,M,E002,E033 E034,,não,concluida,copilot,ja-feito,n/a,2026-12-25
 E037,Painel executivo: insights com valores calculados e botões com destino,2,B3-472 B3-586 B3-611 B4-767,codigo,R1,M,E002,E035 E038,,não,liberada,,,,
 E038,Painel executivo: filtro de categoria e fornecedor filtrando de verdade,2,B3-473 B4-763,codigo,R1,M,E002,E035 E037,,não,liberada,,,,
 E039,Painel executivo: projeção de crescimento e matriz de Kraljic sem exemplo fixo,2,B3-474 B3-475 B4-739 B4-772,codigo,R1,P,E002,E040 E041,,não,liberada,,,,

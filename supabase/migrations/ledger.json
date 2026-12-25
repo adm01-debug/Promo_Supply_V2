@@ -2292,12 +2292,20 @@
       "sha256": "caa82b2e28a430f727f13d3dceae727909b550f2c282b1b666069471b36efa94"
     },
     {
+      "arquivo": "20270101100000_indice_listagem_fornecedores.sql",
+      "sha256": "79b683a68724af4a228354fe7535f06286ee542a2e13787e6ef5c3b6710c4fcc"
+    },
+    {
       "arquivo": "20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
       "sha256": "30c75290b0fa70a8684399a3b434287c35a0840dbf3d402e43214a5c11c8b1e9"
     },
     {
       "arquivo": "20270103090000_scan_lenta_le_pss_uma_vez.sql",
       "sha256": "1172ec822a77498fc3b4255ce536e2e233eb7433db2211d43e7514378297b239"
+    },
+    {
+      "arquivo": "20270109090000_pausa_rotinas_de_expurgo.sql",
+      "sha256": "c88e4a598a25dd028013e1e79d427dadde0cb7f61785caa243a282b4f05effa5"
     }
   ]
 }
