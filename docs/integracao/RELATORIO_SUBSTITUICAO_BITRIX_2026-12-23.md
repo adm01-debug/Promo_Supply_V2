@@ -93,9 +93,33 @@ singu   | compra.emitida                                    | FALSE
 ```
 
 `loggi` e `singu` estao **desativados**. Enquanto estiverem assim,
-`eventos_publicar` registra `sem_destino` e o evento nao e entregue. Reativar
-exige que o receptor (`/functions/v1/eventos-inbox` de cada um) responda - e
-pendencia daqueles repositorios, nao deste.
+`eventos_publicar` registra `sem_destino` e o evento nao e entregue.
+
+> **Correcao de 26/12/2026.** A frase acima dizia que reativar dependia dos
+> repositorios receptores. **Nao depende mais** — os dois ja estao prontos e
+> foram conferidos em producao:
+>
+> | receptor | project ref | `eventos-inbox` | resposta sem assinatura |
+> |---|---|---|---|
+> | `Loggi_Flow_V2` | `jvfhclubfpxrtrrazrgr` | presente | `HTTP 401 {"erro":"sem_assinatura"}` |
+> | `Singu_V2` | `pgxfvjmuubtbowutlide` | presente | `HTTP 401 {"erro":"sem_assinatura"}` |
+>
+> `401 sem_assinatura` e a resposta **correta** de quem esta de pe exigindo HMAC.
+> O contrato e identico ao do Supply: HMAC-SHA256 hex sobre `${x-timestamp}.${corpo}`
+> em `x-webhook-signature: sha256=<hex>`.
+>
+> O que falta e **so credencial**, e ela mora em dois lugares distintos:
+>
+> 1. no **Supply**, a env var que o despachante le — `PROMO_EVENTOS_LOGGI`
+>    **existe**, `PROMO_EVENTOS_SINGU` **nao existe** (conferido em
+>    `GET /v1/projects/lmypcdfsrgfftzhxawao/secrets`);
+> 2. em **cada receptor**, a env var `PROMO_EVENTOS_WEBHOOK_SECRETS` que o
+>    `eventos-inbox` valida (nome diferente do que o Supply envia por destino,
+>    ver `supabase/functions/eventos-inbox/index.ts:24` nos dois repos).
+>
+> Ligar `singu` ou `loggi` sem fechar os dois lados gera `assinatura_invalida`
+> na entrega. Nao e mudanca inocua: vai como migration com prova, nao como
+> `update` avulso. Ate la `ativo = false` e o estado correto.
 ## 5. O arquivo-modelo do kit foi provado isoladamente
 
 `supabase/promo-tarefas/promo_eventos_modelo.sql` é o que outro sistema copy-pastea
