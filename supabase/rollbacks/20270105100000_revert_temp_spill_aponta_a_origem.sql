@@ -1,0 +1,10 @@
+-- Reversao: devolve scan_temp_files_spill ao corpo de 20261209140000.
+-- O corpo original esta em
+-- supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql
+-- (linhas 55-190). Reaplique aquele arquivo para reverter esta migration.
+--
+-- Efeito de reverter: o alerta volta a mandar "aumentar work_mem", o que nao
+-- resolve o spill de infraestrutura. O resto do sistema nao sente diferenca.
+-- ============================================================================
+-- Sem DDL aqui de proposito: reaplicar 20261209140000 e' o caminho correto e
+-- mantem o ledger consistente. Este arquivo documenta a intencao.
