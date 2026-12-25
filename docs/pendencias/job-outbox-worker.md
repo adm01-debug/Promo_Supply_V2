@@ -29,3 +29,19 @@ Aposentadoria planejada (PR propria, depois de a #1217 entrar na main), sem pres
 3. desagendar `outbox-worker-1min` (lembrar: `20261121153000_religa_crons_negocio_vault.sql:36-42` recria o job com `WHERE NOT EXISTS`, entao a remocao precisa ser na mesma PR que tira essa clausula) e manter tabela + edge por mais 7 dias;
 4. so entao remover `process-outbox`, `claim_outbox_batch`, `cleanup_old_integration_outbox` e a tabela, com tag/`pg_dump` antes (regra de zero perda);
 5. `docs/pendencias/_indice.md:601` e a secao "Kit de eventos RB-004" ficam desatualizados a partir do passo 3 e precisam ser ajustados na mesma PR.
+
+## Confirmacao das premissas de aposentadoria (25/12/2026)
+
+Os tres primeiros passos foram medidos em producao; o item segue **pronto para aposentar**, sem nada bloqueando:
+
+| passo | medicao em producao | resultado |
+|---|---|---|
+| 1. fila vazia | `count(*)` em `public.integration_outbox` | **0** linhas, **0** nao entregues |
+| 2a. zero produtor | funcoes que citam a tabela | so `SELECT` de idempotencia em `publicar_compra_emitida` e `registrar_pedido_pagamento` — **nenhum `INSERT`** |
+| 2b. sem gatilho produtor | `pg_trigger` em `integration_outbox` | so `trg_alert_on_outbox_dead`, `trg_outbox_updated_at`, `a_fill_tenant_id` — **nenhum** insere |
+| 2c. sem alerta aberto | `system_alerts` com `%outbox%` e `resolved_at is null` | **0** |
+| worker vivo | `idx_scan` em `idx_outbox_worker` | 16.404 varreduras, ultima `2026-12-25 08:45` — so o proprio worker |
+
+**O que trava:** nada tecnico. O passo 3 (desagendar o job) exige editar `cron.job` e a migration
+`20261121153000_religa_crons_negocio_vault.sql:36-42` na mesma PR. Isso e **infra**, entao fica
+para autorizacao explicita — nao e execucao autonoma.

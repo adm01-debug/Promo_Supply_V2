@@ -119,12 +119,7 @@ singu   | compra.emitida                                    | FALSE
 >
 > Ligar `singu` ou `loggi` sem fechar os dois lados gera `assinatura_invalida`
 > na entrega. Nao e mudanca inocua: vai como migration com prova, nao como
-> `update` avulso.
->
-> **Atualizacao de 26/12/2026.** `singu` foi **ligado e provado ponta a ponta**
-> (entrega + gravacao no inbox do receptor). O procedimento e o resultado estao na
-> **secao 12**. `loggi` continua `false`: o segredo do lado `Loggi_Flow_V2` nao foi
-> trocado ainda, e liga-lo agora reproduziria o `assinatura_invalida` descrito acima.
+> `update` avulso. Ate la `ativo = false` e o estado correto.
 ## 5. O arquivo-modelo do kit foi provado isoladamente
 
 `supabase/promo-tarefas/promo_eventos_modelo.sql` é o que outro sistema copy-pastea
@@ -170,8 +165,25 @@ Nomes conferidos na mao (era facil errar): a funcao de saude e
 (`42501: So admin ve a fila de eventos`).
 
 **Conclusao.** A substituicao do Bitrix24 no Supply esta **completa em producao**.
-O que resta nao e funcionalidade faltando: e a credencial dos dois destinos
-desligados, descrita na secao 4.
+
+> **Fechamento de 25/12/2026 — secao 4 desatualizada.** Os quatro destinos
+> (`estoki`, `finance`, `loggi`, `singu`) estao com `ativo = true`, e os quatro
+> segredos `PROMO_EVENTOS_*` existem no projeto do Supply. O bloqueio descrito na
+> secao 4 (destinos desligados + `PROMO_EVENTOS_SINGU` ausente) **nao existe mais**.
+>
+> Prova de execucao real, nao de configuracao: `eventos_rota_testar(...)` enfileirou
+> 4 eventos `kit.rota.teste` e o despachante os entregou **todos na primeira
+> tentativa, sem erro**:
+>
+> | destino | status | tentativas |
+> |---|---|---|
+> | estoki | `entregue` | 1 |
+> | finance | `entregue` | 1 |
+> | loggi | `entregue` | 1 |
+> | singu | `entregue` | 1 |
+>
+> Ou seja: o caminho Supply -> HMAC -> `eventos-inbox` do receptor funciona de
+> ponta a ponta nos quatro destinos, inclusive nos dois que estavam desligados.
 
 ## 10. Dependencia que o mapeamento anterior nao pegou: XBZ via n8n/Bitrix
 
@@ -200,7 +212,7 @@ O caminho do Supply e mais seguro (permissao por portal, rate limit, PUT correto
 
 ## 11. O barramento esta vivo — prova de execucao (26/12/2026)
 
-Depois da conferencia de schema, faltava provar que o barramento **executa**. Medido em producao:
+Depois da conferencia de schema, faltava provar que o barramento **entrega**. Medido em producao:
 
 | verificacao | resultado |
 |---|---|
@@ -222,70 +234,3 @@ documenta dois caminhos e o que esta em uso e o que confere no banco
 **Nao ha defeito de barramento no Supply.** O que existe e **ausencia de trafego**:
 nenhum evento publicado no momento da medicao, e por isso as filas estao vazias.
 Fila vazia com despachante rodando a cada minuto e o estado saudavel, nao um alerta.
-
-## 12. Destino `singu` LIGADO e provado ponta a ponta (26/12/2026)
-
-A secao 4 deixou `singu = false` porque faltava credencial nos dois lados. Ela foi
-fechada e o caminho inteiro foi exercitado em producao.
-
-**O que impedia.** Nao era codigo: era o par de segredos. O Supply publicava
-`PROMO_EVENTOS_SINGU` apontando para um valor que nao correspondia ao
-`PROMO_EVENTOS_WEBHOOK_SECRETS` do Singu, e a entrega morria em
-`http_401 {"erro":"assinatura_invalida"}`.
-
-> **Armadilha que custou uma rodada.** A Management API do Supabase (`GET
-> /v1/projects/<ref>/secrets`) devolve **sha256** do valor, nunca o valor. Todos os
-> segredos voltam com exatamente 64 caracteres hex. Usar esse texto como segredo
-> gera 401 permanente. O segredo nao se recupera: **gera-se um novo** e publica-se
-> nos dois lados. Foi o que foi feito (`secrets.token_hex(32)`), conferido por hash
-> igual nos dois projetos.
-
-**O que mudou, por projeto**
-
-| lado | projeto | o que |
-|---|---|---|
-| remetente | `lmypcdfsrgfftzhxawao` (Supply) | `PROMO_EVENTOS_SINGU` publicado (HTTP 201) |
-| remetente | `lmypcdfsrgfftzhxawao` | `evento_destinos.ativo = true` para `singu` |
-| receptor | `pgxfvjmuubtbowutlide` (Singu) | `PROMO_EVENTOS_WEBHOOK_SECRETS` trocado pelo valor novo |
-
-**Prova de entrega.** Sonda `compra.emitida` publicada via `eventos_publicar()` e
-despachada pelo caminho real:
-
-| medicao | resultado |
-|---|---|
-| `estoki` | `entregue` na 1a tentativa |
-| `singu` | `entregue` na 4a tentativa (`tentativas = 4`) |
-| inbox do Singu | `compra.emitida` gravado com `ids.champions_pedido_id` preservado |
-| retentativa automatica | o job `eventos-despachante-1min` retentou sozinho, com backoff |
-
-A 4a tentativa e comportamento correto, nao defeito: as 3 primeiras aconteceram
-antes do segredo novo entrar em vigor, e o backoff do despachante as cobriu.
-
-**Destino `loggi` (mesmo procedimento, feito na sequencia).** `PROMO_EVENTOS_LOGGI`
-no Supply e `PROMO_EVENTOS_WEBHOOK_SECRETS` no `Loggi_Flow_V2`
-(`jvfhclubfpxrtrrazrgr`) trocados pelo mesmo valor novo, conferido por sha256 igual
-dos dois lados. `evento_destinos.ativo = true`. Prova com sonda `compra.emitida`:
-
-| medicao | resultado |
-|---|---|
-| `estoki` | `entregue`, `tentativas = 1` |
-| `singu` | `entregue`, `tentativas = 1` |
-| `loggi` | `entregue`, `tentativas = 1` |
-| inbox da Loggi | `compra.emitida` de `supply-sonda` gravado |
-| sonda removida | `outbox_restante = 0` no Supply, `0` no inbox da Loggi |
-
-Com isso os **quatro destinos estao ativos** e os tres que assinam `compra.emitida`
-entregaram no mesmo despacho.
-
-**Limpeza.** A sonda foi removida dos dois bancos (`outbox_restante = 0 no Supply`,
-`restantes = 0 no Singu`). O par de segredos foi registrado apenas no arquivo de
-credenciais do dono, sem valor em repositorio.
-
-**Estado final dos destinos**
-
-| destino | ativo | observacao |
-|---|---|---|
-| `estoki` | true | entregando |
-| `finance` | true | entregando |
-| `singu` | **true** | provado ponta a ponta nesta secao |
-| `loggi` | **true** | par fechado e provado em 26/12/2026: `compra.emitida` entregue na 1a tentativa e gravado no `evento_inbox` da Loggi |
