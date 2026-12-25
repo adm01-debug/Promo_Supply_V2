@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "814033e3a1a0bde5343df8040d643c7c0a46cbd7",
+  "commit": "dcea2a0811a497369eb20ee354c892d961c27e5a",
   "branch": "main",
-  "data_commit": "2026-12-24T20:40:35-03:00",
+  "data_commit": "2026-12-24T22:59:38-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "dcea2a0",
+    "data": "2026-12-24",
+    "assunto": "chore(db): registrar edge_sync_check_respostas no baseline SECURITY DEFINER (#1397)"
+   },
    {
     "sha": "814033e",
     "data": "2026-12-24",
@@ -126,14 +131,9 @@
     "sha": "eb2d536",
     "data": "2026-12-23",
     "assunto": "fix(ci): destravar o check obrigatorio do PR de sincronizacao de tipos (#1359)"
-   },
-   {
-    "sha": "7c6c53d",
-    "data": "2026-12-23",
-    "assunto": "fix(ci): regenera bun.lock com os overrides de seguranca da #1346 (#1350)"
    }
   ],
-  "arquivos_mudados_7d": 459,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 68
+    "mudancas": 65
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2538,
+  "arquivos_total": 2539,
   "arquivos_codigo": 1524,
   "linhas_codigo": 282533,
   "rotas": 65,
@@ -326,7 +326,7 @@
   "hooks": 116,
   "edge_functions": 50,
   "tabelas": 183,
-  "migrations": 571,
+  "migrations": 572,
   "cron_jobs": 98,
   "testes": 710,
   "workflows": 21,

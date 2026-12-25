@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(db): registrar edge_sync_check_respostas no baseline SECURITY DEFINER (#1397)",
    "docs(auditoria): prova byte a byte de que as 1.176 branches remotas nao tem trabalho perdido (#1395)",
    "docs(auditoria): bundle e manifesto das 441 tags arquivo/* (#1390)",
    "feat(obs): propagar x-request-id do front para as edges (#1387)",
-   "chore(eventos): publicar no barramento fica so com o papel de servico (#1391)",
-   "fix(compras): upsert do checklist compila com o types.ts gerado do banco (#1388)"
+   "chore(eventos): publicar no barramento fica so com o papel de servico (#1391)"
   ]
  },
  "pr_template": null,

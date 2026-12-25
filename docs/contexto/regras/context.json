@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "814033e3a1a0bde5343df8040d643c7c0a46cbd7",
+  "sha": "dcea2a0811a497369eb20ee354c892d961c27e5a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 00:44 UTC",
-  "files_total": 2539,
-  "code_files": 2304,
-  "code_lines": 381622,
+  "generated_at": "2026-12-25 02:10 UTC",
+  "files_total": 2540,
+  "code_files": 2305,
+  "code_lines": 381662,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "dc05967a8446584d",
+ "facts_hash": "9f27a36e02194cc8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 779,
+   ".sql": 780,
    ".ts": 772,
    ".tsx": 660,
    ".mjs": 85,
@@ -35775,6 +35775,7 @@
    "supabase/migrations/20261231180000_promo_eventos_02001.sql",
    "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
    "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
+   "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -54346,8 +54347,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 571,
-   "lines": 75721,
+   "files": 572,
+   "lines": 75761,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -194551,6 +194552,10 @@
    "path": "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
    "lines": 8
   },
+  "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql": {
+   "path": "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
+   "lines": 40
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -195736,10 +195741,20 @@
   }
  },
  "git": {
-  "sha": "814033e3a1a0bde5343df8040d643c7c0a46cbd7",
+  "sha": "dcea2a0811a497369eb20ee354c892d961c27e5a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "dcea2a0",
+    "date": "2026-12-24",
+    "author": "adm01-debug",
+    "subject": "chore(db): registrar edge_sync_check_respostas no baseline SECURITY DEFINER (#1397)",
+    "files": [
+     "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "814033e",
     "date": "2026-12-24",
@@ -196075,29 +196090,12 @@
      "supabase/migrations/20261231140000_cotacao_vencedora_unica.sql",
      "supabase/migrations/ledger.json"
     ]
-   },
-   {
-    "sha": "229be9b",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "feat(obs): propagar x-request-id do front para as edges (#1365)",
-    "files": [
-     "src/integrations/supabase/__tests__/clientRequestId.test.ts",
-     "src/integrations/supabase/client.ts",
-     "src/lib/logger.ts",
-     "src/lib/requestId.ts",
-     "supabase/functions/_shared/http.ts",
-     "supabase/functions/_shared/logger.ts",
-     "supabase/functions/_shared/request_id.test.ts",
-     "supabase/functions/_shared/request_id.ts",
-     "supabase/functions/telemetry/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    12
+    13
    ],
    [
     "scripts/automation.config.json",
@@ -196126,6 +196124,10 @@
    [
     ".github/workflows/guards.yml",
     2
+   ],
+   [
+    "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
+    1
    ],
    [
     "docs/auditoria/AUDITORIA_BRANCHES_261225.md",
@@ -196169,10 +196171,6 @@
    ],
    [
     "supabase/migrations/20261231175000_alerts_no_formato_do_painel_com_guarda.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261230140000_integridade_pedido_itens_e_buckets.sql",
     1
    ]
   ]
