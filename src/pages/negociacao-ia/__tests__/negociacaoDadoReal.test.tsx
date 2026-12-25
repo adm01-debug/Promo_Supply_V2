@@ -50,17 +50,15 @@ vi.mock('@tanstack/react-query', async (importOriginal) => {
     },
     useMutation: (opcoes: Record<string, unknown>) => {
       const real_ = real.useMutation(opcoes as never) as Record<string, unknown>;
-      // analyzeMutation: ao chamar, entrega a analise pronta (sem rede)
-      if (typeof opcoes.mutationFn === 'function') {
-        return {
-          ...real_,
-          mutate: () => {
-            (opcoes.onSuccess as ((d: unknown) => void) | undefined)?.(analiseGerada);
-          },
-          isPending: false,
-        };
-      }
-      return real_;
+      if (typeof opcoes.mutationFn !== 'function') return real_;
+      // analyzeMutation: dispara o onSuccess real com a analise pronta (sem rede).
+      return {
+        ...real_,
+        mutate: () => {
+          (opcoes.onSuccess as ((d: unknown) => void) | undefined)?.(analiseGerada);
+        },
+        isPending: false,
+      };
     },
   };
 });
