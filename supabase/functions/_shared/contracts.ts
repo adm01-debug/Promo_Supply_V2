@@ -146,6 +146,24 @@ export const PushNotificationContract = z.object({
   skip_in_app: z.boolean().optional(),
 }).strict();
 
+/**
+ * `migrate-storage-paths` move arquivos de producao entre prefixos dos buckets
+ * `documentos` e `comprovantes`. Ate aqui o corpo entrava por
+ * `await req.json().catch(() => ({}))` (index.ts:115) e `dryRun` saia de
+ * `Boolean(body?.dryRun)` (index.ts:116): corpo malformado virava `{}`,
+ * `dryRun` virava `false` e a MIGRACAO REAL rodava — quem quis simular e errou
+ * uma virgula no JSON moveu arquivo de verdade, sem volta.
+ *
+ * `.strict()` e a parte que importa: `{ "dryrun": true }` (minusculo) ou
+ * `{ "dry_run": true }` deixam de ser aceitos em silencio como "rode pra valer"
+ * e passam a reprovar com 422 dizendo qual chave sobrou.
+ */
+export const MigrateStoragePathsContract = z.object({
+  // Sem default: `undefined` e `false` tem o mesmo efeito (roda pra valer), e e
+  // o que o chamador atual manda quando quer migrar.
+  dryRun: z.boolean().optional(),
+}).strict();
+
 export class ContractValidator {
   static validate(schema: z.ZodSchema, payload: any) {
     const result = schema.safeParse(payload);
@@ -171,7 +189,8 @@ export const FunctionContracts: Record<string, z.ZodSchema> = {
   "ai-demand-prediction": DemandPredictionContract,
   "ai-supplier-suggestion": SupplierSuggestionContract,
   "spot-proxy": SpotProxyContract,
-  "send-push-notification": PushNotificationContract
+  "send-push-notification": PushNotificationContract,
+  "migrate-storage-paths": MigrateStoragePathsContract
 };
 
 
