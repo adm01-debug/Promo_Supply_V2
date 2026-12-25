@@ -288,10 +288,10 @@ export function BulkOperationsPreview({
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <Brain className="w-4 h-4 text-violet-400" />
-                <p className="text-[10px] font-black uppercase text-violet-400 tracking-widest">IA Strategic Intelligence</p>
+                <p className="text-[10px] font-black uppercase text-violet-400 tracking-widest">Resumo da selecao</p>
               </div>
-              <p className="text-zinc-400 text-[11px] font-medium leading-relaxed italic">
-                "Analisando {affectedItems.length} itens. Detectamos oportunidades de consolidação que podem reduzir o tempo de ciclo em até 22%."
+              <p className="text-zinc-400 text-[11px] font-medium leading-relaxed">
+                {affectedItems.length} item(ns) serao afetados por esta acao. Confira a previa antes de aplicar.
               </p>
             </div>
             <div className="flex flex-col items-end justify-center">
