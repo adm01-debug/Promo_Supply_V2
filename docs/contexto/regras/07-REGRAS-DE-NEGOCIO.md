@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `9d21e22259` · branch `main` · 2026-12-25 19:30 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `84b5834074` · branch `main` · 2026-12-25 20:23 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -290,8 +290,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `acesso_usuario` | acesso_usuario_ler_time | SELECT | authenticated | permissive | `time_id is not null and time_id = (select x.time_id from public.acesso_usuario x where x.user_id = auth.uid() or x.auth_user_id = auth.uid() limit 1)` |  |
 | `acesso_usuario` | acesso_usuario_atualizar_proprio | UPDATE | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` | `user_id = auth.uid() or auth_user_id = auth.uid()` |
 | `acesso_papeis` | acesso_papeis_ler_proprio | SELECT | authenticated | permissive | `colaborador_id = public.acesso_meu_colaborador_id()` |  |
-| `acesso_delegacao` | acesso_delegacao_ler_minhas | SELECT | authenticated | permissive | `para_colaborador = public.acesso_meu_colaborador_id() or de_colaborador = public.acesso_meu_colaborador_id()` |  |
-| `acesso_auditoria` | acesso_auditoria_sem_app | SELECT | authenticated | permissive | `false` |  |
 | `tarefa_feriados` | tarefa_feriados_ler | SELECT | authenticated | permissive | `removido_em is null` |  |
 | `tarefa_times_dp` | tarefa_times_dp_ler | SELECT | authenticated | permissive | `public.tarefas_meu_colaborador_id() is not null` |  |
 | `tarefa_config` | tarefa_config_ler | SELECT | authenticated | permissive | `public.tarefas_meu_colaborador_id() is not null` |  |
@@ -706,7 +704,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `password_reset_requests` | `reset_token` | único |
 | `account_lockouts` | `id` | PK; default gen_random_uuid() |
 | `account_lockouts` | `email` | obrigatório; único |
-| … +1376 linhas — lista completa em `context.json` | | |
+| … +1353 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -918,9 +916,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supply_autorizar_coleta` | volumes_invalido: informe ao menos 1 volume | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
 | `supply_autorizar_coleta` | peso_invalido: peso_kg nao pode ser negativo | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
 | `supply_autorizar_coleta` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
-| `acesso_pode` | acesso_pode_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
-| `acesso_pode` | acesso_pode_escopo_invalido: % | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
-| `acesso_auditar` | auditoria_sem_entidade_ou_acao | `supabase/promo-tarefas/promo_acessos_modelo.sql` |
 | `eventos_publicar` | chave_negocio_obrigatoria: % | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_publicar` | versao_invalida: % v% | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
 | `eventos_reenviar_janela` | janela_invalida | `supabase/promo-tarefas/promo_eventos_modelo.sql` |
@@ -1849,7 +1844,6 @@ _nenhum item encontrado_
 | `evento_fila_motivos` | `select 'sem_destino'::text as motivo, null::text as destino, count(*)::bigint as quantidade, min(f.criado_em) as mais_antiga from public.evento_publicacao_falha f where f.motivo = 'sem_destino' and f.republicado_em is null group by 1 union all select 'entrega_morta', e.destino, count(*), min(e.proxi …` |
 | `evento_rota_saude` | `select d.nome as destino, d.ativo, case when not d.ativo then 'desligado' when t.status is null then 'sem_teste' when t.status = 'entregue' then 'ok' when t.status in ('pendente', 'enviando') and t.ultimo_erro is null then 'aguardando' else 'falhando' end as situacao, t.pedido_em as ultimo_teste_em, …` |
 | `evento_rota_entrada` | `select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem` |
-| `vw_chaves_sem_dono` | `select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()` |
 | `supplier_compliance_summary` | `select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesc …` |
 | `vault.decrypted_secrets` | `SELECT id, name, description, secret AS decrypted_secret, created_at FROM vault.secrets` |
 | `prazo_aceite_por_fornecedor` | `(definição fora das migrations — view conhecida só pelo arquivo de tipos)` |

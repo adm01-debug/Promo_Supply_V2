@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "9d21e22259093dae84c3780c670a9a3945476070",
+  "sha": "84b5834074b1a6fd5019cfd59c9963a9c71d3939",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 19:30 UTC",
-  "files_total": 2592,
-  "code_files": 2322,
-  "code_lines": 383098,
+  "generated_at": "2026-12-25 20:23 UTC",
+  "files_total": 2596,
+  "code_files": 2326,
+  "code_lines": 383895,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "a4b83b1fb2e62138",
+ "facts_hash": "502cec8b4de17f13",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 796,
+   ".sql": 800,
    ".ts": 772,
    ".tsx": 661,
    ".mjs": 85,
@@ -15405,239 +15405,6 @@
     "comment": "",
     "origin": "migration"
    },
-   "chave_mestra_registro": {
-    "columns": [
-     {
-      "name": "entidade",
-      "type": "text primary key",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
-     },
-     {
-      "name": "coluna",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
-     },
-     {
-      "name": "tipo",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
-     },
-     {
-      "name": "dono",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
-     },
-     {
-      "name": "comentario",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
-     },
-     {
-      "name": "criado_em",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-    "comment": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
-    "origin": "migration"
-   },
-   "chave_mestra_alvo": {
-    "columns": [
-     {
-      "name": "tabela",
-      "type": "text primary key",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
-     },
-     {
-      "name": "entidade",
-      "type": "text not null references public.chave_mestra_registro (entidade)",
-      "fk": "chave_mestra_registro.entidade",
-      "generated": "",
-      "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
-     },
-     {
-      "name": "criado_em",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
-     }
-    ],
-    "constraints": [
-     "constraint chave_mestra_alvo_tabela_qualificada check (tabela ~ '^[a-z_][a-z0-9_]*\\.[a-z_][a-z0-9_]*$')"
-    ],
-    "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-    "comment": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo.",
-    "origin": "migration"
-   },
-   "acesso_delegacao": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid primary key default gen_random_uuid()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "de_colaborador",
-      "type": "uuid not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "para_colaborador",
-      "type": "uuid not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "papeis",
-      "type": "text[] not null default '{}'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "inicio",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "fim",
-      "type": "timestamptz not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "criado_em",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "revogada_em",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     }
-    ],
-    "constraints": [
-     "check (para_colaborador <> de_colaborador)",
-     "check (fim > inicio)"
-    ],
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "comment": "",
-    "origin": "migration"
-   },
-   "acesso_auditoria": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "bigserial primary key",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "tenant_id",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "entidade",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "entidade_id",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "acao",
-      "type": "text not null",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "colaborador_id",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "ator_user_id",
-      "type": "uuid",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "antes",
-      "type": "jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "depois",
-      "type": "jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "origem",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     },
-     {
-      "name": "criado_em",
-      "type": "timestamptz not null default now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "comment": "",
-    "origin": "migration"
-   },
    "telemetry_logs_202605": {
     "columns": [],
     "constraints": [
@@ -21766,26 +21533,6 @@
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
    },
    {
-    "name": "acesso_delegacao_ler_minhas",
-    "table": "acesso_delegacao",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "para_colaborador = public.acesso_meu_colaborador_id() or de_colaborador = public.acesso_meu_colaborador_id()",
-    "check": "",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
-    "name": "acesso_auditoria_sem_app",
-    "table": "acesso_auditoria",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "false",
-    "check": "",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
     "name": "tarefa_feriados_ler",
     "table": "tarefa_feriados",
     "cmd": "SELECT",
@@ -26934,14 +26681,14 @@
     "args": "p_acao text, p_responsavel_id uuid, p_criado_por_id uuid, p_time_id text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "src": "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_meu_time text; begin if v_eu is null then return false; end if; if p_acao not in ('ler', 'editar', 'comentar') then return false; end if; if p_responsavel_id = v_eu or p_criado_por_id = v_eu then return true; end if; if p_responsavel_id is not null and exists ( select 1 from public.acesso_usuario r where r.colaborador_id = p_responsavel_id and r.chefe_id = v_eu) then return true; end if; if p_responsavel_id is null and p_time_id is not null then select u.time_id into v_meu_time from public.acesso_usuario u where u.colaborador_id = v_eu; return v_meu_time is not null and v_meu_time = p_time_id; end if; return false; end;",
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_meu_dep text; begin if v_eu is null then return false; end if; if p_acao not in ('ler', 'editar', 'comentar') then return false; end if; if p_responsavel_id = v_eu or p_criado_por_id = v_eu then return true; end if; if p_responsavel_id is not null and exists ( select 1 from public.acesso_usuario r where r.colaborador_id = p_responsavel_id and r.chefe_id = v_eu) then return true; end if; if p_responsavel_id is null and p_time_id is not null then select u.departamento_id into v_meu_dep from public.acesso_usuario u where u.colaborador_id = v_eu; return v_meu_dep is not null and v_meu_dep = p_time_id; end if; return false; end;",
     "raises": [],
     "tables": [
      "acesso_usuario",
-     "v_meu_time"
+     "v_meu_dep"
     ]
    },
    "tarefas_pode_mudar_prazo": {
@@ -27575,7 +27322,7 @@
     "args": "p_time_id text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "src": "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null or p_time_id is null then return false; end if; if exists ( select 1 from public.acesso_usuario u where u.chefe_id = v_eu and u.departamento_id = p_time_id) then return true; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_configuram_regra', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
@@ -28272,140 +28019,6 @@
      "evento_destinos",
      "outbox",
      "outbox_entregas",
-     "v_id"
-    ]
-   },
-   "chaves_mestras_aplicar": {
-    "args": "",
-    "returns": "table (tabela text, coluna text, acao text)",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "declare alvo record; indice text; existe boolean; begin for alvo in select a.tabela, r.coluna, r.tipo, r.comentario from public.chave_mestra_alvo a join public.chave_mestra_registro r on r.entidade = a.entidade order by a.tabela loop if to_regclass(alvo.tabela) is null then return query select alvo.tabela, alvo.coluna, 'tabela_inexistente'::text; continue; end if; select exists ( select 1 from pg_attribute where attrelid = to_regclass(alvo.tabela) and attname = alvo.coluna and attnum > 0 and not attisdropped ) into existe; if existe then return query select alvo.tabela, alvo.coluna, 'ja_existia'::text; else execute format('alter table %s add column %I %s', alvo.tabela, alvo.coluna, alvo.tipo …",
-    "raises": [],
-    "tables": [
-     "chave_mestra_alvo",
-     "chave_mestra_registro",
-     "existe",
-     "pg_attribute"
-    ]
-   },
-   "chaves_sem_dono": {
-    "args": "",
-    "returns": "table (tabela text, entidade text, coluna text, dono text, sem_chave bigint, total bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "declare alvo record; faltam bigint; tudo bigint; begin for alvo in select a.tabela, a.entidade, r.coluna, r.dono from public.chave_mestra_alvo a join public.chave_mestra_registro r on r.entidade = a.entidade order by a.tabela loop if to_regclass(alvo.tabela) is null then continue; end if; if not exists ( select 1 from pg_attribute where attrelid = to_regclass(alvo.tabela) and attname = alvo.coluna and attnum > 0 and not attisdropped ) then continue; end if; execute format('select count(*) filter (where %I is null), count(*) from %s', alvo.coluna, alvo.tabela) into faltam, tudo; return query select alvo.tabela, alvo.entidade, alvo.coluna, alvo.dono, faltam, tudo; end loop; end;",
-    "raises": [],
-    "tables": [
-     "chave_mestra_alvo",
-     "chave_mestra_registro",
-     "faltam",
-     "pg_attribute"
-    ]
-   },
-   "acesso_meu_colaborador_id": {
-    "args": "",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "select u.colaborador_id from public.acesso_usuario u where (u.user_id = auth.uid() or u.auth_user_id = auth.uid()) and u.ativo and (u.valido_ate is null or u.valido_ate > now())",
-    "raises": [],
-    "tables": [
-     "acesso_usuario"
-    ]
-   },
-   "acesso_minha_conta_id": {
-    "args": "",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "select u.user_id from public.acesso_usuario u where (u.user_id = auth.uid() or u.auth_user_id = auth.uid()) and u.ativo and (u.valido_ate is null or u.valido_ate > now())",
-    "raises": [],
-    "tables": [
-     "acesso_usuario"
-    ]
-   },
-   "acesso_chefe_id": {
-    "args": "p_time_id text",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "select u.chefe_id from public.acesso_usuario u where u.time_id = p_time_id and u.chefe_id is not null and u.ativo limit 1",
-    "raises": [],
-    "tables": [
-     "acesso_usuario"
-    ]
-   },
-   "acesso_meus_papeis": {
-    "args": "p_sistema text default null",
-    "returns": "table (sistema text, papel text, origem text)",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "with eu as (select public.acesso_meu_colaborador_id() as id), direto as ( select p.sistema, p.papel, 'proprio'::text as origem from public.acesso_papeis p, eu where p.colaborador_id = eu.id and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and (p_sistema is null or p.sistema = p_sistema) ), delegado as ( select p.sistema, p.papel, 'delegado'::text as origem from public.acesso_delegacao d join public.acesso_papeis p on p.colaborador_id = d.de_colaborador , eu where d.para_colaborador = eu.id and d.revogada_em is null and now() between d.inicio and d.fim and (cardinality(d.papeis) = 0 or p.papel = any (d.papeis)) and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and ( …",
-    "raises": [],
-    "tables": [
-     "acesso_delegacao",
-     "acesso_papeis",
-     "delegado",
-     "direto"
-    ]
-   },
-   "acesso_tem_papel": {
-    "args": "p_papel text, p_sistema text default null",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "select exists ( select 1 from public.acesso_meus_papeis(p_sistema) m where m.papel = p_papel or m.papel = '*' )",
-    "raises": [],
-    "tables": [
-     "acesso_meus_papeis"
-    ]
-   },
-   "acesso_pode": {
-    "args": "p_entidade text, p_acao text, p_alvo uuid default null, p_time text default null, p_sistema text default null, p_escopo text default 'P'",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_sistema text := coalesce(nullif(btrim(coalesce(p_sistema, '')), ''), nullif(btrim(coalesce(p_entidade, '')), '')); v_eu uuid := public.acesso_meu_colaborador_id(); v_time text; begin if p_entidade is null or btrim(p_entidade) = '' or p_acao is null or btrim(p_acao) = '' then raise exception 'acesso_pode_sem_entidade_ou_acao' using errcode = '22023'; end if; if public.acesso_tem_papel('*', v_sistema) or public.acesso_tem_papel('admin', v_sistema) then return true; end if; if v_eu is null then return false; end if; if p_escopo = 'P' then return p_alvo is not null and p_alvo = v_eu; end if; if p_escopo = 'T' then select u.time_id into v_time from public.acesso_usuario u where u.colabo …",
-    "raises": [
-     "acesso_pode_sem_entidade_ou_acao",
-     "acesso_pode_escopo_invalido: %"
-    ],
-    "tables": [
-     "acesso_delegacao",
-     "acesso_usuario",
-     "v_time"
-    ]
-   },
-   "acesso_auditar": {
-    "args": "p_entidade text, p_entidade_id text, p_acao text, p_colaborador_id uuid default null, p_antes jsonb default null, p_depois jsonb default null, p_origem text default 'app', p_tenant_id uuid default nul …",
-    "returns": "bigint",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_id bigint; begin if nullif(btrim(coalesce(p_entidade, '')), '') is null or nullif(btrim(coalesce(p_acao, '')), '') is null then raise exception 'auditoria_sem_entidade_ou_acao' using errcode = '22023'; end if; insert into public.acesso_auditoria (tenant_id, entidade, entidade_id, acao, colaborador_id, ator_user_id, antes, depois, origem) values (p_tenant_id, btrim(p_entidade), p_entidade_id, btrim(p_acao), coalesce(p_colaborador_id, public.acesso_meu_colaborador_id()), auth.uid(), p_antes, p_depois, coalesce(p_origem, 'app')) returning id into v_id; return v_id; end;",
-    "raises": [
-     "auditoria_sem_entidade_ou_acao"
-    ],
-    "tables": [
-     "acesso_auditoria",
      "v_id"
     ]
    },
@@ -33950,14 +33563,6 @@
     "src": "supabase/migrations/20270101100000_indice_listagem_fornecedores.sql"
    },
    {
-    "name": "chave_mestra_alvo_entidade_idx",
-    "table": "chave_mestra_alvo",
-    "columns": "entidade",
-    "unique": false,
-    "where": "",
-    "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
-   },
-   {
     "name": "acesso_usuario_user_id_uidx",
     "table": "acesso_usuario",
     "columns": "user_id",
@@ -34035,30 +33640,6 @@
     "columns": "colaborador_id",
     "unique": false,
     "where": "where ativo",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
-    "name": "acesso_delegacao_para_idx",
-    "table": "acesso_delegacao",
-    "columns": "para_colaborador, inicio, fim",
-    "unique": false,
-    "where": "where revogada_em is null",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
-    "name": "acesso_auditoria_entidade_idx",
-    "table": "acesso_auditoria",
-    "columns": "entidade, entidade_id, criado_em desc",
-    "unique": false,
-    "where": "",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
-    "name": "acesso_auditoria_colaborador_idx",
-    "table": "acesso_auditoria",
-    "columns": "colaborador_id, criado_em desc",
-    "unique": false,
-    "where": "",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
    },
    {
@@ -35193,10 +34774,6 @@
     "body": "select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
    },
-   "vw_chaves_sem_dono": {
-    "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
-    "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
-   },
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
     "src": "supabase/rollbacks/20261128170000_revert_contracts_supplier_id_uuid.sql"
@@ -35797,6 +35374,8 @@
    "supabase/migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql",
    "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql",
    "supabase/migrations/20270106090000_truncate_fora_do_default_acl.sql",
+   "supabase/migrations/20270107090000_promo_chaves_mestras.sql",
+   "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
    "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -35936,6 +35515,8 @@
    "supabase/rollbacks/20261231160000_revert_rb020_homologacao_checklist.sql",
    "supabase/rollbacks/20270105100000_revert_temp_spill_aponta_a_origem.sql",
    "supabase/rollbacks/20270106090000_revert_truncate_default_acl.sql",
+   "supabase/rollbacks/20270107090000_revert_chaves_mestras.sql",
+   "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -36144,10 +35725,6 @@
    "tarefa_robo_passos": "enabled",
    "evento_inbox_erros": "enabled",
    "contratos_produzidos": "enabled",
-   "chave_mestra_registro": "enabled",
-   "chave_mestra_alvo": "enabled",
-   "acesso_delegacao": "enabled",
-   "acesso_auditoria": "enabled",
    "spot_produtos": "enabled",
    "spot_skus": "enabled",
    "spot_customization_options": "enabled",
@@ -44938,6 +44515,222 @@
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "chaves_mestras_aplicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "chaves_sem_dono",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "chaves_sem_dono",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "vw_chaves_sem_dono",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "vw_chaves_sem_dono",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_auditoria_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "acesso_delegacao",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage, select",
+    "object": "acesso_auditoria_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_meu_colaborador_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_minha_conta_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_chefe_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_meus_papeis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_tem_papel",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_pode",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_auditar",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_meu_colaborador_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_minha_conta_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_chefe_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_meus_papeis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_tem_papel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_pode",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_auditar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "chaves_mestras_aplicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
     "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
    },
    {
@@ -47580,21 +47373,6 @@
     "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
    },
    {
-    "function": "acesso_pode",
-    "msg": "acesso_pode_sem_entidade_ou_acao",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
-    "function": "acesso_pode",
-    "msg": "acesso_pode_escopo_invalido: %",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
-    "function": "acesso_auditar",
-    "msg": "auditoria_sem_entidade_ou_acao",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -48381,7 +48159,9 @@
    "table:fornecedor_homologacao_checklist": "RB-020: um item do checklist de homologacao de fornecedor (Receita, Escavador, financeiro, Street View, Google, Reclame Aqui, visita) com resultado e evidencia.",
    "table:fornecedor_homologacao": "RB-020: desfecho da homologacao do fornecedor (homologado, nao homologado ou provisorio RN-22), com aprovador e validade.",
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
-   "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo."
+   "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo.",
+   "table:acesso_delegacao": "E027: A empresta papeis para B entre inicio e fim (ferias, afastamento). papeis vazio = todos os papeis de A. revogada_em fecha antes do fim da janela.",
+   "table:acesso_auditoria": "E027: trilha append-only de permissao e identidade. ator_user_id vem de auth.uid(), nunca do corpo da chamada."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -54445,8 +54225,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 580,
-   "lines": 76668,
+   "files": 582,
+   "lines": 77349,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -54553,8 +54333,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 134,
-   "lines": 9865,
+   "files": 136,
+   "lines": 9981,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59093,8 +58873,6 @@
   ],
   "tables_only_in_schema": [
    "_fx",
-   "acesso_auditoria",
-   "acesso_delegacao",
    "acesso_papeis",
    "aliquotas_tributarias",
    "approval_hierarchy",
@@ -59105,8 +58883,6 @@
    "audit_logs_202609",
    "audit_logs_ancora",
    "audit_logs_legacy_20260712",
-   "chave_mestra_alvo",
-   "chave_mestra_registro",
    "checkpoint_snapshots",
    "contratos_produzidos",
    "cron_watchdog_seen",
@@ -73536,121 +73312,6 @@
    },
    {
     "table": "contratos_produzidos",
-    "column": "criado_em",
-    "rule": "default now()"
-   },
-   {
-    "table": "chave_mestra_registro",
-    "column": "entidade",
-    "rule": "PK"
-   },
-   {
-    "table": "chave_mestra_registro",
-    "column": "coluna",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "chave_mestra_registro",
-    "column": "tipo",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "chave_mestra_registro",
-    "column": "dono",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "chave_mestra_registro",
-    "column": "comentario",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "chave_mestra_registro",
-    "column": "criado_em",
-    "rule": "default now()"
-   },
-   {
-    "table": "chave_mestra_alvo",
-    "column": "tabela",
-    "rule": "PK"
-   },
-   {
-    "table": "chave_mestra_alvo",
-    "column": "entidade",
-    "rule": "obrigatório; FK → chave_mestra_registro.entidade"
-   },
-   {
-    "table": "chave_mestra_alvo",
-    "column": "criado_em",
-    "rule": "default now()"
-   },
-   {
-    "table": "chave_mestra_alvo",
-    "column": "(tabela)",
-    "rule": "constraint chave_mestra_alvo_tabela_qualificada check (tabela ~ '^[a-z_][a-z0-9_]*\\.[a-z_][a-z0-9_]*$')"
-   },
-   {
-    "table": "acesso_delegacao",
-    "column": "id",
-    "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "acesso_delegacao",
-    "column": "de_colaborador",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "acesso_delegacao",
-    "column": "para_colaborador",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "acesso_delegacao",
-    "column": "papeis",
-    "rule": "default '{}'"
-   },
-   {
-    "table": "acesso_delegacao",
-    "column": "inicio",
-    "rule": "default now()"
-   },
-   {
-    "table": "acesso_delegacao",
-    "column": "fim",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "acesso_delegacao",
-    "column": "criado_em",
-    "rule": "default now()"
-   },
-   {
-    "table": "acesso_delegacao",
-    "column": "(tabela)",
-    "rule": "check (para_colaborador <> de_colaborador)"
-   },
-   {
-    "table": "acesso_delegacao",
-    "column": "(tabela)",
-    "rule": "check (fim > inicio)"
-   },
-   {
-    "table": "acesso_auditoria",
-    "column": "id",
-    "rule": "PK"
-   },
-   {
-    "table": "acesso_auditoria",
-    "column": "entidade",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "acesso_auditoria",
-    "column": "acao",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "acesso_auditoria",
     "column": "criado_em",
     "rule": "default now()"
    },
@@ -116534,26 +116195,6 @@
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
    },
    {
-    "name": "acesso_delegacao_ler_minhas",
-    "table": "acesso_delegacao",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "para_colaborador = public.acesso_meu_colaborador_id() or de_colaborador = public.acesso_meu_colaborador_id()",
-    "check": "",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
-    "name": "acesso_auditoria_sem_app",
-    "table": "acesso_auditoria",
-    "cmd": "SELECT",
-    "roles": "authenticated",
-    "mode": "permissive",
-    "using": "false",
-    "check": "",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
     "name": "tarefa_feriados_ler",
     "table": "tarefa_feriados",
     "cmd": "SELECT",
@@ -121702,14 +121343,14 @@
     "args": "p_acao text, p_responsavel_id uuid, p_criado_por_id uuid, p_time_id text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "src": "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_meu_time text; begin if v_eu is null then return false; end if; if p_acao not in ('ler', 'editar', 'comentar') then return false; end if; if p_responsavel_id = v_eu or p_criado_por_id = v_eu then return true; end if; if p_responsavel_id is not null and exists ( select 1 from public.acesso_usuario r where r.colaborador_id = p_responsavel_id and r.chefe_id = v_eu) then return true; end if; if p_responsavel_id is null and p_time_id is not null then select u.time_id into v_meu_time from public.acesso_usuario u where u.colaborador_id = v_eu; return v_meu_time is not null and v_meu_time = p_time_id; end if; return false; end;",
+    "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_meu_dep text; begin if v_eu is null then return false; end if; if p_acao not in ('ler', 'editar', 'comentar') then return false; end if; if p_responsavel_id = v_eu or p_criado_por_id = v_eu then return true; end if; if p_responsavel_id is not null and exists ( select 1 from public.acesso_usuario r where r.colaborador_id = p_responsavel_id and r.chefe_id = v_eu) then return true; end if; if p_responsavel_id is null and p_time_id is not null then select u.departamento_id into v_meu_dep from public.acesso_usuario u where u.colaborador_id = v_eu; return v_meu_dep is not null and v_meu_dep = p_time_id; end if; return false; end;",
     "raises": [],
     "tables": [
      "acesso_usuario",
-     "v_meu_time"
+     "v_meu_dep"
     ]
    },
    "tarefas_pode_mudar_prazo": {
@@ -122343,7 +121984,7 @@
     "args": "p_time_id text",
     "returns": "boolean",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "src": "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
     "security_definer": true,
     "search_path": true,
     "body": "declare v_eu uuid := public.tarefas_meu_colaborador_id(); v_papeis text[]; begin if v_eu is null or p_time_id is null then return false; end if; if exists ( select 1 from public.acesso_usuario u where u.chefe_id = v_eu and u.departamento_id = p_time_id) then return true; end if; select array(select jsonb_array_elements_text( public.tarefas_config('papeis_configuram_regra', '[]'::jsonb))) into v_papeis; if array_length(v_papeis, 1) is null then return false; end if; return exists ( select 1 from public.acesso_papeis p where p.colaborador_id = v_eu and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and p.papel = any (v_papeis)); end;",
@@ -123040,140 +122681,6 @@
      "evento_destinos",
      "outbox",
      "outbox_entregas",
-     "v_id"
-    ]
-   },
-   "chaves_mestras_aplicar": {
-    "args": "",
-    "returns": "table (tabela text, coluna text, acao text)",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "declare alvo record; indice text; existe boolean; begin for alvo in select a.tabela, r.coluna, r.tipo, r.comentario from public.chave_mestra_alvo a join public.chave_mestra_registro r on r.entidade = a.entidade order by a.tabela loop if to_regclass(alvo.tabela) is null then return query select alvo.tabela, alvo.coluna, 'tabela_inexistente'::text; continue; end if; select exists ( select 1 from pg_attribute where attrelid = to_regclass(alvo.tabela) and attname = alvo.coluna and attnum > 0 and not attisdropped ) into existe; if existe then return query select alvo.tabela, alvo.coluna, 'ja_existia'::text; else execute format('alter table %s add column %I %s', alvo.tabela, alvo.coluna, alvo.tipo …",
-    "raises": [],
-    "tables": [
-     "chave_mestra_alvo",
-     "chave_mestra_registro",
-     "existe",
-     "pg_attribute"
-    ]
-   },
-   "chaves_sem_dono": {
-    "args": "",
-    "returns": "table (tabela text, entidade text, coluna text, dono text, sem_chave bigint, total bigint)",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
-    "security_definer": false,
-    "search_path": true,
-    "body": "declare alvo record; faltam bigint; tudo bigint; begin for alvo in select a.tabela, a.entidade, r.coluna, r.dono from public.chave_mestra_alvo a join public.chave_mestra_registro r on r.entidade = a.entidade order by a.tabela loop if to_regclass(alvo.tabela) is null then continue; end if; if not exists ( select 1 from pg_attribute where attrelid = to_regclass(alvo.tabela) and attname = alvo.coluna and attnum > 0 and not attisdropped ) then continue; end if; execute format('select count(*) filter (where %I is null), count(*) from %s', alvo.coluna, alvo.tabela) into faltam, tudo; return query select alvo.tabela, alvo.entidade, alvo.coluna, alvo.dono, faltam, tudo; end loop; end;",
-    "raises": [],
-    "tables": [
-     "chave_mestra_alvo",
-     "chave_mestra_registro",
-     "faltam",
-     "pg_attribute"
-    ]
-   },
-   "acesso_meu_colaborador_id": {
-    "args": "",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "select u.colaborador_id from public.acesso_usuario u where (u.user_id = auth.uid() or u.auth_user_id = auth.uid()) and u.ativo and (u.valido_ate is null or u.valido_ate > now())",
-    "raises": [],
-    "tables": [
-     "acesso_usuario"
-    ]
-   },
-   "acesso_minha_conta_id": {
-    "args": "",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "select u.user_id from public.acesso_usuario u where (u.user_id = auth.uid() or u.auth_user_id = auth.uid()) and u.ativo and (u.valido_ate is null or u.valido_ate > now())",
-    "raises": [],
-    "tables": [
-     "acesso_usuario"
-    ]
-   },
-   "acesso_chefe_id": {
-    "args": "p_time_id text",
-    "returns": "uuid",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "select u.chefe_id from public.acesso_usuario u where u.time_id = p_time_id and u.chefe_id is not null and u.ativo limit 1",
-    "raises": [],
-    "tables": [
-     "acesso_usuario"
-    ]
-   },
-   "acesso_meus_papeis": {
-    "args": "p_sistema text default null",
-    "returns": "table (sistema text, papel text, origem text)",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "with eu as (select public.acesso_meu_colaborador_id() as id), direto as ( select p.sistema, p.papel, 'proprio'::text as origem from public.acesso_papeis p, eu where p.colaborador_id = eu.id and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and (p_sistema is null or p.sistema = p_sistema) ), delegado as ( select p.sistema, p.papel, 'delegado'::text as origem from public.acesso_delegacao d join public.acesso_papeis p on p.colaborador_id = d.de_colaborador , eu where d.para_colaborador = eu.id and d.revogada_em is null and now() between d.inicio and d.fim and (cardinality(d.papeis) = 0 or p.papel = any (d.papeis)) and p.ativo and (p.valido_ate is null or p.valido_ate > now()) and ( …",
-    "raises": [],
-    "tables": [
-     "acesso_delegacao",
-     "acesso_papeis",
-     "delegado",
-     "direto"
-    ]
-   },
-   "acesso_tem_papel": {
-    "args": "p_papel text, p_sistema text default null",
-    "returns": "boolean",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "select exists ( select 1 from public.acesso_meus_papeis(p_sistema) m where m.papel = p_papel or m.papel = '*' )",
-    "raises": [],
-    "tables": [
-     "acesso_meus_papeis"
-    ]
-   },
-   "acesso_pode": {
-    "args": "p_entidade text, p_acao text, p_alvo uuid default null, p_time text default null, p_sistema text default null, p_escopo text default 'P'",
-    "returns": "boolean",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_sistema text := coalesce(nullif(btrim(coalesce(p_sistema, '')), ''), nullif(btrim(coalesce(p_entidade, '')), '')); v_eu uuid := public.acesso_meu_colaborador_id(); v_time text; begin if p_entidade is null or btrim(p_entidade) = '' or p_acao is null or btrim(p_acao) = '' then raise exception 'acesso_pode_sem_entidade_ou_acao' using errcode = '22023'; end if; if public.acesso_tem_papel('*', v_sistema) or public.acesso_tem_papel('admin', v_sistema) then return true; end if; if v_eu is null then return false; end if; if p_escopo = 'P' then return p_alvo is not null and p_alvo = v_eu; end if; if p_escopo = 'T' then select u.time_id into v_time from public.acesso_usuario u where u.colabo …",
-    "raises": [
-     "acesso_pode_sem_entidade_ou_acao",
-     "acesso_pode_escopo_invalido: %"
-    ],
-    "tables": [
-     "acesso_delegacao",
-     "acesso_usuario",
-     "v_time"
-    ]
-   },
-   "acesso_auditar": {
-    "args": "p_entidade text, p_entidade_id text, p_acao text, p_colaborador_id uuid default null, p_antes jsonb default null, p_depois jsonb default null, p_origem text default 'app', p_tenant_id uuid default nul …",
-    "returns": "bigint",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_id bigint; begin if nullif(btrim(coalesce(p_entidade, '')), '') is null or nullif(btrim(coalesce(p_acao, '')), '') is null then raise exception 'auditoria_sem_entidade_ou_acao' using errcode = '22023'; end if; insert into public.acesso_auditoria (tenant_id, entidade, entidade_id, acao, colaborador_id, ator_user_id, antes, depois, origem) values (p_tenant_id, btrim(p_entidade), p_entidade_id, btrim(p_acao), coalesce(p_colaborador_id, public.acesso_meu_colaborador_id()), auth.uid(), p_antes, p_depois, coalesce(p_origem, 'app')) returning id into v_id; return v_id; end;",
-    "raises": [
-     "auditoria_sem_entidade_ou_acao"
-    ],
-    "tables": [
-     "acesso_auditoria",
      "v_id"
     ]
    },
@@ -124899,21 +124406,6 @@
     "src": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql"
    },
    {
-    "function": "acesso_pode",
-    "msg": "acesso_pode_sem_entidade_ou_acao",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
-    "function": "acesso_pode",
-    "msg": "acesso_pode_escopo_invalido: %",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
-    "function": "acesso_auditar",
-    "msg": "auditoria_sem_entidade_ou_acao",
-    "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
-   },
-   {
     "function": "eventos_publicar",
     "msg": "chave_negocio_obrigatoria: %",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
@@ -125548,10 +125040,6 @@
    "evento_rota_entrada": {
     "body": "select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-   },
-   "vw_chaves_sem_dono": {
-    "body": "select tabela, entidade, coluna, dono, sem_chave, total, case when total = 0 then 0::numeric else round(100.0 * sem_chave / total, 2) end as pct_sem_chave from public.chaves_sem_dono()",
-    "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
    },
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
@@ -128317,7 +127805,6 @@
    "role"
   ],
   "policy_fns": [
-   "acesso_meu_colaborador_id",
    "current_tenant_id",
    "email",
    "foldername",
@@ -128356,24 +127843,6 @@
     "DELETE": [
      "public: has_role(auth.uid(), 'admin'::app_role)"
     ]
-   },
-   "acesso_auditoria": {
-    "rls": "enabled",
-    "SELECT": [
-     "authenticated: false"
-    ],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
-   },
-   "acesso_delegacao": {
-    "rls": "enabled",
-    "SELECT": [
-     "authenticated: para_colaborador = public.acesso_meu_colaborador_id() or de_colaborador = public.acesso_meu_colaborador_id()"
-    ],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
    },
    "acesso_papeis": {
     "rls": "enabled",
@@ -128769,20 +128238,6 @@
      "authenticated: public.tenant_in_my_group(tenant_id)",
      "authenticated: organization_id = public.get_my_organization()"
     ]
-   },
-   "chave_mestra_alvo": {
-    "rls": "enabled",
-    "SELECT": [],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
-   },
-   "chave_mestra_registro": {
-    "rls": "enabled",
-    "SELECT": [],
-    "INSERT": [],
-    "UPDATE": [],
-    "DELETE": []
    },
    "checkpoint_snapshots": {
     "rls": "enabled",
@@ -131397,13 +130852,6 @@
    "_invoke_sincronizar_singu",
    "_invoke_spot_sync",
    "_invoke_xbz_sync",
-   "acesso_auditar",
-   "acesso_chefe_id",
-   "acesso_meu_colaborador_id",
-   "acesso_meus_papeis",
-   "acesso_minha_conta_id",
-   "acesso_pode",
-   "acesso_tem_papel",
    "admin_scan_runs_sla_status",
    "alert_on_outbox_dead",
    "alert_subscribers_for",
@@ -140447,6 +139895,222 @@
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "chaves_mestras_aplicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "chaves_sem_dono",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "chaves_sem_dono",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "vw_chaves_sem_dono",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "vw_chaves_sem_dono",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270107090000_promo_chaves_mestras.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_auditoria_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "acesso_delegacao",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage, select",
+    "object": "acesso_auditoria_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_meu_colaborador_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_minha_conta_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_chefe_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_meus_papeis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_tem_papel",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_pode",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_auditar",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_meu_colaborador_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_minha_conta_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_chefe_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_meus_papeis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_tem_papel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_pode",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_auditar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "chaves_mestras_aplicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
     "src": "supabase/promo-tarefas/modelo_chaves_mestras.sql"
    },
    {
@@ -143541,7 +143205,6 @@
    "signature_requests",
    "signature_records",
    "pedido_ocorrencias",
-   "acesso_auditoria",
    "xbz_produtos",
    "xbz_produto_fiscal",
    "approval_hierarchy",
@@ -144186,18 +143849,6 @@
    ],
    "evento_inbox_erros": [],
    "contratos_produzidos": [
-    "criado_em"
-   ],
-   "chave_mestra_registro": [
-    "criado_em"
-   ],
-   "chave_mestra_alvo": [
-    "criado_em"
-   ],
-   "acesso_delegacao": [
-    "criado_em"
-   ],
-   "acesso_auditoria": [
     "criado_em"
    ],
    "telemetry_logs_202605": [],
@@ -146133,7 +145784,7 @@
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "201/222 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
+   "199/218 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -194915,6 +194566,14 @@
    "path": "supabase/migrations/20270106090000_truncate_fora_do_default_acl.sql",
    "lines": 127
   },
+  "supabase/migrations/20270107090000_promo_chaves_mestras.sql": {
+   "path": "supabase/migrations/20270107090000_promo_chaves_mestras.sql",
+   "lines": 198
+  },
+  "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql": {
+   "path": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+   "lines": 483
+  },
   "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql": {
    "path": "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
    "lines": 70
@@ -195631,6 +195290,14 @@
    "path": "supabase/rollbacks/20270106090000_revert_truncate_default_acl.sql",
    "lines": 13
   },
+  "supabase/rollbacks/20270107090000_revert_chaves_mestras.sql": {
+   "path": "supabase/rollbacks/20270107090000_revert_chaves_mestras.sql",
+   "lines": 21
+  },
+  "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql": {
+   "path": "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
+   "lines": 95
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -196112,10 +195779,23 @@
   }
  },
  "git": {
-  "sha": "9d21e22259093dae84c3780c670a9a3945476070",
+  "sha": "84b5834074b1a6fd5019cfd59c9963a9c71d3939",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "84b5834",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(db): adota as chaves mestras e liga o gancho de permissao do promo-acessos (#1411, #1412) (#1430)",
+    "files": [
+     "supabase/migrations/20270107090000_promo_chaves_mestras.sql",
+     "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270107090000_revert_chaves_mestras.sql",
+     "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql"
+    ]
+   },
    {
     "sha": "9d21e22",
     "date": "2026-12-25",
@@ -196453,19 +196133,12 @@
      "scripts/automation.config.json",
      "scripts/ci/varredura-perda-tags.mjs"
     ]
-   },
-   {
-    "sha": "bfee21a",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "feat(obs): propagar x-request-id do front para as edges (#1387)",
-    "files": []
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    6
+    7
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -196490,6 +196163,22 @@
    [
     "docs/auditoria/MANIFESTO_TAGS_ARQUIVO_261225.txt",
     2
+   ],
+   [
+    "supabase/migrations/20270107090000_promo_chaves_mestras.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20270107090000_revert_chaves_mestras.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
+    1
    ],
    [
     "docs/auditoria/TEMP_SPILL_CAUSA_RAIZ_261225.md",
@@ -196525,22 +196214,6 @@
    ],
    [
     "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
-    1
-   ],
-   [
-    "scripts/ci/lint-ratchet.baseline.json",
-    1
-   ],
-   [
-    "src/components/compras/DashboardInsights.tsx",
-    1
-   ],
-   [
-    "src/components/compras/RiskHeatMap.tsx",
-    1
-   ],
-   [
-    "src/components/compras/executive/KraljicMatrix.tsx",
     1
    ]
   ]

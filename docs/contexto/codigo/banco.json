@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 580,
+ "migrations": 582,
  "seeds": [],
  "avisos": [
-  "101 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "103 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -166,7 +166,8 @@
   "supplier_compliance_summary",
   "v_fornecedores_ativos",
   "v_produtos_ativos",
-  "v_system_health_overview"
+  "v_system_health_overview",
+  "vw_chaves_sem_dono"
  ],
  "funcoes": [
   "_invoke_edge_function",
@@ -174,6 +175,13 @@
   "_invoke_sincronizar_singu",
   "_invoke_spot_sync",
   "_invoke_xbz_sync",
+  "acesso_auditar",
+  "acesso_chefe_id",
+  "acesso_meu_colaborador_id",
+  "acesso_meus_papeis",
+  "acesso_minha_conta_id",
+  "acesso_pode",
+  "acesso_tem_papel",
   "admin_fila_eventos_reenfileirar",
   "admin_fila_eventos_saude",
   "admin_fila_eventos_travadas",
@@ -214,6 +222,8 @@
   "calculate_cotacao_scores",
   "calculate_supplier_qualification_score",
   "catalogo_produtos_resumo",
+  "chaves_mestras_aplicar",
+  "chaves_sem_dono",
   "check_budget_availability",
   "check_login_access",
   "check_rate_limit",
@@ -2275,6 +2285,196 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "acesso_auditoria": {
+   "colunas": {
+    "acao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "antes": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ator_user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "colaborador_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "depois": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "entidade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "entidade_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "bigserial",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "origem": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "acesso_auditoria_colaborador_idx",
+     "colunas": "colaborador_id, criado_em desc",
+     "unico": false
+    },
+    {
+     "nome": "acesso_auditoria_entidade_idx",
+     "colunas": "entidade, entidade_id, criado_em desc",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20270108090000_promo_acessos_gancho_permissao.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "acesso_delegacao": {
+   "colunas": {
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "de_colaborador": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fim": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "inicio": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "papeis": {
+     "tipo": "text[]",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'",
+     "ref": null
+    },
+    "para_colaborador": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "revogada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "acesso_delegacao_ler_minhas",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "acesso_delegacao_de_idx",
+     "colunas": "de_colaborador, inicio, fim",
+     "unico": false
+    },
+    {
+     "nome": "acesso_delegacao_para_idx",
+     "colunas": "para_colaborador, inicio, fim",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20270108090000_promo_acessos_gancho_permissao.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "acesso_papeis": {
    "colunas": {
@@ -5063,6 +5263,105 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "chave_mestra_alvo": {
+   "colunas": {
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "entidade": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "chave_mestra_registro"
+    },
+    "tabela": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "chave_mestra_alvo_entidade_idx",
+     "colunas": "entidade",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "entidade->chave_mestra_registro"
+   ],
+   "criada_em": "20270107090000_promo_chaves_mestras.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "chave_mestra_registro": {
+   "colunas": {
+    "coluna": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "comentario": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "dono": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "entidade": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "tipo": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20270107090000_promo_chaves_mestras.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "checkpoint_snapshots": {
    "colunas": {

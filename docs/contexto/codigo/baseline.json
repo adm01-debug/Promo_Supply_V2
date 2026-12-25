@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9d21e22259093dae84c3780c670a9a3945476070",
+  "commit": "84b5834074b1a6fd5019cfd59c9963a9c71d3939",
   "branch": "main",
-  "data_commit": "2026-12-25T16:04:20-03:00",
+  "data_commit": "2026-12-25T16:45:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "84b5834",
+    "data": "2026-12-25",
+    "assunto": "feat(db): adota as chaves mestras e liga o gancho de permissao do promo-acessos (#1411, #1412) (#1430)"
+   },
    {
     "sha": "9d21e22",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "3881673",
     "data": "2026-12-25",
     "assunto": "fix(db): updated_at e politica de FK nas tabelas de homologacao (fecha 3 alertas) (#1393)"
-   },
-   {
-    "sha": "1d71a24",
-    "data": "2026-12-25",
-    "assunto": "fix(db): scan_lenta le pg_stat_statements uma vez so (#1398)"
    }
   ],
-  "arquivos_mudados_7d": 514,
+  "arquivos_mudados_7d": 518,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "supabase/migrations/ledger.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "pasta": "src/pages/recebimento",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2591,
+  "arquivos_total": 2595,
   "arquivos_codigo": 1525,
   "linhas_codigo": 282870,
   "rotas": 65,
@@ -325,8 +325,8 @@
   "componentes": 378,
   "hooks": 116,
   "edge_functions": 50,
-  "tabelas": 183,
-  "migrations": 580,
+  "tabelas": 187,
+  "migrations": 582,
   "cron_jobs": 98,
   "testes": 711,
   "workflows": 21,
