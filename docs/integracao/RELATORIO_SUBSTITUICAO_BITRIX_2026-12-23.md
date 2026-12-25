@@ -192,3 +192,28 @@ acesso ao portal, ignorar restricoes e enviar pedido — mais o cancelamento.
 
 **Conclusao:** nao ha funcionalidade de negocio perdida com a saida do n8n/Bitrix.
 O caminho do Supply e mais seguro (permissao por portal, rate limit, PUT correto).
+
+## 11. O barramento esta vivo — prova de execucao (26/12/2026)
+
+Depois da conferencia de schema, faltava provar que o barramento **executa**. Medido em producao:
+
+| verificacao | resultado |
+|---|---|
+| job do `pg_cron` | `eventos-despachante-1min`, `* * * * *`, **`active = true`** |
+| comandos executados por esse job | **14.014 com `succeeded`** |
+| ultima execucao | **2026-12-25 03:54:00 UTC** (o minuto anterior a medicao) |
+| falhas em toda a historia do job | **1**, em 15/12 |
+| segredo que o job usa | lido do Vault (`decrypted_secrets where name = 'promo_eventos_cron'`) — **existe** |
+| `outbox` | 0 linhas |
+| `outbox_entregas` | 0 linhas |
+| `evento_inbox` | 3 recebidos, **3 processados** |
+
+O `x-cron-secret` do job vem do **Vault**, nao da env var. Por isso a ausencia de
+`promo_eventos_cron_secret` **nao e defeito**: `eventos-despachante/autorizacao.ts`
+documenta dois caminhos e o que esta em uso e o que confere no banco
+(`eventos_despachante_autorizado` -> `promo_eventos_cron`). A env var
+`PROMO_EVENTOS_CRON_SECRET` seria o caminho do Finance (RB-004); o Supply nao precisa dela.
+
+**Nao ha defeito de barramento no Supply.** O que existe e **ausencia de trafego**:
+nenhum evento publicado no momento da medicao, e por isso as filas estao vazias.
+Fila vazia com despachante rodando a cada minuto e o estado saudavel, nao um alerta.
