@@ -3454,7 +3454,7 @@ export type Database = {
           observacao?: string | null
           provisorio_expira_em?: string | null
           provisorio_limite?: number | null
-          tenant_id?: string
+          tenant_id: string
           updated_at?: string
         }
         Update: {
@@ -3476,6 +3476,20 @@ export type Database = {
             columns: ["fornecedor_id"]
             isOneToOne: true
             referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_homologacao_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: true
+            referencedRelation: "supplier_compliance_summary"
+            referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "fornecedor_homologacao_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: true
+            referencedRelation: "v_fornecedores_ativos"
             referencedColumns: ["id"]
           },
           {
@@ -3514,7 +3528,7 @@ export type Database = {
           observacao?: string | null
           processos?: Json | null
           resultado?: string
-          tenant_id?: string
+          tenant_id: string
           updated_at?: string
         }
         Update: {
@@ -3537,6 +3551,20 @@ export type Database = {
             columns: ["fornecedor_id"]
             isOneToOne: false
             referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_homologacao_checklist_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "supplier_compliance_summary"
+            referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "fornecedor_homologacao_checklist_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
             referencedColumns: ["id"]
           },
           {
@@ -4548,6 +4576,13 @@ export type Database = {
             referencedColumns: ["destino"]
           },
           {
+            foreignKeyName: "outbox_entregas_destino_fkey"
+            columns: ["destino"]
+            isOneToOne: false
+            referencedRelation: "evento_rota_saude"
+            referencedColumns: ["destino"]
+          },
+          {
             foreignKeyName: "outbox_entregas_evento_id_fkey"
             columns: ["evento_id"]
             isOneToOne: false
@@ -4822,7 +4857,7 @@ export type Database = {
           id: string
           ipi_rate: number | null
           ncm: string | null
-          pedido_id: string | null
+          pedido_id: string
           pim_product_id: string | null
           pim_variant_id: string | null
           produto_id: string | null
@@ -4846,7 +4881,7 @@ export type Database = {
           id?: string
           ipi_rate?: number | null
           ncm?: string | null
-          pedido_id?: string | null
+          pedido_id: string
           pim_product_id?: string | null
           pim_variant_id?: string | null
           produto_id?: string | null
@@ -4869,7 +4904,7 @@ export type Database = {
           id?: string
           ipi_rate?: number | null
           ncm?: string | null
-          pedido_id?: string | null
+          pedido_id?: string
           pim_product_id?: string | null
           pim_variant_id?: string | null
           produto_id?: string | null
@@ -10454,6 +10489,29 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      evento_rota_entrada: {
+        Row: {
+          origem: string | null
+          testes_recebidos: number | null
+          ultimo_teste_recebido_em: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      evento_rota_saude: {
+        Row: {
+          ativo: boolean | null
+          destino: string | null
+          situacao: string | null
+          ultima_entrega_real_em: string | null
+          ultimo_teste_em: string | null
+          ultimo_teste_entregue_em: string | null
+          ultimo_teste_erro: string | null
+          ultimo_teste_status: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       mv_dashboard_kpis: {
         Row: {
           dia: string | null
@@ -11054,6 +11112,10 @@ export type Database = {
           total_with_url: number
         }[]
       }
+      criar_funcao_trava_acl: {
+        Args: { p_papeis?: string[]; p_regprocedure: string }
+        Returns: undefined
+      }
       cron_intervalo_minutos: { Args: { p_schedule: string }; Returns: number }
       cron_watchdog: { Args: Record<PropertyKey, never>; Returns: undefined }
       current_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
@@ -11105,30 +11167,18 @@ export type Database = {
         }
         Returns: string
       }
-      eventos_receber:
-        | {
-            Args: {
-              p_dados: Json
-              p_evento_id: string
-              p_ids: Json
-              p_ocorrido_em: string
-              p_origem: string
-              p_tipo: string
-            }
-            Returns: boolean
-          }
-        | {
-            Args: {
-              p_dados: Json
-              p_evento_id: string
-              p_ids: Json
-              p_ocorrido_em: string
-              p_origem: string
-              p_processar?: string
-              p_tipo: string
-            }
-            Returns: boolean
-          }
+      eventos_receber: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+          p_processar?: string
+          p_tipo: string
+        }
+        Returns: boolean
+      }
       eventos_reenfileirar: {
         Args: { p_destino?: string; p_evento_id: string }
         Returns: number
@@ -11146,6 +11196,10 @@ export type Database = {
         Returns: number
       }
       eventos_reservar_lote: { Args: { p_limite?: number }; Returns: Json }
+      eventos_rota_testar: {
+        Args: { p_destino?: string; p_origem: string }
+        Returns: Json
+      }
       eventos_segredo_destino: { Args: { p_nome: string }; Returns: string }
       expirar_solicitacoes_assinatura: {
         Args: Record<PropertyKey, never>
@@ -12143,6 +12197,15 @@ export type Database = {
       user_belongs_to_tenant: {
         Args: { _tenant_id: string; _user_id: string }
         Returns: boolean
+      }
+      verifica_acl_secdef: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          checa_papel: boolean
+          funcao: string
+          papeis_expostos: string[]
+          veredito: string
+        }[]
       }
       verificar_integridade_audit_logs: {
         Args: Record<PropertyKey, never>
