@@ -36,12 +36,18 @@ export const StrategicQuoteTable = ({ cotacoes, quantidade, onSelecionar }: Stra
   const cheapest = [...cotacoes].sort((a, b) => a.total - b.total)[0];
   const fastest = [...cotacoes].sort((a, b) => (a.lead_time || 99) - (b.lead_time || 99))[0];
   
-  // Advanced Rating Scoring (Rating + Weight for reliable delivery)
-  const bestRated = [...cotacoes].sort((a, b) => {
-    const scoreA = (a.rating || 0) * 10 - (a.lead_time || 0);
-    const scoreB = (b.rating || 0) * 10 - (b.lead_time || 0);
-    return scoreB - scoreA;
-  })[0];
+  /**
+   * Qualidade so pode eleger um fornecedor que tenha nota cadastrada. Antes o
+   * `|| 0` fazia todo mundo sem avaliacao empatar em zero e o `.sort` elegia o
+   * primeiro da lista, apresentado como "Risco Minimo" sem nenhuma base.
+   */
+  const bestRated = [...cotacoes]
+    .filter((c) => typeof c.rating === 'number' && Number.isFinite(c.rating))
+    .sort((a, b) => {
+      const scoreA = (a.rating as number) * 10 - (a.lead_time || 0);
+      const scoreB = (b.rating as number) * 10 - (b.lead_time || 0);
+      return scoreB - scoreA;
+    })[0];
 
   const selecionar = (cotacaoId: string, estrategia: string) => {
     onSelecionar?.(cotacaoId, `Sugestão estratégica: ${estrategia}`);
@@ -78,19 +84,22 @@ export const StrategicQuoteTable = ({ cotacoes, quantidade, onSelecionar }: Stra
       detail: `${fastest.lead_time} Dias (EXPRESSO)`,
       saving: 'Foco Total em Urgência'
     },
-    {
-      id: 'best_rated',
-      cotacaoId: bestRated.id,
-      label: 'Premium de Qualidade',
-      icon: ShieldCheck,
-      color: 'text-violet-400',
-      bg: 'bg-violet-500/10',
-      border: 'border-violet-500/20',
-      supplier: bestRated.fornecedor,
-      value: bestRated.total,
-      detail: `Rating ${bestRated.rating}/5.0`,
-      saving: 'Caminho de Risco Mínimo'
-    }
+    // Sem fornecedor com avaliacao cadastrada nao existe sugestao de qualidade.
+    ...(bestRated
+      ? [{
+          id: 'best_rated',
+          cotacaoId: bestRated.id,
+          label: 'Premium de Qualidade',
+          icon: ShieldCheck,
+          color: 'text-violet-400',
+          bg: 'bg-violet-500/10',
+          border: 'border-violet-500/20',
+          supplier: bestRated.fornecedor,
+          value: bestRated.total,
+          detail: `Rating ${bestRated.rating}/5.0`,
+          saving: 'Caminho de Risco Mínimo'
+        }]
+      : [])
   ];
 
   return (
@@ -113,7 +122,7 @@ export const StrategicQuoteTable = ({ cotacoes, quantidade, onSelecionar }: Stra
             frete: c.shipping || 0,
             condicaoPagamento: c.payment_terms || "N/A",
             total: c.total,
-            rating: c.rating ?? undefined
+            rating: typeof c.rating === 'number' ? c.rating : undefined
           }))} 
           quantidade={quantidade} 
           onSelecionar={(id) => selecionar(id, 'Comparador Visual')} 
