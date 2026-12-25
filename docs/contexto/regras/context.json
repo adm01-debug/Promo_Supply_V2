@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "8cf4ff10b14aa363c1d90aabd6f06ed9228b986b",
+  "sha": "bd449f7329fcf3c5b114bed8b94f426e05e27887",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 09:12 UTC",
-  "files_total": 2556,
-  "code_files": 2307,
-  "code_lines": 382128,
+  "generated_at": "2026-12-25 13:48 UTC",
+  "files_total": 2557,
+  "code_files": 2308,
+  "code_lines": 382198,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "511a6cb2e350b938",
+ "facts_hash": "ae936b47e6dd5110",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 782,
+   ".sql": 783,
    ".ts": 772,
    ".tsx": 660,
    ".mjs": 85,
@@ -35779,6 +35779,7 @@
    "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
    "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
    "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
+   "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -54366,8 +54367,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 574,
-   "lines": 76107,
+   "files": 575,
+   "lines": 76177,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -194622,6 +194623,10 @@
    "path": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
    "lines": 228
   },
+  "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql": {
+   "path": "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
+   "lines": 70
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -195807,10 +195812,20 @@
   }
  },
  "git": {
-  "sha": "8cf4ff10b14aa363c1d90aabd6f06ed9228b986b",
+  "sha": "bd449f7329fcf3c5b114bed8b94f426e05e27887",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "bd449f7",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "chore(db): pausa rotinas de expurgo (#1421)",
+    "files": [
+     "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "8cf4ff1",
     "date": "2026-12-25",
@@ -196129,18 +196144,6 @@
      "supabase/migrations/20261231100000_restaura_execute_ci_snapshot_nas_invoke.sql",
      "supabase/migrations/ledger.json"
     ]
-   },
-   {
-    "sha": "0663c4c",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "fix(db): aposenta a migration do indice do cron que nunca pode ser aplicada (#1351)",
-    "files": [
-     "supabase/migrations/20261223130000_indice_cron_job_run_details_start_time.sql.retirada",
-     "supabase/migrations/RETIRADA_20261223130000.md",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20261223130000_revert_indice_cron_job_run_details.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -196163,6 +196166,10 @@
    [
     "src/pages/qualificacao/__tests__/homologacao.test.ts",
     2
+   ],
+   [
+    "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
+    1
    ],
    [
     "docs/pendencias/job-outbox-worker.md",
@@ -196218,10 +196225,6 @@
    ],
    [
     "docs/plano-execucao-2026-12-25/etapas/onda-7-funcoes-novas.md",
-    1
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/onda-8-docs-acessibilidade-limpeza.md",
     1
    ]
   ]

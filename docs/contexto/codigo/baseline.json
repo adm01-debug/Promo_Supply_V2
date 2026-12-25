@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8cf4ff10b14aa363c1d90aabd6f06ed9228b986b",
+  "commit": "bd449f7329fcf3c5b114bed8b94f426e05e27887",
   "branch": "main",
-  "data_commit": "2026-12-25T06:03:35-03:00",
+  "data_commit": "2026-12-25T10:22:23-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "bd449f7",
+    "data": "2026-12-25",
+    "assunto": "chore(db): pausa rotinas de expurgo (#1421)"
+   },
    {
     "sha": "8cf4ff1",
     "data": "2026-12-25",
@@ -126,14 +131,9 @@
     "sha": "d6d5e14",
     "data": "2026-12-24",
     "assunto": "feat(compras): checklist de homologacao de fornecedor (RB-020 do Bitrix) (#1379)"
-   },
-   {
-    "sha": "5b25abe",
-    "data": "2026-12-24",
-    "assunto": "chore(ci): teste diario de vida do barramento do kit promo-eventos (#1372)"
    }
   ],
-  "arquivos_mudados_7d": 464,
+  "arquivos_mudados_7d": 465,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -192,8 +192,8 @@
     "mudancas": 27
    },
    {
-    "pasta": "src/features/solicitacoes",
-    "mudancas": 26
+    "pasta": "supabase/migrations/ledger.json",
+    "mudancas": 27
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 26
+    "mudancas": 27
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -266,10 +266,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/devolucoes/DevolucoesModals.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/tests/spot/spotApi.test.ts",
     "mudancas": 7
    },
@@ -294,6 +290,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/devolucoes/DevolucoesModals.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 6
    }
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2555,
+  "arquivos_total": 2556,
   "arquivos_codigo": 1524,
   "linhas_codigo": 282653,
   "rotas": 65,
@@ -326,7 +326,7 @@
   "hooks": 116,
   "edge_functions": 50,
   "tabelas": 183,
-  "migrations": 574,
+  "migrations": 575,
   "cron_jobs": 98,
   "testes": 710,
   "workflows": 21,
