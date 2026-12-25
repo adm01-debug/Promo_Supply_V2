@@ -201,10 +201,10 @@ const GerarOrdem = () => {
         Number(solicitacaoData?.quantidade ?? 0) || quantidadeCotacao,
         dadosCompra?.grupo_material ?? null,
       );
-    // O preco vem da cotacao vencedora. O valor estimado da solicitacao e' chute
-    // do solicitante, nao preco negociado, e servia apenas de fallback.
-    const valorUnitario = Number(selectedCotacao?.valor_unitario ?? 0)
-      || (Number(solicitacaoData?.valor_estimado ?? 0) / Math.max(Number(solicitacaoData?.quantidade ?? 1), 1));
+    // D08 = bloquear: o preco da OC so pode vir da cotacao vencedora. O valor
+    // estimado da solicitacao e' chute do solicitante; usa-lo aqui emitia OC
+    // com preco "estimado" no lugar do preco fechado com o fornecedor.
+    const valorUnitario = Number(selectedCotacao?.valor_unitario ?? 0);
 
     // Create a unified data shape
   const solicitacao = {
@@ -238,7 +238,8 @@ const GerarOrdem = () => {
     };
   }, [selectedCotacao, fornecedoresData]);
 
-  const ordemNumero = "A DEFINIR";
+  // O numero da OC e gerado por trigger no insert; so existe depois de gravar.
+  const [ordemNumero, setOrdemNumero] = useState<string | null>(null);
 
   // Calculos financeiros — frete e desconto vem da cotacao vencedora; o `|| 12`
     // era placeholder de maquete e o frete fixo de 150 inventava valor na OC.
@@ -440,6 +441,7 @@ const GerarOrdem = () => {
           title: "Ordem Gerada!",
           description: `A ordem ${pedido.numero} foi gerada e persistida no banco de dados.`,
         });
+        setOrdemNumero(String(pedido.numero));
         navigate("/acompanhamento");
       }
     } catch (error) {
@@ -487,7 +489,7 @@ const GerarOrdem = () => {
             </p>
           </div>
           <Badge className="text-lg px-4 py-1 bg-primary/10 text-primary border-primary/20">
-            {ordemNumero}
+            {ordemNumero ?? "Ordem ainda n\u00e3o emitida"}
           </Badge>
         </div>
 
@@ -764,7 +766,7 @@ const GerarOrdem = () => {
               <div className="space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Condição</span>
-                  <span className="font-medium">À vista via PIX</span>
+                  <span className="font-medium">{condicaoPagamentoDaCotacao || "Sem condicao na cotacao"}</span>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Prazo Entrega</span>

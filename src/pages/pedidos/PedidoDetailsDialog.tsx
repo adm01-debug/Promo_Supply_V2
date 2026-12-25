@@ -640,6 +640,14 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
 
                 <TabsContent value="itens" className="mt-0 space-y-6 focus-visible:ring-0">
                   <div className="grid grid-cols-1 gap-6">
+                    {itensComErro && (
+                      <div className="flex items-center justify-between gap-4 rounded-2xl border border-destructive/30 bg-destructive/5 p-4">
+                        <p role="alert" className="text-xs text-destructive font-bold uppercase tracking-widest">
+                          Nao foi possivel carregar os itens deste pedido.
+                        </p>
+                        <Button variant="outline" size="sm" onClick={() => void refazerItens()}>Tentar de novo</Button>
+                      </div>
+                    )}
                     {itens.map((item) => {
                       const tipo = item.produto?.tipo_produto || 'fabricado';
                       const statusProd = item.status_producao || 'pendente';
