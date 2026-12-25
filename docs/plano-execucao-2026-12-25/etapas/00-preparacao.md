@@ -26,7 +26,7 @@
 
 ### E002 — Linha de base de qualidade (typecheck, lint, testes, guards, deno)
 - **Rastreio:** B5-908
-- **Onda / ordem:** Preparação · depende de: E001 · paralelo com: E003, E004
+- **Onda / ordem:** Preparação · depende de: E001 · paralelo com: E003, E004, E005
 - **Objetivo de negócio:** saber o que já estava quebrado antes do plano, para nenhuma etapa levar culpa (ou crédito) por erro herdado.
 - **Tipo · Risco · Esforço · Aprovação humana:** leitura · R0 · M · não
 - **Decisão pendente:** nenhuma
@@ -46,7 +46,7 @@
 
 ### E003 — Fotografar a produção em modo leitura
 - **Rastreio:** B3-390, B3-523, B5-909, B5-973
-- **Onda / ordem:** Preparação · depende de: E001 · paralelo com: E002, E004
+- **Onda / ordem:** Preparação · depende de: E001 · paralelo com: E002, E004, E005
 - **Objetivo de negócio:** trocar "não foi possível verificar" por números reais da produção, que várias etapas usam como ponto de partida.
 - **Tipo · Risco · Esforço · Aprovação humana:** leitura · R0 · M · não
 - **Decisão pendente:** nenhuma
@@ -67,7 +67,7 @@
 
 ### E004 — Mapear PRs e branches abertas que tocam arquivos do plano
 - **Rastreio:** estrutural (§6 Preparação); protege as regras globais 2 e 3
-- **Onda / ordem:** Preparação · depende de: E001 · paralelo com: E002, E003
+- **Onda / ordem:** Preparação · depende de: E001 · paralelo com: E002, E003, E005
 - **Objetivo de negócio:** evitar que dois agentes mexam no mesmo arquivo e um apague o trabalho do outro.
 - **Tipo · Risco · Esforço · Aprovação humana:** leitura · R0 · P · não
 - **Decisão pendente:** nenhuma
@@ -84,18 +84,18 @@
 - **Rollback:** RB-L
 - **Se travar:** ST.
 
-### E005 — Registrar as respostas do dono às decisões D01–D30
+### E005 — Registrar as respostas do dono às decisões D01–D31
 - **Rastreio:** estrutural (§5 Decisões); destrava as etapas marcadas com decisão
 - **Onda / ordem:** Preparação · depende de: E001 · paralelo com: E002, E003, E004
 - **Objetivo de negócio:** nenhuma etapa que depende de escolha do dono começa por palpite de agente.
 - **Tipo · Risco · Esforço · Aprovação humana:** docs · R0 · P · sim
-- **Decisão pendente:** D01 a D30 (esta etapa só registra)
-- **Contexto mínimo (da auditoria):** a auditoria marca como "decisão do dono" itens como alçada (quem é Coordenador/Diretor/Sócio), MFA obrigatório, banco de teste, backup diário e SPOT; o plano os reuniu em D01–D30 (seção 3).
+- **Decisão pendente:** D01 a D31 (esta etapa só registra)
+- **Contexto mínimo (da auditoria):** a auditoria marca como "decisão do dono" itens como alçada (quem é Coordenador/Diretor/Sócio), MFA obrigatório, banco de teste, backup diário e SPOT; o plano os reuniu em D01–D31 (seção 3).
 - **Escopo — fazer:** para cada decisão respondida, gravar em `execucao/DECISOES.md`: opção escolhida, quem respondeu, quando e onde está a resposta; atualizar a coluna `status` das etapas destravadas ou encerradas no CSV.
 - **Escopo — NÃO fazer:** escolher pelo dono; aplicar o "se não houver resposta" antes do prazo que o dono der; iniciar etapa bloqueada.
 - **Arquivos/objetos esperados:** `docs/plano-execucao-2026-12-25/execucao/DECISOES.md` (novo), `docs/plano-execucao-2026-12-25/plano_200_etapas.csv` (coluna `status`)
 - **Checklist de conclusão:**
-  - [ ] `execucao/DECISOES.md` tem uma linha por decisão D01–D30 (respondida ou "sem resposta")
+  - [ ] `execucao/DECISOES.md` tem uma linha por decisão D01–D31 (respondida ou "sem resposta")
   - [ ] Toda etapa com decisão respondida está `liberada` ou `encerrada por decisão` no CSV
   - [ ] Aprovação humana registrada (quem/quando) para cada resposta
   - [ ] CP-R0 completo
