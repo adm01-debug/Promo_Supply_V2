@@ -177,7 +177,11 @@ jobs:
           # Postgres devolve essa mensagem em vez de "permission denied". Sem
           # este padrao a migration abortava sem cair no fallback (caso da
           # 20261121160000_pim_refs_compras, que ficou inerte em producao).
-          if ! grep -qiE 'permission denied for (function|schema|table|index) |exige conexao como postgres|must be superuser|must be owner of (table|relation|sequence|view|materialized view|database|function|routine|type|trigger|index) |sem permissao para conceder' "${RUNNER_TEMP}/psql.err"; then
+          # "change default privileges" entrou pelo mesmo motivo: so' o owner do
+          # objeto (postgres) altera pg_default_acl. O ci_snapshot e' negado e a
+          # trava de TRUNCATE do default ACL nao chegava a producao (caso da
+          # 20270106090000_truncate_fora_do_default_acl, 25/12).
+          if ! grep -qiE 'permission denied for (function|schema|table|index) |permission denied to change default privileges|exige conexao como postgres|must be superuser|must be owner of (table|relation|sequence|view|materialized view|database|function|routine|type|trigger|index) |sem permissao para conceder' "${RUNNER_TEMP}/psql.err"; then
             cat "${RUNNER_TEMP}/psql.err"
             echo "::error::psql falhou por motivo que nao e' privilegio. Nada aplicado."
             exit "${codigo}"
