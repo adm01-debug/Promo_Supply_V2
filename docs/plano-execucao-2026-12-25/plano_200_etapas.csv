@@ -28,13 +28,13 @@ E026,SSO: endereços do SAML vindos da configuração,1,B3-360,codigo,R1,P,E002,
 E027,Login com Google: religar ou migrar os 2 usuários,1,B3-346 B3-388 OBS-F-03,config,R3,P,E003 E005,E025 E028,D06,sim,bloqueada (D06),,,,
 E028,Banco: restringir quem conecta e exigir conexão cifrada,1,OBS-F-01,config,R3,P,E003 E005,E025 E027,D07,sim,bloqueada (D07),,,,
 E029,Verificação da Onda 1,1,estrutural,leitura,R0,P,E006-E028,,,não,liberada,,,,
-E030,"Negociação com IA: tirar cotações e economia fixas e ligar o botão ""Saber mais""",2,B3-395 B3-421 B3-422 B3-423 B3-424 B3-575 B4-780,codigo,R1,M,E002,E031 E032,,não,concluida,copilot,1422,n/a,2026-12-25
-E031,Catálogo de produtos: preço médio calculado sem ambiguidade,2,B3-402,codigo,R1,P,E002,E030 E032,,não,concluida,copilot,1422,n/a,2026-12-25
+E030,"Negociação com IA: tirar cotações e economia fixas e ligar o botão ""Saber mais""",2,B3-395 B3-421 B3-422 B3-423 B3-424 B3-575 B4-780,codigo,R1,M,E002,E031 E032,,não,concluida,copilot,1423,n/a,2026-12-25
+E031,Catálogo de produtos: preço médio calculado sem ambiguidade,2,B3-402,codigo,R1,P,E002,E030 E032,,não,concluida,copilot,1423,n/a,2026-12-25
 E032,"Relatório de negociações: fórmula de economia, comparação e meta",2,B3-425 B3-426 B3-427 B3-428,codigo,R1,M,E002,E030 E031,,não,liberada,,,,
-E033,"Relatórios: gráfico de economia, SLA do fornecedor e distribuição reais",2,B3-430 B3-431 B3-432 B3-433 B3-434 B4-795,codigo,R1,M,E002,E034 E036,,não,concluida,copilot,ja-feito,n/a,2026-12-25
-E034,"Histórico de compras: rótulo do gráfico, ""Benchmark IA"" e anúncio de previsão",2,B3-379 B3-380 B3-383,codigo,R1,P,E002,E033 E036,,não,concluida,copilot,1422,n/a,2026-12-25
-E035,Histórico de compras: detalhamento alcançável e limpeza de estado morto,2,B3-381 B3-382 B4-796 B4-833,codigo,R1,P,E034,E037 E038,,não,concluida,copilot,ja-feito,n/a,2026-12-25
-E036,Dashboard de Compras: salvar o layout arrumado e os filtros favoritos,2,B3-348 B4-738,codigo,R1,M,E002,E033 E034,,não,concluida,copilot,ja-feito,n/a,2026-12-25
+E033,"Relatórios: gráfico de economia, SLA do fornecedor e distribuição reais",2,B3-430 B3-431 B3-432 B3-433 B3-434 B4-795,codigo,R1,M,E002,E034 E036,,não,concluida,copilot,1423,n/a,2026-12-25
+E034,"Histórico de compras: rótulo do gráfico, ""Benchmark IA"" e anúncio de previsão",2,B3-379 B3-380 B3-383,codigo,R1,P,E002,E033 E036,,não,concluida,copilot,1423,n/a,2026-12-25
+E035,Histórico de compras: detalhamento alcançável e limpeza de estado morto,2,B3-381 B3-382 B4-796 B4-833,codigo,R1,P,E034,E037 E038,,não,concluida,copilot,1423,n/a,2026-12-25
+E036,Dashboard de Compras: salvar o layout arrumado e os filtros favoritos,2,B3-348 B4-738,codigo,R1,M,E002,E033 E034,,não,concluida,copilot,1423,n/a,2026-12-25
 E037,Painel executivo: insights com valores calculados e botões com destino,2,B3-472 B3-586 B3-611 B4-767,codigo,R1,M,E002,E035 E038,,não,concluida,copilot,1423,n/a,2026-12-25
 E038,Painel executivo: filtro de categoria e fornecedor filtrando de verdade,2,B3-473 B4-763,codigo,R1,M,E002,E035 E037,,não,concluida,copilot,1423,n/a,2026-12-25
 E039,Painel executivo: projeção de crescimento e matriz de Kraljic sem exemplo fixo,2,B3-474 B3-475 B4-739 B4-772,codigo,R1,P,E002,E040 E041,,não,concluida,copilot,1423,n/a,2026-12-25
