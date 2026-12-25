@@ -54,22 +54,4 @@ export const PermissionGate = ({
   return <>{children}</>;
 };
 
-// HOC for wrapping components with permission check
-export function withPermission<P extends object>(
-  WrappedComponent: React.ComponentType<P>,
-  module: string,
-  action: string,
-  FallbackComponent?: React.ComponentType
-) {
-  return function PermissionWrapper(props: P) {
-    return (
-      <PermissionGate
-        module={module}
-        action={action}
-        fallback={FallbackComponent ? <FallbackComponent /> : null}
-      >
-        <WrappedComponent {...props} />
-      </PermissionGate>
-    );
-  };
-}
+
