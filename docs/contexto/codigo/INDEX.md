@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `53f124f0b17e891a4f08291eb4446af359e9bdaa` (2026-12-25T01:54:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1d71a24a6e9c2e45f0555a87e838d7966c1b1cfc` (2026-12-25T03:05:01-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1433), SQL (780), Markdown (127), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1433), SQL (781), Markdown (127), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2539 |
+| arquivos_total | 2540 |
 | arquivos_codigo | 1524 |
 | linhas_codigo | 282543 |
 | rotas | 65 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 116 |
 | edge_functions | 50 |
 | tabelas | 183 |
-| migrations | 572 |
+| migrations | 573 |
 | cron_jobs | 98 |
 | testes | 710 |
 | workflows | 21 |
@@ -371,7 +371,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (43)
-- supabase/migrations/ledger.json (24)
+- supabase/migrations/ledger.json (25)
 - src/integrations/supabase/types.ts (18)
 - bun.lock (15)
 - package-lock.json (15)
@@ -381,7 +381,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - docs/agentes/catalogo-e-fornecedores.md (10)
 - docs/ci/README.md (10)
-- src/pages/pedidos/PedidoDetailsDialog.tsx (10)
+- src/pages/pedidos/PedidoDetailsDialog.tsx (9)
 - deploy_edge_functions_promo_supply.sh (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - scripts/automation.config.json (8)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `1d71a24` fix(db): scan_lenta le pg_stat_statements uma vez so (#1398)
 - 2026-12-25 `53f124f` fix(eventos): despachante lê o segredo no Vault e confere a substituição do Bitrix em produção (#1399)
 - 2026-12-24 `dcea2a0` chore(db): registrar edge_sync_check_respostas no baseline SECURITY DEFINER (#1397)
 - 2026-12-24 `814033e` docs(auditoria): prova byte a byte de que as 1.176 branches remotas nao tem trabalho perdido (#1395)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-24 `532e5ff` fix(db): constraints de sanidade em pedido_itens e fechamento dos buckets (#1377)
 - 2026-12-24 `c41bee6` fix(db): edge_sync_check_respostas grava em alert_type (#1376)
 - 2026-12-24 `b689067` fix(qualificacao): validade do provisorio conta dias de calendario, nao milissegundos (#1384)
-- 2026-12-24 `6474faf` chore(eventos): kit promo-tarefas 0.20.1 — teste de rota no Supply (#1380)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

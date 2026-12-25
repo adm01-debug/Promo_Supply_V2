@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "53f124f0b17e891a4f08291eb4446af359e9bdaa",
+  "sha": "1d71a24a6e9c2e45f0555a87e838d7966c1b1cfc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 05:01 UTC",
-  "files_total": 2540,
-  "code_files": 2305,
-  "code_lines": 381672,
+  "generated_at": "2026-12-25 06:18 UTC",
+  "files_total": 2541,
+  "code_files": 2306,
+  "code_lines": 381900,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c42320029ef917e5",
+ "facts_hash": "00bf8772a3587b7b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 780,
+   ".sql": 781,
    ".ts": 772,
    ".tsx": 660,
    ".mjs": 85,
@@ -25829,14 +25829,15 @@
     "args": "",
     "returns": "table(queryid bigint, mean_ms numeric, calls bigint, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
+    "src": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; v_existente uuid; v_atualizados int := 0; v_achados int := 0; v_medido boolean := false; v_vistas text[] := ARRAY[]::text[]; BEGIN SELECT count(*) > 0 INTO v_medido FROM extensions.pg_stat_statements; FOR rec IN SELECT s.queryid, s.calls, s.mean_exec_time AS mean_ms, s.stddev_exec_time AS stddev_ms, s.total_exec_time AS total_ms, s.rows AS rows_avg, left(regexp_replace(s.query, '\\s+', ' ', 'g'), 300) AS query_snippet FROM extensions.pg_stat_statements s JOIN pg_roles r ON r.oid = s.userid WHERE s.calls >= 50 AND s.mean_exec_time >= 500 AND s.query !~* '^(vacuum|analyze|reindex|cluster|copy|set )' AND s.query !~* 'scan_slow_query_hotspots' AN …",
+    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; v_existente uuid; v_atualizados int := 0; v_achados int := 0; v_medido boolean := false; v_vistas text[] := ARRAY[]::text[]; BEGIN SELECT count(*) > 0 INTO v_medido FROM pg_stat_statements(false); FOR rec IN SELECT s.queryid, s.calls, s.mean_exec_time AS mean_ms, s.stddev_exec_time AS stddev_ms, s.total_exec_time AS total_ms, s.rows AS rows_avg, left(regexp_replace(s.query, '\\s+', ' ', 'g'), 300) AS query_snippet FROM extensions.pg_stat_statements s JOIN pg_roles r ON r.oid = s.userid WHERE s.calls >= 50 AND s.mean_exec_time >= 500 AND s.query !~* '^(vacuum|analyze|reindex|cluster|copy|set )' AND s.query !~* 'scan_slow_query_hotspots' AND s. …",
     "raises": [],
     "tables": [
      "extensions",
      "pg_roles",
+     "pg_stat_statements",
      "sem",
      "system_alerts",
      "v_existente",
@@ -35776,6 +35777,7 @@
    "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
    "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
    "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
+   "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -44851,6 +44853,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "scan_slow_query_hotspots",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_slow_query_hotspots",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql"
    },
    {
     "kind": "revoke",
@@ -54347,8 +54365,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 572,
-   "lines": 75761,
+   "files": 573,
+   "lines": 75989,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -120431,14 +120449,15 @@
     "args": "",
     "returns": "table(queryid bigint, mean_ms numeric, calls bigint, severity text)",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
+    "src": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; v_existente uuid; v_atualizados int := 0; v_achados int := 0; v_medido boolean := false; v_vistas text[] := ARRAY[]::text[]; BEGIN SELECT count(*) > 0 INTO v_medido FROM extensions.pg_stat_statements; FOR rec IN SELECT s.queryid, s.calls, s.mean_exec_time AS mean_ms, s.stddev_exec_time AS stddev_ms, s.total_exec_time AS total_ms, s.rows AS rows_avg, left(regexp_replace(s.query, '\\s+', ' ', 'g'), 300) AS query_snippet FROM extensions.pg_stat_statements s JOIN pg_roles r ON r.oid = s.userid WHERE s.calls >= 50 AND s.mean_exec_time >= 500 AND s.query !~* '^(vacuum|analyze|reindex|cluster|copy|set )' AND s.query !~* 'scan_slow_query_hotspots' AN …",
+    "body": "DECLARE rec RECORD; v_sev text; v_dedupe_key text; v_existente uuid; v_atualizados int := 0; v_achados int := 0; v_medido boolean := false; v_vistas text[] := ARRAY[]::text[]; BEGIN SELECT count(*) > 0 INTO v_medido FROM pg_stat_statements(false); FOR rec IN SELECT s.queryid, s.calls, s.mean_exec_time AS mean_ms, s.stddev_exec_time AS stddev_ms, s.total_exec_time AS total_ms, s.rows AS rows_avg, left(regexp_replace(s.query, '\\s+', ' ', 'g'), 300) AS query_snippet FROM extensions.pg_stat_statements s JOIN pg_roles r ON r.oid = s.userid WHERE s.calls >= 50 AND s.mean_exec_time >= 500 AND s.query !~* '^(vacuum|analyze|reindex|cluster|copy|set )' AND s.query !~* 'scan_slow_query_hotspots' AND s. …",
     "raises": [],
     "tables": [
      "extensions",
      "pg_roles",
+     "pg_stat_statements",
      "sem",
      "system_alerts",
      "v_existente",
@@ -140209,6 +140228,22 @@
     "objkind": "function",
     "roles": "service_role",
     "src": "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "scan_slow_query_hotspots",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "scan_slow_query_hotspots",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql"
    },
    {
     "kind": "revoke",
@@ -194560,6 +194595,10 @@
    "path": "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
    "lines": 40
   },
+  "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql": {
+   "path": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
+   "lines": 228
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -195745,10 +195784,20 @@
   }
  },
  "git": {
-  "sha": "53f124f0b17e891a4f08291eb4446af359e9bdaa",
+  "sha": "1d71a24a6e9c2e45f0555a87e838d7966c1b1cfc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1d71a24",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(db): scan_lenta le pg_stat_statements uma vez so (#1398)",
+    "files": [
+     "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "53f124f",
     "date": "2026-12-25",
@@ -196080,31 +196129,15 @@
     "files": [
      "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md"
     ]
-   },
-   {
-    "sha": "6824b40",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "ci: sentinela de backup e smoke pos-deploy das edges (#1364)",
-    "files": [
-     ".github/workflows/backup-sentinela.yml",
-     ".github/workflows/deploy-edge-functions.yml",
-     "docs/agentes/github-ci.md",
-     "docs/ci/README.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    12
+    13
    ],
    [
     "scripts/automation.config.json",
-    3
-   ],
-   [
-    "docs/ci/README.md",
     3
    ],
    [
@@ -196124,12 +196157,16 @@
     2
    ],
    [
-    "docs/agentes/github-ci.md",
+    "docs/ci/README.md",
     2
    ],
    [
     ".github/workflows/guards.yml",
     2
+   ],
+   [
+    "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
+    1
    ],
    [
     "supabase/functions/eventos-despachante/index.ts",
