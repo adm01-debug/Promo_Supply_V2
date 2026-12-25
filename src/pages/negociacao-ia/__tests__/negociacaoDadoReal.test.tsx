@@ -108,8 +108,10 @@ describe('NegociacaoIA - indicadores', () => {
     // O mock de useMutation entrega esta analise direto ao onSuccess da tela.
     renderPage();
     // Seleciona a solicitacao: sem ela os controles e o botao ficam desabilitados.
-    await screen.findByText(/Otimiza/);
+    await screen.findByText(/Otimiza.*Avan/i);
+    console.log('A', !!screen.queryByRole('combobox'));
     fireEvent.click(screen.getByRole('combobox'));
+    console.log('B', document.body.textContent?.slice(0,1200));
     fireEvent.click(await screen.findByRole('option', { name: /Solicitacao/ }));
 
     const b = await screen.findByRole('button', { name: /Gerar Estrat/i });
