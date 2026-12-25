@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "84b5834074b1a6fd5019cfd59c9963a9c71d3939",
+  "sha": "c047c59b87cc3b346be805ed1f2796cfec87aeca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 20:23 UTC",
+  "generated_at": "2026-12-25 23:22 UTC",
   "files_total": 2596,
   "code_files": 2326,
   "code_lines": 383895,
@@ -195779,10 +195779,19 @@
   }
  },
  "git": {
-  "sha": "84b5834074b1a6fd5019cfd59c9963a9c71d3939",
+  "sha": "c047c59b87cc3b346be805ed1f2796cfec87aeca",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "c047c59",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(ci): deixa o default ACL ir pelo Management API quando o psql nao e' owner (#1432)",
+    "files": [
+     ".github/workflows/aplicar-migration-prod.yml"
+    ]
+   },
    {
     "sha": "84b5834",
     "date": "2026-12-25",
@@ -196119,20 +196128,6 @@
     "files": [
      "docs/auditoria/AUDITORIA_BRANCHES_261225.md"
     ]
-   },
-   {
-    "sha": "7c9591c",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): bundle e manifesto das 441 tags arquivo/* (#1390)",
-    "files": [
-     "docs/AUTOMACAO_LOCAL.md",
-     "docs/auditoria/CONSOLIDACAO_TAGS_261225.md",
-     "docs/auditoria/MANIFESTO_TAGS_ARQUIVO_261225.txt",
-     "docs/auditoria/VARREDURA_TAGS_VEREDITO_261225.md",
-     "scripts/automation.config.json",
-     "scripts/ci/varredura-perda-tags.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -196153,16 +196148,12 @@
     3
    ],
    [
-    "docs/auditoria/VARREDURA_TAGS_VEREDITO_261225.md",
-    2
-   ],
-   [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
     2
    ],
    [
-    "docs/auditoria/MANIFESTO_TAGS_ARQUIVO_261225.txt",
-    2
+    ".github/workflows/aplicar-migration-prod.yml",
+    1
    ],
    [
     "supabase/migrations/20270107090000_promo_chaves_mestras.sql",
@@ -196182,6 +196173,10 @@
    ],
    [
     "docs/auditoria/TEMP_SPILL_CAUSA_RAIZ_261225.md",
+    1
+   ],
+   [
+    "docs/auditoria/VARREDURA_TAGS_VEREDITO_261225.md",
     1
    ],
    [

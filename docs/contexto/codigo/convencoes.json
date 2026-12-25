@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(ci): deixa o default ACL ir pelo Management API quando o psql nao e' owner (#1432)",
    "feat(db): adota as chaves mestras e liga o gancho de permissao do promo-acessos (#1411, #1412) (#1430)",
    "fix(db): fecha TRUNCATE no default ACL e unifica as 4 travas de seguranca pendentes (#1410)",
    "fix(gerar-ordem): numero da OC como string para o WhatsApp, e-mail e PDF (#1429)",
-   "fix(gerar-ordem): OC nao usa mais o valor estimado como preco (E049) (#1428)",
-   "fix(pedidos): mostra o erro dos itens e baixa a catraca de lint (#1427)"
+   "fix(gerar-ordem): OC nao usa mais o valor estimado como preco (E049) (#1428)"
   ]
  },
  "pr_template": null,
