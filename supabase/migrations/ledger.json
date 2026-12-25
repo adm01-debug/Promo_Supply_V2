@@ -2318,8 +2318,12 @@
     {
       "arquivo": "20270106090000_truncate_fora_do_default_acl.sql",
       "sha256": "267298be32e0b1d883a41930c99ad5ddb559e89a48bf531cd3ba694b85db57f0"
-      },
-      {
+    },
+    {
+      "arquivo": "20270107090000_promo_chaves_mestras.sql",
+      "sha256": "48bca12a3a3df4c7c4372ff10f4669d1691f0e6632252445bb7b476395a37b44"
+    },
+    {
       "arquivo": "20270109090000_pausa_rotinas_de_expurgo.sql",
       "sha256": "c88e4a598a25dd028013e1e79d427dadde0cb7f61785caa243a282b4f05effa5"
     }
