@@ -164,6 +164,94 @@ export const MigrateStoragePathsContract = z.object({
   dryRun: z.boolean().optional(),
 }).strict();
 
+/**
+ * `spot-api` cria pedido de verdade na SPOT. Ate aqui o corpo entrava por
+ * `await req.json().catch(() => null)` (index.ts:623) e a unica checagem era
+ * `Array.isArray(input.order) && input.order.length > 0 && input.destination`
+ * (index.ts:644): corpo nao-JSON virava `null` e saia como "Acao invalida: ",
+ * e `order`/`destination` iam inteiros no POST /OrderV1 (index.ts:499-502) e
+ * eram gravados crus em `spot_pedidos.itens` (index.ts:522).
+ *
+ * Por que os itens continuam `z.record(z.unknown())`: o formato de item do
+ * OrderV1 e contrato da SPOT, nao deste repo, e nao esta documentado aqui
+ * (`docs/agentes/estado-spot-sync.md` cobre a resposta, nao o corpo). Inventar
+ * campo obrigatorio aqui reprovaria pedido valido. O que da para afirmar, e o
+ * que este contrato trava, e a FORMA do envelope: `order` e lista nao vazia de
+ * objetos nao vazios, `destination` e objeto nao vazio, e ha teto de itens.
+ *
+ * `payload` nao e `.strict()` de proposito: `createOrder` ja monta o corpo da
+ * SPOT so com os campos conhecidos (index.ts:490-497), entao chave extra ja era
+ * descartada — reprova-la agora quebraria chamador que manda campo a mais.
+ */
+const SpotItem = z.record(z.unknown()).refine(
+  (o: Record<string, unknown>) => Object.keys(o).length > 0,
+  { message: "item do pedido nao pode ser objeto vazio" },
+);
+
+export const SpotApiContract = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("createOrder"),
+    payload: z.object({
+      // Teto de 500: o mesmo teto que `punchout-receive` ja aplica ao carrinho
+      // cXML (punchout-receive/index.ts:69). Pedido maior que isso e engano.
+      order: z.array(SpotItem).min(1, "order precisa de ao menos um item").max(500),
+      destination: z.record(z.unknown()).refine(
+        (o: Record<string, unknown>) => Object.keys(o).length > 0,
+        { message: "destination nao pode ser objeto vazio" },
+      ),
+      courier: z.string().trim().min(1).max(64).optional(),
+      shippingDate: z.string().trim().max(32).optional(),
+      // Texto, nao booleano: e o que `CreateOrderInput.noShipping` declara
+      // (spot-api/index.ts:479) e o que vai para a SPOT em `index.ts:496`.
+      // Nenhum arquivo de `src/` chama `createOrder` (so o cron chama a edge, e
+      // `CRON_ACTIONS` nao inclui essa acao), entao nao ha tela afetada.
+      noShipping: z.enum(["true", "false"]).optional(),
+      test: z.boolean().optional(),
+    }),
+  }),
+  z.object({ action: z.literal("getOrders") }),
+  z.object({ action: z.literal("status") }),
+]);
+
+/**
+ * `punchout-setup` lia o corpo com `JSON.parse(bodyText || "{}")` FORA de
+ * qualquer try (index.ts:50-51): corpo nao-JSON (ex.: `[1,2`) lancava ali e o
+ * `std/http` respondia 500 text/plain SEM os headers de CORS, entao o front
+ * recebia erro de CORS no lugar do erro real.
+ *
+ * `.strict()` e seguro: o unico chamador e `src/pages/admin/PunchOutCatalogs.tsx:154`,
+ * que manda exatamente estes dois campos.
+ *
+ * `return_url` continua passando por `isAllowedReturnUrl` depois daqui — o
+ * contrato so garante que chegou texto; quem decide o host e a allowlist, porque
+ * essa URL vira o `Location` do 303 do punchout-receive.
+ */
+export const PunchoutSetupContract = z.object({
+  catalog_id: z.string().trim().min(1, "catalog_id obrigatorio").max(128),
+  return_url: z.string().trim().min(1, "return_url obrigatorio").max(2048),
+}).strict();
+
+/**
+ * `ai-supplier-risk` desestruturava `await req.json()` cru (index.ts:53): corpo
+ * nao-JSON virava SyntaxError, caia no catch generico (index.ts:166-173) e saia
+ * como 500 com o texto do SyntaxError — indistinguivel de queda do DeepSeek no
+ * painel de risco.
+ *
+ * `supplier` segue aberto por dentro (so `id` e exigido): o objeto inteiro vai
+ * para o prompt do modelo, e a tela manda nome, cnpj, tipo, nota e segmento
+ * (`src/components/compras/SupplierRiskAnalysis.tsx:125-132`) — fixar essa lista
+ * aqui amarraria o contrato a uma tela.
+ *
+ * Teto de 200 em `purchaseHistory`: a tela busca no maximo 10 pedidos
+ * (`SupplierRiskAnalysis.tsx:117`, `.limit(10)`), entao 200 e folga de 20x e
+ * ainda impede que um POST solto empurre historico sem fim para dentro do prompt.
+ */
+export const SupplierRiskContract = z.object({
+  supplier: z.object({ id: z.string().min(1, "supplier.id obrigatorio") }).passthrough(),
+  purchaseHistory: z.array(z.record(z.unknown())).max(200).optional().nullable(),
+  marketData: z.record(z.unknown()).optional().nullable(),
+}).strict();
+
 export class ContractValidator {
   static validate(schema: z.ZodSchema, payload: any) {
     const result = schema.safeParse(payload);
@@ -190,7 +278,10 @@ export const FunctionContracts: Record<string, z.ZodSchema> = {
   "ai-supplier-suggestion": SupplierSuggestionContract,
   "spot-proxy": SpotProxyContract,
   "send-push-notification": PushNotificationContract,
-  "migrate-storage-paths": MigrateStoragePathsContract
+  "migrate-storage-paths": MigrateStoragePathsContract,
+  "spot-api": SpotApiContract,
+  "punchout-setup": PunchoutSetupContract,
+  "ai-supplier-risk": SupplierRiskContract
 };
 
 

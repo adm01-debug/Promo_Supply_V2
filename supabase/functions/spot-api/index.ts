@@ -17,6 +17,8 @@
  */
 import { buildCorsHeaders, timingSafeEqualStr } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
+import { analisarTextoJson, ehErroDeContrato, respostaDeContrato } from "../_shared/contrato_erro.ts";
+import { SpotApiContract } from "../_shared/contracts.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
@@ -620,9 +622,14 @@ Deno.serve(async (req: Request) => {
   try {
     if (req.method !== "POST") throw new HttpError(405, "Método não permitido — use POST");
 
-    const body = await req.json().catch(() => null);
-    const action = String((body as { action?: unknown })?.action ?? "");
-    if (!VALID_ACTIONS.has(action)) throw new HttpError(400, `Ação inválida: ${action || "(vazia)"}`);
+    // Contrato unico (422 com code/message/fields). Antes: corpo nao-JSON virava
+    // `null` e saia como "Acao invalida: (vazia)", e o payload de createOrder so
+    // era conferido por `Array.isArray` mais abaixo.
+    const corpo = analisarTextoJson(SpotApiContract, await req.text(), {
+      name: "spot-api",
+      version: "v1",
+    });
+    const action: Action = corpo.action;
 
     const db = admin();
     const caller = await authorize(req, db, action);
@@ -638,12 +645,12 @@ Deno.serve(async (req: Request) => {
     }
 
     let result: unknown;
-    switch (action as Action) {
+    // Switch na uniao discriminada (nao em `action`), para o tsc estreitar
+    // `corpo.payload` dentro do case de createOrder.
+    switch (corpo.action) {
       case "createOrder": {
-        const input = (body as { payload?: CreateOrderInput }).payload;
-        if (!input || !Array.isArray(input.order) || input.order.length === 0 || !input.destination) {
-          throw new HttpError(400, "Payload de pedido inválido: 'order' e 'destination' são obrigatórios");
-        }
+        // `order`/`destination` ja vieram conferidos pelo contrato acima.
+        const input = corpo.payload;
         // Fail-closed (EDGA-10): pedido real na SPOT tem que ter dono. Sem empresa
         // resolvida nao criamos compromisso de compra em nome do grupo.
         if (!caller.tenantId) {
@@ -662,6 +669,10 @@ Deno.serve(async (req: Request) => {
 
     return new Response(JSON.stringify({ success: true, action, ...(result as object) }), { headers });
   } catch (error: unknown) {
+    // Falha de contrato sai como o 422 unico, com os campos reprovados.
+    if (ehErroDeContrato(error)) {
+      return respostaDeContrato(error, logger.getRequestId(), headers);
+    }
     const status = error instanceof HttpError ? error.status : 500;
     const message = error instanceof Error ? error.message : "Erro desconhecido na integração SPOT";
     if (status >= 500) logger.error("spot-api falhou", { error: message });

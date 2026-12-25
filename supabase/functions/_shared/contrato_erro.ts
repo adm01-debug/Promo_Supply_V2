@@ -99,6 +99,8 @@ export interface IssueZod {
   code?: string;
   expected?: unknown;
   received?: unknown;
+  /** `unrecognized_keys` do Zod: as chaves fora do contrato. O `path` vem vazio. */
+  keys?: string[];
 }
 
 /**
@@ -108,11 +110,23 @@ export interface IssueZod {
  * em vez de string vazia — sem isso o cliente recebia `"": "Expected object"`.
  */
 export function camposDeIssuesZod(issues: IssueZod[]): CampoInvalido[] {
-  return issues.map((i) => ({
-    field: i.path.length > 0 ? i.path.join(".") : "_root",
-    rule: i.code ?? "invalid",
-    message: i.message,
-  }));
+  return issues.flatMap((i) => {
+    const base = i.path.length > 0 ? i.path.join(".") : "";
+    // `.strict()` reprova com path vazio e as chaves em `keys`. Sem isto a
+    // resposta diria so "_root" e quem chamou nao saberia qual campo tirar.
+    if (i.code === "unrecognized_keys" && Array.isArray(i.keys) && i.keys.length > 0) {
+      return i.keys.map((k) => ({
+        field: base ? `${base}.${k}` : String(k),
+        rule: i.code ?? "invalid",
+        message: i.message,
+      }));
+    }
+    return [{
+      field: base || "_root",
+      rule: i.code ?? "invalid",
+      message: i.message,
+    }];
+  });
 }
 
 /** Monta o `ErroDeContrato` de uma falha de parse do Zod. */

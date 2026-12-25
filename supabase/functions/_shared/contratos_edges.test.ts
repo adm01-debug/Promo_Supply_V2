@@ -69,6 +69,24 @@ const VALIDOS: Record<string, { payload: Record<string, unknown>; obrigatorios: 
     payload: { dryRun: true },
     obrigatorios: [],
   },
+  "spot-api": {
+    payload: {
+      action: "createOrder",
+      payload: {
+        order: [{ sku: "ABC-1", quantity: 10 }],
+        destination: { name: "Promo Brindes", zip: "01310-100" },
+      },
+    },
+    obrigatorios: ["action", "payload"],
+  },
+  "punchout-setup": {
+    payload: { catalog_id: "cat-1", return_url: "https://app.promobrindes.com/punchout" },
+    obrigatorios: ["catalog_id", "return_url"],
+  },
+  "ai-supplier-risk": {
+    payload: { supplier: { id: "forn-1", name: "XBZ" } },
+    obrigatorios: ["supplier"],
+  },
 };
 
 /**
