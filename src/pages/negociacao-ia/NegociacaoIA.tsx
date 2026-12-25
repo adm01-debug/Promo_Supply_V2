@@ -497,7 +497,7 @@ const NegociacaoIA = () => {
                                         <span className="text-[9px] font-black text-zinc-500 uppercase tracking-tighter">{s.confianca_negociacao}% confiança</span>
                                       </div>
                                     ) : (
-                                      <span className="text-[9px] font-black text-zinc-600 uppercase tracking-tighter" title="A IA não devolveu confiança para esta sugestão">Confiança não informada</span>
+                                      <span className="text-[9px] font-black text-zinc-600 uppercase tracking-tighter" title="A IA não devolveu confiança para esta sugestão">sem confiança</span>
                                     )}
                                     <span className="text-zinc-700">•</span>
                                     <span className="text-[9px] font-black text-primary uppercase tracking-widest">{s.tipo_negociacao || s.estrategia || 'Sem classificação'}</span>

@@ -82,6 +82,6 @@ describe('NegociacaoIA - indicadores', () => {
     // 85% e "Tático" eram literais: apareciam como se fossem leitura da IA.
     expect(screen.queryByText(/85% confian\u00e7a/i)).toBeNull();
     expect(screen.queryByText(/T\u00e1tico/)).toBeNull();
-    expect((await screen.findAllByText(/Confian\u00e7a n\u00e3o informada/i)).length).toBeGreaterThan(0);
+    expect((await screen.findAllByText(/sem confian\u00e7a/i)).length).toBeGreaterThan(0);
   });
 });
