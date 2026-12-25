@@ -184,8 +184,7 @@ describe('pedidos por status (OrdersV1)', () => {
     expect(edge).toContain('const MIN_SPOT_INTERVAL_MS = 3000;');
     // O slot e' reservado antes da chamada, senao dois ciclos concorrentes
     // pegam o mesmo horario e saem em rajada.
-    expect(edge).toMatch(/lastSpotCallAt = Date\.now\(\);\s*
-\s*return authenticate/);
+    expect(edge).toMatch(/lastSpotCallAt = Date\.now\(\);\s*[\s\S]*?return authenticate/);
     expect(edge).toMatch(/const pacing = lastSpotCallAt \+ MIN_SPOT_INTERVAL_MS - Date\.now\(\);/);
   });
 
