@@ -1,5 +1,6 @@
 // @ts-ignore - Deno remote import
 import { z } from "https://esm.sh/zod@3.22.4";
+import type { ContratoVersionado } from "./contrato_versao.ts";
 import { validarActionUrl } from "./actionUrl.ts";
 
 // Contract definitions for core Edge Functions
@@ -252,6 +253,150 @@ export const SupplierRiskContract = z.object({
   marketData: z.record(z.unknown()).optional().nullable(),
 }).strict();
 
+/**
+ * `xbz-proxy` le o corpo com `JSON.parse` em try (index.ts:418-423) e so confere
+ * a acao contra `VALID_ACTIONS` (index.ts:425-428). Os campos de cada acao sao
+ * conferidos a mao dentro de `handleAction`, cada um com um `XbzError(400, "...")`
+ * de texto livre: o chamador recebe uma frase, nunca a lista de campos, e os
+ * `num(body.x, fallback)` transformam valor invalido em default silencioso
+ * (index.ts:256-266) em vez de recusar.
+ *
+ * O contrato aqui age como PORTEIRO: valida a forma e deixa o `body` original
+ * seguir para `handleAction`. Nao usa `.strict()` nem substitui o objeto porque
+ * `montarPortador(body)` e os filtros de pedidos leem chaves direto do corpo, e
+ * descartar chave desconhecida mudaria comportamento sem ninguem pedir.
+ *
+ * O unico chamador e `src/hooks/useXbzIntegration.ts:163`, que monta
+ * `{ action, ...params }`. Por isso `pedidos.numeroPedido` aceita string vazia:
+ * a tela manda `filters.numeroPedido ?? ''` (useXbzIntegration.ts:508).
+ */
+const InteiroNaoNegativo = z.union([z.number(), z.string()]).optional();
+
+/**
+ * v2 = o contrato sem `pessoaToken`.
+ *
+ * Nao e versao inventada: o proprio codigo registra que a XBZ substituiu o token
+ * de retirada pelo portador em 23/11/2026 (xbz-proxy/index.ts:241-243). v1
+ * continua aceitando a acao legada para nao quebrar quem ainda chama; v2 e a
+ * forma final. `padrao` segue v1 (e o que o front manda hoje, sem header de
+ * versao) e `atual` e v2 -- quem manda `X-Contract-Version: v2` ja e recusado se
+ * pedir `pessoaToken`.
+ */
+export const XbzProxyContractV2 = z.discriminatedUnion("action", [
+  // Acoes sem corpo proprio: so a acao. Escritas uma a uma porque
+  // `z.discriminatedUnion` exige tupla de literais, nao array mapeado.
+  z.object({ action: z.literal("login") }),
+  z.object({ action: z.literal("dashboard") }),
+  z.object({ action: z.literal("vendedor") }),
+  z.object({ action: z.literal("creditoLimite") }),
+  z.object({ action: z.literal("empresasGrupo") }),
+  z.object({ action: z.literal("carrinhoResumo") }),
+  z.object({ action: z.literal("carrinhoListar") }),
+  z.object({ action: z.literal("entregaTipos") }),
+  z.object({ action: z.literal("pagamentoTipos") }),
+  z.object({ action: z.literal("credentialsStatus") }),
+  z.object({ action: z.literal("portadorCarregar") }),
+  z.object({ action: z.literal("portadorRevogar") }),
+  z.object({ action: z.literal("testConnection") }),
+
+  z.object({
+    action: z.literal("saveCredentials"),
+    // Faixas identicas as de index.ts:149-151, para a recusa sair 422 com o campo
+    // em vez de uma frase. O valor nunca entra na resposta nem no log.
+    portalUser: z.string().trim().min(3).max(100),
+    portalPassword: z.string().min(3).max(200),
+    cnpj: z.string().max(30).optional().nullable(),
+    label: z.string().max(120).optional().nullable(),
+  }),
+
+  z.object({
+    action: z.literal("pedidos"),
+    periodo: InteiroNaoNegativo,
+    statusFinanceiro: InteiroNaoNegativo,
+    statusLogistico: InteiroNaoNegativo,
+    pessoaEmissao: InteiroNaoNegativo,
+    tipoListagem: InteiroNaoNegativo,
+    mostraEntregues: InteiroNaoNegativo,
+    numeroPedido: z.string().max(30).optional(),
+  }),
+
+  z.object({
+    action: z.literal("pedidoDetalhe"),
+    numeroPedido: z.string().trim().min(1, "numeroPedido obrigatorio").max(30),
+  }),
+
+  z.object({
+    action: z.literal("itemLancar"),
+    produtoId: z.number().int().positive("produtoId obrigatorio"),
+    quantidade: z.number().int().min(1, "quantidade deve ser maior ou igual a 1"),
+  }),
+
+  z.object({
+    action: z.literal("itemAlterar"),
+    item: z.record(z.unknown()).refine(
+      (o: Record<string, unknown>) => Object.keys(o).length > 0,
+      { message: "item obrigatorio" },
+    ),
+  }),
+  z.object({
+    action: z.literal("itemAlterarQuantidade"),
+    item: z.record(z.unknown()).refine(
+      (o: Record<string, unknown>) => Object.keys(o).length > 0,
+      { message: "item obrigatorio" },
+    ),
+  }),
+
+  z.object({
+    action: z.literal("itemRemover"),
+    itemId: z.number().int().positive("itemId obrigatorio"),
+  }),
+
+  z.object({
+    action: z.literal("cancelarPedido"),
+    numeroPedido: z.string().trim().min(1, "numeroPedido obrigatorio").max(30),
+  }),
+
+  z.object({
+    action: z.literal("portadorAutorizar"),
+    // `montarPortador` (_shared/xbz_portador.ts:47-62) segue dona das regras de
+    // CPF e placa; aqui so se exige que os campos existam com o tipo certo. CPF e
+    // placa aceitam numero porque `somenteDigitos`/`normalizarPlaca` ja coagiam.
+    nome: z.string().trim().min(3, "nome do motorista obrigatorio").max(120),
+    cpf: z.union([z.string(), z.number()]),
+    placa: z.union([z.string(), z.number()]),
+    rg: z.string().max(30).optional().nullable(),
+    detalhes: z.string().max(500).optional().nullable(),
+  }),
+
+  z.object({
+    action: z.literal("gerarPedidos"),
+    // Pedido real na XBZ, sem idempotency key do lado deles (index.ts:347-370):
+    // a confirmacao explicita e parte do contrato, nao um detalhe do handler.
+    confirm: z.literal(true),
+  }),
+]);
+
+/** v1 = v2 + a acao legada `pessoaToken`. */
+export const XbzProxyContract = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("pessoaToken") }),
+  ...XbzProxyContractV2.options,
+]);
+
+export const XbzProxyContratoVersionado: ContratoVersionado = {
+  nome: "xbz-proxy",
+  versoes: {
+    v1: {
+      versao: "v1",
+      schema: XbzProxyContract,
+      // Sem `sunset`: a data de corte e decisao do dono, nao minha.
+      descontinuada: { desde: "2026-11-23", sucessora: "v2" },
+    },
+    v2: { versao: "v2", schema: XbzProxyContractV2 },
+  },
+  padrao: "v1",
+  atual: "v2",
+};
+
 export class ContractValidator {
   static validate(schema: z.ZodSchema, payload: any) {
     const result = schema.safeParse(payload);
@@ -281,7 +426,8 @@ export const FunctionContracts: Record<string, z.ZodSchema> = {
   "migrate-storage-paths": MigrateStoragePathsContract,
   "spot-api": SpotApiContract,
   "punchout-setup": PunchoutSetupContract,
-  "ai-supplier-risk": SupplierRiskContract
+  "ai-supplier-risk": SupplierRiskContract,
+  "xbz-proxy": XbzProxyContract
 };
 
 

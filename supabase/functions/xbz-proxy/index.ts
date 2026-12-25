@@ -25,6 +25,9 @@ import {
 } from "../_shared/xbz_auth.ts";
 import { encryptSecret } from "../_shared/xbz_crypto.ts";
 import { mascararPortador, montarPortador } from "../_shared/xbz_portador.ts";
+import { ehErroDeContrato, erroCorpoNaoEJson, respostaDeContrato } from "../_shared/contrato_erro.ts";
+import { headersDeContrato, validarContratoVersionado } from "../_shared/contrato_versao.ts";
+import { XbzProxyContratoVersionado } from "../_shared/contracts.ts";
 
 import {
   extractPermissions,
@@ -400,7 +403,8 @@ async function handleAction(
 }
 
 Deno.serve(async (req) => {
-  const cors = buildCorsHeaders(req);
+  // `let`: ganha os headers de versao de contrato depois da validacao.
+  let cors = buildCorsHeaders(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
 
   const requestId = req.headers.get("x-request-id") ?? crypto.randomUUID();
@@ -419,8 +423,15 @@ Deno.serve(async (req) => {
     try {
       body = await req.json() as Body;
     } catch {
-      throw new XbzError(400, "Corpo da requisição deve ser JSON válido");
+      throw erroCorpoNaoEJson({ name: "xbz-proxy", version: XbzProxyContratoVersionado.padrao });
     }
+
+    // Porteiro: valida a FORMA e devolve a versao aplicada. O `body` original
+    // segue para `handleAction`, que le chaves direto do corpo (montarPortador,
+    // filtros de pedidos) -- trocar pelo objeto parseado descartaria chave
+    // desconhecida e mudaria comportamento sem ninguem pedir.
+    const contrato = validarContratoVersionado(XbzProxyContratoVersionado, req, body);
+    cors = { ...cors, ...headersDeContrato(contrato) };
 
     const action = String(body.action ?? "");
     if (!VALID_ACTIONS.has(action)) {
@@ -444,6 +455,13 @@ Deno.serve(async (req) => {
     logger.info("xbz action", { action, tenantId: caller.tenantId });
     return await handleAction(action, body, caller, admin, logger, requestId, cors);
   } catch (err) {
+    if (ehErroDeContrato(err)) {
+      logger.warn("xbz-proxy recusou payload fora do contrato", {
+        code: err.code,
+        fields: err.fields.map((f) => f.field),
+      });
+      return respostaDeContrato(err, requestId, cors);
+    }
     const status = err instanceof XbzError ? err.status : 500;
     const message = err instanceof Error ? err.message : "Erro desconhecido";
     if (status >= 500) logger.error("xbz-proxy falhou", { message });

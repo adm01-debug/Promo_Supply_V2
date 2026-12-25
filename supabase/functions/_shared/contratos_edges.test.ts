@@ -87,6 +87,10 @@ const VALIDOS: Record<string, { payload: Record<string, unknown>; obrigatorios: 
     payload: { supplier: { id: "forn-1", name: "XBZ" } },
     obrigatorios: ["supplier"],
   },
+  "xbz-proxy": {
+    payload: { action: "itemLancar", produtoId: 123, quantidade: 2 },
+    obrigatorios: ["action", "produtoId", "quantidade"],
+  },
 };
 
 /**
