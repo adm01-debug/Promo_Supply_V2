@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f542e66ed419e2f3ea923ca74b696f65a7ce4c4c",
+  "commit": "819ba645afcc75d71de70437908e65bbf78ab839",
   "branch": "main",
-  "data_commit": "2026-12-25T15:16:59-03:00",
+  "data_commit": "2026-12-25T15:40:11-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "819ba64",
+    "data": "2026-12-25",
+    "assunto": "fix(gerar-ordem): numero da OC como string para o WhatsApp, e-mail e PDF (#1429)"
+   },
    {
     "sha": "f542e66",
     "data": "2026-12-25",
@@ -126,11 +131,6 @@
     "sha": "53f124f",
     "data": "2026-12-25",
     "assunto": "fix(eventos): despachante lê o segredo no Vault e confere a substituição do Bitrix em produção (#1399)"
-   },
-   {
-    "sha": "dcea2a0",
-    "data": "2026-12-24",
-    "assunto": "chore(db): registrar edge_sync_check_respostas no baseline SECURITY DEFINER (#1397)"
    }
   ],
   "arquivos_mudados_7d": 506,
@@ -238,6 +238,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
     "mudancas": 8
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2583,
   "arquivos_codigo": 1525,
-  "linhas_codigo": 282868,
+  "linhas_codigo": 282870,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -468,7 +468,7 @@
   },
   "src/pages": {
    "arquivos": 353,
-   "linhas": 70004
+   "linhas": 70006
   },
   "src/routes": {
    "arquivos": 2,
@@ -618,7 +618,7 @@
   },
   {
    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "linhas": 848
+   "linhas": 850
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f542e66ed4` · branch `main` · 2026-12-25 18:33 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `819ba645af` · branch `main` · 2026-12-25 18:47 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2326,11 +2326,11 @@ _nenhum item encontrado_
   ```
 - **gerarMensagemWhatsApp()** — `src/pages/gerar-ordem/GerarOrdem.tsx`
   ```
-  setMensagemWhatsApp(buildWhatsAppMessage( { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social }, solicitacao, ordemNumero, total, frete, desconto, observacoes, condicaoPagamentoDaCotacao, ));
+  setMensagemWhatsApp(buildWhatsAppMessage( { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social }, solicitacao, numeroParaMensagem, total, frete, desconto, observacoes, condicaoPagamentoDaCotacao, ));
   ```
 - **gerarMensagemEmail()** — `src/pages/gerar-ordem/GerarOrdem.tsx`
   ```
-  const { assunto, corpo } = buildEmailMessage( solicitacao, ordemNumero, subtotal, total, frete, desconto, observacoes, { empresa: empresaEntrega?.nome_fantasia || empresaEntrega?.razao_social || empresaEntrega?.name || null, endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal), }, condicaoPagamentoDaCotacao, ); setAssuntoEmail(assunto); setMensagemEmail(corpo);
+  const { assunto, corpo } = buildEmailMessage( solicitacao, numeroParaMensagem, subtotal, total, frete, desconto, observacoes, { empresa: empresaEntrega?.nome_fantasia || empresaEntrega?.razao_social || empresaEntrega?.name || null, endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal), }, condicaoPagamentoDaCotacao, ); setAssuntoEmail(assunto); setMensagemEmail(corpo);
   ```
 - **descontoSuperaSubtotal(desconto: number, subtotal: number)** — `src/pages/gerar-ordem/gerarOrdemHelpers.ts`
   ```

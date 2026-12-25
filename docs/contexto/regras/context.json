@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f542e66ed419e2f3ea923ca74b696f65a7ce4c4c",
+  "sha": "819ba645afcc75d71de70437908e65bbf78ab839",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 18:33 UTC",
+  "generated_at": "2026-12-25 18:47 UTC",
   "files_total": 2584,
   "code_files": 2315,
-  "code_lines": 382627,
+  "code_lines": 382629,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "2acecb489a04b55f",
+ "facts_hash": "3bef855ece514bcd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -53750,7 +53750,7 @@
   {
    "module": "src/pages",
    "files": 353,
-   "lines": 70004,
+   "lines": 70006,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -85286,13 +85286,13 @@
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "name": "gerarMensagemWhatsApp",
     "params": "",
-    "body": "setMensagemWhatsApp(buildWhatsAppMessage( { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social }, solicitacao, ordemNumero, total, frete, desconto, observacoes, condicaoPagamentoDaCotacao, ));"
+    "body": "setMensagemWhatsApp(buildWhatsAppMessage( { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social }, solicitacao, numeroParaMensagem, total, frete, desconto, observacoes, condicaoPagamentoDaCotacao, ));"
    },
    {
     "file": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "name": "gerarMensagemEmail",
     "params": "",
-    "body": "const { assunto, corpo } = buildEmailMessage( solicitacao, ordemNumero, subtotal, total, frete, desconto, observacoes, { empresa: empresaEntrega?.nome_fantasia || empresaEntrega?.razao_social || empresaEntrega?.name || null, endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal), }, condicaoPagamentoDaCotacao, ); setAssuntoEmail(assunto); setMensagemEmail(corpo);"
+    "body": "const { assunto, corpo } = buildEmailMessage( solicitacao, numeroParaMensagem, subtotal, total, frete, desconto, observacoes, { empresa: empresaEntrega?.nome_fantasia || empresaEntrega?.razao_social || empresaEntrega?.name || null, endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal), }, condicaoPagamentoDaCotacao, ); setAssuntoEmail(assunto); setMensagemEmail(corpo);"
    },
    {
     "file": "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
@@ -177936,7 +177936,7 @@
   },
   "src/pages/gerar-ordem/GerarOrdem.tsx": {
    "path": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "lines": 848,
+   "lines": 850,
    "exports": [
     "default GerarOrdem"
    ],
@@ -178063,12 +178063,12 @@
     {
      "name": "gerarMensagemWhatsApp",
      "params": "",
-     "body": "setMensagemWhatsApp(buildWhatsAppMessage( { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social }, solicitacao, ordemNumero, total, frete, desconto, observacoes, condicaoPagamentoDaCotacao, ));"
+     "body": "setMensagemWhatsApp(buildWhatsAppMessage( { nome_fantasia: fornecedor.nome_fantasia || '', razao_social: fornecedor.razao_social }, solicitacao, numeroParaMensagem, total, frete, desconto, observacoes, condicaoPagamentoDaCotacao, ));"
     },
     {
      "name": "gerarMensagemEmail",
      "params": "",
-     "body": "const { assunto, corpo } = buildEmailMessage( solicitacao, ordemNumero, subtotal, total, frete, desconto, observacoes, { empresa: empresaEntrega?.nome_fantasia || empresaEntrega?.razao_social || empresaEntrega?.name || null, endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal), }, condicaoPagamentoDaCotacao, ); setAssuntoEmail(assunto); setMensagemEmail(corpo);"
+     "body": "const { assunto, corpo } = buildEmailMessage( solicitacao, numeroParaMensagem, subtotal, total, frete, desconto, observacoes, { empresa: empresaEntrega?.nome_fantasia || empresaEntrega?.razao_social || empresaEntrega?.name || null, endereco: formatarEnderecoEntrega(empresaEntrega?.endereco_fiscal), }, condicaoPagamentoDaCotacao, ); setAssuntoEmail(assunto); setMensagemEmail(corpo);"
     }
    ],
    "temporal": [
@@ -195985,10 +195985,19 @@
   }
  },
  "git": {
-  "sha": "f542e66ed419e2f3ea923ca74b696f65a7ce4c4c",
+  "sha": "819ba645afcc75d71de70437908e65bbf78ab839",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "819ba64",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(gerar-ordem): numero da OC como string para o WhatsApp, e-mail e PDF (#1429)",
+    "files": [
+     "src/pages/gerar-ordem/GerarOrdem.tsx"
+    ]
+   },
    {
     "sha": "f542e66",
     "date": "2026-12-25",
@@ -196316,15 +196325,6 @@
      "supabase/migrations/20261231191000_eventos_publicar_so_servico.sql",
      "supabase/migrations/ledger.json"
     ]
-   },
-   {
-    "sha": "2de24f7",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "fix(compras): upsert do checklist compila com o types.ts gerado do banco (#1388)",
-    "files": [
-     "src/hooks/useHomologacaoFornecedor.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -196337,12 +196337,12 @@
     6
    ],
    [
-    "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
+    "src/pages/gerar-ordem/GerarOrdem.tsx",
     3
    ],
    [
-    "src/pages/gerar-ordem/GerarOrdem.tsx",
-    2
+    "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
+    3
    ],
    [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",

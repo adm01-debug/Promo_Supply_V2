@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f542e66ed419e2f3ea923ca74b696f65a7ce4c4c` (2026-12-25T15:16:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `819ba645afcc75d71de70437908e65bbf78ab839` (2026-12-25T15:40:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2583 |
 | arquivos_codigo | 1525 |
-| linhas_codigo | 282868 |
+| linhas_codigo | 282870 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -380,10 +380,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/ci/README.md (10)
 - package.json (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
+- src/pages/gerar-ordem/GerarOrdem.tsx (9)
 - docs/agentes/catalogo-e-fornecedores.md (8)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/cotacao/Cotacao.tsx (8)
-- src/pages/gerar-ordem/GerarOrdem.tsx (8)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (7)
 
 ## Workflows
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `819ba64` fix(gerar-ordem): numero da OC como string para o WhatsApp, e-mail e PDF (#1429)
 - 2026-12-25 `f542e66` fix(gerar-ordem): OC nao usa mais o valor estimado como preco (E049) (#1428)
 - 2026-12-25 `1ff2d01` fix(pedidos): mostra o erro dos itens e baixa a catraca de lint (#1427)
 - 2026-12-25 `46b1df1` feat(painel-executivo): declarar a origem do risco, da regra de portfólio e do impacto (E039/E041/E042) (#1424)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `c41f2f4` perf(db): indice para a listagem de fornecedores por organizacao (#1415)
 - 2026-12-25 `acbd32d` chore(auditoria): manifesto das tags passa a cobrir as 466 refs (#1414)
 - 2026-12-25 `e70c3b0` chore(diag): resgata os 4 scripts de diagnostico que so existiam nas branches resgate (#1413)
-- 2026-12-25 `bd449f7` chore(db): pausa rotinas de expurgo (#1421)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
