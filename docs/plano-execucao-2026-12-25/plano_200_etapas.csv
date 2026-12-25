@@ -43,10 +43,10 @@ E041,"Insights do dashboard: conformidade real, impacto calculado e botão com d
 E042,Matriz de risco de fornecedores: critérios declarados em vez de fórmula escondida,2,B3-461 B4-773,codigo,R1,P,E002,E043 E045,,não,liberada,,,,
 E043,Clima de compras: variação comparada com o período anterior,2,B3-460 B4-778,codigo,R1,P,E002,E042 E045,,não,liberada,,,,
 E044,"Metas (KPI, economia, comprador): uma só fonte e alerta funcionando",2,B3-412 B3-445 B3-455 B3-462 B3-569 B3-571 B4-818,codigo,R3,M,E002 E005,E046 E047,D31,sim,bloqueada (D31),,,,
-E045,Busca automática e sugestão de IA mostrando fornecedores reais,2,B3-372 B3-444 B4-779 PEN-09,codigo,R1,M,E002,E042 E043,,não,liberada,,,,
-E046,Operações em massa: desfazer para todas as ações e fim da economia inventada,2,B3-442 B3-450 B3-572,codigo,R1,M,E002,E044 E047,,não,liberada,,,,
-E047,"Detalhe do pedido: regra da 1ª peça, aba de auditoria e erro visível",2,B1-295 B3-374 B3-375,codigo,R1,M,E002,E044 E046,,não,liberada,,,,
-E048,Gerar Ordem de Compra: número real e condição de pagamento real,2,B3-377 B5-946,codigo,R1,M,E002,E050 E054,,não,liberada,,,,
+E045,Busca automática e sugestão de IA mostrando fornecedores reais,2,B3-372 B3-444 B4-779 PEN-09,codigo,R1,M,E002,E042 E043,,não,concluida,copilot,1425,n/a,2026-12-25
+E046,Operações em massa: desfazer para todas as ações e fim da economia inventada,2,B3-442 B3-450 B3-572,codigo,R1,M,E002,E044 E047,,não,concluida,copilot,1425,n/a,2026-12-25
+E047,"Detalhe do pedido: regra da 1ª peça, aba de auditoria e erro visível",2,B1-295 B3-374 B3-375,codigo,R1,M,E002,E044 E046,,não,concluida,copilot,1425,n/a,2026-12-25
+E048,Gerar Ordem de Compra: número real e condição de pagamento real,2,B3-377 B5-946,codigo,R1,M,E002,E050 E054,,não,concluida,copilot,1425,n/a,2026-12-25
 E049,Gerar Ordem de Compra: cotação vencedora sem preço bloqueia a emissão,2,B1-281 B1-282,codigo,R1,P,E048 E005,E050 E054,D08,sim,bloqueada (D08),,,,
 E050,Kanban: prazo medido pela data de necessidade,2,B3-384,codigo,R1,P,E002,E048 E049 E054,,não,liberada,,,,
 E051,"Solicitações: indicadores do topo sobre o total, não só a página",2,B3-367 B3-535 B3-550 B4-803 B4-848,codigo,R1,P,E002,E055 E056,,não,liberada,,,,

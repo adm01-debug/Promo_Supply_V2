@@ -21,12 +21,6 @@ interface BuscaAutomaticaProps {
  * catálogo `produto_fornecedores` ainda não está preenchido para estas praças,
  * e número fixo na tela vira promessa falsa para o comprador.
  */
-const fornecedoresAPI = [
-  { nome: 'XBZ Brindes' },
-  { nome: 'Stricker / Spot Gifts' },
-  { nome: 'Asia Import' },
-  { nome: 'Só Marcas' },
-];
 
 export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) => {
   if (status === 'idle') {
@@ -36,14 +30,14 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
            <Search className="w-8 h-8 opacity-20" />
         </div>
         <p className="text-zinc-500 font-bold uppercase tracking-[0.2em] text-xs max-w-xs mx-auto leading-relaxed">
-          Clique em "Iniciar busca automática" para consultar {fornecedoresAPI.length} fornecedores integrados
+          Clique em "Iniciar busca automatica" para consultar os fornecedores integrados
         </p>
         <div className="flex flex-wrap justify-center gap-3 mt-8">
-          {fornecedoresAPI.map(f => (
-            <span key={f.nome} className="text-[9px] font-black uppercase tracking-widest text-zinc-600 bg-white/5 px-3 py-1.5 rounded-lg border border-white/5">
-              {f.nome}
-            </span>
-          ))}
+          {resultados.length > 0 && resultados.map((r) => (
+              <span key={r.fornecedor} className="text-[9px] font-black uppercase tracking-widest text-zinc-600 bg-white/5 px-3 py-1.5 rounded-lg border border-white/5">
+                {r.fornecedor}
+              </span>
+            ))}
         </div>
       </div>
     );
@@ -66,9 +60,9 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <AnimatePresence mode="popLayout">
           {status === 'searching' ? (
-            fornecedoresAPI.map((f, index) => (
+            resultados.map((f, index) => (
               <motion.div
-                key={f.nome}
+                key={f.fornecedor}
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: index * 0.1 }}
@@ -81,14 +75,14 @@ export const BuscaAutomatica = ({ status, resultados }: BuscaAutomaticaProps) =>
                   "w-10 h-10 rounded-xl flex items-center justify-center shadow-inner",
                   "bg-white/5 text-zinc-600"
                 )}>
-                  {index === 0 ? (
+                  {f.status === 'buscando' ? (
                     <Loader2 className="w-5 h-5 animate-spin text-violet-400" />
                   ) : (
                     <div className="w-2 h-2 rounded-full bg-zinc-800" />
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-black text-white uppercase tracking-tight truncate">{f.nome}</p>
+                  <p className="text-xs font-black text-white uppercase tracking-tight truncate">{f.fornecedor}</p>
                   <p className="text-[9px] font-bold text-zinc-500 uppercase tracking-widest mt-0.5">
                     Consultando catalogo...
                   </p>
