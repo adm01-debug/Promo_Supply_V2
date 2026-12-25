@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 573,
+ "migrations": 574,
  "seeds": [],
  "avisos": [
   "98 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -815,11 +815,25 @@
    "funcao": "fill_tenant_id_from_fornecedor_homologacao"
   },
   {
+   "nome": "trg_fornecedor_homologacao_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "fornecedor_homologacao",
+   "funcao": "update_updated_at_column"
+  },
+  {
    "nome": "trg_fill_tenant_id_from_fornecedor_homologacao_checklist",
    "quando": "before",
    "evento": "insert",
    "tabela": "fornecedor_homologacao_checklist",
    "funcao": "fill_tenant_id_from_fornecedor_homologacao"
+  },
+  {
+   "nome": "trg_fornecedor_homologacao_checklist_set_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "fornecedor_homologacao_checklist",
+   "funcao": "update_updated_at_column"
   },
   {
    "nome": "trg_auto_block_low_score",
@@ -10610,7 +10624,8 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
-    "trg_fill_tenant_id_from_fornecedor_homologacao"
+    "trg_fill_tenant_id_from_fornecedor_homologacao",
+    "trg_fornecedor_homologacao_set_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -10756,7 +10771,8 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
-    "trg_fill_tenant_id_from_fornecedor_homologacao_checklist"
+    "trg_fill_tenant_id_from_fornecedor_homologacao_checklist",
+    "trg_fornecedor_homologacao_checklist_set_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -14293,7 +14309,7 @@
     "id": "string",
     "ipi_rate": "number | null",
     "ncm": "string | null",
-    "pedido_id": "string | null",
+    "pedido_id": "string",
     "pim_product_id": "string | null",
     "pim_variant_id": "string | null",
     "produto_id": "string | null",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1d71a24a6e9c2e45f0555a87e838d7966c1b1cfc",
+  "sha": "c56fba15685de550f9c3521723b85e5756c67eb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 06:18 UTC",
-  "files_total": 2541,
-  "code_files": 2306,
-  "code_lines": 381900,
+  "generated_at": "2026-12-25 06:49 UTC",
+  "files_total": 2542,
+  "code_files": 2307,
+  "code_lines": 382081,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "00bf8772a3587b7b",
+ "facts_hash": "127808d747c8018e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 781,
+   ".sql": 782,
    ".ts": 772,
    ".tsx": 660,
    ".mjs": 85,
@@ -35758,6 +35758,7 @@
    "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
    "supabase/migrations/20261223140000_health_scans_fecham_alerta_quando_voltam_a_passar.sql",
    "supabase/migrations/20261223150000_invoke_edge_function_reporta_erro_http.sql",
+   "supabase/migrations/20261225120000_updated_at_nas_tabelas_de_homologacao.sql",
    "supabase/migrations/20261227090000_promo_eventos_01930.sql",
    "supabase/migrations/20261227095000_promo_eventos_01931.sql",
    "supabase/migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql",
@@ -53542,7 +53543,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 12649,
+   "lines": 12712,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -54365,8 +54366,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 573,
-   "lines": 75989,
+   "files": 574,
+   "lines": 76107,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -167729,7 +167730,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12503,
+   "lines": 12566,
    "exports": [
     "type Json",
     "type Database",
@@ -194480,6 +194481,10 @@
     "elsif v_pendente.fired_at < now() - interval '10 minutes' then"
    ]
   },
+  "supabase/migrations/20261225120000_updated_at_nas_tabelas_de_homologacao.sql": {
+   "path": "supabase/migrations/20261225120000_updated_at_nas_tabelas_de_homologacao.sql",
+   "lines": 118
+  },
   "supabase/migrations/20261227090000_promo_eventos_01930.sql": {
    "path": "supabase/migrations/20261227090000_promo_eventos_01930.sql",
    "lines": 891,
@@ -195784,10 +195789,29 @@
   }
  },
  "git": {
-  "sha": "1d71a24a6e9c2e45f0555a87e838d7966c1b1cfc",
+  "sha": "c56fba15685de550f9c3521723b85e5756c67eb6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "c56fba1",
+    "date": "2026-12-25",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1394)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
+   {
+    "sha": "3881673",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(db): updated_at e politica de FK nas tabelas de homologacao (fecha 3 alertas) (#1393)",
+    "files": [
+     "supabase/migrations/20261225120000_updated_at_nas_tabelas_de_homologacao.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
    {
     "sha": "1d71a24",
     "date": "2026-12-25",
@@ -196101,55 +196125,23 @@
     "files": [
      "bun.lock"
     ]
-   },
-   {
-    "sha": "3072cae",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "ci(guards): catraca de lint, gate de cobertura e vigia de falha na main (#1360)",
-    "files": [
-     ".github/workflows/guards.yml",
-     ".github/workflows/main.yml",
-     ".github/workflows/notifica-falha-main.yml",
-     "DOCS/ESTADO/00_INDICE.md",
-     "scripts/automation.config.json",
-     "scripts/ci/links-markdown.mjs",
-     "scripts/ci/links-markdown.unit.mjs",
-     "scripts/ci/lint-ratchet.baseline.json",
-     "scripts/ci/lint-ratchet.mjs",
-     "scripts/ci/lint-ratchet.unit.mjs",
-     "vitest.config.ts"
-    ]
-   },
-   {
-    "sha": "5293306",
-    "date": "2026-12-23",
-    "author": "adm01-debug",
-    "subject": "docs(integracao): mapa da substituicao do Bitrix no Supply e prova do barramento de eventos (#1362)",
-    "files": [
-     "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    13
+    14
    ],
    [
-    "scripts/automation.config.json",
+    "src/integrations/supabase/types.ts",
     3
    ],
    [
-    "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
+    "scripts/automation.config.json",
     2
    ],
    [
     "src/hooks/useHomologacaoFornecedor.ts",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
@@ -196161,11 +196153,15 @@
     2
    ],
    [
-    ".github/workflows/guards.yml",
-    2
+    "supabase/migrations/20261225120000_updated_at_nas_tabelas_de_homologacao.sql",
+    1
    ],
    [
     "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
+    1
+   ],
+   [
+    "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
     1
    ],
    [

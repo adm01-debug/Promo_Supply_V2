@@ -301,7 +301,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075270654,
         "verify_jwt": true,
-        "version": 30
+        "version": 32
       },
       {
         "created_at": 1785935820451,
@@ -313,7 +313,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075272941,
         "verify_jwt": true,
-        "version": 85
+        "version": 87
       },
       {
         "created_at": 1785935824160,
@@ -325,7 +325,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075275230,
         "verify_jwt": true,
-        "version": 86
+        "version": 88
       },
       {
         "created_at": 1785935827299,
@@ -337,7 +337,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075277440,
         "verify_jwt": true,
-        "version": 71
+        "version": 73
       },
       {
         "created_at": 1785935830982,
@@ -349,7 +349,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075279703,
         "verify_jwt": true,
-        "version": 86
+        "version": 88
       },
       {
         "created_at": 1785935866015,
@@ -361,7 +361,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075282036,
         "verify_jwt": true,
-        "version": 72
+        "version": 74
       },
       {
         "created_at": 1785935869432,
@@ -373,7 +373,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075284224,
         "verify_jwt": true,
-        "version": 75
+        "version": 77
       },
       {
         "created_at": 1785935872814,
@@ -385,7 +385,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075286356,
         "verify_jwt": true,
-        "version": 76
+        "version": 78
       },
       {
         "created_at": 1785935876556,
@@ -397,7 +397,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075288710,
         "verify_jwt": true,
-        "version": 74
+        "version": 76
       },
       {
         "created_at": 1785935879464,
@@ -409,7 +409,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075290816,
         "verify_jwt": true,
-        "version": 77
+        "version": 79
       },
       {
         "created_at": 1796537212513,
@@ -421,7 +421,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075293013,
         "verify_jwt": true,
-        "version": 37
+        "version": 39
       },
       {
         "created_at": 1785935910356,
@@ -433,7 +433,7 @@
         "status": "ACTIVE",
         "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 156
+        "version": 158
       },
       {
         "created_at": 1795210713630,
@@ -445,7 +445,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075297407,
         "verify_jwt": true,
-        "version": 51
+        "version": 53
       },
       {
         "created_at": 1785935841869,
@@ -457,7 +457,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075299707,
         "verify_jwt": true,
-        "version": 82
+        "version": 84
       },
       {
         "created_at": 1795374141517,
@@ -469,19 +469,19 @@
         "status": "ACTIVE",
         "updated_at": 1798075302027,
         "verify_jwt": true,
-        "version": 54
+        "version": 56
       },
       {
         "created_at": 1797330000090,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-despachante/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-despachante/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1798174577555,
+        "updated_at": 1798178742319,
         "verify_jwt": false,
-        "version": 41
+        "version": 45
       },
       {
         "created_at": 1796985734540,
@@ -493,7 +493,7 @@
         "status": "ACTIVE",
         "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 69
+        "version": 71
       },
       {
         "created_at": 1785935927495,
@@ -505,7 +505,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075308107,
         "verify_jwt": true,
-        "version": 70
+        "version": 72
       },
       {
         "created_at": 1785935838150,
@@ -517,7 +517,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075310346,
         "verify_jwt": true,
-        "version": 84
+        "version": 86
       },
       {
         "created_at": 1785935858385,
@@ -529,7 +529,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075312572,
         "verify_jwt": true,
-        "version": 68
+        "version": 70
       },
       {
         "created_at": 1785935862710,
@@ -541,7 +541,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075314790,
         "verify_jwt": true,
-        "version": 86
+        "version": 88
       },
       {
         "created_at": 1794580652434,
@@ -553,7 +553,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075316916,
         "verify_jwt": true,
-        "version": 56
+        "version": 58
       },
       {
         "created_at": 1794580655103,
@@ -565,7 +565,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075319058,
         "verify_jwt": true,
-        "version": 70
+        "version": 72
       },
       {
         "created_at": 1785935923731,
@@ -577,7 +577,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075321432,
         "verify_jwt": true,
-        "version": 63
+        "version": 65
       },
       {
         "created_at": 1785935855305,
@@ -589,7 +589,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075323681,
         "verify_jwt": true,
-        "version": 71
+        "version": 73
       },
       {
         "created_at": 1785935883056,
@@ -601,7 +601,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075325923,
         "verify_jwt": false,
-        "version": 64
+        "version": 66
       },
       {
         "created_at": 1795183975258,
@@ -613,7 +613,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075328141,
         "verify_jwt": true,
-        "version": 74
+        "version": 76
       },
       {
         "created_at": 1795005314879,
@@ -625,7 +625,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075330407,
         "verify_jwt": true,
-        "version": 63
+        "version": 65
       },
       {
         "created_at": 1785935851193,
@@ -637,7 +637,7 @@
         "status": "ACTIVE",
         "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 145
+        "version": 147
       },
       {
         "created_at": 1785935848102,
@@ -649,7 +649,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075335433,
         "verify_jwt": true,
-        "version": 64
+        "version": 66
       },
       {
         "created_at": 1795462093958,
@@ -661,7 +661,7 @@
         "status": "ACTIVE",
         "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 125
+        "version": 127
       },
       {
         "created_at": 1785935914012,
@@ -673,7 +673,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075339931,
         "verify_jwt": false,
-        "version": 69
+        "version": 71
       },
       {
         "created_at": 1785935900512,
@@ -685,7 +685,7 @@
         "status": "ACTIVE",
         "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 148
+        "version": 150
       },
       {
         "created_at": 1796961668003,
@@ -697,7 +697,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075344291,
         "verify_jwt": true,
-        "version": 31
+        "version": 33
       },
       {
         "created_at": 1785935903898,
@@ -709,7 +709,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075346578,
         "verify_jwt": true,
-        "version": 84
+        "version": 86
       },
       {
         "created_at": 1797010584152,
@@ -721,7 +721,7 @@
         "status": "ACTIVE",
         "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 90
+        "version": 92
       },
       {
         "created_at": 1797026436469,
@@ -733,7 +733,7 @@
         "status": "ACTIVE",
         "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 73
+        "version": 75
       },
       {
         "created_at": 1794580657952,
@@ -745,7 +745,7 @@
         "status": "ACTIVE",
         "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 146
+        "version": 148
       },
       {
         "created_at": 1785935930982,
@@ -757,7 +757,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075355360,
         "verify_jwt": true,
-        "version": 69
+        "version": 71
       },
       {
         "created_at": 1785935919139,
@@ -769,7 +769,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075357692,
         "verify_jwt": false,
-        "version": 82
+        "version": 84
       },
       {
         "created_at": 1797902623804,
@@ -781,7 +781,7 @@
         "status": "ACTIVE",
         "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 14
+        "version": 16
       },
       {
         "created_at": 1797902627793,
@@ -793,7 +793,7 @@
         "status": "ACTIVE",
         "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 15
+        "version": 17
       },
       {
         "created_at": 1785935906684,
@@ -805,7 +805,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075363985,
         "verify_jwt": false,
-        "version": 83
+        "version": 85
       },
       {
         "created_at": 1785935896372,
@@ -817,7 +817,7 @@
         "status": "ACTIVE",
         "updated_at": 1798137607643,
         "verify_jwt": false,
-        "version": 140
+        "version": 142
       },
       {
         "created_at": 1785935893295,
@@ -829,7 +829,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075368248,
         "verify_jwt": false,
-        "version": 64
+        "version": 66
       },
       {
         "created_at": 1785935886703,
@@ -841,7 +841,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075370346,
         "verify_jwt": true,
-        "version": 72
+        "version": 74
       },
       {
         "created_at": 1785935890032,
@@ -853,7 +853,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075372510,
         "verify_jwt": true,
-        "version": 71
+        "version": 73
       },
       {
         "created_at": 1785935834498,
@@ -865,7 +865,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075374786,
         "verify_jwt": true,
-        "version": 86
+        "version": 88
       },
       {
         "created_at": 1794580660511,
@@ -877,7 +877,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075376961,
         "verify_jwt": true,
-        "version": 79
+        "version": 81
       },
       {
         "created_at": 1794580663042,
@@ -889,7 +889,7 @@
         "status": "ACTIVE",
         "updated_at": 1798075379081,
         "verify_jwt": true,
-        "version": 80
+        "version": 82
       }
     ],
     "enabled": true,
@@ -33853,10 +33853,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "fornecedor_homologacao_fornecedor_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33908,10 +33908,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "fornecedor_homologacao_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -33944,10 +33944,10 @@
           "fornecedor_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE",
+        "definition": "FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE CASCADE",
         "name": "fornecedor_homologacao_checklist_fornecedor_id_fkey",
         "on_delete": "CASCADE",
-        "on_update": "NO ACTION",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -34031,10 +34031,10 @@
           "tenant_id"
         ],
         "deferrable": false,
-        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id)",
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT",
         "name": "fornecedor_homologacao_checklist_tenant_id_fkey",
-        "on_delete": "NO ACTION",
-        "on_update": "NO ACTION",
+        "on_delete": "RESTRICT",
+        "on_update": "CASCADE",
         "ref_columns": [
           "id"
         ],
@@ -51535,9 +51535,13 @@
             {
               "file": "supabase/migrations/20261223140000_health_scans_fecham_alerta_quando_voltam_a_passar.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 15,
           "cron": [
             "126:run-all-health-scans-hourly"
           ],
@@ -51980,9 +51984,13 @@
             {
               "file": "supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [
             "public.scan_fk_without_cascade"
@@ -52608,20 +52616,24 @@
             {
               "file": "supabase/migrations/20261214192000_scanner_lenta_um_alerta_por_query.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
           "views": []
         },
-        "comment": "Um alerta aberto por queryid: reencontrado e atualizado no lugar (sem linha nova a cada janela de dedupe), e fechado sozinho quando a query sai do limiar. Roda em run_all_health_scans.",
+        "comment": "Detecta queries lentas em extensions.pg_stat_statements (calls >= 50, media >= 500 ms), mantem um alerta aberto por queryid e fecha o que saiu do corte. Le a view uma unica vez por rodada (a sonda de vazio usa pg_stat_statements(false) por custar 0 KB de temp).",
         "config": [
           "search_path=public, extensions, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "fa73a2cfa540e61b",
+        "definition_sha": "50b16110b26c3513",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -57326,7 +57338,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 40,
+          "code_total_files": 41,
           "cron": [],
           "db": [
             "public.scan_schema_hygiene"
@@ -57352,6 +57364,8 @@
             "public.estoque.trigger_set_estoque_timestamp",
             "public.fiscal_documents.update_fiscal_documents_updated_at",
             "public.fiscal_events.update_fiscal_events_updated_at",
+            "public.fornecedor_homologacao.trg_fornecedor_homologacao_set_updated_at",
+            "public.fornecedor_homologacao_checklist.trg_fornecedor_homologacao_checklist_set_updated_at",
             "public.fornecedores.trg_update_fornecedores_updated_at",
             "public.geo_settings.trg_geo_settings_set_updated_at",
             "public.integration_outbox.trg_outbox_updated_at",
@@ -73892,6 +73906,12 @@
         "version": "20261223150000"
       },
       {
+        "name": "updated_at_nas_tabelas_de_homologacao",
+        "statements": 11,
+        "statements_sha": "22189cb3a0dcb7b8",
+        "version": "20261225120000"
+      },
+      {
         "name": "promo_eventos_01930",
         "statements": 86,
         "statements_sha": "eb5efc637f00f994",
@@ -74003,6 +74023,12 @@
         "statements": 1,
         "statements_sha": "ea561bc47c9b8ed3",
         "version": "20270102090000"
+      },
+      {
+        "name": "scan_lenta_le_pss_uma_vez",
+        "statements": 5,
+        "statements_sha": "648b9eebb4ad5c16",
+        "version": "20270103090000"
       }
     ],
     "policies": [
@@ -83165,11 +83191,33 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_fornecedor_homologacao_set_updated_at BEFORE UPDATE ON fornecedor_homologacao FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "trg_fornecedor_homologacao_set_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "fornecedor_homologacao",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_fill_tenant_id_from_fornecedor_homologacao_checklist BEFORE INSERT ON fornecedor_homologacao_checklist FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_fornecedor_homologacao()",
         "events": "INSERT",
         "function": "public.fill_tenant_id_from_fornecedor_homologacao",
         "level": "ROW",
         "name": "trg_fill_tenant_id_from_fornecedor_homologacao_checklist",
+        "schema": "public",
+        "status": "enabled",
+        "table": "fornecedor_homologacao_checklist",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_fornecedor_homologacao_checklist_set_updated_at BEFORE UPDATE ON fornecedor_homologacao_checklist FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "trg_fornecedor_homologacao_checklist_set_updated_at",
         "schema": "public",
         "status": "enabled",
         "table": "fornecedor_homologacao_checklist",

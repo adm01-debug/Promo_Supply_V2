@@ -36,10 +36,10 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | fornecedor_homologacao_desfecho_check | CHECK | `CHECK (desfecho = ANY (ARRAY['homologado'::text, 'nao_homologado'::text, 'provisorio'::text]))` |  |  | sim |
-| fornecedor_homologacao_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| fornecedor_homologacao_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | fornecedor_homologacao_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | fornecedor_homologacao_provisorio_check | CHECK | `CHECK (desfecho <> 'provisorio'::text OR provisorio_limite IS NOT NULL AND provisorio_limite > 0::numeric AND provisorio_limite <= 5000::numeric AND provisorio_expira_em IS NOT NULL)` |  |  | sim |
-| fornecedor_homologacao_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| fornecedor_homologacao_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | fornecedor_homologacao_um_por_fornecedor | UNIQUE | `UNIQUE (fornecedor_id)` |  |  | sim |
 
 
@@ -90,6 +90,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_fill_tenant_id_from_fornecedor_homologacao | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_fornecedor_homologacao |
+| trg_fornecedor_homologacao_set_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
 ## Grants

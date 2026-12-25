@@ -36,12 +36,12 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| fornecedor_homologacao_checklist_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
+| fornecedor_homologacao_checklist_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE CASCADE` | CASCADE | CASCADE | sim |
 | fornecedor_homologacao_checklist_item_check | CHECK | `CHECK (item = ANY (ARRAY['receita'::text, 'escavador'::text, 'financeiro'::text, 'street_view'::text, 'google'::text, 'reclame_aqui'::text, 'visita'::text]))` |  |  | sim |
 | fornecedor_homologacao_checklist_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | fornecedor_homologacao_checklist_processos_check | CHECK | `CHECK (processos IS NULL OR jsonb_typeof(processos) = 'array'::text)` |  |  | sim |
 | fornecedor_homologacao_checklist_resultado_check | CHECK | `CHECK (resultado = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'reprovado'::text, 'nao_se_aplica'::text]))` |  |  | sim |
-| fornecedor_homologacao_checklist_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id)` | NO ACTION | NO ACTION | sim |
+| fornecedor_homologacao_checklist_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | fornecedor_homologacao_checklist_um_por_item | UNIQUE | `UNIQUE (fornecedor_id, item)` |  |  | sim |
 
 
@@ -92,6 +92,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_fill_tenant_id_from_fornecedor_homologacao_checklist | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_fornecedor_homologacao |
+| trg_fornecedor_homologacao_checklist_set_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 
 
 ## Grants

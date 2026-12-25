@@ -557,6 +557,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261223120000 | [baseline_secdef_aceita_68_funcoes_do_kit_01931](migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql) | 6 |
 | 20261223140000 | [health_scans_fecham_alerta_quando_voltam_a_passar](migrations/20261223140000_health_scans_fecham_alerta_quando_voltam_a_passar.sql) | 0 |
 | 20261223150000 | [invoke_edge_function_reporta_erro_http](migrations/20261223150000_invoke_edge_function_reporta_erro_http.sql) | 0 |
+| 20261225120000 | [updated_at_nas_tabelas_de_homologacao](migrations/20261225120000_updated_at_nas_tabelas_de_homologacao.sql) | 11 |
 | 20261227090000 | [promo_eventos_01930](migrations/20261227090000_promo_eventos_01930.sql) | 86 |
 | 20261227095000 | [promo_eventos_01931](migrations/20261227095000_promo_eventos_01931.sql) | 86 |
 | 20261228120000 | [solicitacoes_vendedor_e_personalizacao](migrations/20261228120000_solicitacoes_vendedor_e_personalizacao.sql) | 7 |
@@ -576,3 +577,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20261231190000 | [coleta_aceita_retorno_text_do_publicar](migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql) | 2 |
 | 20261231191000 | [eventos_publicar_so_servico](migrations/20261231191000_eventos_publicar_so_servico.sql) | 2 |
 | 20270102090000 | [baseline_secdef_edge_sync_check_respostas](migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql) | 1 |
+| 20270103090000 | [scan_lenta_le_pss_uma_vez](migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql) | 5 |

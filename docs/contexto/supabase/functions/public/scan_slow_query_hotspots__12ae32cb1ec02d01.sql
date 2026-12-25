@@ -16,7 +16,11 @@ DECLARE
 BEGIN
   -- Reset de pg_stat_statements (ou coleta ainda vazia) deixa a tabela sem linha:
   -- a rodada nao mediu nada e fechar alerta por ausencia seria falso positivo.
-  SELECT count(*) > 0 INTO v_medido FROM extensions.pg_stat_statements;
+  --
+  -- Le pg_stat_statements(false): mesma contagem, sem montar o texto de cada
+  -- query. Ler a view publica (que e' pg_stat_statements(true)) aqui custava
+  -- ~2,6 MB de temp por rodada so para responder "tem linha?".
+  SELECT count(*) > 0 INTO v_medido FROM pg_stat_statements(false);
 
   FOR rec IN
     SELECT
@@ -85,7 +89,8 @@ BEGIN
          SET resolved_at = now(),
              metadata = a.metadata || jsonb_build_object(
                'auto_resolved_at', now(),
-               'auto_resolved_reason', 'scan_slow_query_hotspots: duplicata da mesma query; o alerta vivo e ' || v_existente::text,
+               'auto_resolved_reason', 'scan_slow_query_hotspots: duplicata da mesma query; o alerta vivo e ' ||
+                 v_existente::text,
                'resolved_in_round', true
              )
        WHERE a.alert_type = 'slow_query_hotspot'

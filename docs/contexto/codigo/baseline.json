@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1d71a24a6e9c2e45f0555a87e838d7966c1b1cfc",
+  "commit": "c56fba15685de550f9c3521723b85e5756c67eb6",
   "branch": "main",
-  "data_commit": "2026-12-25T03:05:01-03:00",
+  "data_commit": "2026-12-25T03:07:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "c56fba1",
+    "data": "2026-12-25",
+    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1394)"
+   },
+   {
+    "sha": "3881673",
+    "data": "2026-12-25",
+    "assunto": "fix(db): updated_at e politica de FK nas tabelas de homologacao (fecha 3 alertas) (#1393)"
+   },
    {
     "sha": "1d71a24",
     "data": "2026-12-25",
@@ -121,23 +131,13 @@
     "sha": "0663c4c",
     "data": "2026-12-23",
     "assunto": "fix(db): aposenta a migration do indice do cron que nunca pode ser aplicada (#1351)"
-   },
-   {
-    "sha": "37d37a0",
-    "data": "2026-12-23",
-    "assunto": "refactor(front): fechar ciclos de import, unificar filtros e debouncar a busca (#1357)"
-   },
-   {
-    "sha": "75c2446",
-    "data": "2026-12-23",
-    "assunto": "docs(pendencias): prova byte a byte que refs locais pr/* e origin-arquivo/* nao tem trabalho perdido (#1368)"
    }
   ],
-  "arquivos_mudados_7d": 452,
+  "arquivos_mudados_7d": 453,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 285
+    "mudancas": 283
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 83
+    "mudancas": 82
    },
    {
     "pasta": "supabase/tests/sql",
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "bun.lock",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 274
+    "commits": 273
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 15
+    "commits": 16
    },
    {
     "autor": "dependabot[bot]",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2540,
+  "arquivos_total": 2541,
   "arquivos_codigo": 1524,
-  "linhas_codigo": 282543,
+  "linhas_codigo": 282606,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,7 +326,7 @@
   "hooks": 116,
   "edge_functions": 50,
   "tabelas": 183,
-  "migrations": 573,
+  "migrations": 574,
   "cron_jobs": 98,
   "testes": 710,
   "workflows": 21,
@@ -456,7 +456,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 12649
+   "linhas": 12712
   },
   "src/lib": {
    "arquivos": 110,
@@ -566,7 +566,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 12503
+   "linhas": 12566
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

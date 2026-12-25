@@ -4,7 +4,7 @@
 |---|---|
 | nome | maintain-partitions |
 | status | ACTIVE |
-| versão | 70 |
+| versão | 72 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/maintain-partitions/index.ts |
 | import_map |  |

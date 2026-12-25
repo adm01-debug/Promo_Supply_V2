@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-25 06:57 UTC
+
+- **constraints** alterado (4): `public.fornecedor_homologacao.fornecedor_homologacao_fornecedor_id_fkey`, `public.fornecedor_homologacao.fornecedor_homologacao_tenant_id_fkey`, `public.fornecedor_homologacao_checklist.fornecedor_homologacao_checklist_fornecedor_id_fkey`, `public.fornecedor_homologacao_checklist.fornecedor_homologacao_checklist_tenant_id_fkey`
+- **edge functions** alterado (50): `admin-usuarios`, `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-approval-escalations`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `cotacao-followup-request`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `eventos-despachante`, `eventos-inbox`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `health-dashboard`, `maintain-partitions`, `migrate-storage-paths`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `security-event`, `send-push-notification`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `spot-proxy`, `system-simulation` … (+10)
+- **functions** alterado (4): `public.run_all_health_scans()`, `public.scan_fk_without_cascade_listar()`, `public.scan_slow_query_hotspots()`, `public.update_updated_at_column()`
+- **migrations** adicionado (2): `20261225120000_updated_at_nas_tabelas_de_homologacao`, `20270103090000_scan_lenta_le_pss_uma_vez`
+- **triggers** adicionado (2): `public.fornecedor_homologacao.trg_fornecedor_homologacao_set_updated_at`, `public.fornecedor_homologacao_checklist.trg_fornecedor_homologacao_checklist_set_updated_at`
+
 ## 2026-12-25 05:12 UTC
 
 - **edge functions** alterado (50): `admin-usuarios`, `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-approval-escalations`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `cotacao-followup-request`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `eventos-despachante`, `eventos-inbox`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `health-dashboard`, `maintain-partitions`, `migrate-storage-paths`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `security-event`, `send-push-notification`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `spot-proxy`, `system-simulation` … (+10)
