@@ -25,6 +25,8 @@ export const HORAS_CRITICO_POR_IDADE = 72;
 const HORAS_JANELA_CRITICA = 48;
 /** Vence dentro de dez dias: ainda da tempo, mas e' a hora de puxar. */
 const HORAS_JANELA_DE_AVISO = 240;
+/** `data_necessidade` e' uma DATA: "amanha" quer dizer o fim do dia de amanha. */
+const HORAS_ATE_O_FIM_DO_DIA = 24;
 
 export function statusSlaKanban(params: {
   status: string;
@@ -38,7 +40,8 @@ export function statusSlaKanban(params: {
   if (dataNecessidade) {
     const prazo = new Date(dataNecessidade);
     if (!Number.isNaN(prazo.getTime())) {
-      const horasParaOPrazo = (prazo.getTime() - agora.getTime()) / 3_600_000;
+      const horasParaOPrazo =
+        (prazo.getTime() - agora.getTime()) / 3_600_000 + HORAS_ATE_O_FIM_DO_DIA;
       if (horasParaOPrazo <= HORAS_JANELA_CRITICA) return "critical";
       if (horasParaOPrazo <= HORAS_JANELA_DE_AVISO) return "warning";
       return "ok";
