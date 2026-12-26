@@ -10,10 +10,12 @@ Edite `src/features/layout/transitions/config.ts`:
 ```ts
 export const ROUTE_OVERRIDES: TransitionOverride[] = [
   { pattern: /^\/compras\/wizard/, preset: "slide-left" },
-  { pattern: /^\/admin/, preset: "fade", duration: 0.25 },
+  { pattern: /^\/admin/, preset: "fade" },
+  { pattern: /^\/auth/, preset: "zoom-in", duration: 0.35 },
 ];
 ```
-Primeira regra que casar com `pathname` vence.
+Primeira regra que casar com `pathname` vence. O preset padrão é `DEFAULT_TRANSITION = "blur-scale"`
+(`config.ts:11`).
 
 ## Criar preset custom
 Adicione em `presets.ts`:
