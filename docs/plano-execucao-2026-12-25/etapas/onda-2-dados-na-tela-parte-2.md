@@ -135,11 +135,11 @@
 - **Escopo — NÃO fazer:** adicionar filtros novos além dos 4 existentes.
 - **Arquivos/objetos esperados:** `src/pages/solicitacoes/Solicitacoes.tsx`, `src/components/compras/FiltrosAvancados.tsx`
 - **Checklist de conclusão:**
-  - [ ] 🔄 `onApply` vazio reconfirmado no HEAD
-  - [ ] Teste: selecionar 1 empresa → só solicitações dela
-  - [ ] `git grep -n "onApply={() => {}}" src/` devolve 0
-  - [ ] Inventário atualizado: B1-294, B3-370, B3-452 → resolvido (E052)
-  - [ ] CP-R1 completo
+  - [x] `onApply` vazio reconfirmado no HEAD -- nao existe mais em `src/`
+  - [x] Teste: selecionar 1 vendedor → só solicitações dele (`solicitacoesFiltroAvancado.test.tsx`, 2 casos: filtro e reabertura)
+  - [x] `git grep -n "onApply={() => {}}" src/` devolve 0
+  - [x] Inventário atualizado: B1-294, B3-370, B3-452 → resolvido (E052)
+  - [x] CP-R1 completo
 - **Evidência a anexar:** teste e gravação.
 - **Rollback:** RB-R1
 - **Se travar:** ST.

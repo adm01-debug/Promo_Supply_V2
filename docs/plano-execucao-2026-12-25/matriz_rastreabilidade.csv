@@ -30,7 +30,7 @@ B1-290,P,m,XF,excluido
 B1-291,P,a,E141 E142,aberto
 B1-292,P,m,XF,excluido
 B1-293,P,m,E055,aberto
-B1-294,P,m,E052,aberto
+B1-294,P,m,E052,resolvido
 B1-295,P,b,E047,aberto
 B1-296,P,b,E053,resolvido
 B1-297,P,m,E146,aberto
@@ -96,7 +96,7 @@ B3-366,N,b,E100,aberto
 B3-367,P,m,E051,aberto
 B3-368,N,b,E088,aberto
 B3-369,N,m,XH,excluido
-B3-370,N,m,E052,aberto
+B3-370,N,m,E052,resolvido
 B3-371,P,m,E056,aberto
 B3-372,P,b,E045,aberto
 B3-373,N,b,E060,aberto
@@ -178,7 +178,7 @@ B3-448,P,b,XH,excluido
 B3-449,N,a,XL,excluido
 B3-450,P,b,E046,aberto
 B3-451,N,b,XH,excluido
-B3-452,P,m,E052,aberto
+B3-452,P,m,E052,resolvido
 B3-453,N,b,E095,aberto
 B3-454,P,b,E088,aberto
 B3-455,P,b,E044,aberto
