@@ -18,6 +18,11 @@ export interface PurchaseRecord {
   quantity: number;
   unitPrice: number;
   totalPrice: number;
+  /**
+   * Pedido sem itens detalhados: `totalPrice` e o valor do pedido inteiro e nao
+   * se sabe o preco unitario. Some o gasto; nao calcule preco unitario.
+   */
+  semItensDetalhados?: boolean;
   discount: number;
   status: "pending" | "shipped" | "delivered" | "returned";
   deliveryDate?: string;
@@ -248,8 +253,11 @@ export function usePurchaseHistory() {
           productName: "Sem itens detalhados",
           productCategory: "Geral",
           quantity: 1,
-          unitPrice: Number(ped.valor_total) || 0,
+          // Preco unitario desconhecido: o pedido nao tem itens. Repetir aqui o
+          // valor total punha o pedido inteiro na media de preco da categoria.
+          unitPrice: 0,
           totalPrice: Number(ped.valor_total) || 0,
+          semItensDetalhados: true,
         });
       } else {
         pedItens.forEach((item) => {
