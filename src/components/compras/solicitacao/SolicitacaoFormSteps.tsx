@@ -268,7 +268,7 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
             </PopoverTrigger>
             <PopoverContent className="w-[400px] p-0 bg-[#0a0a0f] border-white/10 rounded-2xl backdrop-blur-3xl shadow-2xl" align="start">
               <Command className="bg-transparent">
-                <CommandInput placeholder="Buscar no catálogo neural..." className="text-white h-12" />
+                <CommandInput placeholder="Buscar no catálogo..." className="text-white h-12" />
                 <CommandList>
                   <CommandEmpty>
                     <p className="text-sm p-4">Nenhum produto encontrado no catálogo.</p>
