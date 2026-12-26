@@ -142,7 +142,16 @@ export const SolicitacaoCard = ({
   // escrita que nunca acontecia -- no celular, deslizar o card mostrava
   // "approved" em verde e a solicitacao seguia pendente no banco. Cada acao do
   // swipe passa a existir somente quando ha handler de verdade por tras dela.
-  const leftActions: SwipeAction[] = onApprove
+  //
+  // Alem do handler, a solicitacao com fluxo de aprovacao em andamento nao se
+  // decide por gesto: quem decide e a etapa em Aprovacoes e `decidirSolicitacao`
+  // devolve `fluxo_aberto`. Oferecer o swipe ali prometia uma escrita que o
+  // servidor recusaria depois. Status fechado de `approval_workflows`:
+  // approved/rejected/cancelled.
+  const fluxoEncerrado = !fluxo || ['approved', 'rejected', 'cancelled'].includes(fluxo.status.toLowerCase());
+  const podeDecidirPorGesto = fluxoEncerrado && !fluxoErro;
+
+  const leftActions: SwipeAction[] = onApprove && podeDecidirPorGesto
     ? [
         {
           id: 'approve',
@@ -172,7 +181,7 @@ export const SolicitacaoCard = ({
           },
         ]
       : []),
-    ...(onReject
+    ...(onReject && podeDecidirPorGesto
       ? [
           {
             id: 'reject',
