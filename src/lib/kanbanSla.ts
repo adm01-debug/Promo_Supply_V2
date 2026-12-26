@@ -28,24 +28,6 @@ const HORAS_JANELA_DE_AVISO = 240;
 /** `data_necessidade` e' uma DATA: "amanha" quer dizer o fim do dia de amanha. */
 const HORAS_ATE_O_FIM_DO_DIA = 24;
 
-const SO_DATA = /^(\d{4})-(\d{2})-(\d{2})$/;
-
-/**
- * `solicitacoes.data_necessidade` e uma coluna DATE ("2026-12-26", sem hora).
- *
- * `new Date("2026-12-26")` e meia-noite **UTC**: no Brasil (UTC-3) isso e 21h do
- * dia 25, entao o card ficava vermelho tres horas antes de o dia pedido comecar
- * e seguia vermelho o dia inteiro em que ainda estava no prazo.
- *
- * Uma data sem hora vence no FIM do dia pedido, no fuso de quem olha. Com hora
- * explicita o valor e respeitado como veio.
- */
-function prazoDaDataDeNecessidade(valor: string): Date {
-  const m = SO_DATA.exec(valor);
-  if (!m) return new Date(valor);
-  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 23, 59, 59, 999);
-}
-
 export function statusSlaKanban(params: {
   status: string;
   createdAt: string;
@@ -56,7 +38,7 @@ export function statusSlaKanban(params: {
   if (status === "concluida" || status === "cancelada") return "ok";
 
   if (dataNecessidade) {
-    const prazo = prazoDaDataDeNecessidade(dataNecessidade);
+    const prazo = new Date(dataNecessidade);
     if (!Number.isNaN(prazo.getTime())) {
       const horasParaOPrazo =
         (prazo.getTime() - agora.getTime()) / 3_600_000 + HORAS_ATE_O_FIM_DO_DIA;
