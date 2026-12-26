@@ -1,7 +1,17 @@
-// Tipo de base vem de `@/lib` (e nao do barril da feature): o barril exporta o
-// hook que usa a regra de transicao daqui, e isso fechava um ciclo
-// `useSolicitacoes -> features/solicitacoes/index -> solicitacoesHelpers`.
-import type { SolicitacaoDoBanco } from "@/lib/tiposSolicitacao";
+// Tipo base com os joins da lista, sem importar o barril da feature: o barril
+// exporta o proprio hook que usa a regra de transicao daqui, e isso fechava um
+// ciclo `useSolicitacoes -> features/solicitacoes/index -> solicitacoesHelpers`.
+import type { Database } from "@/integrations/supabase/types";
+
+type Solicitacao = Database["public"]["Tables"]["solicitacoes"]["Row"] & {
+  grupo_producao?: string | null;
+  grupo_material?: string | null;
+  quantidade_compra?: number | null;
+  fornecedor?: { razao_social: string; nome_fantasia: string | null } | null;
+  categoria?: { nome: string } | null;
+  organization?: { name: string } | null;
+  cost_center?: { name: string; code: string } | null;
+};
 import type { Solicitacao as MockSolicitacao, LegacySolicitacao } from "@/types/legacyTypes";
 import { nullishStr, nullishNum } from "@/lib/dbMapping";
 import { referenciasDaOrigem } from "@/pages/solicitacoes/origemDaSolicitacao";

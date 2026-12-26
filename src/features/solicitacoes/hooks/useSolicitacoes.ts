@@ -45,7 +45,7 @@ export type ColunasGrupoProducao = {
   quantidade_compra?: number | null;
 };
 
-export type Solicitacao = SolicitacaoDoBanco &
+export type Solicitacao = Database['public']['Tables']['solicitacoes']['Row'] &
   ColunasGrupoProducao & {
   fornecedor?: { razao_social: string; nome_fantasia: string | null; } | null;
   categoria?: { nome: string; } | null;
