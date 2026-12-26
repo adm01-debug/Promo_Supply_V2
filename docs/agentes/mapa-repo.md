@@ -25,7 +25,7 @@ Ler quando precisar saber onde fica algo antes de buscar por texto.
 | `src/lib/` | utilitários transversais: `supabaseQuery.ts`, `supabaseRpc.ts`, `query-client.ts`, `logger.ts`, `security.ts`, `secureStorage.ts`, `paginatedFetch.ts`, `pdfGenerator.ts` |
 | `src/stores/` | Zustand (`slaSettingsStore`, `kpiTargetsStore`, `buyerAlertsStore`, `undoStore`, `dashboardLayoutStore`) |
 | `src/locales/` · `src/i18n/` | `pt/`, `en/`, `es/` (um `translation.json` cada) + `config.ts` do i18next |
-| `supabase/functions/` | 39 entradas: edges + `_shared/` (26 arquivos: `logger.ts`, `rate_limit.ts`, `idempotency.ts`, `retry.ts`, `circuit_breaker.ts`, `validation.ts`, `security.ts`, `contracts.ts`, família `xbz_*`, `spot_api.ts`, `ai_gateway.ts`…) |
+| `supabase/functions/` | 51 pastas de função (medido em 26/12/2026; o número vigente sai de `npm run contagens`, não daqui) + `_shared/` (26 arquivos: `logger.ts`, `rate_limit.ts`, `idempotency.ts`, `retry.ts`, `circuit_breaker.ts`, `validation.ts`, `security.ts`, `contracts.ts`, família `xbz_*`, `spot_api.ts`, `ai_gateway.ts`…) |
 | `supabase/migrations/` | 279 arquivos `.sql`, todos `^[0-9]{14}_`; dois estilos de sufixo (UUID do Lovable e nome descritivo). **Não há pasta de arquivo morto** nem `schema-manifest.json`/`schema-catalog.json` |
 | `scripts/` | `ai-context/`, `regras_negocio/`, `supabase_snapshot/`, `types-sync/`, `ci/`, `inventario/` (todos com README) · soltos na raiz, contra a convenção: `rls-audit.ts`, `realtime-audit.ts`, `db-explain-analyze.ts`, `stress-test.ts`, `validate-bridge.ts`, `squash-migrations.sh` |
 | `tests-e2e/` | 9 arquivos Playwright (7 `*.spec.ts` + `fixtures.ts` + `global-setup.ts`) |
@@ -46,7 +46,7 @@ com dado pessoal de produção) e `System.Drawing.Drawing2D.GraphicsPath` (um PN
 Automação vive em `scripts/<nome>/`, um subdiretório por automação, cada um com `README.md` dizendo o que faz,
 como rodar e que secrets usa. **Leia o README da automação antes de alterar.** Scripts em `scripts/`; a saída
 deles em `docs/` (ou numa branch gerada) — nunca misturar os dois. Não use `supabase/scripts` (o CLI do
-Supabase é dono de `supabase/`) nem `src/scripts` (entra no bundle). Seis scripts na raiz de `scripts/`
+Supabase é dono de `supabase/`) nem `src/scripts` (entra no bundle). Scripts soltos na raiz de `scripts/`
 são dívida conhecida, não exemplo a seguir.
 
 ## Comandos

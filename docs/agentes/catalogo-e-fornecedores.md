@@ -169,7 +169,7 @@ Em todos os cinco: **pare**, leia este documento e o plano no Projeto
 | `xbz-proxy` | credenciais, carrinho, gerar/cancelar pedido, portador | **não** (as ações de catálogo saem; ver plano) |
 | `xbz-sync-pedidos` | status, NF, pagamento dos pedidos XBZ | não |
 | `spot-api`, `spot-proxy` | hoje também fazem catálogo | em desligamento |
-| `punchout-*`, `erp-sync` | sessão de punchout e ERP | ver plano (decisões D-5) |
+| `punchout-*`, `erp-sync` | sessão de punchout e ERP | ver plano (decisões D-5) ⚠ revisão de `punchout_catalogs` (B5-931) ainda não registrada, depende de E165 |
 | `external-db-bridge` | leitura do catálogo no PIM | **é o caminho oficial** |
 
 ## Estado da transição (21/11/2026)
