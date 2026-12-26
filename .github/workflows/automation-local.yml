@@ -32,14 +32,26 @@ jobs:
       - name: Checkout sem credenciais persistentes
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2 # o escopo compara a PR com a main
           persist-credentials: false
+
+      # Check obrigatório: responde verde sem executar quando a PR não muda script nem configuração.
+      - name: Ver se a mudança exige esta verificação
+        id: escopo
+        uses: ./.github/actions/escopo
+        with:
+          exige: '^scripts/|^\.github/|^\.husky/|^package\.json$|lock|^graphify\.local\.json$|^(AGENTS|CLAUDE)\.md$|promo-tarefas'
       - name: Node 24
+        if: steps.escopo.outputs.rodar == 'true'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "24"
       - name: Valida perfis, aliases e encadeamentos
+        if: steps.escopo.outputs.rodar == 'true'
         run: node scripts/automation.mjs doctor --static
       - name: Executa suites registradas de automação
+        if: steps.escopo.outputs.rodar == 'true'
         run: node scripts/automation.mjs test
       - name: Suites explícitas para o inventário de CI existente
+        if: steps.escopo.outputs.rodar == 'true'
         run: node --test --test-concurrency=1 scripts/automation.unit.mjs scripts/graphify-local.unit.mjs
