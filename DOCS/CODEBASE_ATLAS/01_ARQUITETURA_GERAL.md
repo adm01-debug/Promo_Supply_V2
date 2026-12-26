@@ -45,7 +45,7 @@ Sistema de **procurement corporativo multi-tenant** para um grupo empresarial co
 ├──────────────────────────────────────────────────────────────┤
 │  Integrações externas                                        │
 │  ├─ ERPs (erp-sync: stub), SPOT Gifts (spot-proxy scraping)  │
-│  ├─ PunchOut cXML, Bitrix24, Banco Inter, WhatsApp           │
+│  ├─ PunchOut cXML, Promo Tarefas, Promo Eventos, Resend           │
 │  └─ Slack (alert-dispatcher), Resend (email)                │
 └──────────────────────────────────────────────────────────────┘
 ```
