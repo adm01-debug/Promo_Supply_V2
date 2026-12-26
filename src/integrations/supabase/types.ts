@@ -48,6 +48,83 @@ export type Database = {
         }
         Relationships: []
       }
+      acesso_auditoria: {
+        Row: {
+          acao: string
+          antes: Json | null
+          ator_user_id: string | null
+          colaborador_id: string | null
+          criado_em: string
+          depois: Json | null
+          entidade: string
+          entidade_id: string | null
+          id: number
+          origem: string | null
+          tenant_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          acao: string
+          antes?: Json | null
+          ator_user_id?: string | null
+          colaborador_id?: string | null
+          criado_em?: string
+          depois?: Json | null
+          entidade: string
+          entidade_id?: string | null
+          id?: number
+          origem?: string | null
+          tenant_id?: string | null
+        }
+        Update: {
+          acao?: string
+          antes?: Json | null
+          ator_user_id?: string | null
+          colaborador_id?: string | null
+          criado_em?: string
+          depois?: Json | null
+          entidade?: string
+          entidade_id?: string | null
+          id?: number
+          origem?: string | null
+          tenant_id?: string | null
+        }
+        Relationships: []
+      }
+      acesso_delegacao: {
+        Row: {
+          criado_em: string
+          de_colaborador: string
+          fim: string
+          id: string
+          inicio: string
+          papeis: string[]
+          para_colaborador: string
+          revogada_em: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          criado_em?: string
+          de_colaborador: string
+          fim: string
+          id?: string
+          inicio?: string
+          papeis?: string[]
+          para_colaborador: string
+          revogada_em?: string | null
+        }
+        Update: {
+          criado_em?: string
+          de_colaborador?: string
+          fim?: string
+          id?: string
+          inicio?: string
+          papeis?: string[]
+          para_colaborador?: string
+          revogada_em?: string | null
+        }
+        Relationships: []
+      }
       acesso_papeis: {
         Row: {
           ativo: boolean
@@ -1155,6 +1232,61 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      chave_mestra_alvo: {
+        Row: {
+          criado_em: string
+          entidade: string
+          tabela: string
+        }
+        ComputedFields: never
+        Insert: {
+          criado_em?: string
+          entidade: string
+          tabela: string
+        }
+        Update: {
+          criado_em?: string
+          entidade?: string
+          tabela?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "chave_mestra_alvo_entidade_fkey"
+            columns: ["entidade"]
+            isOneToOne: false
+            referencedRelation: "chave_mestra_registro"
+            referencedColumns: ["entidade"]
+          },
+        ]
+      }
+      chave_mestra_registro: {
+        Row: {
+          coluna: string
+          comentario: string
+          criado_em: string
+          dono: string
+          entidade: string
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          coluna: string
+          comentario: string
+          criado_em?: string
+          dono: string
+          entidade: string
+          tipo: string
+        }
+        Update: {
+          coluna?: string
+          comentario?: string
+          criado_em?: string
+          dono?: string
+          entidade?: string
+          tipo?: string
+        }
+        Relationships: []
       }
       checkpoint_snapshots: {
         Row: {
@@ -3440,6 +3572,7 @@ export type Database = {
           observacao: string | null
           provisorio_expira_em: string | null
           provisorio_limite: number | null
+          singu_fornecedor_id: string | null
           tenant_id: string
           updated_at: string
         }
@@ -3454,6 +3587,7 @@ export type Database = {
           observacao?: string | null
           provisorio_expira_em?: string | null
           provisorio_limite?: number | null
+          singu_fornecedor_id?: string | null
           tenant_id: string
           updated_at?: string
         }
@@ -3467,6 +3601,7 @@ export type Database = {
           observacao?: string | null
           provisorio_expira_em?: string | null
           provisorio_limite?: number | null
+          singu_fornecedor_id?: string | null
           tenant_id?: string
           updated_at?: string
         }
@@ -3605,6 +3740,7 @@ export type Database = {
           saldo_comprometido: number | null
           segmento: string | null
           singu_company_id: string | null
+          singu_fornecedor_id: string | null
           singu_sincronizado_em: string | null
           status: string
           telefone: string | null
@@ -3642,6 +3778,7 @@ export type Database = {
           saldo_comprometido?: number | null
           segmento?: string | null
           singu_company_id?: string | null
+          singu_fornecedor_id?: string | null
           singu_sincronizado_em?: string | null
           status?: string
           telefone?: string | null
@@ -3678,6 +3815,7 @@ export type Database = {
           saldo_comprometido?: number | null
           segmento?: string | null
           singu_company_id?: string | null
+          singu_fornecedor_id?: string | null
           singu_sincronizado_em?: string | null
           status?: string
           telefone?: string | null
@@ -5478,6 +5616,7 @@ export type Database = {
           estoque_minimo: number | null
           fornecedor_preferencial_id: string | null
           gifts_product_id: string | null
+          gifts_produto_id: string | null
           gifts_sincronizado_em: string | null
           id: string
           imagem_url: string | null
@@ -5509,6 +5648,7 @@ export type Database = {
           estoque_minimo?: number | null
           fornecedor_preferencial_id?: string | null
           gifts_product_id?: string | null
+          gifts_produto_id?: string | null
           gifts_sincronizado_em?: string | null
           id?: string
           imagem_url?: string | null
@@ -5539,6 +5679,7 @@ export type Database = {
           estoque_minimo?: number | null
           fornecedor_preferencial_id?: string | null
           gifts_product_id?: string | null
+          gifts_produto_id?: string | null
           gifts_sincronizado_em?: string | null
           id?: string
           imagem_url?: string | null
@@ -10761,6 +10902,19 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      vw_chaves_sem_dono: {
+        Row: {
+          coluna: string | null
+          dono: string | null
+          entidade: string | null
+          pct_sem_chave: number | null
+          sem_chave: number | null
+          tabela: string | null
+          total: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       _invoke_edge_function: { Args: { _name: string }; Returns: number }
@@ -10774,6 +10928,51 @@ export type Database = {
       }
       _invoke_spot_sync: { Args: { _action: string }; Returns: number }
       _invoke_xbz_sync: { Args: Record<PropertyKey, never>; Returns: number }
+      acesso_auditar: {
+        Args: {
+          p_acao: string
+          p_antes?: Json
+          p_colaborador_id?: string
+          p_depois?: Json
+          p_entidade: string
+          p_entidade_id: string
+          p_origem?: string
+          p_tenant_id?: string
+        }
+        Returns: number
+      }
+      acesso_chefe_id: { Args: { p_time_id: string }; Returns: string }
+      acesso_meu_colaborador_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      acesso_meus_papeis: {
+        Args: { p_sistema?: string }
+        Returns: {
+          origem: string
+          papel: string
+          sistema: string
+        }[]
+      }
+      acesso_minha_conta_id: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      acesso_pode: {
+        Args: {
+          p_acao: string
+          p_alvo?: string
+          p_entidade: string
+          p_escopo?: string
+          p_sistema?: string
+          p_time?: string
+        }
+        Returns: boolean
+      }
+      acesso_tem_papel: {
+        Args: { p_papel: string; p_sistema?: string }
+        Returns: boolean
+      }
       admin_fila_eventos_reenfileirar: {
         Args: { p_destino: string; p_evento_id: string }
         Returns: Json
@@ -10955,6 +11154,25 @@ export type Database = {
           espelho_mais_antigo: string
           espelho_mais_recente: string
           preco_medio: number
+          total: number
+        }[]
+      }
+      chaves_mestras_aplicar: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          acao: string
+          coluna: string
+          tabela: string
+        }[]
+      }
+      chaves_sem_dono: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          coluna: string
+          dono: string
+          entidade: string
+          sem_chave: number
+          tabela: string
           total: number
         }[]
       }
