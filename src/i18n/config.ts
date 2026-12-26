@@ -43,7 +43,23 @@ i18n
       escapeValue: false,
     },
     detection: {
-      order: ['localStorage', 'navigator'],
+      /**
+       * Idioma e ESCOLHA do usuario (LanguageSwitcher -> localStorage), nao
+       * palpite do navegador.
+       *
+       * Com 'navigator' na lista, quem abria o sistema num navegador em ingles
+       * ou espanhol recebia o documento marcado como `en`/`es` -- mas o texto
+       * seguia em portugues, porque o i18n tem 77 chaves e so 5 dos 775
+       * arquivos .tsx chamam `t()`. Medido no Chromium: locale en-US dava
+       * lang="en" com a tela inteira em portugues. Leitor de tela escolhe a
+       * pronuncia por esse atributo e lia portugues com fonetica inglesa
+       * (WCAG 3.1.1).
+       *
+       * Sem escolha salva cai no fallbackLng 'pt', que e o idioma que o sistema
+       * realmente entrega -- e o mesmo `lang="pt-BR"` que o index.html declara
+       * para quem chega sem JS.
+       */
+      order: ['localStorage'],
       caches: ['localStorage'],
     },
   });

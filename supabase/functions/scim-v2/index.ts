@@ -2,41 +2,42 @@ import { buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.38.4";
-import { z } from "https://esm.sh/zod@3.22.4";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { evaluateScimGate, sha256Hex } from "./auth.ts";
 import { BAN_DURATION_DESATIVADO, estaAtivo, interpretarActive } from "./active.ts";
+import {
+  ehEmailDuplicado,
+  ScimPatchSchema,
+  scimTypeDoCorpo,
+  ScimUserPostSchema,
+  type ScimType,
+} from "./contrato.ts";
 import { mensagemDeErro, operacaoDoPatch, registrarProvisionamento, type ScimOperacao, tenantDoToken } from "./log.ts";
 
-// RFC 7643 §4.1 — SCIM User resource schemas
-const ScimUserPostSchema = z.object({
-  emails: z.array(z.object({ value: z.string().email(), primary: z.boolean().optional() })).min(1),
-  displayName: z.string().min(1).optional(),
-  name: z.object({ formatted: z.string().min(1).optional() }).optional(),
-}).refine((v) => !!(v.displayName || v.name?.formatted), {
-  message: "displayName or name.formatted is required",
-});
-
-// RFC 7644 §3.5.1 — PATCH Operations
-const ScimPatchSchema = z.object({
-  schemas: z.array(z.string()).optional(),
-  Operations: z.array(z.object({
-    op: z.enum(["Add", "Remove", "Replace", "add", "remove", "replace"]),
-    path: z.string().optional(),
-    value: z.unknown().optional(),
-  })).min(1),
-});
-
-function scimErrorResponse(detail: string, status: number, headers: Record<string, string>): Response {
+/**
+ * RFC 7644 ss3.12: o erro do SCIM tem envelope PROPRIO e normativo. Por isso esta
+ * funcao NAO usa a resposta 422 de `_shared/contrato_erro.ts`: o IdP (Azure AD,
+ * Okta) le `schemas`/`scimType`/`status`, e trocar isso por outro formato
+ * quebraria o provisionamento. O que faltava era o `scimType` -- sem ele o IdP
+ * nao distingue "campo invalido" de "ja existe" e repete a tentativa para sempre.
+ */
+function scimErrorResponse(
+  detail: string,
+  status: number,
+  headers: Record<string, string>,
+  scimType?: ScimType,
+): Response {
   return new Response(
     JSON.stringify({
       schemas: ["urn:ietf:params:scim:api:messages:2.0:Error"],
+      ...(scimType ? { scimType } : {}),
       detail,
       status: String(status),
     }),
     { status, headers: buildResponseHeaders(headers) },
   );
 }
+
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -175,6 +176,7 @@ serve(async (req) => {
             parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "),
             400,
             cors,
+            scimTypeDoCorpo(rawBody),
           );
         }
 
@@ -188,6 +190,16 @@ serve(async (req) => {
           user_metadata: { full_name: displayName },
         });
 
+        if (error && ehEmailDuplicado(error)) {
+          await registrar("create", email, {}, error);
+          registrarFalha = null;
+          return scimErrorResponse(
+            `userName ja existe: ${email}`,
+            409,
+            cors,
+            "uniqueness",
+          );
+        }
         if (error) throw error;
 
         registrarFalha = null;
@@ -210,6 +222,7 @@ serve(async (req) => {
             parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "),
             400,
             cors,
+            scimTypeDoCorpo(rawBody),
           );
         }
 
@@ -234,7 +247,12 @@ serve(async (req) => {
           if ("active" in fonte) {
             const ativo = interpretarActive(fonte["active"]);
             if (ativo === undefined) {
-              return scimErrorResponse("active: valor invalido (esperado true ou false)", 400, cors);
+              return scimErrorResponse(
+                "active: valor invalido (esperado true ou false)",
+                400,
+                cors,
+                "invalidValue",
+              );
             }
             activeUpdate = ativo;
           }

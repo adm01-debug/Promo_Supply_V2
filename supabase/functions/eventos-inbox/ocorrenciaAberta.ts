@@ -16,6 +16,7 @@
  * destino `supply` que o Estoki ja usa.
  */
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import { recusaDeEvento, recusaDeVersao, VERSAO_ENVELOPE } from './recusaDeContrato.ts';
 import { json, lerPostAssinado } from '../_shared/promo-tarefas/http.ts';
 import { lerEnvelope } from '../_shared/promo-tarefas/eventos.ts';
 import { normalizarIds } from '../_shared/promo-tarefas/envelope.ts';
@@ -78,14 +79,19 @@ export function criarHandlerOcorrenciaAberta(opts: {
     const e = lidoEnvelope.envelope;
 
     if (e.tipo !== TIPO_EVENTO) return json({ erro: 'tipo_nao_suportado', tipo: e.tipo }, 422);
-    if (e.versao !== 1) return json({ erro: 'versao_nao_suportada', versao: e.versao }, 422);
+    if (e.versao !== VERSAO_ENVELOPE) return recusaDeVersao(TIPO_EVENTO, e.versao);
     if (e.origem !== ORIGEM || !e.ocorrido_em) return json({ erro: 'origem_invalida' }, 422);
 
     const ids = IdsSchema.safeParse(normalizarIds(e.ids));
     const dados = DadosSchema.safeParse(e.dados);
     if (!ids.success || !dados.success) {
-      const campo = [...(ids.success ? [] : ids.error.issues), ...(dados.success ? [] : dados.error.issues)][0]?.path.join('.');
-      return json({ erro: 'evento_invalido', campo }, 400);
+      // Antes: 400 com apenas o PRIMEIRO campo errado. Agora: 422 com a lista
+      // inteira, prefixada por `ids.`/`dados.` para nao confundir campos de
+      // mesmo nome nos dois blocos. `erro` e `campo` seguem no corpo.
+      return recusaDeEvento(TIPO_EVENTO, [
+        ...(ids.success ? [] : ids.error.issues.map((i) => ({ ...i, path: ['ids', ...i.path] }))),
+        ...(dados.success ? [] : dados.error.issues.map((i) => ({ ...i, path: ['dados', ...i.path] }))),
+      ]);
     }
 
     let registro: ResultadoOcorrencia;

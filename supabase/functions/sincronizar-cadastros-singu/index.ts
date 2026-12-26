@@ -17,6 +17,14 @@
  * usuario comum dispara sincronizacao.
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  analisarContrato,
+  ehErroDeContrato,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { SincronizarSinguContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "sincronizar-cadastros-singu", version: "v1" };
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
@@ -481,14 +489,16 @@ Deno.serve(async (req) => {
       }, 500, cors);
     }
 
-    const corpo = (await req.json().catch(() => ({}))) as Record<string, unknown>;
-    organizationId = typeof corpo.organization_id === "string" ? corpo.organization_id : "";
-    tenantId = typeof corpo.tenant_id === "string" ? corpo.tenant_id : "";
+    // `dry_run === true` fazia QUALQUER outro valor ("true", 1, "sim") virar
+    // execucao REAL da sincronizacao. Agora o contrato exige booleano.
+    const corpo = analisarContrato(
+      SincronizarSinguContract,
+      await req.json().catch(() => ({})),
+      CONTRATO,
+    ) as { organization_id: string; tenant_id: string; dry_run?: boolean };
+    organizationId = corpo.organization_id;
+    tenantId = corpo.tenant_id;
     const simular = corpo.dry_run === true;
-
-    if (!organizationId || !tenantId) {
-      return json({ error: "organization_id e tenant_id sao obrigatorios" }, 400, cors);
-    }
 
     const singu: ChamadaSingu = { url: singuUrl.replace(/\/$/, ""), key: singuKey };
 
@@ -742,6 +752,9 @@ Deno.serve(async (req) => {
       falhas_contato: falhasContatos,
     }, 200, cors);
   } catch (err) {
+    if (ehErroDeContrato(err)) {
+      return respostaDeContrato(err, crypto.randomUUID().slice(0, 8), cors);
+    }
     const mensagem = err instanceof Error ? err.message : String(err);
     log.error("sincronizacao falhou", { error: mensagem });
     await recordCronHeartbeat(supabase, JOB_CRON, mensagem);

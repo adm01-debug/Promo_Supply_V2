@@ -18,6 +18,14 @@
  * Autenticacao: service role ou `x-sync-cron-key` (segredo no Vault).
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import {
+  analisarContrato,
+  ehErroDeContrato,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { SincronizarGiftsContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "sincronizar-produtos-gifts", version: "v1" };
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
@@ -357,13 +365,15 @@ Deno.serve(async (req) => {
       }, 500, cors);
     }
 
-    const corpo = (await req.json().catch(() => ({}))) as Record<string, unknown>;
-    const organizationId = typeof corpo.organization_id === "string" ? corpo.organization_id : "";
+    // `dry_run === true` fazia QUALQUER outro valor ("true", 1, "sim") virar
+    // execucao REAL da sincronizacao. Agora o contrato exige booleano.
+    const corpo = analisarContrato(
+      SincronizarGiftsContract,
+      await req.json().catch(() => ({})),
+      CONTRATO,
+    ) as { organization_id: string; dry_run?: boolean };
+    const organizationId = corpo.organization_id;
     const simular = corpo.dry_run === true;
-
-    if (!organizationId) {
-      return json({ error: "organization_id e obrigatorio" }, 400, cors);
-    }
 
     const gifts: ChamadaGifts = { url: giftsUrl.replace(/\/$/, ""), key: giftsKey };
 
@@ -515,6 +525,9 @@ Deno.serve(async (req) => {
 
     return json({ ...acumulado, lidas: lote.length, total_gifts: totalGifts, duracao_ms: duracaoMs }, 200, cors);
   } catch (err) {
+    if (ehErroDeContrato(err)) {
+      return respostaDeContrato(err, crypto.randomUUID().slice(0, 8), cors);
+    }
     const mensagem = err instanceof Error ? err.message : String(err);
     log.error("sincronizacao falhou", { error: mensagem });
     await recordCronHeartbeat(supabase, JOB_CRON, mensagem);
