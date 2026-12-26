@@ -736,7 +736,7 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
 
         {step === 4 && (
           <SolicitacaoReviewStep formData={formData} budgetCheck={budgetCheck} limiteFastTrack={limiteAlcada?.limite ?? null} />
-
+        )}
         <DialogFooter className="p-8 pt-0 flex gap-4 sm:justify-between items-center bg-white/[0.01]">
           {step > 1 ? (
             <Button 
