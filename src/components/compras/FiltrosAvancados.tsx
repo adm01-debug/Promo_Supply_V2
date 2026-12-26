@@ -354,4 +354,3 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply, vendedores
   );
 }
 
-export { initialFilters };
