@@ -7,7 +7,8 @@
  * Os testes rodam com TZ=America/Sao_Paulo (vitest.config.ts).
  */
 import { describe, it, expect } from 'vitest';
-import { formatDateBR, parseLocalDate } from '../dateUtils';
+import { isPast } from 'date-fns/isPast';
+import { formatDateBR, isPastDay, parseLocalDate } from '../dateUtils';
 
 describe('formatDateBR — data sem hora', () => {
   it('mostra o dia gravado no banco, nao o dia anterior', () => {
@@ -45,5 +46,34 @@ describe('parseLocalDate', () => {
   it('devolve null para valor vazio ou invalido', () => {
     expect(parseLocalDate(null)).toBeNull();
     expect(parseLocalDate('nao-e-data')).toBeNull();
+  });
+});
+
+describe('isPastDay — atraso so depois que o dia do prazo termina', () => {
+  const agora = (iso: string) => new Date(iso);
+
+  it('vespera do prazo: nao esta atrasado', () => {
+    expect(isPastDay('2026-12-20', agora('2026-12-19T18:00:00-03:00'))).toBe(false);
+  });
+
+  it('no dia do prazo, em qualquer hora (inclusive fim do dia): nao esta atrasado', () => {
+    expect(isPastDay('2026-12-20', agora('2026-12-20T00:00:01-03:00'))).toBe(false);
+    expect(isPastDay('2026-12-20', agora('2026-12-20T09:30:00-03:00'))).toBe(false);
+    expect(isPastDay('2026-12-20', agora('2026-12-20T23:59:59-03:00'))).toBe(false);
+  });
+
+  it('dia seguinte ao prazo: esta atrasado', () => {
+    expect(isPastDay('2026-12-20', agora('2026-12-21T00:00:01-03:00'))).toBe(true);
+  });
+
+  it('o `isPast` antigo marcava atrasado no proprio dia do prazo', () => {
+    // Regressao documentada: meia-noite local do dia do prazo ja e passado.
+    expect(isPast(parseLocalDate('2026-12-20')!)).toBe(true);
+    expect(isPastDay('2026-12-20', agora('2026-12-20T09:30:00-03:00'))).toBe(false);
+  });
+
+  it('sem data valida: nunca atrasado', () => {
+    expect(isPastDay(null, agora('2026-12-21T12:00:00-03:00'))).toBe(false);
+    expect(isPastDay(undefined, agora('2026-12-21T12:00:00-03:00'))).toBe(false);
   });
 });

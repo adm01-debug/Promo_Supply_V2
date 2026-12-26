@@ -1,6 +1,5 @@
 import { differenceInDays } from "date-fns/differenceInDays";
 import { differenceInHours } from "date-fns/differenceInHours";
-import { isPast } from "date-fns/isPast";
 import { isToday } from "date-fns/isToday";
 import { isTomorrow } from "date-fns/isTomorrow";
 import { parseISO } from "date-fns/parseISO";
@@ -8,7 +7,7 @@ import { format } from "date-fns/format";
 import { isValid } from "date-fns/isValid";
 import { AlertTriangle, AlertCircle, CheckCircle2, Timer } from "lucide-react";
 import { EtapaPipeline } from "@/components/compras/PedidoTimeline";
-import { parseLocalDate } from "@/lib/dateUtils";
+import { parseLocalDate, isPastDay } from "@/lib/dateUtils";
 import {
   transicaoDeStatusPermitida, KANBAN_TO_DB_STATUS, KANBAN_STATUS_SEM_ESCRITA,
 } from "@/features/pedidos/statusTransitions";
@@ -87,7 +86,9 @@ export const calcularSLA = (prazoEntrega: string | null | undefined, statusPedid
   const diasRestantes = differenceInDays(prazo, hoje);
   const horasRestantes = differenceInHours(prazo, hoje);
 
-  if (isPast(prazo) && !isToday(prazo)) {
+  // Prazo e data, nao instante: so atrasa depois que o dia do prazo termina
+  // (`isPast` na meia-noite marcava atrasado no proprio dia do prazo).
+  if (isPastDay(prazoEntrega, hoje)) {
     return { status: 'atrasado', diasRestantes, label: `${Math.abs(diasRestantes)} dia${Math.abs(diasRestantes) !== 1 ? 's' : ''} atrasado`, color: 'text-destructive', bgColor: 'bg-destructive/10', icon: AlertCircle };
   }
   if (isToday(prazo)) {
