@@ -132,7 +132,7 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   de `verify_jwt`, não um catálogo de deploy.
   Nunca segredo de servidor na Vercel; `VITE_*` é público.
 - **Serviços externos** — ler `docs/agentes/servicos-externos.md` ao mexer em edge que fale com fora (XBZ,
-  Spot Gifts, AI Gateway da Lovable, SEFAZ, Resend/Slack, `external-db-bridge`, punchout, `erp-sync`, SCIM,
+  Spot Gifts, DeepSeek (`_shared/ai_gateway.ts`), SEFAZ, Resend/Slack, `external-db-bridge`, punchout, `erp-sync`, SCIM,
   WebAuthn). CORS/auth/tenant vêm de `supabase/functions/_shared/security.ts`.
 - **GitHub/CI** — ler `docs/agentes/github-ci.md` ao mexer em settings ou `.github/workflows/`. Quantos
   workflows há sai de `npm run contagens`, não de número escrito aqui (mesma razão da seção Banco);
