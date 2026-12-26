@@ -51,7 +51,7 @@ são dívida conhecida, não exemplo a seguir.
 
 ## Comandos
 
-O repo tem **três** lockfiles (`bun.lock`, `bun.lockb`, `package-lock.json`) e todo CI instala com **bun**
+O repo tem **dois** lockfiles (`bun.lock`, `package-lock.json`) e todo CI instala com **bun**
 (`bun install`, sem `--frozen-lockfile`, em `main.yml`; `types-sync.yml` tenta `--frozen-lockfile` e cai para
 `bun install --ignore-scripts`). Não há `engines`, `packageManager` nem `.nvmrc` — a Vercel lê `.nvmrc` e criar
 o arquivo mudaria o build (motivo registrado em `.github/workflows/inventario-estado-semanal.yml`); o Node dos
