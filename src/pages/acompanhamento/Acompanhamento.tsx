@@ -37,7 +37,6 @@ import { KanbanBoard } from "@/components/compras/KanbanBoard";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/lib/feedbackToast";
-import { formatDateBR } from "@/lib/dateUtils";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useRealtimeSubscription } from "@/hooks/useRealtimeSubscription";
@@ -537,7 +536,7 @@ const Acompanhamento = () => {
                               <div className="flex items-center gap-2 text-muted-foreground"><Truck className="w-3.5 h-3.5" /><span className="font-medium">Parceiro: {pedido.fornecedorSelecionado || 'N/D'}</span></div>
                               <div className={cn("flex items-center gap-2 font-bold", pedido.sla.color)}>
                                 <Calendar className="w-3.5 h-3.5" />
-                                <span>Chegada: {pedido.prazoEntrega ? formatDateBR(pedido.prazoEntrega) : 'Sem prazo definido'}</span>
+                                <span>Chegada: {pedido.prazoEntrega ? new Date(pedido.prazoEntrega).toLocaleDateString('pt-BR') : 'Sem prazo definido'}</span>
                               </div>
                             </div>
                             
@@ -663,7 +662,7 @@ const Acompanhamento = () => {
                             <p className="text-sm font-black uppercase">NF-e {doc.numero_nf}</p>
                             {doc.data_emissao && (
                               <p className="text-xs text-muted-foreground">
-                                Emitida em {formatDateBR(doc.data_emissao)}
+                                Emitida em {new Date(doc.data_emissao).toLocaleDateString('pt-BR')}
                               </p>
                             )}
                             {doc.chave_acesso && (

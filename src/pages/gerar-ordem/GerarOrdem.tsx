@@ -37,7 +37,6 @@ import { buscarProdutoPorIdEstrito, camposFiscaisAusentes } from "@/hooks/useCat
 import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, descontoSuperaSubtotal, ocsQueImpedemNovaOrdem, resolverCotacaoVencedora } from './gerarOrdemHelpers';
 import { formatCurrency } from "@/lib/utils";
 import { buildZappConversaUrl } from "@/lib/zappWeb";
-import { formatDateBR } from "@/lib/dateUtils";
 import { generateOrderPDF } from "@/lib/pdfGenerator";
 import { LegacyFornecedor } from "@/types/legacyTypes";
 import { useAuth } from "@/features/auth";
@@ -533,7 +532,7 @@ const GerarOrdem = () => {
                 <div>
                   <p className="text-xs text-muted-foreground">Prazo de Entrega</p>
                   <p className="font-medium text-foreground">
-                    {formatDateBR(solicitacao.prazoEntrega)}
+                    {new Date(solicitacao.prazoEntrega).toLocaleDateString('pt-BR')}
                   </p>
                 </div>
               </div>
@@ -773,7 +772,7 @@ const GerarOrdem = () => {
                 </div>
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Prazo Entrega</span>
-                  <span className="font-medium">{formatDateBR(solicitacao.prazoEntrega)}</span>
+                  <span className="font-medium">{new Date(solicitacao.prazoEntrega).toLocaleDateString('pt-BR')}</span>
                 </div>
               </div>
 

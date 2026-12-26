@@ -14,7 +14,6 @@ type Solicitacao = Database["public"]["Tables"]["solicitacoes"]["Row"] & {
 };
 import type { Solicitacao as MockSolicitacao, LegacySolicitacao } from "@/types/legacyTypes";
 import { nullishStr, nullishNum } from "@/lib/dbMapping";
-import { parseLocalDate } from "@/lib/dateUtils";
 import { referenciasDaOrigem } from "@/pages/solicitacoes/origemDaSolicitacao";
 
 // Map DB status to legacy status for UI compatibility
@@ -184,9 +183,7 @@ export const posicoesDaMatriz = (
 
   return solicitacoes.map((s) => {
     const valor = s.valorTotal || 0;
-    // `prazoEntrega` vem de `data_necessidade` (coluna DATE): `new Date` num
-    // AAAA-MM-DD ancora em UTC e, em Sao Paulo, cai no dia anterior.
-    const prazo = parseLocalDate(s.prazoEntrega)?.getTime() ?? Number.NaN;
+    const prazo = s.prazoEntrega ? new Date(s.prazoEntrega).getTime() : Number.NaN;
     const diasRestantes = Number.isFinite(prazo) ? Math.ceil((prazo - agora.getTime()) / 86_400_000) : null;
     const urgencia = diasRestantes === null
       ? URGENCIA_SEM_PRAZO

@@ -1,7 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Check, Building2, Package, DollarSign, FileText, X } from "lucide-react";
 import { cn, formatCurrency } from "@/lib/utils";
-import { formatDateBR } from "@/lib/dateUtils";
 
 import { type SolicitacaoFormData as NovaSolicitacaoData } from "@/schemas/solicitacao.schema";
 
@@ -81,7 +80,7 @@ export const SolicitacaoReviewStep = ({ formData, budgetCheck }: SolicitacaoRevi
         <div>
           <p className="text-[8px] font-black uppercase text-zinc-500 tracking-tighter mb-1">Data Limite</p>
           <p className="text-xs font-bold text-white">
-            {formatDateBR(formData.prazoEntrega)}
+            {new Date(formData.prazoEntrega).toLocaleDateString('pt-BR')}
           </p>
         </div>
         <div className="col-span-2">

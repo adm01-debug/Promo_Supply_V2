@@ -1,5 +1,4 @@
 import { formatCurrency } from "@/lib/utils";
-import { formatDateBR } from "@/lib/dateUtils";
 
 export const getTipoLabel = (tipo: string) => {
   const map: Record<string, string> = {
@@ -63,7 +62,7 @@ ${frete > 0 ? `🚚 *Frete:* ${formatCurrency(frete)}` : '🚚 *Frete:* por noss
 ${desconto > 0 ? `🎁 *Desconto:* ${formatCurrency(desconto)}` : ''}
 💵 *TOTAL:* ${formatCurrency(total)}
 
-📅 *Prazo de Entrega:* ${formatDateBR(solicitacao.prazoEntrega)}
+📅 *Prazo de Entrega:* ${new Date(solicitacao.prazoEntrega).toLocaleDateString('pt-BR')}
 💳 *Condição de pagamento:* ${rotuloCondicaoPagamento(condicaoPagamento)}
 ${observacoes ? `\n📝 *Observações:* ${observacoes}` : ''}
 Por favor, confirme o recebimento e disponibilidade.
@@ -159,7 +158,7 @@ ${desconto > 0 ? `• Desconto: ${formatCurrency(desconto)}` : ''}
 
 CONDIÇÕES:
 • Pagamento: ${rotuloCondicaoPagamento(condicaoPagamento)}
-• Prazo de Entrega: ${formatDateBR(solicitacao.prazoEntrega)}
+• Prazo de Entrega: ${new Date(solicitacao.prazoEntrega).toLocaleDateString('pt-BR')}
 ${observacoes ? `\nOBSERVAÇÕES:\n${observacoes}` : ''}${blocoEntrega}
 
 ═══════════════════════════════════════════
