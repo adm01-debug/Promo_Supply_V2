@@ -3,8 +3,10 @@ import {
   dedupePattern,
   FOLLOW_UP_AFTER_HOURS,
   FOLLOW_UP_DEDUPE_HOURS,
+  FOLLOW_UP_EMAIL_FROM_DEFAULT,
   isStale,
   quoteMarker,
+  resolveRemetente,
   shouldSendFollowUp,
 } from "./cotacaoFollowUp.ts";
 
@@ -77,4 +79,22 @@ Deno.test("isStale respeita a janela de 48h", () => {
 Deno.test("isStale tolera created_at ausente ou invalido", () => {
   assertEquals(isStale({ id: "1", numero: null, created_at: null }, NOW), false);
   assertEquals(isStale({ id: "1", numero: null, created_at: "lixo" }, NOW), false);
+});
+
+Deno.test("remetente padrao sai do dominio da empresa, nao do inexistente", () => {
+  assertEquals(FOLLOW_UP_EMAIL_FROM_DEFAULT, "Promo Supply <nao-responda@promobrindes.com.br>");
+  assertEquals(resolveRemetente(undefined), FOLLOW_UP_EMAIL_FROM_DEFAULT);
+  assertEquals(resolveRemetente("   "), FOLLOW_UP_EMAIL_FROM_DEFAULT);
+});
+
+Deno.test("remetente nunca usa promosupply.com.br, que nao tem DNS", () => {
+  assertEquals(FOLLOW_UP_EMAIL_FROM_DEFAULT.includes("promosupply.com.br"), false);
+  assertEquals(FOLLOW_UP_EMAIL_FROM_DEFAULT.endsWith("@promobrindes.com.br>"), true);
+});
+
+Deno.test("FOLLOW_UP_EMAIL_FROM troca o remetente sem deploy", () => {
+  assertEquals(
+    resolveRemetente(" Compras <compras@promobrindes.com.br> "),
+    "Compras <compras@promobrindes.com.br>",
+  );
 });

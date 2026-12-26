@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { ErrorBoundary, ErrorFallback } from '@/components/ui/error-boundary';
 import { logger } from '@/lib/logger';
+import { captureException } from '@/lib/sentry';
 import { Button } from '@/components/ui/button';
 import { AlertTriangle, RefreshCw, Home, ArrowLeft } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -156,6 +157,7 @@ export function ModuleErrorBoundary({
   }, [navigate]);
 
   const handleError = React.useCallback((error: Error, errorInfo: React.ErrorInfo) => {
+    captureException(error);
     // Log structured error
     logger.error(`[ModuleErrorBoundary] Error in module: ${module}`, {
       error: error.message,
