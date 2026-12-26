@@ -57,10 +57,6 @@ const VALIDOS: Record<string, { payload: Record<string, unknown>; obrigatorios: 
     payload: { productDescription: "caneta esferografica azul" },
     obrigatorios: ["productDescription"],
   },
-  "spot-proxy": {
-    payload: { action: "create_session" },
-    obrigatorios: ["action"],
-  },
   "send-push-notification": {
     payload: { title: "Pedido aprovado", message: "O pedido 123 foi aprovado", type: "pedido" },
     obrigatorios: ["title", "message", "type"],
@@ -94,6 +90,18 @@ const VALIDOS: Record<string, { payload: Record<string, unknown>; obrigatorios: 
   "receive-os-sync": {
     payload: { event: "os.fechada", payload: { os_id: "OS-123" } },
     obrigatorios: ["payload"],
+  },
+  "spot-proxy": {
+    payload: { action: "removeFromCart", groupId: "G-1" },
+    obrigatorios: ["action", "groupId"],
+  },
+  "punchout-encrypt": {
+    payload: { secret: "segredo-do-catalogo" },
+    obrigatorios: ["secret"],
+  },
+  "erp-credential-encrypt": {
+    payload: { secret: "token-do-erp" },
+    obrigatorios: ["secret"],
   },
 };
 

@@ -103,11 +103,53 @@ export const SupplierSuggestionContract = z.object({
   suppliers: z.array(z.any()).optional().nullable()
 });
 
-export const SpotProxyContract = z.object({
-  action: ciEnum(["create_session", "sync_pedidos", "verify_callback"]),
-  session_id: z.string().uuid().optional(),
-  payload: z.any().optional()
-});
+/**
+ * `spot-proxy` (portal SPOT: carrinho, pedidos, financeiro, checkout, login).
+ *
+ * O contrato que estava registrado aqui NAO era o desta funcao: declarava as
+ * acoes `create_session`, `sync_pedidos` e `verify_callback`, nenhuma das quais
+ * existe em `VALID_ACTIONS` (spot-proxy/index.ts:20-28), e nenhuma das 8 acoes
+ * reais aparecia. Como nada chamava `ContractValidator` para esta funcao, a
+ * divergencia nunca apareceu -- o registro mentia sobre a funcao.
+ *
+ * Os tetos de texto aqui sao folgados de proposito: quem corta no tamanho util
+ * e o `readRequiredString`/`readOptionalString` do index (slice, nao recusa), e
+ * apertar o teto aqui mudaria o que a funcao aceita hoje. O contrato responde
+ * por ACAO, PRESENCA e TIPO; o resto segue como estava.
+ *
+ * Campos conferidos um a um contra `src/hooks/useSpotIntegration.ts:85-142`,
+ * unico chamador da funcao.
+ */
+const textoSpot = z.string().max(2000);
+
+export const SpotProxyContract = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("addToCart"),
+    productId: textoSpot,
+    // O index exige inteiro >= 1; aqui so se cobra que seja numero, para a
+    // recusa de TIPO sair 422 e a de REGRA seguir no 400 que ja existia.
+    quantity: z.number(),
+    opcional0: textoSpot.optional().nullable(),
+    opcional1: textoSpot.optional().nullable(),
+  }),
+  z.object({ action: z.literal("getCart") }),
+  z.object({ action: z.literal("removeFromCart"), groupId: textoSpot }),
+  z.object({
+    action: z.literal("updateCartQty"),
+    groupId: textoSpot,
+    quantity: z.number(),
+  }),
+  z.object({
+    action: z.literal("orders"),
+    // O front manda `{ year: undefined, page: undefined }`, que o JSON some;
+    // string vazia tambem chega e o index trata como ausente.
+    year: textoSpot.optional().nullable(),
+    page: textoSpot.optional().nullable(),
+  }),
+  z.object({ action: z.literal("financial") }),
+  z.object({ action: z.literal("checkout"), addressId: textoSpot.optional().nullable() }),
+  z.object({ action: z.literal("login") }),
+]);
 
 /**
  * Etapa 021: `send-push-notification` aceitava `title`, `message`, `type`,
@@ -415,6 +457,23 @@ export const ReceiveOsSyncContract = z.object({
   }).passthrough(),
 });
 
+/**
+ * `punchout-encrypt` e `erp-credential-encrypt`: cifram um segredo do tenant.
+ *
+ * Antes: `JSON.parse(await req.text())` DENTRO do try, entao corpo que nao era
+ * JSON caia no catch e saia **500** com o texto do SyntaxError -- indistinguivel
+ * de falha da chave de cifragem. `secret` ausente ou de outro tipo virava string
+ * vazia em `typeof body?.secret === "string" ? ... : ""` e so depois era
+ * recusado por uma frase.
+ *
+ * O teto de tamanho fica FORA do contrato de proposito: o index mede DEPOIS do
+ * `stripHtml`, e medir o valor bruto aqui recusaria segredo que hoje passa.
+ * Nenhuma mensagem de recusa ecoa o valor -- e um segredo.
+ */
+export const SecretParaCifrarContract = z.object({
+  secret: z.string().min(1, "secret ausente"),
+}).passthrough();
+
 export class ContractValidator {
   static validate(schema: z.ZodSchema, payload: any) {
     const result = schema.safeParse(payload);
@@ -443,6 +502,8 @@ export const FunctionContracts: Record<string, z.ZodSchema> = {
   "send-push-notification": PushNotificationContract,
   "migrate-storage-paths": MigrateStoragePathsContract,
   "spot-api": SpotApiContract,
+  "punchout-encrypt": SecretParaCifrarContract,
+  "erp-credential-encrypt": SecretParaCifrarContract,
   "punchout-setup": PunchoutSetupContract,
   "ai-supplier-risk": SupplierRiskContract,
   "xbz-proxy": XbzProxyContract,
