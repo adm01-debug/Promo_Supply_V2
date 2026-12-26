@@ -117,7 +117,7 @@ Deno.test({
     // (28/11 a 01/12 a edge publicada estava desatualizada e o CI deixou 16 fluxos 'running';
     // migration 20261203020000). Por isso: tenta cancelar o que foi criado (nunca apaga) e
     // reprova JA na primeira aceitacao, em vez de gravar um fluxo por mutacao.
-    if (res.status !== 400) {
+    if (res.status !== 422) {
       const criado: string | undefined = body?.data?.instance_id ?? body?.instance_id;
       let limpeza = "nenhum fluxo criado";
       if (criado) {
@@ -132,9 +132,9 @@ Deno.test({
       }
       console.log(`::error::workflow-engine aceitou payload malicioso (${mutation.type}): ${limpeza}`);
     }
-    // Devem falhar com 400 (Validation Error)
-    assertEquals(res.status, 400, `Mutation ${mutation.type} should fail with 400`);
-    assert(body.error.startsWith("Validation error"), `Error message for ${mutation.type} should be validation error`);
+    // Devem falhar com 422 (falha de contrato, ver _shared/contrato_erro.ts)
+    assertEquals(res.status, 422, `Mutation ${mutation.type} should fail with 422`);
+    assertEquals(body.code, "contrato_invalido", `Mutation ${mutation.type} should be a contract error`);
     assertEquals(body.status, "error");
     assert(body.requestId !== undefined);
   }
