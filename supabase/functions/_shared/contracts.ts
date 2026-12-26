@@ -474,6 +474,86 @@ export const SecretParaCifrarContract = z.object({
   secret: z.string().min(1, "secret ausente"),
 }).passthrough();
 
+/**
+ * `admin-usuarios`: lista usuarios do grupo do admin ou liga/desliga uma conta.
+ *
+ * `interpretarCorpo` (admin-usuarios/acoes.ts:33) ja aplicava estas regras, mas
+ * devolvia 400 com UMA frase e sem dizer qual campo estava errado. O contrato
+ * entra como porteiro antes dela e devolve 422 com a lista de campos; a funcao
+ * segue no lugar, com a mesma regra, como segunda barreira.
+ */
+export const AdminUsuariosContract = z.discriminatedUnion("acao", [
+  z.object({ acao: z.literal("status") }),
+  z.object({
+    acao: z.literal("definir_ativo"),
+    user_id: z.string().uuid("user_id precisa ser um uuid"),
+    ativo: z.boolean(),
+  }),
+]);
+
+/**
+ * `escalate-solicitacao`: cobra andamento de uma solicitacao parada.
+ *
+ * Dois defeitos de payload:
+ *  - `payload.target === "comprador" ? "comprador" : "gerencia"` (index.ts:86)
+ *    mandava para a GERENCIA qualquer valor que nao fosse exatamente
+ *    "comprador" -- um typo, um null ou "COMPRADOR" escalavam para o nivel
+ *    errado, em silencio;
+ *  - `solicitacao_id` so era conferido por `!solicitacaoId` (index.ts:87), entao
+ *    numero, objeto ou array passavam e iam crus para o `.eq()`.
+ */
+export const EscalateSolicitacaoContract = z.object({
+  solicitacao_id: z.string().uuid("solicitacao_id precisa ser um uuid"),
+  target: z.enum(["comprador", "gerencia"]).optional(),
+}).passthrough();
+
+/**
+ * `cotacao-followup-request`: cobra resposta de uma cotacao.
+ *
+ * `(payload.cotacao_id ?? "").trim()` (index.ts:75) quebrava com TypeError
+ * quando `cotacao_id` vinha como numero -- `.trim` nao existe em number -- e a
+ * funcao saia 500 em vez de recusar o payload.
+ */
+export const CotacaoFollowupContract = z.object({
+  cotacao_id: z.string().trim().uuid("cotacao_id precisa ser um uuid"),
+}).passthrough();
+
+/**
+ * `run-audit`: relatorio de RLS (leitura) ou varredura SECURITY DEFINER (escreve).
+ *
+ * Corpo ausente ou que nao e JSON continua caindo no relatorio de leitura, que e
+ * o que o painel de RLS consome com `invoke` sem corpo (index.ts:29-33) -- isso
+ * NAO mudou. O que mudou: `scan` com um valor desconhecido era ignorado em
+ * silencio e o chamador recebia o relatorio de RLS como se a varredura tivesse
+ * rodado. Agora isso e 422.
+ */
+export const RunAuditContract = z.object({
+  scan: z.literal("security_definer").optional(),
+}).passthrough();
+
+/**
+ * `security-event`: grava login/logout em `security_events`.
+ *
+ * `validarEvento` (security-event/eventos.ts:37) ja aplicava estas regras e
+ * segue no lugar; o contrato so troca o 400 de uma frase pelo 422 com campos.
+ */
+export const SecurityEventContract = z.object({
+  event_type: z.enum(["login", "logout"]),
+  origem: z.string().regex(/^[a-z0-9-]{1,64}$/, "origem deve casar [a-z0-9-]{1,64}")
+    .optional().nullable(),
+}).passthrough();
+
+/**
+ * `generate-contract-pdf`: monta o HTML do contrato.
+ *
+ * `contract_id` ausente virava `throw new Error("contract_id é obrigatório")`,
+ * que o catch final transformava em **500** (index.ts:65-72 e o catch do fim) --
+ * campo obrigatorio ausente respondia como falha do servidor.
+ */
+export const GenerateContractPdfContract = z.object({
+  contract_id: z.string().uuid("contract_id precisa ser um uuid"),
+}).passthrough();
+
 export class ContractValidator {
   static validate(schema: z.ZodSchema, payload: any) {
     const result = schema.safeParse(payload);
@@ -503,6 +583,12 @@ export const FunctionContracts: Record<string, z.ZodSchema> = {
   "migrate-storage-paths": MigrateStoragePathsContract,
   "spot-api": SpotApiContract,
   "punchout-encrypt": SecretParaCifrarContract,
+  "admin-usuarios": AdminUsuariosContract,
+  "escalate-solicitacao": EscalateSolicitacaoContract,
+  "cotacao-followup-request": CotacaoFollowupContract,
+  "run-audit": RunAuditContract,
+  "security-event": SecurityEventContract,
+  "generate-contract-pdf": GenerateContractPdfContract,
   "erp-credential-encrypt": SecretParaCifrarContract,
   "punchout-setup": PunchoutSetupContract,
   "ai-supplier-risk": SupplierRiskContract,

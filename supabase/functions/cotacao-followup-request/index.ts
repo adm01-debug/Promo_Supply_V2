@@ -13,6 +13,14 @@
 //   4. Devolve o que realmente aconteceu; nunca "sucesso" sem registro.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import {
+  analisarTextoJson,
+  ehErroDeContrato,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { CotacaoFollowupContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "cotacao-followup-request", version: "v1" };
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
@@ -66,14 +74,14 @@ Deno.serve(async (req) => {
   });
   if (!rl.allowed) return rateLimitedResponse(rl.retryAfterSeconds, cors);
 
-  let payload: { cotacao_id?: string };
+  let cotacaoId: string;
   try {
-    payload = await req.json();
-  } catch {
-    return json({ error: "Body JSON invalido" }, cors, 400);
+    const payload = analisarTextoJson(CotacaoFollowupContract, await req.text(), CONTRATO);
+    cotacaoId = payload.cotacao_id as string;
+  } catch (err) {
+    if (!ehErroDeContrato(err)) throw err;
+    return respostaDeContrato(err, crypto.randomUUID().slice(0, 8), cors);
   }
-  const cotacaoId = (payload.cotacao_id ?? "").trim();
-  if (!cotacaoId) return json({ ok: false, motivo: "cotacao_id obrigatorio" }, cors, 400);
 
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE, {
     auth: { persistSession: false, autoRefreshToken: false },

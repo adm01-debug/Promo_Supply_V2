@@ -1,4 +1,12 @@
 import { requireAdmin, buildCorsHeaders } from "../_shared/security.ts";
+import {
+  analisarContrato,
+  ehErroDeContrato,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { RunAuditContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "run-audit", version: "v1" };
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.38.4";
@@ -26,10 +34,21 @@ serve(async (req) => {
     // abertura da tela e nao pode gravar nada. Invoke sem corpo cai no
     // relatorio de sempre, que e' o contrato que o painel de RLS ja consome.
     let acao: { scan?: string } = {};
+    let bruto: unknown = null;
+    let temCorpo = false;
     try {
-      acao = (await req.json()) as { scan?: string };
+      bruto = await req.json();
+      temCorpo = true;
     } catch {
-      acao = {};
+      // Corpo ausente ou nao-JSON segue caindo no relatorio de leitura: e o que
+      // o painel de RLS consome com `invoke` sem corpo.
+      temCorpo = false;
+    }
+    if (temCorpo) {
+      // So valida quando ha corpo: `scan` com valor desconhecido era ignorado em
+      // silencio e o chamador recebia o relatorio de RLS como se a varredura
+      // tivesse rodado.
+      acao = analisarContrato(RunAuditContract, bruto, CONTRATO) as { scan?: string };
     }
 
     if (acao?.scan === "security_definer") {

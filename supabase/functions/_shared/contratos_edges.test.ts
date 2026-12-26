@@ -103,6 +103,30 @@ const VALIDOS: Record<string, { payload: Record<string, unknown>; obrigatorios: 
     payload: { secret: "token-do-erp" },
     obrigatorios: ["secret"],
   },
+  "admin-usuarios": {
+    payload: { acao: "definir_ativo", user_id: UUID, ativo: false },
+    obrigatorios: ["acao", "user_id", "ativo"],
+  },
+  "escalate-solicitacao": {
+    payload: { solicitacao_id: UUID, target: "comprador" },
+    obrigatorios: ["solicitacao_id"],
+  },
+  "cotacao-followup-request": {
+    payload: { cotacao_id: UUID },
+    obrigatorios: ["cotacao_id"],
+  },
+  "run-audit": {
+    payload: { scan: "security_definer" },
+    obrigatorios: [],
+  },
+  "security-event": {
+    payload: { event_type: "login", origem: "tela-login" },
+    obrigatorios: ["event_type"],
+  },
+  "generate-contract-pdf": {
+    payload: { contract_id: UUID },
+    obrigatorios: ["contract_id"],
+  },
 };
 
 /**
