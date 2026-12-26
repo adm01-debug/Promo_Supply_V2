@@ -229,6 +229,25 @@ export const STATUS_CONTRATO = 422;
  * Nao loga aqui: quem chama ja tem o logger com requestId e decide o nivel
  * (payload invalido de cliente e `warn`, nao `error`).
  */
+/**
+ * Corpo do 422 sem montar a `Response`, para quem precisa MESCLAR as chaves do
+ * formato unico com chaves legadas que outro sistema ja le (os webhooks de
+ * evento devolvem `erro: "evento_invalido"` ha varias versoes, e tirar isso
+ * quebraria o despachante do emissor).
+ */
+export function corpoDeContrato(erro: ErroDeContrato, requestId: string) {
+  return {
+    code: erro.code,
+    message: erro.message,
+    fields: erro.fields,
+    contract: erro.contract,
+    requestId,
+    status: "error" as const,
+    timestamp: new Date().toISOString(),
+    error: erro.message,
+  };
+}
+
 export function respostaDeContrato(
   erro: ErroDeContrato,
   requestId: string,
