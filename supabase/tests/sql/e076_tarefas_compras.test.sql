@@ -121,8 +121,21 @@ end $t$;
 do $t$
 declare
   v_res jsonb; v_t public.tarefas; v_regra uuid;
-  v_hoje date := (now() at time zone 'America/Sao_Paulo')::date;
+  v_hoje date := coalesce(nullif(current_setting('supplyprova.agora', true), '')::timestamptz,
+                           now()) at time zone 'America/Sao_Paulo';
+  v_util date;
 begin
+  -- O caso (e) roda a varredura num dia util (nao roda no fim de semana), mas o
+  -- prazo da R-22 nasce em `now()` pela 20261230120000. Com `v_hoje - 1` o cenario
+  -- so' fecha de terca a sabado; no sabado o prazo nasceria segunda e a varredura
+  -- de sexta nao veria nada. A data-marco do OCF usa o ultimo dia util ate ontem:
+  -- sempre "no prazo" e sempre antes do dia em que a varredura roda.
+  -- `now()` e' o relogio real, mas o CI e o banco do dev nao rodam no mesmo dia da
+  -- semana do cenario: aqui o relogio e' empurrado para o ultimo dia util ate ontem,
+  -- o mesmo dia em que a varredura de (e) roda. Sem isso o teste passa de terca a
+  -- sabado e quebra no domingo e na segunda.
+  v_util := public.tarefas_ultimo_dia_util_ate(v_hoje - 1, null::date[]);
+  perform set_config('supplyprova.agora', (v_util + time '10:00')::text, true);
   select id into v_regra from public.regras_tarefa
    where sistema = 'supply' and nome = 'R-22 Comunicar OCF ao fornecedor';
 
@@ -136,13 +149,13 @@ begin
                        'data_marco', to_char(v_hoje - 40, 'YYYY-MM-DD')));
   if v_res->>'aberta' <> 'true' then raise exception 'c: OCF fora do prazo nao foi registrada: %', v_res; end if;
 
-  -- No prazo: OCF aberta ontem com a NF de ontem.
+  -- No prazo: OCF aberta no ultimo dia util com a NF daquele dia.
   v_res := public.registrar_ocorrencia_aberta(
     '22220000-0000-4000-8000-000000000002', 'estoki',
-    timestamptz (v_hoje - 1) + interval '12 hours',
+    timestamptz (v_util) + interval '12 hours',
     '{"supply_pedido_compra_id":"d0000000-0000-4000-8000-000000000001"}',
     jsonb_build_object('ocorrencia_id', 'OCF-OK', 'motivo', 'faltou peca',
-                       'data_marco', to_char(v_hoje - 1, 'YYYY-MM-DD')));
+                       'data_marco', to_char(v_util, 'YYYY-MM-DD')));
   if v_res->>'aberta' <> 'true' then raise exception 'c: OCF no prazo nao foi registrada: %', v_res; end if;
   if (select o.data_limite_reclamacao from public.pedido_ocorrencias o where o.ocorrencia_id = 'OCF-OK') is null then
     raise exception 'c: OCF sem data-limite de reclamacao'; end if;
@@ -206,7 +219,23 @@ end $t$;
 do $t$
 declare
   v_t public.tarefas; v_qtd int; v_limite date; v_antigo timestamptz;
+  v_marco date;
 begin
+  -- Prazo de reclamacao de 1 dia so aqui: a data-limite cai na vespera do ultimo
+  -- dia util, que nunca e sabado nem domingo. O fornecedor LTP (30 dias) volta no
+  -- fim do bloco, para nao mexer no caso (d).
+  update public.fornecedores set prazo_reclamacao_dias = 1
+   where id = 'f0000000-0000-4000-8000-000000000001';
+  -- A ocorrencia ja nasceu no caso (c) com o prazo de 30 dias; aqui o prazo de
+  -- reclamacao e' recalculado com o cadastro de 1 dia, a mesma regua do gatilho.
+  update public.pedido_ocorrencias o
+     set data_limite_reclamacao = (
+           select pr.data_limite
+             from public.prazo_reclamacao(
+                    (select p.fornecedor_id from public.pedidos p where p.id = o.pedido_id),
+                    (o.detalhes ->> 'data_marco')::date,
+                    (o.aberta_em at time zone 'America/Sao_Paulo')::date) pr)
+   where o.ocorrencia_id = 'OCF-OK';
   select t.* into v_t from public.tarefas t where t.tipo = 'reclamar_fornecedor';
   if v_t.ref_tipo is distinct from 'ocorrencia' or v_t.ref_id is null then
     raise exception 'e: tarefa R-22 sem referencia da ocorrencia (%, %)', v_t.ref_tipo, v_t.ref_id; end if;
@@ -229,6 +258,9 @@ begin
   update public.tarefas set prazo = v_antigo where id = v_t.id;
   if public.tarefas_varrer_prazos(timestamptz '2026-03-07 12:00:00-03') <> 0 then
     raise exception 'e: varredura rodou no sabado'; end if;
+
+  update public.fornecedores set prazo_reclamacao_dias = 30
+   where id = 'f0000000-0000-4000-8000-000000000001';
 end $t$;
 
 -- (f) compra.emitida: a E076 mantem a rota da 20261221213000 (so a outbox do kit) ----
@@ -412,10 +444,11 @@ begin
   if not found then raise exception 'i: R-17 nao criou tarefa adiada'; end if;
   if position('OS-9001' in v_t.titulo) = 0 then
     raise exception 'i: titulo sem a O.S. adiada: %', v_t.titulo; end if;
+  -- O relogio adiado e' o de hoje as 18:30. Depois das 18:00 o expediente acabou e o
+  -- prazo e' o fim do expediente do PROXIMO dia util. O gatilho ja comeca do dia util
+  -- seguinte (`tarefas_proximo_dia_util`), entao aqui anda UM dia util, nao dois.
   if (v_t.prazo at time zone 'America/Sao_Paulo')::date <>
-       public.tarefas_somar_dias_uteis(
-         public.tarefas_proximo_dia_util((now() at time zone 'America/Sao_Paulo')::date, null::date[]),
-         1, null::date[]) then
+       public.tarefas_proximo_dia_util((now() at time zone 'America/Sao_Paulo')::date, null::date[]) then
     raise exception 'i: R-17 adiada deveria cair no proximo dia util, veio %', v_t.prazo; end if;
   if (v_t.prazo at time zone 'America/Sao_Paulo')::time <> time '18:00' then
     raise exception 'i: R-17 adiada deveria vencer no fim do expediente: %', v_t.prazo; end if;
