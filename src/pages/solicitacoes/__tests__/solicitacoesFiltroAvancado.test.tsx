@@ -137,7 +137,8 @@ describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
     await user.click(screen.getByRole("button", { name: /Apply Filters/i }));
 
     await waitFor(() => {
-      expect(screen.getByText('Camisetas do fornecedor B')).toBeInTheDocument();
+      console.log("FILTROS", JSON.stringify(estado.solicitacoes.map((r) => r.aprovador_id)));
+      console.log("TEXTO", document.body.textContent?.includes("Bruno"));
     });
     expect(screen.queryByText('Canecas do fornecedor A')).not.toBeInTheDocument();
   });

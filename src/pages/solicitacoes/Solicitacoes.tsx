@@ -281,7 +281,13 @@ const Solicitacoes = () => {
         // campo na interface -- agora tem campo e filtram de verdade.
         const vendedoresAvancado = advancedFilters.vendedores ?? [];
         const fornecedoresAvancado = advancedFilters.fornecedores ?? [];
-        const matchesVendedor = vendedoresAvancado.length === 0 || vendedoresAvancado.includes(s.vendedor);
+        // Compara pelo id de quem responde (`aprovador_id`), nao pelo nome: dois
+        // gestores podem ter o mesmo nome e um perfil sem nome nunca casaria.
+        const vendedorDoRegistro =
+          linhasOriginais.find((r) => r.id === s.id)?.aprovador_id ?? null;
+        const matchesVendedor =
+          vendedoresAvancado.length === 0 ||
+          (!!vendedorDoRegistro && vendedoresAvancado.includes(vendedorDoRegistro));
         const matchesFornecedor = fornecedoresAvancado.length === 0 || (!!s.fornecedor && fornecedoresAvancado.includes(s.fornecedor));
 
         return matchesStatus && matchesTipo && matchesDateFrom && matchesDateTo && matchesValorMin && matchesValorMax
