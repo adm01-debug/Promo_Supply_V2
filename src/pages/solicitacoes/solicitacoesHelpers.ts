@@ -126,6 +126,9 @@ export const adaptToLegacyFormat = (
   prioridade: sol.prioridade ?? null,
   tenantId: sol.tenant_id ?? null,
   vendedor: nomeDoGestor(sol, nomesDeGestor),
+  // E052 (B3-452): o fornecedor vem no join da lista e o filtro avancado agora
+  // tem campo. Sem join, a linha simplesmente nao casa o filtro de fornecedor.
+  fornecedor: (sol.fornecedor?.nome_fantasia || sol.fornecedor?.razao_social || '').trim() || null,
   prazoEntrega: nullishStr(sol.data_necessidade, sol.created_at),
   valorTotal: nullishNum(sol.valor_estimado),
   triagemMotivo: sol.triagem_motivo ?? null,

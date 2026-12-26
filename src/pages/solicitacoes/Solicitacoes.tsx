@@ -221,6 +221,20 @@ const Solicitacoes = () => {
     [solicitacoes, nomesDeGestor],
   );
 
+  // E052 (B3-452): opcoes de vendedor e fornecedor do painel de filtro avancado,
+  // tiradas das solicitacoes carregadas -- sao os unicos valores que existem.
+  const opcoesDoFiltroAvancado = useMemo(() => {
+    const vendedores = new Set<string>();
+    const fornecedores = new Set<string>();
+    for (const s of adaptedSolicitacoes) {
+      const v = (s.vendedor ?? '').trim();
+      if (v && v !== SEM_GESTOR && v !== GESTOR_SEM_NOME) vendedores.add(v);
+      if (s.fornecedor) fornecedores.add(s.fornecedor);
+    }
+    const ordenar = (c: Set<string>) => [...c].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    return { vendedores: ordenar(vendedores), fornecedores: ordenar(fornecedores) };
+  }, [adaptedSolicitacoes]);
+
   // A busca ja' foi resolvida no servidor (titulo/numero/descricao/departamento):
     // refiltra-la aqui por `id`/`empresa`/`produto` descartava linhas legitimas —
     // procurar por numero de solicitacao devolvia zero, porque o numero nao casa
@@ -263,8 +277,16 @@ const Solicitacoes = () => {
         prioridadesAvancado.length === 0 ||
         (s.prioridade !== null && prioridadesAvancado.includes(s.prioridade));
 
+        // E052: vendedor e fornecedor tambem eram coletados no contrato sem
+        // campo na interface -- agora tem campo e filtram de verdade.
+        const vendedoresAvancado = advancedFilters.vendedores ?? [];
+        const fornecedoresAvancado = advancedFilters.fornecedores ?? [];
+        const matchesVendedor = vendedoresAvancado.length === 0 || vendedoresAvancado.includes(s.vendedor);
+        const matchesFornecedor = fornecedoresAvancado.length === 0 || (!!s.fornecedor && fornecedoresAvancado.includes(s.fornecedor));
+
         return matchesStatus && matchesTipo && matchesDateFrom && matchesDateTo && matchesValorMin && matchesValorMax
-          && matchesTiposAvancado && matchesStatusAvancado && matchesPrioridade;
+          && matchesTiposAvancado && matchesStatusAvancado && matchesPrioridade
+          && matchesVendedor && matchesFornecedor;
     });
     }, [adaptedSolicitacoes, statusFilter, tipoFilter, advancedFilters, apenasMeus, solicitantePorId, user?.id, searchParams]);
 
@@ -527,7 +549,15 @@ const Solicitacoes = () => {
                  >
                    Meus Itens
                  </Button>
-                 <FiltrosAvancados filters={advancedFilters} onFiltersChange={setAdvancedFilters} onApply={() => {}} />
+                 <FiltrosAvancados
+                   filters={advancedFilters}
+                   onFiltersChange={setAdvancedFilters}
+                   // E052: `onApply` vazio fazia "Aplicar" nao resetar a pagina --
+                   // com a pagina 3 aberta, o recorte novo abria numa fatia vazia.
+                   onApply={() => setPage(PRIMEIRA_PAGINA)}
+                   vendedoresDisponiveis={opcoesDoFiltroAvancado.vendedores}
+                   fornecedoresDisponiveis={opcoesDoFiltroAvancado.fornecedores}
+                 />
                  <SavedFiltersMenu
                    entityType="solicitacoes"
                    className="h-12 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest bg-white/[0.03] border-white/10 text-zinc-400"
