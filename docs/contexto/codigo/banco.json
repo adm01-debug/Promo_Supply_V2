@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 582,
+ "migrations": 583,
  "seeds": [],
  "avisos": [
-  "103 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "104 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -2382,6 +2382,23 @@
    ],
    "fks": [],
    "criada_em": "20270108090000_promo_acessos_gancho_permissao.sql",
+   "colunas_types": {
+    "acao": "string",
+    "antes": "Json | null",
+    "ator_user_id": "string | null",
+    "colaborador_id": "string | null",
+    "criado_em": "string",
+    "depois": "Json | null",
+    "entidade": "string",
+    "entidade_id": "string | null",
+    "id": "number",
+    "origem": "string | null",
+    "tenant_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -2470,6 +2487,20 @@
    ],
    "fks": [],
    "criada_em": "20270108090000_promo_acessos_gancho_permissao.sql",
+   "colunas_types": {
+    "criado_em": "string",
+    "de_colaborador": "string",
+    "fim": "string",
+    "id": "string",
+    "inicio": "string",
+    "papeis": "string[]",
+    "para_colaborador": "string",
+    "revogada_em": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -5301,6 +5332,15 @@
     "entidade->chave_mestra_registro"
    ],
    "criada_em": "20270107090000_promo_chaves_mestras.sql",
+   "colunas_types": {
+    "criado_em": "string",
+    "entidade": "string",
+    "tabela": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -5357,6 +5397,18 @@
    "indices": [],
    "fks": [],
    "criada_em": "20270107090000_promo_chaves_mestras.sql",
+   "colunas_types": {
+    "coluna": "string",
+    "comentario": "string",
+    "criado_em": "string",
+    "dono": "string",
+    "entidade": "string",
+    "tipo": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -10913,12 +10965,15 @@
     "observacao": "string | null",
     "provisorio_expira_em": "string | null",
     "provisorio_limite": "number | null",
+    "singu_fornecedor_id": "string | null",
     "tenant_id": "string",
     "updated_at": "string"
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": []
+    "so_no_types": [
+     "singu_fornecedor_id"
+    ]
    },
    "usada_no_front": 1,
    "usada_em_edges": [],
@@ -11450,6 +11505,7 @@
     "saldo_comprometido": "number | null",
     "segmento": "string | null",
     "singu_company_id": "string | null",
+    "singu_fornecedor_id": "string | null",
     "singu_sincronizado_em": "string | null",
     "status": "string",
     "telefone": "string | null",
@@ -11464,7 +11520,9 @@
      "categoria",
      "ativo"
     ],
-    "so_no_types": []
+    "so_no_types": [
+     "singu_fornecedor_id"
+    ]
    },
    "usada_no_front": 30,
    "usada_em_edges": [
@@ -16080,6 +16138,7 @@
     "estoque_minimo": "number | null",
     "fornecedor_preferencial_id": "string | null",
     "gifts_product_id": "string | null",
+    "gifts_produto_id": "string | null",
     "gifts_sincronizado_em": "string | null",
     "id": "string",
     "imagem_url": "string | null",
@@ -16100,6 +16159,7 @@
    "drift": {
     "so_na_migration": [],
     "so_no_types": [
+     "gifts_produto_id",
      "tenant_id"
     ]
    },

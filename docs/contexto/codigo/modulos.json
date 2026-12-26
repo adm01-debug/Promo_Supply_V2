@@ -200,6 +200,7 @@
    ],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -478,8 +479,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 122,
-   "testes": 85,
-   "linhas": 31568,
+   "testes": 86,
+   "linhas": 31572,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -718,6 +719,7 @@
    ],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
@@ -843,7 +845,7 @@
    "modulo": "components/feedback",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 79,
+   "linhas": 81,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -858,6 +860,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -2312,7 +2315,7 @@
    "modulo": "features/layout",
    "arquivos": 33,
    "testes": 16,
-   "linhas": 5551,
+   "linhas": 5553,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2535,6 +2538,7 @@
    ],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
@@ -2700,7 +2704,7 @@
    "modulo": "features/solicitacoes",
    "arquivos": 9,
    "testes": 15,
-   "linhas": 1123,
+   "linhas": 1145,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3564,7 +3568,7 @@
    "modulo": "integrations/supabase",
    "arquivos": 2,
    "testes": 1,
-   "linhas": 12612,
+   "linhas": 12830,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3643,9 +3647,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 55,
+   "arquivos": 58,
    "testes": 0,
-   "linhas": 4525,
+   "linhas": 5185,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3848,6 +3852,7 @@
    ],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -3985,6 +3990,7 @@
     "types"
    ],
    "pacotes_externos": [
+    "@sentry/react",
     "@supabase/supabase-js",
     "@tanstack/query-sync-storage-persister",
     "@tanstack/react-query",
@@ -4000,7 +4006,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 57,
+   "testes": 59,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -4115,6 +4121,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -4522,6 +4529,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -5222,6 +5230,7 @@
    ],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -5336,6 +5345,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -5499,6 +5509,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -5650,6 +5661,7 @@
    ],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -5689,9 +5701,9 @@
   },
   {
    "modulo": "pages/documentos",
-   "arquivos": 7,
-   "testes": 9,
-   "linhas": 1272,
+   "arquivos": 8,
+   "testes": 10,
+   "linhas": 1302,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5726,6 +5738,7 @@
    ],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -5906,6 +5919,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -5953,11 +5967,7 @@
    "rotas_http": [],
    "componentes": 1,
    "hooks_locais": [
-    "useApprovalHistory",
-    "useApprovalRules",
-    "useApprovalWorkflow",
     "useAuth",
-    "useCallbackSemAlcada",
     "useCatalogoPim",
     "useCotacoes",
     "useCotacoesComPedido",
@@ -5968,10 +5978,7 @@
     "usePedidos",
     "usePedidosKPIs",
     "useRealtimeSubscription",
-    "useSolicitacoes",
-    "useSolicitacoesKPIs",
-    "useToast",
-    "useWorkflowDLQ"
+    "useToast"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -5981,13 +5988,7 @@
    ],
    "tabelas": [
     "active_sessions",
-    "approval_delegations",
-    "approval_history",
-    "approval_rules",
-    "approval_steps",
-    "approval_workflows",
     "audit_logs",
-    "cost_centers",
     "cotacoes",
     "fornecedores",
     "pedido_itens",
@@ -6000,13 +6001,9 @@
     "user_tenants"
    ],
    "rpcs": [
-    "check_budget_availability",
     "current_tenant_id",
-    "find_approval_rule",
     "generate_sequential_number",
-    "get_effective_approver",
-    "get_pedidos_kpis",
-    "get_solicitacoes_kpis"
+    "get_pedidos_kpis"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -6043,7 +6040,6 @@
     "hooks",
     "integrations/supabase",
     "lib",
-    "pages/solicitacoes",
     "types"
    ],
    "pacotes_externos": [
@@ -6300,6 +6296,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -6470,6 +6467,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -6549,6 +6547,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -6669,6 +6668,7 @@
    ],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -7221,6 +7221,7 @@
    "buckets": [],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -7383,9 +7384,9 @@
   },
   {
    "modulo": "pages/solicitacoes",
-   "arquivos": 3,
-   "testes": 5,
-   "linhas": 1048,
+   "arquivos": 2,
+   "testes": 6,
+   "linhas": 791,
    "itens_menu": [
     "Solicitações"
    ],
@@ -7469,6 +7470,7 @@
    ],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ],
@@ -7487,7 +7489,6 @@
    "importado_por_outros_modulos": [
     "components/compras",
     "lib",
-    "pages/gerar-ordem",
     "routes"
    ],
    "depende_de_modulos": [
@@ -7502,8 +7503,7 @@
     "features/layout",
     "features/solicitacoes",
     "hooks",
-    "lib",
-    "types"
+    "lib"
    ],
    "pacotes_externos": [
     "framer-motion",
@@ -8095,6 +8095,7 @@
    ],
    "canais_realtime": [],
    "env": [
+    "VITE_SENTRY_DSN",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL",
     "VITE_VAPID_PUBLIC_KEY"
@@ -8491,8 +8492,7 @@
     "components/compras",
     "lib",
     "pages/contratos",
-    "pages/gerar-ordem",
-    "pages/solicitacoes"
+    "pages/gerar-ordem"
    ],
    "depende_de_modulos": [],
    "pacotes_externos": [

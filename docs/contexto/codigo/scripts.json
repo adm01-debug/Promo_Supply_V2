@@ -280,6 +280,7 @@
    ],
    "npm_scripts": [],
    "workflows": [
+    "guards.yml",
     "ledger-drift.yml"
    ],
    "orfao": false

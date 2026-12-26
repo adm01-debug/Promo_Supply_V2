@@ -379,7 +379,7 @@
    "nome": "check-cotacao-followup",
    "entrada": "supabase/functions/check-cotacao-followup/index.ts",
    "arquivos": 2,
-   "linhas": 301,
+   "linhas": 314,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -391,6 +391,7 @@
    ],
    "rpcs": [],
    "env": [
+    "FOLLOW_UP_EMAIL_FROM",
     "RESEND_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"

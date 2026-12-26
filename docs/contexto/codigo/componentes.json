@@ -1350,7 +1350,7 @@
     "RejectModal"
    ],
    "export_default": null,
-   "linhas": 195,
+   "linhas": 190,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1670,7 +1670,7 @@
     "SolicitacaoCard"
    ],
    "export_default": null,
-   "linhas": 483,
+   "linhas": 492,
    "dominio": "components/compras",
    "hooks_locais": [
     "useHapticFeedback"
@@ -2008,7 +2008,7 @@
     "GlobalErrorBoundary"
    ],
    "export_default": null,
-   "linhas": 79,
+   "linhas": 81,
    "dominio": "components/feedback",
    "hooks_locais": [],
    "tabelas": [],
@@ -4172,7 +4172,7 @@
     "ModuleErrorFallback"
    ],
    "export_default": null,
-   "linhas": 204,
+   "linhas": 206,
    "dominio": "features/layout",
    "hooks_locais": [],
    "tabelas": [],
@@ -5607,7 +5607,7 @@
     "DocumentosFiscais"
    ],
    "export_default": "DocumentosFiscais",
-   "linhas": 580,
+   "linhas": 587,
    "dominio": "pages/documentos",
    "hooks_locais": [
     "useAuth"
@@ -6241,7 +6241,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 685,
+   "linhas": 690,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",
@@ -6252,7 +6252,8 @@
     "useNomesDeGestor",
     "useOnboardingTour",
     "useRealtimeSubscription",
-    "useSolicitacoes"
+    "useSolicitacoes",
+    "useSolicitacoesKPIs"
    ],
    "tabelas": [],
    "edges": [],

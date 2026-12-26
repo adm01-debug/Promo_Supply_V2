@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `886fbebc6f` · branch `main` · 2026-12-26 17:25 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b0b6c4d078` · branch `main` · 2026-12-26 21:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -704,7 +704,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `password_reset_requests` | `reset_token` | único |
 | `account_lockouts` | `id` | PK; default gen_random_uuid() |
 | `account_lockouts` | `email` | obrigatório; único |
-| … +1353 linhas — lista completa em `context.json` | | |
+| … +1373 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1414,14 +1414,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `internacional` | compara | `src/pages/cotacao/cotacaoHelpers.ts`<br>`src/pages/fornecedores/fornecedorHelpers.ts` |
 | `tipo` | `interno` | compara, escreve | `src/features/layout/components/RealNotificationCenter.tsx`<br>`src/features/layout/destinoNotificacao.ts` |
 | `tipo` | `local` | compara | `src/pages/cotacao/cotacaoHelpers.ts`<br>`src/pages/fornecedores/fornecedorHelpers.ts` |
-| `tipo` | `material` | compara, escreve | `src/pages/solicitacoes/solicitacoesHelpers.ts`<br>`supabase/functions/punchout-receive/solicitation.ts`<br>`supabase/functions/receive-os-sync/mapping.ts` |
+| `tipo` | `material` | compara, escreve | `src/lib/solicitacoesHelpers.ts`<br>`supabase/functions/punchout-receive/solicitation.ts`<br>`supabase/functions/receive-os-sync/mapping.ts` |
 | `tipo` | `melhor_tecnica` | compara | `src/pages/licitacoes/licitacaoScore.ts` |
 | `tipo` | `menor_preco` | escreve | `src/pages/licitacoes/Licitacoes.tsx` |
 | `tipo` | `nacional` | compara | `src/hooks/useFornecedores.ts` |
 | `tipo` | `produto` | escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/gerar-ordem/GerarOrdem.tsx` |
 | `tipo` | `sac` | compara | `supabase/functions/sincronizar-cadastros-singu/contatos.ts` |
 | `tipo` | `saida` | compara, escreve | `src/pages/estoque/GestaoEstoque.tsx`<br>`src/pages/estoque/movimentacaoEstoque.ts` |
-| `tipo` | `servico` | compara | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
+| `tipo` | `servico` | compara | `src/lib/solicitacoesHelpers.ts` |
 | `tipo` | `servico_gravacao` | compara | `src/features/cotacoes/hooks/useCotacoesComerciais.ts`<br>`src/pages/cotacao/cotacaoComercial.ts` |
 | `tipo` | `string` | compara | `supabase/functions/eventos-inbox/roteador.ts` |
 | `tipo` | `tecnica_preco` | compara | `src/pages/licitacoes/licitacaoScore.ts` |
@@ -1955,6 +1955,7 @@ _nenhum item encontrado_
 | `supplier_compliance_summary` | `select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesc …` |
 | `vault.decrypted_secrets` | `SELECT id, name, description, secret AS decrypted_secret, created_at FROM vault.secrets` |
 | `prazo_aceite_por_fornecedor` | `(definição fora das migrations — view conhecida só pelo arquivo de tipos)` |
+| `vw_chaves_sem_dono` | `(definição fora das migrations — view conhecida só pelo arquivo de tipos)` |
 
 ### G.3 Funções de cálculo/decisão no código
 
@@ -2245,6 +2246,10 @@ _nenhum item encontrado_
 - **valoresDasParcelas(valorTotal: number, parcelas: ParcelaPedida[])** — `src/lib/pedidoPagamento.ts`
   ```
   /* Em centavos inteiros: 1000.01 * 50% vira 500.01, como o numeric do banco. */ const totalCentavos = Math.round(valorTotal * 100); let acumulado = 0; return parcelas.map((p, i) => { const centavos = i === parcelas.length - 1 ? totalCentavos - acumulado : Math.round((totalCentavos * p.percentual) / 100); acumulado += centavos; return centavos / 100; });
+  ```
+- **mascararValor(valor: unknown, profundidade = 0)** — `src/lib/sentryPrivacidade.ts`
+  ```
+  if (typeof valor === "string") return mascararTexto(valor); if (valor === null || typeof valor !== "object") return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return "[cortado]"; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { saida[chave] = CHAVE_DE_SEGREDO.test(chave) ? "[oculto]" : mascararValor(item, profundidade + 1); } …
   ```
 - **precoUnitario(r: SourcingRecordLike)** — `src/lib/sourcingAnalytics.ts`
   ```
@@ -2655,6 +2660,10 @@ _nenhum item encontrado_
 | `// Explicit columns: drops ~30% payload vs `*` on wide table.` | `src/hooks/useProdutos.ts` |
 | `gainNode.gain.setValueAtTime(volume * 0.3, audioContext.currentTime);` | `src/lib/feedbackToast.ts` |
 | `// Em centavos inteiros: 1000.01 * 50% vira 500.01, como o numeric do banco.` | `src/lib/pedidoPagamento.ts` |
+| `* sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em` | `src/lib/solicitacoesHelpers.ts` |
+| `* vidro/porcelana, +2% no resto, arredondado para cima (MANUAL P21/P22).` | `src/lib/solicitacoesHelpers.ts` |
+| `/** Janela de urgencia: ate 90 dias de folga cai de 100% para 0% do eixo. */` | `src/lib/solicitacoesHelpers.ts` |
+| `// A quantidade a comprar vem calculada do banco (trigger), com a sobra de +3%` | `src/lib/solicitacoesHelpers.ts` |
 | `const indice = Math.max(0, Math.min(100, pontualidade * 0.45 + qualidade * 0.45 + (100 - devolucao) * 0.1));` | `src/lib/sourcingAnalytics.ts` |
 | `const indice = round1(qualidade * 0.4 + s.onTimeRate * 0.35 + preco * 0.25);` | `src/lib/sourcingAnalytics.ts` |
 | `/** Wraparound de transacao: 100% e parada total do banco para escrita. */` | `src/pages/admin/dbHealthSnapshot.ts` |
@@ -2666,10 +2675,6 @@ _nenhum item encontrado_
 | `* cada terceiro pedido a barra virava 40% ambar com o rotulo ATENCAO, sem` | `src/pages/pedidos/pedidosHelpers.ts` |
 | `// Era `relatedPeds.length > 0 ? 95 : 0` com `// Mock for now`: 95% fixo` | `src/pages/relatorios/Relatorios.tsx` |
 | `// ao SQL com `gte/lte` apagaria 97% da lista.` | `src/pages/solicitacoes/Solicitacoes.tsx` |
-| `* sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
-| `* vidro/porcelana, +2% no resto, arredondado para cima (MANUAL P21/P22).` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
-| `/** Janela de urgencia: ate 90 dias de folga cai de 100% para 0% do eixo. */` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
-| `// A quantidade a comprar vem calculada do banco (trigger), com a sobra de +3%` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
 | `const delay = Math.min(max, base * 2 ** attempt) * (0.5 + Math.random() * 0.5);` | `supabase/functions/_shared/retry.ts` |
 | `* `%#COT-1 %` NAO casa `#COT-12 `. Os curingas do usuario sao escapados para` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts` |
 | `assertEquals(dedupePattern("COT%1", "id-1"), "%#COT\\%1 %");` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts` |
@@ -2773,6 +2778,15 @@ _nenhum item encontrado_
 | `REQUEST_ID_HEADER` | `'x-request-id'` | `src/lib/requestId.ts` |
 | `ERRO_ASSINATURA_RPC` | `"PGRST202"` | `src/lib/rpcEmpresaFilter.ts` |
 | `DB_VERSION` | `1` | `src/lib/secureStorage.ts` |
+| `PROFUNDIDADE_MAXIMA` | `6` | `src/lib/sentryPrivacidade.ts` |
+| `TETO_EVENTOS_POR_JANELA` | `20` | `src/lib/sentryPrivacidade.ts` |
+| `TETO_REPETICAO_POR_ABA` | `2` | `src/lib/sentryPrivacidade.ts` |
+| `JANELA_DO_TETO_MS` | `60 * 60 * 1000` | `src/lib/sentryPrivacidade.ts` |
+| `MAXIMO_DE_ASSINATURAS` | `500` | `src/lib/sentryPrivacidade.ts` |
+| `SEM_GESTOR` | `'Sem gestor'` | `src/lib/solicitacoesHelpers.ts` |
+| `GESTOR_SEM_NOME` | `'Gestor nao identificado'` | `src/lib/solicitacoesHelpers.ts` |
+| `DIAS_DE_FOLGA_TOTAL` | `90` | `src/lib/solicitacoesHelpers.ts` |
+| `URGENCIA_SEM_PRAZO` | `0.35` | `src/lib/solicitacoesHelpers.ts` |
 | `DAY_MS` | `86_400_000` | `src/lib/sourcingAnalytics.ts` |
 | `HORAS_POR_DIA` | `24` | `src/lib/workflowSla.ts` |
 | `TEXTO_MAX` | `2000` | `src/lib/zappWeb.ts` |
@@ -2868,10 +2882,6 @@ _nenhum item encontrado_
 | `MAX_ENTRIES_FILA` | `200` | `src/pages/recebimento/recebimentoHelpers.ts` |
 | `SOLICITACOES_PAGE_SIZE` | `100` | `src/pages/solicitacoes/Solicitacoes.tsx` |
 | `ORIGEM_MANUAL` | `'Manual'` | `src/pages/solicitacoes/origemDaSolicitacao.ts` |
-| `SEM_GESTOR` | `'Sem gestor'` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
-| `GESTOR_SEM_NOME` | `'Gestor nao identificado'` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
-| `DIAS_DE_FOLGA_TOTAL` | `90` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
-| `URGENCIA_SEM_PRAZO` | `0.35` | `src/pages/solicitacoes/solicitacoesHelpers.ts` |
 | `DEFAULT_TTL_MS` | `5 * 60_000` | `src/stores/undoStore.ts` |
 | `TAMANHO_MAX` | `512` | `supabase/functions/_shared/actionUrl.ts` |
 | `STATUS_CONTRATO` | `422` | `supabase/functions/_shared/contrato_erro.ts` |
@@ -2924,6 +2934,7 @@ _nenhum item encontrado_
 | `DEAD_LETTER_ALERT_TYPE` | `"alert_dispatch_dead_letter"` | `supabase/functions/alert-dispatcher/dispatchStatus.ts` |
 | `FOLLOW_UP_AFTER_HOURS` | `48` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts` |
 | `FOLLOW_UP_DEDUPE_HOURS` | `24` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts` |
+| `FOLLOW_UP_EMAIL_FROM_DEFAULT` | `"Promo Supply <nao-responda@promobrindes.com.br>"` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts` |
 | `DEFAULT_NOTICE_DAYS` | `30` | `supabase/functions/check-expiry-alerts/contractExpiry.ts` |
 | `TENANT_A` | `"39838251-a1d7-4437-b47a-7329efe8f68f"` | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | `TENANT_B` | `"11111111-2222-3333-4444-555555555555"` | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
@@ -2978,13 +2989,7 @@ _nenhum item encontrado_
 | `MAX_FILE_BYTES` | `10 * 1024 * 1024` | `supabase/functions/process-invoice-idp/index.ts` |
 | `MODEL` | `"deepseek-flash"` | `supabase/functions/process-invoice-idp/index.ts` |
 | `ESPERA_DESTINO_MS` | `60 * 60 * 1000` | `supabase/functions/process-outbox/destino.ts` |
-| `SEGREDO` | `"segredo-de-teste"` | `supabase/functions/process-outbox/destino_test.ts` |
-| `MAX_RETRIES` | `5` | `supabase/functions/process-outbox/index.ts` |
-| `BATCH_SIZE` | `20` | `supabase/functions/process-outbox/index.ts` |
-| `ENC_LABEL` | `"enc"` | `supabase/functions/punchout-encrypt/index.ts` |
-| `ENC_VERSION` | `"v1"` | `supabase/functions/punchout-encrypt/index.ts` |
-| `KDF_ALGO` | `"aesgcm"` | `supabase/functions/punchout-encrypt/index.ts` |
-| … +39 linhas — lista completa em `context.json` | | |
+| … +45 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3056,6 +3061,7 @@ _nenhum item encontrado_
 | `const lastWeek = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);` | `src/hooks/useSecurityLogs.ts` |
 | `const IDLE_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes` | `src/hooks/useSessionIdleTimeout.ts` |
 | `}, { timeout: 2000 } as never);` | `src/lib/routePrefetch.ts` |
+| `export const JANELA_DO_TETO_MS = 60 * 60 * 1000;` | `src/lib/sentryPrivacidade.ts` |
 | `.gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString())` | `src/pages/admin/HealthDashboard.tsx` |
 | `const cutoff = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin/ScanRunsSlaCard.tsx` |
 | `const threshold = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/admin-telemetria/AdminTelemetria.tsx` |
@@ -3289,8 +3295,7 @@ _nenhum item encontrado_
 | `AND s.captured_at <= now() - interval '10 minutes'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `delete from public.temp_file_snapshots where captured_at >= now() - interval '3 hours';` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| `values (current_database(), 1, v_bytes - 200::bigint*1024*1024, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| … +104 linhas — lista completa em `context.json` | |
+| … +105 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -3766,7 +3771,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6751 testes em 601 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6819 testes em 606 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3786,6 +3791,7 @@ _nenhum item encontrado_
 | `src/stores/__tests__/buyerAlertsStore.test.ts` | 49 | buyerAlertsStore · initial state · starts with empty targets · starts with empty alerts … |
 | `src/lib/__tests__/exportData.test.ts` | 46 | formatCurrency · formats a positive number with R$ · formats zero · returns empty string for NaN … |
 | `src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts` | 45 | alcada da solicitacao - faixas por valor · R$ 2.500,00 (borda) aprova sozinha, registra e avisa o Coordenador · valor pequeno (R$ 0,01) tambem aprova sozinho · R$ 2.500,01 passa para Assistente + Coordenador (ate R$ 5.000), que sobe ao diretor em 4 h … |
+| `src/lib/__tests__/sentryPrivacidade.test.ts` | 45 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
 | `src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts` | 45 | getStatusLabel · maps %s → %s · returns the raw status for unknown values · returns empty string for empty input … |
 | `src/pages/admin/__tests__/alertRunbooks.test.ts` | 41 | getRunbook · returns generic runbook for null · returns generic runbook for undefined · returns generic runbook for empty string … |
 | `src/components/animations/__tests__/motionVariants.test.ts` | 39 | fadeInVariants · has hidden state with opacity 0 and y offset · has visible state with opacity 1 and y 0 · scaleVariants … |
@@ -4018,6 +4024,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/historicoDoFornecedor.test.ts` | 8 | historicoDoFornecedor · conta e tira media so das cotacoes do fornecedor pedido · acusa preco acima da media historica · acusa preco abaixo da media historica … |
 | `src/components/compras/__tests__/matrizAlcadaListasReais.test.tsx` | 8 | DynamicApprovalMatrix mostra pessoas e categorias reais · resolve aprovador, escalação e categoria pelos dados do banco · id sem perfil aparece como nao encontrado, nao como uuid cru · categoria ausente e dita removida; regra sem categoria vale para todas … |
 | `src/components/compras/__tests__/orcamentoNaoChecado.test.ts` | 8 | motivoParaNaoEnviarSolicitacao (QA J1-07) · recusa quando a consulta de saldo nao devolveu resposta · recusa quando o centro de custo nao tem saldo · libera quando o orcamento respondeu que ha saldo … |
+| `src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx` | 8 | SolicitacaoCard - acoes do swipe (QA J1-29) · nao oferece Aprovar, Rejeitar ou Arquivar quando nao ha handler que grave · chama o handler real de aprovacao, sem confirmar nada por conta propria · chama o handler real de rejeicao … |
 | `src/components/pedidos/__tests__/diferencaDoComprovante.test.ts` | 8 | diferenca entre o pago e o solicitado no comprovante · valores iguais nao geram aviso · pagamento a menor diz quanto falta e quanto foi pedido · pagamento a maior tambem e sinalizado … |
 | `src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts` | 8 | decidirSolicitacao (QA J3-24) · com fluxo de aprovacao aberto, NAO decide pela tela · sem fluxo aberto, decide E grava a trilha com origem, usuario e valor · rejeicao grava acao  … |
 | `src/features/auth/__tests__/limparCachesPrivados.test.ts` | 8 | limparCachesPrivados (etapa 019) · apaga supabase-storage-cache, onde ficam nota fiscal e contrato baixados · nao apaga asset publico nem o shell da SPA (apagar so deixaria o app lento) · apaga tambem o supabase-rest-cache legado de dispositivos antigos … |
@@ -4041,6 +4048,7 @@ _nenhum item encontrado_
 | `src/pages/cotacao/__tests__/cotacaoBloqueioEdicao.test.ts` | 8 | motivoBloqueioCotacao · libera cotacao nao selecionada em solicitacao ainda em cotacao · bloqueia a cotacao selecionada (preco congelado) · bloqueia toda cotacao quando a solicitacao ja virou pedido … |
 | `src/pages/devolucoes/__tests__/DevolucaoRastreioSection.test.tsx` | 8 | DevolucaoRastreioSection · exibe NF, transportadora e rastreio gravados · mostra traco quando nada foi informado e orienta o preenchimento · nao oferece edicao antes da aprovacao … |
 | `src/pages/documentos/__tests__/conciliacaoFiscal.test.ts` | 8 | conciliacao de NF-e com pedido · nao casa a nota com pedido de outro fornecedor so porque o valor e igual · deixa sem vinculo quando o valor so existe em pedido de outro fornecedor · nao escolhe quando dois pedidos do mesmo fornecedor tem o mesmo valor … |
+| `src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts` | 8 | transicaoDeSolicitacaoPermitida (E051) · permite cotar uma pendente e concluir uma em andamento · recusa concluir sem passar por aprovacao · recusa reabrir cancelada, concluida ou rejeitada … |
 | `src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts` | 8 | indicadoresDaLista — escopo declarado (QA J1-24) · total vem do servidor, nao do tamanho da pagina · pagina parcial declara o escopo do que foi somado na pagina · com tudo carregado nao ha escopo para declarar … |
 | `supabase/functions/_shared/request_id.test.ts` | 8 | propaga o x-request-id que veio do front · gera um id quando a chamada nao manda o header · gera um id novo quando o header vem vazio ou so com espaco · recusa id que sujaria a linha de log e gera um limpo … |
 | `supabase/functions/_shared/xbz_pedido_map.test.ts` | 8 | mapPedido: lê os nomes reais do consultaPedidos (80 campos) · mapPedido: campos de retirada vao para coluna propria · mapPedido: retirada agendada e pronto=true sobrevivem; ausente nao vira false · mapPedido:  … |
@@ -4067,10 +4075,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/criticalAlertsSeverity.test.ts` | 7 | criticalAlertsSeverity · cobre as tres severidades do topo da escada do painel de saude · HIGH exige acao: e a severidade que o banco realmente grava · EMERGENCY e CRITICAL continuam exigindo acao … |
 | `src/hooks/__tests__/usePagamentos.escrita.test.tsx` | 7 | usePagamentos - escrita negada pelo RLS nao vira sucesso · updatePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso · updatePagamento com a linha gravada continua retornando true · updatePagamento recusa transicao invalida sem tocar o banco … |
 | `src/hooks/__tests__/useRealtimeSubscription.channel.test.tsx` | 7 | useRealtimeSubscription (HK-02) · nao reinscreve o canal quando o consumidor repassa um array novo com o mesmo conteudo · reinscreve quando a lista de tabelas muda de verdade · useRealtimeSubscription - fallback de empresa (HK-11) … |
-| `src/hooks/__tests__/useWorkflowDLQ.banco.test.ts` | 7 | useWorkflowDLQ - persistencia no banco · mostra as pendencias que outra pessoa gravou no banco · grava a falha no banco com tenant e autor para outro navegador enxergar · troca o id provisorio pelo id do banco para o retry achar a linha … |
-| `src/lib/__tests__/cronEdgeBatimento.test.ts` | 7 | cron que chama edge grava batimento em cron_heartbeats · as tres sincronizacoes registram sucesso e erro em chamadas separadas · o despachante decide sucesso ou erro pela resposta, numa chamada so · nas duas copias de catalogo, rodada sem leitura conta como erro … |
-| `src/lib/__tests__/janelaAnalitica.test.ts` | 7 | inicioDaJanelaAnalitica (etapa 216) · a janela e de 12 meses · volta exatamente 12 meses · atravessa a virada do ano … |
-| … +301 linhas — lista completa em `context.json` | | |
+| … +306 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4254,6 +4259,7 @@ _nenhum item encontrado_
 | RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la. | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | registro de quem decidiu nem de qual valor foi autorizado. A regra mora em | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | decidiu. Decisão de alçada vai item por item pela mesma regra das outras | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
+| passa pelo MESMO mapa de transicao da acao individual e o que nao pode mudar | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | * Este módulo tem a regra; a tela e o hook ficam ao lado. | `src/features/sourcing/questionario.ts` |
 | `user_id`. Ler so `user_id` fazia a regra existir e o workflow nascer com | `src/hooks/approvalAprovadores.ts` |
 | Por que a solicitacao entrou na fila sem regra de alcada nem gestor de CC. */ | `src/hooks/approvalWorkflowTypes.ts` |
@@ -4361,6 +4367,17 @@ _nenhum item encontrado_
 | Se o ellipsis já não cabe, apenas trunca sem sufixo. | `src/lib/safeDisplay.ts` |
 | * Trunca uma string em no máximo `maxUnits` UTF-16 code units SEM quebrar | `src/lib/safeTruncate.ts` |
 | Handles sanitization, security validation and audit logging. | `src/lib/security.ts` |
+| (organização `promobrindes`, dados na Europa). Regra da casa: nenhuma | `src/lib/sentryPrivacidade.ts` |
+| * Limite conhecido: a máscara reconhece FORMATO (e-mail, CPF, telefone, token, | `src/lib/sentryPrivacidade.ts` |
+| não é reconhecido — por isso mensagem de erro não deve carregar nome. | `src/lib/sentryPrivacidade.ts` |
+| sistemas e não tem limite de taxa por projeto (isso é do plano Business). | `src/lib/sentryPrivacidade.ts` |
+| * - O MESMO erro sai no máximo `tetoRepeticao` vezes enquanto a aba estiver | `src/lib/sentryPrivacidade.ts` |
+| - Erros DIFERENTES saem no máximo `tetoTotal` vezes por janela; a janela zera | `src/lib/sentryPrivacidade.ts` |
+| Limite de assinaturas lembradas; acima disso a aba para de enviar. */ | `src/lib/sentryPrivacidade.ts` |
+| exporta o proprio hook que usa a regra de transicao daqui, e isso fechava um | `src/lib/solicitacoesHelpers.ts` |
+| sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em | `src/lib/solicitacoesHelpers.ts` |
+| Posicao no eixo Y (urgencia pelo prazo), em %. */ | `src/lib/solicitacoesHelpers.ts` |
+| dias ou mais no rodape). Item sem prazo fica numa faixa neutra, no meio. | `src/lib/solicitacoesHelpers.ts` |
 | validação dos formulários. `savings_tracker.actual_saving` é coluna GERADA | `src/lib/sourcingPipeline.ts` |
 | false quando o header de IP nao chegou -- a decisao nao pode barrar nada. */ | `src/lib/supabaseRpc.ts` |
 | a tela usava ids inventados ('xbz', 'stricker'...) e nenhuma regra chegava ao | `src/lib/supplierSlaRules.ts` |
@@ -4406,16 +4423,4 @@ _nenhum item encontrado_
 | pedido antigo. A regra fica aqui para ser testada sem a tela. | `src/pages/catalogo-spot/spotHelpers.ts` |
 | @param minimo    `min_quantity` do produto; ausente/0/negativo = sem minimo | `src/pages/catalogo-spot/spotHelpers.ts` |
 | Lote minimo de compra do fornecedor (maior `min_quantity` entre as variantes). */ | `src/pages/catalogo-spot/useSpotCatalog.ts` |
-| * Teto de leitura da tela; acima disso a busca é que deve recortar. | `src/pages/catalogo-spot/useSpotCatalog.ts` |
-| Agrupa as linhas da view por produto: preço mínimo e estoque somado das variantes. */ | `src/pages/catalogo-spot/useSpotCatalog.ts` |
-| * Regras puras das telas somente leitura de auditoria XBZ: | `src/pages/catalogo-xbz/xbzAuditoria.ts` |
-| Limite da leitura: o log cresce a cada clique no carrinho, a tela mostra so os mais recentes. */ | `src/pages/catalogo-xbz/xbzAuditoria.ts` |
-| Teto de linhas por busca — espelha o limite que a aba já anunciava. */ | `src/pages/catalogo-xbz/xbzCatalogoPim.ts` |
-| desabilita o botão — antes a tela apenas não fazia nada no clique. | `src/pages/catalogo-xbz/xbzCatalogoPim.ts` |
-| Mesmo campo do mínimo: o PIM não tem múltiplo separado (ver nota acima). | `src/pages/catalogo-xbz/xbzCatalogoPim.ts` |
-| Tamanho mínimo de `busca` aceito pela XBZ (abaixo disso `consultaEstoque` devolve []). */ | `src/pages/catalogo-xbz/xbzHelpers.ts` |
-| partir de um volume mínimo de chamadas; abaixo disso o painel exibe estado | `src/pages/catalogo-xbz/xbzNetworkHealth.ts` |
-| Volume mínimo de chamadas antes de classificar a eficiência. */ | `src/pages/catalogo-xbz/xbzNetworkHealth.ts` |
-| Tamanho máximo da janela deslizante de amostras. */ | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
-| Mínimo de amostras para classificar tendência (metade cheia de cada lado). */ | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
-| … +310 linhas — lista completa em `context.json` | |
+| … +320 linhas — lista completa em `context.json` | |

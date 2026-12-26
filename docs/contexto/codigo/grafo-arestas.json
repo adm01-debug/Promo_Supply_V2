@@ -1230,7 +1230,8 @@
   ],
   "src/components/feedback/GlobalErrorBoundary.tsx": [
    "src/components/ui/button.tsx",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/sentry.ts"
   ],
   "src/components/filtros/ConfirmClearFiltersDialog.tsx": [
    "src/components/ui/alert-dialog.tsx",
@@ -2087,6 +2088,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/error-boundary.tsx",
    "src/lib/logger.ts",
+   "src/lib/sentry.ts",
    "src/lib/utils.ts"
   ],
   "src/features/layout/components/OfflineIndicator.tsx": [
@@ -2267,6 +2269,7 @@
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
    "src/lib/rpcEmpresaFilter.ts",
+   "src/lib/solicitacoesHelpers.ts",
    "src/lib/supabaseQuery.ts",
    "src/services/auditService.ts"
   ],
@@ -2770,6 +2773,15 @@
   "src/lib/security.ts": [
    "src/lib/logger.ts"
   ],
+  "src/lib/sentry.ts": [
+   "src/lib/sentryPrivacidade.ts"
+  ],
+  "src/lib/solicitacoesHelpers.ts": [
+   "src/integrations/supabase/types.ts",
+   "src/lib/dbMapping.ts",
+   "src/pages/solicitacoes/origemDaSolicitacao.ts",
+   "src/types/legacyTypes.ts"
+  ],
   "src/lib/sourcingPipeline.ts": [
    "src/lib/kraljic.ts"
   ],
@@ -2783,7 +2795,8 @@
    "src/App.tsx",
    "src/i18n/config.ts",
    "src/index.css",
-   "src/lib/performance.ts"
+   "src/lib/performance.ts",
+   "src/lib/sentry.ts"
   ],
   "src/pages/NotFound.tsx": [
    "src/components/atoms/EliteButton.tsx",
@@ -3756,6 +3769,7 @@
    "src/lib/storageFiles.ts",
    "src/lib/utils.ts",
    "src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx",
+   "src/pages/documentos/chaveNfe.ts",
    "src/pages/documentos/conciliacaoFiscal.ts",
    "src/pages/documentos/leituraXmlFiscal.ts",
    "src/pages/documentos/limiteArquivoFiscal.ts",
@@ -3862,10 +3876,10 @@
    "src/integrations/supabase/client.ts",
    "src/lib/logger.ts",
    "src/lib/pdfGenerator.ts",
+   "src/lib/solicitacoesHelpers.ts",
    "src/lib/utils.ts",
    "src/lib/zappWeb.ts",
    "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
-   "src/pages/solicitacoes/solicitacoesHelpers.ts",
    "src/types/legacyTypes.ts"
   ],
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": [
@@ -4374,14 +4388,8 @@
    "src/hooks/useClearFiltersFlow.tsx",
    "src/hooks/useRealtimeSubscription.ts",
    "src/lib/paginacao.ts",
-   "src/lib/utils.ts",
-   "src/pages/solicitacoes/solicitacoesHelpers.ts"
-  ],
-  "src/pages/solicitacoes/solicitacoesHelpers.ts": [
-   "src/features/solicitacoes/index.ts",
-   "src/lib/dbMapping.ts",
-   "src/pages/solicitacoes/origemDaSolicitacao.ts",
-   "src/types/legacyTypes.ts"
+   "src/lib/solicitacoesHelpers.ts",
+   "src/lib/utils.ts"
   ],
   "src/pages/sourcing/AuctionRoom.tsx": [
    "src/components/ui/badge.tsx",

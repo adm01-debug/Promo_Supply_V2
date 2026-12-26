@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `886fbebc6f18292ce37d250e5354118a1d3d7d7a` (2026-12-26T12:17:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b0b6c4d0787355999bf1d32281fe68e234a6e9e2` (2026-12-26T16:14:37-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1457), SQL (800), Markdown (160), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1465), SQL (802), Markdown (160), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2618 |
-| arquivos_codigo | 1548 |
-| linhas_codigo | 287670 |
+| arquivos_total | 2627 |
+| arquivos_codigo | 1556 |
+| linhas_codigo | 289101 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 116 |
 | edge_functions | 50 |
 | tabelas | 187 |
-| migrations | 582 |
+| migrations | 583 |
 | cron_jobs | 98 |
-| testes | 728 |
+| testes | 733 |
 | workflows | 21 |
 | scripts | 61 |
 | docs_md | 160 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (28), src/components (1), src/routes (1)
 - componentes: src/components (229), src/pages (113), src/features (33)
 - hooks: src/hooks (81), src/features (17), src/components (9)
-- servicos_logica: src/lib (55), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (518), co-localizado (*.test) (80), outro (75)
+- servicos_logica: src/lib (58), src/stores (5), src/integrations (3)
+- testes: co-localizado (__tests__) (523), co-localizado (*.test) (80), outro (75)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -83,7 +83,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | features/pedidos | 0 | 0 | 5 | 7 | 2 | 9 |
 | features/solicitacoes | 0 | 0 | 9 | 14 | 2 | 13 |
 | hooks | 0 | 0 | 86 | 94 | 8 | 77 |
-| lib | 0 | 0 | 55 | 85 | 10 | 62 |
+| lib | 0 | 0 | 58 | 85 | 10 | 62 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 13 | 14 | 39 | 20 | 14 | 42 |
 | pages/admin-telemetria | 1 | 1 | 3 | 3 | 2 | 3 |
@@ -96,7 +96,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/dashboard | 2 | 1 | 2 | 42 | 4 | 35 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
 | pages/devolucoes | 0 | 0 | 5 | 13 | 2 | 16 |
-| pages/documentos | 0 | 0 | 7 | 3 | 4 | 8 |
+| pages/documentos | 0 | 0 | 8 | 3 | 4 | 8 |
 | pages/estoque | 1 | 1 | 2 | 6 | 2 | 8 |
 | pages/historico | 0 | 0 | 8 | 13 | 2 | 10 |
 | pages/kanban | 1 | 1 | 1 | 3 | 2 | 7 |
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/portal-fornecedor | 1 | 1 | 2 | 4 | 2 | 9 |
 | pages/recebimento | 0 | 0 | 7 | 3 | 2 | 10 |
 | pages/seguranca | 0 | 1 | 1 | 13 | 5 | 25 |
-| pages/solicitacoes | 1 | 1 | 3 | 32 | 4 | 19 |
+| pages/solicitacoes | 1 | 1 | 2 | 32 | 4 | 19 |
 | pages/sourcing | 0 | 0 | 6 | 13 | 2 | 19 |
 | routes | 28 | 33 | 2 | 147 | 32 | 131 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
@@ -337,10 +337,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `xbz-sync-watchdog-hourly` 15 * * * * (20261127160000_versiona_jobs_manutencao_e_watchdog_xbz.sql)
 
 ## Integrações externas
-- SDKs: Supabase, i18next, react-query, zod
+- SDKs: Sentry, Supabase, i18next, react-query, zod
 - hosts mais citados: api.resend.com, ws.spotgifts.com.br, www.spotgifts.com.br, api.deepseek.com, api.pwnedpasswords.com, app.invalid, app.zappweb.app.br, erp.empresa.com, example.okta.com, fornecedor.com.br, hello-v3.vercel.app, hooks.slack.com, hub-harmony-unite.lovable.app, raw.githubusercontent.com, xml.cxml.org
 - webhooks recebidos: dependency-health, eventos-despachante, eventos-inbox, punchout-receive, receive-os-sync, scim-v2, sincronizar-cadastros-singu, sincronizar-produtos-gifts, spot-api, tarefas-api, tarefas-inbox, webauthn-authenticate
-- env de integração (só nomes): CRON_SECRET, DEEPSEEK_API_KEY, GITHUB_DISPATCH_TOKEN, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, PROMO_EVENTOS_CRON_SECRET, PROMO_TAREFAS_WEBHOOK_SECRETS, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL
+- env de integração (só nomes): CRON_SECRET, DEEPSEEK_API_KEY, GITHUB_DISPATCH_TOKEN, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, PROMO_EVENTOS_CRON_SECRET, PROMO_TAREFAS_WEBHOOK_SECRETS, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL, VITE_SENTRY_DSN
 
 ## Permissões / papéis
 - papéis no código: admin (17), user (9), system (7), buyer (4), assistant (1), button (1), sem_papel (1), todos (1)
@@ -356,7 +356,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 1 — ex.: external-data
 - tabelas_sem_rls: 1 — ex.: zz_prova_sem_pk_20261206
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 48 — ex.: active_sessions, approval_delegations, approval_history
+- tabelas_com_drift_migration_vs_types: 49 — ex.: active_sessions, approval_delegations, approval_history
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 4 — ex.: src/components/animations/MotionComponents.tsx, src/components/molecules/EliteFormField.tsx, src/components/ui/chart.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
@@ -371,20 +371,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (41)
-- supabase/migrations/ledger.json (30)
-- src/integrations/supabase/types.ts (15)
+- supabase/migrations/ledger.json (31)
+- src/integrations/supabase/types.ts (16)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (13)
-- docs/qa/05-PROGRESSO.md (11)
-- bun.lock (10)
+- bun.lock (11)
+- package-lock.json (11)
+- package.json (11)
 - docs/ci/README.md (10)
-- package-lock.json (10)
-- package.json (10)
-- src/pages/gerar-ordem/GerarOrdem.tsx (9)
+- docs/plano-execucao-2026-12-25/plano_200_etapas.csv (9)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (9)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
-- src/pages/cotacao/Cotacao.tsx (8)
+- src/pages/gerar-ordem/GerarOrdem.tsx (8)
 - supabase/functions/spot-api/index.ts (8)
-- docs/plano-execucao-2026-12-25/plano_200_etapas.csv (7)
+- docs/agentes/github-ci.md (7)
+- scripts/automation.config.json (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -462,21 +462,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `b0b6c4d` feat(aprovacoes): remove o selo IA sem lastro do modal de detalhes (E055) (#1463)
+- 2026-12-26 `916059b` fix(db): impedir valor negativo em pedidos (#1468)
+- 2026-12-26 `df1971a` chore(deps): remover o bun.lockb, redundante com o bun.lock (#1467)
+- 2026-12-26 `d0849c7` docs(ci): registrar os quatro checks obrigatorios da main (#1465)
+- 2026-12-26 `f7b6801` ci(guards): conferir o ledger de migrations em toda PR (#1466)
+- 2026-12-26 `4fc1a06` fix(documentos): não oferecer manifestação para chave que não é de NF-e válida (#1447)
+- 2026-12-26 `6d49287` feat(observabilidade): erros das telas vao para o Sentry com mascara de dado pessoal (#1469)
+- 2026-12-26 `b0aaedd` fix(cotacao): follow-up sai de dominio que existe (#1464)
+- 2026-12-26 `345416d` feat(solicitacoes): indicadores do topo com total real e lote validado por transicao (E051) (#1440)
+- 2026-12-26 `12b6288` chore(db): sincronizar types.ts com o banco [auto] (#1431)
+- 2026-12-26 `3e6c8eb` feat(solicitacoes): cartao deixa de prometer decisao que o servidor recusa (E053) (#1460)
 - 2026-12-26 `886fbeb` fix(kanban): reverter prazo duplicado que derrubou o CI da main (#1458)
 - 2026-12-26 `54301dc` fix(testes): e076 nao depende mais do dia da semana (CI de sabado e domingo) (#1462)
 - 2026-12-26 `f01678a` test(workflow): fuzz espera 422 na recusa por contrato (#1450)
 - 2026-12-25 `5d1fd38` fix(i18n): documento se declarava ingles com a tela toda em portugues (#1457)
-- 2026-12-25 `f3c9edd` fix(sla): graficos de prazo contavam dias em UTC e mudavam conforme a hora (#1456)
-- 2026-12-25 `a8838db` fix(auth): painel do login ficava ilegivel no tema claro (#1455)
-- 2026-12-25 `4fc3ea8` fix(sourcing): pedido sem itens inflava o preco medio da categoria (#1454)
-- 2026-12-25 `014ff6e` fix(kanban): solicitacao com prazo para hoje nascia vencida (#1453)
-- 2026-12-25 `f4aff87` fix(ui): cor fixa nos primitivos deixava o tema claro ilegivel (#1452)
-- 2026-12-25 `27738e6` fix(kanban): prazo do cartao fica critico quando a data de necessidade e' hoje ou amanha (E050) (#1444)
-- 2026-12-25 `ef4fcf2` feat(edge): contrato Zod, 422 unico e versionamento v1/v2 em todas as edge functions (#1446)
-- 2026-12-25 `9fc2d30` fix(documentos): permitir reenviar manifestação que falhou sem duplicar a aceita (#1434)
-- 2026-12-25 `c047c59` fix(ci): deixa o default ACL ir pelo Management API quando o psql nao e' owner (#1432)
-- 2026-12-25 `84b5834` feat(db): adota as chaves mestras e liga o gancho de permissao do promo-acessos (#1411, #1412) (#1430)
-- 2026-12-25 `9d21e22` fix(db): fecha TRUNCATE no default ACL e unifica as 4 travas de seguranca pendentes (#1410)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

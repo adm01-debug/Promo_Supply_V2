@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 864,
- "arestas": 3856,
+ "nos": 867,
+ "arestas": 3862,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 33
+   "importado_por": 34
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -226,17 +226,17 @@
    "importado_por": 3
   },
   {
-   "modulo": "pages/solicitacoes",
-   "depende_de": 13,
-   "importado_por": 4
-  },
-  {
    "modulo": "components/atoms",
    "depende_de": 2,
    "importado_por": 13
   },
   {
    "modulo": "pages/cotacao",
+   "depende_de": 12,
+   "importado_por": 3
+  },
+  {
+   "modulo": "pages/solicitacoes",
    "depende_de": 12,
    "importado_por": 3
   },

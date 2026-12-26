@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `886fbebc6f` · branch `main` · 2026-12-26 17:25 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b0b6c4d078` · branch `main` · 2026-12-26 21:12 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -9,6 +9,8 @@
 |---|---|---|---|
 | `_fx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `account_lockouts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
+| `acesso_auditoria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
+| `acesso_delegacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `acesso_papeis` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `acesso_usuario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `active_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
@@ -36,6 +38,8 @@
 | `budget_transactions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `categorias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `category_strategies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `chave_mestra_alvo` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | types.ts |
+| `chave_mestra_registro` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | types.ts |
 | `checkpoint_snapshots` | SEM PRODUTOR desde 10/12/2026: scan_checkpoint_health() foi dropada na migration 20261210020500 (abria alerta a cada chamada, sem dedupe). Tabela em 0 linhas; o cron cleanup-checkpoint-snapshots roda sobre tabela vazia. Nao recrie o scanner sem guarda de repeticao. | 12 colunas | migration |
 | `comprovantes_fornecedor` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
 | `contact_notes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
@@ -79,9 +83,9 @@
 | `fiscal_events` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `fk_tenant_zero_movidas` | Registro de auditoria das linhas tiradas do tenant zero por migration (tabela, id, tenant_destino, migration). RLS sem policy de proposito: so service_role; e historico de migration, nao dado de uso. | 5 colunas | migration |
 | `fornecedor_categorias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
-| `fornecedor_homologacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | types.ts |
+| `fornecedor_homologacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `fornecedor_homologacao_checklist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
-| `fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 34 colunas | migration |
+| `fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 35 colunas | migration |
 | `geo_access_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `geo_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `health_scan_runs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
@@ -112,7 +116,7 @@
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `produto_fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `produto_personalizacoes` | Copia das tecnicas de personalizacao disponiveis por produto. Fonte: print_area_techniques + tabela_preco_gravacao_oficial do Promo Gifts V4. | 18 colunas | migration |
-| `produtos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
+| `produtos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 29 colunas | migration |
 | `profiles` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `punchout_catalogs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `punchout_sessions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
@@ -303,11 +307,7 @@
 | `SeverityFilter` (TS) | all \| slow \| very_slow \| error |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
 | `TimeFilter` (TS) | 1h \| 6h \| 24h \| 7d \| custom |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
 | `SituacaoDoEspelho` (TS) | sem-espelho \| nunca \| atrasado \| em-dia |  | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
-| `CacheFreshness` (TS) | fresh \| stale \| missing |  | `src/pages/catalogo-spot/useSpotCatalog.ts` |
-| `FiltroResultadoLog` (TS) | todos \| sucesso \| erro |  | `src/pages/catalogo-xbz/xbzAuditoria.ts` |
-| `FiltroPagamentoEspelho` (TS) | todos \| pago \| pendente |  | `src/pages/catalogo-xbz/xbzEspelho.ts` |
-| `PagamentoStatus` (TS) | pago \| pendente \| desconhecido |  | `src/pages/catalogo-xbz/xbzHelpers.ts` |
-| … +47 linhas — lista completa em `context.json` | | | |
+| … +51 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -486,6 +486,7 @@
 | ddl dinâmico | 2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s.%I (%s) ON DELETE %s ON UPDATE CASCADE NOT VALID', r.tabela, r.conname, r.conname, r.filho_cols, r.pai_schema, r …` · `execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);` | `supabase/migrations/20261221201000_fk_politica_tarefas_e_ocorrencias.sql` |
 | ddl dinâmico | 1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('revoke truncate on table %s from %I', r.tabela, r.grantee);` | `supabase/migrations/20261231093000_travas_privilegio_truncate_net_auditoria.sql` |
 | ddl dinâmico | 3 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('revoke all on function %s from public, anon, authenticated', r.sig);` · `execute format('grant execute on function %s to service_role', r.sig);` · `execute format('alter function %s set search_path to ''public''', v_fn);` | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
+| ddl dinâmico | 1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.pedidos add constraint %I %s', r.nome, r.regra);` | `supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql` |
 | ddl dinâmico | 1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.tarefa_feriados drop constraint %I', v_pk);` | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | ddl dinâmico | 1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `EXECUTE format('ALTER TABLE public.%I DROP CONSTRAINT %I', r.tabela, v_nome);` | `supabase/rollbacks/20261126164500_revert_fks_aprovador_auth_users.sql` |
 | ddl dinâmico | 1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `EXECUTE format('ALTER TABLE public.%I ADD CONSTRAINT %I UNIQUE (%I)', alvos[i][1], alvos[i][3], alvos[i][2]);` | `supabase/rollbacks/20261126180000_revert_unicidade_por_tenant.sql` |
@@ -549,7 +550,7 @@
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 199/218 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 203/222 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

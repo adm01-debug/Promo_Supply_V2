@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "886fbebc6f18292ce37d250e5354118a1d3d7d7a",
+  "sha": "b0b6c4d0787355999bf1d32281fe68e234a6e9e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-26 17:25 UTC",
-  "files_total": 2619,
-  "code_files": 2349,
-  "code_lines": 388728,
+  "generated_at": "2026-12-26 21:12 UTC",
+  "files_total": 2628,
+  "code_files": 2359,
+  "code_lines": 390204,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ad2afcc1a463a91e",
+ "facts_hash": "273ae48ea8736381",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,9 +326,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 800,
-   ".ts": 795,
-   ".tsx": 661,
+   ".ts": 802,
+   ".sql": 802,
+   ".tsx": 662,
    ".mjs": 85,
    ".py": 5,
    ".js": 3
@@ -1186,6 +1186,13 @@
      },
      {
       "name": "singu_company_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "singu_fornecedor_id",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -2445,6 +2452,13 @@
      },
      {
       "name": "gifts_product_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "gifts_produto_id",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -18213,6 +18227,155 @@
     "comment": "",
     "origin": "migration"
    },
+   "acesso_auditoria": {
+    "columns": [
+     {
+      "name": "acao",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "antes",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ator_user_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "colaborador_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "criado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "depois",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "entidade",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "entidade_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "origem",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tenant_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "acesso_delegacao": {
+    "columns": [
+     {
+      "name": "criado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "de_colaborador",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "fim",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "inicio",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "papeis",
+      "type": "string[] not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "para_colaborador",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "revogada_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "blocked_countries": {
     "columns": [
      {
@@ -18260,6 +18423,85 @@
      {
       "name": "reason",
       "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "chave_mestra_alvo": {
+    "columns": [
+     {
+      "name": "criado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "entidade",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tabela",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
+   "chave_mestra_registro": {
+    "columns": [
+     {
+      "name": "coluna",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "comentario",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "criado_em",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "dono",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "entidade",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tipo",
+      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -18381,6 +18623,13 @@
      {
       "name": "provisorio_limite",
       "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "singu_fornecedor_id",
+      "type": "string | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -28949,7 +29198,7 @@
      "sessoes"
     ]
    },
-   "admin_fila_eventos_reenfileirar": {
+   "acesso_auditar": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -28971,7 +29220,29 @@
     "raises": [],
     "tables": []
    },
-   "admin_fila_eventos_saude": {
+   "acesso_chefe_id": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "acesso_meu_colaborador_id": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "acesso_meus_papeis": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -28983,6 +29254,61 @@
     "tables": []
    },
    "Returns": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "acesso_minha_conta_id": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "acesso_pode": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "acesso_tem_papel": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_fila_eventos_reenfileirar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_fila_eventos_saude": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -29038,6 +29364,28 @@
     "tables": []
    },
    "audit_rls_policies": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "chaves_mestras_aplicar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "chaves_sem_dono": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -34785,6 +35133,10 @@
    "prazo_aceite_por_fornecedor": {
     "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
     "src": "src/integrations/supabase/types.ts"
+   },
+   "vw_chaves_sem_dono": {
+    "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
+    "src": "src/integrations/supabase/types.ts"
    }
   },
   "sources": [
@@ -35377,6 +35729,7 @@
    "supabase/migrations/20270107090000_promo_chaves_mestras.sql",
    "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
    "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
+   "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -35517,6 +35870,7 @@
    "supabase/rollbacks/20270106090000_revert_truncate_default_acl.sql",
    "supabase/rollbacks/20270107090000_revert_chaves_mestras.sql",
    "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
+   "supabase/rollbacks/20270109120000_revert_pedidos_valores.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -48442,6 +48796,10 @@
     "stmt": "execute format('alter function %s set search_path to ''public''', v_fn);"
    },
    {
+    "src": "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql",
+    "stmt": "execute format('alter table public.pedidos add constraint %I %s', r.nome, r.regra);"
+   },
+   {
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "stmt": "execute format('alter table public.tarefa_feriados drop constraint %I', v_pk);"
    },
@@ -48752,6 +49110,7 @@
      "user_tenants"
     ],
     "env": [
+     "FOLLOW_UP_EMAIL_FROM",
      "RESEND_API_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -51121,7 +51480,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 435,
+  "components_count": 436,
   "hooks": [
    {
     "name": "useContacts",
@@ -52368,7 +52727,7 @@
   {
    "module": "src",
    "files": 3,
-   "lines": 183,
+   "lines": 186,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -52403,8 +52762,8 @@
   },
   {
    "module": "src/components",
-   "files": 395,
-   "lines": 68344,
+   "files": 396,
+   "lines": 68429,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -52816,7 +53175,7 @@
   {
    "module": "src/features/layout",
    "files": 49,
-   "lines": 7294,
+   "lines": 7296,
    "tables": [
     "fornecedores"
    ],
@@ -52996,7 +53355,7 @@
   {
    "module": "src/features/solicitacoes",
    "files": 24,
-   "lines": 2734,
+   "lines": 2756,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -53385,7 +53744,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 12712,
+   "lines": 12930,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -53413,8 +53772,8 @@
   },
   {
    "module": "src/lib",
-   "files": 113,
-   "lines": 11027,
+   "files": 118,
+   "lines": 12220,
    "tables": [
     "profiles"
    ],
@@ -53469,6 +53828,7 @@
     "devolucaoFotos.ts: Fotos de itens de devolucao (`devolucao_itens.fotos`, jsonb) — documentam o defeito do produto para a triagem e para justificar a devolucao ao fornecedor. A coluna existe desde a migration `20260321004207` mas nunca foi usada em codigo (JSONB default '[]' intocado). Reusa o bucket privado `documento …"
    ],
    "deps": [
+    "@sentry/react",
     "@supabase/supabase-js",
     "@tanstack/query-sync-storage-persister",
     "@tanstack/react-query",
@@ -53488,6 +53848,7 @@
    "imports_modules": [
     "src/hooks",
     "src/integrations",
+    "src/pages",
     "src/routes",
     "src/types"
    ],
@@ -53534,6 +53895,9 @@
     "src/lib/safeTruncate.ts",
     "src/lib/secureStorage.ts",
     "src/lib/security.ts",
+    "src/lib/sentry.ts",
+    "src/lib/sentryPrivacidade.ts",
+    "src/lib/solicitacoesHelpers.ts",
     "src/lib/sourcingAnalytics.ts",
     "src/lib/sourcingPipeline.ts",
     "src/lib/statusTransitionsBanco.ts",
@@ -53568,16 +53932,13 @@
     "src/lib/__tests__/invokeEdge.test.ts",
     "src/lib/__tests__/janelaAnalitica.test.ts",
     "src/lib/__tests__/kanbanSla.test.ts",
-    "src/lib/__tests__/kpisPagamentosExigePapel.test.ts",
-    "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
-    "src/lib/__tests__/kraljic.test.ts",
-    "src/lib/__tests__/logger.fuzz.test.ts"
+    "src/lib/__tests__/kpisPagamentosExigePapel.test.ts"
    ]
   },
   {
    "module": "src/pages",
-   "files": 353,
-   "lines": 70052,
+   "files": 355,
+   "lines": 69927,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -54029,7 +54390,7 @@
   {
    "module": "supabase/functions",
    "files": 232,
-   "lines": 41068,
+   "lines": 41101,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -54225,8 +54586,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 582,
-   "lines": 77349,
+   "files": 583,
+   "lines": 77389,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -54333,8 +54694,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 136,
-   "lines": 9981,
+   "files": 137,
+   "lines": 9986,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57614,6 +57975,7 @@
     "src/components/ui/error-boundary.tsx",
     "src/features/layout/components/ModuleErrorBoundary.tsx",
     "src/hooks/useRenderProfiler.ts",
+    "src/lib/sentry.ts",
     "src/pages/dev/XbzNetworkPanelHarness.tsx",
     "src/routes/AppRoutes.tsx"
    ],
@@ -57633,6 +57995,9 @@
    ],
    "FIXTURE_GRAPH_EXIT": [
     "scripts/automation.unit.mjs"
+   ],
+   "FOLLOW_UP_EMAIL_FROM": [
+    "supabase/functions/check-cotacao-followup/index.ts"
    ],
    "FUZZ_SEED": [
     "src/lib/__tests__/fuzzSeed.ts",
@@ -57703,7 +58068,8 @@
     "scripts/maintenance/maintenance.unit.mjs"
    ],
    "MODE": [
-    "scripts/ai-context/gerar.unit.mjs"
+    "scripts/ai-context/gerar.unit.mjs",
+    "src/lib/sentry.ts"
    ],
    "NODE_ENV": [
     "scripts/ai-context/cenarios.mjs",
@@ -57729,6 +58095,7 @@
    ],
    "PROD": [
     "src/lib/logger.ts",
+    "src/lib/sentry.ts",
     "src/main.tsx"
    ],
    "PROMO_CHAMPIONS_WEBHOOK_SECRET": [
@@ -58065,6 +58432,9 @@
    ],
    "VITE_FEATURE_X": [
     "scripts/ai-context/cenarios.mjs"
+   ],
+   "VITE_SENTRY_DSN": [
+    "src/lib/sentry.ts"
    ],
    "VITE_SUPABASE_ANON_KEY": [
     "src/tests/integration/supabase-db.test.ts"
@@ -58873,6 +59243,8 @@
   ],
   "tables_only_in_schema": [
    "_fx",
+   "acesso_auditoria",
+   "acesso_delegacao",
    "acesso_papeis",
    "aliquotas_tributarias",
    "approval_hierarchy",
@@ -58883,6 +59255,8 @@
    "audit_logs_202609",
    "audit_logs_ancora",
    "audit_logs_legacy_20260712",
+   "chave_mestra_alvo",
+   "chave_mestra_registro",
    "checkpoint_snapshots",
    "contratos_produzidos",
    "cron_watchdog_seen",
@@ -64899,6 +65273,10 @@
     "text": "decidiu. Decisão de alçada vai item por item pela mesma regra das outras"
    },
    {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "text": "passa pelo MESMO mapa de transicao da acao individual e o que nao pode mudar"
+   },
+   {
     "file": "src/features/sourcing/questionario.ts",
     "text": "* Este módulo tem a regra; a tela e o hook ficam ao lado."
    },
@@ -65327,6 +65705,50 @@
     "text": "Handles sanitization, security validation and audit logging."
    },
    {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "(organização `promobrindes`, dados na Europa). Regra da casa: nenhuma"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "* Limite conhecido: a máscara reconhece FORMATO (e-mail, CPF, telefone, token,"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "não é reconhecido — por isso mensagem de erro não deve carregar nome."
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "sistemas e não tem limite de taxa por projeto (isso é do plano Business)."
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "* - O MESMO erro sai no máximo `tetoRepeticao` vezes enquanto a aba estiver"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "- Erros DIFERENTES saem no máximo `tetoTotal` vezes por janela; a janela zera"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "text": "Limite de assinaturas lembradas; acima disso a aba para de enviar. */"
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "text": "exporta o proprio hook que usa a regra de transicao daqui, e isso fechava um"
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "text": "sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em"
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "text": "Posicao no eixo Y (urgencia pelo prazo), em %. */"
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "text": "dias ou mais no rodape). Item sem prazo fica numa faixa neutra, no meio."
+   },
+   {
     "file": "src/lib/sourcingPipeline.ts",
     "text": "validação dos formulários. `savings_tracker.actual_saving` é coluna GERADA"
    },
@@ -65635,6 +66057,10 @@
     "text": "Reimportar o mesmo PDF nao pode duplicar a nota nem rebaixar um documento"
    },
    {
+    "file": "src/pages/documentos/chaveNfe.ts",
+    "text": "Motivo pelo qual a chave nao pode ser manifestada como NF-e, ou null se puder. */"
+   },
+   {
     "file": "src/pages/documentos/conciliacaoFiscal.ts",
     "text": "* Regra de conciliacao de NF-e com pedido."
    },
@@ -65905,18 +66331,6 @@
    {
     "file": "src/pages/solicitacoes/origemDaSolicitacao.ts",
     "text": "Mesma regra, versao curta para etiqueta. */"
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "text": "sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em"
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "text": "Posicao no eixo Y (urgencia pelo prazo), em %. */"
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "text": "dias ou mais no rodape). Item sem prazo fica numa faixa neutra, no meio."
    },
    {
     "file": "src/pages/sourcing/AuctionRoom.tsx",
@@ -74837,6 +75251,61 @@
     "rule": "PK; default gen_random_uuid()"
    },
    {
+    "table": "acesso_auditoria",
+    "column": "acao",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "acesso_auditoria",
+    "column": "criado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "acesso_auditoria",
+    "column": "entidade",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "acesso_auditoria",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "acesso_delegacao",
+    "column": "criado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "acesso_delegacao",
+    "column": "de_colaborador",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "acesso_delegacao",
+    "column": "fim",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "acesso_delegacao",
+    "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "acesso_delegacao",
+    "column": "inicio",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "acesso_delegacao",
+    "column": "papeis",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "acesso_delegacao",
+    "column": "para_colaborador",
+    "rule": "obrigatório"
+   },
+   {
     "table": "blocked_countries",
     "column": "blocked_at",
     "rule": "obrigatório"
@@ -74859,6 +75328,51 @@
    {
     "table": "blocked_countries",
     "column": "is_active",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "chave_mestra_alvo",
+    "column": "criado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "chave_mestra_alvo",
+    "column": "entidade",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "chave_mestra_alvo",
+    "column": "tabela",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "chave_mestra_registro",
+    "column": "coluna",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "chave_mestra_registro",
+    "column": "comentario",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "chave_mestra_registro",
+    "column": "criado_em",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "chave_mestra_registro",
+    "column": "dono",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "chave_mestra_registro",
+    "column": "entidade",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "chave_mestra_registro",
+    "column": "tipo",
     "rule": "obrigatório"
    },
    {
@@ -75509,6 +76023,51 @@
     "value": "1"
    },
    {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "PROFUNDIDADE_MAXIMA",
+    "value": "6"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "TETO_EVENTOS_POR_JANELA",
+    "value": "20"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "TETO_REPETICAO_POR_ABA",
+    "value": "2"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "JANELA_DO_TETO_MS",
+    "value": "60 * 60 * 1000"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "MAXIMO_DE_ASSINATURAS",
+    "value": "500"
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "name": "SEM_GESTOR",
+    "value": "'Sem gestor'"
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "name": "GESTOR_SEM_NOME",
+    "value": "'Gestor nao identificado'"
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "name": "DIAS_DE_FOLGA_TOTAL",
+    "value": "90"
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "name": "URGENCIA_SEM_PRAZO",
+    "value": "0.35"
+   },
+   {
     "file": "src/lib/sourcingAnalytics.ts",
     "name": "DAY_MS",
     "value": "86_400_000"
@@ -75984,26 +76543,6 @@
     "value": "'Manual'"
    },
    {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "name": "SEM_GESTOR",
-    "value": "'Sem gestor'"
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "name": "GESTOR_SEM_NOME",
-    "value": "'Gestor nao identificado'"
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "name": "DIAS_DE_FOLGA_TOTAL",
-    "value": "90"
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "name": "URGENCIA_SEM_PRAZO",
-    "value": "0.35"
-   },
-   {
     "file": "src/stores/undoStore.ts",
     "name": "DEFAULT_TTL_MS",
     "value": "5 * 60_000"
@@ -76262,6 +76801,11 @@
     "file": "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
     "name": "FOLLOW_UP_DEDUPE_HOURS",
     "value": "24"
+   },
+   {
+    "file": "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
+    "name": "FOLLOW_UP_EMAIL_FROM_DEFAULT",
+    "value": "\"Promo Supply <nao-responda@promobrindes.com.br>\""
    },
    {
     "file": "supabase/functions/check-expiry-alerts/contractExpiry.ts",
@@ -80448,6 +80992,18 @@
     "kind": "escreve"
    },
    {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "field": "tipo",
+    "value": "material",
+    "kind": "compara"
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "field": "tipo",
+    "value": "servico",
+    "kind": "compara"
+   },
+   {
     "file": "src/lib/sourcingAnalytics.ts",
     "field": "status",
     "value": "Otimizado",
@@ -82588,18 +83144,6 @@
     "field": "status",
     "value": "ativo",
     "kind": "filtra"
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "field": "tipo",
-    "value": "material",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "field": "tipo",
-    "value": "servico",
-    "kind": "compara"
    },
    {
     "file": "src/pages/sourcing/AuctionRoom.tsx",
@@ -85178,6 +85722,12 @@
     "body": "/* Em centavos inteiros: 1000.01 * 50% vira 500.01, como o numeric do banco. */ const totalCentavos = Math.round(valorTotal * 100); let acumulado = 0; return parcelas.map((p, i) => { const centavos = i === parcelas.length - 1 ? totalCentavos - acumulado : Math.round((totalCentavos * p.percentual) / 100); acumulado += centavos; return centavos / 100; });"
    },
    {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "name": "mascararValor",
+    "params": "valor: unknown, profundidade = 0",
+    "body": "if (typeof valor === \"string\") return mascararTexto(valor); if (valor === null || typeof valor !== \"object\") return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return \"[cortado]\"; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { saida[chave] = CHAVE_DE_SEGREDO.test(chave) ? \"[oculto]\" : mascararValor(item, profundidade + 1); } …"
+   },
+   {
     "file": "src/lib/sourcingAnalytics.ts",
     "name": "precoUnitario",
     "params": "r: SourcingRecordLike",
@@ -85988,6 +86538,10 @@
    {
     "file": "src/lib/routePrefetch.ts",
     "line": "}, { timeout: 2000 } as never);"
+   },
+   {
+    "file": "src/lib/sentryPrivacidade.ts",
+    "line": "export const JANELA_DO_TETO_MS = 60 * 60 * 1000;"
    },
    {
     "file": "src/pages/admin/HealthDashboard.tsx",
@@ -87504,6 +88058,22 @@
     "line": "// Em centavos inteiros: 1000.01 * 50% vira 500.01, como o numeric do banco."
    },
    {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "line": "* sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em"
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "line": "* vidro/porcelana, +2% no resto, arredondado para cima (MANUAL P21/P22)."
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "line": "/** Janela de urgencia: ate 90 dias de folga cai de 100% para 0% do eixo. */"
+   },
+   {
+    "file": "src/lib/solicitacoesHelpers.ts",
+    "line": "// A quantidade a comprar vem calculada do banco (trigger), com a sobra de +3%"
+   },
+   {
     "file": "src/lib/sourcingAnalytics.ts",
     "line": "const indice = Math.max(0, Math.min(100, pontualidade * 0.45 + qualidade * 0.45 + (100 - devolucao) * 0.1));"
    },
@@ -87546,22 +88116,6 @@
    {
     "file": "src/pages/solicitacoes/Solicitacoes.tsx",
     "line": "// ao SQL com `gte/lte` apagaria 97% da lista."
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "line": "* sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em"
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "line": "* vidro/porcelana, +2% no resto, arredondado para cima (MANUAL P21/P22)."
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "line": "/** Janela de urgencia: ate 90 dias de folga cai de 100% para 0% do eixo. */"
-   },
-   {
-    "file": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-    "line": "// A quantidade a comprar vem calculada do banco (trigger), com a sobra de +3%"
    },
    {
     "file": "supabase/functions/_shared/retry.ts",
@@ -88894,6 +89448,14 @@
     "name": "calcula o potencial de economia pela meta interna e pela economia atual"
    },
    {
+    "file": "src/components/compras/__tests__/detalhesSeloIa.test.tsx",
+    "name": "DetailsModal - selo de IA"
+   },
+   {
+    "file": "src/components/compras/__tests__/detalhesSeloIa.test.tsx",
+    "name": "nao afirma IA ativa no rodape da aprovacao: nenhuma decisao automatica acontece ali"
+   },
+   {
     "file": "src/components/compras/__tests__/dialogDescricaoOrfa.test.ts",
     "name": "aria-describedby=dialog-desc aponta para um elemento real"
    },
@@ -89956,6 +90518,22 @@
    {
     "file": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
     "name": "chama o handler real de rejeicao"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+    "name": "SolicitacaoCard - gesto nao decide com fluxo aberto (E053)"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+    "name": "esconde Aprovar e Rejeitar quando ha fluxo em andamento"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+    "name": "esconde Aprovar quando a leitura do fluxo falhou (pode haver fluxo aberto)"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
+    "name": "mantem o gesto quando o fluxo ja"
    },
    {
     "file": "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx",
@@ -101054,6 +101632,210 @@
     "name": "removes script tags and javascript: links"
    },
    {
+    "file": "src/lib/__tests__/sentry.test.ts",
+    "name": "initSentry"
+   },
+   {
+    "file": "src/lib/__tests__/sentry.test.ts",
+    "name": "sem VITE_SENTRY_DSN não inicializa nada"
+   },
+   {
+    "file": "src/lib/__tests__/sentry.test.ts",
+    "name": "em producao liga sem gravacao de tela, sem desempenho e sem query string"
+   },
+   {
+    "file": "src/lib/__tests__/sentry.test.ts",
+    "name": "captureException"
+   },
+   {
+    "file": "src/lib/__tests__/sentry.test.ts",
+    "name": "em producao envia o erro ao Sentry"
+   },
+   {
+    "file": "src/lib/__tests__/sentry.test.ts",
+    "name": "em dev só escreve no console"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "mascararTexto"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "troca e-mail, CPF, telefone e token por marcadores"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "bateria de cenários: dado de pessoa nunca passa"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "600 CPFs em 3 formatos e 4 frases"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "telefones de todos os DDDs em 7 formatos"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "120 e-mails com nomes, pontos, sinais e domínios variados"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "vários dados na mesma frase"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "bateria de cenários: texto técnico fica intacto"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "${intactos.length} frases sem dado de pessoa não mudam"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "mascararValor"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "percorre objetos e listas"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "corta o que está fundo demais em vez de deixar sair sem máscara"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "não entra em laço com referência circular"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "semQueryString"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "tira o filtro da chamada ao banco, onde vai nome de pessoa"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "limparSpan"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "tira a query do nome e dos atributos de endereço e descarta os de query"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "criarTetoPorSessao"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "laço de erro: 1.000 vezes o mesmo erro, saem 2"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "tempestade de erros diferentes: 1.000 na mesma hora, saem 20"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "rótulo de tela na trilha e no span"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "tira o texto do atributo e mantém o caminho do elemento"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "span de interação sai sem o nome"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "usuário no span"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "só o id sai"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "limparTrilha"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "descarta o console"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "tira o filtro das chamadas e da navegação"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "limparEvento"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "nada de pessoa sai em nenhum campo do evento"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "assinatura usa o erro, ou a mensagem quando não há exceção"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "linha do banco e objeto lançado"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "esconde a linha que o Postgres copia no erro"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "do objeto copiado pelo SDK só saem código e mensagem"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "segunda passada"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "(2)(3) span e clique sem rótulo e sem dado do usuário"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "(4) objeto lançado: só code e message"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "(5) linha do banco e nome de arquivo"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "(6) sem Referer e sem query string"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "(6) query não codificada, com espaço, sai inteira"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "(7) token e senha escondidos em extra e contexts"
+   },
+   {
+    "file": "src/lib/__tests__/sentryPrivacidade.test.ts",
+    "name": "(8) o teto vale para captureMessage"
+   },
+   {
     "file": "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
     "name": "preco unitario ignora pedido sem itens detalhados"
    },
@@ -106094,6 +106876,18 @@
     "name": "all resolucao keys use snake_case (no spaces)"
    },
    {
+    "file": "src/pages/documentos/__tests__/chaveNfe.test.ts",
+    "name": "motivoChaveNaoManifestavel"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/chaveNfe.test.ts",
+    "name": "aceita NF-e (modelo 55) com digito verificador correto"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/chaveNfe.test.ts",
+    "name": "recusa %s"
+   },
+   {
     "file": "src/pages/documentos/__tests__/conciliacaoFiscal.test.ts",
     "name": "conciliacao de NF-e com pedido"
    },
@@ -109116,6 +109910,38 @@
    {
     "file": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
     "name": "espaco em volta do valor nao vai para a tela"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
+    "name": "transicaoDeSolicitacaoPermitida (E051)"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
+    "name": "permite cotar uma pendente e concluir uma em andamento"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
+    "name": "recusa concluir sem passar por aprovacao"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
+    "name": "recusa reabrir cancelada, concluida ou rejeitada"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
+    "name": "separarLotePorTransicao (E051)"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
+    "name": "separa so as linhas que podem ir para o alvo e conta as recusadas"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
+    "name": "lote inteiro recusado devolve nenhum aceito"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
+    "name": "linha que ja esta no status alvo nao e recusada"
    },
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
@@ -124918,7 +125744,7 @@
      "sessoes"
     ]
    },
-   "admin_fila_eventos_reenfileirar": {
+   "acesso_auditar": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -124940,7 +125766,29 @@
     "raises": [],
     "tables": []
    },
-   "admin_fila_eventos_saude": {
+   "acesso_chefe_id": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "acesso_meu_colaborador_id": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "acesso_meus_papeis": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -124952,6 +125800,61 @@
     "tables": []
    },
    "Returns": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "acesso_minha_conta_id": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "acesso_pode": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "acesso_tem_papel": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_fila_eventos_reenfileirar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_fila_eventos_saude": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -125007,6 +125910,28 @@
     "tables": []
    },
    "audit_rls_policies": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "chaves_mestras_aplicar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "chaves_sem_dono": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -126357,6 +127282,10 @@
     "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
    },
    "prazo_aceite_por_fornecedor": {
+    "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
+    "src": "src/integrations/supabase/types.ts"
+   },
+   "vw_chaves_sem_dono": {
     "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
     "src": "src/integrations/supabase/types.ts"
    }
@@ -128773,6 +129702,14 @@
      "nacional": [
       "compara:src/hooks/useFornecedores.ts"
      ],
+     "material": [
+      "compara:src/lib/solicitacoesHelpers.ts",
+      "escreve:supabase/functions/punchout-receive/solicitation.ts",
+      "escreve:supabase/functions/receive-os-sync/mapping.ts"
+     ],
+     "servico": [
+      "compara:src/lib/solicitacoesHelpers.ts"
+     ],
      "produto": [
       "escreve:src/pages/acompanhamento/Acompanhamento.tsx",
       "escreve:src/pages/gerar-ordem/GerarOrdem.tsx"
@@ -128817,14 +129754,6 @@
      ],
      "tecnica_preco": [
       "compara:src/pages/licitacoes/licitacaoScore.ts"
-     ],
-     "material": [
-      "compara:src/pages/solicitacoes/solicitacoesHelpers.ts",
-      "escreve:supabase/functions/punchout-receive/solicitation.ts",
-      "escreve:supabase/functions/receive-os-sync/mapping.ts"
-     ],
-     "servico": [
-      "compara:src/pages/solicitacoes/solicitacoesHelpers.ts"
      ],
      "tipo_invalido": [
       "escreve:supabase/functions/_shared/promo-tarefas/eventos.ts"
@@ -129120,6 +130049,7 @@
    "role"
   ],
   "policy_fns": [
+   "acesso_meu_colaborador_id",
    "current_tenant_id",
    "email",
    "foldername",
@@ -129158,6 +130088,20 @@
     "DELETE": [
      "public: has_role(auth.uid(), 'admin'::app_role)"
     ]
+   },
+   "acesso_auditoria": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "acesso_delegacao": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "acesso_papeis": {
     "rls": "enabled",
@@ -129553,6 +130497,20 @@
      "authenticated: public.tenant_in_my_group(tenant_id)",
      "authenticated: organization_id = public.get_my_organization()"
     ]
+   },
+   "chave_mestra_alvo": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "chave_mestra_registro": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "checkpoint_snapshots": {
     "rls": "enabled",
@@ -144534,6 +145492,7 @@
    "vinculo_usuario_tenant",
    "delegacoes",
    "travas",
+   "acesso_auditoria",
    "fornecedor_homologacao",
    "fornecedor_homologacao_checklist",
    "workflow_dlq"
@@ -145269,7 +146228,19 @@
    "etapas": [],
    "travas": [],
    "mistas": [],
+   "acesso_auditoria": [
+    "criado_em"
+   ],
+   "acesso_delegacao": [
+    "criado_em"
+   ],
    "blocked_countries": [],
+   "chave_mestra_alvo": [
+    "criado_em"
+   ],
+   "chave_mestra_registro": [
+    "criado_em"
+   ],
    "edge_function_calls": [],
    "fornecedor_homologacao": [
     "created_at",
@@ -146950,6 +147921,13 @@
    },
    {
     "kind": "ddl dinâmico",
+    "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.pedidos add constraint %I %s', r.nome, r.regra);`",
+    "where": [
+     "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
     "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.tarefa_feriados drop constraint %I', v_pk);`",
     "where": [
      "supabase/promo-tarefas/promo_tarefas_modelo.sql"
@@ -147100,7 +148078,7 @@
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "199/218 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
+   "203/222 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -150503,7 +151481,7 @@
   },
   "src/main.tsx": {
    "path": "src/main.tsx",
-   "lines": 62,
+   "lines": 65,
    "env": [
     "PROD"
    ]
@@ -153302,7 +154280,7 @@
   },
   "src/components/compras/SolicitacaoCard.tsx": {
    "path": "src/components/compras/SolicitacaoCard.tsx",
-   "lines": 483,
+   "lines": 492,
    "exports": [
     "const SolicitacaoCard"
    ],
@@ -154387,6 +155365,15 @@
     "calcula o potencial de economia pela meta interna e pela economia atual"
    ]
   },
+  "src/components/compras/__tests__/detalhesSeloIa.test.tsx": {
+   "path": "src/components/compras/__tests__/detalhesSeloIa.test.tsx",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "DetailsModal - selo de IA",
+    "nao afirma IA ativa no rodape da aprovacao: nenhuma decisao automatica acontece ali"
+   ]
+  },
   "src/components/compras/__tests__/dialogDescricaoOrfa.test.ts": {
    "path": "src/components/compras/__tests__/dialogDescricaoOrfa.test.ts",
    "lines": 27,
@@ -154987,13 +155974,23 @@
   },
   "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx": {
    "path": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
-   "lines": 70,
+   "lines": 110,
    "is_test": true,
+   "transition_maps": [
+    {
+     "name": "fluxoAberto",
+     "body": "workflowId: \"WF-1\", status: \"em_andamento\", etapaAtual: 1, totalEtapas: 2, etapas: [],"
+    }
+   ],
    "tests": [
     "SolicitacaoCard - acoes do swipe (QA J1-29)",
     "nao oferece Aprovar, Rejeitar ou Arquivar quando nao ha handler que grave",
     "chama o handler real de aprovacao, sem confirmar nada por conta propria",
-    "chama o handler real de rejeicao"
+    "chama o handler real de rejeicao",
+    "SolicitacaoCard - gesto nao decide com fluxo aberto (E053)",
+    "esconde Aprovar e Rejeitar quando ha fluxo em andamento",
+    "esconde Aprovar quando a leitura do fluxo falhou (pode haver fluxo aberto)",
+    "mantem o gesto quando o fluxo ja"
    ]
   },
   "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx": {
@@ -156175,7 +157172,7 @@
   },
   "src/components/compras/pending-approvals/ApprovalModals.tsx": {
    "path": "src/components/compras/pending-approvals/ApprovalModals.tsx",
-   "lines": 195,
+   "lines": 190,
    "exports": [
     "const RejectModal",
     "const DetailsModal"
@@ -156881,7 +157878,7 @@
   },
   "src/components/feedback/GlobalErrorBoundary.tsx": {
    "path": "src/components/feedback/GlobalErrorBoundary.tsx",
-   "lines": 79,
+   "lines": 81,
    "exports": [
     "const GlobalErrorBoundary"
    ],
@@ -161123,7 +162120,7 @@
   },
   "src/features/layout/components/ModuleErrorBoundary.tsx": {
    "path": "src/features/layout/components/ModuleErrorBoundary.tsx",
-   "lines": 204,
+   "lines": 206,
    "exports": [
     "function ModuleErrorFallback",
     "function ModuleErrorBoundary",
@@ -162398,7 +163395,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 635,
+   "lines": 657,
    "exports": [
     "type CostCenter",
     "type GrupoProducao",
@@ -162446,7 +163443,7 @@
     },
     {
      "table": "solicitacoes",
-     "op": "select,update"
+     "op": "update"
     },
     {
      "table": "cost_centers",
@@ -162592,7 +163589,8 @@
     "'aprovada' (hoje por um limite fixo no banco); criar o workflow nesse caso deixa uma",
     "RLS filtra a linha em silêncio (0 linhas, sem erro) quando o usuário não pode alterá-la.",
     "registro de quem decidiu nem de qual valor foi autorizado. A regra mora em",
-    "decidiu. Decisão de alçada vai item por item pela mesma regra das outras"
+    "decidiu. Decisão de alçada vai item por item pela mesma regra das outras",
+    "passa pelo MESMO mapa de transicao da acao individual e o que nao pode mudar"
    ],
    "hooks": [
     "useSolicitacoes",
@@ -168934,7 +169932,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12566,
+   "lines": 12784,
    "exports": [
     "type Json",
     "type Database",
@@ -169946,6 +170944,144 @@
    ],
    "rule_comments": [
     "Handles sanitization, security validation and audit logging."
+   ]
+  },
+  "src/lib/sentry.ts": {
+   "path": "src/lib/sentry.ts",
+   "lines": 69,
+   "exports": [
+    "function initSentry",
+    "function captureException"
+   ],
+   "env": [
+    "DEV",
+    "MODE",
+    "PROD",
+    "VITE_SENTRY_DSN"
+   ],
+   "doc": "Monitoramento de erros das telas (Sentry online, dados na Europa). Decisão do dono em 25/12/2026: nenhuma informação de pessoa sai do sistema. Sem gravação de tela, sem rótulo de tela e sem query string no que é enviado — a última barreira é `lib/sentryPrivacidade`. Sem `VITE_SENTRY_DSN` nada é envi …"
+  },
+  "src/lib/sentryPrivacidade.ts": {
+   "path": "src/lib/sentryPrivacidade.ts",
+   "lines": 279,
+   "exports": [
+    "function mascararTexto",
+    "function mascararValor",
+    "function semQueryString",
+    "function semRotulos",
+    "function limparSpan",
+    "function limparTrilha",
+    "function limparEvento",
+    "function assinaturaDoEvento",
+    "const TETO_EVENTOS_POR_JANELA",
+    "const TETO_REPETICAO_POR_ABA",
+    "const JANELA_DO_TETO_MS",
+    "function criarTetoPorSessao"
+   ],
+   "params": [
+    {
+     "name": "PROFUNDIDADE_MAXIMA",
+     "value": "6"
+    },
+    {
+     "name": "TETO_EVENTOS_POR_JANELA",
+     "value": "20"
+    },
+    {
+     "name": "TETO_REPETICAO_POR_ABA",
+     "value": "2"
+    },
+    {
+     "name": "JANELA_DO_TETO_MS",
+     "value": "60 * 60 * 1000"
+    },
+    {
+     "name": "MAXIMO_DE_ASSINATURAS",
+     "value": "500"
+    }
+   ],
+   "rule_comments": [
+    "(organização `promobrindes`, dados na Europa). Regra da casa: nenhuma",
+    "* Limite conhecido: a máscara reconhece FORMATO (e-mail, CPF, telefone, token,",
+    "não é reconhecido — por isso mensagem de erro não deve carregar nome.",
+    "sistemas e não tem limite de taxa por projeto (isso é do plano Business).",
+    "* - O MESMO erro sai no máximo `tetoRepeticao` vezes enquanto a aba estiver",
+    "- Erros DIFERENTES saem no máximo `tetoTotal` vezes por janela; a janela zera",
+    "Limite de assinaturas lembradas; acima disso a aba para de enviar. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "mascararValor",
+     "params": "valor: unknown, profundidade = 0",
+     "body": "if (typeof valor === \"string\") return mascararTexto(valor); if (valor === null || typeof valor !== \"object\") return valor; if (profundidade >= PROFUNDIDADE_MAXIMA) return \"[cortado]\"; if (Array.isArray(valor)) return valor.map((item) => mascararValor(item, profundidade + 1)); const saida: Record<string, unknown> = {}; for (const [chave, item] of Object.entries(valor as Record<string, unknown>)) { saida[chave] = CHAVE_DE_SEGREDO.test(chave) ? \"[oculto]\" : mascararValor(item, profundidade + 1); } …"
+    }
+   ],
+   "temporal": [
+    "export const JANELA_DO_TETO_MS = 60 * 60 * 1000;"
+   ]
+  },
+  "src/lib/solicitacoesHelpers.ts": {
+   "path": "src/lib/solicitacoesHelpers.ts",
+   "lines": 312,
+   "exports": [
+    "const mapDbStatusToLegacy",
+    "const mapLegacyStatusToDb",
+    "const SEM_GESTOR",
+    "const GESTOR_SEM_NOME",
+    "const nomeDoGestor",
+    "const quantidadeAComprarNaTela",
+    "const tipoLegadoDoGrupo",
+    "const adaptToLegacyFormat",
+    "interface PontoMatriz",
+    "const posicoesDaMatriz",
+    "const statusConfig",
+    "const resolverEmpresaIds",
+    "function indicadoresDaLista",
+    "function transicaoDeSolicitacaoPermitida",
+    "function separarLotePorTransicao"
+   ],
+   "params": [
+    {
+     "name": "SEM_GESTOR",
+     "value": "'Sem gestor'"
+    },
+    {
+     "name": "GESTOR_SEM_NOME",
+     "value": "'Gestor nao identificado'"
+    },
+    {
+     "name": "DIAS_DE_FOLGA_TOTAL",
+     "value": "90"
+    },
+    {
+     "name": "URGENCIA_SEM_PRAZO",
+     "value": "0.35"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "material",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "servico",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "exporta o proprio hook que usa a regra de transicao daqui, e isso fechava um",
+    "sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em",
+    "Posicao no eixo Y (urgencia pelo prazo), em %. */",
+    "dias ou mais no rodape). Item sem prazo fica numa faixa neutra, no meio."
+   ],
+   "doc": "Tipo base com os joins da lista, sem importar o barril da feature: o barril exporta o proprio hook que usa a regra de transicao daqui, e isso fechava um ciclo `useSolicitacoes -> features/solicitacoes/index -> solicitacoesHelpers`.",
+   "percents": [
+    "* sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em",
+    "* vidro/porcelana, +2% no resto, arredondado para cima (MANUAL P21/P22).",
+    "/** Janela de urgencia: ate 90 dias de folga cai de 100% para 0% do eixo. */",
+    "// A quantidade a comprar vem calculada do banco (trigger), com a sobra de +3%"
    ]
   },
   "src/lib/sourcingAnalytics.ts": {
@@ -171485,6 +172621,71 @@
     "returns a string",
     "passes through safe HTML",
     "removes script tags and javascript: links"
+   ]
+  },
+  "src/lib/__tests__/sentry.test.ts": {
+   "path": "src/lib/__tests__/sentry.test.ts",
+   "lines": 97,
+   "is_test": true,
+   "tests": [
+    "initSentry",
+    "sem VITE_SENTRY_DSN não inicializa nada",
+    "em producao liga sem gravacao de tela, sem desempenho e sem query string",
+    "captureException",
+    "em producao envia o erro ao Sentry",
+    "em dev só escreve no console"
+   ]
+  },
+  "src/lib/__tests__/sentryPrivacidade.test.ts": {
+   "path": "src/lib/__tests__/sentryPrivacidade.test.ts",
+   "lines": 436,
+   "is_test": true,
+   "tests": [
+    "mascararTexto",
+    "troca e-mail, CPF, telefone e token por marcadores",
+    "esconde o valor da chave em erro do Postgres, qualquer que seja a coluna",
+    "bateria de cenários: dado de pessoa nunca passa",
+    "600 CPFs em 3 formatos e 4 frases",
+    "telefones de todos os DDDs em 7 formatos",
+    "120 e-mails com nomes, pontos, sinais e domínios variados",
+    "vários dados na mesma frase",
+    "bateria de cenários: texto técnico fica intacto",
+    "${intactos.length} frases sem dado de pessoa não mudam",
+    "mascararValor",
+    "percorre objetos e listas",
+    "corta o que está fundo demais em vez de deixar sair sem máscara",
+    "não entra em laço com referência circular",
+    "semQueryString",
+    "tira o filtro da chamada ao banco, onde vai nome de pessoa",
+    "limparSpan",
+    "tira a query do nome e dos atributos de endereço e descarta os de query",
+    "criarTetoPorSessao",
+    "laço de erro: 1.000 vezes o mesmo erro, saem 2",
+    "tempestade de erros diferentes: 1.000 na mesma hora, saem 20",
+    "aba aberta o dia inteiro: a janela zera e erro novo volta a sair, erro repetido não",
+    "pior caso de um dia: 24 horas de erros sempre diferentes ficam em 480",
+    "rótulo de tela na trilha e no span",
+    "tira o texto do atributo e mantém o caminho do elemento",
+    "span de interação sai sem o nome",
+    "usuário no span",
+    "só o id sai",
+    "limparTrilha",
+    "descarta o console",
+    "tira o filtro das chamadas e da navegação",
+    "limparEvento",
+    "nada de pessoa sai em nenhum campo do evento",
+    "assinatura usa o erro, ou a mensagem quando não há exceção",
+    "linha do banco e objeto lançado",
+    "esconde a linha que o Postgres copia no erro",
+    "do objeto copiado pelo SDK só saem código e mensagem",
+    "segunda passada",
+    "(2)(3) span e clique sem rótulo e sem dado do usuário",
+    "(4) objeto lançado: só code e message",
+    "(5) linha do banco e nome de arquivo",
+    "(6) sem Referer e sem query string",
+    "(6) query não codificada, com espaço, sai inteira",
+    "(7) token e senha escondidos em extra e contexts",
+    "(8) o teto vale para captureMessage"
    ]
   },
   "src/lib/__tests__/sourcingAnalytics.semItens.test.ts": {
@@ -178096,7 +179297,7 @@
   },
   "src/pages/documentos/DocumentosFiscais.tsx": {
    "path": "src/pages/documentos/DocumentosFiscais.tsx",
-   "lines": 580,
+   "lines": 587,
    "exports": [
     "default DocumentosFiscais"
    ],
@@ -178351,6 +179552,17 @@
     "staleTime: 30 * 60 * 1000,"
    ]
   },
+  "src/pages/documentos/chaveNfe.ts": {
+   "path": "src/pages/documentos/chaveNfe.ts",
+   "lines": 23,
+   "exports": [
+    "function motivoChaveNaoManifestavel"
+   ],
+   "rule_comments": [
+    "Motivo pelo qual a chave nao pode ser manifestada como NF-e, ou null se puder. */"
+   ],
+   "doc": "Layout da chave: cUF(2) AAMM(4) CNPJ(14) modelo(2) serie(3) numero(9) tpEmis(1) cNF(8) DV(1)."
+  },
   "src/pages/documentos/conciliacaoFiscal.ts": {
    "path": "src/pages/documentos/conciliacaoFiscal.ts",
    "lines": 131,
@@ -178564,6 +179776,16 @@
     "const brasilia = new Date(agora.getTime() - 3 * 60 * 60 * 1000);"
    ]
   },
+  "src/pages/documentos/__tests__/chaveNfe.test.ts": {
+   "path": "src/pages/documentos/__tests__/chaveNfe.test.ts",
+   "lines": 19,
+   "is_test": true,
+   "tests": [
+    "motivoChaveNaoManifestavel",
+    "aceita NF-e (modelo 55) com digito verificador correto",
+    "recusa %s"
+   ]
+  },
   "src/pages/documentos/__tests__/conciliacaoFiscal.test.ts": {
    "path": "src/pages/documentos/__tests__/conciliacaoFiscal.test.ts",
    "lines": 98,
@@ -178647,7 +179869,7 @@
   },
   "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx": {
    "path": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
-   "lines": 186,
+   "lines": 197,
    "is_test": true,
    "tests": [
     "DocumentosFiscais - manifestacao do destinatario (fiscal-orchestrator)",
@@ -182359,7 +183581,7 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 685,
+   "lines": 690,
    "exports": [
     "default Solicitacoes"
    ],
@@ -182402,66 +183624,6 @@
     "Mesma regra, versao curta para etiqueta. */"
    ]
   },
-  "src/pages/solicitacoes/solicitacoesHelpers.ts": {
-   "path": "src/pages/solicitacoes/solicitacoesHelpers.ts",
-   "lines": 262,
-   "exports": [
-    "const mapDbStatusToLegacy",
-    "const mapLegacyStatusToDb",
-    "const SEM_GESTOR",
-    "const GESTOR_SEM_NOME",
-    "const nomeDoGestor",
-    "const quantidadeAComprarNaTela",
-    "const tipoLegadoDoGrupo",
-    "const adaptToLegacyFormat",
-    "interface PontoMatriz",
-    "const posicoesDaMatriz",
-    "const statusConfig",
-    "const resolverEmpresaIds",
-    "function indicadoresDaLista"
-   ],
-   "params": [
-    {
-     "name": "SEM_GESTOR",
-     "value": "'Sem gestor'"
-    },
-    {
-     "name": "GESTOR_SEM_NOME",
-     "value": "'Gestor nao identificado'"
-    },
-    {
-     "name": "DIAS_DE_FOLGA_TOTAL",
-     "value": "90"
-    },
-    {
-     "name": "URGENCIA_SEM_PRAZO",
-     "value": "0.35"
-    }
-   ],
-   "status_values": [
-    {
-     "field": "tipo",
-     "value": "material",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "servico",
-     "kind": "compara"
-    }
-   ],
-   "rule_comments": [
-    "sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em",
-    "Posicao no eixo Y (urgencia pelo prazo), em %. */",
-    "dias ou mais no rodape). Item sem prazo fica numa faixa neutra, no meio."
-   ],
-   "percents": [
-    "* sem as colunas novas. Mesma regra de `public.quantidade_a_comprar`: +3% em",
-    "* vidro/porcelana, +2% no resto, arredondado para cima (MANUAL P21/P22).",
-    "/** Janela de urgencia: ate 90 dias de folga cai de 100% para 0% do eixo. */",
-    "// A quantidade a comprar vem calculada do banco (trigger), com a sobra de +3%"
-   ]
-  },
   "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts": {
    "path": "src/pages/solicitacoes/__tests__/origemDaSolicitacao.test.ts",
    "lines": 72,
@@ -182479,9 +183641,29 @@
     "espaco em volta do valor nao vai para a tela"
    ]
   },
+  "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts": {
+   "path": "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
+   "lines": 62,
+   "is_test": true,
+   "rule_comments": [
+    "* E051: \"Aguardando Cotacao\" e \"Volume Estimado\" somavam apenas a pagina carregada,",
+    "pela mesma regra da acao individual. Este teste cobra a regra que o lote usa."
+   ],
+   "doc": "E051: \"Aguardando Cotacao\" e \"Volume Estimado\" somavam apenas a pagina carregada, e a acao em lote gravava qualquer status em qualquer linha -- dava para concluir uma solicitacao que nunca foi aprovada ou reabrir uma cancelada. A tela passou a ler o total do banco (get_solicitacoes_kpis) e o lote a …",
+   "tests": [
+    "transicaoDeSolicitacaoPermitida (E051)",
+    "permite cotar uma pendente e concluir uma em andamento",
+    "recusa concluir sem passar por aprovacao",
+    "recusa reabrir cancelada, concluida ou rejeitada",
+    "separarLotePorTransicao (E051)",
+    "separa so as linhas que podem ir para o alvo e conta as recusadas",
+    "lote inteiro recusado devolve nenhum aceito",
+    "linha que ja esta no status alvo nao e recusada"
+   ]
+  },
   "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
-   "lines": 157,
+   "lines": 162,
    "is_test": true,
    "rule_comments": [
     "A conta de limite saiu do JSX para src/lib/paginacao.ts, onde e testada:"
@@ -182592,7 +183774,7 @@
   },
   "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
-   "lines": 207,
+   "lines": 212,
    "is_test": true,
    "tests": [
     "Solicitacoes - limpar filtros",
@@ -188563,7 +189745,7 @@
   },
   "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts": {
    "path": "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
-   "lines": 92,
+   "lines": 104,
    "exports": [
     "const FOLLOW_UP_AFTER_HOURS",
     "const FOLLOW_UP_DEDUPE_HOURS",
@@ -188574,6 +189756,8 @@
     "function dedupePattern",
     "interface FollowUpDecision",
     "function shouldSendFollowUp",
+    "const FOLLOW_UP_EMAIL_FROM_DEFAULT",
+    "function resolveRemetente",
     "function isStale"
    ],
    "params": [
@@ -188584,6 +189768,10 @@
     {
      "name": "FOLLOW_UP_DEDUPE_HOURS",
      "value": "24"
+    },
+    {
+     "name": "FOLLOW_UP_EMAIL_FROM_DEFAULT",
+     "value": "\"Promo Supply <nao-responda@promobrindes.com.br>\""
     }
    ],
    "calc_fns": [
@@ -188604,7 +189792,7 @@
   },
   "supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts": {
    "path": "supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts",
-   "lines": 81,
+   "lines": 101,
    "temporal": [
     "new Date(NOW.getTime() - (FOLLOW_UP_DEDUPE_HOURS + 1) * 60 * 60 * 1000).toISOString(),",
     "new Date(NOW.getTime() - 2 * 60 * 60 * 1000).toISOString(),"
@@ -188616,7 +189804,7 @@
   },
   "supabase/functions/check-cotacao-followup/index.ts": {
    "path": "supabase/functions/check-cotacao-followup/index.ts",
-   "lines": 209,
+   "lines": 210,
    "tables": [
     {
      "table": "cotacoes",
@@ -188663,6 +189851,7 @@
     ]
    },
    "env": [
+    "FOLLOW_UP_EMAIL_FROM",
     "RESEND_API_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -196830,6 +198019,10 @@
    "path": "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
    "lines": 70
   },
+  "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql": {
+   "path": "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql",
+   "lines": 40
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -197550,6 +198743,10 @@
    "path": "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
    "lines": 95
   },
+  "supabase/rollbacks/20270109120000_revert_pedidos_valores.sql": {
+   "path": "supabase/rollbacks/20270109120000_revert_pedidos_valores.sql",
+   "lines": 5
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -198032,10 +199229,149 @@
   }
  },
  "git": {
-  "sha": "886fbebc6f18292ce37d250e5354118a1d3d7d7a",
+  "sha": "b0b6c4d0787355999bf1d32281fe68e234a6e9e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "b0b6c4d",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(aprovacoes): remove o selo IA sem lastro do modal de detalhes (E055) (#1463)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
+     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/components/compras/__tests__/detalhesSeloIa.test.tsx",
+     "src/components/compras/pending-approvals/ApprovalModals.tsx"
+    ]
+   },
+   {
+    "sha": "916059b",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(db): impedir valor negativo em pedidos (#1468)",
+    "files": [
+     "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270109120000_revert_pedidos_valores.sql"
+    ]
+   },
+   {
+    "sha": "df1971a",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "chore(deps): remover o bun.lockb, redundante com o bun.lock (#1467)",
+    "files": [
+     "AGENTS.md",
+     "bun.lockb",
+     "docs/agentes/mapa-repo.md"
+    ]
+   },
+   {
+    "sha": "d0849c7",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "docs(ci): registrar os quatro checks obrigatorios da main (#1465)",
+    "files": [
+     "AGENTS.md",
+     "docs/agentes/deploy.md",
+     "docs/agentes/github-ci.md"
+    ]
+   },
+   {
+    "sha": "f7b6801",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "ci(guards): conferir o ledger de migrations em toda PR (#1466)",
+    "files": [
+     ".github/workflows/guards.yml"
+    ]
+   },
+   {
+    "sha": "4fc1a06",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(documentos): não oferecer manifestação para chave que não é de NF-e válida (#1447)",
+    "files": [
+     "src/pages/documentos/DocumentosFiscais.tsx",
+     "src/pages/documentos/__tests__/chaveNfe.test.ts",
+     "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
+     "src/pages/documentos/chaveNfe.ts"
+    ]
+   },
+   {
+    "sha": "6d49287",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(observabilidade): erros das telas vao para o Sentry com mascara de dado pessoal (#1469)",
+    "files": [
+     ".env.example",
+     "bun.lock",
+     "index.html",
+     "package-lock.json",
+     "package.json",
+     "src/components/feedback/GlobalErrorBoundary.tsx",
+     "src/features/layout/components/ModuleErrorBoundary.tsx",
+     "src/lib/__tests__/sentry.test.ts",
+     "src/lib/__tests__/sentryPrivacidade.test.ts",
+     "src/lib/sentry.ts",
+     "src/lib/sentryPrivacidade.ts",
+     "src/main.tsx",
+     "vercel.json"
+    ]
+   },
+   {
+    "sha": "b0aaedd",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(cotacao): follow-up sai de dominio que existe (#1464)",
+    "files": [
+     "docs/agentes/servicos-externos.md",
+     "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
+     "supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts",
+     "supabase/functions/check-cotacao-followup/index.ts"
+    ]
+   },
+   {
+    "sha": "345416d",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(solicitacoes): indicadores do topo com total real e lote validado por transicao (E051) (#1440)",
+    "files": [
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/lib/solicitacoesHelpers.ts",
+     "src/pages/gerar-ordem/GerarOrdem.tsx",
+     "src/pages/solicitacoes/Solicitacoes.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
+     "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
+     "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
+     "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx"
+    ]
+   },
+   {
+    "sha": "12b6288",
+    "date": "2026-12-26",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1431)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
+   {
+    "sha": "3e6c8eb",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "feat(solicitacoes): cartao deixa de prometer decisao que o servidor recusa (E053) (#1460)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
+     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/components/compras/SolicitacaoCard.tsx",
+     "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx"
+    ]
+   },
    {
     "sha": "886fbeb",
     "date": "2026-12-26",
@@ -198298,150 +199634,19 @@
      "src/components/compras/RiskHeatMap.tsx",
      "src/components/compras/executive/KraljicMatrix.tsx"
     ]
-   },
-   {
-    "sha": "3d05912",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(compras): tira dado inventado de busca, OC, resumo em massa e auditoria do pedido (#1425)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/compras/BulkOperationsPreview.tsx",
-     "src/components/compras/BuscaAutomatica.tsx",
-     "src/components/compras/__tests__/buscaAutomaticaFornecedorReal.test.tsx",
-     "src/pages/gerar-ordem/GerarOrdem.tsx",
-     "src/pages/pedidos/PedidoDetailsDialog.tsx",
-     "src/services/auditService.ts"
-    ]
-   },
-   {
-    "sha": "18c1d5b",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(negociacao): remove dado inventado na IA, no benchmark e no grafico (#1422)",
-    "files": [
-     "src/components/compras/StrategicQuoteTable.tsx",
-     "src/pages/historico/HistoricoSourcingTab.tsx",
-     "src/pages/negociacao-ia/NegociacaoIA.tsx",
-     "src/pages/negociacao-ia/__tests__/negociacaoDadoReal.test.tsx",
-     "supabase/functions/ai-negotiation/index.ts"
-    ]
-   },
-   {
-    "sha": "f42a1ac",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(relatorio-negociacoes): tipar comprador legado em vez de as any (E032) (#1423)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/compras/BuyerDrilldownModal.tsx",
-     "src/pages/relatorio-negociacoes/RelatorioNegociacoes.tsx"
-    ]
-   },
-   {
-    "sha": "8398be1",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(edge): declara verify_jwt das 4 funcoes que estavam so na omissao (#1420)",
-    "files": [
-     "supabase/config.toml"
-    ]
-   },
-   {
-    "sha": "9e0c11a",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(sso): deriva enderecos do SAML e do SCIM do projeto Supabase ativo (#1419)",
-    "files": [
-     "src/pages/admin/SSOConfig.tsx"
-    ]
-   },
-   {
-    "sha": "0381c38",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(security): remove o HOC withPermission, que nenhuma tela usa (E024) (#1418)",
-    "files": [
-     "src/components/security/PermissionGate.tsx"
-    ]
-   },
-   {
-    "sha": "19f08a1",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(plano): abre a execucao do plano de 200 etapas com E001 a E004 (#1417)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/execucao/APROVACOES.md",
-     "docs/plano-execucao-2026-12-25/execucao/DECISOES.md",
-     "docs/plano-execucao-2026-12-25/execucao/E002.md",
-     "docs/plano-execucao-2026-12-25/execucao/E003.md",
-     "docs/plano-execucao-2026-12-25/execucao/E004.md",
-     "docs/plano-execucao-2026-12-25/execucao/E009.md",
-     "docs/plano-execucao-2026-12-25/execucao/E013.md",
-     "docs/plano-execucao-2026-12-25/execucao/E014.md",
-     "docs/plano-execucao-2026-12-25/execucao/E015.md",
-     "docs/plano-execucao-2026-12-25/execucao/E016.md",
-     "docs/plano-execucao-2026-12-25/execucao/E017.md",
-     "docs/plano-execucao-2026-12-25/execucao/E018.md",
-     "docs/plano-execucao-2026-12-25/execucao/E019.md",
-     "docs/plano-execucao-2026-12-25/execucao/E020.md",
-     "docs/plano-execucao-2026-12-25/execucao/E021.md",
-     "docs/plano-execucao-2026-12-25/execucao/E023.md",
-     "docs/plano-execucao-2026-12-25/execucao/README.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
-   },
-   {
-    "sha": "0b185ba",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): prova de que o Supply nao depende do Bitrix e veredito das 27 branches (#1416)",
-    "files": [
-     "docs/auditoria/VARREDURA_BRANCHES_VEREDITO_261225.md",
-     "docs/integracao/PROVA_SEM_BITRIX_2026-12-25.md"
-    ]
-   },
-   {
-    "sha": "c41f2f4",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "perf(db): indice para a listagem de fornecedores por organizacao (#1415)",
-    "files": [
-     "supabase/migrations/20270101100000_indice_listagem_fornecedores.sql",
-     "supabase/migrations/ledger.json"
-    ]
-   },
-   {
-    "sha": "acbd32d",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(auditoria): manifesto das tags passa a cobrir as 466 refs (#1414)",
-    "files": [
-     "docs/auditoria/MANIFESTO_TAGS_ARQUIVO_261225.txt"
-    ]
-   },
-   {
-    "sha": "e70c3b0",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(diag): resgata os 4 scripts de diagnostico que so existiam nas branches resgate (#1413)",
-    "files": [
-     "supabase/diagnostico/20261121153000_smoke_edges_negocio.sql",
-     "supabase/diagnostico/20261128209999_diag_migrations_aplicadas.sql",
-     "supabase/diagnostico/20261128210100_diag_funcoes_orcamento.sql",
-     "supabase/diagnostico/20261128220000_diag_orcamento_estado.sql",
-     "supabase/diagnostico/LEIA-ME.md",
-     "supabase/diagnostico/sonda_estado_banco.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    6
+    5
    ],
    [
-    "src/lib/kanbanSla.ts",
+    "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
+    3
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
     3
    ],
    [
@@ -198453,67 +199658,63 @@
     3
    ],
    [
+    "src/lib/kanbanSla.ts",
+    3
+   ],
+   [
+    "AGENTS.md",
+    2
+   ],
+   [
+    "src/pages/documentos/DocumentosFiscais.tsx",
+    2
+   ],
+   [
+    "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
+    2
+   ],
+   [
     "src/lib/__tests__/kanbanSla.prazo.test.ts",
     2
    ],
    [
-    "src/pages/pedidos/PedidoDetailsDialog.tsx",
-    2
-   ],
-   [
-    "supabase/tests/sql/e076_tarefas_compras.test.sql",
+    "src/components/compras/__tests__/detalhesSeloIa.test.tsx",
     1
    ],
    [
-    "supabase/functions/workflow-engine/fuzz.test.ts",
+    "src/components/compras/pending-approvals/ApprovalModals.tsx",
     1
    ],
    [
-    "src/i18n/__tests__/deteccao.test.ts",
+    "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql",
     1
    ],
    [
-    "src/i18n/config.ts",
+    "supabase/rollbacks/20270109120000_revert_pedidos_valores.sql",
     1
    ],
    [
-    "src/components/compras/CriticalAlertsBar.tsx",
+    "bun.lockb",
     1
    ],
    [
-    "src/components/compras/SLADistributionChart.tsx",
+    "docs/agentes/mapa-repo.md",
     1
    ],
    [
-    "src/lib/__tests__/diasAteData.test.ts",
+    "docs/agentes/deploy.md",
     1
    ],
    [
-    "src/lib/utils.ts",
+    "docs/agentes/github-ci.md",
     1
    ],
    [
-    "src/pages/auth/AuthBranding.tsx",
+    ".github/workflows/guards.yml",
     1
    ],
    [
-    "src/components/compras/SourcingHistoryConsole.tsx",
-    1
-   ],
-   [
-    "src/hooks/usePurchaseHistory.ts",
-    1
-   ],
-   [
-    "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
-    1
-   ],
-   [
-    "src/lib/sourcingAnalytics.ts",
-    1
-   ],
-   [
-    "src/pages/historico/HistoricoRegistrosTab.tsx",
+    "src/pages/documentos/__tests__/chaveNfe.test.ts",
     1
    ]
   ]

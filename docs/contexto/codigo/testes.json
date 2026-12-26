@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 728,
+ "total": 733,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 665
+  "unit": 670
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 518
+   "arquivos": 523
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -659,6 +659,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/components/compras/__tests__/detalhesSeloIa.test.tsx",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "src/components/compras/pending-approvals/ApprovalModals.tsx",
+    "src/components/compras/pending-approvals/pendingApprovalsData.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/components/compras/__tests__/dialogDescricaoOrfa.test.ts",
    "tipo": "unit",
    "linhas": 27,
@@ -1021,12 +1031,12 @@
   {
    "arquivo": "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx",
    "tipo": "unit",
-   "linhas": 70,
+   "linhas": 110,
    "testa": [
     "src/components/compras/SolicitacaoCard.tsx",
     "src/types/legacyTypes.ts"
    ],
-   "casos": 3
+   "casos": 6
   },
   {
    "arquivo": "src/components/compras/__tests__/solicitacaoCardTriagemValor.test.tsx",
@@ -3300,6 +3310,24 @@
    "casos": 19
   },
   {
+   "arquivo": "src/lib/__tests__/sentry.test.ts",
+   "tipo": "unit",
+   "linhas": 97,
+   "testa": [
+    "src/lib/sentry.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/lib/__tests__/sentryPrivacidade.test.ts",
+   "tipo": "unit",
+   "linhas": 436,
+   "testa": [
+    "src/lib/sentryPrivacidade.ts"
+   ],
+   "casos": 32
+  },
+  {
    "arquivo": "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
    "tipo": "unit",
    "linhas": 63,
@@ -4310,6 +4338,15 @@
    "casos": 19
   },
   {
+   "arquivo": "src/pages/documentos/__tests__/chaveNfe.test.ts",
+   "tipo": "unit",
+   "linhas": 19,
+   "testa": [
+    "src/pages/documentos/chaveNfe.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/documentos/__tests__/conciliacaoFiscal.test.ts",
    "tipo": "unit",
    "linhas": 98,
@@ -4360,11 +4397,11 @@
   {
    "arquivo": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
    "tipo": "unit",
-   "linhas": 186,
+   "linhas": 197,
    "testa": [
     "src/pages/documentos/DocumentosFiscais.tsx"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/pages/documentos/__tests__/persistenciaFiscal.test.ts",
@@ -4968,9 +5005,18 @@
    "casos": 9
   },
   {
+   "arquivo": "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
+   "tipo": "unit",
+   "linhas": 62,
+   "testa": [
+    "src/lib/solicitacoesHelpers.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
    "tipo": "unit",
-   "linhas": 157,
+   "linhas": 162,
    "testa": [
     "src/pages/solicitacoes/Solicitacoes.tsx"
    ],
@@ -4982,7 +5028,7 @@
    "linhas": 417,
    "testa": [
     "src/features/solicitacoes/index.ts",
-    "src/pages/solicitacoes/solicitacoesHelpers.ts"
+    "src/lib/solicitacoesHelpers.ts"
    ],
    "casos": 53
   },
@@ -4991,14 +5037,14 @@
    "tipo": "unit",
    "linhas": 77,
    "testa": [
-    "src/pages/solicitacoes/solicitacoesHelpers.ts"
+    "src/lib/solicitacoesHelpers.ts"
    ],
    "casos": 7
   },
   {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
    "tipo": "unit",
-   "linhas": 207,
+   "linhas": 212,
    "testa": [
     "src/components/compras/FiltrosAvancados.tsx",
     "src/pages/solicitacoes/Solicitacoes.tsx"
@@ -5685,11 +5731,11 @@
   {
    "arquivo": "supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts",
    "tipo": "unit",
-   "linhas": 81,
+   "linhas": 101,
    "testa": [
     "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts"
    ],
-   "casos": 11
+   "casos": 14
   },
   {
    "arquivo": "supabase/functions/check-expiry-alerts/contractExpiry_test.ts",
@@ -6358,9 +6404,9 @@
   "src/components/compras/executive/PriceVarianceAnalysis.tsx": 1,
   "src/components/compras/executive/executiveDashboardData.ts": 1,
   "src/components/compras/kpiSeries.ts": 1,
-  "src/components/compras/pending-approvals/ApprovalModals.tsx": 1,
+  "src/components/compras/pending-approvals/ApprovalModals.tsx": 2,
   "src/components/compras/pending-approvals/deadlineFallback.ts": 1,
-  "src/components/compras/pending-approvals/pendingApprovalsData.ts": 2,
+  "src/components/compras/pending-approvals/pendingApprovalsData.ts": 3,
   "src/components/compras/prazoAceiteFornecedor.ts": 1,
   "src/components/compras/price-comparator/priceComparatorHelpers.ts": 1,
   "src/components/compras/price-history/priceHistoryHelpers.ts": 1,
@@ -6526,6 +6572,9 @@
   "src/lib/safeTruncate.ts": 1,
   "src/lib/secureStorage.ts": 1,
   "src/lib/security.ts": 1,
+  "src/lib/sentry.ts": 1,
+  "src/lib/sentryPrivacidade.ts": 1,
+  "src/lib/solicitacoesHelpers.ts": 3,
   "src/lib/sourcingAnalytics.ts": 2,
   "src/lib/sourcingPipeline.ts": 1,
   "src/lib/statusTransitionsBanco.ts": 2,
@@ -6611,6 +6660,7 @@
   "src/pages/devolucoes/devolucoesData.ts": 1,
   "src/pages/documentos/DocumentosFiscais.tsx": 4,
   "src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx": 1,
+  "src/pages/documentos/chaveNfe.ts": 1,
   "src/pages/documentos/conciliacaoFiscal.ts": 1,
   "src/pages/documentos/leituraXmlFiscal.ts": 1,
   "src/pages/documentos/limiteArquivoFiscal.ts": 1,
@@ -6657,7 +6707,6 @@
   "src/pages/seguranca/Seguranca.tsx": 1,
   "src/pages/solicitacoes/Solicitacoes.tsx": 2,
   "src/pages/solicitacoes/origemDaSolicitacao.ts": 2,
-  "src/pages/solicitacoes/solicitacoesHelpers.ts": 2,
   "src/pages/sourcing/AuctionRoom.tsx": 1,
   "src/pages/sourcing/QuestionarioRFxTab.tsx": 1,
   "src/pages/sourcing/RFxCreate.tsx": 2,

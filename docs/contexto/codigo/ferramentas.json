@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1457)",
-   "SQL (800)",
+   "TypeScript (1465)",
+   "SQL (802)",
    "Markdown (160)",
    "JavaScript (88)",
    "Shell (29)",
@@ -85,7 +85,7 @@
    "test:watch": "vitest",
    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json"
   },
-  "dependencias": 69,
+  "dependencias": 70,
   "dev_dependencias": 37,
   "principais": {
    "@supabase/supabase-js": "^2.120.1",
@@ -371,6 +371,7 @@
     "scripts/ci/check-test-inventory.mjs",
     "scripts/ci/commit-msg-lint.mjs",
     "scripts/ci/gerar-matriz-edge-tabela.mjs",
+    "scripts/ci/ledger-drift.mjs",
     "scripts/ci/links-markdown.mjs",
     "scripts/ci/render-workflow-docs.mjs"
    ],
@@ -887,12 +888,14 @@
    "VITE_ENABLE_ANALYTICS",
    "VITE_ENABLE_DEBUG",
    "VITE_HELLO_URL",
+   "VITE_SENTRY_DSN",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "VITE_VAPID_PUBLIC_KEY",
    "VITE_ZAPP_URL"
   ],
   "usadas_no_front": [
+   "VITE_SENTRY_DSN",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL",
    "VITE_VAPID_PUBLIC_KEY"
@@ -905,6 +908,7 @@
    "DEEPSEEK_API_KEY",
    "EXTERNAL_DB_KEY",
    "EXTERNAL_DB_URL",
+   "FOLLOW_UP_EMAIL_FROM",
    "FUZZ_SEED",
    "GIFTS_SERVICE_KEY",
    "GIFTS_SUPABASE_URL",
@@ -1016,6 +1020,11 @@
     "versao": "^5.108.9"
    },
    {
+    "pacote": "@sentry/react",
+    "servico": "Sentry",
+    "versao": "^11.29.0"
+   },
+   {
     "pacote": "@supabase/supabase-js",
     "servico": "Supabase",
     "versao": "^2.120.1"
@@ -1100,7 +1109,8 @@
    "SCIM_BEARER_TOKEN",
    "SEFAZ_API_TOKEN",
    "SEFAZ_WEBHOOK_URL",
-   "SLACK_WEBHOOK_URL"
+   "SLACK_WEBHOOK_URL",
+   "VITE_SENTRY_DSN"
   ],
   "webhooks_recebidos": [
    "dependency-health",

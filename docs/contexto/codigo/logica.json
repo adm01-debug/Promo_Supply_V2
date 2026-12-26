@@ -1,10 +1,10 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 70,
+ "total": 73,
  "por_camada": {
   "integrations": 3,
-  "lib": 55,
+  "lib": 58,
   "python": 3,
   "schemas": 1,
   "services": 3,
@@ -341,7 +341,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 12566,
+   "linhas": 12784,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -350,7 +350,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 32,
+   "usado_por": 33,
    "usado_por_modulos": [
     "components/admin",
     "components/compras",
@@ -359,6 +359,7 @@
     "features/solicitacoes",
     "hooks",
     "integrations/supabase",
+    "lib",
     "pages/admin",
     "pages/documentos",
     "pages/negociacao-ia",
@@ -543,9 +544,9 @@
    "papeis": [],
    "usado_por": 3,
    "usado_por_modulos": [
+    "lib",
     "pages/cotacao",
-    "pages/fornecedores",
-    "pages/solicitacoes"
+    "pages/fornecedores"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1615,6 +1616,108 @@
     "features/layout"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sentry.ts",
+   "camada": "lib",
+   "exports": [
+    "captureException",
+    "initSentry"
+   ],
+   "export_default": null,
+   "linhas": 69,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [
+    "VITE_SENTRY_DSN"
+   ],
+   "externos": [
+    "@sentry/react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "components/feedback",
+    "features/layout"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/sentryPrivacidade.ts",
+   "camada": "lib",
+   "exports": [
+    "JANELA_DO_TETO_MS",
+    "TETO_EVENTOS_POR_JANELA",
+    "TETO_REPETICAO_POR_ABA",
+    "assinaturaDoEvento",
+    "criarTetoPorSessao",
+    "limparEvento",
+    "limparSpan",
+    "limparTrilha",
+    "mascararTexto",
+    "mascararValor",
+    "semQueryString",
+    "semRotulos"
+   ],
+   "export_default": null,
+   "linhas": 279,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/solicitacoesHelpers.ts",
+   "camada": "lib",
+   "exports": [
+    "GESTOR_SEM_NOME",
+    "PontoMatriz",
+    "SEM_GESTOR",
+    "adaptToLegacyFormat",
+    "indicadoresDaLista",
+    "mapDbStatusToLegacy",
+    "mapLegacyStatusToDb",
+    "nomeDoGestor",
+    "posicoesDaMatriz",
+    "quantidadeAComprarNaTela",
+    "resolverEmpresaIds",
+    "separarLotePorTransicao",
+    "statusConfig",
+    "tipoLegadoDoGrupo",
+    "transicaoDeSolicitacaoPermitida"
+   ],
+   "export_default": null,
+   "linhas": 312,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 3,
+   "usado_por_modulos": [
+    "features/solicitacoes",
+    "pages/gerar-ordem",
+    "pages/solicitacoes"
+   ],
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

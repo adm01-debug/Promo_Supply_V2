@@ -18,12 +18,12 @@
    "src/components (9)"
   ],
   "servicos_logica": [
-   "src/lib (55)",
+   "src/lib (58)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (518)",
+   "co-localizado (__tests__) (523)",
    "co-localizado (*.test) (80)",
    "outro (75)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(kanban): reverter prazo duplicado que derrubou o CI da main (#1458)",
-   "fix(testes): e076 nao depende mais do dia da semana (CI de sabado e domingo) (#1462)",
-   "test(workflow): fuzz espera 422 na recusa por contrato (#1450)",
-   "fix(i18n): documento se declarava ingles com a tela toda em portugues (#1457)",
-   "fix(sla): graficos de prazo contavam dias em UTC e mudavam conforme a hora (#1456)"
+   "feat(aprovacoes): remove o selo IA sem lastro do modal de detalhes (E055) (#1463)",
+   "fix(db): impedir valor negativo em pedidos (#1468)",
+   "chore(deps): remover o bun.lockb, redundante com o bun.lock (#1467)",
+   "docs(ci): registrar os quatro checks obrigatorios da main (#1465)",
+   "ci(guards): conferir o ledger de migrations em toda PR (#1466)"
   ]
  },
  "pr_template": null,
