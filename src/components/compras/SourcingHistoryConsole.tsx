@@ -167,7 +167,7 @@ export const SourcingHistoryConsole = () => {
     const ordenado = [...analyticsSource].sort((a, b) => a.purchaseDate.localeCompare(b.purchaseDate));
     ordenado.forEach((r) => {
       const chave = r.productId || `nome:${r.productName.trim().toLowerCase()}`;
-      const preco = r.unitPrice > 0 ? r.unitPrice : r.totalPrice;
+      const preco = r.semItensDetalhados ? 0 : (r.unitPrice > 0 ? r.unitPrice : r.totalPrice);
       if (preco <= 0) return;
       const serie = mapa.get(chave) || [];
       serie.push({ date: r.purchaseDate, price: preco });

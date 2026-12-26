@@ -49,7 +49,7 @@ export const HistoricoRegistrosTab = ({ filteredRecords, totalRecords, hasActive
               <TableCell className="text-xs max-w-[150px] truncate">{record.productName}</TableCell>
               <TableCell className="text-xs">{record.supplierName}</TableCell>
               <TableCell className="text-xs text-right">{record.quantity}</TableCell>
-              <TableCell className="text-xs text-right">{formatCurrency(record.unitPrice)}</TableCell>
+              <TableCell className="text-xs text-right">{record.semItensDetalhados ? <span className="text-muted-foreground">—</span> : formatCurrency(record.unitPrice)}</TableCell>
               <TableCell className="text-xs text-right font-medium">{formatCurrency(record.totalPrice)}</TableCell>
               <TableCell className="text-xs text-right text-success">{record.discount}%</TableCell>
               <TableCell className="text-xs">{format(parseISO(record.purchaseDate), "dd/MM/yy", { locale: ptBR })}</TableCell>
