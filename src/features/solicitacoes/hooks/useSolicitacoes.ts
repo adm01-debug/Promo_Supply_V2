@@ -12,7 +12,7 @@ import { CreateSolicitacaoSchema, type CreateSolicitacaoInput } from '../schemas
 import { useEmpresaFilter } from '@/features/empresas/hooks/useEmpresaFilter';
 import { chamarRpcComEmpresas, type RespostaRpc } from '@/lib/rpcEmpresaFilter';
 import { decidirSolicitacao, type DecisaoSolicitacao } from '@/features/aprovacoes/decidirSolicitacao';
-import { separarLotePorTransicao } from '@/pages/solicitacoes/solicitacoesHelpers';
+import { separarLotePorTransicao } from '@/lib/solicitacoesHelpers';
 
 const SEM_PERMISSAO = 'sem permissão para alterar esta(s) solicitação(ões)';
 
