@@ -610,23 +610,6 @@ const Solicitacoes = () => {
                   </div>
                 </Card>
 
-                {/* B1-296: `useFluxosAprovacao` falhava em silencio -- o cartao dizia
-                    "pedida ao banco" e a tela inteira seguia como se nenhuma
-                    solicitacao tivesse alcada. O aviso fica na lista, uma vez, em vez
-                    de repetir em cada cartao. */}
-                {fluxosErro && (
-                  <Card className="p-4 border-amber-500/20 bg-amber-500/5 rounded-2xl" role="alert">
-                    <div className="flex items-start gap-3">
-                      <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0 text-amber-400" />
-                      <p className="text-[11px] font-bold uppercase tracking-widest text-amber-300">
-                        Não foi possível carregar o fluxo de aprovação das solicitações
-                        desta página. As solicitações existem e continuam na lista — o
-                        que não dá para mostrar é em que etapa cada uma está.
-                      </p>
-                    </div>
-                  </Card>
-                )}
-
                 <EliteCardGrid columns={1}>
                   {filteredSolicitacoes.length > 0 ? (
                     filteredSolicitacoes.map(s => (

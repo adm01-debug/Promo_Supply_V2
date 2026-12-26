@@ -17,7 +17,6 @@ import { differenceInDays } from "date-fns/differenceInDays";
 import { isPast } from "date-fns/isPast";
 import {
   Popover,
-  PopoverAnchor,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
@@ -100,9 +99,6 @@ const statusActions: Record<string, {
     primary: { label: 'View Order', icon: Eye, href: '/pedidos' },
     secondary: null,
   },
-  // ENTREGUE apontava para `/pedidos` sem chave de busca, e Pedidos so filtra
-  // por `?id=`: o botao abria a lista inteira em vez do pedido. O caminho e
-  // `/pedidos?id=<id>`, o mesmo dos deep links de notificacao.
   ENTREGUE: { primary: { label: 'View Details', icon: Eye, href: '/pedidos' }, secondary: null },
 };
 
@@ -146,7 +142,14 @@ export const SolicitacaoCard = ({
   // escrita que nunca acontecia -- no celular, deslizar o card mostrava
   // "approved" em verde e a solicitacao seguia pendente no banco. Cada acao do
   // swipe passa a existir somente quando ha handler de verdade por tras dela.
-  const leftActions: SwipeAction[] = onApprove
+  //
+  // Alem do handler, a solicitacao com fluxo aberto nao se decide por gesto: quem
+  // decide e a etapa em Aprovacoes (`decidirSolicitacao` devolve `fluxo_aberto`).
+  // Oferecer o swipe ali prometia uma escrita que o servidor recusaria depois.
+  const fluxoAberto = Boolean(fluxo && fluxo.status !== 'concluido' && fluxo.status !== 'rejeitado');
+  const podeDecidirPorGesto = !fluxoAberto && !fluxoErro;
+
+  const leftActions: SwipeAction[] = onApprove && podeDecidirPorGesto
     ? [
         {
           id: 'approve',
@@ -293,6 +296,7 @@ export const SolicitacaoCard = ({
                 </Badge>
               </div>
             </div>
+
             <p className="text-sm font-medium text-zinc-100 mb-4 line-clamp-2 leading-relaxed">{solicitacao.produto}</p>
 
             {valorEstimadoAusente && (
