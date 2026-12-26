@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SwipeableListItem } from "@/components/mobile/SwipeableListItem";
 import { cn, formatCurrency } from "@/lib/utils";
+import { formatDateBR } from "@/lib/dateUtils";
 import { saudeDoPrazo, type SaudeDoPrazoStatus } from "@/pages/pedidos/pedidosHelpers";
 import type { Pedido } from "@/features/pedidos";
 
@@ -206,7 +207,7 @@ export const PedidoMobileCard = ({
               <div className="text-sm">
                 {pedido.data_previsao ? (
                   <div className="flex flex-col">
-                    <span className="font-medium">{format(new Date(pedido.data_previsao), 'dd/MM/yy')}</span>
+                    <span className="font-medium">{formatDateBR(pedido.data_previsao, 'dd/MM/yy')}</span>
                     {prazoStatus.label && (
                       <span className={cn("text-xs font-medium", prazoStatus.color)}>
                         {prazoStatus.label}

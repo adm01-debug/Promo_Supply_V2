@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { SwipeableListItem } from "@/components/mobile/SwipeableListItem";
 import { cn, formatCurrency, formatDate } from "@/lib/utils";
 import type { Pagamento } from "@/hooks/usePagamentos";
+import { formatDateBR } from "@/lib/dateUtils";
 
 interface PagamentoMobileCardProps {
   pagamento: Pagamento;
@@ -216,10 +217,10 @@ export const PagamentoMobileCard = ({
                 <p className={cn("font-semibold", vencStatus.color)}>{vencStatus.label}</p>
                 <p className="text-xs text-muted-foreground">
                   {isPago && pagamento.data_pagamento
-                    ? format(new Date(pagamento.data_pagamento), 'dd/MM/yyyy')
+                    ? formatDateBR(pagamento.data_pagamento)
                                       : pagamento.status === 'agendado' && pagamento.data_agendamento
                                         ? `Agendado: ${formatDate(pagamento.data_agendamento)}`
-                                        : format(new Date(pagamento.data_vencimento), 'dd/MM/yyyy')
+                                        : formatDateBR(pagamento.data_vencimento)
                   }
                 </p>
               </div>

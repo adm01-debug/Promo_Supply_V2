@@ -15,6 +15,7 @@ import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/features/auth";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { formatDateBR } from "@/lib/dateUtils";
 import { format } from "date-fns/format";
 import type { Pagamento } from "@/hooks/usePagamentos";
 import { formatCurrency } from "@/lib/utils";
@@ -312,7 +313,7 @@ interface Props {
               </div>
               <div className="p-2 rounded bg-muted/50">
                 <p className="text-muted-foreground text-xs">Vencimento</p>
-                <p className="font-medium">{format(new Date(pagamento.data_vencimento), 'dd/MM/yyyy')}</p>
+                <p className="font-medium">{formatDateBR(pagamento.data_vencimento)}</p>
               </div>
               <div className="p-2 rounded bg-muted/50">
                 <p className="text-muted-foreground text-xs">Centro de Custo</p>
@@ -331,7 +332,7 @@ interface Props {
               {pagamento.data_pagamento && (
                 <div className="p-2 rounded bg-muted/50">
                   <p className="text-muted-foreground text-xs">Data Pagamento</p>
-                  <p className="font-medium">{format(new Date(pagamento.data_pagamento), 'dd/MM/yyyy')}</p>
+                  <p className="font-medium">{formatDateBR(pagamento.data_pagamento)}</p>
                 </div>
               )}
             </div>
