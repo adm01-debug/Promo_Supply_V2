@@ -131,17 +131,33 @@ describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
     expect(screen.getByText('Canecas do fornecedor A')).toBeInTheDocument();
     expect(screen.getByText('Camisetas do fornecedor B')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Filtros Avançados|Filtros/i }));
+    await user.click(screen.getByRole('button', { name: 'Filtros Avançados' }));
     await user.click(await screen.findByText('Vendedor'));
     await user.click(await screen.findByLabelText("Bruno"));
-    await new Promise((r) => setTimeout(r, 300));
-    const caixa = await screen.findByLabelText("Bruno");
-    console.log("MARCADA", caixa.getAttribute("data-state"), caixa.getAttribute("aria-checked"));
     await user.click(screen.getByRole("button", { name: /Apply Filters/i }));
 
     await waitFor(() => {
       expect(screen.getByText('Camisetas do fornecedor B')).toBeInTheDocument();
     });
     expect(screen.queryByText('Canecas do fornecedor A')).not.toBeInTheDocument();
+  });
+
+  it('reabrir o painel mostra o filtro que foi aplicado, e nao o estado da primeira abertura', async () => {
+    const user = userEvent.setup();
+    renderPagina();
+
+    await user.click(screen.getByRole('button', { name: 'Filtros Avançados' }));
+    await user.click(await screen.findByText('Vendedor'));
+    await user.click(await screen.findByLabelText('Bruno'));
+    await user.click(screen.getByRole('button', { name: /Apply Filters/i }));
+
+    await waitFor(() => {
+      expect(screen.queryByText('Canecas do fornecedor A')).not.toBeInTheDocument();
+    });
+
+    await user.click(screen.getByRole('button', { name: 'Filtros Avançados' }));
+    await user.click(await screen.findByText('Vendedor'));
+    expect(await screen.findByLabelText('Bruno')).toBeChecked();
+    expect(screen.getByLabelText('Ana')).not.toBeChecked();
   });
 });

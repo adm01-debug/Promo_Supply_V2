@@ -294,7 +294,6 @@ const Solicitacoes = () => {
         // Compara pelo id de quem responde (`aprovadorId`), nao pelo nome: dois
         // gestores podem ter o mesmo nome e um perfil sem nome nunca casaria.
         const vendedorDoRegistro = s.aprovadorId;
-        console.log("D", s.id, s.aprovadorId, JSON.stringify(vendedoresAvancado));
         const matchesVendedor =
           vendedoresAvancado.length === 0 ||
           (!!vendedorDoRegistro && vendedoresAvancado.includes(vendedorDoRegistro));
