@@ -13,8 +13,18 @@ describe("statusSlaKanban", () => {
     expect(statusSlaKanban({ status: "pendente", createdAt: horasAtras(96), dataNecessidade: emDias(10), agora })).toBe("ok");
   });
 
-  it("avisa quando o prazo chega em ate 48h", () => {
-    expect(statusSlaKanban({ status: "em_cotacao", createdAt: horasAtras(1), dataNecessidade: emDias(1), agora })).toBe("warning");
+  it("critico quando o prazo e' hoje ou amanha", () => {
+    expect(statusSlaKanban({ status: "em_cotacao", createdAt: horasAtras(1), dataNecessidade: emDias(1), agora })).toBe("critical");
+    expect(statusSlaKanban({ status: "pendente", createdAt: horasAtras(1), dataNecessidade: emDias(2), agora })).toBe("critical");
+  });
+
+  it("atencao quando o prazo esta entre 3 e 10 dias", () => {
+    expect(statusSlaKanban({ status: "pendente", createdAt: horasAtras(1), dataNecessidade: emDias(3), agora })).toBe("warning");
+    expect(statusSlaKanban({ status: "pendente", createdAt: horasAtras(1), dataNecessidade: emDias(9), agora })).toBe("warning");
+  });
+
+  it("normal quando o prazo passa de 10 dias", () => {
+    expect(statusSlaKanban({ status: "pendente", createdAt: horasAtras(1), dataNecessidade: emDias(10), agora })).toBe("ok");
   });
 
   it("sem data_necessidade cai na idade do card", () => {

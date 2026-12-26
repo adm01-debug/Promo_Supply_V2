@@ -9,14 +9,22 @@
  *
  * Aqui o alerta vem da data de necessidade:
  * - vencida (data_necessidade < hoje)            -> "critical"
- * - vence nas proximas 48h                       -> "warning"
+ * - vence hoje ou amanha (ate 48h)               -> "critical"
+ * - vence nos proximos 10 dias                   -> "warning"
  * - sem data_necessidade, cai na idade do card   -> 72h critico / 48h atencao
+ *
+ * A faixa critica e' "vence hoje ou amanha" porque a compra ainda precisa ser
+ * cotada, aprovada e produzida: com prazo em 48h o pedido ja vai atrasar para
+ * quem pediu (checklist E050: "data de necessidade amanha -> critico").
  */
 export type KanbanSlaStatus = "ok" | "warning" | "critical";
 
 export const HORAS_ATENCAO_POR_IDADE = 48;
 export const HORAS_CRITICO_POR_IDADE = 72;
-const HORAS_JANELA_DE_AVISO = 48;
+/** Vence hoje ou amanha: o pedido ja nao sai no prazo. */
+const HORAS_JANELA_CRITICA = 48;
+/** Vence dentro de dez dias: ainda da tempo, mas e' a hora de puxar. */
+const HORAS_JANELA_DE_AVISO = 240;
 
 export function statusSlaKanban(params: {
   status: string;
@@ -31,7 +39,7 @@ export function statusSlaKanban(params: {
     const prazo = new Date(dataNecessidade);
     if (!Number.isNaN(prazo.getTime())) {
       const horasParaOPrazo = (prazo.getTime() - agora.getTime()) / 3_600_000;
-      if (horasParaOPrazo < 0) return "critical";
+      if (horasParaOPrazo <= HORAS_JANELA_CRITICA) return "critical";
       if (horasParaOPrazo <= HORAS_JANELA_DE_AVISO) return "warning";
       return "ok";
     }
