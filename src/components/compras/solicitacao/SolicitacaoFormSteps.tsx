@@ -19,6 +19,8 @@ import {
   rotuloPersonalizacao,
 } from "@/hooks/usePersonalizacoesDoProduto";
 import { useSolicitacoes } from "@/features/solicitacoes";
+import { useAuth } from "@/features/auth";
+import { useLimiteAlcada } from "@/hooks/useLimiteAlcada";
 import {
   Command,
   CommandEmpty,
@@ -443,6 +445,10 @@ interface Step3Props extends StepProps {
 
 export function Step3Values({ formData, errors, updateField, budgetCheck, isCheckingBudget, checkBudget, checagemDeSaldoFalhou, isCompressing, handleFileUpload, removeFile }: Step3Props) {
   const { costCenters, loadingCostCenters } = useSolicitacoes();
+  // B3-478: o limite de aprovacao automatica vem do banco (Matriz de Alcada +
+  // centro de custo), nao de um R$ 1.000 escrito na tela.
+  const { limite: limiteAlcada } = useLimiteAlcada(organizationId, formData.costCenterId || null);
+  const limiteFastTrack = limiteAlcada?.limite ?? null;
 
   return (
     <div className="space-y-4 animate-in fade-in slide-in-from-right-4 duration-300">
@@ -534,14 +540,14 @@ export function Step3Values({ formData, errors, updateField, budgetCheck, isChec
         </div>
       </div>
 
-      {formData.valorEstimado > 0 && formData.valorEstimado < 1000 && (
+      {formData.valorEstimado > 0 && limiteFastTrack !== null && formData.valorEstimado < limiteFastTrack && (
         <div className="bg-blue-500/5 border border-blue-500/20 rounded-2xl p-4 flex items-center gap-3 animate-in slide-in-from-left-2 duration-500">
           <div className="w-8 h-8 rounded-full flex items-center justify-center border border-blue-500/30 bg-blue-500/10 text-blue-400">
             <Check className="w-4 h-4" />
           </div>
           <div>
             <p className="text-[8px] font-black uppercase tracking-widest text-blue-300">Fast Track Habilitado</p>
-            <p className="text-[10px] font-bold text-blue-100">Aprovação Automática ativada para este valor.</p>
+            <p className="text-[10px] font-bold text-blue-100">Aprovação automática até {formatCurrency(limiteFastTrack)}.</p>
           </div>
         </div>
       )}
