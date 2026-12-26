@@ -8,7 +8,7 @@ const DOC = {
   id: "doc1",
   numero_nf: "123",
   serie: "1",
-  chave_acesso: "4".repeat(44),
+  chave_acesso: "35261212345678000190550010000001231000000012",
   data_emissao: "2026-12-01",
   valor_total: 100,
   valor_produtos: 100,
@@ -121,6 +121,17 @@ describe("DocumentosFiscais - manifestacao do destinatario (fiscal-orchestrator)
     estado.documentos = [{ ...DOC, ...campos }];
     renderizar();
     await screen.findByText(DOC.numero_nf);
+    expect(screen.queryByRole("button", { name: /Manifestar/i })).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["digito verificador errado", "35261212345678000190550010000001231000000013"],
+    ["modelo 65 (NFC-e)", "35261212345678000190650010000001231000000015"],
+  ])("chave com %s aparece como invalida, sem botao de envio", async (_caso, chave_acesso) => {
+    estado.documentos = [{ ...DOC, chave_acesso }];
+    renderizar();
+
+    expect(await screen.findByText("Chave inválida")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Manifestar/i })).not.toBeInTheDocument();
   });
 

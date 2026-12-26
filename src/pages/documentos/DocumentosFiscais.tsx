@@ -20,6 +20,7 @@ import { montarChaveNotaFiscal } from "@/features/documentos/nomeArquivoFiscal";
 import { mensagemArquivoGrande } from "./limiteArquivoFiscal";
 import { RevisaoDocumentoFiscalDialog } from "./RevisaoDocumentoFiscalDialog";
 import { resolveStoredFileUrl } from "@/lib/storageFiles";
+import { motivoChaveNaoManifestavel } from "./chaveNfe";
 
 type FiscalDocumentInsert = Database["public"]["Tables"]["fiscal_documents"]["Insert"];
 
@@ -508,19 +509,25 @@ const DocumentosFiscais = () => {
                           </Button>
                         )}
                         {podeManifestar && doc.chave_acesso && doc.status !== "rejeitada" && !manifestacoes?.get(doc.id)?.enviada && (
-                          <Button
-                            size="sm"
-                            variant="outline"
-                            disabled={!manifestacoes || manifestarMutation.isPending}
-                            onClick={() => manifestarMutation.mutate(doc)}
-                          >
-                            {manifestarMutation.isPending && manifestarMutation.variables?.id === doc.id ? (
-                              <Loader2 className="h-4 w-4 mr-1 animate-spin" aria-hidden="true" />
-                            ) : (
-                              <ShieldCheck className="h-4 w-4 mr-1" aria-hidden="true" />
-                            )}
-                            Manifestar
-                          </Button>
+                          motivoChaveNaoManifestavel(doc.chave_acesso) ? (
+                            <Badge variant="outline" title={motivoChaveNaoManifestavel(doc.chave_acesso) ?? undefined}>
+                              Chave inválida
+                            </Badge>
+                          ) : (
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              disabled={!manifestacoes || manifestarMutation.isPending}
+                              onClick={() => manifestarMutation.mutate(doc)}
+                            >
+                              {manifestarMutation.isPending && manifestarMutation.variables?.id === doc.id ? (
+                                <Loader2 className="h-4 w-4 mr-1 animate-spin" aria-hidden="true" />
+                              ) : (
+                                <ShieldCheck className="h-4 w-4 mr-1" aria-hidden="true" />
+                              )}
+                              Manifestar
+                            </Button>
+                          )
                         )}
                         {podeManifestar && doc.chave_acesso && manifestacoes?.get(doc.id)?.enviada && (
                           <Badge variant="secondary">Manifestada</Badge>
