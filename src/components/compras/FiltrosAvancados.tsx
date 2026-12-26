@@ -86,7 +86,7 @@ interface FiltrosAvancadosProps {
   onFiltersChange: (filters: AdvancedFilters) => void;
   onApply: () => void;
   /** Nomes de vendedor que constam nas solicitacoes carregadas. */
-  vendedoresDisponiveis?: string[];
+  vendedoresDisponiveis?: { id: string; nome: string }[];
   /** Nomes de fornecedor que constam nas solicitacoes carregadas. */
   fornecedoresDisponiveis?: string[];
 }
@@ -279,13 +279,13 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply, vendedores
                     <p className="text-[11px] text-zinc-500">Nenhum vendedor nas solicitações carregadas.</p>
                   )}
                   {vendedoresDisponiveis.map(vendedor => (
-                    <div key={vendedor} className="flex items-center gap-3">
+                    <div key={vendedor.id} className="flex items-center gap-3">
                       <Checkbox
-                        id={`vendedor-${vendedor}`}
-                        checked={localFilters.vendedores.includes(vendedor)}
-                        onCheckedChange={() => toggleArrayValue('vendedores', vendedor)}
+                        id={`vendedor-${vendedor.id}`}
+                        checked={localFilters.vendedores.includes(vendedor.id)}
+                        onCheckedChange={() => toggleArrayValue('vendedores', vendedor.id)}
                       />
-                      <Label htmlFor={`vendedor-${vendedor}`} className="text-xs font-medium text-zinc-300 cursor-pointer">{vendedor}</Label>
+                      <Label htmlFor={`vendedor-${vendedor.id}`} className="text-xs font-medium text-zinc-300 cursor-pointer">{vendedor.nome}</Label>
                     </div>
                   ))}
                 </div>

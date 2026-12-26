@@ -223,17 +223,28 @@ const Solicitacoes = () => {
 
   // E052 (B3-452): opcoes de vendedor e fornecedor do painel de filtro avancado,
   // tiradas das solicitacoes carregadas -- sao os unicos valores que existem.
+  // O vendedor e filtrado pelo id do aprovador (`aprovador_id`), nao pelo nome
+  // exibido: o mapa de nomes chega depois da lista, dois gestores podem ter o
+  // mesmo nome e um perfil sem nome nunca casaria. O nome e' so o rotulo.
   const opcoesDoFiltroAvancado = useMemo(() => {
-    const vendedores = new Set<string>();
+    const vendedores = new Map<string, string>();
     const fornecedores = new Set<string>();
-    for (const s of adaptedSolicitacoes) {
-      const v = (s.vendedor ?? '').trim();
-      if (v && v !== SEM_GESTOR && v !== GESTOR_SEM_NOME) vendedores.add(v);
-      if (s.fornecedor) fornecedores.add(s.fornecedor);
-    }
-    const ordenar = (c: Set<string>) => [...c].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-    return { vendedores: ordenar(vendedores), fornecedores: ordenar(fornecedores) };
-  }, [adaptedSolicitacoes]);
+    solicitacoes.forEach((s, indice) => {
+      const id = (s.aprovador_id ?? '').trim();
+      const nome = (adaptedSolicitacoes[indice]?.vendedor ?? '').trim();
+      if (id && nome && nome !== SEM_GESTOR && nome !== GESTOR_SEM_NOME) {
+        vendedores.set(id, nome);
+      }
+      const fornecedor = adaptedSolicitacoes[indice]?.fornecedor;
+      if (fornecedor) fornecedores.add(fornecedor);
+    });
+    return {
+      vendedores: [...vendedores.entries()]
+        .map(([id, nome]) => ({ id, nome }))
+        .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')),
+      fornecedores: [...fornecedores].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+    };
+  }, [solicitacoes, adaptedSolicitacoes]);
 
   // A busca ja' foi resolvida no servidor (titulo/numero/descricao/departamento):
     // refiltra-la aqui por `id`/`empresa`/`produto` descartava linhas legitimas —
@@ -284,7 +295,7 @@ const Solicitacoes = () => {
         // Compara pelo id de quem responde (`aprovador_id`), nao pelo nome: dois
         // gestores podem ter o mesmo nome e um perfil sem nome nunca casaria.
         const vendedorDoRegistro =
-          linhasOriginais.find((r) => r.id === s.id)?.aprovador_id ?? null;
+          solicitacoes.find((r) => r.id === s.id)?.aprovador_id ?? null;
         const matchesVendedor =
           vendedoresAvancado.length === 0 ||
           (!!vendedorDoRegistro && vendedoresAvancado.includes(vendedorDoRegistro));
