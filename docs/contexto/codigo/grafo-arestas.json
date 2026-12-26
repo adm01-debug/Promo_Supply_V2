@@ -615,6 +615,7 @@
    "src/features/solicitacoes/hooks/usePessoasDaEmpresa.ts",
    "src/features/solicitacoes/pessoasDaEmpresa.ts",
    "src/hooks/useImageCompression.ts",
+   "src/hooks/useLimiteAlcada.ts",
    "src/hooks/useUnsavedChangesWarning.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/feedbackToast.ts",
@@ -1205,9 +1206,11 @@
    "src/components/ui/popover.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/textarea.tsx",
+   "src/features/auth/index.ts",
    "src/features/solicitacoes/index.ts",
    "src/features/solicitacoes/pessoasDaEmpresa.ts",
    "src/hooks/useCatalogoPim.ts",
+   "src/hooks/useLimiteAlcada.ts",
    "src/hooks/usePersonalizacoesDoProduto.ts",
    "src/hooks/useProdutos.ts",
    "src/lib/imageCompression.ts",
@@ -2507,6 +2510,9 @@
    "src/lib/feedbackToast.ts",
    "src/lib/realtime.ts",
    "src/lib/tenant.ts"
+  ],
+  "src/hooks/useLimiteAlcada.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useMFA.ts": [
    "src/features/auth/index.ts",

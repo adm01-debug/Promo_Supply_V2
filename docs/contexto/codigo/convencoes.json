@@ -13,7 +13,7 @@
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (81)",
+   "src/hooks (82)",
    "src/features (17)",
    "src/components (9)"
   ],
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (523)",
+   "co-localizado (__tests__) (525)",
    "co-localizado (*.test) (80)",
    "outro (75)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(aprovacoes): remove o selo IA sem lastro do modal de detalhes (E055) (#1463)",
-   "fix(db): impedir valor negativo em pedidos (#1468)",
-   "chore(deps): remover o bun.lockb, redundante com o bun.lock (#1467)",
-   "docs(ci): registrar os quatro checks obrigatorios da main (#1465)",
-   "ci(guards): conferir o ledger de migrations em toda PR (#1466)"
+   "feat(solicitacoes): filtro avancado aplica de verdade e ganha vendedor e fornecedor (E052) (#1449)",
+   "feat(solicitacoes): Fast Track pela alcada real + fix do CI vermelho da main (E054) (#1461)",
+   "ci: cancela a rodada antiga da PR e pula o que não se aplica (#1475)",
+   "chore(db): sincronizar types.ts com o banco [auto] (#1474)",
+   "docs(seguranca): SECURITY e BACKUP dizem a verdade sobre o sistema atual (E177, E178) (#1470)"
   ]
  },
  "pr_template": null,

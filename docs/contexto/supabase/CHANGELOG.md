@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-26 22:49 UTC
+
+- **constraints** adicionado (4): `public.pedidos.pedidos_desconto_nao_negativo`, `public.pedidos.pedidos_taxa_conversao_positiva`, `public.pedidos.pedidos_valor_frete_nao_negativo`, `public.pedidos.pedidos_valor_total_nao_negativo`
+- **edge functions** alterado (1): `check-cotacao-followup`
+- **migrations** adicionado (1): `20270109120000_pedidos_valores_nao_negativos`
+
 ## 2026-12-26 03:53 UTC
 
 - **edge functions** alterado (40): `admin-usuarios`, `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `cotacao-followup-request`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `eventos-despachante`, `eventos-inbox`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `migrate-storage-paths`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `security-event`, `send-push-notification`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `spot-proxy`, `system-simulation`, `tarefas-api`, `tarefas-inbox`, `telemetry`, `webauthn-authenticate`, `webauthn-register`, `workflow-engine`, `xbz-proxy`

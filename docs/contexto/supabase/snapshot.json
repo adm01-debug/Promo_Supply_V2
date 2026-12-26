@@ -383,9 +383,9 @@
         "name": "check-cotacao-followup",
         "slug": "check-cotacao-followup",
         "status": "ACTIVE",
-        "updated_at": 1798075286356,
+        "updated_at": 1798309841057,
         "verify_jwt": true,
-        "version": 78
+        "version": 79
       },
       {
         "created_at": 1785935876556,
@@ -36578,6 +36578,23 @@
       },
       {
         "columns": [
+          "desconto"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (desconto >= 0::numeric)",
+        "name": "pedidos_desconto_nao_negativo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "fornecedor_id"
         ],
         "deferrable": false,
@@ -36686,6 +36703,23 @@
       },
       {
         "columns": [
+          "taxa_conversao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (taxa_conversao > 0::numeric)",
+        "name": "pedidos_taxa_conversao_positiva",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "tenant_id"
         ],
         "deferrable": false,
@@ -36701,6 +36735,40 @@
         "schema": "public",
         "table": "pedidos",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "valor_frete"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (valor_frete >= 0::numeric)",
+        "name": "pedidos_valor_frete_nao_negativo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "valor_total"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (valor_total >= 0::numeric)",
+        "name": "pedidos_valor_total_nao_negativo",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -75333,6 +75401,12 @@
         "statements": 2,
         "statements_sha": "870831f8b3ecccbb",
         "version": "20270109090000"
+      },
+      {
+        "name": "pedidos_valores_nao_negativos",
+        "statements": 2,
+        "statements_sha": "b54d5d8fd6b99d57",
+        "version": "20270109120000"
       }
     ],
     "policies": [

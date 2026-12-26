@@ -62,13 +62,17 @@
 | pedidos_comprador_id_fkey | FOREIGN KEY | `FOREIGN KEY (comprador_id) REFERENCES auth.users(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_cotacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (cotacao_id) REFERENCES cotacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_currency_fkey | FOREIGN KEY | `FOREIGN KEY (currency) REFERENCES currencies(code) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pedidos_desconto_nao_negativo | CHECK | `CHECK (desconto >= 0::numeric)` |  |  | sim |
 | pedidos_fornecedor_id_fkey | FOREIGN KEY | `FOREIGN KEY (fornecedor_id) REFERENCES fornecedores(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | pedidos_producao_inicio_origem_check | CHECK | `CHECK (producao_inicio_origem IS NULL OR (producao_inicio_origem = ANY (ARRAY['aceite_fornecedor'::text, 'pagamento_confirmado'::text])))` |  |  | sim |
 | pedidos_solicitacao_id_fkey | FOREIGN KEY | `FOREIGN KEY (solicitacao_id) REFERENCES solicitacoes(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedidos_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'aprovado'::text, 'enviado'::text, 'em_transito'::text, 'entregue'::text, 'parcial'::text, 'cancelado'::text]))` |  |  | sim |
+| pedidos_taxa_conversao_positiva | CHECK | `CHECK (taxa_conversao > 0::numeric)` |  |  | sim |
 | pedidos_tenant_id_fkey | FOREIGN KEY | `FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
+| pedidos_valor_frete_nao_negativo | CHECK | `CHECK (valor_frete >= 0::numeric)` |  |  | sim |
+| pedidos_valor_total_nao_negativo | CHECK | `CHECK (valor_total >= 0::numeric)` |  |  | sim |
 
 
 ## Referenciada por (FKs de outras tabelas)

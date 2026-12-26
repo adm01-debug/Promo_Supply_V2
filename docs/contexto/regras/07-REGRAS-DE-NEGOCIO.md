@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b0b6c4d078` · branch `main` · 2026-12-26 21:12 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `707835a717` · branch `main` · 2026-12-26 22:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2155,6 +2155,10 @@ _nenhum item encontrado_
   ```
   queryClient.invalidateQueries({ queryKey: ['homologacao-checklist'] }); queryClient.invalidateQueries({ queryKey: ['homologacao-fornecedor'] });
   ```
+- **calcularLimiteAlcada({ pisoDaMatriz, limiteDoCentroDeCusto }: FontesDoLimite)** — `src/hooks/useLimiteAlcada.ts`
+  ```
+  const centroValido = limiteDoCentroDeCusto !== null && Number.isFinite(limiteDoCentroDeCusto) && limiteDoCentroDeCusto > 0 ? limiteDoCentroDeCusto : null; const candidatos: { valor: number; origem: LimiteAlcada["origem"] }[] = []; if (pisoDaMatriz !== null && Number.isFinite(pisoDaMatriz)) { candidatos.push({ valor: pisoDaMatriz, origem: "matriz" }); } if (centroValido !== null) { candidatos.push({ valor: centroValido, origem: "centro-de-custo" }); } candidatos.push({ valor: LIMITE_LEGADO, orige …
+  ```
 - **canTransition(from: string, to: string)** — `src/hooks/usePagamentos.ts`
   ```
   return transicaoPermitidaNaTela(VALID_PAGAMENTO_TRANSITIONS, from, to);
@@ -2731,6 +2735,7 @@ _nenhum item encontrado_
 | `MAX_TENTATIVAS` | `5` | `src/hooks/useAccountLockout.ts` |
 | `MOTIVO_MAX` | `500` | `src/hooks/useAlcadaSemRegra.ts` |
 | `UNDO_TIMEOUT_MS` | `6000` | `src/hooks/useClearFiltersFlow.tsx` |
+| `LIMITE_LEGADO` | `1000` | `src/hooks/useLimiteAlcada.ts` |
 | `MAX_RETRIES` | `5` | `src/hooks/useOfflineSync.ts` |
 | `PREFETCH_STALE_TIME` | `30 * 1000` | `src/hooks/usePrefetch.ts` |
 | `PREFETCH_CACHE_TIME` | `5 * 60 * 1000` | `src/hooks/usePrefetch.ts` |
@@ -2988,8 +2993,7 @@ _nenhum item encontrado_
 | `PASTA_RAIZ` | `"uploads"` | `supabase/functions/process-invoice-idp/filePath.ts` |
 | `MAX_FILE_BYTES` | `10 * 1024 * 1024` | `supabase/functions/process-invoice-idp/index.ts` |
 | `MODEL` | `"deepseek-flash"` | `supabase/functions/process-invoice-idp/index.ts` |
-| `ESPERA_DESTINO_MS` | `60 * 60 * 1000` | `supabase/functions/process-outbox/destino.ts` |
-| … +45 linhas — lista completa em `context.json` | | |
+| … +46 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3332,6 +3336,7 @@ _nenhum item encontrado_
 | 500 | `src/hooks/useApprovalWorkflow.ts` |
 | 100 | `src/hooks/useEstoque.ts` |
 | 1 | `src/hooks/useGeoRestriction.ts` |
+| 1 | `src/hooks/useLimiteAlcada.ts` |
 | 100 | `src/hooks/usePasswordResetRequests.ts` |
 | 100 | `src/hooks/usePrefetch.ts` |
 | 50 | `src/hooks/usePrefetch.ts` |
@@ -3771,7 +3776,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6819 testes em 606 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6830 testes em 608 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4034,6 +4039,7 @@ _nenhum item encontrado_
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.solicitante.test.ts` | 8 | filtro  · a consulta filtra por solicitante_id e nao por status · sem o recorte a consulta nao filtra solicitante_id · status e solicitante coexistem quando os dois vem preenchidos … |
 | `src/hooks/__tests__/useAccountLockout.test.tsx` | 8 | useAccountLockout — normalizacao do e-mail e limpeza pela sessao · manda o e-mail normalizado para as RPCs de checagem e de tentativa falha · limpa o bloqueio do e-mail da sessao autenticada, e nao o do formulario · mantem o estado bloqueado quando o servidor recusa a limpeza … |
 | `src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx` | 8 | useApprovalWorkflow.createWorkflow — delegacao resolvida em lote (QA-217) · 5 aprovadores + gestor: as 6 consultas saem na MESMA rodada, nao em fila · aprovador repetido na regra nao e consultado duas vezes · gestor que tambem esta na regra e consultado uma vez so … |
+| `src/hooks/__tests__/useLimiteAlcada.test.ts` | 8 | calcularLimiteAlcada · sem Matriz e sem centro de custo, vale o legado de mil · Matriz de Alcada abaixo de mil vence o legado · centro de custo mais restritivo que a Matriz vence … |
 | `src/hooks/__tests__/usePedidoOcorrencias.test.tsx` | 8 | RN-34 · usePedidoOcorrencias · lê as ocorrências da OC, mais recentes primeiro · não consulta sem pedido · envia erro de leitura em vez de lista vazia silenciosa … |
 | `src/hooks/__tests__/useXbzAuditoria.test.ts` | 8 | fetchHistoricoStatusXbz · le so o pedido pedido, do mais novo ao mais antigo · propaga o erro do banco em vez de devolver lista vazia · fetchCarrinhoLogXbz … |
 | `src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts` | 8 | QA-073/074 — falha de alçada fica recuperável · sem regra e sem gestor, o item vai para a DLQ em vez de sumir · o aviso diz a consequencia, nao so o motivo tecnico · o retry pela DLQ nao reenfileira o mesmo item (fromDLQ respeitado) … |
@@ -4074,8 +4080,7 @@ _nenhum item encontrado_
 | `src/features/tarefas/__tests__/tarefasDoSupply.test.tsx` | 7 | useUsuarioTarefasId · devolve o colaborador_id do vinculo ativo em acesso_usuario · devolve vazio sem vinculo ou com valido_ate vencido · nao consulta quando nao ha usuario logado … |
 | `src/hooks/__tests__/criticalAlertsSeverity.test.ts` | 7 | criticalAlertsSeverity · cobre as tres severidades do topo da escada do painel de saude · HIGH exige acao: e a severidade que o banco realmente grava · EMERGENCY e CRITICAL continuam exigindo acao … |
 | `src/hooks/__tests__/usePagamentos.escrita.test.tsx` | 7 | usePagamentos - escrita negada pelo RLS nao vira sucesso · updatePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso · updatePagamento com a linha gravada continua retornando true · updatePagamento recusa transicao invalida sem tocar o banco … |
-| `src/hooks/__tests__/useRealtimeSubscription.channel.test.tsx` | 7 | useRealtimeSubscription (HK-02) · nao reinscreve o canal quando o consumidor repassa um array novo com o mesmo conteudo · reinscreve quando a lista de tabelas muda de verdade · useRealtimeSubscription - fallback de empresa (HK-11) … |
-| … +306 linhas — lista completa em `context.json` | | |
+| … +308 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4196,6 +4201,8 @@ _nenhum item encontrado_
 | tem `data_entrega` **e** `data_previsao`; está no prazo quando a entrega não | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
 | passou da previsão. Pedido sem previsão não vira "no prazo" nem "atrasado" — | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
 | taxa de entrega de cada fornecedor do ranking. Mantendo a regra neste módulo, | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
+| B3-478: o limite de aprovacao automatica vem do banco (Matriz de Alcada + | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
+| * Limite efetivo de aprovacao automatica, vindo de `useLimiteAlcada` (mesma | `src/components/compras/solicitacao/SolicitacaoReviewStep.tsx` |
 | (radar / barras / prazo / donut de score) em recharts 3. | `src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx` |
 | Rota registrada apenas quando `import.meta.env.DEV` e verdadeiro. | `src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx` |
 | A tela só deve passar true quando não há filtro em uso: o último filtro usado | `src/components/filtros/SavedFiltersMenu.tsx` |
@@ -4299,6 +4306,9 @@ _nenhum item encontrado_
 | CNPJ validation helper | `src/hooks/useFornecedores.ts` |
 | o papel nao pode escrever, por isso todo update confere `.select('id')`. | `src/hooks/useHomologacaoFornecedor.ts` |
 | (quem chama não pode tratar falha como "zero dependentes"). | `src/hooks/useLicitacoes.ts` |
+| * Limite efetivo da aprovacao automatica, lido das mesmas fontes que o gatilho | `src/hooks/useLimiteAlcada.ts` |
+| Menor `valor_min` entre as regras ativas; null = nenhuma regra ativa. */ | `src/hooks/useLimiteAlcada.ts` |
+| De onde veio o limite que venceu. */ | `src/hooks/useLimiteAlcada.ts` |
 | O fator ja esta verificado no auth: o espelho e historico e nao pode | `src/hooks/useMFA.ts` |
 | derrubar o cadastro — mas tambem nao pode sumir em silencio. | `src/hooks/useMFA.ts` |
 | QA-034: geracao de backup codes removida. Era 8 caracteres com apenas 4 de | `src/hooks/useMFA.ts` |
@@ -4418,9 +4428,4 @@ _nenhum item encontrado_
 | * Somente leitura. Mostra o espelho de pedidos que o cron spot-api-sync-orders-30min | `src/pages/catalogo-spot/SpotPedidosEspelhoPanel.tsx` |
 | * QA-165 / L03: regra de quantidade do carrinho SPOT. | `src/pages/catalogo-spot/spotHelpers.ts` |
 | e adicionar de novo. Esta funcao e a regra, separada da tela para ser testavel. | `src/pages/catalogo-spot/spotHelpers.ts` |
-| * QA J10-13: o botao de adicionar mandava quantidade fixa 1 e ignorava o minimo de | `src/pages/catalogo-spot/spotHelpers.ts` |
-| que o lote minimo e o fornecedor recusava — ou pior, cobrava o lote e entregava o | `src/pages/catalogo-spot/spotHelpers.ts` |
-| pedido antigo. A regra fica aqui para ser testada sem a tela. | `src/pages/catalogo-spot/spotHelpers.ts` |
-| @param minimo    `min_quantity` do produto; ausente/0/negativo = sem minimo | `src/pages/catalogo-spot/spotHelpers.ts` |
-| Lote minimo de compra do fornecedor (maior `min_quantity` entre as variantes). */ | `src/pages/catalogo-spot/useSpotCatalog.ts` |
-| … +320 linhas — lista completa em `context.json` | |
+| … +325 linhas — lista completa em `context.json` | |

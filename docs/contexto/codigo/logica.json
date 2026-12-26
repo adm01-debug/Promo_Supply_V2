@@ -276,7 +276,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 196,
+   "usado_por": 197,
    "usado_por_modulos": [
     "components/admin",
     "components/auditoria",
@@ -1702,7 +1702,7 @@
     "transicaoDeSolicitacaoPermitida"
    ],
    "export_default": null,
-   "linhas": 312,
+   "linhas": 321,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

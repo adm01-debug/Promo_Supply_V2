@@ -3678,7 +3678,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "update_approval_rules_updated_at"
@@ -7043,7 +7043,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [],
    "triggers": [
     "trg_cost_centers_set_updated_at"

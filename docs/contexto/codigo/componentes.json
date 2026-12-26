@@ -1139,7 +1139,7 @@
     "FiltrosAvancados"
    ],
    "export_default": null,
-   "linhas": 293,
+   "linhas": 361,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -1279,11 +1279,12 @@
     "NovaSolicitacaoModal"
    ],
    "export_default": null,
-   "linhas": 787,
+   "linhas": 788,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
     "useImageCompression",
+    "useLimiteAlcada",
     "usePessoasDaEmpresa",
     "useUnsavedChangesWarning"
    ],
@@ -1623,10 +1624,12 @@
     "Step3Values"
    ],
    "export_default": null,
-   "linhas": 583,
+   "linhas": 590,
    "dominio": "components/compras",
    "hooks_locais": [
+    "useAuth",
     "useCatalogoPim",
+    "useLimiteAlcada",
     "usePersonalizacoesDoProduto",
     "useProdutos",
     "useSolicitacoes"
@@ -1642,7 +1645,7 @@
     "SolicitacaoReviewStep"
    ],
    "export_default": null,
-   "linhas": 183,
+   "linhas": 190,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -6241,7 +6244,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 690,
+   "linhas": 730,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",
@@ -6252,8 +6255,7 @@
     "useNomesDeGestor",
     "useOnboardingTour",
     "useRealtimeSubscription",
-    "useSolicitacoes",
-    "useSolicitacoesKPIs"
+    "useSolicitacoes"
    ],
    "tabelas": [],
    "edges": [],

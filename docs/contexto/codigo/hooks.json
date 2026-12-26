@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 116,
+ "total": 117,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -290,7 +290,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 120,
+   "usado_por": 121,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -318,10 +318,10 @@
     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
     "src/components/compras/scorecard/supplierScorecardData.ts",
     "src/components/compras/sla-analysis/useSupplierSlaData.ts",
+    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
     "src/components/pagamentos/PagamentoDetailModal.tsx",
     "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
-    "src/components/pedidos/LiberarColetaDialog.tsx",
-    "src/components/pedidos/OcorrenciasFornecedorPedido.tsx"
+    "src/components/pedidos/LiberarColetaDialog.tsx"
    ],
    "coberto_por_testes": 6
   },
@@ -1838,6 +1838,30 @@
     "src/pages/sourcing/Sourcing.tsx"
    ],
    "coberto_por_testes": 5
+  },
+  {
+   "arquivo": "src/hooks/useLimiteAlcada.ts",
+   "hooks_exportados": [
+    "useLimiteAlcada"
+   ],
+   "linhas": 104,
+   "dominio": "hooks",
+   "tabelas": [
+    "approval_rules",
+    "cost_centers"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/compras/NovaSolicitacaoModal.tsx",
+    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx"
+   ],
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/hooks/useMFA.ts",

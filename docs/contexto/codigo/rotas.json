@@ -2601,6 +2601,7 @@
     "useHapticFeedback",
     "useImageCompression",
     "useIsMobile",
+    "useLimiteAlcada",
     "useLocation",
     "useLongPress",
     "useMemo",
@@ -2649,6 +2650,7 @@
     "useHapticFeedback",
     "useImageCompression",
     "useIsMobile",
+    "useLimiteAlcada",
     "useLongPress",
     "useNomesDeGestor",
     "useOnboardingTour",
@@ -2709,7 +2711,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 142
+   "arquivos_puxados": 143
   },
   {
    "protegida": true,
