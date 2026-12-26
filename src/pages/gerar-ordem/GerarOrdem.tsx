@@ -40,7 +40,7 @@ import { buildZappConversaUrl } from "@/lib/zappWeb";
 import { generateOrderPDF } from "@/lib/pdfGenerator";
 import { LegacyFornecedor } from "@/types/legacyTypes";
 import { useAuth } from "@/features/auth";
-import { quantidadeAComprarNaTela } from "@/pages/solicitacoes/solicitacoesHelpers";
+import { quantidadeAComprarNaTela } from "@/lib/solicitacoesHelpers";
 
 const GerarOrdem = () => {
   const { user, tenantId, selectedEmpresaId } = useAuth();
