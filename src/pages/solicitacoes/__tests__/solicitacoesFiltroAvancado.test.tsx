@@ -7,6 +7,15 @@
  * marca um vendedor no painel e cobra que a lista mude. Cobre a LIGACAO.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+
+// O painel usa Radix (Sheet/Accordion), que mede elementos para abrir o painel.
+if (!('ResizeObserver' in globalThis)) {
+  globalThis.ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof ResizeObserver;
+}
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -123,7 +132,8 @@ describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
 
     await user.click(screen.getByRole('button', { name: /Filtros Avançados|Filtros/i }));
     await user.click(await screen.findByText('Vendedor'));
-    await user.click(await screen.findByLabelText('Bruno'));
+    console.log("BODY", document.body.innerHTML.slice(0, 4000));
+    await user.click(await screen.findByLabelText("Bruno"));
     await user.click(screen.getByRole('button', { name: /Aplicar/i }));
 
     await waitFor(() => {

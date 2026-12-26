@@ -142,6 +142,8 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply, vendedores
         <Button
           variant="outline"
           size="sm"
+          title="Filtros Avançados"
+          aria-label="Filtros Avançados"
           className="h-12 w-12 rounded-xl bg-white/[0.03] border-white/5 hover:border-violet-500/40 relative shadow-lg"
         >
           <span className="relative inline-flex">
