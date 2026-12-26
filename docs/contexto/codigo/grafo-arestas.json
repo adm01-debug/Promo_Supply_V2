@@ -335,6 +335,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/integrations/supabase/client.ts",
+   "src/lib/utils.ts",
    "src/stores/slaSettingsStore.ts"
   ],
   "src/components/compras/DashboardInsights.tsx": [
@@ -4568,12 +4569,17 @@
    "supabase/functions/_shared/retry.ts"
   ],
   "supabase/functions/_shared/contracts.ts": [
-   "supabase/functions/_shared/actionUrl.ts"
+   "supabase/functions/_shared/actionUrl.ts",
+   "supabase/functions/_shared/contrato_versao.ts"
+  ],
+  "supabase/functions/_shared/contrato_versao.ts": [
+   "supabase/functions/_shared/contrato_erro.ts"
   ],
   "supabase/functions/_shared/http.ts": [
    "supabase/functions/_shared/request_id.ts"
   ],
   "supabase/functions/_shared/idempotency.ts": [
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/security.ts"
   ],
   "supabase/functions/_shared/logger.ts": [
@@ -4619,6 +4625,7 @@
    "supabase/functions/_shared/allowed_origins.ts"
   ],
   "supabase/functions/_shared/validation.ts": [
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/security.ts"
   ],
@@ -4636,6 +4643,8 @@
    "supabase/functions/_shared/xbz_client.ts"
   ],
   "supabase/functions/admin-usuarios/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/admin-usuarios/acoes.ts"
@@ -4660,6 +4669,8 @@
   ],
   "supabase/functions/ai-supplier-risk/index.ts": [
    "supabase/functions/_shared/ai_gateway.ts",
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
@@ -4719,6 +4730,8 @@
    "supabase/functions/_shared/zappMensagens.ts"
   ],
   "supabase/functions/cotacao-followup-request/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/notifications.ts",
@@ -4735,6 +4748,8 @@
    "supabase/functions/dependency-health/audit.ts"
   ],
   "supabase/functions/erp-credential-encrypt/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/security.ts"
   ],
@@ -4748,6 +4763,8 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/escalate-solicitacao/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/notifications.ts",
@@ -4774,17 +4791,25 @@
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "supabase/functions/_shared/promo-tarefas/http.ts",
-   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts"
+   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+   "supabase/functions/eventos-inbox/recusaDeContrato.ts"
   ],
   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": [
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
-   "supabase/functions/_shared/promo-tarefas/http.ts"
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/eventos-inbox/recusaDeContrato.ts",
+   "supabase/functions/eventos-inbox/versaoDoPagamento.ts"
   ],
   "supabase/functions/eventos-inbox/prazoIniciado.ts": [
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "supabase/functions/_shared/promo-tarefas/http.ts",
-   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts"
+   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+   "supabase/functions/eventos-inbox/recusaDeContrato.ts"
+  ],
+  "supabase/functions/eventos-inbox/recusaDeContrato.ts": [
+   "supabase/functions/_shared/contrato_erro.ts"
   ],
   "supabase/functions/eventos-inbox/roteador.ts": [
    "supabase/functions/_shared/promo-tarefas/http.ts"
@@ -4793,9 +4818,16 @@
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
    "supabase/functions/_shared/promo-tarefas/http.ts",
-   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts"
+   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+   "supabase/functions/eventos-inbox/recusaDeContrato.ts"
+  ],
+  "supabase/functions/eventos-inbox/versaoDoPagamento.ts": [
+   "supabase/functions/_shared/contrato_erro.ts",
+   "supabase/functions/_shared/contrato_versao.ts"
   ],
   "supabase/functions/external-db-bridge/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/external-bridge-allowlist.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
@@ -4804,6 +4836,7 @@
   ],
   "supabase/functions/fiscal-orchestrator/index.ts": [
    "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/logLevel.ts",
@@ -4813,6 +4846,8 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/generate-contract-pdf/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
@@ -4841,10 +4876,14 @@
    "supabase/functions/maintain-partitions/acesso.ts"
   ],
   "supabase/functions/migrate-storage-paths/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/security.ts"
   ],
   "supabase/functions/process-invoice-idp/index.ts": [
    "supabase/functions/_shared/ai_gateway.ts",
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/security.ts",
@@ -4870,22 +4909,31 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/punchout-encrypt/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/security.ts"
   ],
+  "supabase/functions/punchout-receive/cxml.ts": [
+   "supabase/functions/_shared/contrato_erro.ts",
+   "supabase/functions/_shared/logLevel.ts"
+  ],
   "supabase/functions/punchout-receive/index.ts": [
    "supabase/functions/_shared/allowed_origins.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/idempotency.ts",
-   "supabase/functions/_shared/logLevel.ts",
    "supabase/functions/_shared/punchout_crypto.ts",
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.ts",
+   "supabase/functions/punchout-receive/cxml.ts",
    "supabase/functions/punchout-receive/session.ts",
    "supabase/functions/punchout-receive/solicitation.ts"
   ],
   "supabase/functions/punchout-setup/index.ts": [
    "supabase/functions/_shared/allowed_origins.ts",
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/security.ts"
@@ -4894,6 +4942,8 @@
    "supabase/functions/receive-os-sync/mapping.ts"
   ],
   "supabase/functions/receive-os-sync/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/security.ts",
@@ -4901,6 +4951,8 @@
    "supabase/functions/receive-os-sync/mapping.ts"
   ],
   "supabase/functions/run-audit/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/run-audit/securityDefinerDrift.ts"
@@ -4914,12 +4966,15 @@
    "supabase/functions/_shared/security.ts",
    "supabase/functions/scim-v2/active.ts",
    "supabase/functions/scim-v2/auth.ts",
+   "supabase/functions/scim-v2/contrato.ts",
    "supabase/functions/scim-v2/log.ts"
   ],
   "supabase/functions/scim-v2/log.ts": [
    "supabase/functions/_shared/security.ts"
   ],
   "supabase/functions/security-event/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/security.ts",
@@ -4937,6 +4992,8 @@
    "supabase/functions/_shared/retry.ts"
   ],
   "supabase/functions/sincronizar-cadastros-singu/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/cronHealth.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
@@ -4944,12 +5001,16 @@
    "supabase/functions/sincronizar-cadastros-singu/contatos.ts"
   ],
   "supabase/functions/sincronizar-produtos-gifts/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/cronHealth.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/security.ts"
   ],
   "supabase/functions/spot-api/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
@@ -4959,6 +5020,8 @@
   ],
   "supabase/functions/spot-proxy/index.ts": [
    "supabase/functions/_shared/circuit_breaker.ts",
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
@@ -4993,12 +5056,16 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/webauthn-authenticate/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/_shared/webauthn_verify.ts"
   ],
   "supabase/functions/webauthn-register/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.ts",
@@ -5024,6 +5091,9 @@
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/xbz-proxy/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
+   "supabase/functions/_shared/contrato_versao.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",

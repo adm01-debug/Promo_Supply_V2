@@ -5,25 +5,25 @@
   "vitest",
   "playwright"
  ],
- "total": 711,
+ "total": 729,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 648
+  "unit": 666
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 515
-  },
-  {
-   "padrao": "outro",
-   "arquivos": 73
+   "arquivos": 519
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 68
+   "arquivos": 80
+  },
+  {
+   "padrao": "outro",
+   "arquivos": 75
   },
   {
    "padrao": "tests-e2e/",
@@ -2878,6 +2878,15 @@
    "casos": 4
   },
   {
+   "arquivo": "src/i18n/__tests__/deteccao.test.ts",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "src/i18n/config.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/i18n/__tests__/locales.test.ts",
    "tipo": "unit",
    "linhas": 111,
@@ -2967,6 +2976,15 @@
     "src/lib/devolucaoRastreio.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/lib/__tests__/diasAteData.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [
+    "src/lib/utils.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/lib/__tests__/exportData.csv.test.ts",
@@ -3064,13 +3082,22 @@
    "casos": 6
   },
   {
-   "arquivo": "src/lib/__tests__/kanbanSla.test.ts",
+   "arquivo": "src/lib/__tests__/kanbanSla.prazo.test.ts",
    "tipo": "unit",
-   "linhas": 32,
+   "linhas": 48,
    "testa": [
     "src/lib/kanbanSla.ts"
    ],
-   "casos": 4
+   "casos": 6
+  },
+  {
+   "arquivo": "src/lib/__tests__/kanbanSla.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "src/lib/kanbanSla.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/lib/__tests__/kpisPagamentosExigePapel.test.ts",
@@ -3280,6 +3307,15 @@
     "src/lib/security.ts"
    ],
    "casos": 19
+  },
+  {
+   "arquivo": "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "src/lib/sourcingAnalytics.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/lib/__tests__/sourcingAnalytics.test.ts",
@@ -4333,12 +4369,11 @@
   {
    "arquivo": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
    "tipo": "unit",
-   "linhas": 147,
+   "linhas": 186,
    "testa": [
-    "src/integrations/supabase/client.ts",
     "src/pages/documentos/DocumentosFiscais.tsx"
    ],
-   "casos": 5
+   "casos": 8
   },
   {
    "arquivo": "src/pages/documentos/__tests__/persistenciaFiscal.test.ts",
@@ -5230,6 +5265,99 @@
    "casos": 10
   },
   {
+   "arquivo": "supabase/functions/_shared/contrato_erro.test.ts",
+   "tipo": "unit",
+   "linhas": 190,
+   "testa": [
+    "supabase/functions/_shared/contrato_erro.ts",
+    "supabase/functions/_shared/validation.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contrato_versao.test.ts",
+   "tipo": "unit",
+   "linhas": 191,
+   "testa": [
+    "supabase/functions/_shared/contrato_erro.ts",
+    "supabase/functions/_shared/contrato_versao.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contratos_cripto.test.ts",
+   "tipo": "unit",
+   "linhas": 170,
+   "testa": [
+    "supabase/functions/_shared/contracts.ts",
+    "supabase/functions/_shared/contrato_erro.ts"
+   ],
+   "casos": 15
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contratos_edges.test.ts",
+   "tipo": "unit",
+   "linhas": 309,
+   "testa": [
+    "supabase/functions/_shared/contracts.ts",
+    "supabase/functions/_shared/contrato_erro.ts"
+   ],
+   "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contratos_negocio.test.ts",
+   "tipo": "unit",
+   "linhas": 181,
+   "testa": [
+    "supabase/functions/_shared/contracts.ts",
+    "supabase/functions/_shared/contrato_erro.ts"
+   ],
+   "casos": 21
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contratos_tarefas.test.ts",
+   "tipo": "unit",
+   "linhas": 262,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/api.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/promo-tarefas/banco.ts",
+    "supabase/functions/_shared/promo-tarefas/inbox.ts"
+   ],
+   "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contratos_ultimas.test.ts",
+   "tipo": "unit",
+   "linhas": 206,
+   "testa": [
+    "supabase/functions/_shared/contracts.ts",
+    "supabase/functions/_shared/contrato_erro.ts"
+   ],
+   "casos": 18
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contratos_webhooks.test.ts",
+   "tipo": "unit",
+   "linhas": 225,
+   "testa": [
+    "supabase/functions/_shared/contracts.ts",
+    "supabase/functions/_shared/contrato_erro.ts"
+   ],
+   "casos": 20
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contratos_xbz.test.ts",
+   "tipo": "unit",
+   "linhas": 251,
+   "testa": [
+    "supabase/functions/_shared/contracts.ts",
+    "supabase/functions/_shared/contrato_erro.ts",
+    "supabase/functions/_shared/contrato_versao.ts"
+   ],
+   "casos": 24
+  },
+  {
    "arquivo": "supabase/functions/_shared/cors-allowlist.test.ts",
    "tipo": "unit",
    "linhas": 98,
@@ -5465,8 +5593,9 @@
   {
    "arquivo": "supabase/functions/_shared/validation.log_body.test.ts",
    "tipo": "unit",
-   "linhas": 43,
+   "linhas": 49,
    "testa": [
+    "supabase/functions/_shared/contrato_erro.ts",
     "supabase/functions/_shared/validation.ts"
    ],
    "casos": 2
@@ -5682,13 +5811,23 @@
   {
    "arquivo": "supabase/functions/eventos-inbox/prazoIniciado_test.ts",
    "tipo": "unit",
-   "linhas": 182,
+   "linhas": 194,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
     "supabase/functions/eventos-inbox/prazoIniciado.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "supabase/functions/eventos-inbox/recusaDeContrato_test.ts",
+   "tipo": "unit",
+   "linhas": 106,
+   "testa": [
+    "supabase/functions/_shared/contrato_erro.ts",
+    "supabase/functions/eventos-inbox/recusaDeContrato.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/eventos-inbox/roteador_test.ts",
@@ -5711,6 +5850,18 @@
     "supabase/functions/eventos-inbox/triagemOk.ts"
    ],
    "casos": 14
+  },
+  {
+   "arquivo": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+   "tipo": "unit",
+   "linhas": 291,
+   "testa": [
+    "supabase/functions/_shared/contrato_erro.ts",
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "supabase/functions/eventos-inbox/versaoDoPagamento.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/fiscal-orchestrator/index.test.ts",
@@ -5767,6 +5918,16 @@
    "casos": 12
   },
   {
+   "arquivo": "supabase/functions/punchout-receive/cxml.test.ts",
+   "tipo": "unit",
+   "linhas": 153,
+   "testa": [
+    "supabase/functions/_shared/contrato_erro.ts",
+    "supabase/functions/punchout-receive/cxml.ts"
+   ],
+   "casos": 15
+  },
+  {
    "arquivo": "supabase/functions/punchout-receive/fail-closed-catalogo.test.ts",
    "tipo": "unit",
    "linhas": 53,
@@ -5813,6 +5974,16 @@
    "linhas": 39,
    "testa": [],
    "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/receive-os-sync/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 119,
+   "testa": [
+    "supabase/functions/_shared/contracts.ts",
+    "supabase/functions/_shared/contrato_erro.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
@@ -5873,6 +6044,15 @@
    "linhas": 208,
    "testa": [],
    "casos": 10
+  },
+  {
+   "arquivo": "supabase/functions/scim-v2/contrato.test.ts",
+   "tipo": "unit",
+   "linhas": 150,
+   "testa": [
+    "supabase/functions/scim-v2/contrato.ts"
+   ],
+   "casos": 17
   },
   {
    "arquivo": "supabase/functions/scim-v2/log_test.ts",
@@ -6317,8 +6497,8 @@
   "src/hooks/useWorkflowDLQ.ts": 3,
   "src/hooks/useXbzAuditoria.ts": 1,
   "src/hooks/useXbzIntegration.ts": 1,
-  "src/i18n/config.ts": 1,
-  "src/integrations/supabase/client.ts": 9,
+  "src/i18n/config.ts": 2,
+  "src/integrations/supabase/client.ts": 8,
   "src/integrations/supabase/types.ts": 1,
   "src/lib/categoriasCadastro.ts": 1,
   "src/lib/clearFiltersShortcut.ts": 1,
@@ -6336,7 +6516,7 @@
   "src/lib/imageCompression.ts": 1,
   "src/lib/invokeEdge.ts": 1,
   "src/lib/janelaAnalitica.ts": 1,
-  "src/lib/kanbanSla.ts": 1,
+  "src/lib/kanbanSla.ts": 2,
   "src/lib/kraljic.ts": 1,
   "src/lib/logger.ts": 5,
   "src/lib/negotiationOutreach.ts": 1,
@@ -6355,7 +6535,7 @@
   "src/lib/safeTruncate.ts": 1,
   "src/lib/secureStorage.ts": 1,
   "src/lib/security.ts": 1,
-  "src/lib/sourcingAnalytics.ts": 1,
+  "src/lib/sourcingAnalytics.ts": 2,
   "src/lib/sourcingPipeline.ts": 1,
   "src/lib/statusTransitionsBanco.ts": 2,
   "src/lib/storageFiles.ts": 1,
@@ -6363,7 +6543,7 @@
   "src/lib/supabaseRpc.ts": 1,
   "src/lib/supplierSlaRules.ts": 1,
   "src/lib/unicidadeCadastro.ts": 1,
-  "src/lib/utils.ts": 1,
+  "src/lib/utils.ts": 2,
   "src/lib/workflowEtapas.ts": 1,
   "src/lib/workflowSla.ts": 1,
   "src/lib/zappWeb.ts": 1,
@@ -6505,7 +6685,9 @@
   "src/types/legacyTypes.ts": 7,
   "supabase/functions/_shared/actionUrl.ts": 1,
   "supabase/functions/_shared/allowed_origins.ts": 1,
-  "supabase/functions/_shared/contracts.ts": 8,
+  "supabase/functions/_shared/contracts.ts": 15,
+  "supabase/functions/_shared/contrato_erro.ts": 13,
+  "supabase/functions/_shared/contrato_versao.ts": 2,
   "supabase/functions/_shared/destinatariosPorPapel.ts": 1,
   "supabase/functions/_shared/erp_connector.ts": 1,
   "supabase/functions/_shared/external-bridge-allowlist.ts": 1,
@@ -6515,9 +6697,9 @@
   "supabase/functions/_shared/logLevel.ts": 1,
   "supabase/functions/_shared/logger.ts": 2,
   "supabase/functions/_shared/notifications.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/api.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 11,
-  "supabase/functions/_shared/promo-tarefas/banco.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/api.ts": 2,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 13,
+  "supabase/functions/_shared/promo-tarefas/banco.ts": 2,
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contrato.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts": 1,
@@ -6525,12 +6707,12 @@
   "supabase/functions/_shared/promo-tarefas/eventos.ts": 8,
   "supabase/functions/_shared/promo-tarefas/horasUteis.ts": 1,
   "supabase/functions/_shared/promo-tarefas/http.ts": 1,
-  "supabase/functions/_shared/promo-tarefas/inbox.ts": 1,
+  "supabase/functions/_shared/promo-tarefas/inbox.ts": 2,
   "supabase/functions/_shared/punchout_crypto.ts": 1,
   "supabase/functions/_shared/request_id.ts": 1,
   "supabase/functions/_shared/security.ts": 2,
   "supabase/functions/_shared/spot_api.ts": 1,
-  "supabase/functions/_shared/validation.ts": 2,
+  "supabase/functions/_shared/validation.ts": 3,
   "supabase/functions/_shared/webauthn_verify.ts": 1,
   "supabase/functions/_shared/xbz_client.ts": 1,
   "supabase/functions/_shared/xbz_pedido_map.ts": 1,
@@ -6548,15 +6730,18 @@
   "supabase/functions/escalate-solicitacao/recipients.ts": 1,
   "supabase/functions/eventos-despachante/autorizacao.ts": 1,
   "supabase/functions/eventos-inbox/ocorrenciaAberta.ts": 1,
-  "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": 4,
+  "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": 5,
   "supabase/functions/eventos-inbox/prazoIniciado.ts": 1,
+  "supabase/functions/eventos-inbox/recusaDeContrato.ts": 1,
   "supabase/functions/eventos-inbox/roteador.ts": 1,
   "supabase/functions/eventos-inbox/triagemOk.ts": 1,
+  "supabase/functions/eventos-inbox/versaoDoPagamento.ts": 1,
   "supabase/functions/guided-buying-ai/contexto_fornecedores.ts": 1,
   "supabase/functions/maintain-partitions/acesso.ts": 1,
   "supabase/functions/process-invoice-idp/extraction.ts": 1,
   "supabase/functions/process-invoice-idp/filePath.ts": 1,
   "supabase/functions/process-outbox/destino.ts": 1,
+  "supabase/functions/punchout-receive/cxml.ts": 1,
   "supabase/functions/punchout-receive/session.ts": 1,
   "supabase/functions/punchout-receive/solicitation.ts": 1,
   "supabase/functions/receive-os-sync/create-solicitacao.ts": 1,
@@ -6564,6 +6749,7 @@
   "supabase/functions/run-audit/securityDefinerDrift.ts": 1,
   "supabase/functions/scim-v2/active.ts": 1,
   "supabase/functions/scim-v2/auth.ts": 1,
+  "supabase/functions/scim-v2/contrato.ts": 1,
   "supabase/functions/scim-v2/log.ts": 1,
   "supabase/functions/security-event/eventos.ts": 1,
   "supabase/functions/send-push-notification/webpush.ts": 1,

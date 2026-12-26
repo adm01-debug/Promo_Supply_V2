@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "c047c59b87cc3b346be805ed1f2796cfec87aeca",
+  "sha": "5d1fd38f9d711df17007fa9ea55f91a426a5fd9d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-25 23:22 UTC",
-  "files_total": 2596,
-  "code_files": 2326,
-  "code_lines": 383895,
+  "generated_at": "2026-12-26 03:06 UTC",
+  "files_total": 2620,
+  "code_files": 2350,
+  "code_lines": 388761,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "502cec8b4de17f13",
+ "facts_hash": "a45dcd0e2bce038d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -327,7 +327,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 800,
-   ".ts": 772,
+   ".ts": 796,
    ".tsx": 661,
    ".mjs": 85,
    ".py": 5,
@@ -49101,8 +49101,7 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "Contrato não encontrado",
-     "contract_id é obrigatório"
+     "Contrato não encontrado"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -49780,9 +49779,9 @@
      "Challenge mismatch",
      "Credencial não pertence ao usuário do challenge",
      "Credential not registered",
-     "Email inválido",
      "Failed to create authentication challenge",
-     "Failed to create session"
+     "Failed to create session",
+     "Falha ao atualizar credencial"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -49810,13 +49809,13 @@
     "doc": "",
     "errors": [
      "Challenge mismatch",
-     "Email inválido",
      "Failed to create registration challenge",
      "Failed to store credential",
      "Invalid action",
      "Invalid credential type",
      "Não autorizado: token ausente",
-     "Não autorizado: token inválido"
+     "Não autorizado: token inválido",
+     "Não autorizado: userId não corresponde ao usuário autenticado"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -53117,7 +53116,7 @@
   {
    "module": "src/hooks",
    "files": 165,
-   "lines": 26728,
+   "lines": 26736,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -53358,8 +53357,8 @@
   },
   {
    "module": "src/i18n",
-   "files": 3,
-   "lines": 220,
+   "files": 4,
+   "lines": 273,
    "tables": [],
    "exports": [
     "config.ts: sincronizarIdiomaDoDocumento, i18n"
@@ -53379,6 +53378,7 @@
    "file_list": [
     "src/i18n/config.ts",
     "src/i18n/__tests__/config.test.ts",
+    "src/i18n/__tests__/deteccao.test.ts",
     "src/i18n/__tests__/locales.test.ts"
    ]
   },
@@ -53413,8 +53413,8 @@
   },
   {
    "module": "src/lib",
-   "files": 111,
-   "lines": 10867,
+   "files": 114,
+   "lines": 11093,
    "tables": [
     "profiles"
    ],
@@ -53555,6 +53555,7 @@
     "src/lib/__tests__/deliveryType.test.ts",
     "src/lib/__tests__/devolucaoFotos.test.ts",
     "src/lib/__tests__/devolucaoRastreio.test.ts",
+    "src/lib/__tests__/diasAteData.test.ts",
     "src/lib/__tests__/exportData.csv.test.ts",
     "src/lib/__tests__/exportData.test.ts",
     "src/lib/__tests__/feedbackToast.test.ts",
@@ -53566,18 +53567,17 @@
     "src/lib/__tests__/indicesRedundantesIdx07.test.ts",
     "src/lib/__tests__/invokeEdge.test.ts",
     "src/lib/__tests__/janelaAnalitica.test.ts",
+    "src/lib/__tests__/kanbanSla.prazo.test.ts",
     "src/lib/__tests__/kanbanSla.test.ts",
     "src/lib/__tests__/kpisPagamentosExigePapel.test.ts",
     "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
-    "src/lib/__tests__/kraljic.test.ts",
-    "src/lib/__tests__/logger.fuzz.test.ts",
-    "src/lib/__tests__/logger.test.ts"
+    "src/lib/__tests__/kraljic.test.ts"
    ]
   },
   {
    "module": "src/pages",
    "files": 353,
-   "lines": 70006,
+   "lines": 70052,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -54028,8 +54028,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 212,
-   "lines": 36535,
+   "files": 232,
+   "lines": 41068,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -54090,6 +54090,8 @@
     "allowed_origins.ts: parseAllowedOrigins, originAllowed, LOCAL_DEV_ORIGIN, isAllowedReturnUrl",
     "circuit_breaker.ts: BreakerOptions, getBreaker",
     "contracts.ts: NegotiationContract, WorkflowContract, ERPSyncContract, FiscalContract, TelemetryContract, DemandPredictionContract",
+    "contrato_erro.ts: CampoInvalido, CodigoContrato, ContratoRef, ErroDeContrato, ehErroDeContrato, IssueZod",
+    "contrato_versao.ts: Descontinuacao, VersaoDeContrato, ContratoVersionado, CorpoResolvido, normalizarVersao, versaoPedida",
     "cronHealth.ts: recordCronHeartbeat",
     "destinatariosPorPapel.ts: PapelRow, PerfilRow, DestinatariosPorTenant, montarDestinatariosPorTenant, destinatariosDoTenant, carregarDestinatariosPorPapel",
     "erp_connector.ts: decryptErpCredentials, ErpConnection, ErpFetchResult, buildAuthHeaders, extractRows, mapRow",
@@ -54122,17 +54124,15 @@
     "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura",
     "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro",
     "bancoSupabase.ts: ClienteRpc, criarBancoSupabase",
-    "chaveNegocio.ts: TIPOS_COM_CICLO, conferirFormatoDeclarado, padraoDaChave, formatoDaChave, conferirChaveNegocio, chaveVenda",
-    "contrato.ts: KEYWORDS_SUPORTADAS, FORMATOS_SUPORTADOS, ResultadoContrato, chaveDoContrato, registroDo, tiposRegistrados",
-    "contratos.gerado.ts: EventoRegistrado, Registro, REGISTRO, ESQUEMAS"
+    "chaveNegocio.ts: TIPOS_COM_CICLO, conferirFormatoDeclarado, padraoDaChave, formatoDaChave, conferirChaveNegocio, chaveVenda"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao DeepSeek (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
     "allowed_origins.ts: B-01: allowlist de origens derivada do env `ALLOWED_ORIGINS` (CSV). Extraido de `security.ts` para ser a fonte unica da allowlist: o CORS (`buildCorsHeaders`) e a validacao de `return_url` do punchout usam a mesma lista. O modulo nao importa nada de fora de proposito — assim da para testar a regra s …",
     "circuit_breaker.ts: INT-01: Circuit breaker leve em memória por instância de edge function. Estados: CLOSED → (falhas ≥ threshold) → OPEN → (após cooldown) → HALF_OPEN → CLOSED Uso: const cb = getBreaker(\"spot\", { failureThreshold: 5, cooldownMs: 30_000 }); if (!cb.canRequest()) throw new Error(\"circuit_open\"); try { c …",
     "contracts.ts: @ts-ignore - Deno remote import",
-    "cors-allowlist.test.ts: Allowlist de CORS (QA 045): cobre o furo do comparador de curinga e o comportamento de buildCorsHeaders com e sem ALLOWED_ORIGINS. Rodar: deno test supabase/functions/_shared/cors-allowlist.test.ts",
-    "cors-sem-constante.test.ts: QA 046 (EDGA-06): nenhuma edge function pode responder CORS por conta propria. Antes desta etapa, 37 handlers usavam a constante `corsHeaders` de `_shared/security.ts`, que devolve `Access-Control-Allow-Origin: *` e por isso ignora a allowlist `ALLOWED_ORIGINS`. Um `access-control-allow-origin: *` f …"
+    "contrato_erro.test.ts: Contrato da resposta 422: codigo, mensagem e lista de campos. O que estes testes travam: a FORMA da recusa. Qualquer edge que valide payload devolve exatamente isto, para o cliente poder ramificar por `code` e destacar campo por campo sem reparsear texto. Antes, `errorResponse` montava a lista quebr …",
+    "contrato_versao.test.ts: Versionamento de contrato: v1 descontinuada continua aceita enquanto v2 e a atual. O que estes testes travam: webhook nao tem deploy coordenado. O emissor velho (que nao manda versao nenhuma) tem de continuar sendo aceito, e o handler tem de receber SEMPRE a forma da versao atual — sem `if (temCampo …"
    ],
    "deps": [
     "https:",
@@ -54147,6 +54147,17 @@
     "supabase/functions/_shared/allowed_origins.ts",
     "supabase/functions/_shared/circuit_breaker.ts",
     "supabase/functions/_shared/contracts.ts",
+    "supabase/functions/_shared/contrato_erro.test.ts",
+    "supabase/functions/_shared/contrato_erro.ts",
+    "supabase/functions/_shared/contrato_versao.test.ts",
+    "supabase/functions/_shared/contrato_versao.ts",
+    "supabase/functions/_shared/contratos_cripto.test.ts",
+    "supabase/functions/_shared/contratos_edges.test.ts",
+    "supabase/functions/_shared/contratos_negocio.test.ts",
+    "supabase/functions/_shared/contratos_tarefas.test.ts",
+    "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "supabase/functions/_shared/contratos_xbz.test.ts",
     "supabase/functions/_shared/cors-allowlist.test.ts",
     "supabase/functions/_shared/cors-sem-constante.test.ts",
     "supabase/functions/_shared/cronHealth.ts",
@@ -54209,18 +54220,7 @@
     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
     "supabase/functions/_shared/promo-tarefas/contrato.ts",
     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-    "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts",
-    "supabase/functions/_shared/promo-tarefas/despachante-segredo-destino.test.ts",
-    "supabase/functions/_shared/promo-tarefas/envelope.test.ts",
-    "supabase/functions/_shared/promo-tarefas/envelope.ts",
-    "supabase/functions/_shared/promo-tarefas/eventos.ts",
-    "supabase/functions/_shared/promo-tarefas/horasUteis.test.ts",
-    "supabase/functions/_shared/promo-tarefas/horasUteis.ts",
-    "supabase/functions/_shared/promo-tarefas/http.ts",
-    "supabase/functions/_shared/promo-tarefas/inbox.ts",
-    "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
-    "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
-    "supabase/functions/admin-usuarios/acoes.ts"
+    "supabase/functions/_shared/promo-tarefas/despachante-cron.test.ts"
    ]
   },
   {
@@ -59114,9 +59114,17 @@
    },
    {
     "file": "supabase/functions/_shared/contracts.ts",
+    "name": "textoSpot",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
     "name": "SpotProxyContract",
-    "kind": "object",
-    "body": "{ action: ciEnum([\"create_session\", \"sync_pedidos\", \"verify_callback\"]), session_id: z.string().uuid().optional(), payload: z.any().optional() }",
+    "kind": "discriminatedUnion",
+    "body": "\"action\", [ z.object({ action: z.literal(\"addToCart\"), productId: textoSpot, /* O index exige inteiro >= 1; aqui so se cobra que seja numero, para a */ /* recusa de TIPO sair 422 e a de REGRA seguir no 400 que ja existia. */ quantity: z.number(), opcional0: textoSpot.optional().nullable(), opcional1: textoSpot.optional().nullable(), }), z.object({ action: z.literal(\"getCart\") }), z.object({ action: z.literal(\"removeFromCart\"), groupId: textoSpot }), z.object({ action: z.literal(\"updateCartQty\"), groupId: textoSpot, quantity: z.number(), }), z.object({ action: z.literal(\"orders\"), /* O front manda `{ year: undefined, page: undefined }`, que o JSON some; */ /* string vazia tambem chega e o index trata como ausente. */ year: textoSpot.optional().nullable(), page: textoSpot.optional().nullable …",
     "refines": [],
     "chain": []
    },
@@ -59128,6 +59136,173 @@
     "refines": [
      "action_url deve ser caminho do app comecando com / (sem //, % ou host externo)"
     ],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "MigrateStoragePathsContract",
+    "kind": "object",
+    "body": "{ /* Sem default: `undefined` e `false` tem o mesmo efeito (roda pra valer), e e */ /* o que o chamador atual manda quando quer migrar. */ dryRun: z.boolean().optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "SpotApiContract",
+    "kind": "discriminatedUnion",
+    "body": "\"action\", [ z.object({ action: z.literal(\"createOrder\"), payload: z.object({ /* Teto de 500: o mesmo teto que `punchout-receive` ja aplica ao carrinho */ /* cXML (punchout-receive/index.ts:69). Pedido maior que isso e engano. */ order: z.array(SpotItem).min(1, \"order precisa de ao menos um item\").max(500), destination: z.record(z.unknown()).refine( (o: Record<string, unknown>) => Object.keys(o).length > 0, { message: \"destination nao pode ser objeto vazio\" }, ), courier: z.string().trim().min(1).max(64).optional(), shippingDate: z.string().trim().max(32).optional(), /* Texto, nao booleano: e o que `CreateOrderInput.noShipping` declara */ /* (spot-api/index.ts:479) e o que vai para a SPOT em `index.ts:496`. */ /* Nenhum arquivo de `src/` chama `createOrder` (so o cron chama a edge, e */ /* …",
+    "refines": [
+     "destination nao pode ser objeto vazio"
+    ],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "PunchoutSetupContract",
+    "kind": "object",
+    "body": "{ catalog_id: z.string().trim().min(1, \"catalog_id obrigatorio\").max(128), return_url: z.string().trim().min(1, \"return_url obrigatorio\").max(2048), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "SupplierRiskContract",
+    "kind": "object",
+    "body": "{ supplier: z.object({ id: z.string().min(1, \"supplier.id obrigatorio\") }).passthrough(), purchaseHistory: z.array(z.record(z.unknown())).max(200).optional().nullable(), marketData: z.record(z.unknown()).optional().nullable(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "InteiroNaoNegativo",
+    "kind": "union",
+    "body": "[z.number(), z.string()]",
+    "refines": [],
+    "chain": [
+     "optional"
+    ]
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "XbzProxyContractV2",
+    "kind": "discriminatedUnion",
+    "body": "\"action\", [ /* Acoes sem corpo proprio: so a acao. Escritas uma a uma porque */ /* `z.discriminatedUnion` exige tupla de literais, nao array mapeado. */ z.object({ action: z.literal(\"login\") }), z.object({ action: z.literal(\"dashboard\") }), z.object({ action: z.literal(\"vendedor\") }), z.object({ action: z.literal(\"creditoLimite\") }), z.object({ action: z.literal(\"empresasGrupo\") }), z.object({ action: z.literal(\"carrinhoResumo\") }), z.object({ action: z.literal(\"carrinhoListar\") }), z.object({ action: z.literal(\"entregaTipos\") }), z.object({ action: z.literal(\"pagamentoTipos\") }), z.object({ action: z.literal(\"credentialsStatus\") }), z.object({ action: z.literal(\"portadorCarregar\") }), z.object({ action: z.literal(\"portadorRevogar\") }), z.object({ action: z.literal(\"testConnection\") }), z. …",
+    "refines": [
+     "item obrigatorio",
+     "item obrigatorio"
+    ],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "XbzProxyContract",
+    "kind": "discriminatedUnion",
+    "body": "\"action\", [ z.object({ action: z.literal(\"pessoaToken\") }), ...XbzProxyContractV2.options, ]",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "ReceiveOsSyncContract",
+    "kind": "object",
+    "body": "{ event: z.string().max(120).optional().nullable(), correlation_key: z.string().max(200).optional().nullable(), payload: z.object({ os_id: z.string().trim().min(1, \"payload.os_id ausente\").max(200), }).passthrough(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "SecretParaCifrarContract",
+    "kind": "object",
+    "body": "{ secret: z.string().min(1, \"secret ausente\"), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "AdminUsuariosContract",
+    "kind": "discriminatedUnion",
+    "body": "\"acao\", [ z.object({ acao: z.literal(\"status\") }), z.object({ acao: z.literal(\"definir_ativo\"), user_id: z.string().uuid(\"user_id precisa ser um uuid\"), ativo: z.boolean(), }), ]",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "EscalateSolicitacaoContract",
+    "kind": "object",
+    "body": "{ solicitacao_id: z.string().uuid(\"solicitacao_id precisa ser um uuid\"), target: z.enum([\"comprador\", \"gerencia\"]).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "CotacaoFollowupContract",
+    "kind": "object",
+    "body": "{ cotacao_id: z.string().trim().uuid(\"cotacao_id precisa ser um uuid\"), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "RunAuditContract",
+    "kind": "object",
+    "body": "{ scan: z.literal(\"security_definer\").optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "SecurityEventContract",
+    "kind": "object",
+    "body": "{ event_type: z.enum([\"login\", \"logout\"]), origem: z.string().regex(/^[a-z0-9-]{1,64}$/, \"origem deve casar [a-z0-9-]{1,64}\") .optional().nullable(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "GenerateContractPdfContract",
+    "kind": "object",
+    "body": "{ contract_id: z.string().uuid(\"contract_id precisa ser um uuid\"), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "ProcessInvoiceIdpContract",
+    "kind": "object",
+    "body": "{ filePath: z.string().min(1, \"filePath ausente\").max(1024), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "ExternalDbBridgeContract",
+    "kind": "object",
+    "body": "{ operation: z.string().max(40).optional(), table: z.string().max(120).optional(), rpcName: z.string().max(120).optional(), selectColumns: z.string().max(2000).optional(), /* O index faz `Number(rawLimit) || 100` e depois trava no MAX_SELECT_LIMIT: */ /* texto numerico continua valendo, como antes. */ limit: z.union([z.number(), z.string()]).optional(), offset: z.number().int().min(0, \"offset nao pode ser negativo\").optional(), countMode: z.string().max(40).optional(), filters: z.record(z.unknown()).optional(), params: z.record(z.unknown()).optional(), data: z.unknown().optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "SincronizarGiftsContract",
+    "kind": "object",
+    "body": "{ organization_id: z.string().uuid(\"organization_id precisa ser um uuid\"), dry_run: z.boolean().optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "SincronizarSinguContract",
+    "kind": "object",
+    "body": "{ organization_id: z.string().uuid(\"organization_id precisa ser um uuid\"), tenant_id: z.string().uuid(\"tenant_id precisa ser um uuid\"), dry_run: z.boolean().optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "name": "CredencialWebauthn",
+    "kind": "object",
+    "body": "{ id: z.string().min(1), response: z.record(z.unknown()), }",
+    "refines": [],
     "chain": []
    },
    {
@@ -59259,6 +59434,30 @@
     "chain": []
    },
    {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento.ts",
+    "name": "arquivo",
+    "kind": "object",
+    "body": "{ bucket: z.string().min(1) }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento.ts",
+    "name": "PagamentoV1Schema",
+    "kind": "object",
+    "body": "{ ids: z.object({ finance_conta_pagar_id: z.string().min(1), finance_transferencia_id: z.string().min(1), }).passthrough(), dados: z.object({ comprovante: arquivo }).passthrough(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento.ts",
+    "name": "PagamentoV2Schema",
+    "kind": "object",
+    "body": "{ ids: z.object({ finance_titulo_id: z.string().min(1) }).passthrough(), dados: z.object({ comprovante_arquivo: arquivo }).passthrough(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/guided-buying-ai/index.ts",
     "name": "requestSchema",
     "kind": "object",
@@ -59275,7 +59474,23 @@
     "chain": []
    },
    {
-    "file": "supabase/functions/scim-v2/index.ts",
+    "file": "supabase/functions/punchout-receive/cxml.ts",
+    "name": "ItemDoCarrinho",
+    "kind": "object",
+    "body": "{ name: z.string().min(1).max(500), quantity: z.number().finite().positive(\"quantity precisa ser maior que zero\"), price: z.number().finite().min(0, \"price nao pode ser negativo\"), currency: z.string().min(1).max(8), supplier_part_id: z.string().max(200).optional(), unit: z.string().max(60).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.ts",
+    "name": "PunchoutCarrinhoContract",
+    "kind": "object",
+    "body": "{ buyerCookie: z.string().trim().min(1, \"BuyerCookie ausente no PunchOutOrderMessage\"), items: z.array(ItemDoCarrinho) .min(1, \"carrinho PunchOut sem itens\") .max(MAX_ITENS_CARRINHO, `carrinho acima de ${MAX_ITENS_CARRINHO} itens`), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.ts",
     "name": "ScimUserPostSchema",
     "kind": "object",
     "body": "{ emails: z.array(z.object({ value: z.string().email(), primary: z.boolean().optional() })).min(1), displayName: z.string().min(1).optional(), name: z.object({ formatted: z.string().min(1).optional() }).optional(), }",
@@ -59287,7 +59502,7 @@
     ]
    },
    {
-    "file": "supabase/functions/scim-v2/index.ts",
+    "file": "supabase/functions/scim-v2/contrato.ts",
     "name": "ScimPatchSchema",
     "kind": "object",
     "body": "{ schemas: z.array(z.string()).optional(), Operations: z.array(z.object({ op: z.enum([\"Add\", \"Remove\", \"Replace\", \"add\", \"remove\", \"replace\"]), path: z.string().optional(), value: z.unknown().optional(), })).min(1), }",
@@ -60170,6 +60385,11 @@
     "values": "CRITICAL | INFO | OK"
    },
    {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "name": "CodigoContrato",
+    "values": "contrato_invalido | corpo_nao_e_json | versao_de_contrato_desconhecida"
+   },
+   {
     "file": "supabase/functions/_shared/external-bridge-allowlist.ts",
     "name": "ALLOWED_OPERATIONS",
     "values": "\"select\""
@@ -60268,6 +60488,11 @@
     "file": "supabase/functions/receive-os-sync/mapping.ts",
     "name": "GRUPOS_PRODUCAO",
     "values": "\"pronta_entrega_liso\", \"fabricado_liso\", \"fabricado_personalizado\", \"gravacao_externa\","
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.ts",
+    "name": "ScimType",
+    "values": "invalidValue | invalidSyntax | uniqueness | mutability | noTarget"
    },
    {
     "file": "supabase/functions/scim-v2/log.ts",
@@ -63002,6 +63227,10 @@
     "msg": "circuit_open"
    },
    {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "msg": "contract_id é obrigatório"
+   },
+   {
     "file": "supabase/functions/_shared/destinatariosPorPapel.ts",
     "msg": "Falha ao ler profiles: ${erroPerfis.message}"
    },
@@ -63390,6 +63619,14 @@
     "msg": "rpc fora"
    },
    {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+    "msg": "esperava recusa"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+    "msg": "esperava uma versao, veio recusa"
+   },
+   {
     "file": "supabase/functions/fiscal-orchestrator/index.ts",
     "msg": "Validation error: Authorization header missing"
    },
@@ -63404,10 +63641,6 @@
    {
     "file": "supabase/functions/generate-contract-pdf/index.ts",
     "msg": "Contrato não encontrado"
-   },
-   {
-    "file": "supabase/functions/generate-contract-pdf/index.ts",
-    "msg": "contract_id é obrigatório"
    },
    {
     "file": "supabase/functions/guided-buying-ai/index.ts",
@@ -63623,10 +63856,6 @@
    },
    {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
-    "msg": "Email inválido"
-   },
-   {
-    "file": "supabase/functions/webauthn-authenticate/index.ts",
     "msg": "Failed to create authentication challenge"
    },
    {
@@ -63656,10 +63885,6 @@
    {
     "file": "supabase/functions/webauthn-register/index.ts",
     "msg": "Challenge mismatch"
-   },
-   {
-    "file": "supabase/functions/webauthn-register/index.ts",
-    "msg": "Email inválido"
    },
    {
     "file": "supabase/functions/webauthn-register/index.ts",
@@ -65038,6 +65263,18 @@
     "text": "com o prazo estourado, e um pedido sem urgencia esperando 4 dias ficava vermelho"
    },
    {
+    "file": "src/lib/kanbanSla.ts",
+    "text": "cotada, aprovada e produzida: com prazo em 48h o pedido ja vai atrasar para"
+   },
+   {
+    "file": "src/lib/kanbanSla.ts",
+    "text": "Vence hoje ou amanha: o pedido ja nao sai no prazo. */"
+   },
+   {
+    "file": "src/lib/kanbanSla.ts",
+    "text": "e seguia vermelho o dia inteiro em que ainda estava no prazo."
+   },
+   {
     "file": "src/lib/kraljic.ts",
     "text": "* Matriz de Kraljic (`category_strategies`): vocabulário e validação do formulário."
    },
@@ -65116,6 +65353,14 @@
    {
     "file": "src/lib/utils.ts",
     "text": "exibia 14/06 para \"2024-06-15\" e recusava \"hoje\" no prazo de entrega."
+   },
+   {
+    "file": "src/lib/utils.ts",
+    "text": "* Dias de calendario ate uma data de prazo: hoje = 0, ontem = -1, amanha = 1."
+   },
+   {
+    "file": "src/lib/utils.ts",
+    "text": "se abria o painel -- a mesma solicitacao aparecia no prazo de manha e vencida"
    },
    {
     "file": "src/lib/workflowEtapas.ts",
@@ -65727,6 +65972,10 @@
    },
    {
     "file": "supabase/functions/_shared/contracts.ts",
+    "text": "recusa de TIPO sair 422 e a de REGRA seguir no 400 que ja existia."
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
     "text": "`priority`, `action_url` e `action_label` sem nenhuma validacao (index.ts"
    },
    {
@@ -65735,11 +65984,63 @@
    },
    {
     "file": "supabase/functions/_shared/contracts.ts",
+    "text": "* Teto de 200 em `purchaseHistory`: a tela busca no maximo 10 pedidos"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "text": "(`SupplierRiskAnalysis.tsx:117`, `.limit(10)`), entao 200 e folga de 20x e"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "text": "segue no lugar, com a mesma regra, como segunda barreira."
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "text": "(operation \"select\", selectColumns \"*\", limit 100, offset 0, countMode \"none\")."
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "text": "* A credencial em si (attestation/assertion) e verificada depois, com a regra"
+   },
+   {
+    "file": "supabase/functions/_shared/contracts.ts",
     "text": "* Registry of contracts per function name for automated testing/validation."
    },
    {
     "file": "supabase/functions/_shared/contracts.ts",
     "text": "Used for automated permission validation."
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "text": "payload. `validateBody` (./validation.ts) juntava os issues do Zod numa unica"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "text": "string (\"Validation error: a.b: msg, c: msg\") e `errorResponse` reconstruia"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "text": "uma lista de campos quebrando essa string por \", \" (validation.ts:77-82) —"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "text": "\"fields\": [{ \"field\": \"solicitacao.id\", \"rule\": \"invalid_string\", \"message\": \"...\" }],"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "text": "Um campo reprovado. `rule` e o codigo da regra (do Zod ou nosso). */"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "text": "* Antes disto a informacao morria em `new Error(\"Validation error: ...\")`: a"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "text": "* Schema minimo que `analisarContrato` precisa. Estrutural de proposito: este"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "text": "`validateBody` (./validation.ts) ou `lerContratoVersionado` (./contrato_versao.ts)."
    },
    {
     "file": "supabase/functions/_shared/cronHealth.ts",
@@ -65970,6 +66271,10 @@
     "text": "A edge usa service_role (ignora RLS), entao a regra tem de ser aplicada aqui."
    },
    {
+    "file": "supabase/functions/admin-usuarios/index.ts",
+    "text": "a lista de campos. `interpretarCorpo` segue abaixo com a mesma regra, como"
+   },
+   {
     "file": "supabase/functions/ai-demand-prediction/index.ts",
     "text": "Rule-based fallback: return empty-but-valid structure with a warning"
    },
@@ -66118,12 +66423,20 @@
     "text": "Recusas de negocio do banco: 422 (reenviar nao conserta). */"
    },
    {
+    "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+    "text": "Antes: 400 com apenas o PRIMEIRO campo errado. Agora: 422 com a lista"
+   },
+   {
     "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
     "text": "único por parcela, prazo de produção (B5). Evento repetido não cria nada;"
    },
    {
     "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
     "text": "O banco recusou por regra de negócio (OC/parcela que não existem): 422, sem reenvio útil. */"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+    "text": "Antes: 400 com apenas o PRIMEIRO campo errado. Agora: 422 com a lista"
    },
    {
     "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
@@ -66140,6 +66453,18 @@
    {
     "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
     "text": "ninguem movimentar prazo de pedido alheio."
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/prazoIniciado.ts",
+    "text": "Antes: 400 com apenas o PRIMEIRO campo errado. Agora: 422 com a lista"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/recusaDeContrato_test.ts",
+    "text": "resto do repo ja padronizou 422 para falha de validacao."
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/recusaDeContrato_test.ts",
+    "text": "Defesa: lista vazia nao pode virar TypeError no caminho de erro."
    },
    {
     "file": "supabase/functions/eventos-inbox/roteador.ts",
@@ -66160,6 +66485,18 @@
    {
     "file": "supabase/functions/eventos-inbox/triagemOk.ts",
     "text": "Recusas de negocio do banco: 422 (reenviar nao conserta). */"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/triagemOk.ts",
+    "text": "Antes: 400 com apenas o PRIMEIRO campo errado. Agora: 422 com a lista"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento.ts",
+    "text": "schemas daqui exigem apenas o que DISTINGUE uma versao da outra, com"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+    "text": "Proxy que injeta o header vazio nao pode derrubar um payload valido."
    },
    {
     "file": "supabase/functions/external-db-bridge/index.ts",
@@ -66242,6 +66579,10 @@
     "text": "Deve estar no tenant corrente como admin ou coordinator (mesma regra da"
    },
    {
+    "file": "supabase/functions/punchout-receive/cxml.ts",
+    "text": "em tempo constante no index (index.ts:178-184), e nao pode virar campo de"
+   },
+   {
     "file": "supabase/functions/punchout-receive/index.ts",
     "text": "M-05: rate limit por IP (webhooks anônimos)."
    },
@@ -66252,6 +66593,10 @@
    {
     "file": "supabase/functions/receive-os-sync/index.ts",
     "text": "erro transitorio nao pode envenenar a chave, senao o retry do dispatcher"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/index.ts",
+    "text": "fields); `OsPayloadError`, que e regra de negocio, segue com `{error, field}`."
    },
    {
     "file": "supabase/functions/receive-os-sync/mapping.ts",
@@ -66282,6 +66627,10 @@
     "text": "Data ilegivel nao pode virar \"desativado\": isso trancaria o usuario fora"
    },
    {
+    "file": "supabase/functions/scim-v2/contrato.ts",
+    "text": "estavam em index.ts:12-28; nada mudou de regra, so de arquivo."
+   },
+   {
     "file": "supabase/functions/scim-v2/index.ts",
     "text": "M-05: rate-limit por IP (SCIM é chamado por IdP externo, sem user.id)."
    },
@@ -66304,6 +66653,10 @@
    {
     "file": "supabase/functions/security-event/index.ts",
     "text": "* Escopo deliberadamente mínimo: só eventos que o usuário pode gerar sobre si"
+   },
+   {
+    "file": "supabase/functions/security-event/index.ts",
+    "text": "Porteiro: mesma regra de `validarEvento`, que segue abaixo; o que muda e"
    },
    {
     "file": "supabase/functions/send-push-notification/index.ts",
@@ -66355,6 +66708,14 @@
    },
    {
     "file": "supabase/functions/spot-proxy/index.ts",
+    "text": "tipo certo saem como 422 com a lista de campos. As checagens de REGRA do"
+   },
+   {
+    "file": "supabase/functions/spot-proxy/index.ts",
+    "text": "index (inteiro >= 1, ano com 4 digitos, limite de itens) seguem intactas"
+   },
+   {
+    "file": "supabase/functions/spot-proxy/index.ts",
     "text": "M-05: rate limit uniforme por usuário (60 req/min)."
    },
    {
@@ -66400,6 +66761,10 @@
    {
     "file": "supabase/functions/xbz-proxy/index.ts",
     "text": "- Credenciais decifradas apenas no servidor, nunca retornadas ao browser"
+   },
+   {
+    "file": "supabase/functions/xbz-proxy/index.ts",
+    "text": "`let`: ganha os headers de versao de contrato depois da validacao."
    },
    {
     "file": "supabase/functions/xbz-proxy/index.ts",
@@ -75049,8 +75414,18 @@
    },
    {
     "file": "src/lib/kanbanSla.ts",
-    "name": "HORAS_JANELA_DE_AVISO",
+    "name": "HORAS_JANELA_CRITICA",
     "value": "48"
+   },
+   {
+    "file": "src/lib/kanbanSla.ts",
+    "name": "HORAS_JANELA_DE_AVISO",
+    "value": "240"
+   },
+   {
+    "file": "src/lib/kanbanSla.ts",
+    "name": "HORAS_ATE_O_FIM_DO_DIA",
+    "value": "24"
    },
    {
     "file": "src/lib/logger.ts",
@@ -75643,6 +76018,11 @@
     "value": "512"
    },
    {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "name": "STATUS_CONTRATO",
+    "value": "422"
+   },
+   {
     "file": "supabase/functions/_shared/erp_connector.ts",
     "name": "ENC_LABEL",
     "value": "\"erpcred\""
@@ -76063,6 +76443,11 @@
     "value": "'2a1d7f4c-9e33-4b18-8d02-6c5b4a3f2e10'"
    },
    {
+    "file": "supabase/functions/eventos-inbox/recusaDeContrato.ts",
+    "name": "VERSAO_ENVELOPE",
+    "value": "1"
+   },
+   {
     "file": "supabase/functions/eventos-inbox/roteador_test.ts",
     "name": "SEGREDO",
     "value": "'segredo-de-teste'"
@@ -76086,6 +76471,41 @@
     "file": "supabase/functions/eventos-inbox/triagemOk_test.ts",
     "name": "EVENTO",
     "value": "'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento.ts",
+    "name": "NOME_CONTRATO",
+    "value": "'pagamento.efetuado'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+    "name": "SEGREDO",
+    "value": "'segredo-de-teste'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+    "name": "EVENTO",
+    "value": "'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+    "name": "TENANT",
+    "value": "'11111111-2222-4333-8444-555555555555'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+    "name": "CONTA",
+    "value": "'c1d2e3f4-0000-4000-8000-000000000001'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+    "name": "TRANSFERENCIA",
+    "value": "'9a8b7c6d-0000-4000-8000-000000000002'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+    "name": "PAGAMENTO",
+    "value": "'e3a6a0f0-61a4-4c3a-b1d1-7f6c2b9d0001'"
    },
    {
     "file": "supabase/functions/fiscal-orchestrator/index.ts",
@@ -76146,6 +76566,11 @@
     "file": "supabase/functions/punchout-encrypt/index.ts",
     "name": "KDF_ALGO",
     "value": "\"aesgcm\""
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.ts",
+    "name": "MAX_ITENS_CARRINHO",
+    "value": "500"
    },
    {
     "file": "supabase/functions/punchout-receive/index.ts",
@@ -81222,6 +81647,18 @@
    },
    {
     "file": "src/pages/documentos/DocumentosFiscais.tsx",
+    "field": "status",
+    "value": "sent",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/documentos/DocumentosFiscais.tsx",
+    "field": "status",
+    "value": "failed",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/documentos/DocumentosFiscais.tsx",
     "field": "reconciliation_status",
     "value": "matched",
     "kind": "compara"
@@ -81290,6 +81727,12 @@
     "file": "src/pages/documentos/DocumentosFiscais.tsx",
     "field": "reconciliation_status",
     "value": "pending",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/documentos/DocumentosFiscais.tsx",
+    "field": "status",
+    "value": "rejeitada",
     "kind": "compara"
    },
    {
@@ -82619,6 +83062,18 @@
     "kind": "compara"
    },
    {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.ts",
+    "field": "status",
+    "value": "error",
+    "kind": "escreve"
+   },
+   {
     "file": "supabase/functions/_shared/idempotency.ts",
     "field": "status",
     "value": "processed",
@@ -83486,6 +83941,12 @@
     "file": "supabase/functions/eventos-inbox/triagemOk_test.ts",
     "field": "status",
     "value": "aprovado",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+    "field": "envio_status",
+    "value": "aguardando_arquivo",
     "kind": "escreve"
    },
    {
@@ -84722,6 +85183,12 @@
    },
    {
     "file": "src/lib/sourcingAnalytics.ts",
+    "name": "precoUnitario",
+    "params": "r: SourcingRecordLike",
+    "body": ""
+   },
+   {
+    "file": "src/lib/sourcingAnalytics.ts",
     "name": "round2",
     "params": "value: number",
     "body": "Math.round(value * 100) / 100;"
@@ -85343,10 +85810,6 @@
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
-    "file": "src/components/compras/CriticalAlertsBar.tsx",
-    "line": "(new Date(sol.data_necessidade).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)"
-   },
-   {
     "file": "src/components/compras/DeliveryCalendar.tsx",
     "line": "<Button variant=\"ghost\" size=\"icon\" onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}>"
    },
@@ -85377,10 +85840,6 @@
    {
     "file": "src/components/compras/PurchaseClimateWidget.tsx",
     "line": "const DAY = 24 * 60 * 60 * 1000;"
-   },
-   {
-    "file": "src/components/compras/SLADistributionChart.tsx",
-    "line": "const daysUntil = Math.ceil((deadline.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));"
    },
    {
     "file": "src/components/compras/approval/ApprovalDelegationModal.tsx",
@@ -97543,6 +98002,22 @@
     "name": "trocar o idioma pelo i18n atualiza o documento na hora (WCAG 3.1.2)"
    },
    {
+    "file": "src/i18n/__tests__/deteccao.test.ts",
+    "name": "deteccao de idioma"
+   },
+   {
+    "file": "src/i18n/__tests__/deteccao.test.ts",
+    "name": "nao usa o idioma do navegador"
+   },
+   {
+    "file": "src/i18n/__tests__/deteccao.test.ts",
+    "name": "sem escolha salva, o idioma e o portugues -- nao o do ambiente"
+   },
+   {
+    "file": "src/i18n/__tests__/deteccao.test.ts",
+    "name": "a escolha explicita continua funcionando nos tres idiomas"
+   },
+   {
     "file": "src/i18n/__tests__/locales.test.ts",
     "name": "chaves que a tela do catalogo usa existem de verdade"
    },
@@ -98359,6 +98834,30 @@
     "name": "so aceita edicao do envio de aprovada ate recebida_fornecedor"
    },
    {
+    "file": "src/lib/__tests__/diasAteData.test.ts",
+    "name": "diasAteData"
+   },
+   {
+    "file": "src/lib/__tests__/diasAteData.test.ts",
+    "name": "prazo de hoje e 0 a qualquer hora do dia"
+   },
+   {
+    "file": "src/lib/__tests__/diasAteData.test.ts",
+    "name": "prazo de ontem e -1, inclusive de madrugada"
+   },
+   {
+    "file": "src/lib/__tests__/diasAteData.test.ts",
+    "name": "prazo de amanha e 1, inclusive perto da meia-noite"
+   },
+   {
+    "file": "src/lib/__tests__/diasAteData.test.ts",
+    "name": "conta dias de calendario a frente"
+   },
+   {
+    "file": "src/lib/__tests__/diasAteData.test.ts",
+    "name": "aceita data com hora explicita"
+   },
+   {
     "file": "src/lib/__tests__/exportData.csv.test.ts",
     "name": "exportToCSV — números sem formatter"
    },
@@ -99091,6 +99590,34 @@
     "name": "devolve ISO, que e o formato que o filtro gte do Supabase espera"
    },
    {
+    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
+    "name": "statusSlaKanban: prazo de data sem hora"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
+    "name": "prazo para HOJE nao esta vencido durante o proprio dia"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
+    "name": "prazo para HOJE ainda nao venceu as 23h"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
+    "name": "prazo para HOJE nao vence na noite do dia ANTERIOR"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
+    "name": "prazo de ONTEM esta vencido"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
+    "name": "data com hora explicita continua respeitada"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
+    "name": "concluida nunca fica critica, mesmo com prazo vencido"
+   },
+   {
     "file": "src/lib/__tests__/kanbanSla.test.ts",
     "name": "statusSlaKanban"
    },
@@ -99100,7 +99627,15 @@
    },
    {
     "file": "src/lib/__tests__/kanbanSla.test.ts",
-    "name": "avisa quando o prazo chega em ate 48h"
+    "name": "critico quando o prazo e"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.test.ts",
+    "name": "atencao quando o prazo esta entre 3 e 10 dias"
+   },
+   {
+    "file": "src/lib/__tests__/kanbanSla.test.ts",
+    "name": "normal quando o prazo passa de 10 dias"
    },
    {
     "file": "src/lib/__tests__/kanbanSla.test.ts",
@@ -100549,6 +101084,22 @@
    {
     "file": "src/lib/__tests__/security.test.ts",
     "name": "removes script tags and javascript: links"
+   },
+   {
+    "file": "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
+    "name": "preco unitario ignora pedido sem itens detalhados"
+   },
+   {
+    "file": "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
+    "name": "media por categoria nao e contaminada pelo valor do pedido inteiro"
+   },
+   {
+    "file": "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
+    "name": "fornecedor que so tem pedido sem itens nao entra na comparacao de preco"
+   },
+   {
+    "file": "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
+    "name": "registro normal com quantity 1 continua usando o totalPrice como preco"
    },
    {
     "file": "src/lib/__tests__/sourcingAnalytics.test.ts",
@@ -105732,23 +106283,35 @@
    },
    {
     "file": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
-    "name": "mostra "
+    "name": "chama a edge com action manifest, a chave da nota e chave de idempotencia"
    },
    {
     "file": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
-    "name": "nao mostra "
+    "name": "nao mostra o botao para quem nao tem o papel exigido"
    },
    {
     "file": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
-    "name": "clicar em "
+    "name": "nota %s nao pode ser manifestada"
    },
    {
     "file": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
-    "name": "documento ja manifestado (status sent) mostra badge e nao o botao"
+    "name": "depois de uma falha o reenvio usa chave nova, para chegar a SEFAZ"
    },
    {
     "file": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
-    "name": "nota sem chave de acesso nao mostra o botao mesmo com o papel certo"
+    "name": "depois do sucesso o botao some, sem janela para reenviar"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
+    "name": "um envio aceito continua valendo mesmo com uma falha mais recente"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
+    "name": "sem conseguir ler o historico o botao fica desabilitado"
+   },
+   {
+    "file": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
+    "name": "com um envio em andamento, nenhuma outra nota pode ser enviada"
    },
    {
     "file": "src/pages/documentos/__tests__/persistenciaFiscal.test.ts",
@@ -111083,6 +111646,610 @@
     "name": "espaco nas pontas e aparado, nao recusado"
    },
    {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "422: a recusa traz code, message e fields"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "422: campo ausente aparece em fields com o caminho dele"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "422: tipo errado aparece com a regra do Zod"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "422: valor vazio reprova e diz qual campo"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "422: campo aninhado usa caminho com ponto"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "422: erro na raiz vira _root e nao string vazia"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "422: varios campos invalidos saem todos de uma vez"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "422: mensagem do Zod com virgula nao parte o campo em dois"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "422: corpo que nao e JSON tem code proprio e campo _body"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "422: a resposta declara a versao de contrato aplicada no header"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "422: headers do chamador (CORS) sobrevivem na recusa"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "ehErroDeContrato reconhece copia estrutural de outro modulo"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "errorResponse devolve 422 para falha de contrato"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "errorResponse: erro solto continua caindo na categorizacao antiga"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_erro.test.ts",
+    "name": "validateBody reprovando entrega o 422 ponta a ponta"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "normalizarVersao aceita 2, v2, V2 e espaco"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "versaoPedida: header vence o corpo"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "versaoPedida: sem header, le do corpo (emissor sem controle de header)"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "versaoPedida: nada pedido e null, e ai vale o padrao"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "compat: emissor legado sem versao cai na v1 e chega ao handler na forma da v2"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "compat: v1 pedida por header tambem sobe para a forma da v2"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "v2 passa direto, sem migracao"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "payload da v2 enviado como v1 reprova com 422 e diz o campo"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "versao inexistente e 422 proprio, nunca 500 nem "
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "headers anunciam versao aplicada e a descontinuacao da v1"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "campo ausente, tipo errado e valor vazio reprovam em qualquer versao"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "array vazio em itens reprova na v2"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "lerContratoVersionado: JSON quebrado vira 422, nao 500"
+   },
+   {
+    "file": "supabase/functions/_shared/contrato_versao.test.ts",
+    "name": "lerContratoVersionado: corpo valido atravessa e migra"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "spot-proxy: as 8 chamadas reais do front atravessam"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "spot-proxy: o contrato cobre exatamente as acoes vivas da funcao"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "spot-proxy: acao desconhecida reprova apontando action"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "spot-proxy: addToCart sem productId reprova no campo certo"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "spot-proxy: quantity como texto reprova (antes virava 400 por frase)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "spot-proxy: removeFromCart sem groupId reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "spot-proxy: campo ausente e tipo errado saem juntos na mesma recusa"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "spot-proxy: regra de negocio NAO foi puxada para o contrato"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "cripto: segredo valido atravessa"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "cripto: campo extra do chamador nao derruba a cifragem"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "cripto: secret ausente reprova nomeando secret"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "cripto: secret vazio reprova (antes virava 400 por frase)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "cripto: secret de outro tipo reprova em vez de virar string vazia"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "cripto: corpo nao-JSON vira 422 _body, nao 500 com texto do SyntaxError"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_cripto.test.ts",
+    "name": "cripto: a recusa nunca ecoa o valor do segredo"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "todo contrato registrado tem payload valido conhecido neste teste"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "${nome}: payload valido passa"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "${nome}: campo obrigatorio ausente reprova e aponta o campo"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "${nome}: tipo incorreto reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "${nome}: corpo vazio nunca atravessa como objeto valido"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "${nome}: corpo que nao e objeto reprova na raiz"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "${nome}: a recusa sai na forma unica 422"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "texto vazio reprova onde o schema exige conteudo"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "array vazio reprova onde o schema exige ao menos um item"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "uuid invalido reprova e aponta o caminho aninhado"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "enum fora da lista reprova dizendo os aceitos"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "migrate-storage-paths: chave fora do contrato reprova em vez de migrar pra valer"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "migrate-storage-paths: dryRun com tipo errado reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_edges.test.ts",
+    "name": "migrate-storage-paths: corpo ausente continua valendo migracao real (compat)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "admin-usuarios: as duas acoes reais atravessam"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "admin-usuarios: acao desconhecida reprova apontando acao"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "admin-usuarios: user_id que nao e uuid reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "admin-usuarios: ativo como texto reprova em vez de virar verdadeiro"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "admin-usuarios: campo ausente e tipo errado saem na mesma recusa"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "escalate: ACHADO -- target fora da lista ia para a gerencia em silencio"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "escalate: target ausente continua valendo (default gerencia)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "escalate: os dois alvos legitimos atravessam"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "escalate: solicitacao_id de outro tipo reprova (antes ia cru para o .eq)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "escalate: solicitacao_id ausente ou vazio reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "cotacao-followup: ACHADO -- cotacao_id numerico quebrava com TypeError"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "cotacao-followup: id valido atravessa, com espaco em volta"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "cotacao-followup: id vazio ou ausente reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "run-audit: corpo vazio vale (e o relatorio de RLS que o painel consome)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "run-audit: a unica varredura existente atravessa"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "run-audit: scan desconhecido reprova em vez de devolver o relatorio errado"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "security-event: login e logout atravessam, com e sem origem"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "security-event: tipo fora da lista reprova apontando event_type"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "security-event: origem fora do padrao reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "generate-contract-pdf: contract_id valido atravessa"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_negocio.test.ts",
+    "name": "generate-contract-pdf: ACHADO -- campo ausente respondia 500"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_tarefas.test.ts",
+    "name": "api: "
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_tarefas.test.ts",
+    "name": "api: "
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_tarefas.test.ts",
+    "name": "api: ${nome} -> 400 ${esperado}, nada chega ao banco"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_tarefas.test.ts",
+    "name": "api: a recusa traz UM codigo, nunca a lista de campos errados"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_tarefas.test.ts",
+    "name": "inbox: envelope valido passa e chega ao banco"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_tarefas.test.ts",
+    "name": "inbox: "
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_tarefas.test.ts",
+    "name": "inbox: ${nome} -> 400 ${esperado}, nada chega ao banco"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_tarefas.test.ts",
+    "name": "inbox: envelope com varios campos errados devolve so o primeiro"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_tarefas.test.ts",
+    "name": "as duas recusam sem assinatura antes de olhar o payload"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_tarefas.test.ts",
+    "name": "as duas respondem JSON com content-type correto em toda recusa"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "nota fiscal: filePath valido atravessa"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "nota fiscal: filePath ausente, vazio ou de outro tipo reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "nota fiscal: a allowlist do caminho NAO foi duplicada no contrato"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "bridge: leitura tipica do catalogo atravessa"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "bridge: corpo vazio vale (o index aplica os defaults)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "bridge: limit como texto numerico continua valendo"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "bridge: filters como lista ou texto reprova (ia para o query builder)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "bridge: offset negativo reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "bridge: a allowlist de tabela e rpc NAO foi duplicada no contrato"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "sincronizacao: ACHADO -- dry_run nao booleano virava execucao REAL"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "sincronizacao: dry_run booleano e ausencia atravessam"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "sincronizacao: ids ausentes ou de outro tipo reprovam nomeando o campo"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "passkey: start e finish reais atravessam"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "passkey: ACHADO -- finish sem credential virava TypeError no 400"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "passkey: credential sem id ou sem response reprova no caminho aninhado"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "passkey: action fora de start/finish reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "passkey: email invalido reprova (mesma regra de antes, agora com campo)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_ultimas.test.ts",
+    "name": "passkey: a verificacao criptografica NAO foi puxada para o contrato"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "spot-api: pedido valido atravessa e mantem os itens"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "spot-api: acao desconhecida reprova apontando action"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "spot-api: createOrder sem payload reprova em vez de virar pedido vazio"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "spot-api: order vazio reprova (antes virava POST /OrderV1 sem item)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "spot-api: item vazio dentro de order reprova apontando o indice"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "spot-api: destination vazio reprova (antes ia objeto vazio para a SPOT)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "spot-api: order fora de array reprova no lugar do Array.isArray antigo"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "spot-api: noShipping so aceita texto, como a SPOT espera"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "spot-api: getOrders e status nao exigem payload (cron so chama getOrders)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "spot-api: corpo nao-JSON vira 422 e nao a acao vazia de antes"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "punchout-setup: o payload da tela de catalogos atravessa"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "punchout-setup: catalog_id vazio reprova com campo nomeado"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "punchout-setup: return_url ausente reprova antes da allowlist"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "punchout-setup: campo fora do contrato reprova (.strict)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "punchout-setup: corpo quebrado sai 422 com CORS, nao 500 sem CORS"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "ai-supplier-risk: o payload da tela de risco atravessa inteiro"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "ai-supplier-risk: supplier sem id reprova apontando o caminho"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "ai-supplier-risk: historico acima do teto reprova em vez de inchar o prompt"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "ai-supplier-risk: purchaseHistory nulo continua valendo (a tela pode nao mandar)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_webhooks.test.ts",
+    "name": "ai-supplier-risk: corpo nao-JSON sai 422 e nao 500 com texto do parser"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: payload real da tela (${corpo.action}) atravessa o v1"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: toda acao de VALID_ACTIONS esta no contrato"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: acao inexistente reprova apontando action"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: acao vazia reprova apontando action, nao (vazia) em texto"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: itemLancar sem produtoId reprova em vez de virar produtoId=0"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: itemLancar com quantidade 0 reprova dizendo o minimo"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: produtoId como texto reprova (antes Number() coagia)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: pedidoDetalhe sem numeroPedido reprova com o campo nomeado"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: pedidoDetalhe com numeroPedido so de espaco reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: cancelarPedido sem numero reprova antes de falar com a XBZ"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: item vazio em itemAlterar reprova"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: gerarPedidos sem confirm reprova -- pedido real na XBZ"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: saveCredentials com usuario curto reprova sem vazar valor"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: saveCredentials sem senha aponta portalPassword"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: portadorAutorizar sem nome aponta o campo"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "xbz-proxy: a recusa sai 422 com code, message e fields"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "v1/v2: sem header de versao cai no padrao v1, como o front manda hoje"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "v1/v2: pessoaToken continua valendo no v1 (compat retroativa)"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "v1/v2: pessoaToken ja e recusado no v2, a acao legada"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "v1/v2: o resto do contrato vale igual nas duas versoes"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "v1/v2: quem fica no v1 recebe os headers de descontinuacao"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "v1/v2: quem ja migrou para o v2 nao recebe Deprecation"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "v1/v2: versao desconhecida vira 422 e diz as conhecidas"
+   },
+   {
+    "file": "supabase/functions/_shared/contratos_xbz.test.ts",
+    "name": "v1/v2: versao tambem pode vir no corpo, normalizada"
+   },
+   {
     "file": "supabase/functions/_shared/cors-allowlist.test.ts",
     "name": "sem ALLOWED_ORIGINS nenhuma origem remota recebe Allow-Origin"
    },
@@ -111456,7 +112623,7 @@
    },
    {
     "file": "supabase/functions/_shared/validation.log_body.test.ts",
-    "name": "validateBody: JSON malformado loga a causa e mantem a mensagem"
+    "name": "validateBody: JSON malformado loga a causa e vira erro de contrato"
    },
    {
     "file": "supabase/functions/_shared/xbz_date_tz.test.ts",
@@ -112527,6 +113694,66 @@
     "name": "higienizacao nunca devolve nome vazio nem iniciado por ponto"
    },
    {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "carrinho valido do fornecedor atravessa com item, preco e moeda"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "ACHADO: Identity sem atributo nao e lido como shared secret"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "preco zero continua valendo: brinde e cortesia sao legitimos"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "varios itens atravessam na ordem em que vieram"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "carrinho no teto de itens ainda atravessa"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "quantity zero reprova (antes virava 1 e o pedido saia errado)"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "quantity negativa reprova apontando o indice do item"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "quantity nao numerica reprova (antes virava 1)"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "preco negativo reprova (antes virava 0)"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "carrinho acima do teto reprova em vez de perder item em silencio"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "carrinho sem nenhum item reprova apontando items"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "BuyerCookie ausente reprova com o campo nomeado"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "BuyerCookie vazio reprova (antes era 400 por frase)"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "a recusa nunca traz o shared secret do catalogo"
+   },
+   {
+    "file": "supabase/functions/punchout-receive/cxml.test.ts",
+    "name": "XML que nao e cXML reprova pelo contrato, nao por excecao crua"
+   },
+   {
     "file": "supabase/functions/punchout-receive/fail-closed-catalogo.test.ts",
     "name": "punchout-receive exige catalogo ativo"
    },
@@ -112641,6 +113868,50 @@
    {
     "file": "supabase/functions/punchout-setup/seguranca.test.ts",
     "name": "punchout-setup escopa a chave de idempotencia por usuario"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/contrato.test.ts",
+    "name": "evento do Promo Design atravessa com o payload inteiro"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/contrato.test.ts",
+    "name": "evento do Promo Champions atravessa com os campos proprios dele"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/contrato.test.ts",
+    "name": "campo novo do emissor nao derruba o webhook"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/contrato.test.ts",
+    "name": "payload ausente reprova apontando payload, nao os_id"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/contrato.test.ts",
+    "name": "os_id ausente reprova com o caminho completo"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/contrato.test.ts",
+    "name": "os_id vazio ou so espaco reprova (antes virava string vazia)"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/contrato.test.ts",
+    "name": "os_id numerico reprova em vez de virar string vazia la na frente"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/contrato.test.ts",
+    "name": "payload que nao e objeto reprova na raiz do campo"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/contrato.test.ts",
+    "name": "event com tipo errado reprova apontando event"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/contrato.test.ts",
+    "name": "corpo vazio reprova dizendo que falta payload"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/contrato.test.ts",
+    "name": "corpo nao-JSON vira 422 _body, nao o 400 "
    },
    {
     "file": "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
@@ -113005,6 +114276,74 @@
    {
     "file": "supabase/functions/scim-v2/conformance.test.ts",
     "name": "SCIM unsupported method — returns 405"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "POST: o payload que o Azure AD manda atravessa"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "POST: name.formatted substitui displayName, como o Okta manda"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "POST: sem emails reprova apontando o campo"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "POST: emails vazio reprova (o handler le emails[0].value)"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "POST: e-mail mal formado reprova no caminho aninhado"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "POST: sem displayName e sem name.formatted reprova com o motivo"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "POST: displayName vazio reprova em vez de virar nome em branco"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "PATCH: desativacao do Azure AD (value na raiz, sem path) atravessa"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "PATCH: op em minuscula tambem vale (Okta manda assim)"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "PATCH: Operations vazio reprova"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "PATCH: Operations ausente reprova apontando o campo"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "PATCH: op fora da lista reprova no indice certo"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "PATCH: path com tipo errado reprova"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "scimType: corpo que nem e JSON e invalidSyntax"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "scimType: JSON valido com campo errado e invalidValue"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "409: e-mail repetido do GoTrue vira uniqueness, nao 400 generico"
+   },
+   {
+    "file": "supabase/functions/scim-v2/contrato.test.ts",
+    "name": "409: falha de banco NAO e tratada como duplicidade"
    },
    {
     "file": "supabase/functions/security-event/index.test.ts",
@@ -125352,6 +126691,10 @@
     "limit": "500"
    },
    {
+    "file": "supabase/functions/_shared/contracts.ts",
+    "limit": "10"
+   },
+   {
     "file": "supabase/functions/_shared/notifications.ts",
     "limit": "1"
    },
@@ -127095,6 +128438,7 @@
       "compara:supabase/functions/_shared/integrity_test.ts",
       "compara:supabase/functions/_shared/simulation-engine.ts",
       "compara:supabase/functions/external-db-bridge/index.ts",
+      "escreve:supabase/functions/_shared/contrato_erro.ts",
       "escreve:supabase/functions/_shared/security.ts",
       "escreve:supabase/functions/_shared/simulation-engine.ts",
       "escreve:supabase/functions/_shared/validation.ts",
@@ -127137,6 +128481,7 @@
      ],
      "sent": [
       "compara:src/pages/admin/FiscalDashboard.tsx",
+      "compara:src/pages/documentos/DocumentosFiscais.tsx",
       "escreve:src/features/layout/components/chat/ChatArea.tsx",
       "escreve:src/features/layout/components/chat/MessageBubble.tsx"
      ],
@@ -127251,6 +128596,7 @@
      "failed": [
       "compara:src/pages/admin/FiscalDashboard.tsx",
       "compara:src/pages/admin/ScanRunsSlaCard.tsx",
+      "compara:src/pages/documentos/DocumentosFiscais.tsx",
       "compara:supabase/functions/_shared/idempotency.ts",
       "escreve:src/pages/admin/ERPConnections.tsx",
       "escreve:supabase/functions/_shared/idempotency.ts",
@@ -127602,7 +128948,8 @@
      ],
      "aguardando_arquivo": [
       "compara:src/components/pedidos/ComprovantesPagamentoPedido.tsx",
-      "escreve:supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts"
+      "escreve:supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
+      "escreve:supabase/functions/eventos-inbox/versaoDoPagamento_test.ts"
      ],
      "pendente_envio": [
       "compara:src/components/pedidos/ComprovantesPagamentoPedido.tsx"
@@ -144813,6 +146160,7 @@
     "msg": "valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/admin/FiscalDashboard.tsx",
+     "compara:src/pages/documentos/DocumentosFiscais.tsx",
      "escreve:src/features/layout/components/chat/ChatArea.tsx",
      "escreve:src/features/layout/components/chat/MessageBubble.tsx"
     ]
@@ -150352,7 +151700,7 @@
   },
   "src/components/compras/CriticalAlertsBar.tsx": {
    "path": "src/components/compras/CriticalAlertsBar.tsx",
-   "lines": 206,
+   "lines": 208,
    "exports": [
     "const CriticalAlertsBar"
    ],
@@ -150403,9 +151751,6 @@
    ],
    "rule_comments": [
     "Check solicitacoes near deadline"
-   ],
-   "temporal": [
-    "(new Date(sol.data_necessidade).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)"
    ]
   },
   "src/components/compras/DashboardInsights.tsx": {
@@ -151889,7 +153234,7 @@
   },
   "src/components/compras/SLADistributionChart.tsx": {
    "path": "src/components/compras/SLADistributionChart.tsx",
-   "lines": 347,
+   "lines": 345,
    "exports": [
     "const SLADistributionChart"
    ],
@@ -151923,9 +153268,6 @@
      "value": "ok",
      "kind": "compara"
     }
-   ],
-   "temporal": [
-    "const daysUntil = Math.ceil((deadline.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));"
    ]
   },
   "src/components/compras/SavingsGoalPanel.tsx": {
@@ -164857,7 +166199,7 @@
   },
   "src/hooks/usePurchaseHistory.ts": {
    "path": "src/hooks/usePurchaseHistory.ts",
-   "lines": 425,
+   "lines": 433,
    "exports": [
     "interface PurchaseRecord",
     "interface ProductHistory",
@@ -167550,7 +168892,7 @@
   },
   "src/i18n/config.ts": {
    "path": "src/i18n/config.ts",
-   "lines": 55,
+   "lines": 71,
    "exports": [
     "const sincronizarIdiomaDoDocumento",
     "default i18n"
@@ -167566,6 +168908,20 @@
     "cada idioma suportado vira a tag BCP-47 correspondente no documento",
     "idioma fora da lista ou ausente cai no pt-BR, nunca em tag invalida",
     "trocar o idioma pelo i18n atualiza o documento na hora (WCAG 3.1.2)"
+   ]
+  },
+  "src/i18n/__tests__/deteccao.test.ts": {
+   "path": "src/i18n/__tests__/deteccao.test.ts",
+   "lines": 37,
+   "is_test": true,
+   "rule_comments": [
+    "* O i18n traduz 77 chaves e apenas 5 dos 775 arquivos .tsx chamam `t()`: na"
+   ],
+   "tests": [
+    "deteccao de idioma",
+    "nao usa o idioma do navegador",
+    "sem escolha salva, o idioma e o portugues -- nao o do ambiente",
+    "a escolha explicita continua funcionando nos tres idiomas"
    ]
   },
   "src/i18n/__tests__/locales.test.ts": {
@@ -168105,7 +169461,7 @@
   },
   "src/lib/kanbanSla.ts": {
    "path": "src/lib/kanbanSla.ts",
-   "lines": 45,
+   "lines": 74,
    "exports": [
     "type KanbanSlaStatus",
     "const HORAS_ATENCAO_POR_IDADE",
@@ -168128,8 +169484,16 @@
      "value": "72"
     },
     {
-     "name": "HORAS_JANELA_DE_AVISO",
+     "name": "HORAS_JANELA_CRITICA",
      "value": "48"
+    },
+    {
+     "name": "HORAS_JANELA_DE_AVISO",
+     "value": "240"
+    },
+    {
+     "name": "HORAS_ATE_O_FIM_DO_DIA",
+     "value": "24"
     }
    ],
    "status_values": [
@@ -168148,7 +169512,10 @@
     "* Prazo do card no Kanban de solicitacoes.",
     "* A regra antiga media a IDADE do card em horas e pintava de vermelho acima de",
     "72h / amarelo acima de 48h, ignorando `data_necessidade` -- o unico prazo que o",
-    "com o prazo estourado, e um pedido sem urgencia esperando 4 dias ficava vermelho"
+    "com o prazo estourado, e um pedido sem urgencia esperando 4 dias ficava vermelho",
+    "cotada, aprovada e produzida: com prazo em 48h o pedido ja vai atrasar para",
+    "Vence hoje ou amanha: o pedido ja nao sai no prazo. */",
+    "e seguia vermelho o dia inteiro em que ainda estava no prazo."
    ]
   },
   "src/lib/kraljic.ts": {
@@ -168616,7 +169983,7 @@
   },
   "src/lib/sourcingAnalytics.ts": {
    "path": "src/lib/sourcingAnalytics.ts",
-   "lines": 414,
+   "lines": 431,
    "exports": [
     "interface SourcingRecordLike",
     "interface SupplierLike",
@@ -168651,6 +170018,11 @@
     }
    ],
    "calc_fns": [
+    {
+     "name": "precoUnitario",
+     "params": "r: SourcingRecordLike",
+     "body": ""
+    },
     {
      "name": "round2",
      "params": "value: number",
@@ -168870,18 +170242,21 @@
   },
   "src/lib/utils.ts": {
    "path": "src/lib/utils.ts",
-   "lines": 52,
+   "lines": 70,
    "exports": [
     "function cn",
     "function generateUniqueKey",
     "const formatCurrency",
     "const formatCurrencyCompact",
     "const parseDateValue",
+    "const diasAteData",
     "const formatDate",
     "const formatDateTime"
    ],
    "rule_comments": [
-    "exibia 14/06 para \"2024-06-15\" e recusava \"hoje\" no prazo de entrega."
+    "exibia 14/06 para \"2024-06-15\" e recusava \"hoje\" no prazo de entrega.",
+    "* Dias de calendario ate uma data de prazo: hoje = 0, ontem = -1, amanha = 1.",
+    "se abria o painel -- a mesma solicitacao aparecia no prazo de manha e vencida"
    ],
    "calc_fns": [
     {
@@ -169229,6 +170604,23 @@
     "so aceita edicao do envio de aprovada ate recebida_fornecedor"
    ]
   },
+  "src/lib/__tests__/diasAteData.test.ts": {
+   "path": "src/lib/__tests__/diasAteData.test.ts",
+   "lines": 40,
+   "is_test": true,
+   "rule_comments": [
+    "* Prazo vem de `solicitacoes.data_necessidade`, coluna DATE (\"2026-12-26\").",
+    "* Dia de prazo e dia de calendario: hoje = 0, ontem = -1, amanha = 1, a"
+   ],
+   "tests": [
+    "diasAteData",
+    "prazo de hoje e 0 a qualquer hora do dia",
+    "prazo de ontem e -1, inclusive de madrugada",
+    "prazo de amanha e 1, inclusive perto da meia-noite",
+    "conta dias de calendario a frente",
+    "aceita data com hora explicita"
+   ]
+  },
   "src/lib/__tests__/exportData.csv.test.ts": {
    "path": "src/lib/__tests__/exportData.csv.test.ts",
    "lines": 86,
@@ -169518,9 +170910,28 @@
     "devolve ISO, que e o formato que o filtro gte do Supabase espera"
    ]
   },
+  "src/lib/__tests__/kanbanSla.prazo.test.ts": {
+   "path": "src/lib/__tests__/kanbanSla.prazo.test.ts",
+   "lines": 48,
+   "is_test": true,
+   "rule_comments": [
+    "seguia vermelha o dia inteiro em que ainda estava no prazo.",
+    "* O prazo de uma data sem hora e o FIM do dia pedido, no fuso de quem olha.",
+    "26/12 as 10h no horario de Brasilia; prazo e o dia 26."
+   ],
+   "tests": [
+    "statusSlaKanban: prazo de data sem hora",
+    "prazo para HOJE nao esta vencido durante o proprio dia",
+    "prazo para HOJE ainda nao venceu as 23h",
+    "prazo para HOJE nao vence na noite do dia ANTERIOR",
+    "prazo de ONTEM esta vencido",
+    "data com hora explicita continua respeitada",
+    "concluida nunca fica critica, mesmo com prazo vencido"
+   ]
+  },
   "src/lib/__tests__/kanbanSla.test.ts": {
    "path": "src/lib/__tests__/kanbanSla.test.ts",
-   "lines": 32,
+   "lines": 43,
    "is_test": true,
    "rule_comments": [
     "card recente, mas prazo venceu",
@@ -169529,7 +170940,9 @@
    "tests": [
     "statusSlaKanban",
     "usa data_necessidade em vez da idade do card",
-    "avisa quando o prazo chega em ate 48h",
+    "critico quando o prazo e",
+    "atencao quando o prazo esta entre 3 e 10 dias",
+    "normal quando o prazo passa de 10 dias",
     "sem data_necessidade cai na idade do card",
     "ignora status encerrados e data invalida"
    ]
@@ -170124,6 +171537,20 @@
     "returns a string",
     "passes through safe HTML",
     "removes script tags and javascript: links"
+   ]
+  },
+  "src/lib/__tests__/sourcingAnalytics.semItens.test.ts": {
+   "path": "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
+   "lines": 63,
+   "is_test": true,
+   "rule_comments": [
+    "Esse valor nao pode entrar nas contas de PRECO UNITARIO (media por"
+   ],
+   "tests": [
+    "preco unitario ignora pedido sem itens detalhados",
+    "media por categoria nao e contaminada pelo valor do pedido inteiro",
+    "fornecedor que so tem pedido sem itens nao entra na comparacao de preco",
+    "registro normal com quantity 1 continua usando o totalPrice como preco"
    ]
   },
   "src/lib/__tests__/sourcingAnalytics.test.ts": {
@@ -176721,7 +178148,7 @@
   },
   "src/pages/documentos/DocumentosFiscais.tsx": {
    "path": "src/pages/documentos/DocumentosFiscais.tsx",
-   "lines": 573,
+   "lines": 580,
    "exports": [
     "default DocumentosFiscais"
    ],
@@ -176764,8 +178191,8 @@
     ],
     "fiscal_events": [
      "action",
-     "created_at",
      "document_id",
+     "id",
      "status"
     ]
    },
@@ -176822,6 +178249,16 @@
     {
      "field": "status",
      "value": "matched",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "sent",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "failed",
      "kind": "compara"
     },
     {
@@ -176882,6 +178319,11 @@
     {
      "field": "reconciliation_status",
      "value": "pending",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejeitada",
      "kind": "compara"
     },
     {
@@ -177257,15 +178699,18 @@
   },
   "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx": {
    "path": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
-   "lines": 147,
+   "lines": 186,
    "is_test": true,
    "tests": [
     "DocumentosFiscais - manifestacao do destinatario (fiscal-orchestrator)",
-    "mostra ",
-    "nao mostra ",
-    "clicar em ",
-    "documento ja manifestado (status sent) mostra badge e nao o botao",
-    "nota sem chave de acesso nao mostra o botao mesmo com o papel certo"
+    "chama a edge com action manifest, a chave da nota e chave de idempotencia",
+    "nao mostra o botao para quem nao tem o papel exigido",
+    "nota %s nao pode ser manifestada",
+    "depois de uma falha o reenvio usa chave nova, para chegar a SEFAZ",
+    "depois do sucesso o botao some, sem janela para reenviar",
+    "um envio aceito continua valendo mesmo com uma falha mais recente",
+    "sem conseguir ler o historico o botao fica desabilitado",
+    "com um envio em andamento, nenhuma outra nota pode ser enviada"
    ]
   },
   "src/pages/documentos/__tests__/persistenciaFiscal.test.ts": {
@@ -183562,7 +185007,7 @@
   },
   "supabase/functions/_shared/contracts.ts": {
    "path": "supabase/functions/_shared/contracts.ts",
-   "lines": 206,
+   "lines": 740,
    "exports": [
     "const NegotiationContract",
     "const WorkflowContract",
@@ -183573,9 +185018,33 @@
     "const SupplierSuggestionContract",
     "const SpotProxyContract",
     "const PushNotificationContract",
+    "const MigrateStoragePathsContract",
+    "const SpotApiContract",
+    "const PunchoutSetupContract",
+    "const SupplierRiskContract",
+    "const XbzProxyContractV2",
+    "const XbzProxyContract",
+    "const XbzProxyContratoVersionado",
+    "const ReceiveOsSyncContract",
+    "const SecretParaCifrarContract",
+    "const AdminUsuariosContract",
+    "const EscalateSolicitacaoContract",
+    "const CotacaoFollowupContract",
+    "const RunAuditContract",
+    "const SecurityEventContract",
+    "const GenerateContractPdfContract",
+    "const ProcessInvoiceIdpContract",
+    "const ExternalDbBridgeContract",
+    "const SincronizarGiftsContract",
+    "const SincronizarSinguContract",
+    "const WebauthnAuthenticateContract",
+    "const WebauthnRegisterContract",
     "class ContractValidator",
     "const FunctionContracts",
     "const FunctionTableAudit"
+   ],
+   "errors": [
+    "contract_id é obrigatório"
    ],
    "zod": [
     {
@@ -183628,9 +185097,16 @@
      "chain": []
     },
     {
+     "name": "textoSpot",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
+    },
+    {
      "name": "SpotProxyContract",
-     "kind": "object",
-     "body": "{ action: ciEnum([\"create_session\", \"sync_pedidos\", \"verify_callback\"]), session_id: z.string().uuid().optional(), payload: z.any().optional() }",
+     "kind": "discriminatedUnion",
+     "body": "\"action\", [ z.object({ action: z.literal(\"addToCart\"), productId: textoSpot, /* O index exige inteiro >= 1; aqui so se cobra que seja numero, para a */ /* recusa de TIPO sair 422 e a de REGRA seguir no 400 que ja existia. */ quantity: z.number(), opcional0: textoSpot.optional().nullable(), opcional1: textoSpot.optional().nullable(), }), z.object({ action: z.literal(\"getCart\") }), z.object({ action: z.literal(\"removeFromCart\"), groupId: textoSpot }), z.object({ action: z.literal(\"updateCartQty\"), groupId: textoSpot, quantity: z.number(), }), z.object({ action: z.literal(\"orders\"), /* O front manda `{ year: undefined, page: undefined }`, que o JSON some; */ /* string vazia tambem chega e o index trata como ausente. */ year: textoSpot.optional().nullable(), page: textoSpot.optional().nullable …",
      "refines": [],
      "chain": []
     },
@@ -183642,11 +185118,164 @@
       "action_url deve ser caminho do app comecando com / (sem //, % ou host externo)"
      ],
      "chain": []
+    },
+    {
+     "name": "MigrateStoragePathsContract",
+     "kind": "object",
+     "body": "{ /* Sem default: `undefined` e `false` tem o mesmo efeito (roda pra valer), e e */ /* o que o chamador atual manda quando quer migrar. */ dryRun: z.boolean().optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "SpotApiContract",
+     "kind": "discriminatedUnion",
+     "body": "\"action\", [ z.object({ action: z.literal(\"createOrder\"), payload: z.object({ /* Teto de 500: o mesmo teto que `punchout-receive` ja aplica ao carrinho */ /* cXML (punchout-receive/index.ts:69). Pedido maior que isso e engano. */ order: z.array(SpotItem).min(1, \"order precisa de ao menos um item\").max(500), destination: z.record(z.unknown()).refine( (o: Record<string, unknown>) => Object.keys(o).length > 0, { message: \"destination nao pode ser objeto vazio\" }, ), courier: z.string().trim().min(1).max(64).optional(), shippingDate: z.string().trim().max(32).optional(), /* Texto, nao booleano: e o que `CreateOrderInput.noShipping` declara */ /* (spot-api/index.ts:479) e o que vai para a SPOT em `index.ts:496`. */ /* Nenhum arquivo de `src/` chama `createOrder` (so o cron chama a edge, e */ /* …",
+     "refines": [
+      "destination nao pode ser objeto vazio"
+     ],
+     "chain": []
+    },
+    {
+     "name": "PunchoutSetupContract",
+     "kind": "object",
+     "body": "{ catalog_id: z.string().trim().min(1, \"catalog_id obrigatorio\").max(128), return_url: z.string().trim().min(1, \"return_url obrigatorio\").max(2048), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "SupplierRiskContract",
+     "kind": "object",
+     "body": "{ supplier: z.object({ id: z.string().min(1, \"supplier.id obrigatorio\") }).passthrough(), purchaseHistory: z.array(z.record(z.unknown())).max(200).optional().nullable(), marketData: z.record(z.unknown()).optional().nullable(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "InteiroNaoNegativo",
+     "kind": "union",
+     "body": "[z.number(), z.string()]",
+     "refines": [],
+     "chain": [
+      "optional"
+     ]
+    },
+    {
+     "name": "XbzProxyContractV2",
+     "kind": "discriminatedUnion",
+     "body": "\"action\", [ /* Acoes sem corpo proprio: so a acao. Escritas uma a uma porque */ /* `z.discriminatedUnion` exige tupla de literais, nao array mapeado. */ z.object({ action: z.literal(\"login\") }), z.object({ action: z.literal(\"dashboard\") }), z.object({ action: z.literal(\"vendedor\") }), z.object({ action: z.literal(\"creditoLimite\") }), z.object({ action: z.literal(\"empresasGrupo\") }), z.object({ action: z.literal(\"carrinhoResumo\") }), z.object({ action: z.literal(\"carrinhoListar\") }), z.object({ action: z.literal(\"entregaTipos\") }), z.object({ action: z.literal(\"pagamentoTipos\") }), z.object({ action: z.literal(\"credentialsStatus\") }), z.object({ action: z.literal(\"portadorCarregar\") }), z.object({ action: z.literal(\"portadorRevogar\") }), z.object({ action: z.literal(\"testConnection\") }), z. …",
+     "refines": [
+      "item obrigatorio",
+      "item obrigatorio"
+     ],
+     "chain": []
+    },
+    {
+     "name": "XbzProxyContract",
+     "kind": "discriminatedUnion",
+     "body": "\"action\", [ z.object({ action: z.literal(\"pessoaToken\") }), ...XbzProxyContractV2.options, ]",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ReceiveOsSyncContract",
+     "kind": "object",
+     "body": "{ event: z.string().max(120).optional().nullable(), correlation_key: z.string().max(200).optional().nullable(), payload: z.object({ os_id: z.string().trim().min(1, \"payload.os_id ausente\").max(200), }).passthrough(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "SecretParaCifrarContract",
+     "kind": "object",
+     "body": "{ secret: z.string().min(1, \"secret ausente\"), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "AdminUsuariosContract",
+     "kind": "discriminatedUnion",
+     "body": "\"acao\", [ z.object({ acao: z.literal(\"status\") }), z.object({ acao: z.literal(\"definir_ativo\"), user_id: z.string().uuid(\"user_id precisa ser um uuid\"), ativo: z.boolean(), }), ]",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "EscalateSolicitacaoContract",
+     "kind": "object",
+     "body": "{ solicitacao_id: z.string().uuid(\"solicitacao_id precisa ser um uuid\"), target: z.enum([\"comprador\", \"gerencia\"]).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "CotacaoFollowupContract",
+     "kind": "object",
+     "body": "{ cotacao_id: z.string().trim().uuid(\"cotacao_id precisa ser um uuid\"), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "RunAuditContract",
+     "kind": "object",
+     "body": "{ scan: z.literal(\"security_definer\").optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "SecurityEventContract",
+     "kind": "object",
+     "body": "{ event_type: z.enum([\"login\", \"logout\"]), origem: z.string().regex(/^[a-z0-9-]{1,64}$/, \"origem deve casar [a-z0-9-]{1,64}\") .optional().nullable(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "GenerateContractPdfContract",
+     "kind": "object",
+     "body": "{ contract_id: z.string().uuid(\"contract_id precisa ser um uuid\"), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ProcessInvoiceIdpContract",
+     "kind": "object",
+     "body": "{ filePath: z.string().min(1, \"filePath ausente\").max(1024), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "ExternalDbBridgeContract",
+     "kind": "object",
+     "body": "{ operation: z.string().max(40).optional(), table: z.string().max(120).optional(), rpcName: z.string().max(120).optional(), selectColumns: z.string().max(2000).optional(), /* O index faz `Number(rawLimit) || 100` e depois trava no MAX_SELECT_LIMIT: */ /* texto numerico continua valendo, como antes. */ limit: z.union([z.number(), z.string()]).optional(), offset: z.number().int().min(0, \"offset nao pode ser negativo\").optional(), countMode: z.string().max(40).optional(), filters: z.record(z.unknown()).optional(), params: z.record(z.unknown()).optional(), data: z.unknown().optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "SincronizarGiftsContract",
+     "kind": "object",
+     "body": "{ organization_id: z.string().uuid(\"organization_id precisa ser um uuid\"), dry_run: z.boolean().optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "SincronizarSinguContract",
+     "kind": "object",
+     "body": "{ organization_id: z.string().uuid(\"organization_id precisa ser um uuid\"), tenant_id: z.string().uuid(\"tenant_id precisa ser um uuid\"), dry_run: z.boolean().optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "CredencialWebauthn",
+     "kind": "object",
+     "body": "{ id: z.string().min(1), response: z.record(z.unknown()), }",
+     "refines": [],
+     "chain": []
     }
    ],
    "rule_comments": [
+    "recusa de TIPO sair 422 e a de REGRA seguir no 400 que ja existia.",
     "`priority`, `action_url` e `action_label` sem nenhuma validacao (index.ts",
     "Mesma regra do gate de gravacao (`_shared/actionUrl.ts`): so caminho do app.",
+    "* Teto de 200 em `purchaseHistory`: a tela busca no maximo 10 pedidos",
+    "(`SupplierRiskAnalysis.tsx:117`, `.limit(10)`), entao 200 e folga de 20x e",
+    "segue no lugar, com a mesma regra, como segunda barreira.",
+    "(operation \"select\", selectColumns \"*\", limit 100, offset 0, countMode \"none\").",
+    "* A credencial em si (attestation/assertion) e verificada depois, com a regra",
     "* Registry of contracts per function name for automated testing/validation.",
     "Used for automated permission validation."
    ],
@@ -183657,6 +185286,418 @@
      "params": "schema: z.ZodSchema, payload: any",
      "body": "const result = schema.safeParse(payload); if (!result.success) { return { isValid: false, errors: result.error.errors.map((e: any) => `${e.path.join('.')}: ${e.message}`) }; } return { isValid: true, data: result.data };"
     }
+   ],
+   "pagination": [
+    "10"
+   ]
+  },
+  "supabase/functions/_shared/contrato_erro.test.ts": {
+   "path": "supabase/functions/_shared/contrato_erro.test.ts",
+   "lines": 190,
+   "is_test": true,
+   "errors": [
+    "esperava reprovar"
+   ],
+   "zod": [
+    {
+     "name": "Alvo",
+     "kind": "object",
+     "body": "{ id: z.string().uuid(), titulo: z.string().min(1, \"titulo obrigatorio\"), quantidade: z.number().int().positive(), item: z.object({ sku: z.string().min(1) }), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "comVirgula",
+     "kind": "object",
+     "body": "{ tipo: z.enum([\"a\", \"b\", \"c\"]) }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "rule_comments": [
+    "quebrando a mensagem por \", \" (validation.ts), entao mensagem de Zod com"
+   ],
+   "doc": "Contrato da resposta 422: codigo, mensagem e lista de campos. O que estes testes travam: a FORMA da recusa. Qualquer edge que valide payload devolve exatamente isto, para o cliente poder ramificar por `code` e destacar campo por campo sem reparsear texto. Antes, `errorResponse` montava a lista quebr …",
+   "tests": [
+    "422: a recusa traz code, message e fields",
+    "422: campo ausente aparece em fields com o caminho dele",
+    "422: tipo errado aparece com a regra do Zod",
+    "422: valor vazio reprova e diz qual campo",
+    "422: campo aninhado usa caminho com ponto",
+    "422: erro na raiz vira _root e nao string vazia",
+    "422: varios campos invalidos saem todos de uma vez",
+    "422: mensagem do Zod com virgula nao parte o campo em dois",
+    "422: corpo que nao e JSON tem code proprio e campo _body",
+    "422: a resposta declara a versao de contrato aplicada no header",
+    "422: headers do chamador (CORS) sobrevivem na recusa",
+    "ehErroDeContrato reconhece copia estrutural de outro modulo",
+    "errorResponse devolve 422 para falha de contrato",
+    "errorResponse: erro solto continua caindo na categorizacao antiga",
+    "validateBody reprovando entrega o 422 ponta a ponta"
+   ]
+  },
+  "supabase/functions/_shared/contrato_erro.ts": {
+   "path": "supabase/functions/_shared/contrato_erro.ts",
+   "lines": 278,
+   "exports": [
+    "interface CampoInvalido",
+    "type CodigoContrato",
+    "interface ContratoRef",
+    "class ErroDeContrato",
+    "function ehErroDeContrato",
+    "interface IssueZod",
+    "function camposDeIssuesZod",
+    "function erroDeIssuesZod",
+    "function erroCorpoNaoEJson",
+    "function erroVersaoDesconhecida",
+    "interface SchemaParseavel",
+    "function analisarContrato",
+    "function analisarTextoJson",
+    "const STATUS_CONTRATO",
+    "function corpoDeContrato",
+    "function respostaDeContrato"
+   ],
+   "enums": [
+    {
+     "name": "CodigoContrato",
+     "values": "contrato_invalido | corpo_nao_e_json | versao_de_contrato_desconhecida"
+    }
+   ],
+   "params": [
+    {
+     "name": "STATUS_CONTRATO",
+     "value": "422"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "error",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "payload. `validateBody` (./validation.ts) juntava os issues do Zod numa unica",
+    "string (\"Validation error: a.b: msg, c: msg\") e `errorResponse` reconstruia",
+    "uma lista de campos quebrando essa string por \", \" (validation.ts:77-82) —",
+    "\"fields\": [{ \"field\": \"solicitacao.id\", \"rule\": \"invalid_string\", \"message\": \"...\" }],",
+    "Um campo reprovado. `rule` e o codigo da regra (do Zod ou nosso). */",
+    "* Antes disto a informacao morria em `new Error(\"Validation error: ...\")`: a",
+    "* Schema minimo que `analisarContrato` precisa. Estrutural de proposito: este",
+    "`validateBody` (./validation.ts) ou `lerContratoVersionado` (./contrato_versao.ts)."
+   ]
+  },
+  "supabase/functions/_shared/contrato_versao.test.ts": {
+   "path": "supabase/functions/_shared/contrato_versao.test.ts",
+   "lines": 191,
+   "is_test": true,
+   "errors": [
+    "esperava reprovar"
+   ],
+   "zod": [
+    {
+     "name": "V1",
+     "kind": "object",
+     "body": "{ contract_version: z.string().optional(), pedido_id: z.string().uuid(), sku: z.string().min(1), quantidade: z.number().int().positive(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "V2",
+     "kind": "object",
+     "body": "{ contract_version: z.string().optional(), pedido_id: z.string().uuid(), itens: z.array(z.object({ sku: z.string().min(1), quantidade: z.number().int().positive() })).min(1), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "PEDIDO",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    }
+   ],
+   "doc": "Versionamento de contrato: v1 descontinuada continua aceita enquanto v2 e a atual. O que estes testes travam: webhook nao tem deploy coordenado. O emissor velho (que nao manda versao nenhuma) tem de continuar sendo aceito, e o handler tem de receber SEMPRE a forma da versao atual — sem `if (temCampo …",
+   "tests": [
+    "normalizarVersao aceita 2, v2, V2 e espaco",
+    "versaoPedida: header vence o corpo",
+    "versaoPedida: sem header, le do corpo (emissor sem controle de header)",
+    "versaoPedida: nada pedido e null, e ai vale o padrao",
+    "compat: emissor legado sem versao cai na v1 e chega ao handler na forma da v2",
+    "compat: v1 pedida por header tambem sobe para a forma da v2",
+    "v2 passa direto, sem migracao",
+    "payload da v2 enviado como v1 reprova com 422 e diz o campo",
+    "versao inexistente e 422 proprio, nunca 500 nem ",
+    "headers anunciam versao aplicada e a descontinuacao da v1",
+    "campo ausente, tipo errado e valor vazio reprovam em qualquer versao",
+    "array vazio em itens reprova na v2",
+    "lerContratoVersionado: JSON quebrado vira 422, nao 500",
+    "lerContratoVersionado: corpo valido atravessa e migra"
+   ]
+  },
+  "supabase/functions/_shared/contrato_versao.ts": {
+   "path": "supabase/functions/_shared/contrato_versao.ts",
+   "lines": 176,
+   "exports": [
+    "interface Descontinuacao",
+    "interface VersaoDeContrato",
+    "interface ContratoVersionado",
+    "interface CorpoResolvido",
+    "function normalizarVersao",
+    "function versaoPedida",
+    "function validarContratoVersionado",
+    "function lerContratoVersionado",
+    "function headersDeContrato"
+   ]
+  },
+  "supabase/functions/_shared/contratos_cripto.test.ts": {
+   "path": "supabase/functions/_shared/contratos_cripto.test.ts",
+   "lines": 170,
+   "is_test": true,
+   "errors": [
+    "payload invalido passou pelo contrato"
+   ],
+   "rule_comments": [
+    "`readPositiveInteger` do index, com o 400 que ja devolvia. Trazer a regra",
+    "Importa muito: a resposta de erro de uma funcao de cifragem nao pode conter"
+   ],
+   "doc": "Contrato de `spot-proxy`, `punchout-encrypt` e `erp-credential-encrypt`. Os tres liam o corpo sem contrato nenhum: - `spot-proxy` tinha um contrato REGISTRADO que nao era o dele (declarava `create_session`/`sync_pedidos`/`verify_callback`, nenhuma existente); - os dois `*-encrypt` faziam `JSON.parse …",
+   "tests": [
+    "spot-proxy: as 8 chamadas reais do front atravessam",
+    "spot-proxy: o contrato cobre exatamente as acoes vivas da funcao",
+    "spot-proxy: acao desconhecida reprova apontando action",
+    "spot-proxy: addToCart sem productId reprova no campo certo",
+    "spot-proxy: quantity como texto reprova (antes virava 400 por frase)",
+    "spot-proxy: removeFromCart sem groupId reprova",
+    "spot-proxy: campo ausente e tipo errado saem juntos na mesma recusa",
+    "spot-proxy: regra de negocio NAO foi puxada para o contrato",
+    "cripto: segredo valido atravessa",
+    "cripto: campo extra do chamador nao derruba a cifragem",
+    "cripto: secret ausente reprova nomeando secret",
+    "cripto: secret vazio reprova (antes virava 400 por frase)",
+    "cripto: secret de outro tipo reprova em vez de virar string vazia",
+    "cripto: corpo nao-JSON vira 422 _body, nao 500 com texto do SyntaxError",
+    "cripto: a recusa nunca ecoa o valor do segredo"
+   ]
+  },
+  "supabase/functions/_shared/contratos_edges.test.ts": {
+   "path": "supabase/functions/_shared/contratos_edges.test.ts",
+   "lines": 309,
+   "is_test": true,
+   "params": [
+    {
+     "name": "UUID2",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    }
+   ],
+   "rule_comments": [
+    "Payload minimo aceito por cada contrato, e os campos que nao podem faltar. */",
+    "`limit` aceita texto numerico de proposito: o index faz",
+    "--- casos de valor vazio, campo a campo, onde vazio tem significado de negocio ---"
+   ],
+   "doc": "Contrato de cada edge registrada em `FunctionContracts`. Tres coisas ficam travadas aqui: 1. toda entrada do registro tem um payload valido conhecido (se alguem apertar um schema e esquecer do chamador, este teste cai); 2. campo obrigatorio ausente, tipo errado e valor vazio REPROVAM — e reprovam ap …",
+   "tests": [
+    "todo contrato registrado tem payload valido conhecido neste teste",
+    "${nome}: payload valido passa",
+    "${nome}: campo obrigatorio ausente reprova e aponta o campo",
+    "${nome}: tipo incorreto reprova",
+    "${nome}: corpo vazio nunca atravessa como objeto valido",
+    "${nome}: corpo que nao e objeto reprova na raiz",
+    "${nome}: a recusa sai na forma unica 422",
+    "texto vazio reprova onde o schema exige conteudo",
+    "array vazio reprova onde o schema exige ao menos um item",
+    "uuid invalido reprova e aponta o caminho aninhado",
+    "enum fora da lista reprova dizendo os aceitos",
+    "migrate-storage-paths: chave fora do contrato reprova em vez de migrar pra valer",
+    "migrate-storage-paths: dryRun com tipo errado reprova",
+    "migrate-storage-paths: corpo ausente continua valendo migracao real (compat)"
+   ]
+  },
+  "supabase/functions/_shared/contratos_negocio.test.ts": {
+   "path": "supabase/functions/_shared/contratos_negocio.test.ts",
+   "lines": 181,
+   "is_test": true,
+   "errors": [
+    "contract_id é obrigatório",
+    "payload invalido passou pelo contrato"
+   ],
+   "rule_comments": [
+    "* Contrato das 6 edges de negocio/admin que liam o corpo sem schema.",
+    "Desativar conta e acao sensivel: \"false\" (string) nao pode passar por booleano."
+   ],
+   "doc": "Contrato das 6 edges de negocio/admin que liam o corpo sem schema. Duas delas tinham defeito de payload que mudava o RESULTADO, nao so a forma da resposta -- estao marcadas abaixo.",
+   "tests": [
+    "admin-usuarios: as duas acoes reais atravessam",
+    "admin-usuarios: acao desconhecida reprova apontando acao",
+    "admin-usuarios: user_id que nao e uuid reprova",
+    "admin-usuarios: ativo como texto reprova em vez de virar verdadeiro",
+    "admin-usuarios: campo ausente e tipo errado saem na mesma recusa",
+    "escalate: ACHADO -- target fora da lista ia para a gerencia em silencio",
+    "escalate: target ausente continua valendo (default gerencia)",
+    "escalate: os dois alvos legitimos atravessam",
+    "escalate: solicitacao_id de outro tipo reprova (antes ia cru para o .eq)",
+    "escalate: solicitacao_id ausente ou vazio reprova",
+    "cotacao-followup: ACHADO -- cotacao_id numerico quebrava com TypeError",
+    "cotacao-followup: id valido atravessa, com espaco em volta",
+    "cotacao-followup: id vazio ou ausente reprova",
+    "run-audit: corpo vazio vale (e o relatorio de RLS que o painel consome)",
+    "run-audit: a unica varredura existente atravessa",
+    "run-audit: scan desconhecido reprova em vez de devolver o relatorio errado",
+    "security-event: login e logout atravessam, com e sem origem",
+    "security-event: tipo fora da lista reprova apontando event_type",
+    "security-event: origem fora do padrao reprova",
+    "generate-contract-pdf: contract_id valido atravessa",
+    "generate-contract-pdf: ACHADO -- campo ausente respondia 500"
+   ]
+  },
+  "supabase/functions/_shared/contratos_tarefas.test.ts": {
+   "path": "supabase/functions/_shared/contratos_tarefas.test.ts",
+   "lines": 262,
+   "is_test": true,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "\"segredo-de-teste\""
+    },
+    {
+     "name": "TAREFA",
+     "value": "\"5b0f3a52-8c1e-4a57-9d55-2f4f0b7c9a10\""
+    },
+    {
+     "name": "AUTOR",
+     "value": "\"7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11\""
+    },
+    {
+     "name": "EVENTO",
+     "value": "\"c1d2e3f4-0000-4000-8000-000000000001\""
+    }
+   ],
+   "rule_comments": [
+    "Conta o que chegou ao banco: payload recusado nao pode tocar nele. */",
+    "Nao pode vazar analise de payload para quem nao assinou."
+   ],
+   "tests": [
+    "api: ",
+    "api: ",
+    "api: ${nome} -> 400 ${esperado}, nada chega ao banco",
+    "api: a recusa traz UM codigo, nunca a lista de campos errados",
+    "inbox: envelope valido passa e chega ao banco",
+    "inbox: ",
+    "inbox: ${nome} -> 400 ${esperado}, nada chega ao banco",
+    "inbox: envelope com varios campos errados devolve so o primeiro",
+    "as duas recusam sem assinatura antes de olhar o payload",
+    "as duas respondem JSON com content-type correto em toda recusa"
+   ]
+  },
+  "supabase/functions/_shared/contratos_ultimas.test.ts": {
+   "path": "supabase/functions/_shared/contratos_ultimas.test.ts",
+   "lines": 206,
+   "is_test": true,
+   "errors": [
+    "payload invalido passou pelo contrato"
+   ],
+   "params": [
+    {
+     "name": "UUID2",
+     "value": "\"99999999-8888-4777-8666-555555555555\""
+    },
+    {
+     "name": "EMAIL",
+     "value": "\"comprador@promobrindes.com\""
+    }
+   ],
+   "rule_comments": [
+    "O attestationObject/assertion segue sendo conferido pela regra que ja"
+   ],
+   "doc": "Contrato das 6 ultimas edges que liam o corpo sem schema: nota fiscal, ponte de leitura do PIM, as duas sincronizacoes e as duas de passkey. O achado mais caro esta nas sincronizacoes: `dry_run === true` fazia qualquer outro valor virar execucao REAL.",
+   "tests": [
+    "nota fiscal: filePath valido atravessa",
+    "nota fiscal: filePath ausente, vazio ou de outro tipo reprova",
+    "nota fiscal: a allowlist do caminho NAO foi duplicada no contrato",
+    "bridge: leitura tipica do catalogo atravessa",
+    "bridge: corpo vazio vale (o index aplica os defaults)",
+    "bridge: limit como texto numerico continua valendo",
+    "bridge: filters como lista ou texto reprova (ia para o query builder)",
+    "bridge: offset negativo reprova",
+    "bridge: a allowlist de tabela e rpc NAO foi duplicada no contrato",
+    "sincronizacao: ACHADO -- dry_run nao booleano virava execucao REAL",
+    "sincronizacao: dry_run booleano e ausencia atravessam",
+    "sincronizacao: ids ausentes ou de outro tipo reprovam nomeando o campo",
+    "passkey: start e finish reais atravessam",
+    "passkey: ACHADO -- finish sem credential virava TypeError no 400",
+    "passkey: credential sem id ou sem response reprova no caminho aninhado",
+    "passkey: action fora de start/finish reprova",
+    "passkey: email invalido reprova (mesma regra de antes, agora com campo)",
+    "passkey: a verificacao criptografica NAO foi puxada para o contrato"
+   ]
+  },
+  "supabase/functions/_shared/contratos_webhooks.test.ts": {
+   "path": "supabase/functions/_shared/contratos_webhooks.test.ts",
+   "lines": 225,
+   "is_test": true,
+   "errors": [
+    "acao errada",
+    "payload invalido passou pelo contrato"
+   ],
+   "tests": [
+    "spot-api: pedido valido atravessa e mantem os itens",
+    "spot-api: acao desconhecida reprova apontando action",
+    "spot-api: createOrder sem payload reprova em vez de virar pedido vazio",
+    "spot-api: order vazio reprova (antes virava POST /OrderV1 sem item)",
+    "spot-api: item vazio dentro de order reprova apontando o indice",
+    "spot-api: destination vazio reprova (antes ia objeto vazio para a SPOT)",
+    "spot-api: order fora de array reprova no lugar do Array.isArray antigo",
+    "spot-api: noShipping so aceita texto, como a SPOT espera",
+    "spot-api: getOrders e status nao exigem payload (cron so chama getOrders)",
+    "spot-api: corpo nao-JSON vira 422 e nao a acao vazia de antes",
+    "punchout-setup: o payload da tela de catalogos atravessa",
+    "punchout-setup: catalog_id vazio reprova com campo nomeado",
+    "punchout-setup: return_url ausente reprova antes da allowlist",
+    "punchout-setup: campo fora do contrato reprova (.strict)",
+    "punchout-setup: corpo quebrado sai 422 com CORS, nao 500 sem CORS",
+    "ai-supplier-risk: o payload da tela de risco atravessa inteiro",
+    "ai-supplier-risk: supplier sem id reprova apontando o caminho",
+    "ai-supplier-risk: historico acima do teto reprova em vez de inchar o prompt",
+    "ai-supplier-risk: purchaseHistory nulo continua valendo (a tela pode nao mandar)",
+    "ai-supplier-risk: corpo nao-JSON sai 422 e nao 500 com texto do parser"
+   ]
+  },
+  "supabase/functions/_shared/contratos_xbz.test.ts": {
+   "path": "supabase/functions/_shared/contratos_xbz.test.ts",
+   "lines": 251,
+   "is_test": true,
+   "errors": [
+    "payload invalido passou pelo contrato"
+   ],
+   "tests": [
+    "xbz-proxy: payload real da tela (${corpo.action}) atravessa o v1",
+    "xbz-proxy: toda acao de VALID_ACTIONS esta no contrato",
+    "xbz-proxy: acao inexistente reprova apontando action",
+    "xbz-proxy: acao vazia reprova apontando action, nao (vazia) em texto",
+    "xbz-proxy: itemLancar sem produtoId reprova em vez de virar produtoId=0",
+    "xbz-proxy: itemLancar com quantidade 0 reprova dizendo o minimo",
+    "xbz-proxy: produtoId como texto reprova (antes Number() coagia)",
+    "xbz-proxy: pedidoDetalhe sem numeroPedido reprova com o campo nomeado",
+    "xbz-proxy: pedidoDetalhe com numeroPedido so de espaco reprova",
+    "xbz-proxy: cancelarPedido sem numero reprova antes de falar com a XBZ",
+    "xbz-proxy: item vazio em itemAlterar reprova",
+    "xbz-proxy: gerarPedidos sem confirm reprova -- pedido real na XBZ",
+    "xbz-proxy: saveCredentials com usuario curto reprova sem vazar valor",
+    "xbz-proxy: saveCredentials sem senha aponta portalPassword",
+    "xbz-proxy: portadorAutorizar sem nome aponta o campo",
+    "xbz-proxy: a recusa sai 422 com code, message e fields",
+    "v1/v2: sem header de versao cai no padrao v1, como o front manda hoje",
+    "v1/v2: pessoaToken continua valendo no v1 (compat retroativa)",
+    "v1/v2: pessoaToken ja e recusado no v2, a acao legada",
+    "v1/v2: o resto do contrato vale igual nas duas versoes",
+    "v1/v2: quem fica no v1 recebe os headers de descontinuacao",
+    "v1/v2: quem ja migrou para o v2 nao recebe Deprecation",
+    "v1/v2: versao desconhecida vira 422 e diz as conhecidas",
+    "v1/v2: versao tambem pode vir no corpo, normalizada"
    ]
   },
   "supabase/functions/_shared/cors-allowlist.test.ts": {
@@ -183938,7 +185979,7 @@
   },
   "supabase/functions/_shared/idempotency.ts": {
    "path": "supabase/functions/_shared/idempotency.ts",
-   "lines": 142,
+   "lines": 155,
    "exports": [
     "interface CachedResponse",
     "function getIdempotentResponse",
@@ -184674,17 +186715,17 @@
   },
   "supabase/functions/_shared/validation.log_body.test.ts": {
    "path": "supabase/functions/_shared/validation.log_body.test.ts",
-   "lines": 43,
+   "lines": 49,
    "is_test": true,
    "doc": "Teste do que o log recebe quando validateBody recusa o corpo.",
    "tests": [
     "validateBody: corpo invalido nao vaza os valores para o log",
-    "validateBody: JSON malformado loga a causa e mantem a mensagem"
+    "validateBody: JSON malformado loga a causa e vira erro de contrato"
    ]
   },
   "supabase/functions/_shared/validation.ts": {
    "path": "supabase/functions/_shared/validation.ts",
-   "lines": 105,
+   "lines": 125,
    "exports": [
     "function validateBody",
     "function errorResponse",
@@ -185951,7 +187992,7 @@
   },
   "supabase/functions/admin-usuarios/index.ts": {
    "path": "supabase/functions/admin-usuarios/index.ts",
-   "lines": 223,
+   "lines": 241,
    "tables": [
     {
      "table": "tenants",
@@ -186033,6 +188074,9 @@
    ],
    "role_checks": [
     "admin"
+   ],
+   "rule_comments": [
+    "a lista de campos. `interpretarCorpo` segue abaixo com a mesma regra, como"
    ],
    "doc": "Edge Function: admin-usuarios (CRUD-01) Ativar/desativar usuario e ler o estado de ativacao. Papel (user_roles) e dados de perfil (profiles) o admin escreve direto pelo front, porque a RLS ja permite (\"Admins can manage all roles/profiles\"); o ban do GoTrue, nao: so a service_role altera. - Requer J …",
    "uses_service_role": true
@@ -186201,7 +188245,7 @@
   },
   "supabase/functions/ai-supplier-risk/index.ts": {
    "path": "supabase/functions/ai-supplier-risk/index.ts",
-   "lines": 176,
+   "lines": 187,
    "env": [
     "DEEPSEEK_API_KEY",
     "SUPABASE_ANON_KEY",
@@ -187423,7 +189467,7 @@
   },
   "supabase/functions/cotacao-followup-request/index.ts": {
    "path": "supabase/functions/cotacao-followup-request/index.ts",
-   "lines": 185,
+   "lines": 193,
    "tables": [
     {
      "table": "cotacoes",
@@ -187687,7 +189731,7 @@
   },
   "supabase/functions/erp-credential-encrypt/index.ts": {
    "path": "supabase/functions/erp-credential-encrypt/index.ts",
-   "lines": 144,
+   "lines": 165,
    "tables": [
     {
      "table": "user_tenants",
@@ -187779,7 +189823,7 @@
   },
   "supabase/functions/escalate-solicitacao/index.ts": {
    "path": "supabase/functions/escalate-solicitacao/index.ts",
-   "lines": 265,
+   "lines": 276,
    "tables": [
     {
      "table": "solicitacoes",
@@ -187999,7 +190043,7 @@
   },
   "supabase/functions/eventos-inbox/ocorrenciaAberta.ts": {
    "path": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
-   "lines": 116,
+   "lines": 122,
    "exports": [
     "const TIPO_EVENTO",
     "const ORIGEM",
@@ -188049,7 +190093,8 @@
    ],
    "rule_comments": [
     "* Regra de negocio: RN-34 — enquanto houver ocorrencia de fornecedor aberta na OC, a parcela do",
-    "Recusas de negocio do banco: 422 (reenviar nao conserta). */"
+    "Recusas de negocio do banco: 422 (reenviar nao conserta). */",
+    "Antes: 400 com apenas o PRIMEIRO campo errado. Agora: 422 com a lista"
    ]
   },
   "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts": {
@@ -188075,7 +190120,7 @@
   },
   "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": {
    "path": "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
-   "lines": 284,
+   "lines": 305,
    "exports": [
     "const TIPO_EVENTO",
     "const BUCKET_COMPROVANTES",
@@ -188145,7 +190190,8 @@
    ],
    "rule_comments": [
     "único por parcela, prazo de produção (B5). Evento repetido não cria nada;",
-    "O banco recusou por regra de negócio (OC/parcela que não existem): 422, sem reenvio útil. */"
+    "O banco recusou por regra de negócio (OC/parcela que não existem): 422, sem reenvio útil. */",
+    "Antes: 400 com apenas o PRIMEIRO campo errado. Agora: 422 com a lista"
    ]
   },
   "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts": {
@@ -188175,7 +190221,7 @@
   },
   "supabase/functions/eventos-inbox/prazoIniciado.ts": {
    "path": "supabase/functions/eventos-inbox/prazoIniciado.ts",
-   "lines": 128,
+   "lines": 134,
    "exports": [
     "const TIPO_EVENTO",
     "const ORIGEM_ESPERADA",
@@ -188228,12 +190274,13 @@
     "dados do prazo. O Supply so acha a OC pelo `supply_pedido_compra_id` — quando",
     "inventa pedido para o prazo.",
     "Recusas de negocio do banco: 422 (reenviar nao conserta). */",
-    "ninguem movimentar prazo de pedido alheio."
+    "ninguem movimentar prazo de pedido alheio.",
+    "Antes: 400 com apenas o PRIMEIRO campo errado. Agora: 422 com a lista"
    ]
   },
   "supabase/functions/eventos-inbox/prazoIniciado_test.ts": {
    "path": "supabase/functions/eventos-inbox/prazoIniciado_test.ts",
-   "lines": 182,
+   "lines": 194,
    "params": [
     {
      "name": "SEGREDO",
@@ -188244,6 +190291,30 @@
      "value": "'2a1d7f4c-9e33-4b18-8d02-6c5b4a3f2e10'"
     }
    ]
+  },
+  "supabase/functions/eventos-inbox/recusaDeContrato.ts": {
+   "path": "supabase/functions/eventos-inbox/recusaDeContrato.ts",
+   "lines": 64,
+   "exports": [
+    "const VERSAO_ENVELOPE",
+    "function recusaDeEvento",
+    "function recusaDeVersao"
+   ],
+   "params": [
+    {
+     "name": "VERSAO_ENVELOPE",
+     "value": "1"
+    }
+   ]
+  },
+  "supabase/functions/eventos-inbox/recusaDeContrato_test.ts": {
+   "path": "supabase/functions/eventos-inbox/recusaDeContrato_test.ts",
+   "lines": 106,
+   "rule_comments": [
+    "resto do repo ja padronizou 422 para falha de validacao.",
+    "Defesa: lista vazia nao pode virar TypeError no caminho de erro."
+   ],
+   "doc": "Recusa de schema dos webhooks de evento no formato unico de 422. O que estes testes travam: a resposta traz a LISTA INTEIRA de campos errados (antes so o primeiro) e mantem as chaves legadas que os despachantes do Finance, do Estoki e do Promo Champions ja leem."
   },
   "supabase/functions/eventos-inbox/roteador.ts": {
    "path": "supabase/functions/eventos-inbox/roteador.ts",
@@ -188280,7 +190351,7 @@
   },
   "supabase/functions/eventos-inbox/triagemOk.ts": {
    "path": "supabase/functions/eventos-inbox/triagemOk.ts",
-   "lines": 122,
+   "lines": 128,
    "exports": [
     "const TIPO_EVENTO",
     "const ORIGEM",
@@ -188331,7 +190402,8 @@
    "rule_comments": [
     "* Regra de negocio: RN-21 / DD-48 — o saldo do fabricado (50%) so depois da triagem aprovada.",
     "fazia um evento minimo virar liberacao total e quantidade recebida = aprovada.",
-    "Recusas de negocio do banco: 422 (reenviar nao conserta). */"
+    "Recusas de negocio do banco: 422 (reenviar nao conserta). */",
+    "Antes: 400 com apenas o PRIMEIRO campo errado. Agora: 422 com a lista"
    ]
   },
   "supabase/functions/eventos-inbox/triagemOk_test.ts": {
@@ -188363,9 +190435,100 @@
     "const res = await handler(await post(envelope(), { ts: AGORA - 10 * 60 * 1000 }));"
    ]
   },
+  "supabase/functions/eventos-inbox/versaoDoPagamento.ts": {
+   "path": "supabase/functions/eventos-inbox/versaoDoPagamento.ts",
+   "lines": 132,
+   "exports": [
+    "const NOME_CONTRATO",
+    "const DESCONTINUACAO_V1",
+    "const PagamentoV1Schema",
+    "const PagamentoV2Schema",
+    "const PagamentoEfetuadoContrato",
+    "interface VersaoLida",
+    "function versaoDoPagamento",
+    "function headersDaVersao"
+   ],
+   "zod": [
+    {
+     "name": "arquivo",
+     "kind": "object",
+     "body": "{ bucket: z.string().min(1) }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "PagamentoV1Schema",
+     "kind": "object",
+     "body": "{ ids: z.object({ finance_conta_pagar_id: z.string().min(1), finance_transferencia_id: z.string().min(1), }).passthrough(), dados: z.object({ comprovante: arquivo }).passthrough(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "PagamentoV2Schema",
+     "kind": "object",
+     "body": "{ ids: z.object({ finance_titulo_id: z.string().min(1) }).passthrough(), dados: z.object({ comprovante_arquivo: arquivo }).passthrough(), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "NOME_CONTRATO",
+     "value": "'pagamento.efetuado'"
+    }
+   ],
+   "rule_comments": [
+    "schemas daqui exigem apenas o que DISTINGUE uma versao da outra, com"
+   ]
+  },
+  "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts": {
+   "path": "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+   "lines": 291,
+   "errors": [
+    "esperava recusa",
+    "esperava uma versao, veio recusa"
+   ],
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste'"
+    },
+    {
+     "name": "EVENTO",
+     "value": "'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'"
+    },
+    {
+     "name": "TENANT",
+     "value": "'11111111-2222-4333-8444-555555555555'"
+    },
+    {
+     "name": "CONTA",
+     "value": "'c1d2e3f4-0000-4000-8000-000000000001'"
+    },
+    {
+     "name": "TRANSFERENCIA",
+     "value": "'9a8b7c6d-0000-4000-8000-000000000002'"
+    },
+    {
+     "name": "PAGAMENTO",
+     "value": "'e3a6a0f0-61a4-4c3a-b1d1-7f6c2b9d0001'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "envio_status",
+     "value": "aguardando_arquivo",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "Proxy que injeta o header vazio nao pode derrubar um payload valido."
+   ],
+   "doc": "Versionamento v1/v2 do payload de `pagamento.efetuado`. O que estes testes travam: o formato antigo (v1 = RB-012) CONTINUA aceito e produz exatamente o mesmo registro que o novo (v2 = registro central), e a resposta passa a dizer qual versao foi lida e que a v1 tem sucessora."
+  },
   "supabase/functions/external-db-bridge/index.ts": {
    "path": "supabase/functions/external-db-bridge/index.ts",
-   "lines": 315,
+   "lines": 332,
    "tables": [
     {
      "table": "query_telemetry",
@@ -188444,7 +190607,7 @@
   },
   "supabase/functions/fiscal-orchestrator/index.ts": {
    "path": "supabase/functions/fiscal-orchestrator/index.ts",
-   "lines": 181,
+   "lines": 189,
    "tables": [
     {
      "table": "fiscal_events",
@@ -188503,7 +190666,7 @@
   },
   "supabase/functions/generate-contract-pdf/index.ts": {
    "path": "supabase/functions/generate-contract-pdf/index.ts",
-   "lines": 264,
+   "lines": 276,
    "tables": [
     {
      "table": "contracts",
@@ -188539,8 +190702,7 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    "Contrato não encontrado",
-    "contract_id é obrigatório"
+    "Contrato não encontrado"
    ],
    "status_values": [
     {
@@ -188753,7 +190915,7 @@
   },
   "supabase/functions/migrate-storage-paths/index.ts": {
    "path": "supabase/functions/migrate-storage-paths/index.ts",
-   "lines": 227,
+   "lines": 240,
    "tables": [
     {
      "table": "profiles",
@@ -188876,7 +191038,7 @@
   },
   "supabase/functions/process-invoice-idp/index.ts": {
    "path": "supabase/functions/process-invoice-idp/index.ts",
-   "lines": 192,
+   "lines": 204,
    "storage": [
     "fiscal-documents"
    ],
@@ -189066,7 +191228,7 @@
   },
   "supabase/functions/punchout-encrypt/index.ts": {
    "path": "supabase/functions/punchout-encrypt/index.ts",
-   "lines": 150,
+   "lines": 171,
    "tables": [
     {
      "table": "user_tenants",
@@ -189111,6 +191273,72 @@
    ],
    "doc": "Cifra o shared_secret do PunchOut com a chave mestra do servidor. O segredo nunca transita em texto claro no banco nem sai cifrado para o browser em formato legivel. O front envia o plaintext (HTTPS) apenas no instante do cadastro/edição; a edge devolve `enc::v1::aesgcm:<payload>` que é o que realme …"
   },
+  "supabase/functions/punchout-receive/cxml.test.ts": {
+   "path": "supabase/functions/punchout-receive/cxml.test.ts",
+   "lines": 153,
+   "is_test": true,
+   "errors": [
+    "carrinho invalido passou pelo contrato"
+   ],
+   "rule_comments": [
+    "cXML minimo de um PunchOutOrderMessage, com os itens que o teste pedir. */",
+    "O segredo e credencial: fica fora do contrato e nao pode vazar na resposta."
+   ],
+   "doc": "Contrato do carrinho PunchOut (cXML) que o fornecedor devolve. O que estes testes travam: valor quebrado agora e RECUSADO em vez de consertado em silencio. Antes `quantity <= 0` virava 1 e `price` invalido virava 0 -- item entrava na solicitacao de compra com preco zerado -- e carrinho acima de 500 …",
+   "tests": [
+    "carrinho valido do fornecedor atravessa com item, preco e moeda",
+    "ACHADO: Identity sem atributo nao e lido como shared secret",
+    "preco zero continua valendo: brinde e cortesia sao legitimos",
+    "varios itens atravessam na ordem em que vieram",
+    "carrinho no teto de itens ainda atravessa",
+    "quantity zero reprova (antes virava 1 e o pedido saia errado)",
+    "quantity negativa reprova apontando o indice do item",
+    "quantity nao numerica reprova (antes virava 1)",
+    "preco negativo reprova (antes virava 0)",
+    "carrinho acima do teto reprova em vez de perder item em silencio",
+    "carrinho sem nenhum item reprova apontando items",
+    "BuyerCookie ausente reprova com o campo nomeado",
+    "BuyerCookie vazio reprova (antes era 400 por frase)",
+    "a recusa nunca traz o shared secret do catalogo",
+    "XML que nao e cXML reprova pelo contrato, nao por excecao crua"
+   ]
+  },
+  "supabase/functions/punchout-receive/cxml.ts": {
+   "path": "supabase/functions/punchout-receive/cxml.ts",
+   "lines": 139,
+   "exports": [
+    "const MAX_ITENS_CARRINHO",
+    "const PunchoutCarrinhoContract",
+    "interface PunchOutItem",
+    "function parsePunchOutOrderMessage"
+   ],
+   "zod": [
+    {
+     "name": "ItemDoCarrinho",
+     "kind": "object",
+     "body": "{ name: z.string().min(1).max(500), quantity: z.number().finite().positive(\"quantity precisa ser maior que zero\"), price: z.number().finite().min(0, \"price nao pode ser negativo\"), currency: z.string().min(1).max(8), supplier_part_id: z.string().max(200).optional(), unit: z.string().max(60).optional(), }",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "PunchoutCarrinhoContract",
+     "kind": "object",
+     "body": "{ buyerCookie: z.string().trim().min(1, \"BuyerCookie ausente no PunchOutOrderMessage\"), items: z.array(ItemDoCarrinho) .min(1, \"carrinho PunchOut sem itens\") .max(MAX_ITENS_CARRINHO, `carrinho acima de ${MAX_ITENS_CARRINHO} itens`), }",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "MAX_ITENS_CARRINHO",
+     "value": "500"
+    }
+   ],
+   "rule_comments": [
+    "em tempo constante no index (index.ts:178-184), e nao pode virar campo de"
+   ],
+   "doc": "Leitura e contrato do `PunchOutOrderMessage` (cXML) que o fornecedor devolve. Mora fora do `index.ts` porque la o modulo chama `serve()` no import: um teste que importasse o index subiria um servidor. O parse em si e o mesmo de antes (index.ts:17-94); o que mudou esta anotado em `PunchoutCarrinhoCon …"
+  },
   "supabase/functions/punchout-receive/fail-closed-catalogo.test.ts": {
    "path": "supabase/functions/punchout-receive/fail-closed-catalogo.test.ts",
    "lines": 53,
@@ -189137,7 +191365,7 @@
   },
   "supabase/functions/punchout-receive/index.ts": {
    "path": "supabase/functions/punchout-receive/index.ts",
-   "lines": 277,
+   "lines": 206,
    "tables": [
     {
      "table": "punchout_sessions",
@@ -189335,7 +191563,7 @@
   },
   "supabase/functions/punchout-setup/index.ts": {
    "path": "supabase/functions/punchout-setup/index.ts",
-   "lines": 156,
+   "lines": 166,
    "tables": [
     {
      "table": "punchout_catalogs",
@@ -189412,6 +191640,31 @@
    "tests": [
     "punchout-setup autentica antes de consultar o cache de idempotencia",
     "punchout-setup escopa a chave de idempotencia por usuario"
+   ]
+  },
+  "supabase/functions/receive-os-sync/contrato.test.ts": {
+   "path": "supabase/functions/receive-os-sync/contrato.test.ts",
+   "lines": 119,
+   "is_test": true,
+   "errors": [
+    "payload invalido passou pelo contrato"
+   ],
+   "rule_comments": [
+    "O emissor e outro sistema: acrescentar campo nao pode virar recusa, senao o"
+   ],
+   "doc": "Contrato do envelope do `receive-os-sync` (webhook assinado do Promo Design e do Promo Champions). Antes a funcao so conferia `payload.os_id` a mao (index.ts:195-198); todo o resto do `payload` entrava cru no mapeamento e so quebrava la dentro. A assinatura HMAC ja e conferida ANTES disto (index.ts: …",
+   "tests": [
+    "evento do Promo Design atravessa com o payload inteiro",
+    "evento do Promo Champions atravessa com os campos proprios dele",
+    "campo novo do emissor nao derruba o webhook",
+    "payload ausente reprova apontando payload, nao os_id",
+    "os_id ausente reprova com o caminho completo",
+    "os_id vazio ou so espaco reprova (antes virava string vazia)",
+    "os_id numerico reprova em vez de virar string vazia la na frente",
+    "payload que nao e objeto reprova na raiz do campo",
+    "event com tipo errado reprova apontando event",
+    "corpo vazio reprova dizendo que falta payload",
+    "corpo nao-JSON vira 422 _body, nao o 400 "
    ]
   },
   "supabase/functions/receive-os-sync/create-solicitacao.test.ts": {
@@ -189495,7 +191748,7 @@
   },
   "supabase/functions/receive-os-sync/index.ts": {
    "path": "supabase/functions/receive-os-sync/index.ts",
-   "lines": 252,
+   "lines": 261,
    "tables": [
     {
      "table": "profiles",
@@ -189556,7 +191809,8 @@
     }
    ],
    "rule_comments": [
-    "erro transitorio nao pode envenenar a chave, senao o retry do dispatcher"
+    "erro transitorio nao pode envenenar a chave, senao o retry do dispatcher",
+    "fields); `OsPayloadError`, que e regra de negocio, segue com `{error, field}`."
    ],
    "webhook_events": [
     "string"
@@ -189722,7 +191976,7 @@
   },
   "supabase/functions/run-audit/index.ts": {
    "path": "supabase/functions/run-audit/index.ts",
-   "lines": 143,
+   "lines": 162,
    "tables": [
     {
      "table": "system_alerts",
@@ -189890,27 +192144,43 @@
     "SCIM unsupported method — returns 405"
    ]
   },
-  "supabase/functions/scim-v2/index.ts": {
-   "path": "supabase/functions/scim-v2/index.ts",
-   "lines": 305,
-   "tables": [
-    {
-     "table": "sso_configurations",
-     "op": "select"
-    }
+  "supabase/functions/scim-v2/contrato.test.ts": {
+   "path": "supabase/functions/scim-v2/contrato.test.ts",
+   "lines": 150,
+   "is_test": true,
+   "errors": [
+    "esperava reprovar"
    ],
-   "table_cols": {
-    "sso_configurations": [
-     "id",
-     "is_active",
-     "scim_token_hash",
-     "tenant_id"
-    ]
-   },
-   "env": [
-    "SCIM_BEARER_TOKEN",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
+   "doc": "Contrato do `scim-v2`: payload valido e invalido do IdP. Por que NAO usa a resposta 422 de `_shared/contrato_erro.ts`: o erro do SCIM tem envelope normativo proprio (RFC 7644 ss3.12) e o IdP le `schemas`/`scimType`/ `status`. O que faltava era o `scimType` -- sem ele o Azure AD nao distingue \"campo …",
+   "tests": [
+    "POST: o payload que o Azure AD manda atravessa",
+    "POST: name.formatted substitui displayName, como o Okta manda",
+    "POST: sem emails reprova apontando o campo",
+    "POST: emails vazio reprova (o handler le emails[0].value)",
+    "POST: e-mail mal formado reprova no caminho aninhado",
+    "POST: sem displayName e sem name.formatted reprova com o motivo",
+    "POST: displayName vazio reprova em vez de virar nome em branco",
+    "PATCH: desativacao do Azure AD (value na raiz, sem path) atravessa",
+    "PATCH: op em minuscula tambem vale (Okta manda assim)",
+    "PATCH: Operations vazio reprova",
+    "PATCH: Operations ausente reprova apontando o campo",
+    "PATCH: op fora da lista reprova no indice certo",
+    "PATCH: path com tipo errado reprova",
+    "scimType: corpo que nem e JSON e invalidSyntax",
+    "scimType: JSON valido com campo errado e invalidValue",
+    "409: e-mail repetido do GoTrue vira uniqueness, nao 400 generico",
+    "409: falha de banco NAO e tratada como duplicidade"
+   ]
+  },
+  "supabase/functions/scim-v2/contrato.ts": {
+   "path": "supabase/functions/scim-v2/contrato.ts",
+   "lines": 64,
+   "exports": [
+    "const ScimUserPostSchema",
+    "const ScimPatchSchema",
+    "type ScimType",
+    "function scimTypeDoCorpo",
+    "function ehEmailDuplicado"
    ],
    "zod": [
     {
@@ -189931,6 +192201,39 @@
      "refines": [],
      "chain": []
     }
+   ],
+   "enums": [
+    {
+     "name": "ScimType",
+     "values": "invalidValue | invalidSyntax | uniqueness | mutability | noTarget"
+    }
+   ],
+   "rule_comments": [
+    "estavam em index.ts:12-28; nada mudou de regra, so de arquivo."
+   ],
+   "doc": "Contrato SCIM do `scim-v2`: os schemas dos payloads que o IdP manda e a classificacao do erro. Mora fora do `index.ts` porque la o modulo chama `serve()` no import -- um teste que importasse o index subiria um servidor. Sao as mesmas definicoes que estavam em index.ts:12-28; nada mudou de regra, so …"
+  },
+  "supabase/functions/scim-v2/index.ts": {
+   "path": "supabase/functions/scim-v2/index.ts",
+   "lines": 323,
+   "tables": [
+    {
+     "table": "sso_configurations",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sso_configurations": [
+     "id",
+     "is_active",
+     "scim_token_hash",
+     "tenant_id"
+    ]
+   },
+   "env": [
+    "SCIM_BEARER_TOKEN",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
    ],
    "rule_comments": [
     "M-05: rate-limit por IP (SCIM é chamado por IdP externo, sem user.id).",
@@ -190025,7 +192328,7 @@
   },
   "supabase/functions/security-event/index.ts": {
    "path": "supabase/functions/security-event/index.ts",
-   "lines": 106,
+   "lines": 121,
    "rpc": [
     "log_security_event"
    ],
@@ -190036,7 +192339,8 @@
    "rule_comments": [
     "logout ou troca de permissão era auditado.",
     "A tabela de auditoria não pode ser gravável pelo próprio cliente: qualquer um",
-    "* Escopo deliberadamente mínimo: só eventos que o usuário pode gerar sobre si"
+    "* Escopo deliberadamente mínimo: só eventos que o usuário pode gerar sobre si",
+    "Porteiro: mesma regra de `validarEvento`, que segue abaixo; o que muda e"
    ],
    "uses_service_role": true
   },
@@ -190248,7 +192552,7 @@
   },
   "supabase/functions/sincronizar-cadastros-singu/index.ts": {
    "path": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-   "lines": 766,
+   "lines": 779,
    "tables": [
     {
      "table": "fornecedores",
@@ -190383,7 +192687,7 @@
   },
   "supabase/functions/sincronizar-produtos-gifts/index.ts": {
    "path": "supabase/functions/sincronizar-produtos-gifts/index.ts",
-   "lines": 525,
+   "lines": 538,
    "rpc": [
     "aplicar_espelho_gifts_produtos",
     "ler_segredos_gifts",
@@ -190426,7 +192730,7 @@
   },
   "supabase/functions/spot-api/index.ts": {
    "path": "supabase/functions/spot-api/index.ts",
-   "lines": 672,
+   "lines": 683,
    "tables": [
     {
      "table": "tenants",
@@ -190597,7 +192901,7 @@
   },
   "supabase/functions/spot-proxy/index.ts": {
    "path": "supabase/functions/spot-proxy/index.ts",
-   "lines": 771,
+   "lines": 791,
    "tables": [
     {
      "table": "user_roles",
@@ -190691,6 +192995,8 @@
    ],
    "rule_comments": [
     "SECURITY: Explicit token validation required when verify_jwt=false",
+    "tipo certo saem como 422 com a lista de campos. As checagens de REGRA do",
+    "index (inteiro >= 1, ano com 4 digitos, limite de itens) seguem intactas",
     "M-05: rate limit uniforme por usuário (60 req/min)."
    ],
    "calc_fns": [
@@ -190903,7 +193209,7 @@
   },
   "supabase/functions/webauthn-authenticate/index.ts": {
    "path": "supabase/functions/webauthn-authenticate/index.ts",
-   "lines": 269,
+   "lines": 282,
    "tables": [
     {
      "table": "webauthn_credentials",
@@ -190957,7 +193263,6 @@
     "Challenge mismatch",
     "Credencial não pertence ao usuário do challenge",
     "Credential not registered",
-    "Email inválido",
     "Failed to create authentication challenge",
     "Failed to create session",
     "Falha ao atualizar credencial",
@@ -191002,7 +193307,7 @@
   },
   "supabase/functions/webauthn-register/index.ts": {
    "path": "supabase/functions/webauthn-register/index.ts",
-   "lines": 253,
+   "lines": 265,
    "tables": [
     {
      "table": "webauthn_challenges",
@@ -191045,7 +193350,6 @@
    ],
    "errors": [
     "Challenge mismatch",
-    "Email inválido",
     "Failed to create registration challenge",
     "Failed to store credential",
     "Invalid action",
@@ -191400,7 +193704,7 @@
   },
   "supabase/functions/xbz-proxy/index.ts": {
    "path": "supabase/functions/xbz-proxy/index.ts",
-   "lines": 454,
+   "lines": 472,
    "tables": [
     {
      "table": "xbz_credentials",
@@ -191449,6 +193753,7 @@
    ],
    "rule_comments": [
     "- Credenciais decifradas apenas no servidor, nunca retornadas ao browser",
+    "`let`: ganha os headers de versao de contrato depois da validacao.",
     "Rate limit por ação: escritas críticas têm janela muito mais estreita."
    ],
    "doc": "xbz-proxy — proxy seguro para a API XBZ Brindes. Regras: - POST obrigatório (405 nos demais métodos) - JWT validado em código; tenant resolvido de `user_tenants` (nunca do body) - Papéis: leitura = admin/coordinator/buyer/approver/viewer(conforme ação) escrita de carrinho = buyer+; gerarPedidos = ad …",
@@ -195779,10 +198084,163 @@
   }
  },
  "git": {
-  "sha": "c047c59b87cc3b346be805ed1f2796cfec87aeca",
+  "sha": "5d1fd38f9d711df17007fa9ea55f91a426a5fd9d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "5d1fd38",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(i18n): documento se declarava ingles com a tela toda em portugues (#1457)",
+    "files": [
+     "src/i18n/__tests__/deteccao.test.ts",
+     "src/i18n/config.ts"
+    ]
+   },
+   {
+    "sha": "f3c9edd",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(sla): graficos de prazo contavam dias em UTC e mudavam conforme a hora (#1456)",
+    "files": [
+     "src/components/compras/CriticalAlertsBar.tsx",
+     "src/components/compras/SLADistributionChart.tsx",
+     "src/lib/__tests__/diasAteData.test.ts",
+     "src/lib/utils.ts"
+    ]
+   },
+   {
+    "sha": "a8838db",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(auth): painel do login ficava ilegivel no tema claro (#1455)",
+    "files": [
+     "src/pages/auth/AuthBranding.tsx"
+    ]
+   },
+   {
+    "sha": "4fc3ea8",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(sourcing): pedido sem itens inflava o preco medio da categoria (#1454)",
+    "files": [
+     "src/components/compras/SourcingHistoryConsole.tsx",
+     "src/hooks/usePurchaseHistory.ts",
+     "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
+     "src/lib/sourcingAnalytics.ts",
+     "src/pages/historico/HistoricoRegistrosTab.tsx"
+    ]
+   },
+   {
+    "sha": "014ff6e",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(kanban): solicitacao com prazo para hoje nascia vencida (#1453)",
+    "files": [
+     "src/lib/__tests__/kanbanSla.prazo.test.ts",
+     "src/lib/kanbanSla.ts"
+    ]
+   },
+   {
+    "sha": "f4aff87",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(ui): cor fixa nos primitivos deixava o tema claro ilegivel (#1452)",
+    "files": [
+     "src/components/ui/button.tsx",
+     "src/components/ui/card.tsx",
+     "src/components/ui/floating-input.tsx",
+     "src/components/ui/input.tsx"
+    ]
+   },
+   {
+    "sha": "27738e6",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(kanban): prazo do cartao fica critico quando a data de necessidade e' hoje ou amanha (E050) (#1444)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
+     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/lib/__tests__/kanbanSla.test.ts",
+     "src/lib/kanbanSla.ts"
+    ]
+   },
+   {
+    "sha": "ef4fcf2",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "feat(edge): contrato Zod, 422 unico e versionamento v1/v2 em todas as edge functions (#1446)",
+    "files": [
+     "supabase/functions/_shared/contracts.ts",
+     "supabase/functions/_shared/contrato_erro.test.ts",
+     "supabase/functions/_shared/contrato_erro.ts",
+     "supabase/functions/_shared/contrato_versao.test.ts",
+     "supabase/functions/_shared/contrato_versao.ts",
+     "supabase/functions/_shared/contratos_cripto.test.ts",
+     "supabase/functions/_shared/contratos_edges.test.ts",
+     "supabase/functions/_shared/contratos_negocio.test.ts",
+     "supabase/functions/_shared/contratos_tarefas.test.ts",
+     "supabase/functions/_shared/contratos_ultimas.test.ts",
+     "supabase/functions/_shared/contratos_webhooks.test.ts",
+     "supabase/functions/_shared/contratos_xbz.test.ts",
+     "supabase/functions/_shared/idempotency.ts",
+     "supabase/functions/_shared/validation.log_body.test.ts",
+     "supabase/functions/_shared/validation.ts",
+     "supabase/functions/admin-usuarios/index.ts",
+     "supabase/functions/ai-supplier-risk/index.ts",
+     "supabase/functions/cotacao-followup-request/index.ts",
+     "supabase/functions/erp-credential-encrypt/index.ts",
+     "supabase/functions/escalate-solicitacao/index.ts",
+     "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+     "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
+     "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
+     "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
+     "supabase/functions/eventos-inbox/prazoIniciado.ts",
+     "supabase/functions/eventos-inbox/prazoIniciado_test.ts",
+     "supabase/functions/eventos-inbox/recusaDeContrato.ts",
+     "supabase/functions/eventos-inbox/recusaDeContrato_test.ts",
+     "supabase/functions/eventos-inbox/triagemOk.ts",
+     "supabase/functions/eventos-inbox/triagemOk_test.ts",
+     "supabase/functions/eventos-inbox/versaoDoPagamento.ts",
+     "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
+     "supabase/functions/external-db-bridge/index.ts",
+     "supabase/functions/fiscal-orchestrator/index.ts",
+     "supabase/functions/generate-contract-pdf/index.ts",
+     "supabase/functions/migrate-storage-paths/index.ts",
+     "supabase/functions/process-invoice-idp/index.ts",
+     "supabase/functions/punchout-encrypt/index.ts",
+     "supabase/functions/punchout-receive/cxml.test.ts",
+     "supabase/functions/punchout-receive/cxml.ts",
+     "supabase/functions/punchout-receive/index.ts",
+     "supabase/functions/punchout-setup/index.ts",
+     "supabase/functions/receive-os-sync/contrato.test.ts",
+     "supabase/functions/receive-os-sync/index.ts",
+     "supabase/functions/run-audit/index.ts",
+     "supabase/functions/scim-v2/contrato.test.ts",
+     "supabase/functions/scim-v2/contrato.ts",
+     "supabase/functions/scim-v2/index.ts",
+     "supabase/functions/security-event/index.ts",
+     "supabase/functions/sincronizar-cadastros-singu/index.ts",
+     "supabase/functions/sincronizar-produtos-gifts/index.ts",
+     "supabase/functions/spot-api/index.ts",
+     "supabase/functions/spot-proxy/index.ts",
+     "supabase/functions/webauthn-authenticate/index.ts",
+     "supabase/functions/webauthn-register/index.ts",
+     "supabase/functions/xbz-proxy/index.ts"
+    ]
+   },
+   {
+    "sha": "9fc2d30",
+    "date": "2026-12-25",
+    "author": "adm01-debug",
+    "subject": "fix(documentos): permitir reenviar manifestação que falhou sem duplicar a aceita (#1434)",
+    "files": [
+     "src/pages/documentos/DocumentosFiscais.tsx",
+     "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx"
+    ]
+   },
    {
     "sha": "c047c59",
     "date": "2026-12-25",
@@ -196029,186 +198487,87 @@
      "src/tests/spot/spotApi.test.ts",
      "supabase/functions/spot-api/index.ts"
     ]
-   },
-   {
-    "sha": "c154133",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs: plano de execução em 200 etapas a partir das auditorias Planejado × Implementado (#1405)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/PLANO_200_ETAPAS.md",
-     "docs/plano-execucao-2026-12-25/etapas/00-preparacao.md",
-     "docs/plano-execucao-2026-12-25/etapas/99-fechamento.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-1-seguranca.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-1.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-3-rotinas-integracoes.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-4-botoes-orfaos.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-5-testes-ci-banco.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-6-fluxo-de-compra.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-7-funcoes-novas.md",
-     "docs/plano-execucao-2026-12-25/etapas/onda-8-docs-acessibilidade-limpeza.md",
-     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
-   },
-   {
-    "sha": "b79846f",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): atualiza a auditoria técnica das 20 dimensões em 25/12/2026 (#1403)",
-    "files": [
-     "docs/arsenal-auditoria/AUDITORIA_SISTEMA_PROMO_SUPPLY.md",
-     "docs/arsenal-auditoria/README.md"
-    ]
-   },
-   {
-    "sha": "f20e61b",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(bitrix): registrar singu e loggi ligados e provados no barramento (#1402)",
-    "files": [
-     "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md"
-    ]
-   },
-   {
-    "sha": "c56fba1",
-    "date": "2026-12-25",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1394)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "3881673",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(db): updated_at e politica de FK nas tabelas de homologacao (fecha 3 alertas) (#1393)",
-    "files": [
-     "supabase/migrations/20261225120000_updated_at_nas_tabelas_de_homologacao.sql",
-     "supabase/migrations/ledger.json"
-    ]
-   },
-   {
-    "sha": "1d71a24",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(db): scan_lenta le pg_stat_statements uma vez so (#1398)",
-    "files": [
-     "supabase/migrations/20270103090000_scan_lenta_le_pss_uma_vez.sql",
-     "supabase/migrations/ledger.json"
-    ]
-   },
-   {
-    "sha": "53f124f",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(eventos): despachante lê o segredo no Vault e confere a substituição do Bitrix em produção (#1399)",
-    "files": [
-     "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
-     "supabase/functions/eventos-despachante/index.ts"
-    ]
-   },
-   {
-    "sha": "dcea2a0",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "chore(db): registrar edge_sync_check_respostas no baseline SECURITY DEFINER (#1397)",
-    "files": [
-     "supabase/migrations/20270102090000_baseline_secdef_edge_sync_check_respostas.sql",
-     "supabase/migrations/ledger.json"
-    ]
-   },
-   {
-    "sha": "814033e",
-    "date": "2026-12-24",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): prova byte a byte de que as 1.176 branches remotas nao tem trabalho perdido (#1395)",
-    "files": [
-     "docs/auditoria/AUDITORIA_BRANCHES_261225.md"
-    ]
    }
   ],
   "hot_files": [
    [
-    "supabase/migrations/ledger.json",
-    7
-   ],
-   [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     6
+   ],
+   [
+    "supabase/migrations/ledger.json",
+    4
    ],
    [
     "src/pages/gerar-ordem/GerarOrdem.tsx",
     3
    ],
    [
-    "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
-    3
+    "src/lib/kanbanSla.ts",
+    2
+   ],
+   [
+    "supabase/functions/spot-api/index.ts",
+    2
    ],
    [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
     2
    ],
    [
-    ".github/workflows/aplicar-migration-prod.yml",
+    "src/i18n/__tests__/deteccao.test.ts",
     1
    ],
    [
-    "supabase/migrations/20270107090000_promo_chaves_mestras.sql",
+    "src/i18n/config.ts",
     1
    ],
    [
-    "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
+    "src/components/compras/CriticalAlertsBar.tsx",
     1
    ],
    [
-    "supabase/rollbacks/20270107090000_revert_chaves_mestras.sql",
+    "src/components/compras/SLADistributionChart.tsx",
     1
    ],
    [
-    "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
+    "src/lib/__tests__/diasAteData.test.ts",
     1
    ],
    [
-    "docs/auditoria/TEMP_SPILL_CAUSA_RAIZ_261225.md",
+    "src/lib/utils.ts",
     1
    ],
    [
-    "docs/auditoria/VARREDURA_TAGS_VEREDITO_261225.md",
+    "src/pages/auth/AuthBranding.tsx",
     1
    ],
    [
-    "docs/qa/reverts/20270104100000_homologacao_fornecedor_sem_truncate_revert.sql",
+    "src/components/compras/SourcingHistoryConsole.tsx",
     1
    ],
    [
-    "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql",
+    "src/hooks/usePurchaseHistory.ts",
     1
    ],
    [
-    "supabase/migrations/20270104100000_homologacao_fornecedor_sem_truncate.sql",
+    "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
     1
    ],
    [
-    "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql",
+    "src/lib/sourcingAnalytics.ts",
     1
    ],
    [
-    "supabase/migrations/20270106090000_truncate_fora_do_default_acl.sql",
+    "src/pages/historico/HistoricoRegistrosTab.tsx",
     1
    ],
    [
-    "supabase/rollbacks/20270105100000_revert_temp_spill_aponta_a_origem.sql",
+    "src/lib/__tests__/kanbanSla.prazo.test.ts",
     1
    ],
    [
-    "supabase/rollbacks/20270106090000_revert_truncate_default_acl.sql",
-    1
-   ],
-   [
-    "src/pages/gerar-ordem/__tests__/cotacaoVencedoraPrecedencia.test.tsx",
+    "src/components/ui/button.tsx",
     1
    ]
   ]

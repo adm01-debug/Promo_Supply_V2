@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 858,
- "arestas": 3794,
+ "nos": 864,
+ "arestas": 3856,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 254
+   "importado_por": 256
   },
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 205
+   "importado_por": 204
   },
   {
    "arquivo": "src/components/ui/card.tsx",
@@ -65,7 +65,15 @@
    "importado_por": 54
   },
   {
+   "arquivo": "supabase/functions/_shared/contracts.ts",
+   "importado_por": 45
+  },
+  {
    "arquivo": "src/components/ui/alert.tsx",
+   "importado_por": 43
+  },
+  {
+   "arquivo": "supabase/functions/_shared/contrato_erro.ts",
    "importado_por": 43
   },
   {
@@ -117,12 +125,12 @@
    "importado_por": 20
   },
   {
-   "arquivo": "supabase/functions/_shared/rate_limit.ts",
-   "importado_por": 19
+   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "importado_por": 20
   },
   {
-   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-   "importado_por": 18
+   "arquivo": "supabase/functions/_shared/rate_limit.ts",
+   "importado_por": 19
   },
   {
    "arquivo": "src/components/ui/dropdown-menu.tsx",
@@ -130,10 +138,6 @@
   },
   {
    "arquivo": "src/hooks/usePurchaseHistory.ts",
-   "importado_por": 17
-  },
-  {
-   "arquivo": "supabase/functions/_shared/contracts.ts",
    "importado_por": 17
   },
   {
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/lib/storageFiles.ts",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/types/legacyTypes.ts",
    "importado_por": 15
   }
  ],

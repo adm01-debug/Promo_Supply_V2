@@ -2255,7 +2255,7 @@
    "hooks_exportados": [
     "usePurchaseHistory"
    ],
-   "linhas": 425,
+   "linhas": 433,
    "dominio": "hooks",
    "tabelas": [
     "cost_centers",

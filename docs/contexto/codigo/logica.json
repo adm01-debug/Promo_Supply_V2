@@ -324,7 +324,7 @@
     "services",
     "stores"
    ],
-   "coberto_por_testes": 9,
+   "coberto_por_testes": 8,
    "orfao": false
   },
   {
@@ -1038,7 +1038,7 @@
     "statusSlaKanban"
    ],
    "export_default": null,
-   "linhas": 45,
+   "linhas": 74,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1051,7 +1051,7 @@
    "usado_por_modulos": [
     "pages/kanban"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -1641,7 +1641,7 @@
     "supplierLeadTimeLabel"
    ],
    "export_default": null,
-   "linhas": 414,
+   "linhas": 431,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1655,7 +1655,7 @@
     "components/compras",
     "pages/historico"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -1955,6 +1955,7 @@
    "camada": "lib",
    "exports": [
     "cn",
+    "diasAteData",
     "formatCurrency",
     "formatCurrencyCompact",
     "formatDate",
@@ -1963,7 +1964,7 @@
     "parseDateValue"
    ],
    "export_default": null,
-   "linhas": 52,
+   "linhas": 70,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1976,7 +1977,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 253,
+   "usado_por": 254,
    "usado_por_modulos": [
     "components/accessibility",
     "components/admin",
@@ -2036,7 +2037,7 @@
     "schemas",
     "stores"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

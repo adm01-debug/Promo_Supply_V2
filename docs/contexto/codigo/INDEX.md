@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c047c59b87cc3b346be805ed1f2796cfec87aeca` (2026-12-25T19:50:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5d1fd38f9d711df17007fa9ea55f91a426a5fd9d` (2026-12-25T23:34:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1434), SQL (800), Markdown (160), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1458), SQL (800), Markdown (160), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2595 |
-| arquivos_codigo | 1525 |
-| linhas_codigo | 282870 |
+| arquivos_total | 2619 |
+| arquivos_codigo | 1549 |
+| linhas_codigo | 287736 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 187 |
 | migrations | 582 |
 | cron_jobs | 98 |
-| testes | 711 |
+| testes | 729 |
 | workflows | 21 |
 | scripts | 61 |
 | docs_md | 160 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (229), src/pages (113), src/features (33)
 - hooks: src/hooks (81), src/features (17), src/components (9)
 - servicos_logica: src/lib (55), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (515), outro (73), co-localizado (*.test) (68)
+- testes: co-localizado (__tests__) (519), co-localizado (*.test) (80), outro (75)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -370,11 +370,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/pendencias/_indice.md (43)
+- docs/pendencias/_indice.md (41)
 - supabase/migrations/ledger.json (30)
-- src/integrations/supabase/types.ts (16)
+- src/integrations/supabase/types.ts (15)
+- supabase/functions/sincronizar-cadastros-singu/index.ts (13)
 - docs/qa/05-PROGRESSO.md (12)
-- supabase/functions/sincronizar-cadastros-singu/index.ts (12)
 - bun.lock (10)
 - docs/ci/README.md (10)
 - package-lock.json (10)
@@ -383,8 +383,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/cotacao/Cotacao.tsx (8)
-- docs/agentes/catalogo-e-fornecedores.md (7)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (7)
+- supabase/functions/spot-api/index.ts (8)
+- docs/plano-execucao-2026-12-25/plano_200_etapas.csv (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -462,21 +462,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-25 `5d1fd38` fix(i18n): documento se declarava ingles com a tela toda em portugues (#1457)
+- 2026-12-25 `f3c9edd` fix(sla): graficos de prazo contavam dias em UTC e mudavam conforme a hora (#1456)
+- 2026-12-25 `a8838db` fix(auth): painel do login ficava ilegivel no tema claro (#1455)
+- 2026-12-25 `4fc3ea8` fix(sourcing): pedido sem itens inflava o preco medio da categoria (#1454)
+- 2026-12-25 `014ff6e` fix(kanban): solicitacao com prazo para hoje nascia vencida (#1453)
+- 2026-12-25 `f4aff87` fix(ui): cor fixa nos primitivos deixava o tema claro ilegivel (#1452)
+- 2026-12-25 `27738e6` fix(kanban): prazo do cartao fica critico quando a data de necessidade e' hoje ou amanha (E050) (#1444)
+- 2026-12-25 `ef4fcf2` feat(edge): contrato Zod, 422 unico e versionamento v1/v2 em todas as edge functions (#1446)
+- 2026-12-25 `9fc2d30` fix(documentos): permitir reenviar manifestação que falhou sem duplicar a aceita (#1434)
 - 2026-12-25 `c047c59` fix(ci): deixa o default ACL ir pelo Management API quando o psql nao e' owner (#1432)
 - 2026-12-25 `84b5834` feat(db): adota as chaves mestras e liga o gancho de permissao do promo-acessos (#1411, #1412) (#1430)
 - 2026-12-25 `9d21e22` fix(db): fecha TRUNCATE no default ACL e unifica as 4 travas de seguranca pendentes (#1410)
 - 2026-12-25 `819ba64` fix(gerar-ordem): numero da OC como string para o WhatsApp, e-mail e PDF (#1429)
 - 2026-12-25 `f542e66` fix(gerar-ordem): OC nao usa mais o valor estimado como preco (E049) (#1428)
 - 2026-12-25 `1ff2d01` fix(pedidos): mostra o erro dos itens e baixa a catraca de lint (#1427)
-- 2026-12-25 `46b1df1` feat(painel-executivo): declarar a origem do risco, da regra de portfólio e do impacto (E039/E041/E042) (#1424)
-- 2026-12-25 `3d05912` fix(compras): tira dado inventado de busca, OC, resumo em massa e auditoria do pedido (#1425)
-- 2026-12-25 `18c1d5b` fix(negociacao): remove dado inventado na IA, no benchmark e no grafico (#1422)
-- 2026-12-25 `f42a1ac` fix(relatorio-negociacoes): tipar comprador legado em vez de as any (E032) (#1423)
-- 2026-12-25 `8398be1` fix(edge): declara verify_jwt das 4 funcoes que estavam so na omissao (#1420)
-- 2026-12-25 `9e0c11a` fix(sso): deriva enderecos do SAML e do SCIM do projeto Supabase ativo (#1419)
-- 2026-12-25 `0381c38` chore(security): remove o HOC withPermission, que nenhuma tela usa (E024) (#1418)
-- 2026-12-25 `19f08a1` chore(plano): abre a execucao do plano de 200 etapas com E001 a E004 (#1417)
-- 2026-12-25 `0b185ba` docs(auditoria): prova de que o Supply nao depende do Bitrix e veredito das 27 branches (#1416)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

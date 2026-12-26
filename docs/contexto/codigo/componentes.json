@@ -705,7 +705,7 @@
     "CriticalAlertsBar"
    ],
    "export_default": null,
-   "linhas": 206,
+   "linhas": 208,
    "dominio": "components/compras",
    "hooks_locais": [
     "useSLASettings"
@@ -1603,7 +1603,7 @@
     "SLADistributionChart"
    ],
    "export_default": null,
-   "linhas": 347,
+   "linhas": 345,
    "dominio": "components/compras",
    "hooks_locais": [
     "useSLASettings"
@@ -5607,7 +5607,7 @@
     "DocumentosFiscais"
    ],
    "export_default": "DocumentosFiscais",
-   "linhas": 573,
+   "linhas": 580,
    "dominio": "pages/documentos",
    "hooks_locais": [
     "useAuth"
