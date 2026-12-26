@@ -29,9 +29,16 @@ const tipoConfig: Record<string, { label: string }> = {
 interface SolicitacaoReviewStepProps {
   formData: NovaSolicitacaoData;
   budgetCheck: BudgetCheckResult | null;
+  /**
+   * Limite efetivo de aprovacao automatica, vindo de `useLimiteAlcada` (mesma
+   * formula do gatilho do banco). Antes a tela escrevia "abaixo de R$ 1.000"
+   * direto no componente e prometia Fast Track que o banco nao daria quando a
+   * Matriz de Alcada estava configurada abaixo de mil (B3-478).
+   */
+  limiteFastTrack?: number | null;
 }
 
-export const SolicitacaoReviewStep = ({ formData, budgetCheck }: SolicitacaoReviewStepProps) => (
+export const SolicitacaoReviewStep = ({ formData, budgetCheck, limiteFastTrack = null }: SolicitacaoReviewStepProps) => (
   <div className="space-y-6 animate-in fade-in slide-in-from-right-4 duration-500 px-8 pb-8">
     <div className="bg-white/[0.02] border border-white/5 rounded-3xl p-6 space-y-4 shadow-xl">
       <div className="flex items-center justify-between">
@@ -137,14 +144,14 @@ export const SolicitacaoReviewStep = ({ formData, budgetCheck }: SolicitacaoRevi
         </div>
       )}
 
-      {formData.valorEstimado < 1000 && formData.valorEstimado > 0 && (
+      {formData.valorEstimado > 0 && limiteFastTrack !== null && formData.valorEstimado < limiteFastTrack && (
         <div className="bg-blue-500/5 border border-blue-500/20 rounded-2xl p-4 flex items-center gap-3">
           <div className="w-8 h-8 rounded-full flex items-center justify-center border border-blue-500/30 bg-blue-500/10 text-blue-400">
             <Check className="w-4 h-4" />
           </div>
           <div>
             <p className="text-[8px] font-black uppercase tracking-widest text-blue-300">Fast Track</p>
-            <p className="text-[10px] font-bold text-blue-100">Aprovação Automática Habilitada</p>
+            <p className="text-[10px] font-bold text-blue-100">Aprovação Automática até {formatCurrency(limiteFastTrack)}</p>
           </div>
         </div>
       )}
