@@ -222,7 +222,7 @@ export const SolicitacaoCard = ({
                 <span className="font-bold text-white text-base truncate">{solicitacao.empresa}</span>
               </div>
               
-              <div className={cn("flex items-center gap-2", onViewDetail && "cursor-default")} onClick={onViewDetail ? (e) => e.stopPropagation() : undefined}>
+              <div className="flex items-center gap-2">
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button aria-label="Ver fluxo de aprovação" variant="ghost" size="icon" className="h-8 w-8 text-zinc-500 hover:text-violet-400">
@@ -296,6 +296,19 @@ export const SolicitacaoCard = ({
               </div>
             </div>
             <p className="text-sm font-medium text-zinc-100 mb-4 line-clamp-2 leading-relaxed">{solicitacao.produto}</p>
+
+            {onViewDetail && (
+              <Button
+                variant="link"
+                size="sm"
+                onClick={(e) => { e.stopPropagation(); onViewDetail(); }}
+                className="mb-3 h-auto p-0 text-[10px] font-black uppercase tracking-widest text-violet-400 hover:text-violet-300"
+                aria-label={`Ver detalhes da solicitação ${solicitacao.id}`}
+              >
+                Ver detalhes
+                <ChevronRight className="ml-1 w-3 h-3" />
+              </Button>
+            )}
 
             {valorEstimadoAusente && (
               <div className="mb-4 flex items-start gap-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-3 py-2">
