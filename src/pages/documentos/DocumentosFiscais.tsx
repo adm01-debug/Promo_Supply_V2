@@ -274,34 +274,40 @@ const DocumentosFiscais = () => {
     onError: () => toast.error("Erro na conciliação"),
   });
 
-  // Ultimo evento de manifestacao (SEFAZ) por documento, para nao reenviar a
-  // mesma nota e para mostrar o resultado real (fiscal-orchestrator grava em
-  // fiscal_events; manifestacao nao tem coluna propria em fiscal_documents).
+  // Manifestacao nao tem coluna em fiscal_documents: vale o que a edge gravou em
+  // fiscal_events. `ultimaFalha` muda a chave de idempotencia so depois de falha.
+  const idsDocumentos = documents?.map((d) => d.id) ?? [];
   const { data: manifestacoes } = useQuery({
-    queryKey: ["fiscal-manifestacoes"],
+    queryKey: ["fiscal-manifestacoes", idsDocumentos],
     queryFn: async () => {
       const { data, error } = await supabase
         .from("fiscal_events")
-        .select("document_id, status, created_at")
+        .select("id, document_id, status")
         .eq("action", "manifest")
+        .in("document_id", idsDocumentos)
         .order("created_at", { ascending: false })
         .limit(500);
       if (error) throw error;
-      const porDocumento = new Map<string, string>();
+      const porDocumento = new Map<string, { enviada: boolean; ultimaFalha?: string }>();
       for (const evento of data) {
-        if (evento.document_id && !porDocumento.has(evento.document_id)) {
-          porDocumento.set(evento.document_id, evento.status);
-        }
+        if (!evento.document_id) continue;
+        const atual = porDocumento.get(evento.document_id) ?? { enviada: false };
+        if (evento.status === "sent") atual.enviada = true;
+        if (evento.status === "failed") atual.ultimaFalha ??= evento.id;
+        porDocumento.set(evento.document_id, atual);
       }
       return porDocumento;
     },
-    enabled: podeManifestar,
+    enabled: podeManifestar && idsDocumentos.length > 0,
   });
 
   const manifestarMutation = useMutation({
     mutationFn: async (doc: Database["public"]["Tables"]["fiscal_documents"]["Row"]) => {
       if (!doc.chave_acesso) throw new Error("Nota sem chave de acesso: não dá para manifestar.");
       const { data, error } = await supabase.functions.invoke("fiscal-orchestrator", {
+        // A edge guarda tambem a resposta de um envio que falhou: a chave muda
+        // depois de cada falha (reenvia) e se repete apos sucesso (nao duplica).
+        headers: { "x-idempotency-key": `manifest-${doc.id}-${manifestacoes?.get(doc.id)?.ultimaFalha ?? "0"}` },
         body: {
           action: "manifest",
           type: "NFE",
@@ -312,13 +318,14 @@ const DocumentosFiscais = () => {
       if (error) throw error;
       return data as { success?: boolean; message?: string };
     },
-    onSuccess: (data) => {
-      queryClient.invalidateQueries({ queryKey: ["fiscal-manifestacoes"] });
+    onSuccess: async (data) => {
       if (data?.success) {
         toast.success("Ciência da operação enviada à SEFAZ.");
       } else {
         toast.warning(data?.message || "Manifestação registrada como pendente: sem confirmação da SEFAZ.");
       }
+      // Aguardado: o botao so reabre com o historico ja atualizado.
+      await queryClient.invalidateQueries({ queryKey: ["fiscal-manifestacoes"] });
     },
     onError: (err: unknown) => {
       const message = err instanceof Error ? err.message : "Erro desconhecido";
@@ -500,11 +507,11 @@ const DocumentosFiscais = () => {
                             Conciliar
                           </Button>
                         )}
-                        {podeManifestar && doc.chave_acesso && manifestacoes?.get(doc.id) !== "sent" && (
+                        {podeManifestar && doc.chave_acesso && doc.status !== "rejeitada" && !manifestacoes?.get(doc.id)?.enviada && (
                           <Button
                             size="sm"
                             variant="outline"
-                            disabled={manifestarMutation.isPending && manifestarMutation.variables?.id === doc.id}
+                            disabled={!manifestacoes || manifestarMutation.isPending}
                             onClick={() => manifestarMutation.mutate(doc)}
                           >
                             {manifestarMutation.isPending && manifestarMutation.variables?.id === doc.id ? (
@@ -515,7 +522,7 @@ const DocumentosFiscais = () => {
                             Manifestar
                           </Button>
                         )}
-                        {podeManifestar && doc.chave_acesso && manifestacoes?.get(doc.id) === "sent" && (
+                        {podeManifestar && doc.chave_acesso && manifestacoes?.get(doc.id)?.enviada && (
                           <Badge variant="secondary">Manifestada</Badge>
                         )}
                       </div>
