@@ -1,0 +1,134 @@
+/**
+ * E052 (B1-294, B3-370, B3-452): o painel de filtro avancado coletava empresas,
+ * prioridades, periodo e valor, mas "Aplicar" chamava `onApply={() => {}}` e nada
+ * era aplicado; vendedor e fornecedor existiam no contrato sem campo na interface.
+ *
+ * Este teste monta a pagina com duas solicitacoes de vendedores diferentes,
+ * marca um vendedor no painel e cobra que a lista mude. Cobre a LIGACAO.
+ */
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router-dom';
+import Solicitacoes from '../Solicitacoes';
+
+const estado = {
+  solicitacoes: [] as Array<Record<string, unknown>>,
+  totalCount: 0,
+  loading: false,
+  error: null as Error | null,
+  refetch: vi.fn(),
+};
+
+vi.mock("@/integrations/supabase/client", () => ({
+  supabase: {
+    from: () => ({ select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }) }),
+    rpc: async () => ({ data: null, error: null }),
+    channel: () => ({ on: () => ({ subscribe: () => ({ unsubscribe: () => undefined }) }) }),
+    removeChannel: () => undefined,
+  },
+}));
+
+vi.mock("@/components/compras/NovaSolicitacaoModal", () => ({ NovaSolicitacaoModal: () => null }));
+vi.mock("@/components/compras/IAAdvisor", () => ({ IAAdvisor: () => null }));
+vi.mock("@/components/compras/BulkPlanningConsole", () => ({ BulkPlanningConsole: () => null }));
+vi.mock("@/components/filtros/SavedFiltersMenu", () => ({ SavedFiltersMenu: () => null }));
+vi.mock("@/lib/feedbackToast", () => ({
+  toast: { success: vi.fn(), info: vi.fn(), error: vi.fn(), warning: vi.fn() },
+}));
+vi.mock("@/hooks/useAccountFilters", () => ({
+  useAccountFilters: (_k: string, defaults: Record<string, unknown>) => ({
+    loading: false,
+    filters: defaults,
+    patchFilters: vi.fn(),
+  }),
+}));
+vi.mock("@/hooks/useClearFiltersFlow", () => ({
+  useClearFiltersFlow: () => ({ requestClear: vi.fn(), ConfirmDialog: () => null }),
+}));
+vi.mock("@/hooks/useRealtimeSubscription", () => ({ useRealtimeSubscription: () => undefined }));
+vi.mock("@/features/auth", () => ({
+  useAuth: () => ({ user: { id: "user-1" }, availableEmpresas: [] }),
+}));
+vi.mock("@/features/empresas/hooks/useEmpresaFilter", () => ({
+  useEmpresaFilter: () => ({ empresaIds: [] }),
+}));
+vi.mock("@/features/solicitacoes", () => ({
+  useSolicitacoes: () => ({
+    solicitacoes: estado.solicitacoes,
+    totalCount: estado.totalCount,
+    loading: estado.loading,
+    error: estado.error,
+    updateStatus: vi.fn(),
+    bulkDelete: vi.fn(),
+    bulkUpdateStatus: vi.fn(),
+    refetch: estado.refetch,
+  }),
+  useSolicitacoesKPIs: () => ({
+    kpis: { total: 2, pendentes: 0, emCotacao: 0, aprovadas: 0, concluidas: 0, valorTotal: 0 },
+    loading: false,
+  }),
+}));
+vi.mock("@/features/solicitacoes/hooks/useFluxosAprovacao", () => ({
+  useFluxosAprovacao: () => ({ fluxos: {}, historicos: {}, loading: false }),
+}));
+const semNomes = new Map<string, string>();
+vi.mock("@/features/solicitacoes/hooks/useNomesDeGestor", () => ({
+  useNomesDeGestor: () => semNomes,
+}));
+
+const base = (id: string, titulo: string, aprovador: string | null) => ({
+  id,
+  numero: id.toUpperCase(),
+  titulo,
+  quantidade: 10,
+  tipo: 'produto',
+  status: 'pendente',
+  departamento: 'Marketing',
+  observacoes: null,
+  data_necessidade: null,
+  valor_estimado: 1000,
+  tenant_id: 't1',
+  aprovador_id: aprovador,
+  solicitante_id: 'user-1',
+  created_at: '2026-12-01T10:00:00Z',
+  updated_at: '2026-12-01T10:00:00Z',
+  fornecedor: null,
+});
+
+beforeEach(() => {
+  estado.solicitacoes = [
+    base('sol-a', 'Canecas do fornecedor A', 'u-ana'),
+    base('sol-b', 'Camisetas do fornecedor B', 'u-bruno'),
+  ];
+  estado.totalCount = 2;
+  estado.loading = false;
+  estado.error = null;
+});
+
+const renderPagina = () =>
+  render(
+    <MemoryRouter>
+      <Solicitacoes />
+    </MemoryRouter>,
+  );
+
+describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
+  it('marcar um vendedor no painel remove da lista a solicitacao de outro vendedor', async () => {
+    const user = userEvent.setup();
+    renderPagina();
+
+    expect(screen.getByText('Canecas do fornecedor A')).toBeInTheDocument();
+    expect(screen.getByText('Camisetas do fornecedor B')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Filtros Avançados|Filtros/i }));
+    await user.click(await screen.findByText('Vendedor'));
+    await user.click(await screen.findByLabelText('Bruno'));
+    await user.click(screen.getByRole('button', { name: /Aplicar/i }));
+
+    await waitFor(() => {
+      expect(screen.getByText('Camisetas do fornecedor B')).toBeInTheDocument();
+    });
+    expect(screen.queryByText('Canecas do fornecedor A')).not.toBeInTheDocument();
+  });
+});
