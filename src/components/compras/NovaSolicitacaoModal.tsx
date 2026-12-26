@@ -32,6 +32,7 @@ import { cn, formatCurrency } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Step1Identification, Step2Specifications, Step3Values } from "./solicitacao/SolicitacaoFormSteps";
+import { useLimiteAlcada } from "@/hooks/useLimiteAlcada";
 import { montarEmpresas } from "@/features/solicitacoes/pessoasDaEmpresa";
 import { usePessoasDaEmpresa } from "@/features/solicitacoes/hooks/usePessoasDaEmpresa";
 
@@ -174,6 +175,7 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isProcessingNeural, setIsProcessingNeural] = useState(false);
   const [neuralInput, setNeuralInput] = useState("");
+  const { limite: limiteAlcada } = useLimiteAlcada(organizationId, formData.costCenterId || null);
   const [errors, setErrors] = useState<Partial<Record<keyof NovaSolicitacaoData, string>>>({});
   const [budgetCheck, setBudgetCheck] = useState<BudgetCheckResult | null>(null);
   const [isCheckingBudget, setIsCheckingBudget] = useState(false);
@@ -733,8 +735,7 @@ export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { o
           isCompressing={isCompressing} handleFileUpload={handleFileUpload} removeFile={removeFile} />}
 
         {step === 4 && (
-          <SolicitacaoReviewStep formData={formData} budgetCheck={budgetCheck} />
-        )}
+          <SolicitacaoReviewStep formData={formData} budgetCheck={budgetCheck} limiteFastTrack={limiteAlcada?.limite ?? null} />
 
         <DialogFooter className="p-8 pt-0 flex gap-4 sm:justify-between items-center bg-white/[0.01]">
           {step > 1 ? (
