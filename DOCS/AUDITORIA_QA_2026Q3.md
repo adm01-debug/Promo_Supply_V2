@@ -7,7 +7,7 @@ Escopo: varredura estática, backend, RLS, edge functions e simulações de dia-
 
 | Dimensão | Antes | Depois |
 |----------|------:|-------:|
-| TypeScript (`tsgo --noEmit`) | ✅ 0 erros | ✅ 0 erros |
+| TypeScript (`tsc --noEmit`) | ✅ 0 erros | ✅ 0 erros |
 | ESLint (`src/**`) | ✅ 0 erros | ✅ 0 erros |
 | Findings de segurança (Supabase Lov) | 6 🔴 | **0** 🔴 |
 | Warns SECURITY DEFINER (allowlist 0028/0029) | 117 ℹ️ | 117 ℹ️ (documentado) |
@@ -19,7 +19,7 @@ Escopo: varredura estática, backend, RLS, edge functions e simulações de dia-
 ## Fase 1 — Diagnóstico estático
 
 ### Frontend
-- `tsgo --noEmit`: 0 erros.
+- `tsc --noEmit`: 0 erros. (A versão anterior deste relatório atribuía a checagem a `tsgo`, ferramenta que não existe neste repositório.)
 - `eslint src/**`: 0 erros.
 - Anti-padrões medidos:
   - `@ts-ignore`: **0**
