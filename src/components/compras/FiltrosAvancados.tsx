@@ -100,10 +100,10 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply, vendedores
   if (ajuste.filtros !== filters) setAjuste({ aberto: open, filtros: filters });
   const localFilters = open || ajuste.aberto ? filters : ajuste.filtros;
   const setLocalFilters = (valor: AdvancedFilters | ((prev: AdvancedFilters) => AdvancedFilters)) =>
-    setAjuste((prev) => ({
-      aberto: false,
-      filtros: typeof valor === "function" ? valor(prev.aberto ? filters : prev.filtros) : valor,
-    }));
+    setAjuste((prev) => {
+      const base = prev.aberto ? filters : prev.filtros;
+      return { aberto: false, filtros: typeof valor === "function" ? valor(base) : valor };
+    });
   const { availableEmpresas } = useAuth();
   const empresasOptions = useMemo(
     () => montarEmpresas(availableEmpresas).map((e) => e.nome),
@@ -115,6 +115,7 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply, vendedores
   };
 
   const toggleArrayValue = (key: keyof AdvancedFilters, value: string) => {
+    console.log("TOGGLE", key, value, open, JSON.stringify(localFilters));
     const current = localFilters[key] as string[];
     const newValue = current.includes(value) ? current.filter(v => v !== value) : [...current, value];
     updateFilter(key, newValue as AdvancedFilters[typeof key]);
