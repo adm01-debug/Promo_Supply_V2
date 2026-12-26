@@ -2334,6 +2334,10 @@
     {
       "arquivo": "20270109120000_pedidos_valores_nao_negativos.sql",
       "sha256": "313c8df31cfeebc2bcd46a07edee244a6a4856915f79dd257e0e2e07e9448162"
+    },
+    {
+      "arquivo": "20270110100000_promo_kit_tarefas_0230.sql",
+      "sha256": "63b9d5e5cef4c964922fb96fa0a2a6ae808695670172453d27b7c55fdbb6e2da"
     }
   ]
 }
