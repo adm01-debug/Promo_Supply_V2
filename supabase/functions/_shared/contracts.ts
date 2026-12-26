@@ -725,7 +725,7 @@ export const FunctionTableAudit: Record<string, string[]> = {
   "weekly-summary-report": ["solicitacoes", "pedidos", "cotacoes", "user_roles", "notifications"],
   "ai-negotiation": ["solicitacoes", "cotacoes"],
   "erp-sync": ["erp_connections", "erp_sync_log"],
-  "fiscal-orchestrator": ["user_tenants", "fiscal_events"],
+  "fiscal-orchestrator": ["user_tenants", "user_roles", "fiscal_documents", "fiscal_events"],
   "generate-contract-pdf": ["contracts", "contract_items", "contract_penalties"],
   "guided-buying-ai": ["produtos", "fornecedores"],
   "process-invoice-idp": ["fiscal-documents"],

@@ -5,10 +5,11 @@ import { EdgeLogger } from "../_shared/logger.ts";
 import { validateBody, errorResponse } from "../_shared/validation.ts";
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { FiscalContract } from "../_shared/contracts.ts";
-import { analisarTextoJson } from "../_shared/contrato_erro.ts";
+import { analisarTextoJson, ErroDeContrato } from "../_shared/contrato_erro.ts";
 import { withIdempotency } from "../_shared/idempotency.ts";
 import { retry } from "../_shared/retry.ts";
 import { safeTruncate } from "../_shared/logLevel.ts";
+import { eventoManifestacao, motivoRecusa, podeOperarFiscal, recusadaPelaSefaz } from "./regras.ts";
 
 const SEFAZ_TIMEOUT_MS = 20_000;
 const SEFAZ_RETRIES = 4; // up to 4 retries → 5 total attempts with jitter backoff
@@ -106,6 +107,19 @@ serve(async (req) => {
       throw new Error("Validation error: Tenant context not found");
     }
 
+    // Antes da idempotencia: a recusa nao pode ficar gravada como resposta da chave.
+    const { data: papeis, error: papeisError } = await supabaseAdmin
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id);
+    if (papeisError) throw papeisError;
+    if (!podeOperarFiscal((papeis ?? []).map((p: { role: string }) => p.role))) {
+      return new Response(
+        JSON.stringify({ error: "Sem permissão para operar documentos fiscais: requer admin, finance ou buyer.", requestId }),
+        { status: 403, headers: buildResponseHeaders(cors) },
+      );
+    }
+
     // Wave 66 (R-01): idempotência universal — mesmo (user, body) não duplica fiscal_events.
     return await withIdempotency(
       `fiscal-orchestrator:${user.id}`,
@@ -124,15 +138,58 @@ serve(async (req) => {
 
         logger.info("Processando ação fiscal", { action, type, document_id, userId: user.id });
 
+        let documento = null;
+        if (document_id) {
+          // Com o JWT do usuario: a RLS decide, e vale para qualquer empresa do grupo dele.
+          const { data: nota, error: notaError } = await supabaseClient
+            .from("fiscal_documents")
+            .select("tenant_id, chave_acesso, status")
+            .eq("id", document_id)
+            .maybeSingle();
+          if (notaError) throw notaError;
+          documento = nota;
+        }
+        // `ErroDeContrato` sai como 422 sem gravar evento nem chave de idempotencia.
+        const evento = eventoManifestacao(payload?.evento);
+        const recusa = motivoRecusa({ action, type, documentId: document_id, documento, evento });
+        if (recusa) throw new ErroDeContrato("contrato_invalido", recusa.message, [recusa]);
+
+        // A chave que vai para a SEFAZ e a da nota gravada, nunca a do cliente.
+        const envio = documento
+          ? { ...payload, chave_acesso: documento.chave_acesso, ...(action === "manifest" ? { evento } : {}) }
+          : payload;
+        const empresa = documento?.tenant_id ?? tenant_id;
+
+        if (action === "manifest") {
+          // `pending` recente = envio em andamento (o pior caso do despacho e ~2 min).
+          const emCurso = new Date(Date.now() - 5 * 60_000).toISOString();
+          const { data: enviadas, error: enviadasError } = await supabaseAdmin
+            .from("fiscal_events")
+            .select("id")
+            .eq("tenant_id", empresa)
+            .eq("document_id", document_id)
+            .eq("action", "manifest")
+            .or(`status.eq.sent,and(status.eq.pending,created_at.gte.${emCurso})`)
+            .eq("request_payload->>evento", evento)
+            .limit(1);
+          if (enviadasError) throw enviadasError;
+          if (enviadas?.length) {
+            const message = "Esta manifestação já foi enviada à SEFAZ ou está em andamento.";
+            throw new ErroDeContrato("contrato_invalido", message, [
+              { field: "document_id", rule: "already_sent", message },
+            ]);
+          }
+        }
+
         const { data: event, error: eventError } = await supabaseAdmin
           .from("fiscal_events")
           .insert({
-            tenant_id,
+            tenant_id: empresa,
             document_id,
             type,
             action,
             status: "pending",
-            request_payload: payload,
+            request_payload: envio,
           })
           .select()
           .single();
@@ -149,11 +206,11 @@ serve(async (req) => {
           event.id,
           action,
           type,
-          payload,
+          envio,
           logger,
         );
 
-        const dispatched = Boolean(protocol || (sefaz_status && sefaz_status !== "dispatch_error"));
+        const dispatched = !recusadaPelaSefaz(sefaz_status) && Boolean(protocol || sefaz_status);
         await supabaseAdmin
           .from("fiscal_events")
           .update({
