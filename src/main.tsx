@@ -5,6 +5,7 @@ import "./index.css";
 import "./i18n/config";
 import { registerSW } from 'virtual:pwa-register';
 import { performanceMonitor } from './lib/performance';
+import { initSentry } from './lib/sentry';
 
 const ACCESSIBILITY_STORAGE_KEY = 'accessibility-settings';
 
@@ -40,6 +41,8 @@ recoverAccessibilityVisualState();
 if (import.meta.env.PROD) {
   performanceMonitor.initAll();
 }
+
+initSentry();
 
 // Register service worker for PWA
 registerSW({
