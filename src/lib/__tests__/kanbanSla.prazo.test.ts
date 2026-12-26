@@ -12,15 +12,20 @@ import { statusSlaKanban } from '../kanbanSla';
 describe('statusSlaKanban: prazo de data sem hora', () => {
   const base = { status: 'em_andamento', createdAt: '2026-12-26T09:00:00-03:00' };
 
-  it('prazo para HOJE nao esta vencido durante o proprio dia', () => {
-    // 26/12 as 10h no horario de Brasilia; prazo e o dia 26.
-    const agora = new Date(2026, 11, 26, 10, 0, 0);
-    expect(statusSlaKanban({ ...base, dataNecessidade: '2026-12-26', agora })).not.toBe('critical');
+  it('prazo para HOJE nao esta vencido antes do dia comecar, mas fica critico ainda no dia', () => {
+    // E050: "data de necessidade hoje ou amanha -> critico". O card nao pode
+    // nascer vermelho na vespera (defeito 1453), mas durante o dia em que o
+    // prazo cai ele precisa gritar: a compra ainda tem de ser cotada e aprovada.
+    const vespera = new Date(2026, 11, 25, 22, 0, 0);
+    expect(statusSlaKanban({ ...base, dataNecessidade: '2026-12-26', agora: vespera })).not.toBe('critical');
+
+    const duranteODia = new Date(2026, 11, 26, 10, 0, 0);
+    expect(statusSlaKanban({ ...base, dataNecessidade: '2026-12-26', agora: duranteODia })).toBe('critical');
   });
 
-  it('prazo para HOJE ainda nao venceu as 23h', () => {
+  it('prazo para HOJE segue critico as 23h', () => {
     const agora = new Date(2026, 11, 26, 23, 0, 0);
-    expect(statusSlaKanban({ ...base, dataNecessidade: '2026-12-26', agora })).not.toBe('critical');
+    expect(statusSlaKanban({ ...base, dataNecessidade: '2026-12-26', agora })).toBe('critical');
   });
 
   it('prazo para HOJE nao vence na noite do dia ANTERIOR', () => {
