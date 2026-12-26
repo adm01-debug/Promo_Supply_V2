@@ -195,11 +195,11 @@
 - **Escopo — NÃO fazer:** chamar IA nova para justificar.
 - **Arquivos/objetos esperados:** `src/features/aprovacoes/components/ApprovalStats.tsx`, `src/components/compras/pending-approvals/ApprovalModals.tsx`, `src/components/compras/VisualComparadorCotacoes.tsx`, `src/pages/aprovacoes/` (tratamento de erro)
 - **Checklist de conclusão:**
-  - [ ] 🔄 Os 4 pontos reconfirmados no HEAD
-  - [ ] Teste: consulta com erro → card mostra erro, não 0
-  - [ ] `git grep -nE "\+2\.3%|-0\.8h|confidence: 94" src/` devolve 0
-  - [ ] Inventário atualizado: B1-293, B3-469, B3-476, B3-524 → resolvido (E055)
-  - [ ] CP-R1 completo
+  - [x] 🔄 Os 4 pontos reconfirmados no HEAD
+  - [x] Teste: consulta com erro → card mostra erro, não 0
+  - [x] `git grep -nE "\+2\.3%|-0\.8h|confidence: 94" src/` devolve 0
+  - [x] Inventário atualizado: B1-293, B3-469, B3-476, B3-524 → resolvido (E055)
+  - [x] CP-R1 completo
 - **Evidência a anexar:** teste e capturas.
 - **Rollback:** RB-R1
 - **Se travar:** ST.
