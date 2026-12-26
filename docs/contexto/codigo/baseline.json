@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f01678aa1d5181ef8be5aeafabad63d8f0d898b0",
+  "commit": "886fbebc6f18292ce37d250e5354118a1d3d7d7a",
   "branch": "main",
-  "data_commit": "2026-12-26T00:07:50-03:00",
+  "data_commit": "2026-12-26T12:17:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "886fbeb",
+    "data": "2026-12-26",
+    "assunto": "fix(kanban): reverter prazo duplicado que derrubou o CI da main (#1458)"
+   },
+   {
+    "sha": "54301dc",
+    "data": "2026-12-26",
+    "assunto": "fix(testes): e076 nao depende mais do dia da semana (CI de sabado e domingo) (#1462)"
+   },
    {
     "sha": "f01678a",
     "data": "2026-12-26",
@@ -121,23 +131,13 @@
     "sha": "0381c38",
     "data": "2026-12-25",
     "assunto": "chore(security): remove o HOC withPermission, que nenhuma tela usa (E024) (#1418)"
-   },
-   {
-    "sha": "19f08a1",
-    "data": "2026-12-25",
-    "assunto": "chore(plano): abre a execucao do plano de 200 etapas com E001 a E004 (#1417)"
-   },
-   {
-    "sha": "0b185ba",
-    "data": "2026-12-25",
-    "assunto": "docs(auditoria): prova de que o Supply nao depende do Bitrix e veredito das 27 branches (#1416)"
    }
   ],
   "arquivos_mudados_7d": 587,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 289
+    "mudancas": 262
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -157,19 +157,19 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 79
+    "mudancas": 80
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 78
-   },
-   {
-    "pasta": "src/features/layout",
-    "mudancas": 65
+    "mudancas": 77
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 65
+    "mudancas": 66
+   },
+   {
+    "pasta": "src/features/layout",
+    "mudancas": 57
    },
    {
     "pasta": "docs/pendencias/_indice.md",
@@ -184,12 +184,12 @@
     "mudancas": 37
    },
    {
-    "pasta": "src/pages/pedidos",
-    "mudancas": 35
-   },
-   {
     "pasta": "supabase/functions/eventos-inbox",
     "mudancas": 34
+   },
+   {
+    "pasta": "src/pages/pedidos",
+    "mudancas": 32
    },
    {
     "pasta": "supabase/migrations/ledger.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 12
+    "mudancas": 11
    },
    {
     "arquivo": "bun.lock",
@@ -234,11 +234,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-    "mudancas": 10
+    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "mudancas": 9
    },
    {
-    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "mudancas": 9
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/devolucoes/DevolucoesModals.tsx",
+    "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
+    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2619,
-  "arquivos_codigo": 1549,
-  "linhas_codigo": 287736,
+  "arquivos_total": 2618,
+  "arquivos_codigo": 1548,
+  "linhas_codigo": 287670,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 187,
   "migrations": 582,
   "cron_jobs": 98,
-  "testes": 729,
+  "testes": 728,
   "workflows": 21,
   "scripts": 61,
   "docs_md": 160
@@ -459,8 +459,8 @@
    "linhas": 12712
   },
   "src/lib": {
-   "arquivos": 113,
-   "linhas": 11073
+   "arquivos": 112,
+   "linhas": 11007
   },
   "src/main.tsx": {
    "arquivos": 1,

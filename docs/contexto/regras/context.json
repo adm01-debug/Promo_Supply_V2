@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "f01678aa1d5181ef8be5aeafabad63d8f0d898b0",
+  "sha": "886fbebc6f18292ce37d250e5354118a1d3d7d7a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-26 03:55 UTC",
-  "files_total": 2620,
-  "code_files": 2350,
-  "code_lines": 388761,
+  "generated_at": "2026-12-26 17:25 UTC",
+  "files_total": 2619,
+  "code_files": 2349,
+  "code_lines": 388728,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "a45dcd0e2bce038d",
+ "facts_hash": "ad2afcc1a463a91e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -327,7 +327,7 @@
   "package_manager": "bun",
   "languages": {
    ".sql": 800,
-   ".ts": 796,
+   ".ts": 795,
    ".tsx": 661,
    ".mjs": 85,
    ".py": 5,
@@ -53413,8 +53413,8 @@
   },
   {
    "module": "src/lib",
-   "files": 114,
-   "lines": 11093,
+   "files": 113,
+   "lines": 11027,
    "tables": [
     "profiles"
    ],
@@ -53567,11 +53567,11 @@
     "src/lib/__tests__/indicesRedundantesIdx07.test.ts",
     "src/lib/__tests__/invokeEdge.test.ts",
     "src/lib/__tests__/janelaAnalitica.test.ts",
-    "src/lib/__tests__/kanbanSla.prazo.test.ts",
     "src/lib/__tests__/kanbanSla.test.ts",
     "src/lib/__tests__/kpisPagamentosExigePapel.test.ts",
     "src/lib/__tests__/kpisRecortamPorEmpresa.test.ts",
-    "src/lib/__tests__/kraljic.test.ts"
+    "src/lib/__tests__/kraljic.test.ts",
+    "src/lib/__tests__/logger.fuzz.test.ts"
    ]
   },
   {
@@ -54426,7 +54426,7 @@
   {
    "module": "supabase/tests",
    "files": 44,
-   "lines": 5474,
+   "lines": 5507,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -65269,10 +65269,6 @@
    {
     "file": "src/lib/kanbanSla.ts",
     "text": "Vence hoje ou amanha: o pedido ja nao sai no prazo. */"
-   },
-   {
-    "file": "src/lib/kanbanSla.ts",
-    "text": "e seguia vermelho o dia inteiro em que ainda estava no prazo."
    },
    {
     "file": "src/lib/kraljic.ts",
@@ -99588,34 +99584,6 @@
    {
     "file": "src/lib/__tests__/janelaAnalitica.test.ts",
     "name": "devolve ISO, que e o formato que o filtro gte do Supabase espera"
-   },
-   {
-    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
-    "name": "statusSlaKanban: prazo de data sem hora"
-   },
-   {
-    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
-    "name": "prazo para HOJE nao esta vencido durante o proprio dia"
-   },
-   {
-    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
-    "name": "prazo para HOJE ainda nao venceu as 23h"
-   },
-   {
-    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
-    "name": "prazo para HOJE nao vence na noite do dia ANTERIOR"
-   },
-   {
-    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
-    "name": "prazo de ONTEM esta vencido"
-   },
-   {
-    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
-    "name": "data com hora explicita continua respeitada"
-   },
-   {
-    "file": "src/lib/__tests__/kanbanSla.prazo.test.ts",
-    "name": "concluida nunca fica critica, mesmo com prazo vencido"
    },
    {
     "file": "src/lib/__tests__/kanbanSla.test.ts",
@@ -169461,7 +169429,7 @@
   },
   "src/lib/kanbanSla.ts": {
    "path": "src/lib/kanbanSla.ts",
-   "lines": 74,
+   "lines": 56,
    "exports": [
     "type KanbanSlaStatus",
     "const HORAS_ATENCAO_POR_IDADE",
@@ -169514,8 +169482,7 @@
     "72h / amarelo acima de 48h, ignorando `data_necessidade` -- o unico prazo que o",
     "com o prazo estourado, e um pedido sem urgencia esperando 4 dias ficava vermelho",
     "cotada, aprovada e produzida: com prazo em 48h o pedido ja vai atrasar para",
-    "Vence hoje ou amanha: o pedido ja nao sai no prazo. */",
-    "e seguia vermelho o dia inteiro em que ainda estava no prazo."
+    "Vence hoje ou amanha: o pedido ja nao sai no prazo. */"
    ]
   },
   "src/lib/kraljic.ts": {
@@ -170908,25 +170875,6 @@
     "nao estoura em 29 de fevereiro de ano bissexto",
     "nao altera a data recebida",
     "devolve ISO, que e o formato que o filtro gte do Supabase espera"
-   ]
-  },
-  "src/lib/__tests__/kanbanSla.prazo.test.ts": {
-   "path": "src/lib/__tests__/kanbanSla.prazo.test.ts",
-   "lines": 48,
-   "is_test": true,
-   "rule_comments": [
-    "seguia vermelha o dia inteiro em que ainda estava no prazo.",
-    "* O prazo de uma data sem hora e o FIM do dia pedido, no fuso de quem olha.",
-    "26/12 as 10h no horario de Brasilia; prazo e o dia 26."
-   ],
-   "tests": [
-    "statusSlaKanban: prazo de data sem hora",
-    "prazo para HOJE nao esta vencido durante o proprio dia",
-    "prazo para HOJE ainda nao venceu as 23h",
-    "prazo para HOJE nao vence na noite do dia ANTERIOR",
-    "prazo de ONTEM esta vencido",
-    "data com hora explicita continua respeitada",
-    "concluida nunca fica critica, mesmo com prazo vencido"
    ]
   },
   "src/lib/__tests__/kanbanSla.test.ts": {
@@ -197684,13 +197632,14 @@
   },
   "supabase/tests/sql/e076_tarefas_compras.test.sql": {
    "path": "supabase/tests/sql/e076_tarefas_compras.test.sql",
-   "lines": 424,
+   "lines": 457,
    "is_test": true,
    "temporal": [
     "if public.tarefas_varrer_prazos((v_limite::timestamp - interval '1 day' + interval '9 hours') at time zone 'America/Sao_Paulo') <> 0 then",
     "if v_t.prazo <> ((v_limite::timestamp + interval '12 hours') at time zone 'America/Sao_Paulo') then",
     "timestamptz (v_hoje - 1) + interval '12 hours',",
     "timestamptz (v_hoje) + interval '12 hours',",
+    "timestamptz (v_util) + interval '12 hours',",
     "v_qtd := public.tarefas_varrer_prazos((v_limite::timestamp - interval '1 day' + interval '9 hours') at time zone 'America/Sao_Paulo');"
    ]
   },
@@ -198083,10 +198032,29 @@
   }
  },
  "git": {
-  "sha": "f01678aa1d5181ef8be5aeafabad63d8f0d898b0",
+  "sha": "886fbebc6f18292ce37d250e5354118a1d3d7d7a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "886fbeb",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(kanban): reverter prazo duplicado que derrubou o CI da main (#1458)",
+    "files": [
+     "src/lib/__tests__/kanbanSla.prazo.test.ts",
+     "src/lib/kanbanSla.ts"
+    ]
+   },
+   {
+    "sha": "54301dc",
+    "date": "2026-12-26",
+    "author": "adm01-debug",
+    "subject": "fix(testes): e076 nao depende mais do dia da semana (CI de sabado e domingo) (#1462)",
+    "files": [
+     "supabase/tests/sql/e076_tarefas_compras.test.sql"
+    ]
+   },
    {
     "sha": "f01678a",
     "date": "2026-12-26",
@@ -198465,26 +198433,6 @@
      "supabase/diagnostico/LEIA-ME.md",
      "supabase/diagnostico/sonda_estado_banco.sql"
     ]
-   },
-   {
-    "sha": "bd449f7",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "chore(db): pausa rotinas de expurgo (#1421)",
-    "files": [
-     "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
-     "supabase/migrations/ledger.json"
-    ]
-   },
-   {
-    "sha": "8cf4ff1",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "docs(bitrix): registrar a prova de entrega nos 4 destinos do barramento (#1409)",
-    "files": [
-     "docs/integracao/RELATORIO_SUBSTITUICAO_BITRIX_2026-12-23.md",
-     "docs/pendencias/job-outbox-worker.md"
-    ]
    }
   ],
   "hot_files": [
@@ -198493,20 +198441,28 @@
     6
    ],
    [
+    "src/lib/kanbanSla.ts",
+    3
+   ],
+   [
     "supabase/migrations/ledger.json",
-    4
+    3
    ],
    [
     "src/pages/gerar-ordem/GerarOrdem.tsx",
     3
    ],
    [
-    "src/lib/kanbanSla.ts",
+    "src/lib/__tests__/kanbanSla.prazo.test.ts",
     2
    ],
    [
     "src/pages/pedidos/PedidoDetailsDialog.tsx",
     2
+   ],
+   [
+    "supabase/tests/sql/e076_tarefas_compras.test.sql",
+    1
    ],
    [
     "supabase/functions/workflow-engine/fuzz.test.ts",
@@ -198558,14 +198514,6 @@
    ],
    [
     "src/pages/historico/HistoricoRegistrosTab.tsx",
-    1
-   ],
-   [
-    "src/lib/__tests__/kanbanSla.prazo.test.ts",
-    1
-   ],
-   [
-    "src/components/ui/button.tsx",
     1
    ]
   ]

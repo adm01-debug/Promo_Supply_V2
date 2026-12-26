@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f01678aa1d5181ef8be5aeafabad63d8f0d898b0` (2026-12-26T00:07:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `886fbebc6f18292ce37d250e5354118a1d3d7d7a` (2026-12-26T12:17:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1458), SQL (800), Markdown (160), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
+- linguagens: TypeScript (1457), SQL (800), Markdown (160), JavaScript (88), Shell (29), JSON (28), YAML (23), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2619 |
-| arquivos_codigo | 1549 |
-| linhas_codigo | 287736 |
+| arquivos_total | 2618 |
+| arquivos_codigo | 1548 |
+| linhas_codigo | 287670 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 187 |
 | migrations | 582 |
 | cron_jobs | 98 |
-| testes | 729 |
+| testes | 728 |
 | workflows | 21 |
 | scripts | 61 |
 | docs_md | 160 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (229), src/pages (113), src/features (33)
 - hooks: src/hooks (81), src/features (17), src/components (9)
 - servicos_logica: src/lib (55), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (519), co-localizado (*.test) (80), outro (75)
+- testes: co-localizado (__tests__) (518), co-localizado (*.test) (80), outro (75)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -374,13 +374,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/migrations/ledger.json (30)
 - src/integrations/supabase/types.ts (15)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (13)
-- docs/qa/05-PROGRESSO.md (12)
+- docs/qa/05-PROGRESSO.md (11)
 - bun.lock (10)
 - docs/ci/README.md (10)
 - package-lock.json (10)
 - package.json (10)
-- src/pages/pedidos/PedidoDetailsDialog.tsx (10)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
+- src/pages/pedidos/PedidoDetailsDialog.tsx (9)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - src/pages/cotacao/Cotacao.tsx (8)
 - supabase/functions/spot-api/index.ts (8)
@@ -462,6 +462,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `886fbeb` fix(kanban): reverter prazo duplicado que derrubou o CI da main (#1458)
+- 2026-12-26 `54301dc` fix(testes): e076 nao depende mais do dia da semana (CI de sabado e domingo) (#1462)
 - 2026-12-26 `f01678a` test(workflow): fuzz espera 422 na recusa por contrato (#1450)
 - 2026-12-25 `5d1fd38` fix(i18n): documento se declarava ingles com a tela toda em portugues (#1457)
 - 2026-12-25 `f3c9edd` fix(sla): graficos de prazo contavam dias em UTC e mudavam conforme a hora (#1456)
@@ -475,8 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `c047c59` fix(ci): deixa o default ACL ir pelo Management API quando o psql nao e' owner (#1432)
 - 2026-12-25 `84b5834` feat(db): adota as chaves mestras e liga o gancho de permissao do promo-acessos (#1411, #1412) (#1430)
 - 2026-12-25 `9d21e22` fix(db): fecha TRUNCATE no default ACL e unifica as 4 travas de seguranca pendentes (#1410)
-- 2026-12-25 `819ba64` fix(gerar-ordem): numero da OC como string para o WhatsApp, e-mail e PDF (#1429)
-- 2026-12-25 `f542e66` fix(gerar-ordem): OC nao usa mais o valor estimado como preco (E049) (#1428)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

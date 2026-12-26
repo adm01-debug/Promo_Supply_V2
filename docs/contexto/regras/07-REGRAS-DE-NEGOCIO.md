@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `f01678aa1d` · branch `main` · 2026-12-26 03:55 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `886fbebc6f` · branch `main` · 2026-12-26 17:25 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3766,7 +3766,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6758 testes em 602 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6751 testes em 601 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4070,7 +4070,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useWorkflowDLQ.banco.test.ts` | 7 | useWorkflowDLQ - persistencia no banco · mostra as pendencias que outra pessoa gravou no banco · grava a falha no banco com tenant e autor para outro navegador enxergar · troca o id provisorio pelo id do banco para o retry achar a linha … |
 | `src/lib/__tests__/cronEdgeBatimento.test.ts` | 7 | cron que chama edge grava batimento em cron_heartbeats · as tres sincronizacoes registram sucesso e erro em chamadas separadas · o despachante decide sucesso ou erro pela resposta, numa chamada so · nas duas copias de catalogo, rodada sem leitura conta como erro … |
 | `src/lib/__tests__/janelaAnalitica.test.ts` | 7 | inicioDaJanelaAnalitica (etapa 216) · a janela e de 12 meses · volta exatamente 12 meses · atravessa a virada do ano … |
-| … +302 linhas — lista completa em `context.json` | | |
+| … +301 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4347,7 +4347,6 @@ _nenhum item encontrado_
 | com o prazo estourado, e um pedido sem urgencia esperando 4 dias ficava vermelho | `src/lib/kanbanSla.ts` |
 | cotada, aprovada e produzida: com prazo em 48h o pedido ja vai atrasar para | `src/lib/kanbanSla.ts` |
 | Vence hoje ou amanha: o pedido ja nao sai no prazo. */ | `src/lib/kanbanSla.ts` |
-| e seguia vermelho o dia inteiro em que ainda estava no prazo. | `src/lib/kanbanSla.ts` |
 | * Matriz de Kraljic (`category_strategies`): vocabulário e validação do formulário. | `src/lib/kraljic.ts` |
 | apenas e o app nao pode abrir. | `src/lib/mfaSessao.ts` |
 | * Teto de linhas para listagem que NÃO pode paginar. | `src/lib/paginacao.ts` |
@@ -4418,4 +4417,5 @@ _nenhum item encontrado_
 | partir de um volume mínimo de chamadas; abaixo disso o painel exibe estado | `src/pages/catalogo-xbz/xbzNetworkHealth.ts` |
 | Volume mínimo de chamadas antes de classificar a eficiência. */ | `src/pages/catalogo-xbz/xbzNetworkHealth.ts` |
 | Tamanho máximo da janela deslizante de amostras. */ | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
-| … +311 linhas — lista completa em `context.json` | |
+| Mínimo de amostras para classificar tendência (metade cheia de cada lado). */ | `src/pages/catalogo-xbz/xbzNetworkTrend.ts` |
+| … +310 linhas — lista completa em `context.json` | |

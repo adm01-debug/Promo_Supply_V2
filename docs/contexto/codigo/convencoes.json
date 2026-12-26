@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (519)",
+   "co-localizado (__tests__) (518)",
    "co-localizado (*.test) (80)",
    "outro (75)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(kanban): reverter prazo duplicado que derrubou o CI da main (#1458)",
+   "fix(testes): e076 nao depende mais do dia da semana (CI de sabado e domingo) (#1462)",
    "test(workflow): fuzz espera 422 na recusa por contrato (#1450)",
    "fix(i18n): documento se declarava ingles com a tela toda em portugues (#1457)",
-   "fix(sla): graficos de prazo contavam dias em UTC e mudavam conforme a hora (#1456)",
-   "fix(auth): painel do login ficava ilegivel no tema claro (#1455)",
-   "fix(sourcing): pedido sem itens inflava o preco medio da categoria (#1454)"
+   "fix(sla): graficos de prazo contavam dias em UTC e mudavam conforme a hora (#1456)"
   ]
  },
  "pr_template": null,
