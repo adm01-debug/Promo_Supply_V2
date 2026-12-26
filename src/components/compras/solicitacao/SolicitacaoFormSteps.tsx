@@ -19,6 +19,8 @@ import {
   rotuloPersonalizacao,
 } from "@/hooks/usePersonalizacoesDoProduto";
 import { useSolicitacoes } from "@/features/solicitacoes";
+import { useAuth } from "@/features/auth";
+import { useLimiteAlcada } from "@/hooks/useLimiteAlcada";
 import {
   Command,
   CommandEmpty,
@@ -148,7 +150,7 @@ export function Step1Identification({ formData, errors, updateField, empresas, p
         </div>
       </div>
       <div className="space-y-4">
-        <span id="prioridade-label" className="text-[10px] font-black uppercase text-zinc-500 tracking-widest block">Nível de Prioridade Neural</span>
+        <span id="prioridade-label" className="text-[10px] font-black uppercase text-zinc-500 tracking-widest block">Nível de Prioridade</span>
         <div role="group" aria-labelledby="prioridade-label" className="grid grid-cols-2 gap-3 sm:flex sm:gap-3">
           {Object.entries(prioridadeConfig).map(([key, config]) => (
             <button key={key} type="button"
@@ -194,7 +196,7 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
     const today = new Date();
     const diffDays = Math.ceil((date.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
     
-    if (diffDays < 3) return { label: 'Risco de Atraso (Neural)', color: 'text-rose-400', bg: 'bg-rose-500/10', border: 'border-rose-500/20' };
+    if (diffDays < 3) return { label: 'Risco de Atraso', color: 'text-rose-400', bg: 'bg-rose-500/10', border: 'border-rose-500/20' };
     if (diffDays < 7) return { label: 'Prazo Otimizado', color: 'text-warning', bg: 'bg-warning/10', border: 'border-warning/20' };
     return { label: 'Prazo Seguro (Histórico)', color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' };
   }, [formData.prazoEntrega]);
@@ -266,7 +268,7 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
             </PopoverTrigger>
             <PopoverContent className="w-[400px] p-0 bg-[#0a0a0f] border-white/10 rounded-2xl backdrop-blur-3xl shadow-2xl" align="start">
               <Command className="bg-transparent">
-                <CommandInput placeholder="Buscar no catálogo neural..." className="text-white h-12" />
+                <CommandInput placeholder="Buscar no catálogo..." className="text-white h-12" />
                 <CommandList>
                   <CommandEmpty>
                     <p className="text-sm p-4">Nenhum produto encontrado no catálogo.</p>
@@ -443,6 +445,11 @@ interface Step3Props extends StepProps {
 
 export function Step3Values({ formData, errors, updateField, budgetCheck, isCheckingBudget, checkBudget, checagemDeSaldoFalhou, isCompressing, handleFileUpload, removeFile }: Step3Props) {
   const { costCenters, loadingCostCenters } = useSolicitacoes();
+  const { organizationId } = useAuth();
+  // B3-478: o limite de aprovacao automatica vem do banco (Matriz de Alcada +
+  // centro de custo), nao de um R$ 1.000 escrito na tela.
+  const { limite: limiteAlcada } = useLimiteAlcada(organizationId, formData.costCenterId || null);
+  const limiteFastTrack = limiteAlcada?.limite ?? null;
 
   return (
     <div className="space-y-4 animate-in fade-in slide-in-from-right-4 duration-300">
@@ -482,7 +489,7 @@ export function Step3Values({ formData, errors, updateField, budgetCheck, isChec
           {formData.costCenterId && formData.valorEstimado > 0 && (
             <div className="space-y-4">
               <Button type="button" variant="outline" size="sm" onClick={() => { void checkBudget(); }} disabled={isCheckingBudget} className="w-full mt-1 border-violet-500/20 hover:bg-violet-500/5">
-                {isCheckingBudget ? <><Loader2 className="w-3 h-3 mr-1 animate-spin" /> Verificando...</> : <><ShieldCheck className="w-3 h-3 mr-1" /> Verificar Orçamento Neural</>}
+                {isCheckingBudget ? <><Loader2 className="w-3 h-3 mr-1 animate-spin" /> Verificando...</> : <><ShieldCheck className="w-3 h-3 mr-1" /> Verificar Orçamento</>}
               </Button>
 
               {checagemDeSaldoFalhou && (
@@ -534,14 +541,14 @@ export function Step3Values({ formData, errors, updateField, budgetCheck, isChec
         </div>
       </div>
 
-      {formData.valorEstimado > 0 && formData.valorEstimado < 1000 && (
+      {formData.valorEstimado > 0 && limiteFastTrack !== null && formData.valorEstimado < limiteFastTrack && (
         <div className="bg-blue-500/5 border border-blue-500/20 rounded-2xl p-4 flex items-center gap-3 animate-in slide-in-from-left-2 duration-500">
           <div className="w-8 h-8 rounded-full flex items-center justify-center border border-blue-500/30 bg-blue-500/10 text-blue-400">
             <Check className="w-4 h-4" />
           </div>
           <div>
             <p className="text-[8px] font-black uppercase tracking-widest text-blue-300">Fast Track Habilitado</p>
-            <p className="text-[10px] font-bold text-blue-100">Aprovação Automática ativada para este valor.</p>
+            <p className="text-[10px] font-bold text-blue-100">Aprovação automática até {formatCurrency(limiteFastTrack)}.</p>
           </div>
         </div>
       )}
