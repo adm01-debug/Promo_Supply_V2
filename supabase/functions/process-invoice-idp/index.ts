@@ -1,4 +1,12 @@
 ﻿import { buildCorsHeaders, getAuthUser } from "../_shared/security.ts";
+import {
+  analisarTextoJson,
+  ehErroDeContrato,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { ProcessInvoiceIdpContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "process-invoice-idp", version: "v1" };
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -36,7 +44,8 @@ serve(async (req) => {
       });
     }
 
-    const { filePath } = await req.json();
+    // Corpo que nao era JSON derrubava a funcao antes de qualquer checagem.
+    const { filePath } = analisarTextoJson(ProcessInvoiceIdpContract, await req.text(), CONTRATO);
 
     // QA-023: o caminho precisa ser `uploads/<user.id>/<arquivo>` por allowlist.
     // A checagem anterior (`includes("..")` + prefixo) deixava passar o ponto
@@ -153,6 +162,9 @@ serve(async (req) => {
     });
 
   } catch (error) {
+    if (ehErroDeContrato(error)) {
+      return respostaDeContrato(error, crypto.randomUUID().slice(0, 8), cors);
+    }
     logger.error("Erro fatal no processamento IDP", { error: (error as Error).message });
     return new Response(JSON.stringify({ error: (error as Error).message }), {
       status: 400,

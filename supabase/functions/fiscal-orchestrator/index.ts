@@ -5,6 +5,7 @@ import { EdgeLogger } from "../_shared/logger.ts";
 import { validateBody, errorResponse } from "../_shared/validation.ts";
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { FiscalContract } from "../_shared/contracts.ts";
+import { analisarTextoJson } from "../_shared/contrato_erro.ts";
 import { withIdempotency } from "../_shared/idempotency.ts";
 import { retry } from "../_shared/retry.ts";
 import { safeTruncate } from "../_shared/logLevel.ts";
@@ -111,7 +112,14 @@ serve(async (req) => {
       req,
       cors,
       async (bodyText) => {
-        const data = FiscalContract.parse(JSON.parse(bodyText || "{}"));
+        // `.parse` lancava ZodError aqui dentro, e o catch de `withIdempotency`
+        // achatava tudo em 500 `{"error":"["}` antes de chegar ao `errorResponse`
+        // da linha 177. `analisarTextoJson` lanca `ErroDeContrato`, que
+        // `withIdempotency` deixa sair como o 422 unico com os campos.
+        const data = analisarTextoJson(FiscalContract, bodyText, {
+          name: "fiscal-orchestrator",
+          version: "v1",
+        });
         const { action, type, document_id, payload } = data;
 
         logger.info("Processando ação fiscal", { action, type, document_id, userId: user.id });

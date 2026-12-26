@@ -1,4 +1,12 @@
 import { buildCorsHeaders } from "../_shared/security.ts";
+import {
+  analisarContrato,
+  ehErroDeContrato,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { WebauthnAuthenticateContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "webauthn-authenticate", version: "v1" };
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -46,14 +54,16 @@ Deno.serve(async (req) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    const body = await req.json().catch(() => ({}));
-    const { action, email, credential } = body ?? {};
-    if (!action || (action !== 'start' && action !== 'finish')) {
-      throw new Error('Invalid action');
-    }
-    if (typeof email !== 'string' || !email.includes('@') || email.length > 254) {
-      throw new Error('Email inválido');
-    }
+    // Em `finish` o `credential` era destruturado sem conferir (linha ~154):
+    // ausente, virava TypeError e a resposta trazia "Cannot destructure
+    // property ..." -- mensagem interna num 400.
+    // deno-lint-ignore no-explicit-any
+    const body: any = analisarContrato(
+      WebauthnAuthenticateContract,
+      await req.json().catch(() => ({})),
+      CONTRATO,
+    );
+    const { action, email, credential } = body;
 
     // Rate limit: mitiga brute-force / enumeração por IP+email
     const ip = clientIp(req);
@@ -258,6 +268,9 @@ Deno.serve(async (req) => {
 
     throw new Error('Invalid action');
   } catch (error: unknown) {
+    if (ehErroDeContrato(error)) {
+      return respostaDeContrato(error, crypto.randomUUID().slice(0, 8), cors);
+    }
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     console.error('WebAuthn authenticate error:', error);
     return new Response(

@@ -14,8 +14,8 @@ const FeatureRow = ({ icon: Icon, title, description }: {
       <Icon className="w-6 h-6" strokeWidth={1.5} />
     </div>
     <div>
-      <h3 className="font-semibold text-zinc-100 text-[15px]">{title}</h3>
-      <p className="text-sm text-zinc-500 mt-0.5">{description}</p>
+      <h3 className="font-semibold text-foreground text-[15px]">{title}</h3>
+      <p className="text-sm text-foreground/70 mt-0.5">{description}</p>
     </div>
   </div>
 );
@@ -27,23 +27,23 @@ export const AuthBrandingPanel = () => (
         <Package className="w-6 h-6 text-white" strokeWidth={1.75} />
       </div>
       <div>
-        <h1 className="text-xl font-bold tracking-tight text-white leading-none" style={{ fontFamily: 'Outfit, sans-serif' }}>
+        <h1 className="text-xl font-bold tracking-tight text-foreground leading-none" style={{ fontFamily: 'Outfit, sans-serif' }}>
           PROMO <span className="text-violet-400">SUPPLY</span>
         </h1>
-        <p className="text-[10px] tracking-[0.22em] uppercase text-zinc-500 font-semibold mt-1">
+        <p className="text-[10px] tracking-[0.22em] uppercase text-foreground/70 font-semibold mt-1">
           Gestão de Compras
         </p>
       </div>
     </div>
 
     <div className="max-w-xl">
-      <h2 className="text-5xl font-bold leading-[1.1] mb-6 text-white" style={{ fontFamily: 'Outfit, sans-serif' }}>
+      <h2 className="text-5xl font-bold leading-[1.1] mb-6 text-foreground" style={{ fontFamily: 'Outfit, sans-serif' }}>
         Gerencie suas compras com{' '}
         <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-fuchsia-400">
           inteligência
         </span>
       </h2>
-      <p className="text-zinc-400 text-lg leading-relaxed mb-12 max-w-md">
+      <p className="text-foreground/70 text-lg leading-relaxed mb-12 max-w-md">
         Plataforma completa para gestão de solicitações, cotações, fornecedores e pagamentos.
       </p>
 
@@ -53,7 +53,7 @@ export const AuthBrandingPanel = () => (
       </div>
     </div>
 
-    <div className="text-xs text-zinc-600">
+    <div className="text-xs text-foreground/70">
       © 2026 PROMO SUPPLY. Todos os direitos reservados.
     </div>
   </div>

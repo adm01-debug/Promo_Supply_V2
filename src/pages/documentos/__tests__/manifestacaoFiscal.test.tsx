@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
 import DocumentosFiscais from "@/pages/documentos/DocumentosFiscais";
@@ -8,7 +8,7 @@ const DOC = {
   id: "doc1",
   numero_nf: "123",
   serie: "1",
-  chave_acesso: "4".repeat(44),
+  chave_acesso: "35261212345678000190550010000001231000000012",
   data_emissao: "2026-12-01",
   valor_total: 100,
   valor_produtos: 100,
@@ -36,8 +36,10 @@ const DOC = {
 
 const estado = vi.hoisted(() => ({
   hasRole: true,
-  eventoStatus: undefined as string | undefined,
-  invokeResultado: { data: { success: true, message: "ok" }, error: null as unknown },
+  documentos: [] as Record<string, unknown>[],
+  eventos: [] as { id: string; document_id: string; status: string }[],
+  erroEventos: null as { message: string } | null,
+  invoke: vi.fn(),
 }));
 
 vi.mock("@/features/auth", () => ({
@@ -53,21 +55,15 @@ vi.mock("@/integrations/supabase/client", () => {
     const b: Record<string, unknown> = {};
     for (const m of ["select", "eq", "in", "order", "limit"]) b[m] = () => b;
     b.then = (ok: (v: unknown) => unknown, err?: (e: unknown) => unknown) => {
-      if (tabela === "fiscal_documents") return Promise.resolve({ data: [DOC], error: null }).then(ok, err);
-      if (tabela === "fiscal_events") {
-        const linha = estado.eventoStatus ? [{ document_id: DOC.id, status: estado.eventoStatus, created_at: "2026-12-02" }] : [];
-        return Promise.resolve({ data: linha, error: null }).then(ok, err);
-      }
-      return Promise.resolve({ data: [], error: null }).then(ok, err);
+      const resposta =
+        tabela === "fiscal_documents" ? { data: estado.documentos, error: null }
+        : tabela === "fiscal_events" ? { data: estado.erroEventos ? null : [...estado.eventos], error: estado.erroEventos }
+        : { data: [], error: null };
+      return Promise.resolve(resposta).then(ok, err);
     };
     return b;
   };
-  return {
-    supabase: {
-      from: vi.fn((tabela: string) => criar(tabela)),
-      functions: { invoke: vi.fn(async () => estado.invokeResultado) },
-    },
-  };
+  return { supabase: { from: criar, functions: { invoke: estado.invoke } } };
 });
 
 const renderizar = () =>
@@ -79,68 +75,122 @@ const renderizar = () =>
     </MemoryRouter>,
   );
 
+const botaoHabilitado = async () => {
+  await waitFor(() => expect(screen.getByRole("button", { name: /Manifestar/i })).toBeEnabled());
+  return screen.getByRole("button", { name: /Manifestar/i });
+};
+
+const chaveDaChamada = (i: number) => estado.invoke.mock.calls[i][1].headers["x-idempotency-key"];
+
 beforeEach(() => {
   estado.hasRole = true;
-  estado.eventoStatus = undefined;
-  estado.invokeResultado = { data: { success: true, message: "ok" }, error: null };
+  estado.documentos = [DOC];
+  estado.eventos = [];
+  estado.erroEventos = null;
+  estado.invoke.mockReset();
+  estado.invoke.mockResolvedValue({ data: { success: true }, error: null });
 });
 
 describe("DocumentosFiscais - manifestacao do destinatario (fiscal-orchestrator)", () => {
-  it("mostra 'Manifestar' para quem tem papel admin/finance/buyer quando a nota tem chave de acesso", async () => {
+  it("chama a edge com action manifest, a chave da nota e chave de idempotencia", async () => {
     renderizar();
-    expect(await screen.findByRole("button", { name: /Manifestar/i })).toBeInTheDocument();
+    fireEvent.click(await botaoHabilitado());
+
+    await waitFor(() => expect(estado.invoke).toHaveBeenCalledWith("fiscal-orchestrator", {
+      headers: { "x-idempotency-key": `manifest-${DOC.id}-0` },
+      body: {
+        action: "manifest",
+        type: "NFE",
+        document_id: DOC.id,
+        payload: { chave_acesso: DOC.chave_acesso, evento: "ciencia" },
+      },
+    }));
   });
 
-  it("nao mostra 'Manifestar' para quem nao tem o papel exigido", async () => {
+  it("nao mostra o botao para quem nao tem o papel exigido", async () => {
     estado.hasRole = false;
     renderizar();
     await screen.findByText(DOC.numero_nf);
     expect(screen.queryByRole("button", { name: /Manifestar/i })).not.toBeInTheDocument();
   });
 
-  it("clicar em 'Manifestar' chama fiscal-orchestrator com action manifest e a chave da nota", async () => {
-    const { supabase } = await import("@/integrations/supabase/client");
+  it.each([
+    ["sem chave de acesso", { chave_acesso: null }],
+    ["rejeitada", { status: "rejeitada" }],
+  ])("nota %s nao pode ser manifestada", async (_caso, campos) => {
+    estado.documentos = [{ ...DOC, ...campos }];
     renderizar();
-
-    const botao = await screen.findByRole("button", { name: /Manifestar/i });
-    fireEvent.click(botao);
-
-    await waitFor(() => {
-      expect(supabase.functions.invoke).toHaveBeenCalledWith("fiscal-orchestrator", {
-        body: expect.objectContaining({
-          action: "manifest",
-          type: "NFE",
-          document_id: DOC.id,
-          payload: expect.objectContaining({ chave_acesso: DOC.chave_acesso }),
-        }),
-      });
-    });
-  });
-
-  it("documento ja manifestado (status sent) mostra badge e nao o botao", async () => {
-    estado.eventoStatus = "sent";
-    renderizar();
-
     await screen.findByText(DOC.numero_nf);
     expect(screen.queryByRole("button", { name: /Manifestar/i })).not.toBeInTheDocument();
-    expect(screen.getByText("Manifestada")).toBeInTheDocument();
   });
 
-  it("nota sem chave de acesso nao mostra o botao mesmo com o papel certo", async () => {
-    const semChave = { ...DOC, id: "doc2", chave_acesso: null };
-    const { supabase } = await import("@/integrations/supabase/client");
-    vi.mocked(supabase.from).mockImplementation((tabela: string) => {
-      const b: Record<string, unknown> = {};
-      for (const m of ["select", "eq", "in", "order", "limit"]) b[m] = () => b;
-      b.then = (ok: (v: unknown) => unknown, err?: (e: unknown) => unknown) => {
-        if (tabela === "fiscal_documents") return Promise.resolve({ data: [semChave], error: null }).then(ok, err);
-        return Promise.resolve({ data: [], error: null }).then(ok, err);
-      };
-      return b as never;
-    });
-
+  it.each([
+    ["digito verificador errado", "35261212345678000190550010000001231000000013"],
+    ["modelo 65 (NFC-e)", "35261212345678000190650010000001231000000015"],
+  ])("chave com %s aparece como invalida, sem botao de envio", async (_caso, chave_acesso) => {
+    estado.documentos = [{ ...DOC, chave_acesso }];
     renderizar();
-    await screen.findByText(semChave.numero_nf);
+
+    expect(await screen.findByText("Chave inválida")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Manifestar/i })).not.toBeInTheDocument();
+  });
+
+  it("depois de uma falha o reenvio usa chave nova, para chegar a SEFAZ", async () => {
+    estado.invoke.mockImplementation(async () => {
+      estado.eventos = [{ id: "ev1", document_id: DOC.id, status: "failed" }];
+      return { data: { success: false, message: "nao despachado" }, error: null };
+    });
+    renderizar();
+
+    fireEvent.click(await botaoHabilitado());
+    await waitFor(() => expect(estado.invoke).toHaveBeenCalledTimes(1));
+    fireEvent.click(await botaoHabilitado());
+    await waitFor(() => expect(estado.invoke).toHaveBeenCalledTimes(2));
+
+    expect(chaveDaChamada(1)).toBe(`manifest-${DOC.id}-ev1`);
+  });
+
+  it("depois do sucesso o botao some, sem janela para reenviar", async () => {
+    estado.invoke.mockImplementation(async () => {
+      estado.eventos = [{ id: "ev1", document_id: DOC.id, status: "sent" }];
+      return { data: { success: true }, error: null };
+    });
+    renderizar();
+
+    fireEvent.click(await botaoHabilitado());
+
+    expect(await screen.findByText("Manifestada")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Manifestar/i })).not.toBeInTheDocument();
+  });
+
+  it("um envio aceito continua valendo mesmo com uma falha mais recente", async () => {
+    estado.eventos = [
+      { id: "ev2", document_id: DOC.id, status: "failed" },
+      { id: "ev1", document_id: DOC.id, status: "sent" },
+    ];
+    renderizar();
+
+    expect(await screen.findByText("Manifestada")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /Manifestar/i })).not.toBeInTheDocument();
+  });
+
+  it("sem conseguir ler o historico o botao fica desabilitado", async () => {
+    estado.erroEventos = { message: "permission denied" };
+    renderizar();
+
+    expect(await screen.findByRole("button", { name: /Manifestar/i })).toBeDisabled();
+  });
+
+  it("com um envio em andamento, nenhuma outra nota pode ser enviada", async () => {
+    estado.documentos = [DOC, { ...DOC, id: "doc2", numero_nf: "456" }];
+    estado.invoke.mockReturnValue(new Promise(() => {}));
+    renderizar();
+
+    await waitFor(() => expect(screen.getAllByRole("button", { name: /Manifestar/i })[0]).toBeEnabled());
+    fireEvent.click(screen.getAllByRole("button", { name: /Manifestar/i })[0]);
+
+    await waitFor(() =>
+      screen.getAllByRole("button", { name: /Manifestar/i }).forEach((botao) => expect(botao).toBeDisabled()),
+    );
   });
 });

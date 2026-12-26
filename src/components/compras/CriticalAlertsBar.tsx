@@ -8,6 +8,7 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useSLASettings } from '@/stores/slaSettingsStore';
 import { motion, AnimatePresence } from 'framer-motion';
+import { diasAteData } from '@/lib/utils';
 
 export const CriticalAlertsBar = forwardRef<HTMLDivElement>((_props, ref) => {
   const { settings } = useSLASettings();
@@ -62,14 +63,15 @@ export const CriticalAlertsBar = forwardRef<HTMLDivElement>((_props, ref) => {
     const overdueItems: string[] = [];
     const prodAuditItems: string[] = [];
     const now = new Date();
-    const nowDate = now.toISOString().split('T')[0];
+    // Data de HOJE no fuso de quem olha. `toISOString()` devolve a data em UTC,
+    // que a partir das 21h no Brasil ja e o dia seguinte -- e um pedido com
+    // previsao para hoje aparecia como atrasado durante as ultimas horas do dia.
+    const nowDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
     // Check solicitacoes near deadline
     (solicitacoes || []).forEach((sol) => {
       if (!sol.data_necessidade) return;
-      const daysUntil = Math.ceil(
-        (new Date(sol.data_necessidade).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)
-      );
+      const daysUntil = diasAteData(sol.data_necessidade, now);
       if (daysUntil < 0) {
         overdueCount++;
         if (overdueItems.length < 3) overdueItems.push(sol.numero || sol.id);

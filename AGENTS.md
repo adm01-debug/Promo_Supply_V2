@@ -44,9 +44,9 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
   de git neste repo** (sem `.husky/`, `"prepare": ""`, sem `commitlint`): nada roda sozinho no commit. Só erro
   seu conta; erro herdado da `main` → "Próximos passos".
 - "Pronto" = PR mergeada + deploy confirmado + comportamento verificado (log, query ou request real); faltou
-  um → diga onde parou. Merge em `main` = deploy de produção na Vercel. A proteção de `main` exige **um** check
-  obrigatório (`Contratos da automação local`) e nenhuma revisão; os outros checks (Quality Gate, E2E, guards)
-  não bloqueiam, então ler o resultado do CI antes de mergear continua sendo obrigação de quem mergeia
+  um → diga onde parou. Merge em `main` = deploy de produção na Vercel. A proteção de `main` exige **quatro** checks
+  (automação local, Quality Gate, Unit & Integration e suites/doc gerada) e nenhuma revisão; não vale para
+  administrador, e E2E não bloqueia, então ler o resultado do CI antes de mergear continua obrigatório
   (`gh api /repos/adm01-debug/Promo_Supply_V2/branches/main/protection`).
 - Funcionalidade pronta = integrada ponta a ponta (rota em `src/routes/AppRoutes.tsx`, entrada na UI,
   hook/edge chamados, tabela com RLS, estados erro/loading/vazio, submit), sem mock, hardcode ou TODO. Pela
@@ -164,7 +164,7 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
 - Vite + React + TS (`src/`), Supabase (`supabase/functions/` Deno, `supabase/migrations/`), Playwright
   (`tests-e2e/`), Vitest (`src/**/__tests__/`, `tests-rls/`), i18next (pt/en/es), Zustand, TanStack Query.
-- CI instala com **bun** (`bun install`); o repo tem `bun.lock`, `bun.lockb` **e** `package-lock.json` e não
+- CI instala com **bun** (`bun install`); o repo tem `bun.lock` **e** `package-lock.json` e não
   declara `engines`/`packageManager`/`.nvmrc` (a Vercel lê `.nvmrc`; criar o arquivo mudaria o build).
   A Vercel instala com **npm** (`npm ci`) — não com bun — então os **dois** lockfiles precisam ficar em
   sincronia a cada bump de dependência: `bun.lock` sozinho não publica. Antes de subir bump, rode

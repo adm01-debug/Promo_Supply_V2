@@ -1,7 +1,20 @@
-import type { Solicitacao } from "@/features/solicitacoes";
+// Tipo base com os joins da lista, sem importar o barril da feature: o barril
+// exporta o proprio hook que usa a regra de transicao daqui, e isso fechava um
+// ciclo `useSolicitacoes -> features/solicitacoes/index -> solicitacoesHelpers`.
+import type { Database } from "@/integrations/supabase/types";
+
+type Solicitacao = Database["public"]["Tables"]["solicitacoes"]["Row"] & {
+  grupo_producao?: string | null;
+  grupo_material?: string | null;
+  quantidade_compra?: number | null;
+  fornecedor?: { razao_social: string; nome_fantasia: string | null } | null;
+  categoria?: { nome: string } | null;
+  organization?: { name: string } | null;
+  cost_center?: { name: string; code: string } | null;
+};
 import type { Solicitacao as MockSolicitacao, LegacySolicitacao } from "@/types/legacyTypes";
 import { nullishStr, nullishNum } from "@/lib/dbMapping";
-import { referenciasDaOrigem } from "./origemDaSolicitacao";
+import { referenciasDaOrigem } from "@/pages/solicitacoes/origemDaSolicitacao";
 
 // Map DB status to legacy status for UI compatibility
 export const mapDbStatusToLegacy = (status: Solicitacao['status']): MockSolicitacao['status'] => {
@@ -267,4 +280,41 @@ export function indicadoresDaLista(
       ? `Somente estas ${linhasCarregadas.length} desta página, de ${totalCount}`
       : undefined,
   };
+}
+
+/**
+ * E052/E051: a acao individual e a acao em lote passam a recusar a mesma coisa.
+ * Antes o lote gravava qualquer status em qualquer linha, inclusive reabrir uma
+ * solicitacao cancelada ou "concluir" uma que nunca foi aprovada.
+ */
+const TRANSICOES_SOLICITACAO: Record<Solicitacao['status'], ReadonlyArray<Solicitacao['status']>> = {
+  pendente: ['em_cotacao', 'aprovada', 'rejeitada', 'cancelada'],
+  em_cotacao: ['aprovada', 'rejeitada', 'cancelada'],
+  aprovada: ['em_andamento', 'cancelada'],
+  em_andamento: ['concluida', 'cancelada'],
+  concluida: [],
+  rejeitada: [],
+  cancelada: [],
+};
+
+export function transicaoDeSolicitacaoPermitida(
+  de: Solicitacao['status'],
+  para: Solicitacao['status'],
+): boolean {
+  if (de === para) return true;
+  return (TRANSICOES_SOLICITACAO[de] ?? []).includes(para);
+}
+
+/** Separa um lote em ids que podem ir para o status alvo e ids recusados. */
+export function separarLotePorTransicao<T extends { id: string; status: string }>(
+  linhas: ReadonlyArray<T>,
+  alvo: Solicitacao['status'],
+): { aceitos: T[]; recusadosCount: number } {
+  const aceitos: T[] = [];
+  let recusadosCount = 0;
+  for (const l of linhas) {
+    if (transicaoDeSolicitacaoPermitida(l.status as Solicitacao['status'], alvo)) aceitos.push(l);
+    else recusadosCount += 1;
+  }
+  return { aceitos, recusadosCount };
 }

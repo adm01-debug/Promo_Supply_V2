@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { AlertTriangle, RefreshCcw, Home } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { logger } from "@/lib/logger";
+import { captureException } from "@/lib/sentry";
 
 interface GlobalErrorBoundaryProps {
   children: React.ReactNode;
@@ -62,6 +63,7 @@ export const GlobalErrorBoundary: React.FC<GlobalErrorBoundaryProps> = ({ childr
       FallbackComponent={ErrorFallback}
       onError={(error: unknown, info) => {
         const err = error as Error;
+        captureException(error);
         logger.error("Global Error Caught", {
           error: err?.message,
           stack: err?.stack,

@@ -12,6 +12,15 @@
  */
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import {
+  analisarTextoJson,
+  ehErroDeContrato,
+  ErroDeContrato,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { SecretParaCifrarContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "punchout-encrypt", version: "v1" };
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { stripHtml, safeErrorMessage, buildCorsHeaders } from "../_shared/security.ts";
@@ -126,12 +135,19 @@ serve(async (req) => {
       });
     }
 
-    const body = JSON.parse(await req.text());
-    const plain = typeof body?.secret === "string" ? stripHtml(body.secret) : "";
+    const corpo = analisarTextoJson(SecretParaCifrarContract, await req.text(), CONTRATO);
+    // O teto e medido DEPOIS do stripHtml, como antes: medir o valor bruto no
+    // contrato recusaria segredo que hoje passa.
+    const plain = stripHtml(corpo.secret);
     if (!plain || plain.length > 4096) {
-      return new Response(
-        JSON.stringify({ error: "invalid secret (required, max 4096 chars)" }),
-        { status: 400, headers: buildResponseHeaders(cors) },
+      return respostaDeContrato(
+        new ErroDeContrato("contrato_invalido", "secret invalido", [{
+          field: "secret",
+          rule: plain ? "too_big" : "too_small",
+          message: `secret e obrigatorio e aceita no maximo 4096 caracteres`,
+        }], CONTRATO),
+        crypto.randomUUID().slice(0, 8),
+        cors,
       );
     }
 
@@ -141,6 +157,11 @@ serve(async (req) => {
       { status: 200, headers: buildResponseHeaders(cors) },
     );
   } catch (err) {
+    // Corpo fora do contrato (nao-JSON, secret ausente ou de outro tipo) saia
+    // 500 com o texto do SyntaxError; agora sai 422 com a lista de campos.
+    if (ehErroDeContrato(err)) {
+      return respostaDeContrato(err, crypto.randomUUID().slice(0, 8), cors);
+    }
     return new Response(
       JSON.stringify({ error: safeErrorMessage(err) }),
       { status: 500, headers: buildResponseHeaders(cors) },
