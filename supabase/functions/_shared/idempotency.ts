@@ -10,6 +10,7 @@
  *   await recordIdempotentResponse("spot", key, result);
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import { ehErroDeContrato, respostaDeContrato } from "./contrato_erro.ts";
 import { safeErrorMessage } from "./security.ts";
 
 function admin() {
@@ -131,6 +132,18 @@ export async function withIdempotency(
       headers: { ...corsHeaders, "Content-Type": "application/json", "X-Idempotency-Key": key },
     });
   } catch (err) {
+    // Payload fora do contrato e erro do CLIENTE: sai como o 422 unico, com
+    // code/message/fields. Antes caia no 500 generico abaixo e o chamador recebia
+    // `{"error":"["}` (medido em fiscal-orchestrator, cujo `FiscalContract.parse`
+    // roda dentro deste handler). Tambem nao grava a chave como `failed`: o corpo
+    // invalido nunca chegou a ser processado, e marcar `failed` faria o reenvio do
+    // mesmo corpo parecer uma retentativa de algo que ja rodou.
+    if (ehErroDeContrato(err)) {
+      return respostaDeContrato(err, "req_" + crypto.randomUUID().slice(0, 8), {
+        ...corsHeaders,
+        "X-Idempotency-Key": key,
+      });
+    }
     const message = safeErrorMessage(err);
     await recordIdempotentResponse(source, key, null, { status: "failed", errorMessage: message });
     return new Response(JSON.stringify({ error: message }), {

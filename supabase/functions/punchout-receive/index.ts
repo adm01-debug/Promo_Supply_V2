@@ -3,95 +3,15 @@ import { isAllowedReturnUrl } from "../_shared/allowed_origins.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
-import { XMLParser } from "https://esm.sh/fast-xml-parser@4.3.6";
-import { safeTruncate } from "../_shared/logLevel.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { deriveIdempotencyKey, getIdempotentResponse, recordIdempotentResponse } from "../_shared/idempotency.ts";
 import { decryptPunchOutSecret } from "../_shared/punchout_crypto.ts";
+import { ehErroDeContrato, respostaDeContrato } from "../_shared/contrato_erro.ts";
+import { parsePunchOutOrderMessage, type PunchOutItem } from "./cxml.ts";
 import { isPunchOutSessionExpired } from "./session.ts";
 import { buildSolicitacaoFromCart } from "./solicitation.ts";
 
 const SOURCE = "punchout";
-
-// HIGH-C4: proper XML parser (was fragile regex + hardcoded mock cart)
-const xmlParser = new XMLParser({
-  ignoreAttributes: false,
-  attributeNamePrefix: "@_",
-  parseTagValue: true,
-  trimValues: true,
-});
-
-interface PunchOutItem {
-  name: string;
-  quantity: number;
-  price: number;
-  currency: string;
-  supplier_part_id?: string;
-  unit?: string;
-}
-
-function toArray<T>(v: T | T[] | undefined | null): T[] {
-  if (v == null) return [];
-  return Array.isArray(v) ? v : [v];
-}
-
-function parsePunchOutOrderMessage(xml: string): { buyerCookie: string | null; sharedSecret: string | null; items: PunchOutItem[] } {
-  const parsed = xmlParser.parse(xml) as Record<string, unknown>;
-  const cxml = (parsed?.cXML ?? parsed?.CXML ?? parsed) as Record<string, unknown>;
-  const msg = (cxml?.Message as Record<string, unknown> | undefined) ?? {};
-  const pom = (msg?.PunchOutOrderMessage as Record<string, unknown> | undefined) ?? {};
-  const buyerCookie = (pom?.BuyerCookie as string | undefined) ?? null;
-  const header = (pom?.PunchOutOrderMessageHeader as Record<string, unknown> | undefined) ?? {};
-  const defaultCurrency =
-    ((header?.Total as Record<string, unknown> | undefined)?.Money as Record<string, unknown> | undefined)
-      ?.["@_currency"] as string | undefined;
-
-  // cXML: o shared secret do PunchOut chega no `Header` (nó `Credential`) com
-  // `domain="SharedSecret"` e um `Identity`/`SharedSecret` com o valor. Também
-  // aceita o nó direto `SharedSecret` por robustez a variações de emissor.
-  let sharedSecret: string | null = null;
-  const rootHeader = (cxml?.Header as Record<string, unknown> | undefined) ?? {};
-  const creds = toArray(rootHeader?.Credential as unknown);
-  for (const c of creds) {
-    const r = c as Record<string, unknown>;
-    if (r?.["@_domain"] === "SharedSecret") {
-      const ident = (r?.Identity as Record<string, unknown> | undefined) ?? {};
-      sharedSecret = typeof ident?.["#text"] === "string" ? ident["#text"] : null;
-      break;
-    }
-  }
-  if (!sharedSecret) {
-    const direct = pom?.SharedSecret;
-    if (typeof direct === "string") sharedSecret = direct;
-  }
-
-  const itemIns = toArray(pom?.ItemIn as unknown);
-  const items: PunchOutItem[] = itemIns.slice(0, 500).map((raw) => {
-    const r = raw as Record<string, unknown>;
-    const detail = (r?.ItemDetail as Record<string, unknown> | undefined) ?? {};
-    const unitPrice =
-      ((detail?.UnitPrice as Record<string, unknown> | undefined)?.Money as Record<string, unknown> | undefined) ?? {};
-    const description = detail?.Description;
-    const name = typeof description === "string"
-      ? description
-      : (description as { "#text"?: string } | undefined)?.["#text"] ?? "Item";
-    const quantity = Number(r?.["@_quantity"] ?? 1);
-    const price = Number((unitPrice as { "#text"?: unknown })?.["#text"] ?? 0);
-    const currency = (unitPrice?.["@_currency"] as string | undefined) ?? defaultCurrency ?? "BRL";
-    return {
-      name: safeTruncate(String(name), 500),
-      quantity: Number.isFinite(quantity) && quantity > 0 ? quantity : 1,
-      price: Number.isFinite(price) && price >= 0 ? price : 0,
-      currency,
-      supplier_part_id: typeof detail?.SupplierPartID === "string"
-        ? safeTruncate(detail.SupplierPartID as string, 200)
-        : undefined,
-      unit: (detail?.UnitOfMeasure as string | undefined) ?? undefined,
-    };
-  });
-
-  return { buyerCookie, sharedSecret, items };
-}
 
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -132,6 +52,9 @@ serve(async (req) => {
     try {
       parsedMessage = parsePunchOutOrderMessage(bodyText);
     } catch (parseErr) {
+      // Recusa de contrato sobe intacta: o catch do fim a transforma em 422. Sem
+      // isto ela viraria "Invalid PunchOut XML" e saia 400 sem campo nenhum.
+      if (ehErroDeContrato(parseErr)) throw parseErr;
       throw new Error("Invalid PunchOut XML: " + (parseErr instanceof Error ? parseErr.message : "parse error"));
     }
     const { buyerCookie, sharedSecret, items: cartItems } = parsedMessage;
@@ -267,6 +190,12 @@ serve(async (req) => {
       headers: { ...cors, Location: redirectLocation },
     });
   } catch (error: unknown) {
+    // Carrinho fora do contrato: 422 com code/message/fields, e a chave NAO vira
+    // `failed` -- o corpo nunca chegou a ser processado, e a chave e derivada do
+    // proprio corpo, entao o reenvio corrigido ja cai em outra chave.
+    if (ehErroDeContrato(error)) {
+      return respostaDeContrato(error, idempotencyKey.slice(0, 8), cors);
+    }
     const message = error instanceof Error ? error.message : "PunchOut receive failed";
     await recordIdempotentResponse(SOURCE, idempotencyKey, null, { status: "failed", errorMessage: message });
     return new Response(JSON.stringify({ error: message }), {

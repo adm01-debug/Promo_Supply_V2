@@ -1,4 +1,12 @@
 import { buildCorsHeaders } from "../_shared/security.ts";
+import {
+  analisarTextoJson,
+  ehErroDeContrato,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { ExternalDbBridgeContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "external-db-bridge", version: "v1" };
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { EdgeLogger } from "../_shared/logger.ts";
@@ -128,6 +136,12 @@ Deno.serve(async (req) => {
       });
     }
 
+    // `assertBridgeRequest` segue conferindo a allowlist logo abaixo; o contrato
+    // cobra so a FORMA do corpo, que ninguem conferia. O tipo segue `any` de
+    // proposito: o destructuring abaixo aplica os defaults como sempre fez.
+    // deno-lint-ignore no-explicit-any
+    const corpoBridge: any = analisarTextoJson(ExternalDbBridgeContract, await req.text(), CONTRATO);
+
     const {
       operation = "select",
       table,
@@ -139,7 +153,7 @@ Deno.serve(async (req) => {
       filters = {},
       params = {},
       data: bodyData,
-    } = await req.json();
+    } = corpoBridge;
 
     // Clamp de limit para evitar dump silencioso do DB externo.
     const limit = Math.min(Math.max(1, Number(rawLimit) || 100), MAX_SELECT_LIMIT);
@@ -298,6 +312,9 @@ Deno.serve(async (req) => {
       { headers: buildResponseHeaders(cors) }
     );
   } catch (err) {
+    if (ehErroDeContrato(err)) {
+      return respostaDeContrato(err, crypto.randomUUID().slice(0, 8), cors);
+    }
     const errMessage = err instanceof Error ? err.message : String(err);
     if (typeof logger !== 'undefined') {
       logger.error("Error in external-db-bridge", { error: errMessage });

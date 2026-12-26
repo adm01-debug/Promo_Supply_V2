@@ -12,6 +12,14 @@
 //   5. Devolve o que realmente aconteceu; nunca "sucesso" sem nada gravado.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import {
+  analisarTextoJson,
+  ehErroDeContrato,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { EscalateSolicitacaoContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "escalate-solicitacao", version: "v1" };
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
@@ -77,14 +85,17 @@ Deno.serve(async (req) => {
 
   let payload: Body;
   try {
-    payload = await req.json();
-  } catch {
-    return json({ error: "Body JSON invalido" }, cors, 400);
+    payload = analisarTextoJson(EscalateSolicitacaoContract, await req.text(), CONTRATO) as Body;
+  } catch (err) {
+    if (!ehErroDeContrato(err)) throw err;
+    return respostaDeContrato(err, crypto.randomUUID().slice(0, 8), cors);
   }
 
-  const solicitacaoId = payload.solicitacao_id;
+  const solicitacaoId = payload.solicitacao_id as string;
+  // `target` ausente continua caindo em "gerencia" (default de sempre); o que
+  // mudou e que um valor FORA da lista agora e recusado em vez de virar
+  // "gerencia" em silencio e escalar para o nivel errado.
   const target: EscalationTarget = payload.target === "comprador" ? "comprador" : "gerencia";
-  if (!solicitacaoId) return json({ error: "solicitacao_id obrigatorio" }, cors, 400);
 
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE, {
     auth: { persistSession: false, autoRefreshToken: false },

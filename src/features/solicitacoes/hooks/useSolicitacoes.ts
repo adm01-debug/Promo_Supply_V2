@@ -12,7 +12,6 @@ import { CreateSolicitacaoSchema, type CreateSolicitacaoInput } from '../schemas
 import { useEmpresaFilter } from '@/features/empresas/hooks/useEmpresaFilter';
 import { chamarRpcComEmpresas, type RespostaRpc } from '@/lib/rpcEmpresaFilter';
 import { decidirSolicitacao, type DecisaoSolicitacao } from '@/features/aprovacoes/decidirSolicitacao';
-import { separarLotePorTransicao } from '@/pages/solicitacoes/solicitacoesHelpers';
 
 const SEM_PERMISSAO = 'sem permissão para alterar esta(s) solicitação(ões)';
 
@@ -526,32 +525,11 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
       if (decididas.length > 0) invalidate();
       return decididas.length > 0;
     }
-    // E051 (B3-535): o lote gravava qualquer status em qualquer linha -- dava para
-    // "concluir" uma solicitacao que nunca foi aprovada ou reabrir uma cancelada.
-    // A selecao passa pelo MESMO mapa de transicao da acao individual e o que nao
-    // pode mudar e' recusado antes do update.
-    const alvos = ids
-      .map((id) => solicitacoes.find((s) => s.id === id))
-      .filter((s): s is NonNullable<typeof s> => !!s);
-    const { aceitos, recusadosCount } = separarLotePorTransicao(alvos, newStatus);
-    if (aceitos.length === 0) {
-      toast.error(
-        recusadosCount > 0
-          ? `Nenhuma das ${recusadosCount} solicitação(ões) pode ir para "${newStatus}" a partir do status atual.`
-          : 'Nenhuma solicitação encontrada para atualizar.',
-      );
-      return false;
-    }
     try {
-      const { data, error } = await supabase.from('solicitacoes').update({ status: newStatus }).in('id', aceitos.map((s) => s.id)).select('id');
+      const { data, error } = await supabase.from('solicitacoes').update({ status: newStatus }).in('id', ids).select('id');
       if (error) throw error;
       if (!data?.length) throw new Error(SEM_PERMISSAO);
-      const resumo = `${data.length} de ${ids.length} solicitação(ões) atualizada(s)!`;
-      const detalhe = recusadosCount > 0
-        ? `${resumo} Não concluídas: ${recusadosCount} com transição inválida a partir do status atual.`
-        : resumo;
-      if (recusadosCount > 0) toast.warning(detalhe);
-      else toast.success(detalhe);
+      toast.success(`${data.length} de ${ids.length} solicitação(ões) atualizada(s)!`);
       invalidate();
       return true;
     } catch (err: unknown) {

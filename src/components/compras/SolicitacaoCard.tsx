@@ -17,6 +17,7 @@ import { differenceInDays } from "date-fns/differenceInDays";
 import { isPast } from "date-fns/isPast";
 import {
   Popover,
+  PopoverAnchor,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
@@ -41,6 +42,7 @@ interface SolicitacaoCardProps {
   onReject?: () => void;
   onArchive?: () => void;
   onDuplicate?: () => void;
+  onViewDetail?: () => void;
   /** Etapas reais de aprovacao da solicitacao (`approval_steps`). */
   fluxo?: FluxoAprovacao | null;
   fluxoLoading?: boolean;
@@ -99,6 +101,9 @@ const statusActions: Record<string, {
     primary: { label: 'View Order', icon: Eye, href: '/pedidos' },
     secondary: null,
   },
+  // ENTREGUE apontava para `/pedidos` sem chave de busca, e Pedidos so filtra
+  // por `?id=`: o botao abria a lista inteira em vez do pedido. O caminho e
+  // `/pedidos?id=<id>`, o mesmo dos deep links de notificacao.
   ENTREGUE: { primary: { label: 'View Details', icon: Eye, href: '/pedidos' }, secondary: null },
 };
 
@@ -115,6 +120,7 @@ export const SolicitacaoCard = ({
   onReject,
   onArchive,
   onDuplicate,
+  onViewDetail,
   fluxo = null,
   fluxoLoading = false,
   fluxoErro = null,
@@ -216,7 +222,7 @@ export const SolicitacaoCard = ({
                 <span className="font-bold text-white text-base truncate">{solicitacao.empresa}</span>
               </div>
               
-              <div className="flex items-center gap-2">
+              <div className={cn("flex items-center gap-2", onViewDetail && "cursor-default")} onClick={onViewDetail ? (e) => e.stopPropagation() : undefined}>
                 <Popover>
                   <PopoverTrigger asChild>
                     <Button aria-label="Ver fluxo de aprovação" variant="ghost" size="icon" className="h-8 w-8 text-zinc-500 hover:text-violet-400">
@@ -289,7 +295,6 @@ export const SolicitacaoCard = ({
                 </Badge>
               </div>
             </div>
-
             <p className="text-sm font-medium text-zinc-100 mb-4 line-clamp-2 leading-relaxed">{solicitacao.produto}</p>
 
             {valorEstimadoAusente && (

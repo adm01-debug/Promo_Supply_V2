@@ -1,4 +1,13 @@
 import { stripHtml, buildCorsHeaders } from "../_shared/security.ts";
+import {
+  analisarContrato,
+  ehErroDeContrato,
+  erroCorpoNaoEJson,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { SpotProxyContract } from "../_shared/contracts.ts";
+
+const CONTRATO_SPOT = { name: "spot-proxy", version: "v1" };
 import { buildResponseHeaders } from "../_shared/http.ts";
 import {
   isLoginRedirect,
@@ -383,12 +392,20 @@ function readRequestAction(body: Record<string, unknown>): SpotAction {
 }
 
 async function readJsonBody(req: Request): Promise<Record<string, unknown>> {
+  let bruto: unknown;
   try {
-    const body = await req.json();
-    return assertObject(body, "body");
+    bruto = await req.json();
   } catch {
-    throw new HttpError(400, "Payload JSON inválido");
+    // Corpo que nem e JSON: 422 no formato unico, com campo `_body`.
+    throw erroCorpoNaoEJson(CONTRATO_SPOT);
   }
+
+  // Porteiro de contrato: acao conhecida, campos obrigatorios presentes e do
+  // tipo certo saem como 422 com a lista de campos. As checagens de REGRA do
+  // index (inteiro >= 1, ano com 4 digitos, limite de itens) seguem intactas
+  // logo abaixo, no 400 que ja devolviam.
+  analisarContrato(SpotProxyContract, bruto, CONTRATO_SPOT);
+  return assertObject(bruto, "body");
 }
 
 // HANDLERS
@@ -754,6 +771,9 @@ Deno.serve(async (req) => {
       headers: buildResponseHeaders(cors),
     });
   } catch (error: unknown) {
+    if (ehErroDeContrato(error)) {
+      return respostaDeContrato(error, crypto.randomUUID().slice(0, 8), cors);
+    }
     const msg = error instanceof Error ? error.message : "Erro desconhecido";
     const status = error instanceof HttpError ? error.status : 500;
     if (typeof logger !== 'undefined') {
