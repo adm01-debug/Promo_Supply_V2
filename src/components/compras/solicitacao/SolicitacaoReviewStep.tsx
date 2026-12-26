@@ -37,7 +37,7 @@ export const SolicitacaoReviewStep = ({ formData, budgetCheck }: SolicitacaoRevi
       <div className="flex items-center justify-between">
         <h4 className="text-[10px] font-black uppercase text-violet-400 tracking-widest flex items-center gap-2">
           <Building2 className="w-4 h-4" />
-          Identificação Neural
+          Identificação
         </h4>
         <Badge variant="outline" className="text-[8px] font-black border-white/10 text-white">STEP 01</Badge>
       </div>

@@ -32,7 +32,7 @@ B1-292,P,m,XF,excluido
 B1-293,P,m,E055,aberto
 B1-294,P,m,E052,aberto
 B1-295,P,b,E047,aberto
-B1-296,P,b,E053,resolvido
+B1-296,P,b,E053,aberto
 B1-297,P,m,E146,aberto
 B1-298,P,m,E144,aberto
 B1-299,P,b,XH,excluido
@@ -189,7 +189,7 @@ B3-459,P,m,E057,aberto
 B3-460,P,m,E043,aberto
 B3-461,P,m,E042,aberto
 B3-462,P,b,E044,aberto
-B3-463,P,m,E053,resolvido
+B3-463,P,m,E053,aberto
 B3-464,P,b,XH,excluido
 B3-465,I,a,XOK,excluido
 B3-466,P,b,E058,aberto
@@ -318,8 +318,8 @@ B3-588,N,m,XH,excluido
 B3-589,N,m,XH,excluido
 B3-590,P,m,E059,aberto
 B3-591,N,m,XL,excluido
-B3-592,N,m,E053,resolvido
-B3-593,N,b,E053,resolvido
+B3-592,N,m,E053,aberto
+B3-593,N,b,E053,aberto
 B3-594,N,m,E041,aberto
 B3-595,N,a,XL,excluido
 B3-596,N,b,E085,aberto
@@ -668,7 +668,7 @@ B5-948,N,b,E172 E173,aberto
 B5-949,V,b,E175,aberto
 B5-950,V,b,XL,excluido
 B5-951,V,m,E020,aberto
-B5-952,N,b,E053,resolvido
+B5-952,N,b,E053,aberto
 B5-953,V,b,E175,aberto
 B5-954,P,b,E174,aberto
 B5-955,V,b,E175,aberto
