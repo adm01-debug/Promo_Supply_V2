@@ -105,6 +105,11 @@ jobs:
         # inexistente. Verifica so alvo relativo de arquivo -- URL externa nao e checada.
         run: node scripts/ci/links-markdown.mjs
 
+      # O job proprio do ledger-drift.yml tem filtro de paths e por isso nao pode ser
+      # exigido pela branch protection; aqui roda em toda PR, dentro de um check exigido.
+      - name: Ledger de migrations fechado (sha256, sem banco)
+        run: node scripts/ci/ledger-drift.mjs --offline
+
       - name: docs/ci/README.md bate com os blocos `# docs:` dos workflows
         run: node scripts/ci/render-workflow-docs.mjs --check
 
