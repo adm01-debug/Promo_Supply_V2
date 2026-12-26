@@ -43,7 +43,7 @@ end $t$;
 insert into public.fornecedores (id, tenant_id, razao_social, singu_company_id,
                                  prazo_reclamacao_dias, marco_inicial, prazo_em_dias_uteis)
 values ('f0000000-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-00000000000a',
-        'Fornecedor LTP', '55000000-0000-4000-8000-000000000001', 30, 'nf', false),
+        'Fornecedor LTP', '55000000-0000-4000-8000-000000000001', 1, 'nf', false),
        ('f0000000-0000-4000-8000-000000000002', 'a0000000-0000-4000-8000-00000000000a',
         'Fornecedor SPOT', '55000000-0000-4000-8000-000000000002', 7, 'nf', true);
 insert into public.acesso_usuario (colaborador_id, auth_user_id, email, ativo)
@@ -121,8 +121,21 @@ end $t$;
 do $t$
 declare
   v_res jsonb; v_t public.tarefas; v_regra uuid;
-  v_hoje date := (now() at time zone 'America/Sao_Paulo')::date;
+  v_hoje date := coalesce(nullif(current_setting('supplyprova.agora', true), '')::timestamptz,
+                           now()) at time zone 'America/Sao_Paulo';
+  v_util date;
 begin
+  -- O caso (e) roda a varredura num dia util (nao roda no fim de semana), mas o
+  -- prazo da R-22 nasce em `now()` pela 20261230120000. Com `v_hoje - 1` o cenario
+  -- so' fecha de terca a sabado; no sabado o prazo nasceria segunda e a varredura
+  -- de sexta nao veria nada. A data-marco do OCF usa o ultimo dia util ate ontem:
+  -- sempre "no prazo" e sempre antes do dia em que a varredura roda.
+  -- `now()` e' o relogio real, mas o CI e o banco do dev nao rodam no mesmo dia da
+  -- semana do cenario: aqui o relogio e' empurrado para o ultimo dia util ate ontem,
+  -- o mesmo dia em que a varredura de (e) roda. Sem isso o teste passa de terca a
+  -- sabado e quebra no domingo e na segunda.
+  v_util := public.tarefas_ultimo_dia_util_ate(v_hoje - 1, null::date[]);
+  perform set_config('supplyprova.agora', (v_util + time '10:00')::text, true);
   select id into v_regra from public.regras_tarefa
    where sistema = 'supply' and nome = 'R-22 Comunicar OCF ao fornecedor';
 
@@ -136,13 +149,13 @@ begin
                        'data_marco', to_char(v_hoje - 40, 'YYYY-MM-DD')));
   if v_res->>'aberta' <> 'true' then raise exception 'c: OCF fora do prazo nao foi registrada: %', v_res; end if;
 
-  -- No prazo: OCF aberta ontem com a NF de ontem.
+  -- No prazo: OCF aberta no ultimo dia util com a NF daquele dia.
   v_res := public.registrar_ocorrencia_aberta(
     '22220000-0000-4000-8000-000000000002', 'estoki',
-    timestamptz (v_hoje - 1) + interval '12 hours',
+    timestamptz (v_util) + interval '12 hours',
     '{"supply_pedido_compra_id":"d0000000-0000-4000-8000-000000000001"}',
     jsonb_build_object('ocorrencia_id', 'OCF-OK', 'motivo', 'faltou peca',
-                       'data_marco', to_char(v_hoje - 1, 'YYYY-MM-DD')));
+                       'data_marco', to_char(v_util, 'YYYY-MM-DD')));
   if v_res->>'aberta' <> 'true' then raise exception 'c: OCF no prazo nao foi registrada: %', v_res; end if;
   if (select o.data_limite_reclamacao from public.pedido_ocorrencias o where o.ocorrencia_id = 'OCF-OK') is null then
     raise exception 'c: OCF sem data-limite de reclamacao'; end if;
