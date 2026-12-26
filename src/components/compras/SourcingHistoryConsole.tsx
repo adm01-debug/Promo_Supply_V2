@@ -18,6 +18,7 @@ import {
 import { usePurchaseHistory, type PurchaseRecord, type SupplierHistory } from "@/hooks/usePurchaseHistory";
 import { exportToCSV } from "@/lib/exportData";
 import { cn, formatCurrency } from "@/lib/utils";
+import { formatDateBR } from "@/lib/dateUtils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
@@ -551,7 +552,7 @@ export const SourcingHistoryConsole = () => {
                               {record.status === 'delivered' ? 'Entregue' : 'Em Processo'}
                             </Badge>
                             <span className="text-muted-foreground">
-                              {new Date(record.purchaseDate).toLocaleDateString('pt-BR')}
+                              {formatDateBR(record.purchaseDate)}
                             </span>
                           </div>
                         </div>
@@ -671,7 +672,7 @@ export const SourcingHistoryConsole = () => {
                                   const minimo = Math.min(...valores);
                                   const maximo = Math.max(...valores);
                                   const chartData = serie.map((p) => ({
-                                    name: new Date(p.date).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }),
+                                    name: formatDateBR(p.date, "dd/MM"),
                                     price: p.price,
                                   }));
                                   return (
