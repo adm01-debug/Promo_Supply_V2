@@ -52,8 +52,8 @@ E050,Kanban: prazo medido pela data de necessidade,2,B3-384,codigo,R1,P,E002,E04
 E051,"Solicitações: indicadores do topo sobre o total, não só a página",2,B3-367 B3-535 B3-550 B4-803 B4-848,codigo,R1,P,E002,E055 E056,,não,liberada,,,,
 E052,Solicitações: filtro avançado que realmente filtra,2,B1-294 B3-370 B3-452,codigo,R1,M,E051,E055 E056,,não,liberada,,,,
 E053,"Cartão de solicitação: gestos e botões que gravam, erro visível e HTML válido",2,B1-296 B3-463 B3-592 B3-593 B5-952,codigo,R1,M,E052,E057 E058,,não,concluida,copilot,E053,,2026-12-26
-E054,"Nova solicitação: ""Fast Track"" pela alçada real e fim do rótulo ""Neural""",2,B3-477 B3-478,codigo,R1,P,E002,E048 E049 E050,,não,liberada,,,,
-E055,"Aprovações: variação calculada, erro visível e selos de ""IA"" honestos",2,B1-293 B3-469 B3-476 B3-524,codigo,R1,M,E002,E051 E052 E056,,concluida,copilot,PENDENTE_PR,,2026-12-26,
+E054,"Nova solicitação: ""Fast Track"" pela alçada real e fim do rótulo ""Neural""",2,B3-477 B3-478,codigo,R1,P,E002,E048 E049 E050,,não,concluida,copilot,E054,,2026-12-26
+E055,"Aprovações: variação calculada, erro visível e selos de ""IA"" honestos",2,B1-293 B3-469 B3-476 B3-524,codigo,R1,M,E002,E051 E052 E056,,não,liberada,,,,
 E056,"Comparadores de cotação: estratégia escolhida gravada e ""Escolha da IA"" real",2,B3-371 B3-446,codigo,R1,P,E002,E051 E052 E055,,não,liberada,,,,
 E057,Roteiro de produção: etapas com estado real,2,B3-459,codigo,R1,P,E002,E053 E058,,não,liberada,,,,
 E058,"Fornecedores: total do mês, última compra, estrelas e menu da linha",2,B3-415 B3-416 B3-466,codigo,R1,M,E002,E053 E057,,não,liberada,,,,
