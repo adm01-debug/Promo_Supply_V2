@@ -2330,6 +2330,10 @@
     {
       "arquivo": "20270109090000_pausa_rotinas_de_expurgo.sql",
       "sha256": "c88e4a598a25dd028013e1e79d427dadde0cb7f61785caa243a282b4f05effa5"
+    },
+    {
+      "arquivo": "20270109120000_pedidos_valores_nao_negativos.sql",
+      "sha256": "313c8df31cfeebc2bcd46a07edee244a6a4856915f79dd257e0e2e07e9448162"
     }
   ]
 }
