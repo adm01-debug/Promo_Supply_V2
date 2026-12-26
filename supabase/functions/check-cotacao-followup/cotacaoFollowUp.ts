@@ -82,6 +82,18 @@ export function shouldSendFollowUp(
   return { shouldNotify: true };
 }
 
+/**
+ * Remetente dos e-mails. `promosupply.com.br` nunca existiu (sem DNS), e o
+ * Resend so entrega por dominio verificado na conta — por isso o padrao e o
+ * dominio da empresa. `FOLLOW_UP_EMAIL_FROM` troca sem deploy.
+ */
+export const FOLLOW_UP_EMAIL_FROM_DEFAULT = "Promo Supply <nao-responda@promobrindes.com.br>";
+
+export function resolveRemetente(valor: string | null | undefined): string {
+  const limpo = (valor ?? "").trim();
+  return limpo || FOLLOW_UP_EMAIL_FROM_DEFAULT;
+}
+
 /** Cotacao antiga o bastante para cobrar resposta. Datas invalidas sao ignoradas. */
 export function isStale(cotacao: StaleCotacaoRow, now: Date, hours = FOLLOW_UP_AFTER_HOURS): boolean {
   if (!cotacao.created_at) return false;

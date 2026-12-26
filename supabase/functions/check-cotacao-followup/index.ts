@@ -8,6 +8,7 @@ import {
   cutoffIso,
   dedupePattern,
   dedupeSinceIso,
+  resolveRemetente,
   shouldSendFollowUp,
 } from "./cotacaoFollowUp.ts";
 Deno.serve(async (req) => {
@@ -140,7 +141,7 @@ Deno.serve(async (req) => {
                 "Authorization": `Bearer ${resendApiKey}`,
               },
               body: JSON.stringify({
-                from: "Promo Supply <noreply@promosupply.com.br>",
+                from: resolveRemetente(Deno.env.get("FOLLOW_UP_EMAIL_FROM")),
                 to: [profile.email],
                 subject: `⏰ Cotação #${cotacao.numero} pendente há 48h`,
                 html: `
