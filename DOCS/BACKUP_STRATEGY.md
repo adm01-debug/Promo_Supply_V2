@@ -13,7 +13,7 @@
 | Supabase PostgreSQL (all tables) | CRITICAL | Contains all business data |
 | Supabase Storage (file uploads) | HIGH | Invoices, NF-e, contracts |
 | Edge Function source code | MEDIUM | In Git — covered by VCS |
-| Environment variables / secrets | HIGH | In Supabase Vault + `.env.production` |
+| Environment variables / secrets | HIGH | Secrets do Supabase (dashboard) e secrets dos workflows do GitHub — não existe `.env.production` versionado nem em disco |
 | Frontend build artifacts | LOW | Reproducible from source |
 
 ---
@@ -132,7 +132,7 @@ psql "$TEST_DB_URL" -c "SELECT 'solicitacoes' AS t, count(*) FROM solicitacoes
 # 5. Drop the test database
 ```
 
-Document the result in the engineering changelog.
+Document the result in the issue or PR do runbook. **Hoje esta verificacao mensal nao esta agendada**: a unica rotina automatica sobre backup e o workflow `backup-sentinela.yml` (toda quinta, 11:37 UTC), que confere se o projeto oficial tem ponto de restauracao e abre issue quando nao tem.
 
 ---
 
@@ -152,7 +152,7 @@ Document the result in the engineering changelog.
 | Gap | Priority | Owner |
 |---|---|---|
 | ~~No automated off-site backup script~~ — done: `scripts/backup/backup-db.sh` dumps, verifies and rotates locally (off-site copy needs `BACKUP_RCLONE_REMOTE`) | ~~HIGH~~ FIXED | Engineering |
-| Storage backup not automated | MEDIUM | Engineering |
+| Storage backup not automated (nao existe espelhamento dos buckets `comprovantes`, `documentos`, `fiscal-documents` e `product-images`) | MEDIUM | Engineering |
 | PITR not enabled (requires Enterprise plan) | MEDIUM | CTO decision |
-| Monthly backup verification not on calendar | HIGH | Engineering Lead |
+| Verificacao mensal de restauracao (secao 7) nao agendada - roda so se alguem lembrar | HIGH | Engineering Lead |
 | Backup encryption key management undocumented | HIGH | Engineering |
