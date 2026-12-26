@@ -164,7 +164,7 @@ Regras do dono para qualquer agente de IA; vencem `DOCS/` e `.lovable/` (histór
 ## Stack e comandos — detalhe em `docs/agentes/mapa-repo.md`
 - Vite + React + TS (`src/`), Supabase (`supabase/functions/` Deno, `supabase/migrations/`), Playwright
   (`tests-e2e/`), Vitest (`src/**/__tests__/`, `tests-rls/`), i18next (pt/en/es), Zustand, TanStack Query.
-- CI instala com **bun** (`bun install`); o repo tem `bun.lock`, `bun.lockb` **e** `package-lock.json` e não
+- CI instala com **bun** (`bun install`); o repo tem `bun.lock` **e** `package-lock.json` e não
   declara `engines`/`packageManager`/`.nvmrc` (a Vercel lê `.nvmrc`; criar o arquivo mudaria o build).
   A Vercel instala com **npm** (`npm ci`) — não com bun — então os **dois** lockfiles precisam ficar em
   sincronia a cada bump de dependência: `bun.lock` sozinho não publica. Antes de subir bump, rode
