@@ -9,7 +9,7 @@ import { useSLASettings } from '@/stores/slaSettingsStore';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { cn } from '@/lib/utils';
+import { cn, diasAteData } from '@/lib/utils';
 import { motion } from 'framer-motion';
 
 type SLAStatus = 'ok' | 'warning' | 'critical' | 'overdue';
@@ -146,9 +146,7 @@ export const SLADistributionChart = forwardRef<HTMLDivElement>((_props, ref) => 
 
     (solicitacoes || []).forEach((sol) => {
       if (!sol.data_necessidade) return;
-      const now = new Date();
-      const deadline = new Date(sol.data_necessidade);
-      const daysUntil = Math.ceil((deadline.getTime() - now.getTime()) / (1000 * 60 * 60 * 24));
+      const daysUntil = diasAteData(sol.data_necessidade);
 
       let status: SLAStatus;
       if (daysUntil < 0) status = 'overdue';
