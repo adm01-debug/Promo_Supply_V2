@@ -1,5 +1,15 @@
 # Auditoria Back-End — v2 (Julho/2026)
 
+> **Documento histórico — não reflete o sistema atual.**
+>
+> Este relatório foi escrito em data não registrada no arquivo e é mantido apenas como registro do que se pensava então.
+> Contagens, notas e integrações citadas aqui envelheceram: há integração declarada "OK" que não existe no
+> código (Bitrix24, Banco Inter, WhatsApp), funções de servidor que nunca foram implementadas e números que
+> já mudaram. **A referência vigente é** `docs/auditoria-revalidacao-2026-11-29.md` (revalidação de 29/11) e o
+> `docs/plano-execucao-2026-12-25/plano_200_etapas.csv` (plano de execução corrente).
+>
+> Não use este arquivo para decidir risco, cobertura ou prioridade.
+
 > **Autor:** Time de Back-End Sênior · **Escopo:** Supabase (Postgres + Edge Functions) + integrações · **Base:** ~130 tabelas, 32 edge functions, ~200 policies RLS, ~120 SECURITY DEFINER, `pg_cron` orquestrado por `run_all_health_scans()`.
 >
 > Este documento **complementa** `DOCS/AUDITORIA_BACKEND.md` (v1) e `DOCS/MELHORIAS_PENDENTES.md`. Só lista o que ainda é **problema sistêmico**; achados já resolvidos nas Ondas 1–45 foram omitidos e referenciados quando necessário.

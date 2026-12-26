@@ -12,7 +12,7 @@ Sistema de **procurement corporativo multi-tenant** para um grupo empresarial co
 | Roteamento | React Router v6 com `lazy()` + `Suspense` |
 | Build | Vite 5 |
 | Backend | Lovable Cloud (Supabase): Postgres + Auth + Storage + Realtime + Edge Functions (Deno) |
-| IA | Lovable AI Gateway (Google Gemini 2.0/2.5/3-flash) via `_shared/ai_gateway.ts` |
+| IA | DeepSeek (`https://api.deepseek.com/chat/completions`, compatível OpenAI) via `_shared/ai_gateway.ts`, com circuit breaker, retry e timeout de 30s |
 | PWA | `vite-plugin-pwa` + Web Push (VAPID) |
 | Testes | Vitest + React Testing Library + Playwright + Deno `test` (edge) |
 
@@ -37,15 +37,15 @@ Sistema de **procurement corporativo multi-tenant** para um grupo empresarial co
 │  └─ exportData (CSV BOM UTF-8), pdfGenerator (jsPDF)         │
 ├──────────────────────────────────────────────────────────────┤
 │  Backend (Supabase)                                          │
-│  ├─ Postgres (139 tabelas em public, RLS 100%)               │
-│  ├─ Edge Functions (43 funções Deno em supabase/functions/*) │
+│  ├─ Postgres (171 tabelas em public, RLS 100%)               │
+│  ├─ Edge Functions (52 pastas Deno em supabase/functions/*) │
 │  ├─ Storage buckets (fiscal-documents, comprovantes, …)      │
 │  ├─ Auth (email/password, WebAuthn, SSO, SCIM 2.0)           │
 │  └─ pg_cron (limpeza, scanners, watchdogs)                   │
 ├──────────────────────────────────────────────────────────────┤
 │  Integrações externas                                        │
 │  ├─ ERPs (erp-sync: stub), SPOT Gifts (spot-proxy scraping)  │
-│  ├─ PunchOut cXML, Bitrix24, Banco Inter, WhatsApp           │
+│  ├─ PunchOut cXML, Promo Tarefas, Promo Eventos, Resend           │
 │  └─ Slack (alert-dispatcher), Resend (email)                │
 └──────────────────────────────────────────────────────────────┘
 ```
