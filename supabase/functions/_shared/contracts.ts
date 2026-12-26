@@ -397,6 +397,24 @@ export const XbzProxyContratoVersionado: ContratoVersionado = {
   atual: "v2",
 };
 
+/**
+ * `receive-os-sync` e webhook assinado (HMAC sobre o corpo cru) do Promo Design e
+ * do Promo Champions. Ele ja devolvia 422 com `field` singular quando faltava
+ * `payload.os_id` (index.ts:195-198), mas nunca validava a forma: qualquer outro
+ * campo entrava direto no mapeamento e so quebrava la dentro.
+ *
+ * `payload` fica `.passthrough()` de proposito -- quem manda e outro sistema, que
+ * pode acrescentar campo sem avisar; recusar campo novo derrubaria o webhook.
+ * O envelope tambem nao e `.strict()` pelo mesmo motivo.
+ */
+export const ReceiveOsSyncContract = z.object({
+  event: z.string().max(120).optional().nullable(),
+  correlation_key: z.string().max(200).optional().nullable(),
+  payload: z.object({
+    os_id: z.string().trim().min(1, "payload.os_id ausente").max(200),
+  }).passthrough(),
+});
+
 export class ContractValidator {
   static validate(schema: z.ZodSchema, payload: any) {
     const result = schema.safeParse(payload);
@@ -427,7 +445,8 @@ export const FunctionContracts: Record<string, z.ZodSchema> = {
   "spot-api": SpotApiContract,
   "punchout-setup": PunchoutSetupContract,
   "ai-supplier-risk": SupplierRiskContract,
-  "xbz-proxy": XbzProxyContract
+  "xbz-proxy": XbzProxyContract,
+  "receive-os-sync": ReceiveOsSyncContract
 };
 
 

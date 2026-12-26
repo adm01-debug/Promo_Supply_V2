@@ -91,6 +91,10 @@ const VALIDOS: Record<string, { payload: Record<string, unknown>; obrigatorios: 
     payload: { action: "itemLancar", produtoId: 123, quantidade: 2 },
     obrigatorios: ["action", "produtoId", "quantidade"],
   },
+  "receive-os-sync": {
+    payload: { event: "os.fechada", payload: { os_id: "OS-123" } },
+    obrigatorios: ["payload"],
+  },
 };
 
 /**
