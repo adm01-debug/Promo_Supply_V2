@@ -1,63 +1,92 @@
 # Runbook: Rollback de Migração
 
-> Template padrão. Duplicar como `rollback-<YYYYMMDDHHMMSS>-<slug>.md` a cada
-> migration nova e preencher antes do merge.
+> Modelo. Duplicar como `supabase/rollbacks/<timestamp>_revert_<slug>.sql` e preencher **antes** do merge
+> da migration. Reescrito em 26/12/2026 (etapa E184) para descrever o processo que o repositório tem de
+> fato — a versão anterior mandava usar `supabase--linter` e anunciar em `#eng-ops`, nenhum dos dois
+> existente.
 
 ## Identificação
 
-- **Migration file:** `supabase/migrations/<timestamp>_<slug>.sql`
-- **Autor:** <@handle>
-- **Data:** YYYY-MM-DD
-- **Risco:** Baixo · Médio · **Alto**
-- **Janela recomendada de rollback:** ex. até 24h após deploy
+- **Migration:** `supabase/migrations/<timestamp>_<slug>.sql`
+- **Reversão:** `supabase/rollbacks/<timestamp>_revert_<slug>.sql` (mesmo timestamp)
+- **Autor:** <@handle> · **Data:** YYYY-MM-DD
+- **Risco:** Baixo · Médio · Alto
+- **Janela recomendada:** até <N>h após a aplicação
 
-## O que a migração faz (resumo em 1 parágrafo)
+## O que a migration faz (1 parágrafo)
 
-<Descreva em uma frase o efeito no schema.>
+<efeito no schema, em português claro>
 
 ## Impacto em produção
 
 - Tabelas tocadas: `...`
 - Policies alteradas: `...`
 - Funções/triggers alterados: `...`
-- Downstream (frontend/edge functions) que precisa ser revertido junto: `...`
+- Downstream a reverter junto (frontend / edge functions): `...`
+
+## Por que a reversão fica fora de `supabase/migrations/`
+
+`supabase/rollbacks/` existe justamente para não colidir com o histórico aplicado. O guard
+`scripts/ci/check-migrations-unicas.unit.mjs` reprova arquivo que colide em versão dentro de
+`migrations/` e manda movê-lo para `rollbacks/`. Hoje a pasta tem 136 arquivos `*_revert_*.sql`
+que servem de modelo real.
 
 ## Como reverter
 
-### 1. SQL de rollback (executar como service_role)
+### 1. SQL de reversão
+
+Arquivo em `supabase/rollbacks/`, com o mesmo timestamp da migration. Header obrigatório:
 
 ```sql
--- Reverter na ordem inversa da migração original.
--- Exemplo:
--- DROP POLICY IF EXISTS "..." ON public.<tabela>;
--- ALTER TABLE public.<tabela> DROP COLUMN IF EXISTS <coluna>;
--- DROP FUNCTION IF EXISTS public.<fn>(<sig>);
+-- Reversao da etapa ...: devolve <objetos> ao estado anterior a <migration>.sql
+-- NAO e' aplicada automaticamente: fica fora de supabase/migrations/ de proposito.
+-- Aplicar somente se a migration precisar ser desfeita.
 ```
 
-### 2. Reverter código frontend / edge functions
+Corpo na ordem inversa da migration (`DROP POLICY`, `DROP TRIGGER`, `ALTER TABLE ... DROP COLUMN`,
+`DROP FUNCTION`).
 
-- Revert commit(s): `<sha1> <sha2>`
-- Redeploy edge functions afetadas.
+### 2. Aplicar a reversão em produção
 
-### 3. Validação pós-rollback
+A única porta de entrada para DDL em produção é o workflow
+`.github/workflows/aplicar-migration-prod.yml` (`workflow_dispatch`), com dois campos:
 
-- [ ] `bunx vitest run --config ./vitest.rls.config.ts`
-- [ ] Smoke test manual: <URL>
-- [ ] Confirmar que dashboards críticos abrem sem erro.
-- [ ] `supabase--linter` sem novos ERRORs.
+- `migration` — caminho do arquivo (a reversão precisa estar **na `main`**: o job recusa rodar com
+  arquivo que não esteja lá);
+- `confirmacao` — digitar `APLICAR`.
+
+O job faz: validação da entrada → exigência de estar na `main` → **fotografia do estado antes** → aplicação
+em transação única → registro no ledger (`schema_migrations`) → **fotografia do estado depois**.
+Fotografia antes e depois é o que permite provar o que a reversão mudou.
+
+### 3. Reverter código
+
+- `git revert <sha>` da PR que trouxe a migration e o código dependente.
+- Se houver edge function afetada: `.github/workflows/deploy-edge-functions.yml`.
+- Frontend: o merge em `main` dispara o deploy; conferir que subiu.
+
+### 4. Validação pós-reversão
+
+- [ ] `bun run test:rls` (suíte de isolamento de RLS — ver `main.yml`, job `unit-integration-tests`)
+- [ ] `node scripts/ci/audit-prod.mjs` — auditoria de produção com o que o repositório oferece
+- [ ] Abrir as telas afetadas e confirmar que carregam
+- [ ] Conferir no banco que os objetos realmente voltaram (a fotografia "depois" do workflow)
 
 ## Dados a preservar
 
-<Se o rollback destrói dados, exportar antes:
-`psql -c "COPY (SELECT ...) TO STDOUT WITH CSV HEADER" > backup.csv`>
+Se a reversão destrói coluna, exportar antes:
+
+```sql
+COPY (SELECT * FROM public.<tabela>) TO STDOUT WITH CSV HEADER;
+```
 
 ## Comunicação
 
-- Anunciar em `#eng-ops` antes de executar.
-- Registrar em `audit_logs` com `action_type='migration_rollback'`.
+Não existe canal `#eng-ops`. O aviso é **ao dono, na mesma conversa em que a migration foi autorizada**,
+antes de disparar o workflow, e o resultado é reportado no fim com o link do run.
 
-## Postmortem (após rollback)
+## Postmortem (depois da reversão)
 
 - Causa raiz:
-- Sinal que disparou o rollback:
+- Sinal que disparou a reversão:
 - Ação preventiva:
