@@ -83,6 +83,11 @@ vi.mock("@/features/solicitacoes", () => ({
       refetch: estado.refetch,
     };
   },
+  // E051: os cartoes do topo leem o total do banco por esta RPC.
+  useSolicitacoesKPIs: () => ({
+    kpis: { total: 0, pendentes: 0, emCotacao: 0, aprovadas: 0, concluidas: 0, valorTotal: 0 },
+    loading: false,
+  }),
 }));
 
 vi.mock("@/features/solicitacoes/hooks/useFluxosAprovacao", () => ({
