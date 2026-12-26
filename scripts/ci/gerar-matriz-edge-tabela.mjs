@@ -49,6 +49,8 @@ export function montarMatriz(dirFuncoes) {
   const matriz = new Map();
   const funcoes = readdirSync(dirFuncoes, { withFileTypes: true })
     .filter((e) => e.isDirectory() && !e.name.startsWith("_"))
+    // Pasta sem index.ts não é function que a plataforma publica (ex.: `tests`).
+    .filter((e) => existsSync(path.join(dirFuncoes, e.name, "index.ts")))
     .map((e) => e.name)
     .sort();
   for (const f of funcoes) {
