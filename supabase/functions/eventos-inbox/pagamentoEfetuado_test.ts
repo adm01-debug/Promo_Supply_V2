@@ -171,7 +171,7 @@ Deno.test('evento que não é pagamento.efetuado v1 do Finance é recusado com 4
   assertEquals(b.chamadas.registrar, 0);
 });
 
-Deno.test('contrato: campo faltando ou fora do formato é 400 e nada é gravado', async () => {
+Deno.test('contrato: campo faltando ou fora do formato é 422 e nada é gravado', async () => {
   const { handler, b } = montar();
   const casos = [
     { comprovante: { sha256: 'abc' } },
@@ -183,11 +183,11 @@ Deno.test('contrato: campo faltando ou fora do formato é 400 e nada é gravado'
   ];
   for (const c of casos) {
     const r = await handler(await post(await envelope(c)));
-    assertEquals(r.status, 400, JSON.stringify(c));
+    assertEquals(r.status, 422, JSON.stringify(c));
   }
   const semIds = await envelope();
   (semIds.ids as Record<string, string>).supply_pedido_compra_id = 'nao-e-uuid';
-  assertEquals((await handler(await post(semIds))).status, 400);
+  assertEquals((await handler(await post(semIds))).status, 422);
   assertEquals(b.chamadas.registrar, 0);
 });
 
@@ -358,13 +358,13 @@ Deno.test('formato do registro central: aceito, o banco recebe os ids e o compro
   assertEquals(a.guardados.length, 1);
 });
 
-Deno.test('formato do registro central sem o arquivo do comprovante é 400 e nada é gravado', async () => {
+Deno.test('formato do registro central sem o arquivo do comprovante é 422 e nada é gravado', async () => {
   const { handler, b } = montar();
   const sem = await envelopeContrato();
   delete (sem.dados as Record<string, unknown>).comprovante_arquivo;
-  assertEquals((await handler(await post(sem))).status, 400);
+  assertEquals((await handler(await post(sem))).status, 422);
   const semTitulo = await envelopeContrato({ ids: { finance_titulo_id: 'nao-e-uuid' } });
-  assertEquals((await handler(await post(semTitulo))).status, 400);
+  assertEquals((await handler(await post(semTitulo))).status, 422);
   assertEquals(b.chamadas.registrar, 0);
 });
 

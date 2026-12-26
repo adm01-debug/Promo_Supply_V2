@@ -97,29 +97,29 @@ Deno.test('segredo do Finance nao assina triagem.ok (cada emissor tem a sua chav
   assertEquals(chamadas.length, 0);
 });
 
-Deno.test('sem `liberacao`: 400 com o campo que faltou (nada e liberado por omissao)', async () => {
+Deno.test('sem `liberacao`: 422 com o campo que faltou (nada e liberado por omissao)', async () => {
   const chamadas: unknown[] = [];
   const handler = criarHandlerTriagemOk({ segredos: [SEGREDO], banco: bancoFalso(OK, chamadas), agoraMs: () => AGORA });
   const corpo = envelope();
   delete (corpo.dados as Record<string, unknown>).liberacao;
   const res = await handler(await post(corpo));
-  assertEquals(res.status, 400);
+  assertEquals(res.status, 422);
   const saida = await res.json() as { erro: string; campo: string };
   assertEquals(saida.erro, 'evento_invalido');
-  assertEquals(saida.campo, 'liberacao');
+  assertEquals(saida.campo, 'dados.liberacao');
   assertEquals(chamadas.length, 0);
 });
 
-Deno.test('sem `quantidade_recebida`: 400 (nao herda a quantidade aprovada)', async () => {
+Deno.test('sem `quantidade_recebida`: 422 (nao herda a quantidade aprovada)', async () => {
   const chamadas: unknown[] = [];
   const handler = criarHandlerTriagemOk({ segredos: [SEGREDO], banco: bancoFalso(OK, chamadas), agoraMs: () => AGORA });
   const corpo = envelope();
   delete (corpo.dados as Record<string, unknown>).quantidade_recebida;
   const res = await handler(await post(corpo));
-  assertEquals(res.status, 400);
+  assertEquals(res.status, 422);
   const saida = await res.json() as { erro: string; campo: string };
   assertEquals(saida.erro, 'evento_invalido');
-  assertEquals(saida.campo, 'quantidade_recebida');
+  assertEquals(saida.campo, 'dados.quantidade_recebida');
   assertEquals(chamadas.length, 0);
 });
 
@@ -176,16 +176,16 @@ Deno.test('versao 2: 422 sem chamar o banco', async () => {
   assertEquals(chamadas.length, 0);
 });
 
-Deno.test('sem quantidade_aprovada: 400 com o campo que faltou', async () => {
+Deno.test('sem quantidade_aprovada: 422 com o campo que faltou', async () => {
   const chamadas: unknown[] = [];
   const handler = criarHandlerTriagemOk({ segredos: [SEGREDO], banco: bancoFalso(OK, chamadas), agoraMs: () => AGORA });
   const corpo = envelope();
   delete (corpo.dados as Record<string, unknown>).quantidade_aprovada;
   const res = await handler(await post(corpo));
-  assertEquals(res.status, 400);
+  assertEquals(res.status, 422);
   const saida = await res.json() as { erro: string; campo: string };
   assertEquals(saida.erro, 'evento_invalido');
-  assertEquals(saida.campo, 'quantidade_aprovada');
+  assertEquals(saida.campo, 'dados.quantidade_aprovada');
   assertEquals(chamadas.length, 0);
 });
 

@@ -141,24 +141,24 @@ Deno.test('ocorrencia.aberta: falha inesperada do banco vira 500 e loga', async 
   assertEquals(logs.length, 1);
 });
 
-Deno.test('ocorrencia.aberta: payload fora do contrato e 400 sem chamar o banco', async () => {
+Deno.test('ocorrencia.aberta: payload fora do contrato e 422 sem chamar o banco', async () => {
   const chamadas: unknown[] = [];
   const handler = criarHandlerOcorrenciaAberta({ segredos: [SEGREDO], banco: bancoFalso(OK, chamadas), agoraMs: () => AGORA });
 
   const semMotivo = await handler(await post(envelope({ dados: { motivo: '' } })));
-  assertEquals(semMotivo.status, 400);
-  assertEquals((await semMotivo.json() as { campo: string }).campo, 'motivo');
+  assertEquals(semMotivo.status, 422);
+  assertEquals((await semMotivo.json() as { campo: string }).campo, 'dados.motivo');
 
   const semOcorrenciaId = await handler(await post(envelope({ dados: { ocorrencia_id: '' } })));
-  assertEquals(semOcorrenciaId.status, 400);
-  assertEquals((await semOcorrenciaId.json() as { campo: string }).campo, 'ocorrencia_id');
+  assertEquals(semOcorrenciaId.status, 422);
+  assertEquals((await semOcorrenciaId.json() as { campo: string }).campo, 'dados.ocorrencia_id');
 
   const semQuantidade = await handler(await post(envelope({ dados: { quantidade_divergente: '12' } })));
-  assertEquals(semQuantidade.status, 400);
+  assertEquals(semQuantidade.status, 422);
 
   const semItem = await handler(await post(envelope({ ids: { champions_item_id: '' } })));
-  assertEquals(semItem.status, 400);
-  assertEquals((await semItem.json() as { campo: string }).campo, 'champions_item_id');
+  assertEquals(semItem.status, 422);
+  assertEquals((await semItem.json() as { campo: string }).campo, 'ids.champions_item_id');
 
   assertEquals(chamadas.length, 0);
 });

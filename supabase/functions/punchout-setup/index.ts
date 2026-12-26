@@ -2,6 +2,8 @@ import { buildCorsHeaders } from "../_shared/security.ts";
 import { isAllowedReturnUrl } from "../_shared/allowed_origins.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { withIdempotency } from "../_shared/idempotency.ts";
+import { analisarTextoJson, ehErroDeContrato, respostaDeContrato } from "../_shared/contrato_erro.ts";
+import { PunchoutSetupContract } from "../_shared/contracts.ts";
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.39.3";
 
@@ -48,15 +50,23 @@ serve(async (req) => {
   // O wrapper consome o corpo do request; guardamos um clone para a leitura local.
   const idempotencyReq = req.clone();
   const bodyText = await req.text();
-  const parsed = JSON.parse(bodyText || "{}") as { catalog_id?: unknown; return_url?: unknown };
-  const catalogId = typeof parsed.catalog_id === "string" ? parsed.catalog_id.trim() : "";
-  const returnUrl = typeof parsed.return_url === "string" ? parsed.return_url.trim() : "";
-
-  if (!catalogId) {
-    return new Response(JSON.stringify({ error: "catalog_id is required" }), {
-      status: 400,
-      headers: buildResponseHeaders(cors),
+  let catalogId: string;
+  let returnUrl: string;
+  try {
+    const corpo = analisarTextoJson(PunchoutSetupContract, bodyText, {
+      name: "punchout-setup",
+      version: "v1",
     });
+    catalogId = corpo.catalog_id;
+    returnUrl = corpo.return_url;
+  } catch (err) {
+    // Antes o `JSON.parse` ficava fora de qualquer try: corpo nao-JSON subia para
+    // o std/http, que responde 500 text/plain SEM os headers de CORS — o front via
+    // erro de CORS no lugar da causa. Agora e 422 com code/message/fields.
+    if (ehErroDeContrato(err)) {
+      return respostaDeContrato(err, "req_" + crypto.randomUUID().slice(0, 8), cors);
+    }
+    throw err;
   }
 
   // SEC-PUNCHOUT: o `return_url` vem do corpo da requisicao e vira o `Location`
