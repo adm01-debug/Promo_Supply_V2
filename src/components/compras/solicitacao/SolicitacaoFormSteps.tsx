@@ -150,7 +150,7 @@ export function Step1Identification({ formData, errors, updateField, empresas, p
         </div>
       </div>
       <div className="space-y-4">
-        <span id="prioridade-label" className="text-[10px] font-black uppercase text-zinc-500 tracking-widest block">Nível de Prioridade Neural</span>
+        <span id="prioridade-label" className="text-[10px] font-black uppercase text-zinc-500 tracking-widest block">Nível de Prioridade</span>
         <div role="group" aria-labelledby="prioridade-label" className="grid grid-cols-2 gap-3 sm:flex sm:gap-3">
           {Object.entries(prioridadeConfig).map(([key, config]) => (
             <button key={key} type="button"
@@ -196,7 +196,7 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
     const today = new Date();
     const diffDays = Math.ceil((date.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
     
-    if (diffDays < 3) return { label: 'Risco de Atraso (Neural)', color: 'text-rose-400', bg: 'bg-rose-500/10', border: 'border-rose-500/20' };
+    if (diffDays < 3) return { label: 'Risco de Atraso', color: 'text-rose-400', bg: 'bg-rose-500/10', border: 'border-rose-500/20' };
     if (diffDays < 7) return { label: 'Prazo Otimizado', color: 'text-warning', bg: 'bg-warning/10', border: 'border-warning/20' };
     return { label: 'Prazo Seguro (Histórico)', color: 'text-emerald-400', bg: 'bg-emerald-500/10', border: 'border-emerald-500/20' };
   }, [formData.prazoEntrega]);
@@ -445,6 +445,7 @@ interface Step3Props extends StepProps {
 
 export function Step3Values({ formData, errors, updateField, budgetCheck, isCheckingBudget, checkBudget, checagemDeSaldoFalhou, isCompressing, handleFileUpload, removeFile }: Step3Props) {
   const { costCenters, loadingCostCenters } = useSolicitacoes();
+  const { organizationId } = useAuth();
   // B3-478: o limite de aprovacao automatica vem do banco (Matriz de Alcada +
   // centro de custo), nao de um R$ 1.000 escrito na tela.
   const { limite: limiteAlcada } = useLimiteAlcada(organizationId, formData.costCenterId || null);
@@ -488,7 +489,7 @@ export function Step3Values({ formData, errors, updateField, budgetCheck, isChec
           {formData.costCenterId && formData.valorEstimado > 0 && (
             <div className="space-y-4">
               <Button type="button" variant="outline" size="sm" onClick={() => { void checkBudget(); }} disabled={isCheckingBudget} className="w-full mt-1 border-violet-500/20 hover:bg-violet-500/5">
-                {isCheckingBudget ? <><Loader2 className="w-3 h-3 mr-1 animate-spin" /> Verificando...</> : <><ShieldCheck className="w-3 h-3 mr-1" /> Verificar Orçamento Neural</>}
+                {isCheckingBudget ? <><Loader2 className="w-3 h-3 mr-1 animate-spin" /> Verificando...</> : <><ShieldCheck className="w-3 h-3 mr-1" /> Verificar Orçamento</>}
               </Button>
 
               {checagemDeSaldoFalhou && (
