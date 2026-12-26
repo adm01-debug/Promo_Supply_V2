@@ -6,7 +6,7 @@
  * pela mesma regra da acao individual. Este teste cobra a regra que o lote usa.
  */
 import { describe, it, expect } from 'vitest';
-import { separarLotePorTransicao, transicaoDeSolicitacaoPermitida } from '../transicoesSolicitacao';
+import { separarLotePorTransicao, transicaoDeSolicitacaoPermitida } from '../solicitacoesHelpers';
 
 describe('transicaoDeSolicitacaoPermitida (E051)', () => {
   it('permite cotar uma pendente e concluir uma em andamento', () => {
