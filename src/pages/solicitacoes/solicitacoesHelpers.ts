@@ -112,9 +112,12 @@ export const adaptToLegacyFormat = (
   tenantId: string | null;
   /** Id do gestor que responde -- e o que o filtro de vendedor compara. */
   aprovadorId: string | null;
+  /** Nome do gestor, sem a normalizacao de `vendedor` (`GESTOR_SEM_NOME`). */
+  gestorNome: string;
 } => ({
   id: sol.id,
   aprovadorId: sol.aprovador_id ?? null,
+  gestorNome: (nomesDeGestor?.get((sol.aprovador_id ?? '').trim()) ?? '').trim(),
   itemNumber: sol.numero || sol.id.slice(0, 8),
   empresa: nullishStr(sol.departamento, 'Empresa'),
   produto: sol.titulo,

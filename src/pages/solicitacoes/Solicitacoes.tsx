@@ -231,7 +231,7 @@ const Solicitacoes = () => {
     const fornecedores = new Set<string>();
     for (const s of adaptedSolicitacoes) {
       const id = (s.aprovadorId ?? '').trim();
-      const nome = (s.vendedor ?? '').trim();
+      const nome = s.gestorNome;
       if (id && nome && nome !== SEM_GESTOR && nome !== GESTOR_SEM_NOME) {
         vendedores.set(id, nome);
       }
