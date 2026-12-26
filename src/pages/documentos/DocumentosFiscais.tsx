@@ -20,6 +20,7 @@ import { montarChaveNotaFiscal } from "@/features/documentos/nomeArquivoFiscal";
 import { mensagemArquivoGrande } from "./limiteArquivoFiscal";
 import { RevisaoDocumentoFiscalDialog } from "./RevisaoDocumentoFiscalDialog";
 import { resolveStoredFileUrl } from "@/lib/storageFiles";
+import { mensagemDeErroDaEdge } from "@/lib/invokeEdge";
 
 type FiscalDocumentInsert = Database["public"]["Tables"]["fiscal_documents"]["Insert"];
 
@@ -315,7 +316,8 @@ const DocumentosFiscais = () => {
           payload: { chave_acesso: doc.chave_acesso, evento: "ciencia" },
         },
       });
-      if (error) throw error;
+      // Em recusa (422/403) o motivo so existe no corpo da resposta, nao em `error.message`.
+      if (error) throw new Error(await mensagemDeErroDaEdge(error));
       return data as { success?: boolean; message?: string };
     },
     onSuccess: async (data) => {

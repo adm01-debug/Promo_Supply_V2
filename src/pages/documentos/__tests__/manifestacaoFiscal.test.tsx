@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
+import { toast } from "@/lib/feedbackToast";
 import DocumentosFiscais from "@/pages/documentos/DocumentosFiscais";
 
 const DOC = {
@@ -181,5 +182,22 @@ describe("DocumentosFiscais - manifestacao do destinatario (fiscal-orchestrator)
     await waitFor(() =>
       screen.getAllByRole("button", { name: /Manifestar/i }).forEach((botao) => expect(botao).toBeDisabled()),
     );
+  });
+
+  it("quando a edge recusa, mostra o motivo que veio no corpo da resposta", async () => {
+    const motivo = "Esta manifestação já foi enviada à SEFAZ ou está em andamento.";
+    estado.invoke.mockResolvedValue({
+      data: null,
+      error: {
+        name: "FunctionsHttpError",
+        message: "Edge Function returned a non-2xx status code",
+        context: { json: async () => ({ error: motivo }) },
+      },
+    });
+    renderizar();
+
+    fireEvent.click(await botaoHabilitado());
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith(`Erro ao manifestar: ${motivo}`));
   });
 });
