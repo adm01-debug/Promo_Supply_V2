@@ -33,12 +33,12 @@ import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
 import { EnhancedSearch } from "@/components/ui/enhanced-search";
 import { KanbanSkeleton } from "@/components/ui/contextual-skeletons";
 import { useAuth } from "@/features/auth";
-import { useSolicitacoes } from "@/features/solicitacoes";
+import { useSolicitacoes, useSolicitacoesKPIs } from "@/features/solicitacoes";
 import { useFluxosAprovacao } from "@/features/solicitacoes/hooks/useFluxosAprovacao";
 import { useEmpresaFilter } from "@/features/empresas/hooks/useEmpresaFilter";
 import { EnhancedBulkActionsBar } from "@/components/compras/EnhancedBulkActionsBar";
 import { type BulkItem, type BulkAction } from "@/components/compras/BulkOperationsPreview";
-import { statusConfig as uiStatusConfig } from "./solicitacoesHelpers";
+import { statusConfig as uiStatusConfig } from "@/lib/solicitacoesHelpers";
 import {
   Select,
   SelectContent,
@@ -47,7 +47,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRealtimeSubscription } from "@/hooks/useRealtimeSubscription";
-import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz, resolverEmpresaIds, indicadoresDaLista } from "./solicitacoesHelpers";
+import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz, resolverEmpresaIds, indicadoresDaLista } from "@/lib/solicitacoesHelpers";
 import { useNomesDeGestor } from "@/features/solicitacoes/hooks/useNomesDeGestor";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
@@ -286,6 +286,11 @@ const Solicitacoes = () => {
 
   // QA J1-24: a regra de escopo vive em `indicadoresDaLista` (solicitacoesHelpers),
   // com teste proprio -- a tela so a consome.
+  // E051: os cartoes do topo somavam so a pagina carregada. `useSolicitacoesKPIs`
+  // ja existia -- agregando no banco pela RPC get_solicitacoes_kpis, com o recorte
+  // de empresa do seletor -- e nao tinha nenhum chamador. A tela passa a consumir o
+  // numero do banco; a contagem da pagina continua visivel, mas rotulada como tal.
+  const { kpis, loading: kpisCarregando } = useSolicitacoesKPIs();
   const stats = useMemo(() => indicadoresDaLista(filteredSolicitacoes, totalCount), [filteredSolicitacoes, totalCount]);
   const escopoDaPagina = stats.escopoDaPagina;
 
@@ -456,21 +461,21 @@ const Solicitacoes = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6" data-tour="solicitacoes-stats">
             <ExecutiveMetricCard
               title="Total de Solicitações"
-              value={stats.total}
+              value={kpisCarregando ? stats.total : kpis.total}
               icon={Package}
               delay={0}
             />
             <ExecutiveMetricCard
               title="Aguardando Cotação"
-              value={stats.pending}
+              value={kpisCarregando ? stats.pending : kpis.pendentes}
               icon={BarChart3}
               delay={1}
               subtitle={escopoDaPagina}
-              urgent={stats.pending > 5 ? stats.pending : 0}
+              urgent={(kpisCarregando ? stats.pending : kpis.pendentes) > 5 ? (kpisCarregando ? stats.pending : kpis.pendentes) : 0}
             />
             <ExecutiveMetricCard
               title="Volume Estimado"
-              value={stats.value}
+              value={kpisCarregando ? stats.value : kpis.valorTotal}
               icon={TrendingUp}
               format="currency"
               delay={2}

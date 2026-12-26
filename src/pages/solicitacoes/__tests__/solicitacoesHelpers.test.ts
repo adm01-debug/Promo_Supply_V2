@@ -11,7 +11,7 @@ import {
   nomeDoGestor,
   SEM_GESTOR,
   GESTOR_SEM_NOME,
-} from '../solicitacoesHelpers';
+} from '@/lib/solicitacoesHelpers';
 import type { Solicitacao } from '@/features/solicitacoes';
 
 type DbStatus = Solicitacao['status'];

@@ -155,11 +155,11 @@
 - **Escopo — NÃO fazer:** mudar regra de quem aprova (Onda 6).
 - **Arquivos/objetos esperados:** `src/components/compras/SolicitacaoCard.tsx`, `src/pages/solicitacoes/Solicitacoes.tsx`
 - **Checklist de conclusão:**
-  - [ ] 🔄 Os 5 pontos reconfirmados no HEAD
-  - [ ] Teste: gesto de aprovar chama a mutação e o status muda no banco de teste/mock
-  - [ ] Teste de renderização sem aviso de `<button>` aninhado
-  - [ ] Inventário atualizado: os 5 IDs → resolvido (E053)
-  - [ ] CP-R1 completo
+  - [x] 🔄 Os 5 pontos reconfirmados no HEAD
+  - [x] Teste: gesto de aprovar chama a mutação e o status muda no banco de teste/mock
+  - [x] Teste de renderização sem aviso de `<button>` aninhado
+  - [x] Inventário atualizado: os 5 IDs → resolvido (E053)
+  - [x] CP-R1 completo
 - **Evidência a anexar:** testes e gravação no celular.
 - **Rollback:** RB-R1
 - **Se travar:** ST.
@@ -175,9 +175,9 @@
 - **Escopo — NÃO fazer:** alterar a regra de alçada (Onda 6); renomear "Neural" fora do fluxo de nova solicitação.
 - **Arquivos/objetos esperados:** `src/components/compras/solicitacao/SolicitacaoReviewStep.tsx`, `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx`, `src/components/**/NovaSolicitacaoModal.tsx` ⚠ confirmar caminho na execução
 - **Checklist de conclusão:**
-  - [ ] 🔄 Os 2 pontos reconfirmados no HEAD
-  - [ ] `git grep -n "< 1000" src/components/compras/solicitacao` devolve 0
-  - [ ] `git grep -ci neural` nos 3 arquivos devolve 0
+  - [x] 🔄 Os 2 pontos reconfirmados no HEAD
+  - [x] `git grep -n "< 1000" src/components/compras/solicitacao` devolve 0
+  - [x] `git grep -ci neural` nos 3 arquivos devolve 0
   - [x] Inventário atualizado: B3-477, B3-478 → resolvido (E054)
   - [ ] CP-R1 completo
 - **Evidência a anexar:** grep e captura.

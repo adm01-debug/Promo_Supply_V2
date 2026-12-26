@@ -8,7 +8,7 @@
  * o comportamento de verdade -- nao uma copia da regra.
  */
 import { describe, it, expect } from 'vitest';
-import { indicadoresDaLista } from '../solicitacoesHelpers';
+import { indicadoresDaLista } from '@/lib/solicitacoesHelpers';
 
 const linha = (status: string, valorTotal: number) => ({ status, valorTotal });
 
