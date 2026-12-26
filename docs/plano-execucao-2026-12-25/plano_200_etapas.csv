@@ -50,10 +50,10 @@ E048,Gerar Ordem de Compra: número real e condição de pagamento real,2,B3-377
 E049,Gerar Ordem de Compra: cotação vencedora sem preço bloqueia a emissão,2,B1-281 B1-282,codigo,R1,P,E048 E005,E050 E054,D08,sim,concluida,copilot,1428,n/a,2026-12-25
 E050,Kanban: prazo medido pela data de necessidade,2,B3-384,codigo,R1,P,E002,E048 E049 E054,,não,concluida,copilot,PENDENTE_PR,,2026-12-26
 E051,"Solicitações: indicadores do topo sobre o total, não só a página",2,B3-367 B3-535 B3-550 B4-803 B4-848,codigo,R1,P,E002,E055 E056,,não,liberada,,,,
-E052,Solicitações: filtro avançado que realmente filtra,2,B1-294 B3-370 B3-452,codigo,R1,M,E051,E055 E056,,não,liberada,,,,
+E052,Solicitações: filtro avançado que realmente filtra,2,B1-294 B3-370 B3-452,codigo,R1,M,E051,E055 E056,,não,concluida,copilot,E052,,2026-12-26
 E053,"Cartão de solicitação: gestos e botões que gravam, erro visível e HTML válido",2,B1-296 B3-463 B3-592 B3-593 B5-952,codigo,R1,M,E052,E057 E058,,não,concluida,copilot,E053,,2026-12-26
-E054,"Nova solicitação: ""Fast Track"" pela alçada real e fim do rótulo ""Neural""",2,B3-477 B3-478,codigo,R1,P,E002,E048 E049 E050,,não,liberada,,,,
-E055,"Aprovações: variação calculada, erro visível e selos de ""IA"" honestos",2,B1-293 B3-469 B3-476 B3-524,codigo,R1,M,E002,E051 E052 E056,,concluida,copilot,PENDENTE_PR,,2026-12-26,
+E054,"Nova solicitação: ""Fast Track"" pela alçada real e fim do rótulo ""Neural""",2,B3-477 B3-478,codigo,R1,P,E002,E048 E049 E050,,não,concluida,copilot,E054,,2026-12-26
+E055,"Aprovações: variação calculada, erro visível e selos de ""IA"" honestos",2,B1-293 B3-469 B3-476 B3-524,codigo,R1,M,E002,E051 E052 E056,,não,liberada,,,,
 E056,"Comparadores de cotação: estratégia escolhida gravada e ""Escolha da IA"" real",2,B3-371 B3-446,codigo,R1,P,E002,E051 E052 E055,,não,liberada,,,,
 E057,Roteiro de produção: etapas com estado real,2,B3-459,codigo,R1,P,E002,E053 E058,,não,liberada,,,,
 E058,"Fornecedores: total do mês, última compra, estrelas e menu da linha",2,B3-415 B3-416 B3-466,codigo,R1,M,E002,E053 E057,,não,liberada,,,,
@@ -175,8 +175,8 @@ E173,Diálogos com descrição para leitor de tela (páginas),8,B5-948,codigo,R1
 E174,Campos com rótulo e controles com nome; regra de lint passa a barrar,8,B5-947 B5-954,codigo,R1,G,E172 E173,E177 E179,,não,liberada,,,,
 E175,"Botões de escolha, seletor usado como ação e 4 pontos a reconferir",8,B5-949 B5-953 B5-955 B5-960 B5-961 B5-965,codigo,R1,P,E174,E184 E187,,não,liberada,,,,
 E176,Idiomas: cumprir a promessa de 3 idiomas ou corrigir a promessa,8,B3-650 B4-853 B4-885 B4-889,codigo,R1,M,E005,E172 E173 E178,D29,sim,bloqueada (D29),,,,
-E177,Documento de segurança (SECURITY.md) alinhado ao que existe,8,B2-331 B3-618 B3-619 B3-621 B3-622 B4-869 B4-870 B4-871,docs,R0,P,E021 E176,E174 E178 E179,,não,liberada,,,,
-E178,Documento de backup (BACKUP_STRATEGY.md) dizendo a verdade,8,B3-624 B3-625 B3-627,docs,R0,P,E129,E172 E173 E176 E177 E179 E182,,não,liberada,,,,
+E177,Documento de segurança (SECURITY.md) alinhado ao que existe,8,B2-331 B3-618 B3-619 B3-621 B3-622 B4-869 B4-870 B4-871,docs,R0,P,E021 E176,E174 E178 E179,,não,concluida,copilot,PENDENTE_PR,,2026-12-26
+E178,Documento de backup (BACKUP_STRATEGY.md) dizendo a verdade,8,B3-624 B3-625 B3-627,docs,R0,P,E129,E172 E173 E176 E177 E179 E182,,não,concluida,copilot,PENDENTE_PR,,2026-12-26
 E179,Atlas do código: CI e provedor de IA corretos,8,B3-632 B3-633 B3-637 B3-667 B4-864 B4-866,docs,R0,P,E112,E174 E177 E178 E182,,não,liberada,,,,
 E180,"Atlas do código: contagens, rotas e mapas atualizados",8,B3-635 B3-639 B3-641 B3-643 B3-644 B3-645 B3-661 B4-863 B4-867 B4-868 B5-940,docs,R0,M,E076 E179,E184 E188,,não,liberada,,,,
 E181,Auditorias antigas marcadas como históricas e promessas fictícias retiradas,8,B3-638 B3-647 B3-654 B3-658 B3-662 B3-664 B3-665 B3-669 B3-672 B3-673 B4-855 B4-856,docs,R0,P,E180,E184 E185,,não,liberada,,,,
@@ -187,7 +187,7 @@ E185,Guias dos agentes (AGENTS.md e docs/agentes) sem números e linhas vencidos
 E186,Inventário e documentos gerados: geradores e textos corrigidos,8,B3-694 B3-697 B3-698 B3-702 B3-704 B4-882,ci,R3,P,E076,E187 E188 E189,,sim,liberada,,,,
 E187,Três documentos menores alinhados ao código,8,B3-614 B3-628 B3-699,docs,R0,P,E002,E175 E186 E188 E189,,não,liberada,,,,
 E188,Código de segurança sem uso: remover o que ninguém chama,8,B3-562 B3-655 B4-721,edge,R2,P,E002,E180 E186 E187,,não,liberada,,,,
-E189,Caderno de pendências: levantamento de código morto atualizado,8,PEN-08,docs,R0,P,E108 E188,E186 E187,,não,liberada,,,,
+E189,Caderno de pendências: levantamento de código morto atualizado,8,PEN-08,docs,R0,P,E108 E188,E186 E187,,não,concluida,copilot,,2026-12-26,
 E190,Verificação da Onda 8,8,estrutural,leitura,R0,P,E172-E189,,,não,liberada,,,,
 E191,Reexecutar a linha de base de qualidade e comparar com o início,Fechamento,estrutural,leitura,R0,M,E029 E061 E083 E109 E131 E151 E171 E190,E192,,não,liberada,,,,
 E192,Refotografar a produção e comparar com o início,Fechamento,estrutural,leitura,R0,M,E029 E061 E083 E109 E131 E151 E171 E190,E191,,não,liberada,,,,
