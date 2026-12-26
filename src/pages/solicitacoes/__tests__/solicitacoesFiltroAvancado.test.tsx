@@ -81,9 +81,10 @@ vi.mock("@/features/solicitacoes", () => ({
 vi.mock("@/features/solicitacoes/hooks/useFluxosAprovacao", () => ({
   useFluxosAprovacao: () => ({ fluxos: {}, historicos: {}, loading: false }),
 }));
-const semNomes = new Map<string, string>();
+// O nome do vendedor vem do mapa id -> nome do perfil do gestor.
+const nomes = new Map<string, string>([['u-ana', 'Ana'], ['u-bruno', 'Bruno']]);
 vi.mock("@/features/solicitacoes/hooks/useNomesDeGestor", () => ({
-  useNomesDeGestor: () => semNomes,
+  useNomesDeGestor: () => nomes,
 }));
 
 const base = (id: string, titulo: string, aprovador: string | null) => ({
@@ -132,9 +133,8 @@ describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
 
     await user.click(screen.getByRole('button', { name: /Filtros Avançados|Filtros/i }));
     await user.click(await screen.findByText('Vendedor'));
-    console.log("BODY", document.body.innerHTML.slice(0, 4000));
     await user.click(await screen.findByLabelText("Bruno"));
-    await user.click(screen.getByRole('button', { name: /Aplicar/i }));
+    await user.click(screen.getByRole("button", { name: /Apply Filters/i }));
 
     await waitFor(() => {
       expect(screen.getByText('Camisetas do fornecedor B')).toBeInTheDocument();
