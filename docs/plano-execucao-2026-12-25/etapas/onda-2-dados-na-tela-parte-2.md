@@ -96,10 +96,10 @@
 - **Escopo — NÃO fazer:** criar configuração de SLA por empresa.
 - **Arquivos/objetos esperados:** `src/pages/kanban/KanbanWorkflow.tsx`
 - **Checklist de conclusão:**
-  - [ ] 🔄 Função reconfirmada no HEAD
-  - [ ] Teste: com data de necessidade amanhã → crítico; em 10 dias → normal; sem data → regra de horas
-  - [ ] Inventário atualizado: B3-384 → resolvido (E050)
-  - [ ] CP-R1 completo
+  - [x] 🔄 Função reconfirmada no HEAD
+  - [x] Teste: com data de necessidade amanhã → crítico; em 10 dias → normal; sem data → regra de horas
+  - [x] Inventário atualizado: B3-384 → resolvido (E050)
+  - [x] CP-R1 completo
 - **Evidência a anexar:** saída do teste.
 - **Rollback:** RB-R1
 - **Se travar:** ST.
