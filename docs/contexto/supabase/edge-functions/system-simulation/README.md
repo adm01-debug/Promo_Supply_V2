@@ -4,7 +4,7 @@
 |---|---|
 | nome | system-simulation |
 | status | ACTIVE |
-| versão | 85 |
+| versão | 88 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/system-simulation/index.ts |
 | import_map |  |

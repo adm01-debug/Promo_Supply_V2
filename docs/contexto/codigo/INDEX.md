@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5d1fd38f9d711df17007fa9ea55f91a426a5fd9d` (2026-12-25T23:34:12-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f01678aa1d5181ef8be5aeafabad63d8f0d898b0` (2026-12-26T00:07:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-26 `f01678a` test(workflow): fuzz espera 422 na recusa por contrato (#1450)
 - 2026-12-25 `5d1fd38` fix(i18n): documento se declarava ingles com a tela toda em portugues (#1457)
 - 2026-12-25 `f3c9edd` fix(sla): graficos de prazo contavam dias em UTC e mudavam conforme a hora (#1456)
 - 2026-12-25 `a8838db` fix(auth): painel do login ficava ilegivel no tema claro (#1455)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-25 `9d21e22` fix(db): fecha TRUNCATE no default ACL e unifica as 4 travas de seguranca pendentes (#1410)
 - 2026-12-25 `819ba64` fix(gerar-ordem): numero da OC como string para o WhatsApp, e-mail e PDF (#1429)
 - 2026-12-25 `f542e66` fix(gerar-ordem): OC nao usa mais o valor estimado como preco (E049) (#1428)
-- 2026-12-25 `1ff2d01` fix(pedidos): mostra o erro dos itens e baixa a catraca de lint (#1427)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

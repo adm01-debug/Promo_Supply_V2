@@ -4,7 +4,7 @@
 |---|---|
 | nome | process-outbox |
 | status | ACTIVE |
-| versão | 67 |
+| versão | 69 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/process-outbox/index.ts |
 | import_map |  |
