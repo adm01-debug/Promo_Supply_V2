@@ -14,10 +14,10 @@ Ler quando for confirmar um deploy, mexer em env var do front, domínio ou publi
 
 ## Deploy e edge functions
 
-- **Front (Vercel):** deploy automático na `main`. A proteção de `main` exige **um** check obrigatório
-  (`Contratos da automação local`) e nenhuma revisão
-  (`gh api /repos/adm01-debug/Promo_Supply_V2/branches/main/protection`), então um merge com CI vermelha nos
-  demais checks vai para produção — o detalhe dos checks está em `docs/agentes/github-ci.md`. Depois de mergear,
+- **Front (Vercel):** deploy automático na `main`. A proteção de `main` exige **quatro** checks
+  (lista em `docs/agentes/github-ci.md`) e nenhuma revisão
+  (`gh api /repos/adm01-debug/Promo_Supply_V2/branches/main/protection`), mas administrador passa por cima e um merge com CI vermelha
+  vai para produção — o detalhe dos checks está em `docs/agentes/github-ci.md`. Depois de mergear,
   confira o deployment (`mcp__Vercel__list_deployments`) e reporte — o AGENTS.md exige deploy confirmado para
   dizer "pronto".
 - **A branch `contexto` não deploya de propósito:** o `contexto.yml` escreve um `vercel.json` com

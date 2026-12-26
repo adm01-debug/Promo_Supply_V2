@@ -62,7 +62,7 @@ wsl -d Ubuntu-24.04 -- bash -lc "cd /home/joaquim_ataides/projetos/Promo_Supply_
 | Campo | Estado | Como foi verificado |
 |---|---|---|
 | Branch protection em `main` | **existe** — `required_status_checks.strict=false`, `enforce_admins=false` | `gh api /repos/.../branches/main/protection`, 2026-11-26 |
-| Required status checks | **um**: `Contratos da automação local` (job homônimo do `automation-local.yml`). Quality Gate, Unit, E2E, CodeQL, Dependency Review e mensagens de commit rodam mas **não** bloqueiam merge | `gh api /branches/main/protection/required_status_checks`, 2026-11-26 |
+| Required status checks | **quatro**: `Contratos da automação local`, `Quality Gate (Lint, Typecheck, RLS Audit)`, `Unit & Integration Tests (Frontend + Edge)` e `Suites e documentacao gerada`. E2E, CodeQL, Dependency Review, ledger e mensagens de commit rodam mas **não** bloqueiam merge | alterado e lido de volta em 2026-12-26 |
 | Review obrigatório | nenhum (`required_pull_request_reviews` ausente) | idem |
 | Merge | `allow_squash_merge=true` · `allow_merge_commit=true` · `allow_rebase_merge=true` · `delete_branch_on_merge=**false**` · `allow_auto_merge=false` | `GET /repos/...`, 2026-11-26 |
 | Visibilidade | **público** (minuto de Actions é grátis em repo público; o `contexto.yml` ocupa um runner por hora) | `GET /repos/adm01-debug/Promo_Supply_V2`, 2026-11-25 |
@@ -71,9 +71,9 @@ wsl -d Ubuntu-24.04 -- bash -lc "cd /home/joaquim_ataides/projetos/Promo_Supply_
 
 Consequências práticas, não opinião:
 
-- **Um check bloqueia, o resto não.** Só `Contratos da automação local` é obrigatório: um commit que
-  quebra `main.yml`, `guards.yml` ou o E2E pode ser mergeado assim que a automação local passar. Quem
-  mergeia continua responsável por ler os outros checks. Depois do merge, confira o deploy
+- **Quatro checks bloqueiam, menos para administrador** (`enforce_admins=false`): os agentes usam a conta
+  do dono, então quem mergeia continua responsável por ler o CI. Só entra na lista check que roda em **toda**
+  PR; o do ledger tem filtro de `paths` e, exigido, deixaria PR sem migration pendurada para sempre. Depois do merge, confira o deploy
   (`docs/agentes/deploy.md`).
 - **`delete_branch_on_merge=false`:** apague a branch à mão depois do squash, senão o repo acumula branches
   de agente.
@@ -98,7 +98,7 @@ aquele README à mão: mude o bloco no YAML e regere.
 | `guards.yml` | PR e push em `main`; job do bundle só em push/dispatch | guards offline portados do Zapp: suítes de `scripts/`, inventário de testes, `--check` das duas docs geradas, mensagem de commit de cada commit da PR, `bun audit` em dependência de produção e varredura de `service_role` no bundle |
 | `branch-hygiene-audit.yml` | segunda 09:34 UTC, dispatch | somente leitura: branches patch-equivalentes a `main`, branches paradas >30 d, PRs paradas >7 d, versões novas da toolchain, SLA de code scanning. Publica nas issues `[branch-hygiene]` e `[kpi-actions]`; **nunca apaga branch** |
 | `notifica-falha-main.yml` | `workflow_run` dos **oito** workflows vigiados (os seis acima + `Paridade migrations x banco (semanal)` + `Deploy das edge functions`), na `main` | abre (ou comenta, no máximo 1×/6 h) a issue `[falha-main] <workflow> falhou na main`. Sem ele, um agendado pode falhar por semanas sem ninguém ver |
-| `automation-local.yml` ("Automação local") | PR e push em `main`, dispatch | **única checagem obrigatória** da branch protection (`Contratos da automação local`): valida perfis, aliases e encadeamentos da automação e roda as suítes registradas em fixtures isoladas |
+| `automation-local.yml` ("Automação local") | PR e push em `main`, dispatch | checagem obrigatória da branch protection (`Contratos da automação local`): valida perfis, aliases e encadeamentos da automação e roda as suítes registradas em fixtures isoladas |
 | `deploy-edge-functions.yml` ("Deploy das edge functions") | push em `main` nos paths `supabase/functions/**` ou o próprio YAML; dispatch (`functions=`, `remove=`) | **publica as edge functions** no projeto oficial; as isenções de `verify_jwt` vêm de `supabase/config.toml` (ver `deploy.md`) |
 | `backup-sentinela.yml` ("Sentinela de ponto de restauracao (semanal)") | quinta 11:37 UTC, dispatch | **só lê** a Management API (`GET /v1/projects/<ref>/database/backups`) e exige PITR ligado ou um backup concluído nos últimos 8 dias; sem isso abre/comenta a issue `backup-sentinela` e fica vermelho. **Não cria backup nenhum** nem prova cópia off-site, execução de `scripts/backup/backup-db.sh` ou teste de restore |
 | `paridade-banco.yml` ("Paridade migrations x banco") | segunda 09:00 UTC, dispatch, push em `scripts/ci/paridade-migrations-banco.*` | compara os objetos declarados nas migrations com o banco vivo; allowlist em `scripts/ci/paridade-migrations-banco.allowlist.json` |
@@ -188,7 +188,7 @@ contrato de banco em shell, Talk X/Evolution/telefonia), `scripts/e2e-isolated/`
   fazer (o `bun.lock` aponta pacotes para `europe-west4-npm.pkg.dev`, que o proxy da sessão recusa com 403).
   Medir no CI e commitar o baseline na mesma PR.
 - `github-settings-guard.mjs` + baseline (confere e restaura o perímetro do GitHub): a branch protection
-  **existe** hoje com um check obrigatório (`Contratos da automação local`), então o guard passa a ter o
+  **existe** hoje com quatro checks obrigatórios, então o guard passa a ter o
   que vigiar — mudar o perímetro é decisão do dono.
 - `check-workflow-pins.mjs` (exige SHA de 40 caracteres em toda action): as 8 actions de `main.yml` mais
   as de `aplicar-migration-prod.yml` e `paridade-banco.yml` foram pinadas em 25/11/2026 (`actions/checkout`,
