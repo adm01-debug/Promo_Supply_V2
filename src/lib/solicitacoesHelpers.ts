@@ -1,4 +1,7 @@
-import type { Solicitacao } from "@/features/solicitacoes";
+// Tipo de base vem de `@/lib` (e nao do barril da feature): o barril exporta o
+// hook que usa a regra de transicao daqui, e isso fechava um ciclo
+// `useSolicitacoes -> features/solicitacoes/index -> solicitacoesHelpers`.
+import type { SolicitacaoDoBanco } from "@/lib/tiposSolicitacao";
 import type { Solicitacao as MockSolicitacao, LegacySolicitacao } from "@/types/legacyTypes";
 import { nullishStr, nullishNum } from "@/lib/dbMapping";
 import { referenciasDaOrigem } from "@/pages/solicitacoes/origemDaSolicitacao";
