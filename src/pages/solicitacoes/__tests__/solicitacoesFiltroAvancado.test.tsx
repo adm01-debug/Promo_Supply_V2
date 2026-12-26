@@ -134,6 +134,9 @@ describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
     await user.click(screen.getByRole('button', { name: /Filtros Avançados|Filtros/i }));
     await user.click(await screen.findByText('Vendedor'));
     await user.click(await screen.findByLabelText("Bruno"));
+    await new Promise((r) => setTimeout(r, 300));
+    const caixa = await screen.findByLabelText("Bruno");
+    console.log("MARCADA", caixa.getAttribute("data-state"), caixa.getAttribute("aria-checked"));
     await user.click(screen.getByRole("button", { name: /Apply Filters/i }));
 
     await waitFor(() => {
