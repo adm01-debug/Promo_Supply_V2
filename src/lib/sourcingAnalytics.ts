@@ -13,7 +13,24 @@
   deliveryDate?: string;
   orderNumber?: string;
   orderId?: string;
+  /**
+   * Pedido sem itens detalhados: `totalPrice` e o valor do pedido inteiro e o
+   * preco unitario e DESCONHECIDO. Serve para somar gasto, nunca para as contas
+   * de preco unitario (media por categoria, tendencia, comparacao de fornecedor).
+   */
+  semItensDetalhados?: boolean;
 }
+
+/**
+ * Preco unitario de um registro, ou 0 quando nao se sabe.
+ *
+ * Um pedido de uma unidade so tem `totalPrice`, e ali ele E o preco unitario --
+ * dai o fallback. Mas um pedido sem itens detalhados tambem chega com
+ * `quantity: 1` fabricado, e cair no fallback punha o valor do pedido INTEIRO na
+ * media de preco da categoria. Por isso o fallback respeita a marca.
+ */
+const precoUnitario = (r: SourcingRecordLike): number =>
+  r.semItensDetalhados ? 0 : (r.unitPrice > 0 ? r.unitPrice : r.totalPrice);
 
 export interface SupplierLike {
   id: string;
@@ -114,7 +131,7 @@ export function buildRepurchasePredictions(
     const intervaloMedio =
       intervalos.length > 0 ? intervalos.reduce((s, d) => s + d, 0) / intervalos.length : null;
 
-    const precos = ordered.map((r) => (r.unitPrice > 0 ? r.unitPrice : r.totalPrice)).filter((p) => p > 0);
+    const precos = ordered.map(precoUnitario).filter((p) => p > 0);
     const precoMedio = precos.length > 0 ? precos.reduce((s, p) => s + p, 0) / precos.length : 0;
     const precoUltimo = precos.length > 0 ? precos[precos.length - 1] : 0;
 
@@ -186,12 +203,12 @@ export function buildCategoryBenchmark(records: SourcingRecordLike[]): CategoryB
 
   return Array.from(porCategoria.entries())
     .map(([categoria, lista]) => {
-      const precos = lista.map((r) => (r.unitPrice > 0 ? r.unitPrice : r.totalPrice)).filter((p) => p > 0);
+      const precos = lista.map(precoUnitario).filter((p) => p > 0);
       const precoMedioNos = precos.length > 0 ? precos.reduce((s, p) => s + p, 0) / precos.length : 0;
 
       const porFornecedor = new Map<string, number[]>();
       lista.forEach((r) => {
-        const preco = r.unitPrice > 0 ? r.unitPrice : r.totalPrice;
+        const preco = precoUnitario(r);
         if (preco <= 0) return;
         const list = porFornecedor.get(r.supplierName) || [];
         list.push(preco);
@@ -394,7 +411,7 @@ export function buildCategoryPriceIndex(records: SourcingRecordLike[]) {
   const resultado = new Map<string, number>();
   porCategoria.forEach((lista, categoria) => {
     const ordenados = sortByDate(lista).filter((r) => toTime(r.purchaseDate) !== null);
-    const precos = ordenados.map((r) => (r.unitPrice > 0 ? r.unitPrice : r.totalPrice)).filter((p) => p > 0);
+    const precos = ordenados.map(precoUnitario).filter((p) => p > 0);
     if (precos.length < 2) {
       resultado.set(categoria, 0);
       return;

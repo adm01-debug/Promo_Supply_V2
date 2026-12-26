@@ -42,7 +42,6 @@ interface SolicitacaoCardProps {
   onReject?: () => void;
   onArchive?: () => void;
   onDuplicate?: () => void;
-  onViewDetail?: () => void;
   /** Etapas reais de aprovacao da solicitacao (`approval_steps`). */
   fluxo?: FluxoAprovacao | null;
   fluxoLoading?: boolean;
@@ -120,7 +119,6 @@ export const SolicitacaoCard = ({
   onReject,
   onArchive,
   onDuplicate,
-  onViewDetail,
   fluxo = null,
   fluxoLoading = false,
   fluxoErro = null,
@@ -296,19 +294,6 @@ export const SolicitacaoCard = ({
               </div>
             </div>
             <p className="text-sm font-medium text-zinc-100 mb-4 line-clamp-2 leading-relaxed">{solicitacao.produto}</p>
-
-            {onViewDetail && (
-              <Button
-                variant="link"
-                size="sm"
-                onClick={(e) => { e.stopPropagation(); onViewDetail(); }}
-                className="mb-3 h-auto p-0 text-[10px] font-black uppercase tracking-widest text-violet-400 hover:text-violet-300"
-                aria-label={`Ver detalhes da solicitação ${solicitacao.id}`}
-              >
-                Ver detalhes
-                <ChevronRight className="ml-1 w-3 h-3" />
-              </Button>
-            )}
 
             {valorEstimadoAusente && (
               <div className="mb-4 flex items-start gap-2 rounded-xl border border-amber-500/20 bg-amber-500/5 px-3 py-2">
