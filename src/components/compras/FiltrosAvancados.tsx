@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { 
   Filter, 
   Calendar,
@@ -96,10 +96,14 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply, vendedores
   // E052: o painel guardava `localFilters` so na montagem. Depois de aplicar um
   // filtro, reabrir mostrava o estado antigo e "Limpar" restaurava os filtros da
   // PRIMEIRA abertura -- clicar em Aplicar devolvia os filtros velhos.
-  const [localFilters, setLocalFilters] = useState<AdvancedFilters>(filters);
-  useEffect(() => {
-    if (open) setLocalFilters(filters);
-  }, [open, filters]);
+  const [ajuste, setAjuste] = useState({ aberto: false, filtros: filters });
+  if (ajuste.filtros !== filters) setAjuste({ aberto: open, filtros: filters });
+  const localFilters = open || ajuste.aberto ? filters : ajuste.filtros;
+  const setLocalFilters = (valor: AdvancedFilters | ((prev: AdvancedFilters) => AdvancedFilters)) =>
+    setAjuste((prev) => ({
+      aberto: false,
+      filtros: typeof valor === "function" ? valor(prev.aberto ? filters : prev.filtros) : valor,
+    }));
   const { availableEmpresas } = useAuth();
   const empresasOptions = useMemo(
     () => montarEmpresas(availableEmpresas).map((e) => e.nome),
