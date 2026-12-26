@@ -1,4 +1,12 @@
 import { buildCorsHeaders } from "../_shared/security.ts";
+import {
+  analisarTextoJson,
+  ehErroDeContrato,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { GenerateContractPdfContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "generate-contract-pdf", version: "v1" };
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -65,9 +73,10 @@ Deno.serve(async (req) => {
     });
     if (!rl.allowed) return rateLimitedResponse(rl.retryAfterSeconds, cors);
 
-    const body = await req.json().catch(() => ({}));
-    const contract_id = typeof body?.contract_id === "string" ? body.contract_id : null;
-    if (!contract_id) throw new Error("contract_id é obrigatório");
+    // `contract_id` ausente virava `throw` e o catch do fim devolvia 500: campo
+    // obrigatorio ausente respondia como falha do servidor.
+    const body = analisarTextoJson(GenerateContractPdfContract, await req.text(), CONTRATO);
+    const contract_id = body.contract_id as string;
 
     logger.info("Generating contract HTML", { contractId: contract_id, userId: userData.user.id });
 
@@ -253,6 +262,9 @@ Deno.serve(async (req) => {
       headers: buildResponseHeaders(cors),
     });
   } catch (error: unknown) {
+    if (ehErroDeContrato(error)) {
+      return respostaDeContrato(error, crypto.randomUUID().slice(0, 8), cors);
+    }
     const msg = error instanceof Error ? error.message : "Erro desconhecido";
     logger.error("Error generating contract PDF", { error: msg });
     return new Response(JSON.stringify({ error: msg }), {

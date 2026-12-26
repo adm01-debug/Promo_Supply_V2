@@ -1,4 +1,12 @@
 import { buildCorsHeaders } from "../_shared/security.ts";
+import {
+  analisarContrato,
+  ehErroDeContrato,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { WebauthnRegisterContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "webauthn-register", version: "v1" };
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -72,14 +80,15 @@ Deno.serve(async (req) => {
     const supabaseServiceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
-    const body = await req.json().catch(() => ({}));
-    const { action, userId, email, credential, credentialName } = body ?? {};
-    if (!action || (action !== 'start' && action !== 'finish')) {
-      throw new Error('Invalid action');
-    }
-    if (typeof email !== 'string' || !email.includes('@') || email.length > 254) {
-      throw new Error('Email inválido');
-    }
+    // Mesma historia do webauthn-authenticate: `credential` era destruturado em
+    // `finish` sem conferir, e a recusa de `action`/`email` saia por frase.
+    // deno-lint-ignore no-explicit-any
+    const body: any = analisarContrato(
+      WebauthnRegisterContract,
+      await req.json().catch(() => ({})),
+      CONTRATO,
+    );
+    const { action, userId, email, credential, credentialName } = body;
     console.log(`WebAuthn register action: ${action}`);
 
     // SECURITY: Ensure the userId from the body matches the authenticated user
@@ -241,6 +250,9 @@ Deno.serve(async (req) => {
 
     throw new Error('Invalid action');
   } catch (error: unknown) {
+    if (ehErroDeContrato(error)) {
+      return respostaDeContrato(error, crypto.randomUUID().slice(0, 8), cors);
+    }
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
     console.error('WebAuthn register error:', error);
     const status = errorMessage.includes("Não autorizado") ? 401 : 400;

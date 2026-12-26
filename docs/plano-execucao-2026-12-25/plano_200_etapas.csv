@@ -48,7 +48,7 @@ E046,Operações em massa: desfazer para todas as ações e fim da economia inve
 E047,"Detalhe do pedido: regra da 1ª peça, aba de auditoria e erro visível",2,B1-295 B3-374 B3-375,codigo,R1,M,E002,E044 E046,,não,liberada,,,,
 E048,Gerar Ordem de Compra: número real e condição de pagamento real,2,B3-377 B5-946,codigo,R1,M,E002,E050 E054,,não,liberada,,,,
 E049,Gerar Ordem de Compra: cotação vencedora sem preço bloqueia a emissão,2,B1-281 B1-282,codigo,R1,P,E048 E005,E050 E054,D08,sim,concluida,copilot,1428,n/a,2026-12-25
-E050,Kanban: prazo medido pela data de necessidade,2,B3-384,codigo,R1,P,E002,E048 E049 E054,,não,liberada,,,,
+E050,Kanban: prazo medido pela data de necessidade,2,B3-384,codigo,R1,P,E002,E048 E049 E054,,não,concluida,copilot,PENDENTE_PR,,2026-12-26
 E051,"Solicitações: indicadores do topo sobre o total, não só a página",2,B3-367 B3-535 B3-550 B4-803 B4-848,codigo,R1,P,E002,E055 E056,,não,liberada,,,,
 E052,Solicitações: filtro avançado que realmente filtra,2,B1-294 B3-370 B3-452,codigo,R1,M,E051,E055 E056,,não,liberada,,,,
 E053,"Cartão de solicitação: gestos e botões que gravam, erro visível e HTML válido",2,B1-296 B3-463 B3-592 B3-593 B5-952,codigo,R1,M,E052,E057 E058,,não,liberada,,,,

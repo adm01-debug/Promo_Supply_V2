@@ -14,6 +14,9 @@
  *      Falha aqui responde 502: o reenvio do Finance tenta de novo e a inbox não duplica nada.
  */
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
+import { recusaDeEvento, recusaDeVersao, VERSAO_ENVELOPE } from './recusaDeContrato.ts';
+import { headersDaVersao, versaoDoPagamento } from './versaoDoPagamento.ts';
+import { ehErroDeContrato, respostaDeContrato } from '../_shared/contrato_erro.ts';
 import { json, lerPostAssinado, UUID } from '../_shared/promo-tarefas/http.ts';
 import { lerEnvelope } from '../_shared/promo-tarefas/eventos.ts';
 
@@ -220,14 +223,26 @@ export function criarHandlerPagamentoEfetuado(opts: {
     const e = lidoEnvelope.envelope;
 
     if (e.tipo !== TIPO_EVENTO) return json({ erro: 'tipo_nao_suportado', tipo: e.tipo }, 422);
-    if (e.versao !== 1) return json({ erro: 'versao_nao_suportada', versao: e.versao }, 422);
+    if (e.versao !== VERSAO_ENVELOPE) return recusaDeVersao(TIPO_EVENTO, e.versao);
     if (e.origem !== 'finance' || !e.ocorrido_em) return json({ erro: 'origem_invalida' }, 422);
+    // Qual dos dois formatos do Finance chegou (v1 = RB-012, v2 = registro
+    // central). So identifica e recusa versao que esta edge nao le; o conteudo
+    // segue validado por IdsSchema/DadosSchema depois da normalizacao.
+    const lida = versaoDoPagamento(req, e.ids, e.dados);
+    if (ehErroDeContrato(lida)) return respostaDeContrato(lida, e.evento_id);
+    const cabecalhosVersao = headersDaVersao(lida);
+
     const normalizado = normalizarFormato(e.ids, e.dados);
     const ids = IdsSchema.safeParse(normalizado.ids);
     const dados = DadosSchema.safeParse(normalizado.dados);
     if (!ids.success || !dados.success) {
-      const campo = [...(ids.success ? [] : ids.error.issues), ...(dados.success ? [] : dados.error.issues)][0]?.path.join('.');
-      return json({ erro: 'evento_invalido', campo }, 400);
+      // Antes: 400 com apenas o PRIMEIRO campo errado. Agora: 422 com a lista
+      // inteira, prefixada por `ids.`/`dados.` para nao confundir campos de
+      // mesmo nome nos dois blocos. `erro` e `campo` seguem no corpo.
+      return recusaDeEvento(TIPO_EVENTO, [
+        ...(ids.success ? [] : ids.error.issues.map((i) => ({ ...i, path: ['ids', ...i.path] }))),
+        ...(dados.success ? [] : dados.error.issues.map((i) => ({ ...i, path: ['dados', ...i.path] }))),
+      ]);
     }
 
     let registro: ResultadoRegistro;
@@ -245,14 +260,20 @@ export function criarHandlerPagamentoEfetuado(opts: {
       return json({ erro: 'falha_ao_registrar' }, 500);
     }
 
-    const resposta = (extra: Record<string, unknown> = {}) =>
-      json({
+    // Toda resposta de sucesso carrega a versao lida; no formato antigo, tambem
+    // `Deprecation` e `X-Contract-Successor-Version`. E como o Finance descobre
+    // sozinho que o RB-012 tem sucessora -- antes as duas respostas eram iguais.
+    const resposta = (extra: Record<string, unknown> = {}) => {
+      const base = json({
         ok: true,
         repetido: registro.repetido,
         comprovante_id: registro.comprovante_id,
         envio_status: registro.envio_status,
         ...extra,
       });
+      for (const [k, v] of Object.entries(cabecalhosVersao)) base.headers.set(k, v);
+      return base;
+    };
     // Repetido com o arquivo já guardado: nada a fazer, 2xx para o Finance parar de reenviar.
     if (!registro.arquivo_pendente || !registro.comprovante_id) return resposta();
 

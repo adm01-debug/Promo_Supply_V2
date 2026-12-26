@@ -24,6 +24,8 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { buildCorsHeaders, safeErrorMessage } from "../_shared/security.ts";
+import { analisarTextoJson, ehErroDeContrato, respostaDeContrato } from "../_shared/contrato_erro.ts";
+import { ReceiveOsSyncContract } from "../_shared/contracts.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
 import {
   getIdempotentResponse,
@@ -185,16 +187,23 @@ serve(async (req) => {
 
   let body: OsEventBody;
   try {
+    // A forma do envelope vira contrato: antes `payload` entrava cru no mapeamento
+    // e so quebrava la dentro. A recusa sai na forma unica 422 (code/message/
+    // fields); `OsPayloadError`, que e regra de negocio, segue com `{error, field}`.
+    analisarTextoJson(ReceiveOsSyncContract, bodyText, {
+      name: "receive-os-sync",
+      version: "v1",
+    });
     body = JSON.parse(bodyText || "{}");
-  } catch {
+  } catch (err) {
+    if (ehErroDeContrato(err)) {
+      return respostaDeContrato(err, crypto.randomUUID().slice(0, 8), cors);
+    }
     return json({ error: "Invalid JSON" }, 400, cors);
   }
 
-  const payload = (body.payload ?? {}) as OsPayload;
-  const osId = typeof payload.os_id === "string" ? payload.os_id : "";
-  if (!osId) {
-    return json({ error: "payload.os_id ausente", field: "os_id" }, 422, cors);
-  }
+  const payload = body.payload as OsPayload;
+  const osId = payload.os_id as string;
 
   // Chave deterministica: o mesmo fechamento de OS sempre cai na mesma chave,
   // independente de reenvio ou de o body ganhar campo novo no futuro.

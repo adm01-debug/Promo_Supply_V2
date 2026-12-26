@@ -119,14 +119,26 @@ Deno.test('prazo prometido: versao diferente de 1 e recusada', async () => {
   const handler = criarHandlerPrazoIniciado({ segredos: [SEGREDO], banco: bancoFalso(OK), agoraMs: () => AGORA });
   const res = await handler(await post(envelope({ raiz: { versao: 2 } })));
   assertEquals(res.status, 422);
-  assertEquals(await res.json(), { erro: 'versao_nao_suportada', versao: 2 });
+  // O corpo agora traz o formato unico (code/message/fields) AO LADO das chaves
+  // legadas que o despachante do emissor ja le, e diz quais versoes sao aceitas.
+  const corpo = await res.json() as {
+    erro: string;
+    versao: number;
+    code: string;
+    fields: { field: string; message: string }[];
+  };
+  assertEquals(corpo.erro, 'versao_nao_suportada');
+  assertEquals(corpo.versao, 2);
+  assertEquals(corpo.code, 'versao_de_contrato_desconhecida');
+  assertEquals(corpo.fields[0].field, '_contract_version');
+  assertEquals(corpo.fields[0].message, 'Versoes aceitas: v1.');
 });
 
 Deno.test('prazo prometido: data fora do formato AAAA-MM-DD nao chega ao banco', async () => {
   const chamadas: unknown[] = [];
   const handler = criarHandlerPrazoIniciado({ segredos: [SEGREDO], banco: bancoFalso(OK, chamadas), agoraMs: () => AGORA });
   const res = await handler(await post(envelope({ dados: { entrega_prometida_ate: '20/01/2027' } })));
-  assertEquals(res.status, 400);
+  assertEquals(res.status, 422);
   assertEquals((await res.json()).erro, 'evento_invalido');
   assertEquals(chamadas.length, 0);
 });
@@ -134,7 +146,7 @@ Deno.test('prazo prometido: data fora do formato AAAA-MM-DD nao chega ao banco',
 Deno.test('prazo prometido: prioridade fora do enum e recusada', async () => {
   const handler = criarHandlerPrazoIniciado({ segredos: [SEGREDO], banco: bancoFalso(OK), agoraMs: () => AGORA });
   const res = await handler(await post(envelope({ dados: { prioridade: 'urgentissimo' } })));
-  assertEquals(res.status, 400);
+  assertEquals(res.status, 422);
 });
 
 Deno.test('prazo prometido: OC desconhecida responde 422 (reenvio nao conserta)', async () => {

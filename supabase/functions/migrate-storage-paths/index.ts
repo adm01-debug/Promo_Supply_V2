@@ -7,6 +7,8 @@ import { safeErrorMessage, buildCorsHeaders } from "../_shared/security.ts";
 // Dry-run: passe { dryRun: true } no body para apenas simular.
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
+import { analisarTextoJson, ehErroDeContrato, respostaDeContrato } from "../_shared/contrato_erro.ts";
+import { MigrateStoragePathsContract } from "../_shared/contracts.ts";
 import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.38.4";
 
 const BUCKETS = ["documentos", "comprovantes"] as const;
@@ -112,8 +114,15 @@ serve(async (req) => {
       });
     }
 
-    const body = await req.json().catch(() => ({}));
-    const dryRun = Boolean(body?.dryRun);
+    // `req.json().catch(() => ({}))` + `Boolean(body?.dryRun)` transformava JSON
+    // quebrado em `{}` e rodava a migracao DE VERDADE em producao. Agora corpo
+    // malformado, ou chave fora do contrato (`dryrun`, `dry_run`), reprova com
+    // 422 antes de qualquer `move()`.
+    const { dryRun = false } = analisarTextoJson(
+      MigrateStoragePathsContract,
+      await req.text(),
+      { name: "migrate-storage-paths", version: "v1" },
+    );
 
     // Mapa user_id -> tenant_id a partir de profiles.
     const { data: profiles, error: pErr } = await admin
@@ -217,6 +226,10 @@ serve(async (req) => {
       headers: { ...cors, "Content-Type": "application/json" },
     });
   } catch (err) {
+    // Payload fora do contrato e erro do cliente: 422 com os campos, nao 500.
+    if (ehErroDeContrato(err)) {
+      return respostaDeContrato(err, "req_" + crypto.randomUUID().slice(0, 8), cors);
+    }
     const msg = safeErrorMessage(err);
     return new Response(JSON.stringify({ error: msg }), {
       status: 500,

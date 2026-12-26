@@ -44,6 +44,24 @@ export const parseDateValue = (value: string): Date => {
   return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(value);
 };
 
+/**
+ * Dias de calendario ate uma data de prazo: hoje = 0, ontem = -1, amanha = 1.
+ *
+ * Os paineis de SLA faziam `Math.ceil((new Date(data) - agora) / DIA)`, com
+ * dois erros: `new Date("2026-12-26")` e meia-noite UTC (no Brasil, 21h do dia
+ * 25), e medir em milissegundos fazia a contagem mudar conforme a HORA em que
+ * se abria o painel -- a mesma solicitacao aparecia no prazo de manha e vencida
+ * a noite. Comparar meia-noite local com meia-noite local resolve os dois.
+ *
+ * `Math.round` cobre os dias de 23h e 25h do horario de verao.
+ */
+export const diasAteData = (value: string, agora: Date = new Date()): number => {
+  const prazo = parseDateValue(value);
+  const inicioDoPrazo = new Date(prazo.getFullYear(), prazo.getMonth(), prazo.getDate());
+  const inicioDeHoje = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate());
+  return Math.round((inicioDoPrazo.getTime() - inicioDeHoje.getTime()) / 86_400_000);
+};
+
 export const formatDate = (date: string | Date): string =>
   format(typeof date === 'string' ? parseDateValue(date) : date, "dd/MM/yyyy", { locale: ptBR });
 

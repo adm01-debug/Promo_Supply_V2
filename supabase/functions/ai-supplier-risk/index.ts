@@ -5,6 +5,8 @@ import { EdgeLogger } from "../_shared/logger.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 
 import { callAIGatewayWithFallback } from "../_shared/ai_gateway.ts";
+import { analisarTextoJson, ehErroDeContrato, respostaDeContrato } from "../_shared/contrato_erro.ts";
+import { SupplierRiskContract } from "../_shared/contracts.ts";
 const getLogger = (req: Request) => {
   const requestId = req.headers.get('x-request-id') || crypto.randomUUID();
   return new EdgeLogger("ai-supplier-risk", requestId);
@@ -50,7 +52,13 @@ Deno.serve(async (req) => {
       throw new Error("DEEPSEEK_API_KEY is not configured");
     }
 
-    const { supplier, purchaseHistory, marketData } = await req.json();
+    // Antes era `await req.json()` cru: corpo quebrado virava SyntaxError e saia
+    // como 500 com o texto do erro do parser.
+    const { supplier, purchaseHistory, marketData } = analisarTextoJson(
+      SupplierRiskContract,
+      await req.text(),
+      { name: "ai-supplier-risk", version: "v1" },
+    );
     logger.info("Dados recebidos para análise", { 
       supplierId: supplier?.id, 
       historyCount: purchaseHistory?.length 
@@ -164,6 +172,9 @@ Forneça uma análise de risco completa e acionável.`;
       headers: buildResponseHeaders(cors),
     });
   } catch (error: unknown) {
+    if (ehErroDeContrato(error)) {
+      return respostaDeContrato(error, logger.getRequestId(), cors);
+    }
     logger.error("Erro fatal na função ai-supplier-risk", { error: (error as Error).message });
     const errorMessage = error instanceof Error ? error.message : "Unknown error";
     const status = errorMessage.includes("Não autorizado") ? 401 : 500;

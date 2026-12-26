@@ -1,4 +1,13 @@
 import { buildCorsHeaders, getAuthUser } from "../_shared/security.ts";
+import {
+  analisarContrato,
+  ehErroDeContrato,
+  erroCorpoNaoEJson,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { SecurityEventContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "security-event", version: "v1" };
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -52,10 +61,16 @@ Deno.serve(async (req) => {
     try {
       corpo = await req.json();
     } catch {
-      return new Response(JSON.stringify({ error: "JSON inválido" }), {
-        status: 400,
-        headers: buildResponseHeaders(cors),
-      });
+      return respostaDeContrato(erroCorpoNaoEJson(CONTRATO), crypto.randomUUID().slice(0, 8), cors);
+    }
+    try {
+      // Porteiro: mesma regra de `validarEvento`, que segue abaixo; o que muda e
+      // a forma da recusa, de 400 com uma frase para 422 com a lista de campos.
+      analisarContrato(SecurityEventContract, corpo, CONTRATO);
+    } catch (err) {
+      if (!ehErroDeContrato(err)) throw err;
+      logger.warn("evento recusado pelo contrato", { campos: err.fields.map((f) => f.field), userId: user.id });
+      return respostaDeContrato(err, crypto.randomUUID().slice(0, 8), cors);
     }
 
     const evento = validarEvento(corpo);

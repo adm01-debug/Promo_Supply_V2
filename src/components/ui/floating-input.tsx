@@ -89,7 +89,7 @@ const FloatingInput = React.forwardRef<HTMLInputElement, FloatingInputProps>(
           type={type}
           id={inputId}
           className={cn(
-            "peer flex h-12 w-full rounded-lg border bg-background px-4 pt-4 pb-1 text-sm transition-all duration-200",
+            "peer flex h-12 w-full rounded-lg border bg-background px-4 pt-4 pb-1 text-sm text-foreground transition-all duration-200",
             "placeholder:text-transparent",
             "focus:outline-none focus:ring-2 focus:ring-offset-0",
             icon && "pl-10",

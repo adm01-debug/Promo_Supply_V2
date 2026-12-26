@@ -11,6 +11,15 @@
 //   Toda mudanca grava em public.audit_logs (fallback security_logs).
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
+import {
+  analisarContrato,
+  ehErroDeContrato,
+  erroCorpoNaoEJson,
+  respostaDeContrato,
+} from "../_shared/contrato_erro.ts";
+import { AdminUsuariosContract } from "../_shared/contracts.ts";
+
+const CONTRATO = { name: "admin-usuarios", version: "v1" };
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { buildCorsHeaders } from "../_shared/security.ts";
 import {
@@ -123,7 +132,16 @@ Deno.serve(async (req: Request) => {
   try {
     corpo = await req.json();
   } catch {
-    return json({ error: "Corpo inválido." }, cors, 400);
+    return respostaDeContrato(erroCorpoNaoEJson(CONTRATO), crypto.randomUUID().slice(0, 8), cors);
+  }
+  try {
+    // Porteiro: acao conhecida, user_id uuid e ativo booleano saem como 422 com
+    // a lista de campos. `interpretarCorpo` segue abaixo com a mesma regra, como
+    // segunda barreira.
+    analisarContrato(AdminUsuariosContract, corpo, CONTRATO);
+  } catch (err) {
+    if (!ehErroDeContrato(err)) throw err;
+    return respostaDeContrato(err, crypto.randomUUID().slice(0, 8), cors);
   }
   const acao = interpretarCorpo(corpo);
   if ("erro" in acao) return json({ error: acao.erro }, cors, 400);
