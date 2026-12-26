@@ -1,5 +1,15 @@
 # Auditoria Técnica Back-End — Relatório Executivo
 
+> **Documento histórico — não reflete o sistema atual.**
+>
+> Este relatório foi escrito em 11/07/2026 e é mantido apenas como registro do que se pensava então.
+> Contagens, notas e integrações citadas aqui envelheceram: há integração declarada "OK" que não existe no
+> código (Bitrix24, Banco Inter, WhatsApp), funções de servidor que nunca foram implementadas e números que
+> já mudaram. **A referência vigente é** `docs/auditoria-revalidacao-2026-11-29.md` (revalidação de 29/11) e o
+> `docs/plano-execucao-2026-12-25/plano_200_etapas.csv` (plano de execução corrente).
+>
+> Não use este arquivo para decidir risco, cobertura ou prioridade.
+
 **Data:** 2026-07-11  
 **Auditor:** Back-End Senior (Claude Opus 4.8)  
 **Escopo:** Postgres/RLS, Edge Functions, Auth, integrações, performance, operacionalidade
