@@ -1,6 +1,7 @@
 # 05. Edge Functions (Supabase / Deno)
 
-**32 funções** em `supabase/functions/*`. Padrão comum: CORS via `_shared/security.ts` · Auth JWT via `getAuthUser` · Tenant via `getTenantId` (sem header legado `x-tenant-id`) · Validação Zod via `_shared/validation.ts` + `_shared/contracts.ts` · Log em `telemetry_logs` via `EdgeLogger` · Rate-limit por RPC `check_rate_limit` · Idempotência via tabela `webhook_events`.
+**52 pastas de função** em `supabase/functions/` (medido no HEAD de 26/12/2026; a lista viva é
+`inventario/estado/edges.json`, regerado pelo workflow semanal — não fixe o número aqui). Padrão comum: CORS via `_shared/security.ts` · Auth JWT via `getAuthUser` · Tenant via `getTenantId` (sem header legado `x-tenant-id`) · Validação Zod via `_shared/validation.ts` + `_shared/contracts.ts` · Log em `telemetry_logs` via `EdgeLogger` · Rate-limit por RPC `check_rate_limit` · Idempotência via tabela `webhook_events`.
 
 ## Utilitários compartilhados (`_shared/*`)
 
