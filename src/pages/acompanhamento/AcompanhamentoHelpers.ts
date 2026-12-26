@@ -8,6 +8,7 @@ import { format } from "date-fns/format";
 import { isValid } from "date-fns/isValid";
 import { AlertTriangle, AlertCircle, CheckCircle2, Timer } from "lucide-react";
 import { EtapaPipeline } from "@/components/compras/PedidoTimeline";
+import { parseLocalDate } from "@/lib/dateUtils";
 import {
   transicaoDeStatusPermitida, KANBAN_TO_DB_STATUS, KANBAN_STATUS_SEM_ESCRITA,
 } from "@/features/pedidos/statusTransitions";
@@ -78,7 +79,10 @@ export const calcularSLA = (prazoEntrega: string | null | undefined, statusPedid
   if (!prazoEntrega) {
     return { status: 'sem_prazo', diasRestantes: 0, label: 'Sem prazo definido', color: 'text-muted-foreground', bgColor: 'bg-muted/20', icon: Timer };
   }
-  const prazo = parseISO(prazoEntrega);
+  // `prazoEntrega` e `pedidos.data_previsao`/`solicitacoes.data_necessidade`
+  // (colunas DATE): `parseISO` num AAAA-MM-DD ancora em UTC e, em Sao Paulo,
+  // vira meia-noite do dia anterior -- o pedido entrava como atrasado.
+  const prazo = parseLocalDate(prazoEntrega) ?? parseISO(prazoEntrega);
   const hoje = new Date();
   const diasRestantes = differenceInDays(prazo, hoje);
   const horasRestantes = differenceInHours(prazo, hoje);
