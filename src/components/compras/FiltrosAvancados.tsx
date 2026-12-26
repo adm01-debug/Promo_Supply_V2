@@ -95,16 +95,13 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply, vendedores
   const [open, setOpen] = useState(false);
   // E052: o painel guardava `localFilters` so na montagem. Depois de aplicar um
   // filtro, reabrir mostrava o estado antigo e "Limpar" restaurava os filtros da
-  // PRIMEIRA abertura -- clicar em Aplicar devolvia os filtros velhos.
-  const [ajuste, setAjuste] = useState({ aberto: false, filtros: filters });
-  if (ajuste.filtros !== filters) setAjuste({ aberto: open, filtros: filters });
-  // Reaberto mostra o que foi aplicado; senao vale o que o usuario edita.
-  const localFilters = open ? filters : ajuste.filtros;
-  const setLocalFilters = (valor: AdvancedFilters | ((prev: AdvancedFilters) => AdvancedFilters)) =>
-    setAjuste((prev) => {
-      const base = open ? filters : prev.filtros;
-      return { aberto: false, filtros: typeof valor === "function" ? valor(base) : valor };
-    });
+  // PRIMEIRA abertura -- clicar em Aplicar devolvia os filtros velhos. Agora a
+  // abertura copia o que esta aplicado, e a copia e a base de toda edicao.
+  const [localFilters, setLocalFilters] = useState<AdvancedFilters>(filters);
+  const abrirPainel = (proximo: boolean) => {
+    if (proximo) setLocalFilters(filters);
+    setOpen(proximo);
+  };
   const { availableEmpresas } = useAuth();
   const empresasOptions = useMemo(
     () => montarEmpresas(availableEmpresas).map((e) => e.nome),
@@ -142,7 +139,7 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply, vendedores
   ].reduce((a, b) => a + b, 0);
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet open={open} onOpenChange={abrirPainel}>
       <SheetTrigger asChild>
         <Button
           variant="outline"
