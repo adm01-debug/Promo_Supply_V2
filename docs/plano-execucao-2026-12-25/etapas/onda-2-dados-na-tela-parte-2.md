@@ -155,11 +155,11 @@
 - **Escopo — NÃO fazer:** mudar regra de quem aprova (Onda 6).
 - **Arquivos/objetos esperados:** `src/components/compras/SolicitacaoCard.tsx`, `src/pages/solicitacoes/Solicitacoes.tsx`
 - **Checklist de conclusão:**
-  - [ ] 🔄 Os 5 pontos reconfirmados no HEAD
-  - [ ] Teste: gesto de aprovar chama a mutação e o status muda no banco de teste/mock
-  - [ ] Teste de renderização sem aviso de `<button>` aninhado
-  - [ ] Inventário atualizado: os 5 IDs → resolvido (E053)
-  - [ ] CP-R1 completo
+  - [x] 🔄 Os 5 pontos reconfirmados no HEAD
+  - [x] Teste: gesto de aprovar chama a mutação e o status muda no banco de teste/mock
+  - [x] Teste de renderização sem aviso de `<button>` aninhado
+  - [x] Inventário atualizado: os 5 IDs → resolvido (E053)
+  - [x] CP-R1 completo
 - **Evidência a anexar:** testes e gravação no celular.
 - **Rollback:** RB-R1
 - **Se travar:** ST.
