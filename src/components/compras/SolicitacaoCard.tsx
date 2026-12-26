@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn, formatCurrency } from '@/lib/utils';
+import { parseLocalDate, formatDateBR } from '@/lib/dateUtils';
 import type { Solicitacao } from "@/types/legacyTypes";
 import { getTipoLabel, getStatusColor } from "@/types/legacyTypes";
 import { rotuloCurtoDaOrigem, veioDeFora } from "@/pages/solicitacoes/origemDaSolicitacao";
@@ -124,9 +125,9 @@ export const SolicitacaoCard = ({
   const statusColor = getStatusColor(solicitacao.status);
   const haptic = useHapticFeedback();
 
-  const deadline = new Date(solicitacao.prazoEntrega);
-  const daysRemaining = differenceInDays(deadline, new Date());
-  const isOverdue = isPast(deadline) && solicitacao.status !== 'ENTREGUE';
+  const deadline = parseLocalDate(solicitacao.prazoEntrega);
+  const daysRemaining = deadline ? differenceInDays(deadline, new Date()) : 0;
+  const isOverdue = !!deadline && isPast(deadline) && solicitacao.status !== 'ENTREGUE';
   
   const getUrgencyInfo = () => {
     if (isOverdue) return { color: "text-rose-400", bg: "bg-rose-500/10", label: "Atrasado", icon: AlertTriangle, pulse: true };
@@ -364,7 +365,7 @@ export const SolicitacaoCard = ({
                 {rotuloCurtoDaOrigem(solicitacao.origemSistema)}
               </Badge>
               <span className="hidden md:inline">BY: {solicitacao.vendedor}</span>
-               <span className="hidden sm:inline">DUE: {new Date(solicitacao.prazoEntrega).toLocaleDateString('pt-BR')}</span>
+               <span className="hidden sm:inline">DUE: {formatDateBR(solicitacao.prazoEntrega)}</span>
                {solicitacao.costCenterName && (
                  <span className="bg-white/5 text-violet-300 px-2 py-1 rounded-lg border border-white/5 lowercase italic font-medium">
                    {solicitacao.costCenterCode}: {solicitacao.costCenterName}

@@ -393,3 +393,25 @@ describe('resolverCotacaoVencedora — divergencia exige vencedora conhecida', (
     expect(resolverCotacaoVencedora([], undefined).divergente).toBe(false);
   });
 });
+
+// ─── prazo de entrega sem hora (data_necessidade e DATE) ──────────────────────
+
+/**
+ * `data_necessidade` (GerarOrdem.tsx) e coluna DATE e chega como "AAAA-MM-DD".
+ * `new Date("2024-12-31").toLocaleDateString("pt-BR")` ancora em UTC meia-noite
+ * e, em Sao Paulo (UTC-3), imprimia 30/12/2024 -- a OC saia para o fornecedor
+ * com o prazo um dia antes.
+ */
+describe('prazo de entrega sem hora sai no dia certo', () => {
+  it('WhatsApp ao fornecedor mostra o dia da data_necessidade', () => {
+    const msg = buildWhatsAppMessage(makeSupplier(), makeOrder({ prazoEntrega: '2024-12-31' }), 'OC-001', 1250, 0, 0, '');
+
+    expect(msg).toContain('Prazo de Entrega:* 31/12/2024');
+  });
+
+  it('e-mail ao fornecedor mostra o dia da data_necessidade', () => {
+    const { corpo } = buildEmailMessage(makeOrder({ prazoEntrega: '2024-12-31' }), 'OC-001', 1250, 1250, 0, 0, '');
+
+    expect(corpo).toContain('Prazo de Entrega: 31/12/2024');
+  });
+});
