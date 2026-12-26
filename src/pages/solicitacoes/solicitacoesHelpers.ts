@@ -110,8 +110,11 @@ export const adaptToLegacyFormat = (
   organizationName?: string;
   prioridade: string | null;
   tenantId: string | null;
+  /** Id do gestor que responde -- e o que o filtro de vendedor compara. */
+  aprovadorId: string | null;
 } => ({
   id: sol.id,
+  aprovadorId: sol.aprovador_id ?? null,
   itemNumber: sol.numero || sol.id.slice(0, 8),
   empresa: nullishStr(sol.departamento, 'Empresa'),
   produto: sol.titulo,

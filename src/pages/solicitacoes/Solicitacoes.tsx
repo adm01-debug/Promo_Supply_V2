@@ -229,22 +229,21 @@ const Solicitacoes = () => {
   const opcoesDoFiltroAvancado = useMemo(() => {
     const vendedores = new Map<string, string>();
     const fornecedores = new Set<string>();
-    solicitacoes.forEach((s, indice) => {
-      const id = (s.aprovador_id ?? '').trim();
-      const nome = (adaptedSolicitacoes[indice]?.vendedor ?? '').trim();
+    for (const s of adaptedSolicitacoes) {
+      const id = (s.aprovadorId ?? '').trim();
+      const nome = (s.vendedor ?? '').trim();
       if (id && nome && nome !== SEM_GESTOR && nome !== GESTOR_SEM_NOME) {
         vendedores.set(id, nome);
       }
-      const fornecedor = adaptedSolicitacoes[indice]?.fornecedor;
-      if (fornecedor) fornecedores.add(fornecedor);
-    });
+      if (s.fornecedor) fornecedores.add(s.fornecedor);
+    }
     return {
       vendedores: [...vendedores.entries()]
         .map(([id, nome]) => ({ id, nome }))
         .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')),
       fornecedores: [...fornecedores].sort((a, b) => a.localeCompare(b, 'pt-BR')),
     };
-  }, [solicitacoes, adaptedSolicitacoes]);
+  }, [adaptedSolicitacoes]);
 
   // A busca ja' foi resolvida no servidor (titulo/numero/descricao/departamento):
     // refiltra-la aqui por `id`/`empresa`/`produto` descartava linhas legitimas —
@@ -292,10 +291,9 @@ const Solicitacoes = () => {
         // campo na interface -- agora tem campo e filtram de verdade.
         const vendedoresAvancado = advancedFilters.vendedores ?? [];
         const fornecedoresAvancado = advancedFilters.fornecedores ?? [];
-        // Compara pelo id de quem responde (`aprovador_id`), nao pelo nome: dois
+        // Compara pelo id de quem responde (`aprovadorId`), nao pelo nome: dois
         // gestores podem ter o mesmo nome e um perfil sem nome nunca casaria.
-        const vendedorDoRegistro =
-          solicitacoes.find((r) => r.id === s.id)?.aprovador_id ?? null;
+        const vendedorDoRegistro = s.aprovadorId;
         const matchesVendedor =
           vendedoresAvancado.length === 0 ||
           (!!vendedorDoRegistro && vendedoresAvancado.includes(vendedorDoRegistro));
