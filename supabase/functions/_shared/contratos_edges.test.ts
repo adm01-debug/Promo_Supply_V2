@@ -127,6 +127,30 @@ const VALIDOS: Record<string, { payload: Record<string, unknown>; obrigatorios: 
     payload: { contract_id: UUID },
     obrigatorios: ["contract_id"],
   },
+  "process-invoice-idp": {
+    payload: { filePath: `uploads/${UUID}/nota.pdf` },
+    obrigatorios: ["filePath"],
+  },
+  "external-db-bridge": {
+    payload: { operation: "select", table: "v_compras_catalogo", selectColumns: "*", limit: 10 },
+    obrigatorios: [],
+  },
+  "sincronizar-produtos-gifts": {
+    payload: { organization_id: UUID, dry_run: true },
+    obrigatorios: ["organization_id"],
+  },
+  "sincronizar-cadastros-singu": {
+    payload: { organization_id: UUID, tenant_id: UUID2, dry_run: true },
+    obrigatorios: ["organization_id", "tenant_id"],
+  },
+  "webauthn-authenticate": {
+    payload: { action: "start", email: "comprador@promobrindes.com" },
+    obrigatorios: ["action", "email"],
+  },
+  "webauthn-register": {
+    payload: { action: "start", email: "comprador@promobrindes.com" },
+    obrigatorios: ["action", "email"],
+  },
 };
 
 /**
@@ -139,6 +163,10 @@ const VALIDOS: Record<string, { payload: Record<string, unknown>; obrigatorios: 
  */
 const COAGIDOS: Record<string, string[]> = {
   telemetry: ["level"],
+  // `limit` aceita texto numerico de proposito: o index faz
+  // `Number(rawLimit) || 100` e depois trava no MAX_SELECT_LIMIT, entao apertar
+  // o tipo aqui recusaria chamada que hoje funciona.
+  "external-db-bridge": ["limit"],
 };
 
 function reprova(nome: string, payload: unknown): ErroDeContrato | null {

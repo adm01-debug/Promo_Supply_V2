@@ -554,6 +554,112 @@ export const GenerateContractPdfContract = z.object({
   contract_id: z.string().uuid("contract_id precisa ser um uuid"),
 }).passthrough();
 
+/**
+ * `process-invoice-idp`: le a nota fiscal do storage e extrai os campos.
+ *
+ * `const { filePath } = await req.json()` sem nenhuma defesa: corpo que nao era
+ * JSON derrubava a funcao antes de qualquer checagem. O caminho em si segue
+ * sendo validado por `validarFilePathNota` (allowlist `uploads/<user.id>/...`,
+ * incluindo o ponto codificado em percent) -- isso NAO mudou e nao foi
+ * duplicado aqui.
+ */
+export const ProcessInvoiceIdpContract = z.object({
+  filePath: z.string().min(1, "filePath ausente").max(1024),
+}).passthrough();
+
+/**
+ * `external-db-bridge`: leitura do catalogo do PIM (Promo Gifts V4).
+ *
+ * `assertBridgeRequest` (_shared/external-bridge-allowlist.ts:68) ja cobre a
+ * allowlist de operacao, tabela, rpc, countMode e colunas, e SEGUE no lugar --
+ * nada disso foi duplicado aqui. O contrato responde so pela FORMA do corpo, que
+ * ninguem conferia: `filters`/`params` como array ou texto, `offset` negativo e
+ * corpo nao-JSON chegavam ao construtor de query.
+ *
+ * Todo campo e opcional porque o index aplica defaults no destructuring
+ * (operation "select", selectColumns "*", limit 100, offset 0, countMode "none").
+ */
+export const ExternalDbBridgeContract = z.object({
+  operation: z.string().max(40).optional(),
+  table: z.string().max(120).optional(),
+  rpcName: z.string().max(120).optional(),
+  selectColumns: z.string().max(2000).optional(),
+  // O index faz `Number(rawLimit) || 100` e depois trava no MAX_SELECT_LIMIT:
+  // texto numerico continua valendo, como antes.
+  limit: z.union([z.number(), z.string()]).optional(),
+  offset: z.number().int().min(0, "offset nao pode ser negativo").optional(),
+  countMode: z.string().max(40).optional(),
+  filters: z.record(z.unknown()).optional(),
+  params: z.record(z.unknown()).optional(),
+  data: z.unknown().optional(),
+}).passthrough();
+
+/**
+ * `sincronizar-cadastros-singu` e `sincronizar-produtos-gifts`.
+ *
+ * `corpo.dry_run === true` (singu/index.ts:487, gifts/index.ts:362): QUALQUER
+ * outro valor -- `"true"`, `1`, `"sim"` -- virava execucao REAL da
+ * sincronizacao. Quem chamasse pedindo simulacao com uma string gravava de
+ * verdade, sem aviso. Mesmo defeito que o `dryRun` do `migrate-storage-paths`.
+ *
+ * `organization_id`/`tenant_id` com outro tipo viravam string vazia e caiam num
+ * 400 generico, em vez de dizer qual campo estava errado.
+ */
+export const SincronizarGiftsContract = z.object({
+  organization_id: z.string().uuid("organization_id precisa ser um uuid"),
+  dry_run: z.boolean().optional(),
+}).passthrough();
+
+export const SincronizarSinguContract = z.object({
+  organization_id: z.string().uuid("organization_id precisa ser um uuid"),
+  tenant_id: z.string().uuid("tenant_id precisa ser um uuid"),
+  dry_run: z.boolean().optional(),
+}).passthrough();
+
+/**
+ * `webauthn-register` e `webauthn-authenticate` (passkey).
+ *
+ * Em `action: "finish"` o index destruturava `credential` sem conferir
+ * (authenticate/index.ts:154), entao `credential` ausente virava TypeError e a
+ * resposta trazia "Cannot destructure property ..." -- mensagem interna no 400.
+ * `action` e `email` ja eram conferidos por frase; agora saem no 422 com campo.
+ *
+ * A credencial em si (attestation/assertion) e verificada depois, com a regra
+ * criptografica que ja existe -- o contrato so cobra que ela esteja la e tenha
+ * `id` e `response`.
+ */
+const CredencialWebauthn = z.object({
+  id: z.string().min(1),
+  response: z.record(z.unknown()),
+}).passthrough();
+
+const emailWebauthn = z.string().max(254).refine((v: string) => v.includes("@"), "Email invalido");
+
+export const WebauthnAuthenticateContract = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("start"), email: emailWebauthn }).passthrough(),
+  z.object({
+    action: z.literal("finish"),
+    email: emailWebauthn,
+    credential: CredencialWebauthn,
+  }).passthrough(),
+]);
+
+export const WebauthnRegisterContract = z.discriminatedUnion("action", [
+  z.object({
+    action: z.literal("start"),
+    email: emailWebauthn,
+    userId: z.string().uuid().optional().nullable(),
+    credentialName: z.string().max(120).optional().nullable(),
+  }).passthrough(),
+  z.object({
+    action: z.literal("finish"),
+    email: emailWebauthn,
+    userId: z.string().uuid().optional().nullable(),
+    credentialName: z.string().max(120).optional().nullable(),
+    credential: CredencialWebauthn,
+  }).passthrough(),
+]);
+
 export class ContractValidator {
   static validate(schema: z.ZodSchema, payload: any) {
     const result = schema.safeParse(payload);
@@ -584,6 +690,12 @@ export const FunctionContracts: Record<string, z.ZodSchema> = {
   "spot-api": SpotApiContract,
   "punchout-encrypt": SecretParaCifrarContract,
   "admin-usuarios": AdminUsuariosContract,
+  "process-invoice-idp": ProcessInvoiceIdpContract,
+  "external-db-bridge": ExternalDbBridgeContract,
+  "sincronizar-produtos-gifts": SincronizarGiftsContract,
+  "sincronizar-cadastros-singu": SincronizarSinguContract,
+  "webauthn-authenticate": WebauthnAuthenticateContract,
+  "webauthn-register": WebauthnRegisterContract,
   "escalate-solicitacao": EscalateSolicitacaoContract,
   "cotacao-followup-request": CotacaoFollowupContract,
   "run-audit": RunAuditContract,
