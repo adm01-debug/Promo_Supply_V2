@@ -2330,6 +2330,10 @@
     {
       "arquivo": "20270109090000_pausa_rotinas_de_expurgo.sql",
       "sha256": "c88e4a598a25dd028013e1e79d427dadde0cb7f61785caa243a282b4f05effa5"
+    },
+    {
+      "arquivo": "20270110090000_fiscal_events_somente_servidor.sql",
+      "sha256": "1ec27b44120d1e321e32bce8fe5ba06c3463c995248f0556631480aba5e67e6f"
     }
   ]
 }
