@@ -2,6 +2,11 @@
 
 Arsenal de prompts que agentes de IA usam para auditar e corrigir sistemas de produção da Promo Brindes.
 
+> ⚠️ **Material genérico do ecossistema Promo Brindes, não deste repositório.**
+> A stack-alvo abaixo descreve os sistemas da Promo como um todo. Este repositório
+> (`Promo_Supply_V2`) usa apenas React/TypeScript + Supabase (Postgres, RLS, Edge Functions) +
+> GitHub Actions.
+
 **Stack-alvo:** React/TypeScript + Supabase (Postgres, RLS, Edge Functions) + Bitrix24 + n8n + Evolution API + Docker Swarm/Portainer + Cloudflare Workers + Lovable.
 
 ## Índice
