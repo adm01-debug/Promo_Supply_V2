@@ -12,7 +12,7 @@ Sistema de **procurement corporativo multi-tenant** para um grupo empresarial co
 | Roteamento | React Router v6 com `lazy()` + `Suspense` |
 | Build | Vite 5 |
 | Backend | Lovable Cloud (Supabase): Postgres + Auth + Storage + Realtime + Edge Functions (Deno) |
-| IA | Lovable AI Gateway (Google Gemini 2.0/2.5/3-flash) via `_shared/ai_gateway.ts` |
+| IA | DeepSeek (`https://api.deepseek.com/chat/completions`, compatível OpenAI) via `_shared/ai_gateway.ts`, com circuit breaker, retry e timeout de 30s |
 | PWA | `vite-plugin-pwa` + Web Push (VAPID) |
 | Testes | Vitest + React Testing Library + Playwright + Deno `test` (edge) |
 
