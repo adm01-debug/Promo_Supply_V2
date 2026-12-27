@@ -38,6 +38,7 @@ describe("PunchOutSessionsPanel", () => {
   it("sem sessoes mostra estado vazio honesto", async () => {
     renderizar();
     expect(await screen.findByText(/Nenhuma sessão PunchOut registrada/)).toBeInTheDocument();
+    expect(screen.getByText(/Cada XML de setup gerado abre uma sessão/)).toBeInTheDocument();
   });
 
   it("lista sessao concluida com fornecedor, usuario e link da solicitacao criada", async () => {
