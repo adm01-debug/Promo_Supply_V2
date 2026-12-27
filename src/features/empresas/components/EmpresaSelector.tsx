@@ -44,7 +44,7 @@ export const EmpresaSelector = memo(({ className }: EmpresaSelectorProps) => {
             ) : (
               <>
                 <Layers className="h-3.5 w-3.5 text-violet-300" />
-                <span className="text-xs font-medium">Todas as empresas</span>
+                <span className="text-xs font-medium md:@max-[80rem]/cabecalho:hidden">Todas as empresas</span>
                 <span className="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-muted-foreground">
                   {availableEmpresas.length}
                 </span>
