@@ -1,7 +1,8 @@
 import { memo, useState, useMemo } from "react";
+import { createPortal } from "react-dom";
 import { motion } from "framer-motion";
 import {
-  DndContext,
+  DndContext, useDroppable,
   DragOverlay,
   closestCorners,
   KeyboardSensor,
@@ -196,6 +197,8 @@ const SolicitacaoKanbanCard = memo(function SolicitacaoKanbanCard({ solicitacao,
 
 function DroppableColumn({ status, solicitacoes, isOver, selectable, selectedIds, onSelectChange, idsAguardandoOutro }: DroppableColumnProps) {
   const config = statusConfig[status as Solicitacao['status']];
+  // Sem isto uma coluna vazia nao e alvo de arraste: so os cartoes eram.
+  const { setNodeRef } = useDroppable({ id: status });
   
   return (
     <div className={cn(
@@ -214,7 +217,7 @@ function DroppableColumn({ status, solicitacoes, isOver, selectable, selectedIds
 
       <ScrollArea className="flex-1 p-4 scrollbar-thin">
         <SortableContext items={solicitacoes.map((s) => s.id)} strategy={verticalListSortingStrategy}>
-          <div className="space-y-3 min-h-[150px]">
+          <div ref={setNodeRef} className="space-y-3 min-h-[150px]">
             {solicitacoes.length === 0 ? (
               <div className={cn(
                 "h-32 rounded-2xl border-2 border-dashed border-white/5 flex flex-col items-center justify-center text-[10px] font-black uppercase tracking-[0.2em] text-zinc-600 transition-colors",
@@ -323,13 +326,17 @@ export function SolicitacaoKanban({ solicitacoes, onStatusChange, selectable, se
         ))}
       </div>
 
-      <DragOverlay dropAnimation={null}>
-        {activeSolicitacao && (
-          <div className="w-72">
-            <SolicitacaoKanbanCard solicitacao={activeSolicitacao} isOverlay />
-          </div>
-        )}
-      </DragOverlay>
+      {/* No body: o `filter` da transicao de pagina prende o `position: fixed` e a copia saia do ponteiro. */}
+      {createPortal(
+        <DragOverlay dropAnimation={null}>
+          {activeSolicitacao && (
+            <div className="w-72">
+              <SolicitacaoKanbanCard solicitacao={activeSolicitacao} isOverlay />
+            </div>
+          )}
+        </DragOverlay>,
+        document.body,
+      )}
     </DndContext>
   );
 }
