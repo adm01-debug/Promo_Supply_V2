@@ -152,7 +152,9 @@ begin
     p_dados || jsonb_build_object('gifts_orcamento_id', v_orc, 'gifts_item_id', v_item, 'revisao', v_rev,
                                   'descricao', v_novo.descricao, 'como_vem', v_como));
   -- Sem tarefa ninguem em Compras saberia: desfaz tudo e o Gifts manda de novo.
-  if v_ret ? 'erro' then raise exception 'tarefa_nao_criada: %', v_ret ->> 'erro'; end if;
+  if v_ret ? 'erro' or coalesce(jsonb_array_length(v_ret -> 'criadas'), 0) = 0 then
+    raise exception 'tarefa_nao_criada: %', coalesce(v_ret ->> 'erro', 'a regra de Compras está desligada');
+  end if;
 
   -- O cliente espera antes das 8 horas uteis: vale o que vencer primeiro.
   if v_novo.responder_ate > now() then
@@ -257,8 +259,9 @@ begin
       raise exception 'falta_fornecedor: escolha quem passou o preço' using errcode = 'P0001';
     elsif v_forn.singu_company_id is null then
       raise exception 'fornecedor_sem_singu: % ainda não tem cadastro no Singu', v_forn.nome using errcode = 'P0001';
-    elsif coalesce(v_custo, 0) <= 0 or coalesce(v_qtd, 0) <= 0 or coalesce(v_prazo, 0) <= 0 then
-      raise exception 'valor_invalido: custo, quantidade e prazo precisam ser maiores que zero' using errcode = 'P0001';
+    -- Teto junto do piso: `NaN` e infinito sao maiores que qualquer numero e passariam.
+    elsif not coalesce(v_custo > 0 and v_custo < 1e9 and v_qtd > 0 and v_qtd < 1e9 and v_prazo > 0, false) then
+      raise exception 'valor_invalido: confira o custo, a quantidade e o prazo; precisam ser maiores que zero' using errcode = 'P0001';
     elsif v_validade is null or v_validade < (now() at time zone 'America/Sao_Paulo')::date then
       raise exception 'validade_invalida: a proposta precisa valer até hoje ou depois' using errcode = 'P0001';
     elsif jsonb_typeof(p_resposta -> 'frete_incluso') is distinct from 'boolean'
