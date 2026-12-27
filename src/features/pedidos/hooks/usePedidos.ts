@@ -365,7 +365,11 @@ export function usePedidos(filters?: PedidoFilters) {
   }, [pedidos, updatePedido]);
 
   // Bulk update status
-  const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Pedido['status']) => {
+  const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Pedido['status'], motivoCancelamento?: string) => {
+    if (newStatus === 'cancelado' && !motivoCancelamento?.trim()) {
+      toast.error('Informe o motivo do cancelamento.');
+      return false;
+    }
     // A mudanca em lote passa pela mesma matriz de `updateStatus`: sem isso o
     // lote escrevia status que o fluxo individual (e o trigger) recusam.
     const idsPermitidos = ids.filter((id) => {
@@ -382,6 +386,9 @@ export function usePedidos(filters?: PedidoFilters) {
     try {
       const updates: Database['public']['Tables']['pedidos']['Update'] = { status: newStatus };
       if (newStatus === 'entregue') updates.data_entrega = new Date().toISOString().split('T')[0];
+      if (newStatus === 'cancelado') {
+        (updates as typeof updates & { motivo_cancelamento?: string }).motivo_cancelamento = motivoCancelamento!.trim();
+      }
       // 0 linhas afetadas = RLS barrou: nunca comemorar sem gravar (mesmo criterio
       // de bulkDelete). O parcial tambem precisa ser contado, nao presumido.
       const { data, error } = await supabase.from('pedidos').update(updates).in('id', idsPermitidos).select('id');
@@ -400,7 +407,7 @@ export function usePedidos(filters?: PedidoFilters) {
         }
         return false;
       }
-      toast.success(`${atualizados} pedido(s) atualizado(s)!`);
+      // O aviso de sucesso é de quem chama (a janela de ações em massa).
       return true;
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';

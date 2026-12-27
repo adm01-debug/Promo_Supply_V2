@@ -131,7 +131,7 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
     expect(h.toast.warning).toHaveBeenCalledWith(expect.stringContaining('sem permissão'));
   });
 
-  it('bulkUpdateStatus com todas as linhas afetadas comemora a contagem real', async () => {
+  it('bulkUpdateStatus com todas as linhas afetadas devolve sucesso e deixa o aviso para a janela', async () => {
     h.pedidosMock.data = [
       { id: 'p1', status: 'pendente' },
       { id: 'p2', status: 'pendente' },
@@ -143,7 +143,19 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
     await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
 
     expect(ok).toBe(true);
-    expect(h.toast.success).toHaveBeenCalledWith('2 pedido(s) atualizado(s)!');
+    expect(h.toast.success).not.toHaveBeenCalled();
+  });
+
+  it('bulkUpdateStatus nao cancela sem motivo', async () => {
+    h.pedidosMock.data = [{ id: 'p1', status: 'pendente' }];
+    const { result } = await montarComPedidos('p1');
+
+    let ok = true;
+    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1'], 'cancelado', '  '); });
+
+    expect(ok).toBe(false);
+    expect(h.chain['update']).not.toHaveBeenCalled();
+    expect(h.toast.error).toHaveBeenCalledWith('Informe o motivo do cancelamento.');
   });
   it('bulkUpdateStatus recusa o lote inteiro quando nenhum pedido aceita a transicao', async () => {
     h.pedidosMock.data = [
