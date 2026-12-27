@@ -18,24 +18,23 @@ Each sub-directory inside `src/pages/` must contain **exactly one route-level pa
 - Sub-components that grow beyond a single page become harder to discover and share
 - Co-located helper/data `.ts` files are acceptable because they're page-specific and non-renderable
 
-## Existing Violations (tracked for migration)
+## Estado: convenção congelada (decisão D30 = A, 26/12/2026)
 
-The following files were found in `pages/` but are really reusable sub-components. They should be migrated to `src/components/` incrementally:
+Os **10 arquivos** listados aqui antes como "a migrar" continuam em `src/pages/` e a lista saiu deste
+documento. Medição no HEAD de 26/12/2026: os 10 existem e nenhum foi movido. A decisão registrada é
+**congelar o estado** — mover os 10 arquivos é uma mudança de código (R1) que não paga o risco de quebrar
+imports e testes neste momento.
 
-- `src/pages/catalogo-spot/SpotFinancialTab.tsx` → `src/components/catalogo-spot/SpotFinancialTab.tsx`
-- `src/pages/admin/AlertSubscriptionsPanel.tsx` → `src/components/admin/AlertSubscriptionsPanel.tsx`
-- `src/pages/admin/ScanRunsSlaCard.tsx` → `src/components/admin/ScanRunsSlaCard.tsx`
-- `src/pages/admin/WorkflowAdmin.tsx` → `src/components/admin/WorkflowAdmin.tsx`
-- `src/pages/auth/AuthBranding.tsx` → `src/components/auth/AuthBranding.tsx`
-- `src/pages/devolucoes/DevolucoesModals.tsx` → `src/components/devolucoes/DevolucoesModals.tsx`
-- `src/pages/pedidos/PedidosKPIs.tsx` → `src/components/pedidos/PedidosKPIs.tsx`
-- `src/pages/pedidos/PedidoDetailsDialog.tsx` → `src/components/pedidos/PedidoDetailsDialog.tsx`
-- `src/pages/relatorios/RelatoriosCharts.tsx` → `src/components/relatorios/RelatoriosCharts.tsx`
-- `src/pages/buyer/buyerDashboardHelpers.tsx` → `src/components/buyer/buyerDashboardHelpers.tsx` (TSX used for JSX helpers; consider `.ts` + separate components)
-- `src/pages/fornecedores/SupplierPerformance.tsx` → **Keep** — this is a route component
+O que vale daqui para frente:
+
+* arquivo **novo** que não é a página da rota vai para `src/components/<domínio>/` desde o primeiro dia;
+* arquivo antigo que precise ser alterado pode ser movido oportunisticamente, na PR que já o toca;
+* não existe migração em lote planejada.
+
+A decisão de `src/pages/` por rota e a lista original ficam no histórico do git deste arquivo.
 
 ## Linting
 
-Until an ESLint plugin for custom directory rules is added, code reviewers should reject PRs that add new non-page `.tsx` files inside `src/pages/` sub-directories. Consult this document during PR review.
-
-A future addition of `eslint-plugin-boundaries` will automate this check — see `docs/conventions/linting-roadmap.md`.
+Não há plugin de lint por pasta (não existe `eslint-plugin-boundaries` no `package.json`, e o
+`linting-roadmap.md` que este documento citava nunca foi escrito). A regra é aplicada na revisão de PR:
+arquivo novo, não-rota, dentro de `src/pages/` — pedir para mover.
