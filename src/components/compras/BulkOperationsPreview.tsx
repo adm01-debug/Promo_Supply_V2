@@ -239,6 +239,7 @@ export function BulkOperationsPreview({
       groups.set(oldStatus, list);
     });
     try {
+      let incompleto = false;
       for (const [oldStatus, ids] of groups) {
         const ok = await onExecute(
           { id: 'change-status', label: 'Desfazer', icon: RefreshCw, targetStatus: oldStatus },
@@ -249,6 +250,11 @@ export function BulkOperationsPreview({
           toast.error('Falha ao desfazer parte da operacao');
           return;
         }
+        if (Array.isArray(ok) && ok.length < ids.length) incompleto = true;
+      }
+      if (incompleto) {
+        toast.error('Falha ao desfazer parte da operacao');
+        return;
       }
       toast.success('Operacao desfeita com sucesso');
       setUndoSnapshot(null);
