@@ -46,7 +46,7 @@ async function isSupabaseReachable(): Promise<boolean> {
   try {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 3000);
-    const res = await fetch(FN_URL, {
+    const res = await chamar(FN_URL, {
       method: "OPTIONS",
       signal: controller.signal,
       headers: { apikey: SUPABASE_ANON_KEY, "Access-Control-Request-Method": "POST" },
@@ -120,6 +120,31 @@ async function signIn(email: string, password: string): Promise<string | null> {
 // O retorno e deliberadamente solto, igual ao que `res.json()` dava antes: os
 // testes navegam campos aninhados (`body?.lockfileDrift?.source`) e tipar como
 // Record<string, unknown> quebraria o acesso no segundo nivel.
+// Partida a frio: o gateway responde 502/503/504 sem corpo quando a edge ainda esta
+// subindo. Isso nao e a resposta da funcao, entao nao pode virar assercao -- o teste
+// reprovava a PR por um problema de infraestrutura do runner (medido em 26/12/2026:
+// 503 sem corpo no caso "403 sem auth", com os outros 1192 testes verdes).
+const GATEWAY_INDISPONIVEL = new Set([502, 503, 504]);
+const TENTATIVAS = 4;
+
+/**
+ * Faz a chamada e devolve a resposta. Repete so quando o gateway responde sem corpo
+ * com status de indisponibilidade; uma resposta real da funcao, com corpo ou nao,
+ * e devolvida na primeira tentativa para a assercao valer como antes.
+ */
+async function chamar(url: string, init: RequestInit): Promise<Response> {
+  let ultima: Response | null = null;
+  for (let tentativa = 1; tentativa <= TENTATIVAS; tentativa++) {
+    const res = await fetch(url, init);
+    if (!GATEWAY_INDISPONIVEL.has(res.status)) return res;
+    const texto = await res.clone().text();
+    if (texto.trim() !== "") return res;
+    ultima = res;
+    if (tentativa < TENTATIVAS) await new Promise((r) => setTimeout(r, 1000 * tentativa));
+  }
+  return ultima!;
+}
+
 // deno-lint-ignore no-explicit-any
 async function corpoJson(res: Response): Promise<any> {
   const texto = await res.text();
@@ -170,7 +195,7 @@ Deno.test({
   async fn() {
   const token = await signIn(QA_USER_EMAIL, QA_USER_PASSWORD);
   assert(token, "QA_USER_EMAIL/QA_USER_PASSWORD definidos, mas o login falhou");
-  const res = await fetch(FN_URL, {
+  const res = await chamar(FN_URL, {
     method: "GET",
     headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` },
   });
@@ -204,7 +229,7 @@ Deno.test({
   name: "POST dependency-health (no auth) → 403",
   ignore: !SUPABASE_AVAILABLE,
   async fn() {
-  const res = await fetch(FN_URL, {
+  const res = await chamar(FN_URL, {
     method: "POST",
     headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
     body: "{}",
@@ -225,7 +250,7 @@ Deno.test({
   async fn() {
   const token = await signIn(QA_USER_EMAIL, QA_USER_PASSWORD);
   assert(token, "QA_USER_EMAIL/QA_USER_PASSWORD definidos, mas o login falhou");
-  const res = await fetch(FN_URL, {
+  const res = await chamar(FN_URL, {
     method: "POST",
     headers: {
       apikey: SUPABASE_ANON_KEY,
@@ -260,7 +285,7 @@ Deno.test({
   // O ignore: deste teste ja' garantiu HAS_QA_ADMIN: credencial presente e login falhando e'
   // ambiente degradado (ou credencial invalida) -- falhar, nao pular.
   assert(token, "QA_ADMIN_EMAIL/QA_ADMIN_PASSWORD definidos, mas o login falhou");
-  const res = await fetch(FN_URL, {
+  const res = await chamar(FN_URL, {
     method: "POST",
     headers: {
       apikey: SUPABASE_ANON_KEY,
@@ -293,7 +318,7 @@ Deno.test({
   ignore: !SUPABASE_AVAILABLE,
   async fn() {
   // Sem Origin, buildCorsHeaders nao ecoa Allow-Origin (allowlist ativa).
-  const res = await fetch(FN_URL, { method: "OPTIONS" });
+  const res = await chamar(FN_URL, { method: "OPTIONS" });
   await res.text();
   assertEquals(res.status, 204);
   assertEquals(
