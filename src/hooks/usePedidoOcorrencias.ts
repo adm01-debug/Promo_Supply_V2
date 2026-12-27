@@ -18,6 +18,24 @@ export interface OcorrenciaFornecedor {
   aberta_em: string;
   resolvida_em: string | null;
   resolucao: string | null;
+  desfecho?: DesfechoDaOcorrencia | null;
+  valor_abatimento?: number | null;
+}
+
+/** Os cinco desfechos do contrato `ocorrencia.resolvida` v1; `desconta` pede o valor. */
+export const DESFECHOS = [
+  { valor: 'reposicao', rotulo: 'Fornecedor vai repor' },
+  { valor: 'abatimento', rotulo: 'Ficamos com desconto', desconta: true },
+  { valor: 'conserto_cobrado', rotulo: 'Consertamos e cobramos', desconta: true },
+  { valor: 'devolucao', rotulo: 'Peça devolvida' },
+  { valor: 'aceito_sem_ajuste', rotulo: 'Aceito como veio' },
+] as const;
+export type DesfechoDaOcorrencia = (typeof DESFECHOS)[number]['valor'];
+
+export interface ResolucaoDaOcorrencia {
+  desfecho: DesfechoDaOcorrencia;
+  resolucao: string;
+  valorAbatimento?: number;
 }
 
 type Resposta<T> = PromiseLike<{ data: T | null; error: { message: string } | null }>;
@@ -67,7 +85,7 @@ export function usePedidoOcorrencias(pedidoId: string | undefined) {
       const { data, error } = await tabela()
         .select(
           'id, ocorrencia_id, motivo, quantidade_divergente, champions_item_id, champions_pedido_id, ' +
-            'singu_fornecedor_id, detalhes, aberta_em, resolvida_em, resolucao',
+            'singu_fornecedor_id, detalhes, aberta_em, resolvida_em, resolucao, desfecho, valor_abatimento',
         )
         .eq('pedido_id', pedidoId as string)
         .order('aberta_em', { ascending: false });
@@ -76,12 +94,14 @@ export function usePedidoOcorrencias(pedidoId: string | undefined) {
     },
   });
 
-  const encerrar = useCallback(async (ocorrenciaId: string, resolucao: string) => {
+  const encerrar = useCallback(async (ocorrenciaId: string, { desfecho, resolucao, valorAbatimento }: ResolucaoDaOcorrencia) => {
     setEncerrando(ocorrenciaId);
     try {
       const { data, error } = await chamarRpc('fechar_ocorrencia_fornecedor', {
         p_ocorrencia_id: ocorrenciaId,
         p_resolucao: resolucao.trim() || null,
+        p_desfecho: desfecho,
+        p_valor_abatimento: valorAbatimento ?? null,
       });
       if (error) throw new Error(error.message);
       if (data?.repetido) toast.info('Esta ocorrência já estava encerrada. Nada foi alterado.');

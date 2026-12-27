@@ -5,9 +5,12 @@ import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/features/auth";
-import { usePedidoOcorrencias, type OcorrenciaFornecedor } from "@/hooks/usePedidoOcorrencias";
+import {
+  DESFECHOS, usePedidoOcorrencias, type DesfechoDaOcorrencia, type OcorrenciaFornecedor, type ResolucaoDaOcorrencia,
+} from "@/hooks/usePedidoOcorrencias";
 import { camposDaOcorrencia, referenciasDaOcorrencia } from "./detalhesDaOcorrencia";
 
 function LinhaOcorrencia({
@@ -19,9 +22,14 @@ function LinhaOcorrencia({
   ocorrencia: OcorrenciaFornecedor;
   podeEncerrar: boolean;
   encerrando: boolean;
-  onEncerrar: (id: string, resolucao: string) => void;
+  onEncerrar: (id: string, resolucao: ResolucaoDaOcorrencia) => void;
 }) {
   const [resolucao, setResolucao] = useState("");
+  const [desfecho, setDesfecho] = useState<DesfechoDaOcorrencia | null>(null);
+  const [valor, setValor] = useState("");
+  const rotuloDo = (d: string) => DESFECHOS.find((x) => x.valor === d)?.rotulo ?? d;
+  const pedeValor = DESFECHOS.some((d) => d.valor === desfecho && "desconta" in d);
+  const pronto = desfecho !== null && (!pedeValor || Number(valor) > 0);
   const aberta = ocorrencia.resolvida_em === null;
   const referencias = referenciasDaOcorrencia(ocorrencia);
   const campos = camposDaOcorrencia(ocorrencia.detalhes);
@@ -39,6 +47,9 @@ function LinhaOcorrencia({
           {!aberta && ocorrencia.resolvida_em && (
             <p className="text-xs text-muted-foreground">
               Encerrada em {format(parseISO(ocorrencia.resolvida_em), "dd/MM/yyyy HH:mm")}
+              {ocorrencia.desfecho && ` · ${rotuloDo(ocorrencia.desfecho)}`}
+              {ocorrencia.valor_abatimento != null &&
+                ` · desconto de ${ocorrencia.valor_abatimento.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`}
               {ocorrencia.resolucao && ` · ${ocorrencia.resolucao}`}
             </p>
           )}
@@ -75,18 +86,44 @@ function LinhaOcorrencia({
 
       {aberta && podeEncerrar && (
         <div className="space-y-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Como foi resolvido">
+            {DESFECHOS.map((d) => (
+              <Button
+                key={d.valor}
+                type="button"
+                size="sm"
+                variant={desfecho === d.valor ? "default" : "outline"}
+                aria-pressed={desfecho === d.valor}
+                onClick={() => setDesfecho(d.valor)}
+              >
+                {d.rotulo}
+              </Button>
+            ))}
+          </div>
+          {pedeValor && (
+            <Input
+              type="number"
+              min="0.01"
+              step="0.01"
+              value={valor}
+              onChange={(e) => setValor(e.target.value)}
+              aria-label="Valor do desconto em reais"
+              placeholder="Valor do desconto em reais"
+              className="max-w-xs"
+            />
+          )}
           <Textarea
             value={resolucao}
             onChange={(e) => setResolucao(e.target.value)}
-            placeholder="Como foi resolvido com o fornecedor (ex.: reposição enviada, desconto na parcela)"
+            placeholder="Observação, se precisar (ex.: chega na sexta-feira)"
             className="min-h-[60px] text-sm"
             data-testid="ocorrencia-resolucao"
           />
           <Button
             size="sm"
             className="gap-2"
-            disabled={encerrando}
-            onClick={() => onEncerrar(ocorrencia.id, resolucao)}
+            disabled={encerrando || !pronto}
+            onClick={() => desfecho && onEncerrar(ocorrencia.id, { desfecho, resolucao, valorAbatimento: pedeValor ? Number(valor) : undefined })}
             data-testid="ocorrencia-encerrar"
           >
             {encerrando ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
