@@ -2344,8 +2344,16 @@
       "sha256": "1ec27b44120d1e321e32bce8fe5ba06c3463c995248f0556631480aba5e67e6f"
     },
     {
+      "arquivo": "20270110120000_evento_entra_carimbado.sql",
+      "sha256": "18b009a6fc3aa8ec75149b5272bb153aca808cc5060ce9acd6bf7dc84d0a9c77"
+    },
+    {
       "arquivo": "20270111160000_webauthn_challenges_somente_servidor.sql",
       "sha256": "99914bd66f34a0d3a71aac7d73545d11461e76c8a4717b27c2c41418e460f908"
+    },
+    {
+      "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
+      "sha256": "946f2dd519bd3a3d9bbba0717d2e623ae889186444e7ab12a5e48e0cfdf2ff05"
     }
   ]
 }

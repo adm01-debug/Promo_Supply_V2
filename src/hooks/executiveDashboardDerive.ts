@@ -1,3 +1,4 @@
+
 // Cálculos puros do painel executivo, todos a partir de pedidos/solicitações reais.
 // Sem multiplicador, sem baseline inventado: quando não há base, o resultado é null
 // e a tela mostra traço em vez de um número.
@@ -81,10 +82,20 @@ export function savingOfSolicitacao(s: Pick<SolicitacaoRow, 'valor_estimado' | '
 export const hasSavingBase = (s: Pick<SolicitacaoRow, 'valor_estimado' | 'valor_aprovado'>) =>
   s.valor_estimado != null && s.valor_aprovado != null;
 
-/** Dias entre a criação e a entrega do pedido; null sem entrega ou com data inválida. */
+/**
+ * Dias entre a criacao e a entrega do pedido; null sem entrega ou com data invalida.
+ * `data_entrega` e DATE (sem hora) e `created_at` tem hora: a conta roda sobre o
+ * dia civil da entrega para nao depender do fuso de quem abre a tela.
+ */
 export function cycleDays(p: Pick<PedidoRow, 'data_entrega' | 'created_at'>): number | null {
   if (!p.data_entrega || !p.created_at) return null;
-  const days = (new Date(p.data_entrega).getTime() - new Date(p.created_at).getTime()) / 86_400_000;
+  // Subtrai meio-dia dos dois lados: em Sao Paulo `new Date("AAAA-MM-DD")` e 21h
+  // do dia anterior, o que deixava meia diaria na media (6,125 dias no lugar de 6),
+  // sem depender da hora de `created_at` nem do fuso de quem abre a tela.
+  const entrega = new Date(`${p.data_entrega.slice(0, 10)}T12:00:00Z`).getTime();
+  const criacao = new Date(p.created_at).getTime();
+  if (!Number.isFinite(entrega) || !Number.isFinite(criacao)) return null;
+  const days = (entrega - criacao) / 86_400_000 - 0.5;
   return Number.isFinite(days) ? days : null;
 }
 
