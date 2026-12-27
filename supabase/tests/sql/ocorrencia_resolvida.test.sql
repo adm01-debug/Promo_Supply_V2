@@ -56,7 +56,7 @@ begin
   -- Desfecho e valor sao conferidos; a recusa nao encerra nada.
   v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 100, 100, 0); perform pg_temp.abrir(v, 'OC1', 5);
   for v_errado in select * from (values (null, null::numeric, 'desfecho_obrigatorio'), ('qualquer', null, 'desfecho_obrigatorio'), ('abatimento', null, 'valor_invalido'),
-      ('abatimento', 0, 'valor_invalido'), ('abatimento', -5, 'valor_invalido'), ('conserto_cobrado', 1000.01, 'valor_invalido'), ('abatimento', 'NaN', 'valor_invalido')) x(d, n, erro) loop
+      ('reposicao', 300, 'valor_sem_desconto'), ('abatimento', 0, 'valor_invalido'), ('abatimento', -5, 'valor_invalido'), ('conserto_cobrado', 1000.01, 'valor_invalido'), ('abatimento', 'NaN', 'valor_invalido')) x(d, n, erro) loop
     perform pg_temp.igual('recusa ' || coalesce(v_errado.d, 'sem desfecho'), pg_temp.resolver('OC1', v_errado.d, v_errado.n) #>> '{}', v_errado.erro);
   end loop;
   perform pg_temp.igual('continua aberta', public.saldo_retido_por(v), 'ocorrencia_aberta');
@@ -68,9 +68,9 @@ begin
       (o.dados ->> 'resolvida_em')::timestamptz is not null) from public.outbox o where o.chave_unica = 'ocorrencia:OC1:resolvida'), 't I1 OC1 abatimento 50.00 t');
   perform pg_temp.igual('encerrar de novo nao desconta de novo', (pg_temp.resolver('OC1', 'abatimento', 50) ->> 'repetido') || ' ' || pg_temp.saldo(v), 'true aprovado 450.00');
 
-  -- Sem desconto: valor digitado por engano e ignorado, e a reposicao segue segurando o saldo.
+  -- Reposicao: segue segurando o saldo.
   v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 90, 100, 10); perform pg_temp.abrir(v, 'OC2', 10);
-  r := pg_temp.resolver('OC2', 'reposicao', 70);
+  r := pg_temp.resolver('OC2', 'reposicao');
   perform pg_temp.igual('reposicao', (r ->> 'saldo_retido_por') || ' ' || pg_temp.saldo(v), 'peca_reprovada pendente 500.00');
   perform pg_temp.igual('sem valor no aviso', (select (o.dados ? 'valor_abatimento')::text from public.outbox o where o.chave_unica = 'ocorrencia:OC2:resolvida'), 'false');
 
@@ -88,6 +88,41 @@ begin
   perform pg_temp.resolver('OC5', 'abatimento', 600);
   perform pg_temp.igual('zerou', pg_temp.saldo(v), 'cancelado 0.00');
   perform pg_temp.igual('a recuperar', (select metadata ->> 'valor_a_recuperar' from public.system_alerts where alert_type = 'compra_valor_a_recuperar' and metadata ->> 'pedido_id' = v::text), '100.00');
+
+  -- Devolucao depois de tudo aprovado: retem, e o encerramento paga so o que ficou.
+  v := pg_temp.ordem(50); perform pg_temp.abrir(v, 'OC7', 5); perform pg_temp.triar(v, 'T1', 100, 100, 0);
+  r := pg_temp.resolver('OC7', 'devolucao');
+  perform pg_temp.igual('devolvidas retem', (r ->> 'saldo_retido_por') || ' ' || pg_temp.saldo(v), 'peca_devolvida pendente 500.00');
+  r := pg_temp.encerrar(v);
+  perform pg_temp.igual('paga 95', (r ->> 'quantidade_final') || ' ' || pg_temp.saldo(v), '95 aprovado 450.00');
+  -- Devolver as reprovadas nao desconta duas vezes.
+  v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 90, 100, 10); perform pg_temp.abrir(v, 'OC8', 10); perform pg_temp.resolver('OC8', 'devolucao');
+  perform pg_temp.igual('reprovadas devolvidas', pg_temp.encerrar(v) ->> 'quantidade_final', '90');
+  -- Ordem ja encerrada: desconta na hora, pelo preco da ordem, e o aviso leva o valor.
+  perform pg_temp.abrir(v, 'OC9', 3); perform pg_temp.resolver('OC9', 'devolucao');
+  perform pg_temp.igual('devolucao depois de encerrada', pg_temp.saldo(v) || ' ' || (select o.dados ->> 'valor_abatimento' from public.outbox o where o.chave_unica = 'ocorrencia:OC9:resolvida'), 'aprovado 370.00 30.00');
+  -- O Estoki corrige para 5 pecas depois de resolvida: reabre, retem, avisa; resolver de novo desconta so a diferenca.
+  r := pg_temp.abrir(v, 'OC9', 5, now() + interval '1 hour');
+  perform pg_temp.igual('reabriu', (r ->> 'aberta') || ' ' || public.saldo_retido_por(v) || ' ' || (select parcela_retida_em is not null from public.pagamentos where pedido_id = v and gatilho = 'triagem_aprovada')
+    || ' ' || (select count(*) from public.system_alerts where alert_type = 'ocorrencia_reaberta'), 'true ocorrencia_aberta true 1');
+  perform pg_temp.igual('historico', (select historico #>> '{0,desfecho}' || ' ' || (historico #>> '{0,quantidade}')::numeric::int from public.pedido_ocorrencias where ocorrencia_id = 'OC9'), 'devolucao 3');
+  perform pg_temp.resolver('OC9', 'devolucao');
+  perform pg_temp.igual('so a diferenca', pg_temp.saldo(v) || ' ' || (select o.dados ->> 'valor_abatimento' from public.outbox o where o.chave_unica = 'ocorrencia:OC9:resolvida:r2')
+    || ' ' || (select valor_devido from public.pedidos where id = v), 'aprovado 350.00 20.00 850.00');
+  v := pg_temp.ordem(50); perform pg_temp.abrir(v, 'OC10', null);
+  perform pg_temp.igual('devolucao sem quantidade', pg_temp.resolver('OC10', 'devolucao') #>> '{}', 'quantidade_desconhecida');
+
+  -- Desconto e de Compras; o Financeiro encerra sem desconto.
+  update public.user_roles set role = 'finance' where user_id = v_uid;
+  perform pg_temp.igual('financeiro nao desconta', pg_temp.resolver('OC10', 'abatimento', 10) #>> '{}', 'sem_permissao');
+  perform pg_temp.igual('financeiro encerra', pg_temp.resolver('OC10', 'aceito_sem_ajuste') ->> 'repetido', 'false');
+  update public.user_roles set role = 'buyer' where user_id = v_uid;
+  -- Zero depois de resolvida nao reabre; o mesmo numero em outra ordem e recusado.
+  perform pg_temp.igual('zero depois de resolvida', pg_temp.abrir(v, 'OC10', 0, now() + interval '1 hour') ->> 'aberta', 'false');
+  begin
+    perform pg_temp.abrir(pg_temp.ordem(50), 'OC10', 77, now() + interval '2 hours');
+    raise exception 'aceitou o numero de outra ordem';
+  exception when invalid_parameter_value then null; end;
 
   -- A mesma ocorrencia de novo: vale a mais recente; zero avisa Compras, sem encerrar.
   v := pg_temp.ordem(50); perform pg_temp.abrir(v, 'OC6', 10, now());
