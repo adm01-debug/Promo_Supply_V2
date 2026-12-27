@@ -171,3 +171,27 @@ describe("aba de monitoramento de workflows lê o banco", () => {
     );
   });
 });
+
+describe("abas de cadastro avisam que nada ali é executado", () => {
+  const montar = () =>
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <WorkflowAdmin />
+      </QueryClientProvider>,
+    );
+
+  it("a aba de templates diz que os modelos não são executados", () => {
+    montar();
+    expect(screen.getByText("Estes modelos ainda não são executados")).toBeTruthy();
+    expect(screen.getByText(/aprovadores da faixa do valor/)).toBeTruthy();
+    expect(screen.getByText(/Sem fluxo aberto, admin ou coordenador decide/)).toBeTruthy();
+  });
+
+  it("a aba de SoD diz que as regras não são cobradas", () => {
+    montar();
+    fireEvent.mouseDown(screen.getByRole("tab", { name: /Regras de SoD/i }));
+    expect(screen.getByText("Estas regras não são cobradas pelo sistema")).toBeTruthy();
+    expect(screen.getByText(/quem criou a solicitação não pode aprová-la/)).toBeTruthy();
+    expect(screen.getByText(/esse bloqueio não existe/)).toBeTruthy();
+  });
+});

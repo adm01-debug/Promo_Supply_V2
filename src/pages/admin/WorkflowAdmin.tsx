@@ -449,6 +449,16 @@ const WorkflowAdmin = () => {
         </TabsList>
 
         <TabsContent value="templates" className="space-y-4">
+          <Alert>
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>Estes modelos ainda não são executados</AlertTitle>
+            <AlertDescription>
+              Nenhuma solicitação, cotação ou pedido inicia um destes fluxos: cadastrar ou ativar um modelo aqui
+              não muda quem aprova. O que vale: abaixo do piso de alçada a solicitação é aprovada automaticamente;
+              acima dele, o fluxo leva o gestor do centro de custo e os aprovadores da faixa do valor, e é decidido
+              na tela Aprovações. Sem fluxo aberto, admin ou coordenador decide em Solicitações ou no Kanban.
+            </AlertDescription>
+          </Alert>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Fluxos de Processos</CardTitle>
@@ -496,7 +506,16 @@ const WorkflowAdmin = () => {
           </Card>
         </TabsContent>
 
-        <TabsContent value="sod">
+        <TabsContent value="sod" className="space-y-4">
+          <Alert>
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>Estas regras não são cobradas pelo sistema</AlertTitle>
+            <AlertDescription>
+              A matriz abaixo é só um registro: nenhuma aprovação a consulta, mesmo com a regra marcada como Ativa.
+              Na tela Aprovações, quem criou a solicitação não pode aprová-la. Sem fluxo aberto, na decisão feita
+              em Solicitações ou no Kanban, esse bloqueio não existe.
+            </AlertDescription>
+          </Alert>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Matriz de Segregação de Funções</CardTitle>
