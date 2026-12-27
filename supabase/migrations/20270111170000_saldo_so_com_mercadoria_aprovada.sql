@@ -7,29 +7,41 @@
 --
 -- Quem encerra e um usuario logado, e a guarda dos pagamentos recusa que usuario aprove
 -- parcela: a parcela muda por uma funcao interna, com o papel do servidor so enquanto roda.
--- Os campos de triagem do pedido passam a ser escritos so pelo servidor.
+-- Os campos de triagem do pedido sao do servidor.
 -- Idempotente. Volta: supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql.
 
 create index if not exists evento_inbox_triagem_por_pedido
   on public.evento_inbox ((lower(ids ->> 'supply_pedido_compra_id'))) where tipo = 'triagem.ok';
 
--- Soma das triagens da ordem. Cada triagem conta uma vez, pelo id dela no Estoki; reenviada,
--- vale a ultima. Peca aprovada mas ainda nao liberada pelo Estoki nao conta.
+-- Soma das triagens da ordem, de todos os lotes dela. Regra combinada com o Estoki:
+--   * cada triagem conta uma vez, pelo id dela; reenviada, vale a ultima;
+--   * a peca que volta entra como repescagem, com id novo e so a quantidade que voltou;
+--   * soma a quantidade APROVADA. A `quantidade_liberada` diz quanto segue para a
+--     personalizacao, nao a qualidade: por ela, peca boa poderia nunca fechar a conta;
+--   * o Estoki deixa abrir duas triagens novas do mesmo lote. Se a soma de um lote passa do
+--     que chegou nele (`repetida`), alguma peca foi contada duas vezes: nao libera, avisa.
 create or replace function public.triagem_somada(p_pedido_id uuid)
-returns table (avisos bigint, aprovada numeric, teve_reprovada boolean)
+returns table (avisos bigint, aprovada numeric, teve_reprovada boolean, repetida boolean)
 language sql stable security definer set search_path = '' as $$
   with triagens as (
-    select distinct on (coalesce(nullif(e.dados ->> 'estoki_triagem_id', ''), 'sem_id')) e.dados d
+    select distinct on (coalesce(nullif(e.dados ->> 'estoki_triagem_id', ''), 'sem_id'))
+           coalesce(nullif(e.dados ->> 'estoki_lote_id', ''), 'sem_lote') lote,
+           nullif(e.dados ->> 'triagem_origem_id', '') origem,
+           coalesce(nullif(btrim(e.dados ->> 'quantidade_aprovada'), '')::numeric, 0) aprovada,
+           coalesce(nullif(btrim(e.dados ->> 'quantidade_recebida'), '')::numeric, 0) recebida,
+           coalesce(nullif(btrim(e.dados ->> 'quantidade_reprovada'), '')::numeric, 0) reprovada
       from public.evento_inbox e
      where e.tipo = 'triagem.ok' and lower(e.ids ->> 'supply_pedido_compra_id') = p_pedido_id::text
      order by coalesce(nullif(e.dados ->> 'estoki_triagem_id', ''), 'sem_id'),
               coalesce(e.ocorrido_em, e.recebido_em) desc, e.recebido_em desc
+  ), lotes as (
+    select count(*) n, sum(aprovada) aprovada, bool_or(reprovada > 0) teve_reprovada,
+           sum(aprovada) > coalesce(max(recebida) filter (where origem is null), max(recebida)) repetida
+      from triagens group by lote
   )
-  select count(*),
-         coalesce(sum(least((d ->> 'quantidade_aprovada')::numeric,
-           case when d ->> 'quantidade_liberada' ~ '^[0-9]+([.][0-9]+)?$' then (d ->> 'quantidade_liberada')::numeric end)), 0),
-         coalesce(bool_or(coalesce(nullif(btrim(d ->> 'quantidade_reprovada'), '')::numeric, 0) > 0), false)
-    from triagens;
+  select coalesce(sum(n), 0)::bigint, coalesce(sum(l.aprovada), 0),
+         coalesce(bool_or(l.teve_reprovada), false), coalesce(bool_or(l.repetida), false)
+    from lotes l;
 $$;
 revoke all on function public.triagem_somada(uuid) from public, anon, authenticated;
 grant execute on function public.triagem_somada(uuid) to service_role;
@@ -42,6 +54,7 @@ returns text language sql stable security definer set search_path = '' as $$
     when t.avisos = 0 then 'sem_triagem'
     when p.status not in ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') then 'ordem_nao_aprovada'
     when i.itens > 1 then 'conferir_quantidade'
+    when t.repetida then 'triagem_repetida'
     when i.itens = 0 or t.aprovada < i.total then case when t.teve_reprovada then 'peca_reprovada' else 'quantidade_menor' end
   end
     from public.pedidos p
@@ -307,8 +320,9 @@ BEGIN
   -- reposicoes, que trazem so as pecas novas) cobrindo o total da OC. Multi-item
   -- (v_conferencia=true) nunca e' consistente aqui porque o evento traz so um total
   -- agregado, sem a quebra por item.
-  SELECT s.aprovada INTO v_aprovada_somada FROM public.triagem_somada(v_ped.id) s;
-  v_total_consistente := v_itens = 1 AND v_aprovada_somada >= v_total_pedido;
+  SELECT s.aprovada, v_itens = 1 AND NOT s.repetida AND s.aprovada >= v_total_pedido
+    INTO v_aprovada_somada, v_total_consistente
+    FROM public.triagem_somada(v_ped.id) s;
 
   -- Achado 3: nenhuma transicao de status. A OC so aparece como recebida quando o
   -- conferente/Compras marca; `data_entrega` tambem fica intocada.
