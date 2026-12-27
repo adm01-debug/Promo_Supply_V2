@@ -4,7 +4,7 @@
 |---|---|
 | nome | eventos-despachante |
 | status | ACTIVE |
-| versão | 50 |
+| versão | 56 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/eventos-despachante/index.ts |
 | import_map |  |

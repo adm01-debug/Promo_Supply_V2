@@ -235,7 +235,7 @@
   {
    "arquivo": "scripts/ci/gerar-matriz-edge-tabela.mjs",
    "descricao": "Inventário 23: matriz edge function x tabela. Escaneia supabase/functions/<funcao>/**/*.ts (sem testes, sem _shared) e anota cada tabela citada em `.from('tabela')`.",
-   "linhas": 152,
+   "linhas": 154,
    "env": [],
    "npm_scripts": [
     "docs:matriz-edge",

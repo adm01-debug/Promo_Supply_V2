@@ -63,7 +63,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.exchange_rates](tables/public/exchange_rates.md) | table | sim | 3 | 7 | não |  |
 | [public.financial_audit_logs](tables/public/financial_audit_logs.md) | table | sim | 1 | 9 | não |  |
 | [public.fiscal_documents](tables/public/fiscal_documents.md) | table | sim | 3 | 28 | não |  |
-| [public.fiscal_events](tables/public/fiscal_events.md) | table | sim | 3 | 16 | não |  |
+| [public.fiscal_events](tables/public/fiscal_events.md) | table | sim | 2 | 16 | não |  |
 | [public.fk_tenant_zero_movidas](tables/public/fk_tenant_zero_movidas.md) | table | sim | 0 | 5 | não | Registro de auditoria das linhas tiradas do tenant zero por migration (tabela, id, tenant_destino, migration). RLS sem policy de proposito: so service_role; e historico de migration, nao dado de uso. |
 | [public.fornecedor_categorias](tables/public/fornecedor_categorias.md) | table | sim | 3 | 5 | não |  |
 | [public.fornecedor_homologacao](tables/public/fornecedor_homologacao.md) | table | sim | 3 | 12 | não | RB-020: desfecho da homologacao do fornecedor (homologado, nao homologado ou provisorio RN-22), com aprovador e validade. |

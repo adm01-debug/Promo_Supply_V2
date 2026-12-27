@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `47e945644d` · branch `main` · 2026-12-27 17:39 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `29b80e6d71` · branch `main` · 2026-12-27 20:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1280,7 +1280,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `analisando` | escreve | `src/features/cotacoes/hooks/useCotacoes.ts` |
 | `status` | `applied` | compara, escreve, filtra | `src/components/compras/contract/ContractPenaltiesTab.tsx`<br>`src/components/compras/contract/contractPenaltyActions.ts`<br>`supabase/functions/generate-contract-pdf/index.ts` |
 | `status` | `approved` | compara, escreve | `src/components/security/PasswordResetRequestsPanel.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/pages/aprovacoes/aprovacoesData.ts`<br>… +1 |
-| `status` | `aprovada` | compara, escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/pedidos/hooks/usePedidos.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>… +6 |
+| `status` | `aprovada` | compara, escreve | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/features/aprovacoes/decidirSolicitacao.ts`<br>`src/features/pedidos/hooks/usePedidos.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>… +7 |
 | `status` | `aprovado` | compara, escreve, filtra | `src/components/compras/OrderPreviewModal.tsx`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/lib/pedidoPagamento.ts`<br>`src/pages/documentos/DocumentosFiscais.tsx`<br>… +3 |
 | `status` | `atencao` | compara, escreve | `src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | `status` | `ativo` | compara, escreve, filtra | `src/components/compras/ContractModal.tsx`<br>`src/components/compras/DashboardInsights.tsx`<br>`src/components/compras/PriceComparator.tsx`<br>`src/components/compras/RiskHeatMap.tsx`<br>`src/components/compras/SupplierAlertsPanel.tsx`<br>… +23 |
@@ -1315,7 +1315,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `down` | compara | `src/components/ui/indicators/StepAndHealth.tsx` |
 | `status` | `draft` | compara, escreve | `src/components/compras/ContractModal.tsx`<br>`src/pages/sourcing/RFxDetails.tsx`<br>`src/pages/sourcing/Sourcing.tsx` |
 | `status` | `em_andamento` | compara, escreve | `src/pages/gerar-ordem/GerarOrdem.tsx`<br>`src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
-| `status` | `em_cotacao` | compara, filtra | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/pages/negociacao-ia/NegociacaoIA.tsx` |
+| `status` | `em_cotacao` | compara, filtra | `src/components/compras/NovaSolicitacaoModal.tsx`<br>`src/pages/negociacao-ia/NegociacaoIA.tsx`<br>`src/pages/solicitacoes/Solicitacoes.tsx` |
 | `status` | `em_transito` | compara, escreve | `src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts`<br>`src/components/pedidos/PedidoMobileCard.tsx`<br>`src/hooks/useDevolucoes.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx` |
 | `status` | `empty` | compara, escreve | `src/pages/admin/DependencyHealth.tsx`<br>`supabase/functions/dependency-health/index.ts` |
 | `status` | `encerrada` | compara, escreve | `src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
@@ -1351,7 +1351,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `pago` | compara | `src/components/pagamentos/PagamentoAdvancedFilters.tsx`<br>`src/components/pagamentos/PagamentoAdvancedKPIs.tsx`<br>`src/components/pagamentos/PagamentoDetailModal.tsx`<br>`src/components/pagamentos/PagamentoMobileCard.tsx`<br>`src/lib/pedidoPagamento.ts`<br>… +6 |
 | `status` | `parcial` | compara | `src/lib/pedidoPagamento.ts`<br>`src/pages/recebimento/RecebimentoOffline.tsx` |
 | `status` | `partial` | compara | `src/pages/admin/HealthDashboard.tsx` |
-| `status` | `pendente` | compara, escreve, filtra | `src/components/compras/BulkPlanningConsole.tsx`<br>`src/components/compras/EnhancedPedidoTimeline.tsx`<br>`src/components/compras/PedidoTimeline.tsx`<br>`src/components/mobile/BottomNavigation.tsx`<br>`src/components/pagamentos/PagamentoMobileCard.tsx`<br>… +16 |
+| `status` | `pendente` | compara, escreve, filtra | `src/components/compras/BulkPlanningConsole.tsx`<br>`src/components/compras/EnhancedPedidoTimeline.tsx`<br>`src/components/compras/PedidoTimeline.tsx`<br>`src/components/mobile/BottomNavigation.tsx`<br>`src/components/pagamentos/PagamentoMobileCard.tsx`<br>… +17 |
 | `status` | `pending` | compara, escreve, filtra | `src/components/compras/CriticalAlertsBar.tsx`<br>`src/components/compras/DigitalSignature.tsx`<br>`src/components/compras/PendingApprovalsList.tsx`<br>`src/components/compras/contract/ContractPenaltiesTab.tsx`<br>`src/components/compras/contract/contractPenaltyActions.ts`<br>… +22 |
 | `status` | `planning` | compara | `src/pages/admin/SourcingPipeline.tsx` |
 | `status` | `processed` | compara, escreve, filtra | `supabase/functions/_shared/idempotency.ts`<br>`supabase/functions/receive-os-sync/index.ts` |
@@ -1367,7 +1367,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `recebida_fornecedor` | compara, escreve | `src/lib/devolucaoAceite.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx` |
 | `status` | `recebido` | compara | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
 | `status` | `rejected` | compara, escreve | `src/components/compras/DigitalSignature.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useSupplierQualification.ts`<br>… +5 |
-| `status` | `rejeitada` | compara, escreve | `src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx`<br>… +3 |
+| `status` | `rejeitada` | compara, escreve | `src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx`<br>… +4 |
 | `status` | `rejeitado` | compara | `src/features/solicitacoes/fluxoAprovacao.ts` |
 | `status` | `reposicao_enviada` | escreve | `src/pages/devolucoes/DevolucoesModals.tsx` |
 | `status` | `retrying` | compara | `src/pages/admin/filaEventos.ts` |
@@ -2407,6 +2407,10 @@ _nenhum item encontrado_
   ```
   if (typeof valor === 'number') return Number.isFinite(valor) ? valor : null; if (typeof valor !== 'string' || !valor.trim()) return null; const n = Number(valor); return Number.isFinite(n) ? n : null;
   ```
+- **validarQuantidade(quantidade: number, minimo: number, multiplo: number)** — `src/pages/catalogo-xbz/xbzHelpers.ts`
+  ```
+  if (!Number.isInteger(quantidade) || quantidade < 1) return 'Informe um número inteiro maior que zero.'; if (quantidade < minimo) return `A quantidade mínima é ${minimo}.`; if (multiplo > 1 && quantidade % multiplo !== 0) return `Use um múltiplo de ${multiplo}.`; return null;
+  ```
 - **cpfValido(valor: unknown)** — `src/pages/catalogo-xbz/xbzHelpers.ts`
   ```
   const cpf = somenteDigitos(valor); if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false; const digito = (quantidade: number) => { let soma = 0; for (let i = 0; i < quantidade; i += 1) soma += Number(cpf[i]) * (quantidade + 1 - i); const resto = (soma * 10) % 11; return resto === 10 ? 0 : resto; }; return digito(9) === Number(cpf[9]) && digito(10) === Number(cpf[10]);
@@ -3036,7 +3040,7 @@ _nenhum item encontrado_
 | `SEFAZ_TIMEOUT_MS` | `20_000` | `supabase/functions/fiscal-orchestrator/index.ts` |
 | `SEFAZ_RETRIES` | `4` | `supabase/functions/fiscal-orchestrator/index.ts` |
 | `PASTA_RAIZ` | `"uploads"` | `supabase/functions/process-invoice-idp/filePath.ts` |
-| … +48 linhas — lista completa em `context.json` | | |
+| … +52 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3760,7 +3764,7 @@ _nenhum item encontrado_
 | Decisão registrada, mas a trilha de auditoria não foi gravada. | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Erro ao atualizar:  | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Erro ao criar solicitação:  | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| … +615 linhas — lista completa em `context.json` | |
+| … +617 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3821,7 +3825,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6932 testes em 618 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6980 testes em 623 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3941,6 +3945,7 @@ _nenhum item encontrado_
 | `src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx` | 18 | AuctionRoom — lances vem de auction_bids (J11-12) · pede os lances pelo id do evento de sourcing · mostra os lances de auction_bids (amount/bid_time), nao campos de licitacao · sem lance nenhum, Melhor Lance fica vazio em vez de exibir o budget … |
 | `supabase/functions/_shared/contratos_ultimas.test.ts` | 18 | nota fiscal: filePath valido atravessa · nota fiscal: filePath ausente, vazio ou de outro tipo reprova · nota fiscal: a allowlist do caminho NAO foi duplicada no contrato · bridge: leitura tipica do catalogo atravessa … |
 | `src/components/compras/digital-signature/__tests__/signatureHelpers.test.ts` | 17 | statusConfig · has entries for all 4 statuses · each entry has label, color, and icon · pending label is  … |
+| `src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx` | 17 | ehPedidoProprio · so vale com usuario logado e solicitante igual · Solicitacoes: lista, lote e Kanban · na lista, so o pedido alheio oferece Aprovar e Rejeitar … |
 | `src/features/solicitacoes/__tests__/fluxoAprovacao.test.ts` | 17 | statusDaEtapa · traduz os status que o banco grava · a etapa pendente na etapa_atual do workflow e a atual · etapa com decidido_em conta como concluida mesmo sem status explicito … |
 | `src/pages/catalogo-xbz/__tests__/xbzEspelho.test.ts` | 17 | valorEspelho · converte numeric que o PostgREST serializa como string · nao inventa zero quando o valor nao existe · statusEspelhoLinha … |
 | `src/pages/cotacao/__tests__/followUpManual.test.ts` | 17 | podeDispararFollowUp · exige cotacao registrada · libera cotacao pendente sem follow-up e usa o numero como referencia · sem numero usa o id como referencia … |
@@ -3956,6 +3961,7 @@ _nenhum item encontrado_
 | `src/features/solicitacoes/__tests__/anexos.test.ts` | 16 | buscarAnexosDaSolicitacao · chama a RPC com o id da solicitacao · devolve as linhas da RPC · erro da RPC vira excecao, nao lista vazia … |
 | `src/lib/__tests__/safeDisplay.test.ts` | 16 | safeDisplay · retorna string original quando cabe no limite · trunca com ellipsis padrão respeitando o limite total · aceita ellipsis customizado … |
 | `src/pages/catalogo-produtos/__tests__/espelhoDoGifts.test.ts` | 16 | idadeEmHoras · sem data nao inventa idade · conta horas inteiras e nunca negativo · rotuloDaIdade … |
+| `src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts` | 16 | validarQuantidade · exige inteiro positivo · respeita o mínimo e, só quando maior que 1, o múltiplo · normalizarItensCarrinho … |
 | `src/pages/documentos/__tests__/importacaoXmlFiscal.test.tsx` | 16 | import de XML fiscal recusa arquivo que nao e NF-e (QA J7-26) · XML sem nNF nao grava nada e explica o que faltou · arquivo qualquer renomeado para .xml nao entra no acervo · XML sem chave de 44 digitos e sem valor total nao entra como validada … |
 | `scripts/lib/seguranca-processo.test.mjs` | 15 | resolverExecutavel devolve caminho absoluto existente igual ao do shell · resolverExecutavel lanca para comando inexistente · resolverExecutavel pula diretorio homonimo e arquivo sem permissao de execucao, como o shell · resolverExecutavel devolve caminho absoluto mesmo com entrada relativa no PATH … |
 | `src/features/auth/__tests__/ProtectedRoute.test.tsx` | 15 | ProtectedRoute · falha de leitura dos dados da conta nao e  · com erro de leitura, nao diz que a conta esta sem empresa vinculada · oferece tentar de novo em vez de so Sair … |
@@ -3995,6 +4001,7 @@ _nenhum item encontrado_
 | `src/pages/pedidos/__tests__/previsaoProducaoTela.test.tsx` | 13 | previsao de producao por item · o item mostra o campo de previsao de producao · sem previsao gravada nao inventa data nem rotulo · previsao gravada aparece no campo com o dia certo … |
 | `src/pages/qualificacao/__tests__/homologacao.test.ts` | 13 | RB-020 checklist de homologacao · checklist incompleto nao deixa aprovar · checklist completo e sem reprovacao libera homologado · item reprovado forca nao homologado mesmo faltando conferir o resto … |
 | `supabase/functions/_shared/promo-tarefas/versionamento.test.ts` | 13 | lerData: só AAAA-MM-DD de calendário vira data; o resto some (env mal escrita não vira cabeçalho) · lerModoEnvelope: v1 (padrão), v2 e transicao; qualquer outra coisa é v1 · cabeçalhos: Deprecation @epoch (RFC 9745), Sunset em data HTTP (RFC 8594), datas mais cedo vencem · registro: a marca vale só para a versão marcada; a v2 e os outros tipos seguem em dia … |
+| `src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx` | 12 | useApprovalWorkflow - escrita negada pelo RLS nao vira sucesso · approveStep com 0 linhas afetadas retorna false e nao comemora · aprovar a propria solicitacao e recusado e a recusa chega a audit_logs · approveStep com linha afetada registra a aprovacao … |
 | `src/hooks/__tests__/useLicitacoes.exclusao.test.tsx` | 12 | contarDependentesLicitacao · conta propostas e lances e le status/vencedor · falha fechado quando uma contagem devolve erro · falha fechado quando a contagem vem nula sem erro … |
 | `src/lib/__tests__/helloWeb.test.ts` | 12 | helloBaseUrl · usa o endereco de producao quando VITE_HELLO_URL nao esta definida · buildHelloChamadaUrl · monta a rota da central com o telefone normalizado … |
 | `src/lib/__tests__/negotiationOutreach.test.ts` | 12 | normalizarTelefone · prefixa 55 em celular de 11 digitos · nao duplica o 55 quando ja veio com pais · rejeita telefone curto demais … |
@@ -4010,7 +4017,6 @@ _nenhum item encontrado_
 | `src/components/filtros/__tests__/savedFiltersMenu.test.tsx` | 11 | filtros salvos (saved_filters) · sem conta nao mostra o menu (a policy e por auth.uid()) · lista os filtros do usuario e aplica o escolhido na tela · sem nenhum filtro salvo diz isso em vez de menu vazio … |
 | `src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx` | 11 | useCotacoes - escrita negada pelo RLS nao vira sucesso · updateCotacao com 0 linhas afetadas retorna false e nao anuncia sucesso · updateCotacao com a linha gravada continua retornando true · deleteCotacao com 0 linhas afetadas retorna false e nao anuncia sucesso … |
 | `src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts` | 11 | QA-016/017 — menu e rota exigem o mesmo papel · AppRoutes.tsx usa as constantes do modulo compartilhado, nao copias locais · o menu consome PAPEIS_POR_HREF no filtro de visibilidade · toda rota guardada que o menu oferece tem os mesmos papeis no mapa … |
-| `src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx` | 11 | useApprovalWorkflow - escrita negada pelo RLS nao vira sucesso · approveStep com 0 linhas afetadas retorna false e nao comemora · approveStep com linha afetada registra a aprovacao · aprovar etapa fora de ordem e recusado e nao fecha o workflow … |
 | `src/lib/__tests__/sourcingPipeline.test.ts` | 11 | lerNumero · aceita ponto decimal e formato pt-BR · vazio vira null e lixo vira NaN · montarProjeto … |
 | `src/pages/admin/__tests__/filaEventos.test.ts` | 11 | regras da fila de eventos · numero aceita o bigint que o PostgREST manda como string · entrega morta deixa o destino em alerta · destino desligado com fila acumulada e alerta … |
 | `src/pages/admin/__tests__/punchoutSessions.test.ts` | 11 | rotuloSessao / severidadeSessao · rotula os 4 status do CHECK da tabela · status desconhecido aparece como veio e nunca vira sucesso · classifica severidade … |
@@ -4034,6 +4040,7 @@ _nenhum item encontrado_
 | `src/pages/admin/__tests__/Usuarios.test.tsx` | 10 | tela de usuarios e papeis · lista perfil, papel e estado reais; o proprio admin nao pode mexer em si · estado de erro oferece nova tentativa · falha da edge de status nao derruba a lista: mostra  … |
 | `src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx` | 10 | aba de monitoramento de workflows lê o banco · mostra carregando enquanto a consulta não responde · mostra o erro do banco em vez de lista vazia quando a RLS nega o SELECT · mostra vazio honesto quando a consulta volta com zero linhas … |
 | `src/pages/admin/__tests__/loginLockouts.test.ts` | 10 | estaBloqueadoAgora · locked_until no futuro conta como bloqueado · locked_until no passado nao conta como bloqueado · locked_until nulo nao conta como bloqueado … |
+| `src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx` | 10 | XbzCarrinhoTab · lista os itens na resposta em formato %s, com o total com impostos · carrinho vazio e erro de leitura são telas diferentes · item só com o id não quebra e não habilita gerar pedidos … |
 | `src/pages/catalogo-xbz/__tests__/xbzNetworkTrend.test.ts` | 10 | pushTrendSample · ignora leituras duplicadas (mesmo total) · reinicia a janela quando os contadores são zerados · respeita o tamanho máximo da janela … |
 | `src/pages/cotacao/__tests__/cotacaoComparadores.test.ts` | 10 | fetchRegisteredQuotes · usa o mesmo recorte do hook: solicitacao + organizacao do usuario · seleciona status e validade para a tela distinguir a cotacao expirada pelo cron · sem organizacao nao consulta o banco, como o hook desabilitado … |
 | `src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx` | 10 | DocumentosFiscais - manifestacao do destinatario (fiscal-orchestrator) · chama a edge com action manifest, a chave da nota e chave de idempotencia · nao mostra o botao para quem nao tem o papel exigido · nota %s nao pode ser manifestada … |
@@ -4122,10 +4129,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/solicitacaoAnexos.test.tsx` | 7 | SolicitacaoAnexos · nao consulta nada antes de abrir: um cartao por solicitacao nao vira N consultas · ao abrir, lista os anexos com nome sem carimbo, tamanho e data · abrir o anexo assina a URL do bucket documentos e abre em outra aba … |
 | `src/components/compras/executive/__tests__/KraljicMatrix.test.tsx` | 7 | Matriz de Kraljic sem dados fixos · sem linhas no banco mostra estado vazio e nenhuma categoria inventada · admin ve o CTA de cadastro; quem nao escreve so ve a orientacao · mostra a categoria real no quadrante do banco … |
 | `src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx` | 7 | PagamentoMobileCard — teclado (UX-05 / etapa 233) · com onView, o cartao e um botao focavel e rotulado · Enter abre o pagamento · Espaco abre o pagamento (e nao rola a pagina) … |
-| `src/components/pagamentos/__tests__/abatimentoCreditoZeroLinhas.test.ts` | 7 | QA-084/124 — abatimento por crédito confere linhas afetadas · o UPDATE do credito pede .select( · o UPDATE do pagamento pede .select( · 0 linhas no pagamento cai no MESMO caminho de estorno do credito … |
-| `src/components/pedidos/__tests__/ocorrenciasFornecedorPedido.test.tsx` | 7 | RN-34 · o que o Estoki apontou na ocorrencia · sem ocorrencia mostra o estado vazio · mostra o payload do Estoki alem do motivo, sem repetir o que ja esta na linha · mostra o item divergente e o pedido no sistema de origem … |
-| `src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx` | 7 | useCotacoes - recusar e reabrir proposta · grava status rejeitada, desmarca a vencedora e guarda o motivo · sem motivo nao chega a gravar · 0 linhas afetadas (RLS) nao vira sucesso … |
-| … +318 linhas — lista completa em `context.json` | | |
+| … +323 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4473,4 +4477,4 @@ _nenhum item encontrado_
 | Validation schemas | `src/pages/auth/Auth.tsx` |
 | do header, nao do cliente) e barra apenas bloqueio DELIBERADO -- o | `src/pages/auth/Auth.tsx` |
 | nao abre o app: a sessao continua em aal1 e, no limite de tentativas, cai em | `src/pages/auth/MfaDesafio.tsx` |
-| … +352 linhas — lista completa em `context.json` | |
+| … +357 linhas — lista completa em `context.json` | |

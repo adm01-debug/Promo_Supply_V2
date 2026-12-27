@@ -482,7 +482,7 @@
    "modulo": "components/compras",
    "arquivos": 123,
    "testes": 87,
-   "linhas": 31979,
+   "linhas": 32022,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -1993,9 +1993,9 @@
   },
   {
    "modulo": "features/aprovacoes",
-   "arquivos": 6,
-   "testes": 3,
-   "linhas": 699,
+   "arquivos": 7,
+   "testes": 4,
+   "linhas": 708,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2035,7 +2035,8 @@
     "components/compras",
     "features/solicitacoes",
     "pages/aprovacoes",
-    "pages/kanban"
+    "pages/kanban",
+    "pages/solicitacoes"
    ],
    "depende_de_modulos": [
     "components/ui",
@@ -2912,7 +2913,7 @@
    "modulo": "hooks",
    "arquivos": 88,
    "testes": 0,
-   "linhas": 16572,
+   "linhas": 16617,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4957,13 +4958,13 @@
   },
   {
    "modulo": "pages/catalogo-xbz",
-   "arquivos": 17,
-   "testes": 8,
-   "linhas": 2433,
+   "arquivos": 19,
+   "testes": 12,
+   "linhas": 2973,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 11,
+   "componentes": 12,
    "hooks_locais": [
     "useAuth",
     "useCatalogoPim",
@@ -6148,7 +6149,7 @@
    "modulo": "pages/kanban",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 245,
+   "linhas": 250,
    "itens_menu": [
     "Kanban"
    ],
@@ -7403,7 +7404,7 @@
    "modulo": "pages/solicitacoes",
    "arquivos": 2,
    "testes": 7,
-   "linhas": 845,
+   "linhas": 870,
    "itens_menu": [
     "Solicitações"
    ],
@@ -7516,6 +7517,7 @@
     "components/onboarding",
     "components/organisms",
     "components/ui",
+    "features/aprovacoes",
     "features/auth",
     "features/empresas",
     "features/layout",

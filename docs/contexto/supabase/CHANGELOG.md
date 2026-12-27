@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 20:12 UTC
+
+- **edge functions** alterado (50): `admin-usuarios`, `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-approval-escalations`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `cotacao-followup-request`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `eventos-despachante`, `eventos-inbox`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `health-dashboard`, `maintain-partitions`, `migrate-storage-paths`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `security-event`, `send-push-notification`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `spot-proxy`, `system-simulation` … (+10)
+- **grants** alterado (1): `public.fiscal_events:authenticated`
+- **migrations** adicionado (1): `20270110110000_fiscal_events_somente_servidor`
+- **policies (RLS)** removido (1): `public.fiscal_events.fiscal_events_escrita_ordem`
+
 ## 2026-12-27 13:10 UTC
 
 - **colunas** adicionado (24): `public.acesso_usuario.dp_colaborador_id`, `public.acesso_usuario.user_id`, `public.evento_inbox.motivo`, `public.evento_inbox_sem_tratador.mais_antigo`, `public.evento_inbox_sem_tratador.mais_recente`, `public.evento_inbox_sem_tratador.origem`, `public.evento_inbox_sem_tratador.quantidade`, `public.evento_inbox_sem_tratador.tipo`, `public.regras_tarefa.chave_regra`, `public.regras_tarefa.condicao_conclusao`, `public.regras_tarefa.para_cada`, `public.regras_tarefa.prazo_horas_corridas`, `public.tarefa_ferias.atualizado_em`, `public.tarefa_ferias.colaborador_id`, `public.tarefa_ferias.dp_ferias_id`, `public.tarefa_ferias.fim`, `public.tarefa_ferias.inicio`, `public.tarefa_ferias.ocorrido_em`, `public.tarefa_ferias.situacao`, `public.tarefa_inbox_sem_tratador.mais_antigo`, `public.tarefa_inbox_sem_tratador.mais_recente`, `public.tarefa_inbox_sem_tratador.origem`, `public.tarefa_inbox_sem_tratador.quantidade`, `public.tarefa_inbox_sem_tratador.tipo`

@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1485)",
+   "TypeScript (1495)",
    "SQL (806)",
-   "Markdown (160)",
+   "Markdown (161)",
    "JavaScript (88)",
    "Shell (29)",
    "JSON (28)",
@@ -841,7 +841,7 @@
   },
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 6
+   "arquivos_md": 7
   },
   {
    "pasta": "docs/arsenal-auditoria",

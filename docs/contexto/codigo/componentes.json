@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 381,
+ "total": 382,
  "orfaos": 4,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -458,7 +458,7 @@
     "BulkOperationsPreview"
    ],
    "export_default": null,
-   "linhas": 571,
+   "linhas": 574,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -743,7 +743,7 @@
     "UrgencyDetailsSheet"
    ],
    "export_default": null,
-   "linhas": 401,
+   "linhas": 407,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -1383,7 +1383,7 @@
     "PendingApprovalsList"
    ],
    "export_default": null,
-   "linhas": 677,
+   "linhas": 682,
    "dominio": "components/compras",
    "hooks_locais": [
     "useApprovalNotifications",
@@ -1691,7 +1691,7 @@
     "SolicitacaoCard"
    ],
    "export_default": null,
-   "linhas": 498,
+   "linhas": 506,
    "dominio": "components/compras",
    "hooks_locais": [
     "useHapticFeedback"
@@ -1707,7 +1707,7 @@
     "SolicitacaoKanban"
    ],
    "export_default": null,
-   "linhas": 318,
+   "linhas": 336,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -3065,7 +3065,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 219,
+   "usado_por": 220,
    "orfao": false
   },
   {
@@ -3172,7 +3172,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "orfao": false
   },
   {
@@ -3466,7 +3466,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 104,
+   "usado_por": 105,
    "orfao": false
   },
   {
@@ -3494,7 +3494,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 81,
+   "usado_por": 82,
    "orfao": false
   },
   {
@@ -3595,7 +3595,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 75,
+   "usado_por": 76,
    "orfao": false
   },
   {
@@ -3790,7 +3790,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 75,
+   "usado_por": 74,
    "orfao": false
   },
   {
@@ -3822,7 +3822,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 40,
+   "usado_por": 41,
    "orfao": false
   },
   {
@@ -5172,7 +5172,7 @@
     "CatalogoXbz"
    ],
    "export_default": "CatalogoXbz",
-   "linhas": 158,
+   "linhas": 159,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useAuth",
@@ -5216,12 +5216,27 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/catalogo-xbz/XbzCarrinhoItemRow.tsx",
+   "exports": [
+    "XbzCarrinhoItemRow",
+    "XbzOpcao"
+   ],
+   "export_default": null,
+   "linhas": 231,
+   "dominio": "pages/catalogo-xbz",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
    "exports": [
     "XbzCarrinhoTab"
    ],
    "export_default": null,
-   "linhas": 157,
+   "linhas": 295,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useCooldown",
@@ -5238,7 +5253,7 @@
     "XbzCatalogoTab"
    ],
    "export_default": null,
-   "linhas": 176,
+   "linhas": 200,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useXbzIntegration"
@@ -5853,7 +5868,7 @@
     "KanbanWorkflow"
    ],
    "export_default": "KanbanWorkflow",
-   "linhas": 245,
+   "linhas": 250,
    "dominio": "pages/kanban",
    "hooks_locais": [
     "useAuth"
@@ -6263,7 +6278,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 744,
+   "linhas": 769,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",

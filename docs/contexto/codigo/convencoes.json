@@ -9,7 +9,7 @@
   ],
   "componentes": [
    "src/components (230)",
-   "src/pages (115)",
+   "src/pages (116)",
    "src/features (33)"
   ],
   "hooks": [
@@ -23,9 +23,9 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (532)",
+   "co-localizado (__tests__) (537)",
    "co-localizado (*.test) (83)",
-   "outro (75)"
+   "outro (77)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (381)"
+  ".tsx (382)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "feat(contratos): vincular e desvincular pedidos na tela do contrato (#1490)",
-   "fix(ci): corta a cascata infinita do aviso de falha na main (#1493)",
-   "feat(sourcing): editar evento RFx enquanto não houver proposta (#1494)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#1482)",
-   "chore(seguranca): remove codigo de seguranca que ninguem chamava (E188) (#1476)"
+   "ci: rascunho roda só o rápido e avisos guardam só o último (#1505)",
+   "feat(aprovacoes): telas tiram a decisão do pedido criado pelo próprio usuário (#1503)",
+   "docs(auditoria): veredito das 468 tags arquivo/* e bundle de 27/12 (#1507)",
+   "feat(xbz): tela do carrinho com quantidade, dados do pedido e confirmação antes de gerar (#1497)",
+   "fix(edge): passkey e SCIM passam a ler todas as páginas de usuários (#1502)"
   ]
  },
  "pr_template": null,

@@ -4,7 +4,7 @@
 |---|---|
 | nome | eventos-inbox |
 | status | ACTIVE |
-| versão | 77 |
+| versão | 81 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/eventos-inbox/index.ts |
 | import_map |  |

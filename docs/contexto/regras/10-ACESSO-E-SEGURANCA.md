@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `47e945644d` · branch `main` · 2026-12-27 17:39 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `29b80e6d71` · branch `main` · 2026-12-27 20:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -245,7 +245,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = nenhuma migration do repo liga ou desliga RLS nessa tabela (ex.: tabela conhecida só pelo arquivo de tipos) — NÃO VERIFICADO; política listada numa linha `não encontrado` só vale se o RLS estiver ligado no banco real.
 
-## Onde o RLS é IGNORADO (service_role) — 85 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 87 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -317,6 +317,7 @@
 - `supabase/functions/run-audit/rls_test.ts`
 - `supabase/functions/run-audit/securityDefinerDrift.ts`
 - `supabase/functions/scim-v2/index.ts`
+- `supabase/functions/scim-v2/paginacao_test.ts`
 - `supabase/functions/security-event/index.ts`
 - `supabase/functions/send-push-notification/index.ts`
 - `supabase/functions/sincronizar-cadastros-singu/index.ts`
@@ -328,6 +329,7 @@
 - `supabase/functions/tarefas-inbox/index.ts`
 - `supabase/functions/telemetry/index.ts`
 - `supabase/functions/webauthn-authenticate/index.ts`
+- `supabase/functions/webauthn-authenticate/paginacao_test.ts`
 - `supabase/functions/webauthn-register/index.ts`
 - `supabase/functions/weekly-report/index.ts`
 - `supabase/functions/weekly-summary-report/index.ts`

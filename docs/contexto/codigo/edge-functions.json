@@ -1363,7 +1363,7 @@
    "nome": "scim-v2",
    "entrada": "supabase/functions/scim-v2/index.ts",
    "arquivos": 5,
-   "linhas": 563,
+   "linhas": 572,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -1396,7 +1396,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 5
+   "testes": 6
   },
   {
    "nome": "security-event",
@@ -1794,7 +1794,7 @@
    "nome": "webauthn-authenticate",
    "entrada": "supabase/functions/webauthn-authenticate/index.ts",
    "arquivos": 1,
-   "linhas": 282,
+   "linhas": 289,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1828,7 +1828,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "webauthn-register",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "47e945644d0d14fa6e12f7092f8beec7ae92d903",
+  "sha": "29b80e6d717b2e3455e670990cd6496b380c5749",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-27 17:39 UTC",
-  "files_total": 2653,
-  "code_files": 2383,
-  "code_lines": 402769,
+  "generated_at": "2026-12-27 20:11 UTC",
+  "files_total": 2664,
+  "code_files": 2393,
+  "code_lines": 404271,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ca87438578043b4b",
+ "facts_hash": "e9d770bc476cbad7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,9 +326,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 812,
+   ".ts": 817,
    ".sql": 806,
-   ".tsx": 672,
+   ".tsx": 677,
    ".mjs": 85,
    ".py": 5,
    ".js": 3
@@ -54926,7 +54926,7 @@
   {
    "module": "scripts",
    "files": 98,
-   "lines": 33238,
+   "lines": 33245,
    "tables": [
     "a",
     "a_tabela",
@@ -54948,6 +54948,7 @@
     "logs",
     "m_tabela",
     "messages",
+    "nao_e_funcao",
     "nao_e_teste",
     "orfa",
     "pagamentos",
@@ -55193,7 +55194,7 @@
   {
    "module": "src/components",
    "files": 398,
-   "lines": 69025,
+   "lines": 69068,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -55416,8 +55417,8 @@
   },
   {
    "module": "src/features/aprovacoes",
-   "files": 9,
-   "lines": 1189,
+   "files": 11,
+   "lines": 1497,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -55426,28 +55427,38 @@
    "exports": [
     "alcadaSolicitacao.ts: PapelAprovadorCompra, ALCADA_SOLICITACAO_DD135, ItemDoPedido, EntradaAlcadaSolicitacao, MotivoDaAlcada, EscalonamentoPorPrazo",
     "decidirSolicitacao.ts: DecisaoSolicitacao, ContextoDaDecisao, ResultadoDaDecisao, decidirSolicitacao",
+    "pedidoProprio.ts: AVISO_PEDIDO_PROPRIO, ehPedidoProprio",
     "ApprovalCharts.tsx: ApprovalTrendChart, StatusDistributionChart, BottleneckAnalysis",
     "ApprovalStats.tsx: ApprovalKPIs",
     "approval.types.ts: ApprovalHistoryItem, ApprovalTrendItem, ApprovalByValueRangeItem, ApprovalByApproverItem, BottleneckItem, StatusDistributionItem"
    ],
-   "docs": [],
+   "docs": [
+    "pedidoProprio.ts: Quem criou a solicitação não a aprova nem rejeita; cancelar continua permitido.",
+    "pedidoProprioTelas.test.tsx: Quem criou a solicitacao nao aprova nem rejeita a propria: as telas escondem ou desabilitam a decisao e dizem quem precisa decidir. Cancelar continua."
+   ],
    "deps": [
+    "@tanstack/react-query",
     "@testing-library/react",
     "lucide-react",
+    "react",
+    "react-router-dom",
     "recharts",
     "vitest"
    ],
    "imports_modules": [
     "src/components",
     "src/integrations",
-    "src/lib"
+    "src/lib",
+    "src/pages"
    ],
    "file_list": [
     "src/features/aprovacoes/alcadaSolicitacao.ts",
     "src/features/aprovacoes/decidirSolicitacao.ts",
     "src/features/aprovacoes/index.ts",
+    "src/features/aprovacoes/pedidoProprio.ts",
     "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
     "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+    "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
     "src/features/aprovacoes/__tests__/rodapeVariacaoKpi.test.tsx",
     "src/features/aprovacoes/components/ApprovalCharts.tsx",
     "src/features/aprovacoes/components/ApprovalStats.tsx",
@@ -55905,7 +55916,7 @@
   {
    "module": "src/hooks",
    "files": 168,
-   "lines": 27160,
+   "lines": 27228,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -56366,8 +56377,8 @@
   },
   {
    "module": "src/pages",
-   "files": 363,
-   "lines": 71701,
+   "files": 369,
+   "lines": 72622,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -56819,8 +56830,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 238,
-   "lines": 43455,
+   "files": 240,
+   "lines": 43610,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -58198,6 +58209,11 @@
     ],
     "update": [
      "src/hooks/useMFA.ts"
+    ]
+   },
+   "nao_e_funcao": {
+    "ref": [
+     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
     ]
    },
    "nao_e_teste": {
@@ -61709,6 +61725,7 @@
    "logs",
    "m_tabela",
    "messages",
+   "nao_e_funcao",
    "nao_e_teste",
    "orfa",
    "payments",
@@ -65402,6 +65419,10 @@
    },
    {
     "file": "src/hooks/useXbzIntegration.ts",
+    "msg": "A XBZ não devolveu número de pedido. Confira a aba Pedidos."
+   },
+   {
+    "file": "src/hooks/useXbzIntegration.ts",
     "msg": "Resposta vazia da integração XBZ"
    },
    {
@@ -66159,6 +66180,10 @@
    {
     "file": "src/pages/seguranca/Seguranca.tsx",
     "msg": ";\nimport { MFASettings } from "
+   },
+   {
+    "file": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "msg": "${proprias} solicitação(ões) criada(s) por você ficaram de fora: outro administrador ou coordenador precisa decidir."
    },
    {
     "file": "src/pages/sourcing/AuctionRoom.tsx",
@@ -68581,12 +68606,28 @@
     "text": "Agrupa as linhas da view por produto: preço mínimo e estoque somado das variantes. */"
    },
    {
+    "file": "src/pages/catalogo-xbz/XbzCarrinhoItemRow.tsx",
+    "text": "Só valida a quantidade que o usuário mudou: a que já veio da XBZ não pode"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+    "text": "Quantidade digitada por linha; sem digitação vale o mínimo do produto. */"
+   },
+   {
     "file": "src/pages/catalogo-xbz/xbzAuditoria.ts",
     "text": "* Regras puras das telas somente leitura de auditoria XBZ:"
    },
    {
     "file": "src/pages/catalogo-xbz/xbzAuditoria.ts",
     "text": "Limite da leitura: o log cresce a cada clique no carrinho, a tela mostra so os mais recentes. */"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzCarrinho.ts",
+    "text": "coisa devolve `null`: formato desconhecido não pode parecer carrinho vazio."
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzCarrinho.ts",
+    "text": "* Abaixo do mínimo não bloqueia: o item da XBZ tem campo de acréscimo para esse"
    },
    {
     "file": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
@@ -68598,11 +68639,15 @@
    },
    {
     "file": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
-    "text": "Mesmo campo do mínimo: o PIM não tem múltiplo separado (ver nota acima)."
+    "text": "- **não há múltiplo aqui**: o PIM não expõe a coluna. A regra de múltiplo"
    },
    {
     "file": "src/pages/catalogo-xbz/xbzHelpers.ts",
     "text": "Tamanho mínimo de `busca` aceito pela XBZ (abaixo disso `consultaEstoque` devolve []). */"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzHelpers.ts",
+    "text": "* Quantidade para o carrinho da XBZ: inteiro positivo, a partir do mínimo e, só"
    },
    {
     "file": "src/pages/catalogo-xbz/xbzNetworkHealth.ts",
@@ -80033,6 +80078,16 @@
     "value": "\"876000h\""
    },
    {
+    "file": "supabase/functions/scim-v2/index.ts",
+    "name": "POR_PAGINA",
+    "value": "1000"
+   },
+   {
+    "file": "supabase/functions/scim-v2/index.ts",
+    "name": "MAX_PAGINAS",
+    "value": "10"
+   },
+   {
     "file": "supabase/functions/sincronizar-cadastros-singu/index.ts",
     "name": "JOB_CRON",
     "value": "\"sincronizar-fornecedores-singu\""
@@ -80166,6 +80221,16 @@
     "file": "supabase/functions/spot-proxy/sessions_test.ts",
     "name": "MIN",
     "value": "60_000"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/index.ts",
+    "name": "POR_PAGINA",
+    "value": "1000"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/index.ts",
+    "name": "MAX_PAGINAS",
+    "value": "10"
    },
    {
     "file": "supabase/functions/xbz-proxy/index.ts",
@@ -86021,6 +86086,30 @@
     "kind": "filtra"
    },
    {
+    "file": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "field": "status",
+    "value": "em_cotacao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "field": "status",
+    "value": "aprovada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "field": "status",
+    "value": "rejeitada",
+    "kind": "compara"
+   },
+   {
     "file": "src/pages/sourcing/AuctionRoom.tsx",
     "field": "status",
     "value": "in_progress",
@@ -88799,6 +88888,12 @@
     "name": "valorEspelho",
     "params": "valor: number | string | null | undefined",
     "body": "if (typeof valor === 'number') return Number.isFinite(valor) ? valor : null; if (typeof valor !== 'string' || !valor.trim()) return null; const n = Number(valor); return Number.isFinite(n) ? n : null;"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/xbzHelpers.ts",
+    "name": "validarQuantidade",
+    "params": "quantidade: number, minimo: number, multiplo: number",
+    "body": "if (!Number.isInteger(quantidade) || quantidade < 1) return 'Informe um número inteiro maior que zero.'; if (quantidade < minimo) return `A quantidade mínima é ${minimo}.`; if (multiplo > 1 && quantidade % multiplo !== 0) return `Use um múltiplo de ${multiplo}.`; return null;"
    },
    {
     "file": "src/pages/catalogo-xbz/xbzHelpers.ts",
@@ -96797,6 +96892,74 @@
     "name": "considera fluxo escalado como aberto, nao so pendente"
    },
    {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "ehPedidoProprio"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "so vale com usuario logado e solicitante igual"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "Solicitacoes: lista, lote e Kanban"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "na lista, so o pedido alheio oferece Aprovar e Rejeitar"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "em lote, aprovar deixa de fora o proprio pedido e avisa"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "em lote, rejeitar so o proprio nao grava; cancelar continua"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "em lote, o aviso de sucesso e o desfazer contam so o que foi enviado"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "SolicitacaoKanban: arrastar"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "o proprio pedido nao vai para Aprovado"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "gravacao recusada nao mostra sucesso"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "gravacao aceita mostra sucesso, inclusive fora de Aprovado no proprio pedido"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "KanbanWorkflow"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "no proprio card some Aprovada e Rejeitada, fica Cancelada"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "no card alheio as decisoes continuam"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "pedido de "
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "na fila de Aprovacoes"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "name": "no painel de urgencia"
+   },
+   {
     "file": "src/features/aprovacoes/__tests__/rodapeVariacaoKpi.test.tsx",
     "name": "rodape de variacao dos KPIs"
    },
@@ -99807,6 +99970,10 @@
    {
     "file": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
     "name": "approveStep com 0 linhas afetadas retorna false e nao comemora"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
+    "name": "aprovar a propria solicitacao e recusado e a recusa chega a audit_logs"
    },
    {
     "file": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
@@ -108185,6 +108352,62 @@
     "name": "le paginas no limite aceito pelo bridge"
    },
    {
+    "file": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.papel.test.tsx",
+    "name": "CatalogoXbz: quem pode gerar pedido"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.papel.test.tsx",
+    "name": "%s → %s (mesmos papéis da edge)"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+    "name": "XbzCarrinhoTab"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+    "name": "lista os itens na resposta em formato %s, com o total com impostos"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+    "name": "carrinho vazio e erro de leitura são telas diferentes"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+    "name": "item só com o id não quebra e não habilita gerar pedidos"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+    "name": "marcado mas incompleto não habilita gerar e diz o que falta"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+    "name": "salva o item completo com entrega, pagamento, empresa, OC e Enviar"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+    "name": "abaixo do mínimo avisa o acréscimo sem bloquear; fora do múltiplo bloqueia"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+    "name": "confirma listando os itens marcados e mostra o número gerado e a duplicidade"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+    "name": "relê o carrinho antes de confirmar: item que mudou no portal não abre a confirmação"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+    "name": "sem permissão de gerar pedidos o botão não aparece"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
+    "name": "XbzCatalogoTab: quantidade"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
+    "name": "começa no mínimo, bloqueia abaixo dele com o motivo e envia a quantidade digitada"
+   },
+   {
     "file": "src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts",
     "name": "valorHistoricoLabel"
    },
@@ -108235,6 +108458,70 @@
    {
     "file": "src/pages/catalogo-xbz/__tests__/xbzBusca.test.ts",
     "name": "exige ao menos ${XBZ_BUSCA_MIN} caracteres após aparar"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "validarQuantidade"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "exige inteiro positivo"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "respeita o mínimo e, só quando maior que 1, o múltiplo"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "normalizarItensCarrinho"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "aceita os quatro formatos do portal e o array já normalizado"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "corpo vazio é carrinho vazio"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "formato desconhecido NÃO vira carrinho vazio"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "pendenciasParaPedido"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "item completo não tem pendência"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "campo ausente conta como faltando, nunca como preenchido"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "sob encomenda exige a ciência"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "avisoAbaixoDoMinimo"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "avisa o acréscimo quando o campo vem, e só o mínimo quando não vem"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "edição do item"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "só conta como alterado o que difere do que a XBZ devolveu"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+    "name": "o item vai completo, preservando campos que a tela não conhece"
    },
    {
     "file": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
@@ -132505,6 +132792,7 @@
       "compara:src/pages/cotacao/followUpManual.ts",
       "compara:src/pages/documentos/DocumentosFiscais.tsx",
       "compara:src/pages/portal-fornecedor/PortalFornecedor.tsx",
+      "compara:src/pages/solicitacoes/Solicitacoes.tsx",
       "compara:supabase/functions/cotacao-followup-request/index.ts",
       "escreve:src/components/compras/BulkPlanningConsole.tsx",
       "escreve:src/components/pedidos/PedidoMobileCard.tsx",
@@ -132695,6 +132983,7 @@
       "compara:src/features/solicitacoes/hooks/useSolicitacoes.ts",
       "compara:src/pages/gerar-ordem/GerarOrdem.tsx",
       "compara:src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts",
+      "compara:src/pages/solicitacoes/Solicitacoes.tsx",
       "compara:supabase/functions/weekly-report/index.ts",
       "compara:supabase/migrations/20260315150651_927a71bc-ebad-480f-b1c4-efe83c949cc4.sql",
       "compara:supabase/migrations/20260512140447_e400c3b4-3bd7-46e3-927b-7002ba410886.sql",
@@ -132703,6 +132992,7 @@
      ],
      "em_cotacao": [
       "compara:src/components/compras/NovaSolicitacaoModal.tsx",
+      "compara:src/pages/solicitacoes/Solicitacoes.tsx",
       "filtra:src/pages/negociacao-ia/NegociacaoIA.tsx"
      ],
      "aprovado": [
@@ -132949,6 +133239,7 @@
       "compara:src/hooks/useApprovalWorkflow.ts",
       "compara:src/pages/documentos/DocumentosFiscais.tsx",
       "compara:src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx",
+      "compara:src/pages/solicitacoes/Solicitacoes.tsx",
       "compara:supabase/functions/fiscal-orchestrator/regras.ts",
       "escreve:src/features/cotacoes/hooks/useCotacoes.ts",
       "escreve:src/hooks/useApprovalWorkflow.ts",
@@ -136705,6 +136996,7 @@
    "supabase/functions/run-audit/rls_test.ts",
    "supabase/functions/run-audit/securityDefinerDrift.ts",
    "supabase/functions/scim-v2/index.ts",
+   "supabase/functions/scim-v2/paginacao_test.ts",
    "supabase/functions/security-event/index.ts",
    "supabase/functions/send-push-notification/index.ts",
    "supabase/functions/sincronizar-cadastros-singu/index.ts",
@@ -136716,6 +137008,7 @@
    "supabase/functions/tarefas-inbox/index.ts",
    "supabase/functions/telemetry/index.ts",
    "supabase/functions/webauthn-authenticate/index.ts",
+   "supabase/functions/webauthn-authenticate/paginacao_test.ts",
    "supabase/functions/webauthn-register/index.ts",
    "supabase/functions/weekly-report/index.ts",
    "supabase/functions/weekly-summary-report/index.ts",
@@ -152228,6 +152521,7 @@
     "msg": "valor `em_cotacao` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/compras/NovaSolicitacaoModal.tsx",
+     "compara:src/pages/solicitacoes/Solicitacoes.tsx",
      "filtra:src/pages/negociacao-ia/NegociacaoIA.tsx"
     ]
    },
@@ -154894,7 +155188,7 @@
   },
   "scripts/ci/gerar-matriz-edge-tabela.mjs": {
    "path": "scripts/ci/gerar-matriz-edge-tabela.mjs",
-   "lines": 152,
+   "lines": 154,
    "exports": [
     "function extrairTabelas",
     "function tabelasDeShared",
@@ -154929,7 +155223,7 @@
   },
   "scripts/ci/gerar-matriz-edge-tabela.unit.mjs": {
    "path": "scripts/ci/gerar-matriz-edge-tabela.unit.mjs",
-   "lines": 162,
+   "lines": 167,
    "tables": [
     {
      "table": "contacts",
@@ -155013,6 +155307,10 @@
     },
     {
      "table": "m_tabela",
+     "op": "ref"
+    },
+    {
+     "table": "nao_e_funcao",
      "op": "ref"
     }
    ],
@@ -157446,7 +157744,7 @@
   },
   "src/components/compras/BulkOperationsPreview.tsx": {
    "path": "src/components/compras/BulkOperationsPreview.tsx",
-   "lines": 571,
+   "lines": 574,
    "exports": [
     "function BulkOperationsPreview"
    ],
@@ -159002,7 +159300,7 @@
   },
   "src/components/compras/PendingApprovalsList.tsx": {
    "path": "src/components/compras/PendingApprovalsList.tsx",
-   "lines": 677,
+   "lines": 682,
    "exports": [
     "const PendingApprovalsList"
    ],
@@ -159541,7 +159839,7 @@
   },
   "src/components/compras/SolicitacaoCard.tsx": {
    "path": "src/components/compras/SolicitacaoCard.tsx",
-   "lines": 498,
+   "lines": 506,
    "exports": [
     "const SolicitacaoCard"
    ],
@@ -159580,7 +159878,7 @@
   },
   "src/components/compras/SolicitacaoKanban.tsx": {
    "path": "src/components/compras/SolicitacaoKanban.tsx",
-   "lines": 318,
+   "lines": 336,
    "exports": [
     "function SolicitacaoKanban"
    ],
@@ -161507,7 +161805,7 @@
   },
   "src/components/compras/bulk-operations/bulkOperationsTypes.ts": {
    "path": "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
-   "lines": 61,
+   "lines": 62,
    "exports": [
     "interface BulkItem",
     "interface BulkAction",
@@ -161830,7 +162128,7 @@
   },
   "src/components/compras/dashboard/UrgencyDetailsSheet.tsx": {
    "path": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
-   "lines": 401,
+   "lines": 407,
    "exports": [
     "const UrgencyDetailsSheet"
    ],
@@ -162524,7 +162822,7 @@
   },
   "src/components/compras/pending-approvals/pendingApprovalsData.ts": {
    "path": "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-   "lines": 110,
+   "lines": 112,
    "exports": [
     "interface PendingApprovalItem",
     "type SortOption",
@@ -166226,6 +166524,15 @@
    "path": "src/features/aprovacoes/index.ts",
    "lines": 4
   },
+  "src/features/aprovacoes/pedidoProprio.ts": {
+   "path": "src/features/aprovacoes/pedidoProprio.ts",
+   "lines": 9,
+   "exports": [
+    "const AVISO_PEDIDO_PROPRIO",
+    "const ehPedidoProprio"
+   ],
+   "doc": "Quem criou a solicitação não a aprova nem rejeita; cancelar continua permitido."
+  },
   "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts": {
    "path": "src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts",
    "lines": 318,
@@ -166295,6 +166602,31 @@
     "RLS filtrando a linha em silencio e tratado como sem permissao",
     "42501 do guard do banco e tratado como sem permissao",
     "considera fluxo escalado como aberto, nao so pendente"
+   ]
+  },
+  "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx": {
+   "path": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+   "lines": 299,
+   "is_test": true,
+   "doc": "Quem criou a solicitacao nao aprova nem rejeita a propria: as telas escondem ou desabilitam a decisao e dizem quem precisa decidir. Cancelar continua.",
+   "tests": [
+    "ehPedidoProprio",
+    "so vale com usuario logado e solicitante igual",
+    "Solicitacoes: lista, lote e Kanban",
+    "na lista, so o pedido alheio oferece Aprovar e Rejeitar",
+    "em lote, aprovar deixa de fora o proprio pedido e avisa",
+    "em lote, rejeitar so o proprio nao grava; cancelar continua",
+    "em lote, o aviso de sucesso e o desfazer contam so o que foi enviado",
+    "SolicitacaoKanban: arrastar",
+    "o proprio pedido nao vai para Aprovado",
+    "gravacao recusada nao mostra sucesso",
+    "gravacao aceita mostra sucesso, inclusive fora de Aprovado no proprio pedido",
+    "KanbanWorkflow",
+    "no proprio card some Aprovada e Rejeitada, fica Cancelada",
+    "no card alheio as decisoes continuam",
+    "pedido de ",
+    "na fila de Aprovacoes",
+    "no painel de urgencia"
    ]
   },
   "src/features/aprovacoes/__tests__/rodapeVariacaoKpi.test.tsx": {
@@ -169840,7 +170172,7 @@
   },
   "src/hooks/useApprovalWorkflow.ts": {
    "path": "src/hooks/useApprovalWorkflow.ts",
-   "lines": 690,
+   "lines": 691,
    "exports": [
     "const useApprovalWorkflow"
    ],
@@ -173979,14 +174311,15 @@
   },
   "src/hooks/useXbzIntegration.ts": {
    "path": "src/hooks/useXbzIntegration.ts",
-   "lines": 597,
+   "lines": 641,
    "exports": [
     "interface XbzLoginInfo",
     "interface XbzCredentialStatus",
     "interface XbzDashboard",
     "interface XbzPedidoRaw",
     "interface XbzCarrinhoResumo",
-    "interface XbzCarrinhoItem",
+    "interface XbzEmpresaGrupo",
+    "interface XbzPedidoGerado",
     "interface XbzPedidosFilters",
     "class XbzRequestError",
     "interface XbzNetworkStats",
@@ -173997,6 +174330,7 @@
     "function useXbzIntegration"
    ],
    "errors": [
+    "A XBZ não devolveu número de pedido. Confira a aba Pedidos.",
     "Resposta vazia da integração XBZ",
     "XBZ: ${message}"
    ],
@@ -174385,12 +174719,13 @@
   },
   "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx": {
    "path": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
-   "lines": 260,
+   "lines": 283,
    "is_test": true,
    "doc": "TST-06 (etapa 281): o caminho de ESCRITA de useApprovalWorkflow nunca era exercitado. O RLS do Postgres filtra a linha em silencio -- o PostgREST devolve 0 linhas e nenhum erro --, entao approveStep/rejectStep anunciavam \"Aprovacao registrada\" e a solicitacao continuava parada na etapa.",
    "tests": [
     "useApprovalWorkflow - escrita negada pelo RLS nao vira sucesso",
     "approveStep com 0 linhas afetadas retorna false e nao comemora",
+    "aprovar a propria solicitacao e recusado e a recusa chega a audit_logs",
     "approveStep com linha afetada registra a aprovacao",
     "aprovar etapa fora de ordem e recusado e nao fecha o workflow",
     "etapa ja decidida nao e aprovada duas vezes",
@@ -182768,7 +183103,7 @@
   },
   "src/pages/catalogo-xbz/CatalogoXbz.tsx": {
    "path": "src/pages/catalogo-xbz/CatalogoXbz.tsx",
-   "lines": 158,
+   "lines": 159,
    "exports": [
     "default CatalogoXbz"
    ],
@@ -182800,18 +183135,32 @@
     ">{erro}</p>\n          ) : null}\n        </div>\n\n        <DialogFooter>\n          <Button variant="
    ]
   },
+  "src/pages/catalogo-xbz/XbzCarrinhoItemRow.tsx": {
+   "path": "src/pages/catalogo-xbz/XbzCarrinhoItemRow.tsx",
+   "lines": 231,
+   "exports": [
+    "interface XbzOpcao",
+    "function XbzCarrinhoItemRow"
+   ],
+   "rule_comments": [
+    "Só valida a quantidade que o usuário mudou: a que já veio da XBZ não pode"
+   ]
+  },
   "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx": {
    "path": "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
-   "lines": 157,
+   "lines": 295,
    "exports": [
     "function XbzCarrinhoTab"
    ]
   },
   "src/pages/catalogo-xbz/XbzCatalogoTab.tsx": {
    "path": "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
-   "lines": 176,
+   "lines": 200,
    "exports": [
     "function XbzCatalogoTab"
+   ],
+   "rule_comments": [
+    "Quantidade digitada por linha; sem digitação vale o mínimo do produto. */"
    ],
    "temporal": [
     "staleTime: 5 * 60 * 1000,"
@@ -182978,9 +183327,31 @@
     }
    ]
   },
+  "src/pages/catalogo-xbz/xbzCarrinho.ts": {
+   "path": "src/pages/catalogo-xbz/xbzCarrinho.ts",
+   "lines": 141,
+   "exports": [
+    "interface XbzCarrinhoItem",
+    "function positivo",
+    "function sinalizado",
+    "function normalizarItensCarrinho",
+    "const marcadoParaEnvio",
+    "function pendenciasParaPedido",
+    "function avisoAbaixoDoMinimo",
+    "interface XbzItemEdicao",
+    "const chaveItem",
+    "function itemAlterado",
+    "function itemComEdicao"
+   ],
+   "rule_comments": [
+    "coisa devolve `null`: formato desconhecido não pode parecer carrinho vazio.",
+    "* Abaixo do mínimo não bloqueia: o item da XBZ tem campo de acréscimo para esse"
+   ],
+   "doc": "Regras puras do carrinho XBZ (item em DOCS/INTEGRACOES/XBZ.md §4.5). O formato do item foi reconstruído do JavaScript do portal e nunca visto ao vivo. Por isso nada aqui presume campo presente: campo ausente não quebra a tela e nunca conta como preenchido na hora de gerar pedido."
+  },
   "src/pages/catalogo-xbz/xbzCatalogoPim.ts": {
    "path": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
-   "lines": 192,
+   "lines": 186,
    "exports": [
     "const XBZ_SUPPLIER_CODE",
     "const XBZ_PIM_LIMITE",
@@ -183006,7 +183377,7 @@
    "rule_comments": [
     "Teto de linhas por busca — espelha o limite que a aba já anunciava. */",
     "desabilita o botão — antes a tela apenas não fazia nada no clique.",
-    "Mesmo campo do mínimo: o PIM não tem múltiplo separado (ver nota acima)."
+    "- **não há múltiplo aqui**: o PIM não expõe a coluna. A regra de múltiplo"
    ]
   },
   "src/pages/catalogo-xbz/xbzEspelho.ts": {
@@ -183054,7 +183425,7 @@
   },
   "src/pages/catalogo-xbz/xbzHelpers.ts": {
    "path": "src/pages/catalogo-xbz/xbzHelpers.ts",
-   "lines": 174,
+   "lines": 185,
    "exports": [
     "const XBZ_NULL_DATE_PREFIX",
     "interface XbzPermissions",
@@ -183071,6 +183442,7 @@
     "const XBZ_BUSCA_MIN",
     "function normalizeBusca",
     "function isBuscaValida",
+    "function validarQuantidade",
     "function somenteDigitos",
     "function cpfValido",
     "function formatarCpf",
@@ -183104,10 +183476,16 @@
     }
    ],
    "rule_comments": [
-    "Tamanho mínimo de `busca` aceito pela XBZ (abaixo disso `consultaEstoque` devolve []). */"
+    "Tamanho mínimo de `busca` aceito pela XBZ (abaixo disso `consultaEstoque` devolve []). */",
+    "* Quantidade para o carrinho da XBZ: inteiro positivo, a partir do mínimo e, só"
    ],
    "doc": "Helpers puros da integração XBZ (frontend). Espelham as regras do documento de análise da API XBZ v5.",
    "calc_fns": [
+    {
+     "name": "validarQuantidade",
+     "params": "quantidade: number, minimo: number, multiplo: number",
+     "body": "if (!Number.isInteger(quantidade) || quantidade < 1) return 'Informe um número inteiro maior que zero.'; if (quantidade < minimo) return `A quantidade mínima é ${minimo}.`; if (multiplo > 1 && quantidade % multiplo !== 0) return `Use um múltiplo de ${multiplo}.`; return null;"
+    },
     {
      "name": "cpfValido",
      "params": "valor: unknown",
@@ -183195,6 +183573,51 @@
    ],
    "doc": "Onda 146 — detecção de tendência da eficiência de rede XBZ. O nível instantâneo (`xbzNetworkHealth`) só dispara alerta depois que a razão de economia já caiu. Aqui olhamos a série temporal das amostras para detectar degradação **antes** do rompimento do limiar, comparando a média da primeira metade …"
   },
+  "src/pages/catalogo-xbz/__tests__/CatalogoXbz.papel.test.tsx": {
+   "path": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.papel.test.tsx",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "CatalogoXbz: quem pode gerar pedido",
+    "%s → %s (mesmos papéis da edge)"
+   ]
+  },
+  "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx": {
+   "path": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+   "lines": 182,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "botaoGerar",
+     "params": "",
+     "body": "screen.getByRole('button', { name: 'Gerar pedidos na XBZ' });"
+    }
+   ],
+   "tests": [
+    "XbzCarrinhoTab",
+    "lista os itens na resposta em formato %s, com o total com impostos",
+    "carrinho vazio e erro de leitura são telas diferentes",
+    "item só com o id não quebra e não habilita gerar pedidos",
+    "marcado mas incompleto não habilita gerar e diz o que falta",
+    "salva o item completo com entrega, pagamento, empresa, OC e Enviar",
+    "abaixo do mínimo avisa o acréscimo sem bloquear; fora do múltiplo bloqueia",
+    "confirma listando os itens marcados e mostra o número gerado e a duplicidade",
+    "relê o carrinho antes de confirmar: item que mudou no portal não abre a confirmação",
+    "sem permissão de gerar pedidos o botão não aparece"
+   ],
+   "side_effects": [
+    "invoke("
+   ]
+  },
+  "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx": {
+   "path": "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "XbzCatalogoTab: quantidade",
+    "começa no mínimo, bloqueia abaixo dele com o motivo e envia a quantidade digitada"
+   ]
+  },
   "src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts": {
    "path": "src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts",
    "lines": 57,
@@ -183222,9 +183645,32 @@
     "exige ao menos ${XBZ_BUSCA_MIN} caracteres após aparar"
    ]
   },
+  "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts": {
+   "path": "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+   "lines": 85,
+   "is_test": true,
+   "tests": [
+    "validarQuantidade",
+    "exige inteiro positivo",
+    "respeita o mínimo e, só quando maior que 1, o múltiplo",
+    "normalizarItensCarrinho",
+    "aceita os quatro formatos do portal e o array já normalizado",
+    "corpo vazio é carrinho vazio",
+    "formato desconhecido NÃO vira carrinho vazio",
+    "pendenciasParaPedido",
+    "item completo não tem pendência",
+    "campo ausente conta como faltando, nunca como preenchido",
+    "sob encomenda exige a ciência",
+    "avisoAbaixoDoMinimo",
+    "avisa o acréscimo quando o campo vem, e só o mínimo quando não vem",
+    "edição do item",
+    "só conta como alterado o que difere do que a XBZ devolveu",
+    "o item vai completo, preservando campos que a tela não conhece"
+   ]
+  },
   "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts": {
    "path": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
-   "lines": 183,
+   "lines": 179,
    "is_test": true,
    "tests": [
     "mapearProdutoPim (etapa 166)",
@@ -186491,7 +186937,7 @@
   },
   "src/pages/kanban/KanbanWorkflow.tsx": {
    "path": "src/pages/kanban/KanbanWorkflow.tsx",
-   "lines": 245,
+   "lines": 250,
    "exports": [
     "default KanbanWorkflow"
    ],
@@ -186513,6 +186959,7 @@
      "id",
      "numero",
      "prioridade",
+     "solicitante_id",
      "status",
      "titulo",
      "valor_estimado"
@@ -189192,14 +189639,39 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 744,
+   "lines": 769,
    "exports": [
     "default Solicitacoes"
+   ],
+   "errors": [
+    "${proprias} solicitação(ões) criada(s) por você ficaram de fora: outro administrador ou coordenador precisa decidir."
    ],
    "params": [
     {
      "name": "SOLICITACOES_PAGE_SIZE",
      "value": "100"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "em_cotacao",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "aprovada",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejeitada",
+     "kind": "compara"
     }
    ],
    "rule_comments": [
@@ -199436,7 +199908,7 @@
   },
   "supabase/functions/scim-v2/index.ts": {
    "path": "supabase/functions/scim-v2/index.ts",
-   "lines": 323,
+   "lines": 332,
    "tables": [
     {
      "table": "sso_configurations",
@@ -199455,6 +199927,16 @@
     "SCIM_BEARER_TOKEN",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "POR_PAGINA",
+     "value": "1000"
+    },
+    {
+     "name": "MAX_PAGINAS",
+     "value": "10"
+    }
    ],
    "rule_comments": [
     "M-05: rate-limit por IP (SCIM é chamado por IdP externo, sem user.id).",
@@ -199506,6 +199988,12 @@
      "kind": "escreve"
     }
    ]
+  },
+  "supabase/functions/scim-v2/paginacao_test.ts": {
+   "path": "supabase/functions/scim-v2/paginacao_test.ts",
+   "lines": 79,
+   "doc": "`auth.admin.listUsers()` sem parametros devolve so 50 usuarios: o GET /Users entregava ao IdP uma lista cortada. Roda o handler real contra um GoTrue falso que pagina como o de verdade.",
+   "uses_service_role": true
   },
   "supabase/functions/security-event/eventos.ts": {
    "path": "supabase/functions/security-event/eventos.ts",
@@ -200433,7 +200921,7 @@
   },
   "supabase/functions/webauthn-authenticate/index.ts": {
    "path": "supabase/functions/webauthn-authenticate/index.ts",
-   "lines": 282,
+   "lines": 289,
    "tables": [
     {
      "table": "webauthn_credentials",
@@ -200495,6 +200983,16 @@
     "Nenhuma passkey registrada para este usuário",
     "Payload de passkey inválido"
    ],
+   "params": [
+    {
+     "name": "POR_PAGINA",
+     "value": "1000"
+    },
+    {
+     "name": "MAX_PAGINAS",
+     "value": "10"
+    }
+   ],
    "status_values": [
     {
      "field": "type",
@@ -200527,6 +201025,12 @@
    "pagination": [
     "1"
    ],
+   "uses_service_role": true
+  },
+  "supabase/functions/webauthn-authenticate/paginacao_test.ts": {
+   "path": "supabase/functions/webauthn-authenticate/paginacao_test.ts",
+   "lines": 60,
+   "doc": "`auth.admin.listUsers()` sem parametros devolve so 50 usuarios: o passkey de quem estava depois disso respondia \"Autenticacao falhou\". Roda o handler real contra um GoTrue/PostgREST falso que pagina como o de verdade.",
    "uses_service_role": true
   },
   "supabase/functions/webauthn-register/index.ts": {
@@ -205347,10 +205851,141 @@
   }
  },
  "git": {
-  "sha": "47e945644d0d14fa6e12f7092f8beec7ae92d903",
+  "sha": "29b80e6d717b2e3455e670990cd6496b380c5749",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "29b80e6",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "ci: rascunho roda só o rápido e avisos guardam só o último (#1505)",
+    "files": [
+     ".github/workflows/main.yml",
+     ".github/workflows/notifica-falha-main.yml",
+     "docs/ci/README.md"
+    ]
+   },
+   {
+    "sha": "f388359",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(aprovacoes): telas tiram a decisão do pedido criado pelo próprio usuário (#1503)",
+    "files": [
+     "src/components/compras/BulkOperationsPreview.tsx",
+     "src/components/compras/EnhancedBulkActionsBar.tsx",
+     "src/components/compras/PendingApprovalsList.tsx",
+     "src/components/compras/SolicitacaoCard.tsx",
+     "src/components/compras/SolicitacaoKanban.tsx",
+     "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
+     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+     "src/components/compras/pending-approvals/pendingApprovalsData.ts",
+     "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+     "src/features/aprovacoes/pedidoProprio.ts",
+     "src/pages/kanban/KanbanWorkflow.tsx",
+     "src/pages/solicitacoes/Solicitacoes.tsx"
+    ]
+   },
+   {
+    "sha": "cddcaa1",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): veredito das 468 tags arquivo/* e bundle de 27/12 (#1507)",
+    "files": [
+     "docs/auditoria/VEREDITO_TAGS_261227.md"
+    ]
+   },
+   {
+    "sha": "7fdcad4",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(xbz): tela do carrinho com quantidade, dados do pedido e confirmação antes de gerar (#1497)",
+    "files": [
+     "src/hooks/useXbzIntegration.ts",
+     "src/pages/catalogo-xbz/CatalogoXbz.tsx",
+     "src/pages/catalogo-xbz/XbzCarrinhoItemRow.tsx",
+     "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
+     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+     "src/pages/catalogo-xbz/__tests__/CatalogoXbz.papel.test.tsx",
+     "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+     "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
+     "src/pages/catalogo-xbz/__tests__/xbzCarrinho.test.ts",
+     "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+     "src/pages/catalogo-xbz/xbzCarrinho.ts",
+     "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
+     "src/pages/catalogo-xbz/xbzHelpers.ts"
+    ]
+   },
+   {
+    "sha": "7e5fbd3",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(edge): passkey e SCIM passam a ler todas as páginas de usuários (#1502)",
+    "files": [
+     "supabase/functions/scim-v2/index.ts",
+     "supabase/functions/scim-v2/paginacao_test.ts",
+     "supabase/functions/webauthn-authenticate/index.ts",
+     "supabase/functions/webauthn-authenticate/paginacao_test.ts"
+    ]
+   },
+   {
+    "sha": "abdb28e",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(aprovacao): registrar em audit_logs a recusa por segregacao de funcao (#1501)",
+    "files": [
+     "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
+     "src/hooks/useApprovalWorkflow.ts"
+    ]
+   },
+   {
+    "sha": "7a75599",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(ci): sem prévia da Vercel em ramo de agente (#1479)",
+    "files": [
+     "vercel.json"
+    ]
+   },
+   {
+    "sha": "1af4119",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "docs(atlas): CI, provedor de IA e contratos descritos como o código real (E179, E187) (#1471)",
+    "files": [
+     "AGENTS.md",
+     "DOCS/ADR/0001-feature-based-architecture.md",
+     "DOCS/ADR/0002-auth-strategy.md",
+     "DOCS/ARCHITECTURE_GUIDE.md",
+     "DOCS/AUDIT-COMPREHENSIVE-SYSTEM-REPORT.md",
+     "DOCS/AUDITORIA_BACKEND.md",
+     "DOCS/AUDITORIA_BACKEND_V2.md",
+     "DOCS/AUDITORIA_BACKEND_V3.md",
+     "DOCS/AUDITORIA_CODIGO_2026Q3.md",
+     "DOCS/AUDITORIA_QA_2026Q3.md",
+     "DOCS/CODEBASE_ATLAS/00_INDEX.md",
+     "DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md",
+     "DOCS/CODEBASE_ATLAS/03_FRONTEND_MAP.md",
+     "DOCS/CODEBASE_ATLAS/04_BACKEND_MAP.md",
+     "DOCS/CODEBASE_ATLAS/05_EDGE_FUNCTIONS.md",
+     "DOCS/CODEBASE_ATLAS/10_TESTES_CI.md",
+     "DOCS/ENGINEERING_EXCELLENCE.md",
+     "DOCS/MELHORIAS_PENDENTES.md",
+     "DOCS/RUNBOOKS/rollback-template.md",
+     "DOCS/page-transitions.md",
+     "docs/agentes/catalogo-e-fornecedores.md",
+     "docs/agentes/mapa-repo.md",
+     "docs/agentes/secdef-classificacao.md",
+     "docs/arsenal-auditoria/README.md",
+     "docs/conventions/pages-directory.md",
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "inventario/README.md",
+     "inventario/estado/rotas.json",
+     "scripts/ci/gerar-matriz-edge-tabela.mjs",
+     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
+    ]
+   },
    {
     "sha": "47e9456",
     "date": "2026-12-27",
@@ -205653,107 +206288,40 @@
      ".github/workflows/dependency-review.yml",
      ".github/workflows/main.yml"
     ]
-   },
-   {
-    "sha": "30d70fd",
-    "date": "2026-12-26",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1474)",
-    "files": []
-   },
-   {
-    "sha": "c11197f",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "docs(seguranca): SECURITY e BACKUP dizem a verdade sobre o sistema atual (E177, E178) (#1470)",
-    "files": [
-     "DOCS/BACKUP_STRATEGY.md",
-     "DOCS/SECURITY.md",
-     "docs/pendencias/_indice.md",
-     "docs/pendencias/hk-dead-mortos.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
-    ]
-   },
-   {
-    "sha": "b0b6c4d",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(aprovacoes): remove o selo IA sem lastro do modal de detalhes (E055) (#1463)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
-     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/compras/__tests__/detalhesSeloIa.test.tsx",
-     "src/components/compras/pending-approvals/ApprovalModals.tsx"
-    ]
-   },
-   {
-    "sha": "916059b",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(db): impedir valor negativo em pedidos (#1468)",
-    "files": [
-     "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20270109120000_revert_pedidos_valores.sql"
-    ]
-   },
-   {
-    "sha": "df1971a",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "chore(deps): remover o bun.lockb, redundante com o bun.lock (#1467)",
-    "files": [
-     "AGENTS.md",
-     "bun.lockb",
-     "docs/agentes/mapa-repo.md"
-    ]
-   },
-   {
-    "sha": "d0849c7",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "docs(ci): registrar os quatro checks obrigatorios da main (#1465)",
-    "files": [
-     "AGENTS.md",
-     "docs/agentes/deploy.md",
-     "docs/agentes/github-ci.md"
-    ]
-   },
-   {
-    "sha": "f7b6801",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci(guards): conferir o ledger de migrations em toda PR (#1466)",
-    "files": [
-     ".github/workflows/guards.yml"
-    ]
-   },
-   {
-    "sha": "4fc1a06",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(documentos): não oferecer manifestação para chave que não é de NF-e válida (#1447)",
-    "files": [
-     "src/pages/documentos/DocumentosFiscais.tsx",
-     "src/pages/documentos/__tests__/chaveNfe.test.ts",
-     "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
-     "src/pages/documentos/chaveNfe.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    5
+    4
+   ],
+   [
+    "src/components/compras/SolicitacaoCard.tsx",
+    3
+   ],
+   [
+    "src/components/compras/SolicitacaoKanban.tsx",
+    3
+   ],
+   [
+    "src/pages/solicitacoes/Solicitacoes.tsx",
+    3
    ],
    [
     "src/lib/solicitacoesHelpers.ts",
     3
    ],
    [
-    "supabase/migrations/ledger.json",
-    3
+    ".github/workflows/main.yml",
+    2
+   ],
+   [
+    ".github/workflows/notifica-falha-main.yml",
+    2
+   ],
+   [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    2
    ],
    [
     "src/pages/sourcing/RFxDetails.tsx",
@@ -205768,18 +206336,6 @@
     2
    ],
    [
-    "src/components/compras/SolicitacaoCard.tsx",
-    2
-   ],
-   [
-    "src/components/compras/SolicitacaoKanban.tsx",
-    2
-   ],
-   [
-    "src/pages/solicitacoes/Solicitacoes.tsx",
-    2
-   ],
-   [
     "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
     2
    ],
@@ -205788,11 +206344,7 @@
     2
    ],
    [
-    "src/pages/documentos/DocumentosFiscais.tsx",
-    2
-   ],
-   [
-    "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
+    "supabase/migrations/ledger.json",
     2
    ],
    [
@@ -205800,27 +206352,23 @@
     2
    ],
    [
-    "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
-    2
-   ],
-   [
-    "AGENTS.md",
-    2
-   ],
-   [
-    "src/components/compras/ContractDetailsModal.tsx",
+    "docs/ci/README.md",
     1
    ],
    [
-    "src/components/compras/__tests__/contratoAbasItensDocs.test.tsx",
+    "src/components/compras/BulkOperationsPreview.tsx",
     1
    ],
    [
-    "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
+    "src/components/compras/EnhancedBulkActionsBar.tsx",
     1
    ],
    [
-    "src/components/compras/contract/ContractOrdersTab.tsx",
+    "src/components/compras/PendingApprovalsList.tsx",
+    1
+   ],
+   [
+    "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
     1
    ]
   ]
