@@ -127,6 +127,7 @@ const Solicitacoes = () => {
       !!f.dateRange?.from || !!f.dateRange?.to ||
       f.valorMin !== initialFilters.valorMin || f.valorMax !== initialFilters.valorMax ||
       (f.empresas?.length ?? 0) > 0 || (f.vendedores?.length ?? 0) > 0 ||
+      (f.vendedoresDaVenda?.length ?? 0) > 0 ||
       (f.fornecedores?.length ?? 0) > 0 || (f.tipos?.length ?? 0) > 0 ||
       (f.prioridades?.length ?? 0) > 0 || (f.status?.length ?? 0) > 0
     );
@@ -221,26 +222,35 @@ const Solicitacoes = () => {
     [solicitacoes, nomesDeGestor],
   );
 
-  // E052 (B3-452): opcoes de vendedor e fornecedor do painel de filtro avancado,
-  // tiradas das solicitacoes carregadas -- sao os unicos valores que existem.
-  // O vendedor e filtrado pelo id do aprovador (`aprovador_id`), nao pelo nome
+  // E052 (B3-452): opcoes de gestor, vendedor e fornecedor do painel de filtro
+  // avancado, tiradas das solicitacoes carregadas -- sao os unicos valores que existem.
+  // O gestor e filtrado pelo id do aprovador (`aprovador_id`), nao pelo nome
   // exibido: o mapa de nomes chega depois da lista, dois gestores podem ter o
   // mesmo nome e um perfil sem nome nunca casaria. O nome e' so o rotulo.
   const opcoesDoFiltroAvancado = useMemo(() => {
+    const gestores = new Map<string, string>();
     const vendedores = new Map<string, string>();
     const fornecedores = new Set<string>();
     for (const s of adaptedSolicitacoes) {
       const id = (s.aprovadorId ?? '').trim();
       const nome = s.gestorNome;
       if (id && nome && nome !== SEM_GESTOR && nome !== GESTOR_SEM_NOME) {
-        vendedores.set(id, nome);
+        gestores.set(id, nome);
+      }
+      // Linha sem nome usa o e-mail como rotulo: nao sobrescreve um nome ja visto.
+      const venda = s.vendedorDaVenda;
+      if (venda && (!vendedores.has(venda.id) || venda.nome !== venda.id)) {
+        vendedores.set(venda.id, venda.nome);
       }
       if (s.fornecedor) fornecedores.add(s.fornecedor);
     }
-    return {
-      vendedores: [...vendedores.entries()]
+    const ordenar = (mapa: Map<string, string>) =>
+      [...mapa.entries()]
         .map(([id, nome]) => ({ id, nome }))
-        .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR')),
+        .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    return {
+      gestores: ordenar(gestores),
+      vendedores: ordenar(vendedores),
       fornecedores: [...fornecedores].sort((a, b) => a.localeCompare(b, 'pt-BR')),
     };
   }, [adaptedSolicitacoes]);
@@ -287,21 +297,24 @@ const Solicitacoes = () => {
         prioridadesAvancado.length === 0 ||
         (s.prioridade !== null && prioridadesAvancado.includes(s.prioridade));
 
-        // E052: vendedor e fornecedor tambem eram coletados no contrato sem
+        // E052: gestor e fornecedor tambem eram coletados no contrato sem
         // campo na interface -- agora tem campo e filtram de verdade.
-        const vendedoresAvancado = advancedFilters.vendedores ?? [];
+        const gestoresAvancado = advancedFilters.vendedores ?? [];
+        const vendedoresAvancado = advancedFilters.vendedoresDaVenda ?? [];
         const fornecedoresAvancado = advancedFilters.fornecedores ?? [];
         // Compara pelo id de quem responde (`aprovadorId`), nao pelo nome: dois
         // gestores podem ter o mesmo nome e um perfil sem nome nunca casaria.
-        const vendedorDoRegistro = s.aprovadorId;
+        const matchesGestor =
+          gestoresAvancado.length === 0 ||
+          (!!s.aprovadorId && gestoresAvancado.includes(s.aprovadorId));
         const matchesVendedor =
           vendedoresAvancado.length === 0 ||
-          (!!vendedorDoRegistro && vendedoresAvancado.includes(vendedorDoRegistro));
+          (!!s.vendedorDaVenda && vendedoresAvancado.includes(s.vendedorDaVenda.id));
         const matchesFornecedor = fornecedoresAvancado.length === 0 || (!!s.fornecedor && fornecedoresAvancado.includes(s.fornecedor));
 
         return matchesStatus && matchesTipo && matchesDateFrom && matchesDateTo && matchesValorMin && matchesValorMax
           && matchesTiposAvancado && matchesStatusAvancado && matchesPrioridade
-          && matchesVendedor && matchesFornecedor;
+          && matchesGestor && matchesVendedor && matchesFornecedor;
     });
     }, [adaptedSolicitacoes, statusFilter, tipoFilter, advancedFilters, apenasMeus, solicitantePorId, user?.id, searchParams]);
 
@@ -570,6 +583,7 @@ const Solicitacoes = () => {
                    // E052: `onApply` vazio fazia "Aplicar" nao resetar a pagina --
                    // com a pagina 3 aberta, o recorte novo abria numa fatia vazia.
                    onApply={() => setPage(PRIMEIRA_PAGINA)}
+                   gestoresDisponiveis={opcoesDoFiltroAvancado.gestores}
                    vendedoresDisponiveis={opcoesDoFiltroAvancado.vendedores}
                    fornecedoresDisponiveis={opcoesDoFiltroAvancado.fornecedores}
                  />

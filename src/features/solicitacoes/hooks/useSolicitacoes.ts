@@ -66,6 +66,7 @@ const CAMPOS_SOLICITACAO = `
       triagem_motivo,
       origem_sistema, external_ref, champions_pedido_id, champions_item_id, produto_sku,
       departamento, centro_custo, cost_center_id, categoria_id, fornecedor_id,
+      vendedor_nome, vendedor_email,
       justificativa, solicitante_id, aprovador_id, organization_id, tenant_id,
       created_at, updated_at,
       fornecedor:fornecedores(razao_social, nome_fantasia),

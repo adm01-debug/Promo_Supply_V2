@@ -364,7 +364,12 @@ export const SolicitacaoCard = ({
               >
                 {rotuloCurtoDaOrigem(solicitacao.origemSistema)}
               </Badge>
-              <span className="hidden md:inline">BY: {solicitacao.vendedor}</span>
+              <span className="hidden md:inline">Gestor: {solicitacao.vendedor}</span>
+              {solicitacao.vendedorDaVenda && (
+                <span data-testid={`solicitacao-vendedor-${solicitacao.id}`}>
+                  Vendedor: {solicitacao.vendedorDaVenda.nome}
+                </span>
+              )}
                <span className="hidden sm:inline">DUE: {formatDateBR(solicitacao.prazoEntrega)}</span>
                {solicitacao.costCenterName && (
                  <span className="bg-white/5 text-violet-300 px-2 py-1 rounded-lg border border-white/5 lowercase italic font-medium">
