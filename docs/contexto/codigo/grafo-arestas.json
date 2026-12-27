@@ -578,6 +578,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/features/pedidos/statusTransitions.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/utils.ts",
    "src/types/legacyTypes.ts"
@@ -834,6 +835,7 @@
    "src/components/ui/popover.tsx",
    "src/features/solicitacoes/fluxoAprovacao.ts",
    "src/hooks/useMobileGestures.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/utils.ts",
    "src/pages/solicitacoes/origemDaSolicitacao.ts",
    "src/types/legacyTypes.ts"
@@ -843,6 +845,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/scroll-area.tsx",
+   "src/lib/dateUtils.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/utils.ts",
    "src/types/legacyTypes.ts"
@@ -859,6 +862,7 @@
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/usePurchaseHistory.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/exportData.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/sourcingAnalytics.ts",
@@ -1219,6 +1223,7 @@
   ],
   "src/components/compras/solicitacao/SolicitacaoReviewStep.tsx": [
    "src/components/ui/badge.tsx",
+   "src/lib/dateUtils.ts",
    "src/lib/utils.ts",
    "src/schemas/solicitacao.schema.ts"
   ],
@@ -1393,6 +1398,7 @@
    "src/hooks/usePagamentos.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/creditoFornecedor.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/pedidoPagamento.ts",
    "src/lib/storageFiles.ts",
    "src/lib/tenant.ts",
@@ -1416,6 +1422,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/usePagamentos.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/utils.ts"
   ],
   "src/components/pagamentos/PagamentoNotificationsWidget.tsx": [
@@ -1469,6 +1476,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/features/pedidos/index.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/utils.ts",
    "src/pages/pedidos/pedidosHelpers.ts"
   ],
@@ -2784,6 +2792,7 @@
   ],
   "src/lib/solicitacoesHelpers.ts": [
    "src/integrations/supabase/types.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/dbMapping.ts",
    "src/pages/solicitacoes/origemDaSolicitacao.ts",
    "src/types/legacyTypes.ts"
@@ -2829,13 +2838,15 @@
    "src/hooks/useClearFiltersFlow.tsx",
    "src/hooks/useRealtimeSubscription.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/utils.ts",
    "src/pages/acompanhamento/AcompanhamentoHelpers.ts"
   ],
   "src/pages/acompanhamento/AcompanhamentoHelpers.ts": [
    "src/components/compras/PedidoTimeline.tsx",
-   "src/features/pedidos/statusTransitions.ts"
+   "src/features/pedidos/statusTransitions.ts",
+   "src/lib/dateUtils.ts"
   ],
   "src/pages/admin-telemetria/AdminTelemetria.tsx": [
    "src/components/admin/telemetry/AppLogsView.tsx",
@@ -2993,6 +3004,7 @@
    "src/components/ui/textarea.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/realtime.ts",
    "src/pages/admin/AlertSubscriptionsPanel.tsx",
    "src/pages/admin/CronHeartbeatsPanel.tsx",
@@ -3880,6 +3892,7 @@
    "src/hooks/use-toast.ts",
    "src/hooks/useCatalogoPim.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/logger.ts",
    "src/lib/pdfGenerator.ts",
    "src/lib/solicitacoesHelpers.ts",
@@ -3889,6 +3902,7 @@
    "src/types/legacyTypes.ts"
   ],
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": [
+   "src/lib/dateUtils.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/historico/HistoricoCompras.tsx": [
@@ -4077,6 +4091,7 @@
    "src/features/layout/components/ModuleErrorBoundary.tsx",
    "src/hooks/use-mobile.tsx",
    "src/hooks/usePagamentos.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/paginacao.ts",
    "src/lib/utils.ts",
@@ -4117,6 +4132,7 @@
    "src/hooks/useComprovantesFornecedor.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/hubEvents.ts",
    "src/lib/storageFiles.ts",
@@ -4149,6 +4165,7 @@
    "src/features/pedidos/index.ts",
    "src/hooks/use-mobile.tsx",
    "src/hooks/useFornecedores.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/exportData.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/paginacao.ts",
@@ -4213,6 +4230,7 @@
    "src/features/auth/index.ts",
    "src/features/layout/transitions/index.ts",
    "src/hooks/useSupplierQualification.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/qualificacaoBloqueio.ts",
    "src/pages/qualificacao/documentoQualificacao.ts",

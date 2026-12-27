@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 735,
+ "total": 737,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 672
+  "unit": 674
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 525
+   "arquivos": 527
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2962,6 +2962,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/lib/__tests__/dateUtils.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/lib/dateUtils.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/lib/__tests__/dbMapping.test.ts",
    "tipo": "unit",
    "linhas": 264,
@@ -3467,11 +3476,11 @@
   {
    "arquivo": "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
    "tipo": "unit",
-   "linhas": 317,
+   "linhas": 340,
    "testa": [
     "src/pages/acompanhamento/AcompanhamentoHelpers.ts"
    ],
-   "casos": 38
+   "casos": 41
   },
   {
    "arquivo": "src/pages/acompanhamento/__tests__/acompanhamentoLimparFiltros.test.tsx",
@@ -4525,13 +4534,22 @@
    "casos": 6
   },
   {
+   "arquivo": "src/pages/gerar-ordem/__tests__/GerarOrdem.dataSemHora.test.tsx",
+   "tipo": "unit",
+   "linhas": 116,
+   "testa": [
+    "src/pages/gerar-ordem/GerarOrdem.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
    "tipo": "unit",
-   "linhas": 396,
+   "linhas": 418,
    "testa": [
     "src/pages/gerar-ordem/gerarOrdemHelpers.ts"
    ],
-   "casos": 52
+   "casos": 54
   },
   {
    "arquivo": "src/pages/historico/__tests__/drilldownFilter.test.ts",
@@ -6560,6 +6578,7 @@
   "src/lib/categoriasCadastro.ts": 1,
   "src/lib/clearFiltersShortcut.ts": 1,
   "src/lib/creditoFornecedor.ts": 2,
+  "src/lib/dateUtils.ts": 1,
   "src/lib/dbMapping.ts": 1,
   "src/lib/deliveryType.ts": 1,
   "src/lib/devolucaoAceite.ts": 1,
@@ -6691,7 +6710,7 @@
   "src/pages/fornecedores/Fornecedores.tsx": 1,
   "src/pages/fornecedores/fornecedorHelpers.ts": 1,
   "src/pages/fornecedores/statusFornecedor.ts": 1,
-  "src/pages/gerar-ordem/GerarOrdem.tsx": 2,
+  "src/pages/gerar-ordem/GerarOrdem.tsx": 3,
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": 2,
   "src/pages/historico/HistoricoCompras.tsx": 4,
   "src/pages/historico/HistoricoHelpers.tsx": 3,

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `707835a717` · branch `main` · 2026-12-26 22:49 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `939cd07731` · branch `main` · 2026-12-27 04:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3776,14 +3776,14 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6830 testes em 608 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6853 testes em 610 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
 | `supabase/functions/_shared/promo-tarefas/contrato.test.ts` | 75 | o registro tem os 64 contratos da espinha e dos acrescimos · cada contrato diz quem e o dono e para quem vai · tipo ou versao sem contrato registrado levanta erro (nunca passa calado) · pedido.criado com todos os ids e aprovado … |
 | `src/pages/recebimento/__tests__/recebimentoHelpers.test.ts` | 69 | OFFLINE_STORAGE_KEY · is a non-empty string · equals  · uses kebab-case (no spaces, no underscores) … |
 | `src/components/accessibility/__tests__/accessibilityHelpers.test.ts` | 66 | defaultSettings · has fontSize of 100 · has lineSpacing of 1.5 · has letterSpacing of 0 … |
-| `src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts` | 62 | getTipoLabel · maps %s → %s · returns the raw value for unknown tipo · buildWhatsAppMessage … |
+| `src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts` | 65 | getTipoLabel · maps %s → %s · returns the raw value for unknown tipo · buildWhatsAppMessage … |
 | `src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts` | 62 | mapDbStatusToLegacy · maps %s → %s · mapLegacyStatusToDb · maps %s → %s … |
 | `src/tests/spot/spotApi.test.ts` | 62 | parseSpotDecimal · converte vírgula decimal (HandlingCosts  · aceita número e string com espaços · devolve null para vazio ou inválido … |
 | `src/features/layout/components/search/__tests__/searchConfig.test.ts` | 61 | fuseOptions · isCaseSensitive is false · includeScore and includeMatches are true · threshold is 0.4 … |
@@ -3793,11 +3793,11 @@ _nenhum item encontrado_
 | `src/lib/__tests__/clearFiltersShortcut.test.ts` | 55 | DEFAULT_CLEAR_FILTERS_SHORTCUT · uses key  · requires ctrl · requires shift … |
 | `src/stores/__tests__/kpiTargetsStore.test.ts` | 53 | kpiTargetsStore · initial state · has 8 default targets · all default targets are enabled … |
 | `src/hooks/__tests__/hookConstants.test.ts` | 52 | solicitacoesStatusOptions · has 7 status options · covers all expected status values · every option has value, label, color … |
+| `src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts` | 49 | getStatusLabel · maps %s → %s · returns the raw status for unknown values · returns empty string for empty input … |
 | `src/stores/__tests__/buyerAlertsStore.test.ts` | 49 | buyerAlertsStore · initial state · starts with empty targets · starts with empty alerts … |
 | `src/lib/__tests__/exportData.test.ts` | 46 | formatCurrency · formats a positive number with R$ · formats zero · returns empty string for NaN … |
 | `src/features/aprovacoes/__tests__/alcadaSolicitacao.test.ts` | 45 | alcada da solicitacao - faixas por valor · R$ 2.500,00 (borda) aprova sozinha, registra e avisa o Coordenador · valor pequeno (R$ 0,01) tambem aprova sozinho · R$ 2.500,01 passa para Assistente + Coordenador (ate R$ 5.000), que sobe ao diretor em 4 h … |
 | `src/lib/__tests__/sentryPrivacidade.test.ts` | 45 | mascararTexto · troca e-mail, CPF, telefone e token por marcadores · esconde o valor da chave em erro do Postgres, qualquer que seja a coluna · bateria de cenários: dado de pessoa nunca passa … |
-| `src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts` | 45 | getStatusLabel · maps %s → %s · returns the raw status for unknown values · returns empty string for empty input … |
 | `src/pages/admin/__tests__/alertRunbooks.test.ts` | 41 | getRunbook · returns generic runbook for null · returns generic runbook for undefined · returns generic runbook for empty string … |
 | `src/components/animations/__tests__/motionVariants.test.ts` | 39 | fadeInVariants · has hidden state with opacity 0 and y offset · has visible state with opacity 1 and y 0 · scaleVariants … |
 | `src/pages/cotacao/__tests__/cotacaoHelpers.test.ts` | 38 | adaptFornecedoresToLegacy · maps a basic fornecedor row correctly · returns empty array for empty input · falls back to razao_social when nome_fantasia is null … |
@@ -3927,6 +3927,7 @@ _nenhum item encontrado_
 | `supabase/functions/receive-os-sync/create-solicitacao.test.ts` | 15 | a entrega nao manda numero: quem gera e o trigger do banco · numero em colisao e retentado: a entrega nao morre em 500 · reenvio idempotente devolve a solicitacao existente sem inserir de novo · erro que nao e colisao sobe na primeira tentativa … |
 | `src/features/solicitacoes/__tests__/pessoasDaEmpresa.test.ts` | 14 | montarPessoas · usa o user_id como id, que e o valor de aprovador_id · cai para display_name e depois e-mail quando nao ha nome completo · descarta linha sem user_id: sem id nao ha o que gravar … |
 | `src/lib/__tests__/categoriasCadastro.test.ts` | 14 | diffVinculos · separa o que entra e o que sai · nao mexe em nada quando o conjunto e o mesmo (mesmo em outra ordem) · desmarcar tudo remove tudo; marcar em fornecedor sem vinculo so adiciona … |
+| `src/lib/__tests__/dateUtils.test.ts` | 14 | formatDateBR — data sem hora · mostra o dia gravado no banco, nao o dia anterior · aceita padrao alternativo mantendo o dia · devolve o fallback quando nao ha data … |
 | `src/lib/__tests__/haptics.test.ts` | 14 | haptics · light() calls navigator.vibrate(10) · medium() calls navigator.vibrate(25) · success() calls navigator.vibrate([10, 50, 10]) … |
 | `src/lib/__tests__/zappWeb.test.ts` | 14 | zappBaseUrl · usa o endereco de producao quando VITE_ZAPP_URL nao esta definida · buildZappConversaUrl · monta a rota da inbox com o telefone normalizado … |
 | `src/pages/admin-telemetria/__tests__/simulacaoHelpers.test.ts` | 14 | iteracoesValidas · prende em 1..100 e cai no padrao quando nao e numero · corpoDaSimulacao · manda corpo explicito, para a edge nao usar os proprios 100x3 … |
@@ -4079,8 +4080,7 @@ _nenhum item encontrado_
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx` | 7 | useSolicitacoes — aprovar e rejeitar sao decisao de alcada (QA J3-24) · updateStatus para aprovada passa pela regra e nao grava status cru · com fluxo de aprovacao aberto a lista nao decide e manda para Aprovacoes · decisao gravada sem trilha avisa em vez de comemorar … |
 | `src/features/tarefas/__tests__/tarefasDoSupply.test.tsx` | 7 | useUsuarioTarefasId · devolve o colaborador_id do vinculo ativo em acesso_usuario · devolve vazio sem vinculo ou com valido_ate vencido · nao consulta quando nao ha usuario logado … |
 | `src/hooks/__tests__/criticalAlertsSeverity.test.ts` | 7 | criticalAlertsSeverity · cobre as tres severidades do topo da escada do painel de saude · HIGH exige acao: e a severidade que o banco realmente grava · EMERGENCY e CRITICAL continuam exigindo acao … |
-| `src/hooks/__tests__/usePagamentos.escrita.test.tsx` | 7 | usePagamentos - escrita negada pelo RLS nao vira sucesso · updatePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso · updatePagamento com a linha gravada continua retornando true · updatePagamento recusa transicao invalida sem tocar o banco … |
-| … +308 linhas — lista completa em `context.json` | | |
+| … +310 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4166,7 +4166,9 @@ _nenhum item encontrado_
 | Risco geopolitico saiu: o cadastro nao tem pais de origem do fornecedor, e a regra | `src/components/compras/RiskHeatMap.tsx` |
 | Falha de leitura nao pode aparecer como "nenhum anexo": a tela | `src/components/compras/SolicitacaoAnexos.tsx` |
 | `approval_history` nao pode aparecer como "nenhum fluxo iniciado" -- a tela | `src/components/compras/SolicitacaoCard.tsx` |
+| Prazo e data, nao instante: so atrasa depois que o dia do prazo termina. | `src/components/compras/SolicitacaoCard.tsx` |
 | swipe passa a existir somente quando ha handler de verdade por tras dela. | `src/components/compras/SolicitacaoCard.tsx` |
+| Prazo e data, nao instante: so atrasa depois que o dia do prazo termina. | `src/components/compras/SolicitacaoKanban.tsx` |
 | primeiro da lista, apresentado como "Risco Minimo" sem nenhuma base. | `src/components/compras/StrategicQuoteTable.tsx` |
 | desligar uma por engano muda numero que o negocio olha. | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | aparecia sempre vazio. As cotações reais da solicitaçao trazem preço, prazo | `src/components/compras/SupplierEcosystemSection.tsx` |
@@ -4351,6 +4353,9 @@ _nenhum item encontrado_
 | Somente transicoes diretas: quitar um pagamento `pendente` passa pela | `src/lib/creditoFornecedor.ts` |
 | aprovacao, que e uma decisao de alcada e nao pode ser pulada aqui. | `src/lib/creditoFornecedor.ts` |
 | tem de ser respeitada na hora de oferecer o abate. Sem validade = nao expira. | `src/lib/creditoFornecedor.ts` |
+| * `true` quando o dia do prazo ja terminou (depois das 23:59:59.999 locais). | `src/lib/dateUtils.ts` |
+| * Prazo e uma data, nao um instante: `isPast(meia-noite do dia do prazo)` | `src/lib/dateUtils.ts` |
+| marcava "Atrasado" no proprio dia do prazo. Atrasado so a partir do dia | `src/lib/dateUtils.ts` |
 | fornecedor aceitava 1 de 2 peças. Aqui ficam a regra de cálculo e a validação, | `src/lib/devolucaoAceite.ts` |
 | * Soma fotos novas às já salvas no item, limitando ao máximo por item (a triagem documenta o | `src/lib/devolucaoFotos.ts` |
 | * Nunca lanca: auditoria nao pode derrubar login ou logout do usuario. | `src/lib/eventosSeguranca.ts` |
@@ -4400,6 +4405,8 @@ _nenhum item encontrado_
 | Regra vem do motor: supabase/functions/workflow-engine/index.ts busca o no 'start' com | `src/lib/workflowEtapas.ts` |
 | * Limite do rascunho aceito pelo Zapp na rota de entrada | `src/lib/zappWeb.ts` |
 | Sem data de previsao nao existe prazo: inventar `hoje` fazia todo pedido sem | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
+| Prazo e data, nao instante: so atrasa depois que o dia do prazo termina | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
+| (`isPast` na meia-noite marcava atrasado no proprio dia do prazo). | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | Guardas de lista: o painel vive dentro do HealthDashboard e nao pode | `src/pages/admin/CronHeartbeatsPanel.tsx` |
 | Operações Suportadas:** apenas \`select\`. \`insert\`, \`update\`, \`delete\` e | `src/pages/admin/DeveloperDocs.tsx` |
 | **Validação Rigorosa:** Shared utilities para validação de esquemas \`zod\` em Edge Functions e chamadas RPC. | `src/pages/admin/DeveloperDocs.tsx` |
@@ -4421,11 +4428,4 @@ _nenhum item encontrado_
 | do header, nao do cliente) e barra apenas bloqueio DELIBERADO -- o | `src/pages/auth/Auth.tsx` |
 | nao abre o app: a sessao continua em aal1 e, no limite de tentativas, cai em | `src/pages/auth/MfaDesafio.tsx` |
 | * Resume o que a tela deve dizer sobre o espelho. | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
-| de novo. A regra fica em `proximaQuantidadeCarrinho`, testada em separado. | `src/pages/catalogo-spot/CatalogoSpot.tsx` |
-| QA J10-13: a quantidade vem da tela — o minimo de compra do fornecedor e respeitado. */ | `src/pages/catalogo-spot/SpotCatalogTab.tsx` |
-| Quantidade digitada por produto (referencia -> texto). O padrao e o minimo do | `src/pages/catalogo-spot/SpotCatalogTab.tsx` |
-| fornecedor, entao "Adicionar" com o campo intocado ja manda o lote minimo. | `src/pages/catalogo-spot/SpotCatalogTab.tsx` |
-| * Somente leitura. Mostra o espelho de pedidos que o cron spot-api-sync-orders-30min | `src/pages/catalogo-spot/SpotPedidosEspelhoPanel.tsx` |
-| * QA-165 / L03: regra de quantidade do carrinho SPOT. | `src/pages/catalogo-spot/spotHelpers.ts` |
-| e adicionar de novo. Esta funcao e a regra, separada da tela para ser testavel. | `src/pages/catalogo-spot/spotHelpers.ts` |
-| … +325 linhas — lista completa em `context.json` | |
+| … +332 linhas — lista completa em `context.json` | |

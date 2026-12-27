@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "707835a71713f5534ad7b6c491c4ade82e0dcce2",
+  "commit": "939cd077316d4ca6d1fc14a92cacb541d210a5fc",
   "branch": "main",
-  "data_commit": "2026-12-26T18:08:04-03:00",
+  "data_commit": "2026-12-27T01:20:08-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "939cd07",
+    "data": "2026-12-27",
+    "assunto": "fix(datas): prazo sem hora deixa de voltar um dia na tela, no PDF e na mensagem ao fornecedor (#1481)"
+   },
    {
     "sha": "707835a",
     "data": "2026-12-26",
@@ -126,18 +131,13 @@
     "sha": "014ff6e",
     "data": "2026-12-25",
     "assunto": "fix(kanban): solicitacao com prazo para hoje nascia vencida (#1453)"
-   },
-   {
-    "sha": "f4aff87",
-    "data": "2026-12-25",
-    "assunto": "fix(ui): cor fixa nos primitivos deixava o tema claro ilegivel (#1452)"
    }
   ],
-  "arquivos_mudados_7d": 624,
+  "arquivos_mudados_7d": 637,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 255
+    "mudancas": 260
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 81
+    "mudancas": 82
    },
    {
     "pasta": "supabase/tests/sql",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 66
+    "mudancas": 67
    },
    {
     "pasta": "src/features/layout",
@@ -188,11 +188,11 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/pages/documentos",
-    "mudancas": 31
+    "pasta": "src/pages/pedidos",
+    "mudancas": 33
    },
    {
-    "pasta": "src/pages/pedidos",
+    "pasta": "src/pages/documentos",
     "mudancas": 31
    }
   ],
@@ -235,14 +235,14 @@
    },
    {
     "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "docs/pendencias/edge-singu-cron-nao-gravou.md",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 8
    },
    {
@@ -286,15 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/compras/SolicitacaoCard.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
+    "arquivo": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2631,
-  "arquivos_codigo": 1559,
-  "linhas_codigo": 289564,
+  "arquivos_total": 2633,
+  "arquivos_codigo": 1561,
+  "linhas_codigo": 289842,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 187,
   "migrations": 583,
   "cron_jobs": 98,
-  "testes": 735,
+  "testes": 737,
   "workflows": 21,
   "scripts": 61,
   "docs_md": 160
@@ -440,7 +440,7 @@
   },
   "src/components": {
    "arquivos": 396,
-   "linhas": 68519
+   "linhas": 68526
   },
   "src/features": {
    "arquivos": 131,
@@ -459,16 +459,16 @@
    "linhas": 12930
   },
   "src/lib": {
-   "arquivos": 117,
-   "linhas": 12209
+   "arquivos": 118,
+   "linhas": 12306
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 65
   },
   "src/pages": {
-   "arquivos": 356,
-   "linhas": 70131
+   "arquivos": 357,
+   "linhas": 70305
   },
   "src/routes": {
    "arquivos": 2,
@@ -582,7 +582,7 @@
   },
   {
    "arquivo": "src/components/compras/SourcingHistoryConsole.tsx",
-   "linhas": 1324
+   "linhas": 1325
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
@@ -601,16 +601,16 @@
    "linhas": 985
   },
   {
+   "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+   "linhas": 938
+  },
+  {
    "arquivo": "scripts/maintenance/lib.mjs",
    "linhas": 937
   },
   {
-   "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "linhas": 937
-  },
-  {
    "arquivo": "src/pages/admin/HealthDashboard.tsx",
-   "linhas": 904
+   "linhas": 905
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",
@@ -618,7 +618,7 @@
   },
   {
    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "linhas": 850
+   "linhas": 851
   },
   {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
@@ -634,7 +634,7 @@
   },
   {
    "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
-   "linhas": 808
+   "linhas": 809
   },
   {
    "arquivo": "src/pages/sourcing/RFxCreate.tsx",

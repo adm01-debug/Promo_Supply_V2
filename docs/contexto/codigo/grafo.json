@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 868,
- "arestas": 3866,
+ "arestas": 3884,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -109,6 +109,10 @@
    "importado_por": 27
   },
   {
+   "arquivo": "src/lib/dateUtils.ts",
+   "importado_por": 26
+  },
+  {
    "arquivo": "src/components/ui/separator.tsx",
    "importado_por": 22
   },
@@ -158,10 +162,6 @@
   },
   {
    "arquivo": "src/hooks/usePagamentos.ts",
-   "importado_por": 15
-  },
-  {
-   "arquivo": "src/lib/storageFiles.ts",
    "importado_por": 15
   }
  ],

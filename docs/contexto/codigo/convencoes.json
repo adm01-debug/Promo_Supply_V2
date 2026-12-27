@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (525)",
+   "co-localizado (__tests__) (527)",
    "co-localizado (*.test) (80)",
    "outro (75)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(datas): prazo sem hora deixa de voltar um dia na tela, no PDF e na mensagem ao fornecedor (#1481)",
    "feat(solicitacoes): filtro avancado aplica de verdade e ganha vendedor e fornecedor (E052) (#1449)",
    "feat(solicitacoes): Fast Track pela alcada real + fix do CI vermelho da main (E054) (#1461)",
    "ci: cancela a rodada antiga da PR e pula o que não se aplica (#1475)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#1474)",
-   "docs(seguranca): SECURITY e BACKUP dizem a verdade sobre o sistema atual (E177, E178) (#1470)"
+   "chore(db): sincronizar types.ts com o banco [auto] (#1474)"
   ]
  },
  "pr_template": null,

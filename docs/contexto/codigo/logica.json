@@ -493,10 +493,11 @@
    "camada": "lib",
    "exports": [
     "formatDateBR",
+    "isPastDay",
     "parseLocalDate"
    ],
    "export_default": null,
-   "linhas": 36,
+   "linhas": 50,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -507,14 +508,22 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 25,
    "usado_por_modulos": [
     "components/auditoria",
     "components/compras",
+    "components/pagamentos",
+    "components/pedidos",
     "lib",
-    "pages/dashboard"
+    "pages/acompanhamento",
+    "pages/admin",
+    "pages/dashboard",
+    "pages/gerar-ordem",
+    "pages/pagamentos",
+    "pages/pedidos",
+    "pages/qualificacao"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -1702,7 +1711,7 @@
     "transicaoDeSolicitacaoPermitida"
    ],
    "export_default": null,
-   "linhas": 321,
+   "linhas": 324,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

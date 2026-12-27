@@ -1218,7 +1218,7 @@
     "KanbanTipo"
    ],
    "export_default": null,
-   "linhas": 326,
+   "linhas": 327,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1645,7 +1645,7 @@
     "SolicitacaoReviewStep"
    ],
    "export_default": null,
-   "linhas": 190,
+   "linhas": 191,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1673,7 +1673,7 @@
     "SolicitacaoCard"
    ],
    "export_default": null,
-   "linhas": 492,
+   "linhas": 493,
    "dominio": "components/compras",
    "hooks_locais": [
     "useHapticFeedback"
@@ -1689,7 +1689,7 @@
     "SolicitacaoKanban"
    ],
    "export_default": null,
-   "linhas": 311,
+   "linhas": 312,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1703,7 +1703,7 @@
     "SourcingHistoryConsole"
    ],
    "export_default": null,
-   "linhas": 1324,
+   "linhas": 1325,
    "dominio": "components/compras",
    "hooks_locais": [
     "usePurchaseHistory"
@@ -2406,7 +2406,7 @@
     "PagamentoDetailModal"
    ],
    "export_default": null,
-   "linhas": 448,
+   "linhas": 449,
    "dominio": "components/pagamentos",
    "hooks_locais": [
     "useAuth"
@@ -2553,7 +2553,7 @@
     "PedidoMobileCard"
    ],
    "export_default": null,
-   "linhas": 278,
+   "linhas": 279,
    "dominio": "components/pedidos",
    "hooks_locais": [],
    "tabelas": [],
@@ -4420,7 +4420,7 @@
     "Acompanhamento"
    ],
    "export_default": "Acompanhamento",
-   "linhas": 808,
+   "linhas": 809,
    "dominio": "pages/acompanhamento",
    "hooks_locais": [
     "useAccountFilters",
@@ -4636,7 +4636,7 @@
     "HealthDashboard"
    ],
    "export_default": "HealthDashboard",
-   "linhas": 904,
+   "linhas": 905,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -5705,7 +5705,7 @@
     "GerarOrdem"
    ],
    "export_default": "GerarOrdem",
-   "linhas": 850,
+   "linhas": 851,
    "dominio": "pages/gerar-ordem",
    "hooks_locais": [
     "useAuth",
@@ -5954,7 +5954,7 @@
     "Pagamentos"
    ],
    "export_default": "Pagamentos",
-   "linhas": 344,
+   "linhas": 345,
    "dominio": "pages/pagamentos",
    "hooks_locais": [
     "useAuth",
@@ -5993,7 +5993,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 937,
+   "linhas": 938,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useAuth",
@@ -6016,7 +6016,7 @@
     "Pedidos"
    ],
    "export_default": "Pedidos",
-   "linhas": 567,
+   "linhas": 568,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useEmpresaFilter",
@@ -6088,7 +6088,7 @@
     "QualificacaoFornecedores"
    ],
    "export_default": "QualificacaoFornecedores",
-   "linhas": 681,
+   "linhas": 682,
    "dominio": "pages/qualificacao",
    "hooks_locais": [
     "useAuth",
