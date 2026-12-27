@@ -10,6 +10,7 @@ import {
   dedupeSinceIso,
   resolveRemetente,
   shouldSendFollowUp,
+  situacaoDoEnvio,
 } from "./cotacaoFollowUp.ts";
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -79,9 +80,10 @@ Deno.serve(async (req) => {
         .limit(1);
 
       if (existingNotif && existingNotif.length > 0) {
+        // Aviso ja existe, mas sem carimbo: nao da para afirmar que o e-mail saiu.
         await supabase
           .from("cotacoes")
-          .update({ last_follow_up_at: now.toISOString(), follow_up_status: "notificado" })
+          .update({ last_follow_up_at: now.toISOString(), follow_up_status: situacaoDoEnvio(false) })
           .eq("id", cotacao.id);
         continue;
       }
@@ -110,19 +112,10 @@ Deno.serve(async (req) => {
         });
       } else {
         followUpsSent++;
-
-        // Registra o envio: alimenta o dedupe da proxima execucao e as colunas
-        // que a UI de cotacoes ja exibe (`last_follow_up_at`, `follow_up_status`).
-        const { error: stampError } = await supabase
-          .from("cotacoes")
-          .update({ last_follow_up_at: now.toISOString(), follow_up_status: "notificado" })
-          .eq("id", cotacao.id);
-        if (stampError) {
-          logger.warn("follow-up: carimbo de envio falhou", { error: String(stampError) });
-        }
       }
 
       // Send email via Resend if configured
+      let emailSaiu = false;
       if (resendApiKey) {
         try {
           // Get user email from profiles
@@ -170,6 +163,7 @@ Deno.serve(async (req) => {
             });
 
             if (emailRes.ok) {
+              emailSaiu = true;
               emailsSent++;
               logger.info(`Email sent successfully for cotação ${cotacao.numero}`, { email: profile.email });
             } else {
@@ -181,6 +175,18 @@ Deno.serve(async (req) => {
           logger?.warn("Email dispatch failed", {
             error: emailErr instanceof Error ? emailErr.message : String(emailErr),
           });
+        }
+      }
+
+      // Carimba DEPOIS do e-mail: alimenta o dedupe da proxima execucao e as colunas
+      // que a tela de cotacoes exibe, e so diz `notificado` se o e-mail saiu.
+      if (notifRes.ok || emailSaiu) {
+        const { error: stampError } = await supabase
+          .from("cotacoes")
+          .update({ last_follow_up_at: now.toISOString(), follow_up_status: situacaoDoEnvio(emailSaiu) })
+          .eq("id", cotacao.id);
+        if (stampError) {
+          logger.warn("follow-up: carimbo de envio falhou", { error: String(stampError) });
         }
       }
     }

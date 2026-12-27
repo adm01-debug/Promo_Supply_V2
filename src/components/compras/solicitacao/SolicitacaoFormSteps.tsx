@@ -35,6 +35,7 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn, formatCurrency } from "@/lib/utils";
+import { parseLocalDate, isPastDay } from "@/lib/dateUtils";
 import { formatBytes } from "@/lib/imageCompression";
 
 import { type SolicitacaoFormData as NovaSolicitacaoData } from "@/schemas/solicitacao.schema";
@@ -192,9 +193,15 @@ export function Step2Specifications({ formData, errors, updateField }: StepProps
 
   const predictedDelivery = useMemo(() => {
     if (!formData.prazoEntrega) return null;
-    const date = new Date(formData.prazoEntrega);
-    const today = new Date();
-    const diffDays = Math.ceil((date.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    // `prazoEntrega` vem do <input type="date"> no formato AAAA-MM-DD, sem hora:
+    // `new Date()` ancorava em UTC (meia-noite do dia anterior em Sao Paulo) e o
+    // prazo de hoje ja aparecia como risco de atraso.
+    const date = parseLocalDate(formData.prazoEntrega);
+    if (!date) return null;
+    const hoje = new Date();
+    const diffDays = isPastDay(date, hoje)
+      ? -1
+      : Math.round((date.getTime() - new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate()).getTime()) / 86_400_000);
     
     if (diffDays < 3) return { label: 'Risco de Atraso', color: 'text-rose-400', bg: 'bg-rose-500/10', border: 'border-rose-500/20' };
     if (diffDays < 7) return { label: 'Prazo Otimizado', color: 'text-warning', bg: 'bg-warning/10', border: 'border-warning/20' };

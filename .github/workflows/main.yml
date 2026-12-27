@@ -255,6 +255,9 @@ jobs:
       # Imagem sem os binarios do Postgres avisa e nao reprova: a prova nao e opcional, mas
       # derrubar todo PR do repo por mudanca de imagem de runner seria pior.
       - name: Provas SQL de banco (comprovante, triagem, porta do prazo, outbox do kit)
+        # Os passos de cima falham por outros motivos (Deno, vitest): sem isto as provas do dinheiro
+        # sairiam "skipped" justo quando a PR esta vermelha.
+        if: ${{ !cancelled() }}
         run: |
           if [ -z "$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null)" ]; then
             echo "::warning::Provas SQL de banco nao executadas: a imagem do runner nao tem os binarios do Postgres (initdb)"

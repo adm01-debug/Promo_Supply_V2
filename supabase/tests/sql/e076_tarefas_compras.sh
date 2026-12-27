@@ -12,8 +12,13 @@
 #       endereco de coleta; contrato incompleto vira falha;
 #   (g) coleta autorizada sai assinada para a Loggi;
 #   (h) pedido.criado cria R-16 e nao duplica;
+<<<<<<< HEAD
 #   (i) os.fechada cria R-17 com prazo no fim do mesmo dia util, e a menos de 1 hora
 #       das 18:00 no meio-dia do proximo dia util, nos dois lados do relogio;
+=======
+#   (i) os.fechada cria R-17 com prazo no fim do mesmo dia util, e depois das
+#       18:00 no fim do proximo dia util (um so'), nos dois lados do relogio;
+>>>>>>> origin/main
 #   (j) os mesmos aceites com o gatilho da evento_inbox instalado, como em producao: ele
 #       entrega ao motor, com os dados crus, toda linha nova sem carimbo;
 #   e a E076 e' reaplicavel sem duplicar quadro/regras.
@@ -59,8 +64,11 @@ R17="$RAIZ/supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql"
 # Aceite (j): o kit que traz o gatilho e a migration que carimba o evento na entrada.
 GATILHO="$RAIZ/supabase/migrations/20261227095000_promo_eventos_01931.sql"
 CARIMBO="$RAIZ/supabase/migrations/20270110120000_evento_entra_carimbado.sql"
+<<<<<<< HEAD
 # 20270110130000: O.S. fechada depois das 17:00 vence na manha do proximo dia util.
 PRAZO="$RAIZ/supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql"
+=======
+>>>>>>> origin/main
 DIR="$RAIZ/supabase/tests/sql"
 
 echo "== stub do Supply"
@@ -88,7 +96,10 @@ echo "== E076 (1a aplicacao)"
 psql_ -f "$MIG"
 echo "== 20261230120000 (prazo da R-17 sem o +1 duplo depois das 18:00)"
 psql_ -f "$R17"
+<<<<<<< HEAD
 psql_ -f "$PRAZO"
+=======
+>>>>>>> origin/main
 psql_ -c "create database com_gatilho template postgres"
 echo "== aceites"
 psql_ -f "$DIR/e076_tarefas_compras.test.sql"
