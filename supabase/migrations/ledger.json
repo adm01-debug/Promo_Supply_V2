@@ -2936,7 +2936,7 @@
     {
       "arquivo": "20270111120000_portal_fornecedor_isolamento.sql",
       "aplicada_em": null,
-      "sha256": "11da4ab6a10a9ae5afbfafa75ea47b811780cf7b74c70ddefdb70e3c52ba486a"
+      "sha256": "dd295336cf43002dbb409a3ca6a2f34a34980ad764b8a247d4d65fe3db7e05f6"
     },
     {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",

@@ -373,7 +373,7 @@ CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users
 
 RESET ROLE;
 
--- Empresa unica, como em producao, e dois fornecedores com o MESMO contato.
+-- Empresa unica, como em producao, e fornecedores com o MESMO contato.
 INSERT INTO public.organizations (id, name, slug) VALUES
   ('00000000-0000-0000-0000-0000000000a1', 'Grupo', 'grupo');
 INSERT INTO public.tenants (id, name, slug, organization_id) VALUES
@@ -381,4 +381,5 @@ INSERT INTO public.tenants (id, name, slug, organization_id) VALUES
 INSERT INTO public.fornecedores (id, tenant_id, email) VALUES
   ('00000000-0000-0000-0000-0000000000f1', '00000000-0000-0000-0000-0000000000b1', 'forn@ext.com'),
   ('00000000-0000-0000-0000-0000000000f2', '00000000-0000-0000-0000-0000000000b1', 'forn@ext.com'),
-  ('00000000-0000-0000-0000-0000000000f3', '00000000-0000-0000-0000-0000000000b1', 'forn@ext.com');
+  ('00000000-0000-0000-0000-0000000000f3', '00000000-0000-0000-0000-0000000000b1', 'forn@ext.com'),
+  ('00000000-0000-0000-0000-0000000000f4', '00000000-0000-0000-0000-0000000000b1', 'forn@ext.com');
