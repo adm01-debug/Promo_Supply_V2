@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `37b8916207923675a48084611da088bd661b5bf4` (2026-12-27T01:35:05-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1ed3867fa64a60f05d4f62e6a23dd551da434201` (2026-12-27T09:41:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1474), SQL (803), Markdown (160), JavaScript (88), Shell (29), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1474), SQL (805), Markdown (160), JavaScript (88), Shell (29), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2638 |
+| arquivos_total | 2640 |
 | arquivos_codigo | 1565 |
 | linhas_codigo | 292024 |
 | rotas | 65 |
@@ -45,8 +45,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | componentes | 378 |
 | hooks | 117 |
 | edge_functions | 50 |
-| tabelas | 187 |
-| migrations | 583 |
+| tabelas | 188 |
+| migrations | 584 |
 | cron_jobs | 98 |
 | testes | 739 |
 | workflows | 21 |
@@ -356,7 +356,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 1 — ex.: external-data
 - tabelas_sem_rls: 1 — ex.: zz_prova_sem_pk_20261206
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 49 — ex.: active_sessions, approval_delegations, approval_history
+- tabelas_com_drift_migration_vs_types: 52 — ex.: acesso_usuario, active_sessions, approval_delegations
 - rpcs_sem_definicao: 0
 - componentes_orfaos: 4 — ex.: src/components/animations/MotionComponents.tsx, src/components/molecules/EliteFormField.tsx, src/components/ui/chart.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
@@ -371,20 +371,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/pendencias/_indice.md (42)
-- supabase/migrations/ledger.json (31)
+- supabase/migrations/ledger.json (32)
 - src/integrations/supabase/types.ts (16)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (12)
 - bun.lock (11)
 - package-lock.json (11)
 - package.json (11)
 - supabase/functions/sincronizar-cadastros-singu/index.ts (11)
-- docs/ci/README.md (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
+- docs/ci/README.md (9)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - supabase/functions/spot-api/index.ts (8)
-- .github/workflows/main.yml (7)
 - docs/agentes/github-ci.md (7)
+- scripts/automation.config.json (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `1ed3867` feat(tarefas): banco do kit promo-tarefas na 0.23.1 [DDL] (#1480)
 - 2026-12-27 `37b8916` feat(eventos): sobe o kit promo-tarefas da 0.20.1 para a 0.23.1 (#1478)
 - 2026-12-27 `939cd07` fix(datas): prazo sem hora deixa de voltar um dia na tela, no PDF e na mensagem ao fornecedor (#1481)
 - 2026-12-26 `707835a` feat(solicitacoes): filtro avancado aplica de verdade e ganha vendedor e fornecedor (E052) (#1449)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `f7b6801` ci(guards): conferir o ledger de migrations em toda PR (#1466)
 - 2026-12-26 `4fc1a06` fix(documentos): não oferecer manifestação para chave que não é de NF-e válida (#1447)
 - 2026-12-26 `6d49287` feat(observabilidade): erros das telas vao para o Sentry com mascara de dado pessoal (#1469)
-- 2026-12-26 `b0aaedd` fix(cotacao): follow-up sai de dominio que existe (#1464)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

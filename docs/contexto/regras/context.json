@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "37b8916207923675a48084611da088bd661b5bf4",
+  "sha": "1ed3867fa64a60f05d4f62e6a23dd551da434201",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-27 04:43 UTC",
-  "files_total": 2639,
-  "code_files": 2369,
-  "code_lines": 393646,
+  "generated_at": "2026-12-27 12:49 UTC",
+  "files_total": 2641,
+  "code_files": 2371,
+  "code_lines": 400389,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "9f1de9a5fb5287fa",
+ "facts_hash": "161646bf5ded2be5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -327,7 +327,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 809,
-   ".sql": 803,
+   ".sql": 805,
    ".tsx": 664,
    ".mjs": 85,
    ".py": 5,
@@ -13439,14 +13439,14 @@
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      },
      {
       "name": "dp_colaborador_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      }
     ],
     "constraints": [],
@@ -13634,6 +13634,12 @@
      }
     ],
     "constraints": [
+     "constraint tarefa_quadros_tipo_check check (tipo in ('time', 'cargo', 'departamento', 'rotina'))",
+     "constraint tarefa_quadros_alvo_check check ((tipo <> 'cargo' or cargo_id is not null) and (tipo <> 'departamento' or departamento_id is not null))",
+     "constraint tarefa_quadros_slug_check check (slug is null or slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$')",
+     "constraint tarefa_quadros_limite_por_pessoa_check check (limite_por_pessoa is null or limite_por_pessoa > 0)",
+     "constraint tarefa_quadros_exigir_resultado_check check (exigir_resultado in ('nunca', 'regra', 'sempre'))",
+     "constraint tarefa_quadros_distribuicao_check check (distribuicao in ('fila', 'rodizio', 'menor_carga'))",
      "constraint tarefa_quadros_tipo_check check (tipo in ('time', 'cargo', 'departamento', 'rotina'))",
      "constraint tarefa_quadros_alvo_check check ((tipo <> 'cargo' or cargo_id is not null) and (tipo <> 'departamento' or departamento_id is not null))",
      "constraint tarefa_quadros_slug_check check (slug is null or slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$')",
@@ -13926,28 +13932,28 @@
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      },
      {
       "name": "prazo_horas_corridas",
       "type": "numeric",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      },
      {
       "name": "para_cada",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      },
      {
       "name": "condicao_conclusao",
       "type": "jsonb not null default '[]'::jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      },
      {
       "name": "checklist_modelo",
@@ -13964,6 +13970,12 @@
      "constraint regras_tarefa_responsavel_valido check (public.tarefas_responsavel_valido(responsavel)) not valid",
      "constraint regras_tarefa_condicao_valida check (public.tarefas_condicao_valida(condicao)) not valid",
      "constraint regras_tarefa_prazo_dias_uteis_check check (prazo_dias_uteis is null or prazo_dias_uteis >= 0)",
+     "constraint regras_tarefa_prazo_dias_uteis_check check (prazo_dias_uteis is null or prazo_dias_uteis >= 0)",
+     "constraint regras_tarefa_prazo_horas_corridas_check check (prazo_horas_corridas is null or prazo_horas_corridas > 0)",
+     "constraint regras_tarefa_para_cada_check check (para_cada is null or (length(btrim(para_cada)) > 0 and chave_negocio is not null))",
+     "constraint regras_tarefa_responsavel_valido check (public.tarefas_responsavel_valido(responsavel)) not valid",
+     "constraint regras_tarefa_condicao_valida check (public.tarefas_condicao_valida(condicao)) not valid",
+     "constraint regras_tarefa_condicao_conclusao_valida check (public.tarefas_condicao_valida(condicao_conclusao)) not valid",
      "constraint regras_tarefa_prazo_dias_uteis_check check (prazo_dias_uteis is null or prazo_dias_uteis >= 0)",
      "constraint regras_tarefa_prazo_horas_corridas_check check (prazo_horas_corridas is null or prazo_horas_corridas > 0)",
      "constraint regras_tarefa_para_cada_check check (para_cada is null or (length(btrim(para_cada)) > 0 and chave_negocio is not null))",
@@ -14336,6 +14348,9 @@
      "constraint tarefas_tempo_check check ((estimativa_minutos is null or estimativa_minutos > 0) and tempo_gasto_minutos >= 0 and (resultado is null or length(resultado) <= 4000))",
      "constraint tarefas_prazo_finito check (prazo is null or isfinite(prazo)) not valid",
      "constraint tarefas_responsavel_origem_check check (responsavel_origem is null or responsavel_origem in ('fixo', 'campo', 'papel', 'chefe_imediato', 'rodizio', 'carteira', 'fila', 'manual'))",
+     "constraint tarefas_tempo_check check ((estimativa_minutos is null or estimativa_minutos > 0) and tempo_gasto_minutos >= 0 and (resultado is null or length(resultado) <= 4000))",
+     "constraint tarefas_prazo_finito check (prazo is null or isfinite(prazo)) not valid",
+     "constraint tarefas_responsavel_origem_check check (responsavel_origem is null or responsavel_origem in ('fixo', 'campo', 'papel', 'chefe_imediato', 'rodizio', 'carteira', 'fila', 'manual'))",
      "constraint tarefas_tempo_check check ((estimativa_minutos is null or estimativa_minutos > 0) and tempo_gasto_minutos >= 0 and (resultado is null or length(resultado) <= 4000))"
     ],
     "src": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
@@ -14467,6 +14482,7 @@
     ],
     "constraints": [
      "constraint tarefa_comentarios_autor_check check ((autor_tipo = 'pessoa' and autor_id is not null) or (autor_tipo = 'robo' and robo_id is not null))",
+     "constraint tarefa_comentarios_autor_check check ((autor_tipo = 'pessoa' and autor_id is not null) or (autor_tipo = 'robo' and robo_id is not null))",
      "constraint tarefa_comentarios_autor_check check ((autor_tipo = 'pessoa' and autor_id is not null) or (autor_tipo = 'robo' and robo_id is not null))"
     ],
     "src": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
@@ -14540,6 +14556,7 @@
      }
     ],
     "constraints": [
+     "constraint tarefa_anexos_arquivo_check check (tamanho_bytes between 1 and 26214400 and hash_sha256 ~ '^[0-9a-f]{64}$' and length(btrim(coalesce(nome, ''))) between 1 and 255 and caminho like tarefa_id::text || '/%') not valid",
      "constraint tarefa_anexos_arquivo_check check (tamanho_bytes between 1 and 26214400 and hash_sha256 ~ '^[0-9a-f]{64}$' and length(btrim(coalesce(nome, ''))) between 1 and 255 and caminho like tarefa_id::text || '/%') not valid",
      "constraint tarefa_anexos_arquivo_check check (tamanho_bytes between 1 and 26214400 and hash_sha256 ~ '^[0-9a-f]{64}$' and length(btrim(coalesce(nome, ''))) between 1 and 255 and caminho like tarefa_id::text || '/%') not valid"
     ],
@@ -15113,6 +15130,7 @@
      "check (gatilho <> 'campo_mudou' or campo in ('status', 'prioridade', 'responsavel_id', 'prazo', 'etiquetas', 'titulo', 'descricao', 'coluna_id', 'motivo_espera', 'resultado'))",
      "check (gatilho <> 'evento' or (length(btrim(coalesce(evento, ''))) > 0 and regra_id is not null and length(btrim(coalesce(chave_negocio, ''))) > 0))",
      "constraint tarefa_robos_acoes_validas check (jsonb_typeof(acoes) = 'array' and public.tarefas_robo_acao_valida(acoes->0) and (jsonb_array_length(acoes) < 2 or public.tarefas_robo_acao_valida(acoes->1)) and (jsonb_array_length(acoes) < 3 or public.tarefas_robo_acao_valida(acoes->2)) and (jsonb_array_ …",
+     "constraint tarefa_robos_acoes_validas check (jsonb_typeof(acoes) = 'array' and public.tarefas_robo_acao_valida(acoes->0) and (jsonb_array_length(acoes) < 2 or public.tarefas_robo_acao_valida(acoes->1)) and (jsonb_array_length(acoes) < 3 or public.tarefas_robo_acao_valida(acoes->2)) and (jsonb_array_ …",
      "constraint tarefa_robos_acoes_validas check (jsonb_typeof(acoes) = 'array' and public.tarefas_robo_acao_valida(acoes->0) and (jsonb_array_length(acoes) < 2 or public.tarefas_robo_acao_valida(acoes->1)) and (jsonb_array_length(acoes) < 3 or public.tarefas_robo_acao_valida(acoes->2)) and (jsonb_array_ …"
     ],
     "src": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
@@ -15448,55 +15466,55 @@
       "type": "text primary key",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      },
      {
       "name": "colaborador_id",
       "type": "uuid not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      },
      {
       "name": "inicio",
       "type": "date not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      },
      {
       "name": "fim",
       "type": "date not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      },
      {
       "name": "situacao",
       "type": "text not null check (situacao in ('marcada', 'encerrada', 'cancelada'))",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      },
      {
       "name": "ocorrido_em",
       "type": "timestamptz not null",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      },
      {
       "name": "atualizado_em",
       "type": "timestamptz not null default now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
+      "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
      }
     ],
     "constraints": [
      "check (fim >= inicio)"
     ],
-    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -28344,52 +28362,6 @@
      "acesso_usuario"
     ]
    },
-   "eventos_publicar": {
-    "args": "p_tipo text, p_origem text, p_dados jsonb default '{}'::jsonb, p_ids jsonb default '{}'::jsonb, p_chave_unica text default null, p_versao int default 1",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_id text; v_chave text := nullif(btrim(coalesce(p_chave_unica, '')), ''); begin if v_chave is null then raise exception 'chave_negocio_obrigatoria: %', p_tipo using errcode = '22023'; end if; if p_versao is null or p_versao < 1 then raise exception 'versao_invalida: % v%', p_tipo, p_versao using errcode = '22023'; end if; if not exists ( select 1 from public.evento_destinos d where d.ativo and (p_tipo = any (d.tipos) or '*' = any (d.tipos)) ) then insert into public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo, versao, dados, ids) values (p_tipo, v_chave, p_origem, 'sem_destino', p_versao, coalesce(p_dados, '{}'::jsonb), coalesce(p_ids, '{}'::jsonb)); raise warning ' …",
-    "raises": [
-     "chave_negocio_obrigatoria: %",
-     "versao_invalida: % v%"
-    ],
-    "tables": [
-     "evento_destinos",
-     "evento_publicacao_falha",
-     "outbox",
-     "outbox_entregas",
-     "v_id"
-    ]
-   },
-   "eventos_reenfileirar": {
-    "args": "p_evento_id uuid, p_destino text default null",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
-    "raises": [],
-    "tables": [
-     "outbox_entregas"
-    ]
-   },
-   "eventos_reprocessar_sem_tratador": {
-    "args": "p_tipo text default null, p_desde timestamptz default null, p_limite int default 200",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_id uuid; v_n integer := 0; begin for v_id in select i.evento_id from public.evento_inbox i where i.processado_em is null and i.motivo = 'sem_tratador' and (p_tipo is null or i.tipo = p_tipo) and (p_desde is null or i.recebido_em >= p_desde) order by i.recebido_em, i.evento_id limit greatest(coalesce(p_limite, 200), 0) loop perform public.evento_inbox_processar(v_id, null); if exists (select 1 from public.evento_inbox i where i.evento_id = v_id and i.processado_em is not null) then v_n := v_n + 1; end if; end loop; return v_n; end;",
-    "raises": [],
-    "tables": [
-     "evento_inbox"
-    ]
-   },
    "tarefas_status_publicacao": {
     "args": "p_retorno text",
     "returns": "text",
@@ -28398,17 +28370,6 @@
     "security_definer": false,
     "search_path": true,
     "body": "select case when p_retorno is null then 'sem_destino' when p_retorno = 'sem_destino_ativo' then 'sem_destino' else 'ok' end",
-    "raises": [],
-    "tables": []
-   },
-   "tarefas_publicar_ponte": {
-    "args": "t public.tarefas, p_status_anterior text, p_prazo_anterior timestamptz",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_base jsonb; v_ids jsonb; v_chave text; v_prazo timestamptz; v_atraso numeric; v_id text; begin if p_status_anterior is null or t.status = p_status_anterior or not (t.status in ('done', 'cancelled') or p_status_anterior in ('done', 'cancelled')) then return null; end if; if to_regprocedure('public.eventos_publicar(text,text,jsonb,jsonb,text,integer)') is null then return null; end if; v_base := jsonb_build_object( 'sistema_dono', t.sistema, 'versao_dono', t.versao, 'titulo', t.titulo, 'tipo', t.tipo, 'origem', public.tarefas_origem(t.regra_id, t.criado_por_id, t.responsavel_id), 'responsavel_colaborador_id', t.responsavel_id); v_ids := jsonb_strip_nulls(jsonb_build_object('tarefa_do …",
     "raises": [],
     "tables": []
    },
@@ -28467,54 +28428,49 @@
      "tarefa_robos"
     ]
    },
-   "tarefas_regras_semente": {
-    "args": "p_sistema text default null",
-    "returns": "setof jsonb",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
-    "security_definer": false,
+   "eventos_publicar": {
+    "args": "p_tipo text, p_origem text, p_dados jsonb default '{}'::jsonb, p_ids jsonb default '{}'::jsonb, p_chave_unica text default null, p_versao int default 1",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
     "search_path": true,
-    "body": "select r.regra from jsonb_array_elements($semente$[ {\"regra\": 1, \"chave_regra\": \"R-01a\", \"sistema\": \"finance\", \"nome\": \"R-01 Pagar fornecedor (liberada, até R$ 5.000)\", \"evento\": \"conta_pagar.criada\", \"tipo\": \"pagar_fornecedor\", \"titulo_modelo\": \"Pagar fornecedor {fornecedor} — OC {oc}, parcela {parcela} de {total_parcelas}\", \"time_id\": \"financeiro\", \"quadro\": \"contas-a-pagar\", \"responsavel\": {\"tipo\": \"papel\", \"papel\": \"analista_financeiro\"}, \"chave_negocio\": \"compra:{supply_pedido_compra_id}:parcela:{parcela}\", \"conclusao\": \"por_evento\", \"prioridade\": \"medium\", \"prazo_campo\": \"vencimento\", \"descricao_modelo\": \"Parcela de R$ {valor_parcela_texto}, vencimento em {vencimento_data}. Aprovar em …",
+    "body": "declare v_id text; v_chave text := nullif(btrim(coalesce(p_chave_unica, '')), ''); begin if v_chave is null then raise exception 'chave_negocio_obrigatoria: %', p_tipo using errcode = '22023'; end if; if p_versao is null or p_versao < 1 then raise exception 'versao_invalida: % v%', p_tipo, p_versao using errcode = '22023'; end if; if not exists ( select 1 from public.evento_destinos d where d.ativo and (p_tipo = any (d.tipos) or '*' = any (d.tipos)) ) then insert into public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo, versao, dados, ids) values (p_tipo, v_chave, p_origem, 'sem_destino', p_versao, coalesce(p_dados, '{}'::jsonb), coalesce(p_ids, '{}'::jsonb)); raise warning ' …",
+    "raises": [
+     "chave_negocio_obrigatoria: %",
+     "versao_invalida: % v%"
+    ],
+    "tables": [
+     "evento_destinos",
+     "evento_publicacao_falha",
+     "outbox",
+     "outbox_entregas",
+     "v_id"
+    ]
+   },
+   "eventos_reenfileirar": {
+    "args": "p_evento_id uuid, p_destino text default null",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
     "raises": [],
     "tables": [
-     "jsonb_array_elements"
+     "outbox_entregas"
     ]
    },
-   "tarefas_regras_semear": {
-    "args": "p_sistema text",
-    "returns": "jsonb",
+   "tarefas_publicar_ponte": {
+    "args": "t public.tarefas, p_status_anterior text, p_prazo_anterior timestamptz",
+    "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_sis text := lower(btrim(coalesce(p_sistema, ''))); s jsonb; v_quadro public.tarefa_quadros%rowtype; v_coluna uuid; v_criadas text[] := '{}'; v_havia text[] := '{}'; v_sem_quadro text[] := '{}'; begin if not exists (select 1 from public.tarefas_regras_semente(v_sis)) then raise exception 'sistema_sem_regra_na_semente: %', p_sistema using errcode = '22023'; end if; perform pg_advisory_xact_lock(hashtextextended('promo_tarefas:semente:' || v_sis, 0)); for s in select x from public.tarefas_regras_semente(v_sis) as x loop if exists (select 1 from public.regras_tarefa r where r.sistema = v_sis and (r.chave_regra = s->>'chave_regra' or (r.chave_regra is null and r.evento = s->>'evento' an …",
-    "raises": [
-     "sistema_sem_regra_na_semente: %"
-    ],
-    "tables": [
-     "regras_tarefa",
-     "tarefa_colunas",
-     "tarefa_quadros",
-     "tarefas_regras_semente",
-     "v_coluna",
-     "v_quadro"
-    ]
-   },
-   "tarefas_regras_ligar": {
-    "args": "p_sistema text, p_chaves text[], p_ligar boolean default true",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_n integer; begin if coalesce(cardinality(p_chaves), 0) = 0 then raise exception 'chaves_obrigatorias' using errcode = '22023', hint = 'diga quais: tarefas_regras_ligar(''supply'', array[''R-20''])'; end if; update public.regras_tarefa r set ativa = p_ligar, atualizado_em = now() where r.sistema = lower(btrim(p_sistema)) and r.chave_regra = any (p_chaves) and r.ativa is distinct from p_ligar; get diagnostics v_n = row_count; return v_n; end;",
-    "raises": [
-     "chaves_obrigatorias"
-    ],
-    "tables": [
-     "p_ligar",
-     "regras_tarefa"
-    ]
+    "body": "declare v_base jsonb; v_ids jsonb; v_chave text; v_prazo timestamptz; v_atraso numeric; v_id text; begin if p_status_anterior is null or t.status = p_status_anterior or not (t.status in ('done', 'cancelled') or p_status_anterior in ('done', 'cancelled')) then return null; end if; if to_regprocedure('public.eventos_publicar(text,text,jsonb,jsonb,text,integer)') is null then return null; end if; v_base := jsonb_build_object( 'sistema_dono', t.sistema, 'versao_dono', t.versao, 'titulo', t.titulo, 'tipo', t.tipo, 'origem', public.tarefas_origem(t.regra_id, t.criado_por_id, t.responsavel_id), 'responsavel_colaborador_id', t.responsavel_id); v_ids := jsonb_strip_nulls(jsonb_build_object('tarefa_do …",
+    "raises": [],
+    "tables": []
    },
    "execute_read_query": {
     "args": "p_sql text",
@@ -34130,6 +34086,446 @@
     "columns": "user_id",
     "unique": true,
     "where": "where user_id is not null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_usuario_auth_user_id_uidx",
+    "table": "acesso_usuario",
+    "columns": "auth_user_id",
+    "unique": true,
+    "where": "where auth_user_id is not null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_usuario_dp_uidx",
+    "table": "acesso_usuario",
+    "columns": "dp_colaborador_id",
+    "unique": true,
+    "where": "where dp_colaborador_id is not null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_usuario_colaborador_uidx",
+    "table": "acesso_usuario",
+    "columns": "colaborador_id",
+    "unique": true,
+    "where": "where colaborador_id is not null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_usuario_time_idx",
+    "table": "acesso_usuario",
+    "columns": "time_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_usuario_dp_idx",
+    "table": "acesso_usuario",
+    "columns": "dp_colaborador_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_usuario_chefe_idx",
+    "table": "acesso_usuario",
+    "columns": "chefe_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_usuario_conta_uidx",
+    "table": "acesso_usuario",
+    "columns": "coalesce(user_id, auth_user_id",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_papeis_papel_idx",
+    "table": "acesso_papeis",
+    "columns": "papel",
+    "unique": false,
+    "where": "where ativo",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_papeis_colaborador_idx",
+    "table": "acesso_papeis",
+    "columns": "colaborador_id",
+    "unique": false,
+    "where": "where ativo",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "outbox_tipo_idx",
+    "table": "outbox",
+    "columns": "tipo, ocorrido_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "outbox_tipo_chave_idx",
+    "table": "outbox",
+    "columns": "tipo, chave_unica",
+    "unique": true,
+    "where": "where chave_unica is not null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "outbox_entregas_vez_idx",
+    "table": "outbox_entregas",
+    "columns": "proxima_tentativa_em",
+    "unique": false,
+    "where": "where status in ('pendente', 'enviando', 'erro')",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "outbox_entregas_destino_idx",
+    "table": "outbox_entregas",
+    "columns": "destino",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "evento_publicacao_falha_vez_idx",
+    "table": "evento_publicacao_falha",
+    "columns": "criado_em desc",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "evento_inbox_erros_abertos_idx",
+    "table": "evento_inbox_erros",
+    "columns": "ultimo_em desc",
+    "unique": false,
+    "where": "where resolvido_em is null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "evento_publicacao_falha_aberta_idx",
+    "table": "evento_publicacao_falha",
+    "columns": "tipo, id",
+    "unique": false,
+    "where": "where republicado_em is null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_feriados_dp_feriado_id_uk",
+    "table": "tarefa_feriados",
+    "columns": "dp_feriado_id",
+    "unique": true,
+    "where": "where dp_feriado_id is not null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_feriados_sem_id_uk",
+    "table": "tarefa_feriados",
+    "columns": "data, coalesce(lower(btrim(uf",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_feriados_data_ativos_idx",
+    "table": "tarefa_feriados",
+    "columns": "data",
+    "unique": false,
+    "where": "where removido_em is null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_colunas_quadro_idx",
+    "table": "tarefa_colunas",
+    "columns": "quadro_id, posicao",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_quadros_slug_uidx",
+    "table": "tarefa_quadros",
+    "columns": "sistema, slug",
+    "unique": true,
+    "where": "where slug is not null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_quadros_sistema_idx",
+    "table": "tarefa_quadros",
+    "columns": "sistema, posicao",
+    "unique": false,
+    "where": "where ativo",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_motivos_cancelamento_uidx",
+    "table": "tarefa_motivos_cancelamento",
+    "columns": "coalesce(quadro_id, '00000000-0000-0000-0000-000000000000'::uuid",
+    "unique": true,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_motivos_cancelamento_quadro_id_idx",
+    "table": "tarefa_motivos_cancelamento",
+    "columns": "quadro_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "regras_tarefa_chave_idx",
+    "table": "regras_tarefa",
+    "columns": "quadro_id, chave_regra",
+    "unique": true,
+    "where": "where chave_regra is not null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "regras_tarefa_evento_idx",
+    "table": "regras_tarefa",
+    "columns": "evento",
+    "unique": false,
+    "where": "where ativa",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "regras_tarefa_conclusao_idx",
+    "table": "regras_tarefa",
+    "columns": "evento_conclusao",
+    "unique": false,
+    "where": "where ativa",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "regras_tarefa_quadro_id_idx",
+    "table": "regras_tarefa",
+    "columns": "quadro_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "regras_tarefa_coluna_id_idx",
+    "table": "regras_tarefa",
+    "columns": "coluna_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefas_chave_idempotencia_uidx",
+    "table": "tarefas",
+    "columns": "chave_idempotencia",
+    "unique": true,
+    "where": "where chave_idempotencia is not null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefas_responsavel_idx",
+    "table": "tarefas",
+    "columns": "responsavel_id, status",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefas_time_fila_idx",
+    "table": "tarefas",
+    "columns": "time_id, status",
+    "unique": false,
+    "where": "where responsavel_id is null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefas_quadro_idx",
+    "table": "tarefas",
+    "columns": "quadro_id, coluna_id, posicao",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefas_regra_idx",
+    "table": "tarefas",
+    "columns": "regra_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefas_coluna_id_idx",
+    "table": "tarefas",
+    "columns": "coluna_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefas_coluna_retida_id_idx",
+    "table": "tarefas",
+    "columns": "coluna_retida_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_checklist_tarefa_idx",
+    "table": "tarefa_checklist",
+    "columns": "tarefa_id, posicao",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_comentarios_tarefa_idx",
+    "table": "tarefa_comentarios",
+    "columns": "tarefa_id, criado_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_anexos_tarefa_idx",
+    "table": "tarefa_anexos",
+    "columns": "tarefa_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_eventos_tarefa_idx",
+    "table": "tarefa_eventos",
+    "columns": "tarefa_id, seq",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_papeis_vagos_aberta_uidx",
+    "table": "tarefa_papeis_vagos",
+    "columns": "papel, escopo",
+    "unique": true,
+    "where": "where fechada_em is null",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_ferias_colaborador_idx",
+    "table": "tarefa_ferias",
+    "columns": "colaborador_id, inicio, fim",
+    "unique": false,
+    "where": "where situacao = 'marcada'",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_robos_quadro_idx",
+    "table": "tarefa_robos",
+    "columns": "quadro_id, gatilho",
+    "unique": false,
+    "where": "where ativo",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_robos_evento_idx",
+    "table": "tarefa_robos",
+    "columns": "evento",
+    "unique": false,
+    "where": "where ativo and gatilho = 'evento'",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_robos_quadro_id_idx",
+    "table": "tarefa_robos",
+    "columns": "quadro_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_robos_coluna_id_idx",
+    "table": "tarefa_robos",
+    "columns": "coluna_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_robos_regra_id_idx",
+    "table": "tarefa_robos",
+    "columns": "regra_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_robo_execucoes_fila_idx",
+    "table": "tarefa_robo_execucoes",
+    "columns": "proxima_em",
+    "unique": false,
+    "where": "where status in ('pendente', 'erro')",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_robo_execucoes_tarefa_idx",
+    "table": "tarefa_robo_execucoes",
+    "columns": "tarefa_id, criado_em",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_robo_execucoes_robo_id_idx",
+    "table": "tarefa_robo_execucoes",
+    "columns": "robo_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_robo_execucoes_tarefa_alerta_id_idx",
+    "table": "tarefa_robo_execucoes",
+    "columns": "tarefa_alerta_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "tarefa_robo_passos_execucao_idx",
+    "table": "tarefa_robo_passos",
+    "columns": "execucao_id, tentativa, ordem",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_usuario_time_idx",
+    "table": "acesso_usuario",
+    "columns": "time_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_usuario_dp_idx",
+    "table": "acesso_usuario",
+    "columns": "dp_colaborador_id",
+    "unique": false,
+    "where": "",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "name": "acesso_usuario_user_id_uidx",
+    "table": "acesso_usuario",
+    "columns": "user_id",
+    "unique": true,
+    "where": "where user_id is not null",
     "src": "supabase/promo-tarefas/promo_acessos_modelo.sql"
    },
    {
@@ -35296,6 +35692,18 @@
     "job": "promo-tarefas-varrer-atrasos",
     "schedule": "15 11 * * 1-5",
     "body": "select public.tarefas_varrer_atrasos()",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "job": "promo-tarefas-robos",
+    "schedule": "* * * * *",
+    "body": "select public.tarefas_robos_rodar()",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "job": "promo-tarefas-varrer-atrasos",
+    "schedule": "15 11 * * 1-5",
+    "body": "select public.tarefas_varrer_atrasos()",
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    {
@@ -35343,14 +35751,6 @@
    "evento_rota_entrada": {
     "body": "select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-   },
-   "evento_inbox_sem_tratador": {
-    "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id and x.resolvido_em is null and x.erro like 'tipo_nao_tratado%')) group by i.tipo, i.origem",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-   },
-   "tarefa_inbox_sem_tratador": {
-    "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.tarefa_inbox i where i.processado_em is null and i.resultado->>'sem_tratador' = 'true' group by i.tipo, i.origem",
-    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
@@ -35960,6 +36360,7 @@
    "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
    "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql",
+   "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -36102,6 +36503,7 @@
    "supabase/rollbacks/20270107090000_revert_chaves_mestras.sql",
    "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
    "supabase/rollbacks/20270109120000_revert_pedidos_valores.sql",
+   "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -45314,6 +45716,1510 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "acesso_auditar",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_auditar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_auditoria_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "acesso_auditoria_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_meu_time_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_meu_time_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "acesso_usuario",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_ao_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "contratos_produzidos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_meu_colaborador_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_mudar_prazo",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_meu_colaborador_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_mudar_prazo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_feriados",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_feriados",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_feriados",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_eh_dia_util",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_prazo_horas_uteis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_horas_uteis_entre",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_eh_dia_util",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_prazo_horas_uteis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_horas_uteis_entre",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_feriados_do_espelho",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_dia_util",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_proximo_dia_util",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_ultimo_dia_util_ate",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_andar_dias_uteis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_somar_dias_uteis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_subtrair_dias_uteis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_dias_uteis_entre",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_somar_horas_uteis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_ajustar_para_janela",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_feriados_do_espelho",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_dia_util",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_proximo_dia_util",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_ultimo_dia_util_ate",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_andar_dias_uteis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_somar_dias_uteis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_subtrair_dias_uteis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_dias_uteis_entre",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_somar_horas_uteis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_ajustar_para_janela",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_publicar_ponte",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_registrar_evento",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_conferir_checklist",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_conferir_fechamento",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_conferir_coluna",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_varrer_atrasos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_varrer_atrasos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_ferias",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_ferias",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_config",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_disponivel",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_ocupantes",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_rodizio_escolher",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_resolver_responsavel",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_abrir_papel_vago",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_fechar_papeis_preenchidos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_aplicar_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_aplicar_ferias",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_aplicar_acesso",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_aplicar_carteira",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_config",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_disponivel",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_ocupantes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_resolver_responsavel",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_condicao_data",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_avaliar_folha",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_avaliar_condicao",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_avaliar_condicao",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_prazo_da_regra",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_prazo_da_regra",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_trata_tipo",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_trata_tipo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_processar_evento",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_processar_evento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_api_atualizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_api_atualizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_api_listar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_api_listar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_motivos_cancelamento",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_motivos_cancelamento",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_ver_quadro",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_ver_quadro",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_motivos_cancelamento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefas",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_na_tarefa",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_na_tarefa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "tarefa_checklist",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "tarefa_comentarios",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "tarefa_anexos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_cronometro",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_cronometro",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_no_anexo",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_no_anexo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_eventos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_antes_de_gravar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_guardar_versao",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_enfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robos_disparar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robos_disparar_comentario",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_acao",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_executar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robos_rodar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robos_reprocessar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robos_rodar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robos_reprocessar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "promo_tarefas_agenda_saude",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "promo_tarefas_agenda_saude",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_semente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_semear",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_ligar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_semente",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_semear",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_ligar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "acesso_usuario",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_colegas_do_time",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_colegas_do_time",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -48402,16 +50308,6 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    {
-    "function": "tarefas_regras_semear",
-    "msg": "sistema_sem_regra_na_semente: %",
-    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
-   },
-   {
-    "function": "tarefas_regras_ligar",
-    "msg": "chaves_obrigatorias",
-    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
-   },
-   {
     "function": "validate_pagamento_status_transition",
     "msg": "Transição de status inválida: % → %",
     "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql"
@@ -49218,6 +51114,10 @@
    {
     "src": "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql",
     "stmt": "execute format('alter table public.pedidos add constraint %I %s', r.nome, r.regra);"
+   },
+   {
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "stmt": "execute format('alter table public.tarefa_feriados drop constraint %I', v_pk);"
    },
    {
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
@@ -55013,8 +56913,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 583,
-   "lines": 77389,
+   "files": 584,
+   "lines": 84107,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -55122,8 +57022,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 137,
-   "lines": 9986,
+   "files": 138,
+   "lines": 10011,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -73782,6 +75682,36 @@
     "rule": "constraint tarefa_quadros_distribuicao_check check (distribuicao in ('fila', 'rodizio', 'menor_carga'))"
    },
    {
+    "table": "tarefa_quadros",
+    "column": "(tabela)",
+    "rule": "constraint tarefa_quadros_tipo_check check (tipo in ('time', 'cargo', 'departamento', 'rotina'))"
+   },
+   {
+    "table": "tarefa_quadros",
+    "column": "(tabela)",
+    "rule": "constraint tarefa_quadros_alvo_check check ((tipo <> 'cargo' or cargo_id is not null) and (tipo <> 'departamento' or departamento_id is not null))"
+   },
+   {
+    "table": "tarefa_quadros",
+    "column": "(tabela)",
+    "rule": "constraint tarefa_quadros_slug_check check (slug is null or slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$')"
+   },
+   {
+    "table": "tarefa_quadros",
+    "column": "(tabela)",
+    "rule": "constraint tarefa_quadros_limite_por_pessoa_check check (limite_por_pessoa is null or limite_por_pessoa > 0)"
+   },
+   {
+    "table": "tarefa_quadros",
+    "column": "(tabela)",
+    "rule": "constraint tarefa_quadros_exigir_resultado_check check (exigir_resultado in ('nunca', 'regra', 'sempre'))"
+   },
+   {
+    "table": "tarefa_quadros",
+    "column": "(tabela)",
+    "rule": "constraint tarefa_quadros_distribuicao_check check (distribuicao in ('fila', 'rodizio', 'menor_carga'))"
+   },
+   {
     "table": "tarefa_colunas",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -74007,6 +75937,36 @@
     "rule": "constraint regras_tarefa_condicao_conclusao_valida check (public.tarefas_condicao_valida(condicao_conclusao)) not valid"
    },
    {
+    "table": "regras_tarefa",
+    "column": "(tabela)",
+    "rule": "constraint regras_tarefa_prazo_dias_uteis_check check (prazo_dias_uteis is null or prazo_dias_uteis >= 0)"
+   },
+   {
+    "table": "regras_tarefa",
+    "column": "(tabela)",
+    "rule": "constraint regras_tarefa_prazo_horas_corridas_check check (prazo_horas_corridas is null or prazo_horas_corridas > 0)"
+   },
+   {
+    "table": "regras_tarefa",
+    "column": "(tabela)",
+    "rule": "constraint regras_tarefa_para_cada_check check (para_cada is null or (length(btrim(para_cada)) > 0 and chave_negocio is not null))"
+   },
+   {
+    "table": "regras_tarefa",
+    "column": "(tabela)",
+    "rule": "constraint regras_tarefa_responsavel_valido check (public.tarefas_responsavel_valido(responsavel)) not valid"
+   },
+   {
+    "table": "regras_tarefa",
+    "column": "(tabela)",
+    "rule": "constraint regras_tarefa_condicao_valida check (public.tarefas_condicao_valida(condicao)) not valid"
+   },
+   {
+    "table": "regras_tarefa",
+    "column": "(tabela)",
+    "rule": "constraint regras_tarefa_condicao_conclusao_valida check (public.tarefas_condicao_valida(condicao_conclusao)) not valid"
+   },
+   {
     "table": "tarefas",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -74142,6 +76102,21 @@
     "rule": "constraint tarefas_tempo_check check ((estimativa_minutos is null or estimativa_minutos > 0) and tempo_gasto_minutos >= 0 and (resultado is null or length(resultado) <= 4000))"
    },
    {
+    "table": "tarefas",
+    "column": "(tabela)",
+    "rule": "constraint tarefas_prazo_finito check (prazo is null or isfinite(prazo)) not valid"
+   },
+   {
+    "table": "tarefas",
+    "column": "(tabela)",
+    "rule": "constraint tarefas_responsavel_origem_check check (responsavel_origem is null or responsavel_origem in ('fixo', 'campo', 'papel', 'chefe_imediato', 'rodizio', 'carteira', 'fila', 'manual'))"
+   },
+   {
+    "table": "tarefas",
+    "column": "(tabela)",
+    "rule": "constraint tarefas_tempo_check check ((estimativa_minutos is null or estimativa_minutos > 0) and tempo_gasto_minutos >= 0 and (resultado is null or length(resultado) <= 4000))"
+   },
+   {
     "table": "tarefa_checklist",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -74212,6 +76187,11 @@
     "rule": "constraint tarefa_comentarios_autor_check check ((autor_tipo = 'pessoa' and autor_id is not null) or (autor_tipo = 'robo' and robo_id is not null))"
    },
    {
+    "table": "tarefa_comentarios",
+    "column": "(tabela)",
+    "rule": "constraint tarefa_comentarios_autor_check check ((autor_tipo = 'pessoa' and autor_id is not null) or (autor_tipo = 'robo' and robo_id is not null))"
+   },
+   {
     "table": "tarefa_anexos",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
@@ -74235,6 +76215,11 @@
     "table": "tarefa_anexos",
     "column": "criado_em",
     "rule": "default now()"
+   },
+   {
+    "table": "tarefa_anexos",
+    "column": "(tabela)",
+    "rule": "constraint tarefa_anexos_arquivo_check check (tamanho_bytes between 1 and 26214400 and hash_sha256 ~ '^[0-9a-f]{64}$' and length(btrim(coalesce(nome, ''))) between 1 and 255 and caminho like tarefa_id::text || '/%') not valid"
    },
    {
     "table": "tarefa_anexos",
@@ -74525,6 +76510,11 @@
     "table": "tarefa_robos",
     "column": "(tabela)",
     "rule": "check (gatilho <> 'evento' or (length(btrim(coalesce(evento, ''))) > 0 and regra_id is not null and length(btrim(coalesce(chave_negocio, ''))) > 0))"
+   },
+   {
+    "table": "tarefa_robos",
+    "column": "(tabela)",
+    "rule": "constraint tarefa_robos_acoes_validas check (jsonb_typeof(acoes) = 'array' and public.tarefas_robo_acao_valida(acoes->0) and (jsonb_array_length(acoes) < 2 or public.tarefas_robo_acao_valida(acoes->1)) and (jsonb_array_length(acoes) < 3 or public.tarefas_robo_acao_valida(acoes->2)) and (jsonb_array_ …"
    },
    {
     "table": "tarefa_robos",
@@ -88358,6 +90348,54 @@
    {
     "file": "supabase/migrations/20270105100000_temp_spill_aponta_a_origem.sql",
     "line": "AND s.captured_at >= now() - interval '3 hours'"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "c_abre constant interval := interval '8 hours'; -- 08:00"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "c_fecha constant interval := interval '18 hours'; -- 18:00"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "from (select d::date as dia from generate_series(v_ini::date, v_fim::date, interval '1 day') as d) g"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "from generate_series((t.prazo at time zone c_fuso)::date, v_hoje, interval '1 day') as d"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "return (v_desde + (v_resta * interval '1 hour')) at time zone c_fuso;"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "return p_agora + p_regra.prazo_horas_corridas * interval '1 hour';"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "return p_inicio + (p_horas * interval '1 hour');"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "v_espera interval[] := array[interval '30 seconds', interval '1 minute', interval '2 minutes', interval '4 minutes'];"
+   },
+   {
+    "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    "line": "v_resta := p_horas * interval '1 hour';"
    },
    {
     "file": "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -125809,52 +127847,6 @@
      "acesso_usuario"
     ]
    },
-   "eventos_publicar": {
-    "args": "p_tipo text, p_origem text, p_dados jsonb default '{}'::jsonb, p_ids jsonb default '{}'::jsonb, p_chave_unica text default null, p_versao int default 1",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_id text; v_chave text := nullif(btrim(coalesce(p_chave_unica, '')), ''); begin if v_chave is null then raise exception 'chave_negocio_obrigatoria: %', p_tipo using errcode = '22023'; end if; if p_versao is null or p_versao < 1 then raise exception 'versao_invalida: % v%', p_tipo, p_versao using errcode = '22023'; end if; if not exists ( select 1 from public.evento_destinos d where d.ativo and (p_tipo = any (d.tipos) or '*' = any (d.tipos)) ) then insert into public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo, versao, dados, ids) values (p_tipo, v_chave, p_origem, 'sem_destino', p_versao, coalesce(p_dados, '{}'::jsonb), coalesce(p_ids, '{}'::jsonb)); raise warning ' …",
-    "raises": [
-     "chave_negocio_obrigatoria: %",
-     "versao_invalida: % v%"
-    ],
-    "tables": [
-     "evento_destinos",
-     "evento_publicacao_falha",
-     "outbox",
-     "outbox_entregas",
-     "v_id"
-    ]
-   },
-   "eventos_reenfileirar": {
-    "args": "p_evento_id uuid, p_destino text default null",
-    "returns": "int",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
-    "raises": [],
-    "tables": [
-     "outbox_entregas"
-    ]
-   },
-   "eventos_reprocessar_sem_tratador": {
-    "args": "p_tipo text default null, p_desde timestamptz default null, p_limite int default 200",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_id uuid; v_n integer := 0; begin for v_id in select i.evento_id from public.evento_inbox i where i.processado_em is null and i.motivo = 'sem_tratador' and (p_tipo is null or i.tipo = p_tipo) and (p_desde is null or i.recebido_em >= p_desde) order by i.recebido_em, i.evento_id limit greatest(coalesce(p_limite, 200), 0) loop perform public.evento_inbox_processar(v_id, null); if exists (select 1 from public.evento_inbox i where i.evento_id = v_id and i.processado_em is not null) then v_n := v_n + 1; end if; end loop; return v_n; end;",
-    "raises": [],
-    "tables": [
-     "evento_inbox"
-    ]
-   },
    "tarefas_status_publicacao": {
     "args": "p_retorno text",
     "returns": "text",
@@ -125863,17 +127855,6 @@
     "security_definer": false,
     "search_path": true,
     "body": "select case when p_retorno is null then 'sem_destino' when p_retorno = 'sem_destino_ativo' then 'sem_destino' else 'ok' end",
-    "raises": [],
-    "tables": []
-   },
-   "tarefas_publicar_ponte": {
-    "args": "t public.tarefas, p_status_anterior text, p_prazo_anterior timestamptz",
-    "returns": "text",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_base jsonb; v_ids jsonb; v_chave text; v_prazo timestamptz; v_atraso numeric; v_id text; begin if p_status_anterior is null or t.status = p_status_anterior or not (t.status in ('done', 'cancelled') or p_status_anterior in ('done', 'cancelled')) then return null; end if; if to_regprocedure('public.eventos_publicar(text,text,jsonb,jsonb,text,integer)') is null then return null; end if; v_base := jsonb_build_object( 'sistema_dono', t.sistema, 'versao_dono', t.versao, 'titulo', t.titulo, 'tipo', t.tipo, 'origem', public.tarefas_origem(t.regra_id, t.criado_por_id, t.responsavel_id), 'responsavel_colaborador_id', t.responsavel_id); v_ids := jsonb_strip_nulls(jsonb_build_object('tarefa_do …",
     "raises": [],
     "tables": []
    },
@@ -125932,54 +127913,49 @@
      "tarefa_robos"
     ]
    },
-   "tarefas_regras_semente": {
-    "args": "p_sistema text default null",
-    "returns": "setof jsonb",
-    "lang": "sql",
-    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
-    "security_definer": false,
+   "eventos_publicar": {
+    "args": "p_tipo text, p_origem text, p_dados jsonb default '{}'::jsonb, p_ids jsonb default '{}'::jsonb, p_chave_unica text default null, p_versao int default 1",
+    "returns": "text",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
     "search_path": true,
-    "body": "select r.regra from jsonb_array_elements($semente$[ {\"regra\": 1, \"chave_regra\": \"R-01a\", \"sistema\": \"finance\", \"nome\": \"R-01 Pagar fornecedor (liberada, até R$ 5.000)\", \"evento\": \"conta_pagar.criada\", \"tipo\": \"pagar_fornecedor\", \"titulo_modelo\": \"Pagar fornecedor {fornecedor} — OC {oc}, parcela {parcela} de {total_parcelas}\", \"time_id\": \"financeiro\", \"quadro\": \"contas-a-pagar\", \"responsavel\": {\"tipo\": \"papel\", \"papel\": \"analista_financeiro\"}, \"chave_negocio\": \"compra:{supply_pedido_compra_id}:parcela:{parcela}\", \"conclusao\": \"por_evento\", \"prioridade\": \"medium\", \"prazo_campo\": \"vencimento\", \"descricao_modelo\": \"Parcela de R$ {valor_parcela_texto}, vencimento em {vencimento_data}. Aprovar em …",
+    "body": "declare v_id text; v_chave text := nullif(btrim(coalesce(p_chave_unica, '')), ''); begin if v_chave is null then raise exception 'chave_negocio_obrigatoria: %', p_tipo using errcode = '22023'; end if; if p_versao is null or p_versao < 1 then raise exception 'versao_invalida: % v%', p_tipo, p_versao using errcode = '22023'; end if; if not exists ( select 1 from public.evento_destinos d where d.ativo and (p_tipo = any (d.tipos) or '*' = any (d.tipos)) ) then insert into public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo, versao, dados, ids) values (p_tipo, v_chave, p_origem, 'sem_destino', p_versao, coalesce(p_dados, '{}'::jsonb), coalesce(p_ids, '{}'::jsonb)); raise warning ' …",
+    "raises": [
+     "chave_negocio_obrigatoria: %",
+     "versao_invalida: % v%"
+    ],
+    "tables": [
+     "evento_destinos",
+     "evento_publicacao_falha",
+     "outbox",
+     "outbox_entregas",
+     "v_id"
+    ]
+   },
+   "eventos_reenfileirar": {
+    "args": "p_evento_id uuid, p_destino text default null",
+    "returns": "int",
+    "lang": "plpgsql",
+    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n int; begin update public.outbox_entregas e set status = 'pendente', tentativas = 0, proxima_tentativa_em = now(), reservado_em = null where e.evento_id = p_evento_id and (p_destino is null or e.destino = p_destino) and e.status in ('erro', 'morto'); get diagnostics v_n = row_count; return v_n; end;",
     "raises": [],
     "tables": [
-     "jsonb_array_elements"
+     "outbox_entregas"
     ]
    },
-   "tarefas_regras_semear": {
-    "args": "p_sistema text",
-    "returns": "jsonb",
+   "tarefas_publicar_ponte": {
+    "args": "t public.tarefas, p_status_anterior text, p_prazo_anterior timestamptz",
+    "returns": "text",
     "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
+    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare v_sis text := lower(btrim(coalesce(p_sistema, ''))); s jsonb; v_quadro public.tarefa_quadros%rowtype; v_coluna uuid; v_criadas text[] := '{}'; v_havia text[] := '{}'; v_sem_quadro text[] := '{}'; begin if not exists (select 1 from public.tarefas_regras_semente(v_sis)) then raise exception 'sistema_sem_regra_na_semente: %', p_sistema using errcode = '22023'; end if; perform pg_advisory_xact_lock(hashtextextended('promo_tarefas:semente:' || v_sis, 0)); for s in select x from public.tarefas_regras_semente(v_sis) as x loop if exists (select 1 from public.regras_tarefa r where r.sistema = v_sis and (r.chave_regra = s->>'chave_regra' or (r.chave_regra is null and r.evento = s->>'evento' an …",
-    "raises": [
-     "sistema_sem_regra_na_semente: %"
-    ],
-    "tables": [
-     "regras_tarefa",
-     "tarefa_colunas",
-     "tarefa_quadros",
-     "tarefas_regras_semente",
-     "v_coluna",
-     "v_quadro"
-    ]
-   },
-   "tarefas_regras_ligar": {
-    "args": "p_sistema text, p_chaves text[], p_ligar boolean default true",
-    "returns": "integer",
-    "lang": "plpgsql",
-    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql",
-    "security_definer": true,
-    "search_path": true,
-    "body": "declare v_n integer; begin if coalesce(cardinality(p_chaves), 0) = 0 then raise exception 'chaves_obrigatorias' using errcode = '22023', hint = 'diga quais: tarefas_regras_ligar(''supply'', array[''R-20''])'; end if; update public.regras_tarefa r set ativa = p_ligar, atualizado_em = now() where r.sistema = lower(btrim(p_sistema)) and r.chave_regra = any (p_chaves) and r.ativa is distinct from p_ligar; get diagnostics v_n = row_count; return v_n; end;",
-    "raises": [
-     "chaves_obrigatorias"
-    ],
-    "tables": [
-     "p_ligar",
-     "regras_tarefa"
-    ]
+    "body": "declare v_base jsonb; v_ids jsonb; v_chave text; v_prazo timestamptz; v_atraso numeric; v_id text; begin if p_status_anterior is null or t.status = p_status_anterior or not (t.status in ('done', 'cancelled') or p_status_anterior in ('done', 'cancelled')) then return null; end if; if to_regprocedure('public.eventos_publicar(text,text,jsonb,jsonb,text,integer)') is null then return null; end if; v_base := jsonb_build_object( 'sistema_dono', t.sistema, 'versao_dono', t.versao, 'titulo', t.titulo, 'tipo', t.tipo, 'origem', public.tarefas_origem(t.regra_id, t.criado_por_id, t.responsavel_id), 'responsavel_colaborador_id', t.responsavel_id); v_ids := jsonb_strip_nulls(jsonb_build_object('tarefa_do …",
+    "raises": [],
+    "tables": []
    },
    "execute_read_query": {
     "args": "p_sql text",
@@ -128046,16 +130022,6 @@
     "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    {
-    "function": "tarefas_regras_semear",
-    "msg": "sistema_sem_regra_na_semente: %",
-    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
-   },
-   {
-    "function": "tarefas_regras_ligar",
-    "msg": "chaves_obrigatorias",
-    "src": "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
-   },
-   {
     "function": "validate_pagamento_status_transition",
     "msg": "Transição de status inválida: % → %",
     "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql"
@@ -128425,14 +130391,6 @@
    "evento_rota_entrada": {
     "body": "select i.origem, max(i.recebido_em) as ultimo_teste_recebido_em, count(*)::bigint as testes_recebidos from public.evento_inbox i where i.tipo = 'kit.rota.teste' group by i.origem",
     "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-   },
-   "evento_inbox_sem_tratador": {
-    "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.evento_inbox i where i.processado_em is null and (i.motivo = 'sem_tratador' or exists (select 1 from public.evento_inbox_erros x where x.evento_id = i.evento_id and x.resolvido_em is null and x.erro like 'tipo_nao_tratado%')) group by i.tipo, i.origem",
-    "src": "supabase/promo-tarefas/promo_eventos_modelo.sql"
-   },
-   "tarefa_inbox_sem_tratador": {
-    "body": "select i.tipo, i.origem, count(*)::bigint as quantidade, min(i.recebido_em) as mais_antigo, max(i.recebido_em) as mais_recente from public.tarefa_inbox i where i.processado_em is null and i.resultado->>'sem_tratador' = 'true' group by i.tipo, i.origem",
-    "src": "supabase/promo-tarefas/promo_tarefas_modelo.sql"
    },
    "supplier_compliance_summary": {
     "body": "select f.id as fornecedor_id, f.razao_social, f.status, f.avaliacao, coalesce(cp_agg.penalty_count, 0) as penalty_count, coalesce(cp_agg.total_penalty_value, 0) as total_penalty_value, coalesce(rc_agg.avg_quality_score, 0) as avg_quality_score, coalesce(sb_agg.bonus_count, 0) as bonus_count, coalesce(sb_agg.total_bonus_value, 0) as total_bonus_value from public.fornecedores f left join lateral ( select count(*) as penalty_count, coalesce(sum(cp.penalty_value), 0) as total_penalty_value from public.contract_penalties cp join public.contracts c on c.id = cp.contract_id where c.supplier_id = f.id …",
@@ -134380,7 +136338,6 @@
    "eventos_reenfileirar",
    "eventos_reenviar_janela",
    "eventos_reprocessar_entrada",
-   "eventos_reprocessar_sem_tratador",
    "eventos_republicar_sem_destino",
    "eventos_reservar_lote",
    "eventos_rota_testar",
@@ -134534,8 +136491,6 @@
    "tarefas_registrar_evento",
    "tarefas_regra_remover",
    "tarefas_regra_salvar",
-   "tarefas_regras_ligar",
-   "tarefas_regras_semear",
    "tarefas_resolver_responsavel",
    "tarefas_robo_acao",
    "tarefas_robo_antes_de_gravar",
@@ -143573,6 +145528,1510 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "acesso_auditar",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_auditar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_auditoria_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "acesso_auditoria_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_meu_time_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_meu_time_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "acesso_usuario",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_publicar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reservar_lote",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_finalizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_receber",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "evento_inbox_processar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_ao_receber",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenfileirar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_entrada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reprocessar_sem_tratador",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_reenviar_janela",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_republicar_sem_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_cron_valido",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_segredo_destino",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_salvar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_destino_ativar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_fila_motivos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "eventos_rota_testar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_saude",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "evento_rota_entrada",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "contratos_produzidos",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "usage",
+    "object": "evento_publicacao_falha_id_seq",
+    "objkind": "sequence",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_meu_colaborador_id",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_mudar_prazo",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_meu_colaborador_id",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_mudar_prazo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_feriados",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_feriados",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_feriados",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_eh_dia_util",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_prazo_horas_uteis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_horas_uteis_entre",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_eh_dia_util",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_prazo_horas_uteis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_horas_uteis_entre",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_feriados_do_espelho",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_dia_util",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_proximo_dia_util",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_ultimo_dia_util_ate",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_andar_dias_uteis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_somar_dias_uteis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_subtrair_dias_uteis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_dias_uteis_entre",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_somar_horas_uteis",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_ajustar_para_janela",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_feriados_do_espelho",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_dia_util",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_proximo_dia_util",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_ultimo_dia_util_ate",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_andar_dias_uteis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_somar_dias_uteis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_subtrair_dias_uteis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_dias_uteis_entre",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_somar_horas_uteis",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_ajustar_para_janela",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_publicar_ponte",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_registrar_evento",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_conferir_checklist",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_conferir_fechamento",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_conferir_coluna",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_varrer_atrasos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_varrer_atrasos",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_ferias",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_ferias",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_config",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_disponivel",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_ocupantes",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_rodizio_escolher",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_resolver_responsavel",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_abrir_papel_vago",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_fechar_papeis_preenchidos",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_aplicar_colaborador",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_aplicar_ferias",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_aplicar_acesso",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_aplicar_carteira",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_config",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_disponivel",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_ocupantes",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_resolver_responsavel",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_condicao_data",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_avaliar_folha",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_avaliar_condicao",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_avaliar_condicao",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_prazo_da_regra",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_prazo_da_regra",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_trata_tipo",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_trata_tipo",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_processar_evento",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_processar_evento",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_api_atualizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_api_atualizar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_api_listar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_api_listar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_motivos_cancelamento",
+    "objkind": "table",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "tarefa_motivos_cancelamento",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_ver_quadro",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_ver_quadro",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_motivos_cancelamento",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regra_remover",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefas",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_na_tarefa",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_na_tarefa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "tarefa_checklist",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "tarefa_comentarios",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert",
+    "object": "tarefa_anexos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_cronometro",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_cronometro",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_no_anexo",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_no_anexo",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_eventos",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robo_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_configurar_algum",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode_aprovar_aviso",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_salvar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_aprovar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_modelo_aviso_ligar",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_antes_de_gravar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_guardar_versao",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_enfileirar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robos_disparar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robos_disparar_comentario",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_acao",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robo_executar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robos_rodar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_robos_reprocessar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robos_rodar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_robos_reprocessar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "promo_tarefas_agenda_saude",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "promo_tarefas_agenda_saude",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_pode",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_semente",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_semear",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefas_regras_ligar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_semente",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_semear",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "tarefas_regras_ligar",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "update",
+    "object": "acesso_usuario",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "acesso_colegas_do_time",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "acesso_colegas_do_time",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "tarefa_inbox_sem_tratador",
+    "objkind": "table",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -149251,6 +152710,13 @@
     "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.pedidos add constraint %I %s', r.nome, r.regra);`",
     "where": [
      "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql"
+    ]
+   },
+   {
+    "kind": "ddl dinâmico",
+    "msg": "1 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format('alter table public.tarefa_feriados drop constraint %I', v_pk);`",
+    "where": [
+     "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
     ]
    },
    {
@@ -199794,6 +203260,24 @@
    "path": "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql",
    "lines": 40
   },
+  "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql": {
+   "path": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+   "lines": 6718,
+   "temporal": [
+    "and (t.status not in ('done', 'cancelled') or t.updated_at > now() - interval '30 days')",
+    "c_abre constant interval := interval '8 hours'; -- 08:00",
+    "c_fecha constant interval := interval '18 hours'; -- 18:00",
+    "else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,",
+    "from (select d::date as dia from generate_series(v_ini::date, v_fim::date, interval '1 day') as d) g",
+    "from generate_series((t.prazo at time zone c_fuso)::date, v_hoje, interval '1 day') as d",
+    "or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')",
+    "return (v_desde + (v_resta * interval '1 hour')) at time zone c_fuso;",
+    "return p_agora + p_regra.prazo_horas_corridas * interval '1 hour';",
+    "return p_inicio + (p_horas * interval '1 hour');",
+    "v_espera interval[] := array[interval '30 seconds', interval '1 minute', interval '2 minutes', interval '4 minutes'];",
+    "v_resta := p_horas * interval '1 hour';"
+   ]
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -200523,6 +204007,10 @@
    "path": "supabase/rollbacks/20270109120000_revert_pedidos_valores.sql",
    "lines": 5
   },
+  "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql": {
+   "path": "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql",
+   "lines": 25
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -201005,10 +204493,21 @@
   }
  },
  "git": {
-  "sha": "37b8916207923675a48084611da088bd661b5bf4",
+  "sha": "1ed3867fa64a60f05d4f62e6a23dd551da434201",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "1ed3867",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(tarefas): banco do kit promo-tarefas na 0.23.1 [DDL] (#1480)",
+    "files": [
+     "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql"
+    ]
+   },
    {
     "sha": "37b8916",
     "date": "2026-12-27",
@@ -201448,16 +204947,6 @@
      "supabase/functions/webauthn-register/index.ts",
      "supabase/functions/xbz-proxy/index.ts"
     ]
-   },
-   {
-    "sha": "9fc2d30",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(documentos): permitir reenviar manifestação que falhou sem duplicar a aceita (#1434)",
-    "files": [
-     "src/pages/documentos/DocumentosFiscais.tsx",
-     "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -201480,6 +204969,10 @@
    [
     "src/lib/kanbanSla.ts",
     3
+   ],
+   [
+    "supabase/migrations/ledger.json",
+    2
    ],
    [
     "supabase/functions/_shared/contratos_tarefas.test.ts",
@@ -201510,16 +205003,16 @@
     2
    ],
    [
-    "src/pages/documentos/DocumentosFiscais.tsx",
-    2
-   ],
-   [
-    "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
-    2
-   ],
-   [
     "src/lib/__tests__/kanbanSla.prazo.test.ts",
     2
+   ],
+   [
+    "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+    1
+   ],
+   [
+    "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql",
+    1
    ],
    [
     ".promo-tarefas.lock",
@@ -201535,10 +205028,6 @@
    ],
    [
     "src/vendor/promo-tarefas/adapters/supabaseTarefasPainel.ts",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.destino.test.tsx",
     1
    ]
   ]

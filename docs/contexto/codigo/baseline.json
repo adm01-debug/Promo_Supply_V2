@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "37b8916207923675a48084611da088bd661b5bf4",
+  "commit": "1ed3867fa64a60f05d4f62e6a23dd551da434201",
   "branch": "main",
-  "data_commit": "2026-12-27T01:35:05-03:00",
+  "data_commit": "2026-12-27T09:41:18-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "1ed3867",
+    "data": "2026-12-27",
+    "assunto": "feat(tarefas): banco do kit promo-tarefas na 0.23.1 [DDL] (#1480)"
+   },
    {
     "sha": "37b8916",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "a8838db",
     "data": "2026-12-25",
     "assunto": "fix(auth): painel do login ficava ilegivel no tema claro (#1455)"
-   },
-   {
-    "sha": "4fc3ea8",
-    "data": "2026-12-25",
-    "assunto": "fix(sourcing): pedido sem itens inflava o preco medio da categoria (#1454)"
    }
   ],
-  "arquivos_mudados_7d": 648,
+  "arquivos_mudados_7d": 650,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -192,8 +192,8 @@
     "mudancas": 33
    },
    {
-    "pasta": "src/pages/documentos",
-    "mudancas": 31
+    "pasta": "supabase/migrations/ledger.json",
+    "mudancas": 32
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -230,12 +230,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/ci/README.md",
+    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-    "mudancas": 10
+    "arquivo": "docs/ci/README.md",
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -248,10 +248,6 @@
    {
     "arquivo": "supabase/functions/spot-api/index.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/main.yml",
-    "mudancas": 7
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
@@ -276,6 +272,10 @@
    {
     "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".github/workflows/main.yml",
+    "mudancas": 6
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2638,
+  "arquivos_total": 2640,
   "arquivos_codigo": 1565,
   "linhas_codigo": 292024,
   "rotas": 65,
@@ -325,8 +325,8 @@
   "componentes": 378,
   "hooks": 117,
   "edge_functions": 50,
-  "tabelas": 187,
-  "migrations": 583,
+  "tabelas": 188,
+  "migrations": 584,
   "cron_jobs": 98,
   "testes": 739,
   "workflows": 21,
@@ -750,6 +750,7 @@
   ],
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [
+   "acesso_usuario",
    "active_sessions",
    "approval_delegations",
    "approval_history",
@@ -773,6 +774,7 @@
    "department_budgets",
    "devolucao_itens",
    "devolucoes",
+   "evento_inbox",
    "fornecedor_homologacao",
    "fornecedores",
    "licitacao_lances",
@@ -788,6 +790,7 @@
    "produtos",
    "profiles",
    "receiving_checklists",
+   "regras_tarefa",
    "solicitacoes",
    "sourcing_awards",
    "sourcing_event_criteria",

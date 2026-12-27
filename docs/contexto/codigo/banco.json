@@ -6,10 +6,10 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 583,
+ "migrations": 584,
  "seeds": [],
  "avisos": [
-  "104 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
+  "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
@@ -159,11 +159,13 @@
  "views": [
   "evento_fila_motivos",
   "evento_fila_saude",
+  "evento_inbox_sem_tratador",
   "evento_rota_entrada",
   "evento_rota_saude",
   "mv_dashboard_kpis",
   "prazo_aceite_por_fornecedor",
   "supplier_compliance_summary",
+  "tarefa_inbox_sem_tratador",
   "v_fornecedores_ativos",
   "v_produtos_ativos",
   "v_system_health_overview",
@@ -177,7 +179,9 @@
   "_invoke_xbz_sync",
   "acesso_auditar",
   "acesso_chefe_id",
+  "acesso_colegas_do_time",
   "acesso_meu_colaborador_id",
+  "acesso_meu_time_id",
   "acesso_meus_papeis",
   "acesso_minha_conta_id",
   "acesso_pode",
@@ -268,6 +272,7 @@
   "eventos_reenfileirar",
   "eventos_reenviar_janela",
   "eventos_reprocessar_entrada",
+  "eventos_reprocessar_sem_tratador",
   "eventos_republicar_sem_destino",
   "eventos_reservar_lote",
   "eventos_rota_testar",
@@ -405,6 +410,7 @@
   "tarefas_aplicar_acesso",
   "tarefas_aplicar_carteira",
   "tarefas_aplicar_colaborador",
+  "tarefas_aplicar_ferias",
   "tarefas_avaliar_condicao",
   "tarefas_avaliar_folha",
   "tarefas_condicao_data",
@@ -414,6 +420,7 @@
   "tarefas_conferir_fechamento",
   "tarefas_config",
   "tarefas_cronometro",
+  "tarefas_dados_por_item",
   "tarefas_dia_util",
   "tarefas_dias_uteis_entre",
   "tarefas_disponivel",
@@ -435,6 +442,7 @@
   "tarefas_pode_na_tarefa",
   "tarefas_pode_no_anexo",
   "tarefas_pode_ver_quadro",
+  "tarefas_prazo_da_regra",
   "tarefas_prazo_horas_uteis",
   "tarefas_preencher_modelo",
   "tarefas_processar_evento",
@@ -443,6 +451,9 @@
   "tarefas_registrar_evento",
   "tarefas_regra_remover",
   "tarefas_regra_salvar",
+  "tarefas_regras_ligar",
+  "tarefas_regras_semear",
+  "tarefas_regras_semente",
   "tarefas_resolver_responsavel",
   "tarefas_responsavel_valido",
   "tarefas_robo_acao",
@@ -460,7 +471,9 @@
   "tarefas_rodizio_escolher",
   "tarefas_somar_dias_uteis",
   "tarefas_somar_horas_uteis",
+  "tarefas_status_publicacao",
   "tarefas_subtrair_dias_uteis",
+  "tarefas_trata_tipo",
   "tarefas_ultimo_dia_util_ate",
   "tarefas_valor",
   "tarefas_varrer_atrasos",
@@ -2367,7 +2380,14 @@
     }
    },
    "rls": true,
-   "policies": [],
+   "policies": [
+    {
+     "nome": "acesso_auditoria_sem_app",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
    "indices": [
     {
      "nome": "acesso_auditoria_colaborador_idx",
@@ -2532,9 +2552,9 @@
     },
     "desde": {
      "tipo": "timestamptz",
-     "nn": false,
+     "nn": true,
      "pk": false,
-     "default": null,
+     "default": "now()",
      "ref": null
     },
     "id": {
@@ -2584,6 +2604,11 @@
    ],
    "indices": [
     {
+     "nome": "acesso_papeis_colaborador_idx",
+     "colunas": "colaborador_id",
+     "unico": false
+    },
+    {
      "nome": "acesso_papeis_papel_idx",
      "colunas": "papel",
      "unico": false
@@ -2625,7 +2650,7 @@
      "tipo": "timestamptz",
      "nn": true,
      "pk": false,
-     "default": "now()",
+     "default": "now()'",
      "ref": null
     },
     "auth_user_id": {
@@ -2652,7 +2677,7 @@
     "colaborador_id": {
      "tipo": "uuid",
      "nn": false,
-     "pk": true,
+     "pk": false,
      "default": null,
      "ref": null
     },
@@ -2670,11 +2695,18 @@
      "default": null,
      "ref": null
     },
+    "dp_colaborador_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "email": {
      "tipo": "text",
      "nn": true,
      "pk": false,
-     "default": null,
+     "default": "''",
      "ref": null
     },
     "situacao": {
@@ -2686,6 +2718,13 @@
     },
     "time_id": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "user_id": {
+     "tipo": "uuid",
      "nn": false,
      "pk": false,
      "default": null,
@@ -2710,9 +2749,24 @@
    ],
    "indices": [
     {
+     "nome": "acesso_usuario_auth_user_id_uidx",
+     "colunas": "auth_user_id",
+     "unico": true
+    },
+    {
      "nome": "acesso_usuario_chefe_idx",
      "colunas": "chefe_id",
      "unico": false
+    },
+    {
+     "nome": "acesso_usuario_colaborador_uidx",
+     "colunas": "colaborador_id",
+     "unico": true
+    },
+    {
+     "nome": "acesso_usuario_conta_uidx",
+     "colunas": "coalesce(user_id, auth_user_id",
+     "unico": true
     },
     {
      "nome": "acesso_usuario_departamento_idx",
@@ -2720,9 +2774,29 @@
      "unico": false
     },
     {
+     "nome": "acesso_usuario_dp_idx",
+     "colunas": "dp_colaborador_id",
+     "unico": false
+    },
+    {
+     "nome": "acesso_usuario_dp_uidx",
+     "colunas": "dp_colaborador_id",
+     "unico": true
+    },
+    {
      "nome": "acesso_usuario_time_id_idx",
      "colunas": "time_id",
      "unico": false
+    },
+    {
+     "nome": "acesso_usuario_time_idx",
+     "colunas": "time_id",
+     "unico": false
+    },
+    {
+     "nome": "acesso_usuario_user_id_uidx",
+     "colunas": "user_id",
+     "unico": true
     }
    ],
    "fks": [],
@@ -2742,7 +2816,10 @@
     "valido_ate": "string | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "user_id",
+     "dp_colaborador_id"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -9720,6 +9797,13 @@
      "default": "'{}'::jsonb",
      "ref": null
     },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "ocorrido_em": {
      "tipo": "timestamptz",
      "nn": false,
@@ -9760,6 +9844,11 @@
    "policies": [],
    "indices": [
     {
+     "nome": "evento_inbox_motivo_idx",
+     "colunas": "motivo, tipo, recebido_em",
+     "unico": false
+    },
+    {
      "nome": "evento_inbox_tipo_idx",
      "colunas": "tipo, recebido_em",
      "unico": false
@@ -9778,7 +9867,9 @@
     "tipo": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "motivo"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -17573,6 +17664,13 @@
      "default": null,
      "ref": null
     },
+    "chave_regra": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "checklist_modelo": {
      "tipo": "jsonb",
      "nn": true,
@@ -17595,6 +17693,13 @@
      "ref": null
     },
     "condicao": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
+    "condicao_conclusao": {
      "tipo": "jsonb",
      "nn": true,
      "pk": false,
@@ -17643,6 +17748,13 @@
      "default": null,
      "ref": null
     },
+    "para_cada": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "prazo_campo": {
      "tipo": "text",
      "nn": false,
@@ -17652,6 +17764,13 @@
     },
     "prazo_dias_uteis": {
      "tipo": "integer",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "prazo_horas_corridas": {
+     "tipo": "numeric",
      "nn": false,
      "pk": false,
      "default": null,
@@ -17725,6 +17844,11 @@
    ],
    "indices": [
     {
+     "nome": "regras_tarefa_chave_idx",
+     "colunas": "quadro_id, chave_regra",
+     "unico": true
+    },
+    {
      "nome": "regras_tarefa_coluna_id_idx",
      "colunas": "coluna_id",
      "unico": false
@@ -17777,7 +17901,12 @@
     "titulo_modelo": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "chave_regra",
+     "prazo_horas_corridas",
+     "para_cada",
+     "condicao_conclusao"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -23439,6 +23568,75 @@
     "so_na_migration": [],
     "so_no_types": []
    },
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "tarefa_ferias": {
+   "colunas": {
+    "atualizado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "colaborador_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "dp_ferias_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    },
+    "fim": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "inicio": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ocorrido_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "situacao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [
+    {
+     "nome": "tarefa_ferias_colaborador_idx",
+     "colunas": "colaborador_id, inicio, fim",
+     "unico": false
+    }
+   ],
+   "fks": [],
+   "criada_em": "20270110100000_promo_kit_tarefas_0231.sql",
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
