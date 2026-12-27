@@ -42,6 +42,7 @@ import { generateOrderPDF } from "@/lib/pdfGenerator";
 import { LegacyFornecedor } from "@/types/legacyTypes";
 import { useAuth } from "@/features/auth";
 import { quantidadeAComprarNaTela } from "@/lib/solicitacoesHelpers";
+import { avisoDeHomologacao } from "@/pages/qualificacao/homologacao";
 
 const GerarOrdem = () => {
   const { user, tenantId, selectedEmpresaId } = useAuth();
@@ -239,6 +240,26 @@ const GerarOrdem = () => {
     };
   }, [selectedCotacao, fornecedoresData]);
 
+  // RB-020: homologacao do fornecedor da OC. So avisa, nao bloqueia; a leitura e
+  // liberada a quem compra pela policy `fornecedor_homologacao_leitura`.
+  const {
+    data: homologacao,
+    isLoading: homologacaoCarregando,
+    isError: homologacaoErro,
+  } = useQuery({
+    queryKey: ['gerar-ordem-homologacao', fornecedor.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('fornecedor_homologacao')
+        .select('desfecho, provisorio_limite, provisorio_expira_em')
+        .eq('fornecedor_id', fornecedor.id)
+        .maybeSingle();
+      if (error) throw error;
+      return data;
+    },
+    enabled: !!fornecedor.id,
+  });
+
   // O numero da OC e gerado por trigger no insert; so existe depois de gravar.
   const [ordemNumero, setOrdemNumero] = useState<string | null>(null);
   // Mensagem e PDF sao gerados depois do insert; antes disso nao ha numero de OC.
@@ -254,6 +275,15 @@ const GerarOrdem = () => {
   // `valor_total` negativo em `pedidos`. O cenario de QA pede "bloqueio:
   // desconto nao pode superar o subtotal".
   const descontoInvalido = descontoSuperaSubtotal(desconto, subtotal);
+
+  // Falha de leitura nao e "sem homologacao": a tela diz que nao conseguiu conferir.
+  const avisoHomologacao = !fornecedor.id
+    ? null
+    : homologacaoCarregando
+      ? 'Conferindo a homologação do fornecedor...'
+      : homologacaoErro
+        ? 'Não foi possível conferir a homologação do fornecedor. Confira em Qualificação antes de emitir.'
+        : avisoDeHomologacao(homologacao ?? null, total);
 
     useEffect(() => {
       if (!selectedCotacao) return;
@@ -802,6 +832,15 @@ const GerarOrdem = () => {
                     </span>
                     . Emitir outra consumiria o orçamento de novo. Para comprar o saldo de um
                     recebimento parcial, use o pedido complementar na tela de Recebimento.
+                  </div>
+                )}
+                {avisoHomologacao && (
+                  <div
+                    role="status"
+                    data-testid="gerar-ordem-aviso-homologacao"
+                    className="rounded-md border border-warning/40 bg-warning/10 p-3 text-sm text-foreground"
+                  >
+                    {avisoHomologacao}
                   </div>
                 )}
                 {avisoCatalogo && (

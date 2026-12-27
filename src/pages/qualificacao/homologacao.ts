@@ -7,6 +7,9 @@
  * ser aprovado ficam aqui, puras, para a tela e o teste usarem o mesmo codigo.
  */
 
+import { formatDateBR, isPastDay } from '@/lib/dateUtils';
+import { formatCurrency } from '@/lib/utils';
+
 export const ITENS_HOMOLOGACAO = [
   { chave: 'receita', rotulo: 'Receita Federal', ajuda: 'Situacao cadastral do CNPJ e atividade economica' },
   { chave: 'escavador', rotulo: 'Escavador (processos)', ajuda: 'Processos judiciais do fornecedor, ate 3' },
@@ -112,4 +115,24 @@ export function fornecedorLiberado(
   if (provisorioVencido(homologacao, hoje)) return false;
   if (valorCompra === undefined) return true;
   return valorCompra <= (homologacao.provisorio_limite ?? PROVISORIO_LIMITE);
+}
+
+/**
+ * Aviso mostrado na geracao da ordem de compra; nao bloqueia a emissao.
+ * `null` = fornecedor homologado, nada a avisar.
+ */
+export function avisoDeHomologacao(
+  homologacao: { desfecho: string; provisorio_limite?: number | null; provisorio_expira_em?: string | null } | null,
+  valorCompra: number,
+): string | null {
+  if (!homologacao) return 'Fornecedor sem homologação registrada.';
+  if (homologacao.desfecho === 'homologado') return null;
+  if (homologacao.desfecho !== 'provisorio') return 'Fornecedor reprovado na homologação (não homologado).';
+  const { provisorio_expira_em: expira } = homologacao;
+  if (!expira) return 'Homologação provisória do fornecedor vencida.';
+  // O dia do vencimento ainda vale, no fuso de quem compra.
+  if (isPastDay(expira)) return `Homologação provisória do fornecedor vencida em ${formatDateBR(expira)}.`;
+  const limite = homologacao.provisorio_limite ?? PROVISORIO_LIMITE;
+  const excesso = valorCompra > limite ? ' O total desta ordem passa do limite.' : '';
+  return `Fornecedor com homologação provisória, válida até ${formatDateBR(expira)} e limitada a ${formatCurrency(limite)}.${excesso}`;
 }
