@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 
@@ -9,7 +9,11 @@ const cenario = vi.hoisted(() => ({
   invoke: vi.fn(),
   signIn: vi.fn(),
   signOut: vi.fn(),
+  sucesso: vi.fn(),
+  falha: vi.fn(),
 }));
+
+vi.mock("@/lib/feedbackToast", () => ({ toast: { success: cenario.sucesso, error: cenario.falha } }));
 
 vi.mock("@/features/auth", () => ({
   useAuth: () => ({
@@ -29,6 +33,14 @@ import PortalEntrar from "../PortalEntrar";
 import PortalShell from "../PortalShell";
 import PortalConvites from "../PortalConvites";
 import PortalConvite from "../PortalConvite";
+
+// O Checkbox do Radix mede o controle com ResizeObserver; o jsdom do repo nao traz a API.
+class ResizeObserverStub {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+globalThis.ResizeObserver ??= ResizeObserverStub as unknown as typeof ResizeObserver;
 
 const FORNECEDOR = { id: "f1", email: "vendas@forn.com", role: "supplier" };
 
@@ -70,6 +82,8 @@ beforeEach(() => {
   cenario.invoke.mockReset();
   cenario.signIn.mockReset();
   cenario.signOut.mockReset();
+  cenario.sucesso.mockReset();
+  cenario.falha.mockReset();
 });
 afterEach(cleanup);
 
@@ -234,5 +248,191 @@ describe("/portal", () => {
     cenario.rpc.mockResolvedValue({ data: null, error: null });
     abrir("/portal/convites/x");
     await waitFor(() => expect(screen.getByText(/Convite não encontrado/)).toBeTruthy());
+  });
+});
+
+const ABERTO = {
+  id: "c1",
+  status: "viewed",
+  convidado_em: "2027-01-05T10:00:00Z",
+  empresa: "Promo Brindes",
+  fornecedor: "ACME",
+  evento: {
+    numero: "SRC-000001",
+    titulo: "Canetas",
+    descricao: null,
+    tipo: "rfq",
+    status: "published",
+    moeda: "BRL",
+    inicia_em: null,
+    encerra_em: "2999-02-01T10:00:00Z",
+  },
+  lotes: [
+    { id: "l1", ordem: 1, codigo: null, nome: "Caneta azul", descricao: null, quantidade: 100, unidade: "UN", especificacoes: null },
+    { id: "l2", ordem: 2, codigo: null, nome: "Estojo", descricao: null, quantidade: 3, unidade: "UN", especificacoes: null },
+  ],
+  perguntas: [
+    { id: "q1", ordem: 1, tipo: "text", pergunta: "Como embala?", ajuda: null, obrigatoria: true, opcoes: null },
+    { id: "q2", ordem: 2, tipo: "number", pergunta: "Capacidade mensal?", ajuda: null, obrigatoria: false, opcoes: null },
+    { id: "q3", ordem: 3, tipo: "single_choice", pergunta: "Tem estoque?", ajuda: null, obrigatoria: true, opcoes: ["sim", "nao"] },
+    { id: "q4", ordem: 4, tipo: "multi_choice", pergunta: "Cores?", ajuda: null, obrigatoria: false, opcoes: ["azul", "preto"] },
+    { id: "q5", ordem: 5, tipo: "file", pergunta: "Catálogo", ajuda: null, obrigatoria: true, opcoes: null },
+  ],
+  proposta: null,
+};
+
+/** `portal_convite` devolve o convite; depois de gravar, devolve `depois`. */
+function simularPortal(antes: unknown, depois: unknown, resposta: { data: unknown; error: unknown }) {
+  let atual = antes;
+  cenario.rpc.mockImplementation(async (fn: string) => {
+    if (fn === "portal_convite") return { data: atual, error: null };
+    if (!resposta.error) atual = depois;
+    return resposta;
+  });
+}
+
+const chamadas = (fn: string) => cenario.rpc.mock.calls.filter((c) => c[0] === fn);
+const digitar = (alvo: HTMLElement, value: string) => fireEvent.change(alvo, { target: { value } });
+const revisar = () => fireEvent.click(screen.getByRole("button", { name: /revisar e enviar/i }));
+
+function preencherProposta() {
+  const caneta = within(screen.getByRole("group", { name: /Caneta azul/ }));
+  digitar(caneta.getByLabelText("Preço unitário"), "2,50");
+  digitar(caneta.getByLabelText(/Prazo de entrega/), "10");
+  digitar(caneta.getByLabelText(/Validade/), "30");
+  const estojo = within(screen.getByRole("group", { name: /Estojo/ }));
+  digitar(estojo.getByLabelText("Preço unitário"), "1.200,00");
+  digitar(estojo.getByLabelText(/Prazo de entrega/), "15");
+}
+
+describe("/portal/convites/:id — resposta do fornecedor", () => {
+  beforeEach(() => {
+    cenario.user = FORNECEDOR;
+  });
+
+  it("aponta o que falta e não envia", async () => {
+    simularPortal(ABERTO, ABERTO, { data: null, error: null });
+    abrir("/portal/convites/c1");
+    await screen.findByRole("group", { name: /Caneta azul/ });
+    revisar();
+    expect(screen.getByRole("alert").textContent).toContain('preço unitário de "Caneta azul"');
+    preencherProposta();
+    revisar();
+    expect(screen.getByRole("alert").textContent).toContain("Como embala?");
+    digitar(screen.getByLabelText(/Como embala/), "Em caixa");
+    fireEvent.click(screen.getByLabelText("sim"));
+    digitar(screen.getByLabelText(/Capacidade mensal/), "muitas");
+    revisar();
+    expect(screen.getByRole("alert").textContent).toContain("Informe um número");
+    digitar(screen.getByLabelText(/Capacidade mensal/), "");
+    revisar();
+    expect(screen.getByRole("alert").textContent).toContain("Marque a confirmação");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(chamadas("portal_enviar_proposta")).toHaveLength(0);
+  });
+
+  it("confirma, envia preço, prazo, validade e respostas, e mostra a proposta gravada", async () => {
+    const enviado = {
+      ...ABERTO,
+      status: "submitted",
+      proposta: {
+        enviada_em: "2027-01-06T10:00:00Z",
+        total: 3850,
+        itens: [
+          { lot_id: "l1", preco_unitario: 2.5, preco_total: 250, prazo_dias: 10, validade_dias: 30, marca: null, modelo: null },
+        ],
+      },
+    };
+    simularPortal(ABERTO, enviado, { data: { total: 3850 }, error: null });
+    abrir("/portal/convites/c1");
+    await screen.findByRole("group", { name: /Caneta azul/ });
+    preencherProposta();
+    expect(screen.getByText(/não recebe arquivos/)).toBeTruthy();
+    digitar(screen.getByLabelText(/Como embala/), "Em caixa");
+    digitar(screen.getByLabelText(/Capacidade mensal/), "5.000");
+    fireEvent.click(screen.getByLabelText("sim"));
+    fireEvent.click(screen.getByLabelText("preto"));
+    digitar(screen.getByLabelText(/Observações/), "Frete incluso");
+    fireEvent.click(screen.getByLabelText(/Confirmo que os valores/));
+    revisar();
+
+    const dialogo = within(screen.getByRole("dialog"));
+    expect(dialogo.getByText(/Total de R\$\s3\.850,00/)).toBeTruthy();
+    expect(chamadas("portal_enviar_proposta")).toHaveLength(0);
+    fireEvent.click(dialogo.getByRole("button", { name: /confirmar envio/i }));
+
+    expect(await screen.findByText(/Registrada em/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /revisar e enviar/i })).toBeNull();
+    expect(chamadas("portal_enviar_proposta")).toEqual([
+      [
+        "portal_enviar_proposta",
+        {
+          p_invitation_id: "c1",
+          p_itens: [
+            { lot_id: "l1", preco_unitario: 2.5, prazo_dias: 10, validade_dias: 30 },
+            { lot_id: "l2", preco_unitario: 1200, prazo_dias: 15, validade_dias: null },
+          ],
+          p_respostas: { q1: "Em caixa", q2: 5000, q3: "sim", q4: ["preto"] },
+          p_observacoes: "Frete incluso",
+          p_termos: true,
+        },
+      ],
+    ]);
+    expect(cenario.sucesso).toHaveBeenCalledWith("Proposta enviada ao comprador.");
+  });
+
+  it("processo sem lotes: valor total único; recusa da função aparece e o digitado fica", async () => {
+    const semLotes = { ...ABERTO, lotes: [], perguntas: [] };
+    simularPortal(semLotes, semLotes, {
+      data: null,
+      error: { code: "P0001", message: "O prazo para enviar proposta neste processo encerrou." },
+    });
+    abrir("/portal/convites/c1");
+    digitar(await screen.findByLabelText("Valor total da proposta"), "1234,56");
+    fireEvent.click(screen.getByLabelText(/Confirmo que os valores/));
+    revisar();
+    fireEvent.click(screen.getByRole("button", { name: /confirmar envio/i }));
+
+    await waitFor(() =>
+      expect(cenario.falha).toHaveBeenCalledWith("O prazo para enviar proposta neste processo encerrou."),
+    );
+    expect(chamadas("portal_enviar_proposta")[0][1]).toMatchObject({ p_itens: [{ preco_unitario: 1234.56 }] });
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect((screen.getByLabelText("Valor total da proposta") as HTMLInputElement).value).toBe("1234,56");
+    expect(cenario.sucesso).not.toHaveBeenCalled();
+  });
+
+  it("erro que não é recusa da função não é mostrado cru", async () => {
+    const semLotes = { ...ABERTO, lotes: [], perguntas: [] };
+    simularPortal(semLotes, semLotes, { data: null, error: { code: "42501", message: "permission denied for x" } });
+    abrir("/portal/convites/c1");
+    digitar(await screen.findByLabelText("Valor total da proposta"), "10");
+    fireEvent.click(screen.getByLabelText(/Confirmo que os valores/));
+    revisar();
+    fireEvent.click(screen.getByRole("button", { name: /confirmar envio/i }));
+    await waitFor(() => expect(cenario.falha).toHaveBeenCalled());
+    expect(cenario.falha.mock.calls[0][0]).not.toContain("permission");
+  });
+
+  it("recusa o convite com motivo, depois de confirmar", async () => {
+    simularPortal(ABERTO, { ...ABERTO, status: "declined" }, { data: { status: "declined" }, error: null });
+    abrir("/portal/convites/c1");
+    fireEvent.click(await screen.findByRole("button", { name: /recusar convite/i }));
+    expect(chamadas("portal_recusar")).toHaveLength(0);
+    digitar(screen.getByLabelText(/Motivo/), "Sem estoque");
+    fireEvent.click(screen.getByRole("button", { name: /confirmar recusa/i }));
+    expect(await screen.findByText(/Você recusou este convite/)).toBeTruthy();
+    expect(chamadas("portal_recusar")).toEqual([["portal_recusar", { p_invitation_id: "c1", p_motivo: "Sem estoque" }]]);
+    expect(screen.queryByRole("button", { name: /revisar e enviar/i })).toBeNull();
+  });
+
+  it("prazo vencido: sem formulário", async () => {
+    cenario.rpc.mockResolvedValue({
+      data: { ...ABERTO, evento: { ...ABERTO.evento, encerra_em: "2000-01-01T10:00:00Z" } },
+      error: null,
+    });
+    abrir("/portal/convites/c1");
+    expect(await screen.findByText(/não está mais recebendo propostas/)).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /revisar e enviar/i })).toBeNull();
   });
 });

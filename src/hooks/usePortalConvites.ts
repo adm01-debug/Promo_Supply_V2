@@ -1,5 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { toast } from "@/lib/feedbackToast";
 
 /** Retorno de `portal_convites()` (migration 20270111140000). */
 export interface PortalConviteResumo {
@@ -77,7 +78,7 @@ type RpcDoPortal = (
  */
 async function chamar<T>(fn: string, args?: Record<string, unknown>): Promise<T> {
   const { data, error } = await (supabase.rpc as unknown as RpcDoPortal)(fn, args);
-  if (error) throw new Error(error.message);
+  if (error) throw Object.assign(new Error(error.message), { code: error.code });
   return data as T;
 }
 
@@ -93,3 +94,62 @@ export const usePortalConvite = (id: string | undefined) =>
     queryFn: () => chamar<PortalConviteDetalhe | null>("portal_convite", { p_invitation_id: id }),
     enabled: !!id,
   });
+
+/** `lot_id` fica de fora no processo sem lotes (lote único: `preco_unitario` é o total). */
+export interface ItemDaProposta {
+  lot_id?: string;
+  preco_unitario: number;
+  prazo_dias?: number;
+  validade_dias?: number | null;
+}
+
+export interface EnvioDaProposta {
+  itens: ItemDaProposta[];
+  /** `{ id da pergunta: valor }`. */
+  respostas: Record<string, string | number | string[]>;
+  observacoes: string;
+}
+
+/** A recusa da função (P0001) já é uma frase para o fornecedor; o resto não é mostrado cru. */
+const mensagemDoPortal = (e: Error & { code?: string }) =>
+  e.code === "P0001" ? e.message : "Não foi possível concluir. Verifique a conexão e tente de novo.";
+
+/** Envio e recusa: nos dois casos o convite é relido, inclusive quando a função recusa. */
+function useAcaoNoConvite<V>(id: string, acao: (v: V) => Promise<unknown>, sucesso: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: acao,
+    onSuccess: () => {
+      toast.success(sucesso);
+    },
+    onError: (e: Error) => {
+      toast.error(mensagemDoPortal(e));
+    },
+    onSettled: () =>
+      Promise.all([
+        queryClient.invalidateQueries({ queryKey: ["portal-convite", id] }),
+        queryClient.invalidateQueries({ queryKey: ["portal-convites"] }),
+      ]),
+  });
+}
+
+export const useEnviarProposta = (id: string) =>
+  useAcaoNoConvite(
+    id,
+    (envio: EnvioDaProposta) =>
+      chamar("portal_enviar_proposta", {
+        p_invitation_id: id,
+        p_itens: envio.itens,
+        p_respostas: envio.respostas,
+        p_observacoes: envio.observacoes.trim() || null,
+        p_termos: true,
+      }),
+    "Proposta enviada ao comprador.",
+  );
+
+export const useRecusarConvite = (id: string) =>
+  useAcaoNoConvite(
+    id,
+    (motivo: string) => chamar("portal_recusar", { p_invitation_id: id, p_motivo: motivo.trim() || null }),
+    "Convite recusado.",
+  );

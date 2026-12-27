@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { usePortalConvite } from "@/hooks/usePortalConvites";
 import { formatDateTime } from "@/lib/utils";
+import { FormularioProposta } from "./FormularioProposta";
 import { prazoEncerrado, SITUACAO_PROCESSO, TIPO_PROCESSO } from "./rotulos";
 
 /** `especificacoes` é jsonb livre: hoje texto, podendo ser um objeto de campos. */
@@ -38,7 +39,8 @@ const PortalConvite = () => {
       </div>
     );
   }
-  if (isError) {
+  // Releitura que falha em segundo plano nao derruba a tela: o formulario perderia o que foi digitado.
+  if (isError && convite === undefined) {
     return (
       <Card className="p-6 text-center space-y-3">
         <p>Não foi possível carregar o convite.</p>
@@ -58,6 +60,10 @@ const PortalConvite = () => {
   const { evento, lotes, perguntas, proposta } = convite;
   const moeda = new Intl.NumberFormat("pt-BR", { style: "currency", currency: evento.moeda });
   const nomeDoLote = new Map(lotes.map((l) => [l.id, l.nome]));
+  const aberto =
+    (evento.status === "published" || evento.status === "in_progress") && !prazoEncerrado(evento.encerra_em);
+  // So orienta a tela: quem decide se aceita e' `portal_enviar_proposta`.
+  const podeResponder = !proposta && aberto && convite.status !== "declined" && convite.status !== "expired";
 
   return (
     <div className="space-y-4">
@@ -100,53 +106,63 @@ const PortalConvite = () => {
         )}
       </Card>
 
-      {perguntas.length > 0 && (
-        <Card className="p-4 space-y-3">
-          <h2 className="font-semibold">Perguntas do comprador</h2>
-          <ol className="list-decimal pl-5 space-y-2">
-            {perguntas.map((p) => (
-              <li key={p.id}>
-                <p className="text-sm">
-                  {p.pergunta}
-                  {p.obrigatoria && <span className="text-muted-foreground"> (obrigatória)</span>}
-                </p>
-                {p.ajuda && <p className="text-sm text-muted-foreground">{p.ajuda}</p>}
-                {Array.isArray(p.opcoes) && p.opcoes.length > 0 && (
-                  <p className="text-sm text-muted-foreground">Opções: {p.opcoes.map(String).join(", ")}</p>
-                )}
-              </li>
-            ))}
-          </ol>
-        </Card>
-      )}
+      {podeResponder ? (
+        <FormularioProposta key={convite.id} convite={convite} />
+      ) : (
+        <>
+          {perguntas.length > 0 && (
+            <Card className="p-4 space-y-3">
+              <h2 className="font-semibold">Perguntas do comprador</h2>
+              <ol className="list-decimal pl-5 space-y-2">
+                {perguntas.map((p) => (
+                  <li key={p.id}>
+                    <p className="text-sm">
+                      {p.pergunta}
+                      {p.obrigatoria && <span className="text-muted-foreground"> (obrigatória)</span>}
+                    </p>
+                    {p.ajuda && <p className="text-sm text-muted-foreground">{p.ajuda}</p>}
+                    {Array.isArray(p.opcoes) && p.opcoes.length > 0 && (
+                      <p className="text-sm text-muted-foreground">Opções: {p.opcoes.map(String).join(", ")}</p>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </Card>
+          )}
 
-      <Card className="p-4 space-y-3">
-        <h2 className="font-semibold">Sua proposta</h2>
-        {!proposta ? (
-          <p className="text-sm text-muted-foreground">
-            O envio da proposta pelo portal ainda não está disponível. Envie a sua proposta ao comprador que
-            fez o convite.
-          </p>
-        ) : (
-          <>
-            <p className="text-sm">
-              Registrada em {formatDateTime(proposta.enviada_em)}
-              {proposta.total != null && ` · total ${moeda.format(proposta.total)}`}
-            </p>
-            <ul className="space-y-2">
-              {proposta.itens.map((item) => (
-                <li key={item.lot_id} className="text-sm">
-                  <span className="font-medium">{nomeDoLote.get(item.lot_id) ?? "Item"}</span>:{" "}
-                  {moeda.format(item.preco_unitario)} por unidade, total {moeda.format(item.preco_total)}
-                  {item.prazo_dias != null && `, prazo ${item.prazo_dias} dias`}
-                  {item.validade_dias != null && `, validade ${item.validade_dias} dias`}
-                  {(item.marca || item.modelo) && `, ${[item.marca, item.modelo].filter(Boolean).join(" ")}`}
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
-      </Card>
+          <Card className="p-4 space-y-3">
+            <h2 className="font-semibold">Sua proposta</h2>
+            {!proposta ? (
+              <p className="text-sm text-muted-foreground">
+                {convite.status === "declined"
+                  ? "Você recusou este convite. Se mudou de ideia, fale com o comprador."
+                  : "Este processo não está mais recebendo propostas."}
+              </p>
+            ) : (
+              <>
+                <p className="text-sm">
+                  Registrada em {formatDateTime(proposta.enviada_em)}
+                  {proposta.total != null && ` · total ${moeda.format(proposta.total)}`}
+                </p>
+                <ul className="space-y-2">
+                  {proposta.itens.map((item) => (
+                    <li key={item.lot_id} className="text-sm">
+                      <span className="font-medium">{nomeDoLote.get(item.lot_id) ?? "Item"}</span>:{" "}
+                      {moeda.format(item.preco_unitario)} por unidade, total {moeda.format(item.preco_total)}
+                      {item.prazo_dias != null && `, prazo ${item.prazo_dias} dias`}
+                      {item.validade_dias != null && `, validade ${item.validade_dias} dias`}
+                      {(item.marca || item.modelo) && `, ${[item.marca, item.modelo].filter(Boolean).join(" ")}`}
+                    </li>
+                  ))}
+                </ul>
+                <p className="text-sm text-muted-foreground">
+                  Para corrigir algo, fale com o comprador que fez o convite.
+                </p>
+              </>
+            )}
+          </Card>
+        </>
+      )}
     </div>
   );
 };

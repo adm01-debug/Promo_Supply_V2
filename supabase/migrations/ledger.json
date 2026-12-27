@@ -2350,6 +2350,10 @@
     {
       "arquivo": "20270111140000_portal_fornecedor_leitura.sql",
       "sha256": "5749820456c813ceda962b4985be9b1bb73fb532c4d71dca20b852e2fe48e1c5"
+    },
+    {
+      "arquivo": "20270111150000_portal_fornecedor_proposta.sql",
+      "sha256": "0104a51422fe3c84f1bf6f76ad4e25f0f41c8961ed53fcd5c4dfbfce9204fb88"
     }
   ]
 }

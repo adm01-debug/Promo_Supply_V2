@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Prova SQL das migrations do portal do fornecedor (20270111120000 isolamento e 20270111140000
-# leitura) num Postgres DESCARTAVEL: aplica como `postgres` NAO superusuario (como o GitHub App do
+# Prova SQL das migrations do portal do fornecedor (20270111120000 isolamento, 20270111140000
+# leitura e 20270111150000 proposta) num Postgres DESCARTAVEL: aplica como `postgres` NAO superusuario (como o GitHub App do
 # Supabase), duas vezes, roda os testes, confirma que o bloco DO e a consulta do rls-audit REPROVAM
 # quando a regra e violada.
 set -euo pipefail
@@ -8,6 +8,7 @@ AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAIZ="$(cd "$AQUI/../../.." && pwd)"
 MIG="$RAIZ/supabase/migrations/20270111120000_portal_fornecedor_isolamento.sql"
 MIG_LEITURA="$RAIZ/supabase/migrations/20270111140000_portal_fornecedor_leitura.sql"
+MIG_PROPOSTA="$RAIZ/supabase/migrations/20270111150000_portal_fornecedor_proposta.sql"
 if [ -z "${PGBIN:-}" ]; then
   for d in $(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -rV); do
     [ -x "$d/initdb" ] && { PGBIN="$d"; break; }
@@ -20,7 +21,7 @@ trap '"$PGBIN/pg_ctl" -D "$TMP/dados" -m immediate stop >/dev/null 2>&1 || true;
 "$PGBIN/pg_ctl" -D "$TMP/dados" -o "-c listen_addresses='' -c unix_socket_directories='$TMP'" -w -l "$TMP/log" start >/dev/null
 psql_() { "$PGBIN/psql" -h "$TMP" -d postgres -v ON_ERROR_STOP=1 -q "$@"; }
 # Uma transacao por arquivo, como no apply do merge.
-aplicar() { psql_ -U postgres -1 -f "$MIG" && psql_ -U postgres -1 -f "$MIG_LEITURA"; }
+aplicar() { psql_ -U postgres -1 -f "$MIG" && psql_ -U postgres -1 -f "$MIG_LEITURA" && psql_ -U postgres -1 -f "$MIG_PROPOSTA"; }
 # A MESMA consulta que o CI roda contra producao (scripts/rls-audit.ts); devolve so o no `supplier`.
 AUDITORIA="$(awk '/^export const SQL_AUDITORIA = `$/{f=1;next} f && /^\)`;$/{print ")"; exit} f' "$RAIZ/scripts/rls-audit.ts")"
 auditar() { psql_ -U postgres -tA -c "SELECT ($AUDITORIA)::jsonb -> 'supplier'"; }
@@ -38,6 +39,7 @@ aplicar
 echo "--- testes"
 psql_ -U supabase_admin -f "$AQUI/portal_isolamento.test.sql"
 psql_ -U supabase_admin -f "$AQUI/portal_leitura.test.sql"
+psql_ -U supabase_admin -f "$AQUI/portal_proposta.test.sql"
 exigir "rls-audit depois do apply sem achado" '{"funcoes": [], "relacoes": []}' "$(auditar)"
 
 reprova() { # <descricao> <grant> <revoke> <trecho do erro da migration> <trecho da auditoria>
