@@ -2346,6 +2346,10 @@
     {
       "arquivo": "20270110120000_evento_entra_carimbado.sql",
       "sha256": "18b009a6fc3aa8ec75149b5272bb153aca808cc5060ce9acd6bf7dc84d0a9c77"
+    },
+    {
+      "arquivo": "20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
+      "sha256": "b4c13c1663658681c6308b6a123db6b49875a159613e14c4c4d943c759276507"
     }
   ]
 }
