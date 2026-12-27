@@ -183,7 +183,8 @@ describe("abas de cadastro avisam que nada ali é executado", () => {
   it("a aba de templates diz que os modelos não são executados", () => {
     montar();
     expect(screen.getByText("Estes modelos ainda não são executados")).toBeTruthy();
-    expect(screen.getByText(/faixa de alçada do valor/)).toBeTruthy();
+    expect(screen.getByText(/aprovadores da faixa do valor/)).toBeTruthy();
+    expect(screen.getByText(/Sem fluxo aberto, admin ou coordenador decide/)).toBeTruthy();
   });
 
   it("a aba de SoD diz que as regras não são cobradas", () => {
@@ -191,5 +192,6 @@ describe("abas de cadastro avisam que nada ali é executado", () => {
     fireEvent.mouseDown(screen.getByRole("tab", { name: /Regras de SoD/i }));
     expect(screen.getByText("Estas regras não são cobradas pelo sistema")).toBeTruthy();
     expect(screen.getByText(/quem criou a solicitação não pode aprová-la/)).toBeTruthy();
+    expect(screen.getByText(/esse bloqueio não existe/)).toBeTruthy();
   });
 });

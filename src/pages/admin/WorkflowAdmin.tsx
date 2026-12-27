@@ -454,8 +454,9 @@ const WorkflowAdmin = () => {
             <AlertTitle>Estes modelos ainda não são executados</AlertTitle>
             <AlertDescription>
               Nenhuma solicitação, cotação ou pedido inicia um destes fluxos: cadastrar ou ativar um modelo aqui
-              não muda quem aprova. A aprovação que vale é a da tela Aprovações, montada com o gestor do centro de
-              custo e os aprovadores da faixa de alçada do valor.
+              não muda quem aprova. O que vale: abaixo do piso de alçada a solicitação é aprovada automaticamente;
+              acima dele, o fluxo leva o gestor do centro de custo e os aprovadores da faixa do valor, e é decidido
+              na tela Aprovações. Sem fluxo aberto, admin ou coordenador decide em Solicitações ou no Kanban.
             </AlertDescription>
           </Alert>
           <Card>
@@ -511,7 +512,8 @@ const WorkflowAdmin = () => {
             <AlertTitle>Estas regras não são cobradas pelo sistema</AlertTitle>
             <AlertDescription>
               A matriz abaixo é só um registro: nenhuma aprovação a consulta, mesmo com a regra marcada como Ativa.
-              O bloqueio que vale hoje é outro: quem criou a solicitação não pode aprová-la.
+              Na tela Aprovações, quem criou a solicitação não pode aprová-la. Sem fluxo aberto, na decisão feita
+              em Solicitações ou no Kanban, esse bloqueio não existe.
             </AlertDescription>
           </Alert>
           <Card>
