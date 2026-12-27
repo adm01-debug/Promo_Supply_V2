@@ -60,7 +60,7 @@ describe('podeDispararFollowUp', () => {
 describe('mensagemFollowUpManual', () => {
   it('usa marcador de numero delimitado', () => {
     expect(mensagemFollowUpManual('COT-12', 'Caneca')).toBe(
-      'Follow-up manual: cobramos retorno do fornecedor sobre a cotacao #COT-12 do item "Caneca".',
+      'Follow-up manual: a cotacao #COT-12 do item "Caneca" segue sem resposta. Entre em contato com o fornecedor.',
     );
   });
 

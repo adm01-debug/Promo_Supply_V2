@@ -16,7 +16,7 @@ Deno.test("janela de dedupe de 24h", () => {
 Deno.test("mensagem manual delimita o numero", () => {
   assertEquals(
     mensagemFollowUpManual("COT-3", "Caneca"),
-    'Follow-up manual: cobramos retorno do fornecedor sobre a cotacao #COT-3 do item "Caneca".',
+    'Follow-up manual: a cotacao #COT-3 do item "Caneca" segue sem resposta. Entre em contato com o fornecedor.',
   );
-  assertEquals(mensagemFollowUpManual("COT-3", "   "), 'Follow-up manual: cobramos retorno do fornecedor sobre a cotacao #COT-3 do item "item".');
+  assertEquals(mensagemFollowUpManual("COT-3", "   "), 'Follow-up manual: a cotacao #COT-3 do item "item" segue sem resposta. Entre em contato com o fornecedor.');
 });

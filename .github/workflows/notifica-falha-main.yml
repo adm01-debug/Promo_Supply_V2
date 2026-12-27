@@ -54,6 +54,12 @@ defaults:
 
 permissions: {}
 
+# Na fila fica so o ultimo aviso de cada fluxo; o que ja esta rodando termina. Conclusao que nao
+# gera aviso nem fecha issue (ex.: cancelled) usa grupo proprio, para nao tomar o lugar de uma falha.
+concurrency:
+  group: notifica-falha-${{ contains(fromJSON('["success","failure","startup_failure","timed_out"]'), github.event.workflow_run.conclusion) && github.event.workflow_run.name || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   notificar:
     name: Notificar falha

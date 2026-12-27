@@ -317,7 +317,7 @@ BEGIN
 
   -- 10) TRIAGEM TOTAL posterior na mesma OC fecha o alerta aberto e libera o saldo.
   v_r := public.registrar_triagem_ok(
-    gen_random_uuid(), 'estoki', now(),
+    gen_random_uuid(), 'estoki', now() + interval '1 hour',
     jsonb_build_object('supply_pedido_compra_id', v_p2::text, 'champions_item_id', v_item),
     jsonb_build_object('resultado', 'aprovado', 'liberacao', 'total',
                        'quantidade_aprovada', 100, 'quantidade_recebida', 100));
@@ -376,7 +376,7 @@ BEGIN
   -- resolucao: uma triagem total consistente depois (sem reprovada, cobrindo o
   -- total) libera o saldo e fecha o alerta triagem_total_inconsistente.
   v_r := public.registrar_triagem_ok(
-    gen_random_uuid(), 'estoki', now(),
+    gen_random_uuid(), 'estoki', now() + interval '1 hour',
     jsonb_build_object('supply_pedido_compra_id', v_p7::text, 'champions_item_id', v_item),
     jsonb_build_object('resultado', 'aprovado', 'liberacao', 'total',
                        'quantidade_aprovada', 100, 'quantidade_recebida', 100, 'quantidade_reprovada', 0));
