@@ -1,6 +1,7 @@
 # 05. Edge Functions (Supabase / Deno)
 
-**32 funções** em `supabase/functions/*`. Padrão comum: CORS via `_shared/security.ts` · Auth JWT via `getAuthUser` · Tenant via `getTenantId` (sem header legado `x-tenant-id`) · Validação Zod via `_shared/validation.ts` + `_shared/contracts.ts` · Log em `telemetry_logs` via `EdgeLogger` · Rate-limit por RPC `check_rate_limit` · Idempotência via tabela `webhook_events`.
+**52 pastas de função** em `supabase/functions/` (medido no HEAD de 26/12/2026; a lista viva é
+`inventario/estado/edges.json`, regerado pelo workflow semanal — não fixe o número aqui). Padrão comum: CORS via `_shared/security.ts` · Auth JWT via `getAuthUser` · Tenant via `getTenantId` (sem header legado `x-tenant-id`) · Validação Zod via `_shared/validation.ts` + `_shared/contracts.ts` · Log em `telemetry_logs` via `EdgeLogger` · Rate-limit por RPC `check_rate_limit` · Idempotência via tabela `webhook_events`.
 
 ## Utilitários compartilhados (`_shared/*`)
 
@@ -12,7 +13,7 @@
 | `logger.ts` | Logger JSON estruturado + persistência | `EdgeLogger(fn, requestId?)` — `.info/.warn/.error/.debug`; redige `password/token/secret/key/auth/cvv` |
 | `rate_limit.ts` | Rate limit via Postgres | `checkRateLimit({identifier, endpoint, maxRequests, windowSeconds})` (RPC `check_rate_limit`, fail-open); `rateLimitedResponse(retryAfter)` |
 | `idempotency.ts` | Webhooks idempotentes | `getIdempotentResponse(source, key)`, `recordIdempotentResponse(...)`, `deriveIdempotencyKey(req, body)` (header ou SHA-256) |
-| `ai_gateway.ts` | Chamada Lovable AI unificada | `callAIGateway({apiKey, body, timeoutMs?, retries?})` — circuit breaker `ai-gateway` (5 falhas / 30s), retry em 5xx/429/timeout; `AIGatewayCircuitOpenError` |
+| `ai_gateway.ts` | Chamada DeepSeek unificada | `callAIGateway({apiKey, body, timeoutMs?, retries?})` — circuit breaker `ai-gateway` (5 falhas / 30s), retry em 5xx/429/timeout; `AIGatewayCircuitOpenError` |
 | `circuit_breaker.ts` | Circuit breaker em memória | `getBreaker(name, {failureThreshold, cooldownMs})` |
 | `retry.ts` | Retry com backoff exp. + jitter | `retry(fn, {retries, baseDelayMs, maxDelayMs, shouldRetry?})` |
 | `http.ts` | fetch com timeout | `fetchWithTimeout(url, {timeoutMs, ...init})` |
@@ -21,16 +22,18 @@
 | `simulation-engine.ts` | Runner de cenários | `SimulationEngine(url, key)`, `.runScenario`, `.getSummary` |
 | `integrity_test.ts` | Suite anti-regressão | `runIntegrityTests(baseUrl, anonKey)` |
 
-## Funções (32)
+## Funções
 
-### IA (Lovable AI Gateway)
+Contagem e lista vigentes: ver `inventario/` (gerado por E076). O número antigo (32) estava defasado.
+
+### IA (DeepSeek via `_shared/ai_gateway.ts`)
 
 | Função | Modelo | Auth | Contrato | Efeito |
 |---|---|---|---|---|
-| `ai-demand-prediction` | gemini-2.0-flash | JWT · 15 req/min | `DemandPredictionContract` (`contracts.ts:67`) | Previsão de demanda a partir de histórico |
-| `ai-negotiation` | gemini-3-flash-preview | JWT · 20 req/min | `NegotiationContract` (`:5`) | Estratégia de negociação (function calling) |
-| `ai-supplier-risk` | gemini-2.5-flash | JWT · 20 req/min | ⚠️ sem Zod (parsing manual em `index.ts:51`) | Score de risco (financeiro/entregas/compliance/ESG) |
-| `ai-supplier-suggestion` | gemini-2.0-flash | JWT · 20 req/min | `SupplierSuggestionContract` (`:73`) | Sugere fornecedores |
+| `ai-demand-prediction` | `deepseek-flash` (`index.ts:98`) | JWT · 15 req/min | `DemandPredictionContract` (`contracts.ts:67`) | Previsão de demanda a partir de histórico |
+| `ai-negotiation` | `deepseek-flash` (`MODELO_AI_GATEWAY`) | JWT · 20 req/min | `NegotiationContract` (`:5`) | Estratégia de negociação (function calling) |
+| `ai-supplier-risk` | `deepseek-flash` (`index.ts:102`) | JWT · 20 req/min | ⚠️ sem Zod (parsing manual em `index.ts:51`) | Score de risco (financeiro/entregas/compliance/ESG) |
+| `ai-supplier-suggestion` | `deepseek-flash` (`index.ts:98`) | JWT · 20 req/min | `SupplierSuggestionContract` (`:73`) | Sugere fornecedores |
 
 ### Workflow, fiscal, ERP, punchout
 

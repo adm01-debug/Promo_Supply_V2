@@ -84,6 +84,7 @@ vi.mock('@/components/ui/tabs', () => ({
 
 const contrato: Contract = {
   id: 'c1',
+  tenant_id: 't1',
   contract_number: 'CT-2026-001',
   title: 'Contrato de fornecimento',
   description: null,
@@ -127,7 +128,7 @@ describe('ContractDetailsModal - abas Itens e Docs (etapa 292)', () => {
   it('lista os itens do contrato e as ordens de compra vinculadas', async () => {
     await montar();
     expect(screen.getByText('Camiseta Polo')).toBeInTheDocument();
-    expect(screen.getByText(/ordem de compra vinculada a este contrato/)).toBeInTheDocument();
+    expect(await screen.findByText(/ordem de compra vinculada a este contrato/)).toBeInTheDocument();
   });
 
   it('lista os documentos e expoe o input de anexo', async () => {

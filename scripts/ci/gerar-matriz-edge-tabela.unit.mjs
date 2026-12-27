@@ -122,14 +122,19 @@ test("matriz e deterministica e independe da ordem de criacao dos arquivos", () 
     for (const funcao of ["zeta", "alfa"]) {
       mkdirSync(path.join(dir, funcao, "sub"), { recursive: true });
       writeFileSync(path.join(dir, funcao, "sub", "b.ts"), "sb.from('z_tabela'); sb.from('a_tabela')");
+      writeFileSync(path.join(dir, funcao, "index.ts"), "");
       writeFileSync(path.join(dir, funcao, "a.ts"), "sb.from('m_tabela')");
     }
     mkdirSync(path.join(dir, "vazia"));
+    writeFileSync(path.join(dir, "vazia", "index.ts"), "");
+    mkdirSync(path.join(dir, "sem-index"));
+    writeFileSync(path.join(dir, "sem-index", "x.ts"), "sb.from('nao_e_funcao')");
     const md = renderizar(montarMatriz(dir), tabelasDeShared(dir));
     assert.equal(renderizar(montarMatriz(dir), tabelasDeShared(dir)), md);
     assert.ok(md.indexOf("| `alfa` |") < md.indexOf("| `zeta` |"));
     assert.match(md, /\| `alfa` \| `a_tabela`, `m_tabela`, `z_tabela` \|/u);
     assert.match(md, /\| `vazia` \| — \|/u);
+    assert.doesNotMatch(md, /sem-index/u);
     assert.ok(md.endsWith("\n") && !md.includes("\r"));
   } finally {
     rmSync(dir, { recursive: true, force: true });
