@@ -36,7 +36,8 @@ export function useCriticalAlertsBadge() {
       .in("severity", [...SEVERIDADES_QUE_EXIGEM_ACAO])
       .is("resolved_at", null)
       .gt("created_at", lastSeen);
-    if (tenantId) query = query.eq("tenant_id", tenantId);
+    // Scanners, cron e watchdog gravam alerta global (tenant_id nulo); a RLS so o entrega a admin.
+    if (tenantId) query = query.or(`tenant_id.eq.${tenantId},tenant_id.is.null`);
     const { count: c } = await query;
     setCount(c ?? 0);
   }, [tenantId]);
@@ -59,7 +60,6 @@ export function useCriticalAlertsBadge() {
           event: "INSERT",
           schema: "public",
           table: "system_alerts",
-          filter: tenantId ? ('tenant_id=eq.' + tenantId) : undefined,
         },
         (payload) => {
           const row = payload.new as { severity?: string; tenant_id?: string };
