@@ -356,6 +356,21 @@ describe('RFxDetails — comprador registra a proposta do convidado (CRUD-02)', 
     expect(workflow.convidarFornecedor.mutate).not.toHaveBeenCalled();
   });
 
+  it('falha ao listar fornecedores nao vira "nenhum disponivel" e oferece tentar de novo', () => {
+    estadoEvento.event = evento({ invitations: convites });
+    const refetch = vi.fn();
+    Object.assign(estadoFornecedores, { data: undefined, isError: true, refetch });
+    tela();
+    abrirAbaRespostas();
+    fireEvent.click(screen.getByText('Convidar fornecedor'));
+
+    expect(screen.getByText('Não foi possível carregar os fornecedores.')).toBeInTheDocument();
+    expect(screen.queryByText('Nenhum fornecedor disponível para convidar.')).toBeNull();
+    fireEvent.click(screen.getByText('Tentar de novo'));
+    expect(refetch).toHaveBeenCalled();
+    Object.assign(estadoFornecedores, { isError: false, refetch: undefined });
+  });
+
   it('exige preco em todos os lotes e manda itens, total e convite para a mutation', () => {
     estadoEvento.event = evento({ invitations: convites, lots: lotes });
     tela();
