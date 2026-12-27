@@ -9,6 +9,8 @@ import { startOfWeek } from "date-fns/startOfWeek";
 import { addWeeks } from "date-fns/addWeeks";
 import { format } from "date-fns/format";
 import { differenceInDays } from "date-fns/differenceInDays";
+import { isSameDay } from "date-fns/isSameDay";
+import { parseLocalDate, formatDateBR } from "@/lib/dateUtils";
 import { startOfMonth } from "date-fns/startOfMonth";
 import { addMonths } from "date-fns/addMonths";
 import { endOfMonth } from "date-fns/endOfMonth";
@@ -53,8 +55,10 @@ export const PagamentoFinancialDashboard = ({ pagamentos }: Props) => {
       const weekStart = startOfWeek(addWeeks(hoje, i), { weekStartsOn: 1 });
       const weekEnd = addWeeks(weekStart, 1);
       const saida = pendentes.filter(p => {
-        const d = new Date(p.data_vencimento);
-        return d >= weekStart && d < weekEnd;
+        // `data_vencimento` e coluna DATE: sem `parseLocalDate` a conta caia na
+        // semana anterior (meia-noite UTC = 21h do dia anterior em Sao Paulo).
+        const d = parseLocalDate(p.data_vencimento);
+        return d !== null && d >= weekStart && d < weekEnd;
       }).reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
       weeks.push({ semana: format(weekStart, 'dd/MM', { locale: ptBR }), saida });
     }
@@ -69,10 +73,16 @@ export const PagamentoFinancialDashboard = ({ pagamentos }: Props) => {
     const dias = eachDayOfInterval({ start: inicio, end: fim });
     const pendentes = pagamentos.filter(p => !['pago', 'cancelado'].includes(p.status));
     return dias.map(dia => {
-      const diaStr = dia.toISOString().split('T')[0];
-      const vencimentos = pendentes.filter(p => p.data_vencimento === diaStr);
+      // `dia.toISOString()` e `data_vencimento` (coluna DATE) no mesmo formato
+      // davam o dia de UTC: a conta do dia 1o caia no mes anterior e o "hoje"
+      // do calendario marcava o dia errado ate as 21h de Sao Paulo.
+      const diaStr = formatDateBR(dia, 'yyyy-MM-dd', '');
+      const vencimentos = pendentes.filter(p => {
+        const vencimento = parseLocalDate(p.data_vencimento);
+        return vencimento !== null && isSameDay(vencimento, dia);
+      });
       const valor = vencimentos.reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
-      return { dia, diaStr, count: vencimentos.length, valor, isToday: diaStr === hoje.toISOString().split('T')[0] };
+      return { dia, diaStr, count: vencimentos.length, valor, isToday: isSameDay(dia, hoje) };
     });
   }, [pagamentos]);
 

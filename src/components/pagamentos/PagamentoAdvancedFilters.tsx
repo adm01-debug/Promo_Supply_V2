@@ -10,6 +10,7 @@ import { Slider } from "@/components/ui/slider";
 import { Search, Filter, X, CalendarIcon, RotateCcw } from "lucide-react";
 import { format } from "date-fns/format";
 import { cn } from "@/lib/utils";
+import { formatDateBR } from "@/lib/dateUtils";
 import type { Pagamento } from "@/hooks/usePagamentos";
 
 export interface PagamentoFiltersState {
@@ -231,7 +232,9 @@ export const applyAdvancedFilters = (pagamentos: Pagamento[], filters: Pagamento
   }
 
   if (filters.periodoVencimento !== "todos") {
-    const hojeStr = hoje.toISOString().split('T')[0];
+    // `toISOString()` devolve o dia em UTC: de madrugada em Sao Paulo o filtro
+    // "vence hoje" perguntava pelo dia anterior. `formatDateBR` le o dia local.
+    const hojeStr = formatDateBR(hoje, 'yyyy-MM-dd', '');
     switch (filters.periodoVencimento) {
       case "vencidos":
         result = result.filter(p => p.data_vencimento < hojeStr && p.status !== 'pago');
@@ -242,25 +245,25 @@ export const applyAdvancedFilters = (pagamentos: Pagamento[], filters: Pagamento
       case "semana": {
         const nextWeek = new Date(hoje);
         nextWeek.setDate(nextWeek.getDate() + 7);
-        result = result.filter(p => p.data_vencimento >= hojeStr && p.data_vencimento <= nextWeek.toISOString().split('T')[0]);
+        result = result.filter(p => p.data_vencimento >= hojeStr && p.data_vencimento <= formatDateBR(nextWeek, 'yyyy-MM-dd', ''));
         break;
       }
       case "mes": {
         const nextMonth = new Date(hoje);
         nextMonth.setMonth(nextMonth.getMonth() + 1);
-        result = result.filter(p => p.data_vencimento >= hojeStr && p.data_vencimento <= nextMonth.toISOString().split('T')[0]);
+        result = result.filter(p => p.data_vencimento >= hojeStr && p.data_vencimento <= formatDateBR(nextMonth, 'yyyy-MM-dd', ''));
         break;
       }
     }
   }
 
   if (filters.dateFrom) {
-    const fromStr = filters.dateFrom.toISOString().split('T')[0];
+    const fromStr = formatDateBR(filters.dateFrom, 'yyyy-MM-dd', '');
     result = result.filter(p => p.data_vencimento >= fromStr);
   }
 
   if (filters.dateTo) {
-    const toStr = filters.dateTo.toISOString().split('T')[0];
+    const toStr = formatDateBR(filters.dateTo, 'yyyy-MM-dd', '');
     result = result.filter(p => p.data_vencimento <= toStr);
   }
 

@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/features/auth";
+import { parseLocalDate } from "@/lib/dateUtils";
 
 export interface SupplierScore {
   id: string;
@@ -77,17 +78,21 @@ export function useSupplierScorecardData(periodDays: number) {
           const totalOrders = fPedidos.length;
 
           const deliveredOrders = fPedidos.filter(p => p.data_entrega && p.data_previsao);
+          // `data_entrega`/`data_previsao` sao colunas DATE: `new Date()` ancorava
+          // as duas em UTC, mas a conta com `created_at` (timestamptz) misturava
+          // as meia-noites. `parseLocalDate` mantem o dia gravado.
           const onTime = deliveredOrders.filter(p => {
-            const real = new Date(p.data_entrega!);
-            const prev = new Date(p.data_previsao!);
-            return real <= prev;
+            const real = parseLocalDate(p.data_entrega);
+            const prev = parseLocalDate(p.data_previsao);
+            return real !== null && prev !== null && real <= prev;
           }).length;
 
           const slaCompliance = deliveredOrders.length > 0 ? Math.round((onTime / deliveredOrders.length) * 100) : null;
 
           const avgDays = deliveredOrders.length > 0
             ? deliveredOrders.reduce((sum, p) => {
-                const diff = (new Date(p.data_entrega!).getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);
+                const entrega = parseLocalDate(p.data_entrega);
+                const diff = entrega === null ? 0 : (entrega.getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);
                 return sum + Math.max(0, diff);
               }, 0) / deliveredOrders.length
             : f.prazo_medio_entrega || null;
