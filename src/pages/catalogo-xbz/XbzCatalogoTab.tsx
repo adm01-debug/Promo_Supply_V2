@@ -176,7 +176,7 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
                             variant="outline"
                             onClick={() => handleAdd(v, Number(digitado))}
                             disabled={carrinhoOcupado || !v.podeComprar || erroQuantidade !== null}
-                            title={v.podeComprar ? undefined : 'O PIM não tem o código da XBZ para este item, então o carrinho da XBZ não o aceita'}
+                            title={v.semCompraPor ?? undefined}
                             aria-label={`Adicionar ${v.nome} ao carrinho XBZ`}
                           >
                             <ShoppingCart className="h-4 w-4" aria-hidden="true" />
