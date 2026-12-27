@@ -2346,6 +2346,10 @@
     {
       "arquivo": "20270111120000_portal_fornecedor_isolamento.sql",
       "sha256": "dd295336cf43002dbb409a3ca6a2f34a34980ad764b8a247d4d65fe3db7e05f6"
+    },
+    {
+      "arquivo": "20270111140000_portal_fornecedor_leitura.sql",
+      "sha256": "5749820456c813ceda962b4985be9b1bb73fb532c4d71dca20b852e2fe48e1c5"
     }
   ]
 }

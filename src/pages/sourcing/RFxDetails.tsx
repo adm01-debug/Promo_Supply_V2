@@ -41,6 +41,7 @@ import {
   type SourcingStatus,
 } from "@/hooks/useSourcingWorkflow";
 import { RegistrarPropostaDialog } from "./RegistrarPropostaDialog";
+import { AcessoPortalCard } from "./AcessoPortalCard";
 import { ComparativoLotes } from "./ComparativoLotes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
@@ -334,6 +335,8 @@ const RFxDetails = memo(() => {
                       ))}
                     </Card>
                   )}
+
+                  <AcessoPortalCard convites={event.invitations ?? []} status={status} tipo={event.type} />
                 </div>
               </TabsContent>
 

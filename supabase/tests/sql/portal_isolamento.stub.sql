@@ -371,6 +371,58 @@ CREATE TRIGGER trg_audit_user_roles AFTER INSERT OR DELETE OR UPDATE ON public.u
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
+-- PR3: o que as funcoes portal_* leem, com os tipos de producao e RLS ligada.
+ALTER TABLE public.tenants ADD COLUMN razao_social text, ADD COLUMN nome_fantasia text;
+ALTER TABLE public.fornecedores ADD COLUMN razao_social text, ADD COLUMN nome_fantasia text;
+CREATE TYPE public.sourcing_status AS ENUM
+  ('draft', 'published', 'in_progress', 'evaluation', 'awarded', 'cancelled');
+CREATE TYPE public.sourcing_type AS ENUM ('rfi', 'rfp', 'rfq', 'auction');
+CREATE TYPE public.invitation_status AS ENUM ('pending', 'viewed', 'declined', 'submitted', 'expired');
+CREATE TYPE public.question_type AS ENUM
+  ('text', 'number', 'single_choice', 'multi_choice', 'file', 'date');
+CREATE TABLE public.sourcing_events (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), numero text NOT NULL UNIQUE,
+  type public.sourcing_type NOT NULL, status public.sourcing_status NOT NULL DEFAULT 'draft',
+  title text NOT NULL, description text, budget_estimate numeric, currency text NOT NULL DEFAULT 'BRL',
+  starts_at timestamptz, closes_at timestamptz NOT NULL, sealed_bid boolean NOT NULL DEFAULT false,
+  auction_config jsonb DEFAULT '{}', metadata jsonb DEFAULT '{}',
+  tenant_id uuid NOT NULL REFERENCES public.tenants(id));
+CREATE TABLE public.sourcing_event_lots (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  event_id uuid NOT NULL REFERENCES public.sourcing_events(id), ordem int NOT NULL DEFAULT 1,
+  codigo text, nome text NOT NULL, descricao text, quantidade numeric NOT NULL DEFAULT 1,
+  unidade text NOT NULL DEFAULT 'UN', preco_referencia numeric, especificacoes jsonb DEFAULT '{}',
+  tenant_id uuid NOT NULL);
+CREATE TABLE public.sourcing_event_questions (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  event_id uuid NOT NULL REFERENCES public.sourcing_events(id), ordem int NOT NULL DEFAULT 1,
+  type public.question_type NOT NULL, pergunta text NOT NULL, ajuda text,
+  obrigatoria boolean NOT NULL DEFAULT true, peso numeric NOT NULL DEFAULT 0, opcoes jsonb,
+  validacao jsonb, tenant_id uuid NOT NULL);
+CREATE TABLE public.sourcing_invitations (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  event_id uuid NOT NULL REFERENCES public.sourcing_events(id),
+  fornecedor_id uuid NOT NULL REFERENCES public.fornecedores(id), email_contato text NOT NULL,
+  token text NOT NULL UNIQUE, status public.invitation_status NOT NULL DEFAULT 'pending',
+  invited_at timestamptz NOT NULL DEFAULT now(), viewed_at timestamptz, tenant_id uuid NOT NULL,
+  UNIQUE (event_id, fornecedor_id));
+CREATE TABLE public.sourcing_responses (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), event_id uuid NOT NULL, invitation_id uuid NOT NULL,
+  fornecedor_id uuid NOT NULL, total_preco numeric, total_score numeric, ranking int,
+  observacoes text, submitted_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(),
+  tenant_id uuid NOT NULL, UNIQUE (event_id, fornecedor_id));
+CREATE TABLE public.sourcing_response_items (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  response_id uuid NOT NULL REFERENCES public.sourcing_responses(id), lot_id uuid NOT NULL,
+  preco_unitario numeric NOT NULL, preco_total numeric NOT NULL, prazo_dias int, validade_dias int,
+  marca text, modelo text, metadata jsonb DEFAULT '{}', tenant_id uuid NOT NULL);
+ALTER TABLE public.sourcing_events ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.sourcing_event_lots ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.sourcing_event_questions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.sourcing_invitations ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.sourcing_responses ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.sourcing_response_items ENABLE ROW LEVEL SECURITY;
+
 RESET ROLE;
 
 -- Empresa unica, como em producao, e fornecedores com o MESMO contato.

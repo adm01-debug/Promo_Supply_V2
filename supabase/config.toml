@@ -141,3 +141,8 @@ verify_jwt = true
 
 [functions.process-outbox]
 verify_jwt = true
+
+# Portal do fornecedor: `aceitar` e' anonimo (o fornecedor ainda nao tem senha). `criar` e `revogar`
+# validam o JWT dentro da funcao (getUser + sessao interna + papel de compras + empresa).
+[functions.portal-fornecedor-convite]
+verify_jwt = false
