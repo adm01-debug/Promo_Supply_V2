@@ -8,12 +8,12 @@
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (229)",
-   "src/pages (113)",
+   "src/components (230)",
+   "src/pages (115)",
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (82)",
+   "src/hooks (83)",
    "src/features (17)",
    "src/components (9)"
   ],
@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (527)",
+   "co-localizado (__tests__) (532)",
    "co-localizado (*.test) (83)",
    "outro (75)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (378)"
+  ".tsx (381)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(fiscal): trava no servidor quem emite e o que vai para a SEFAZ (#1472)",
-   "feat(tarefas): banco do kit promo-tarefas na 0.23.1 [DDL] (#1480)",
-   "feat(eventos): sobe o kit promo-tarefas da 0.20.1 para a 0.23.1 (#1478)",
-   "fix(datas): prazo sem hora deixa de voltar um dia na tela, no PDF e na mensagem ao fornecedor (#1481)",
-   "feat(solicitacoes): filtro avancado aplica de verdade e ganha vendedor e fornecedor (E052) (#1449)"
+   "feat(contratos): vincular e desvincular pedidos na tela do contrato (#1490)",
+   "fix(ci): corta a cascata infinita do aviso de falha na main (#1493)",
+   "feat(sourcing): editar evento RFx enquanto não houver proposta (#1494)",
+   "chore(db): sincronizar types.ts com o banco [auto] (#1482)",
+   "chore(seguranca): remove codigo de seguranca que ninguem chamava (E188) (#1476)"
   ]
  },
  "pr_template": null,

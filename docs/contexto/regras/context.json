@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "75cf934403d0efb06cafa8cfe8a08f6ff5e65ed3",
+  "sha": "47e945644d0d14fa6e12f7092f8beec7ae92d903",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-27 14:56 UTC",
-  "files_total": 2643,
-  "code_files": 2373,
-  "code_lines": 400551,
+  "generated_at": "2026-12-27 17:39 UTC",
+  "files_total": 2653,
+  "code_files": 2383,
+  "code_lines": 402769,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "7d969bf61b212d61",
+ "facts_hash": "ca87438578043b4b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,9 +326,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 811,
-   ".sql": 805,
-   ".tsx": 664,
+   ".ts": 812,
+   ".sql": 806,
+   ".tsx": 672,
    ".mjs": 85,
    ".py": 5,
    ".js": 3
@@ -17320,6 +17320,13 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
+      "name": "motivo",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
       "name": "ocorrido_em",
       "type": "string | null",
       "fk": "",
@@ -29401,6 +29408,28 @@
     "raises": [],
     "tables": []
    },
+   "acesso_colegas_do_time": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "Returns": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "acesso_meu_colaborador_id": {
     "args": "",
     "returns": "?",
@@ -29413,17 +29442,6 @@
     "tables": []
    },
    "acesso_meus_papeis": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "Returns": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -29643,6 +29661,17 @@
     "raises": [],
     "tables": []
    },
+   "eventos_reprocessar_sem_tratador": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "fechar_ocorrencia_fornecedor": {
     "args": "",
     "returns": "?",
@@ -29787,6 +29816,39 @@
     "tables": []
    },
    "solicitacao_retem_orcamento": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "tarefas_regras_ligar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "tarefas_regras_semear": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "tarefas_regras_semente": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -35760,7 +35822,15 @@
     "body": "SELECT id, name, description, secret AS decrypted_secret, created_at FROM vault.secrets",
     "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
    },
+   "evento_inbox_sem_tratador": {
+    "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
+    "src": "src/integrations/supabase/types.ts"
+   },
    "prazo_aceite_por_fornecedor": {
+    "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
+    "src": "src/integrations/supabase/types.ts"
+   },
+   "tarefa_inbox_sem_tratador": {
     "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
     "src": "src/integrations/supabase/types.ts"
    },
@@ -36361,6 +36431,7 @@
    "supabase/migrations/20270109090000_pausa_rotinas_de_expurgo.sql",
    "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql",
    "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+   "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -47219,6 +47290,14 @@
    },
    {
     "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "fiscal_events",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
@@ -53559,6 +53638,20 @@
     "component": "RFxDetails",
     "guard": "",
     "roles": [],
+    "file": "src/pages/sourcing/__tests__/RFxDetails.comparativoLotes.test.tsx"
+   },
+   {
+    "path": "/sourcing/:id",
+    "component": "RFxDetails",
+    "guard": "",
+    "roles": [],
+    "file": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx"
+   },
+   {
+    "path": "/sourcing/:id",
+    "component": "RFxDetails",
+    "guard": "",
+    "roles": [],
     "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx"
    },
    {
@@ -53805,7 +53898,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 436,
+  "components_count": 438,
   "hooks": [
    {
     "name": "useContacts",
@@ -54038,6 +54131,10 @@
    {
     "name": "useDevolucoesKPIs",
     "file": "src/hooks/useDevolucoes.ts"
+   },
+   {
+    "name": "useEditarEventoSourcing",
+    "file": "src/hooks/useEditarEventoSourcing.ts"
    },
    {
     "name": "useMovimentacoesEstoque",
@@ -54321,6 +54418,10 @@
    },
    {
     "name": "useSourcingWorkflow",
+    "file": "src/hooks/useSourcingWorkflow.ts"
+   },
+   {
+    "name": "useSourcingResponseItems",
     "file": "src/hooks/useSourcingWorkflow.ts"
    },
    {
@@ -55091,8 +55192,8 @@
   },
   {
    "module": "src/components",
-   "files": 396,
-   "lines": 68526,
+   "files": 398,
+   "lines": 69025,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -55684,7 +55785,7 @@
   {
    "module": "src/features/solicitacoes",
    "files": 24,
-   "lines": 2756,
+   "lines": 2769,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -55803,8 +55904,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 167,
-   "lines": 26894,
+   "files": 168,
+   "lines": 27160,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -55913,6 +56014,7 @@
     "useDashboardKPIs.ts: KPIComparison, PipelineData, DashboardKPIsExtended, useDashboardKPIs",
     "useDebouncedValue.ts: useDebouncedValue",
     "useDevolucoes.ts: Devolucao, DevolucaoItem, CreditoFornecedor, CreateDevolucaoInput, DevolucaoFilters, useDevolucoes",
+    "useEditarEventoSourcing.ts: EventoEdicao, LoteEditado, CriterioEditado, EdicaoInput, AVISO_COM_PROPOSTA, useEditarEventoSourcing",
     "useEstoque.ts: EstoqueItem, Movimentacao, MovimentacaoExtrato, useMovimentacoesEstoque, useEstoque",
     "useExecutiveDashboardData.ts: ExecutiveMetrics, CategorySpendItem, SupplierItem, BuyerItem, PendingItem, ExecutiveDashboardOptions",
     "useFeedback.ts: FeedbackType, useFeedbackPreferences, hapticPatterns, SoundConfig, soundConfigs, useFeedback",
@@ -55921,8 +56023,7 @@
     "useFormDirty.ts: useFormDirty",
     "useFornecedorCategorias.ts: useFornecedorCategoriaIds, useSalvarFornecedorCategorias",
     "useFornecedores.ts: Fornecedor, CreateFornecedorInput, FornecedorFilters, useFornecedores, useFornecedoresKPIs",
-    "useFuseSearch.ts: FuseSearchItem, FuseSearchResult, normalizeText, useFuseSearch, useMultiCollectionSearch, createSearchIndex",
-    "useGeoRestriction.ts: AllowedCountry, GeoSettings, COMMON_COUNTRIES, useGeoRestriction"
+    "useFuseSearch.ts: FuseSearchItem, FuseSearchResult, normalizeText, useFuseSearch, useMultiCollectionSearch, createSearchIndex"
    ],
    "docs": [
     "catalogoPaginacao.ts: Funcoes puras da paginacao do catalogo de produtos. Ficam fora de `useProdutos.ts` porque aquele arquivo importa o cliente do Supabase: aqui da para testar sem mock nenhum. Contexto: o PostgREST deste projeto corta toda resposta em `max_rows = 1000` (docs/contexto/supabase/project-config.md) e `publ …",
@@ -55991,6 +56092,7 @@
     "src/hooks/useDashboardKPIs.ts",
     "src/hooks/useDebouncedValue.ts",
     "src/hooks/useDevolucoes.ts",
+    "src/hooks/useEditarEventoSourcing.ts",
     "src/hooks/useEstoque.ts",
     "src/hooks/useExecutiveDashboardData.ts",
     "src/hooks/useFeedback.ts",
@@ -56039,8 +56141,7 @@
     "src/hooks/useSolicitarPagamento.ts",
     "src/hooks/useSourcingPipeline.ts",
     "src/hooks/useSourcingWorkflow.ts",
-    "src/hooks/useSpotIntegration.ts",
-    "src/hooks/useSupplierQualification.ts"
+    "src/hooks/useSpotIntegration.ts"
    ]
   },
   {
@@ -56073,7 +56174,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 12930,
+   "lines": 13048,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -56102,7 +56203,7 @@
   {
    "module": "src/lib",
    "files": 119,
-   "lines": 12326,
+   "lines": 12208,
    "tables": [
     "profiles"
    ],
@@ -56163,7 +56264,6 @@
     "@tanstack/react-query",
     "clsx",
     "date-fns",
-    "dompurify",
     "fake-indexeddb",
     "jspdf",
     "jspdf-autotable",
@@ -56266,8 +56366,8 @@
   },
   {
    "module": "src/pages",
-   "files": 357,
-   "lines": 70305,
+   "files": 363,
+   "lines": 71701,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -56290,6 +56390,7 @@
     "fiscal_documents",
     "fiscal_events",
     "fornecedor_categorias",
+    "fornecedor_homologacao",
     "fornecedores",
     "health_scan_runs",
     "integration_outbox",
@@ -56483,6 +56584,7 @@
     "src/pages/admin/__tests__/HistoricoSaudeBancoPanel.test.tsx",
     "src/pages/admin/__tests__/LoginLockoutsPanel.test.tsx",
     "src/pages/admin/__tests__/ManutencaoParticoesCard.test.tsx",
+    "src/pages/admin/__tests__/PunchOutCatalogs.test.tsx",
     "src/pages/admin/__tests__/PunchOutSessionsPanel.test.tsx",
     "src/pages/admin/__tests__/SSOConfig.upsert.test.tsx",
     "src/pages/admin/__tests__/ScimProvisioningLog.test.tsx",
@@ -56505,8 +56607,7 @@
     "src/pages/admin/__tests__/papeisDaAlcada.test.ts",
     "src/pages/admin/__tests__/punchoutSessions.test.ts",
     "src/pages/admin/__tests__/scimProvisioningLog.test.ts",
-    "src/pages/admin/__tests__/usuariosAdmin.test.ts",
-    "src/pages/admin/__tests__/webhookEvents.test.ts"
+    "src/pages/admin/__tests__/usuariosAdmin.test.ts"
    ]
   },
   {
@@ -56679,7 +56780,7 @@
   {
    "module": "src/types",
    "files": 3,
-   "lines": 355,
+   "lines": 359,
    "tables": [],
    "exports": [
     "contract.ts: Contract, PenaltyClause, ContractPenalty, ContractItem, ContractDocument, ContractHistory",
@@ -56719,7 +56820,7 @@
   {
    "module": "supabase/functions",
    "files": 238,
-   "lines": 43442,
+   "lines": 43455,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -56916,8 +57017,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 584,
-   "lines": 84107,
+   "files": 585,
+   "lines": 84134,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57388,6 +57489,7 @@
    },
    "auction_bids": {
     "select": [
+     "src/hooks/useEditarEventoSourcing.ts",
      "src/hooks/useSourcingWorkflow.ts"
     ],
     "insert": [
@@ -57909,7 +58011,8 @@
    },
    "fornecedor_homologacao": {
     "select": [
-     "src/hooks/useHomologacaoFornecedor.ts"
+     "src/hooks/useHomologacaoFornecedor.ts",
+     "src/pages/gerar-ordem/GerarOrdem.tsx"
     ]
    },
    "fornecedor_homologacao_checklist": {
@@ -58146,7 +58249,14 @@
    },
    "order_contracts": {
     "select": [
-     "src/components/compras/ContractDetailsModal.tsx"
+     "src/components/compras/ContractDetailsModal.tsx",
+     "src/components/compras/contract/ContractOrdersTab.tsx"
+    ],
+    "insert": [
+     "src/components/compras/contract/ContractOrdersTab.tsx"
+    ],
+    "delete": [
+     "src/components/compras/contract/ContractOrdersTab.tsx"
     ]
    },
    "orfa": {
@@ -58252,6 +58362,7 @@
      "src/components/compras/SupplierAlertsPanel.tsx",
      "src/components/compras/SupplierRankingPanel.tsx",
      "src/components/compras/SupplierRiskAnalysis.tsx",
+     "src/components/compras/contract/ContractOrdersTab.tsx",
      "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
      "src/components/compras/scorecard/supplierScorecardData.ts",
      "src/components/compras/sla-analysis/useSupplierSlaData.ts",
@@ -58691,18 +58802,34 @@
    },
    "sourcing_event_criteria": {
     "select": [
+     "src/hooks/useEditarEventoSourcing.ts",
      "src/hooks/useLicitacoes.ts"
     ],
     "ref": [
+     "src/hooks/useEditarEventoSourcing.ts",
      "src/pages/sourcing/RFxCreate.tsx"
+    ],
+    "update": [
+     "src/hooks/useEditarEventoSourcing.ts"
+    ],
+    "delete": [
+     "src/hooks/useEditarEventoSourcing.ts"
     ]
    },
    "sourcing_event_lots": {
     "select": [
+     "src/hooks/useEditarEventoSourcing.ts",
      "src/hooks/useLicitacoes.ts"
     ],
     "ref": [
+     "src/hooks/useEditarEventoSourcing.ts",
      "src/pages/sourcing/RFxCreate.tsx"
+    ],
+    "update": [
+     "src/hooks/useEditarEventoSourcing.ts"
+    ],
+    "delete": [
+     "src/hooks/useEditarEventoSourcing.ts"
     ]
    },
    "sourcing_event_questions": {
@@ -58722,15 +58849,17 @@
    },
    "sourcing_events": {
     "select": [
+     "src/hooks/useEditarEventoSourcing.ts",
      "src/hooks/useLicitacoes.ts",
      "src/hooks/useSourcingWorkflow.ts",
      "src/pages/sourcing/RFxCreate.tsx"
     ],
+    "update": [
+     "src/hooks/useEditarEventoSourcing.ts",
+     "src/hooks/useSourcingWorkflow.ts"
+    ],
     "insert": [
      "src/hooks/useLicitacoes.ts"
-    ],
-    "update": [
-     "src/hooks/useSourcingWorkflow.ts"
     ],
     "delete": [
      "src/pages/sourcing/RFxCreate.tsx"
@@ -58769,10 +58898,14 @@
    "sourcing_response_items": {
     "ref": [
      "src/hooks/useSourcingWorkflow.ts"
+    ],
+    "select": [
+     "src/hooks/useSourcingWorkflow.ts"
     ]
    },
    "sourcing_responses": {
     "select": [
+     "src/hooks/useEditarEventoSourcing.ts",
      "src/hooks/useLicitacoes.ts",
      "src/hooks/useSourcingWorkflow.ts"
     ],
@@ -59586,6 +59719,12 @@
     "fornecedor_id",
     "id"
    ],
+   "fornecedor_homologacao": [
+    "desfecho",
+    "fornecedor_id",
+    "provisorio_expira_em",
+    "provisorio_limite"
+   ],
    "fornecedor_homologacao_checklist": [
     "id"
    ],
@@ -59684,7 +59823,8 @@
     "user_id"
    ],
    "order_contracts": [
-    "contract_id"
+    "contract_id",
+    "id"
    ],
    "pagamentos": [
     "aprovador_id",
@@ -59965,10 +60105,12 @@
     "id"
    ],
    "sourcing_event_criteria": [
-    "event_id"
+    "event_id",
+    "id"
    ],
    "sourcing_event_lots": [
-    "event_id"
+    "event_id",
+    "id"
    ],
    "sourcing_event_questions": [
     "ajuda",
@@ -59983,9 +60125,13 @@
     "type"
    ],
    "sourcing_events": [
+    "closes_at",
+    "description",
+    "evaluation_deadline",
     "id",
     "status",
-    "tenant_id"
+    "tenant_id",
+    "title"
    ],
    "sourcing_invitations": [
     "event_id",
@@ -59996,6 +60142,9 @@
     "id",
     "status",
     "target_saving_pct"
+   ],
+   "sourcing_response_items": [
+    "response_id"
    ],
    "sourcing_responses": [
     "event_id",
@@ -62703,6 +62852,11 @@
     "rules": "min"
    },
    {
+    "file": "src/pages/sourcing/EditarEventoDialog.tsx",
+    "field": "editar-rfx-prazo",
+    "rules": "type=datetime-local"
+   },
+   {
     "file": "src/pages/sourcing/QuestionarioRFxTab.tsx",
     "field": "pergunta-peso",
     "rules": "type=number, min=0, max=PESO_MAXIMO, step=0.01"
@@ -64039,6 +64193,34 @@
     "msg": "Item sem solicitacao vinculada: abra o detalhe para notificar."
    },
    {
+    "file": "src/components/compras/contract/ContractOrdersTab.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/compras/contract/ContractOrdersTab.tsx",
+    "msg": "Contrato sem empresa"
+   },
+   {
+    "file": "src/components/compras/contract/ContractOrdersTab.tsx",
+    "msg": "Erro ao desvincular o pedido"
+   },
+   {
+    "file": "src/components/compras/contract/ContractOrdersTab.tsx",
+    "msg": "Erro ao vincular o pedido"
+   },
+   {
+    "file": "src/components/compras/contract/ContractOrdersTab.tsx",
+    "msg": "Este pedido já está vinculado ao contrato."
+   },
+   {
+    "file": "src/components/compras/contract/ContractOrdersTab.tsx",
+    "msg": "Sem permissão para desvincular este pedido."
+   },
+   {
+    "file": "src/components/compras/contract/ContractOrdersTab.tsx",
+    "msg": "Sem permissão para vincular pedidos a este contrato."
+   },
+   {
     "file": "src/components/compras/contract/ContractPenaltiesTab.tsx",
     "msg": "Organização não identificada. Faça login novamente."
    },
@@ -64759,6 +64941,14 @@
     "msg": "Você precisa estar logado"
    },
    {
+    "file": "src/hooks/useEditarEventoSourcing.ts",
+    "msg": "Erro: "
+   },
+   {
+    "file": "src/hooks/useEditarEventoSourcing.ts",
+    "msg": "o banco recusou a alteração"
+   },
+   {
     "file": "src/hooks/useEstoque.ts",
     "msg": "Erro ao registrar movimentação: "
    },
@@ -65392,7 +65582,7 @@
    },
    {
     "file": "src/pages/admin/PunchOutCatalogs.tsx",
-    "msg": "A edge punchout-setup n?o devolveu o XML de SetupRequest."
+    "msg": "A edge punchout-setup não devolveu o XML de SetupRequest."
    },
    {
     "file": "src/pages/admin/PunchOutCatalogs.tsx",
@@ -65408,7 +65598,7 @@
    },
    {
     "file": "src/pages/admin/PunchOutCatalogs.tsx",
-    "msg": "N?o foi poss?vel copiar o XML ? selecione o texto manualmente"
+    "msg": "Não foi possível copiar o XML — selecione o texto manualmente"
    },
    {
     "file": "src/pages/admin/PunchOutCatalogs.tsx",
@@ -66040,7 +66230,7 @@
    },
    {
     "file": "supabase/functions/_shared/erp_connector.ts",
-    "msg": "envio para o ERP (push) ainda nao suportado: use pull para importar ou configure um adaptador"
+    "msg": "envio para o ERP (push) ainda nao suportado: use pull para ler (nada e importado) ou configure um adaptador"
    },
    {
     "file": "supabase/functions/_shared/punchout_crypto.ts",
@@ -66061,10 +66251,6 @@
    {
     "file": "supabase/functions/_shared/security.ts",
     "msg": "Security error: preferredTenantId does not match user"
-   },
-   {
-    "file": "supabase/functions/_shared/security.ts",
-    "msg": "validateTenant() está descontinuado (M-02). Use getAuthUser(req) + getTenantId(client, user) para resolver o tenant via user_tenants."
    },
    {
     "file": "supabase/functions/_shared/spot_api.ts",
@@ -67835,6 +68021,10 @@
     "text": "criacao; mescla com `mesclarFotos` para nao estourar o limite por item."
    },
    {
+    "file": "src/hooks/useEditarEventoSourcing.ts",
+    "text": "So vai quando o prazo mudou. */"
+   },
+   {
     "file": "src/hooks/useExecutiveDashboardData.ts",
     "text": "% de entregas no prazo (data_entrega <= data_previsao); null sem entrega medida. */"
    },
@@ -67961,6 +68151,10 @@
    {
     "file": "src/hooks/useSourcingWorkflow.ts",
     "text": "Apenas `valid`/`winning` entram no ranking — `rejected`/`withdrawn` nao sao oferta viva."
+   },
+   {
+    "file": "src/hooks/useSourcingWorkflow.ts",
+    "text": "Preco e prazo por lote das propostas do evento (`sourcing_response_items`). */"
    },
    {
     "file": "src/hooks/useSupplierQualification.ts",
@@ -68145,10 +68339,6 @@
    {
     "file": "src/lib/safeTruncate.ts",
     "text": "* Trunca uma string em no máximo `maxUnits` UTF-16 code units SEM quebrar"
-   },
-   {
-    "file": "src/lib/security.ts",
-    "text": "Handles sanitization, security validation and audit logging."
    },
    {
     "file": "src/lib/sentryPrivacidade.ts",
@@ -68707,6 +68897,10 @@
     "text": "o limite da RN-22 -- acima disso nao passa."
    },
    {
+    "file": "src/pages/qualificacao/homologacao.ts",
+    "text": "O dia do vencimento ainda vale, no fuso de quem compra."
+   },
+   {
     "file": "src/pages/qualificacao/requisitoQualificacao.ts",
     "text": "* O banco nao tem CHECK de peso nem de nome, entao a validacao de peso >= 1 e"
    },
@@ -68789,6 +68983,14 @@
    {
     "file": "src/pages/sourcing/AuctionRoom.tsx",
     "text": "Aceita \"1.234,56\" e \"1234.56\"; vazio/NaN cai na validacao do hook (maior que zero)."
+   },
+   {
+    "file": "src/pages/sourcing/ComparativoLotes.tsx",
+    "text": "Preco e prazo de cada proposta, lote a lote. */"
+   },
+   {
+    "file": "src/pages/sourcing/EditarEventoDialog.tsx",
+    "text": "CHECK `sourcing_events_dates_order`: o fechamento nao passa do prazo de avaliacao."
    },
    {
     "file": "src/pages/sourcing/QuestionarioRFxTab.tsx",
@@ -69001,10 +69203,6 @@
    {
     "file": "supabase/functions/_shared/security.ts",
     "text": "(`user_tenants`) — o header, se presente, é apenas logado como aviso e"
-   },
-   {
-    "file": "supabase/functions/_shared/security.ts",
-    "text": "Mantido apenas para não quebrar callers legados durante a migração."
    },
    {
     "file": "supabase/functions/_shared/security.ts",
@@ -85841,6 +86039,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/pages/sourcing/EditarEventoDialog.tsx",
+    "field": "type",
+    "value": "numeric",
+    "kind": "escreve"
+   },
+   {
     "file": "src/pages/sourcing/RFxCreate.tsx",
     "field": "status",
     "value": "published",
@@ -88789,6 +88993,12 @@
     "body": "const caminho = caminhoDeStatus(statusAtual, alvo); if (!caminho) return `Transicao de status invalida: ${statusAtual} -> ${alvo}`; /* Sem transicao a aplicar, um UPDATE so para as observacoes do recebimento. */ const passos: (string | null)[] = caminho.length > 0 ? caminho : [null]; for (const [i, status] of passos.entries()) { const campos: CamposStatusPedido = {}; if (status) campos.status = status; if (i === 0 && observacoes !== null) campos.observacoes = observacoes; if (status === 'entregu …"
    },
    {
+    "file": "src/pages/sourcing/EditarEventoDialog.tsx",
+    "name": "validar",
+    "params": "",
+    "body": "if (!titulo.trim() || !prazo) return 'Preencha o título e a data de fechamento.'; if (prazo !== prazoOriginal && !(new Date(prazo).getTime() > Date.now())) { return 'A nova data de fechamento precisa ser no futuro.'; } /* CHECK `sourcing_events_dates_order`: o fechamento nao passa do prazo de avaliacao. */ const limite = original.evento.evaluation_deadline; if (prazo !== prazoOriginal && limite && new Date(prazo) > new Date(limite)) { return `A data de fechamento não pode passar do prazo de aval …"
+   },
+   {
     "file": "supabase/functions/_shared/actionUrl.ts",
     "name": "validarActionUrl",
     "params": "bruto: unknown",
@@ -88823,12 +89033,6 @@
     "name": "validateAuth",
     "params": "req: Request",
     "body": "const authHeader = req.headers.get('Authorization'); if (!authHeader) { throw new Error('Missing Authorization header'); } return authHeader;"
-   },
-   {
-    "file": "supabase/functions/_shared/security.ts",
-    "name": "validateTenant",
-    "params": "_req: Request, _resourceTenantId?: string",
-    "body": "throw new Error( \"validateTenant() está descontinuado (M-02). Use getAuthUser(req) + getTenantId(client, user) para resolver o tenant via user_tenants.\" );"
    },
    {
     "file": "supabase/functions/_shared/spot_api.ts",
@@ -90871,6 +91075,10 @@
     "line": "// ao SQL com `gte/lte` apagaria 97% da lista."
    },
    {
+    "file": "src/pages/sourcing/EditarEventoDialog.tsx",
+    "line": "// Ha eventos com peso em fracao (0,4): so cobra 100% de quem mexeu nos pesos."
+   },
+   {
     "file": "supabase/functions/_shared/retry.ts",
     "line": "const delay = Math.min(max, base * 2 ** attempt) * (0.5 + Math.random() * 0.5);"
    },
@@ -92051,6 +92259,38 @@
    {
     "file": "src/components/compras/__tests__/contratoPdfPopupBloqueado.test.tsx",
     "name": "diz que gerou quando a janela abre"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
+    "name": "ContractDetailsModal - pedidos vinculados ao contrato"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
+    "name": "oferece só pedidos do fornecedor e da empresa do contrato ainda não vinculados"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
+    "name": "grava o vínculo com a empresa do contrato"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
+    "name": "desvincula pelo id do vínculo"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
+    "name": "não anuncia sucesso quando a RLS não exclui nenhuma linha"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
+    "name": "financeiro não lê order_contracts: avisa em vez de afirmar que não há vínculos"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
+    "name": "falha na leitura dos vínculos mostra erro, não lista vazia"
+   },
+   {
+    "file": "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
+    "name": "contrato sem vínculo mostra o estado vazio"
    },
    {
     "file": "src/components/compras/__tests__/cotacaoManualCampos.test.tsx",
@@ -98417,6 +98657,14 @@
     "name": "a chave de cache separa a solicitacao do link da lista completa"
    },
    {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts",
+    "name": "colunas do vendedor da venda"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts",
+    "name": "a lista pede vendedor_nome e vendedor_email ao banco"
+   },
+   {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
     "name": "useSolicitacoes — escrita negada pelo RLS"
    },
@@ -99727,6 +99975,14 @@
    {
     "file": "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
     "name": "alerta HIGH que chega pelo Realtime incrementa o sininho"
+   },
+   {
+    "file": "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
+    "name": "com empresa definida, o alerta global dos scanners tambem conta"
+   },
+   {
+    "file": "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
+    "name": "alerta de outra empresa nao incrementa"
    },
    {
     "file": "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
@@ -104398,87 +104654,19 @@
    },
    {
     "file": "src/lib/__tests__/security.test.ts",
-    "name": "security.isDangerous"
+    "name": "openExternalUrl"
    },
    {
     "file": "src/lib/__tests__/security.test.ts",
-    "name": "detects <script tag"
+    "name": "abre http e https com noopener,noreferrer"
    },
    {
     "file": "src/lib/__tests__/security.test.ts",
-    "name": "detects javascript: protocol"
+    "name": "bloqueia protocolo perigoso e URL inválida"
    },
    {
     "file": "src/lib/__tests__/security.test.ts",
-    "name": "detects onerror= attribute"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "detects onload= attribute"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "detects eval( call"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "detects SQL INJECTION phrase"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "returns false for safe plain text"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "returns false for empty string"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "returns false for regular HTML"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "returns false for a URL without javascript scheme"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "is case-insensitive for <SCRIPT tag"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "is case-insensitive for JAVASCRIPT: protocol"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "detects SQL injection with extra spaces"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "returns a boolean"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "security.sanitize"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "returns empty string for empty input"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "returns empty string for falsy input"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "returns a string"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "passes through safe HTML"
-   },
-   {
-    "file": "src/lib/__tests__/security.test.ts",
-    "name": "removes script tags and javascript: links"
+    "name": "não abre nada com valor vazio"
    },
    {
     "file": "src/lib/__tests__/sentry.test.ts",
@@ -105873,6 +106061,14 @@
     "name": "erro da edge aparece na tela"
    },
    {
+    "file": "src/pages/admin/__tests__/PunchOutCatalogs.test.tsx",
+    "name": "PunchOutCatalogs só gera o XML de setup"
+   },
+   {
+    "file": "src/pages/admin/__tests__/PunchOutCatalogs.test.tsx",
+    "name": "diz que nada é enviado ao fornecedor, na tela e depois de gerar o XML, com acentos corretos"
+   },
+   {
     "file": "src/pages/admin/__tests__/PunchOutSessionsPanel.test.tsx",
     "name": "PunchOutSessionsPanel"
    },
@@ -106095,6 +106291,18 @@
    {
     "file": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
     "name": "declara na tela o recorte quando há mais instâncias em aberto que o limite"
+   },
+   {
+    "file": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
+    "name": "abas de cadastro avisam que nada ali é executado"
+   },
+   {
+    "file": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
+    "name": "a aba de templates diz que os modelos não são executados"
+   },
+   {
+    "file": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
+    "name": "a aba de SoD diz que as regras não são cobradas"
    },
    {
     "file": "src/pages/admin/__tests__/alertRunbooks.test.ts",
@@ -106471,6 +106679,10 @@
    {
     "file": "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
     "name": "resposta 2xx com status "
+   },
+   {
+    "file": "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
+    "name": "sucesso diz quantos foram lidos e que nada foi importado"
    },
    {
     "file": "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
@@ -109941,6 +110153,10 @@
     "name": "com um envio em andamento, nenhuma outra nota pode ser enviada"
    },
    {
+    "file": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
+    "name": "quando a edge recusa, mostra o motivo que veio no corpo da resposta"
+   },
+   {
     "file": "src/pages/documentos/__tests__/persistenciaFiscal.test.ts",
     "name": "persistencia de documento fiscal e idempotente (QA 130)"
    },
@@ -110367,6 +110583,42 @@
    {
     "file": "src/pages/fornecedores/__tests__/statusFornecedor.test.ts",
     "name": "os demais vão como estão"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx",
+    "name": "GerarOrdem - aviso de homologacao do fornecedor"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx",
+    "name": "sem homologacao: avisa e nao bloqueia a emissao"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx",
+    "name": "reprovado: avisa e nao bloqueia a emissao"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx",
+    "name": "provisorio vencido: avisa a data"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx",
+    "name": "homologado: nao mostra aviso"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx",
+    "name": "falha de leitura nao vira "
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx",
+    "name": "troca de fornecedor: nao herda a homologacao do anterior"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx",
+    "name": "volta a tela: le de novo em vez de repetir o que estava em cache"
+   },
+   {
+    "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx",
+    "name": "sem conexao: leitura pausada nao vira "
    },
    {
     "file": "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx",
@@ -111969,6 +112221,22 @@
     "name": "provisorio nasce com validade de 15 dias"
    },
    {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "aviso de homologacao na ordem de compra"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "so o homologado passa sem aviso"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "provisorio vigente avisa o limite e diz quando a ordem passa dele"
+   },
+   {
+    "file": "src/pages/qualificacao/__tests__/homologacao.test.ts",
+    "name": "provisorio sem data de validade conta como vencido"
+   },
+   {
     "file": "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts",
     "name": "erroDoRequisito"
    },
@@ -112858,11 +113126,27 @@
    },
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-    "name": "marcar um vendedor no painel remove da lista a solicitacao de outro vendedor"
+    "name": "marcar um gestor no painel remove da lista a solicitacao de outro gestor"
    },
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
     "name": "reabrir o painel mostra o filtro que foi aplicado, e nao o estado da primeira abertura"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
+    "name": "Solicitacoes - vendedor da venda nao e o gestor aprovador"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
+    "name": "filtra pelo vendedor do Champions, mesmo com o mesmo gestor nas duas"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
+    "name": "mostra o vendedor no kanban e, na lista, separado do gestor"
+   },
+   {
+    "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
+    "name": "sem vendedor gravado o painel diz que nao ha e o card nao inventa um"
    },
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
@@ -113239,6 +113523,62 @@
    {
     "file": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
     "name": "evento fora de in_progress nao oferece formulario"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.comparativoLotes.test.tsx",
+    "name": "RFxDetails — comparativo por lote"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.comparativoLotes.test.tsx",
+    "name": "mostra preco, total e prazo de cada proposta em cada lote"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.comparativoLotes.test.tsx",
+    "name": "falha de leitura aparece como erro, nao como proposta sem preco"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.comparativoLotes.test.tsx",
+    "name": "proposta sem item gravado mostra estado vazio"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
+    "name": "RFxDetails — editar evento"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
+    "name": "grava so o que mudou: evento, lote alterado, lote removido e criterio novo"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
+    "name": "pesos fora de 100% nao gravam nada"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
+    "name": "peso antigo em fracao e config em texto nao travam nem sao regravados"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
+    "name": "trocar o tipo de um criterio com config em texto grava objeto, sem quebrar em letras"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
+    "name": "prazo alem do prazo de avaliacao e recusado com mensagem, sem gravar"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
+    "name": "proposta que chegou com o formulario aberto impede a gravacao"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
+    "name": "falha no meio avisa que salvou so em parte e fecha o formulario"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
+    "name": "erro ao ler os lotes mostra o erro em vez de um formulario vazio"
+   },
+   {
+    "file": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
+    "name": "com proposta registrada o botao fica desabilitado; evento encerrado nem mostra"
    },
    {
     "file": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
@@ -128929,6 +129269,28 @@
     "raises": [],
     "tables": []
    },
+   "acesso_colegas_do_time": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "Returns": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "acesso_meu_colaborador_id": {
     "args": "",
     "returns": "?",
@@ -128941,17 +129303,6 @@
     "tables": []
    },
    "acesso_meus_papeis": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "Returns": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -129171,6 +129522,17 @@
     "raises": [],
     "tables": []
    },
+   "eventos_reprocessar_sem_tratador": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "fechar_ocorrencia_fornecedor": {
     "args": "",
     "returns": "?",
@@ -129315,6 +129677,39 @@
     "tables": []
    },
    "solicitacao_retem_orcamento": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "tarefas_regras_ligar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "tarefas_regras_semear": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "tarefas_regras_semente": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -130443,7 +130838,15 @@
     "body": "SELECT id, name, description, secret AS decrypted_secret, created_at FROM vault.secrets",
     "src": "supabase/tests/sql/outbox_do_kit.stub.sql"
    },
+   "evento_inbox_sem_tratador": {
+    "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
+    "src": "src/integrations/supabase/types.ts"
+   },
    "prazo_aceite_por_fornecedor": {
+    "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
+    "src": "src/integrations/supabase/types.ts"
+   },
+   "tarefa_inbox_sem_tratador": {
     "body": "(definição fora das migrations — view conhecida só pelo arquivo de tipos)",
     "src": "src/integrations/supabase/types.ts"
    },
@@ -130568,6 +130971,10 @@
    {
     "file": "src/hooks/useApprovalWorkflow.ts",
     "limit": "500"
+   },
+   {
+    "file": "src/hooks/useEditarEventoSourcing.ts",
+    "limit": "1"
    },
    {
     "file": "src/hooks/useEstoque.ts",
@@ -131825,10 +132232,11 @@
       "filtra:supabase/functions/check-cotacao-followup/index.ts",
       "filtra:supabase/functions/cotacao-followup-request/index.ts"
      ],
-     "RFQ": [
+     "numeric": [
+      "escreve:src/pages/sourcing/EditarEventoDialog.tsx",
       "escreve:src/pages/sourcing/RFxCreate.tsx"
      ],
-     "numeric": [
+     "RFQ": [
       "escreve:src/pages/sourcing/RFxCreate.tsx"
      ],
      "scale_1_5": [
@@ -136165,9 +136573,10 @@
    },
    {
     "table": "fornecedor_homologacao",
-    "issue": "acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
+    "issue": "acessada do front (2 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
     "files": [
-     "src/hooks/useHomologacaoFornecedor.ts"
+     "src/hooks/useHomologacaoFornecedor.ts",
+     "src/pages/gerar-ordem/GerarOrdem.tsx"
     ]
    },
    {
@@ -147081,6 +147490,14 @@
    },
    {
     "kind": "revoke",
+    "privs": "insert, update, delete",
+    "object": "fiscal_events",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql"
+   },
+   {
+    "kind": "revoke",
     "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
@@ -152415,9 +152832,10 @@
    },
    {
     "kind": "rls",
-    "msg": "`fornecedor_homologacao`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
+    "msg": "`fornecedor_homologacao`: acessada do front (2 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
     "where": [
-     "src/hooks/useHomologacaoFornecedor.ts"
+     "src/hooks/useHomologacaoFornecedor.ts",
+     "src/pages/gerar-ordem/GerarOrdem.tsx"
     ]
    },
    {
@@ -157266,7 +157684,7 @@
   },
   "src/components/compras/ContractDetailsModal.tsx": {
    "path": "src/components/compras/ContractDetailsModal.tsx",
-   "lines": 632,
+   "lines": 651,
    "exports": [
     "function ContractDetailsModal"
    ],
@@ -158193,7 +158611,7 @@
   },
   "src/components/compras/FiltrosAvancados.tsx": {
    "path": "src/components/compras/FiltrosAvancados.tsx",
-   "lines": 361,
+   "lines": 397,
    "exports": [
     "interface AdvancedFilters",
     "const initialFilters",
@@ -159123,7 +159541,7 @@
   },
   "src/components/compras/SolicitacaoCard.tsx": {
    "path": "src/components/compras/SolicitacaoCard.tsx",
-   "lines": 493,
+   "lines": 498,
    "exports": [
     "const SolicitacaoCard"
    ],
@@ -159162,7 +159580,7 @@
   },
   "src/components/compras/SolicitacaoKanban.tsx": {
    "path": "src/components/compras/SolicitacaoKanban.tsx",
-   "lines": 312,
+   "lines": 318,
    "exports": [
     "function SolicitacaoKanban"
    ],
@@ -160063,7 +160481,7 @@
   },
   "src/components/compras/__tests__/contratoAbasItensDocs.test.tsx": {
    "path": "src/components/compras/__tests__/contratoAbasItensDocs.test.tsx",
-   "lines": 158,
+   "lines": 159,
    "is_test": true,
    "tests": [
     "ContractDetailsModal - abas Itens e Docs (etapa 292)",
@@ -160128,6 +160546,24 @@
     "ContractDetailsModal — PDF com pop-up bloqueado (QA J12-16)",
     "nao diz que gerou quando o navegador bloqueia a janela",
     "diz que gerou quando a janela abre"
+   ]
+  },
+  "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx": {
+   "path": "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
+   "lines": 179,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "tests": [
+    "ContractDetailsModal - pedidos vinculados ao contrato",
+    "oferece só pedidos do fornecedor e da empresa do contrato ainda não vinculados",
+    "grava o vínculo com a empresa do contrato",
+    "desvincula pelo id do vínculo",
+    "não anuncia sucesso quando a RLS não exclui nenhuma linha",
+    "financeiro não lê order_contracts: avisa em vez de afirmar que não há vínculos",
+    "falha na leitura dos vínculos mostra erro, não lista vazia",
+    "contrato sem vínculo mostra o estado vazio"
    ]
   },
   "src/components/compras/__tests__/cotacaoManualCampos.test.tsx": {
@@ -161144,6 +161580,51 @@
    "lines": 91,
    "exports": [
     "function ContractItemsEditor"
+   ]
+  },
+  "src/components/compras/contract/ContractOrdersTab.tsx": {
+   "path": "src/components/compras/contract/ContractOrdersTab.tsx",
+   "lines": 253,
+   "exports": [
+    "interface OrderContractLink",
+    "function ContractOrdersTab"
+   ],
+   "tables": [
+    {
+     "table": "pedidos",
+     "op": "select"
+    },
+    {
+     "table": "order_contracts",
+     "op": "insert"
+    },
+    {
+     "table": "order_contracts",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "pedidos": [
+     "data_emissao",
+     "fornecedor_id",
+     "id",
+     "numero",
+     "status",
+     "tenant_id",
+     "valor_total"
+    ],
+    "order_contracts": [
+     "id"
+    ]
+   },
+   "errors": [
+    " className=",
+    "Contrato sem empresa",
+    "Erro ao desvincular o pedido",
+    "Erro ao vincular o pedido",
+    "Este pedido já está vinculado ao contrato.",
+    "Sem permissão para desvincular este pedido.",
+    "Sem permissão para vincular pedidos a este contrato."
    ]
   },
   "src/components/compras/contract/ContractPenaltiesTab.tsx": {
@@ -168248,7 +168729,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 657,
+   "lines": 658,
    "exports": [
     "type CostCenter",
     "type GrupoProducao",
@@ -168534,13 +169015,15 @@
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts": {
    "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts",
-   "lines": 68,
+   "lines": 80,
    "is_test": true,
    "tests": [
     "recorte por id (QA J2-18)",
     "a consulta filtra por id no servidor, sem depender da pagina",
     "sem o recorte a consulta nao filtra id",
-    "a chave de cache separa a solicitacao do link da lista completa"
+    "a chave de cache separa a solicitacao do link da lista completa",
+    "colunas do vendedor da venda",
+    "a lista pede vendedor_nome e vendedor_email ao banco"
    ]
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx": {
@@ -170453,6 +170936,109 @@
     "useCreditosFornecedor",
     "useDevolucaoItens",
     "useDevolucoesKPIs"
+   ]
+  },
+  "src/hooks/useEditarEventoSourcing.ts": {
+   "path": "src/hooks/useEditarEventoSourcing.ts",
+   "lines": 219,
+   "exports": [
+    "type EventoEdicao",
+    "type LoteEditado",
+    "type CriterioEditado",
+    "type EdicaoInput",
+    "const AVISO_COM_PROPOSTA",
+    "function useEditarEventoSourcing",
+    "class GravacaoParcial"
+   ],
+   "tables": [
+    {
+     "table": "sourcing_responses",
+     "op": "select"
+    },
+    {
+     "table": "auction_bids",
+     "op": "select"
+    },
+    {
+     "table": "sourcing_events",
+     "op": "select"
+    },
+    {
+     "table": "sourcing_event_lots",
+     "op": "select"
+    },
+    {
+     "table": "sourcing_event_criteria",
+     "op": "select"
+    },
+    {
+     "table": "sourcing_events",
+     "op": "select,update"
+    },
+    {
+     "table": "sourcing_event_lots",
+     "op": "ref"
+    },
+    {
+     "table": "sourcing_event_lots",
+     "op": "select,update"
+    },
+    {
+     "table": "sourcing_event_lots",
+     "op": "delete,select"
+    },
+    {
+     "table": "sourcing_event_criteria",
+     "op": "ref"
+    },
+    {
+     "table": "sourcing_event_criteria",
+     "op": "select,update"
+    },
+    {
+     "table": "sourcing_event_criteria",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "sourcing_responses": [
+     "event_id",
+     "id"
+    ],
+    "auction_bids": [
+     "event_id",
+     "id"
+    ],
+    "sourcing_events": [
+     "closes_at",
+     "description",
+     "evaluation_deadline",
+     "id",
+     "status",
+     "tenant_id",
+     "title"
+    ],
+    "sourcing_event_lots": [
+     "event_id",
+     "id"
+    ],
+    "sourcing_event_criteria": [
+     "event_id",
+     "id"
+    ]
+   },
+   "errors": [
+    "Erro: ",
+    "o banco recusou a alteração"
+   ],
+   "rule_comments": [
+    "So vai quando o prazo mudou. */"
+   ],
+   "hooks": [
+    "useEditarEventoSourcing"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/hooks/useEstoque.ts": {
@@ -172749,7 +173335,7 @@
   },
   "src/hooks/useSourcingWorkflow.ts": {
    "path": "src/hooks/useSourcingWorkflow.ts",
-   "lines": 460,
+   "lines": 480,
    "exports": [
     "type SourcingStatus",
     "const TRANSICOES_SOURCING",
@@ -172763,6 +173349,8 @@
     "type RegistrarPropostaInput",
     "function calcularTotalProposta",
     "function useSourcingWorkflow",
+    "type ResponseItem",
+    "function useSourcingResponseItems",
     "type FornecedorConvidavel",
     "function useFornecedoresParaConvite"
    ],
@@ -172824,6 +173412,10 @@
      "op": "insert"
     },
     {
+     "table": "sourcing_response_items",
+     "op": "select"
+    },
+    {
      "table": "fornecedores",
      "op": "select"
     },
@@ -172856,6 +173448,9 @@
      "event_id",
      "id",
      "status"
+    ],
+    "sourcing_response_items": [
+     "response_id"
     ],
     "fornecedores": [
      "email",
@@ -172931,11 +173526,13 @@
     }
    ],
    "rule_comments": [
-    "Apenas `valid`/`winning` entram no ranking — `rejected`/`withdrawn` nao sao oferta viva."
+    "Apenas `valid`/`winning` entram no ranking — `rejected`/`withdrawn` nao sao oferta viva.",
+    "Preco e prazo por lote das propostas do evento (`sourcing_response_items`). */"
    ],
    "hooks": [
     "useAuctionBids",
     "useSourcingWorkflow",
+    "useSourcingResponseItems",
     "useFornecedoresParaConvite"
    ],
    "calc_fns": [
@@ -173868,12 +174465,14 @@
   },
   "src/hooks/__tests__/useCriticalAlertsBadge.test.ts": {
    "path": "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
-   "lines": 85,
+   "lines": 112,
    "is_test": true,
    "tests": [
     "useCriticalAlertsBadge",
     "consulta as tres severidades que exigem acao, HIGH incluida",
     "alerta HIGH que chega pelo Realtime incrementa o sininho",
+    "com empresa definida, o alerta global dos scanners tambem conta",
+    "alerta de outra empresa nao incrementa",
     "alerta INFO nao incrementa",
     "marcar como visto zera a contagem"
    ]
@@ -174860,7 +175459,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12784,
+   "lines": 12902,
    "exports": [
     "type Json",
     "type Database",
@@ -175871,13 +176470,9 @@
   },
   "src/lib/security.ts": {
    "path": "src/lib/security.ts",
-   "lines": 91,
+   "lines": 22,
    "exports": [
-    "const security",
     "function openExternalUrl"
-   ],
-   "rule_comments": [
-    "Handles sanitization, security validation and audit logging."
    ]
   },
   "src/lib/sentry.ts": {
@@ -175956,7 +176551,7 @@
   },
   "src/lib/solicitacoesHelpers.ts": {
    "path": "src/lib/solicitacoesHelpers.ts",
-   "lines": 324,
+   "lines": 338,
    "exports": [
     "const mapDbStatusToLegacy",
     "const mapLegacyStatusToDb",
@@ -175965,6 +176560,7 @@
     "const nomeDoGestor",
     "const quantidadeAComprarNaTela",
     "const tipoLegadoDoGrupo",
+    "const vendedorDaVenda",
     "const adaptToLegacyFormat",
     "interface PontoMatriz",
     "const posicoesDaMatriz",
@@ -177556,30 +178152,13 @@
   },
   "src/lib/__tests__/security.test.ts": {
    "path": "src/lib/__tests__/security.test.ts",
-   "lines": 103,
+   "lines": 40,
    "is_test": true,
    "tests": [
-    "security.isDangerous",
-    "detects <script tag",
-    "detects javascript: protocol",
-    "detects onerror= attribute",
-    "detects onload= attribute",
-    "detects eval( call",
-    "detects SQL INJECTION phrase",
-    "returns false for safe plain text",
-    "returns false for empty string",
-    "returns false for regular HTML",
-    "returns false for a URL without javascript scheme",
-    "is case-insensitive for <SCRIPT tag",
-    "is case-insensitive for JAVASCRIPT: protocol",
-    "detects SQL injection with extra spaces",
-    "returns a boolean",
-    "security.sanitize",
-    "returns empty string for empty input",
-    "returns empty string for falsy input",
-    "returns a string",
-    "passes through safe HTML",
-    "removes script tags and javascript: links"
+    "openExternalUrl",
+    "abre http e https com noopener,noreferrer",
+    "bloqueia protocolo perigoso e URL inválida",
+    "não abre nada com valor vazio"
    ]
   },
   "src/lib/__tests__/sentry.test.ts": {
@@ -178659,7 +179238,7 @@
   },
   "src/pages/admin/ERPConnections.tsx": {
    "path": "src/pages/admin/ERPConnections.tsx",
-   "lines": 731,
+   "lines": 734,
    "exports": [
     "default ERPConnections"
    ],
@@ -179069,7 +179648,7 @@
   },
   "src/pages/admin/PunchOutCatalogs.tsx": {
    "path": "src/pages/admin/PunchOutCatalogs.tsx",
-   "lines": 336,
+   "lines": 338,
    "exports": [
     "default PunchOutCatalogs"
    ],
@@ -179097,11 +179676,11 @@
     "punchout-setup"
    ],
    "errors": [
-    "A edge punchout-setup n?o devolveu o XML de SetupRequest.",
+    "A edge punchout-setup não devolveu o XML de SetupRequest.",
     "Erro ao iniciar PunchOut: ",
     "Erro ao salvar catálogo: ",
     "Informe o shared secret do fornecedor",
-    "N?o foi poss?vel copiar o XML ? selecione o texto manualmente",
+    "Não foi possível copiar o XML — selecione o texto manualmente",
     "Preencha fornecedor, setup URL e identidade",
     "Resposta vazia da edge de cifra"
    ],
@@ -179490,7 +180069,7 @@
   },
   "src/pages/admin/WorkflowAdmin.tsx": {
    "path": "src/pages/admin/WorkflowAdmin.tsx",
-   "lines": 833,
+   "lines": 852,
    "exports": [
     "default WorkflowAdmin"
    ],
@@ -180420,9 +180999,18 @@
     "erro da edge aparece na tela"
    ]
   },
+  "src/pages/admin/__tests__/PunchOutCatalogs.test.tsx": {
+   "path": "src/pages/admin/__tests__/PunchOutCatalogs.test.tsx",
+   "lines": 60,
+   "is_test": true,
+   "tests": [
+    "PunchOutCatalogs só gera o XML de setup",
+    "diz que nada é enviado ao fornecedor, na tela e depois de gerar o XML, com acentos corretos"
+   ]
+  },
   "src/pages/admin/__tests__/PunchOutSessionsPanel.test.tsx": {
    "path": "src/pages/admin/__tests__/PunchOutSessionsPanel.test.tsx",
-   "lines": 66,
+   "lines": 67,
    "is_test": true,
    "tests": [
     "PunchOutSessionsPanel",
@@ -180531,7 +181119,7 @@
   },
   "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx": {
    "path": "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx",
-   "lines": 174,
+   "lines": 198,
    "is_test": true,
    "tests": [
     "aba de monitoramento de workflows lê o banco",
@@ -180540,7 +181128,10 @@
     "mostra vazio honesto quando a consulta volta com zero linhas",
     "só pede instâncias em aberto ao banco, para o título não mentir",
     "agrupa a fila pelo nó atual, não pelo label, e mostra o workflow de cada etapa",
-    "declara na tela o recorte quando há mais instâncias em aberto que o limite"
+    "declara na tela o recorte quando há mais instâncias em aberto que o limite",
+    "abas de cadastro avisam que nada ali é executado",
+    "a aba de templates diz que os modelos não são executados",
+    "a aba de SoD diz que as regras não são cobradas"
    ]
   },
   "src/pages/admin/__tests__/alertRunbooks.test.ts": {
@@ -180685,11 +181276,12 @@
   },
   "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx": {
    "path": "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
-   "lines": 91,
+   "lines": 104,
    "is_test": true,
    "tests": [
     "ERPConnections - stub do erp-sync nao vira sucesso (PR #654)",
     "resposta 2xx com status ",
+    "sucesso diz quantos foram lidos e que nada foi importado",
     "status de sucesso de verdade continua passando"
    ]
   },
@@ -184264,7 +184856,7 @@
   },
   "src/pages/documentos/DocumentosFiscais.tsx": {
    "path": "src/pages/documentos/DocumentosFiscais.tsx",
-   "lines": 587,
+   "lines": 589,
    "exports": [
     "default DocumentosFiscais"
    ],
@@ -184836,7 +185428,7 @@
   },
   "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx": {
    "path": "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
-   "lines": 197,
+   "lines": 215,
    "is_test": true,
    "tests": [
     "DocumentosFiscais - manifestacao do destinatario (fiscal-orchestrator)",
@@ -184847,7 +185439,8 @@
     "depois do sucesso o botao some, sem janela para reenviar",
     "um envio aceito continua valendo mesmo com uma falha mais recente",
     "sem conseguir ler o historico o botao fica desabilitado",
-    "com um envio em andamento, nenhuma outra nota pode ser enviada"
+    "com um envio em andamento, nenhuma outra nota pode ser enviada",
+    "quando a edge recusa, mostra o motivo que veio no corpo da resposta"
    ]
   },
   "src/pages/documentos/__tests__/persistenciaFiscal.test.ts": {
@@ -185268,7 +185861,7 @@
   },
   "src/pages/gerar-ordem/GerarOrdem.tsx": {
    "path": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "lines": 851,
+   "lines": 895,
    "exports": [
     "default GerarOrdem"
    ],
@@ -185287,6 +185880,10 @@
     },
     {
      "table": "fornecedores",
+     "op": "select"
+    },
+    {
+     "table": "fornecedor_homologacao",
      "op": "select"
     },
     {
@@ -185321,6 +185918,12 @@
      "status",
      "telefone",
      "tipo"
+    ],
+    "fornecedor_homologacao": [
+     "desfecho",
+     "fornecedor_id",
+     "provisorio_expira_em",
+     "provisorio_limite"
     ]
    },
    "navigates": [
@@ -185449,6 +186052,23 @@
      "params": "desconto: number, subtotal: number",
      "body": ""
     }
+   ]
+  },
+  "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx": {
+   "path": "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx",
+   "lines": 183,
+   "is_test": true,
+   "doc": "RB-020: a ordem de compra avisa quando o fornecedor da cotacao vencedora nao esta homologado. E aviso, nao trava: o botao de emitir continua habilitado.",
+   "tests": [
+    "GerarOrdem - aviso de homologacao do fornecedor",
+    "sem homologacao: avisa e nao bloqueia a emissao",
+    "reprovado: avisa e nao bloqueia a emissao",
+    "provisorio vencido: avisa a data",
+    "homologado: nao mostra aviso",
+    "falha de leitura nao vira ",
+    "troca de fornecedor: nao herda a homologacao do anterior",
+    "volta a tela: le de novo em vez de repetir o que estava em cache",
+    "sem conexao: leitura pausada nao vira "
    ]
   },
   "src/pages/gerar-ordem/__tests__/GerarOrdem.congelamentoFiscal.test.tsx": {
@@ -187367,7 +187987,7 @@
   },
   "src/pages/qualificacao/homologacao.ts": {
    "path": "src/pages/qualificacao/homologacao.ts",
-   "lines": 115,
+   "lines": 139,
    "exports": [
     "const ITENS_HOMOLOGACAO",
     "type ItemHomologacao",
@@ -187384,7 +188004,8 @@
     "function motivoBloqueioHomologacao",
     "function inicioDoProvisorio",
     "function provisorioVencido",
-    "function fornecedorLiberado"
+    "function fornecedorLiberado",
+    "function avisoDeHomologacao"
    ],
    "enums": [
     {
@@ -187407,7 +188028,8 @@
     }
    ],
    "rule_comments": [
-    "o limite da RN-22 -- acima disso nao passa."
+    "o limite da RN-22 -- acima disso nao passa.",
+    "O dia do vencimento ainda vale, no fuso de quem compra."
    ],
    "doc": "RB-020: regras do checklist de homologacao de fornecedor. O plano Bitrix->Supply pede a homologacao como tarefa com checklist obrigatorio (Receita, Escavador, consulta financeira, Street View, Google, Reclame Aqui, visita) e desfecho explicito. As regras que decidem o que pode ser aprovado ficam aqu …",
    "calc_fns": [
@@ -187547,7 +188169,7 @@
   },
   "src/pages/qualificacao/__tests__/homologacao.test.ts": {
    "path": "src/pages/qualificacao/__tests__/homologacao.test.ts",
-   "lines": 93,
+   "lines": 115,
    "is_test": true,
    "tests": [
     "RB-020 checklist de homologacao",
@@ -187558,7 +188180,11 @@
     "provisorio com valor acima de R$ 5.000 nao libera (RN-22)",
     "provisorio vencido para de liberar",
     "homologado libera qualquer valor e nao homologado nunca",
-    "provisorio nasce com validade de 15 dias"
+    "provisorio nasce com validade de 15 dias",
+    "aviso de homologacao na ordem de compra",
+    "so o homologado passa sem aviso",
+    "provisorio vigente avisa o limite e diz quando a ordem passa dele",
+    "provisorio sem data de validade conta como vencido"
    ]
   },
   "src/pages/qualificacao/__tests__/requisitoQualificacao.test.ts": {
@@ -188566,7 +189192,7 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 730,
+   "lines": 744,
    "exports": [
     "default Solicitacoes"
    ],
@@ -188664,13 +189290,17 @@
   },
   "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-   "lines": 164,
+   "lines": 215,
    "is_test": true,
-   "doc": "E052 (B1-294, B3-370, B3-452): o painel de filtro avancado coletava empresas, prioridades, periodo e valor, mas \"Aplicar\" chamava `onApply={() => {}}` e nada era aplicado; vendedor e fornecedor existiam no contrato sem campo na interface. Este teste monta a pagina com duas solicitacoes de vendedores …",
+   "doc": "E052 (B1-294, B3-370, B3-452): o painel de filtro avancado coletava empresas, prioridades, periodo e valor, mas \"Aplicar\" chamava `onApply={() => {}}` e nada era aplicado; vendedor e fornecedor existiam no contrato sem campo na interface. Este teste monta a pagina com duas solicitacoes de gestores d …",
    "tests": [
     "Solicitacoes - filtro avancado aplica de verdade (E052)",
-    "marcar um vendedor no painel remove da lista a solicitacao de outro vendedor",
-    "reabrir o painel mostra o filtro que foi aplicado, e nao o estado da primeira abertura"
+    "marcar um gestor no painel remove da lista a solicitacao de outro gestor",
+    "reabrir o painel mostra o filtro que foi aplicado, e nao o estado da primeira abertura",
+    "Solicitacoes - vendedor da venda nao e o gestor aprovador",
+    "filtra pelo vendedor do Champions, mesmo com o mesmo gestor nas duas",
+    "mostra o vendedor no kanban e, na lista, separado do gestor",
+    "sem vendedor gravado o painel diz que nao ha e o card nao inventa um"
    ]
   },
   "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts": {
@@ -188822,6 +189452,49 @@
    "temporal": [
     "const h = Math.floor(diff / (1000 * 60 * 60));",
     "const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));"
+   ]
+  },
+  "src/pages/sourcing/ComparativoLotes.tsx": {
+   "path": "src/pages/sourcing/ComparativoLotes.tsx",
+   "lines": 124,
+   "exports": [
+    "function ComparativoLotes"
+   ],
+   "rule_comments": [
+    "Preco e prazo de cada proposta, lote a lote. */"
+   ]
+  },
+  "src/pages/sourcing/EditarEventoDialog.tsx": {
+   "path": "src/pages/sourcing/EditarEventoDialog.tsx",
+   "lines": 367,
+   "exports": [
+    "function EditarEventoDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "editar-rfx-prazo",
+     "rules": "type=datetime-local"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "numeric",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "CHECK `sourcing_events_dates_order`: o fechamento nao passa do prazo de avaliacao."
+   ],
+   "calc_fns": [
+    {
+     "name": "validar",
+     "params": "",
+     "body": "if (!titulo.trim() || !prazo) return 'Preencha o título e a data de fechamento.'; if (prazo !== prazoOriginal && !(new Date(prazo).getTime() > Date.now())) { return 'A nova data de fechamento precisa ser no futuro.'; } /* CHECK `sourcing_events_dates_order`: o fechamento nao passa do prazo de avaliacao. */ const limite = original.evento.evaluation_deadline; if (prazo !== prazoOriginal && limite && new Date(prazo) > new Date(limite)) { return `A data de fechamento não pode passar do prazo de aval …"
+    }
+   ],
+   "percents": [
+    "// Ha eventos com peso em fracao (0,4): so cobra 100% de quem mexeu nos pesos."
    ]
   },
   "src/pages/sourcing/QuestionarioRFxTab.tsx": {
@@ -188978,7 +189651,7 @@
   },
   "src/pages/sourcing/RFxDetails.tsx": {
    "path": "src/pages/sourcing/RFxDetails.tsx",
-   "lines": 775,
+   "lines": 806,
    "exports": [
     "default RFxDetails"
    ],
@@ -189174,6 +189847,59 @@
     "envia o lance do convidado escolhido, com o valor em pt-BR convertido para numero",
     "convidado que recusou nao aparece como opcao de lance",
     "evento fora de in_progress nao oferece formulario"
+   ]
+  },
+  "src/pages/sourcing/__tests__/RFxDetails.comparativoLotes.test.tsx": {
+   "path": "src/pages/sourcing/__tests__/RFxDetails.comparativoLotes.test.tsx",
+   "lines": 141,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/sourcing/:id",
+     "component": "RFxDetails",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "rule_comments": [
+    "comparativo so mostrava o total. Aqui cobramos preco e prazo por lote na tela."
+   ],
+   "doc": "`sourcing_response_items` era gravado ao registrar a proposta e nunca lido: o comparativo so mostrava o total. Aqui cobramos preco e prazo por lote na tela.",
+   "tests": [
+    "RFxDetails — comparativo por lote",
+    "mostra preco, total e prazo de cada proposta em cada lote",
+    "falha de leitura aparece como erro, nao como proposta sem preco",
+    "proposta sem item gravado mostra estado vazio"
+   ]
+  },
+  "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx": {
+   "path": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
+   "lines": 253,
+   "is_test": true,
+   "routes": [
+    {
+     "path": "/sourcing/:id",
+     "component": "RFxDetails",
+     "guard": "",
+     "roles": []
+    }
+   ],
+   "rule_comments": [
+    "* O RFx so sabia INSERT: um erro de titulo, prazo, lote ou peso depois de lancado",
+    "Prazo intocado nao e regravado."
+   ],
+   "doc": "O RFx so sabia INSERT: um erro de titulo, prazo, lote ou peso depois de lancado so se corrigia no banco. Editar vale enquanto nao houver proposta nem lance.",
+   "tests": [
+    "RFxDetails — editar evento",
+    "grava so o que mudou: evento, lote alterado, lote removido e criterio novo",
+    "pesos fora de 100% nao gravam nada",
+    "peso antigo em fracao e config em texto nao travam nem sao regravados",
+    "trocar o tipo de um criterio com config em texto grava objeto, sem quebrar em letras",
+    "prazo alem do prazo de avaliacao e recusado com mensagem, sem gravar",
+    "proposta que chegou com o formulario aberto impede a gravacao",
+    "falha no meio avisa que salvou so em parte e fecha o formulario",
+    "erro ao ler os lotes mostra o erro em vez de um formulario vazio",
+    "com proposta registrada o botao fica desabilitado; evento encerrado nem mostra"
    ]
   },
   "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx": {
@@ -190909,7 +191635,7 @@
   },
   "src/types/contract.ts": {
    "path": "src/types/contract.ts",
-   "lines": 102,
+   "lines": 103,
    "exports": [
     "interface Contract",
     "interface PenaltyClause",
@@ -190930,7 +191656,7 @@
   },
   "src/types/legacyTypes.ts": {
    "path": "src/types/legacyTypes.ts",
-   "lines": 129,
+   "lines": 132,
    "exports": [
     "interface LegacySolicitacao",
     "interface LegacyCotacao",
@@ -191962,7 +192688,7 @@
     "conexao ${connection.erp_type} sem endpoint configurado para ",
     "credencial ERP corrompida",
     "credencial ERP em formato desconhecido",
-    "envio para o ERP (push) ainda nao suportado: use pull para importar ou configure um adaptador"
+    "envio para o ERP (push) ainda nao suportado: use pull para ler (nada e importado) ou configure um adaptador"
    ],
    "params": [
     {
@@ -192627,7 +193353,7 @@
   },
   "supabase/functions/_shared/security.ts": {
    "path": "supabase/functions/_shared/security.ts",
-   "lines": 401,
+   "lines": 389,
    "exports": [
     "type SupabaseClientLike",
     "const buildCorsHeaders",
@@ -192635,7 +193361,6 @@
     "const responses",
     "function stripHtml",
     "function safeErrorMessage",
-    "const validateTenant",
     "const getAuthUser",
     "const getTenantId",
     "function timingSafeEqualStr",
@@ -192668,8 +193393,7 @@
     "Missing Authorization header",
     "Security error: User has no tenant membership",
     "Security error: getTenantId requires an authenticated user",
-    "Security error: preferredTenantId does not match user",
-    "validateTenant() está descontinuado (M-02). Use getAuthUser(req) + getTenantId(client, user) para resolver o tenant via user_tenants."
+    "Security error: preferredTenantId does not match user"
    ],
    "status_values": [
     {
@@ -192686,7 +193410,6 @@
    "rule_comments": [
     "* Contrato estrutural mínimo do client Supabase usado pelas helpers de",
     "(`user_tenants`) — o header, se presente, é apenas logado como aviso e",
-    "Mantido apenas para não quebrar callers legados durante a migração.",
     "minimo que usamos. O cast na fronteira evita casar tipos nominais (a classe",
     "alternar entre múltiplas empresas do grupo, deve passar `preferredTenantId`"
    ],
@@ -192695,11 +193418,6 @@
      "name": "validateAuth",
      "params": "req: Request",
      "body": "const authHeader = req.headers.get('Authorization'); if (!authHeader) { throw new Error('Missing Authorization header'); } return authHeader;"
-    },
-    {
-     "name": "validateTenant",
-     "params": "_req: Request, _resourceTenantId?: string",
-     "body": "throw new Error( \"validateTenant() está descontinuado (M-02). Use getAuthUser(req) + getTenantId(client, user) para resolver o tenant via user_tenants.\" );"
     }
    ],
    "uses_service_role": true
@@ -195995,7 +196713,7 @@
   },
   "supabase/functions/dependency-health/index.test.ts": {
    "path": "supabase/functions/dependency-health/index.test.ts",
-   "lines": 315,
+   "lines": 340,
    "is_test": true,
    "env": [
     "ALLOWED_ORIGINS",
@@ -196014,15 +196732,21 @@
     {
      "name": "ORIGEM_TESTE",
      "value": "\"https://promo-supply-v2.vercel.app\""
+    },
+    {
+     "name": "TENTATIVAS",
+     "value": "4"
     }
    ],
    "rule_comments": [
     "• POST (no auth)            → 403 \"Forbidden: admin role required\"",
-    "POST sem Authorization -> 403 `{\"error\":\"Forbidden: admin role required\"}`."
+    "POST sem Authorization -> 403 `{\"error\":\"Forbidden: admin role required\"}`.",
+    "subindo. Isso nao e a resposta da funcao, entao nao pode virar assercao -- o teste"
    ],
    "doc": "Deno tests for the dependency-health edge function. Coverage: • OPTIONS → 204 + CORS (nao exige JWT) • POST (no auth) → 403 \"Forbidden: admin role required\" • GET (usuario autenticado) → 200 + valid snapshot shape • POST (QA user, que e' admin) → nao 403: passa do guard e responde 200/500 • POST (ad …",
    "temporal": [
-    "const timeoutId = setTimeout(() => controller.abort(), 3000);"
+    "const timeoutId = setTimeout(() => controller.abort(), 3000);",
+    "if (tentativa < TENTATIVAS) await new Promise((r) => setTimeout(r, 1000 * tentativa));"
    ]
   },
   "supabase/functions/dependency-health/index.ts": {
@@ -203404,6 +204128,10 @@
     "v_resta := p_horas * interval '1 hour';"
    ]
   },
+  "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql": {
+   "path": "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql",
+   "lines": 27
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -204619,10 +205347,179 @@
   }
  },
  "git": {
-  "sha": "75cf934403d0efb06cafa8cfe8a08f6ff5e65ed3",
+  "sha": "47e945644d0d14fa6e12f7092f8beec7ae92d903",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "47e9456",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(contratos): vincular e desvincular pedidos na tela do contrato (#1490)",
+    "files": [
+     "src/components/compras/ContractDetailsModal.tsx",
+     "src/components/compras/__tests__/contratoAbasItensDocs.test.tsx",
+     "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
+     "src/components/compras/contract/ContractOrdersTab.tsx",
+     "src/types/contract.ts"
+    ]
+   },
+   {
+    "sha": "b49b75e",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ci): corta a cascata infinita do aviso de falha na main (#1493)",
+    "files": [
+     ".github/workflows/notifica-falha-main.yml"
+    ]
+   },
+   {
+    "sha": "99a068c",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(sourcing): editar evento RFx enquanto não houver proposta (#1494)",
+    "files": [
+     "src/hooks/useEditarEventoSourcing.ts",
+     "src/pages/sourcing/EditarEventoDialog.tsx",
+     "src/pages/sourcing/RFxDetails.tsx",
+     "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx"
+    ]
+   },
+   {
+    "sha": "7de932a",
+    "date": "2026-12-27",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1482)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
+   {
+    "sha": "e199c06",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "chore(seguranca): remove codigo de seguranca que ninguem chamava (E188) (#1476)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+     "src/lib/__tests__/security.test.ts",
+     "src/lib/security.ts",
+     "supabase/functions/_shared/security.ts"
+    ]
+   },
+   {
+    "sha": "611468b",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(pedidos): avisar homologação pendente do fornecedor ao gerar a ordem (#1492)",
+    "files": [
+     "src/pages/gerar-ordem/GerarOrdem.tsx",
+     "src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx",
+     "src/pages/qualificacao/__tests__/homologacao.test.ts",
+     "src/pages/qualificacao/homologacao.ts"
+    ]
+   },
+   {
+    "sha": "28c87d6",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(solicitacoes): filtro separa gestor aprovador do vendedor da venda (#1491)",
+    "files": [
+     "src/components/compras/FiltrosAvancados.tsx",
+     "src/components/compras/SolicitacaoCard.tsx",
+     "src/components/compras/SolicitacaoKanban.tsx",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/lib/solicitacoesHelpers.ts",
+     "src/pages/solicitacoes/Solicitacoes.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
+     "src/types/legacyTypes.ts"
+    ]
+   },
+   {
+    "sha": "6fb7f97",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(erp): dizer que o pull só lê os registros e não importa (#1488)",
+    "files": [
+     "src/pages/admin/ERPConnections.tsx",
+     "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
+     "supabase/functions/_shared/erp_connector.ts",
+     "supabase/functions/erp-sync/index.ts"
+    ]
+   },
+   {
+    "sha": "9c85cc5",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(punchout): corrigir acentos e deixar claro que só gera o XML (#1487)",
+    "files": [
+     "src/pages/admin/PunchOutCatalogs.tsx",
+     "src/pages/admin/PunchOutSessionsPanel.tsx",
+     "src/pages/admin/__tests__/PunchOutCatalogs.test.tsx",
+     "src/pages/admin/__tests__/PunchOutSessionsPanel.test.tsx"
+    ]
+   },
+   {
+    "sha": "d2ff9a9",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(alertas): sininho volta a contar os alertas globais do sistema (#1483)",
+    "files": [
+     "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
+     "src/hooks/useCriticalAlertsBadge.ts"
+    ]
+   },
+   {
+    "sha": "99c59ac",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(sourcing): comparativo de propostas com preço e prazo por lote (#1489)",
+    "files": [
+     "src/hooks/useSourcingWorkflow.ts",
+     "src/pages/sourcing/ComparativoLotes.tsx",
+     "src/pages/sourcing/RFxDetails.tsx",
+     "src/pages/sourcing/__tests__/RFxDetails.comparativoLotes.test.tsx"
+    ]
+   },
+   {
+    "sha": "44a2790",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(workflow): avisar que modelos e regras de SoD não são executados (#1486)",
+    "files": [
+     "src/pages/admin/WorkflowAdmin.tsx",
+     "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx"
+    ]
+   },
+   {
+    "sha": "e7b671e",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(teste): dependency-health nao reprova mais em partida a frio da edge (#1477)",
+    "files": [
+     "supabase/functions/dependency-health/index.test.ts"
+    ]
+   },
+   {
+    "sha": "a8571e6",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "security(db): trilha fiscal_events passa a ser gravada só pelo servidor (#1485)",
+    "files": [
+     "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql",
+     "supabase/migrations/ledger.json"
+    ]
+   },
+   {
+    "sha": "a262e1d",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(fiscal): mostrar na tela o motivo da recusa da manifestação (#1484)",
+    "files": [
+     "src/pages/documentos/DocumentosFiscais.tsx",
+     "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx"
+    ]
+   },
    {
     "sha": "75cf934",
     "date": "2026-12-27",
@@ -204843,222 +205740,23 @@
      "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
      "src/pages/documentos/chaveNfe.ts"
     ]
-   },
-   {
-    "sha": "6d49287",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(observabilidade): erros das telas vao para o Sentry com mascara de dado pessoal (#1469)",
-    "files": [
-     ".env.example",
-     "bun.lock",
-     "index.html",
-     "package-lock.json",
-     "package.json",
-     "src/components/feedback/GlobalErrorBoundary.tsx",
-     "src/features/layout/components/ModuleErrorBoundary.tsx",
-     "src/lib/__tests__/sentry.test.ts",
-     "src/lib/__tests__/sentryPrivacidade.test.ts",
-     "src/lib/sentry.ts",
-     "src/lib/sentryPrivacidade.ts",
-     "src/main.tsx",
-     "vercel.json"
-    ]
-   },
-   {
-    "sha": "b0aaedd",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(cotacao): follow-up sai de dominio que existe (#1464)",
-    "files": [
-     "docs/agentes/servicos-externos.md",
-     "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
-     "supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts",
-     "supabase/functions/check-cotacao-followup/index.ts"
-    ]
-   },
-   {
-    "sha": "345416d",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(solicitacoes): indicadores do topo com total real e lote validado por transicao (E051) (#1440)",
-    "files": [
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "src/lib/solicitacoesHelpers.ts",
-     "src/pages/gerar-ordem/GerarOrdem.tsx",
-     "src/pages/solicitacoes/Solicitacoes.tsx",
-     "src/pages/solicitacoes/__tests__/solicitacaoTransicao.test.ts",
-     "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
-     "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
-     "src/pages/solicitacoes/__tests__/solicitacoesKpiEscopo.test.ts",
-     "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx"
-    ]
-   },
-   {
-    "sha": "12b6288",
-    "date": "2026-12-26",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1431)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "3e6c8eb",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(solicitacoes): cartao deixa de prometer decisao que o servidor recusa (E053) (#1460)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
-     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/compras/SolicitacaoCard.tsx",
-     "src/components/compras/__tests__/solicitacaoCardSwipeEscreve.test.tsx"
-    ]
-   },
-   {
-    "sha": "886fbeb",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(kanban): reverter prazo duplicado que derrubou o CI da main (#1458)",
-    "files": [
-     "src/lib/__tests__/kanbanSla.prazo.test.ts",
-     "src/lib/kanbanSla.ts"
-    ]
-   },
-   {
-    "sha": "54301dc",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "fix(testes): e076 nao depende mais do dia da semana (CI de sabado e domingo) (#1462)",
-    "files": [
-     "supabase/tests/sql/e076_tarefas_compras.test.sql"
-    ]
-   },
-   {
-    "sha": "f01678a",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "test(workflow): fuzz espera 422 na recusa por contrato (#1450)",
-    "files": [
-     "supabase/functions/workflow-engine/fuzz.test.ts"
-    ]
-   },
-   {
-    "sha": "5d1fd38",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(i18n): documento se declarava ingles com a tela toda em portugues (#1457)",
-    "files": [
-     "src/i18n/__tests__/deteccao.test.ts",
-     "src/i18n/config.ts"
-    ]
-   },
-   {
-    "sha": "f3c9edd",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(sla): graficos de prazo contavam dias em UTC e mudavam conforme a hora (#1456)",
-    "files": [
-     "src/components/compras/CriticalAlertsBar.tsx",
-     "src/components/compras/SLADistributionChart.tsx",
-     "src/lib/__tests__/diasAteData.test.ts",
-     "src/lib/utils.ts"
-    ]
-   },
-   {
-    "sha": "a8838db",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(auth): painel do login ficava ilegivel no tema claro (#1455)",
-    "files": [
-     "src/pages/auth/AuthBranding.tsx"
-    ]
-   },
-   {
-    "sha": "4fc3ea8",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(sourcing): pedido sem itens inflava o preco medio da categoria (#1454)",
-    "files": [
-     "src/components/compras/SourcingHistoryConsole.tsx",
-     "src/hooks/usePurchaseHistory.ts",
-     "src/lib/__tests__/sourcingAnalytics.semItens.test.ts",
-     "src/lib/sourcingAnalytics.ts",
-     "src/pages/historico/HistoricoRegistrosTab.tsx"
-    ]
-   },
-   {
-    "sha": "014ff6e",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(kanban): solicitacao com prazo para hoje nascia vencida (#1453)",
-    "files": [
-     "src/lib/__tests__/kanbanSla.prazo.test.ts",
-     "src/lib/kanbanSla.ts"
-    ]
-   },
-   {
-    "sha": "f4aff87",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(ui): cor fixa nos primitivos deixava o tema claro ilegivel (#1452)",
-    "files": [
-     "src/components/ui/button.tsx",
-     "src/components/ui/card.tsx",
-     "src/components/ui/floating-input.tsx",
-     "src/components/ui/input.tsx"
-    ]
-   },
-   {
-    "sha": "27738e6",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "fix(kanban): prazo do cartao fica critico quando a data de necessidade e' hoje ou amanha (E050) (#1444)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
-     "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/lib/__tests__/kanbanSla.test.ts",
-     "src/lib/kanbanSla.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    6
-   ],
-   [
-    "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
-    4
+    5
    ],
    [
     "src/lib/solicitacoesHelpers.ts",
     3
    ],
    [
-    "docs/plano-execucao-2026-12-25/matriz_rastreabilidade.csv",
-    3
-   ],
-   [
-    "src/lib/kanbanSla.ts",
-    3
-   ],
-   [
     "supabase/migrations/ledger.json",
-    2
+    3
    ],
    [
-    "src/components/compras/SolicitacaoCard.tsx",
-    2
-   ],
-   [
-    "src/components/compras/SourcingHistoryConsole.tsx",
-    2
-   ],
-   [
-    "src/components/compras/solicitacao/SolicitacaoReviewStep.tsx",
+    "src/pages/sourcing/RFxDetails.tsx",
     2
    ],
    [
@@ -205066,7 +205764,43 @@
     2
    ],
    [
+    "src/components/compras/FiltrosAvancados.tsx",
+    2
+   ],
+   [
+    "src/components/compras/SolicitacaoCard.tsx",
+    2
+   ],
+   [
+    "src/components/compras/SolicitacaoKanban.tsx",
+    2
+   ],
+   [
     "src/pages/solicitacoes/Solicitacoes.tsx",
+    2
+   ],
+   [
+    "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
+    2
+   ],
+   [
+    "src/types/legacyTypes.ts",
+    2
+   ],
+   [
+    "src/pages/documentos/DocumentosFiscais.tsx",
+    2
+   ],
+   [
+    "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx",
+    2
+   ],
+   [
+    "src/components/compras/solicitacao/SolicitacaoReviewStep.tsx",
+    2
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
     2
    ],
    [
@@ -205074,35 +205808,19 @@
     2
    ],
    [
-    "src/lib/__tests__/kanbanSla.prazo.test.ts",
-    2
-   ],
-   [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "src/components/compras/ContractDetailsModal.tsx",
     1
    ],
    [
-    "supabase/functions/_shared/contracts.ts",
+    "src/components/compras/__tests__/contratoAbasItensDocs.test.tsx",
     1
    ],
    [
-    "supabase/functions/fiscal-orchestrator/index.ts",
+    "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
     1
    ],
    [
-    "supabase/functions/fiscal-orchestrator/regras.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/fiscal-orchestrator/regras.ts",
-    1
-   ],
-   [
-    "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql",
+    "src/components/compras/contract/ContractOrdersTab.tsx",
     1
    ]
   ]

@@ -2,11 +2,86 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "75cf934403d0efb06cafa8cfe8a08f6ff5e65ed3",
+  "commit": "47e945644d0d14fa6e12f7092f8beec7ae92d903",
   "branch": "main",
-  "data_commit": "2026-12-27T10:53:59-03:00",
+  "data_commit": "2026-12-27T12:21:09-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "47e9456",
+    "data": "2026-12-27",
+    "assunto": "feat(contratos): vincular e desvincular pedidos na tela do contrato (#1490)"
+   },
+   {
+    "sha": "b49b75e",
+    "data": "2026-12-27",
+    "assunto": "fix(ci): corta a cascata infinita do aviso de falha na main (#1493)"
+   },
+   {
+    "sha": "99a068c",
+    "data": "2026-12-27",
+    "assunto": "feat(sourcing): editar evento RFx enquanto não houver proposta (#1494)"
+   },
+   {
+    "sha": "7de932a",
+    "data": "2026-12-27",
+    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1482)"
+   },
+   {
+    "sha": "e199c06",
+    "data": "2026-12-27",
+    "assunto": "chore(seguranca): remove codigo de seguranca que ninguem chamava (E188) (#1476)"
+   },
+   {
+    "sha": "611468b",
+    "data": "2026-12-27",
+    "assunto": "feat(pedidos): avisar homologação pendente do fornecedor ao gerar a ordem (#1492)"
+   },
+   {
+    "sha": "28c87d6",
+    "data": "2026-12-27",
+    "assunto": "fix(solicitacoes): filtro separa gestor aprovador do vendedor da venda (#1491)"
+   },
+   {
+    "sha": "6fb7f97",
+    "data": "2026-12-27",
+    "assunto": "fix(erp): dizer que o pull só lê os registros e não importa (#1488)"
+   },
+   {
+    "sha": "9c85cc5",
+    "data": "2026-12-27",
+    "assunto": "fix(punchout): corrigir acentos e deixar claro que só gera o XML (#1487)"
+   },
+   {
+    "sha": "d2ff9a9",
+    "data": "2026-12-27",
+    "assunto": "fix(alertas): sininho volta a contar os alertas globais do sistema (#1483)"
+   },
+   {
+    "sha": "99c59ac",
+    "data": "2026-12-27",
+    "assunto": "feat(sourcing): comparativo de propostas com preço e prazo por lote (#1489)"
+   },
+   {
+    "sha": "44a2790",
+    "data": "2026-12-27",
+    "assunto": "fix(workflow): avisar que modelos e regras de SoD não são executados (#1486)"
+   },
+   {
+    "sha": "e7b671e",
+    "data": "2026-12-27",
+    "assunto": "fix(teste): dependency-health nao reprova mais em partida a frio da edge (#1477)"
+   },
+   {
+    "sha": "a8571e6",
+    "data": "2026-12-27",
+    "assunto": "security(db): trilha fiscal_events passa a ser gravada só pelo servidor (#1485)"
+   },
+   {
+    "sha": "a262e1d",
+    "data": "2026-12-27",
+    "assunto": "fix(fiscal): mostrar na tela o motivo da recusa da manifestação (#1484)"
+   },
    {
     "sha": "75cf934",
     "data": "2026-12-27",
@@ -56,88 +131,13 @@
     "sha": "b0b6c4d",
     "data": "2026-12-26",
     "assunto": "feat(aprovacoes): remove o selo IA sem lastro do modal de detalhes (E055) (#1463)"
-   },
-   {
-    "sha": "916059b",
-    "data": "2026-12-26",
-    "assunto": "fix(db): impedir valor negativo em pedidos (#1468)"
-   },
-   {
-    "sha": "df1971a",
-    "data": "2026-12-26",
-    "assunto": "chore(deps): remover o bun.lockb, redundante com o bun.lock (#1467)"
-   },
-   {
-    "sha": "d0849c7",
-    "data": "2026-12-26",
-    "assunto": "docs(ci): registrar os quatro checks obrigatorios da main (#1465)"
-   },
-   {
-    "sha": "f7b6801",
-    "data": "2026-12-26",
-    "assunto": "ci(guards): conferir o ledger de migrations em toda PR (#1466)"
-   },
-   {
-    "sha": "4fc1a06",
-    "data": "2026-12-26",
-    "assunto": "fix(documentos): não oferecer manifestação para chave que não é de NF-e válida (#1447)"
-   },
-   {
-    "sha": "6d49287",
-    "data": "2026-12-26",
-    "assunto": "feat(observabilidade): erros das telas vao para o Sentry com mascara de dado pessoal (#1469)"
-   },
-   {
-    "sha": "b0aaedd",
-    "data": "2026-12-26",
-    "assunto": "fix(cotacao): follow-up sai de dominio que existe (#1464)"
-   },
-   {
-    "sha": "345416d",
-    "data": "2026-12-26",
-    "assunto": "feat(solicitacoes): indicadores do topo com total real e lote validado por transicao (E051) (#1440)"
-   },
-   {
-    "sha": "12b6288",
-    "data": "2026-12-26",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1431)"
-   },
-   {
-    "sha": "3e6c8eb",
-    "data": "2026-12-26",
-    "assunto": "feat(solicitacoes): cartao deixa de prometer decisao que o servidor recusa (E053) (#1460)"
-   },
-   {
-    "sha": "886fbeb",
-    "data": "2026-12-26",
-    "assunto": "fix(kanban): reverter prazo duplicado que derrubou o CI da main (#1458)"
-   },
-   {
-    "sha": "54301dc",
-    "data": "2026-12-26",
-    "assunto": "fix(testes): e076 nao depende mais do dia da semana (CI de sabado e domingo) (#1462)"
-   },
-   {
-    "sha": "f01678a",
-    "data": "2026-12-26",
-    "assunto": "test(workflow): fuzz espera 422 na recusa por contrato (#1450)"
-   },
-   {
-    "sha": "5d1fd38",
-    "data": "2026-12-25",
-    "assunto": "fix(i18n): documento se declarava ingles com a tela toda em portugues (#1457)"
-   },
-   {
-    "sha": "f3c9edd",
-    "data": "2026-12-25",
-    "assunto": "fix(sla): graficos de prazo contavam dias em UTC e mudavam conforme a hora (#1456)"
    }
   ],
-  "arquivos_mudados_7d": 652,
+  "arquivos_mudados_7d": 682,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 260
+    "mudancas": 267
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 138
-   },
-   {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 82
+    "mudancas": 140
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 82
+    "mudancas": 89
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 83
    },
    {
     "pasta": "supabase/tests/sql",
@@ -161,11 +161,11 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 77
+    "mudancas": 76
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "pasta": "src/features/layout",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "docs/pendencias/_indice.md",
-    "mudancas": 42
+    "mudancas": 37
    },
    {
     "pasta": "src/components/security",
@@ -188,30 +188,30 @@
     "mudancas": 34
    },
    {
-    "pasta": "src/pages/pedidos",
+    "pasta": "src/pages/documentos",
     "mudancas": 33
    },
    {
-    "pasta": "supabase/migrations/ledger.json",
-    "mudancas": 32
+    "pasta": "src/pages/pedidos",
+    "mudancas": 33
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 42
+    "mudancas": 37
    },
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 32
+    "mudancas": 33
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 16
+    "mudancas": 17
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "bun.lock",
@@ -226,24 +226,16 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "mudancas": 10
    },
    {
     "arquivo": "docs/ci/README.md",
     "mudancas": 9
-   },
-   {
-    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "docs/pendencias/edge-singu-cron-nao-gravou.md",
-    "mudancas": 8
    },
    {
     "arquivo": "supabase/functions/spot-api/index.ts",
@@ -258,11 +250,27 @@
     "mudancas": 7
    },
    {
+    "arquivo": "docs/pendencias/edge-singu-cron-nao-gravou.md",
+    "mudancas": 7
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 7
    },
    {
+    "arquivo": "src/components/compras/SolicitacaoCard.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/cotacao/Cotacao.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 7
    },
    {
@@ -278,34 +286,26 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": ".github/workflows/main.yml",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/compras/SolicitacaoCard.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/documentos/DocumentosFiscais.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 278
+    "commits": 277
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 17
+    "commits": 18
    },
    {
     "autor": "dependabot[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2642,
-  "arquivos_codigo": 1567,
-  "linhas_codigo": 292186,
+  "arquivos_total": 2652,
+  "arquivos_codigo": 1576,
+  "linhas_codigo": 294377,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 52,
   "modulos": 94,
-  "componentes": 378,
-  "hooks": 117,
+  "componentes": 381,
+  "hooks": 118,
   "edge_functions": 50,
   "tabelas": 188,
-  "migrations": 584,
+  "migrations": 585,
   "cron_jobs": 98,
-  "testes": 740,
+  "testes": 745,
   "workflows": 21,
   "scripts": 61,
   "docs_md": 160
@@ -439,16 +439,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 396,
-   "linhas": 68526
+   "arquivos": 398,
+   "linhas": 69025
   },
   "src/features": {
    "arquivos": 131,
-   "linhas": 17109
+   "linhas": 17122
   },
   "src/hooks": {
-   "arquivos": 167,
-   "linhas": 26894
+   "arquivos": 168,
+   "linhas": 27160
   },
   "src/i18n": {
    "arquivos": 4,
@@ -456,19 +456,19 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 12930
+   "linhas": 13048
   },
   "src/lib": {
    "arquivos": 118,
-   "linhas": 12306
+   "linhas": 12188
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 65
   },
   "src/pages": {
-   "arquivos": 357,
-   "linhas": 70305
+   "arquivos": 363,
+   "linhas": 71701
   },
   "src/routes": {
    "arquivos": 2,
@@ -496,11 +496,11 @@
   },
   "src/types": {
    "arquivos": 3,
-   "linhas": 355
+   "linhas": 359
   },
   "supabase/functions": {
    "arquivos": 238,
-   "linhas": 43442
+   "linhas": 43455
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -566,7 +566,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 12784
+   "linhas": 12902
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -622,11 +622,11 @@
   },
   {
    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
-   "linhas": 851
+   "linhas": 895
   },
   {
    "arquivo": "src/pages/admin/WorkflowAdmin.tsx",
-   "linhas": 833
+   "linhas": 852
   },
   {
    "arquivo": "supabase/functions/dependency-health/index.ts",
@@ -635,6 +635,10 @@
   {
    "arquivo": "src/pages/acompanhamento/Acompanhamento.tsx",
    "linhas": 809
+  },
+  {
+   "arquivo": "src/pages/sourcing/RFxDetails.tsx",
+   "linhas": 806
   },
   {
    "arquivo": "src/pages/sourcing/RFxCreate.tsx",
@@ -659,10 +663,6 @@
   {
    "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
    "linhas": 779
-  },
-  {
-   "arquivo": "src/pages/sourcing/RFxDetails.tsx",
-   "linhas": 775
   }
  ],
  "qualidade": {
@@ -750,7 +750,6 @@
   ],
   "tabelas_usadas_sem_definicao": [],
   "tabelas_com_drift_migration_vs_types": [
-   "acesso_usuario",
    "active_sessions",
    "approval_delegations",
    "approval_history",
@@ -774,7 +773,6 @@
    "department_budgets",
    "devolucao_itens",
    "devolucoes",
-   "evento_inbox",
    "fornecedor_homologacao",
    "fornecedores",
    "licitacao_lances",
@@ -790,7 +788,6 @@
    "produtos",
    "profiles",
    "receiving_checklists",
-   "regras_tarefa",
    "solicitacoes",
    "sourcing_awards",
    "sourcing_event_criteria",

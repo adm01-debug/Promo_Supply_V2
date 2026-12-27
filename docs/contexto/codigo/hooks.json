@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 117,
+ "total": 118,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -638,7 +638,7 @@
     "useSolicitacoes",
     "useSolicitacoesKPIs"
    ],
-   "linhas": 657,
+   "linhas": 658,
    "dominio": "features/solicitacoes",
    "tabelas": [
     "approval_history",
@@ -1382,6 +1382,33 @@
     "src/pages/devolucoes/DevolucoesModals.tsx"
    ],
    "coberto_por_testes": 7
+  },
+  {
+   "arquivo": "src/hooks/useEditarEventoSourcing.ts",
+   "hooks_exportados": [
+    "useEditarEventoSourcing"
+   ],
+   "linhas": 219,
+   "dominio": "hooks",
+   "tabelas": [
+    "auction_bids",
+    "sourcing_event_criteria",
+    "sourcing_event_lots",
+    "sourcing_events",
+    "sourcing_responses"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/sourcing/EditarEventoDialog.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useEstoque.ts",
@@ -2639,9 +2666,10 @@
    "hooks_exportados": [
     "useAuctionBids",
     "useFornecedoresParaConvite",
+    "useSourcingResponseItems",
     "useSourcingWorkflow"
    ],
-   "linhas": 460,
+   "linhas": 480,
    "dominio": "hooks",
    "tabelas": [
     "auction_bids",
@@ -2662,13 +2690,14 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/pages/sourcing/AuctionRoom.tsx",
+    "src/pages/sourcing/ComparativoLotes.tsx",
     "src/pages/sourcing/RFxDetails.tsx",
     "src/pages/sourcing/RegistrarPropostaDialog.tsx"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 8
   },
   {
    "arquivo": "src/hooks/useSpotIntegration.ts",

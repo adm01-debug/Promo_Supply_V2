@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 584,
+ "migrations": 585,
  "seeds": [],
  "avisos": [
   "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -2810,16 +2810,15 @@
     "colaborador_id": "string",
     "departamento_id": "string | null",
     "dp_atualizado_em": "string | null",
+    "dp_colaborador_id": "string | null",
     "email": "string",
     "situacao": "string | null",
     "time_id": "string | null",
+    "user_id": "string | null",
     "valido_ate": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "user_id",
-     "dp_colaborador_id"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -4355,7 +4354,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -9860,6 +9859,7 @@
     "dados": "NonNullable<Json>",
     "evento_id": "string",
     "ids": "NonNullable<Json>",
+    "motivo": "string | null",
     "ocorrido_em": "string | null",
     "origem": "string | null",
     "processado_em": "string | null",
@@ -9867,9 +9867,7 @@
     "tipo": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "motivo"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -10716,12 +10714,6 @@
    "rls": true,
    "policies": [
     {
-     "nome": "fiscal_events_escrita_ordem",
-     "comando": "all",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
      "nome": "fiscal_events_select_grupo",
      "comando": "select",
      "para": "authenticated",
@@ -11068,7 +11060,7 @@
      "singu_fornecedor_id"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "trg_fill_tenant_id_from_fornecedor_homologacao",
@@ -13617,7 +13609,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -15365,7 +15357,7 @@
      "motivo_cancelamento"
     ]
    },
-   "usada_no_front": 28,
+   "usada_no_front": 29,
    "usada_em_edges": [
     "check-sla-alerts",
     "escalate-solicitacao",
@@ -17881,18 +17873,22 @@
     "atualizado_em": "string",
     "campos_travados": "string[]",
     "chave_negocio": "string | null",
+    "chave_regra": "string | null",
     "checklist_modelo": "NonNullable<Json>",
     "coluna_id": "string | null",
     "conclusao": "string",
     "condicao": "NonNullable<Json>",
+    "condicao_conclusao": "NonNullable<Json>",
     "criado_em": "string",
     "descricao_modelo": "string | null",
     "evento": "string",
     "evento_conclusao": "string | null",
     "id": "string",
     "nome": "string",
+    "para_cada": "string | null",
     "prazo_campo": "string | null",
     "prazo_dias_uteis": "number | null",
+    "prazo_horas_corridas": "number | null",
     "prioridade": "string",
     "quadro_id": "string | null",
     "responsavel": "NonNullable<Json>",
@@ -17903,12 +17899,7 @@
     "titulo_modelo": "string"
    },
    "drift": {
-    "so_na_migration": [
-     "chave_regra",
-     "prazo_horas_corridas",
-     "para_cada",
-     "condicao_conclusao"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
    "usada_no_front": 0,
@@ -20140,7 +20131,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -20278,7 +20269,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -20638,7 +20629,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [],
    "triggers": [
     "trg_sourcing_events_set_updated_at"
@@ -21244,7 +21235,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 3,
    "usada_em_edges": [],
    "triggers": [
     "trg_sourcing_responses_set_updated_at"
@@ -23639,6 +23630,19 @@
    ],
    "fks": [],
    "criada_em": "20270110100000_promo_kit_tarefas_0231.sql",
+   "colunas_types": {
+    "atualizado_em": "string",
+    "colaborador_id": "string",
+    "dp_ferias_id": "string",
+    "fim": "string",
+    "inicio": "string",
+    "ocorrido_em": "string",
+    "situacao": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
