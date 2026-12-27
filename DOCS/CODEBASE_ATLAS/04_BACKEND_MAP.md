@@ -1,6 +1,10 @@
 # 04. Backend Map (Supabase / Postgres)
 
-**Totais (medidos em 11/12/2026 no banco de produção):** 139 tabelas em `public` (+2 views) · 389 funções em `public` · 281 FKs · 171 funções `SECURITY DEFINER` · 371 policies de RLS (RLS ligada em 139/139 tabelas) · 43 edges em `supabase/functions/*`.
+**Totais (medidos em 12/2026 no banco de produção — a fonte viva é `inventario/estado/banco.json`,
+regerado toda segunda pelo workflow `inventario-estado-semanal`):** 171 tabelas em `public` (+7 views) ·
+493 funções em `public` · 402 policies de RLS (RLS ligada em 171/171 tabelas) · 238 triggers · 46 jobs
+`pg_cron` ativos · 542 migrations no ledger · **52 pastas** de função em `supabase/functions/`.
+Quem precisar do número de hoje: `node -e "const d=require('./inventario/estado/banco.json');console.log(d.resumo)"`.
 
 ## Tabelas por domínio
 

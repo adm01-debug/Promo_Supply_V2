@@ -14,6 +14,9 @@ import {
 } from "./contrato.ts";
 import { mensagemDeErro, operacaoDoPatch, registrarProvisionamento, type ScimOperacao, tenantDoToken } from "./log.ts";
 
+const POR_PAGINA = 1000;
+const MAX_PAGINAS = 10;
+
 /**
  * RFC 7644 ss3.12: o erro do SCIM tem envelope PROPRIO e normativo. Por isso esta
  * funcao NAO usa a resposta 422 de `_shared/contrato_erro.ts`: o IdP (Azure AD,
@@ -156,12 +159,18 @@ serve(async (req) => {
           });
         } else {
           // List users
-          const { data, error } = await supabaseAdmin.auth.admin.listUsers();
-          if (error) throw error;
+          // listUsers e paginado (50 por padrao): le todas as paginas.
+          const users = [];
+          for (let pagina = 1; pagina <= MAX_PAGINAS; pagina++) {
+            const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page: pagina, perPage: POR_PAGINA });
+            if (error) throw error;
+            users.push(...data.users);
+            if (data.users.length < POR_PAGINA) break;
+          }
           return new Response(JSON.stringify({
             schemas: ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
-            totalResults: data.users.length,
-            Resources: data.users.map(mapSupabaseUserToSCIM),
+            totalResults: users.length,
+            Resources: users.map(mapSupabaseUserToSCIM),
           }), {
             headers: buildResponseHeaders(cors),
           });

@@ -63,7 +63,13 @@ jobs:
     # job estourando o timeout (`timed_out`) — exatamente as duas regressoes que uma mudanca
     # em .github/workflows/ pode introduzir, e as duas deixariam a aba Actions quebrada em
     # silencio. `cancelled` fica fora de proposito: cancelar e acao deliberada.
-    if: ${{ contains(fromJSON('["failure","startup_failure","timed_out"]'), github.event.workflow_run.conclusion) }}
+    # A segunda condicao e a guarda anti-cascata: este workflow tambem vigia a si mesmo (uma
+    # falha dele na main precisa virar issue). So que, quando a issue falha ao ser aberta ou
+    # comentada, o run termina em `failure` e dispara outro run identico, que falha de novo --
+    # laco infinito. Medido em 26/12/2026: 28 dos ~117 runs do dia eram so disso, ocupando a
+    # fila que a conta inteira divide. Sem perder aviso: o run original segue notificado e a
+    # falha deste workflow continua visivel na aba Actions.
+    if: ${{ contains(fromJSON('["failure","startup_failure","timed_out"]'), github.event.workflow_run.conclusion) && github.event.workflow_run.name != 'Notifica falha na main' }}
     permissions:
       issues: write
     steps:
