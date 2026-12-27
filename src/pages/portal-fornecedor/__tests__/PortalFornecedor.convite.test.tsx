@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router-dom";
 const cenario = vi.hoisted(() => ({
   signInWithOtp: vi.fn(),
   convites: { data: [] as unknown[] | undefined, isLoading: false, isError: false, refetch: vi.fn() },
+  acessos: { data: [] as unknown[] | undefined, isLoading: false, isError: false, refetch: vi.fn() },
   fornecedorLista: [
     { id: "f1", razao_social: "ACME", cnpj: "123", status: "ativo", avaliacao: 4.5, segmento: "Geral" },
   ],
@@ -26,7 +27,9 @@ vi.mock("@tanstack/react-query", async (importOriginal) => {
     useQuery: ({ queryKey }: { queryKey: string[] }) =>
       queryKey[0] === "portal-fornecedor-convites"
         ? cenario.convites
-        : { data: cenario.fornecedorLista, isLoading: false },
+        : queryKey[0] === "portal-acessos"
+          ? cenario.acessos
+          : { data: cenario.fornecedorLista, isLoading: false },
   };
 });
 
@@ -60,6 +63,7 @@ function abrirSourcing() {
 afterEach(() => {
   cleanup();
   cenario.convites = { data: [], isLoading: false, isError: false, refetch: vi.fn() };
+  cenario.acessos = { data: [], isLoading: false, isError: false, refetch: vi.fn() };
 });
 
 describe("PortalFornecedor: aba Sourcing", () => {
@@ -93,6 +97,30 @@ describe("PortalFornecedor: aba Sourcing", () => {
     const refetch = vi.fn();
     cenario.convites = { data: undefined, isLoading: false, isError: true, refetch };
     abrirSourcing();
+    fireEvent.click(screen.getByRole("button", { name: /tentar de novo/i }));
+    expect(refetch).toHaveBeenCalled();
+  });
+
+  it("lista os acessos do fornecedor ao portal com a situação de cada e-mail", () => {
+    cenario.acessos.data = [
+      { id: "v1", fornecedor_id: "f1", email: "compras@acme.test", user_id: "u9", ativo: true, convite_expira_em: null, aceito_em: "2027-01-05T10:00:00Z" },
+      { id: "v2", fornecedor_id: "f1", email: "antigo@acme.test", user_id: null, ativo: false, convite_expira_em: null, aceito_em: null },
+    ];
+    abrirSourcing();
+    expect(screen.getByText("Acesso ativo")).toBeTruthy();
+    expect(screen.getByText("Acesso revogado")).toBeTruthy();
+    expect(screen.getByText("antigo@acme.test")).toBeTruthy();
+  });
+
+  it("acessos: estado vazio e erro com nova tentativa", () => {
+    abrirSourcing();
+    expect(screen.getByText(/Nenhum e-mail deste fornecedor tem acesso/)).toBeTruthy();
+    cleanup();
+
+    const refetch = vi.fn();
+    cenario.acessos = { data: undefined, isLoading: false, isError: true, refetch };
+    abrirSourcing();
+    expect(screen.getByText("Não foi possível carregar os acessos ao portal.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: /tentar de novo/i }));
     expect(refetch).toHaveBeenCalled();
   });

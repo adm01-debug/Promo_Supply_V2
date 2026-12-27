@@ -404,18 +404,25 @@ CREATE TABLE public.sourcing_invitations (
   event_id uuid NOT NULL REFERENCES public.sourcing_events(id),
   fornecedor_id uuid NOT NULL REFERENCES public.fornecedores(id), email_contato text NOT NULL,
   token text NOT NULL UNIQUE, status public.invitation_status NOT NULL DEFAULT 'pending',
-  invited_at timestamptz NOT NULL DEFAULT now(), viewed_at timestamptz, tenant_id uuid NOT NULL,
+  invited_at timestamptz NOT NULL DEFAULT now(), viewed_at timestamptz, declined_at timestamptz,
+  declined_reason text, tenant_id uuid NOT NULL,
   UNIQUE (event_id, fornecedor_id));
 CREATE TABLE public.sourcing_responses (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(), event_id uuid NOT NULL, invitation_id uuid NOT NULL,
-  fornecedor_id uuid NOT NULL, total_preco numeric, total_score numeric, ranking int,
-  observacoes text, submitted_at timestamptz, created_at timestamptz NOT NULL DEFAULT now(),
+  fornecedor_id uuid NOT NULL, total_preco numeric(15,2), total_score numeric, ranking int,
+  observacoes text, termos_aceitos boolean NOT NULL DEFAULT false, submitted_at timestamptz,
+  created_at timestamptz NOT NULL DEFAULT now(), updated_at timestamptz NOT NULL DEFAULT now(),
   tenant_id uuid NOT NULL, UNIQUE (event_id, fornecedor_id));
 CREATE TABLE public.sourcing_response_items (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   response_id uuid NOT NULL REFERENCES public.sourcing_responses(id), lot_id uuid NOT NULL,
-  preco_unitario numeric NOT NULL, preco_total numeric NOT NULL, prazo_dias int, validade_dias int,
-  marca text, modelo text, metadata jsonb DEFAULT '{}', tenant_id uuid NOT NULL);
+  preco_unitario numeric(15,2) NOT NULL, preco_total numeric(15,2) NOT NULL, prazo_dias int, validade_dias int,
+  marca text, modelo text, metadata jsonb DEFAULT '{}', tenant_id uuid NOT NULL, UNIQUE (response_id, lot_id));
+-- PR4: o gatilho de empresa roda nas gravacoes da proposta, como em producao.
+CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON public.sourcing_responses
+  FOR EACH ROW EXECUTE FUNCTION public.fill_tenant_id_from_profile();
+CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON public.sourcing_response_items
+  FOR EACH ROW EXECUTE FUNCTION public.fill_tenant_id_from_profile();
 ALTER TABLE public.sourcing_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.sourcing_event_lots ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.sourcing_event_questions ENABLE ROW LEVEL SECURITY;

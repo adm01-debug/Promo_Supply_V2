@@ -395,3 +395,61 @@ describe('RFxDetails — comprador registra a proposta do convidado (CRUD-02)', 
     );
   });
 });
+
+describe('RFxDetails — resposta pelo portal do fornecedor', () => {
+  const abrirAbaRespostas = () => fireEvent.mouseDown(screen.getByRole('tab', { name: /Respostas/ }), { button: 0 });
+
+  it('mostra o questionario e as observacoes dentro da proposta', () => {
+    estadoEvento.event = evento({
+      type: 'rfq',
+      status: 'evaluation',
+      questions: [
+        { id: 'q2', ordem: 2, type: 'multi_choice', pergunta: 'Cores?' },
+        { id: 'q1', ordem: 1, type: 'date', pergunta: 'Primeira entrega?' },
+        { id: 'q3', ordem: 3, type: 'number', pergunta: 'Capacidade mensal?' },
+        { id: 'q4', ordem: 4, type: 'text', pergunta: 'Garantia?' },
+      ],
+      responses: [
+        {
+          ...respostas[0],
+          respostas: { q1: '2027-03-01', q2: ['azul', 'preto'], q3: 5000 },
+          observacoes: 'Frete incluso',
+        },
+        { ...respostas[1], respostas: {}, observacoes: null },
+      ],
+    });
+    tela();
+    abrirAbaRespostas();
+
+    const termos = screen.getAllByRole('term').map((e) => e.textContent);
+    expect(termos).toEqual(['Primeira entrega?', 'Cores?', 'Capacidade mensal?', 'Garantia?']);
+    expect(screen.getAllByRole('definition').map((e) => e.textContent)).toEqual([
+      '01/03/2027',
+      'azul, preto',
+      '5.000',
+      'Sem resposta',
+    ]);
+    expect(screen.getByText('Frete incluso')).toBeInTheDocument();
+  });
+
+  it('lista quem recusou o convite, com o motivo', () => {
+    estadoEvento.event = evento({
+      type: 'rfq',
+      invitations: [
+        {
+          id: 'inv9',
+          fornecedor_id: 'forn9',
+          status: 'declined',
+          declined_at: '2026-12-02T10:00:00Z',
+          declined_reason: 'Sem estoque',
+          fornecedor: { razao_social: 'Fornecedor Gama' },
+        },
+      ],
+    });
+    tela();
+    abrirAbaRespostas();
+    expect(screen.getByText('Convites recusados')).toBeInTheDocument();
+    expect(screen.getByText('Fornecedor Gama')).toBeInTheDocument();
+    expect(screen.getByText('Sem estoque')).toBeInTheDocument();
+  });
+});

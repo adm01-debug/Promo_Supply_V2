@@ -43,6 +43,7 @@ import {
 import { RegistrarPropostaDialog } from "./RegistrarPropostaDialog";
 import { AcessoPortalCard } from "./AcessoPortalCard";
 import { ComparativoLotes } from "./ComparativoLotes";
+import { RespostasDaProposta } from "./RespostasDaProposta";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 
@@ -131,6 +132,7 @@ const RFxDetails = memo(() => {
     (i) => !fornecedoresComProposta.has(i.fornecedor_id) && !i.declined_at && i.status !== 'declined',
   );
   const aceitaProposta = ['published', 'in_progress', 'evaluation'].includes(status);
+  const convitesRecusados = (event.invitations ?? []).filter((i) => i.declined_at || i.status === 'declined');
   const conviteEscolhido = convidadosSemProposta.find((i) => i.id === conviteProposta) ?? null;
   const fornecedoresJaConvidados = new Set((event.invitations ?? []).map((i) => i.fornecedor_id));
   const semMaisTransicoes = (TRANSICOES_SOURCING[status] ?? []).length === 0;
@@ -281,6 +283,11 @@ const RFxDetails = memo(() => {
                             </Button>
                           </div>
                         </div>
+                        <RespostasDaProposta
+                          perguntas={event.questions ?? []}
+                          respostas={(resp as { respostas?: unknown }).respostas}
+                          observacoes={resp.observacoes}
+                        />
                       </Card>
                     ))
                   ) : (
@@ -331,6 +338,22 @@ const RFxDetails = memo(() => {
                               Remover
                             </Button>
                           </div>
+                        </div>
+                      ))}
+                    </Card>
+                  )}
+
+                  {convitesRecusados.length > 0 && (
+                    <Card className="p-4 space-y-3">
+                      <h4 className="font-semibold text-sm">Convites recusados</h4>
+                      {convitesRecusados.map((inv) => (
+                        <div key={inv.id}>
+                          <p className="text-sm font-medium">
+                            {inv.fornecedor?.razao_social || 'Fornecedor sem cadastro'}
+                          </p>
+                          <p className="text-xs text-muted-foreground whitespace-pre-line">
+                            {inv.declined_reason || 'Motivo não informado'}
+                          </p>
                         </div>
                       ))}
                     </Card>
