@@ -167,14 +167,14 @@ SELECT deve_bloquear($q$DELETE FROM approval_workflows WHERE id = '20000000-0000
   'criador apaga o fluxo');
 SELECT deve_bloquear($q$UPDATE approval_steps SET aprovador_efetivo_id = '00000000-0000-0000-0000-0000000000c3' WHERE id = '30000000-0000-0000-0000-000000000002'$q$,
   'criador delega a etapa a quem ele escolher');
--- etapa vencida é pulada pela escalada automática
+-- nem mexe no prazo nem no status do fluxo
 SELECT deve_bloquear($q$UPDATE approval_steps SET prazo_limite = now() - interval '1 day' WHERE id = '30000000-0000-0000-0000-000000000002'$q$,
   'criador vence o prazo da etapa');
 SELECT deve_bloquear($q$UPDATE approval_workflows SET status = 'cancelled' WHERE id = '20000000-0000-0000-0000-000000000001'$q$,
   'criador cancela o fluxo');
 SELECT deve_bloquear($q$UPDATE approval_workflows SET status = 'escalated' WHERE id = '20000000-0000-0000-0000-000000000001'$q$,
   'criador muda o status do fluxo');
--- apagar o valor para informar outro abaixo do piso refaria a alçada
+-- nem apaga o valor já informado
 SELECT deve_bloquear($q$UPDATE solicitacoes SET valor_estimado = NULL WHERE id = '10000000-0000-0000-0000-000000000001'$q$,
   'criador apaga o valor com o fluxo aberto', 'autoaprovacao:%apagar o valor%');
 
