@@ -1,5 +1,15 @@
 # AUDITORIA QA PhD — 2026 Q3
 
+> **Documento histórico — não reflete o sistema atual.**
+>
+> Este relatório foi escrito em 15/07/2026 e é mantido apenas como registro do que se pensava então.
+> Contagens, notas e integrações citadas aqui envelheceram: há integração declarada "OK" que não existe no
+> código (Bitrix24, Banco Inter, WhatsApp), funções de servidor que nunca foram implementadas e números que
+> já mudaram. **A referência vigente é** `docs/auditoria-revalidacao-2026-11-29.md` (revalidação de 29/11) e o
+> `docs/plano-execucao-2026-12-25/plano_200_etapas.csv` (plano de execução corrente).
+>
+> Não use este arquivo para decidir risco, cobertura ou prioridade.
+
 Data: 2026-07-15
 Escopo: varredura estática, backend, RLS, edge functions e simulações de dia-a-dia.
 
@@ -7,7 +17,7 @@ Escopo: varredura estática, backend, RLS, edge functions e simulações de dia-
 
 | Dimensão | Antes | Depois |
 |----------|------:|-------:|
-| TypeScript (`tsgo --noEmit`) | ✅ 0 erros | ✅ 0 erros |
+| TypeScript (`tsc --noEmit`) | ✅ 0 erros | ✅ 0 erros |
 | ESLint (`src/**`) | ✅ 0 erros | ✅ 0 erros |
 | Findings de segurança (Supabase Lov) | 6 🔴 | **0** 🔴 |
 | Warns SECURITY DEFINER (allowlist 0028/0029) | 117 ℹ️ | 117 ℹ️ (documentado) |
@@ -19,7 +29,7 @@ Escopo: varredura estática, backend, RLS, edge functions e simulações de dia-
 ## Fase 1 — Diagnóstico estático
 
 ### Frontend
-- `tsgo --noEmit`: 0 erros.
+- `tsc --noEmit`: 0 erros. (A versão anterior deste relatório atribuía a checagem a `tsgo`, ferramenta que não existe neste repositório.)
 - `eslint src/**`: 0 erros.
 - Anti-padrões medidos:
   - `@ts-ignore`: **0**

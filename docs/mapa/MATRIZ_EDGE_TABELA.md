@@ -55,7 +55,6 @@
 | `tarefas-api` | — |
 | `tarefas-inbox` | — |
 | `telemetry` | `telemetry_logs` |
-| `tests` | — |
 | `webauthn-authenticate` | `webauthn_challenges`, `webauthn_credentials` |
 | `webauthn-register` | `webauthn_challenges`, `webauthn_credentials` |
 | `weekly-report` | `cotacoes`, `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
