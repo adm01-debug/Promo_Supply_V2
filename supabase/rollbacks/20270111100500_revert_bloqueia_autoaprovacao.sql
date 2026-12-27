@@ -1,4 +1,4 @@
--- Desfaz 20270111100000_bloqueia_autoaprovacao.sql: volta a permitir a autoaprovação.
+-- Desfaz 20270111100500_bloqueia_autoaprovacao.sql: volta a permitir a autoaprovação.
 -- Etapas já passadas a um substituto continuam com ele.
 DROP TRIGGER IF EXISTS b_guard_autoaprovacao_etapa ON public.approval_steps;
 DROP TRIGGER IF EXISTS b_guard_autoaprovacao_fluxo ON public.approval_workflows;

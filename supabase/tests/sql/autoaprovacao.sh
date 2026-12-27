@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Segregação de função na aprovação: prova a migration 20270111100000 em um Postgres
+# Segregação de função na aprovação: prova a migration 20270111100500 em um Postgres
 # DESCARTÁVEL (cluster temporário, socket em pasta temporária, apagado ao fim).
 # Nunca fala com o Supabase de verdade.
 #   bash supabase/tests/sql/autoaprovacao.sh
@@ -7,8 +7,8 @@
 set -euo pipefail
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAIZ="$(cd "$AQUI/../../.." && pwd)"
-MIG="$RAIZ/supabase/migrations/20270111100000_bloqueia_autoaprovacao.sql"
-ROLLBACK="$RAIZ/supabase/rollbacks/20270111100000_revert_bloqueia_autoaprovacao.sql"
+MIG="$RAIZ/supabase/migrations/20270111100500_bloqueia_autoaprovacao.sql"
+ROLLBACK="$RAIZ/supabase/rollbacks/20270111100500_revert_bloqueia_autoaprovacao.sql"
 if [ -z "${PGBIN:-}" ]; then
   for d in $(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -rV); do
     [ -x "$d/initdb" ] && { PGBIN="$d"; break; }

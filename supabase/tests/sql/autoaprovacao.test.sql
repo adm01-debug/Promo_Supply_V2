@@ -1,4 +1,4 @@
--- Prova de 20270111100000_bloqueia_autoaprovacao.sql. Roda num Postgres DESCARTÁVEL
+-- Prova de 20270111100500_bloqueia_autoaprovacao.sql. Roda num Postgres DESCARTÁVEL
 -- (autoaprovacao.sh), dentro de uma transação fechada com ROLLBACK.
 -- Pessoas: a1 admin (cria), b2 admin, d4 coordinator, c3 comprador; e5 admin banido e f6 admin
 -- excluído (os de login mais recente); a7 admin, único da OUTRA organização.
