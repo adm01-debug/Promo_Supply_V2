@@ -167,6 +167,16 @@ SELECT deve_bloquear($q$DELETE FROM approval_workflows WHERE id = '20000000-0000
   'criador apaga o fluxo');
 SELECT deve_bloquear($q$UPDATE approval_steps SET aprovador_efetivo_id = '00000000-0000-0000-0000-0000000000c3' WHERE id = '30000000-0000-0000-0000-000000000002'$q$,
   'criador delega a etapa a quem ele escolher');
+-- etapa vencida é pulada pela escalada automática
+SELECT deve_bloquear($q$UPDATE approval_steps SET prazo_limite = now() - interval '1 day' WHERE id = '30000000-0000-0000-0000-000000000002'$q$,
+  'criador vence o prazo da etapa');
+SELECT deve_bloquear($q$UPDATE approval_workflows SET status = 'cancelled' WHERE id = '20000000-0000-0000-0000-000000000001'$q$,
+  'criador cancela o fluxo');
+SELECT deve_bloquear($q$UPDATE approval_workflows SET status = 'escalated' WHERE id = '20000000-0000-0000-0000-000000000001'$q$,
+  'criador muda o status do fluxo');
+-- apagar o valor para informar outro abaixo do piso refaria a alçada
+SELECT deve_bloquear($q$UPDATE solicitacoes SET valor_estimado = NULL WHERE id = '10000000-0000-0000-0000-000000000001'$q$,
+  'criador apaga o valor com o fluxo aberto', 'autoaprovacao:%apagar o valor%');
 
 -- delegação que cairia no criador volta ao delegante (e o formato do reprocessamento)
 INSERT INTO approval_workflows (id, solicitacao_id, valor, tenant_id) VALUES
@@ -187,6 +197,8 @@ SELECT deve_gravar($q$UPDATE approval_steps SET status = 'approved', aprovador_e
   'substituto aprova a etapa 1 pela RLS');
 SELECT deve_gravar($q$UPDATE approval_workflows SET etapa_atual = 2 WHERE id = '20000000-0000-0000-0000-000000000001'$q$,
   'fluxo avanca');
+SELECT deve_gravar($q$UPDATE approval_steps SET prazo_limite = now() + interval '2 days' WHERE id = '30000000-0000-0000-0000-000000000002'$q$,
+  'quem nao criou muda o prazo da etapa');
 SET test.uid = '00000000-0000-0000-0000-0000000000b2';
 SELECT deve_gravar($q$UPDATE approval_steps SET status = 'approved', aprovador_efetivo_id = auth.uid() WHERE id = '30000000-0000-0000-0000-000000000002'$q$,
   'b2 aprova a etapa 2');
@@ -212,6 +224,23 @@ SELECT deve_gravar($q$UPDATE approval_steps SET status = 'skipped' WHERE id = '3
   'quem rejeitou pula as etapas restantes');
 SELECT deve_gravar($q$DELETE FROM approval_steps WHERE id = '30000000-0000-0000-0000-000000000052'$q$,
   'quem nao criou segue apagando etapa');
+
+-- outro admin cancela o fluxo; o criador não apaga o valor nem depois de rejeitada
+SET test.uid = '00000000-0000-0000-0000-0000000000a1';
+INSERT INTO solicitacoes (id, solicitante_id, valor_estimado, organization_id, tenant_id) VALUES
+  ('10000000-0000-0000-0000-00000000000f', auth.uid(), 5000, '00000000-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000001');
+INSERT INTO approval_workflows (id, solicitacao_id, valor, tenant_id) VALUES
+  ('20000000-0000-0000-0000-00000000000f', '10000000-0000-0000-0000-00000000000f', 5000, '00000000-0000-0000-0000-000000000001');
+SET test.uid = '00000000-0000-0000-0000-0000000000b2';
+SELECT deve_gravar($q$UPDATE approval_workflows SET status = 'cancelled' WHERE id = '20000000-0000-0000-0000-00000000000f'$q$,
+  'outro admin cancela o fluxo');
+SELECT deve_gravar($q$UPDATE solicitacoes SET status = 'rejeitada' WHERE id = '10000000-0000-0000-0000-00000000000f'$q$,
+  'outro admin rejeita a solicitacao');
+SET test.uid = '00000000-0000-0000-0000-0000000000a1';
+SELECT deve_bloquear($q$UPDATE solicitacoes SET status = 'pendente', valor_estimado = NULL WHERE id = '10000000-0000-0000-0000-00000000000f'$q$,
+  'criador reabre a rejeitada apagando o valor', 'autoaprovacao:%apagar o valor%');
+SELECT deve_gravar($q$UPDATE solicitacoes SET status = 'pendente' WHERE id = '10000000-0000-0000-0000-00000000000f'$q$,
+  'criador reenvia a rejeitada');
 
 -- ───────────── delegação feita pelo criador ─────────────
 INSERT INTO approval_delegations (id, delegante_id, delegado_id, tenant_id, ativo, data_inicio, data_fim, categorias_permitidas)
