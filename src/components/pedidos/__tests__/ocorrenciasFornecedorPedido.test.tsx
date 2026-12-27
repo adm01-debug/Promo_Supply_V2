@@ -7,6 +7,7 @@ const h = vi.hoisted(() => ({
   papeis: [] as string[],
   linhas: [] as unknown[],
   rpc: vi.fn(),
+  haNaoAprovadas: false,
 }));
 
 vi.mock('@/features/auth', () => ({
@@ -22,6 +23,8 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 vi.mock('@/lib/feedbackToast', () => ({ toast: { error: vi.fn(), success: vi.fn(), info: vi.fn() } }));
 vi.mock('@/lib/logger', () => ({ logger: { error: vi.fn(), warn: vi.fn(), info: vi.fn(), debug: vi.fn() } }));
+
+vi.mock('@/hooks/useSituacaoDaCompra', () => ({ useSituacaoDaCompra: () => ({ data: { ha_pecas_nao_aprovadas: h.haNaoAprovadas } }) }));
 
 import { OcorrenciasFornecedorPedido } from '../OcorrenciasFornecedorPedido';
 
@@ -51,6 +54,7 @@ describe('RN-34 · o que o Estoki apontou na ocorrencia', () => {
   beforeEach(() => {
     h.papeis = ['buyer'];
     h.linhas = [];
+    h.haNaoAprovadas = false;
     h.rpc.mockReset();
     h.rpc.mockResolvedValue({ data: { repetido: false, ocorrencias_abertas: 0, parcelas_liberadas: 1 }, error: null });
   });
@@ -121,7 +125,52 @@ describe('RN-34 · o que o Estoki apontou na ocorrencia', () => {
       p_resolucao: 'reposição enviada',
       p_desfecho: 'reposicao',
       p_valor_abatimento: null,
+      p_ja_reprovadas: null,
     });
+  });
+
+  it('devolução pergunta se as peças já estavam reprovadas, quando há peça não aprovada', async () => {
+    h.linhas = [linha({})];
+    h.haNaoAprovadas = true;
+    montar();
+    fireEvent.click(await screen.findByRole('button', { name: 'Peça devolvida' }));
+    expect(screen.getByTestId('ocorrencia-encerrar')).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Não, o defeito apareceu depois' }));
+    fireEvent.click(screen.getByTestId('ocorrencia-encerrar'));
+    await waitFor(() => expect(h.rpc).toHaveBeenCalledTimes(1));
+    expect(h.rpc).toHaveBeenCalledWith('fechar_ocorrencia_fornecedor', expect.objectContaining({ p_desfecho: 'devolucao', p_valor_abatimento: null, p_ja_reprovadas: false }));
+  });
+
+  it('com tudo aprovado, devolução não pergunta nada', async () => {
+    h.linhas = [linha({})];
+    montar();
+    fireEvent.click(await screen.findByRole('button', { name: 'Peça devolvida' }));
+    expect(screen.queryByText(/já tinham sido reprovadas/)).toBeNull();
+    expect(screen.getByTestId('ocorrencia-encerrar')).toBeEnabled();
+  });
+
+  it('ocorrência reaberta mostra o desconto atual e avisa que o novo substitui', async () => {
+    h.linhas = [linha({ valor_abatimento: 100 })];
+    montar();
+    expect(await screen.findByText(/Desconto atual: R\$\s100,00\. Se você digitar outro valor, ele substitui este/)).toBeInTheDocument();
+  });
+
+  it('Compras tira o desconto com motivo', async () => {
+    h.linhas = [linha({ resolvida_em: '2026-12-20T10:00:00Z', desfecho: 'reposicao', valor_abatimento: 100 }), linha({ id: 'oc2', ocorrencia_id: 'EST-56' })];
+    montar();
+    expect(await screen.findByRole('button', { name: 'Tirar o desconto' })).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Motivo para tirar o desconto'), { target: { value: 'Fornecedor repôs tudo' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Tirar o desconto' }));
+    await waitFor(() => expect(h.rpc).toHaveBeenCalledWith('tirar_desconto_da_ocorrencia', { p_ocorrencia_id: 'oc1', p_motivo: 'Fornecedor repôs tudo' }));
+  });
+
+  it('o Financeiro encerra, mas não vê desconto', async () => {
+    h.papeis = ['finance'];
+    h.linhas = [linha({ resolvida_em: '2026-12-20T10:00:00Z', desfecho: 'abatimento', valor_abatimento: 100 }), linha({ id: 'oc2', ocorrencia_id: 'EST-56' })];
+    montar();
+    expect(await screen.findByRole('button', { name: 'Fornecedor vai repor' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Ficamos com desconto' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Tirar o desconto' })).toBeNull();
   });
 
   it('desconto só encerra com o valor informado', async () => {

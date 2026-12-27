@@ -36,6 +36,8 @@ export interface ResolucaoDaOcorrencia {
   desfecho: DesfechoDaOcorrencia;
   resolucao: string;
   valorAbatimento?: number;
+  /** Só na devolução: as peças já tinham sido reprovadas na triagem (e nunca foram contadas)? */
+  jaReprovadas?: boolean;
 }
 
 type Resposta<T> = PromiseLike<{ data: T | null; error: { message: string } | null }>;
@@ -95,7 +97,7 @@ export function usePedidoOcorrencias(pedidoId: string | undefined) {
     },
   });
 
-  const encerrar = useCallback(async (ocorrenciaId: string, { desfecho, resolucao, valorAbatimento }: ResolucaoDaOcorrencia) => {
+  const encerrar = useCallback(async (ocorrenciaId: string, { desfecho, resolucao, valorAbatimento, jaReprovadas }: ResolucaoDaOcorrencia) => {
     setEncerrando(ocorrenciaId);
     try {
       const { data, error } = await chamarRpc('fechar_ocorrencia_fornecedor', {
@@ -103,6 +105,7 @@ export function usePedidoOcorrencias(pedidoId: string | undefined) {
         p_resolucao: resolucao.trim() || null,
         p_desfecho: desfecho,
         p_valor_abatimento: valorAbatimento ?? null,
+        p_ja_reprovadas: jaReprovadas ?? null,
       });
       if (error) throw new Error(error.message);
       if (data?.repetido) toast.info('Esta ocorrência já estava encerrada. Nada foi alterado.');
@@ -123,5 +126,22 @@ export function usePedidoOcorrencias(pedidoId: string | undefined) {
     }
   }, [queryClient, pedidoId]);
 
-  return { ...consulta, encerrar, encerrando };
+  const tirarDesconto = useCallback(async (ocorrenciaId: string, motivo: string) => {
+    setEncerrando(ocorrenciaId);
+    try {
+      const { error } = await chamarRpc('tirar_desconto_da_ocorrencia', { p_ocorrencia_id: ocorrenciaId, p_motivo: motivo.trim() });
+      if (error) throw new Error(error.message);
+      toast.success('Desconto tirado. O que falta pagar foi recalculado.');
+      await queryClient.invalidateQueries({ queryKey: chaveDaConsulta(pedidoId) });
+      await queryClient.invalidateQueries({ queryKey: ['situacao-da-compra', pedidoId] });
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      logger.error('Falha ao tirar o desconto da ocorrência', { ocorrenciaId, error: msg });
+      toast.error('Não foi possível tirar o desconto: ' + msg.replace(/^[a-z_]+: /, ''));
+    } finally {
+      setEncerrando(null);
+    }
+  }, [queryClient, pedidoId]);
+
+  return { ...consulta, encerrar, encerrando, tirarDesconto };
 }

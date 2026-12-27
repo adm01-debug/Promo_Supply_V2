@@ -78,6 +78,7 @@ describe('RN-34 · usePedidoOcorrencias', () => {
       p_resolucao: 'reposição enviada',
       p_desfecho: 'reposicao',
       p_valor_abatimento: null,
+      p_ja_reprovadas: null,
     });
     expect(h.toast.success).toHaveBeenCalledWith(
       'Ocorrência encerrada: o saldo retido foi liberado para o pagamento.',
@@ -96,6 +97,7 @@ describe('RN-34 · usePedidoOcorrencias', () => {
 
     expect(h.rpc).toHaveBeenCalledWith('fechar_ocorrencia_fornecedor', {
       p_ocorrencia_id: 'oc1', p_resolucao: null, p_desfecho: 'reposicao', p_valor_abatimento: null,
+      p_ja_reprovadas: null,
     });
     expect(h.toast.success).toHaveBeenCalledWith(
       'Ocorrência encerrada. Ainda há outra aberta nesta OC, então o saldo segue retido.',
