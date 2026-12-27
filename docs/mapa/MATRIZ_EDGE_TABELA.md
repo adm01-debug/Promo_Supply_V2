@@ -28,7 +28,7 @@
 | `erp-sync` | `erp_connections`, `erp_sync_log` |
 | `escalate-solicitacao` | `approval_history`, `pedidos`, `profiles`, `solicitacoes`, `user_roles` |
 | `eventos-despachante` | — |
-| `eventos-inbox` | — |
+| `eventos-inbox` | `evento_inbox` |
 | `external-db-bridge` | `query_telemetry` |
 | `fiscal-orchestrator` | `fiscal_documents`, `fiscal_events`, `user_roles` |
 | `generate-contract-pdf` | `contract_items`, `contract_penalties`, `contracts` |
@@ -45,7 +45,7 @@
 | `punchout-setup` | `punchout_catalogs`, `punchout_sessions`, `user_tenants` |
 | `receive-os-sync` | `profiles`, `solicitacoes`, `tenants`, `user_tenants` |
 | `run-audit` | `security_definer_baseline`, `system_alerts` |
-| `scim-v2` | `fornecedor_usuarios`, `scim_provisioning_log`, `sso_configurations` |
+| `scim-v2` | `fornecedor_usuarios`, `profiles`, `scim_provisioning_log`, `sso_configurations`, `user_tenants` |
 | `security-event` | — |
 | `send-push-notification` | `profiles`, `push_subscriptions`, `user_roles`, `user_tenants` |
 | `sincronizar-cadastros-singu` | `audit_logs`, `fornecedores`, `system_alerts` |
@@ -80,6 +80,7 @@
 | `dependency_health_history` | `dependency-health` |
 | `erp_connections` | `erp-sync` |
 | `erp_sync_log` | `erp-sync` |
+| `evento_inbox` | `eventos-inbox` |
 | `fiscal_documents` | `fiscal-orchestrator` |
 | `fiscal_events` | `fiscal-orchestrator` |
 | `fornecedor_usuarios` | `portal-fornecedor-convite`, `scim-v2` |
@@ -90,7 +91,7 @@
 | `pagamentos` | `check-expiry-alerts`, `check-sla-alerts`, `weekly-report` |
 | `pedidos` | `check-sla-alerts`, `escalate-solicitacao`, `weekly-report`, `weekly-summary-report` |
 | `produtos` | `guided-buying-ai` |
-| `profiles` | `admin-usuarios`, `check-cotacao-followup`, `check-expiry-alerts`, `escalate-solicitacao`, `migrate-storage-paths`, `punchout-receive`, `receive-os-sync`, `send-push-notification` |
+| `profiles` | `admin-usuarios`, `check-cotacao-followup`, `check-expiry-alerts`, `escalate-solicitacao`, `migrate-storage-paths`, `punchout-receive`, `receive-os-sync`, `scim-v2`, `send-push-notification` |
 | `punchout_catalogs` | `punchout-receive`, `punchout-setup` |
 | `punchout_sessions` | `punchout-receive`, `punchout-setup` |
 | `push_subscriptions` | `send-push-notification` |
@@ -109,7 +110,7 @@
 | `telemetry_logs` | `telemetry` |
 | `tenants` | `admin-usuarios`, `receive-os-sync`, `spot-api`, `spot-proxy`, `xbz-sync-pedidos` |
 | `user_roles` | `admin-usuarios`, `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `fiscal-orchestrator`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |
-| `user_tenants` | `erp-credential-encrypt`, `portal-fornecedor-convite`, `punchout-encrypt`, `punchout-setup`, `receive-os-sync`, `send-push-notification`, `spot-api`, `spot-proxy` |
+| `user_tenants` | `erp-credential-encrypt`, `portal-fornecedor-convite`, `punchout-encrypt`, `punchout-setup`, `receive-os-sync`, `scim-v2`, `send-push-notification`, `spot-api`, `spot-proxy` |
 | `v_system_health_overview` | `health-dashboard` |
 | `webauthn_challenges` | `webauthn-authenticate`, `webauthn-register` |
 | `webauthn_credentials` | `webauthn-authenticate`, `webauthn-register` |
