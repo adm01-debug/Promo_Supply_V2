@@ -112,11 +112,32 @@ describe('RN-34 · o que o Estoki apontou na ocorrencia', () => {
     h.linhas = [linha({ detalhes: { lote: 'L-77' } })];
     montar();
     fireEvent.change(await screen.findByTestId('ocorrencia-resolucao'), { target: { value: 'reposição enviada' } });
+    expect(screen.getByTestId('ocorrencia-encerrar')).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Fornecedor vai repor' }));
     fireEvent.click(screen.getByTestId('ocorrencia-encerrar'));
     await waitFor(() => expect(h.rpc).toHaveBeenCalledTimes(1));
     expect(h.rpc).toHaveBeenCalledWith('fechar_ocorrencia_fornecedor', {
       p_ocorrencia_id: 'oc1',
       p_resolucao: 'reposição enviada',
+      p_desfecho: 'reposicao',
+      p_valor_abatimento: null,
     });
+  });
+
+  it('desconto só encerra com o valor informado', async () => {
+    h.linhas = [linha({})];
+    montar();
+    fireEvent.click(await screen.findByRole('button', { name: 'Ficamos com desconto' }));
+    expect(screen.getByTestId('ocorrencia-encerrar')).toBeDisabled();
+    fireEvent.change(screen.getByLabelText('Valor do desconto em reais'), { target: { value: '50.5' } });
+    fireEvent.click(screen.getByTestId('ocorrencia-encerrar'));
+    await waitFor(() => expect(h.rpc).toHaveBeenCalledTimes(1));
+    expect(h.rpc).toHaveBeenCalledWith('fechar_ocorrencia_fornecedor', expect.objectContaining({ p_desfecho: 'abatimento', p_valor_abatimento: 50.5 }));
+  });
+
+  it('ocorrência encerrada mostra o desfecho e o desconto', async () => {
+    h.linhas = [linha({ resolvida_em: '2026-12-20T10:00:00Z', desfecho: 'abatimento', valor_abatimento: 50 })];
+    montar();
+    expect(await screen.findByText(/Ficamos com desconto · desconto de R\$\s50,00/)).toBeInTheDocument();
   });
 });
