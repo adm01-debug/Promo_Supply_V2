@@ -1,5 +1,5 @@
 -- Volta da 20270111190000: repoe os corpos anteriores. As colunas novas ficam, com o que foi registrado.
-drop function if exists public.fechar_ocorrencia_fornecedor(uuid, text, text, numeric);
+drop function if exists public.fechar_ocorrencia_fornecedor(uuid, text, text, numeric, boolean);
 CREATE OR REPLACE FUNCTION public.fechar_ocorrencia_fornecedor(p_ocorrencia_id uuid, p_resolucao text DEFAULT NULL::text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -86,6 +86,25 @@ $function$;
 revoke all on function public.fechar_ocorrencia_fornecedor(uuid, text) from public, anon;
 grant execute on function public.fechar_ocorrencia_fornecedor(uuid, text) to authenticated;
 
+create or replace function public.guard_pedido_triagem_do_estoki()
+returns trigger language plpgsql set search_path = '' as $$
+declare
+  c_campos constant text[] := array['triagem_resumo', 'triagem_ok_em', 'encerrada_em', 'encerrada_por',
+                                    'encerramento_motivo', 'quantidade_final', 'valor_devido', 'compra_retrato'];
+  v_campo text;
+begin
+  if coalesce(nullif(current_setting('request.jwt.claim.role', true), ''),
+              nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '') in ('authenticated', 'anon') then
+    foreach v_campo in array c_campos loop
+      if to_jsonb(new) -> v_campo is distinct from (case when tg_op = 'UPDATE' then to_jsonb(old) -> v_campo else 'null'::jsonb end) then
+        raise exception 'A triagem e o encerramento da compra não podem ser alterados à mão no Supply.' using errcode = '42501';
+      end if;
+    end loop;
+  end if;
+  return new;
+end;
+$$;
+
 create or replace function public.saldo_retido_por(p_pedido_id uuid)
 returns text language sql stable security definer set search_path = '' as $$
   select case
@@ -102,6 +121,28 @@ returns text language sql stable security definer set search_path = '' as $$
     from public.pedidos p
     cross join lateral public.triagem_somada(p.id) t
    where p.id = p_pedido_id;
+$$;
+
+create or replace function public.compra_guardar_retrato(p_pedido_id uuid)
+returns void language sql security definer set search_path = '' set "request.jwt.claim.role" = 'service_role' as $$
+  update public.pedidos set compra_retrato = public.dados_da_compra(p_pedido_id)
+   where id = p_pedido_id and compra_retrato is null and public.quantidade_da_compra(p_pedido_id) is not null;
+$$;
+
+create or replace function public.situacao_da_compra(p_pedido_id uuid)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+           'quantidade_total', public.quantidade_da_compra(p.id), 'quantidade_aprovada', t.aprovada, 'triagens', t.avisos,
+           'saldo_retido_por', public.saldo_retido_por(p.id), 'encerrada_em', p.encerrada_em,
+           'encerramento_motivo', p.encerramento_motivo, 'quantidade_final', p.quantidade_final, 'valor_devido', p.valor_devido,
+           'pode_encerrar', p.encerrada_em is null and p.status in ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial')
+             and public.ocorrencias_abertas_do_pedido(p.id) = 0 and public.saldo_retido_por(p.id) is not null
+             and not t.repetida and not (t.avisos = 0 and p.status in ('entregue', 'parcial'))
+             and (public.has_role(auth.uid(), 'admin') or public.has_role(auth.uid(), 'buyer') or public.has_role(auth.uid(), 'coordinator')))
+    from public.pedidos p cross join lateral public.triagem_somada(p.id) t
+   where p.id = p_pedido_id
+     and (public.has_role(auth.uid(), 'admin') or (public.tenant_in_my_group(p.tenant_id)
+          and (public.has_role(auth.uid(), 'buyer') or public.has_role(auth.uid(), 'coordinator') or public.has_role(auth.uid(), 'finance'))));
 $$;
 
 create or replace function public.compra_fechar(p_pedido_id uuid, p_motivo text, p_motivo_do_aviso text)
@@ -372,7 +413,10 @@ BEGIN
 END;
 $function$;
 
-drop function if exists public.saldo_abater(uuid, numeric);
+drop function if exists public.tirar_desconto_da_ocorrencia(uuid, text);
+drop function if exists public.ocorrencia_publicar_resolvida(uuid, boolean);
+drop function if exists public.ocorrencia_resolucao_atual(public.pedido_ocorrencias);
+drop function if exists public.compra_recalcular(uuid);
 drop function if exists public.pecas_devolvidas(uuid);
 drop function if exists public.reprovadas_pendentes(uuid);
 drop function if exists public.linhas_da_compra(uuid);

@@ -12,7 +12,7 @@ vi.mock("@/lib/feedbackToast", () => ({ toast }));
 
 const BASE = {
   quantidade_total: 100, quantidade_aprovada: 90, triagens: 1, saldo_retido_por: "peca_reprovada", encerrada_em: null,
-  encerramento_motivo: null, quantidade_final: null, valor_devido: null, pode_encerrar: true,
+  encerramento_motivo: null, quantidade_final: null, valor_devido: null, pode_encerrar: true, ha_pecas_nao_aprovadas: true,
 };
 
 function montar(situacao: unknown, pedido: Record<string, unknown> = {}) {
