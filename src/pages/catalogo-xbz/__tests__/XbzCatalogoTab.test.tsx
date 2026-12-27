@@ -3,6 +3,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
+// Estes casos valem para a compra ligada; a pausa tem teste próprio.
+vi.mock('../pausaCompraXbz', () => ({ COMPRA_XBZ_PAUSADA: null }));
 const adicionarItem = vi.fn(async () => ({}));
 vi.mock('@/hooks/useXbzIntegration', () => ({
   useXbzIntegration: () => ({ loading: false, adicionarItem }),
