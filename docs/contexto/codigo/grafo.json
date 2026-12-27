@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 870,
- "arestas": 3897,
+ "nos": 871,
+ "arestas": 3898,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",

@@ -10589,7 +10589,9 @@
     "so_no_types": []
    },
    "usada_no_front": 6,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "fiscal-orchestrator"
+   ],
    "triggers": [
     "update_fiscal_documents_updated_at"
    ],
@@ -26068,6 +26070,7 @@
     "check-expiry-alerts",
     "check-sla-alerts",
     "escalate-solicitacao",
+    "fiscal-orchestrator",
     "send-push-notification",
     "spot-api",
     "spot-proxy",

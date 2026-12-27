@@ -813,14 +813,16 @@
   {
    "nome": "fiscal-orchestrator",
    "entrada": "supabase/functions/fiscal-orchestrator/index.ts",
-   "arquivos": 1,
-   "linhas": 189,
+   "arquivos": 2,
+   "linhas": 309,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
-    "fiscal_events"
+    "fiscal_documents",
+    "fiscal_events",
+    "user_roles"
    ],
    "rpcs": [],
    "env": [
@@ -850,7 +852,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "generate-contract-pdf",

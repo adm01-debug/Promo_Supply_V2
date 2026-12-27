@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "1ed3867fa64a60f05d4f62e6a23dd551da434201",
+  "sha": "75cf934403d0efb06cafa8cfe8a08f6ff5e65ed3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-27 12:49 UTC",
-  "files_total": 2641,
-  "code_files": 2371,
-  "code_lines": 400389,
+  "generated_at": "2026-12-27 14:56 UTC",
+  "files_total": 2643,
+  "code_files": 2373,
+  "code_lines": 400551,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "161646bf5ded2be5",
+ "facts_hash": "7d969bf61b212d61",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 809,
+   ".ts": 811,
    ".sql": 805,
    ".tsx": 664,
    ".mjs": 85,
@@ -51733,8 +51733,10 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
+     "fiscal_documents",
      "fiscal_events",
      "telemetry_logs",
+     "user_roles",
      "user_tenants",
      "webhook_events"
     ],
@@ -56716,8 +56718,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 236,
-   "lines": 43280,
+   "files": 238,
+   "lines": 43442,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -56731,6 +56733,7 @@
     "dependency_health_history",
     "erp_connections",
     "erp_sync_log",
+    "fiscal_documents",
     "fiscal_events",
     "fornecedores",
     "health_scan_runs",
@@ -57860,7 +57863,8 @@
      "src/pages/acompanhamento/Acompanhamento.tsx",
      "src/pages/documentos/DocumentosFiscais.tsx",
      "src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx",
-     "src/pages/documentos/persistenciaFiscal.ts"
+     "src/pages/documentos/persistenciaFiscal.ts",
+     "supabase/functions/fiscal-orchestrator/index.ts"
     ],
     "update": [
      "src/pages/documentos/DocumentosFiscais.tsx",
@@ -59010,6 +59014,7 @@
      "supabase/functions/check-expiry-alerts/destinatarios.ts",
      "supabase/functions/check-sla-alerts/index.ts",
      "supabase/functions/escalate-solicitacao/recipients.ts",
+     "supabase/functions/fiscal-orchestrator/index.ts",
      "supabase/functions/send-push-notification/index.ts",
      "supabase/functions/spot-api/index.ts",
      "supabase/functions/spot-proxy/index.ts",
@@ -59560,6 +59565,7 @@
     "pedido_id",
     "reconciliation_status",
     "status",
+    "tenant_id",
     "valor_total",
     "xml_url"
    ],
@@ -59572,6 +59578,7 @@
     "processed_at",
     "protocol",
     "status",
+    "tenant_id",
     "type"
    ],
    "fornecedor_categorias": [
@@ -69426,6 +69433,10 @@
    {
     "file": "supabase/functions/external-db-bridge/index.ts",
     "text": "Rate limit por usuário (60 req/min) — protege o DB externo de abuso."
+   },
+   {
+    "file": "supabase/functions/fiscal-orchestrator/index.ts",
+    "text": "Antes da idempotencia: a recusa nao pode ficar gravada como resposta da chave."
    },
    {
     "file": "supabase/functions/generate-contract-pdf/index.ts",
@@ -87216,9 +87227,15 @@
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/fiscal-orchestrator/index.ts",
-    "field": "sefaz_status",
-    "value": "dispatch_error",
+    "file": "supabase/functions/fiscal-orchestrator/regras.ts",
+    "field": "type",
+    "value": "NFe",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/fiscal-orchestrator/regras.ts",
+    "field": "status",
+    "value": "rejeitada",
     "kind": "compara"
    },
    {
@@ -88896,6 +88913,12 @@
     "name": "computePackageHealth",
     "params": "pkg: any, lockText: string, entry: TrackedEntry,",
     "body": "let spec: string = pkg?.[entry.location]?.[entry.npmName] ?? \"\"; if (!spec) { const altLoc: TrackedEntry[\"location\"] = entry.location === \"dependencies\" ? \"devDependencies\" : \"dependencies\"; spec = pkg?.[altLoc]?.[entry.npmName] ?? \"\"; } const locked = resolveLockedVersion(lockText, entry.npmName) ?? \"\"; const installed = locked; /* edge cannot read node_modules */ const exactPinned = /^\\d+\\.\\d+\\.\\d+$/.test(spec); const normalizedSpec = spec.replace(/^[\\^~]/, \"\"); const driftDetected = Boolean(s …"
+   },
+   {
+    "file": "supabase/functions/fiscal-orchestrator/regras.ts",
+    "name": "podeOperarFiscal",
+    "params": "papeis: string[]",
+    "body": "return papeis.some((p) => PAPEIS_FISCAIS.includes(p));"
    },
    {
     "file": "supabase/functions/process-invoice-idp/filePath.ts",
@@ -117466,6 +117489,26 @@
     "name": "o status gravado do evento continua sent/failed"
    },
    {
+    "file": "supabase/functions/fiscal-orchestrator/regras.test.ts",
+    "name": "so admin, finance e buyer operam fiscal"
+   },
+   {
+    "file": "supabase/functions/fiscal-orchestrator/regras.test.ts",
+    "name": "recusa da SEFAZ nao conta como envio"
+   },
+   {
+    "file": "supabase/functions/fiscal-orchestrator/regras.test.ts",
+    "name": "manifestacao exige nota da empresa com chave de NF-e"
+   },
+   {
+    "file": "supabase/functions/fiscal-orchestrator/regras.test.ts",
+    "name": "evento de manifestacao e normalizado e de lista fechada"
+   },
+   {
+    "file": "supabase/functions/fiscal-orchestrator/regras.test.ts",
+    "name": "send sem nota passa; com nota de outra empresa nao"
+   },
+   {
     "file": "supabase/functions/process-invoice-idp/extraction.test.ts",
     "name": "normaliza numeros e datas do formato brasileiro"
    },
@@ -130751,6 +130794,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/fiscal-orchestrator/index.ts",
+    "limit": "1"
+   },
+   {
     "file": "supabase/functions/guided-buying-ai/index.ts",
     "limit": "10"
    },
@@ -131869,6 +131916,9 @@
      "prazo_fornecedor_sem_canal": [
       "escreve:supabase/functions/check-sla-alerts/prazoFornecedor.ts"
      ],
+     "NFe": [
+      "compara:supabase/functions/fiscal-orchestrator/regras.ts"
+     ],
      "image_url": [
       "escreve:supabase/functions/process-invoice-idp/index.ts"
      ],
@@ -132491,6 +132541,7 @@
       "compara:src/hooks/useApprovalWorkflow.ts",
       "compara:src/pages/documentos/DocumentosFiscais.tsx",
       "compara:src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx",
+      "compara:supabase/functions/fiscal-orchestrator/regras.ts",
       "escreve:src/features/cotacoes/hooks/useCotacoes.ts",
       "escreve:src/hooks/useApprovalWorkflow.ts",
       "escreve:src/pages/devolucoes/DevolucoesModals.tsx",
@@ -133093,7 +133144,6 @@
     },
     "sefaz_status": {
      "dispatch_error": [
-      "compara:supabase/functions/fiscal-orchestrator/index.ts",
       "escreve:supabase/functions/fiscal-orchestrator/index.ts"
      ]
     },
@@ -152294,7 +152344,6 @@
     "kind": "status",
     "msg": "valor `dispatch_error` para `sefaz_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
-     "compara:supabase/functions/fiscal-orchestrator/index.ts",
      "escreve:supabase/functions/fiscal-orchestrator/index.ts"
     ]
    },
@@ -196978,8 +197027,20 @@
   },
   "supabase/functions/fiscal-orchestrator/index.ts": {
    "path": "supabase/functions/fiscal-orchestrator/index.ts",
-   "lines": 189,
+   "lines": 246,
    "tables": [
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "fiscal_documents",
+     "op": "select"
+    },
+    {
+     "table": "fiscal_events",
+     "op": "select"
+    },
     {
      "table": "fiscal_events",
      "op": "insert,select"
@@ -196990,8 +197051,21 @@
     }
    ],
    "table_cols": {
+    "user_roles": [
+     "role",
+     "user_id"
+    ],
+    "fiscal_documents": [
+     "chave_acesso",
+     "id",
+     "status",
+     "tenant_id"
+    ],
     "fiscal_events": [
-     "id"
+     "action",
+     "document_id",
+     "id",
+     "tenant_id"
     ]
    },
    "env": [
@@ -197026,14 +197100,66 @@
      "field": "status",
      "value": "pending",
      "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "Antes da idempotencia: a recusa nao pode ficar gravada como resposta da chave."
+   ],
+   "pagination": [
+    "1"
+   ],
+   "uses_service_role": true
+  },
+  "supabase/functions/fiscal-orchestrator/regras.test.ts": {
+   "path": "supabase/functions/fiscal-orchestrator/regras.test.ts",
+   "lines": 42,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CHAVE",
+     "value": "\"35260112345678000195550010000000011000000010\""
+    }
+   ],
+   "tests": [
+    "so admin, finance e buyer operam fiscal",
+    "recusa da SEFAZ nao conta como envio",
+    "manifestacao exige nota da empresa com chave de NF-e",
+    "evento de manifestacao e normalizado e de lista fechada",
+    "send sem nota passa; com nota de outra empresa nao"
+   ]
+  },
+  "supabase/functions/fiscal-orchestrator/regras.ts": {
+   "path": "supabase/functions/fiscal-orchestrator/regras.ts",
+   "lines": 63,
+   "exports": [
+    "const PAPEIS_FISCAIS",
+    "function podeOperarFiscal",
+    "function recusadaPelaSefaz",
+    "const EVENTOS_MANIFESTACAO",
+    "function eventoManifestacao",
+    "interface Recusa",
+    "function motivoRecusa"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "NFe",
+     "kind": "compara"
     },
     {
-     "field": "sefaz_status",
-     "value": "dispatch_error",
+     "field": "status",
+     "value": "rejeitada",
      "kind": "compara"
     }
    ],
-   "uses_service_role": true
+   "doc": "Regras do fiscal-orchestrator sem I/O, para poderem ser testadas.",
+   "calc_fns": [
+    {
+     "name": "podeOperarFiscal",
+     "params": "papeis: string[]",
+     "body": "return papeis.some((p) => PAPEIS_FISCAIS.includes(p));"
+    }
+   ]
   },
   "supabase/functions/generate-contract-pdf/index.ts": {
    "path": "supabase/functions/generate-contract-pdf/index.ts",
@@ -204493,10 +204619,23 @@
   }
  },
  "git": {
-  "sha": "1ed3867fa64a60f05d4f62e6a23dd551da434201",
+  "sha": "75cf934403d0efb06cafa8cfe8a08f6ff5e65ed3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "75cf934",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(fiscal): trava no servidor quem emite e o que vai para a SEFAZ (#1472)",
+    "files": [
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "supabase/functions/_shared/contracts.ts",
+     "supabase/functions/fiscal-orchestrator/index.ts",
+     "supabase/functions/fiscal-orchestrator/regras.test.ts",
+     "supabase/functions/fiscal-orchestrator/regras.ts"
+    ]
+   },
    {
     "sha": "1ed3867",
     "date": "2026-12-27",
@@ -204883,70 +205022,6 @@
      "src/lib/__tests__/kanbanSla.test.ts",
      "src/lib/kanbanSla.ts"
     ]
-   },
-   {
-    "sha": "ef4fcf2",
-    "date": "2026-12-25",
-    "author": "adm01-debug",
-    "subject": "feat(edge): contrato Zod, 422 unico e versionamento v1/v2 em todas as edge functions (#1446)",
-    "files": [
-     "supabase/functions/_shared/contracts.ts",
-     "supabase/functions/_shared/contrato_erro.test.ts",
-     "supabase/functions/_shared/contrato_erro.ts",
-     "supabase/functions/_shared/contrato_versao.test.ts",
-     "supabase/functions/_shared/contrato_versao.ts",
-     "supabase/functions/_shared/contratos_cripto.test.ts",
-     "supabase/functions/_shared/contratos_edges.test.ts",
-     "supabase/functions/_shared/contratos_negocio.test.ts",
-     "supabase/functions/_shared/contratos_tarefas.test.ts",
-     "supabase/functions/_shared/contratos_ultimas.test.ts",
-     "supabase/functions/_shared/contratos_webhooks.test.ts",
-     "supabase/functions/_shared/contratos_xbz.test.ts",
-     "supabase/functions/_shared/idempotency.ts",
-     "supabase/functions/_shared/validation.log_body.test.ts",
-     "supabase/functions/_shared/validation.ts",
-     "supabase/functions/admin-usuarios/index.ts",
-     "supabase/functions/ai-supplier-risk/index.ts",
-     "supabase/functions/cotacao-followup-request/index.ts",
-     "supabase/functions/erp-credential-encrypt/index.ts",
-     "supabase/functions/escalate-solicitacao/index.ts",
-     "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
-     "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
-     "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
-     "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",
-     "supabase/functions/eventos-inbox/prazoIniciado.ts",
-     "supabase/functions/eventos-inbox/prazoIniciado_test.ts",
-     "supabase/functions/eventos-inbox/recusaDeContrato.ts",
-     "supabase/functions/eventos-inbox/recusaDeContrato_test.ts",
-     "supabase/functions/eventos-inbox/triagemOk.ts",
-     "supabase/functions/eventos-inbox/triagemOk_test.ts",
-     "supabase/functions/eventos-inbox/versaoDoPagamento.ts",
-     "supabase/functions/eventos-inbox/versaoDoPagamento_test.ts",
-     "supabase/functions/external-db-bridge/index.ts",
-     "supabase/functions/fiscal-orchestrator/index.ts",
-     "supabase/functions/generate-contract-pdf/index.ts",
-     "supabase/functions/migrate-storage-paths/index.ts",
-     "supabase/functions/process-invoice-idp/index.ts",
-     "supabase/functions/punchout-encrypt/index.ts",
-     "supabase/functions/punchout-receive/cxml.test.ts",
-     "supabase/functions/punchout-receive/cxml.ts",
-     "supabase/functions/punchout-receive/index.ts",
-     "supabase/functions/punchout-setup/index.ts",
-     "supabase/functions/receive-os-sync/contrato.test.ts",
-     "supabase/functions/receive-os-sync/index.ts",
-     "supabase/functions/run-audit/index.ts",
-     "supabase/functions/scim-v2/contrato.test.ts",
-     "supabase/functions/scim-v2/contrato.ts",
-     "supabase/functions/scim-v2/index.ts",
-     "supabase/functions/security-event/index.ts",
-     "supabase/functions/sincronizar-cadastros-singu/index.ts",
-     "supabase/functions/sincronizar-produtos-gifts/index.ts",
-     "supabase/functions/spot-api/index.ts",
-     "supabase/functions/spot-proxy/index.ts",
-     "supabase/functions/webauthn-authenticate/index.ts",
-     "supabase/functions/webauthn-register/index.ts",
-     "supabase/functions/xbz-proxy/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -204972,10 +205047,6 @@
    ],
    [
     "supabase/migrations/ledger.json",
-    2
-   ],
-   [
-    "supabase/functions/_shared/contratos_tarefas.test.ts",
     2
    ],
    [
@@ -205007,27 +205078,31 @@
     2
    ],
    [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    1
+   ],
+   [
+    "supabase/functions/_shared/contracts.ts",
+    1
+   ],
+   [
+    "supabase/functions/fiscal-orchestrator/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/fiscal-orchestrator/regras.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/fiscal-orchestrator/regras.ts",
+    1
+   ],
+   [
     "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
     1
    ],
    [
     "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql",
-    1
-   ],
-   [
-    ".promo-tarefas.lock",
-    1
-   ],
-   [
-    "scripts/check-migrations.mjs",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/adapters/supabaseTarefas.ts",
-    1
-   ],
-   [
-    "src/vendor/promo-tarefas/adapters/supabaseTarefasPainel.ts",
     1
    ]
   ]

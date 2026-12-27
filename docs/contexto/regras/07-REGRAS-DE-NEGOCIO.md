@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `1ed3867fa6` · branch `main` · 2026-12-27 12:49 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `75cf934403` · branch `main` · 2026-12-27 14:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1144,6 +1144,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `Aprovação` | escreve | `src/hooks/useExecutiveDashboardData.ts` |
 | `type` | `DISMISS_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `NFE` | escreve | `src/pages/documentos/DocumentosFiscais.tsx` |
+| `type` | `NFe` | compara | `supabase/functions/fiscal-orchestrator/regras.ts` |
 | `type` | `REMOVE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
 | `type` | `RFQ` | escreve | `src/pages/sourcing/RFxCreate.tsx` |
 | `type` | `UPDATE_TOAST` | compara, escreve | `src/hooks/use-toast.ts` |
@@ -1366,7 +1367,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `recebida_fornecedor` | compara, escreve | `src/lib/devolucaoAceite.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx` |
 | `status` | `recebido` | compara | `src/components/compras/PurchaseClimateWidget.tsx`<br>`src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
 | `status` | `rejected` | compara, escreve | `src/components/compras/DigitalSignature.tsx`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/hooks/usePasswordResetRequests.ts`<br>`src/hooks/useSupplierQualification.ts`<br>… +5 |
-| `status` | `rejeitada` | compara, escreve | `src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx`<br>… +2 |
+| `status` | `rejeitada` | compara, escreve | `src/features/cotacoes/hooks/useCotacoes.ts`<br>`src/features/solicitacoes/fluxoAprovacao.ts`<br>`src/features/solicitacoes/hooks/useSolicitacoes.ts`<br>`src/hooks/useApprovalWorkflow.ts`<br>`src/pages/devolucoes/DevolucoesModals.tsx`<br>… +3 |
 | `status` | `rejeitado` | compara | `src/features/solicitacoes/fluxoAprovacao.ts` |
 | `status` | `reposicao_enviada` | escreve | `src/pages/devolucoes/DevolucoesModals.tsx` |
 | `status` | `retrying` | compara | `src/pages/admin/filaEventos.ts` |
@@ -1439,8 +1440,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `system` | escreve | `supabase/functions/ai-demand-prediction/index.ts`<br>`supabase/functions/ai-negotiation/index.ts`<br>`supabase/functions/ai-supplier-risk/index.ts`<br>`supabase/functions/ai-supplier-suggestion/index.ts`<br>`supabase/functions/guided-buying-ai/index.ts`<br>… +2 |
 | `role` | `user` | compara, escreve | `src/features/layout/components/GuidedBuyingAssistant.tsx`<br>`src/hooks/useGuidedBuying.ts`<br>`supabase/functions/ai-demand-prediction/index.ts`<br>`supabase/functions/ai-negotiation/index.ts`<br>`supabase/functions/ai-supplier-risk/index.ts`<br>… +4 |
 | `role` | `viewer` | escreve | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
-| `qualification_status` | `approved` | compara | `src/pages/portal-fornecedor/PortalFornecedor.tsx` |
-| … +37 linhas — lista completa em `context.json` | | | |
+| … +38 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2616,6 +2616,10 @@ _nenhum item encontrado_
   ```
   let spec: string = pkg?.[entry.location]?.[entry.npmName] ?? ""; if (!spec) { const altLoc: TrackedEntry["location"] = entry.location === "dependencies" ? "devDependencies" : "dependencies"; spec = pkg?.[altLoc]?.[entry.npmName] ?? ""; } const locked = resolveLockedVersion(lockText, entry.npmName) ?? ""; const installed = locked; /* edge cannot read node_modules */ const exactPinned = /^\d+\.\d+\.\d+$/.test(spec); const normalizedSpec = spec.replace(/^[\^~]/, ""); const driftDetected = Boolean(s …
   ```
+- **podeOperarFiscal(papeis: string[])** — `supabase/functions/fiscal-orchestrator/regras.ts`
+  ```
+  return papeis.some((p) => PAPEIS_FISCAIS.includes(p));
+  ```
 - **validarFilePathNota(filePath: unknown, userId: string)** — `supabase/functions/process-invoice-idp/filePath.ts`
   ```
   if (typeof filePath !== "string" || filePath.length === 0) { return recusa(400, "filePath inválido", "filePath ausente ou não é string"); } if (filePath.length > MAX_FILE_PATH_LEN) { return recusa(400, "filePath inválido", `filePath acima de ${MAX_FILE_PATH_LEN} caracteres`); } /* Sem `%` não existe `%2e`, `%252e`, `%2f` nem qualquer outra camada de */ /* codificação: o caminho que a edge valida é o mesmo que o storage resolve. */ if (filePath.includes("%")) { return recusa(400, "filePath inváli …
@@ -3425,6 +3429,7 @@ _nenhum item encontrado_
 | 1 | `supabase/functions/cotacao-followup-request/index.ts` |
 | 30 | `supabase/functions/dependency-health/index.ts` |
 | 1 | `supabase/functions/escalate-solicitacao/recipients.ts` |
+| 1 | `supabase/functions/fiscal-orchestrator/index.ts` |
 | 10 | `supabase/functions/guided-buying-ai/index.ts` |
 | 20 | `supabase/functions/guided-buying-ai/index.ts` |
 | 10 | `supabase/functions/health-dashboard/index.ts` |
@@ -3811,7 +3816,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6894 testes em 612 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (6899 testes em 613 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4115,7 +4120,7 @@ _nenhum item encontrado_
 | `src/features/pedidos/hooks/__tests__/transicaoDeStatus.test.ts` | 7 | transicaoDeStatusPermitida · usa a matriz do banco, sem copia propria · recusa pular etapas do fluxo de compra · aceita o caminho normal do pedido … |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts` | 7 | busca de solicitacoes no servidor (etapa 213) · procura por titulo, numero, descricao e departamento · sem termo de busca nao monta o or · escapa curingas do termo para nao virar coringa do ilike … |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx` | 7 | useSolicitacoes — aprovar e rejeitar sao decisao de alcada (QA J3-24) · updateStatus para aprovada passa pela regra e nao grava status cru · com fluxo de aprovacao aberto a lista nao decide e manda para Aprovacoes · decisao gravada sem trilha avisa em vez de comemorar … |
-| … +312 linhas — lista completa em `context.json` | | |
+| … +313 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4463,4 +4468,4 @@ _nenhum item encontrado_
 | do header, nao do cliente) e barra apenas bloqueio DELIBERADO -- o | `src/pages/auth/Auth.tsx` |
 | nao abre o app: a sessao continua em aal1 e, no limite de tentativas, cai em | `src/pages/auth/MfaDesafio.tsx` |
 | * Resume o que a tela deve dizer sobre o espelho. | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
-| … +348 linhas — lista completa em `context.json` | |
+| … +349 linhas — lista completa em `context.json` | |

@@ -4887,7 +4887,8 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/retry.ts",
    "supabase/functions/_shared/security.ts",
-   "supabase/functions/_shared/validation.ts"
+   "supabase/functions/_shared/validation.ts",
+   "supabase/functions/fiscal-orchestrator/regras.ts"
   ],
   "supabase/functions/generate-contract-pdf/index.ts": [
    "supabase/functions/_shared/contracts.ts",

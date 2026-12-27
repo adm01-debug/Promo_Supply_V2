@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1ed3867fa64a60f05d4f62e6a23dd551da434201` (2026-12-27T09:41:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `75cf934403d0efb06cafa8cfe8a08f6ff5e65ed3` (2026-12-27T10:53:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1474), SQL (805), Markdown (160), JavaScript (88), Shell (29), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1476), SQL (805), Markdown (160), JavaScript (88), Shell (29), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2640 |
-| arquivos_codigo | 1565 |
-| linhas_codigo | 292024 |
+| arquivos_total | 2642 |
+| arquivos_codigo | 1567 |
+| linhas_codigo | 292186 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 188 |
 | migrations | 584 |
 | cron_jobs | 98 |
-| testes | 739 |
+| testes | 740 |
 | workflows | 21 |
 | scripts | 61 |
 | docs_md | 160 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (229), src/pages (113), src/features (33)
 - hooks: src/hooks (82), src/features (17), src/components (9)
 - servicos_logica: src/lib (58), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (527), co-localizado (*.test) (82), outro (75)
+- testes: co-localizado (__tests__) (527), co-localizado (*.test) (83), outro (75)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -203,7 +203,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `external-db-bridge` — tabelas: query_telemetry; chamada por 2 arquivo(s) do front
-- `fiscal-orchestrator` — tabelas: fiscal_events; chamada por 1 arquivo(s) do front
+- `fiscal-orchestrator` — tabelas: fiscal_documents, fiscal_events, user_roles; chamada por 1 arquivo(s) do front
 - `generate-contract-pdf` — tabelas: contract_items, contract_penalties, contracts; chamada por 1 arquivo(s) do front
 - `guided-buying-ai` — tabelas: fornecedores, produtos; chamada por 1 arquivo(s) do front
 - `health-dashboard` — tabelas: audit_logs, health_scan_runs, system_alerts, v_system_health_overview; chamada por 1 arquivo(s) do front
@@ -377,14 +377,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - bun.lock (11)
 - package-lock.json (11)
 - package.json (11)
-- supabase/functions/sincronizar-cadastros-singu/index.ts (11)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
+- supabase/functions/sincronizar-cadastros-singu/index.ts (10)
 - docs/ci/README.md (9)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
 - docs/pendencias/edge-singu-cron-nao-gravou.md (8)
 - supabase/functions/spot-api/index.ts (8)
 - docs/agentes/github-ci.md (7)
-- scripts/automation.config.json (7)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (7)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `75cf934` fix(fiscal): trava no servidor quem emite e o que vai para a SEFAZ (#1472)
 - 2026-12-27 `1ed3867` feat(tarefas): banco do kit promo-tarefas na 0.23.1 [DDL] (#1480)
 - 2026-12-27 `37b8916` feat(eventos): sobe o kit promo-tarefas da 0.20.1 para a 0.23.1 (#1478)
 - 2026-12-27 `939cd07` fix(datas): prazo sem hora deixa de voltar um dia na tela, no PDF e na mensagem ao fornecedor (#1481)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-26 `d0849c7` docs(ci): registrar os quatro checks obrigatorios da main (#1465)
 - 2026-12-26 `f7b6801` ci(guards): conferir o ledger de migrations em toda PR (#1466)
 - 2026-12-26 `4fc1a06` fix(documentos): não oferecer manifestação para chave que não é de NF-e válida (#1447)
-- 2026-12-26 `6d49287` feat(observabilidade): erros das telas vao para o Sentry com mascara de dado pessoal (#1469)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

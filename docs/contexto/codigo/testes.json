@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 739,
+ "total": 740,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 676
+  "unit": 677
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 82
+   "arquivos": 83
   },
   {
    "padrao": "outro",
@@ -5980,6 +5980,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/fiscal-orchestrator/regras.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "supabase/functions/fiscal-orchestrator/regras.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/guided-buying-ai/contexto_fornecedores_test.ts",
    "tipo": "unit",
    "linhas": 33,
@@ -6852,6 +6861,7 @@
   "supabase/functions/eventos-inbox/roteador.ts": 1,
   "supabase/functions/eventos-inbox/triagemOk.ts": 1,
   "supabase/functions/eventos-inbox/versaoDoPagamento.ts": 1,
+  "supabase/functions/fiscal-orchestrator/regras.ts": 1,
   "supabase/functions/guided-buying-ai/contexto_fornecedores.ts": 1,
   "supabase/functions/maintain-partitions/acesso.ts": 1,
   "supabase/functions/process-invoice-idp/extraction.ts": 1,
