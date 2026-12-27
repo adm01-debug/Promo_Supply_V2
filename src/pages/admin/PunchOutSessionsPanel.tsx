@@ -112,7 +112,7 @@ const PunchOutSessionsPanel = () => {
             Sessões PunchOut
           </CardTitle>
           <CardDescription>
-            Cada vez que um usuário abre o catálogo do fornecedor nasce uma sessão. Ela fecha
+            Cada XML de setup gerado abre uma sessão. Ela fecha
             quando o fornecedor devolve o carrinho. Últimas {LIMITE}, somente leitura.
           </CardDescription>
         </div>
