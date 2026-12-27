@@ -374,3 +374,5 @@ $function$;
 
 drop function if exists public.saldo_abater(uuid, numeric);
 drop function if exists public.pecas_devolvidas(uuid);
+drop function if exists public.reprovadas_pendentes(uuid);
+drop function if exists public.linhas_da_compra(uuid);
