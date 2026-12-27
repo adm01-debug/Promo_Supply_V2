@@ -44,7 +44,7 @@
 | `punchout-setup` | `punchout_catalogs`, `punchout_sessions`, `user_tenants` |
 | `receive-os-sync` | `profiles`, `solicitacoes`, `tenants`, `user_tenants` |
 | `run-audit` | `security_definer_baseline`, `system_alerts` |
-| `scim-v2` | `scim_provisioning_log`, `sso_configurations` |
+| `scim-v2` | `fornecedor_usuarios`, `scim_provisioning_log`, `sso_configurations` |
 | `security-event` | — |
 | `send-push-notification` | `profiles`, `push_subscriptions`, `user_roles`, `user_tenants` |
 | `sincronizar-cadastros-singu` | `audit_logs`, `fornecedores`, `system_alerts` |
@@ -82,6 +82,7 @@
 | `erp_sync_log` | `erp-sync` |
 | `fiscal_documents` | `fiscal-orchestrator` |
 | `fiscal_events` | `fiscal-orchestrator` |
+| `fornecedor_usuarios` | `scim-v2` |
 | `fornecedores` | `guided-buying-ai`, `sincronizar-cadastros-singu` |
 | `health_scan_runs` | `health-dashboard` |
 | `integration_outbox` | `process-outbox` |

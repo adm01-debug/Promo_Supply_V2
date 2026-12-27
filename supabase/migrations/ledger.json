@@ -2342,6 +2342,10 @@
     {
       "arquivo": "20270110110000_fiscal_events_somente_servidor.sql",
       "sha256": "1ec27b44120d1e321e32bce8fe5ba06c3463c995248f0556631480aba5e67e6f"
+    },
+    {
+      "arquivo": "20270111120000_portal_fornecedor_isolamento.sql",
+      "sha256": "11da4ab6a10a9ae5afbfafa75ea47b811780cf7b74c70ddefdb70e3c52ba486a"
     }
   ]
 }
