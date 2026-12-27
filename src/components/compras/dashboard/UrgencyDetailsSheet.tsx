@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { logger } from '@/lib/logger';
 import { mensagemDeErroDaEdge } from '@/lib/invokeEdge';
+import { motivoOrcamento } from '@/lib/motivoOrcamento';
 import { 
   Sheet, 
   SheetContent, 
@@ -195,7 +196,7 @@ export const UrgencyDetailsSheet = ({
       onStatusUpdate?.(itemId, newStatus);
     } catch (error) {
       logger.error('Unexpected error', { error });
-      toast.error("Erro ao atualizar status.");
+      toast.error(motivoOrcamento(error) ?? "Erro ao atualizar status.");
     }
   };
 

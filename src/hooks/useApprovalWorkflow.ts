@@ -4,6 +4,7 @@ import { useAuth } from '@/features/auth';
 import { resolverTenantId } from '@/lib/tenant';
 import { toast } from '@/lib/feedbackToast';
 import { logger } from '@/lib/logger';
+import { motivoOrcamento } from '@/lib/motivoOrcamento';
 import { useWorkflowDLQ } from './useWorkflowDLQ';
 import { resolverAprovadoresRegra } from './approvalAprovadores';
 import { useCallbackSemAlcada } from './useAlcadaSemRegra';
@@ -457,6 +458,9 @@ async function anexarSolicitantes(
         const { data: current } = await supabase.from('approval_workflows').select('status').eq('id', step.workflow_id).single();
         if (current?.status === 'pending') {
           await supabase.from('approval_workflows').update({ status: 'approved', updated_at: new Date().toISOString() }).eq('id', step.workflow_id);
+        }
+        // 'approved': o banco ja fechou o fluxo na transacao da ultima etapa.
+        if (current?.status === 'pending' || current?.status === 'approved') {
           toast.success('Aprovação finalizada! Solicitação liberada.');
         }
       } else {
@@ -482,7 +486,11 @@ async function anexarSolicitantes(
     } catch (error) {
       const errMsg = error instanceof Error ? error.message : String(error);
       logger.error('Error approving step', { error });
-      if (!fromDLQ) {
+      // Sem saldo a recusa e definitiva: reprocessar pela DLQ nao adianta.
+      const semSaldo = motivoOrcamento(error);
+      if (semSaldo) {
+        toast.error(semSaldo);
+      } else if (!fromDLQ) {
         pushToDLQ('approve_step', { stepId, comentario, userId: user?.id }, errMsg);
         toast.error('Erro ao aprovar — salvo para reprocessamento');
       }

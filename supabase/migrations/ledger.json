@@ -2342,6 +2342,10 @@
     {
       "arquivo": "20270110110000_fiscal_events_somente_servidor.sql",
       "sha256": "1ec27b44120d1e321e32bce8fe5ba06c3463c995248f0556631480aba5e67e6f"
+    },
+    {
+      "arquivo": "20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+      "sha256": "e69a4f70351e0c7671dfb196128f52ce8a495b52815c98d2790d1a18ea2937d5"
     }
   ]
 }

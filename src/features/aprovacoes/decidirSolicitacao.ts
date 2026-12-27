@@ -1,5 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 import { logger } from '@/lib/logger';
+import { motivoOrcamento } from '@/lib/motivoOrcamento';
 
 /**
  * QA J3-24: aprovar uma compra em um clique, sem fluxo e sem registro de quem
@@ -84,7 +85,7 @@ export async function decidirSolicitacao(ctx: ContextoDaDecisao): Promise<Result
 
     // `guard_solicitacao_escrita` recusa com 42501 quem nao pode alterar a linha.
     if (error && (error as { code?: string }).code === '42501') return { situacao: 'sem_permissao' };
-    if (error) return { situacao: 'erro', mensagem: error.message };
+    if (error) return { situacao: 'erro', mensagem: motivoOrcamento(error) ?? error.message };
     // A RLS filtra a linha em silencio (0 linhas, sem erro) quando nao pode alterar.
     if (!data?.length) return { situacao: 'sem_permissao' };
 
