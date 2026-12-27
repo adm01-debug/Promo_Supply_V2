@@ -4,7 +4,7 @@
 |---|---|
 | nome | sincronizar-cadastros-singu |
 | status | ACTIVE |
-| versão | 105 |
+| versão | 107 |
 | verify_jwt | não |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-cadastros-singu/index.ts |
 | import_map |  |

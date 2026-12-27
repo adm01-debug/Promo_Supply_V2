@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 23:09 UTC
+
+- **edge functions** alterado (19): `alert-dispatcher`, `check-cotacao-followup`, `cotacao-followup-request`, `dependency-health`, `eventos-despachante`, `eventos-inbox`, `process-outbox`, `punchout-receive`, `receive-os-sync`, `run-audit`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `system-simulation`, `tarefas-api`, `tarefas-inbox`, `telemetry`, `webauthn-authenticate`
+- **functions** alterado (5): `public.has_role(_user_id uuid, _role app_role)`, `public.ocorrencias_abertas_do_pedido(p_pedido_id uuid)`, `public.prazo_reclamacao(p_fornecedor_id uuid, p_data_marco date, p_data_ocorrencia date)`, `public.supply_processar_evento_tarefas(p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb)`, `public.tenant_in_my_group(_tenant_id uuid)`
+
 ## 2026-12-27 21:27 UTC
 
 - **edge functions** alterado (17): `dependency-health`, `eventos-despachante`, `eventos-inbox`, `process-outbox`, `punchout-receive`, `receive-os-sync`, `run-audit`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `system-simulation`, `tarefas-api`, `tarefas-inbox`, `telemetry`, `webauthn-authenticate`, `webauthn-register`

@@ -4,7 +4,7 @@
 |---|---|
 | nome | system-simulation |
 | status | ACTIVE |
-| versão | 99 |
+| versão | 101 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts |
 | import_map |  |

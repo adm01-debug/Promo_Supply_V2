@@ -286,7 +286,7 @@
         "is_default": true,
         "name": "main",
         "persistent": false,
-        "status": "FUNCTIONS_DEPLOYED"
+        "status": "MIGRATIONS_FAILED"
       }
     ],
     "custom_hostname": null,
@@ -359,9 +359,9 @@
         "name": "alert-dispatcher",
         "slug": "alert-dispatcher",
         "status": "ACTIVE",
-        "updated_at": 1798383604883,
+        "updated_at": 1798408298787,
         "verify_jwt": true,
-        "version": 76
+        "version": 77
       },
       {
         "created_at": 1785935869432,
@@ -383,9 +383,9 @@
         "name": "check-cotacao-followup",
         "slug": "check-cotacao-followup",
         "status": "ACTIVE",
-        "updated_at": 1798383611023,
+        "updated_at": 1798408302505,
         "verify_jwt": true,
-        "version": 81
+        "version": 82
       },
       {
         "created_at": 1785935876556,
@@ -419,9 +419,9 @@
         "name": "cotacao-followup-request",
         "slug": "cotacao-followup-request",
         "status": "ACTIVE",
-        "updated_at": 1798383620764,
+        "updated_at": 1798408307798,
         "verify_jwt": true,
-        "version": 42
+        "version": 43
       },
       {
         "created_at": 1785935910356,
@@ -431,9 +431,9 @@
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1798406308710,
+        "updated_at": 1798408309809,
         "verify_jwt": false,
-        "version": 171
+        "version": 173
       },
       {
         "created_at": 1795210713630,
@@ -479,9 +479,9 @@
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1798406315333,
+        "updated_at": 1798408317974,
         "verify_jwt": false,
-        "version": 57
+        "version": 59
       },
       {
         "created_at": 1796985734540,
@@ -491,9 +491,9 @@
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798406317405,
+        "updated_at": 1798408320378,
         "verify_jwt": false,
-        "version": 83
+        "version": 85
       },
       {
         "created_at": 1785935927495,
@@ -599,9 +599,9 @@
         "name": "process-outbox",
         "slug": "process-outbox",
         "status": "ACTIVE",
-        "updated_at": 1798406330942,
+        "updated_at": 1798408336141,
         "verify_jwt": true,
-        "version": 79
+        "version": 81
       },
       {
         "created_at": 1795183975258,
@@ -635,9 +635,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1798406336015,
+        "updated_at": 1798408341409,
         "verify_jwt": false,
-        "version": 160
+        "version": 162
       },
       {
         "created_at": 1785935848102,
@@ -659,9 +659,9 @@
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1798406339395,
+        "updated_at": 1798408345162,
         "verify_jwt": false,
-        "version": 142
+        "version": 144
       },
       {
         "created_at": 1785935914012,
@@ -671,9 +671,9 @@
         "name": "run-audit",
         "slug": "run-audit",
         "status": "ACTIVE",
-        "updated_at": 1798406341324,
+        "updated_at": 1798408347209,
         "verify_jwt": true,
-        "version": 86
+        "version": 88
       },
       {
         "created_at": 1785935900512,
@@ -683,9 +683,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1798406343244,
+        "updated_at": 1798408799714,
         "verify_jwt": false,
-        "version": 167
+        "version": 170
       },
       {
         "created_at": 1796961668003,
@@ -719,9 +719,9 @@
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1798406347925,
+        "updated_at": 1798408354560,
         "verify_jwt": false,
-        "version": 105
+        "version": 107
       },
       {
         "created_at": 1797026436469,
@@ -731,9 +731,9 @@
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1798406349721,
+        "updated_at": 1798408356729,
         "verify_jwt": false,
-        "version": 87
+        "version": 89
       },
       {
         "created_at": 1794580657952,
@@ -743,9 +743,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1798406351572,
+        "updated_at": 1798408358979,
         "verify_jwt": false,
-        "version": 165
+        "version": 167
       },
       {
         "created_at": 1785935930982,
@@ -767,9 +767,9 @@
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1798406355052,
+        "updated_at": 1798408362700,
         "verify_jwt": true,
-        "version": 99
+        "version": 101
       },
       {
         "created_at": 1797902623804,
@@ -779,9 +779,9 @@
         "name": "tarefas-api",
         "slug": "tarefas-api",
         "status": "ACTIVE",
-        "updated_at": 1798406357699,
+        "updated_at": 1798408365259,
         "verify_jwt": false,
-        "version": 28
+        "version": 30
       },
       {
         "created_at": 1797902627793,
@@ -791,9 +791,9 @@
         "name": "tarefas-inbox",
         "slug": "tarefas-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798406360066,
+        "updated_at": 1798408368209,
         "verify_jwt": false,
-        "version": 28
+        "version": 30
       },
       {
         "created_at": 1785935906684,
@@ -803,9 +803,9 @@
         "name": "telemetry",
         "slug": "telemetry",
         "status": "ACTIVE",
-        "updated_at": 1798406362046,
+        "updated_at": 1798408370741,
         "verify_jwt": true,
-        "version": 100
+        "version": 102
       },
       {
         "created_at": 1785935896372,
@@ -815,9 +815,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1798406363922,
+        "updated_at": 1798408373058,
         "verify_jwt": false,
-        "version": 162
+        "version": 164
       },
       {
         "created_at": 1785935893295,
@@ -51003,7 +51003,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 118,
+          "code_total_files": 119,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -51903,9 +51903,13 @@
             {
               "file": "supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.registrar_triagem_ok"
@@ -52069,9 +52073,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.registrar_ocorrencia_aberta"
@@ -55062,15 +55070,23 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/_shared/tarefasDeCompras.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql",
               "hits": 3
             },
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.registrar_ocorrencia_aberta",
@@ -58640,7 +58656,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 49,
+          "code_total_files": 50,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
