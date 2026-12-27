@@ -28,9 +28,11 @@ import {
   Trophy,
   Search,
   UserPlus,
+  Pencil,
 } from "lucide-react";
 import { useSourcingEventDetails } from "@/hooks/useLicitacoes";
 import { QuestionarioRFxTab } from "@/pages/sourcing/QuestionarioRFxTab";
+import { EditarEventoDialog } from "@/pages/sourcing/EditarEventoDialog";
 import {
   podeTransicionar,
   TRANSICOES_SOURCING,
@@ -57,6 +59,7 @@ const RFxDetails = memo(() => {
   const [adjudicacaoAberta, setAdjudicacaoAberta] = useState(false);
   const [respostaVencedora, setRespostaVencedora] = useState<string | null>(null);
   const [justificativa, setJustificativa] = useState("");
+  const [edicaoAberta, setEdicaoAberta] = useState(false);
 
   if (loadingEvent) {
     return (
@@ -415,6 +418,22 @@ const RFxDetails = memo(() => {
             <Card className="p-6">
               <h3 className="font-semibold mb-4">Ações</h3>
               <div className="space-y-2">
+                {!semMaisTransicoes && (
+                  <Button
+                    className="w-full justify-start gap-2"
+                    variant="outline"
+                    disabled={respostas.length > 0}
+                    title={
+                      respostas.length > 0
+                        ? 'Já há proposta registrada: o evento não pode mais ser editado'
+                        : undefined
+                    }
+                    onClick={() => setEdicaoAberta(true)}
+                  >
+                    <Pencil className="w-4 h-4" />
+                    Editar Evento
+                  </Button>
+                )}
                 {podeTransicionar(status, 'published') && (
                   <Button
                     className="w-full justify-start gap-2"
@@ -530,6 +549,10 @@ const RFxDetails = memo(() => {
             </Card>
           </div>
         </div>
+
+        {edicaoAberta && (
+          <EditarEventoDialog eventId={event.id} onClose={() => setEdicaoAberta(false)} />
+        )}
 
         <RegistrarPropostaDialog
           key={conviteProposta ?? 'fechado'}
