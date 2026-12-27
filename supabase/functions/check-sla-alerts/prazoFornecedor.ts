@@ -107,6 +107,13 @@ export function dataBR(dataPrevisao: string): string {
   return `${dia}/${mes}/${ano}`;
 }
 
+/** Soma dias a uma data `AAAA-MM-DD` sem sair do calendario. */
+export function somaDias(dia: string, dias: number): string {
+  const alvo = new Date(`${dia}T00:00:00.000Z`);
+  alvo.setUTCDate(alvo.getUTCDate() + dias);
+  return alvo.toISOString().slice(0, 10);
+}
+
 export function prazoEmPalavras(dias: number): string {
   if (dias < 0) return `venceu ha ${Math.abs(dias)} dia${Math.abs(dias) === 1 ? "" : "s"}`;
   if (dias === 0) return "vence hoje";

@@ -10,6 +10,7 @@ import {
   mensagemParaComprador,
   nomeDoFornecedor,
   prazoEmPalavras,
+  somaDias,
   textoParaGrupo,
   type PedidoEmRisco,
 } from "./prazoFornecedor.ts";
@@ -268,4 +269,29 @@ Deno.test("cobranca: erro ao ler os pedidos nao derruba a edge", async () => {
 
   assertEquals(resultado.prazo_pedidos_em_risco, 0);
   assertEquals(resultado.prazo_cobrancas, 0);
+});
+
+// --- Janela e "vencido" do bloco de SLA da edge (index.ts) ---------------
+// A edge roda em UTC: as 22h de Sao Paulo o relogio ja esta no dia seguinte.
+// Antes da correcao `today` vinha de `toISOString()` e o pedido com previsao
+// para hoje entrava como `sla_overdue` ("SLA Vencido") antes da meia-noite.
+Deno.test("janela do SLA: as 22h de Sao Paulo hoje ainda e hoje", () => {
+  const agora = new Date("2026-12-27T01:00:00.000Z"); // 22h de 26/12 em SP
+  const today = diaEmSaoPaulo(agora);
+  assertEquals(today, "2026-12-26");
+  assertEquals(agora.toISOString().split("T")[0], "2026-12-27", "UTC ja virou o dia");
+});
+
+Deno.test("vencido do SLA: previsao de hoje nao esta atrasada, a de ontem esta", () => {
+  const agora = new Date("2026-12-27T01:00:00.000Z"); // 22h de 26/12 em SP
+  const today = diaEmSaoPaulo(agora);
+  const isOverdue = (previsao: string) => previsao.slice(0, 10) < today;
+  assertEquals(isOverdue("2026-12-26"), false, "vence hoje nao e vencido");
+  assertEquals(isOverdue("2026-12-25"), true, "vencida ontem e");
+});
+
+Deno.test("somaDias: vira o mes e o ano sem perder o dia", () => {
+  assertEquals(somaDias("2026-12-31", 1), "2027-01-01");
+  assertEquals(somaDias("2026-12-26", 2), "2026-12-28");
+  assertEquals(somaDias("2027-01-01", -1), "2026-12-31");
 });
