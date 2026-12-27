@@ -37,8 +37,10 @@ import {
   type OsEventBody,
   type OsPayload,
   OsPayloadError,
+  eventoDeCompras,
 } from "./mapping.ts";
 import { createSolicitacao } from "./create-solicitacao.ts";
+import { eventoIdDe, gerarTarefaDeCompras } from "../_shared/tarefasDeCompras.ts";
 
 const SOURCE = "receive-os-sync";
 
@@ -150,6 +152,23 @@ async function resolveSolicitante(
   };
 }
 
+/**
+ * Tarefa no quadro Compras para a mesma entrega. A solicitacao ja esta gravada e e
+ * o que o comprador precisa ver: falha aqui aparece no log e na resposta, mas nao
+ * recusa a entrega.
+ */
+async function tarefaDaEntrega(admin: SupabaseClient, payload: OsPayload, chave: string): Promise<string> {
+  const evento = eventoDeCompras(payload);
+  if (!evento) return "sem_ids";
+  try {
+    const r = await gerarTarefaDeCompras(admin, { ...evento, evento_id: await eventoIdDe(`${SOURCE}:${chave}`) });
+    return r.criadas > 0 ? "criada" : "ja_existia";
+  } catch (err) {
+    console.error("receive-os-sync: tarefa de Compras nao gerada", chave, (err as Error)?.message);
+    return "falhou";
+  }
+}
+
 serve(async (req) => {
   const cors = buildCorsHeaders(req);
 
@@ -241,12 +260,15 @@ serve(async (req) => {
       solicitante.nome,
     );
 
+    const tarefa = await tarefaDaEntrega(admin, payload, idempotencyKey);
+
     const response = {
       ok: true,
       solicitation_id: id,
       numero,
       os_id: osId,
       event: typeof body.event === "string" ? body.event : null,
+      tarefa,
     };
     await recordIdempotentResponse(SOURCE, idempotencyKey, response);
     return json(response, 201, cors);

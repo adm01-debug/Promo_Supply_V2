@@ -28,7 +28,7 @@
 | `erp-sync` | `erp_connections`, `erp_sync_log` |
 | `escalate-solicitacao` | `approval_history`, `pedidos`, `profiles`, `solicitacoes`, `user_roles` |
 | `eventos-despachante` | — |
-| `eventos-inbox` | — |
+| `eventos-inbox` | `evento_inbox` |
 | `external-db-bridge` | `query_telemetry` |
 | `fiscal-orchestrator` | `fiscal_documents`, `fiscal_events`, `user_roles` |
 | `generate-contract-pdf` | `contract_items`, `contract_penalties`, `contracts` |
@@ -79,6 +79,7 @@
 | `dependency_health_history` | `dependency-health` |
 | `erp_connections` | `erp-sync` |
 | `erp_sync_log` | `erp-sync` |
+| `evento_inbox` | `eventos-inbox` |
 | `fiscal_documents` | `fiscal-orchestrator` |
 | `fiscal_events` | `fiscal-orchestrator` |
 | `fornecedores` | `guided-buying-ai`, `sincronizar-cadastros-singu` |

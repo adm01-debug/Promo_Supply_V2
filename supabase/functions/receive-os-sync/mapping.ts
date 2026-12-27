@@ -32,6 +32,8 @@
  *    `compra.emitida` como `dados.itens[].sku` (o Estoki casa com `produtos.sku`).
  */
 
+import type { EventoDeCompras } from "../_shared/tarefasDeCompras.ts";
+
 export interface OsPayload {
   os_id?: unknown;
   os_number?: unknown;
@@ -314,6 +316,37 @@ export function chaveIdempotencia(payload: OsPayload): string {
     if (pedidoId && itemId && osId === pedidoId) return `${pedidoId}:${itemId}`;
   }
   return osId;
+}
+
+/**
+ * O mesmo payload como evento do quadro Compras: pedido do Champions vira
+ * `pedido.criado` (cotar e comprar); O.S. do Design vira `os.fechada` (liberar a
+ * compra do fabricado). Sem os ids que formam a chave da tarefa, devolve null: tarefa
+ * sem chave duplicaria a cada reenvio.
+ */
+export function eventoDeCompras(payload: OsPayload): Omit<EventoDeCompras, "evento_id"> | null {
+  if (origemDe(payload.source) === "promo_champions") {
+    const champions_pedido_id = uuidOuNull(payload.champions_pedido_id);
+    const champions_item_id = uuidOuNull(payload.champions_item_id);
+    if (!champions_pedido_id || !champions_item_id) return null;
+    return {
+      tipo: "pedido.criado",
+      origem: "champions",
+      dados: {
+        champions_pedido_id,
+        champions_item_id,
+        numero: text(payload.os_number, 60) ?? champions_pedido_id,
+        item: { descricao: text(payload.produto, 200) ?? "item", quantidade: quantidade(payload.quantidade) },
+      },
+    };
+  }
+  const design_os_id = text(payload.os_id, 64);
+  if (!design_os_id) return null;
+  return {
+    tipo: "os.fechada",
+    origem: "design",
+    dados: { design_os_id, os: text(payload.os_number, 60) ?? design_os_id },
+  };
 }
 
 /**

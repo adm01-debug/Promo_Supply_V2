@@ -1,7 +1,8 @@
 // Edge `eventos-inbox` (RB-013): recebe `pagamento.efetuado` do Finance e entrega o comprovante
 // à OC; recebe `triagem.ok` do Estoki e libera a parcela do saldo do fabricado (RN-21); recebe
 // `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC.
-// `ocorrencia.aberta` do Estoki e retém o saldo enquanto a divergência estiver aberta (RN-34). Deploy
+// `ocorrencia.aberta` do Estoki e retém o saldo enquanto a divergência estiver aberta (RN-34);
+// `pedido.criado` do Champions e `os.fechada` do Promo Design viram tarefa em Compras. Deploy
 // com verify_jwt = false (supabase/config.toml): quem chama é o despachante de cada sistema, sem
 // JWT do Supply; a autenticação é a assinatura HMAC-SHA256 do kit promo-tarefas
 // (`x-webhook-signature` + `x-timestamp`, janela de 5 min). Cada emissor tem o seu segredo:
@@ -32,6 +33,8 @@ import {
   type BancoOcorrencia,
   type ResultadoOcorrencia,
 } from './ocorrenciaAberta.ts';
+import { criarHandlerTarefaDeCompras, type BancoDeCompras } from './tarefaDeCompras.ts';
+import { gerarTarefaDeCompras } from '../_shared/tarefasDeCompras.ts';
 
 const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false },
@@ -146,6 +149,23 @@ const bancoOcorrencia: BancoOcorrencia = {
   },
 };
 
+const bancoCompras: BancoDeCompras = {
+  async registrar(e) {
+    const { error } = await supabase.from('evento_inbox').upsert(
+      { evento_id: e.evento_id, tipo: e.tipo, origem: e.origem, ocorrido_em: e.ocorrido_em, ids: e.ids, dados: e.dados },
+      { onConflict: 'evento_id', ignoreDuplicates: true },
+    );
+    if (error) throw new Error(error.message);
+    const resultado = await gerarTarefaDeCompras(supabase, e);
+    // So sai da fila de pendentes depois que a tarefa existe.
+    const { error: erroCarimbo } = await supabase.from('evento_inbox')
+      .update({ processado_em: new Date().toISOString() })
+      .eq('evento_id', e.evento_id).is('processado_em', null);
+    if (erroCarimbo) console.error('eventos-inbox: carimbo de processado falhou', e.evento_id, erroCarimbo.message);
+    return resultado;
+  },
+};
+
 Deno.serve(criarRoteadorDeEventos({
   // So vale para o caminho "tipo sem receptor" da resposta 422; cada handler usa o seu conjunto.
   segredos: [...new Set([...segredosFinance, ...segredosEstoki])],
@@ -168,6 +188,8 @@ Deno.serve(criarRoteadorDeEventos({
     // destino `supply` do Estoki (o mesmo de `pedido.prazo_iniciado`), como diz ocorrenciaAberta.ts:
     // usar segredosEstoki aqui fazia o evento morrer em 401 sem a variavel PROMO_EVENTOS_SUPPLY_ESTOKI.
     'ocorrencia.aberta': criarHandlerOcorrenciaAberta({ segredos: segredosFinance, banco: bancoOcorrencia }),
+    'pedido.criado': criarHandlerTarefaDeCompras({ tipo: 'pedido.criado', segredos: segredosFinance, banco: bancoCompras }),
+    'os.fechada': criarHandlerTarefaDeCompras({ tipo: 'os.fechada', segredos: segredosFinance, banco: bancoCompras }),
     // Teste de rota do kit (0.20.0): quem envia prova que o aviso assinado chega aqui. Não é fato
     // de negócio: `eventos_receber` grava na `evento_inbox` já processado e nada mais acontece.
     // Aceita o segredo de qualquer emissor, porque todo emissor testa a própria rota.
