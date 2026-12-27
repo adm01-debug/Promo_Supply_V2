@@ -84,6 +84,7 @@ vi.mock('@/hooks/useSourcingWorkflow', async (importOriginal) => {
       adjudicar: parada,
       registrarProposta: parada,
       removerConvite: parada,
+      reabrirConvite: parada,
       convidarFornecedor: parada,
     }),
     useFornecedoresParaConvite: () => ({ data: [] }),

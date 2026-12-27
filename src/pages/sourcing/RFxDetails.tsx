@@ -35,6 +35,7 @@ import { QuestionarioRFxTab } from "@/pages/sourcing/QuestionarioRFxTab";
 import { EditarEventoDialog } from "@/pages/sourcing/EditarEventoDialog";
 import {
   podeTransicionar,
+  recebeRespostaPeloPortal,
   TRANSICOES_SOURCING,
   useSourcingWorkflow,
   useFornecedoresParaConvite,
@@ -51,9 +52,15 @@ const RFxDetails = memo(() => {
   const { id } = useParams();
   const navigate = useNavigate();
   const { event, loadingEvent } = useSourcingEventDetails(id || null);
-  const { alterarStatus, adjudicar, registrarProposta, removerConvite, convidarFornecedor } = useSourcingWorkflow(id || null);
+  const { alterarStatus, adjudicar, registrarProposta, removerConvite, convidarFornecedor, reabrirConvite } =
+    useSourcingWorkflow(id || null);
   const [conviteProposta, setConviteProposta] = useState<string | null>(null);
   const [conviteRemover, setConviteRemover] = useState<{ invitationId: string; razaoSocial: string } | null>(null);
+  const [conviteReabrir, setConviteReabrir] = useState<{
+    invitationId: string;
+    viewedAt: string | null;
+    razaoSocial: string;
+  } | null>(null);
   const [convidarAberto, setConvidarAberto] = useState(false);
   const [buscaFornecedor, setBuscaFornecedor] = useState("");
   const { data: fornecedoresConvidaveis } = useFornecedoresParaConvite(event?.category_id ?? null);
@@ -133,6 +140,7 @@ const RFxDetails = memo(() => {
   );
   const aceitaProposta = ['published', 'in_progress', 'evaluation'].includes(status);
   const convitesRecusados = (event.invitations ?? []).filter((i) => i.declined_at || i.status === 'declined');
+  const podeReabrirConvite = recebeRespostaPeloPortal(event);
   const conviteEscolhido = convidadosSemProposta.find((i) => i.id === conviteProposta) ?? null;
   const fornecedoresJaConvidados = new Set((event.invitations ?? []).map((i) => i.fornecedor_id));
   const semMaisTransicoes = (TRANSICOES_SOURCING[status] ?? []).length === 0;
@@ -347,13 +355,30 @@ const RFxDetails = memo(() => {
                     <Card className="p-4 space-y-3">
                       <h4 className="font-semibold text-sm">Convites recusados</h4>
                       {convitesRecusados.map((inv) => (
-                        <div key={inv.id}>
-                          <p className="text-sm font-medium">
-                            {inv.fornecedor?.razao_social || 'Fornecedor sem cadastro'}
-                          </p>
-                          <p className="text-xs text-muted-foreground whitespace-pre-line">
-                            {inv.declined_reason || 'Motivo não informado'}
-                          </p>
+                        <div key={inv.id} className="flex items-center justify-between gap-4">
+                          <div>
+                            <p className="text-sm font-medium">
+                              {inv.fornecedor?.razao_social || 'Fornecedor sem cadastro'}
+                            </p>
+                            <p className="text-xs text-muted-foreground whitespace-pre-line">
+                              {inv.declined_reason || 'Motivo não informado'}
+                            </p>
+                          </div>
+                          {podeReabrirConvite && !fornecedoresComProposta.has(inv.fornecedor_id) && (
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() =>
+                                setConviteReabrir({
+                                  invitationId: inv.id,
+                                  viewedAt: inv.viewed_at,
+                                  razaoSocial: inv.fornecedor?.razao_social || 'Fornecedor sem cadastro',
+                                })
+                              }
+                            >
+                              Reabrir convite
+                            </Button>
+                          )}
                         </div>
                       ))}
                     </Card>
@@ -631,6 +656,32 @@ const RFxDetails = memo(() => {
                 }
               >
                 {removerConvite.isPending ? 'Removendo...' : 'Remover convite'}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+
+        <Dialog open={!!conviteReabrir} onOpenChange={(aberto) => !aberto && setConviteReabrir(null)}>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Reabrir o convite de {conviteReabrir?.razaoSocial}?</DialogTitle>
+              <DialogDescription>
+                O fornecedor volta a poder enviar a proposta pelo portal até o fim do prazo. A recusa
+                e o motivo informado são apagados. O sistema não envia aviso: avise o fornecedor.
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setConviteReabrir(null)}>
+                Manter recusa
+              </Button>
+              <Button
+                disabled={reabrirConvite.isPending}
+                onClick={() =>
+                  conviteReabrir &&
+                  reabrirConvite.mutate(conviteReabrir, { onSuccess: () => setConviteReabrir(null) })
+                }
+              >
+                {reabrirConvite.isPending ? 'Reabrindo...' : 'Confirmar reabertura'}
               </Button>
             </DialogFooter>
           </DialogContent>
