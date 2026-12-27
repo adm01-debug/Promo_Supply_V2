@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/features/auth';
 import { LIMIAR_MELHOR_PRECO } from '@/lib/comprasKpis';
+import { formatDateBR, parseLocalDate } from '@/lib/dateUtils';
 
 export interface BuyerData {
   id: string;
@@ -35,14 +36,15 @@ function getMonthsBack(months: number): string {
   d.setMonth(d.getMonth() - months);
   d.setDate(1);
   d.setHours(0, 0, 0, 0);
-  return d.toISOString().split('T')[0];
+  // `toISOString()` devolve o dia em UTC: em Sao Paulo o corte caia no dia anterior.
+  return formatDateBR(d, 'yyyy-MM-dd', '');
 }
 
 export function useBuyerPerformanceData(periodMonths: number = 6) {
   const { organizationId } = useAuth();
   const startDate = getMonthsBack(periodMonths);
   const startOfMonth = getMonthsBack(1);
-  const startOfYear = (() => { const d = new Date(); d.setMonth(0, 1); d.setHours(0, 0, 0, 0); return d.toISOString().split('T')[0]; })();
+  const startOfYear = (() => { const d = new Date(); d.setMonth(0, 1); d.setHours(0, 0, 0, 0); return formatDateBR(d, 'yyyy-MM-dd', ''); })();
 
   // Fetch profiles (buyers)
   const { data: profiles, isLoading: loadingProfiles } = useQuery({
@@ -226,7 +228,9 @@ export function useBuyerPerformanceData(periodMonths: number = 6) {
       const pedidosComEntrega = buyerPeds.filter(p => p.data_entrega && p.data_emissao);
       const tempoMedio = pedidosComEntrega.length > 0
         ? Math.round(pedidosComEntrega.reduce((s, p) => {
-            const diff = (new Date(p.data_entrega!).getTime() - new Date(p.data_emissao).getTime()) / (1000 * 60 * 60 * 24);
+            const entrega = parseLocalDate(p.data_entrega);
+            const emissao = parseLocalDate(p.data_emissao);
+            const diff = entrega === null || emissao === null ? 0 : (entrega.getTime() - emissao.getTime()) / (1000 * 60 * 60 * 24);
             return s + diff;
           }, 0) / pedidosComEntrega.length * 10) / 10
         : 0;

@@ -10,6 +10,7 @@ import { differenceInDays } from "date-fns/differenceInDays";
 import { subMonths } from "date-fns/subMonths";
 import { startOfMonth } from "date-fns/startOfMonth";
 import { endOfMonth } from "date-fns/endOfMonth";
+import { parseLocalDate } from "@/lib/dateUtils";
 import { motion } from "framer-motion";
 import type { Pagamento } from "@/hooks/usePagamentos";
 import { ExecutiveMetricCard } from "@/components/compras/executive/ExecutiveMetricCard";
@@ -22,62 +23,65 @@ interface PagamentoAdvancedKPIsProps {
 export const PagamentoAdvancedKPIs = ({ pagamentos }: PagamentoAdvancedKPIsProps) => {
   const kpis = useMemo(() => {
     const hoje = new Date();
-    const hojeStr = hoje.toISOString().split('T')[0];
+    // `data_vencimento`/`data_pagamento` sao colunas DATE: `new Date("AAAA-MM-DD")`
+    // ancora em UTC e vira 21h do dia anterior em Sao Paulo - a conta que vence
+    // hoje entrava como vencida. `paraDia` devolve meia-noite local.
+    const paraDia = (valor: string | null | undefined) => parseLocalDate(valor) ?? hoje;
     const mesAtual = startOfMonth(hoje);
-    const mesAnterior = startOfMonth(subMonths(hoje, 1));
-    const fimMesAnterior = endOfMonth(subMonths(hoje, 1));
+    const mesAnterior = subMonths(mesAtual, 1);
+    const fimMesAnterior = endOfMonth(mesAnterior);
 
     const pendentes = pagamentos.filter(p => !['pago', 'cancelado'].includes(p.status));
     const pagos = pagamentos.filter(p => p.status === 'pago');
-    const vencidos = pendentes.filter(p => p.data_vencimento < hojeStr);
-    const venceHoje = pendentes.filter(p => p.data_vencimento === hojeStr);
+    const vencidos = pendentes.filter(p => differenceInDays(hoje, paraDia(p.data_vencimento)) > 0);
+    const venceHoje = pendentes.filter(p => differenceInDays(hoje, paraDia(p.data_vencimento)) === 0);
     const vence7d = pendentes.filter(p => {
-      const dias = differenceInDays(new Date(p.data_vencimento), hoje);
+      const dias = differenceInDays(paraDia(p.data_vencimento), hoje);
       return dias > 0 && dias <= 7;
     });
 
     const pagosComDatas = pagos.filter(p => p.data_pagamento && p.data_vencimento);
     const dpo = pagosComDatas.length > 0
       ? Math.round(pagosComDatas.reduce((sum, p) => {
-          const venc = new Date(p.data_vencimento);
-          const pgto = new Date(p.data_pagamento!);
+          const venc = paraDia(p.data_vencimento);
+          const pgto = paraDia(p.data_pagamento);
           return sum + differenceInDays(pgto, venc);
         }, 0) / pagosComDatas.length)
       : 0;
 
-    const onTime = pagosComDatas.filter(p => p.data_pagamento! <= p.data_vencimento).length;
+    const onTime = pagosComDatas.filter(p => paraDia(p.data_pagamento) <= paraDia(p.data_vencimento)).length;
     const onTimeRate = pagosComDatas.length > 0 ? Math.round((onTime / pagosComDatas.length) * 100) : 100;
 
     const valorPendente = pendentes.reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
     const valorVencido = vencidos.reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
 
     const forecast30 = pendentes.filter(p => {
-      const d = differenceInDays(new Date(p.data_vencimento), hoje);
+      const d = differenceInDays(paraDia(p.data_vencimento), hoje);
       return d >= 0 && d <= 30;
     }).reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
 
     const forecast60 = pendentes.filter(p => {
-      const d = differenceInDays(new Date(p.data_vencimento), hoje);
+      const d = differenceInDays(paraDia(p.data_vencimento), hoje);
       return d > 30 && d <= 60;
     }).reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
 
     const forecast90 = pendentes.filter(p => {
-      const d = differenceInDays(new Date(p.data_vencimento), hoje);
+      const d = differenceInDays(paraDia(p.data_vencimento), hoje);
       return d > 60 && d <= 90;
     }).reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
 
     const aging = {
-      d0_7: vencidos.filter(p => Math.abs(differenceInDays(new Date(p.data_vencimento), hoje)) <= 7)
+      d0_7: vencidos.filter(p => Math.abs(differenceInDays(paraDia(p.data_vencimento), hoje)) <= 7)
         .reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0),
-      d8_15: vencidos.filter(p => { const d = Math.abs(differenceInDays(new Date(p.data_vencimento), hoje)); return d > 7 && d <= 15; })
+      d8_15: vencidos.filter(p => { const d = Math.abs(differenceInDays(paraDia(p.data_vencimento), hoje)); return d > 7 && d <= 15; })
         .reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0),
-      d16_30: vencidos.filter(p => { const d = Math.abs(differenceInDays(new Date(p.data_vencimento), hoje)); return d > 15 && d <= 30; })
+      d16_30: vencidos.filter(p => { const d = Math.abs(differenceInDays(paraDia(p.data_vencimento), hoje)); return d > 15 && d <= 30; })
         .reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0),
-      d30plus: vencidos.filter(p => Math.abs(differenceInDays(new Date(p.data_vencimento), hoje)) > 30)
+      d30plus: vencidos.filter(p => Math.abs(differenceInDays(paraDia(p.data_vencimento), hoje)) > 30)
         .reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0),
     };
 
-    const pagosMesAtual = pagos.filter(p => p.data_pagamento && new Date(p.data_pagamento) >= mesAtual)
+    const pagosMesAtual = pagos.filter(p => p.data_pagamento && paraDia(p.data_pagamento) >= mesAtual)
       .reduce((s, p) => s + p.valor, 0);
 
     return {
