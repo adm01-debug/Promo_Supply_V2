@@ -8,13 +8,14 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn, formatCurrency } from '@/lib/utils';
-import { parseLocalDate, formatDateBR, isPastDay } from '@/lib/dateUtils';
+import { parseLocalDate, formatDateBR } from '@/lib/dateUtils';
 import type { Solicitacao } from "@/types/legacyTypes";
 import { getTipoLabel, getStatusColor } from "@/types/legacyTypes";
 import { rotuloCurtoDaOrigem, veioDeFora } from "@/pages/solicitacoes/origemDaSolicitacao";
 import { SwipeableListItem, type SwipeAction } from "@/components/mobile/SwipeableListItem";
 import { useHapticFeedback } from "@/hooks/useMobileGestures";
 import { differenceInDays } from "date-fns/differenceInDays";
+import { isPast } from "date-fns/isPast";
 import {
   Popover,
   PopoverContent,
@@ -126,8 +127,7 @@ export const SolicitacaoCard = ({
 
   const deadline = parseLocalDate(solicitacao.prazoEntrega);
   const daysRemaining = deadline ? differenceInDays(deadline, new Date()) : 0;
-  // Prazo e data, nao instante: so atrasa depois que o dia do prazo termina.
-  const isOverdue = isPastDay(solicitacao.prazoEntrega) && solicitacao.status !== 'ENTREGUE';
+  const isOverdue = !!deadline && isPast(deadline) && solicitacao.status !== 'ENTREGUE';
   
   const getUrgencyInfo = () => {
     if (isOverdue) return { color: "text-rose-400", bg: "bg-rose-500/10", label: "Atrasado", icon: AlertTriangle, pulse: true };
