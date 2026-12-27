@@ -61,6 +61,7 @@ import { resolverTenantId } from "@/lib/tenant";
 import { supabase } from "@/integrations/supabase/client";
 import { logger } from "@/lib/logger";
 import { useCallbackSemAlcada } from "@/hooks/useAlcadaSemRegra";
+import { AVISO_PEDIDO_PROPRIO, ehPedidoProprio } from "@/features/aprovacoes/pedidoProprio";
 import {
   PendingApprovalItem,
   normalizarPrioridade,
@@ -113,7 +114,7 @@ export const PendingApprovalsList = () => {
   const [sortBy, setSortBy] = useState<SortOption>('prazo');
   const [filterStatus, setFilterStatus] = useState<FilterStatus>('all');
   const [loading, setLoading] = useState(false);
-  const { organizationId, tenantId } = useAuth();
+  const { user, organizationId, tenantId } = useAuth();
   const { reprocessarSemAprovador } = useCallbackSemAlcada();
   const [reprocessando, setReprocessando] = useState(false);
 
@@ -206,11 +207,12 @@ export const PendingApprovalsList = () => {
             : 0,
         }),
         escalado: !!step.delegacao_id,
+        proprio: ehPedidoProprio(solicitacao?.solicitante_id, user?.id),
         categoria: categoria?.nome || "Geral",
         aprovadores_anteriores: history.map(h => h.usuario_nome || 'Aprovador')
       };
     });
-  }, [pendingSteps, allWorkflows, allHistory, cotacoesPorSolicitacao]);
+  }, [pendingSteps, allWorkflows, allHistory, cotacoesPorSolicitacao, user?.id]);
   useEffect(() => {
     fetchAllHistory();
   }, [fetchAllHistory]);
@@ -592,12 +594,15 @@ export const PendingApprovalsList = () => {
                   </div>
 
                   <div className="flex lg:flex-col gap-2 lg:min-w-[140px]">
-                    <Button size="sm" className="flex-1 lg:flex-none bg-success hover:bg-success/80" onClick={() => handleApprove(approval)} disabled={loading}>
+                    <Button size="sm" className="flex-1 lg:flex-none bg-success hover:bg-success/80" onClick={() => handleApprove(approval)} disabled={loading || approval.proprio}>
                       <Check className="w-4 h-4 mr-1" />Aprovar
                     </Button>
-                    <Button size="sm" variant="outline" className="flex-1 lg:flex-none border-red-500/50 text-destructive hover:bg-destructive/10" onClick={() => { setSelectedApproval(approval); setRejectModalOpen(true); }} disabled={loading}>
+                    <Button size="sm" variant="outline" className="flex-1 lg:flex-none border-red-500/50 text-destructive hover:bg-destructive/10" onClick={() => { setSelectedApproval(approval); setRejectModalOpen(true); }} disabled={loading || approval.proprio}>
                       <X className="w-4 h-4 mr-1" />Rejeitar
                     </Button>
+                    {approval.proprio && (
+                      <p className="text-xs text-warning lg:max-w-[140px]">{AVISO_PEDIDO_PROPRIO}</p>
+                    )}
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button size="sm" variant="ghost" aria-label="Mais ações da aprovação" className="flex-1 lg:flex-none"><ChevronDown className="w-4 h-4" /></Button>
@@ -635,7 +640,7 @@ export const PendingApprovalsList = () => {
         approval={selectedApproval}
         approveComment={approveComment}
         onApproveCommentChange={setApproveComment}
-        onConfirm={confirmApprove}
+        onConfirm={selectedApproval?.proprio ? undefined : confirmApprove}
         loading={loading}
       />
 

@@ -98,6 +98,21 @@ describe('RN-34 · usePedidoOcorrencias', () => {
     );
   });
 
+  it('encerrar com peça reprovada diz por que o saldo segue retido', async () => {
+    consultaFalsa([]);
+    h.rpc.mockResolvedValue({
+      data: { repetido: false, ocorrencias_abertas: 0, parcelas_liberadas: 0, saldo_retido_por: 'peca_reprovada' }, error: null,
+    });
+    const { result } = renderHook(() => usePedidoOcorrencias('ped1'), { wrapper });
+
+    await act(async () => {
+      await result.current.encerrar('oc1', 'fornecedor vai repor');
+    });
+
+    expect(h.toast.success).not.toHaveBeenCalled();
+    expect(h.toast.info).toHaveBeenCalledWith(expect.stringMatching(/segue retido: há peça reprovada/));
+  });
+
   it('ocorrência já encerrada não altera nada', async () => {
     consultaFalsa([]);
     h.rpc.mockResolvedValue({ data: { repetido: true }, error: null });
