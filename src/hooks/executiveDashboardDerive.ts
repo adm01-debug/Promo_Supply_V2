@@ -1,3 +1,5 @@
+import { parseLocalDate } from "@/lib/dateUtils";
+
 // Cálculos puros do painel executivo, todos a partir de pedidos/solicitações reais.
 // Sem multiplicador, sem baseline inventado: quando não há base, o resultado é null
 // e a tela mostra traço em vez de um número.
@@ -81,10 +83,16 @@ export function savingOfSolicitacao(s: Pick<SolicitacaoRow, 'valor_estimado' | '
 export const hasSavingBase = (s: Pick<SolicitacaoRow, 'valor_estimado' | 'valor_aprovado'>) =>
   s.valor_estimado != null && s.valor_aprovado != null;
 
-/** Dias entre a criação e a entrega do pedido; null sem entrega ou com data inválida. */
+/**
+ * Dias entre a criação e a entrega do pedido; null sem entrega ou com data inválida.
+ * `data_entrega` é DATE: `new Date("AAAA-MM-DD")` ancora em UTC e, em São Paulo,
+ * a entrega no mesmo dia da criação media quase um dia.
+ */
 export function cycleDays(p: Pick<PedidoRow, 'data_entrega' | 'created_at'>): number | null {
   if (!p.data_entrega || !p.created_at) return null;
-  const days = (new Date(p.data_entrega).getTime() - new Date(p.created_at).getTime()) / 86_400_000;
+  const entrega = parseLocalDate(p.data_entrega);
+  if (entrega === null) return null;
+  const days = (entrega.getTime() - new Date(p.created_at).getTime()) / 86_400_000;
   return Number.isFinite(days) ? days : null;
 }
 

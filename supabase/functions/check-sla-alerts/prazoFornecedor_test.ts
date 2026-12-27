@@ -4,11 +4,12 @@ import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   cobrarPrazoDosFornecedores,
   dataBR,
+  diaEmSaoPaulo,
   diasAte,
+  textoParaFornecedor,
   mensagemParaComprador,
   nomeDoFornecedor,
   prazoEmPalavras,
-  textoParaFornecedor,
   textoParaGrupo,
   type PedidoEmRisco,
 } from "./prazoFornecedor.ts";
@@ -59,6 +60,25 @@ Deno.test("diasAte: passado, hoje, amanha e depois de amanha", () => {
   assertEquals(diasAte("2026-12-15", AGORA), 0);
   assertEquals(diasAte("2026-12-16", AGORA), 1);
   assertEquals(diasAte("2026-12-17T23:59:00Z", AGORA), 2);
+});
+
+Deno.test("diasAte: conta o dia civil de Sao Paulo, nao o de UTC", () => {
+  // 01:30 de 27/12 em Sao Paulo ainda e 27/12 (04:30Z): nao pode sair "vencido".
+  const madrugadaSP = new Date("2026-12-27T04:30:00.000Z");
+  assertEquals(diaEmSaoPaulo(madrugadaSP), "2026-12-27");
+  assertEquals(diasAte("2026-12-27", madrugadaSP), 0);
+  assertEquals(diasAte("2026-12-26", madrugadaSP), -1);
+  // 22:00 de 26/12 em Sao Paulo ja e 27/12 em UTC: o dia ainda e 26.
+  const noiteSP = new Date("2026-12-27T01:00:00.000Z");
+  assertEquals(diaEmSaoPaulo(noiteSP), "2026-12-26");
+  assertEquals(diasAte("2026-12-26", noiteSP), 0);
+  assertEquals(diasAte("2026-12-27", noiteSP), 1);
+});
+
+Deno.test("texto ao fornecedor mostra o dia gravado na previsao", () => {
+  const texto = textoParaFornecedor(pedido({ data_previsao: "2026-12-01" }), 0);
+  assertEquals(texto.includes("01/12/2026"), true);
+  assertEquals(texto.includes("30/11/2026"), false);
 });
 
 Deno.test("prazoEmPalavras: plural, hoje e amanha", () => {

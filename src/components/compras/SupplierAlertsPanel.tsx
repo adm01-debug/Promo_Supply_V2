@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useSLASettings } from '@/stores/slaSettingsStore';
 import { resolveSupplierThreshold } from '@/lib/supplierSlaRules';
 import { cn, formatCurrency } from '@/lib/utils';
+import { formatDateBR } from '@/lib/dateUtils';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, ReferenceLine, Cell } from 'recharts';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -47,7 +48,9 @@ export const SupplierAlertsPanel = () => {
       const { data, error } = await supabase
         .from('pedidos')
         .select('id, fornecedor_id, status, data_previsao, data_entrega')
-        .gte('data_emissao', since.toISOString().split('T')[0]);
+        // `toISOString()` devolve o dia em UTC: de madrugada em Sao Paulo a janela
+        // começava um dia antes. `formatDateBR` lê o dia local (`data_emissao` é DATE).
+        .gte('data_emissao', formatDateBR(since, 'yyyy-MM-dd', ''));
       if (error) throw error;
       return data || [];
     },
