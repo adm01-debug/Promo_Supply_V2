@@ -19,7 +19,7 @@ const h = vi.hoisted(() => ({
   linhas: [] as Array<Record<string, unknown>>,
   solicitanteDaEtapa: 'eu',
   updateStatus: vi.fn(),
-  bulkUpdateStatus: vi.fn(async () => true),
+  bulkUpdateStatus: vi.fn(async (ids: string[]) => ids),
   onDragEnd: undefined as undefined | ((e: unknown) => unknown),
   onExecute: undefined as undefined | ((a: unknown, ids: string[], o?: unknown) => Promise<boolean>),
   toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() },
@@ -185,7 +185,7 @@ describe('Solicitacoes: lista, lote e Kanban', () => {
     expect(h.bulkUpdateStatus).toHaveBeenCalledWith(['sol-meu'], 'cancelada');
   });
 
-  it('em lote, o aviso de sucesso e o desfazer contam so o que foi enviado', async () => {
+  it('em lote, o aviso de sucesso e o desfazer contam so o que mudou', async () => {
     h.linhas = [solicitacao('sol-meu', 'eu'), solicitacao('sol-outro', 'outro')];
     montar(<Solicitacoes />);
     montar(
