@@ -410,7 +410,7 @@ export function usePedidos(filters?: PedidoFilters) {
       // O aviso de sucesso é de quem chama (a janela de ações em massa).
       return true;
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      const msg = (err as { message?: string } | null)?.message || 'Erro desconhecido';
       toast.error('Erro ao atualizar pedidos: ' + msg);
       return false;
     }
@@ -450,7 +450,7 @@ export function usePedidos(filters?: PedidoFilters) {
       toast.success(`${excluidos} pedido(s) excluído(s)!`);
       return true;
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      const msg = (err as { message?: string } | null)?.message || 'Erro desconhecido';
       toast.error('Erro ao excluir pedidos: ' + msg);
       return false;
     }

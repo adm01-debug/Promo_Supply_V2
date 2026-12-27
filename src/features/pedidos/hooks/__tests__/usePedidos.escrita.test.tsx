@@ -146,6 +146,17 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
     expect(h.toast.success).not.toHaveBeenCalled();
   });
 
+  it('bulkUpdateStatus mostra o motivo que o banco devolveu', async () => {
+    h.pedidosMock.data = [{ id: 'p1', status: 'pendente' }];
+    h.resultado.data = null;
+    h.resultado.error = { message: 'motivo vindo do banco' };
+    const { result } = await montarComPedidos('p1');
+
+    await act(async () => { await result.current.bulkUpdateStatus(['p1'], 'aprovado'); });
+
+    expect(h.toast.error).toHaveBeenCalledWith('Erro ao atualizar pedidos: motivo vindo do banco');
+  });
+
   it('bulkUpdateStatus nao cancela sem motivo', async () => {
     h.pedidosMock.data = [{ id: 'p1', status: 'pendente' }];
     const { result } = await montarComPedidos('p1');
