@@ -39,8 +39,15 @@ const paraCampoDataHora = (iso: string) => {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 };
 
-const tipoDoCriterio = (config: unknown) =>
-  (config as { type?: string } | null)?.type ?? 'numeric';
+/** Linhas antigas guardam o jsonb como texto: sem o parse, o spread quebraria o valor em letras. */
+const lerConfig = (config: unknown): Record<string, string> => {
+  if (typeof config !== 'string') return (config as Record<string, string> | null) ?? {};
+  try {
+    return JSON.parse(config) ?? {};
+  } catch {
+    return {};
+  }
+};
 
 /** Edicao do RFx enquanto ninguem mandou proposta. O pai monta so quando aberto. */
 export function EditarEventoDialog({ eventId, onClose }: Props) {
@@ -138,6 +145,11 @@ function Formulario({ original, pending, onCancel, onSubmit }: FormularioProps) 
     if (prazo !== prazoOriginal && !(new Date(prazo).getTime() > Date.now())) {
       return 'A nova data de fechamento precisa ser no futuro.';
     }
+    // CHECK `sourcing_events_dates_order`: o fechamento nao passa do prazo de avaliacao.
+    const limite = original.evento.evaluation_deadline;
+    if (prazo !== prazoOriginal && limite && new Date(prazo) > new Date(limite)) {
+      return `A data de fechamento não pode passar do prazo de avaliação (${new Date(limite).toLocaleString('pt-BR')}).`;
+    }
     if (lotes.some((l) => !l.nome.trim())) return 'Todo lote precisa de nome.';
     if (lotes.some((l) => !(Number(l.quantidade) > 0))) {
       return 'A quantidade de cada lote precisa ser maior que zero.';
@@ -147,7 +159,11 @@ function Formulario({ original, pending, onCancel, onSubmit }: FormularioProps) 
     }
     if (criterios.some((c) => !c.nome.trim())) return 'Todo critério precisa de nome.';
     if (criterios.some((c) => !(Number(c.peso) >= 0))) return 'O peso não pode ser negativo.';
-    if (criterios.length > 0 && soma !== 100) {
+    // Ha eventos com peso em fracao (0,4): so cobra 100% de quem mexeu nos pesos.
+    const pesosMudaram =
+      criterios.length !== original.criterios.length ||
+      criterios.some((c) => original.criterios.find((o) => o.id === c.id)?.peso !== Number(c.peso));
+    if (pesosMudaram && criterios.length > 0 && soma !== 100) {
       return `A soma dos pesos precisa ser 100% e está em ${soma}%.`;
     }
     return null;
@@ -307,10 +323,10 @@ function Formulario({ original, pending, onCancel, onSubmit }: FormularioProps) 
                 onChange={(e) => mudarCriterio(c.chave, { peso: e.target.value })}
               />
               <Select
-                value={tipoDoCriterio(c.config)}
+                value={lerConfig(c.config).type ?? 'numeric'}
                 onValueChange={(type) =>
                   mudarCriterio(c.chave, {
-                    config: { ...(c.config as Record<string, string> | null), type },
+                    config: { ...lerConfig(c.config), type },
                   })
                 }
               >

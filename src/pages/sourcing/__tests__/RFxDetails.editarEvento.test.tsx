@@ -168,6 +168,49 @@ describe('RFxDetails — editar evento', () => {
     expect(banco.ops).toEqual([]);
   });
 
+  it('peso antigo em fracao e config em texto nao travam nem sao regravados', async () => {
+    banco.linhas.sourcing_event_criteria = [
+      { id: 'c1', nome: 'Preço', peso: 0.4, config: '{"ordem":1,"tipo":"lower_better"}' },
+      { id: 'c2', nome: 'Prazo', peso: 0.6, config: '{"ordem":2,"tipo":"lower_better"}' },
+    ];
+    await abrirEdicao();
+    digitar('Título do Evento', 'Canetas 2027');
+    salvar();
+
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Evento atualizado!'));
+    expect(banco.ops.map((o) => `${o.tabela}.${o.acao}`)).toEqual(['sourcing_events.update']);
+  });
+
+  it('trocar o tipo de um criterio com config em texto grava objeto, sem quebrar em letras', async () => {
+    banco.linhas.sourcing_event_criteria = [
+      { id: 'c1', nome: 'Preço', peso: 1, config: '{"ordem":1,"tipo":"lower_better"}' },
+    ];
+    await abrirEdicao();
+    // jsdom nao implementa; o Select do Radix chama ao abrir a lista.
+    Element.prototype.scrollIntoView = vi.fn();
+    fireEvent.keyDown(screen.getByRole('combobox', { name: 'Tipo de resposta do critério 1' }), { key: 'ArrowDown' });
+    fireEvent.click(await screen.findByRole('option', { name: 'Sim/Não' }));
+    salvar();
+
+    await waitFor(() => expect(toast.success).toHaveBeenCalled());
+    const gravado = banco.ops.find((o) => o.tabela === 'sourcing_event_criteria');
+    expect(gravado?.valores).toEqual({
+      nome: 'Preço',
+      peso: 1,
+      config: { ordem: 1, tipo: 'lower_better', type: 'boolean' },
+    });
+  });
+
+  it('prazo alem do prazo de avaliacao e recusado com mensagem, sem gravar', async () => {
+    banco.linhas.sourcing_events = [{ ...evento, evaluation_deadline: '2099-12-20T09:00:00Z' }];
+    await abrirEdicao();
+    digitar('Data de Fechamento', '2100-01-10T09:00');
+    salvar();
+
+    expect(toast.error).toHaveBeenCalledWith(expect.stringMatching(/não pode passar do prazo de avaliação/));
+    expect(banco.ops).toEqual([]);
+  });
+
   it('proposta que chegou com o formulario aberto impede a gravacao', async () => {
     await abrirEdicao();
     banco.linhas.auction_bids = [{ id: 'b1' }];

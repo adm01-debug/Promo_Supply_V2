@@ -8,7 +8,7 @@ type Tabelas = Database['public']['Tables'];
 export type EventoEdicao = {
   evento: Pick<
     Tabelas['sourcing_events']['Row'],
-    'id' | 'title' | 'description' | 'closes_at' | 'status' | 'tenant_id'
+    'id' | 'title' | 'description' | 'closes_at' | 'evaluation_deadline' | 'status' | 'tenant_id'
   >;
   lotes: Tabelas['sourcing_event_lots']['Row'][];
   criterios: Tabelas['sourcing_event_criteria']['Row'][];
@@ -66,7 +66,7 @@ export function useEditarEventoSourcing(eventId: string) {
       const [evento, lotes, criterios, comProposta] = await Promise.all([
         supabase
           .from('sourcing_events')
-          .select('id, title, description, closes_at, status, tenant_id')
+          .select('id, title, description, closes_at, evaluation_deadline, status, tenant_id')
           .eq('id', eventId)
           .single(),
         supabase.from('sourcing_event_lots').select('*').eq('event_id', eventId).order('created_at'),
@@ -88,7 +88,8 @@ export function useEditarEventoSourcing(eventId: string) {
       };
     },
     gcTime: 0,
-    refetchOnWindowFocus: false,
+    // Releitura com o formulario aberto trocaria a base da comparacao e apagaria lote alheio.
+    staleTime: Infinity,
   });
 
   const salvar = useMutation({
