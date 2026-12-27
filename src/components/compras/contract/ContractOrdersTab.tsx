@@ -57,26 +57,30 @@ export function ContractOrdersTab({
   const [selecionado, setSelecionado] = useState("");
   const [salvando, setSalvando] = useState(false);
 
-  const carregarPedidos = useCallback(async () => {
-    setLoadingPedidos(true);
-    setErroPedidos(false);
-    try {
-      if (!tenantId) throw new Error("Contrato sem empresa");
-      const { data, error } = await supabase
-        .from("pedidos")
-        .select("id, numero, status, valor_total, data_emissao")
-        .eq("fornecedor_id", supplierId)
-        .eq("tenant_id", tenantId)
-        .order("data_emissao", { ascending: false });
-      if (error) throw error;
-      setPedidos(data || []);
-    } catch (error: unknown) {
-      logger.error("Error loading supplier orders for contract", { error });
-      setErroPedidos(true);
-    } finally {
-      setLoadingPedidos(false);
-    }
+  const buscarPedidos = useCallback(async () => {
+    if (!tenantId) throw new Error("Contrato sem empresa");
+    const { data, error } = await supabase
+      .from("pedidos")
+      .select("id, numero, status, valor_total, data_emissao")
+      .eq("fornecedor_id", supplierId)
+      .eq("tenant_id", tenantId)
+      .order("data_emissao", { ascending: false });
+    if (error) throw error;
+    return data || [];
   }, [supplierId, tenantId]);
+
+  // O estado só muda nos callbacks da promessa; quem refaz a busca é que liga o "carregando".
+  const carregarPedidos = useCallback(
+    () =>
+      buscarPedidos()
+        .then(setPedidos)
+        .catch((error: unknown) => {
+          logger.error("Error loading supplier orders for contract", { error });
+          setErroPedidos(true);
+        })
+        .finally(() => setLoadingPedidos(false)),
+    [buscarPedidos],
+  );
 
   useEffect(() => { void carregarPedidos(); }, [carregarPedidos]);
 
@@ -147,7 +151,7 @@ export function ContractOrdersTab({
           type="button"
           variant="outline"
           size="sm"
-          onClick={() => { onChanged(); void carregarPedidos(); }}
+          onClick={() => { onChanged(); setLoadingPedidos(true); setErroPedidos(false); void carregarPedidos(); }}
         >
           Tentar novamente
         </Button>

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { type ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent, act } from '@testing-library/react';
 import { ContractDetailsModal } from '../ContractDetailsModal';
@@ -24,7 +24,7 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (nome: string) => {
       let excluindo = false;
-      const api: any = {
+      const api: Record<string, unknown> = {
         select: () => api,
         order: () => api,
         eq: (coluna: string, valor: unknown) => {
@@ -37,7 +37,7 @@ vi.mock('@/integrations/supabase/client', () => ({
           return Promise.resolve({ error: null });
         },
         delete: () => { excluindo = true; return api; },
-        then: (res: any, rej: any) =>
+        then: (res: (v: unknown) => unknown, rej?: (e: unknown) => unknown) =>
           Promise.resolve(
             excluindo
               ? { data: banco.retornoDelete, error: null }
@@ -62,17 +62,17 @@ vi.mock('@/features/auth', () => ({
 vi.mock('@/lib/feedbackToast', () => ({ toast: avisos }));
 
 vi.mock('@/components/ui/dialog', () => ({
-  Dialog: ({ children }: any) => <div>{children}</div>,
-  DialogContent: ({ children }: any) => <div>{children}</div>,
-  DialogHeader: ({ children }: any) => <div>{children}</div>,
-  DialogTitle: ({ children }: any) => <div>{children}</div>,
+  Dialog: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+  DialogContent: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+  DialogHeader: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+  DialogTitle: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
 }));
 
 vi.mock('@/components/ui/tabs', () => ({
-  Tabs: ({ children }: any) => <div>{children}</div>,
-  TabsList: ({ children }: any) => <div>{children}</div>,
-  TabsTrigger: ({ children }: any) => <div>{children}</div>,
-  TabsContent: ({ value, children }: any) => <div data-content={value}>{children}</div>,
+  Tabs: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+  TabsList: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+  TabsTrigger: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
+  TabsContent: ({ value, children }: { value?: string; children?: ReactNode }) => <div data-content={value}>{children}</div>,
 }));
 
 const contrato: Contract = {
