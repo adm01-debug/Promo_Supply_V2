@@ -9,8 +9,11 @@
  * item (ou a O.S.), nao o evento.
  */
 
+<<<<<<< HEAD
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 
+=======
+>>>>>>> origin/main
 export type TipoDeCompras = "pedido.criado" | "os.fechada";
 
 export interface EventoDeCompras {
@@ -51,6 +54,7 @@ export async function gerarTarefaDeCompras(cliente: ClienteRpc, e: EventoDeCompr
   return { repetido: r.repetido === true, criadas: r.criadas?.length ?? 0 };
 }
 
+<<<<<<< HEAD
 /**
  * Item que a origem nao diz se e gravado: vira tarefa assim mesmo, com este aviso no
  * titulo. Fabricado com gravacao so se compra depois da arte; calar deixaria Compras sem
@@ -136,6 +140,8 @@ async function inserirNaCaixa(
   if (error) throw new Error(error.message);
 }
 
+=======
+>>>>>>> origin/main
 /** Uuid estavel a partir de um texto: a mesma entrega sempre vira o mesmo evento. */
 export async function eventoIdDe(chave: string): Promise<string> {
   const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(chave))).slice(0, 16);

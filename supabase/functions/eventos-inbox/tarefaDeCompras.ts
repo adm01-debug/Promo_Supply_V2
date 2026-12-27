@@ -1,10 +1,16 @@
 /**
  * Receptores que viram tarefa no quadro Compras (regras R-16 e R-17):
  *
+<<<<<<< HEAD
  *  - `pedido.formalizado` v2 (Champions): o principal. Uma tarefa por item que se compra
  *    ja; so o fabricado com gravacao espera a O.S. fechada;
  *  - `pedido.criado` v1 (Champions): reserva, descontinuado no contrato desde 26/12/2026.
  *    Nao diz se o item e liso ou fabricado;
+=======
+ *  - `pedido.formalizado` v2 (Champions): o principal. Uma tarefa por item liso; o
+ *    fabricado espera a O.S. fechada;
+ *  - `pedido.criado` v1 (Champions): reserva, descontinuado no contrato desde 26/12/2026;
+>>>>>>> origin/main
  *  - `os.fechada` v1 (Promo Design): libera a compra do fabricado. Gravacao interna e
  *    feita no Fast e nao tem o que comprar.
  *
@@ -22,7 +28,10 @@ import { json, lerPostAssinado } from '../_shared/promo-tarefas/http.ts';
 import { lerEnvelope } from '../_shared/promo-tarefas/eventos.ts';
 import { normalizarIds } from '../_shared/promo-tarefas/envelope.ts';
 import {
+<<<<<<< HEAD
   comAvisoDeGravacao,
+=======
+>>>>>>> origin/main
   eventoIdDe,
   type EventoDeCompras,
   type ResultadoTarefa,
@@ -37,8 +46,11 @@ const itemDoPedido = z.object({
   nome: texto,
   fornecimento: z.enum(['liso', 'fabricado']),
   quantidade: z.number().nonnegative(),
+<<<<<<< HEAD
   personalizacoes: z.array(z.unknown()).nullish(),
   gravacao_externa: z.boolean().nullish(),
+=======
+>>>>>>> origin/main
 }).passthrough();
 
 const CONTRATOS = {
@@ -78,8 +90,11 @@ export interface BancoDeCompras {
   gerar(e: EventoDeCompras): Promise<ResultadoTarefa>;
   /** Guarda o evento ja tratado, com o motivo quando nao virou tarefa. */
   guardar(e: EventoRecebido, motivo: SemTarefa | null): Promise<void>;
+<<<<<<< HEAD
   /** O motor falhou: deixa o evento na lista de erros. Nao lanca. */
   anotarFalha(e: EventoRecebido, erro: string): Promise<void>;
+=======
+>>>>>>> origin/main
 }
 
 /** O que o motor recebe: um evento por tarefa a gerar, ou o motivo de nao haver nenhuma. */
@@ -96,6 +111,7 @@ async function tarefasDo(e: EventoRecebido): Promise<EventoDeCompras[] | SemTare
 
   if (e.tipo === 'pedido.criado') {
     const item = e.dados.item as Record<string, unknown>;
+<<<<<<< HEAD
     // O contrato so traz o codigo do produto no Gifts, que o comprador nao reconhece.
     const nome = [item.descricao, item.nome].find((v) => typeof v === 'string' && v.trim()) ?? `item do pedido ${e.dados.numero}`;
     return um('pedido.criado', { item: { ...item, descricao: comAvisoDeGravacao(String(nome)) } });
@@ -106,6 +122,16 @@ async function tarefasDo(e: EventoRecebido): Promise<EventoDeCompras[] | SemTare
   );
   if (comprarJa.length === 0) return 'aguarda_os';
   return await Promise.all(comprarJa.map(async (i) => ({
+=======
+    const temNome = [item.descricao, item.nome].some((v) => typeof v === 'string' && v.trim());
+    // O contrato so traz o codigo do produto no Gifts, que o comprador nao reconhece.
+    return um('pedido.criado', temNome ? {} : { item: { ...item, descricao: `item do pedido ${e.dados.numero}` } });
+  }
+
+  const lisos = (e.dados.itens as z.infer<typeof itemDoPedido>[]).filter((i) => i.fornecimento === 'liso' && i.quantidade > 0);
+  if (lisos.length === 0) return 'aguarda_os';
+  return await Promise.all(lisos.map(async (i) => ({
+>>>>>>> origin/main
     evento_id: await eventoIdDe(`${e.evento_id}:${i.champions_item_id}`),
     tipo: 'pedido.criado' as const,
     origem: e.origem,
@@ -114,9 +140,13 @@ async function tarefasDo(e: EventoRecebido): Promise<EventoDeCompras[] | SemTare
       champions_pedido_id: e.ids.champions_pedido_id,
       champions_item_id: i.champions_item_id,
       numero: e.dados.numero,
+<<<<<<< HEAD
       // Fabricado sem gravacao no evento: o Champions omite tanto quando nao ha quanto
       // quando ninguem preencheu.
       item: { descricao: i.fornecimento === 'fabricado' ? comAvisoDeGravacao(i.nome) : i.nome, sku: i.sku, cor: i.cor, tamanho: i.tamanho, quantidade: i.quantidade },
+=======
+      item: { descricao: i.nome, sku: i.sku, cor: i.cor, tamanho: i.tamanho, quantidade: i.quantidade },
+>>>>>>> origin/main
     },
   })));
 }
@@ -180,7 +210,10 @@ export function criarHandlerTarefaDeCompras(opts: {
       return json({ ok: true, repetido, tarefas_criadas: criadas, ...(motivo ? { motivo } : {}) });
     } catch (erro) {
       log(`eventos-inbox: ${opts.tipo} nao gerou tarefa`, e.evento_id, (erro as Error)?.message);
+<<<<<<< HEAD
       await opts.banco.anotarFalha(recebido, String((erro as Error)?.message ?? erro));
+=======
+>>>>>>> origin/main
       return json({ erro: 'falha_ao_registrar' }, 500);
     }
   };
