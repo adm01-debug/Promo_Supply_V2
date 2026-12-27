@@ -348,26 +348,30 @@ serve(async (req) => {
 });
 
 /**
- * Usuarios da empresa: cadastro em `profiles.tenant_id` (handle_new_user) ou vinculo
- * em `user_tenants`. A edge usa service_role (ignora RLS), entao o filtro e aqui.
+ * Usuarios da empresa: a do cadastro (`profiles.tenant_id`) manda; o vinculo em
+ * `user_tenants` so vale para quem esta sem empresa no cadastro. O grupo vincula os
+ * usuarios a todas as empresas dele (trg_grant_tenant_access), e excluir/desativar
+ * atinge a conta inteira. A edge usa service_role (ignora RLS), entao o filtro e aqui.
  * Com `userId`, consulta so aquele usuario.
  */
 // deno-lint-ignore no-explicit-any
 async function usuariosDaEmpresa(cliente: any, tenantId: string, userId?: string): Promise<Set<string>> {
   const ids = new Set<string>();
   const fontes = [
-    () => cliente.from("profiles").select("user_id"),
-    () => cliente.from("user_tenants").select("user_id"),
+    () => cliente.from("profiles").select("user_id").eq("tenant_id", tenantId),
+    () => cliente.from("user_tenants").select("user_id").eq("tenant_id", tenantId),
+    // Por ultimo, pois retira: cadastro em outra empresa (neq nao traz os nulos).
+    () => cliente.from("profiles").select("user_id").neq("tenant_id", tenantId),
   ];
-  for (const fonte of fontes) {
+  for (const [i, fonte] of fontes.entries()) {
     for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
-      let consulta = fonte().eq("tenant_id", tenantId);
+      let consulta = fonte();
       if (userId) consulta = consulta.eq("user_id", userId);
       const { data, error } = await consulta
         .order("user_id")
         .range(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA - 1);
       if (error) throw error;
-      for (const linha of data) ids.add(linha.user_id);
+      for (const linha of data) i < 2 ? ids.add(linha.user_id) : ids.delete(linha.user_id);
       if (data.length < POR_PAGINA) break;
     }
   }

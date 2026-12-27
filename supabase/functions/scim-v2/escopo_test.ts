@@ -49,11 +49,15 @@ async function respostaFalsa(input: RequestInfo | URL, init?: RequestInit): Prom
 
   const tabela = caminho.match(/^\/rest\/v1\/(profiles|user_tenants)$/)?.[1];
   if (tabela && req.method === "GET") {
-    const filtros = ["tenant_id", "user_id"].flatMap((coluna) => {
-      const valor = url.searchParams.get(coluna)?.replace(/^eq\./, "");
-      return valor ? [[coluna as keyof Linha, valor] as const] : [];
-    });
-    return Response.json(tabelas[tabela].filter((l) => filtros.every(([c, v]) => l[c] === v)));
+    const filtros = [...url.searchParams].filter(([c]) => c === "tenant_id" || c === "user_id");
+    return Response.json(tabelas[tabela].filter((l) =>
+      filtros.every(([coluna, filtro]) => {
+        const [op, valor] = filtro.split(".");
+        const atual = l[coluna as keyof Linha];
+        // Como no Postgres, `neq` nao casa com nulo.
+        return op === "neq" ? atual !== null && atual !== valor : atual === valor;
+      })
+    ));
   }
   if (tabela && req.method === "POST") {
     tabelas[tabela].push(...[await req.json()].flat());
@@ -221,6 +225,15 @@ cenario("POST /Users: o criado fica vinculado a empresa; e-mail existente nao e 
   assertEquals(tabelas.user_tenants.at(-1)?.user_id, NOVO);
   assertEquals(tabelas.user_tenants.at(-1)?.tenant_id, EMPRESA_A);
   assertEquals((await chamar("GET", `/${NOVO}`)).status, 200);
+});
+
+cenario("vinculo de grupo nao tira o usuario da empresa do cadastro", async () => {
+  tabelas.user_tenants.push({ user_id: B1, tenant_id: EMPRESA_A });
+  assertEquals((await chamar("GET")).corpo.Resources.map((u: { id: string }) => u.id), [A1, A2]);
+  assertEquals((await chamar("GET", `/${B1}`)).status, 404);
+  assertEquals((await chamar("PATCH", `/${B1}`, DESATIVAR)).status, 404);
+  assertEquals((await chamar("DELETE", `/${B1}`)).status, 404);
+  assertEquals(escritasNoAuth, []);
 });
 
 cenario("token global legado: sem empresa, segue alcancando todos", async () => {
