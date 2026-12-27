@@ -486,6 +486,8 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
     }
   }, [invalidate]);
 
+  // Devolve os ids que mudaram. O aviso de sucesso (com o "Desfazer") é de quem
+  // chama; daqui sai só o que não mudou e por quê.
   const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Solicitacao['status']) => {
     // QA J3-24: a ação em lote gravava `{ status }` cru em N linhas de uma vez --
     // N compras autorizadas num clique, sem fluxo e sem nenhum registro de quem
@@ -516,16 +518,17 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
       if (comFluxo > 0) motivos.push(`${comFluxo} com fluxo de aprovação aberto (decida em Aprovações)`);
       if (semPermissao > 0) motivos.push(`${semPermissao} sem permissão`);
       if (comErro > 0) motivos.push(`${comErro} com erro`);
-      if (semTrilha > 0) motivos.push(`${semTrilha} sem trilha de auditoria gravada`);
 
-      const resumo = `${decididas.length} de ${ids.length} solicitação(ões) atualizada(s)!`;
-      const detalhe = motivos.length > 0 ? `${resumo} Não concluídas: ${motivos.join('; ')}.` : resumo;
-      if (decididas.length === 0) toast.error(detalhe);
-      else if (motivos.length > 0) toast.warning(detalhe);
-      else toast.success(detalhe);
+      const avisos: string[] = [];
+      if (motivos.length > 0) {
+        avisos.push(`${ids.length - decididas.length} de ${ids.length} solicitação(ões) não atualizada(s): ${motivos.join('; ')}.`);
+      }
+      if (semTrilha > 0) avisos.push(`${semTrilha} decisão(ões) sem trilha de auditoria gravada.`);
+      if (decididas.length === 0) toast.error(avisos.join(' '));
+      else if (avisos.length > 0) toast.warning(avisos.join(' '));
 
       if (decididas.length > 0) invalidate();
-      return decididas.length > 0;
+      return decididas.length > 0 && decididas.map((x) => x.id);
     }
     // E051: o lote gravava qualquer status em qualquer linha -- dava para "concluir"
     // uma solicitacao que nunca foi aprovada ou reabrir uma cancelada. A selecao
@@ -547,14 +550,14 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
       const { data, error } = await supabase.from('solicitacoes').update({ status: newStatus }).in('id', aceitos.map((s) => s.id)).select('id');
       if (error) throw error;
       if (!data?.length) throw new Error(SEM_PERMISSAO);
-      const resumo = `${data.length} de ${ids.length} solicitação(ões) atualizada(s)!`;
-      const detalhe = recusadosCount > 0
-        ? `${resumo} Não concluídas: ${recusadosCount} com transição inválida a partir do status atual.`
-        : resumo;
-      if (recusadosCount > 0) toast.warning(detalhe);
-      else toast.success(detalhe);
+      if (data.length < ids.length) {
+        const motivos: string[] = [];
+        if (recusadosCount > 0) motivos.push(`${recusadosCount} com transição inválida a partir do status atual`);
+        if (data.length < aceitos.length) motivos.push(`${aceitos.length - data.length} sem permissão`);
+        toast.warning(`${ids.length - data.length} de ${ids.length} solicitação(ões) não atualizada(s): ${motivos.join('; ')}.`);
+      }
       invalidate();
-      return true;
+      return data.map((linha) => linha.id);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       toast.error('Erro ao atualizar: ' + msg);

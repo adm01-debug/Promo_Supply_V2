@@ -166,6 +166,15 @@ export function BulkOperationsPreview({
   const handleExecute = async () => {
     if (!selectedAction || affectedItems.length === 0) return;
 
+    // Quem já está no destino não muda: fica fora do envio e da contagem (e uma
+    // aprovação repetida não regrava data nem trilha).
+    const destino = selectedAction.id === 'change-status' ? targetStatus : selectedAction.targetStatus;
+    const aMudar = affectedItems.filter(i => !destino || i.status !== destino);
+    if (aMudar.length === 0) {
+      toast.info('Os itens selecionados já estão neste status.');
+      return;
+    }
+
     setIsExecuting(true);
     setExecutionProgress(0);
 
@@ -177,7 +186,7 @@ export function BulkOperationsPreview({
 
       const success = await onExecute(
         selectedAction,
-        affectedItems.map(i => i.id),
+        aMudar.map(i => i.id),
         { targetStatus }
       );
 
@@ -186,8 +195,8 @@ export function BulkOperationsPreview({
 
       if (success) {
         const enviados = Array.isArray(success)
-          ? affectedItems.filter(i => success.includes(i.id))
-          : affectedItems;
+          ? aMudar.filter(i => success.includes(i.id))
+          : aMudar;
         // QA (botoes/mocks 6): mark-paid/mark-shipped/mark-delivered/approve/
         // deactivate tambem sao mudanca de status (useBulkOperations.ts:33-40
         // manda as cinco para o mesmo onUpdateStatus), entao as cinco tambem
@@ -239,6 +248,7 @@ export function BulkOperationsPreview({
       groups.set(oldStatus, list);
     });
     try {
+      let incompleto = false;
       for (const [oldStatus, ids] of groups) {
         const ok = await onExecute(
           { id: 'change-status', label: 'Desfazer', icon: RefreshCw, targetStatus: oldStatus },
@@ -249,6 +259,11 @@ export function BulkOperationsPreview({
           toast.error('Falha ao desfazer parte da operacao');
           return;
         }
+        if (Array.isArray(ok) && ok.length < ids.length) incompleto = true;
+      }
+      if (incompleto) {
+        toast.error('Falha ao desfazer parte da operacao');
+        return;
       }
       toast.success('Operacao desfeita com sucesso');
       setUndoSnapshot(null);
