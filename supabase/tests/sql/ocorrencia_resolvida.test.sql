@@ -74,8 +74,13 @@ begin
   perform pg_temp.igual('reposicao', (r ->> 'saldo_retido_por') || ' ' || pg_temp.saldo(v), 'peca_reprovada pendente 500.00');
   perform pg_temp.igual('sem valor no aviso', (select (o.dados ? 'valor_abatimento')::text from public.outbox o where o.chave_unica = 'ocorrencia:OC2:resolvida'), 'false');
 
-  -- Desconto e depois encerramento com 90 pecas: 900 - 50 - 500 pagos = 350.
-  perform pg_temp.abrir(v, 'OC3', 1); perform pg_temp.resolver('OC3', 'conserto_cobrado', 50);
+  -- Desconto por peca que o Estoque ainda reprova seria contado duas vezes com o encerramento.
+  perform pg_temp.abrir(v, 'OC3', 10);
+  perform pg_temp.igual('desconto em peca reprovada', pg_temp.resolver('OC3', 'abatimento', 50) #>> '{}', 'peca_ainda_reprovada');
+  perform pg_temp.resolver('OC3', 'reposicao');
+  -- Aprovadas 90, 10 faltaram, desconto por defeito em pecas aprovadas: 900 - 50 - 500 pagos = 350.
+  v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 90, 90, 0);
+  perform pg_temp.abrir(v, 'OC3B', 1); perform pg_temp.resolver('OC3B', 'conserto_cobrado', 50);
   r := pg_temp.encerrar(v);
   perform pg_temp.igual('desconto + encerramento', (r ->> 'valor_devido') || ' ' || pg_temp.saldo(v), '850.00 aprovado 350.00');
   perform pg_temp.igual('valor original guardado', (select valor_antes_do_encerramento::text from public.pagamentos where pedido_id = v and gatilho = 'triagem_aprovada'), '500.00');
@@ -123,6 +128,14 @@ begin
     perform pg_temp.abrir(pg_temp.ordem(50), 'OC10', 77, now() + interval '2 hours');
     raise exception 'aceitou o numero de outra ordem';
   exception when invalid_parameter_value then null; end;
+
+  -- Desconto dado no total da ordem (R$ 950 por 100 pecas de R$ 10): o preco pago e 9,50.
+  v := pg_temp.ordem(50, false, '[[100, 10]]', 950); perform pg_temp.triar(v, 'T1', 90, 100, 10);
+  r := pg_temp.encerrar(v);
+  perform pg_temp.igual('desconto no total', (r ->> 'valor_devido') || ' ' || trim_scale((pg_temp.aviso(v) ->> 'preco_unitario')::numeric), '855.00 9.5');
+  -- Devolucao em ordem encerrada que nao deve mais nada leva valor zero.
+  v := pg_temp.ordem(50, false); perform pg_temp.encerrar(v); perform pg_temp.abrir(v, 'OC11', 2); perform pg_temp.resolver('OC11', 'devolucao');
+  perform pg_temp.igual('devolucao com valor zero', (select o.dados ->> 'valor_abatimento' from public.outbox o where o.chave_unica = 'ocorrencia:OC11:resolvida'), '0');
 
   -- A mesma ocorrencia de novo: vale a mais recente; zero avisa Compras, sem encerrar.
   v := pg_temp.ordem(50); perform pg_temp.abrir(v, 'OC6', 10, now());

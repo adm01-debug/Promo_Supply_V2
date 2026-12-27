@@ -116,7 +116,8 @@ export function usePedidoOcorrencias(pedidoId: string | undefined) {
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       logger.error('Falha ao encerrar ocorrência do fornecedor', { ocorrenciaId, error: msg });
-      toast.error('Não foi possível encerrar a ocorrência: ' + msg);
+      // O banco manda "codigo: frase para a pessoa".
+      toast.error('Não foi possível encerrar a ocorrência: ' + msg.replace(/^[a-z_]+: /, ''));
     } finally {
       setEncerrando(null);
     }

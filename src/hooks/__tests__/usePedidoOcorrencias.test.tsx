@@ -138,7 +138,7 @@ describe('RN-34 · usePedidoOcorrencias', () => {
       await result.current.encerrar('oc1', { desfecho: 'reposicao', resolucao: 'x' });
     });
 
-    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('ocorrencia_de_outro_tenant'));
+    expect(h.toast.error).toHaveBeenCalledWith('Não foi possível encerrar a ocorrência: sem acesso');
     expect(result.current.encerrando).toBeNull();
   });
 });
