@@ -65,7 +65,9 @@ Deno.serve(async (req) => {
       await req.json().catch(() => ({})),
       CONTRATO,
     );
-    const { action, email, credential } = body;
+    const { action, credential } = body;
+    // O GoTrue e o gatilho `trg_normalize_email` guardam o e-mail em minúsculas.
+    const email = body.email.trim().toLowerCase();
 
     // Rate limit: mitiga brute-force / enumeração por IP+email
     const ip = clientIp(req);
