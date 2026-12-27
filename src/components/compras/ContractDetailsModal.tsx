@@ -51,6 +51,7 @@ import type { Contract, ContractItem, ContractPenalty, ContractDocument, Contrac
 import { Input } from "@/components/ui/input";
 import { ContractSLAReadonlyTab } from "./contract/ContractDetailsTabs";
 import { ContractPenaltiesTab } from "./contract/ContractPenaltiesTab";
+import { ContractOrdersTab, type OrderContractLink } from "./contract/ContractOrdersTab";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -81,7 +82,8 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
   const [items, setItems] = useState<ContractItem[]>([]);
   const [documents, setDocuments] = useState<ContractDocument[]>([]);
   const [history, setHistory] = useState<ContractHistory[]>([]);
-  const [linkedOrders, setLinkedOrders] = useState<{ id: string; contract_id: string; order_id: string; tenant_id: string; created_at: string }[]>([]);
+  const [linkedOrders, setLinkedOrders] = useState<OrderContractLink[]>([]);
+  const [linksError, setLinksError] = useState(false);
   const [penalties, setPenalties] = useState<ContractPenalty[]>([]);
   const [loading, setLoading] = useState(true);
   const [generatingPdf, setGeneratingPdf] = useState(false);
@@ -112,10 +114,12 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
       setItems(itemsRes.data || []);
       setHistory((historyRes.data || []) as unknown as ContractHistory[]);
       setLinkedOrders(ordersRes.data || []);
+      setLinksError(Boolean(ordersRes.error));
       setPenalties((penaltiesRes.data || []) as unknown as ContractPenalty[]);
       setDocuments(docsRes.data || []);
     } catch (error) {
       logger.error('Error fetching contract details', { error });
+      setLinksError(true);
     } finally {
       setLoading(false);
     }
@@ -313,13 +317,14 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
           </div>
 
           <Tabs defaultValue="general" className="w-full">
-            <TabsList className="grid w-full grid-cols-6">
+            <TabsList className="grid w-full grid-cols-7">
               <TabsTrigger value="general">Geral</TabsTrigger>
               <TabsTrigger value="sla" className="gap-1">
                 <ShieldAlert className="w-3 h-3" />
                 SLA
               </TabsTrigger>
               <TabsTrigger value="items">Itens ({items.length})</TabsTrigger>
+              <TabsTrigger value="orders">Pedidos ({linkedOrders.length})</TabsTrigger>
               <TabsTrigger value="docs" className="gap-1">
                 <Paperclip className="w-3 h-3" />
                 Docs ({documents.length})
@@ -445,14 +450,19 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
                   </TableBody>
                 </Table>
               )}
+            </TabsContent>
 
-              {!loading && (
-                <p className="text-xs text-muted-foreground">
-                  {linkedOrders.length === 0
-                    ? "Nenhuma ordem de compra vinculada a este contrato"
-                    : `${linkedOrders.length} ${linkedOrders.length === 1 ? "ordem de compra vinculada" : "ordens de compra vinculadas"} a este contrato`}
-                </p>
-              )}
+            <TabsContent value="orders">
+              <ContractOrdersTab
+                contractId={contract.id}
+                supplierId={contract.supplier_id}
+                tenantId={contract.tenant_id}
+                links={linkedOrders}
+                loadingLinks={loading}
+                linksError={linksError}
+                canManage={hasRole(["admin", "coordinator", "buyer"])}
+                onChanged={fetchContractDetails}
+              />
             </TabsContent>
 
             <TabsContent value="docs" className="space-y-4">
