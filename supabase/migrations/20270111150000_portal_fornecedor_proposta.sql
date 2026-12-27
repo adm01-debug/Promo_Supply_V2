@@ -178,7 +178,7 @@ BEGIN
   LOOP
     v_valor := v_entrada -> v_pergunta.id::text;
     IF v_valor IS NULL OR v_valor IN ('null'::jsonb, '[]'::jsonb)
-       OR (jsonb_typeof(v_valor) = 'string' AND btrim(v_valor #>> '{}') = '') THEN
+       OR (jsonb_typeof(v_valor) = 'string' AND (v_valor #>> '{}') !~ '\S') THEN
       IF v_pergunta.obrigatoria THEN
         RAISE EXCEPTION 'Responda à pergunta obrigatória: %', v_pergunta.pergunta;
       END IF;
