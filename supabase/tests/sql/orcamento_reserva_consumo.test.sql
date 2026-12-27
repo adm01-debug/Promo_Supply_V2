@@ -384,6 +384,24 @@ SELECT t.exige('cotacao e solicitacao ficam como estavam',
   (SELECT c.status = 'recebida' AND NOT c.selecionada AND s.status = 'pendente'
      FROM public.cotacoes c JOIN public.solicitacoes s ON s.id = c.solicitacao_id WHERE c.id = :'cot'));
 
+\echo '== aprovacao em lote (um UPDATE so) tambem respeita o teto'
+SELECT t.cc('S', 1000) AS ss \gset
+SET request.jwt.claims = :'ADMIN'; SET ROLE authenticated;
+SELECT t.sol(:'ss', 600) AS s1 \gset
+SELECT t.sol(:'ss', 600) AS s2 \gset
+SELECT t.sol(:'ss', 400) AS s3 \gset
+SELECT t.recusa('lote sem saldo para todas', format(
+  'UPDATE public.solicitacoes SET status = ''aprovada'' WHERE id IN (%L, %L)', :'s1', :'s2'), 'orcamento_insuficiente');
+UPDATE public.solicitacoes SET status = 'aprovada' WHERE id IN (:'s1', :'s3');
+RESET ROLE; RESET request.jwt.claims;
+SELECT t.confere('lote que cabe no saldo reserva tudo', :'ss', 1000, 0);
+SELECT t.cc('T', 1000) AS tt \gset
+SET request.jwt.claims = :'ADMIN'; SET ROLE authenticated;
+SELECT t.recusa('insercao de varias ja aprovadas acima do saldo', format(
+  'INSERT INTO public.solicitacoes (tenant_id, cost_center_id, valor_estimado, status) VALUES (%L, %L, 600, ''aprovada''), (%L, %L, 600, ''aprovada'')',
+  '10000000-0000-0000-0000-000000000001', :'tt', '10000000-0000-0000-0000-000000000001', :'tt'), 'orcamento_insuficiente');
+RESET ROLE; RESET request.jwt.claims;
+
 \echo '== a API nao concilia nem escreve no razao'
 SET request.jwt.claims = :'ADMIN'; SET ROLE authenticated;
 SELECT t.recusa('authenticated nao executa a conciliacao',
