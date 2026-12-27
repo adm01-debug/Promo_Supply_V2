@@ -30,7 +30,7 @@
 | `eventos-despachante` | — |
 | `eventos-inbox` | — |
 | `external-db-bridge` | `query_telemetry` |
-| `fiscal-orchestrator` | `fiscal_events` |
+| `fiscal-orchestrator` | `fiscal_documents`, `fiscal_events`, `user_roles` |
 | `generate-contract-pdf` | `contract_items`, `contract_penalties`, `contracts` |
 | `guided-buying-ai` | `fornecedores`, `produtos` |
 | `health-dashboard` | `audit_logs`, `health_scan_runs`, `system_alerts`, `v_system_health_overview` |
@@ -80,6 +80,7 @@
 | `dependency_health_history` | `dependency-health` |
 | `erp_connections` | `erp-sync` |
 | `erp_sync_log` | `erp-sync` |
+| `fiscal_documents` | `fiscal-orchestrator` |
 | `fiscal_events` | `fiscal-orchestrator` |
 | `fornecedores` | `guided-buying-ai`, `sincronizar-cadastros-singu` |
 | `health_scan_runs` | `health-dashboard` |
@@ -104,7 +105,7 @@
 | `system_alerts` | `alert-dispatcher`, `health-dashboard`, `run-audit`, `sincronizar-cadastros-singu` |
 | `telemetry_logs` | `telemetry` |
 | `tenants` | `admin-usuarios`, `receive-os-sync`, `spot-api`, `spot-proxy`, `xbz-sync-pedidos` |
-| `user_roles` | `admin-usuarios`, `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |
+| `user_roles` | `admin-usuarios`, `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `fiscal-orchestrator`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |
 | `user_tenants` | `erp-credential-encrypt`, `punchout-encrypt`, `punchout-setup`, `receive-os-sync`, `send-push-notification`, `spot-api`, `spot-proxy` |
 | `v_system_health_overview` | `health-dashboard` |
 | `webauthn_challenges` | `webauthn-authenticate`, `webauthn-register` |
