@@ -38,7 +38,8 @@ returns text language sql stable security definer set search_path = '' as $$
   select case
     when public.ocorrencias_abertas_do_pedido(p.id) > 0 then 'ocorrencia_aberta'
     when p.encerrada_em is null and t.avisos = 0 then 'sem_triagem'
-    when p.status not in ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') then 'ordem_nao_aprovada'
+    when p.encerrada_em is null
+      and p.status not in ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') then 'ordem_nao_aprovada'
     when p.encerrada_em is null
       and (select count(*) from public.pedido_itens x where x.pedido_id = p.id) > 1 then 'conferir_quantidade'
     when t.repetida then 'triagem_repetida'

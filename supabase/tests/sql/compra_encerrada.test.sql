@@ -142,6 +142,10 @@ begin
   perform pg_temp.igual('cancelada', pg_temp.aviso(v) ->> 'quantidade_final', '0');
   perform pg_temp.igual('motivo digitado nao sai', pg_temp.aviso(v) ->> 'motivo', 'Compra cancelada');
   perform pg_temp.igual('parcelas caem', (select count(*)::text from public.pagamentos where pedido_id = v and status = 'cancelado' and valor = 0), '2');
+  -- Cancelada com pecas ja aprovadas: essas a empresa deve.
+  v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 90, 100, 10);
+  update public.pedidos set status = 'cancelado', motivo_cancelamento = 'x' where id = v;
+  perform pg_temp.igual('cancelada com pecas aprovadas', (pg_temp.aviso(v) ->> 'quantidade_final') || ' ' || pg_temp.saldo(v), '90 aprovado 400.00');
   insert into public.pedidos (id, numero, fornecedor_id, status, tenant_id, valor_total) values (gen_random_uuid(), 'RASCUNHO', v_forn, 'pendente', v_ten, 10);
   insert into public.pedido_itens (pedido_id, quantidade, valor_unitario) select id, 1, 10 from public.pedidos where numero = 'RASCUNHO';
   update public.pedidos set status = 'cancelado', motivo_cancelamento = 'x' where numero = 'RASCUNHO';
