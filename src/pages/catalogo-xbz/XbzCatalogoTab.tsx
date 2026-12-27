@@ -14,10 +14,9 @@ import { lerCatalogoXbzNoPim, XBZ_PIM_LIMITE, type XbzProdutoPim } from './xbzCa
 interface XbzCatalogoTabProps {
   canAddToCart: boolean;
   showPrices: boolean;
-  onCartChanged?: () => void;
 }
 
-export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzCatalogoTabProps) {
+export function XbzCatalogoTab({ canAddToCart, showPrices }: XbzCatalogoTabProps) {
   // Etapa 166: o catalogo vem do PIM (view v_compras_catalogo via
   // external-db-bridge), nao mais dos endpoints de catalogo da XBZ -- o AGENTS.md
   // proibe raspar catalogo de fornecedor. O que continua na API da XBZ e so
@@ -51,9 +50,8 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
 
   const handleAdd = useCallback(async (produto: XbzProdutoPim, quantidade: number) => {
     if (!produto.podeComprar) return;
-    const added = await adicionarItem(produto.id, quantidade);
-    if (added !== null) onCartChanged?.();
-  }, [adicionarItem, onCartChanged]);
+    await adicionarItem(produto.id, quantidade);
+  }, [adicionarItem]);
 
   return (
     <Card>
