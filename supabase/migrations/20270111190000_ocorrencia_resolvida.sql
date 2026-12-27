@@ -3,14 +3,15 @@
 -- 1. `fechar_ocorrencia_fornecedor` pede o desfecho (contrato `ocorrencia.resolvida` v1 do kit) e,
 --    com abatimento ou conserto cobrado, o valor do desconto, que substitui o anterior. As parcelas
 --    ainda nao pagas sao recalculadas, para menos ou para mais. Compras tambem pode tirar o desconto.
---    Desconto por peca que o Estoque ainda reprova fica combinado e espera a nova triagem: quem
---    compra nao aprova peca sozinho.
+--    Peca reprovada aceita com desconto so e paga depois que o Estoque a aprova numa nova triagem;
+--    se a ordem for encerrada sem isso, o desconto dela cai, porque a peca tambem nao e paga.
 -- 2. Peca devolvida nao se paga: o saldo espera Compras encerrar a ordem, e a quantidade final
 --    desconta as devolvidas (numero do Estoki). Compras diz se elas ja estavam reprovadas na
 --    triagem: essas nunca foram contadas, e descontar de novo seria contar duas vezes.
 -- 3. Publica `ocorrencia.resolvida`. Nenhum destino e ligado aqui.
--- 4. A mesma ocorrencia reenviada pelo Estoki atualiza a quantidade; com zero, avisa Compras; se
---    ja estava resolvida, reabre, retem de novo e avisa. A resolucao anterior fica em `historico`.
+-- 4. A mesma ocorrencia reenviada pelo Estoki atualiza a quantidade. Se ja estava resolvida,
+--    reabre, retem de novo e avisa; a resolucao anterior fica em `historico`. Quando o Estoki diz
+--    que nao falta mais nada (reposicao aprovada, por exemplo) e nao ha desconto, resolve sozinha.
 -- Idempotente. Volta: supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql.
 
 alter table public.pedido_ocorrencias
@@ -18,7 +19,8 @@ alter table public.pedido_ocorrencias
   add column if not exists valor_abatimento numeric,
   add column if not exists atualizada_em timestamptz,
   add column if not exists ja_reprovadas boolean,
-  add column if not exists acordo jsonb,
+  add column if not exists espera_aprovacao jsonb,
+  add column if not exists resolucao_automatica boolean not null default false,
   add column if not exists historico jsonb not null default '[]'::jsonb;
 alter table public.pedidos
   add column if not exists quantidade_base numeric,
@@ -27,7 +29,7 @@ alter table public.pedidos
 comment on column public.pedidos.valor_encerramento is 'Devido pelas pecas no encerramento, antes dos descontos das ocorrencias; valor_devido e o liquido.';
 comment on column public.pedidos.quantidade_base is 'Pecas aprovadas pelo Estoque no encerramento, antes de tirar as devolvidas.';
 comment on column public.pedidos.devolvidas_descontadas is 'Pecas aprovadas que voltaram ao fornecedor e ja sairam da conta no encerramento.';
-comment on column public.pedido_ocorrencias.acordo is 'Desconto ja combinado que espera o Estoque aprovar as pecas numa nova triagem.';
+comment on column public.pedido_ocorrencias.espera_aprovacao is 'Pecas reprovadas que Compras aceitou e o Estoque ainda precisa aprovar: quantas, e quantas ja estavam aprovadas em repescagem naquele momento.';
 comment on column public.pedido_ocorrencias.valor_abatimento is 'Desconto atual desta ocorrencia. Uma resolucao nova substitui o valor.';
 alter table public.pedido_ocorrencias drop constraint if exists pedido_ocorrencias_desfecho_check;
 alter table public.pedido_ocorrencias add constraint pedido_ocorrencias_desfecho_check check (
@@ -74,6 +76,26 @@ returns numeric language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.pecas_devolvidas(uuid) from public, anon, authenticated;
 
+-- Pecas aprovadas em nova triagem (as que voltaram ou que Compras aceitou).
+create or replace function public.aprovadas_em_repescagem(p_pedido_id uuid)
+returns numeric language sql stable security definer set search_path = '' as $$
+  select coalesce(sum(aprovada), 0) from (
+    select distinct on (e.dados ->> 'estoki_triagem_id') coalesce(nullif(btrim(e.dados ->> 'quantidade_aprovada'), '')::numeric, 0) aprovada
+      from public.evento_inbox e
+     where e.tipo = 'triagem.ok' and lower(e.ids ->> 'supply_pedido_compra_id') = p_pedido_id::text and nullif(e.dados ->> 'triagem_origem_id', '') is not null
+     order by e.dados ->> 'estoki_triagem_id', coalesce(e.ocorrido_em, e.recebido_em) desc, e.recebido_em desc) x;
+$$;
+revoke all on function public.aprovadas_em_repescagem(uuid) from public, anon, authenticated;
+
+-- Pecas reprovadas que Compras aceitou e o Estoque ainda nao aprovou.
+create or replace function public.aceitas_sem_aprovacao(p_pedido_id uuid)
+returns numeric language sql stable security definer set search_path = '' as $$
+  select trim_scale(coalesce(sum((o.espera_aprovacao ->> 'pecas')::numeric), 0)) from public.pedido_ocorrencias o
+   where o.pedido_id = p_pedido_id and o.resolvida_em is not null and o.espera_aprovacao is not null
+     and public.aprovadas_em_repescagem(p_pedido_id) < (o.espera_aprovacao ->> 'aprovadas_antes')::numeric + (o.espera_aprovacao ->> 'pecas')::numeric;
+$$;
+revoke all on function public.aceitas_sem_aprovacao(uuid) from public, anon, authenticated;
+
 create or replace function public.saldo_retido_por(p_pedido_id uuid)
 returns text language sql stable security definer set search_path = '' as $$
   select case
@@ -86,7 +108,8 @@ returns text language sql stable security definer set search_path = '' as $$
       and (select count(*) from public.pedido_itens x where x.pedido_id = p.id) > 1 then 'conferir_quantidade'
     when t.repetida then 'triagem_repetida'
     when coalesce(t.aprovada < coalesce(p.quantidade_final, public.quantidade_da_compra(p.id)), true)
-      then case when t.teve_reprovada then 'peca_reprovada' else 'quantidade_menor' end
+      then case when p.encerrada_em is null and public.aceitas_sem_aprovacao(p.id) > 0 then 'aguarda_estoque_aprovar'
+                when t.teve_reprovada then 'peca_reprovada' else 'quantidade_menor' end
   end
     from public.pedidos p
     cross join lateral public.triagem_somada(p.id) t
@@ -140,6 +163,9 @@ declare
   v_liquido numeric;
   v_sem_desconto numeric;
   v_valor numeric;
+  v_parcelas integer;
+  v_aviso text;
+  v_texto text;
 begin
   select p.tenant_id, p.numero, p.encerrada_em is not null encerrada,
          case when p.encerrada_em is not null then p.valor_encerramento else (public.dados_da_compra(p.id) ->> 'valor_total')::numeric end devido
@@ -148,9 +174,10 @@ begin
   if v_ped.encerrada then
     update public.pedidos set valor_devido = greatest(v_ped.devido - v_desconto, 0) where id = p_pedido_id;
   end if;
-  -- Agendada ou paga em parte: conta inteira, como no Finance; so a paga conta o que saiu.
-  select coalesce(sum(case when g.status = 'pago' then coalesce(nullif(g.valor_pago, 0), g.valor) else g.valor end), 0) into v_pago
+  -- Paga, agendada ou paga em parte: conta o valor da parcela. O que saiu a mais e juro ou multa, nao mercadoria.
+  select coalesce(sum(g.valor), 0) into v_pago
     from public.pagamentos g where g.pedido_id = p_pedido_id and g.status in ('agendado', 'pago', 'parcial');
+  select count(*) into v_parcelas from public.pagamentos g where g.pedido_id = p_pedido_id;
   v_bruto := v_ped.devido - v_pago;
   v_liquido := greatest(v_ped.devido - v_desconto, 0) - v_pago;
   for v_parc in select g.id, g.valor, coalesce(g.valor_antes_do_encerramento, g.valor) original from public.pagamentos g
@@ -168,16 +195,21 @@ begin
        where g.id = v_parc.id;
     end if;
   end loop;
+  -- Sobrou ou faltou depois de repartir: uma pessoa acerta. Aviso com outro valor sai de cena.
+  v_aviso := case when v_liquido < 0 then 'compra_valor_a_recuperar'
+                  when v_liquido > 0 and v_parcelas > 0 then 'compra_falta_pagar' end;
   update public.system_alerts a set resolved_at = now()
-   where a.resolved_at is null and a.alert_type = 'compra_valor_a_recuperar' and a.metadata ->> 'pedido_id' = p_pedido_id::text
-     and (a.metadata ->> 'valor_a_recuperar')::numeric is distinct from -v_liquido;
-  if v_liquido < 0 and not exists (select 1 from public.system_alerts a where a.resolved_at is null
-       and a.alert_type = 'compra_valor_a_recuperar' and a.metadata ->> 'pedido_id' = p_pedido_id::text) then
+   where a.resolved_at is null and a.alert_type in ('compra_valor_a_recuperar', 'compra_falta_pagar') and a.metadata ->> 'pedido_id' = p_pedido_id::text
+     and (a.alert_type is distinct from v_aviso or (a.metadata ->> 'valor')::numeric is distinct from abs(v_liquido));
+  if v_aviso is not null and not exists (select 1 from public.system_alerts a where a.resolved_at is null
+       and a.alert_type = v_aviso and a.metadata ->> 'pedido_id' = p_pedido_id::text) then
+    v_texto := replace(to_char(abs(v_liquido), 'FM999999990.00'), '.', ',');
     insert into public.system_alerts (tenant_id, alert_type, severity, title, description, message, source, metadata)
-    values (v_ped.tenant_id, 'compra_valor_a_recuperar', 'HIGH', 'Fornecedor recebeu a mais: OC ' || v_ped.numero,
-            'O que já foi pago passa do devido em R$ ' || replace(to_char(-v_liquido, 'FM999999990.00'), '.', ',')
-              || '. Combine a devolução ou o crédito com o fornecedor.',
-            'compra recalculada', 'supply', jsonb_build_object('pedido_id', p_pedido_id, 'valor_a_recuperar', -v_liquido));
+    values (v_ped.tenant_id, v_aviso, 'HIGH',
+            case when v_liquido < 0 then 'Fornecedor recebeu a mais: OC ' else 'Falta pagar ao fornecedor: OC ' end || v_ped.numero,
+            case when v_liquido < 0 then 'O que já foi pago passa do devido em R$ ' || v_texto || '. Combine a devolução ou o crédito com o fornecedor.'
+                 else 'As parcelas já foram pagas ou agendadas, e ainda faltam R$ ' || v_texto || '. Peça ao Financeiro um pagamento complementar, com o motivo.' end,
+            'compra recalculada', 'supply', jsonb_build_object('pedido_id', p_pedido_id, 'valor', abs(v_liquido), 'valor_a_recuperar', greatest(-v_liquido, 0)));
   end if;
   return greatest(-v_liquido, 0);
 end;
@@ -219,112 +251,10 @@ revoke all on function public.ocorrencia_publicar_resolvida(uuid, boolean) from 
 create or replace function public.ocorrencia_resolucao_atual(p_oc public.pedido_ocorrencias)
 returns jsonb language sql immutable set search_path = '' as $$
   select jsonb_build_object('resolvida_em', p_oc.resolvida_em, 'resolvida_por', p_oc.resolvida_por, 'desfecho', p_oc.desfecho, 'ja_reprovadas', p_oc.ja_reprovadas,
-                            'resolucao', p_oc.resolucao, 'quantidade', p_oc.quantidade_divergente, 'valor_abatimento', p_oc.valor_abatimento);
+                            'resolucao', p_oc.resolucao, 'automatica', p_oc.resolucao_automatica,
+                            'espera_aprovacao', p_oc.espera_aprovacao, 'quantidade', p_oc.quantidade_divergente, 'valor_abatimento', p_oc.valor_abatimento);
 $$;
 revoke all on function public.ocorrencia_resolucao_atual(public.pedido_ocorrencias) from public, anon, authenticated;
-
--- Grava a resolucao, refaz a conta das parcelas, solta o que ja pode sair e publica. Interna: quem
--- chama e o encerramento feito por uma pessoa ou a triagem que aprova pecas com desconto combinado.
-create or replace function public.ocorrencia_resolver(p_ocorrencia_id uuid, p_desfecho text, p_valor numeric, p_ja_reprovadas boolean, p_resolucao text, p_uid uuid)
-returns jsonb language plpgsql security definer set search_path = '' as $$
-DECLARE
-  v_oc record;
-  v_ped record;
-  v_abertas integer := 0;
-  v_liberacao text;
-  v_status text;
-  v_parcelas integer := 0;
-  v_retido text;
-  v_devolvidas numeric;
-BEGIN
-  SELECT * INTO v_oc FROM public.pedido_ocorrencias o WHERE o.id = p_ocorrencia_id;
-  UPDATE public.pedido_ocorrencias
-     SET resolvida_em = now(),
-         acordo = NULL,
-         desfecho = p_desfecho,
-         ja_reprovadas = CASE WHEN p_desfecho = 'devolucao' THEN coalesce(p_ja_reprovadas, false) END,
-         -- O valor digitado substitui o anterior. Reposicao e aceite mantem o desconto ate Compras tirar.
-         valor_abatimento = CASE WHEN p_desfecho IN ('abatimento', 'conserto_cobrado') THEN p_valor
-                                 WHEN p_desfecho = 'devolucao' THEN NULL ELSE valor_abatimento END,
-         resolvida_por = p_uid,
-         resolucao = coalesce(nullif(btrim(p_resolucao), ''), 'encerrada pelo comprador')
-   WHERE id = v_oc.id;
-
-  SELECT p.tenant_id, p.numero, p.encerrada_em IS NOT NULL encerrada, coalesce(p.devolvidas_descontadas, 0) no_encerramento INTO v_ped
-    FROM public.pedidos p WHERE p.id = v_oc.pedido_id;
-  v_devolvidas := public.pecas_devolvidas(v_oc.pedido_id);
-  -- Devolucao em ordem aberta entra na conta do encerramento. Em ordem ja encerrada, desconta as que
-  -- passam das que sairam la, pelo preco da ordem (o maior, se houver mais de um).
-  IF v_ped.encerrada AND p_desfecho = 'devolucao' THEN
-    UPDATE public.pedido_ocorrencias o
-       SET valor_abatimento = nullif(greatest(round(greatest(v_devolvidas - v_ped.no_encerramento, 0) * coalesce(
-             (SELECT max((l ->> 'preco')::numeric) FROM jsonb_array_elements(public.linhas_da_compra(v_oc.pedido_id)) l),
-             (public.dados_da_compra(v_oc.pedido_id) ->> 'valor_total')::numeric / public.quantidade_da_compra(v_oc.pedido_id)), 2)
-             - (SELECT coalesce(sum(x.valor_abatimento), 0) FROM public.pedido_ocorrencias x
-                 WHERE x.pedido_id = v_oc.pedido_id AND x.desfecho = 'devolucao' AND x.id <> v_oc.id), 0), 0)
-     WHERE o.id = v_oc.id;
-  END IF;
-  PERFORM public.compra_recalcular(v_oc.pedido_id);
-  -- Desconto que continua sem a peca que o justificava: uma pessoa decide.
-  IF (v_oc.valor_abatimento > 0 AND p_desfecho IN ('reposicao', 'aceito_sem_ajuste')) OR (v_ped.encerrada AND v_devolvidas < v_ped.no_encerramento) THEN
-    INSERT INTO public.system_alerts (tenant_id, alert_type, severity, title, description, message, source, metadata)
-    VALUES (v_ped.tenant_id, 'ocorrencia_desconto_mantido', 'HIGH', 'Confira o desconto já feito na OC ' || v_ped.numero,
-            'A ocorrência ' || v_oc.ocorrencia_id || ' foi resolvida de novo, e o desconto feito antes continua valendo. Se não for mais devido, tire o desconto na ordem de compra ou combine com o fornecedor.',
-            'ocorrencia resolvida de novo', 'supply', jsonb_build_object('pedido_id', v_oc.pedido_id, 'ocorrencia_id', v_oc.ocorrencia_id, 'valor_ja_descontado', v_oc.valor_abatimento));
-  END IF;
-
-  SELECT count(*) INTO v_abertas
-    FROM public.pedido_ocorrencias o
-   WHERE o.pedido_id = v_oc.pedido_id
-     AND o.resolvida_em IS NULL;
-
-  SELECT p.triagem_resumo ->> 'liberacao', p.status INTO v_liberacao, v_status
-    FROM public.pedidos p
-   WHERE p.id = v_oc.pedido_id;
-
-  -- Sem outra ocorrencia aberta e com a mercadoria aprovada (mesma conta da triagem), o saldo
-  -- do fabricado volta a sair. Encerrar a ocorrencia nao aprova peca reprovada.
-  v_retido := public.saldo_retido_por(v_oc.pedido_id);
-  v_parcelas := public.saldo_do_fabricado_atualizar(v_oc.pedido_id, true);
-
-  -- Devolucao em ordem ja encerrada leva o valor nem que zero: sem ele o Finance esperaria o encerramento.
-  PERFORM public.ocorrencia_publicar_resolvida(v_oc.id, v_ped.encerrada AND p_desfecho = 'devolucao');
-
-  RETURN jsonb_build_object(
-    'repetido', false,
-    'ocorrencia_id', v_oc.id,
-    'pedido_id', v_oc.pedido_id,
-    'ocorrencias_abertas', v_abertas,
-    'liberacao', v_liberacao,
-    'status_pedido', v_status,
-    'parcelas_liberadas', v_parcelas,
-    'saldo_retido_por', v_retido
-  );
-END;
-$$;
-revoke all on function public.ocorrencia_resolver(uuid, text, numeric, boolean, text, uuid) from public, anon, authenticated, service_role;
-
--- Chegou triagem: aplica os descontos combinados cujas pecas o Estoque acabou de aprovar.
-create or replace function public.ocorrencias_aplicar_acordos()
-returns trigger language plpgsql security definer set search_path = '' as $$
-declare
-  v_oc record;
-  v_pendentes numeric := public.reprovadas_pendentes(new.id);
-begin
-  for v_oc in select o.id, o.acordo from public.pedido_ocorrencias o
-               where o.pedido_id = new.id and o.acordo is not null and o.resolvida_em is null order by o.aberta_em loop
-    if v_pendentes <= (v_oc.acordo ->> 'pendentes')::numeric - (v_oc.acordo ->> 'pecas')::numeric then
-      perform public.ocorrencia_resolver(v_oc.id, v_oc.acordo ->> 'desfecho', (v_oc.acordo ->> 'valor')::numeric, null,
-                                         v_oc.acordo ->> 'resolucao', (v_oc.acordo ->> 'por')::uuid);
-    end if;
-  end loop;
-  return null;
-end;
-$$;
-revoke all on function public.ocorrencias_aplicar_acordos() from public, anon, authenticated;
-drop trigger if exists a4_ocorrencias_aplicar_acordos on public.pedidos;
-create trigger a4_ocorrencias_aplicar_acordos after update of triagem_resumo on public.pedidos
-  for each row when (new.triagem_resumo is distinct from old.triagem_resumo) execute function public.ocorrencias_aplicar_acordos();
 
 drop function if exists public.fechar_ocorrencia_fornecedor(uuid, text);
 CREATE OR REPLACE FUNCTION public.fechar_ocorrencia_fornecedor(p_ocorrencia_id uuid, p_resolucao text DEFAULT NULL::text, p_desfecho text DEFAULT NULL::text, p_valor_abatimento numeric DEFAULT NULL::numeric, p_ja_reprovadas boolean DEFAULT NULL::boolean)
@@ -335,10 +265,16 @@ CREATE OR REPLACE FUNCTION public.fechar_ocorrencia_fornecedor(p_ocorrencia_id u
 AS $function$
 DECLARE
   v_oc record;
+  v_abertas integer := 0;
+  v_liberacao text;
+  v_status text;
+  v_parcelas integer := 0;
+  v_retido text;
   v_abatimento numeric;
-  v_pendentes numeric;
-  v_pecas numeric;
+  v_ped record;
+  v_devolvidas numeric;
   v_nao_aprovadas boolean := false;
+  v_pecas numeric;
   v_uid uuid := auth.uid();
 BEGIN
   IF v_uid IS NULL THEN
@@ -389,18 +325,6 @@ BEGIN
     IF NOT coalesce(v_abatimento > 0 AND v_abatimento <= (SELECT p.valor_total FROM public.pedidos p WHERE p.id = v_oc.pedido_id), false) THEN
       RAISE EXCEPTION 'valor_invalido: informe quanto abater, maior que zero e até o valor da ordem.' USING ERRCODE = '22023';
     END IF;
-    -- Peca que o Estoque ainda reprova nao se paga, e o desconto por ela contaria duas vezes com o
-    -- encerramento. O acordo fica guardado e a ocorrencia aberta ate uma nova triagem aprovar.
-    v_pendentes := public.reprovadas_pendentes(v_oc.pedido_id);
-    v_pecas := coalesce(nullif(v_oc.quantidade_divergente, 0), v_pendentes);
-    IF v_pendentes > 0 AND v_pendentes >= v_pecas THEN
-      UPDATE public.pedido_ocorrencias o
-         SET acordo = jsonb_build_object('desfecho', p_desfecho, 'valor', v_abatimento, 'pecas', trim_scale(v_pecas), 'pendentes', v_pendentes,
-                                         'resolucao', nullif(btrim(p_resolucao), ''), 'por', v_uid, 'em', now())
-       WHERE o.id = v_oc.id;
-      RETURN jsonb_build_object('repetido', false, 'ocorrencia_id', v_oc.id, 'pedido_id', v_oc.pedido_id, 'parcelas_liberadas', 0,
-                                'ocorrencias_abertas', public.ocorrencias_abertas_do_pedido(v_oc.pedido_id), 'aguarda_aprovacao_de', trim_scale(v_pecas));
-    END IF;
   ELSIF p_valor_abatimento IS NOT NULL THEN
     RAISE EXCEPTION 'valor_sem_desconto: só desconto e conserto cobrado levam valor.' USING ERRCODE = '22023';
   ELSIF p_desfecho = 'devolucao' THEN
@@ -419,7 +343,92 @@ BEGIN
     END IF;
   END IF;
 
-  RETURN public.ocorrencia_resolver(v_oc.id, p_desfecho, v_abatimento, v_nao_aprovadas AND p_ja_reprovadas, p_resolucao, v_uid);
+  -- Aceitar peca reprovada nao aprova a peca: quem aprova e o Estoque, numa nova triagem.
+  IF p_desfecho IN ('abatimento', 'conserto_cobrado', 'aceito_sem_ajuste') THEN
+    -- O Estoki diz quantas da ocorrencia foram recusadas; se nesta ordem ele nunca disse, vale o que a triagem reprovou.
+    v_pecas := nullif(CASE WHEN EXISTS (SELECT 1 FROM public.pedido_ocorrencias o WHERE o.pedido_id = v_oc.pedido_id AND o.detalhes ? 'quantidade_recusada')
+      THEN coalesce(nullif(v_oc.detalhes ->> 'quantidade_recusada', '')::numeric, 0)
+      ELSE least(public.reprovadas_pendentes(v_oc.pedido_id), coalesce(nullif(v_oc.quantidade_divergente, 0), public.reprovadas_pendentes(v_oc.pedido_id))) END, 0);
+  END IF;
+
+  UPDATE public.pedido_ocorrencias
+     SET resolvida_em = now(),
+         resolucao_automatica = false,
+         espera_aprovacao = CASE WHEN v_pecas > 0 THEN jsonb_build_object('pecas', trim_scale(v_pecas),
+                                   'aprovadas_antes', public.aprovadas_em_repescagem(v_oc.pedido_id)) END,
+         desfecho = p_desfecho,
+         ja_reprovadas = CASE WHEN p_desfecho = 'devolucao' THEN v_nao_aprovadas AND p_ja_reprovadas END,
+         -- O valor digitado substitui o anterior. Reposicao e aceite mantem o desconto ate Compras tirar.
+         valor_abatimento = CASE WHEN p_desfecho IN ('abatimento', 'conserto_cobrado') THEN v_abatimento
+                                 WHEN p_desfecho = 'devolucao' THEN NULL ELSE valor_abatimento END,
+         resolvida_por = v_uid,
+         resolucao = coalesce(nullif(btrim(p_resolucao), ''), 'encerrada pelo comprador')
+   WHERE id = v_oc.id;
+
+  SELECT p.tenant_id, p.numero, p.encerrada_em IS NOT NULL encerrada, coalesce(p.devolvidas_descontadas, 0) no_encerramento INTO v_ped
+    FROM public.pedidos p WHERE p.id = v_oc.pedido_id;
+  v_devolvidas := public.pecas_devolvidas(v_oc.pedido_id);
+  -- Devolucao em ordem aberta entra na conta do encerramento. Em ordem ja encerrada, desconta as que
+  -- passam das que sairam la, pelo preco da ordem (o maior, se houver mais de um).
+  IF v_ped.encerrada AND p_desfecho = 'devolucao' THEN
+    UPDATE public.pedido_ocorrencias o
+       SET valor_abatimento = nullif(greatest(round(greatest(v_devolvidas - v_ped.no_encerramento, 0) * coalesce(
+             (SELECT max((l ->> 'preco')::numeric) FROM jsonb_array_elements(public.linhas_da_compra(v_oc.pedido_id)) l),
+             (public.dados_da_compra(v_oc.pedido_id) ->> 'valor_total')::numeric / public.quantidade_da_compra(v_oc.pedido_id)), 2)
+             - (SELECT coalesce(sum(x.valor_abatimento), 0) FROM public.pedido_ocorrencias x
+                 WHERE x.pedido_id = v_oc.pedido_id AND x.desfecho = 'devolucao' AND x.id <> v_oc.id), 0), 0)
+     WHERE o.id = v_oc.id;
+  END IF;
+  PERFORM public.compra_recalcular(v_oc.pedido_id);
+  UPDATE public.system_alerts a SET resolved_at = now()
+   WHERE a.resolved_at IS NULL AND a.metadata ->> 'ocorrencia_id' = v_oc.ocorrencia_id
+     AND a.alert_type IN ('ocorrencia_reaberta', 'ocorrencia_sem_divergencia', 'ocorrencia_sem_quantidade', 'ocorrencia_desconto_mantido');
+  -- Desconto que continua sem a peca que o justificava: Compras decide se tira.
+  IF v_oc.valor_abatimento > 0 AND p_desfecho IN ('reposicao', 'aceito_sem_ajuste') THEN
+    INSERT INTO public.system_alerts (tenant_id, alert_type, severity, title, description, message, source, metadata)
+    VALUES (v_ped.tenant_id, 'ocorrencia_desconto_mantido', 'HIGH', 'Confira o desconto já feito na OC ' || v_ped.numero,
+            'A ocorrência ' || v_oc.ocorrencia_id || ' foi resolvida de novo, e o desconto feito antes continua valendo. Se não for mais devido, tire o desconto na própria ocorrência.',
+            'ocorrencia resolvida de novo', 'supply', jsonb_build_object('pedido_id', v_oc.pedido_id, 'ocorrencia_id', v_oc.ocorrencia_id, 'valor_ja_descontado', v_oc.valor_abatimento));
+  END IF;
+  -- O encerramento ja foi avisado com mais pecas devolvidas do que o Estoque diz agora, e so ha um
+  -- encerramento por ordem: a diferenca e paga a parte, por uma pessoa.
+  IF v_ped.encerrada AND v_devolvidas < v_ped.no_encerramento THEN
+    INSERT INTO public.system_alerts (tenant_id, alert_type, severity, title, description, message, source, metadata)
+    VALUES (v_ped.tenant_id, 'compra_encerrada_descontou_a_mais', 'HIGH', 'A OC ' || v_ped.numero || ' foi encerrada descontando peças a mais',
+            'O encerramento tirou ' || trim_scale(v_ped.no_encerramento) || ' peças devolvidas, e agora são ' || trim_scale(v_devolvidas)
+              || '. A ordem não é refeita sozinha: se o fornecedor tiver razão, peça ao Financeiro um pagamento complementar pelas '
+              || trim_scale(v_ped.no_encerramento - v_devolvidas) || ' peças, com o motivo.',
+            'ocorrencia resolvida de novo', 'supply', jsonb_build_object('pedido_id', v_oc.pedido_id, 'ocorrencia_id', v_oc.ocorrencia_id, 'pecas', v_ped.no_encerramento - v_devolvidas));
+  END IF;
+
+  SELECT count(*) INTO v_abertas
+    FROM public.pedido_ocorrencias o
+   WHERE o.pedido_id = v_oc.pedido_id
+     AND o.resolvida_em IS NULL;
+
+  SELECT p.triagem_resumo ->> 'liberacao', p.status INTO v_liberacao, v_status
+    FROM public.pedidos p
+   WHERE p.id = v_oc.pedido_id;
+
+  -- Sem outra ocorrencia aberta e com a mercadoria aprovada (mesma conta da triagem), o saldo
+  -- do fabricado volta a sair. Encerrar a ocorrencia nao aprova peca reprovada.
+  v_retido := public.saldo_retido_por(v_oc.pedido_id);
+  v_parcelas := public.saldo_do_fabricado_atualizar(v_oc.pedido_id, true);
+
+  -- Devolucao em ordem ja encerrada leva o valor nem que zero: sem ele o Finance esperaria o encerramento.
+  PERFORM public.ocorrencia_publicar_resolvida(v_oc.id, v_ped.encerrada AND p_desfecho = 'devolucao');
+
+  RETURN jsonb_build_object(
+    'repetido', false,
+    'ocorrencia_id', v_oc.id,
+    'pedido_id', v_oc.pedido_id,
+    'ocorrencias_abertas', v_abertas,
+    'liberacao', v_liberacao,
+    'status_pedido', v_status,
+    'parcelas_liberadas', v_parcelas,
+    'saldo_retido_por', v_retido,
+    'aguarda_aprovacao_de', nullif(public.aceitas_sem_aprovacao(v_oc.pedido_id), 0)
+  );
 END;
 $function$;
 revoke all on function public.fechar_ocorrencia_fornecedor(uuid, text, text, numeric, boolean) from public, anon;
@@ -470,6 +479,7 @@ returns jsonb language sql stable security definer set search_path = '' as $$
            'quantidade_total', public.quantidade_da_compra(p.id), 'quantidade_aprovada', t.aprovada, 'triagens', t.avisos,
            'saldo_retido_por', public.saldo_retido_por(p.id), 'encerrada_em', p.encerrada_em,
            'encerramento_motivo', p.encerramento_motivo, 'quantidade_final', p.quantidade_final, 'valor_devido', p.valor_devido,
+           'aguarda_aprovacao_de', public.aceitas_sem_aprovacao(p.id),
            'ha_pecas_nao_aprovadas', coalesce(p.quantidade_base, t.aprovada) < public.quantidade_da_compra(p.id),
            'pode_encerrar', p.encerrada_em is null and p.status in ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial')
              and public.ocorrencias_abertas_do_pedido(p.id) = 0 and public.saldo_retido_por(p.id) is not null
@@ -486,6 +496,7 @@ returns jsonb language plpgsql security definer
 set search_path = '' set "request.jwt.claim.role" = 'service_role' as $$
 declare
   v_ped record;
+  v_oc record;
   v_compra jsonb;
   v_total numeric;
   v_itens jsonb;
@@ -543,6 +554,16 @@ begin
   -- Sem nenhuma peca aprovada nada e devido, nem o frete; com parte aprovada, o frete vai inteiro.
   v_devido := case when v_final = 0 then 0 else round(greatest(v_devido, 0), 2) end;
 
+  -- Peca aceita que o Estoque nunca aprovou nao e paga: o desconto dela cai, e o Finance e avisado.
+  for v_oc in select o.* from public.pedido_ocorrencias o
+               where o.pedido_id = p_pedido_id and o.valor_abatimento > 0 and o.espera_aprovacao is not null and o.desfecho in ('abatimento', 'conserto_cobrado')
+                 and public.aprovadas_em_repescagem(p_pedido_id) < (o.espera_aprovacao ->> 'aprovadas_antes')::numeric + (o.espera_aprovacao ->> 'pecas')::numeric loop
+    update public.pedido_ocorrencias o
+       set historico = o.historico || public.ocorrencia_resolucao_atual(o), valor_abatimento = null, resolvida_em = clock_timestamp()
+     where o.id = v_oc.id;
+    perform public.ocorrencia_publicar_resolvida(v_oc.id, true);
+  end loop;
+
   update public.pedidos
      set encerrada_em = now(), encerrada_por = auth.uid(), encerramento_motivo = p_motivo,
          quantidade_final = v_final, valor_devido = v_devido, valor_encerramento = v_devido, quantidade_base = v_base, devolvidas_descontadas = v_devolvidas
@@ -590,6 +611,10 @@ DECLARE
   v_situacao_prazo text;
   v_antiga record;
   v_aviso text;
+  v_estava_resolvida boolean := false;
+  -- Por que a quantidade foi a zero; so estes motivos resolvem a ocorrencia sozinhos.
+  v_zerada_por text := CASE p_dados ->> 'zerada_por' WHEN 'reposicao_aprovada' THEN 'Resolvida sozinha: o fornecedor repôs e o Estoque aprovou todas as peças.'
+    WHEN 'chegada' THEN 'Resolvida sozinha: chegou o que faltava.' WHEN 'recontagem' THEN 'Resolvida sozinha: o Estoque recontou e não faltava nada.' END;
 BEGIN
   IF p_origem IS DISTINCT FROM 'estoki' THEN
     RAISE EXCEPTION 'origem_invalida: ocorrencia.aberta so e aceito do Estoki (veio %).', p_origem
@@ -680,10 +705,10 @@ BEGIN
   RETURNING id INTO v_ocorrencia_id_supply;
 
   -- O Estoki manda a mesma ocorrencia de novo quando a quantidade muda: vale a mais recente.
-  -- Zero = nao falta mais nada; encerrar continua sendo decisao de Compras. Se ja estava resolvida,
-  -- qualquer mudanca reabre, inclusive zero: o Finance segura do mesmo jeito, e alguem tem de soltar.
+  -- Zero = nao falta mais nada; nulo = ninguem sabe ainda. Se ja estava resolvida, qualquer mudanca
+  -- reabre, inclusive zero: o Finance segura do mesmo jeito, e alguem tem de soltar.
   IF v_ocorrencia_id_supply IS NULL THEN
-    SELECT o.id, o.pedido_id, o.acordo IS NOT NULL AS com_acordo, o.resolvida_em IS NOT NULL AS resolvida, coalesce(p_ocorrido_em, now()) > coalesce(o.atualizada_em, o.aberta_em)
+    SELECT o.id, o.pedido_id, o.resolvida_em IS NOT NULL AS resolvida, coalesce(p_ocorrido_em, now()) > coalesce(o.atualizada_em, o.aberta_em)
              AND v_quantidade IS DISTINCT FROM o.quantidade_divergente AS mudou
       INTO v_antiga
       FROM public.pedido_ocorrencias o
@@ -691,38 +716,35 @@ BEGIN
     IF v_antiga.pedido_id IS DISTINCT FROM v_ped.id THEN
       RAISE EXCEPTION 'ocorrencia_de_outra_ordem: a ocorrencia % ja existe em outra ordem de compra.', v_ocorrencia_id USING ERRCODE = '22023';
     END IF;
+    v_estava_resolvida := v_antiga.resolvida;
     IF v_antiga.mudou THEN
       UPDATE public.pedido_ocorrencias o
          SET quantidade_divergente = v_quantidade, detalhes = coalesce(p_dados, o.detalhes), atualizada_em = coalesce(p_ocorrido_em, now()),
              historico = CASE WHEN v_antiga.resolvida THEN o.historico || public.ocorrencia_resolucao_atual(o) ELSE o.historico END,
-             acordo = NULL, resolvida_em = NULL, resolvida_por = NULL, resolucao = NULL, desfecho = NULL, ja_reprovadas = NULL
+             resolvida_em = NULL, resolvida_por = NULL, resolucao = NULL, desfecho = NULL, ja_reprovadas = NULL, espera_aprovacao = NULL, resolucao_automatica = false
        WHERE o.id = v_antiga.id;
       PERFORM public.saldo_do_fabricado_atualizar(v_ped.id, false);
-      v_aviso := CASE WHEN v_antiga.resolvida THEN 'ocorrencia_reaberta' WHEN v_antiga.com_acordo THEN 'ocorrencia_acordo_desfeito'
-                       WHEN v_quantidade = 0 THEN 'ocorrencia_sem_divergencia' WHEN v_quantidade IS NULL THEN 'ocorrencia_sem_quantidade' END;
+      v_aviso := CASE WHEN v_antiga.resolvida THEN 'ocorrencia_reaberta' WHEN v_quantidade = 0 AND v_zerada_por IS NULL THEN 'ocorrencia_sem_divergencia' WHEN v_quantidade IS NULL THEN 'ocorrencia_sem_quantidade' END;
     END IF;
     IF v_aviso IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.system_alerts a WHERE a.resolved_at IS NULL
          AND a.alert_type = v_aviso AND a.metadata ->> 'ocorrencia_id' = v_ocorrencia_id) THEN
       INSERT INTO public.system_alerts (tenant_id, alert_type, severity, title, description, message, source, metadata)
       VALUES (v_ped.tenant_id, v_aviso, CASE v_aviso WHEN 'ocorrencia_sem_divergencia' THEN 'MEDIUM' ELSE 'HIGH' END,
               CASE v_aviso WHEN 'ocorrencia_reaberta' THEN 'O Estoque reabriu uma ocorrência já encerrada'
-                           WHEN 'ocorrencia_acordo_desfeito' THEN 'O Estoque mudou uma ocorrência com desconto combinado'
                            WHEN 'ocorrencia_sem_quantidade' THEN 'Ocorrência sem quantidade: o saldo inteiro ficou retido'
                            ELSE 'Ocorrência sem divergência: confira e encerre' END,
               'Ocorrência ' || v_ocorrencia_id || ': o Estoque agora informa '
                 || CASE WHEN v_quantidade IS NULL THEN 'quantidade desconhecida' WHEN v_quantidade = 0 THEN 'que não falta mais nada' ELSE trim_scale(v_quantidade) || ' peças' END || '. '
                 || CASE v_aviso WHEN 'ocorrencia_reaberta' THEN 'Ela tinha sido encerrada; o que ainda não foi pago ficou retido. Resolva de novo com o fornecedor.'
-                                WHEN 'ocorrencia_acordo_desfeito' THEN 'O desconto combinado foi desfeito porque a quantidade mudou. Combine de novo com o fornecedor.'
-                                WHEN 'ocorrencia_sem_quantidade' THEN 'Peça a quantidade ao Estoque.'
-                                ELSE 'Encerre a ocorrência na ordem de compra.' END,
+                                WHEN 'ocorrencia_sem_quantidade' THEN 'Peça a quantidade ao Estoque.' ELSE 'Encerre a ocorrência na ordem de compra.' END,
               'ocorrencia.aberta reenviada', 'supply', jsonb_build_object('pedido_id', v_ped.id, 'ocorrencia_id', v_ocorrencia_id, 'quantidade', v_quantidade));
     END IF;
   END IF;
   -- Sem quantidade, o saldo inteiro fica retido (aqui e no Finance), e Compras precisa saber.
-  IF v_ocorrencia_id_supply IS NOT NULL AND coalesce(v_quantidade, 0) = 0 THEN
+  IF v_ocorrencia_id_supply IS NOT NULL AND coalesce(v_quantidade, 0) = 0 AND v_zerada_por IS NULL THEN
     INSERT INTO public.system_alerts (tenant_id, alert_type, severity, title, description, message, source, metadata)
     VALUES (v_ped.tenant_id, 'ocorrencia_sem_quantidade', 'HIGH', 'Ocorrência sem quantidade: o saldo inteiro ficou retido',
-            'O Estoque abriu a ocorrência ' || v_ocorrencia_id || ' sem dizer quantas peças. O saldo do fornecedor fica retido até ela ser resolvida. Peça a quantidade ao Estoque.',
+            'Ocorrência ' || v_ocorrencia_id || ': o Estoque ainda não disse quantas peças. O saldo do fornecedor fica retido até ela ser resolvida. Peça a quantidade ao Estoque.',
             'ocorrencia.aberta sem quantidade', 'supply', jsonb_build_object('pedido_id', v_ped.id, 'ocorrencia_id', v_ocorrencia_id));
   END IF;
 
@@ -732,6 +754,22 @@ BEGIN
      WHERE o.tenant_id = v_ped.tenant_id
        AND o.origem = p_origem
        AND o.ocorrencia_id = v_ocorrencia_id;
+  END IF;
+
+  -- O Estoki diz que nao falta mais nada e por que. Sem desconto combinado, ninguem precisa decidir.
+  -- A que ja tinha sido resolvida por uma pessoa so reabre: a decisao dela nao e trocada sozinha.
+  IF v_quantidade = 0 AND v_zerada_por IS NOT NULL AND NOT v_estava_resolvida THEN
+    UPDATE public.pedido_ocorrencias o
+       SET resolvida_em = greatest(clock_timestamp(), p_ocorrido_em + interval '1 millisecond'), desfecho = 'reposicao', resolucao = v_zerada_por, resolucao_automatica = true
+     WHERE o.id = v_ocorrencia_id_supply AND o.resolvida_em IS NULL AND coalesce(o.valor_abatimento, 0) = 0
+       AND coalesce(p_ocorrido_em, now()) >= coalesce(o.atualizada_em, o.aberta_em);
+    IF FOUND THEN
+      PERFORM public.saldo_do_fabricado_atualizar(v_ped.id, true);
+      PERFORM public.ocorrencia_publicar_resolvida(v_ocorrencia_id_supply, false);
+      UPDATE public.system_alerts a SET resolved_at = now()
+       WHERE a.resolved_at IS NULL AND a.metadata ->> 'ocorrencia_id' = v_ocorrencia_id
+         AND a.alert_type IN ('ocorrencia_reaberta', 'ocorrencia_sem_divergencia', 'ocorrencia_sem_quantidade');
+    END IF;
   END IF;
 
   SELECT count(*) INTO v_abertas

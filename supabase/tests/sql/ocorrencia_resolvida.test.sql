@@ -37,6 +37,9 @@ create function pg_temp.aviso(p_ped uuid) returns jsonb language sql as $$
 create function pg_temp.abrir(p_ped uuid, p_oc text, p_qtd numeric, p_quando timestamptz default now()) returns jsonb language sql as $$
   select public.registrar_ocorrencia_aberta(gen_random_uuid(), 'estoki', p_quando, jsonb_build_object('supply_pedido_compra_id', p_ped, 'champions_item_id', 'I1'),
     jsonb_build_object('ocorrencia_id', p_oc, 'motivo', 'avaria', 'quantidade_divergente', p_qtd)) $$;
+create function pg_temp.estoki(p_ped uuid, p_oc text, p_qtd numeric, p_mais jsonb, p_quando timestamptz) returns jsonb language sql as $$
+  select public.registrar_ocorrencia_aberta(gen_random_uuid(), 'estoki', p_quando, jsonb_build_object('supply_pedido_compra_id', p_ped),
+    jsonb_build_object('ocorrencia_id', p_oc, 'motivo', 'mancha', 'quantidade_divergente', p_qtd) || p_mais) $$;
 create function pg_temp.resolver(p_oc text, p_desfecho text, p_valor numeric default null, p_ja boolean default null) returns jsonb language plpgsql as $$
 declare r jsonb; v_id uuid := (select o.id from public.pedido_ocorrencias o where o.ocorrencia_id = p_oc);
 begin
@@ -81,22 +84,43 @@ begin
   perform pg_temp.igual('reposicao', (r ->> 'saldo_retido_por') || ' ' || pg_temp.saldo(v), 'peca_reprovada pendente 500.00');
   perform pg_temp.igual('sem valor no aviso', (select (o.dados ? 'valor_abatimento')::text from public.outbox o where o.chave_unica = 'ocorrencia:OC2:resolvida'), 'false');
 
-  -- Ficar com as 10 reprovadas, com desconto: o acordo espera o Estoque aprovar na nova triagem.
+  -- Ficar com as 10 reprovadas, com desconto: so se paga depois que o Estoque aprova na nova triagem.
   perform pg_temp.abrir(v, 'OC3', 10);
   r := pg_temp.resolver('OC3', 'abatimento', 50);
-  perform pg_temp.igual('acordo espera o Estoque', (r ->> 'aguarda_aprovacao_de') || ' ' || public.saldo_retido_por(v) || ' ' || pg_temp.saldo(v), '10 ocorrencia_aberta pendente 500.00');
-  perform pg_temp.igual('nada sai antes', (select count(*)::text from public.outbox o where o.chave_unica like 'ocorrencia:OC3:%'), '0');
+  perform pg_temp.igual('espera o Estoque', (r ->> 'aguarda_aprovacao_de') || ' ' || public.saldo_retido_por(v) || ' ' || pg_temp.saldo(v), '10 aguarda_estoque_aprovar pendente 450.00');
   perform pg_temp.triar(v, 'T2', 6, 10, 4, 'T1');
-  perform pg_temp.igual('aprovou so uma parte', public.saldo_retido_por(v), 'ocorrencia_aberta');
+  perform pg_temp.igual('aprovou so uma parte', public.saldo_retido_por(v), 'aguarda_estoque_aprovar');
   perform pg_temp.triar(v, 'T3', 4, 4, 0, 'T2');
-  perform pg_temp.igual('aprovou todas: desconta e solta', pg_temp.saldo(v) || ' ' || (select concat_ws(' ', o.dados ->> 'desfecho', o.dados ->> 'valor_abatimento') from public.outbox o where o.chave_unica = 'ocorrencia:OC3:resolvida')
-    || ' ' || (select (resolvida_por = v_uid and acordo is null)::text from public.pedido_ocorrencias where ocorrencia_id = 'OC3'), 'aprovado 450.00 abatimento 50 true');
-  -- O Estoki muda a quantidade com o acordo pendente: desfaz e avisa. Compras tambem pode mudar de ideia.
+  perform pg_temp.igual('aprovou todas: paga 950', pg_temp.saldo(v) || ' ' || public.aceitas_sem_aprovacao(v), 'aprovado 450.00 0');
+  -- Encerrada sem essa aprovacao: as pecas nao sao pagas e o desconto delas cai, com aviso ao Finance.
   v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 90, 100, 10); perform pg_temp.abrir(v, 'OC19', 10); perform pg_temp.resolver('OC19', 'abatimento', 50);
-  perform pg_temp.abrir(v, 'OC19', 7, now() + interval '1 hour');
-  perform pg_temp.igual('acordo desfeito', (select (acordo is null)::text from public.pedido_ocorrencias where ocorrencia_id = 'OC19') || ' ' || (select count(*) from public.system_alerts where alert_type = 'ocorrencia_acordo_desfeito'), 'true 1');
-  perform pg_temp.resolver('OC19', 'abatimento', 30); perform pg_temp.resolver('OC19', 'devolucao', null, true);
-  perform pg_temp.igual('trocou o acordo por devolucao', (select concat_ws(' ', desfecho, acordo is null, valor_abatimento is null) from public.pedido_ocorrencias where ocorrencia_id = 'OC19') || ' ' || (pg_temp.encerrar(v) ->> 'valor_devido'), 'devolucao t t 900.00');
+  perform pg_temp.igual('encerrada sem aprovar', (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.saldo(v), '900.00 aprovado 400.00');
+  perform pg_temp.igual('desconto cai no aviso', (select o.dados ->> 'valor_abatimento' from public.outbox o where o.chave_unica = 'ocorrencia:OC19:resolvida:r2'), '0');
+  -- Aceitar sem desconto tambem nao aprova nada; e lote todo reprovado chega so pela ocorrencia.
+  v := pg_temp.ordem(50); perform pg_temp.estoki(v, 'OC20', 40, '{"quantidade_recusada":40}', now());
+  perform pg_temp.triar(v, 'T1', 60, 60, 0);
+  r := pg_temp.resolver('OC20', 'aceito_sem_ajuste');
+  perform pg_temp.igual('aceite nao aprova', (r ->> 'aguarda_aprovacao_de') || ' ' || public.saldo_retido_por(v), '40 aguarda_estoque_aprovar');
+
+  -- Reposicao aprovada: o Estoki manda zero com o motivo, e a ocorrencia se resolve sozinha.
+  v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 90, 100, 10); perform pg_temp.estoki(v, 'OC21', 10, '{"quantidade_recusada":10}', now() - interval '2 hours');
+  perform pg_temp.triar(v, 'T2', 10, 10, 0, 'T1');
+  perform pg_temp.igual('aprovada, mas a ocorrencia segura', public.saldo_retido_por(v), 'ocorrencia_aberta');
+  r := pg_temp.estoki(v, 'OC21', 0, '{"zerada_por":"reposicao_aprovada"}', now() - interval '1 hour');
+  perform pg_temp.igual('resolveu sozinha', concat_ws(' ', r ->> 'aberta', pg_temp.saldo(v), (select concat_ws(' ', o.desfecho, o.resolucao_automatica, o.resolvida_por is null) from public.pedido_ocorrencias o where o.ocorrencia_id = 'OC21'),
+    (select concat_ws(' ', o.dados ->> 'desfecho', o.dados ? 'valor_abatimento', (o.dados ->> 'resolvida_em')::timestamptz > now() - interval '1 hour') from public.outbox o where o.chave_unica = 'ocorrencia:OC21:resolvida')),
+    'false aprovado 500.00 reposicao t t reposicao f t');
+  perform pg_temp.igual('sem alerta sobrando', (select count(*)::text from public.system_alerts where metadata ->> 'ocorrencia_id' = 'OC21' and resolved_at is null), '0');
+  -- Zero sem motivo, com desconto registrado, ou depois de uma pessoa resolver: nao resolve sozinha.
+  v := pg_temp.ordem(50); perform pg_temp.estoki(v, 'OC22', 10, '{}', now() - interval '3 hours');
+  r := pg_temp.estoki(v, 'OC22', 0, '{}', now() - interval '2 hours'); perform pg_temp.igual('zero sem motivo', r ->> 'aberta', 'true');
+  r := pg_temp.estoki(v, 'OC22', 0, '{"zerada_por":"chegada"}', now() - interval '1 hour'); perform pg_temp.igual('zero de novo, agora com motivo', r ->> 'aberta', 'false');
+  perform pg_temp.estoki(v, 'OC23', 5, '{}', now() - interval '3 hours'); perform pg_temp.resolver('OC23', 'abatimento', 20);
+  perform pg_temp.estoki(v, 'OC23', 6, '{}', now() + interval '1 hour');
+  r := pg_temp.estoki(v, 'OC23', 0, '{"zerada_por":"recontagem"}', now() + interval '2 hours'); perform pg_temp.igual('com desconto', r ->> 'aberta', 'true');
+  perform pg_temp.resolver('OC23', 'aceito_sem_ajuste');
+  r := pg_temp.estoki(v, 'OC23', 1, '{}', now() + interval '3 hours'); perform pg_temp.resolver('OC23', 'aceito_sem_ajuste');
+  r := pg_temp.estoki(v, 'OC23', 0, '{"zerada_por":"recontagem"}', now() + interval '4 hours'); perform pg_temp.igual('ja resolvida por pessoa', r ->> 'aberta', 'true');
   -- Aprovadas 90, 10 faltaram, desconto por defeito em pecas aprovadas: 900 - 50 - 500 pagos = 350.
   v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 90, 90, 0);
   perform pg_temp.abrir(v, 'OC3B', 1); perform pg_temp.resolver('OC3B', 'conserto_cobrado', 50);
@@ -122,7 +146,7 @@ begin
   -- O Estoki corrige para 15 depois do encerramento: reabre, retem, avisa, e so as 5 novas descontam.
   r := pg_temp.abrir(v, 'OC7', 15, now() + interval '1 hour');
   perform pg_temp.igual('reabriu', (r ->> 'aberta') || ' ' || public.saldo_retido_por(v) || ' ' || (select parcela_retida_em is not null from public.pagamentos where pedido_id = v and gatilho = 'triagem_aprovada')
-    || ' ' || (select count(*) from public.system_alerts where alert_type = 'ocorrencia_reaberta'), 'true ocorrencia_aberta true 1');
+    || ' ' || (select count(*) from public.system_alerts where alert_type = 'ocorrencia_reaberta' and metadata ->> 'ocorrencia_id' = 'OC7'), 'true ocorrencia_aberta true 1');
   perform pg_temp.igual('historico', (select historico #>> '{0,desfecho}' || ' ' || (historico #>> '{0,quantidade}')::numeric::int from public.pedido_ocorrencias where ocorrencia_id = 'OC7'), 'devolucao 10');
   perform pg_temp.resolver('OC7', 'devolucao', null, false);
   perform pg_temp.igual('so as 5 novas', pg_temp.saldo(v) || ' ' || (select o.dados ->> 'valor_abatimento' from public.outbox o where o.chave_unica = 'ocorrencia:OC7:resolvida:r2')
@@ -132,7 +156,7 @@ begin
   perform pg_temp.igual('corrigida para 12', pg_temp.saldo(v) || ' ' || (select o.dados ->> 'valor_abatimento' from public.outbox o where o.chave_unica = 'ocorrencia:OC7:resolvida:r3'), 'aprovado 380.00 20.00');
   perform pg_temp.abrir(v, 'OC7', 8, now() + interval '3 hours'); perform pg_temp.resolver('OC7', 'devolucao');
   perform pg_temp.igual('corrigida para 8', pg_temp.saldo(v) || ' ' || (select o.dados ->> 'valor_abatimento' from public.outbox o where o.chave_unica = 'ocorrencia:OC7:resolvida:r4')
-    || ' ' || (select count(*) from public.system_alerts where alert_type = 'ocorrencia_desconto_mantido'), 'aprovado 400.00 0 1');
+    || ' ' || (select count(*) || ' ' || max(metadata ->> 'pecas')::numeric::int from public.system_alerts where alert_type = 'compra_encerrada_descontou_a_mais'), 'aprovado 400.00 0 1 2');
 
   -- As reprovadas devolvidas nao descontam duas vezes; corrigidas para 12, so as 2 aprovadas descontam.
   v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 90, 100, 10); perform pg_temp.abrir(v, 'OC8', 10);
@@ -205,6 +229,19 @@ begin
   v := pg_temp.ordem(50, false); perform pg_temp.encerrar(v); perform pg_temp.abrir(v, 'OC11', 2); perform pg_temp.resolver('OC11', 'devolucao', null, false);
   perform pg_temp.igual('devolucao com valor zero', (select trim_scale((o.dados ->> 'valor_abatimento')::numeric)::text from public.outbox o where o.chave_unica = 'ocorrencia:OC11:resolvida'), '0');
 
+  -- Juro pago nao e mercadoria: resolver sem desconto nao mexe na parcela.
+  v := pg_temp.ordem(50); update public.pagamentos set valor_pago = 510 where pedido_id = v and gatilho = 'entrada';
+  perform pg_temp.triar(v, 'T1', 100, 100, 0); perform pg_temp.abrir(v, 'OC24', 5); perform pg_temp.resolver('OC24', 'reposicao');
+  perform pg_temp.igual('juro nao vira desconto', pg_temp.saldo(v), 'aprovado 500.00');
+  -- Desconto tirado depois de o saldo estar agendado: ninguem muda a parcela, mas alguem fica sabendo.
+  v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 100, 100, 0); perform pg_temp.abrir(v, 'OC25', 5); perform pg_temp.resolver('OC25', 'abatimento', 100);
+  update public.pagamentos set status = 'agendado' where pedido_id = v and gatilho = 'triagem_aprovada';
+  perform pg_temp.tirar('OC25');
+  perform pg_temp.igual('falta pagar', pg_temp.saldo(v) || ' ' || (select metadata ->> 'valor' from public.system_alerts where alert_type = 'compra_falta_pagar' and metadata ->> 'pedido_id' = v::text and resolved_at is null), 'agendado 400.00 100.00');
+  -- Ocorrencia mista: 15 pecas, 10 ainda reprovadas. Espera o Estoque aprovar as 10.
+  v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 90, 100, 10); perform pg_temp.abrir(v, 'OC26', 15);
+  perform pg_temp.igual('mista espera as reprovadas', pg_temp.resolver('OC26', 'abatimento', 150) ->> 'aguarda_aprovacao_de', '10');
+
   -- A mesma ocorrencia de novo: vale a mais recente; zero avisa Compras, sem encerrar.
   v := pg_temp.ordem(50); perform pg_temp.abrir(v, 'OC6', 10, now());
   perform pg_temp.abrir(v, 'OC6', 4, now() + interval '2 hours');
@@ -214,8 +251,7 @@ begin
   perform pg_temp.igual('zero avisa uma vez e nao encerra', (select count(*) || ' ' || public.ocorrencias_abertas_do_pedido(v) from public.system_alerts where alert_type = 'ocorrencia_sem_divergencia'), '1 1');
 
   if has_function_privilege('authenticated', 'public.compra_recalcular(uuid)', 'execute') or has_function_privilege('service_role', 'public.compra_recalcular(uuid)', 'execute')
-     or has_function_privilege('authenticated', 'public.ocorrencia_publicar_resolvida(uuid,boolean)', 'execute')
-     or has_function_privilege('authenticated', 'public.ocorrencia_resolver(uuid,text,numeric,boolean,text,uuid)', 'execute') or has_function_privilege('service_role', 'public.ocorrencia_resolver(uuid,text,numeric,boolean,text,uuid)', 'execute') or has_function_privilege('anon', 'public.tirar_desconto_da_ocorrencia(uuid,text)', 'execute')
+     or has_function_privilege('authenticated', 'public.ocorrencia_publicar_resolvida(uuid,boolean)', 'execute') or has_function_privilege('anon', 'public.tirar_desconto_da_ocorrencia(uuid,text)', 'execute')
      or has_function_privilege('anon', 'public.fechar_ocorrencia_fornecedor(uuid,text,text,numeric,boolean)', 'execute')
      or to_regprocedure('public.fechar_ocorrencia_fornecedor(uuid,text)') is not null then raise exception 'permissao sobrando'; end if;
   raise notice 'ocorrencia_resolvida: todas as assercoes passaram';

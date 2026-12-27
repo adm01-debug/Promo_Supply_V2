@@ -1,6 +1,4 @@
 -- Volta da 20270111190000: repoe os corpos anteriores. As colunas novas ficam, com o que foi registrado.
-drop trigger if exists a4_ocorrencias_aplicar_acordos on public.pedidos;
-drop function if exists public.ocorrencias_aplicar_acordos();
 drop function if exists public.fechar_ocorrencia_fornecedor(uuid, text, text, numeric, boolean);
 CREATE OR REPLACE FUNCTION public.fechar_ocorrencia_fornecedor(p_ocorrencia_id uuid, p_resolucao text DEFAULT NULL::text)
  RETURNS jsonb
@@ -416,10 +414,11 @@ END;
 $function$;
 
 drop function if exists public.tirar_desconto_da_ocorrencia(uuid, text);
-drop function if exists public.ocorrencia_resolver(uuid, text, numeric, boolean, text, uuid);
 drop function if exists public.ocorrencia_publicar_resolvida(uuid, boolean);
 drop function if exists public.ocorrencia_resolucao_atual(public.pedido_ocorrencias);
 drop function if exists public.compra_recalcular(uuid);
 drop function if exists public.pecas_devolvidas(uuid);
+drop function if exists public.aceitas_sem_aprovacao(uuid);
+drop function if exists public.aprovadas_em_repescagem(uuid);
 drop function if exists public.reprovadas_pendentes(uuid);
 drop function if exists public.linhas_da_compra(uuid);
