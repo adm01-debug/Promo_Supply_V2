@@ -34,6 +34,8 @@ import { EnhancedSearch } from "@/components/ui/enhanced-search";
 import { KanbanSkeleton } from "@/components/ui/contextual-skeletons";
 import { useAuth } from "@/features/auth";
 import { useSolicitacoes } from "@/features/solicitacoes";
+import { ehPedidoProprio } from "@/features/aprovacoes/pedidoProprio";
+import { toast } from "@/lib/feedbackToast";
 import { useFluxosAprovacao } from "@/features/solicitacoes/hooks/useFluxosAprovacao";
 import { useEmpresaFilter } from "@/features/empresas/hooks/useEmpresaFilter";
 import { EnhancedBulkActionsBar } from "@/components/compras/EnhancedBulkActionsBar";
@@ -208,6 +210,16 @@ const Solicitacoes = () => {
     [solicitacoes],
   );
 
+  // Pedidos do proprio usuario que ainda esperam decisao: so levam o aviso.
+  const idsAguardandoOutro = useMemo(
+    () => new Set(
+      solicitacoes
+        .filter((s) => (s.status === 'pendente' || s.status === 'em_cotacao') && ehPedidoProprio(s.solicitante_id, user?.id))
+        .map((s) => s.id),
+    ),
+    [solicitacoes, user?.id],
+  );
+
   useRealtimeSubscription({
     tables: ['solicitacoes'],
     queryKeysToInvalidate: [['solicitacoes']],
@@ -341,7 +353,7 @@ const Solicitacoes = () => {
 
   const handleStatusChange = useCallback(async (id: string, newLegacyStatus: string) => {
     const dbStatus = mapLegacyStatusToDb(newLegacyStatus);
-    await updateStatus(id, dbStatus);
+    return updateStatus(id, dbStatus);
   }, [updateStatus]);
 
   const handleSelectChange = useCallback((id: string, selected: boolean) => {
@@ -361,6 +373,17 @@ const Solicitacoes = () => {
     setSelectedIds(new Set());
   }, []);
 
+  /** Aprovar e rejeitar em lote deixam de fora o que o proprio usuario criou. */
+  const executarStatusEmLote = useCallback(async (ids: string[], status: Parameters<typeof bulkUpdateStatus>[1]) => {
+    if (status !== 'aprovada' && status !== 'rejeitada') return bulkUpdateStatus(ids, status);
+    const alheias = ids.filter((id) => !ehPedidoProprio(solicitantePorId.get(id), user?.id));
+    const proprias = ids.length - alheias.length;
+    if (proprias > 0) {
+      toast.warning(`${proprias} solicitação(ões) criada(s) por você ficaram de fora: outro administrador ou coordenador precisa decidir.`);
+    }
+    return alheias.length > 0 && (await bulkUpdateStatus(alheias, status)) && alheias;
+  }, [bulkUpdateStatus, solicitantePorId, user?.id]);
+
   const handleBulkExecute = useCallback(async (action: BulkAction, itemIds: string[], options?: Record<string, unknown>) => {
     if (action.id === 'delete') {
       return await bulkDelete(itemIds);
@@ -368,14 +391,14 @@ const Solicitacoes = () => {
     const targetStatusOption = options?.['targetStatus'] as string | undefined;
     if (action.id === 'change-status' && targetStatusOption) {
       const dbStatus = mapLegacyStatusToDb(targetStatusOption);
-      return await bulkUpdateStatus(itemIds, dbStatus);
+      return await executarStatusEmLote(itemIds, dbStatus);
     }
     if (action.targetStatus) {
       const dbStatus = mapLegacyStatusToDb(action.targetStatus);
-      return await bulkUpdateStatus(itemIds, dbStatus);
+      return await executarStatusEmLote(itemIds, dbStatus);
     }
     return false;
-  }, [bulkDelete, bulkUpdateStatus]);
+  }, [bulkDelete, executarStatusEmLote]);
 
   const bulkSelectedItems = useMemo((): BulkItem[] => {
     return filteredSolicitacoes
@@ -627,6 +650,7 @@ const Solicitacoes = () => {
                 <SolicitacaoKanban 
                   solicitacoes={filteredSolicitacoes} 
                   onStatusChange={handleStatusChange} 
+                  idsAguardandoOutro={idsAguardandoOutro}
                   selectable
                   selectedIds={selectedIds}
                   onSelectChange={handleSelectChange}
@@ -680,8 +704,9 @@ const Solicitacoes = () => {
                         selectable
                         selected={selectedIds.has(s.id)}
                         onSelectChange={(selected) => handleSelectChange(s.id, selected)}
-                        onApprove={() => { void updateStatus(s.id, 'aprovada'); }}
-                        onReject={() => { void updateStatus(s.id, 'rejeitada'); }}
+                        onApprove={ehPedidoProprio(solicitantePorId.get(s.id), user?.id) ? undefined : () => { void updateStatus(s.id, 'aprovada'); }}
+                        onReject={ehPedidoProprio(solicitantePorId.get(s.id), user?.id) ? undefined : () => { void updateStatus(s.id, 'rejeitada'); }}
+                        aguardaOutroAprovador={idsAguardandoOutro.has(s.id)}
                         fluxo={fluxosAprovacao[s.id] ?? null}
                         fluxoLoading={fluxosLoading}
                         fluxoErro={fluxosErro}

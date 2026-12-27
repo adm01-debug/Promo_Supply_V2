@@ -34,7 +34,8 @@ const CatalogoXbz = () => {
   const permissions = status?.permissions;
   const showPrices = permissions?.WebExibePreco !== false;
   const canWrite = permissions?.WebCarrinhoInserir !== false;
-  const canGenerateOrders = Boolean(permissions?.WebPedidoEnviar);
+  // A edge só aceita gerar pedido e portador de admin/coordenador (ORDER_ROLES).
+  const canGenerateOrders = Boolean(permissions?.WebPedidoEnviar) && hasRole(['admin', 'coordinator']);
   const canAudit = hasRole(['admin', 'coordinator']);
 
 
