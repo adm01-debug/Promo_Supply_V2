@@ -53,6 +53,36 @@ $$;
 revoke all on function public.saldo_retido_por(uuid) from public, anon, authenticated;
 grant execute on function public.saldo_retido_por(uuid) to service_role;
 
+-- Pecas reprovadas que ainda nao foram repostas nem aceitas numa repescagem.
+create or replace function public.reprovadas_pendentes(p_pedido_id uuid)
+returns numeric language sql stable security definer set search_path = '' as $$
+  with triagens as (
+    select distinct on (coalesce(nullif(e.dados ->> 'estoki_triagem_id', ''), 'sem_id'))
+           nullif(e.dados ->> 'triagem_origem_id', '') origem,
+           coalesce(nullif(btrim(e.dados ->> 'quantidade_recebida'), '')::numeric, 0) recebida,
+           coalesce(nullif(btrim(e.dados ->> 'quantidade_reprovada'), '')::numeric, 0) reprovada
+      from public.evento_inbox e
+     where e.tipo = 'triagem.ok' and lower(e.ids ->> 'supply_pedido_compra_id') = p_pedido_id::text
+     order by coalesce(nullif(e.dados ->> 'estoki_triagem_id', ''), 'sem_id'),
+              coalesce(e.ocorrido_em, e.recebido_em) desc, e.recebido_em desc
+  )
+  select greatest(coalesce(sum(reprovada), 0) - coalesce(sum(recebida) filter (where origem is not null), 0), 0) from triagens;
+$$;
+revoke all on function public.reprovadas_pendentes(uuid) from public, anon, authenticated;
+
+-- Linhas da compra com o preco que de fato se paga: desconto dado no total da ordem se reparte
+-- pelas pecas, para preco vezes quantidade nunca passar do total (o Finance recusa).
+create or replace function public.linhas_da_compra(p_pedido_id uuid)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  with compra as (select public.dados_da_compra(p_pedido_id) d),
+  linhas as (select n, (l ->> 'quantidade')::numeric q, (l ->> 'preco')::numeric preco, (d ->> 'valor_total')::numeric total
+               from compra, jsonb_array_elements(d -> 'linhas') with ordinality x(l, n)),
+  soma as (select sum(q * preco) valor from linhas)
+  select jsonb_agg(jsonb_build_object('quantidade', q, 'preco', case when soma.valor > total then trunc(preco * total / soma.valor, 4) else preco end) order by n)
+    from linhas, soma;
+$$;
+revoke all on function public.linhas_da_compra(uuid) from public, anon, authenticated;
+
 -- Tira o desconto combinado das parcelas ainda nao pagas, da ultima para a primeira. O que nao
 -- couber ja foi pago: vira aviso para recuperar com o fornecedor. Interna.
 create or replace function public.saldo_abater(p_pedido_id uuid, p_valor numeric)
@@ -102,6 +132,7 @@ DECLARE
   v_parcelas integer := 0;
   v_retido text;
   v_abatimento numeric;
+  v_encerrada boolean;
   v_uid uuid := auth.uid();
 BEGIN
   IF v_uid IS NULL THEN
@@ -148,6 +179,12 @@ BEGIN
     IF NOT (public.has_role(v_uid, 'admin') OR public.has_role(v_uid, 'buyer') OR public.has_role(v_uid, 'coordinator')) THEN
       RAISE EXCEPTION 'sem_permissao: só Compras combina desconto com o fornecedor.' USING ERRCODE = '42501';
     END IF;
+    -- Peca reprovada nao se paga: desconto por ela, somado ao encerramento da ordem, descontaria
+    -- duas vezes. Se vamos ficar com a peca, o Estoque aprova na repescagem e depois se desconta.
+    IF public.reprovadas_pendentes(v_oc.pedido_id) >= coalesce(nullif(v_oc.quantidade_divergente, 0), 1) THEN
+      RAISE EXCEPTION 'peca_ainda_reprovada: o Estoque ainda não aprovou estas peças. Para ficar com elas, peça a aprovação ao Estoque e depois combine o desconto; senão, escolha devolução ou reposição.'
+        USING ERRCODE = '22023';
+    END IF;
     v_abatimento := round(p_valor_abatimento, 2);
     -- `NaN` e maior que qualquer numero: o teto o recusa.
     IF NOT coalesce(v_abatimento > 0 AND v_abatimento <= (SELECT p.valor_total FROM public.pedidos p WHERE p.id = v_oc.pedido_id), false) THEN
@@ -162,10 +199,10 @@ BEGIN
     -- Ordem ainda aberta: a devolucao entra na conta do encerramento. Ja encerrada: desconta agora,
     -- pelo preco da ordem (o maior, se houver mais de um), menos o que esta ocorrencia ja descontou.
     SELECT nullif(greatest(least(round(v_oc.quantidade_divergente * coalesce(
-             (SELECT max((l ->> 'preco')::numeric) FROM jsonb_array_elements(public.dados_da_compra(p.id) -> 'linhas') l),
+             (SELECT max((l ->> 'preco')::numeric) FROM jsonb_array_elements(public.linhas_da_compra(p.id)) l),
              (public.dados_da_compra(p.id) ->> 'valor_total')::numeric / public.quantidade_da_compra(p.id)), 2)
-             - coalesce(v_oc.valor_abatimento, 0), p.valor_devido), 0), 0)
-      INTO v_abatimento FROM public.pedidos p WHERE p.id = v_oc.pedido_id AND p.encerrada_em IS NOT NULL;
+             - coalesce(v_oc.valor_abatimento, 0), p.valor_devido), 0), 0), true
+      INTO v_abatimento, v_encerrada FROM public.pedidos p WHERE p.id = v_oc.pedido_id AND p.encerrada_em IS NOT NULL;
   END IF;
 
   UPDATE public.pedido_ocorrencias
@@ -199,7 +236,8 @@ BEGIN
     p_ids => jsonb_strip_nulls(jsonb_build_object('supply_pedido_compra_id', v_oc.pedido_id::text, 'champions_item_id', v_oc.champions_item_id,
       'champions_pedido_id', v_oc.champions_pedido_id, 'singu_fornecedor_id', v_oc.singu_fornecedor_id)),
     p_dados => jsonb_strip_nulls(jsonb_build_object('ocorrencia_id', v_oc.ocorrencia_id, 'resolvida_em', now(),
-      'desfecho', p_desfecho, 'valor_abatimento', v_abatimento)));
+      -- Devolucao em ordem ja encerrada sempre leva valor, nem que zero: sem ele o Finance esperaria o encerramento.
+      'desfecho', p_desfecho, 'valor_abatimento', CASE WHEN v_encerrada THEN coalesce(v_abatimento, 0) ELSE v_abatimento END)));
 
   RETURN jsonb_build_object(
     'repetido', false,
@@ -244,7 +282,7 @@ begin
   end if;
   -- Devolvida que ja estava entre as reprovadas nao desconta duas vezes.
   select greatest(least(t.aprovada, v_ped.total - public.pecas_devolvidas(p_pedido_id)), 0) into v_final from public.triagem_somada(p_pedido_id) t;
-  v_compra := public.dados_da_compra(p_pedido_id);
+  v_compra := public.dados_da_compra(p_pedido_id) || jsonb_build_object('linhas', public.linhas_da_compra(p_pedido_id));
   v_total := coalesce((v_compra ->> 'valor_total')::numeric, 0);
 
   -- Total da ordem menos o preco das pecas que faltaram; sem preco nenhum, o medio. Igual ao Finance.
