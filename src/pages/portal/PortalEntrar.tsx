@@ -72,7 +72,8 @@ const PortalEntrar = () => {
     return (
       <Moldura titulo="Você já tem senha">
         <p className="text-sm">
-          O acesso foi liberado. Entre com <strong>{jaTemSenha}</strong> e a senha que você já usa.
+          O acesso foi liberado. Entre com <strong>{jaTemSenha}</strong> e a senha que você já usa. Se ainda
+          não criou uma, use “Esqueci minha senha” na tela de login.
         </p>
         <Button className="w-full" onClick={user?.role === "supplier" ? () => navigate("/portal") : irParaLogin}>
           Continuar
