@@ -61,7 +61,7 @@ const executar = async (destino: string) => {
   fireEvent.click(screen.getByRole('button', { name: /confirmar/i }));
   await waitFor(() =>
     expect(h.toast.success.mock.calls.length + h.toast.error.mock.calls.length
-      + h.toast.warning.mock.calls.length).toBeGreaterThan(0));
+      + h.toast.warning.mock.calls.length + h.toast.info.mock.calls.length).toBeGreaterThan(0));
   await act(async () => {});
 };
 
@@ -98,6 +98,24 @@ describe('acao em massa: o aviso conta o que mudou', () => {
 
     expect(textos(h.toast.success)).toEqual(['2 solicitações atualizado(s) com sucesso!']);
     expect(h.toast.warning).not.toHaveBeenCalled();
+  });
+
+  it('quem ja esta aprovada nao e decidida de novo nem entra na conta', async () => {
+    h.linhas = linhas('aprovada', 'pendente', 'pendente');
+    h.decidir.mockResolvedValue(decidida);
+    await executar('aprovada');
+
+    expect(h.decidir.mock.calls.map((c) => c[0].solicitacaoId)).toEqual(['s2', 's3']);
+    expect(textos(h.toast.success)).toEqual(['2 solicitações atualizado(s) com sucesso!']);
+  });
+
+  it('selecao toda ja no destino: nada e gravado nem comemorado', async () => {
+    h.linhas = linhas('aprovada');
+    await executar('aprovada');
+
+    expect(h.decidir).not.toHaveBeenCalled();
+    expect(h.toast.success).not.toHaveBeenCalled();
+    expect(textos(h.toast.info)).toEqual(['Os itens selecionados já estão neste status.']);
   });
 
   it('nada aprovado: so o erro', async () => {
