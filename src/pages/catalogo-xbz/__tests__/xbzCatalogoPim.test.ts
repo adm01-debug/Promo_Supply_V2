@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// Estes casos valem para a compra ligada; a pausa tem teste próprio.
+vi.mock('../pausaCompraXbz', () => ({ COMPRA_XBZ_PAUSADA: null }));
 
 import { lerCatalogoXbzNoPim, mapearProdutoPim, XBZ_PIM_LIMITE, XBZ_SUPPLIER_CODE, type XbzPimRow } from '../xbzCatalogoPim';
 
@@ -36,6 +39,7 @@ describe('mapearProdutoPim (etapa 166)', () => {
       disponivel: 'Estoque confiável',
       imagem: 'https://pim.example/img/09182.png',
       podeComprar: true,
+      semCompraPor: null,
     });
   });
 

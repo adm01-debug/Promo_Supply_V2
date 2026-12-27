@@ -13,6 +13,7 @@ import { useEmpresaFilter } from '@/features/empresas/hooks/useEmpresaFilter';
 import { chamarRpcComEmpresas, type RespostaRpc } from '@/lib/rpcEmpresaFilter';
 import { decidirSolicitacao, type DecisaoSolicitacao } from '@/features/aprovacoes/decidirSolicitacao';
 import { separarLotePorTransicao } from '@/lib/solicitacoesHelpers';
+import { TRANSICOES_SOLICITACAO_BANCO } from '@/lib/statusTransitionsBanco';
 
 const SEM_PERMISSAO = 'sem permissão para alterar esta(s) solicitação(ões)';
 
@@ -121,16 +122,6 @@ export interface SolicitacaoFilters {
    */
   triagem?: string;
 }
-
-const VALID_SOLICITACAO_TRANSITIONS: Record<string, string[]> = {
-  pendente: ['em_cotacao', 'aprovada', 'rejeitada', 'cancelada'],
-  em_cotacao: ['aprovada', 'rejeitada', 'cancelada'],
-  aprovada: ['em_andamento', 'cancelada'],
-  em_andamento: ['concluida', 'cancelada'],
-  rejeitada: ['pendente'],
-  concluida: [],
-  cancelada: [],
-};
 
 const MOTIVO_DEPENDENTES_SOLICITACAO =
   'Solicitação com cotação ou histórico de aprovação não pode ser excluída: use o status Cancelada para encerrar sem perder o histórico.';
@@ -395,7 +386,7 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
   const updateStatus = useCallback(async (id: string, newStatus: Solicitacao['status']) => {
     const sol = solicitacoes.find(s => s.id === id);
     if (sol) {
-      const allowed = VALID_SOLICITACAO_TRANSITIONS[sol.status];
+      const allowed = TRANSICOES_SOLICITACAO_BANCO[sol.status];
       if (allowed && !allowed.includes(newStatus)) {
         toast.error(`Transição inválida: ${sol.status} → ${newStatus}`);
         return false;
