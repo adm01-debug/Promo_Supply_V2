@@ -7,11 +7,11 @@ create function pg_temp.triar(p_ped uuid, p_triagem text, p_apr int, p_rec int, 
     jsonb_strip_nulls(jsonb_build_object('estoki_triagem_id', p_triagem, 'estoki_lote_id', 'L1', 'triagem_origem_id', p_origem, 'resultado', 'x',
       'liberacao', case when p_rep = 0 then 'total' else 'parcial' end, 'quantidade_aprovada', p_apr, 'quantidade_recebida', p_rec, 'quantidade_reprovada', p_rep))) $$;
 -- Ordem de R$ 1.000 (100 pecas a R$ 10), sinal e saldo pedidos ao Financeiro pela funcao real.
-create function pg_temp.ordem(p_sinal numeric, p_pago boolean default true, p_itens jsonb default '[[100, 10]]', p_total numeric default 1000) returns uuid language plpgsql as $$
+create function pg_temp.ordem(p_sinal numeric, p_pago boolean default true, p_itens jsonb default '[[100, 10]]', p_total numeric default 1000, p_cot uuid default null) returns uuid language plpgsql as $$
 declare v uuid := gen_random_uuid(); f uuid := gen_random_uuid(); v_ten uuid := (select id from public.tenants);
 begin
   insert into public.fornecedores (id, razao_social) values (f, 'Fornecedor TESTE');
-  insert into public.pedidos (id, numero, fornecedor_id, status, tenant_id, valor_total) values (v, 'OC-' || left(v::text, 8), f, 'em_transito', v_ten, p_total);
+  insert into public.pedidos (id, numero, fornecedor_id, status, tenant_id, valor_total, cotacao_id) values (v, 'OC-' || left(v::text, 8), f, 'em_transito', v_ten, p_total, p_cot);
   insert into public.pedido_itens (pedido_id, quantidade, valor_unitario, tenant_id) select v, (i ->> 0)::int, (i ->> 1)::numeric, v_ten from jsonb_array_elements(p_itens) i;
   perform public.registrar_pedido_pagamento(v, jsonb_build_array(jsonb_build_object('percentual', p_sinal, 'gatilho', 'entrada'),
     jsonb_build_object('percentual', 100 - p_sinal, 'gatilho', 'triagem_aprovada')), 'diaria', null, null, null, null);
@@ -35,7 +35,7 @@ create function pg_temp.aviso(p_ped uuid) returns jsonb language sql as $$
   select o.dados from public.outbox o where o.tipo = 'compra.encerrada' and o.chave_unica = 'compra:' || p_ped || ':encerrada' $$;
 
 do $$
-declare v_uid uuid := gen_random_uuid(); v_ten uuid := gen_random_uuid(); v uuid; r jsonb; v_forn uuid := gen_random_uuid(); v_cot uuid := gen_random_uuid(); v_campo text;
+declare v_uid uuid := gen_random_uuid(); v_ten uuid := gen_random_uuid(); v uuid; r jsonb; v_forn uuid := gen_random_uuid(); v_cot uuid := gen_random_uuid(); v_cot2 uuid := gen_random_uuid(); v_campo text;
 begin
   insert into public.tenants (id, razao_social) values (v_ten, 'Empresa TESTE');
   insert into public.user_roles (user_id, role) values (v_uid, 'buyer');
@@ -83,6 +83,25 @@ begin
     '400.00<500.00 0.00<500.00');
   perform pg_temp.igual('nada a recuperar', (r ->> 'valor_a_recuperar')::numeric::int::text, '0');
 
+  -- Sinal ja agendado no Financeiro: conta inteiro, mesmo sem ter saido.
+  v := pg_temp.ordem(50, false);
+  update public.pagamentos set status = 'aprovado' where pedido_id = v and gatilho = 'entrada';
+  update public.pagamentos set status = 'agendado' where pedido_id = v and gatilho = 'entrada';
+  perform pg_temp.triar(v, 'T1', 40, 100, 60);
+  r := pg_temp.encerrar(v);
+  perform pg_temp.igual('sinal agendado', (r ->> 'valor_a_recuperar') || ' ' || pg_temp.saldo(v), '100.00 cancelado 0.00');
+
+  -- Mexer na ordem ou na cotacao depois do pedido de pagamento nao muda a conta.
+  insert into public.fornecedores (id) values (v_forn);
+  insert into public.cotacoes values (v_cot, 100, 10), (v_cot2, 50, 1);
+  v := pg_temp.ordem(50, true, '[]', 1000, v_cot);
+  perform pg_temp.triar(v, 'T1', 90, 100, 10);
+  update public.cotacoes set quantidade = 90, valor_unitario = 0.01 where id = v_cot;
+  update public.pedidos set cotacao_id = v_cot2, valor_total = 5000 where id = v;
+  perform pg_temp.igual('quantidade editada', public.saldo_retido_por(v), 'peca_reprovada');
+  perform pg_temp.igual('valores editados', (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.saldo(v) || ' ' || (pg_temp.aviso(v) ->> 'preco_unitario'), '900.00 aprovado 400.00 10');
+  update public.cotacoes set quantidade = 100, valor_unitario = 10 where id = v_cot;
+
   -- O que nao se encerra.
   v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 100, 100, 0);
   perform pg_temp.igual('completa', pg_temp.encerrar(v) #>> '{}', 'compra_completa');
@@ -104,7 +123,7 @@ begin
   -- Usuario nao escreve o encerramento a mao, nem chama a funcao interna.
   perform pg_temp.papel('authenticated');
   foreach v_campo in array array['encerrada_em = now()', 'encerrada_por = gen_random_uuid()', 'encerramento_motivo = ''x''', 'quantidade_final = 1', 'valor_devido = 1',
-                                 'triagem_ok_em = ''2020-01-01''', 'triagem_resumo = ''{}'''] loop
+                                 'triagem_ok_em = ''2020-01-01''', 'triagem_resumo = ''{}''', 'compra_retrato = ''{"linhas":[]}'''] loop
     begin
       execute format('update public.pedidos set %s where id = %L', v_campo, v);
       raise exception 'usuario escreveu %', v_campo;
@@ -118,17 +137,30 @@ begin
   v := pg_temp.ordem(50, true, '[[40, 10], [60, 10]]'); perform pg_temp.triar(v, 'T1', 90, 100, 10);
   perform pg_temp.igual('duas linhas, mesmo preco', (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.saldo(v), '900.00 aprovado 400.00');
   v := pg_temp.ordem(50, true, '[[50, 5], [50, 15]]'); perform pg_temp.triar(v, 'T1', 90, 100, 10);
-  perform pg_temp.igual('precos diferentes com falta', pg_temp.encerrar(v) #>> '{}', 'compra_com_precos_diferentes');
+  perform pg_temp.igual('precos diferentes: desconta pelo mais caro', (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.saldo(v), '850.00 aprovado 350.00');
+  perform pg_temp.igual('itens fecham com o total e o final', (select sum((i ->> 'quantidade_comprada')::numeric)::int || ' ' || sum((i ->> 'quantidade_aceita')::numeric)::int
+    from jsonb_array_elements(pg_temp.aviso(v) -> 'itens') i), '100 90');
+  perform pg_temp.igual('avisa Compras', (select count(*)::text from public.system_alerts where alert_type = 'compra_encerrada_precos_diferentes' and metadata ->> 'pedido_id' = v::text), '1');
+  v := pg_temp.ordem(50, true, '[[50, 5], [50, null]]'); perform pg_temp.triar(v, 'T1', 90, 100, 10);
+  perform pg_temp.igual('linha sem preco leva o que sobra', pg_temp.encerrar(v) ->> 'valor_devido', '850.00');
+  v := pg_temp.ordem(50, true, '[[40, null], [60, null]]'); perform pg_temp.triar(v, 'T1', 90, 100, 10);
+  perform pg_temp.igual('sem preco nenhum: preco medio', pg_temp.encerrar(v) ->> 'valor_devido', '900.00');
+  v := pg_temp.ordem(50, false, '[[50, 5], [50, 15]]');
+  update public.pedidos set status = 'cancelado', motivo_cancelamento = 'x' where id = v;
+  perform pg_temp.igual('precos diferentes nao impedem cancelar', (select status || ' ' || quantidade_final || ' ' || valor_devido from public.pedidos where id = v), 'cancelado 0 0');
+
+  -- Frete de R$ 80 no total: nada aprovado, nada devido; parte aprovada, frete inteiro.
+  v := pg_temp.ordem(50, false, '[[100, 10]]', 1080);
+  perform pg_temp.igual('frete sem nenhuma peca', pg_temp.encerrar(v) ->> 'valor_devido', '0');
+  v := pg_temp.ordem(50, false, '[[100, 10]]', 1080); perform pg_temp.triar(v, 'T1', 90, 100, 10);
+  perform pg_temp.igual('frete com parte aprovada', pg_temp.encerrar(v) ->> 'valor_devido', '980.00');
   v := pg_temp.ordem(50, true, '[[50, 5], [50, 15]]'); perform pg_temp.triar(v, 'T1', 100, 100, 0);
   perform pg_temp.igual('precos diferentes, completa', (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.saldo(v), '1000.00 aprovado 500.00');
   perform pg_temp.igual('itens no aviso', (select sum((i ->> 'quantidade_aceita')::numeric)::int::text from jsonb_array_elements(pg_temp.aviso(v) -> 'itens') i), '100');
   perform pg_temp.igual('sem preco unico', (pg_temp.aviso(v) ? 'preco_unitario')::text, 'false');
 
   -- Ordem sem linha de item: a quantidade vem da cotacao, e a triagem completa libera.
-  insert into public.fornecedores (id) values (v_forn);
-  insert into public.cotacoes values (v_cot, 100, 10);
-  v := pg_temp.ordem(50, true, '[]');
-  update public.pedidos set cotacao_id = v_cot where id = v;
+  v := pg_temp.ordem(50, true, '[]', 1000, v_cot);
   perform pg_temp.triar(v, 'T1', 90, 100, 10);
   perform pg_temp.igual('sem linha, retido', public.saldo_retido_por(v), 'peca_reprovada');
   r := pg_temp.triar(v, 'T2', 10, 10, 0, 'T1');
@@ -142,10 +174,12 @@ begin
   perform pg_temp.igual('cancelada', pg_temp.aviso(v) ->> 'quantidade_final', '0');
   perform pg_temp.igual('motivo digitado nao sai', pg_temp.aviso(v) ->> 'motivo', 'Compra cancelada');
   perform pg_temp.igual('parcelas caem', (select count(*)::text from public.pagamentos where pedido_id = v and status = 'cancelado' and valor = 0), '2');
-  -- Cancelada com pecas ja aprovadas: essas a empresa deve.
+  -- Com peca ja aprovada nao se cancela: encerra.
   v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 90, 100, 10);
-  update public.pedidos set status = 'cancelado', motivo_cancelamento = 'x' where id = v;
-  perform pg_temp.igual('cancelada com pecas aprovadas', (pg_temp.aviso(v) ->> 'quantidade_final') || ' ' || pg_temp.saldo(v), '90 aprovado 400.00');
+  begin
+    update public.pedidos set status = 'cancelado', motivo_cancelamento = 'x' where id = v;
+    raise exception 'cancelou ordem com pecas aprovadas';
+  exception when check_violation then null; end;
   insert into public.pedidos (id, numero, fornecedor_id, status, tenant_id, valor_total) values (gen_random_uuid(), 'RASCUNHO', v_forn, 'pendente', v_ten, 10);
   insert into public.pedido_itens (pedido_id, quantidade, valor_unitario) select id, 1, 10 from public.pedidos where numero = 'RASCUNHO';
   update public.pedidos set status = 'cancelado', motivo_cancelamento = 'x' where numero = 'RASCUNHO';
