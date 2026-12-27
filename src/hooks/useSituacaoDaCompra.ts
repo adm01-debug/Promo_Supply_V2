@@ -15,6 +15,8 @@ export interface SituacaoDaCompra {
   quantidade_final: number | null;
   valor_devido: number | null;
   pode_encerrar: boolean;
+  /** Há peça que o Estoque não aprovou: ao devolver, alguém diz se são essas. */
+  ha_pecas_nao_aprovadas: boolean;
 }
 
 interface Encerramento {
