@@ -8,7 +8,8 @@ import { useCriticalAlertsBadge } from '../useCriticalAlertsBadge';
  * desde 12/11: o aviso ficava apagado com a integracao XBZ parada.
  */
 
-const chamadas = { severidades: [] as string[][] };
+const chamadas = { severidades: [] as string[][], filtrosOu: [] as string[], filtroRealtime: null as unknown };
+let tenant: string | null = null;
 let contagem = 0;
 let handler: ((payload: { new: Record<string, unknown> }) => void) | null = null;
 
@@ -17,6 +18,10 @@ vi.mock('@/integrations/supabase/client', () => ({
     from: () => {
       const chain: Record<string, unknown> = {};
       for (const m of ['select', 'is', 'gt', 'eq']) chain[m] = () => chain;
+      chain.or = (filtro: string) => {
+        chamadas.filtrosOu.push(filtro);
+        return chain;
+      };
       chain.in = (_coluna: string, valores: string[]) => {
         chamadas.severidades.push(valores);
         return chain;
@@ -32,7 +37,8 @@ vi.mock('@/integrations/supabase/client', () => ({
 vi.mock('@/lib/realtime', () => ({
   abrirCanalPostgres: () => {
     const canal: Record<string, unknown> = {};
-    canal.on = (_evento: string, _filtro: unknown, cb: typeof handler) => {
+    canal.on = (_evento: string, filtro: { filter?: unknown }, cb: typeof handler) => {
+      chamadas.filtroRealtime = filtro.filter;
       handler = cb;
       return canal;
     };
@@ -42,12 +48,15 @@ vi.mock('@/lib/realtime', () => ({
 }));
 
 vi.mock('@/features/auth/hooks/useAuthContext', () => ({
-  useAuth: () => ({ tenantId: null }),
+  useAuth: () => ({ tenantId: tenant }),
 }));
 
 describe('useCriticalAlertsBadge', () => {
   beforeEach(() => {
     chamadas.severidades = [];
+    chamadas.filtrosOu = [];
+    chamadas.filtroRealtime = null;
+    tenant = null;
     contagem = 0;
     handler = null;
     localStorage.clear();
@@ -63,6 +72,24 @@ describe('useCriticalAlertsBadge', () => {
   it('alerta HIGH que chega pelo Realtime incrementa o sininho', async () => {
     const { result } = renderHook(() => useCriticalAlertsBadge());
     await waitFor(() => expect(handler).not.toBeNull());
+    act(() => { handler?.({ new: { severity: 'HIGH', tenant_id: null } }); });
+    await waitFor(() => expect(result.current.count).toBe(1));
+  });
+
+  it('com empresa definida, o alerta global dos scanners tambem conta', async () => {
+    tenant = 't1';
+    renderHook(() => useCriticalAlertsBadge());
+    await waitFor(() => expect(handler).not.toBeNull());
+    expect(chamadas.filtrosOu[0]).toBe('tenant_id.eq.t1,tenant_id.is.null');
+    // um filtro por empresa no servidor descartaria os globais antes de chegarem
+    expect(chamadas.filtroRealtime).toBeUndefined();
+  });
+
+  it('alerta de outra empresa nao incrementa', async () => {
+    tenant = 't1';
+    const { result } = renderHook(() => useCriticalAlertsBadge());
+    await waitFor(() => expect(handler).not.toBeNull());
+    act(() => { handler?.({ new: { severity: 'HIGH', tenant_id: 'outra' } }); });
     act(() => { handler?.({ new: { severity: 'HIGH', tenant_id: null } }); });
     await waitFor(() => expect(result.current.count).toBe(1));
   });
