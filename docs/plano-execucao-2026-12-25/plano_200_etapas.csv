@@ -186,7 +186,7 @@ E184,Roteiro de reversão de migration igual ao processo real,8,B3-680 B3-681 B3
 E185,Guias dos agentes (AGENTS.md e docs/agentes) sem números e linhas vencidos,8,B1-320 B1-321 B3-689 B3-690 B3-693 B4-883 B5-931,docs,R0,M,E003 E165,E181 E183,,não,liberada,,,,
 E186,Inventário e documentos gerados: geradores e textos corrigidos,8,B3-694 B3-697 B3-698 B3-702 B3-704 B4-882,ci,R3,P,E076,E187 E188 E189,,sim,liberada,,,,
 E187,Três documentos menores alinhados ao código,8,B3-614 B3-628 B3-699,docs,R0,P,E002,E175 E186 E188 E189,,não,liberada,,,,
-E188,Código de segurança sem uso: remover o que ninguém chama,8,B3-562 B3-655 B4-721,edge,R2,P,E002,E180 E186 E187,,não,liberada,,,,
+E188,Código de segurança sem uso: remover o que ninguém chama,8,B3-562 B3-655 B4-721,edge,R2,P,E002,E180 E186 E187,,não,concluida,copilot,,2026-12-26,
 E189,Caderno de pendências: levantamento de código morto atualizado,8,PEN-08,docs,R0,P,E108 E188,E186 E187,,não,concluida,copilot,,2026-12-26,
 E190,Verificação da Onda 8,8,estrutural,leitura,R0,P,E172-E189,,,não,liberada,,,,
 E191,Reexecutar a linha de base de qualidade e comparar com o início,Fechamento,estrutural,leitura,R0,M,E029 E061 E083 E109 E131 E151 E171 E190,E192,,não,liberada,,,,
