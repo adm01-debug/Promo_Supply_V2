@@ -12,7 +12,7 @@ vi.mock('zustand/middleware', async (importOriginal) => {
 const getStore = () => useSLASettings.getState();
 
 const DEFAULT = {
-  warningThresholdDays: 3,
+  warningThresholdDays: 2,
   criticalThresholdDays: 1,
   checkIntervalMinutes: 1,
   enableBrowserNotifications: true,
@@ -29,8 +29,8 @@ beforeEach(() => {
 });
 
 describe('initial state', () => {
-  it('has default warningThresholdDays of 3', () => {
-    expect(getStore().settings.warningThresholdDays).toBe(3);
+  it('has default warningThresholdDays of 2', () => {
+    expect(getStore().settings.warningThresholdDays).toBe(2);
   });
 
   it('has default criticalThresholdDays of 1', () => {

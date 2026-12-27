@@ -28,6 +28,7 @@ import {
   telefoneEntregavel,
   type ResultadoZapp,
 } from "../_shared/zappMensagens.ts";
+import { faixaDoPrazo, limitesPorEmpresa, type LimitesPorEmpresa, somarDias } from "./limitesSla.ts";
 
 // deno-lint-ignore no-explicit-any
 type Db = any;
@@ -151,6 +152,8 @@ export async function cobrarPrazoDosFornecedores(opcoes: {
   logger: Logger;
   agora?: Date;
   janelaHoras?: number;
+  /** Janela de risco por empresa; sem configuracao valem 2 dias. */
+  limites?: LimitesPorEmpresa;
   enviarZapp?: typeof enviarPeloZapp;
   enviarGrupo?: typeof enviarParaGrupo;
   registrarAviso?: RegistrarAviso;
@@ -161,6 +164,7 @@ export async function cobrarPrazoDosFornecedores(opcoes: {
   const enviarZapp = opcoes.enviarZapp ?? enviarPeloZapp;
   const enviarGrupo = opcoes.enviarGrupo ?? enviarParaGrupo;
   const registrarAviso: RegistrarAviso = opcoes.registrarAviso ?? insertNotification;
+  const limites = opcoes.limites ?? limitesPorEmpresa([]);
 
   const resultado: ResultadoCobrancaPrazo = {
     prazo_pedidos_em_risco: 0,
@@ -171,19 +175,20 @@ export async function cobrarPrazoDosFornecedores(opcoes: {
     prazo_sem_contato: 0,
   };
 
-  const limite = new Date(agora.getTime() + 2 * DIA_MS).toISOString().slice(0, 10);
   const { data, error } = await supabase
     .from("pedidos")
     .select("id, numero, data_previsao, status, comprador_id, tenant_id, fornecedor:fornecedores(razao_social, nome_fantasia, telefone)")
     .in("status", [...STATUS_DO_FORNECEDOR])
-    .lte("data_previsao", limite);
+    .lte("data_previsao", somarDias(agora, limites.maiorAtencao));
 
   if (error) {
     logger.error("Pedidos em risco de prazo ilegiveis", { error });
     return resultado;
   }
 
-  const pedidos = (data ?? []) as PedidoEmRisco[];
+  const pedidos = ((data ?? []) as PedidoEmRisco[]).filter(
+    (p) => faixaDoPrazo(p.data_previsao, agora, limites.de(p.tenant_id)) !== null,
+  );
   resultado.prazo_pedidos_em_risco = pedidos.length;
   const desde = new Date(agora.getTime() - janelaHoras * 3_600_000).toISOString();
   const dia = agora.toISOString().slice(0, 10);

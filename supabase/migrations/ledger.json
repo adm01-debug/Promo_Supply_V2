@@ -2342,6 +2342,10 @@
     {
       "arquivo": "20270110110000_fiscal_events_somente_servidor.sql",
       "sha256": "1ec27b44120d1e321e32bce8fe5ba06c3463c995248f0556631480aba5e67e6f"
+    },
+    {
+      "arquivo": "20270111130000_sla_config_por_empresa.sql",
+      "sha256": "762fadec9dc081cbeb1947a73987db47fea4eaa9314bcdd95cf30ab4c3d33cbc"
     }
   ]
 }

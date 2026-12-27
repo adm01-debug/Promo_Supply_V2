@@ -1,5 +1,5 @@
-import { useState, forwardRef } from 'react';
-import { Settings2, RotateCcw, Save, Bell, Mail, Clock, AlertTriangle, Building2, Percent } from 'lucide-react';
+import { useState, useEffect, forwardRef } from 'react';
+import { Settings2, RotateCcw, Save, Bell, Mail, Clock, AlertTriangle, Building2, Percent, Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -21,9 +21,10 @@ import { toast } from "@/lib/feedbackToast";
 import { SupplierThresholdConfig } from './sla-settings/SupplierThresholdConfig';
 import { toSupplierSlaConfig } from '@/lib/supplierSlaRules';
 import { useSupplierSlaConfig } from '@/hooks/useSupplierSlaConfig';
+import { useSlaConfig, type LimitesSlaDaEmpresa } from '@/hooks/useSlaConfig';
 
 const DEFAULT_SETTINGS: SLASettings = {
-  warningThresholdDays: 3,
+  warningThresholdDays: 2,
   criticalThresholdDays: 1,
   checkIntervalMinutes: 1,
   enableBrowserNotifications: true,
@@ -33,6 +34,12 @@ const DEFAULT_SETTINGS: SLASettings = {
   enableSupplierAlerts: true,
   supplierAlertConfigs: [],
 };
+
+/** Valores da tela para a empresa; sem linha no banco valem os padrões. */
+const limitesDaTela = (linha: LimitesSlaDaEmpresa | null | undefined) => ({
+  warningThresholdDays: linha?.warning_days ?? DEFAULT_SETTINGS.warningThresholdDays,
+  criticalThresholdDays: linha?.critical_days ?? DEFAULT_SETTINGS.criticalThresholdDays,
+});
 
 export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
   const { settings, updateSettings, resetToDefaults } = useSLASettings();
@@ -56,6 +63,18 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
   // compartilhadas entre navegadores. O store local so espelha para os alertas.
   const { config: supplierConfigByDb, saveConfig: saveSupplierConfig, error: supplierConfigError } =
     useSupplierSlaConfig();
+
+  // Limites de pedido: fonte da verdade em sla_config (por empresa). O store local
+  // so espelha para os alertas da tela.
+  const sla = useSlaConfig();
+  const editaLimites = sla.podeEditar && sla.carregado;
+
+  useEffect(() => {
+    if (!sla.carregado) return;
+    const limites = limitesDaTela(sla.limites);
+    updateSettings(limites);
+    setLocalSettings((atual) => ({ ...atual, ...limites }));
+  }, [sla.carregado, sla.limites, updateSettings]);
 
   const handleOpenChange = (isOpen: boolean) => {
     if (isOpen) {
@@ -84,6 +103,10 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
       toast.error('Os thresholds devem ser pelo menos 1 dia');
       return;
     }
+    if (localSettings.warningThresholdDays > 30) {
+      toast.error('O threshold de atenção deve ser de no máximo 30 dias');
+      return;
+    }
     if (localSettings.checkIntervalMinutes < 1) {
       toast.error('O intervalo de verificação deve ser pelo menos 1 minuto');
       return;
@@ -91,6 +114,18 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
     if (localSettings.supplierSLAThreshold < 50 || localSettings.supplierSLAThreshold > 100) {
       toast.error('O threshold de SLA do fornecedor deve estar entre 50% e 100%');
       return;
+    }
+
+    if (editaLimites) {
+      try {
+        await sla.salvar({
+          warning_days: localSettings.warningThresholdDays,
+          critical_days: localSettings.criticalThresholdDays,
+        });
+      } catch {
+        toast.error('Não foi possível salvar os limites de alerta da empresa');
+        return;
+      }
     }
 
     const saved = await saveSupplierConfig(toSupplierSlaConfig(localSettings.supplierAlertConfigs));
@@ -105,9 +140,20 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
   };
 
   const handleReset = async () => {
+    if (editaLimites) {
+      try {
+        await sla.restaurarPadrao();
+      } catch {
+        toast.error('Não foi possível restaurar os limites de alerta da empresa');
+        return;
+      }
+    }
     await saveSupplierConfig({});
     resetToDefaults();
-    setLocalSettings(DEFAULT_SETTINGS);
+    // Quem nao edita continua com os limites da empresa.
+    const limites = limitesDaTela(editaLimites ? null : sla.limites);
+    updateSettings(limites);
+    setLocalSettings({ ...DEFAULT_SETTINGS, ...limites });
     toast.info('Configurações restauradas para o padrão');
   };
 
@@ -136,6 +182,32 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
               <AlertTriangle className="h-4 w-4 text-warning" />
               Limites de Alerta - Pedidos (dias antes do prazo)
             </h4>
+
+            {sla.isLoading && (
+              <p role="status" className="flex items-center gap-2 text-xs text-muted-foreground">
+                <Loader2 className="h-3 w-3 animate-spin" />
+                Carregando os limites da empresa...
+              </p>
+            )}
+            {sla.isError && (
+              <div role="alert" className="flex items-center justify-between gap-2 text-xs text-destructive">
+                <span>Não foi possível carregar os limites da empresa.</span>
+                <Button variant="outline" size="sm" onClick={() => sla.recarregar()}>
+                  Tentar novamente
+                </Button>
+              </div>
+            )}
+            {sla.carregado && !sla.podeEditar && (
+              <p className="text-xs text-muted-foreground">
+                Somente administrador ou coordenador altera estes limites.
+              </p>
+            )}
+            {editaLimites && !sla.limites && (
+              <p className="text-xs text-muted-foreground">
+                A empresa ainda não salvou limites: o servidor usa 2 dias de atenção e só trata como
+                crítico no dia do vencimento. Salve para aplicar os valores abaixo.
+              </p>
+            )}
             
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
@@ -146,6 +218,7 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
                 <Input
                   id="warning"
                   type="number"
+                  disabled={!editaLimites}
                   min={1}
                   max={30}
                   value={localSettings.warningThresholdDays}
@@ -157,7 +230,7 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
                   }
                 />
                 <p className="text-xs text-muted-foreground">
-                  Alerta quando faltarem {localSettings.warningThresholdDays} dias
+                  Alerta e cobrança do fornecedor quando faltarem {localSettings.warningThresholdDays} dias
                 </p>
               </div>
 
@@ -169,6 +242,7 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
                 <Input
                   id="critical"
                   type="number"
+                  disabled={!editaLimites}
                   min={1}
                   max={30}
                   value={localSettings.criticalThresholdDays}
