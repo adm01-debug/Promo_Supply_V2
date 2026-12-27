@@ -28,13 +28,14 @@ CREATE TABLE public.solicitacoes (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(), numero text DEFAULT 'SOL', solicitante_id uuid,
   status text NOT NULL DEFAULT 'pendente', valor_estimado numeric, cost_center_id uuid, categoria_id uuid,
   aprovador_id uuid, organization_id uuid, tenant_id uuid NOT NULL, triagem_motivo text, triagem_em timestamptz,
-  data_aprovacao timestamptz, updated_at timestamptz);
+  data_aprovacao timestamptz, updated_at timestamptz,
+  quantidade integer NOT NULL DEFAULT 1, quantidade_compra integer, grupo_material text, grupo_producao text);
 CREATE TABLE public.approval_workflows (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), solicitacao_id uuid, rule_id uuid,
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), solicitacao_id uuid REFERENCES public.solicitacoes(id) ON DELETE CASCADE, rule_id uuid,
   status text NOT NULL DEFAULT 'pending', etapa_atual integer NOT NULL DEFAULT 1, total_etapas integer NOT NULL DEFAULT 1,
   valor numeric NOT NULL, categoria_id uuid, updated_at timestamptz, organization_id uuid, tenant_id uuid NOT NULL);
 CREATE TABLE public.approval_steps (
-  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), workflow_id uuid NOT NULL, etapa integer NOT NULL DEFAULT 1,
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), workflow_id uuid NOT NULL REFERENCES public.approval_workflows(id) ON DELETE CASCADE, etapa integer NOT NULL DEFAULT 1,
   aprovador_id uuid NOT NULL, aprovador_efetivo_id uuid, delegacao_id uuid, status text NOT NULL DEFAULT 'pending',
   organization_id uuid, tenant_id uuid NOT NULL);
 CREATE TABLE public.cotacoes (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), solicitacao_id uuid, status text DEFAULT 'pendente', selecionada boolean DEFAULT false, justificativa_selecao text);
@@ -673,7 +674,77 @@ BEGIN
 END;
 $function$;
 
+CREATE OR REPLACE FUNCTION public.quantidade_a_comprar(p_grupo_material text, p_quantidade integer, p_grupo_producao text DEFAULT NULL::text, p_tem_gravacao boolean DEFAULT NULL::boolean)
+ RETURNS integer
+ LANGUAGE plpgsql
+ IMMUTABLE PARALLEL SAFE
+AS $function$
+DECLARE
+  -- `translate` dobra acento sem depender de unaccent (que exige extensao) e
+  -- `_` vira espaco para "plastico_flexivel" tambem casar.
+  v_material text := lower(translate(coalesce(p_grupo_material, ''),
+                     'áàâãäéèêëíìîïóòôõöúùûüçñÁÀÂÃÄÉÈÊËÍÌÎÏÓÒÔÕÖÚÙÛÜÇÑ',
+                     'aaaaaeeeeiiiiooooouuuucnAAAAAEEEEIIIIOOOOOUUUUCN'));
+  v_compra integer;
+  v_minimo integer;
+BEGIN
+  IF p_quantidade IS NULL OR p_quantidade <= 0 THEN
+    RETURN NULL;
+  END IF;
+
+  v_compra := ceil(
+    p_quantidade * CASE
+                     WHEN v_material LIKE '%vidro%' OR v_material LIKE '%porcelana%' THEN 1.03
+                     ELSE 1.02
+                   END
+  )::integer;
+
+  -- "Com no minimo 1 peca a mais quando ha gravacao" (MANUAL P21). Sem valor
+  -- explicito, a gravacao e a gravacao externa (a tecnica so e conhecida na
+  -- O.S., que chega depois da solicitacao).
+  IF coalesce(p_tem_gravacao, p_grupo_producao = 'gravacao_externa') THEN
+    v_minimo := p_quantidade + 1;
+    IF v_compra < v_minimo THEN
+      v_compra := v_minimo;
+    END IF;
+  END IF;
+
+  RETURN v_compra;
+END;
+$function$;
+
+CREATE OR REPLACE FUNCTION public.tg_solicitacao_quantidade_compra()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public', 'pg_temp'
+AS $function$
+BEGIN
+  -- Quantidade fixada pelo comprador (positiva e diferente da vendida): a
+  -- decisao e' dele, o gatilho nao opina. Igual a vendida = "volta ao calculo".
+  -- Em UPDATE, a trava so vale quando o proprio UPDATE trouxe a coluna: se ele
+  -- mudou `quantidade`/`grupo_material`, o valor guardado ficou velho e o
+  -- calculo tem de rodar de novo (senao 200 pecas viram 204 de vidro em vez de
+  -- 206).
+  IF NEW.quantidade_compra IS NOT NULL
+     AND NEW.quantidade_compra > 0
+     AND NEW.quantidade_compra IS DISTINCT FROM NEW.quantidade
+     AND (TG_OP = 'INSERT' OR NEW.quantidade_compra IS DISTINCT FROM OLD.quantidade_compra) THEN
+    RETURN NEW;
+  END IF;
+
+  NEW.quantidade_compra := public.quantidade_a_comprar(
+    NEW.grupo_material,
+    NEW.quantidade,
+    NEW.grupo_producao,
+    NULL
+  );
+  RETURN NEW;
+END;
+$function$;
+
 -- Gatilhos como em produção, antes da migration.
+CREATE TRIGGER trg_solicitacao_quantidade_compra BEFORE INSERT OR UPDATE OF quantidade, grupo_material, grupo_producao, quantidade_compra ON public.solicitacoes FOR EACH ROW EXECUTE FUNCTION public.tg_solicitacao_quantidade_compra();
 CREATE TRIGGER a0_guard_solicitacao_escrita BEFORE INSERT OR UPDATE ON public.solicitacoes FOR EACH ROW EXECUTE FUNCTION public.guard_solicitacao_escrita();
 CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON public.solicitacoes FOR EACH ROW EXECUTE FUNCTION public.fill_tenant_id_from_profile();
 CREATE TRIGGER b0_recalcular_ao_informar_valor BEFORE UPDATE OF valor_estimado ON public.solicitacoes FOR EACH ROW EXECUTE FUNCTION public.recalcular_solicitacao_ao_informar_valor();
@@ -710,6 +781,9 @@ CREATE POLICY solicitacoes_update_proprias_nao_aprovadas ON public.solicitacoes 
   USING ((solicitante_id = (SELECT auth.uid())) AND status = ANY (ARRAY['pendente', 'rejeitada']))
   WITH CHECK ((solicitante_id = (SELECT auth.uid())) AND status = ANY (ARRAY['pendente', 'cancelada']));
 
+CREATE POLICY "Only admins can delete requests" ON public.solicitacoes FOR DELETE
+  USING (has_role((SELECT auth.uid()), 'admin'));
+
 CREATE POLICY tenant_isolation_approval_steps ON public.approval_steps AS RESTRICTIVE FOR ALL TO authenticated
   USING (tenant_in_my_group(tenant_id)) WITH CHECK (tenant_in_my_group(tenant_id));
 CREATE POLICY approval_steps_escrita_admin_coord ON public.approval_steps FOR ALL TO authenticated
@@ -736,6 +810,9 @@ CREATE POLICY "Admins and coordinators can create workflows" ON public.approval_
 CREATE POLICY approval_workflows_insert_solicitacao_propria ON public.approval_workflows FOR INSERT TO authenticated
   WITH CHECK (tenant_in_my_group(tenant_id) AND EXISTS (SELECT 1 FROM public.solicitacoes s
                 WHERE s.id = approval_workflows.solicitacao_id AND s.solicitante_id = (SELECT auth.uid())));
+CREATE POLICY "Admins and coordinators can delete workflows" ON public.approval_workflows FOR DELETE TO authenticated
+  USING ((has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator'))
+         AND organization_id IN (SELECT p.current_organization_id FROM public.profiles p WHERE p.user_id = (SELECT auth.uid())));
 CREATE POLICY "Role-restricted workflow access" ON public.approval_workflows FOR SELECT TO authenticated
   USING (has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator') OR has_role((SELECT auth.uid()), 'finance'));
 CREATE POLICY "Users can view their organization workflows" ON public.approval_workflows FOR SELECT

@@ -3,12 +3,15 @@
 -- admin/coordinator aprovavam direto em solicitacoes/approval_steps/approval_workflows, e
 -- escolher a cotação vencedora também promovia a própria solicitação.
 --
+-- O criador também não apaga o fluxo, não apaga, pula nem delega etapa da própria solicitação,
+-- nem aumenta valor ou quantidade depois de aprovada.
+--
 -- Só vale para requisição de usuário (auth.uid() preenchido): rotinas e service_role seguem.
 -- Se o aprovador da etapa é o criador, o banco passa a etapa a outro admin/coordinator.
 --
 -- Idempotente: CREATE OR REPLACE, DROP TRIGGER IF EXISTS e INSERT ... WHERE NOT EXISTS.
 
--- (1) solicitacoes: status, troca de solicitante e aumento de valor depois de aprovada.
+-- (1) solicitacoes: status, troca de solicitante e aumento de valor ou quantidade depois de aprovada.
 CREATE OR REPLACE FUNCTION public.guard_solicitacao_escrita()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -29,8 +32,10 @@ BEGIN
       END IF;
       -- Sem isto o criador nascia abaixo do piso (auto-aprovada) e elevava o valor depois.
       IF OLD.solicitante_id = auth.uid() AND OLD.status IN ('aprovada', 'em_andamento')
-         AND COALESCE(NEW.valor_estimado, 0) > COALESCE(OLD.valor_estimado, 0) THEN
-        RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode aumentar o valor depois de aprovada' USING ERRCODE = '42501';
+         AND (COALESCE(NEW.valor_estimado, 0) > COALESCE(OLD.valor_estimado, 0)
+           OR NEW.quantidade > OLD.quantidade
+           OR NEW.quantidade_compra > COALESCE(OLD.quantidade_compra, OLD.quantidade)) THEN
+        RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode aumentar o valor nem a quantidade depois de aprovada' USING ERRCODE = '42501';
       END IF;
       IF current_user IN ('authenticated', 'anon') AND OLD.solicitante_id IS NOT NULL
          AND NEW.solicitante_id IS DISTINCT FROM OLD.solicitante_id THEN
@@ -65,7 +70,8 @@ BEGIN
 END;
 $$;
 
--- (2) etapas: nascem pendentes, o criador não decide, e não ficam com o criador.
+-- (2) etapas: nascem pendentes, o criador não decide, apaga, pula nem delega, e não ficam com o
+-- criador nem com quem ele delegou.
 -- SECURITY DEFINER para ler auth.users (banido/excluído). has_role() não serve aqui: em
 -- sessão de usuário ele devolve false para terceiros; por isso user_roles direto.
 CREATE OR REPLACE FUNCTION public.guard_autoaprovacao_etapa()
@@ -75,34 +81,62 @@ SECURITY DEFINER
 SET search_path TO 'public', 'pg_temp'
 AS $$
 DECLARE
+  v_fluxo uuid;
   v_criador uuid;
+  v_gestor uuid;
+  v_sem_regra boolean;
   v_regra jsonb;
+  v_designado boolean;
   v_outro uuid;
 BEGIN
-  SELECT s.solicitante_id,
+  IF TG_OP = 'DELETE' THEN
+    v_fluxo := OLD.workflow_id;
+  ELSE
+    v_fluxo := NEW.workflow_id;
+  END IF;
+  -- Exclusão em cascata (da solicitação ou do fluxo): o pai já saiu e v_criador fica nulo.
+  SELECT s.solicitante_id, s.aprovador_id, w.rule_id IS NULL,
          CASE WHEN jsonb_typeof(r.aprovadores) = 'array' THEN r.aprovadores ELSE '[]'::jsonb END
-    INTO v_criador, v_regra
+    INTO v_criador, v_gestor, v_sem_regra, v_regra
     FROM public.approval_workflows w
     JOIN public.solicitacoes s ON s.id = w.solicitacao_id
     LEFT JOIN public.approval_rules r ON r.id = w.rule_id
-   WHERE w.id = NEW.workflow_id;
+   WHERE w.id = v_fluxo;
+
+  IF TG_OP = 'DELETE' THEN
+    IF v_criador = auth.uid() THEN
+      RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode apagar etapa de aprovação dela' USING ERRCODE = '42501';
+    END IF;
+    RETURN OLD;
+  END IF;
 
   IF auth.uid() IS NOT NULL THEN
     IF TG_OP = 'INSERT' THEN
       IF NEW.status <> 'pending' THEN
         RAISE EXCEPTION 'approval_steps: a etapa nasce pendente' USING ERRCODE = '42501';
       END IF;
-    ELSIF NEW.status IS DISTINCT FROM OLD.status AND NEW.status IN ('approved', 'rejected')
-          AND v_criador = auth.uid() THEN
-      RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode aprová-la nem rejeitá-la' USING ERRCODE = '42501';
+    ELSIF v_criador = auth.uid()
+          AND (NEW.status IS DISTINCT FROM OLD.status
+            OR NEW.aprovador_efetivo_id IS DISTINCT FROM OLD.aprovador_efetivo_id
+            OR NEW.delegacao_id IS DISTINCT FROM OLD.delegacao_id) THEN
+      RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode aprovar, rejeitar, pular nem delegar etapa dela' USING ERRCODE = '42501';
     END IF;
   END IF;
 
-  IF TG_OP = 'INSERT' AND COALESCE(NEW.aprovador_efetivo_id, NEW.aprovador_id) = v_criador THEN
-    -- Delegação que cai no criador é desfeita: decide o delegante.
-    NEW.aprovador_efetivo_id := NULL;
-    NEW.delegacao_id := NULL;
-    IF NEW.aprovador_id = v_criador THEN
+  IF TG_OP = 'INSERT' THEN
+    -- A triagem (fluxo sem regra) já grava o delegado em aprovador_id, sem delegacao_id.
+    v_designado := NEW.aprovador_id = v_criador
+      OR (v_sem_regra AND v_gestor = v_criador
+          AND EXISTS (SELECT 1 FROM public.approval_delegations d
+                       WHERE d.delegante_id = v_criador AND d.delegado_id = NEW.aprovador_id
+                         AND d.ativo AND now() BETWEEN d.data_inicio AND d.data_fim));
+    -- Delegação que cai no criador é desfeita (decide o delegante); a que parte do criador
+    -- também: quem cria não escolhe quem decide no lugar dele.
+    IF v_designado OR NEW.aprovador_efetivo_id = v_criador THEN
+      NEW.aprovador_efetivo_id := NULL;
+      NEW.delegacao_id := NULL;
+    END IF;
+    IF v_designado THEN
       SELECT u.id INTO v_outro
         FROM public.user_tenants ut
         JOIN public.tenants t ON t.id = ut.tenant_id
@@ -139,10 +173,11 @@ REVOKE ALL ON FUNCTION public.guard_autoaprovacao_etapa() FROM PUBLIC, anon, aut
 -- "b_" roda depois de a_fill_tenant_id (ordem alfabética): o tenant já está preenchido.
 DROP TRIGGER IF EXISTS b_guard_autoaprovacao_etapa ON public.approval_steps;
 CREATE TRIGGER b_guard_autoaprovacao_etapa
-  BEFORE INSERT OR UPDATE ON public.approval_steps
+  BEFORE INSERT OR UPDATE OR DELETE ON public.approval_steps
   FOR EACH ROW EXECUTE FUNCTION public.guard_autoaprovacao_etapa();
 
--- (3) fluxos: nascem pendentes e o criador não os fecha. INVOKER: ele sempre enxerga a própria.
+-- (3) fluxos: nascem pendentes e o criador não os fecha nem apaga. INVOKER: ele sempre enxerga
+-- a própria.
 CREATE OR REPLACE FUNCTION public.guard_autoaprovacao_fluxo()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -150,6 +185,14 @@ SECURITY INVOKER
 SET search_path TO 'public', 'pg_temp'
 AS $$
 BEGIN
+  IF TG_OP = 'DELETE' THEN
+    -- Na exclusão da própria solicitação (cascata) ela já saiu, e o EXISTS não acha nada.
+    IF EXISTS (SELECT 1 FROM public.solicitacoes s
+                WHERE s.id = OLD.solicitacao_id AND s.solicitante_id = auth.uid()) THEN
+      RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode apagar o fluxo de aprovação dela' USING ERRCODE = '42501';
+    END IF;
+    RETURN OLD;
+  END IF;
   IF auth.uid() IS NULL THEN
     RETURN NEW;
   END IF;
@@ -170,7 +213,7 @@ REVOKE ALL ON FUNCTION public.guard_autoaprovacao_fluxo() FROM PUBLIC, anon, aut
 
 DROP TRIGGER IF EXISTS b_guard_autoaprovacao_fluxo ON public.approval_workflows;
 CREATE TRIGGER b_guard_autoaprovacao_fluxo
-  BEFORE INSERT OR UPDATE ON public.approval_workflows
+  BEFORE INSERT OR UPDATE OR DELETE ON public.approval_workflows
   FOR EACH ROW EXECUTE FUNCTION public.guard_autoaprovacao_fluxo();
 
 -- (4) escolher a cotação não aprova a própria solicitação, e a escolha não é desfeita.
@@ -243,12 +286,14 @@ DECLARE
 BEGIN
   IF (SELECT count(*) FROM pg_trigger
        WHERE NOT tgisinternal AND tgenabled <> 'D'
+         -- os dois gatilhos das aprovações precisam cobrir também o DELETE (bit 8)
+         AND (tgname NOT LIKE 'b_guard_autoaprovacao%' OR tgtype & 8 = 8)
          AND ((tgname = 'b_guard_autoaprovacao_etapa' AND tgrelid = 'public.approval_steps'::regclass)
            OR (tgname = 'b_guard_autoaprovacao_fluxo' AND tgrelid = 'public.approval_workflows'::regclass)
            OR (tgname = 'a0_guard_solicitacao_escrita' AND tgrelid = 'public.solicitacoes'::regclass))) <> 3 THEN
     RAISE EXCEPTION 'autoaprovacao: gatilho ausente ou desligado';
   END IF;
-  IF pg_get_functiondef('public.guard_solicitacao_escrita()'::regprocedure) NOT LIKE '%autoaprovacao%' THEN
+  IF pg_get_functiondef('public.guard_solicitacao_escrita()'::regprocedure) NOT LIKE '%autoaprovacao%nem a quantidade%' THEN
     RAISE EXCEPTION 'autoaprovacao: guard_solicitacao_escrita sem o bloqueio';
   END IF;
   FOREACH f IN ARRAY ARRAY['public.auto_transition_solicitacao_on_cotacao_approval()',
