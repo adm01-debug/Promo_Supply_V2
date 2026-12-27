@@ -40,10 +40,14 @@ import { cn, formatCurrency } from "@/lib/utils";
 import { parseLocalDate, formatDateBR, isPastDay } from "@/lib/dateUtils";
 import { Solicitacao, getTipoLabel } from "@/types/legacyTypes";
 import { toast } from "@/lib/feedbackToast";
+import { AVISO_PEDIDO_PROPRIO } from "@/features/aprovacoes/pedidoProprio";
 
 interface SolicitacaoKanbanProps {
   solicitacoes: Solicitacao[];
-  onStatusChange: (id: string, newStatus: Solicitacao['status']) => void;
+  /** `false` = a gravacao foi recusada. */
+  onStatusChange: (id: string, newStatus: Solicitacao['status']) => void | Promise<boolean>;
+  /** Pedidos do proprio usuario esperando decisao: nao vao para aprovado/rejeitado. */
+  idsAguardandoOutro?: Set<string>;
   selectable?: boolean;
   selectedIds?: Set<string>;
   onSelectChange?: (id: string, selected: boolean) => void;
@@ -64,6 +68,7 @@ const statusConfig: Record<Solicitacao['status'], { label: string; color: string
 
 interface SortableItemProps {
   solicitacao: Solicitacao;
+  aguardaOutroAprovador?: boolean;
   isDragging?: boolean;
   selectable?: boolean;
   selected?: boolean;
@@ -72,6 +77,7 @@ interface SortableItemProps {
 
 interface KanbanCardProps {
   solicitacao: Solicitacao;
+  aguardaOutroAprovador?: boolean;
   isOverlay?: boolean;
   selectable?: boolean;
   selected?: boolean;
@@ -85,9 +91,10 @@ interface DroppableColumnProps {
   selectable?: boolean;
   selectedIds?: Set<string>;
   onSelectChange?: (id: string, selected: boolean) => void;
+  idsAguardandoOutro?: Set<string>;
 }
 
-const SortableItem = memo(function SortableItem({ solicitacao, isDragging, selectable, selected, onSelectChange }: SortableItemProps) {
+const SortableItem = memo(function SortableItem({ solicitacao, isDragging, selectable, selected, onSelectChange, aguardaOutroAprovador }: SortableItemProps) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging: isSorting } = useSortable({ id: solicitacao.id });
   const style = { transform: CSS.Transform.toString(transform), transition };
   return (
@@ -98,12 +105,13 @@ const SortableItem = memo(function SortableItem({ solicitacao, isDragging, selec
         selectable={selectable}
         selected={selected}
         onSelectChange={onSelectChange}
+        aguardaOutroAprovador={aguardaOutroAprovador}
       />
     </div>
   );
 });
 
-const SolicitacaoKanbanCard = memo(function SolicitacaoKanbanCard({ solicitacao, isOverlay, selectable, selected, onSelectChange }: KanbanCardProps) {
+const SolicitacaoKanbanCard = memo(function SolicitacaoKanbanCard({ solicitacao, isOverlay, selectable, selected, onSelectChange, aguardaOutroAprovador }: KanbanCardProps) {
   const deadline = parseLocalDate(solicitacao.prazoEntrega);
   const daysRemaining = deadline ? differenceInDays(deadline, new Date()) : 0;
   // Prazo e data, nao instante: so atrasa depois que o dia do prazo termina.
@@ -177,12 +185,16 @@ const SolicitacaoKanbanCard = memo(function SolicitacaoKanbanCard({ solicitacao,
             {formatCurrency(solicitacao.valorTotal)}
           </div>
         )}
+
+        {aguardaOutroAprovador && (
+          <p className="text-[10px] font-bold text-amber-300">{AVISO_PEDIDO_PROPRIO}</p>
+        )}
       </div>
     </motion.div>
   );
 });
 
-function DroppableColumn({ status, solicitacoes, isOver, selectable, selectedIds, onSelectChange }: DroppableColumnProps) {
+function DroppableColumn({ status, solicitacoes, isOver, selectable, selectedIds, onSelectChange, idsAguardandoOutro }: DroppableColumnProps) {
   const config = statusConfig[status as Solicitacao['status']];
   
   return (
@@ -219,6 +231,7 @@ function DroppableColumn({ status, solicitacoes, isOver, selectable, selectedIds
                   selectable={selectable}
                   selected={selectedIds?.has(solicitacao.id)}
                   onSelectChange={(selected: boolean) => onSelectChange?.(solicitacao.id, selected)}
+                  aguardaOutroAprovador={idsAguardandoOutro?.has(solicitacao.id)}
                 />
               ))
             )}
@@ -229,7 +242,7 @@ function DroppableColumn({ status, solicitacoes, isOver, selectable, selectedIds
   );
 }
 
-export function SolicitacaoKanban({ solicitacoes, onStatusChange, selectable, selectedIds, onSelectChange }: SolicitacaoKanbanProps) {
+export function SolicitacaoKanban({ solicitacoes, onStatusChange, selectable, selectedIds, onSelectChange, idsAguardandoOutro }: SolicitacaoKanbanProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [overId, setOverId] = useState<string | null>(null);
 
@@ -258,7 +271,7 @@ export function SolicitacaoKanban({ solicitacoes, onStatusChange, selectable, se
     return null;
   };
 
-  const handleDragEnd = (event: DragEndEvent) => {
+  const handleDragEnd = async (event: DragEndEvent) => {
     const { active, over } = event;
     setActiveId(null); setOverId(null);
     if (!over) return;
@@ -269,7 +282,11 @@ export function SolicitacaoKanban({ solicitacoes, onStatusChange, selectable, se
     if (activeColumn && overColumn && activeColumn !== overColumn) {
       const solicitacao = solicitacoes.find(s => s.id === active.id);
       if (solicitacao) {
-        onStatusChange(active.id as string, overColumn);
+        if (idsAguardandoOutro?.has(solicitacao.id) && (overColumn === 'FORNECEDOR_SELECIONADO' || overColumn === 'REJEITADA')) {
+          toast.error(AVISO_PEDIDO_PROPRIO);
+          return;
+        }
+        if ((await onStatusChange(active.id as string, overColumn)) === false) return;
         toast.success(`Pipeline Updated`, {
           description: `${solicitacao.produto} moved to ${statusConfig[overColumn].label}`,
         });
@@ -301,6 +318,7 @@ export function SolicitacaoKanban({ solicitacoes, onStatusChange, selectable, se
             selectable={selectable}
             selectedIds={selectedIds}
             onSelectChange={onSelectChange}
+            idsAguardandoOutro={idsAguardandoOutro}
           />
         ))}
       </div>

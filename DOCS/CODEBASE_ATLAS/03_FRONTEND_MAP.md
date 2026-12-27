@@ -10,7 +10,7 @@ Mapa pasta a pasta de `src/`. Referências no formato `arquivo:linha`.
 | `src/App.tsx:53` | Monta providers em ordem: `AuthProvider > ThemeProvider > PersistGate > AccessibilityProvider > TooltipProvider > BrowserRouter > NavigationProvider > GlobalErrorBoundary > Suspense > AppContent`. |
 | `src/App.tsx:36` | `PersistGate` — `PersistQueryClientProvider` com `buster: user?.id ?? 'anon'` (isola cache por usuário). |
 | `src/routes/AppRoutes.tsx:11` | Todas as páginas em `lazy()`. |
-| `src/routes/AppRoutes.tsx:61` | `AnimatedRoutes` — rota pública `/auth` + bloco protegido `<ProtectedRoute><Shell/></ProtectedRoute>` cobrindo ~40 rotas com `ModuleErrorBoundary` + `RouteSkeleton`. |
+| `src/routes/AppRoutes.tsx` | `AnimatedRoutes` — rotas públicas (`/auth`, `/auth/nova-senha`, `/termos`, `/privacidade`) + bloco protegido `<ProtectedRoute><Shell/></ProtectedRoute>`. Contagem real no HEAD de 26/12/2026: **65 URLs, 58 protegidas** (fonte viva: `inventario/estado/rotas.json`, `node scripts/inventario/gerar-rotas.mjs --check` acusa desatualização). |
 | `src/features/layout/components/Shell.tsx:7` | Chama `warmTopRoutes()` (prefetch de chunks) e renderiza `MainLayout > Suspense > Outlet`. |
 | `src/features/layout/components/MainLayout.tsx:39` | Sidebar, header (`AdvancedSearch`, `HeaderActions`), `PageTransition`, `BottomNavigation`, FABs, chat, toasts de undo, `OfflineIndicator`. Consome `useKeyboardShortcuts`, `useGlobalUndo`, `useSessionIdleTimeout`, `useScrollRestoration`, `usePerformanceMonitor`. |
 | `src/features/layout/components/PageLoader.tsx:9` | Fallback do `Suspense`. |
@@ -22,7 +22,7 @@ Mapa pasta a pasta de `src/`. Referências no formato `arquivo:linha`.
 - `hooks/AuthContext.ts:6` — `AuthContextType`: `user, session, profile, role, organizationId, grupoId, tenantId, selectedEmpresaId, availableTenants/Empresas, signIn, signUp, signOut, setSelectedEmpresa, hasRole, isAdmin`.
 - `hooks/useAuth.tsx:38` `fetchUserData` — busca em paralelo `profiles`, `user_roles`, RPC `current_tenant_id`, `user_tenants(tenant:tenants(...))`.
 - `hooks/useAuth.tsx:94` `useEffect` — `getSession()` + `onAuthStateChange` (com `setTimeout` para evitar deadlock) + listener `storage` para logout cross-tab.
-- `components/ProtectedRoute.tsx:12` — guard; sem `requiredRole`, sempre libera se `user` existe (controle fino vai via `usePermissions` dentro das páginas).
+- `components/ProtectedRoute.tsx` — guard. Recebe `requiredRole` e é o mecanismo de controle de rota: **49 rotas** de `src/routes/AppRoutes.tsx` declaram o papel exigido. Sem `requiredRole` a rota só exige sessão. O `usePermissions` continua existindo para o controle fino **dentro** da página (botão, campo, ação).
 - `schemas/auth.schemas.ts:3` — `UserProfileSchema`, `TenantSchema`, tipo `Empresa = Tenant`.
 - `types/authRoles.ts:1` — `AppRole = admin | coordinator | buyer | finance | viewer`.
 
@@ -55,7 +55,7 @@ Mapa pasta a pasta de `src/`. Referências no formato `arquivo:linha`.
 
 ## Pages (`src/pages/`)
 
-Todas dentro de `<ProtectedRoute>` exceto `/auth` e `*` (NotFound). Controle fino de permissão dentro das páginas via `usePermissions`.
+Todas dentro de `<ProtectedRoute>` exceto `/auth` e `*` (NotFound). O papel exigido vem de `requiredRole` na própria rota (49 rotas no HEAD de 26/12/2026); `usePermissions` cobre o que é mais fino que a rota. A lista real de URL, página, proteção e papéis sai de `inventario/estado/rotas.json` (`node scripts/inventario/gerar-rotas.mjs --check`).
 
 | Rota | Página |
 |---|---|

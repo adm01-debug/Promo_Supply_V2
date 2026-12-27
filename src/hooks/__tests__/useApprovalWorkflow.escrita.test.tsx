@@ -14,6 +14,8 @@ const h = vi.hoisted(() => {
     single: {} as Record<string, { data: unknown; error: unknown }>,
     lista: {} as Record<string, { data: unknown; error: unknown }>,
     atualizado: {} as Record<string, { data: unknown; error: unknown }>,
+    // O builder do supabase-js so faz a requisicao no then: e ali que o insert conta.
+    enviados: [] as Array<{ tabela: string; linha: unknown }>,
   };
   const semEfeito = async () => {};
   return {
@@ -54,13 +56,14 @@ vi.mock('@/integrations/supabase/client', () => {
   const estado = h.estado;
   const criarChain = (tabela: string) => {
     let mutando = false;
+    let linha: unknown;
     const chain: Record<string, unknown> = {};
     const resultado = () => {
       const fonte = mutando ? estado.atualizado : estado.lista;
       return fonte[tabela] ?? { data: [], error: null };
     };
     chain['update'] = vi.fn(() => { mutando = true; return chain; });
-    chain['insert'] = vi.fn(() => { mutando = true; return chain; });
+    chain['insert'] = vi.fn((valor: unknown) => { mutando = true; linha = valor; return chain; });
     chain['delete'] = vi.fn(() => { mutando = true; return chain; });
     for (const metodo of ['eq', 'in', 'neq', 'order', 'range', 'limit', 'or', 'filter', 'match', 'is', 'gte', 'lte', 'contains']) {
       chain[metodo] = vi.fn(() => chain);
@@ -68,8 +71,10 @@ vi.mock('@/integrations/supabase/client', () => {
     chain['select'] = vi.fn(() => (mutando ? Promise.resolve(resultado()) : chain));
     chain['single'] = vi.fn(async () => estado.single[tabela] ?? { data: null, error: null });
     chain['maybeSingle'] = vi.fn(async () => estado.single[tabela] ?? { data: null, error: null });
-    chain['then'] = (ok: (v: unknown) => unknown, falha?: (e: unknown) => unknown) =>
-      Promise.resolve(resultado()).then(ok, falha);
+    chain['then'] = (ok: (v: unknown) => unknown, falha?: (e: unknown) => unknown) => {
+      if (linha) estado.enviados.push({ tabela, linha });
+      return Promise.resolve(resultado()).then(ok, falha);
+    };
     return chain;
   };
   return {
@@ -109,6 +114,7 @@ describe('useApprovalWorkflow - escrita negada pelo RLS nao vira sucesso', () =>
     h.estado.single = {};
     h.estado.lista = {};
     h.estado.atualizado = {};
+    h.estado.enviados = [];
     h.estado.single['approval_steps'] = { data: etapaPendente, error: null };
     h.estado.single['approval_workflows'] = { data: { status: 'pending', solicitacao_id: 'sol-1' }, error: null };
   });
@@ -124,6 +130,23 @@ describe('useApprovalWorkflow - escrita negada pelo RLS nao vira sucesso', () =>
     expect(h.toast.success).not.toHaveBeenCalled();
     expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('não tem permissão para aprovar'));
     expect(h.dlq.pushToDLQ).not.toHaveBeenCalled();
+  });
+
+  it('aprovar a propria solicitacao e recusado e a recusa chega a audit_logs', async () => {
+    h.estado.single['solicitacoes'] = { data: { solicitante_id: 'u1' }, error: null };
+    const { result } = renderHook(() => useApprovalWorkflow(), { wrapper: criarWrapper() });
+
+    let ok = true;
+    await act(async () => { ok = await result.current.approveStep('step-1'); });
+
+    expect(ok).toBe(false);
+    expect(h.estado.enviados).toEqual([{
+      tabela: 'audit_logs',
+      linha: expect.objectContaining({
+        action_type: 'block', entity_type: 'configuracao',
+        entity_description: expect.stringContaining('SoD Violation'), entity_id: 'step-1',
+      }),
+    }]);
   });
 
   it('approveStep com linha afetada registra a aprovacao', async () => {

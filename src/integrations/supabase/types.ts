@@ -172,9 +172,11 @@ export type Database = {
           colaborador_id: string
           departamento_id: string | null
           dp_atualizado_em: string | null
+          dp_colaborador_id: string | null
           email: string
           situacao: string | null
           time_id: string | null
+          user_id: string | null
           valido_ate: string | null
         }
         ComputedFields: never
@@ -187,9 +189,11 @@ export type Database = {
           colaborador_id: string
           departamento_id?: string | null
           dp_atualizado_em?: string | null
+          dp_colaborador_id?: string | null
           email: string
           situacao?: string | null
           time_id?: string | null
+          user_id?: string | null
           valido_ate?: string | null
         }
         Update: {
@@ -201,9 +205,11 @@ export type Database = {
           colaborador_id?: string
           departamento_id?: string | null
           dp_atualizado_em?: string | null
+          dp_colaborador_id?: string | null
           email?: string
           situacao?: string | null
           time_id?: string | null
+          user_id?: string | null
           valido_ate?: string | null
         }
         Relationships: []
@@ -3085,6 +3091,7 @@ export type Database = {
           dados: NonNullable<Json>
           evento_id: string
           ids: NonNullable<Json>
+          motivo: string | null
           ocorrido_em: string | null
           origem: string | null
           processado_em: string | null
@@ -3096,6 +3103,7 @@ export type Database = {
           dados?: NonNullable<Json>
           evento_id: string
           ids?: NonNullable<Json>
+          motivo?: string | null
           ocorrido_em?: string | null
           origem?: string | null
           processado_em?: string | null
@@ -3106,6 +3114,7 @@ export type Database = {
           dados?: NonNullable<Json>
           evento_id?: string
           ids?: NonNullable<Json>
+          motivo?: string | null
           ocorrido_em?: string | null
           origem?: string | null
           processado_em?: string | null
@@ -6297,18 +6306,22 @@ export type Database = {
           atualizado_em: string
           campos_travados: string[]
           chave_negocio: string | null
+          chave_regra: string | null
           checklist_modelo: NonNullable<Json>
           coluna_id: string | null
           conclusao: string
           condicao: NonNullable<Json>
+          condicao_conclusao: NonNullable<Json>
           criado_em: string
           descricao_modelo: string | null
           evento: string
           evento_conclusao: string | null
           id: string
           nome: string
+          para_cada: string | null
           prazo_campo: string | null
           prazo_dias_uteis: number | null
+          prazo_horas_corridas: number | null
           prioridade: string
           quadro_id: string | null
           responsavel: NonNullable<Json>
@@ -6324,18 +6337,22 @@ export type Database = {
           atualizado_em?: string
           campos_travados?: string[]
           chave_negocio?: string | null
+          chave_regra?: string | null
           checklist_modelo?: NonNullable<Json>
           coluna_id?: string | null
           conclusao?: string
           condicao?: NonNullable<Json>
+          condicao_conclusao?: NonNullable<Json>
           criado_em?: string
           descricao_modelo?: string | null
           evento: string
           evento_conclusao?: string | null
           id?: string
           nome: string
+          para_cada?: string | null
           prazo_campo?: string | null
           prazo_dias_uteis?: number | null
+          prazo_horas_corridas?: number | null
           prioridade?: string
           quadro_id?: string | null
           responsavel?: NonNullable<Json>
@@ -6350,18 +6367,22 @@ export type Database = {
           atualizado_em?: string
           campos_travados?: string[]
           chave_negocio?: string | null
+          chave_regra?: string | null
           checklist_modelo?: NonNullable<Json>
           coluna_id?: string | null
           conclusao?: string
           condicao?: NonNullable<Json>
+          condicao_conclusao?: NonNullable<Json>
           criado_em?: string
           descricao_modelo?: string | null
           evento?: string
           evento_conclusao?: string | null
           id?: string
           nome?: string
+          para_cada?: string | null
           prazo_campo?: string | null
           prazo_dias_uteis?: number | null
+          prazo_horas_corridas?: number | null
           prioridade?: string
           quadro_id?: string | null
           responsavel?: NonNullable<Json>
@@ -8684,6 +8705,37 @@ export type Database = {
         }
         Relationships: []
       }
+      tarefa_ferias: {
+        Row: {
+          atualizado_em: string
+          colaborador_id: string
+          dp_ferias_id: string
+          fim: string
+          inicio: string
+          ocorrido_em: string
+          situacao: string
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          colaborador_id: string
+          dp_ferias_id: string
+          fim: string
+          inicio: string
+          ocorrido_em: string
+          situacao: string
+        }
+        Update: {
+          atualizado_em?: string
+          colaborador_id?: string
+          dp_ferias_id?: string
+          fim?: string
+          inicio?: string
+          ocorrido_em?: string
+          situacao?: string
+        }
+        Relationships: []
+      }
       tarefa_inbox: {
         Row: {
           dados: NonNullable<Json>
@@ -10630,6 +10682,17 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      evento_inbox_sem_tratador: {
+        Row: {
+          mais_antigo: string | null
+          mais_recente: string | null
+          origem: string | null
+          quantidade: number | null
+          tipo: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       evento_rota_entrada: {
         Row: {
           origem: string | null
@@ -10731,6 +10794,17 @@ export type Database = {
           status: string | null
           total_bonus_value: number | null
           total_penalty_value: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      tarefa_inbox_sem_tratador: {
+        Row: {
+          mais_antigo: string | null
+          mais_recente: string | null
+          origem: string | null
+          quantidade: number | null
+          tipo: string | null
         }
         ComputedFields: never
         Relationships: []
@@ -10942,10 +11016,20 @@ export type Database = {
         Returns: number
       }
       acesso_chefe_id: { Args: { p_time_id: string }; Returns: string }
+      acesso_colegas_do_time: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          cargo_id: string
+          colaborador_id: string
+          departamento_id: string
+          email: string
+        }[]
+      }
       acesso_meu_colaborador_id: {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      acesso_meu_time_id: { Args: Record<PropertyKey, never>; Returns: string }
       acesso_meus_papeis: {
         Args: { p_sistema?: string }
         Returns: {
@@ -11408,6 +11492,10 @@ export type Database = {
       eventos_reprocessar_entrada: {
         Args: { p_evento_id: string }
         Returns: boolean
+      }
+      eventos_reprocessar_sem_tratador: {
+        Args: { p_desde?: string; p_limite?: number; p_tipo?: string }
+        Returns: number
       }
       eventos_republicar_sem_destino: {
         Args: { p_limite?: number; p_tipo?: string }
@@ -12174,6 +12262,10 @@ export type Database = {
         Args: { p_dados: Json; p_tipo: string }
         Returns: Json
       }
+      tarefas_aplicar_ferias: {
+        Args: { p_dados: Json; p_tipo: string }
+        Returns: Json
+      }
       tarefas_avaliar_condicao: {
         Args: { p_condicao: Json; p_dados: Json }
         Returns: boolean
@@ -12194,6 +12286,10 @@ export type Database = {
       tarefas_cronometro: {
         Args: { p_acao: string; p_minutos?: number; p_tarefa_id: string }
         Returns: Json
+      }
+      tarefas_dados_por_item: {
+        Args: { p_dados: Json; p_para_cada: string }
+        Returns: Json[]
       }
       tarefas_dia_util: {
         Args: { p_data: string; p_feriados: string[] }
@@ -12279,6 +12375,17 @@ export type Database = {
         Args: { p_quadro_id: string }
         Returns: boolean
       }
+      tarefas_prazo_da_regra: {
+        Args: {
+          p_agora?: string
+          p_dados: Json
+          p_regra: Omit<
+            Database["public"]["Tables"]["regras_tarefa"]["Row"],
+            Database["public"]["Tables"]["regras_tarefa"]["ComputedFields"]
+          >
+        }
+        Returns: string
+      }
       tarefas_prazo_horas_uteis: {
         Args: { p_horas: number; p_inicio: string }
         Returns: string
@@ -12316,6 +12423,12 @@ export type Database = {
         Returns: Json
       }
       tarefas_regra_salvar: { Args: { p_regra: Json }; Returns: Json }
+      tarefas_regras_ligar: {
+        Args: { p_chaves: string[]; p_ligar?: boolean; p_sistema: string }
+        Returns: number
+      }
+      tarefas_regras_semear: { Args: { p_sistema: string }; Returns: Json }
+      tarefas_regras_semente: { Args: { p_sistema?: string }; Returns: Json[] }
       tarefas_resolver_responsavel: {
         Args: {
           p_base?: string
@@ -12396,10 +12509,15 @@ export type Database = {
         }
         Returns: string
       }
+      tarefas_status_publicacao: {
+        Args: { p_retorno: string }
+        Returns: string
+      }
       tarefas_subtrair_dias_uteis: {
         Args: { p_feriados: string[]; p_fim: string; p_n: number }
         Returns: string
       }
+      tarefas_trata_tipo: { Args: { p_tipo: string }; Returns: boolean }
       tarefas_ultimo_dia_util_ate: {
         Args: { p_data: string; p_feriados: string[] }
         Returns: string
