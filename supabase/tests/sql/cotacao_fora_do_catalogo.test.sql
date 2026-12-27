@@ -56,6 +56,9 @@ begin
   perform pg_temp.recusa('pedido_fechado', 'I1', 1, c_ok);
   perform pg_temp.recusa('fornecedor_sem_singu', 'I1', 2, c_ok || '{"fornecedor_id":"f0000000-0000-4000-8000-0000000000c2"}');
   perform pg_temp.recusa('valor_invalido', 'I1', 2, c_ok || '{"custo_unitario":0}');
+  perform pg_temp.recusa('valor_invalido', 'I1', 2, c_ok || '{"custo_unitario":"NaN"}');
+  perform pg_temp.recusa('valor_invalido', 'I1', 2, c_ok || '{"quantidade_cotada":"NaN"}');
+  perform pg_temp.recusa('valor_invalido', 'I1', 2, c_ok || '{"custo_unitario":"Infinity"}');
   perform pg_temp.recusa('validade_invalida', 'I1', 2, c_ok || jsonb_build_object('validade_ate', current_date - 2));
   perform pg_temp.recusa('falta_detalhe', 'I1', 2, c_ok - 'ipi_incluso');
   if exists (select 1 from public.cotacoes where tipo = 'comercial') then raise exception 'recusa deixou cotacao'; end if;
@@ -102,4 +105,21 @@ do $t$ begin
      or has_function_privilege('anon', 'public.responder_pedido_de_cotacao(uuid,jsonb)', 'EXECUTE') then
     raise exception 'permissao sobrando';
   end if;
+end $t$;
+
+-- Regra desligada: erro e nada gravado, para o reenvio criar a tarefa quando ela voltar.
+do $t$
+declare v_recusou boolean := true;
+begin
+  update public.regras_tarefa set ativa = false where tipo = 'cotar_item_fora_catalogo';
+  begin
+    perform pg_temp.pedir('I-SEM-REGRA', 1);
+    v_recusou := false;
+  exception when others then
+    if sqlerrm not like 'tarefa_nao_criada:%' then raise; end if;
+  end;
+  if not v_recusou then raise exception 'pedido gravado sem tarefa'; end if;
+  if exists (select 1 from public.pedidos_de_cotacao where gifts_item_id = 'I-SEM-REGRA') then raise exception 'pedido ficou gravado'; end if;
+  update public.regras_tarefa set ativa = true where tipo = 'cotar_item_fora_catalogo';
+  if (pg_temp.pedir('I-SEM-REGRA', 1) ->> 'tarefas_criadas')::int <> 1 then raise exception 'o reenvio nao criou a tarefa'; end if;
 end $t$;
