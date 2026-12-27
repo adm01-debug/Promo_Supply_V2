@@ -123,8 +123,14 @@ export const adaptToLegacyFormat = (
   organizationName?: string;
   prioridade: string | null;
   tenantId: string | null;
+  /** Id do gestor que responde -- e o que o filtro de vendedor compara. */
+  aprovadorId: string | null;
+  /** Nome do gestor, sem a normalizacao de `vendedor` (`GESTOR_SEM_NOME`). */
+  gestorNome: string;
 } => ({
   id: sol.id,
+  aprovadorId: sol.aprovador_id ?? null,
+  gestorNome: (nomesDeGestor?.get((sol.aprovador_id ?? '').trim()) ?? '').trim(),
   itemNumber: sol.numero || sol.id.slice(0, 8),
   empresa: nullishStr(sol.departamento, 'Empresa'),
   produto: sol.titulo,
@@ -139,6 +145,9 @@ export const adaptToLegacyFormat = (
   prioridade: sol.prioridade ?? null,
   tenantId: sol.tenant_id ?? null,
   vendedor: nomeDoGestor(sol, nomesDeGestor),
+  // E052 (B3-452): o fornecedor vem no join da lista e o filtro avancado agora
+  // tem campo. Sem join, a linha simplesmente nao casa o filtro de fornecedor.
+  fornecedor: (sol.fornecedor?.nome_fantasia || sol.fornecedor?.razao_social || '').trim() || null,
   prazoEntrega: nullishStr(sol.data_necessidade, sol.created_at),
   valorTotal: nullishNum(sol.valor_estimado),
   triagemMotivo: sol.triagem_motivo ?? null,

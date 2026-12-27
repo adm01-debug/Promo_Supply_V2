@@ -16,6 +16,8 @@ export interface LegacySolicitacao {
   vendedor: string;
   prazoEntrega: string;
   fornecedorSelecionado?: string;
+  /** Nome do fornecedor da solicitacao (`solicitacoes.fornecedor_id`), quando ha. */
+  fornecedor?: string | null;
   valorUnitario?: number;
   valorTotal?: number;
   /** Motivo de triagem vinda do banco (`solicitacoes.triagem_motivo`). */

@@ -18,6 +18,11 @@ on:
   pull_request:
     branches: [ main ]
 
+# Envio novo na mesma PR cancela a rodada anterior; na main nada é cancelado.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   quality-gate:
     name: Quality Gate (Lint, Typecheck, RLS Audit)

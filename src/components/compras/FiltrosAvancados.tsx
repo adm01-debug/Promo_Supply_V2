@@ -46,7 +46,7 @@ export interface AdvancedFilters {
   status: string[];
 }
 
-const initialFilters: AdvancedFilters = {
+export const initialFilters: AdvancedFilters = {
   dateRange: { from: '', to: '' },
   valorMin: 0,
   valorMax: 100000,
@@ -85,11 +85,23 @@ interface FiltrosAvancadosProps {
   filters: AdvancedFilters;
   onFiltersChange: (filters: AdvancedFilters) => void;
   onApply: () => void;
+  /** Nomes de vendedor que constam nas solicitacoes carregadas. */
+  vendedoresDisponiveis?: { id: string; nome: string }[];
+  /** Nomes de fornecedor que constam nas solicitacoes carregadas. */
+  fornecedoresDisponiveis?: string[];
 }
 
-export function FiltrosAvancados({ filters, onFiltersChange, onApply }: FiltrosAvancadosProps) {
+export function FiltrosAvancados({ filters, onFiltersChange, onApply, vendedoresDisponiveis = [], fornecedoresDisponiveis = [] }: FiltrosAvancadosProps) {
   const [open, setOpen] = useState(false);
+  // E052: o painel guardava `localFilters` so na montagem. Depois de aplicar um
+  // filtro, reabrir mostrava o estado antigo e "Limpar" restaurava os filtros da
+  // PRIMEIRA abertura -- clicar em Aplicar devolvia os filtros velhos. Agora a
+  // abertura copia o que esta aplicado, e a copia e a base de toda edicao.
   const [localFilters, setLocalFilters] = useState<AdvancedFilters>(filters);
+  const abrirPainel = (proximo: boolean) => {
+    if (proximo) setLocalFilters(filters);
+    setOpen(proximo);
+  };
   const { availableEmpresas } = useAuth();
   const empresasOptions = useMemo(
     () => montarEmpresas(availableEmpresas).map((e) => e.nome),
@@ -127,11 +139,13 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply }: FiltrosA
   ].reduce((a, b) => a + b, 0);
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet open={open} onOpenChange={abrirPainel}>
       <SheetTrigger asChild>
         <Button
           variant="outline"
           size="sm"
+          title="Filtros Avançados"
+          aria-label="Filtros Avançados"
           className="h-12 w-12 rounded-xl bg-white/[0.03] border-white/5 hover:border-violet-500/40 relative shadow-lg"
         >
           <span className="relative inline-flex">
@@ -247,6 +261,61 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply }: FiltrosA
               </AccordionContent>
             </AccordionItem>
 
+            {/* E052 (B3-452): o contrato ja tinha vendedor e fornecedor, mas
+                nenhum dos dois existia na interface -- o filtro nunca podia ser
+                usado. As opcoes saem das solicitacoes carregadas. */}
+            <AccordionItem value="vendedores" className="border-white/5">
+              <AccordionTrigger className="hover:no-underline py-4 hover:bg-white/[0.02] px-4 rounded-xl">
+                <div className="flex items-center gap-3 text-white font-black uppercase tracking-widest text-xs">
+                  <User className="w-4 h-4 text-violet-400" />
+                  Vendedor
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="px-4">
+                <div className="pt-2 space-y-2 max-h-48 overflow-y-auto">
+                  {vendedoresDisponiveis.length === 0 && (
+                    <p className="text-[11px] text-zinc-500">Nenhum vendedor nas solicitações carregadas.</p>
+                  )}
+                  {vendedoresDisponiveis.map(vendedor => (
+                    <div key={vendedor.id} className="flex items-center gap-3">
+                      <Checkbox
+                        id={`vendedor-${vendedor.id}`}
+                        checked={localFilters.vendedores.includes(vendedor.id)}
+                        onCheckedChange={() => toggleArrayValue('vendedores', vendedor.id)}
+                      />
+                      <Label htmlFor={`vendedor-${vendedor.id}`} className="text-xs font-medium text-zinc-300 cursor-pointer">{vendedor.nome}</Label>
+                    </div>
+                  ))}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+
+            <AccordionItem value="fornecedores" className="border-white/5">
+              <AccordionTrigger className="hover:no-underline py-4 hover:bg-white/[0.02] px-4 rounded-xl">
+                <div className="flex items-center gap-3 text-white font-black uppercase tracking-widest text-xs">
+                  <Building2 className="w-4 h-4 text-violet-400" />
+                  Fornecedor
+                </div>
+              </AccordionTrigger>
+              <AccordionContent className="px-4">
+                <div className="pt-2 space-y-2 max-h-48 overflow-y-auto">
+                  {fornecedoresDisponiveis.length === 0 && (
+                    <p className="text-[11px] text-zinc-500">Nenhuma cotação com fornecedor nas solicitações carregadas.</p>
+                  )}
+                  {fornecedoresDisponiveis.map(fornecedor => (
+                    <div key={fornecedor} className="flex items-center gap-3">
+                      <Checkbox
+                        id={`fornecedor-${fornecedor}`}
+                        checked={localFilters.fornecedores.includes(fornecedor)}
+                        onCheckedChange={() => toggleArrayValue('fornecedores', fornecedor)}
+                      />
+                      <Label htmlFor={`fornecedor-${fornecedor}`} className="text-xs font-medium text-zinc-300 cursor-pointer">{fornecedor}</Label>
+                    </div>
+                  ))}
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+
             <AccordionItem value="prioridades" className="border-white/5">
               <AccordionTrigger className="hover:no-underline py-4 hover:bg-white/[0.02] px-4 rounded-xl">
                 <div className="flex items-center gap-3 text-white font-black uppercase tracking-widest text-xs">
@@ -289,4 +358,3 @@ export function FiltrosAvancados({ filters, onFiltersChange, onApply }: FiltrosA
   );
 }
 
-export { initialFilters };
