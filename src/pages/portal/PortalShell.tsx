@@ -39,7 +39,7 @@ const PortalShell = () => {
           </Button>
         </div>
       </header>
-      <main className="max-w-4xl mx-auto p-4">
+      <main className="max-w-4xl mx-auto p-4 [&_input]:border-input">
         <Suspense fallback={<PageLoader />}>
           <Outlet />
         </Suspense>

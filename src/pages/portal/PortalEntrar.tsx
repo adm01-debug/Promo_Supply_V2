@@ -12,7 +12,7 @@ import { mensagemDeErroDaEdge } from "@/lib/invokeEdge";
 
 const Moldura = ({ titulo, children }: { titulo: string; children: React.ReactNode }) => (
   <div className="min-h-screen flex items-center justify-center bg-background p-4">
-    <Card className="w-full max-w-md p-6 space-y-4">
+    <Card className="w-full max-w-md p-6 space-y-4 [&_input]:border-input">
       <p className="text-sm text-muted-foreground">Portal do Fornecedor</p>
       <h1 className="text-xl font-semibold">{titulo}</h1>
       {children}
