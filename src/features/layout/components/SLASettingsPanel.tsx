@@ -99,7 +99,8 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
       toast.error('O threshold de atenção deve ser maior que o crítico');
       return;
     }
-    if (localSettings.warningThresholdDays < 1 || localSettings.criticalThresholdDays < 1) {
+    // Campo vazio chega como NaN: `< 1` deixaria passar.
+    if (!(localSettings.warningThresholdDays >= 1 && localSettings.criticalThresholdDays >= 1)) {
       toast.error('Os thresholds devem ser pelo menos 1 dia');
       return;
     }
@@ -221,16 +222,16 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
                   disabled={!editaLimites}
                   min={1}
                   max={30}
-                  value={localSettings.warningThresholdDays}
+                  value={Number.isNaN(localSettings.warningThresholdDays) ? '' : localSettings.warningThresholdDays}
                   onChange={(e) =>
                     setLocalSettings({
                       ...localSettings,
-                      warningThresholdDays: parseInt(e.target.value, 10) || 1,
+                      warningThresholdDays: parseInt(e.target.value, 10),
                     })
                   }
                 />
                 <p className="text-xs text-muted-foreground">
-                  Alerta e cobrança do fornecedor quando faltarem {localSettings.warningThresholdDays} dias
+                  Alerta e cobrança do fornecedor quando faltarem {localSettings.warningThresholdDays || '—'} dias
                 </p>
               </div>
 
@@ -245,16 +246,16 @@ export const SLASettingsPanel = forwardRef<HTMLDivElement>((_props, ref) => {
                   disabled={!editaLimites}
                   min={1}
                   max={30}
-                  value={localSettings.criticalThresholdDays}
+                  value={Number.isNaN(localSettings.criticalThresholdDays) ? '' : localSettings.criticalThresholdDays}
                   onChange={(e) =>
                     setLocalSettings({
                       ...localSettings,
-                      criticalThresholdDays: parseInt(e.target.value, 10) || 1,
+                      criticalThresholdDays: parseInt(e.target.value, 10),
                     })
                   }
                 />
                 <p className="text-xs text-muted-foreground">
-                  Alerta urgente quando faltar {localSettings.criticalThresholdDays} dia(s)
+                  Alerta urgente quando faltar {localSettings.criticalThresholdDays || '—'} dia(s)
                 </p>
               </div>
             </div>

@@ -81,6 +81,24 @@ describe('SLASettingsPanel - limites da empresa', () => {
     );
   });
 
+  it('apagar o campo deixa vazio, e vazio ou zero nao sao trocados por 1 sozinhos', async () => {
+    abrir();
+    await waitFor(() => expect(campo('warning').value).toBe('7'));
+
+    fireEvent.change(campo('warning'), { target: { value: '' } });
+    expect(campo('warning').value).toBe('');
+    expect(screen.getByRole('dialog')).not.toHaveTextContent('NaN');
+    fireEvent.click(screen.getByRole('button', { name: /salvar/i }));
+
+    fireEvent.change(campo('warning'), { target: { value: '0' } });
+    fireEvent.change(campo('critical'), { target: { value: '0' } });
+    expect(campo('warning').value).toBe('0');
+    fireEvent.click(screen.getByRole('button', { name: /salvar/i }));
+
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(banco.upsert).not.toHaveBeenCalled();
+  });
+
   it('com erro de leitura avisa, trava os campos e nao sobrescreve o banco', async () => {
     banco.leitura = { data: null, error: { message: 'falhou' } };
     abrir();
