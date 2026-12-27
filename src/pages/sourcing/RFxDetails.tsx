@@ -63,7 +63,11 @@ const RFxDetails = memo(() => {
   } | null>(null);
   const [convidarAberto, setConvidarAberto] = useState(false);
   const [buscaFornecedor, setBuscaFornecedor] = useState("");
-  const { data: fornecedoresConvidaveis } = useFornecedoresParaConvite(event?.category_id ?? null);
+  const {
+    data: fornecedoresConvidaveis,
+    isError: erroFornecedores,
+    refetch: recarregarFornecedores,
+  } = useFornecedoresParaConvite(event?.category_id ?? null);
   const [aba, setAba] = useState("overview");
   const [cancelamentoAberto, setCancelamentoAberto] = useState(false);
   const [adjudicacaoAberta, setAdjudicacaoAberta] = useState(false);
@@ -746,10 +750,23 @@ const RFxDetails = memo(() => {
                     </button>
                   );
                 })}
-              {(fornecedoresConvidaveis ?? []).filter((f) => !fornecedoresJaConvidados.has(f.id)).length === 0 && (
-                <p className="text-sm text-muted-foreground text-center py-6">
-                  Nenhum fornecedor disponível para convidar.
-                </p>
+              {!fornecedoresConvidaveis ? (
+                erroFornecedores ? (
+                  <div className="text-center py-6 space-y-2">
+                    <p className="text-sm text-muted-foreground">Não foi possível carregar os fornecedores.</p>
+                    <Button variant="outline" size="sm" onClick={() => void recarregarFornecedores()}>
+                      Tentar de novo
+                    </Button>
+                  </div>
+                ) : (
+                  <Skeleton className="h-12" />
+                )
+              ) : (
+                fornecedoresConvidaveis.filter((f) => !fornecedoresJaConvidados.has(f.id)).length === 0 && (
+                  <p className="text-sm text-muted-foreground text-center py-6">
+                    Nenhum fornecedor disponível para convidar.
+                  </p>
+                )
               )}
             </div>
             <DialogFooter>
