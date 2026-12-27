@@ -13,6 +13,8 @@
 -- CONTRATO PARA O CONVITE (PR3): gravar a linha em `fornecedor_usuarios` com `convite_hash` e
 -- `convite_expira_em` ANTES de `auth.admin.createUser`. E' o convite PENDENTE que faz a conta
 -- nascer `supplier`; e-mail sem convite pendente nasce usuario interno, como sempre.
+-- Dois fornecedores podem ter convite pendente para o mesmo e-mail: o "aceitar" so define senha se
+-- a conta ainda nao tiver aceite em outro vinculo (senao o segundo link troca a senha da conta).
 --
 -- SECURITY DEFINER justificado: os dois gatilhos leem `auth.users`/`fornecedor_usuarios` e rodam
 -- sob `service_role` e `supabase_auth_admin`, que nao tem SELECT ali. EXECUTE revogado de
@@ -133,8 +135,10 @@ $function$;
 
 REVOKE ALL ON FUNCTION public.guard_fornecedor_usuario_conta() FROM PUBLIC, anon, authenticated;
 
+-- `ativo` e `convite_hash` tambem: reativar ou reconvidar nao pode ligar conta interna nem deixar
+-- link de senha em e-mail que ja ganhou conta `supplier`.
 CREATE OR REPLACE TRIGGER guard_fornecedor_usuario_conta
-  BEFORE INSERT OR UPDATE OF email, user_id ON public.fornecedor_usuarios
+  BEFORE INSERT OR UPDATE OF email, user_id, ativo, convite_hash ON public.fornecedor_usuarios
   FOR EACH ROW EXECUTE FUNCTION public.guard_fornecedor_usuario_conta();
 
 -- ---------------------------------------------------------------------------
