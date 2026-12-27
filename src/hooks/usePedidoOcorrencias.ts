@@ -34,8 +34,20 @@ const tabela = () =>
 
 const chamarRpc = (fn: string, args: Record<string, unknown>) =>
   (supabase as unknown as {
-    rpc(fn: string, args: Record<string, unknown>): Resposta<{ repetido: boolean; ocorrencias_abertas: number; parcelas_liberadas: number }>;
+    rpc(fn: string, args: Record<string, unknown>): Resposta<{
+      repetido: boolean; ocorrencias_abertas: number; parcelas_liberadas: number; saldo_retido_por?: string | null;
+    }>;
   }).rpc(fn, args);
+
+/** Por que o saldo do fabricado segue retido depois de encerrar (`saldo_retido_por` do banco). */
+const MOTIVO_DO_SALDO_RETIDO: Record<string, string> = {
+  peca_reprovada: 'há peça reprovada na triagem. Ele sai quando a reposição for aprovada',
+  triagem_parcial: 'a triagem aprovou só uma parte',
+  quantidade_menor: 'a quantidade aprovada não cobre a ordem',
+  conferir_quantidade: 'a ordem tem mais de um item e falta conferir a quantidade de cada um',
+  sem_triagem: 'a triagem ainda não chegou',
+  ordem_nao_aprovada: 'a ordem de compra ainda não foi aprovada',
+};
 
 const chaveDaConsulta = (pedidoId: string | undefined) => ['pedido-ocorrencias', pedidoId];
 
@@ -74,6 +86,8 @@ export function usePedidoOcorrencias(pedidoId: string | undefined) {
       if (data?.repetido) toast.info('Esta ocorrência já estava encerrada. Nada foi alterado.');
       else if ((data?.parcelas_liberadas ?? 0) > 0) toast.success('Ocorrência encerrada: o saldo retido foi liberado para o pagamento.');
       else if ((data?.ocorrencias_abertas ?? 0) > 0) toast.success('Ocorrência encerrada. Ainda há outra aberta nesta OC, então o saldo segue retido.');
+      else if (data?.saldo_retido_por && MOTIVO_DO_SALDO_RETIDO[data.saldo_retido_por])
+        toast.info(`Ocorrência encerrada. Se houver saldo do fabricado, ele segue retido: ${MOTIVO_DO_SALDO_RETIDO[data.saldo_retido_por]}.`);
       else toast.success('Ocorrência encerrada.');
       await queryClient.invalidateQueries({ queryKey: chaveDaConsulta(pedidoId) });
     } catch (err: unknown) {

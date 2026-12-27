@@ -2342,6 +2342,10 @@
     {
       "arquivo": "20270110110000_fiscal_events_somente_servidor.sql",
       "sha256": "1ec27b44120d1e321e32bce8fe5ba06c3463c995248f0556631480aba5e67e6f"
+    },
+    {
+      "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
+      "sha256": "67610e47d647c722ee95f986063d739268a6d5c0ae5594be079420138d8e9cb3"
     }
   ]
 }

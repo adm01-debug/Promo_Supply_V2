@@ -15,6 +15,9 @@ ROLLBACK="$RAIZ/supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parce
 MIG_OC="$RAIZ/supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
 MIG_IDS="$RAIZ/supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql"
 ROLLBACK_OC="$RAIZ/supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
+# E354: encerrar a ocorrencia usa a mesma conta da triagem.
+MIG_SALDO="$RAIZ/supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
+ROLLBACK_SALDO="$RAIZ/supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
 MIG3="$RAIZ/supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql"
 ROLLBACK3="$RAIZ/supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
 
@@ -126,6 +129,19 @@ psql_ -f "$MIG_IDS"
 psql_ -f "$AQUI/ocorrencia_ids_nao_uuid.test.sql"
 echo "--- testes de ocorrencia"
 psql_ -f "$AQUI/ocorrencia_ids_nao_uuid.test.sql"
+psql_ -f "$AQUI/ocorrencia_fornecedor.test.sql"
+echo "--- saldo so com a mercadoria aprovada (E354), aplicada duas vezes"
+# A guarda real dos pagamentos (20261207010000): ela recusa aprovacao feita por usuario logado,
+# e e um usuario logado que encerra a ocorrencia.
+sed -n '/^CREATE OR REPLACE FUNCTION public.guard_pagamento_supply_so_pede/,/^\$fn\$;/p' \
+  "$RAIZ/supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql" > "$TMP/guarda.sql"
+psql_ -f "$TMP/guarda.sql"
+psql_ -c "create trigger a0_guard_pagamento_supply_so_pede before insert or update or delete on public.pagamentos for each row execute function public.guard_pagamento_supply_so_pede()"
+psql_ -f "$MIG_SALDO"
+psql_ -f "$MIG_SALDO"
+psql_ -f "$AQUI/saldo_com_mercadoria_aprovada.test.sql"
+psql_ -f "$AQUI/ocorrencia_fornecedor.test.sql"
+psql_ -f "$ROLLBACK_SALDO"
 psql_ -f "$AQUI/ocorrencia_fornecedor.test.sql"
 echo "--- rollback da ocorrencia e nova aplicacao"
 psql_ -f "$ROLLBACK_OC"
