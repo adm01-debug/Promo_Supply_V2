@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ITENS_HOMOLOGACAO,
+  avisoDeHomologacao,
   PROVISORIO_LIMITE,
   desfechoPermitido,
   fornecedorLiberado,
@@ -89,5 +90,25 @@ describe('RB-020 checklist de homologacao', () => {
     expect(inicioDoProvisorio()).toBe(dia(em15Dias));
     expect(provisorioVencido({ desfecho: 'provisorio', provisorio_expira_em: inicioDoProvisorio() })).toBe(false);
     expect(provisorioVencido({ desfecho: 'provisorio', provisorio_expira_em: dia(em15Dias) }, dia(em15Dias))).toBe(false);
+  });
+});
+
+describe('aviso de homologacao na ordem de compra', () => {
+  const provisorio = { desfecho: 'provisorio', provisorio_limite: 3000, provisorio_expira_em: '2999-12-31' };
+
+  it('so o homologado passa sem aviso', () => {
+    expect(avisoDeHomologacao({ desfecho: 'homologado' }, 100)).toBeNull();
+    expect(avisoDeHomologacao(null, 100)).toContain('sem homologação');
+    expect(avisoDeHomologacao({ desfecho: 'nao_homologado' }, 100)).toContain('reprovado');
+  });
+
+  it('provisorio vigente avisa o limite e diz quando a ordem passa dele', () => {
+    expect(avisoDeHomologacao(provisorio, 3000)).toContain('31/12/2999');
+    expect(avisoDeHomologacao(provisorio, 3000)).not.toContain('passa do limite');
+    expect(avisoDeHomologacao(provisorio, 3000.01)).toContain('passa do limite');
+  });
+
+  it('provisorio sem data de validade conta como vencido', () => {
+    expect(avisoDeHomologacao({ desfecho: 'provisorio', provisorio_expira_em: null }, 1)).toContain('vencida');
   });
 });
