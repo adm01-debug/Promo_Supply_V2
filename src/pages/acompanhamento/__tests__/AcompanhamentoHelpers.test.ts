@@ -194,6 +194,29 @@ describe('calcularSLA', () => {
     expect(result.diasRestantes).toBeLessThanOrEqual(3);
   });
 
+  // Tarefa 205: o prazo e uma data, nao um instante. `isPast` na meia-noite do
+  // dia do prazo marcava "atrasado" o pedido que ainda vencia naquele dia.
+  describe('atraso so depois que o dia do prazo termina', () => {
+    const comRelogio = (iso: string) => {
+      vi.setSystemTime(new Date(iso));
+      return calcularSLA('2024-06-20', 'EM_TRANSITO');
+    };
+
+    it('vespera do prazo: nao esta atrasado', () => {
+      expect(comRelogio('2024-06-19T12:00:00-03:00').status).not.toBe('atrasado');
+    });
+
+    it('no dia do prazo, inclusive no fim do dia: nao esta atrasado', () => {
+      expect(comRelogio('2024-06-20T00:00:01-03:00').status).toBe('critico');
+      expect(comRelogio('2024-06-20T09:30:00-03:00').status).toBe('critico');
+      expect(comRelogio('2024-06-20T23:59:59-03:00').status).toBe('critico');
+    });
+
+    it('dia seguinte ao prazo: esta atrasado', () => {
+      expect(comRelogio('2024-06-21T00:00:01-03:00').status).toBe('atrasado');
+    });
+  });
+
   it('has color and bgColor in every result', () => {
     const results = [
       calcularSLA('2024-06-10', 'EM_TRANSITO'), // atrasado
