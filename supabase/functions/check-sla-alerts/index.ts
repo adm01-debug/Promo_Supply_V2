@@ -9,7 +9,7 @@ import {
   carregarDestinatariosPorPapel,
   destinatariosDoTenant,
 } from "../_shared/destinatariosPorPapel.ts";
-import { cobrarPrazoDosFornecedores } from "./prazoFornecedor.ts";
+import { cobrarPrazoDosFornecedores, dataBR, diaEmSaoPaulo, somaDias } from "./prazoFornecedor.ts";
 
 /** Papeis que recebem aviso de pagamento vencido. */
 const PAPEIS_PAGAMENTO = ["admin", "finance"] as const;
@@ -132,9 +132,10 @@ Deno.serve(async (req) => {
     logger.info('Starting SLA and alerts check...');
 
     const now = new Date();
-    const today = now.toISOString().split('T')[0];
-    const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];
-    const twoDays = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+    // Dia civil de Sao Paulo: em UTC, entre 21h e 24h o `toISOString()` ja
+    // esta no dia seguinte e o pedido com previsao para hoje saia vencido.
+    const today = diaEmSaoPaulo(now);
+    const twoDays = somaDias(today, 2);
 
     const result: AlertResult = {
       sla_warnings: 0,
@@ -173,7 +174,7 @@ Deno.serve(async (req) => {
             tenant_id: order.tenant_id,
             type: 'sla_warning',
             title: `Alerta SLA: ${order.numero}`,
-            message: `Pedido ${order.numero} vence em breve (${new Date(order.data_previsao!).toLocaleDateString('pt-BR')})`,
+            message: `Pedido ${order.numero} vence em breve (${dataBR(order.data_previsao!)})`,
             priority: 'high',
             data: { pedido_id: order.id, pedido_numero: order.numero },
             action_url: `/pedidos?id=${order.id}`,
@@ -200,7 +201,7 @@ Deno.serve(async (req) => {
 
       for (const order of ordersCritical || []) {
         if (order.comprador_id) {
-          const isOverdue = new Date(order.data_previsao!) < new Date(today);
+          const isOverdue = order.data_previsao!.slice(0, 10) < today;
           const sent = await insertIfNotDuplicate(supabase, {
             user_id: order.comprador_id,
             tenant_id: order.tenant_id,
