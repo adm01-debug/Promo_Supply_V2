@@ -42,13 +42,13 @@ function responder(erro: ErroDeContrato, legado: Record<string, unknown>): Respo
  * Recusa de schema do envelope: TODOS os campos errados, 422, mantendo
  * `erro: "evento_invalido"` e `campo` (o primeiro) para quem ja os le.
  */
-export function recusaDeEvento(nome: string, issues: IssueZod[]): Response {
+export function recusaDeEvento(nome: string, issues: IssueZod[], versao: number = VERSAO_ENVELOPE): Response {
   const fields = camposDeIssuesZod(issues);
   const erro = new ErroDeContrato(
     "contrato_invalido",
     "evento fora do contrato",
     fields,
-    { name: nome, version: `v${VERSAO_ENVELOPE}` },
+    { name: nome, version: `v${versao}` },
   );
   return responder(erro, { erro: "evento_invalido", campo: fields[0]?.field });
 }
@@ -57,7 +57,7 @@ export function recusaDeEvento(nome: string, issues: IssueZod[]): Response {
  * Versao de envelope que esta edge nao sabe ler. Ja era 422; o que muda e que a
  * resposta passa a DIZER quais versoes sao aceitas, em vez de so ecoar a pedida.
  */
-export function recusaDeVersao(nome: string, pedida: unknown): Response {
-  const erro = erroVersaoDesconhecida(nome, String(pedida), [`v${VERSAO_ENVELOPE}`]);
+export function recusaDeVersao(nome: string, pedida: unknown, aceita: number = VERSAO_ENVELOPE): Response {
+  const erro = erroVersaoDesconhecida(nome, String(pedida), [`v${aceita}`]);
   return responder(erro, { erro: "versao_nao_suportada", versao: pedida });
 }

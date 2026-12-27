@@ -60,7 +60,7 @@ import {
   type BulkOperationsPreviewProps,
   entityConfig,
 } from './bulk-operations/bulkOperationsTypes';
-import { montarSnapshotDeStatus } from './bulk-operations/bulkUndo';
+import { montarSnapshotDeStatus, voltaPermitida } from './bulk-operations/bulkUndo';
 
 export type { BulkItem, BulkAction, BulkPreviewChange };
 
@@ -166,6 +166,15 @@ export function BulkOperationsPreview({
   const handleExecute = async () => {
     if (!selectedAction || affectedItems.length === 0) return;
 
+    // Quem já está no destino não muda: fica fora do envio e da contagem (e uma
+    // aprovação repetida não regrava data nem trilha).
+    const destino = selectedAction.id === 'change-status' ? targetStatus : selectedAction.targetStatus;
+    const aMudar = affectedItems.filter(i => !destino || i.status !== destino);
+    if (aMudar.length === 0) {
+      toast.info('Os itens selecionados já estão neste status.');
+      return;
+    }
+
     setIsExecuting(true);
     setExecutionProgress(0);
 
@@ -177,7 +186,7 @@ export function BulkOperationsPreview({
 
       const success = await onExecute(
         selectedAction,
-        affectedItems.map(i => i.id),
+        aMudar.map(i => i.id),
         { targetStatus }
       );
 
@@ -185,15 +194,24 @@ export function BulkOperationsPreview({
       setExecutionProgress(100);
 
       if (success) {
+        // Na exclusão o aviso é de quem executa, que sabe quantas linhas saíram.
+        if (selectedAction.id === 'delete') {
+          onClose();
+          return;
+        }
         const enviados = Array.isArray(success)
-          ? affectedItems.filter(i => success.includes(i.id))
-          : affectedItems;
+          ? aMudar.filter(i => success.includes(i.id))
+          : aMudar;
         // QA (botoes/mocks 6): mark-paid/mark-shipped/mark-delivered/approve/
         // deactivate tambem sao mudanca de status (useBulkOperations.ts:33-40
         // manda as cinco para o mesmo onUpdateStatus), entao as cinco tambem
         // tem estado anterior para voltar. Antes so `change-status` tinha
         // snapshot e o "Desfazer" das outras respondia "Nada para desfazer".
-        const snapshot = montarSnapshotDeStatus(selectedAction, targetStatus, enviados);
+        const anterior = montarSnapshotDeStatus(selectedAction, targetStatus, enviados);
+        const snapshot =
+          anterior && destino && voltaPermitida(entityType, destino, Object.values(anterior))
+            ? anterior
+            : null;
         setUndoSnapshot(snapshot);
         undoSnapshotRef.current = snapshot;
         // O botao "Desfazer" so aparece quando existe snapshot: oferecer o botao
@@ -202,9 +220,7 @@ export function BulkOperationsPreview({
         toast.success(
           `${enviados.length} ${config.label.toLowerCase()} atualizado(s) com sucesso!`,
           {
-            description: selectedAction.id === 'delete'
-              ? `Ação: ${selectedAction.label} (definitiva, sem desfazer)`
-              : `Ação: ${selectedAction.label}`,
+            description: `Ação: ${selectedAction.label}`,
             ...(snapshot
               ? {
                   action: {
@@ -239,6 +255,7 @@ export function BulkOperationsPreview({
       groups.set(oldStatus, list);
     });
     try {
+      let incompleto = false;
       for (const [oldStatus, ids] of groups) {
         const ok = await onExecute(
           { id: 'change-status', label: 'Desfazer', icon: RefreshCw, targetStatus: oldStatus },
@@ -249,6 +266,11 @@ export function BulkOperationsPreview({
           toast.error('Falha ao desfazer parte da operacao');
           return;
         }
+        if (Array.isArray(ok) && ok.length < ids.length) incompleto = true;
+      }
+      if (incompleto) {
+        toast.error('Falha ao desfazer parte da operacao');
+        return;
       }
       toast.success('Operacao desfeita com sucesso');
       setUndoSnapshot(null);
