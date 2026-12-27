@@ -86,6 +86,24 @@ $function$;
 revoke all on function public.fechar_ocorrencia_fornecedor(uuid, text) from public, anon;
 grant execute on function public.fechar_ocorrencia_fornecedor(uuid, text) to authenticated;
 
+create or replace function public.saldo_retido_por(p_pedido_id uuid)
+returns text language sql stable security definer set search_path = '' as $$
+  select case
+    when public.ocorrencias_abertas_do_pedido(p.id) > 0 then 'ocorrencia_aberta'
+    when p.encerrada_em is null and t.avisos = 0 then 'sem_triagem'
+    when p.encerrada_em is null
+      and p.status not in ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') then 'ordem_nao_aprovada'
+    when p.encerrada_em is null
+      and (select count(*) from public.pedido_itens x where x.pedido_id = p.id) > 1 then 'conferir_quantidade'
+    when t.repetida then 'triagem_repetida'
+    when coalesce(t.aprovada < coalesce(p.quantidade_final, public.quantidade_da_compra(p.id)), true)
+      then case when t.teve_reprovada then 'peca_reprovada' else 'quantidade_menor' end
+  end
+    from public.pedidos p
+    cross join lateral public.triagem_somada(p.id) t
+   where p.id = p_pedido_id;
+$$;
+
 create or replace function public.compra_fechar(p_pedido_id uuid, p_motivo text, p_motivo_do_aviso text)
 returns jsonb language plpgsql security definer
 set search_path = '' set "request.jwt.claim.role" = 'service_role' as $$
@@ -355,3 +373,4 @@ END;
 $function$;
 
 drop function if exists public.saldo_abater(uuid, numeric);
+drop function if exists public.pecas_devolvidas(uuid);
