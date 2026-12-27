@@ -185,19 +185,22 @@ export function BulkOperationsPreview({
       setExecutionProgress(100);
 
       if (success) {
+        const enviados = Array.isArray(success)
+          ? affectedItems.filter(i => success.includes(i.id))
+          : affectedItems;
         // QA (botoes/mocks 6): mark-paid/mark-shipped/mark-delivered/approve/
         // deactivate tambem sao mudanca de status (useBulkOperations.ts:33-40
         // manda as cinco para o mesmo onUpdateStatus), entao as cinco tambem
         // tem estado anterior para voltar. Antes so `change-status` tinha
         // snapshot e o "Desfazer" das outras respondia "Nada para desfazer".
-        const snapshot = montarSnapshotDeStatus(selectedAction, targetStatus, affectedItems);
+        const snapshot = montarSnapshotDeStatus(selectedAction, targetStatus, enviados);
         setUndoSnapshot(snapshot);
         undoSnapshotRef.current = snapshot;
         // O botao "Desfazer" so aparece quando existe snapshot: oferecer o botao
         // e responder "Nada para desfazer" no clique e' a mesma promessa falsa
         // que o item de QA aponta.
         toast.success(
-          `${affectedItems.length} ${config.label.toLowerCase()} atualizado(s) com sucesso!`,
+          `${enviados.length} ${config.label.toLowerCase()} atualizado(s) com sucesso!`,
           {
             description: selectedAction.id === 'delete'
               ? `Ação: ${selectedAction.label} (definitiva, sem desfazer)`

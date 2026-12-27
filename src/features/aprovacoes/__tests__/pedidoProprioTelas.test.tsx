@@ -13,6 +13,7 @@ import KanbanWorkflow from '@/pages/kanban/KanbanWorkflow';
 import { SolicitacaoKanban } from '@/components/compras/SolicitacaoKanban';
 import { PendingApprovalsList } from '@/components/compras/PendingApprovalsList';
 import { UrgencyDetailsSheet } from '@/components/compras/dashboard/UrgencyDetailsSheet';
+import { BulkOperationsPreview } from '@/components/compras/BulkOperationsPreview';
 
 const h = vi.hoisted(() => ({
   linhas: [] as Array<Record<string, unknown>>,
@@ -182,6 +183,31 @@ describe('Solicitacoes: lista, lote e Kanban', () => {
       await h.onExecute?.({ id: 'change-status' }, ['sol-meu'], { targetStatus: 'CANCELADA' });
     });
     expect(h.bulkUpdateStatus).toHaveBeenCalledWith(['sol-meu'], 'cancelada');
+  });
+
+  it('em lote, o aviso de sucesso e o desfazer contam so o que foi enviado', async () => {
+    h.linhas = [solicitacao('sol-meu', 'eu'), solicitacao('sol-outro', 'outro')];
+    montar(<Solicitacoes />);
+    montar(
+      <BulkOperationsPreview
+        entityType="solicitacoes"
+        selectedItems={['sol-meu', 'sol-outro'].map((id) => ({ id, title: id, status: 'AGUARDANDO_COTACAO' }))}
+        availableActions={[{ id: 'approve', label: 'Aprovar em lote', icon: () => null, targetStatus: 'FORNECEDOR_SELECIONADO' }]}
+        statusOptions={[]}
+        onExecute={(a, ids, o) => h.onExecute!(a, ids, o)}
+        onClose={() => {}}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /aprovar em lote/i }));
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /confirmar \(2\)/i }));
+    });
+
+    expect(h.toast.success).toHaveBeenCalledWith('1 solicitações atualizado(s) com sucesso!', expect.anything());
+
+    h.bulkUpdateStatus.mockClear();
+    await act(async () => { h.toast.success.mock.calls[0]?.[1].action.onClick(); });
+    expect(h.bulkUpdateStatus.mock.calls.flat(2)).not.toContain('sol-meu');
   });
 });
 

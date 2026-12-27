@@ -381,7 +381,7 @@ const Solicitacoes = () => {
     if (proprias > 0) {
       toast.warning(`${proprias} solicitação(ões) criada(s) por você ficaram de fora: outro administrador ou coordenador precisa decidir.`);
     }
-    return alheias.length > 0 ? bulkUpdateStatus(alheias, status) : false;
+    return alheias.length > 0 && (await bulkUpdateStatus(alheias, status)) && alheias;
   }, [bulkUpdateStatus, solicitantePorId, user?.id]);
 
   const handleBulkExecute = useCallback(async (action: BulkAction, itemIds: string[], options?: Record<string, unknown>) => {
