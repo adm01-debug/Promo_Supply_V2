@@ -201,6 +201,13 @@ Deno.serve(async (req) => {
         throw new Error('Credencial não pertence ao usuário do challenge');
       }
 
+      // SECURITY: o link de sessao sai para o e-mail do pedido, entao ele tem de ser o da
+      // conta dona da credencial. O e-mail gravado no challenge nao basta como prova.
+      const { data: dono } = await supabase.auth.admin.getUserById(storedCred.user_id);
+      if (dono?.user?.email?.toLowerCase() !== email) {
+        throw new Error('Credencial não pertence a este e-mail');
+      }
+
       if (typeof authResponse?.authenticatorData !== 'string' || typeof authResponse?.signature !== 'string') {
         throw new Error('Payload de passkey inválido');
       }
