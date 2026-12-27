@@ -3,7 +3,10 @@
  *
  * Reprova (exit 1) quando encontra:
  *   - política PERMISSIVE com `USING (true)` / `WITH CHECK (true)` aplicada a papel não privilegiado;
- *   - tabela de `public` com RLS desligado.
+ *   - tabela de `public` com RLS desligado;
+ *   - o papel `supplier` (conta externa do portal do fornecedor) com privilégio em relação de
+ *     `public`/`storage` ou EXECUTE em SECURITY DEFINER de `public` fora da lista (vazio enquanto
+ *     o papel não existir: a consulta parte de `pg_roles`).
  *
  * Uso:
  *   SUPABASE_DB_URL=... bun run scripts/rls-audit.ts [--strict] [--json] [--allowlist <arquivo>]
@@ -51,6 +54,7 @@ export interface TableRow {
 export interface Snapshot {
   policies: PolicyRow[];
   tables: TableRow[];
+  supplier?: { relacoes: string[]; funcoes: string[] };
 }
 
 export interface Excecao {
@@ -60,7 +64,7 @@ export interface Excecao {
 }
 
 export interface Achado {
-  tipo: "politica_aberta" | "rls_desligado";
+  tipo: "politica_aberta" | "rls_desligado" | "supplier_com_acesso";
   tabela: string;
   politica?: string;
   cmd?: string;
@@ -112,6 +116,43 @@ SELECT json_build_object(
       JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
       WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p')
     ) t
+  ),
+  'supplier', json_build_object(
+    'relacoes', (
+      SELECT coalesce(json_agg(n.nspname || '.' || c.relname ORDER BY n.nspname, c.relname), '[]'::json)
+      FROM pg_catalog.pg_roles r
+      CROSS JOIN pg_catalog.pg_class c
+      JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
+      WHERE r.rolname = 'supplier' AND n.nspname IN ('public', 'storage')
+        AND CASE
+              WHEN c.relkind IN ('r', 'p', 'v', 'm', 'f') THEN
+                has_table_privilege(r.oid, c.oid, 'SELECT,INSERT,UPDATE,DELETE,TRUNCATE,REFERENCES,TRIGGER')
+                OR has_any_column_privilege(r.oid, c.oid, 'SELECT,INSERT,UPDATE,REFERENCES')
+              WHEN c.relkind = 'S' THEN has_sequence_privilege(r.oid, c.oid, 'USAGE,SELECT,UPDATE')
+              ELSE false
+            END
+    ),
+    'funcoes', (
+      SELECT coalesce(json_agg(n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' ORDER BY p.proname), '[]'::json)
+      FROM pg_catalog.pg_roles r
+      CROSS JOIN pg_catalog.pg_proc p
+      JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+      WHERE r.rolname = 'supplier' AND n.nspname = 'public' AND p.prosecdef
+        AND has_function_privilege(r.oid, p.oid, 'EXECUTE')
+        AND NOT EXISTS (SELECT 1 FROM pg_catalog.pg_depend d
+                         WHERE d.classid = 'pg_catalog.pg_proc'::regclass AND d.objid = p.oid AND d.deptype = 'e')
+        AND NOT starts_with(p.proname, 'portal_')
+        AND p.oid <> ALL (array_remove(ARRAY[
+              to_regprocedure('public.current_tenant_id()'),
+              to_regprocedure('public.get_my_organization()'),
+              to_regprocedure('public.get_user_grupo_id()'),
+              to_regprocedure('public.has_role(uuid,public.app_role)'),
+              to_regprocedure('public.tenant_in_my_group(uuid)'),
+              to_regprocedure('public.check_login_access(text)'),
+              to_regprocedure('public.get_email_lockout_status(text)'),
+              to_regprocedure('public.log_login_attempt(text,text,text,boolean,text)')
+            ]::oid[], NULL))
+    )
   )
 )`;
 
@@ -157,6 +198,10 @@ export function avaliar(snapshot: Snapshot, excecoes: Excecao[] = []): Resultado
 
   for (const t of snapshot.tables) {
     if (t.relrowsecurity !== true) achados.push({ tipo: "rls_desligado", tabela: t.relname });
+  }
+
+  for (const objeto of [...(snapshot.supplier?.relacoes ?? []), ...(snapshot.supplier?.funcoes ?? [])]) {
+    achados.push({ tipo: "supplier_com_acesso", tabela: objeto });
   }
 
   for (const p of snapshot.policies) {
@@ -308,6 +353,7 @@ export function principal(argv: string[], env: Record<string, string | undefined
     console.error(`\n🚨 RLS Audit: ${resultado.achados.length} achado(s) em ${resultado.totalTabelas} tabela(s).`);
     for (const a of resultado.achados) {
       if (a.tipo === "rls_desligado") console.error(`  - ${a.tabela}: RLS DESLIGADO`);
+      else if (a.tipo === "supplier_com_acesso") console.error(`  - ${a.tabela}: ACESSÍVEL ao papel externo supplier`);
       else {
         console.error(
           `  - ${a.tabela} / ${a.politica} (${a.cmd}) para [${(a.papeis ?? []).join(", ")}]: ` +
