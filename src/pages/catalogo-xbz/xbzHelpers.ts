@@ -93,6 +93,17 @@ export function isBuscaValida(term: string | null | undefined): boolean {
   return normalizeBusca(term).length >= XBZ_BUSCA_MIN;
 }
 
+/**
+ * Quantidade para o carrinho da XBZ: inteiro positivo, a partir do mínimo e, só
+ * quando há múltiplo maior que 1, divisível por ele. Devolve o motivo ou `null`.
+ */
+export function validarQuantidade(quantidade: number, minimo: number, multiplo: number): string | null {
+  if (!Number.isInteger(quantidade) || quantidade < 1) return 'Informe um número inteiro maior que zero.';
+  if (quantidade < minimo) return `A quantidade mínima é ${minimo}.`;
+  if (multiplo > 1 && quantidade % multiplo !== 0) return `Use um múltiplo de ${multiplo}.`;
+  return null;
+}
+
 // ---------------------------------------------------------------- portador
 // Cadastro antecipado do motorista/placa para retirada na XBZ (substitui o token
 // de retirada a partir de 23/11/2026). Mesmas regras do `portador.js` do portal.

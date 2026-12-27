@@ -25,6 +25,7 @@ import { subMonths } from 'date-fns/subMonths';
 import { startOfMonth } from 'date-fns/startOfMonth';
 import { endOfMonth } from 'date-fns/endOfMonth';
 import { isWithinInterval } from 'date-fns/isWithinInterval';
+import { parseLocalDate } from '@/lib/dateUtils';
 import { formatCurrency } from "@/lib/utils";
 import { somarDemandaDoMes, type PedidoComItens } from './demandPredictionData';
 
@@ -126,8 +127,10 @@ export function DemandPredictionPanel() {
       const monthLabel = format(date, 'MMM yyyy');
 
       const monthPedidos = pedidos.filter(p => {
-        const d = new Date(p.data_emissao);
-        return isWithinInterval(d, { start: monthStart, end: monthEnd });
+        // `data_emissao` e coluna DATE: sem `parseLocalDate` o pedido emitido no
+        // dia 1o ou no ultimo dia do mes caia no mes vizinho.
+        const d = parseLocalDate(p.data_emissao);
+        return d !== null && isWithinInterval(d, { start: monthStart, end: monthEnd });
       });
 
       return {

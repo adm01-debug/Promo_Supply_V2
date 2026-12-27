@@ -22,9 +22,8 @@ regere o arquivo (comandos abaixo) em vez de corrigir à mão. Os arquivos ficam
   execução agendada pula o `banco.json` com `::warning::` e continua entregando rotas e edges;
   `workflow_dispatch` sem o secret falha de propósito.
 - **`VITE_SUPABASE_PROJECT_ID`** / **`VITE_SUPABASE_URL`** — já existem; é de onde sai o ref do
-  projeto em runtime. Nenhum ref está escrito no código: `supabase/config.toml` diz
-  `trwgmplubeqxrxpncdgf` e o `.env` aponta `lmypcdfsrgfftzhxawao`, divergência que não foi
-  resolvida aqui. O secret é quem manda, e a resposta ainda passa pela conferência de origem
+  projeto em runtime. Nenhum ref esta escrito no codigo: `supabase/config.toml` e o `.env` apontam
+  `lmypcdfsrgfftzhxawao`. O secret e quem manda, e a resposta ainda passa pela conferencia de origem
   (abaixo) antes de ser gravada.
 - `SUPABASE_DB_URL` **não** é usado por este workflow (é só conexão direta ao Postgres).
 
