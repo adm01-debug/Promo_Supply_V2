@@ -7,6 +7,8 @@ import { evaluateScimGate, sha256Hex } from "./auth.ts";
 import { BAN_DURATION_DESATIVADO, estaAtivo, interpretarActive } from "./active.ts";
 import {
   ehEmailDuplicado,
+  emailDoFiltro,
+  inteiroDoParametro,
   ScimPatchSchema,
   scimTypeDoCorpo,
   ScimUserPostSchema,
@@ -173,7 +175,22 @@ serve(async (req) => {
             headers: buildResponseHeaders(cors),
           });
         } else {
-          // List users
+          // List users (RFC 7644 ss3.4.2). Parametros conferidos antes de ler qualquer usuario.
+          const filtro = url.searchParams.get("filter");
+          const email = filtro === null ? undefined : emailDoFiltro(filtro);
+          if (email === null) {
+            return scimErrorResponse(
+              'filter nao suportado: use userName eq "..." ou emails.value eq "..."',
+              400,
+              cors,
+              "invalidFilter",
+            );
+          }
+          const startIndex = inteiroDoParametro(url.searchParams.get("startIndex"));
+          const count = inteiroDoParametro(url.searchParams.get("count"));
+          if (startIndex === null || count === null) {
+            return scimErrorResponse("startIndex e count devem ser inteiros", 400, cors, "invalidValue");
+          }
           // listUsers e paginado (50 por padrao): le todas as paginas.
           let users = [];
           for (let pagina = 1; pagina <= MAX_PAGINAS; pagina++) {
@@ -186,10 +203,16 @@ serve(async (req) => {
             const daEmpresa = await usuariosDaEmpresa(supabaseAdmin, tenantId!);
             users = users.filter((u) => daEmpresa.has(u.id));
           }
+          if (email !== undefined) users = users.filter((u) => u.email?.toLowerCase() === email);
+          // startIndex comeca em 1 (menor vira 1); count negativo vira 0; sem count, vai o resto.
+          const inicio = Math.max(startIndex ?? 1, 1);
+          const trecho = users.slice(inicio - 1, count === undefined ? undefined : inicio - 1 + Math.max(count, 0));
           return new Response(JSON.stringify({
             schemas: ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
             totalResults: users.length,
-            Resources: users.map(mapSupabaseUserToSCIM),
+            startIndex: inicio,
+            itemsPerPage: trecho.length,
+            Resources: trecho.map(mapSupabaseUserToSCIM),
           }), {
             headers: buildResponseHeaders(cors),
           });
@@ -248,7 +271,7 @@ serve(async (req) => {
         await registrar("create", email, { scim_user_id: data.user.id });
         const scimUser = mapSupabaseUserToSCIM(data.user);
         // RFC 7644 §3.3: 201 response MUST include a Location header
-        const locationHeader = `${url.origin}${url.pathname.replace(/\/$/, "")}/Users/${data.user.id}`;
+        const locationHeader = `${url.origin}${url.pathname.replace(/\/$/, "")}/${data.user.id}`;
         return new Response(JSON.stringify(scimUser), {
           status: 201,
           headers: { ...buildResponseHeaders(cors), Location: locationHeader },

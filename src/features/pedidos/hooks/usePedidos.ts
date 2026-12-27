@@ -394,7 +394,10 @@ export function usePedidos(filters?: PedidoFilters) {
         return false;
       }
       if (atualizados < ids.length) {
-        toast.warning(`${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão.`);
+        // O que a matriz barrou já foi avisado acima: aqui é só o que o banco não devolveu.
+        if (atualizados < idsPermitidos.length) {
+          toast.warning(`${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão.`);
+        }
         return false;
       }
       toast.success(`${atualizados} pedido(s) atualizado(s)!`);
