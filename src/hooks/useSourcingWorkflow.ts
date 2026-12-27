@@ -200,6 +200,7 @@ export function useSourcingWorkflow(eventId: string | null) {
   const invalidate = useCallback(() => {
     queryClient.invalidateQueries({ queryKey: ['sourcing-event', eventId] });
     queryClient.invalidateQueries({ queryKey: ['sourcing-events'] });
+    queryClient.invalidateQueries({ queryKey: ['sourcing-response-items'] });
   }, [queryClient, eventId]);
 
   const alterarStatus = useMutation({
@@ -423,6 +424,25 @@ export function useSourcingWorkflow(eventId: string | null) {
   });
 
   return { alterarStatus, adjudicar, registrarProposta, removerConvite, convidarFornecedor };
+}
+
+export type ResponseItem = Database['public']['Tables']['sourcing_response_items']['Row'];
+
+/** Preco e prazo por lote das propostas do evento (`sourcing_response_items`). */
+export function useSourcingResponseItems(responseIds: string[]) {
+  const { user } = useAuth();
+  return useQuery<ResponseItem[]>({
+    queryKey: ['sourcing-response-items', responseIds],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('sourcing_response_items')
+        .select('*')
+        .in('response_id', responseIds);
+      if (error) throw error;
+      return (data ?? []) as ResponseItem[];
+    },
+    enabled: !!user && responseIds.length > 0,
+  });
 }
 
 export type FornecedorConvidavel = {
