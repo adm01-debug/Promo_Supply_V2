@@ -264,6 +264,63 @@ Deno.test("aceitar: segundo link da mesma conta nao troca a senha", async () => 
   assertEquals(m.chamadas.updateUser, 0);
 });
 
+Deno.test("conta ligada tambem a outra empresa: o link nao define a senha", async () => {
+  // link emitido antes de a outra empresa ligar o mesmo e-mail
+  const m = mundo();
+  const token = (await criar(m)).body.token as string;
+  m.vinculos().push({
+    id: "de-fora",
+    tenant_id: "outra",
+    user_id: m.contas[0].id,
+    email: "vendas@forn.com",
+    ativo: true,
+    aceito_em: null,
+    convite_hash: null,
+  });
+  assertEquals((await aceitarConvite(m.admin, token, "senha-nova-1", AGORA)).body.status, "ja_tem_senha");
+  assertEquals(m.chamadas.updateUser, 0);
+
+  // e nao se emite link novo para ela
+  const r = await criar(mundo({
+    contas: [{ id: "c1", email: "vendas@forn.com", role: "supplier", last_sign_in_at: null }],
+    tabelas: {
+      fornecedor_usuarios: [{
+        id: "de-fora",
+        tenant_id: "outra",
+        fornecedor_id: "f9",
+        user_id: "c1",
+        email: "vendas@forn.com",
+        ativo: true,
+        aceito_em: null,
+      }],
+    },
+  }));
+  assertEquals(r.body.status, "ja_tem_acesso");
+  assertEquals("token" in r.body, false);
+});
+
+Deno.test("criar: falha ao reconvidar mantem revogado o acesso que estava revogado", async () => {
+  const m = mundo({
+    contas: [{ id: "c1", email: "vendas@forn.com", role: "supplier", last_sign_in_at: null }],
+    tabelas: {
+      fornecedor_usuarios: [{
+        id: "v1",
+        tenant_id: "t1",
+        fornecedor_id: "f1",
+        user_id: "c1",
+        email: "vendas@forn.com",
+        ativo: false,
+        aceito_em: "2027-01-01T00:00:00.000Z",
+        convite_hash: null,
+      }],
+    },
+  });
+  m.admin.auth.admin.getUserById = () => Promise.resolve({ data: { user: null }, error: null });
+  assertEquals((await criar(m)).status, 500);
+  assertEquals(m.vinculos()[0].ativo, false);
+  assertEquals(m.vinculos()[0].convite_hash, null);
+});
+
 Deno.test("aceitar: nunca define senha de conta que nao e' supplier", async () => {
   const m = mundo();
   const token = (await criar(m)).body.token as string;

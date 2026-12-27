@@ -79,9 +79,16 @@ async function auditar(
 }
 
 /**
+ * A senha da conta so sai do link enquanto nada mais depende dela: com vinculo de outra empresa
+ * (ou ja aceito), quem define a senha e' o dono do e-mail, por "Esqueci minha senha".
+ */
+const outraEmpresa = (vinculos: { tenant_id: string }[], tenantId: string) =>
+  vinculos.some((v) => v.tenant_id !== tenantId);
+
+/**
  * Gera o link de acesso do convite. Grava o vinculo ANTES de criar a conta: e' o convite pendente
- * que faz a conta nascer `supplier` (contrato da migration 20270111120000). Conta ja em uso nao
- * ganha link: um segundo link trocaria a senha dela.
+ * que faz a conta nascer `supplier` (contrato da migration 20270111120000). Conta ja em uso, ou
+ * ligada tambem a outra empresa, nao ganha link: ele trocaria a senha dela.
  */
 export async function criarConvite(
   admin: Admin,
@@ -115,7 +122,7 @@ export async function criarConvite(
 
   const { data: atual, error: e3 } = await admin
     .from("fornecedor_usuarios")
-    .select("id, tenant_id")
+    .select("id, tenant_id, ativo")
     .eq("fornecedor_id", convite.fornecedor_id)
     .eq("email", email)
     .maybeSingle();
@@ -142,7 +149,11 @@ export async function criarConvite(
   /** Nada de link pendente sobrando quando a operacao nao termina. */
   const desfazer = async () => {
     const { error } = atual
-      ? await admin.from("fornecedor_usuarios").update({ convite_hash: null, convite_expira_em: null }).eq("id", vinculo.id)
+      ? await admin
+        .from("fornecedor_usuarios")
+        // Falha nao pode deixar reativado um acesso que estava revogado.
+        .update({ ativo: atual.ativo, convite_hash: null, convite_expira_em: null })
+        .eq("id", vinculo.id)
       : await admin.from("fornecedor_usuarios").delete().eq("id", vinculo.id);
     if (error) console.error("portal-fornecedor-convite: falha ao desfazer", { vinculo: vinculo.id, mensagem: error.message });
   };
@@ -177,17 +188,16 @@ export async function criarConvite(
     return erro(409, EMAIL_INTERNO);
   }
 
-  const { data: aceitos, error: e6 } = await admin
+  const { data: daConta, error: e6 } = await admin
     .from("fornecedor_usuarios")
-    .select("id")
-    .eq("user_id", userId)
-    .not("aceito_em", "is", null)
-    .limit(1);
+    .select("tenant_id, aceito_em")
+    .eq("user_id", userId);
   if (e6) {
     await desfazer();
     return falha("ler aceites", e6);
   }
-  const emUso = (aceitos ?? []).length > 0 || Boolean(conta.user.last_sign_in_at);
+  const emUso = (daConta ?? []).some((v: { aceito_em: string | null }) => v.aceito_em) ||
+    outraEmpresa(daConta ?? [], convite.tenant_id) || Boolean(conta.user.last_sign_in_at);
 
   // O gatilho tira o link quando liga o vinculo a uma conta existente; conta que nunca foi usada
   // precisa dele para definir a senha.
@@ -237,7 +247,7 @@ export async function aceitarConvite(
     .eq("convite_hash", hash)
     .eq("ativo", true)
     .gt("convite_expira_em", agoraIso)
-    .select("id, user_id, email")
+    .select("id, tenant_id, user_id, email")
     .maybeSingle();
   if (error) return recusaDoGatilho(error) ? erro(400, LINK_INVALIDO) : falha("consumir link", error);
   if (!vinculo) return erro(400, LINK_INVALIDO);
@@ -264,16 +274,18 @@ export async function aceitarConvite(
 
   const { data: outros, error: e3 } = await admin
     .from("fornecedor_usuarios")
-    .select("id")
+    .select("tenant_id, aceito_em")
     .eq("user_id", vinculo.user_id)
-    .neq("id", vinculo.id)
-    .lt("aceito_em", agoraIso)
-    .limit(1);
+    .neq("id", vinculo.id);
   if (e3) {
     await devolver();
     return falha("ler aceites", e3);
   }
-  if ((outros ?? []).length > 0 || conta.user.last_sign_in_at) {
+  // So conta o aceite anterior a este: de dois links aceitos juntos, um ainda define a senha.
+  const jaAceito = (outros ?? []).some((v: { aceito_em: string | null }) =>
+    v.aceito_em && Date.parse(v.aceito_em) < agora.getTime()
+  );
+  if (jaAceito || outraEmpresa(outros ?? [], vinculo.tenant_id) || conta.user.last_sign_in_at) {
     return { status: 200, body: { status: "ja_tem_senha", email: vinculo.email } };
   }
 

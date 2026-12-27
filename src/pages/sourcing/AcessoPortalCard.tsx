@@ -112,7 +112,9 @@ export const AcessoPortalCard = ({ convites, status, tipo }: Props) => {
       }),
     onSuccess: (r) => {
       if (r.status === "ja_tem_acesso") {
-        toast.success(`${r.email} já tem conta no portal: o convite já aparece para ele.`);
+        toast.success(
+          `${r.email} já tem conta no portal: o convite já aparece para ele. Sem senha, ele usa “Esqueci minha senha” no login.`,
+        );
         return;
       }
       setLink({
