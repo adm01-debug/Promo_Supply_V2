@@ -128,7 +128,7 @@ serve(async (req) => {
     const responsePayload = {
       status: syncStatus,
       message: syncStatus === "success"
-        ? `${imported} registro(s) de ${entity} lidos do ERP`
+        ? `${imported} registro(s) de ${entity} lidos do ERP, não importados`
         : errorMsg,
       imported,
       entity,

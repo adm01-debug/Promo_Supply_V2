@@ -292,8 +292,10 @@ const ERPConnections = () => {
       }
       return data;
     },
-    onSuccess: () => {
-      toast.success("Sincronização concluída: registros importados do ERP");
+    onSuccess: (data) => {
+      const lidos = (data as { imported?: number } | null)?.imported;
+      const quantos = lidos === undefined ? 'registros' : `${lidos} registro(s)`;
+      toast.success(`Leitura concluída: ${quantos} lidos do ERP, não importados`);
       queryClient.invalidateQueries({ queryKey: ['erp-sync-logs'] });
     },
     onError: (error: Error) => {
@@ -315,7 +317,7 @@ const ERPConnections = () => {
             CONECTORES ERP
           </h1>
           <p className="text-muted-foreground mt-1">
-            Importe produtos, clientes e pedidos de qualquer ERP com endpoint REST/JSON.
+            Leia dados de qualquer ERP com endpoint REST/JSON. Nada é importado para o cadastro do sistema.
             Cada conexão declara o endpoint e o mapeamento de campos em <code>settings</code>.
           </p>
         </div>
@@ -329,7 +331,8 @@ const ERPConnections = () => {
         <AlertTitle>Como a sincronização funciona</AlertTitle>
         <AlertDescription>
           A leitura (pull) consulta o endpoint da entidade na conexão, aplica o mapeamento de
-          campos e grava o resultado em <code>erp_sync_log</code>. Sem endpoint configurado a
+          campos e guarda só uma amostra (até 20 registros) em <code>erp_sync_log</code>: os
+          registros são lidos, não importados. Sem endpoint configurado a
           sincronização falha com a mensagem exata, em vez de reportar sucesso. O envio de dados
           para o ERP (push) e a execução automática agendada ainda dependem de um adaptador por
           tipo de ERP — o histórico abaixo mostra o que foi lido de verdade.
@@ -626,7 +629,7 @@ const ERPConnections = () => {
               O contrato <code>ERPSyncContract</code> (action{' '}
               <code>push | pull | sync_po | sync_supplier | sync_invoice</code>) já é validado pela função{' '}
               <code>erp-sync</code>, que executa a leitura (pull) no endpoint configurado, aplica o
-              mapeamento de campos e grava o resultado no histórico. Sem endpoint, ou em push, a
+              mapeamento de campos e guarda uma amostra no histórico, sem importar. Sem endpoint, ou em push, a
               função responde 422 com a mensagem exata — nunca sucesso falso. As credenciais
               cadastradas são armazenadas cifradas (AES-GCM, PSV2_ENCRYPTION_KEY) e só são
               decifradas dentro da função no momento da chamada ao ERP.
