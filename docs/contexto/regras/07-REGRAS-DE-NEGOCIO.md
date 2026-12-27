@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `63c1e81230` · branch `main` · 2026-12-27 22:15 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d29c5e714d` · branch `main` · 2026-12-27 22:35 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1009,15 +1009,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_pedido_pagamento` | Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48). | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
 | `registrar_pedido_pagamento` | Fornecedor do pedido % não encontrado no cadastro. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
 | `registrar_pedido_pagamento` | Centro de custo não pertence à empresa do pedido. | `supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql` |
-| `registrar_triagem_ok` | origem_invalida: triagem.ok so e aceito do Estoki (veio %). | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
-| `registrar_triagem_ok` | pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
-| `registrar_triagem_ok` | triagem_incompleta: o evento nao trouxe `liberacao` (total\|parcial); nada foi registrado nem liberado. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
-| `registrar_triagem_ok` | triagem_incompleta: `liberacao` = % nao e total nem parcial. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
-| `registrar_triagem_ok` | triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
-| `registrar_triagem_ok` | triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
-| `registrar_triagem_ok` | triagem_incompleta: `quantidade_recebida` = % e negativo. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
-| `registrar_triagem_ok` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
-| `registrar_triagem_ok` | triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado. | `supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql` |
 | `autorizar_coleta_pedido` | Sessão obrigatória para liberar a coleta. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `autorizar_coleta_pedido` | Pedido de compra não encontrado. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `autorizar_coleta_pedido` | Só Compras (comprador, coordenador ou admin) libera a coleta. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
@@ -1038,10 +1029,23 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_pagamento_efetuado` | parcela_desconhecida: a OC % nao tem a parcela %. | `supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql` |
 | `registrar_pagamento_efetuado` | pagamento_divergente: supply_pagamento_id nao e o da parcela %. | `supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql` |
 | `registrar_pagamento_efetuado` | pagamento_divergente: parcela do evento difere da parcela % da OC. | `supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql` |
+| `fechar_ocorrencia_fornecedor` | sem_sessao: e preciso estar logado para encerrar uma ocorrencia. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `fechar_ocorrencia_fornecedor` | ocorrencia_desconhecida: a ocorrencia % nao existe. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `fechar_ocorrencia_fornecedor` | ocorrencia_de_outro_tenant: voce nao pode encerrar ocorrencia do tenant %. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `registrar_triagem_ok` | origem_invalida: triagem.ok so e aceito do Estoki (veio %). | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `registrar_triagem_ok` | pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `registrar_triagem_ok` | triagem_incompleta: o evento nao trouxe `liberacao` (total\|parcial); nada foi registrado nem liberado. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `registrar_triagem_ok` | triagem_incompleta: `liberacao` = % nao e total nem parcial. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `registrar_triagem_ok` | triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `registrar_triagem_ok` | triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `registrar_triagem_ok` | triagem_incompleta: `quantidade_recebida` = % e negativo. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `registrar_triagem_ok` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `registrar_triagem_ok` | triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 | `recusa` | motivo errado: % (esperado %) | `supabase/tests/sql/coleta_autorizada.test.sql` |
 | `recusa` | deveria recusar: % | `supabase/tests/sql/coleta_autorizada.test.sql` |
 | `espera_excecao` | %: excecao errada (%) | `supabase/tests/sql/prazo_prometido.test.sql` |
 | `espera_excecao` | %: deveria recusar com % | `supabase/tests/sql/prazo_prometido.test.sql` |
+| `confere` | %: parcela % selo % (esperava solto=%) | `supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1123,10 +1127,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **fluxos** (`src/features/solicitacoes/fluxoAprovacao.ts`):
   ```ts
   
-  ```
-- **VALID_SOLICITACAO_TRANSITIONS** (`src/features/solicitacoes/hooks/useSolicitacoes.ts`):
-  ```ts
-  pendente: ['em_cotacao', 'aprovada', 'rejeitada', 'cancelada'], em_cotacao: ['aprovada', 'rejeitada', 'cancelada'], aprovada: ['em_andamento', 'cancelada'], em_andamento: ['concluida', 'cancelada'], rejeitada: ['pendente'], concluida: [], cancelada: [],
   ```
 - **VALID_TRANSITIONS** (`src/hooks/useDevolucoes.ts`):
   ```ts
@@ -1581,7 +1581,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | EscalationTarget | gerencia \| comprador | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | ACOES_APROVACAO_VALIDAS | "created", "approved", "rejected", "escalated", "delegated", "reminder_sent", "cancelled", | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | GRUPOS_PRODUCAO | "pronta_entrega_liso", "fabricado_liso", "fabricado_personalizado", "gravacao_externa", | `supabase/functions/receive-os-sync/mapping.ts` |
-| ScimType | invalidValue \| invalidSyntax \| uniqueness \| mutability \| noTarget | `supabase/functions/scim-v2/contrato.ts` |
+| ScimType | invalidValue \| invalidSyntax \| uniqueness \| mutability \| noTarget \| invalidFilter | `supabase/functions/scim-v2/contrato.ts` |
 | ScimOperacao | create \| update \| deactivate \| activate \| delete | `supabase/functions/scim-v2/log.ts` |
 | EVENTOS_PERMITIDOS | "login", "logout" | `supabase/functions/security-event/eventos.ts` |
 
@@ -3064,7 +3064,7 @@ _nenhum item encontrado_
 | `CONTA` | `'c1d2e3f4-0000-4000-8000-000000000001'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
 | `TRANSFERENCIA` | `'9a8b7c6d-0000-4000-8000-000000000002'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
 | `PAGAMENTO` | `'e3a6a0f0-61a4-4c3a-b1d1-7f6c2b9d0001'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
-| … +64 linhas — lista completa em `context.json` | | |
+| … +65 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3845,11 +3845,19 @@ _nenhum item encontrado_
 | `admin` | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
 | `buyer` | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
 | `coordinator` | `supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql` |
+| `admin` | `supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql` |
+| `buyer` | `supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql` |
+| `coordinator` | `supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql` |
+| `finance` | `supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql` |
 | `admin` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `admin` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `buyer` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `coordinator` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `finance` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 
-## K. Testes como especificação (7016 testes em 631 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7028 testes em 633 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3993,6 +4001,7 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useFuseSearch.test.ts` | 15 | normalizeText · lowercases and removes accents · strips special characters · collapses whitespace … |
 | `src/lib/__tests__/devolucaoFotos.test.ts` | 15 | validarArquivoFoto · aceita imagem dentro do limite · rejeita arquivo que não é imagem · rejeita imagem maior que o limite … |
 | `src/lib/__tests__/paginacao.test.ts` | 15 | paginacao — contrato 1-indexado dos hooks de listagem · a primeira pagina e 1, e e ela que pede a faixa 0..pageSize-1 · REGRESSAO: paginas consecutivas nunca pedem a MESMA faixa · REGRESSAO: com 296 linhas e pagina de 100, TODAS as linhas sao alcancaveis … |
+| `src/lib/__tests__/statusTransitionsBanco.test.ts` | 15 | matriz de pagamentos (src/lib/statusTransitionsBanco.ts) · bate com a ultima migration que define o trigger · cobre os caminhos de pagamento parcial que o banco passou a aceitar · matriz de pedidos (src/lib/statusTransitionsBanco.ts) … |
 | `src/pages/admin/__tests__/AlertDetail.test.tsx` | 15 | AlertDetail · mostra o runbook proprio do alerta de FK sem cascata, nao o generico · mostra o runbook proprio do alerta de tabela sem chave primaria · lista os passos sugeridos do runbook … |
 | `src/pages/admin/__tests__/scimProvisioningLog.test.ts` | 15 | rotulos · traduz as operacoes que a edge grava e mostra o resto cru · traduz status e nao chama desconhecido de sucesso · operacaoDestrutiva … |
 | `supabase/functions/_shared/contrato_erro.test.ts` | 15 | 422: a recusa traz code, message e fields · 422: campo ausente aparece em fields com o caminho dele · 422: tipo errado aparece com a regra do Zod · 422: valor vazio reprova e diz qual campo … |
@@ -4017,7 +4026,6 @@ _nenhum item encontrado_
 | `src/i18n/__tests__/locales.test.ts` | 13 | chaves que a tela do catalogo usa existem de verdade · pt, en e es trazem catalog.title, catalog.subtitle e common.new com texto real · CatalogoProdutos.tsx chama exatamente essas chaves (senao elas ficam mortas) · pt, en e es cobrem as mesmas chaves … |
 | `src/lib/__tests__/logger.fuzz.test.ts` | 13 | logger (frontend) — fuzz & property · não lança para mensagens exóticas em nenhum nível válido · não lança quando o nível é chamado com API válida mas contexto exótico · níveis inválidos não quebram — chamador não deve conseguir invocar … |
 | `src/lib/__tests__/rpcEmpresaFilter.test.ts` | 13 | normalizarEmpresaIds · lista vazia e nulo viram undefined (ANY( · copia a lista quando ha recorte · eErroDeAssinatura … |
-| `src/lib/__tests__/statusTransitionsBanco.test.ts` | 13 | matriz de pagamentos (src/lib/statusTransitionsBanco.ts) · bate com a ultima migration que define o trigger · cobre os caminhos de pagamento parcial que o banco passou a aceitar · matriz de pedidos (src/lib/statusTransitionsBanco.ts) … |
 | `src/pages/admin/__tests__/webhookEvents.test.ts` | 13 | fonteBase · corta o identificador que a fiscal embute no source · mantem o source simples e nomeia o ausente · severidadeEvento … |
 | `src/pages/catalogo-spot/__tests__/agruparProdutosPim.test.ts` | 13 | agruparProdutosPim · junta as variantes em um produto com o menor preco e o estoque somado · produto sem estoque em nenhuma variante sai como sem estoque · uma variante com estoque basta para o produto estar em estoque … |
 | `src/pages/devolucoes/__tests__/devolucaoAceite.test.ts` | 13 | triagem do aceite da devolução (J8-25) · sem triagem, o crédito é o valor pedido · aceite parcial de 1 de 2 peças derruba o crédito pela metade · item recusado zera a parte dele … |
@@ -4092,6 +4100,7 @@ _nenhum item encontrado_
 | `src/features/documentos/__tests__/nomeArquivoFiscal.test.ts` | 9 | higienizarNomeArquivoFiscal · troca tudo que a edge recusaria por underscore · nao deixa travessia sobreviver ao nome · nunca devolve nome vazio nem iniciado por ponto … |
 | `src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx` | 9 | useApprovalWorkflow · checkEscalations (HK-04 / QA J3-17) · nao marca nenhum workflow como escalado a partir do navegador · nao insere etapa de aprovacao a partir do navegador · a chamada resolve sem erro, so relendo o estado do servidor … |
 | `src/hooks/__tests__/useDashboardKPIs.test.tsx` | 9 | useDashboardKPIs — parâmetro da organização · envia organizationId (grupo) como p_organization_id, nunca o tenantId · não chama a RPC sem organização no perfil · useDashboardKPIs — SLA vem da RPC, não de literal … |
+| `src/hooks/__tests__/usePedidoOcorrencias.test.tsx` | 9 | RN-34 · usePedidoOcorrencias · lê as ocorrências da OC, mais recentes primeiro · não consulta sem pedido · envia erro de leitura em vez de lista vazia silenciosa … |
 | `src/hooks/__tests__/useSourcingWorkflow.registrarProposta.test.tsx` | 9 | calcularTotalProposta · soma preco unitario x quantidade e arredonda a 2 casas · sem lotes usa o total direto; sem nada, zero · registrarProposta … |
 | `src/lib/__tests__/exportData.csv.test.ts` | 9 | exportToCSV — números sem formatter · inteiro sai sem casas decimais · inteiro grande usa separador de milhar pt-BR · decimal sai com vírgula e no máximo 2 casas (caso real 67.46268656716418) … |
 | `src/lib/__tests__/pedidoPagamento.test.ts` | 9 | RB-008 · regras do pedido de pagamento · fabricado: 50/50 com saldo so apos triagem aprovada (DD-48) · recusa soma diferente de 100% · recusa sinal acima de 50% quando ha saldo de triagem … |
@@ -4123,7 +4132,6 @@ _nenhum item encontrado_
 | `src/hooks/__tests__/useAccountLockout.test.tsx` | 8 | useAccountLockout — normalizacao do e-mail e limpeza pela sessao · manda o e-mail normalizado para as RPCs de checagem e de tentativa falha · limpa o bloqueio do e-mail da sessao autenticada, e nao o do formulario · mantem o estado bloqueado quando o servidor recusa a limpeza … |
 | `src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx` | 8 | useApprovalWorkflow.createWorkflow — delegacao resolvida em lote (QA-217) · 5 aprovadores + gestor: as 6 consultas saem na MESMA rodada, nao em fila · aprovador repetido na regra nao e consultado duas vezes · gestor que tambem esta na regra e consultado uma vez so … |
 | `src/hooks/__tests__/useLimiteAlcada.test.ts` | 8 | calcularLimiteAlcada · sem Matriz e sem centro de custo, vale o legado de mil · Matriz de Alcada abaixo de mil vence o legado · centro de custo mais restritivo que a Matriz vence … |
-| `src/hooks/__tests__/usePedidoOcorrencias.test.tsx` | 8 | RN-34 · usePedidoOcorrencias · lê as ocorrências da OC, mais recentes primeiro · não consulta sem pedido · envia erro de leitura em vez de lista vazia silenciosa … |
 | `src/hooks/__tests__/useXbzAuditoria.test.ts` | 8 | fetchHistoricoStatusXbz · le so o pedido pedido, do mais novo ao mais antigo · propaga o erro do banco em vez de devolver lista vazia · fetchCarrinhoLogXbz … |
 | `src/hooks/__tests__/workflowSemRegraVaiParaDLQ.test.ts` | 8 | QA-073/074 — falha de alçada fica recuperável · sem regra e sem gestor, o item vai para a DLQ em vez de sumir · o aviso diz a consequencia, nao so o motivo tecnico · o retry pela DLQ nao reenfileira o mesmo item (fromDLQ respeitado) … |
 | `src/lib/__tests__/devolucaoRastreio.test.ts` | 8 | validarRastreioDevolucao · campos vazios viram null e nao geram erro (todos opcionais) · normaliza: trim na NF, espacos da transportadora e rastreio em maiuscula sem espaco · rejeita NF com caractere invalido ou acima de 30 caracteres … |
@@ -4146,14 +4154,14 @@ _nenhum item encontrado_
 | `supabase/functions/scim-v2/conformance.test.ts` | 8 | SCIM POST /Users — 201 with SCIM schema and Location header · SCIM GET /Users/:id — 200 with full User representation · SCIM GET /Users — ListResponse envelope conforms to RFC 7644 §3.4.2 · SCIM PATCH /Users/:id — updates displayName via Operations array … |
 | `tests-rls/rls-isolation.test.ts` | 8 | RLS · anon isolation (tabelas críticas) · anon não consegue ler linhas de public.%s · anon não consegue inserir em audit_logs · anon não consegue chamar RPC administrativa count_legacy_storage_urls … |
 | `src/components/compras/__tests__/bonificacaoRevogar.test.tsx` | 7 | SupplierBonificationsPanel — revogar e reativar · bonificacao ativa oferece Revogar · revogar pede confirmacao antes de gravar · confirmar desliga is_active da linha certa, sem apagar o registro … |
+| `src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx` | 7 | solicitacoes: Desfazer so quando da para voltar · %s: sem botao · lote em que so parte volta: sem botao · rejeitar pendente: o botao aparece e volta para pendente … |
 | `src/components/compras/__tests__/cotacaoManualEdicao.test.tsx` | 7 | CotacaoManualModal em modo edicao · sem cotacao o titulo e de cotacao nova e o formulario vem vazio · com cotacao preenche o formulario e devolve os campos editados · condicao de texto livre fora da lista e preservada em vez de virar  … |
 | `src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx` | 7 | CotacaoManualModal trata a quantidade ofertada contra a pedida · oferta parcial nao e erro: salva a quantidade cotada e avisa na tela · acima do pedido sem justificativa nao salva e diz o porque · acima do pedido com justificativa nas observacoes salva a quantidade cotada … |
 | `src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx` | 7 | EnhancedBulkActionsBar - nome acess\u00edvel das a\u00e7\u00f5es · nomeia o gatilho s\u00f3-\u00edcone do menu de a\u00e7\u00f5es da sele\u00e7\u00e3o · nomeia o gatilho s\u00f3-\u00edcone que expande e recolhe a pr\u00e9via · n\u00e3o deixa nenhum bot\u00e3o da barra sem nome acess\u00edvel … |
 | `src/components/compras/__tests__/fornecedorModalCategorias.test.tsx` | 7 | FornecedorModal — categorias atendidas · falha ao salvar expõe mensagem viva e mantém o modal aberto · o campo obrigatório vazio é marcado como inválido e a marcação sai ao digitar · sem a prop  … |
 | `src/components/compras/__tests__/produtoPersonalizacoes.test.tsx` | 7 | técnicas de gravação do produto (espelho do PIM) · lê produto_personalizacoes com recomendada primeiro · mostra preço, limites, posições e a origem do dado · sem técnica sincronizada mostra o estado vazio, nunca preço inventado … |
 | `src/components/compras/__tests__/solicitacaoAnexos.test.tsx` | 7 | SolicitacaoAnexos · nao consulta nada antes de abrir: um cartao por solicitacao nao vira N consultas · ao abrir, lista os anexos com nome sem carimbo, tamanho e data · abrir o anexo assina a URL do bucket documentos e abre em outra aba … |
-| `src/components/compras/executive/__tests__/KraljicMatrix.test.tsx` | 7 | Matriz de Kraljic sem dados fixos · sem linhas no banco mostra estado vazio e nenhuma categoria inventada · admin ve o CTA de cadastro; quem nao escreve so ve a orientacao · mostra a categoria real no quadrante do banco … |
-| … +331 linhas — lista completa em `context.json` | | |
+| … +333 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4250,6 +4258,7 @@ _nenhum item encontrado_
 | (antes o eixo Y era `100 - desconto * 2`, formula sem nenhuma fonte, e quem nao tinha SLA | `src/components/compras/SupplierIntelligenceConsole.tsx` |
 | * Mostra apenas interacoes registradas de verdade (follow-up do agendador em | `src/components/compras/SupplierInteractionLog.tsx` |
 | * Regras puras do prazo de aceite por fornecedor. | `src/components/compras/prazoAceiteFornecedor.ts` |
+| e multa: voltar o status, num sentido ou no outro, não desfaz nada disso. | `src/components/compras/bulk-operations/bulkUndo.ts` |
 | Item que já estava no destino não precisa (nem deve) voltar: desfazer | `src/components/compras/bulk-operations/bulkUndo.ts` |
 | Status que a multa assume: `pending` e `applied` vêm do banco; `waived` e `contested` são gravados pela tela. */ | `src/components/compras/contract/contractPenaltyActions.ts` |
 | Multa ainda aberta: pode ser aplicada, dispensada ou contestada. */ | `src/components/compras/contract/contractPenaltyActions.ts` |
@@ -4500,5 +4509,4 @@ _nenhum item encontrado_
 | * As leituras trazem apenas as N linhas mais recentes (ver LIMITE_HISTORICO_APROVACOES | `src/pages/aprovacoes/aprovacoesData.ts` |
 | comparacao nao deve ser feita. | `src/pages/aprovacoes/aprovacoesData.ts` |
 | Registra a visualização apenas para quem realmente enxerga a trilha (admin), | `src/pages/auditoria/Auditoria.tsx` |
-| Validation schemas | `src/pages/auth/Auth.tsx` |
-| … +367 linhas — lista completa em `context.json` | |
+| … +368 linhas — lista completa em `context.json` | |

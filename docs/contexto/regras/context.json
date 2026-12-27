@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "63c1e812303820a8e8d43675951ffc93edded35b",
+  "sha": "d29c5e714da32c798ded403c9457d157f8d0f8e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-27 22:15 UTC",
-  "files_total": 2686,
-  "code_files": 2415,
-  "code_lines": 407039,
+  "generated_at": "2026-12-27 22:35 UTC",
+  "files_total": 2692,
+  "code_files": 2421,
+  "code_lines": 408453,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "6b97951d431a53e5",
+ "facts_hash": "151f706043343b91",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,9 +326,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 831,
-   ".sql": 808,
-   ".tsx": 683,
+   ".ts": 833,
+   ".sql": 811,
+   ".tsx": 684,
    ".mjs": 85,
    ".py": 5,
    ".js": 3
@@ -29086,10 +29086,10 @@
     "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_pedido_id uuid; v_pedido_id_text text; v_ped record; v_qtd_aprovada numeric; v_qtd_recebida numeric; v_total_pedido numeric; v_itens integer; v_liberacao text; v_status text; v_status_antes text; v_parcelas integer := 0; v_item_triagem text; v_item_oc uuid; v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_conferencia boolean := false; v_motivo text; v_ocorrencias_abertas integer := 0; c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial']; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Estoki (veio %).', p_origem USING ERRCODE = '22023'; END IF; v_pedi …",
+    "body": "DECLARE v_pedido_id uuid; v_pedido_id_text text; v_ped record; v_qtd_aprovada numeric; v_qtd_recebida numeric; v_qtd_reprovada numeric; v_total_pedido numeric; v_itens integer; v_liberacao text; v_status text; v_status_antes text; v_parcelas integer := 0; v_item_triagem text; v_item_oc uuid; v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_conferencia boolean := false; v_total_consistente boolean := false; v_motivo text; v_ocorrencias_abertas integer := 0; c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial']; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Esto …",
     "raises": [
      "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
      "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
@@ -29233,6 +29233,47 @@
      "v_ocorrencia_id_supply",
      "v_parcela_liberada",
      "v_ped"
+    ]
+   },
+   "fechar_ocorrencia_fornecedor": {
+    "args": "p_ocorrencia_id uuid, p_resolucao text DEFAULT NULL::text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_oc record; v_abertas integer := 0; v_liberacao text; v_status text; v_parcelas integer := 0; v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sem_sessao: e preciso estar logado para encerrar uma ocorrencia.' USING ERRCODE = '42501'; END IF; SELECT * INTO v_oc FROM public.pedido_ocorrencias o WHERE o.id = p_ocorrencia_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'ocorrencia_desconhecida: a ocorrencia % nao existe.', p_ocorrencia_id USING ERRCODE = 'P0002'; END IF; IF NOT ( public.has_role(v_uid, 'admin') OR ( public.tenant_in_my_group(v_oc.tenant_id) AND ( public.has_role(v_uid, 'buyer') OR public.has_role(v_uid, 'coordinator') OR public.has_role(v_uid, 'fi …",
+    "raises": [
+     "sem_sessao: e preciso estar logado para encerrar uma ocorrencia.",
+     "ocorrencia_desconhecida: a ocorrencia % nao existe.",
+     "ocorrencia_de_outro_tenant: voce nao pode encerrar ocorrencia do tenant %."
+    ],
+    "tables": [
+     "liberadas",
+     "pagamentos",
+     "pedido_ocorrencias",
+     "pedidos",
+     "v_abertas",
+     "v_liberacao",
+     "v_oc",
+     "v_parcelas"
+    ]
+   },
+   "pedido_ocorrencias_segura_parcela": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_pedido_id uuid := coalesce(NEW.pedido_id, OLD.pedido_id); v_abertas integer; v_liberacao text; v_status text; v_libera boolean := false; BEGIN SELECT count(*) INTO v_abertas FROM public.pedido_ocorrencias o WHERE o.pedido_id = v_pedido_id AND o.resolvida_em IS NULL; SELECT p.triagem_resumo ->> 'liberacao', p.status INTO v_liberacao, v_status FROM public.pedidos p WHERE p.id = v_pedido_id; v_libera := v_liberacao = 'total' AND v_status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial'); IF v_abertas > 0 OR NOT v_libera THEN UPDATE public.pagamentos SET parcela_retida_em = coalesce(parcela_retida_em, now()) WHERE pedido_id = v_pedido_id AND gatilho = 'triagem_aprovada' …",
+    "raises": [],
+    "tables": [
+     "pagamentos",
+     "pedido_ocorrencias",
+     "pedidos",
+     "v_abertas",
+     "v_liberacao"
     ]
    },
    "uid": {
@@ -29401,6 +29442,72 @@
     "raises": [],
     "tables": [
      "sessoes"
+    ]
+   },
+   "papel": {
+    "args": "p text",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claims', json_build_object('role', p)::text, true)",
+    "raises": [],
+    "tables": []
+   },
+   "triar": {
+    "args": "p_ped uuid, p_triagem text, p_apr int, p_rec int, p_rep int, p_lib int DEFAULT NULL, p_origem text DEFAULT NULL, p_lote text DEFAULT 'L1'",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT public.registrar_triagem_ok(gen_random_uuid(), 'estoki', now(), jsonb_build_object('supply_pedido_compra_id', p_ped), jsonb_strip_nulls(jsonb_build_object('estoki_triagem_id', p_triagem, 'estoki_lote_id', p_lote, 'triagem_origem_id', p_origem, 'resultado', 'x', 'liberacao', CASE WHEN p_rep = 0 AND coalesce(p_lib, p_apr) = p_apr THEN 'total' ELSE 'parcial' END, 'quantidade_aprovada', p_apr, 'quantidade_recebida', p_rec, 'quantidade_reprovada', p_rep, 'quantidade_liberada', p_lib)))",
+    "raises": [],
+    "tables": []
+   },
+   "abrir": {
+    "args": "p_ped uuid, p_nome text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT (public.registrar_ocorrencia_aberta(gen_random_uuid(), 'estoki', now(), jsonb_build_object('supply_pedido_compra_id', p_ped), jsonb_build_object('ocorrencia_id', p_nome, 'motivo', 'avaria')) ->> 'ocorrencia_id')::uuid",
+    "raises": [],
+    "tables": []
+   },
+   "ordem": {
+    "args": "p_itens int DEFAULT 1",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid := gen_random_uuid(); f uuid := gen_random_uuid(); t uuid := gen_random_uuid(); BEGIN INSERT INTO public.fornecedores (id) VALUES (f); INSERT INTO public.pedidos (id, numero, fornecedor_id, status, tenant_id, valor_total) VALUES (v, left(v::text, 8), f, 'entregue', t, 1000); INSERT INTO public.pedido_itens (pedido_id, quantidade, tenant_id) SELECT v, 100, t FROM generate_series(1, p_itens); INSERT INTO public.pagamentos (numero, pedido_id, fornecedor_id, valor, status, tenant_id, gatilho, parcela, percentual, idempotency_key) VALUES ('PG' || left(v::text, 8), v, f, 500, 'pendente', t, 'triagem_aprovada', 2, 50, v::text); RETURN v; END",
+    "raises": [],
+    "tables": [
+     "fornecedores",
+     "generate_series",
+     "pagamentos",
+     "pedido_itens",
+     "pedidos"
+    ]
+   },
+   "confere": {
+    "args": "p_caso text, p_ped uuid, p_solto boolean",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v record; BEGIN SELECT status, parcela_retida_em IS NOT NULL selo INTO v FROM public.pagamentos WHERE pedido_id = p_ped; IF (v.status = 'aprovado') <> p_solto OR v.selo = p_solto THEN RAISE EXCEPTION '%: parcela % selo % (esperava solto=%)', p_caso, v.status, v.selo, p_solto; END IF; END",
+    "raises": [
+     "%: parcela % selo % (esperava solto=%)"
+    ],
+    "tables": [
+     "pagamentos",
+     "v"
     ]
    },
    "acesso_auditar": {
@@ -29690,17 +29797,6 @@
     "tables": []
    },
    "eventos_reprocessar_sem_tratador": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "fechar_ocorrencia_fornecedor": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -36450,6 +36546,7 @@
    "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
    "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql",
    "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
+   "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -36594,6 +36691,7 @@
    "supabase/rollbacks/20270109120000_revert_pedidos_valores.sql",
    "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql",
    "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
+   "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -36636,6 +36734,7 @@
    "supabase/tests/sql/rls_auth_subselect.captura.sql",
    "supabase/tests/sql/rls_auth_subselect.stub.sql",
    "supabase/tests/sql/rls_auth_subselect.test.sql",
+   "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
    "supabase/tests/sql/triagem_ok.stub.sql",
    "supabase/tests/sql/triagem_ok.test.sql",
    "src/integrations/supabase/types.ts"
@@ -47318,6 +47417,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "triagem_somada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_somada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "saldo_retido_por",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "saldo_retido_por",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "saldo_do_fabricado_atualizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -50596,51 +50735,6 @@
     "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
    },
    {
-    "function": "registrar_triagem_ok",
-    "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_incompleta: o evento nao trouxe `liberacao` (total|parcial); nada foi registrado nem liberado.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_incompleta: `liberacao` = % nao e total nem parcial.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_incompleta: `quantidade_recebida` = % e negativo.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
     "function": "autorizar_coleta_pedido",
     "msg": "Sessão obrigatória para liberar a coleta.",
     "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
@@ -50741,6 +50835,66 @@
     "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
    },
    {
+    "function": "fechar_ocorrencia_fornecedor",
+    "msg": "sem_sessao: e preciso estar logado para encerrar uma ocorrencia.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "fechar_ocorrencia_fornecedor",
+    "msg": "ocorrencia_desconhecida: a ocorrencia % nao existe.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "fechar_ocorrencia_fornecedor",
+    "msg": "ocorrencia_de_outro_tenant: voce nao pode encerrar ocorrencia do tenant %.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: o evento nao trouxe `liberacao` (total|parcial); nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: `liberacao` = % nao e total nem parcial.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: `quantidade_recebida` = % e negativo.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
     "function": "recusa",
     "msg": "motivo errado: % (esperado %)",
     "src": "supabase/tests/sql/coleta_autorizada.test.sql"
@@ -50759,6 +50913,11 @@
     "function": "espera_excecao",
     "msg": "%: deveria recusar com %",
     "src": "supabase/tests/sql/prazo_prometido.test.sql"
+   },
+   {
+    "function": "confere",
+    "msg": "%: parcela % selo % (esperava solto=%)",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql"
    }
   ],
   "seed": [
@@ -53946,7 +54105,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 442,
+  "components_count": 443,
   "hooks": [
    {
     "name": "useContacts",
@@ -55241,8 +55400,8 @@
   },
   {
    "module": "src/components",
-   "files": 402,
-   "lines": 69365,
+   "files": 403,
+   "lines": 69596,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -55787,7 +55946,7 @@
   {
    "module": "src/features/pedidos",
    "files": 15,
-   "lines": 1725,
+   "lines": 1732,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -55844,7 +56003,7 @@
   {
    "module": "src/features/solicitacoes",
    "files": 25,
-   "lines": 2926,
+   "lines": 2917,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -55967,7 +56126,7 @@
   {
    "module": "src/hooks",
    "files": 168,
-   "lines": 27255,
+   "lines": 27284,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -56265,7 +56424,7 @@
   {
    "module": "src/lib",
    "files": 119,
-   "lines": 12208,
+   "lines": 12230,
    "tables": [
     "profiles"
    ],
@@ -56428,8 +56587,8 @@
   },
   {
    "module": "src/pages",
-   "files": 370,
-   "lines": 72710,
+   "files": 372,
+   "lines": 72749,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -56882,7 +57041,7 @@
   {
    "module": "supabase/functions",
    "files": 254,
-   "lines": 45219,
+   "lines": 45339,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -57080,8 +57239,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 586,
-   "lines": 84433,
+   "files": 587,
+   "lines": 84878,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57189,8 +57348,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 139,
-   "lines": 10302,
+   "files": 140,
+   "lines": 10704,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57281,8 +57440,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 44,
-   "lines": 5507,
+   "files": 45,
+   "lines": 5635,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57331,6 +57490,7 @@
     "supabase/tests/sql/rls_auth_subselect.captura.sql",
     "supabase/tests/sql/rls_auth_subselect.stub.sql",
     "supabase/tests/sql/rls_auth_subselect.test.sql",
+    "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
     "supabase/tests/sql/triagem_ok.stub.sql",
     "supabase/tests/sql/triagem_ok.test.sql"
    ]
@@ -63542,7 +63702,7 @@
    {
     "file": "supabase/functions/scim-v2/contrato.ts",
     "name": "ScimType",
-    "values": "invalidValue | invalidSyntax | uniqueness | mutability | noTarget"
+    "values": "invalidValue | invalidSyntax | uniqueness | mutability | noTarget | invalidFilter"
    },
    {
     "file": "supabase/functions/scim-v2/log.ts",
@@ -67467,6 +67627,22 @@
     "value": "coordinator"
    },
    {
+    "file": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
+    "value": "buyer"
+   },
+   {
+    "file": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
+    "value": "coordinator"
+   },
+   {
+    "file": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
+    "value": "finance"
+   },
+   {
     "file": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
     "value": "admin"
    },
@@ -67477,6 +67653,22 @@
    {
     "file": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
     "value": "coordinator"
+   },
+   {
+    "file": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
+    "value": "buyer"
+   },
+   {
+    "file": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
+    "value": "coordinator"
+   },
+   {
+    "file": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
+    "value": "finance"
    }
   ],
   "comments": [
@@ -67675,6 +67867,10 @@
    {
     "file": "src/components/compras/prazoAceiteFornecedor.ts",
     "text": "* Regras puras do prazo de aceite por fornecedor."
+   },
+   {
+    "file": "src/components/compras/bulk-operations/bulkUndo.ts",
+    "text": "e multa: voltar o status, num sentido ou no outro, não desfaz nada disso."
    },
    {
     "file": "src/components/compras/bulk-operations/bulkUndo.ts",
@@ -80288,6 +80484,11 @@
     "value": "\"d1000000-0000-0000-0000-000000000000\""
    },
    {
+    "file": "supabase/functions/scim-v2/escopo_test.ts",
+    "name": "ERRO_SCIM",
+    "value": "\"urn:ietf:params:scim:api:messages:2.0:Error\""
+   },
+   {
     "file": "supabase/functions/scim-v2/index.ts",
     "name": "POR_PAGINA",
     "value": "1000"
@@ -80483,11 +80684,6 @@
     "file": "src/features/solicitacoes/fluxoAprovacao.ts",
     "name": "fluxos",
     "body": ""
-   },
-   {
-    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "name": "VALID_SOLICITACAO_TRANSITIONS",
-    "body": "pendente: ['em_cotacao', 'aprovada', 'rejeitada', 'cancelada'], em_cotacao: ['aprovada', 'rejeitada', 'cancelada'], aprovada: ['em_andamento', 'cancelada'], em_andamento: ['concluida', 'cancelada'], rejeitada: ['pendente'], concluida: [], cancelada: [],"
    },
    {
     "file": "src/hooks/useDevolucoes.ts",
@@ -92305,6 +92501,34 @@
     "name": "finance tambem so le"
    },
    {
+    "file": "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
+    "name": "solicitacoes: Desfazer so quando da para voltar"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
+    "name": "%s: sem botao"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
+    "name": "lote em que so parte volta: sem botao"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
+    "name": "rejeitar pendente: o botao aparece e volta para pendente"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
+    "name": "pedidos: Desfazer so quando da para voltar"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
+    "name": "%s: sem botao"
+   },
+   {
+    "file": "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
+    "name": "exclusao em massa: um aviso de sucesso so"
+   },
+   {
     "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
     "name": "BulkPlanningConsole - valor em reais so quando ha dado real"
    },
@@ -101354,6 +101578,10 @@
    },
    {
     "file": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+    "name": "encerrar com peça reprovada diz por que o saldo segue retido"
+   },
+   {
+    "file": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
     "name": "ocorrência já encerrada não altera nada"
    },
    {
@@ -105486,6 +105714,14 @@
    },
    {
     "file": "src/lib/__tests__/statusTransitionsBanco.test.ts",
+    "name": "matriz de solicitacoes (src/lib/statusTransitionsBanco.ts)"
+   },
+   {
+    "file": "src/lib/__tests__/statusTransitionsBanco.test.ts",
+    "name": "bate com a ultima migration que define o trigger"
+   },
+   {
+    "file": "src/lib/__tests__/statusTransitionsBanco.test.ts",
     "name": "statusAbatimentoAlcancavel x trigger"
    },
    {
@@ -108735,6 +108971,14 @@
    {
     "file": "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
     "name": "só consulta o PIM com o termo digitado, e Buscar de novo relê o mesmo termo"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/pausaCompraXbz.test.ts",
+    "name": "compra da XBZ pausada"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/pausaCompraXbz.test.ts",
+    "name": "nenhum item vai ao carrinho e o motivo é o da pausa"
    },
    {
     "file": "src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts",
@@ -129591,10 +129835,10 @@
     "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "DECLARE v_pedido_id uuid; v_pedido_id_text text; v_ped record; v_qtd_aprovada numeric; v_qtd_recebida numeric; v_total_pedido numeric; v_itens integer; v_liberacao text; v_status text; v_status_antes text; v_parcelas integer := 0; v_item_triagem text; v_item_oc uuid; v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_conferencia boolean := false; v_motivo text; v_ocorrencias_abertas integer := 0; c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial']; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Estoki (veio %).', p_origem USING ERRCODE = '22023'; END IF; v_pedi …",
+    "body": "DECLARE v_pedido_id uuid; v_pedido_id_text text; v_ped record; v_qtd_aprovada numeric; v_qtd_recebida numeric; v_qtd_reprovada numeric; v_total_pedido numeric; v_itens integer; v_liberacao text; v_status text; v_status_antes text; v_parcelas integer := 0; v_item_triagem text; v_item_oc uuid; v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_conferencia boolean := false; v_total_consistente boolean := false; v_motivo text; v_ocorrencias_abertas integer := 0; c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial']; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: triagem.ok so e aceito do Esto …",
     "raises": [
      "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
      "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
@@ -129738,6 +129982,47 @@
      "v_ocorrencia_id_supply",
      "v_parcela_liberada",
      "v_ped"
+    ]
+   },
+   "fechar_ocorrencia_fornecedor": {
+    "args": "p_ocorrencia_id uuid, p_resolucao text DEFAULT NULL::text",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_oc record; v_abertas integer := 0; v_liberacao text; v_status text; v_parcelas integer := 0; v_uid uuid := auth.uid(); BEGIN IF v_uid IS NULL THEN RAISE EXCEPTION 'sem_sessao: e preciso estar logado para encerrar uma ocorrencia.' USING ERRCODE = '42501'; END IF; SELECT * INTO v_oc FROM public.pedido_ocorrencias o WHERE o.id = p_ocorrencia_id FOR UPDATE; IF NOT FOUND THEN RAISE EXCEPTION 'ocorrencia_desconhecida: a ocorrencia % nao existe.', p_ocorrencia_id USING ERRCODE = 'P0002'; END IF; IF NOT ( public.has_role(v_uid, 'admin') OR ( public.tenant_in_my_group(v_oc.tenant_id) AND ( public.has_role(v_uid, 'buyer') OR public.has_role(v_uid, 'coordinator') OR public.has_role(v_uid, 'fi …",
+    "raises": [
+     "sem_sessao: e preciso estar logado para encerrar uma ocorrencia.",
+     "ocorrencia_desconhecida: a ocorrencia % nao existe.",
+     "ocorrencia_de_outro_tenant: voce nao pode encerrar ocorrencia do tenant %."
+    ],
+    "tables": [
+     "liberadas",
+     "pagamentos",
+     "pedido_ocorrencias",
+     "pedidos",
+     "v_abertas",
+     "v_liberacao",
+     "v_oc",
+     "v_parcelas"
+    ]
+   },
+   "pedido_ocorrencias_segura_parcela": {
+    "args": "",
+    "returns": "trigger",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_pedido_id uuid := coalesce(NEW.pedido_id, OLD.pedido_id); v_abertas integer; v_liberacao text; v_status text; v_libera boolean := false; BEGIN SELECT count(*) INTO v_abertas FROM public.pedido_ocorrencias o WHERE o.pedido_id = v_pedido_id AND o.resolvida_em IS NULL; SELECT p.triagem_resumo ->> 'liberacao', p.status INTO v_liberacao, v_status FROM public.pedidos p WHERE p.id = v_pedido_id; v_libera := v_liberacao = 'total' AND v_status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial'); IF v_abertas > 0 OR NOT v_libera THEN UPDATE public.pagamentos SET parcela_retida_em = coalesce(parcela_retida_em, now()) WHERE pedido_id = v_pedido_id AND gatilho = 'triagem_aprovada' …",
+    "raises": [],
+    "tables": [
+     "pagamentos",
+     "pedido_ocorrencias",
+     "pedidos",
+     "v_abertas",
+     "v_liberacao"
     ]
    },
    "uid": {
@@ -129906,6 +130191,72 @@
     "raises": [],
     "tables": [
      "sessoes"
+    ]
+   },
+   "papel": {
+    "args": "p text",
+    "returns": "void",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT set_config('request.jwt.claims', json_build_object('role', p)::text, true)",
+    "raises": [],
+    "tables": []
+   },
+   "triar": {
+    "args": "p_ped uuid, p_triagem text, p_apr int, p_rec int, p_rep int, p_lib int DEFAULT NULL, p_origem text DEFAULT NULL, p_lote text DEFAULT 'L1'",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT public.registrar_triagem_ok(gen_random_uuid(), 'estoki', now(), jsonb_build_object('supply_pedido_compra_id', p_ped), jsonb_strip_nulls(jsonb_build_object('estoki_triagem_id', p_triagem, 'estoki_lote_id', p_lote, 'triagem_origem_id', p_origem, 'resultado', 'x', 'liberacao', CASE WHEN p_rep = 0 AND coalesce(p_lib, p_apr) = p_apr THEN 'total' ELSE 'parcial' END, 'quantidade_aprovada', p_apr, 'quantidade_recebida', p_rec, 'quantidade_reprovada', p_rep, 'quantidade_liberada', p_lib)))",
+    "raises": [],
+    "tables": []
+   },
+   "abrir": {
+    "args": "p_ped uuid, p_nome text",
+    "returns": "uuid",
+    "lang": "sql",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT (public.registrar_ocorrencia_aberta(gen_random_uuid(), 'estoki', now(), jsonb_build_object('supply_pedido_compra_id', p_ped), jsonb_build_object('ocorrencia_id', p_nome, 'motivo', 'avaria')) ->> 'ocorrencia_id')::uuid",
+    "raises": [],
+    "tables": []
+   },
+   "ordem": {
+    "args": "p_itens int DEFAULT 1",
+    "returns": "uuid",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v uuid := gen_random_uuid(); f uuid := gen_random_uuid(); t uuid := gen_random_uuid(); BEGIN INSERT INTO public.fornecedores (id) VALUES (f); INSERT INTO public.pedidos (id, numero, fornecedor_id, status, tenant_id, valor_total) VALUES (v, left(v::text, 8), f, 'entregue', t, 1000); INSERT INTO public.pedido_itens (pedido_id, quantidade, tenant_id) SELECT v, 100, t FROM generate_series(1, p_itens); INSERT INTO public.pagamentos (numero, pedido_id, fornecedor_id, valor, status, tenant_id, gatilho, parcela, percentual, idempotency_key) VALUES ('PG' || left(v::text, 8), v, f, 500, 'pendente', t, 'triagem_aprovada', 2, 50, v::text); RETURN v; END",
+    "raises": [],
+    "tables": [
+     "fornecedores",
+     "generate_series",
+     "pagamentos",
+     "pedido_itens",
+     "pedidos"
+    ]
+   },
+   "confere": {
+    "args": "p_caso text, p_ped uuid, p_solto boolean",
+    "returns": "void",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "DECLARE v record; BEGIN SELECT status, parcela_retida_em IS NOT NULL selo INTO v FROM public.pagamentos WHERE pedido_id = p_ped; IF (v.status = 'aprovado') <> p_solto OR v.selo = p_solto THEN RAISE EXCEPTION '%: parcela % selo % (esperava solto=%)', p_caso, v.status, v.selo, p_solto; END IF; END",
+    "raises": [
+     "%: parcela % selo % (esperava solto=%)"
+    ],
+    "tables": [
+     "pagamentos",
+     "v"
     ]
    },
    "acesso_auditar": {
@@ -130195,17 +130546,6 @@
     "tables": []
    },
    "eventos_reprocessar_sem_tratador": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "fechar_ocorrencia_fornecedor": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -131311,51 +131651,6 @@
     "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
    },
    {
-    "function": "registrar_triagem_ok",
-    "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_incompleta: o evento nao trouxe `liberacao` (total|parcial); nada foi registrado nem liberado.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_incompleta: `liberacao` = % nao e total nem parcial.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_incompleta: `quantidade_recebida` = % e negativo.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
-    "function": "registrar_triagem_ok",
-    "msg": "triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado.",
-    "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
-   },
-   {
     "function": "autorizar_coleta_pedido",
     "msg": "Sessão obrigatória para liberar a coleta.",
     "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
@@ -131456,6 +131751,66 @@
     "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
    },
    {
+    "function": "fechar_ocorrencia_fornecedor",
+    "msg": "sem_sessao: e preciso estar logado para encerrar uma ocorrencia.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "fechar_ocorrencia_fornecedor",
+    "msg": "ocorrencia_desconhecida: a ocorrencia % nao existe.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "fechar_ocorrencia_fornecedor",
+    "msg": "ocorrencia_de_outro_tenant: voce nao pode encerrar ocorrencia do tenant %.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: o evento nao trouxe `liberacao` (total|parcial); nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: `liberacao` = % nao e total nem parcial.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_sem_aprovacao: quantidade_aprovada tem de ser maior que zero.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: o evento nao trouxe `quantidade_recebida`; nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_incompleta: `quantidade_recebida` = % e negativo.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "function": "registrar_triagem_ok",
+    "msg": "triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado.",
+    "src": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
     "function": "recusa",
     "msg": "motivo errado: % (esperado %)",
     "src": "supabase/tests/sql/coleta_autorizada.test.sql"
@@ -131474,6 +131829,11 @@
     "function": "espera_excecao",
     "msg": "%: deveria recusar com %",
     "src": "supabase/tests/sql/prazo_prometido.test.sql"
+   },
+   {
+    "function": "confere",
+    "msg": "%: parcela % selo % (esperava solto=%)",
+    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql"
    }
   ],
   "db_generated": [
@@ -137502,6 +137862,7 @@
    "exec_sql",
    "execute_read_query",
    "expirar_solicitacoes_assinatura",
+   "fechar_ocorrencia_fornecedor",
    "fill_tenant_id_from_profile",
    "find_approval_rule",
    "fx_convert",
@@ -137546,6 +137907,7 @@
    "log_login_attempt",
    "log_security_event",
    "maintain_monthly_partitions",
+   "pedido_ocorrencias_segura_parcela",
    "pg_activity_watchdog",
    "prazo_reclamacao",
    "promo_tarefas_agenda_saude",
@@ -148198,6 +148560,46 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "triagem_somada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "triagem_somada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "saldo_retido_por",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "saldo_retido_por",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "saldo_do_fabricado_atualizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -158142,7 +158544,7 @@
   },
   "src/components/compras/BulkOperationsPreview.tsx": {
    "path": "src/components/compras/BulkOperationsPreview.tsx",
-   "lines": 589,
+   "lines": 596,
    "exports": [
     "function BulkOperationsPreview"
    ],
@@ -161073,6 +161475,21 @@
     "finance tambem so le"
    ]
   },
+  "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx": {
+   "path": "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
+   "lines": 183,
+   "is_test": true,
+   "doc": "Janela de acao em massa ligada aos hooks reais: - \"Desfazer\" so quando o banco aceita a volta e ela restaura o estado anterior; - exclusao em massa com um aviso de sucesso so. O update falso recusa o que os triggers de status de producao recusam.",
+   "tests": [
+    "solicitacoes: Desfazer so quando da para voltar",
+    "%s: sem botao",
+    "lote em que so parte volta: sem botao",
+    "rejeitar pendente: o botao aparece e volta para pendente",
+    "pedidos: Desfazer so quando da para voltar",
+    "%s: sem botao",
+    "exclusao em massa: um aviso de sucesso so"
+   ]
+  },
   "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx": {
    "path": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
    "lines": 315,
@@ -162215,11 +162632,13 @@
   },
   "src/components/compras/bulk-operations/bulkUndo.ts": {
    "path": "src/components/compras/bulk-operations/bulkUndo.ts",
-   "lines": 36,
+   "lines": 77,
    "exports": [
+    "function voltaPermitida",
     "function montarSnapshotDeStatus"
    ],
    "rule_comments": [
+    "e multa: voltar o status, num sentido ou no outro, não desfaz nada disso.",
     "Item que já estava no destino não precisa (nem deve) voltar: desfazer"
    ]
   },
@@ -168967,7 +169386,7 @@
   },
   "src/features/pedidos/hooks/usePedidos.ts": {
    "path": "src/features/pedidos/hooks/usePedidos.ts",
-   "lines": 557,
+   "lines": 560,
    "exports": [
     "type Pedido",
     "type PedidoItem",
@@ -169125,9 +169544,10 @@
   },
   "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx": {
    "path": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
-   "lines": 180,
+   "lines": 184,
    "is_test": true,
    "rule_comments": [
+    "o que ficou de fora foi a transicao, nao permissao",
     "lote parcial nao pode ser celebrado como sucesso completo"
    ],
    "doc": "TST-06 (etapa 281): o caminho de ESCRITA de usePedidos nunca era exercitado. O RLS filtra a linha em silencio (0 linhas, sem erro), entao updatePedido e bulkUpdateStatus comemoravam \"atualizado\" sem gravar nada.",
@@ -169515,7 +169935,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 661,
+   "lines": 652,
    "exports": [
     "type CostCenter",
     "type GrupoProducao",
@@ -169630,12 +170050,6 @@
     {
      "name": "SEM_PERMISSAO",
      "value": "'sem permissão para alterar esta(s) solicitação(ões)'"
-    }
-   ],
-   "transition_maps": [
-    {
-     "name": "VALID_SOLICITACAO_TRANSITIONS",
-     "body": "pendente: ['em_cotacao', 'aprovada', 'rejeitada', 'cancelada'], em_cotacao: ['aprovada', 'rejeitada', 'cancelada'], aprovada: ['em_andamento', 'cancelada'], em_andamento: ['concluida', 'cancelada'], rejeitada: ['pendente'], concluida: [], cancelada: [],"
     }
    ],
    "status_values": [
@@ -173159,7 +173573,7 @@
   },
   "src/hooks/usePedidoOcorrencias.ts": {
    "path": "src/hooks/usePedidoOcorrencias.ts",
-   "lines": 89,
+   "lines": 103,
    "exports": [
     "interface OcorrenciaFornecedor",
     "function usePedidoOcorrencias"
@@ -175758,7 +176172,7 @@
   },
   "src/hooks/__tests__/usePedidoOcorrencias.test.tsx": {
    "path": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
-   "lines": 125,
+   "lines": 140,
    "is_test": true,
    "tests": [
     "RN-34 · usePedidoOcorrencias",
@@ -175767,6 +176181,7 @@
     "envia erro de leitura em vez de lista vazia silenciosa",
     "encerra a ocorrência com a resolução e avisa que o saldo foi liberado",
     "mantém o saldo retido quando ainda há outra ocorrência aberta",
+    "encerrar com peça reprovada diz por que o saldo segue retido",
     "ocorrência já encerrada não altera nada",
     "erro do banco vira aviso de erro e não deixa a linha travada"
    ]
@@ -177512,8 +177927,9 @@
   },
   "src/lib/statusTransitionsBanco.ts": {
    "path": "src/lib/statusTransitionsBanco.ts",
-   "lines": 59,
+   "lines": 70,
    "exports": [
+    "const TRANSICOES_SOLICITACAO_BANCO",
     "const TRANSICOES_PAGAMENTO_BANCO",
     "const TRANSICOES_PEDIDO_BANCO",
     "function transicaoPermitidaNaTela"
@@ -179084,10 +179500,10 @@
   },
   "src/lib/__tests__/statusTransitionsBanco.test.ts": {
    "path": "src/lib/__tests__/statusTransitionsBanco.test.ts",
-   "lines": 147,
+   "lines": 158,
    "is_test": true,
    "errors": [
-    "${arquivos[i]}: corpo de ${nomeFuncao} sem delimitador $function$",
+    "${arquivos[i]}: corpo de ${nomeFuncao} sem delimitador de funcao",
     "nao achei nenhum WHEN em ${nomeFuncao}",
     "nenhuma migration define public.${nomeFuncao}()"
    ],
@@ -179098,6 +179514,8 @@
     "matriz de pedidos (src/lib/statusTransitionsBanco.ts)",
     "bate com a ultima migration que define o trigger",
     "mantem cancelado como estado terminal",
+    "matriz de solicitacoes (src/lib/statusTransitionsBanco.ts)",
+    "bate com a ultima migration que define o trigger",
     "statusAbatimentoAlcancavel x trigger",
     "concorda com o banco em toda combinacao de status de pagamento",
     "transicaoPermitidaNaTela",
@@ -183618,7 +184036,7 @@
   },
   "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx": {
    "path": "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
-   "lines": 295,
+   "lines": 297,
    "exports": [
     "function XbzCarrinhoTab"
    ]
@@ -183754,6 +184172,14 @@
     ";\nimport { Loader2, Truck, UserX } from "
    ]
   },
+  "src/pages/catalogo-xbz/pausaCompraXbz.ts": {
+   "path": "src/pages/catalogo-xbz/pausaCompraXbz.ts",
+   "lines": 8,
+   "exports": [
+    "const COMPRA_XBZ_PAUSADA"
+   ],
+   "doc": "Compra pela tela da XBZ pausada: o catálogo do Promo Gifts traz o código do produto no lugar do código da cor, e o pedido sairia na cor errada. Volte para `null` quando o Gifts aplicar a migration 20270103229000 e as cores forem conferidas pela referência."
+  },
   "src/pages/catalogo-xbz/xbzAuditoria.ts": {
    "path": "src/pages/catalogo-xbz/xbzAuditoria.ts",
    "lines": 104,
@@ -183821,7 +184247,7 @@
   },
   "src/pages/catalogo-xbz/xbzCatalogoPim.ts": {
    "path": "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
-   "lines": 186,
+   "lines": 193,
    "exports": [
     "const XBZ_SUPPLIER_CODE",
     "const XBZ_PIM_LIMITE",
@@ -184063,7 +184489,7 @@
   },
   "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx": {
    "path": "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
-   "lines": 182,
+   "lines": 185,
    "is_test": true,
    "calc_fns": [
     {
@@ -184090,13 +184516,22 @@
   },
   "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx": {
    "path": "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
-   "lines": 67,
+   "lines": 69,
    "is_test": true,
    "tests": [
     "XbzCatalogoTab: quantidade",
     "começa no mínimo, bloqueia abaixo dele com o motivo e envia a quantidade digitada",
     "XbzCatalogoTab: busca",
     "só consulta o PIM com o termo digitado, e Buscar de novo relê o mesmo termo"
+   ]
+  },
+  "src/pages/catalogo-xbz/__tests__/pausaCompraXbz.test.ts": {
+   "path": "src/pages/catalogo-xbz/__tests__/pausaCompraXbz.test.ts",
+   "lines": 13,
+   "is_test": true,
+   "tests": [
+    "compra da XBZ pausada",
+    "nenhum item vai ao carrinho e o motivo é o da pausa"
    ]
   },
   "src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts": {
@@ -184151,7 +184586,7 @@
   },
   "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts": {
    "path": "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
-   "lines": 179,
+   "lines": 183,
    "is_test": true,
    "tests": [
     "mapearProdutoPim (etapa 166)",
@@ -200536,13 +200971,15 @@
   },
   "supabase/functions/scim-v2/contrato.ts": {
    "path": "supabase/functions/scim-v2/contrato.ts",
-   "lines": 64,
+   "lines": 87,
    "exports": [
     "const ScimUserPostSchema",
     "const ScimPatchSchema",
     "type ScimType",
     "function scimTypeDoCorpo",
-    "function ehEmailDuplicado"
+    "function ehEmailDuplicado",
+    "function emailDoFiltro",
+    "function inteiroDoParametro"
    ],
    "zod": [
     {
@@ -200567,7 +201004,7 @@
    "enums": [
     {
      "name": "ScimType",
-     "values": "invalidValue | invalidSyntax | uniqueness | mutability | noTarget"
+     "values": "invalidValue | invalidSyntax | uniqueness | mutability | noTarget | invalidFilter"
     }
    ],
    "rule_comments": [
@@ -200577,7 +201014,7 @@
   },
   "supabase/functions/scim-v2/escopo_test.ts": {
    "path": "supabase/functions/scim-v2/escopo_test.ts",
-   "lines": 243,
+   "lines": 317,
    "errors": [
     "A user with this email address has already been registered",
     "User not found"
@@ -200598,14 +201035,18 @@
     {
      "name": "NOVO",
      "value": "\"d1000000-0000-0000-0000-000000000000\""
+    },
+    {
+     "name": "ERRO_SCIM",
+     "value": "\"urn:ietf:params:scim:api:messages:2.0:Error\""
     }
    ],
-   "doc": "O token SCIM de uma empresa opera so os usuarios dela. Roda o handler real contra um GoTrue/PostgREST falso com duas empresas.",
+   "doc": "O token SCIM de uma empresa opera so os usuarios dela, inclusive na busca (filter) e na paginacao do GET /Users. Roda o handler real contra um GoTrue/PostgREST falso com duas empresas.",
    "uses_service_role": true
   },
   "supabase/functions/scim-v2/index.ts": {
    "path": "supabase/functions/scim-v2/index.ts",
-   "lines": 396,
+   "lines": 419,
    "tables": [
     {
      "table": "sso_configurations",
@@ -205424,6 +205865,16 @@
    "path": "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
    "lines": 299
   },
+  "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql": {
+   "path": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
+   "lines": 445,
+   "role_checks": [
+    "admin",
+    "buyer",
+    "coordinator",
+    "finance"
+   ]
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -206161,6 +206612,16 @@
    "path": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
    "lines": 291
   },
+  "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql": {
+   "path": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
+   "lines": 402,
+   "role_checks": [
+    "admin",
+    "buyer",
+    "coordinator",
+    "finance"
+   ]
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -206387,6 +206848,11 @@
    "lines": 93,
    "is_test": true
   },
+  "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql": {
+   "path": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+   "lines": 128,
+   "is_test": true
+  },
   "supabase/tests/sql/triagem_ok.stub.sql": {
    "path": "supabase/tests/sql/triagem_ok.stub.sql",
    "lines": 63,
@@ -206395,7 +206861,10 @@
   "supabase/tests/sql/triagem_ok.test.sql": {
    "path": "supabase/tests/sql/triagem_ok.test.sql",
    "lines": 439,
-   "is_test": true
+   "is_test": true,
+   "temporal": [
+    "gen_random_uuid(), 'estoki', now() + interval '1 hour',"
+   ]
   },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
@@ -206643,10 +207112,71 @@
   }
  },
  "git": {
-  "sha": "63c1e812303820a8e8d43675951ffc93edded35b",
+  "sha": "d29c5e714da32c798ded403c9457d157f8d0f8e7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "d29c5e7",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(xbz): compra pela tela fica pausada até corrigir o código da cor (#1529)",
+    "files": [
+     "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
+     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+     "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
+     "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
+     "src/pages/catalogo-xbz/__tests__/pausaCompraXbz.test.ts",
+     "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
+     "src/pages/catalogo-xbz/pausaCompraXbz.ts",
+     "src/pages/catalogo-xbz/xbzCatalogoPim.ts"
+    ]
+   },
+   {
+    "sha": "0f404df",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(aprovacoes): desfazer em massa só quando dá para voltar, exclusão avisa uma vez (#1517)",
+    "files": [
+     "scripts/ci/lint-ratchet.baseline.json",
+     "src/components/compras/BulkOperationsPreview.tsx",
+     "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
+     "src/components/compras/bulk-operations/bulkUndo.ts",
+     "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+     "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
+     "src/features/pedidos/hooks/usePedidos.ts",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/lib/__tests__/statusTransitionsBanco.test.ts",
+     "src/lib/statusTransitionsBanco.ts"
+    ]
+   },
+   {
+    "sha": "e041623",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(scim): aplica filter, startIndex e count na listagem de usuários (#1513)",
+    "files": [
+     "supabase/functions/scim-v2/contrato.ts",
+     "supabase/functions/scim-v2/escopo_test.ts",
+     "supabase/functions/scim-v2/index.ts"
+    ]
+   },
+   {
+    "sha": "d2ead27",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(triagem): encerrar a ocorrência só libera o saldo com a mercadoria aprovada (#1524)",
+    "files": [
+     "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
+     "src/hooks/usePedidoOcorrencias.ts",
+     "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
+     "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+     "supabase/tests/sql/triagem_ok.sh",
+     "supabase/tests/sql/triagem_ok.test.sql"
+    ]
+   },
    {
     "sha": "63c1e81",
     "date": "2026-12-27",
@@ -207017,94 +207547,47 @@
      "src/pages/qualificacao/__tests__/homologacao.test.ts",
      "src/pages/qualificacao/homologacao.ts"
     ]
-   },
-   {
-    "sha": "28c87d6",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(solicitacoes): filtro separa gestor aprovador do vendedor da venda (#1491)",
-    "files": [
-     "src/components/compras/FiltrosAvancados.tsx",
-     "src/components/compras/SolicitacaoCard.tsx",
-     "src/components/compras/SolicitacaoKanban.tsx",
-     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "src/lib/solicitacoesHelpers.ts",
-     "src/pages/solicitacoes/Solicitacoes.tsx",
-     "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-     "src/types/legacyTypes.ts"
-    ]
-   },
-   {
-    "sha": "6fb7f97",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(erp): dizer que o pull só lê os registros e não importa (#1488)",
-    "files": [
-     "src/pages/admin/ERPConnections.tsx",
-     "src/pages/admin/__tests__/erpSyncStubNaoDizSucesso.test.tsx",
-     "supabase/functions/_shared/erp_connector.ts",
-     "supabase/functions/erp-sync/index.ts"
-    ]
-   },
-   {
-    "sha": "9c85cc5",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(punchout): corrigir acentos e deixar claro que só gera o XML (#1487)",
-    "files": [
-     "src/pages/admin/PunchOutCatalogs.tsx",
-     "src/pages/admin/PunchOutSessionsPanel.tsx",
-     "src/pages/admin/__tests__/PunchOutCatalogs.test.tsx",
-     "src/pages/admin/__tests__/PunchOutSessionsPanel.test.tsx"
-    ]
-   },
-   {
-    "sha": "d2ff9a9",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(alertas): sininho volta a contar os alertas globais do sistema (#1483)",
-    "files": [
-     "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
-     "src/hooks/useCriticalAlertsBadge.ts"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+    3
+   ],
+   [
+    "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
+    3
+   ],
+   [
+    "src/components/compras/BulkOperationsPreview.tsx",
+    3
+   ],
+   [
+    "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    3
+   ],
+   [
+    "supabase/functions/scim-v2/index.ts",
+    3
+   ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
     3
    ],
    [
-    "src/pages/solicitacoes/Solicitacoes.tsx",
-    3
-   ],
-   [
-    "src/pages/catalogo-xbz/CatalogoXbz.tsx",
+    "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
     2
    ],
    [
-    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+    "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
     2
    ],
    [
-    "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
+    "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
     2
    ],
    [
-    ".github/workflows/main.yml",
-    2
-   ],
-   [
-    "src/components/compras/BulkOperationsPreview.tsx",
-    2
-   ],
-   [
-    "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
-    2
-   ],
-   [
-    "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
     2
    ],
    [
@@ -207112,7 +207595,27 @@
     2
    ],
    [
-    "supabase/functions/scim-v2/index.ts",
+    "supabase/functions/scim-v2/escopo_test.ts",
+    2
+   ],
+   [
+    "supabase/migrations/ledger.json",
+    2
+   ],
+   [
+    "src/pages/catalogo-xbz/CatalogoXbz.tsx",
+    2
+   ],
+   [
+    ".github/workflows/main.yml",
+    2
+   ],
+   [
+    "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
+    2
+   ],
+   [
+    "src/pages/solicitacoes/Solicitacoes.tsx",
     2
    ],
    [
@@ -207124,32 +207627,8 @@
     2
    ],
    [
-    "src/components/compras/SolicitacaoCard.tsx",
-    2
-   ],
-   [
-    "src/components/compras/SolicitacaoKanban.tsx",
-    2
-   ],
-   [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     2
-   ],
-   [
-    "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
-    1
-   ],
-   [
-    "src/components/ui/__tests__/card.cliqueNoConteudo.test.tsx",
-    1
-   ],
-   [
-    "src/components/ui/card.tsx",
-    1
-   ],
-   [
-    "src/components/compras/NeuralFollowUpMonitor.tsx",
-    1
    ]
   ]
  }

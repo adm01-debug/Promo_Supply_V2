@@ -1722,13 +1722,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
+    "components/compras",
     "features/solicitacoes",
     "pages/gerar-ordem",
     "pages/solicitacoes"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -1814,10 +1815,11 @@
    "exports": [
     "TRANSICOES_PAGAMENTO_BANCO",
     "TRANSICOES_PEDIDO_BANCO",
+    "TRANSICOES_SOLICITACAO_BANCO",
     "transicaoPermitidaNaTela"
    ],
    "export_default": null,
-   "linhas": 59,
+   "linhas": 70,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -1826,9 +1828,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_modulos": [
+    "components/compras",
     "features/pedidos",
+    "features/solicitacoes",
     "hooks",
     "lib"
    ],

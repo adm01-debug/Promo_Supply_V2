@@ -1049,7 +1049,9 @@
    "src/lib/logger.ts"
   ],
   "src/components/compras/bulk-operations/bulkUndo.ts": [
-   "src/components/compras/bulk-operations/bulkOperationsTypes.ts"
+   "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
+   "src/lib/solicitacoesHelpers.ts",
+   "src/lib/statusTransitionsBanco.ts"
   ],
   "src/components/compras/contract/ContractDetailsTabs.tsx": [
    "src/components/ui/card.tsx",
@@ -2302,6 +2304,7 @@
    "src/lib/logger.ts",
    "src/lib/rpcEmpresaFilter.ts",
    "src/lib/solicitacoesHelpers.ts",
+   "src/lib/statusTransitionsBanco.ts",
    "src/lib/supabaseQuery.ts",
    "src/services/auditService.ts"
   ],
@@ -3476,6 +3479,7 @@
    "src/hooks/useCooldown.ts",
    "src/hooks/useXbzIntegration.ts",
    "src/pages/catalogo-xbz/XbzCarrinhoItemRow.tsx",
+   "src/pages/catalogo-xbz/pausaCompraXbz.ts",
    "src/pages/catalogo-xbz/xbzCarrinho.ts",
    "src/pages/catalogo-xbz/xbzHelpers.ts"
   ],
@@ -3560,7 +3564,8 @@
    "src/pages/catalogo-xbz/xbzHelpers.ts"
   ],
   "src/pages/catalogo-xbz/xbzCatalogoPim.ts": [
-   "src/lib/supabaseQuery.ts"
+   "src/lib/supabaseQuery.ts",
+   "src/pages/catalogo-xbz/pausaCompraXbz.ts"
   ],
   "src/pages/catalogo-xbz/xbzNetworkHealth.ts": [
    "src/hooks/useXbzIntegration.ts"

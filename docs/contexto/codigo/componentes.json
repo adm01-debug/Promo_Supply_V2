@@ -458,7 +458,7 @@
     "BulkOperationsPreview"
    ],
    "export_default": null,
-   "linhas": 589,
+   "linhas": 596,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -5236,7 +5236,7 @@
     "XbzCarrinhoTab"
    ],
    "export_default": null,
-   "linhas": 295,
+   "linhas": 297,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useCooldown",

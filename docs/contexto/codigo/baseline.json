@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "63c1e812303820a8e8d43675951ffc93edded35b",
+  "commit": "d29c5e714da32c798ded403c9457d157f8d0f8e7",
   "branch": "main",
-  "data_commit": "2026-12-27T18:50:44-03:00",
+  "data_commit": "2026-12-27T19:10:42-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "d29c5e7",
+    "data": "2026-12-27",
+    "assunto": "fix(xbz): compra pela tela fica pausada até corrigir o código da cor (#1529)"
+   },
+   {
+    "sha": "0f404df",
+    "data": "2026-12-27",
+    "assunto": "fix(aprovacoes): desfazer em massa só quando dá para voltar, exclusão avisa uma vez (#1517)"
+   },
+   {
+    "sha": "e041623",
+    "data": "2026-12-27",
+    "assunto": "fix(scim): aplica filter, startIndex e count na listagem de usuários (#1513)"
+   },
+   {
+    "sha": "d2ead27",
+    "data": "2026-12-27",
+    "assunto": "fix(triagem): encerrar a ocorrência só libera o saldo com a mercadoria aprovada (#1524)"
+   },
    {
     "sha": "63c1e81",
     "data": "2026-12-27",
@@ -111,33 +131,13 @@
     "sha": "47e9456",
     "data": "2026-12-27",
     "assunto": "feat(contratos): vincular e desvincular pedidos na tela do contrato (#1490)"
-   },
-   {
-    "sha": "b49b75e",
-    "data": "2026-12-27",
-    "assunto": "fix(ci): corta a cascata infinita do aviso de falha na main (#1493)"
-   },
-   {
-    "sha": "99a068c",
-    "data": "2026-12-27",
-    "assunto": "feat(sourcing): editar evento RFx enquanto não houver proposta (#1494)"
-   },
-   {
-    "sha": "7de932a",
-    "data": "2026-12-27",
-    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1482)"
-   },
-   {
-    "sha": "e199c06",
-    "data": "2026-12-27",
-    "assunto": "chore(seguranca): remove codigo de seguranca que ninguem chamava (E188) (#1476)"
    }
   ],
-  "arquivos_mudados_7d": 774,
+  "arquivos_mudados_7d": 789,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 283
+    "mudancas": 286
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 81
+    "mudancas": 84
    },
    {
     "pasta": "src/components/ui",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 67
+    "mudancas": 68
    },
    {
     "pasta": "src/features/layout",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/pages/catalogo-xbz",
-    "mudancas": 41
+    "mudancas": 49
    },
    {
     "pasta": "src/pages/cotacao",
@@ -192,18 +192,18 @@
     "mudancas": 36
    },
    {
-    "pasta": "docs/pendencias/_indice.md",
-    "mudancas": 34
+    "pasta": "supabase/migrations/ledger.json",
+    "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 34
+    "arquivo": "supabase/migrations/ledger.json",
+    "mudancas": 35
    },
    {
-    "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 34
+    "arquivo": "docs/pendencias/_indice.md",
+    "mudancas": 32
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -226,16 +226,16 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
     "arquivo": "package.json",
     "mudancas": 10
+   },
+   {
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
@@ -270,11 +270,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/pendencias/edge-singu-cron-nao-gravou.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "mudancas": 7
    },
    {
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/sincronizar-cadastros-singu/index.ts",
-    "mudancas": 7
+    "arquivo": "AGENTS.md",
+    "mudancas": 6
    },
    {
-    "arquivo": "AGENTS.md",
+    "arquivo": "docs/pendencias/edge-singu-cron-nao-gravou.md",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2685,
-  "arquivos_codigo": 1606,
-  "linhas_codigo": 298057,
+  "arquivos_total": 2691,
+  "arquivos_codigo": 1609,
+  "linhas_codigo": 298496,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 118,
   "edge_functions": 50,
   "tabelas": 188,
-  "migrations": 586,
+  "migrations": 587,
   "cron_jobs": 98,
-  "testes": 767,
+  "testes": 770,
   "workflows": 21,
   "scripts": 61,
   "docs_md": 161
@@ -439,16 +439,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 402,
-   "linhas": 69365
+   "arquivos": 403,
+   "linhas": 69596
   },
   "src/features": {
    "arquivos": 134,
-   "linhas": 17587
+   "linhas": 17585
   },
   "src/hooks": {
    "arquivos": 168,
-   "linhas": 27255
+   "linhas": 27284
   },
   "src/i18n": {
    "arquivos": 4,
@@ -460,15 +460,15 @@
   },
   "src/lib": {
    "arquivos": 118,
-   "linhas": 12188
+   "linhas": 12210
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 65
   },
   "src/pages": {
-   "arquivos": 370,
-   "linhas": 72710
+   "arquivos": 372,
+   "linhas": 72749
   },
   "src/routes": {
    "arquivos": 2,
@@ -500,7 +500,7 @@
   },
   "supabase/functions": {
    "arquivos": 254,
-   "linhas": 45219
+   "linhas": 45339
   },
   "tailwind.config.ts": {
    "arquivos": 1,

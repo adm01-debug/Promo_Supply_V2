@@ -534,7 +534,7 @@
     "usePedidos",
     "usePedidosKPIs"
    ],
-   "linhas": 557,
+   "linhas": 560,
    "dominio": "features/pedidos",
    "tabelas": [
     "pedido_itens",
@@ -561,7 +561,7 @@
    "usado_por_arquivos": [
     "src/features/pedidos/index.ts"
    ],
-   "coberto_por_testes": 8
+   "coberto_por_testes": 9
   },
   {
    "arquivo": "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
@@ -638,7 +638,7 @@
     "useSolicitacoes",
     "useSolicitacoesKPIs"
    ],
-   "linhas": 661,
+   "linhas": 652,
    "dominio": "features/solicitacoes",
    "tabelas": [
     "approval_history",
@@ -668,7 +668,7 @@
     "src/features/solicitacoes/index.ts",
     "src/hooks/usePrefetch.ts"
    ],
-   "coberto_por_testes": 11
+   "coberto_por_testes": 12
   },
   {
    "arquivo": "src/features/tarefas/useUsuarioTarefasId.ts",
@@ -2089,7 +2089,7 @@
    "hooks_exportados": [
     "usePedidoOcorrencias"
    ],
-   "linhas": 89,
+   "linhas": 103,
    "dominio": "hooks",
    "tabelas": [
     "pedido_ocorrencias"
