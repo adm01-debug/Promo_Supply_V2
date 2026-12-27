@@ -2338,6 +2338,10 @@
     {
       "arquivo": "20270110100000_promo_kit_tarefas_0231.sql",
       "sha256": "793261dd7a4d8ec93b419049f58bfa4785b651681c0020f655a554861d4b5278"
+    },
+    {
+      "arquivo": "20270110110000_fiscal_events_somente_servidor.sql",
+      "sha256": "1ec27b44120d1e321e32bce8fe5ba06c3463c995248f0556631480aba5e67e6f"
     }
   ]
 }
