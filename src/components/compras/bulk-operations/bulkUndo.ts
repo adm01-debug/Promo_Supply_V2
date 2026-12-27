@@ -1,4 +1,45 @@
-import type { BulkAction, BulkItem } from './bulkOperationsTypes';
+import { mapLegacyStatusToDb } from '@/lib/solicitacoesHelpers';
+import {
+  TRANSICOES_PAGAMENTO_BANCO,
+  TRANSICOES_PEDIDO_BANCO,
+  TRANSICOES_SOLICITACAO_BANCO,
+} from '@/lib/statusTransitionsBanco';
+import type { BulkAction, BulkItem, BulkOperationsPreviewProps } from './bulkOperationsTypes';
+
+type Entidade = BulkOperationsPreviewProps['entityType'];
+
+const MATRIZ_DO_BANCO: Partial<Record<Entidade, Record<string, string[]>>> = {
+  solicitacoes: TRANSICOES_SOLICITACAO_BANCO,
+  pedidos: TRANSICOES_PEDIDO_BANCO,
+  pagamentos: TRANSICOES_PAGAMENTO_BANCO,
+};
+
+/** Status para onde o banco até deixa voltar, mas a volta não é um "desfazer". */
+const VOLTA_QUE_NAO_DESFAZ: Partial<Record<Entidade, string[]>> = {
+  // Decisão de alçada: grava nova decisão, e ninguém decide o próprio pedido.
+  solicitacoes: ['aprovada', 'rejeitada'],
+  // Entregar cria a conta a pagar, conclui a solicitação e regrava `data_entrega`
+  // e multa: voltar o status, num sentido ou no outro, não desfaz nada disso.
+  pedidos: ['entregue', 'parcial'],
+};
+
+/** True só quando todos os itens podem voltar de `destino` ao status que tinham. */
+export function voltaPermitida(
+  entidade: Entidade,
+  destino: string,
+  anteriores: readonly string[],
+): boolean {
+  const matriz = MATRIZ_DO_BANCO[entidade];
+  if (!matriz) return true;
+  // A tela de solicitações fala o vocabulário da UI ('REJEITADA'), o banco não.
+  const noBanco = (status: string) =>
+    entidade !== 'solicitacoes' || status in matriz ? status : mapLegacyStatusToDb(status);
+  const atual = noBanco(destino);
+  return anteriores.map(noBanco).every(
+    (anterior) =>
+      !!matriz[atual]?.includes(anterior) && !VOLTA_QUE_NAO_DESFAZ[entidade]?.includes(anterior),
+  );
+}
 
 /**
  * QA (botões/mocks item 6): o "Desfazer" do toast de ação em massa só tinha
