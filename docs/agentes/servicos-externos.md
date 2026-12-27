@@ -5,7 +5,7 @@ Nomes de variável abaixo; **valores só em `supabase secrets` / secret do GitHu
 
 | Integração | Edges | Fala com | Configuração |
 |---|---|---|---|
-| **XBZ** (catálogo e pedidos de fornecedor) | `xbz-proxy`, `xbz-sync-pedidos` | `https://api.minhaxbz.com.br:5001` (base fixa em `supabase/functions/_shared/xbz_client.ts:18`) | credenciais ficam **no banco, cifradas** com `XBZ_ENCRYPTION_KEY` (`_shared/xbz_crypto.ts:18-20`); autenticação em `_shared/xbz_auth.ts`; cache em `_shared/xbz_catalog_cache.ts` |
+| **XBZ** (catálogo e pedidos de fornecedor) | `xbz-proxy`, `xbz-sync-pedidos` | `https://api.minhaxbz.com.br:5001` (base fixa em `supabase/functions/_shared/xbz_client.ts:18`) | credenciais ficam **no banco, cifradas** com `XBZ_ENCRYPTION_KEY` (`_shared/xbz_crypto.ts:18-20`); autenticação em `_shared/xbz_auth.ts`; cache em `_shared/xbz_catalog_cache.ts`. O HTTP sai do **banco**, não da edge: GET pelo pg_net (`xbz_api_enqueue`), POST/PUT/DELETE pela extensão `http` (`xbz_api_write`, só `service_role`, operações fixas). Escrita sem resposta vira 504 e **não é repetida** |
 | **Spot Gifts (API)** | `spot-api` | `https://ws.spotgifts.com.br/api/v1` | `SPOT_API_BASE_URL`, `SPOT_API_ACCESS_KEY`, `SPOT_CRON_KEY` |
 | **Spot Gifts (portal)** | `spot-proxy` | `https://www.spotgifts.com.br` (login no portal) | `SPOT_USERNAME`, `SPOT_PASSWORD` |
 | **Banco externo (ponte)** | `external-db-bridge` | outro Postgres/Supabase | `EXTERNAL_DB_URL`, `EXTERNAL_DB_KEY`; **allowlist** de tabelas/RPC em `_shared/external-bridge-allowlist.ts` — tabela fora da lista é recusada por design, não é bug |
