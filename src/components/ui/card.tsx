@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(({ className, ...props }, ref) => (
   <div ref={ref} className={cn("rounded-[2.5rem] border border-white/5 bg-white/[0.03] backdrop-blur-2xl text-card-foreground shadow-2xl relative overflow-hidden group/card transition-all duration-500 hover:bg-white/[0.05] hover:border-white/10", className)} {...props}>
-    <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 via-transparent to-fuchsia-500/5 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500" />
+    <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet-500/5 via-transparent to-fuchsia-500/5 opacity-0 group-hover/card:opacity-100 transition-opacity duration-500" />
     {props.children}
   </div>
 ));

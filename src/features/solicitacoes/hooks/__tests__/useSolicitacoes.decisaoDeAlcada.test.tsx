@@ -123,14 +123,15 @@ describe('useSolicitacoes — aprovar e rejeitar sao decisao de alcada (QA J3-24
       { situacao: 'decidida', trilhaGravada: true },
     );
     const { result } = renderHook(() => useSolicitacoes(), { wrapper });
-    let ok = false;
+    let ok: unknown = false;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['a', 'b', 'c'], 'aprovada'); });
 
-    expect(ok).toBe(true);
+    expect(ok).toEqual(['a', 'b', 'c']);
     expect(decidirMock).toHaveBeenCalledTimes(3);
     expect(decidirMock.mock.calls.map((c) => (c[0] as { solicitacaoId: string }).solicitacaoId)).toEqual(['a', 'b', 'c']);
     expect(updateSpy).not.toHaveBeenCalled();
-    expect(toastMock.success).toHaveBeenCalledWith('3 de 3 solicitação(ões) atualizada(s)!');
+    // o aviso de sucesso é de quem chama (a janela), para não sair duplicado
+    expect(toastMock.success).not.toHaveBeenCalled();
   });
 
   it('lote parcial diz quantas foram e por que as outras nao', async () => {
@@ -140,14 +141,14 @@ describe('useSolicitacoes — aprovar e rejeitar sao decisao de alcada (QA J3-24
       { situacao: 'sem_permissao' },
     );
     const { result } = renderHook(() => useSolicitacoes(), { wrapper });
-    let ok = false;
+    let ok: unknown = false;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['a', 'b', 'c'], 'aprovada'); });
 
-    expect(ok).toBe(true);
+    expect(ok).toEqual(['a']);
     expect(toastMock.success).not.toHaveBeenCalled();
     const chamadas = toastMock.warning.mock.calls;
     const aviso = chamadas[chamadas.length - 1]?.[0] as string;
-    expect(aviso).toContain('1 de 3');
+    expect(aviso).toContain('2 de 3');
     expect(aviso).toContain('1 com fluxo de aprovação aberto');
     expect(aviso).toContain('1 sem permissão');
   });

@@ -10,6 +10,7 @@ import {
   type ContractRow,
 } from "./contractExpiry.ts";
 import { carregarDestinatarios, destinatariosDoTenant } from "./destinatarios.ts";
+import { dataBR, diaEmSaoPaulo, diaEmSaoPauloMais, diasAteVencimento } from "./diaSaoPaulo.ts";
 
 Deno.serve(async (req) => {
   const cors = buildCorsHeaders(req);
@@ -35,9 +36,11 @@ Deno.serve(async (req) => {
     logger.info("Starting expiry alerts check...");
 
     const now = new Date();
-    const threeDaysFromNow = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);
-    const todayStr = now.toISOString().split("T")[0];
-    const thresholdStr = threeDaysFromNow.toISOString().split("T")[0];
+    // A edge roda em UTC: `toISOString()` a partir das 21h de Sao Paulo ja estava
+    // no dia seguinte, entao a conta que vence hoje entrava como vencida (e o
+    // aviso "vence em N dia(s)" saia um dia a menos). O dia e o de Sao Paulo.
+    const todayStr = diaEmSaoPaulo(now);
+    const thresholdStr = diaEmSaoPauloMais(now, 3);
 
     // 1. Find cotações expiring within 3 days
     const { data: expiringCotacoes, error: cotError } = await supabase
@@ -153,14 +156,12 @@ Deno.serve(async (req) => {
 
     // Payment due alerts
     for (const pag of dueSoonPagamentos || []) {
-      const daysLeft = Math.ceil(
-        (new Date(pag.data_vencimento).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)
-      );
+      const daysLeft = diasAteVencimento(pag.data_vencimento, now);
       for (const userId of destinatariosDoTenant(destinatarios, pag.tenant_id)) {
         notifications.push({
           user_id: userId,
           title: `Pagamento ${pag.numero} vence em ${daysLeft} dia(s)`,
-          message: `O pagamento ${pag.numero} no valor de R$ ${Number(pag.valor).toLocaleString("pt-BR", { minimumFractionDigits: 2 })} vence em ${new Date(pag.data_vencimento).toLocaleDateString("pt-BR")}.`,
+          message: `O pagamento ${pag.numero} no valor de R$ ${Number(pag.valor).toLocaleString("pt-BR", { minimumFractionDigits: 2 })} vence em ${dataBR(pag.data_vencimento)}.`,
           type: "payment_due",
           tenant_id: pag.tenant_id,
           priority: daysLeft <= 1 ? "critical" : "high",

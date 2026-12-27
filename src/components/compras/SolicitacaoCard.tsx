@@ -1,6 +1,7 @@
 import { Eye, BarChart3, FileText, Check, Trash2, Edit, CheckCircle, XCircle, Archive, Copy, Clock, AlertTriangle, ChevronRight, GitBranch, MessageSquare } from "lucide-react";
 import type { EventoAprovacao, FluxoAprovacao, StatusEtapaAprovacao } from "@/features/solicitacoes/fluxoAprovacao";
 import { SolicitacaoAnexos } from "@/components/compras/SolicitacaoAnexos";
+import { AVISO_PEDIDO_PROPRIO } from "@/features/aprovacoes/pedidoProprio";
 import { StatusTimeline } from "@/components/compras/StatusTimeline";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
@@ -39,6 +40,8 @@ interface SolicitacaoCardProps {
   onEdit?: () => void;
   onApprove?: () => void;
   onReject?: () => void;
+  /** Pedido do proprio usuario esperando decisao: mostra quem precisa decidir. */
+  aguardaOutroAprovador?: boolean;
   onArchive?: () => void;
   onDuplicate?: () => void;
   /** Etapas reais de aprovacao da solicitacao (`approval_steps`). */
@@ -113,6 +116,7 @@ export const SolicitacaoCard = ({
   onEdit,
   onApprove,
   onReject,
+  aguardaOutroAprovador = false,
   onArchive,
   onDuplicate,
   fluxo = null,
@@ -324,6 +328,10 @@ export const SolicitacaoCard = ({
               </div>
             )}
             
+            {aguardaOutroAprovador && (
+              <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-amber-300">{AVISO_PEDIDO_PROPRIO}</p>
+            )}
+
             {(solicitacao.referenciasExternas ?? []).length > 0 && (
               <dl
                 className="flex flex-wrap gap-x-5 gap-y-1"

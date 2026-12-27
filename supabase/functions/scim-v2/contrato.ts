@@ -38,7 +38,8 @@ export type ScimType =
   | "invalidSyntax"
   | "uniqueness"
   | "mutability"
-  | "noTarget";
+  | "noTarget"
+  | "invalidFilter";
 
 /**
  * Corpo que nem chegou a ser JSON e `invalidSyntax`; JSON valido com campo errado
@@ -60,4 +61,26 @@ export function ehEmailDuplicado(erro: unknown): boolean {
   const m = typeof e?.message === "string" ? e.message.toLowerCase() : "";
   return m.includes("already registered") || m.includes("already been registered") ||
     m.includes("already exists");
+}
+
+/**
+ * RFC 7644 ss3.4.2.2: so `userName` e `emails.value` com `eq`, o que o IdP usa para
+ * achar um usuario (aqui os dois sao o e-mail da conta). Devolve o e-mail procurado
+ * em minusculas (os dois atributos nao diferenciam caixa), ou null quando o filtro
+ * nao e suportado: ignora-lo devolveria a lista toda e o IdP pegaria o usuario errado.
+ */
+export function emailDoFiltro(filtro: string): string | null {
+  const achado = filtro.match(/^\s*(?:userName|emails\.value)\s+eq\s+("(?:[^"\\]|\\.)*")\s*$/i);
+  if (!achado) return null;
+  try {
+    return (JSON.parse(achado[1]) as string).toLowerCase();
+  } catch {
+    return null;
+  }
+}
+
+/** `startIndex`/`count` (RFC 7644 ss3.4.2.4): undefined = ausente; null = nao e inteiro. */
+export function inteiroDoParametro(valor: string | null): number | undefined | null {
+  if (valor === null) return undefined;
+  return /^-?\d+$/.test(valor) ? Number(valor) : null;
 }
