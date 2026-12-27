@@ -532,11 +532,16 @@ Deno.test("eventoDeCompras: pedido do Champions pede cotacao; O.S. do Design lib
     origem: "champions",
     dados: { champions_pedido_id: pedido, champions_item_id: item, numero: "PED-1", item: { descricao: "Caneca", quantidade: 10 } },
   });
-  assertEquals(eventoDeCompras({ ...champions, champions_item_id: undefined }), null);
+  assertEquals(eventoDeCompras({ ...champions, champions_item_id: undefined }), "sem_ids");
+  assertEquals(eventoDeCompras({ ...champions, grupo_producao: "fabricado_personalizado" }), "aguarda_os");
+  const semNome = eventoDeCompras({ ...champions, produto: undefined });
+  assertEquals(typeof semNome === "string" ? semNome : semNome.dados.item, { descricao: "item do pedido PED-1", quantidade: 10 });
   assertEquals(eventoDeCompras({ source: "promo_design", os_id: "OS1", os_number: "1234" }), {
     tipo: "os.fechada",
     origem: "design",
     dados: { design_os_id: "OS1", os: "1234" },
   });
-  assertEquals(eventoDeCompras({ source: "promo_design" }), null);
+  assertEquals(eventoDeCompras({ source: "promo_design" }), "sem_ids");
+  assertEquals(eventoDeCompras({ source: "promo_design", os_id: "OS1", execucao: "interna" }), "sem_fabricado");
+  assertEquals(eventoDeCompras({ source: "promo_design", os_id: "OS1", grupo_producao: "pronta_entrega_liso" }), "sem_fabricado");
 });

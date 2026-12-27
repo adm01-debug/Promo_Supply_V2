@@ -18,9 +18,13 @@ export interface EventoDeCompras {
   dados: Record<string, unknown>;
 }
 
+/** Por que um evento valido nao gerou tarefa. */
+export type SemTarefa = "gravacao_interna" | "aguarda_os" | "sem_regra_ativa";
+
 export interface ResultadoTarefa {
   repetido: boolean;
   criadas: number;
+  motivo?: SemTarefa;
 }
 
 interface ClienteRpc {
@@ -39,7 +43,9 @@ export async function gerarTarefaDeCompras(cliente: ClienteRpc, e: EventoDeCompr
   // A funcao do banco nao lanca: devolve `erro` para nao desfazer o evento de quem a chamou.
   const r = (data ?? {}) as { erro?: string; repetido?: boolean; sem_tratador?: boolean; criadas?: unknown[] };
   if (r.erro) throw new Error(r.erro);
-  if (r.sem_tratador) throw new Error(`nenhuma regra ativa para ${e.tipo}`);
+  // Regra desligada no banco e escolha de quem administra o quadro, nao falha: recusar
+  // faria o emissor repetir para sempre. O motor deixa o evento em `tarefa_inbox`.
+  if (r.sem_tratador) return { repetido: false, criadas: 0, motivo: "sem_regra_ativa" };
   return { repetido: r.repetido === true, criadas: r.criadas?.length ?? 0 };
 }
 

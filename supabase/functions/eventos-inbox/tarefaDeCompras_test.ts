@@ -1,12 +1,11 @@
 import { assertEquals } from 'https://deno.land/std@0.168.0/testing/asserts.ts';
 import { cabecalhosAssinados } from '../_shared/promo-tarefas/assinatura.ts';
-import { eventoIdDe, gerarTarefaDeCompras } from '../_shared/tarefasDeCompras.ts';
-import { criarHandlerTarefaDeCompras, type BancoDeCompras } from './tarefaDeCompras.ts';
+import { eventoIdDe, gerarTarefaDeCompras, type EventoDeCompras } from '../_shared/tarefasDeCompras.ts';
+import { criarHandlerTarefaDeCompras, type EventoRecebido, type TipoRecebido } from './tarefaDeCompras.ts';
 
 const SEGREDO = 'segredo-de-teste';
 const AGORA = Date.parse('2026-12-28T11:05:00Z');
 const EVENTO = '7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11';
-type Chamada = Parameters<BancoDeCompras['registrar']>[0];
 
 const PEDIDO = {
   evento_id: EVENTO, tipo: 'pedido.criado', versao: 1, origem: 'champions', ocorrido_em: '2026-12-28T11:03:21Z',
@@ -19,18 +18,34 @@ const OS = {
   dados: { arte_url: 'a', mockup_url: 'm', cores: [], pedido_numero: 'PED-1' },
 };
 
-async function enviar(corpo: Record<string, unknown>, opts: { segredo?: string; falha?: boolean; repetido?: boolean } = {}) {
-  const chamadas: Chamada[] = [];
+const ITEM = { champions_item_id: 'I1', gifts_produto_id: 'G1', nome: 'Garrafa 500 ml', cor: 'azul', fornecimento: 'liso', quantidade: 10, valor_unitario: 45.3 };
+const FORMALIZADO = {
+  evento_id: EVENTO, tipo: 'pedido.formalizado', versao: 2, origem: 'champions', ocorrido_em: '2026-12-28T11:03:21Z',
+  ids: { champions_pedido_id: 'P1', singu_empresa_id: 'E1', singu_contato_id: 'C1', dp_colaborador_id: 'V1' },
+  dados: {
+    numero: 'PED-1', valor_total: 453, cliente: { razao_social: 'Cliente', cnpj: '00000000000000' },
+    itens: [ITEM, { ...ITEM, champions_item_id: 'I2', nome: 'Caneca' }, { ...ITEM, champions_item_id: 'I3', fornecimento: 'fabricado' }],
+  },
+};
+
+async function enviar(corpo: Record<string, unknown>, opts: { segredo?: string; falhaNa?: number; repetido?: boolean; semRegra?: boolean } = {}) {
+  const chamadas: EventoDeCompras[] = [];
+  const guardados: Array<{ e: EventoRecebido; motivo: string | null; depoisDe: number }> = [];
   const handler = criarHandlerTarefaDeCompras({
-    tipo: corpo.tipo === 'os.fechada' ? 'os.fechada' : 'pedido.criado',
+    tipo: corpo.tipo as TipoRecebido,
     segredos: [SEGREDO],
     agoraMs: () => AGORA,
     logErro: () => {},
     banco: {
-      registrar(e) {
+      gerar(e) {
         chamadas.push(e);
-        if (opts.falha) return Promise.reject(new Error('motor fora'));
+        if (opts.falhaNa === chamadas.length) return Promise.reject(new Error('motor fora'));
+        if (opts.semRegra) return Promise.resolve({ repetido: false, criadas: 0, motivo: 'sem_regra_ativa' as const });
         return Promise.resolve({ repetido: opts.repetido ?? false, criadas: opts.repetido ? 0 : 1 });
+      },
+      guardar(e, motivo) {
+        guardados.push({ e, motivo, depoisDe: chamadas.length });
+        return Promise.resolve();
       },
     },
   });
@@ -38,8 +53,57 @@ async function enviar(corpo: Record<string, unknown>, opts: { segredo?: string; 
   const res = await handler(new Request('https://supply.test/functions/v1/eventos-inbox', {
     method: 'POST', body: texto, headers: await cabecalhosAssinados(opts.segredo ?? SEGREDO, texto, AGORA),
   }));
-  return { status: res.status, corpo: await res.json(), chamadas };
+  return { status: res.status, corpo: await res.json(), chamadas, guardados };
 }
+
+Deno.test('pedido.formalizado v2: uma tarefa por item liso; o fabricado espera a O.S.', async () => {
+  const r = await enviar(FORMALIZADO);
+  assertEquals([r.status, r.corpo], [200, { ok: true, repetido: false, tarefas_criadas: 2 }]);
+  assertEquals(r.chamadas.map((c) => [c.tipo, c.dados.champions_pedido_id, c.dados.champions_item_id, c.dados.numero]), [
+    ['pedido.criado', 'P1', 'I1', 'PED-1'],
+    ['pedido.criado', 'P1', 'I2', 'PED-1'],
+  ]);
+  assertEquals((r.chamadas[0].dados.item as Record<string, unknown>).descricao, 'Garrafa 500 ml');
+  assertEquals(new Set([EVENTO, ...r.chamadas.map((c) => c.evento_id)]).size, 3);
+  const denovo = await enviar(FORMALIZADO);
+  assertEquals(denovo.chamadas.map((c) => c.evento_id), r.chamadas.map((c) => c.evento_id));
+});
+
+Deno.test('pedido.formalizado: preco de venda e dados do cliente nao entram na tarefa', async () => {
+  const tudo = JSON.stringify((await enviar(FORMALIZADO)).chamadas);
+  for (const proibido of ['45.3', '453', 'cnpj', 'Cliente', 'E1', 'C1', 'V1']) assertEquals(tudo.includes(proibido), false, proibido);
+});
+
+Deno.test('pedido so de fabricado: guarda o evento com o motivo, sem tarefa', async () => {
+  const r = await enviar({ ...FORMALIZADO, dados: { numero: 'PED-1', itens: [{ ...ITEM, fornecimento: 'fabricado' }] } });
+  assertEquals([r.status, r.corpo], [200, { ok: true, repetido: false, tarefas_criadas: 0, motivo: 'aguarda_os' }]);
+  assertEquals([r.chamadas.length, r.guardados[0].motivo], [0, 'aguarda_os']);
+});
+
+Deno.test('pedido.formalizado que falha no segundo item: 500 e nada guardado, para o reenvio completar', async () => {
+  const r = await enviar(FORMALIZADO, { falhaNa: 2 });
+  assertEquals([r.status, r.corpo.erro, r.guardados.length], [500, 'falha_ao_registrar', 0]);
+});
+
+Deno.test('os.fechada de gravacao interna nao libera compra e fica guardada com o motivo', async () => {
+  const r = await enviar({ ...OS, dados: { ...OS.dados, execucao: 'interna' } });
+  assertEquals([r.status, r.corpo.motivo, r.corpo.tarefas_criadas], [200, 'gravacao_interna', 0]);
+  assertEquals([r.chamadas.length, r.guardados[0].motivo], [0, 'gravacao_interna']);
+  assertEquals((await enviar({ ...OS, dados: { ...OS.dados, execucao: 'externa' } })).corpo.tarefas_criadas, 1);
+});
+
+Deno.test('guarda o evento depois de gerar a tarefa: o gatilho da caixa usaria os dados crus', async () => {
+  for (const corpo of [PEDIDO, OS, FORMALIZADO]) {
+    const r = await enviar(corpo);
+    assertEquals([r.guardados.length, r.guardados[0].depoisDe, r.guardados[0].motivo], [1, r.chamadas.length, null]);
+    assertEquals(r.guardados[0].e.dados, corpo.dados);
+  }
+});
+
+Deno.test('regra desligada no banco: aceita e diz o motivo, sem reenvio sem fim', async () => {
+  const r = await enviar(PEDIDO, { semRegra: true });
+  assertEquals([r.status, r.corpo.motivo, r.guardados[0].motivo], [200, 'sem_regra_ativa', 'sem_regra_ativa']);
+});
 
 Deno.test('pedido.criado vira tarefa, com os ids que formam a chave junto dos dados', async () => {
   const r = await enviar(PEDIDO);
@@ -48,6 +112,10 @@ Deno.test('pedido.criado vira tarefa, com os ids que formam a chave junto dos da
   assertEquals(r.chamadas[0].dados.champions_pedido_id, 'P1');
   assertEquals(r.chamadas[0].dados.champions_item_id, 'I1');
   assertEquals(r.chamadas[0].dados.numero, 'PED-1');
+  // O contrato so traz o codigo do produto: o titulo sai com o numero do pedido.
+  assertEquals((r.chamadas[0].dados.item as Record<string, unknown>).descricao, 'item do pedido PED-1');
+  const comNome = await enviar({ ...PEDIDO, dados: { ...PEDIDO.dados, item: { nome: 'Caneca', quantidade: 1 } } });
+  assertEquals(comNome.chamadas[0].dados.item, { nome: 'Caneca', quantidade: 1 });
 });
 
 Deno.test('os.fechada vira tarefa com o numero do pedido no lugar do id interno', async () => {
@@ -64,8 +132,8 @@ Deno.test('reenvio responde repetido, sem tarefa nova', async () => {
 });
 
 Deno.test('motor falhou: 500, para o emissor tentar de novo', async () => {
-  const r = await enviar(PEDIDO, { falha: true });
-  assertEquals([r.status, r.corpo.erro], [500, 'falha_ao_registrar']);
+  const r = await enviar(PEDIDO, { falhaNa: 1 });
+  assertEquals([r.status, r.corpo.erro, r.guardados.length], [500, 'falha_ao_registrar', 0]);
 });
 
 Deno.test('recusa assinatura errada, origem trocada, versao desconhecida e campo ausente, sem tocar no banco', async () => {
@@ -74,20 +142,25 @@ Deno.test('recusa assinatura errada, origem trocada, versao desconhecida e campo
     [{ ...PEDIDO, origem: 'design' }, 422],
     [{ ...OS, origem: 'champions' }, 422],
     [{ ...PEDIDO, versao: 9 }, 422],
+    [{ ...FORMALIZADO, versao: 1 }, 422],
+    [{ ...FORMALIZADO, origem: 'design' }, 422],
+    [{ ...FORMALIZADO, dados: { numero: 'PED-1', itens: [] } }, 422],
+    [{ ...FORMALIZADO, dados: { numero: 'PED-1', itens: [{ ...ITEM, fornecimento: undefined }] } }, 422],
+    [{ ...OS, dados: { ...OS.dados, execucao: 'outra' } }, 422],
     [{ ...PEDIDO, ids: { champions_pedido_id: 'P1' } }, 422],
     [{ ...PEDIDO, dados: { numero: 'PED-1' } }, 422],
     [{ ...OS, ids: { champions_pedido_id: 'P1', champions_item_id: 'I1' } }, 422],
   ];
   for (const [corpo, status, segredo] of casos) {
     const r = await enviar(corpo, { segredo });
-    assertEquals([r.status, r.chamadas.length], [status, 0], JSON.stringify(corpo));
+    assertEquals([r.status, r.chamadas.length, r.guardados.length], [status, 0, 0], JSON.stringify(corpo));
   }
 });
 
-Deno.test('a eventos-inbox tem tratador para os dois tipos', async () => {
+Deno.test('a eventos-inbox tem tratador para os tres tipos, e o Design tem segredo proprio', async () => {
   const fonte = await Deno.readTextFile(new URL('./index.ts', import.meta.url));
-  for (const tipo of ['pedido.criado', 'os.fechada']) {
-    assertEquals(fonte.includes(`'${tipo}': criarHandlerTarefaDeCompras({ tipo: '${tipo}'`), true, tipo);
+  for (const [tipo, segredo] of [['pedido.formalizado', 'Finance'], ['pedido.criado', 'Finance'], ['os.fechada', 'Design']]) {
+    assertEquals(fonte.includes(`'${tipo}': criarHandlerTarefaDeCompras({ tipo: '${tipo}', segredos: segredos${segredo},`), true, tipo);
   }
 });
 
@@ -96,7 +169,7 @@ Deno.test('erro devolvido pelo banco como texto vira falha, nao sucesso', async 
     gerarTarefaDeCompras({ rpc: () => Promise.resolve({ data, error }) }, { evento_id: EVENTO, tipo: 'pedido.criado', origem: 'champions', dados: {} })
       .then((r) => JSON.stringify(r), (e) => `lancou ${e.message}`);
   assertEquals(await com({ erro: 'quebrou' }), 'lancou quebrou');
-  assertEquals(await com({ sem_tratador: true }), 'lancou nenhuma regra ativa para pedido.criado');
+  assertEquals(await com({ sem_tratador: true }), '{"repetido":false,"criadas":0,"motivo":"sem_regra_ativa"}');
   assertEquals(await com(null, { message: 'sem permissao' }), 'lancou sem permissao');
   assertEquals(await com({ repetido: false, criadas: ['t1'] }), '{"repetido":false,"criadas":1}');
 });
