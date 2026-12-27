@@ -142,6 +142,9 @@ serve(async (req) => {
           : null,
       );
 
+    // Token por empresa so alcanca usuarios dela; o token global legado nao tem empresa.
+    const restrito = gate.via === "tenant-hash";
+
     const url = new URL(req.url);
     const pathParts = url.pathname.split("/").filter(Boolean);
     const resourceType = pathParts[1]; // e.g., 'Users' or 'Groups'
@@ -149,6 +152,18 @@ serve(async (req) => {
 
     // Simple SCIM 2.0 Router
     if (resourceType === "Users") {
+      // Usuario de outra empresa responde como inexistente, antes de qualquer leitura ou escrita nele.
+      if (
+        restrito && resourceId && req.method !== "POST" &&
+        (await usuariosDaEmpresa(supabaseAdmin, tenantId!, resourceId)).size === 0
+      ) {
+        if (req.method === "PATCH" || req.method === "DELETE") {
+          const operacao = req.method === "DELETE" ? "delete" : "update";
+          await registrar(operacao, null, { scim_user_id: resourceId }, "usuario nao encontrado");
+        }
+        return scimErrorResponse("User not found", 404, cors);
+      }
+
       if (req.method === "GET") {
         if (resourceId) {
           // Get single user
@@ -160,12 +175,16 @@ serve(async (req) => {
         } else {
           // List users
           // listUsers e paginado (50 por padrao): le todas as paginas.
-          const users = [];
+          let users = [];
           for (let pagina = 1; pagina <= MAX_PAGINAS; pagina++) {
             const { data, error } = await supabaseAdmin.auth.admin.listUsers({ page: pagina, perPage: POR_PAGINA });
             if (error) throw error;
             users.push(...data.users);
             if (data.users.length < POR_PAGINA) break;
+          }
+          if (restrito) {
+            const daEmpresa = await usuariosDaEmpresa(supabaseAdmin, tenantId!);
+            users = users.filter((u) => daEmpresa.has(u.id));
           }
           return new Response(JSON.stringify({
             schemas: ["urn:ietf:params:scim:api:messages:2.0:ListResponse"],
@@ -210,6 +229,20 @@ serve(async (req) => {
           );
         }
         if (error) throw error;
+
+        // handle_new_user so preenche a empresa quando existe uma unica: sem o vinculo,
+        // o usuario criado ficaria fora do alcance do proprio token.
+        if (restrito) {
+          const { error: erroVinculo } = await supabaseAdmin.from("user_tenants").upsert(
+            { user_id: data.user.id, tenant_id: tenantId, is_default: true },
+            { onConflict: "user_id,tenant_id", ignoreDuplicates: true },
+          );
+          if (erroVinculo) {
+            // Desfaz o cadastro para o IdP poder repetir o POST.
+            await supabaseAdmin.auth.admin.deleteUser(data.user.id);
+            throw erroVinculo;
+          }
+        }
 
         registrarFalha = null;
         await registrar("create", email, { scim_user_id: data.user.id });
@@ -313,6 +346,37 @@ serve(async (req) => {
     return scimErrorResponse(message, 400, cors);
   }
 });
+
+/**
+ * Usuarios da empresa: a do cadastro (`profiles.tenant_id`) manda; o vinculo em
+ * `user_tenants` so vale para quem esta sem empresa no cadastro. O grupo vincula os
+ * usuarios a todas as empresas dele (trg_grant_tenant_access), e excluir/desativar
+ * atinge a conta inteira. A edge usa service_role (ignora RLS), entao o filtro e aqui.
+ * Com `userId`, consulta so aquele usuario.
+ */
+// deno-lint-ignore no-explicit-any
+async function usuariosDaEmpresa(cliente: any, tenantId: string, userId?: string): Promise<Set<string>> {
+  const ids = new Set<string>();
+  const fontes = [
+    () => cliente.from("profiles").select("user_id").eq("tenant_id", tenantId),
+    () => cliente.from("user_tenants").select("user_id").eq("tenant_id", tenantId),
+    // Por ultimo, pois retira: cadastro em outra empresa (neq nao traz os nulos).
+    () => cliente.from("profiles").select("user_id").neq("tenant_id", tenantId),
+  ];
+  for (const [i, fonte] of fontes.entries()) {
+    for (let pagina = 0; pagina < MAX_PAGINAS; pagina++) {
+      let consulta = fonte();
+      if (userId) consulta = consulta.eq("user_id", userId);
+      const { data, error } = await consulta
+        .order("user_id")
+        .range(pagina * POR_PAGINA, (pagina + 1) * POR_PAGINA - 1);
+      if (error) throw error;
+      for (const linha of data) i < 2 ? ids.add(linha.user_id) : ids.delete(linha.user_id);
+      if (data.length < POR_PAGINA) break;
+    }
+  }
+  return ids;
+}
 
 function mapSupabaseUserToSCIM(user: any) {
   return {
