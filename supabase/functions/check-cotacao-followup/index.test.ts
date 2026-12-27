@@ -8,10 +8,23 @@ import { assertEquals, assertMatch } from "https://deno.land/std@0.224.0/assert/
 
 type Handler = (req: Request) => Promise<Response>;
 
-Deno.env.set("SUPABASE_URL", "http://banco.invalid");
-Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "chave-de-teste");
-Deno.env.set("CRON_SECRET", "segredo-de-teste");
-Deno.env.delete("FOLLOW_UP_EMAIL_FROM");
+// O ambiente e do processo inteiro: sem devolver o que havia, `run-audit/rls_test.ts`, que se
+// pula quando falta a chave, passava a rodar contra este endereco falso e reprovava.
+const AMBIENTE: Record<string, string | undefined> = {
+  SUPABASE_URL: "http://banco.invalid",
+  SUPABASE_SERVICE_ROLE_KEY: "chave-de-teste",
+  CRON_SECRET: "segredo-de-teste",
+  FOLLOW_UP_EMAIL_FROM: undefined,
+  RESEND_API_KEY: undefined,
+};
+function trocarAmbiente(novo: Record<string, string | undefined>): () => void {
+  const antes = Object.fromEntries(Object.keys(novo).map((k) => [k, Deno.env.get(k)]));
+  const aplicar = (valores: Record<string, string | undefined>) => {
+    for (const [k, v] of Object.entries(valores)) v === undefined ? Deno.env.delete(k) : Deno.env.set(k, v);
+  };
+  aplicar(novo);
+  return () => aplicar(antes);
+}
 
 let handler: Handler;
 const serveOriginal = Deno.serve;
@@ -19,7 +32,9 @@ const serveOriginal = Deno.serve;
 (Deno as any).serve = (h: Handler) => {
   handler = h;
 };
+const devolverAmbiente = trocarAmbiente(AMBIENTE);
 await import("./index.ts");
+devolverAmbiente();
 // deno-lint-ignore no-explicit-any
 (Deno as any).serve = serveOriginal;
 
@@ -37,15 +52,14 @@ async function rodar(c: Cenario) {
   const json = (corpo: unknown, status = 200) =>
     new Response(JSON.stringify(corpo), { status, headers: { "Content-Type": "application/json" } });
 
-  if (c.resend === "sem_chave") Deno.env.delete("RESEND_API_KEY");
-  else Deno.env.set("RESEND_API_KEY", "chave-resend-de-teste");
+  const devolver = trocarAmbiente({ ...AMBIENTE, RESEND_API_KEY: c.resend === "sem_chave" ? undefined : "chave-resend-de-teste" });
 
   const original = globalThis.fetch;
   globalThis.fetch = (async (entrada: RequestInfo | URL, init?: RequestInit) => {
     const url = entrada instanceof Request ? entrada.url : String(entrada);
     const metodo = init?.method ?? (entrada instanceof Request ? entrada.method : "GET");
     const corpo = typeof init?.body === "string" ? JSON.parse(init.body) : null;
-    if (url.startsWith("https://api.resend.com")) {
+    if (new URL(url).hostname === "api.resend.com") {
       passos.push("email");
       remetente = corpo.from;
       if (c.resend === "cai") throw new Error("rede fora");
@@ -80,6 +94,7 @@ async function rodar(c: Cenario) {
     return { status: res.status, passos, carimbo: carimbo as Record<string, unknown> | null, remetente };
   } finally {
     globalThis.fetch = original;
+    devolver();
   }
 }
 
