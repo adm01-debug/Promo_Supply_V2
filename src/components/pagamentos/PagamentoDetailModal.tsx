@@ -402,7 +402,7 @@ interface Props {
                   <div className="flex justify-between items-center">
                     <div>
                       <p className="text-sm font-medium">{c.tipo?.replace(/_/g, ' ') || 'Crédito'}</p>
-                      <p className="text-xs text-muted-foreground">{c.descricao || `Emitido em ${format(new Date(c.data_emissao), 'dd/MM/yyyy')}`}</p>
+                      <p className="text-xs text-muted-foreground">{c.descricao || `Emitido em ${formatDateBR(c.data_emissao)}`}</p>
                     </div>
                     <div className="text-right">
                       <p className="font-bold text-success">{formatCurrency(c.saldo)}</p>
@@ -428,7 +428,7 @@ interface Props {
                       <p className="text-sm font-medium">{c.tipo?.replace(/_/g, ' ') || 'Crédito'}</p>
                       <p className="text-xs text-muted-foreground">
                         {c.data_validade
-                          ? `Vencido em ${format(new Date(c.data_validade), 'dd/MM/yyyy')}`
+                          ? `Vencido em ${formatDateBR(c.data_validade)}`
                           : 'Vencido'}
                       </p>
                     </div>

@@ -1,4 +1,3 @@
-import { format } from "date-fns/format";
 import { differenceInDays } from "date-fns/differenceInDays";
 import { motion } from "framer-motion";
 import { 
@@ -21,7 +20,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SwipeableListItem } from "@/components/mobile/SwipeableListItem";
-import { cn, formatCurrency, formatDate } from "@/lib/utils";
+import { cn, formatCurrency } from "@/lib/utils";
 import type { Pagamento } from "@/hooks/usePagamentos";
 import { formatDateBR } from "@/lib/dateUtils";
 
@@ -219,7 +218,7 @@ export const PagamentoMobileCard = ({
                   {isPago && pagamento.data_pagamento
                     ? formatDateBR(pagamento.data_pagamento)
                                       : pagamento.status === 'agendado' && pagamento.data_agendamento
-                                        ? `Agendado: ${formatDate(pagamento.data_agendamento)}`
+                                        ? `Agendado: ${formatDateBR(pagamento.data_agendamento)}`
                                         : formatDateBR(pagamento.data_vencimento)
                   }
                 </p>
