@@ -14,22 +14,42 @@ alter table public.pedidos
   add column if not exists encerrada_por uuid,
   add column if not exists encerramento_motivo text,
   add column if not exists quantidade_final numeric,
-  add column if not exists valor_devido numeric;
+  add column if not exists valor_devido numeric,
+  add column if not exists compra_retrato jsonb;
 alter table public.pagamentos add column if not exists valor_antes_do_encerramento numeric;
 
--- Pecas da ordem. Ordem sem linha de item: a quantidade da cotacao vencedora ou da solicitacao,
--- como em `publicar_compra_emitida`. Nulo = nao informada.
-create or replace function public.quantidade_da_compra(p_pedido_id uuid)
-returns numeric language sql stable security definer set search_path = '' as $$
-  select coalesce((select nullif(sum(i.quantidade), 0) from public.pedido_itens i where i.pedido_id = p.id),
-                  c.quantidade, s.quantidade)::numeric
+-- A compra como foi pedida ao Financeiro: linhas (quantidade e preco) e valor total. O retrato e
+-- gravado no pedido de pagamento; editar a ordem ou a cotacao depois disso nao muda a conta.
+-- Antes dele, vale a ordem viva. Ordem sem linha de item: a cotacao vencedora ou a solicitacao,
+-- como em `publicar_compra_emitida`.
+create or replace function public.dados_da_compra(p_pedido_id uuid)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  select coalesce(p.compra_retrato, jsonb_build_object('valor_total', p.valor_total, 'linhas', coalesce(
+           (select jsonb_agg(jsonb_build_object('quantidade', i.quantidade, 'preco', i.valor_unitario) order by i.created_at, i.id)
+              from public.pedido_itens i where i.pedido_id = p.id),
+           jsonb_build_array(jsonb_build_object('quantidade', coalesce(c.quantidade, s.quantidade), 'preco', c.valor_unitario)))))
     from public.pedidos p
     left join public.cotacoes c on c.id = p.cotacao_id
     left join public.solicitacoes s on s.id = p.solicitacao_id
    where p.id = p_pedido_id;
 $$;
+revoke all on function public.dados_da_compra(uuid) from public, anon, authenticated;
+
+-- Pecas da ordem. Nulo = nao informada.
+create or replace function public.quantidade_da_compra(p_pedido_id uuid)
+returns numeric language sql stable security definer set search_path = '' as $$
+  select nullif(sum((l ->> 'quantidade')::numeric), 0) from jsonb_array_elements(public.dados_da_compra(p_pedido_id) -> 'linhas') l;
+$$;
 revoke all on function public.quantidade_da_compra(uuid) from public, anon, authenticated;
 grant execute on function public.quantidade_da_compra(uuid) to service_role;
+
+-- Interna: a guarda de `pedidos` recusa o usuario, entao roda com o papel do servidor.
+create or replace function public.compra_guardar_retrato(p_pedido_id uuid)
+returns void language sql security definer set search_path = '' set "request.jwt.claim.role" = 'service_role' as $$
+  update public.pedidos set compra_retrato = public.dados_da_compra(p_pedido_id)
+   where id = p_pedido_id and compra_retrato is null and public.quantidade_da_compra(p_pedido_id) is not null;
+$$;
+revoke all on function public.compra_guardar_retrato(uuid) from public, anon, authenticated, service_role;
 
 -- Por que o saldo ainda nao pode sair. Nulo = pode. Ordem encerrada: basta ter sido aprovado o
 -- que ela aceitou.
@@ -58,7 +78,7 @@ create or replace function public.guard_pedido_triagem_do_estoki()
 returns trigger language plpgsql set search_path = '' as $$
 declare
   c_campos constant text[] := array['triagem_resumo', 'triagem_ok_em', 'encerrada_em', 'encerrada_por',
-                                    'encerramento_motivo', 'quantidade_final', 'valor_devido'];
+                                    'encerramento_motivo', 'quantidade_final', 'valor_devido', 'compra_retrato'];
   v_campo text;
 begin
   if coalesce(nullif(current_setting('request.jwt.claim.role', true), ''),
@@ -82,16 +102,17 @@ set search_path = '' set "request.jwt.claim.role" = 'service_role' as $$
 declare
   v_ped record;
   v_parc record;
+  v_compra jsonb;
+  v_total numeric;
   v_itens jsonb;
-  v_precos integer;
   v_preco numeric;
+  v_unico boolean;
   v_final numeric;
   v_devido numeric;
   v_resta numeric;
   v_nova numeric;
 begin
-  select p.id, p.numero, p.tenant_id, p.valor_total, p.encerrada_em, p.cotacao_id, s.champions_item_id,
-         public.quantidade_da_compra(p.id) total
+  select p.id, p.numero, p.tenant_id, p.encerrada_em, s.champions_item_id, public.quantidade_da_compra(p.id) total
     into v_ped
     from public.pedidos p left join public.solicitacoes s on s.id = p.solicitacao_id
    where p.id = p_pedido_id for update of p;
@@ -102,37 +123,47 @@ begin
     raise exception 'compra_sem_quantidade: a ordem % não tem quantidade informada.', v_ped.numero using errcode = '22023';
   end if;
   select least(t.aprovada, v_ped.total) into v_final from public.triagem_somada(p_pedido_id) t;
+  v_compra := public.dados_da_compra(p_pedido_id);
+  v_total := coalesce((v_compra ->> 'valor_total')::numeric, 0);
 
-  select count(distinct i.valor_unitario), min(i.valor_unitario) into v_precos, v_preco
-    from public.pedido_itens i where i.pedido_id = p_pedido_id;
-  if v_precos = 0 then
-    select c.valor_unitario into v_preco from public.cotacoes c where c.id = v_ped.cotacao_id;
-  elsif v_precos > 1 then
-    -- O aviso do Estoki nao separa as linhas: com precos diferentes so da para dizer tudo ou nada.
-    if v_final not in (0, v_ped.total) then
-      raise exception 'compra_com_precos_diferentes: a ordem % tem itens com preços diferentes e o Estoque não informa a aprovação por item.', v_ped.numero
-        using errcode = '22023';
-    end if;
-    select jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
-             'champions_item_id', v_ped.champions_item_id::text, 'quantidade_comprada', i.quantidade,
-             'quantidade_aceita', case when v_final = 0 then 0 else i.quantidade end,
-             'preco_unitario', i.valor_unitario)) order by i.created_at, i.id)
-      into v_itens from public.pedido_itens i where i.pedido_id = p_pedido_id;
+  -- Total da ordem menos o preco das pecas que faltaram; sem preco nenhum, o medio. Igual ao Finance.
+  select min((l ->> 'preco')::numeric), count(distinct l ->> 'preco') + (count(*) > count(l ->> 'preco') and count(l ->> 'preco') > 0)::int <= 1
+    into v_preco, v_unico from jsonb_array_elements(v_compra -> 'linhas') l;
+  if v_unico then
+    v_devido := v_total - (v_ped.total - v_final) * coalesce(v_preco, v_total / v_ped.total);
+  else
+    -- Precos diferentes: o Estoki nao diz de que linha faltou. Desconta pelas mais caras, para
+    -- nunca pagar acima do aprovado. Linha sem preco leva o que sobra do total.
     v_preco := null;
+    with linhas as (
+      select n, (l ->> 'quantidade')::numeric q, coalesce((l ->> 'preco')::numeric, greatest(v_total
+               - (select coalesce(sum((k ->> 'quantidade')::numeric * (k ->> 'preco')::numeric), 0) from jsonb_array_elements(v_compra -> 'linhas') k), 0)
+               / (select sum((k ->> 'quantidade')::numeric) from jsonb_array_elements(v_compra -> 'linhas') k where k ->> 'preco' is null)) preco
+        from jsonb_array_elements(v_compra -> 'linhas') with ordinality x(l, n)
+    ), faltas as (
+      select n, q, preco, least(q, greatest(v_ped.total - v_final - coalesce(sum(q) over (order by preco desc, n rows between unbounded preceding and 1 preceding), 0), 0)) falta
+        from linhas
+    )
+    select v_total - sum(falta * preco), jsonb_agg(jsonb_strip_nulls(jsonb_build_object('champions_item_id', v_ped.champions_item_id::text,
+             'quantidade_comprada', q, 'quantidade_aceita', q - falta, 'preco_unitario', round(preco, 4))) order by n)
+      into v_devido, v_itens from faltas;
+    if v_final not in (0, v_ped.total) then
+      insert into public.system_alerts (tenant_id, alert_type, severity, title, description, message, source, metadata)
+      values (v_ped.tenant_id, 'compra_encerrada_precos_diferentes', 'MEDIUM', 'Confira o valor da OC ' || v_ped.numero,
+              'A ordem tem itens com preços diferentes e o Estoque não informa de qual faltaram peças. O desconto foi feito pelo item mais caro. Se não foi ele, combine a diferença com o fornecedor.',
+              'compra encerrada', 'supply', jsonb_build_object('pedido_id', p_pedido_id));
+    end if;
   end if;
-  -- Total da ordem menos o preco das pecas que faltaram (sem preco, o medio): igual ao Finance.
-  v_devido := case when v_final = v_ped.total then coalesce(v_ped.valor_total, 0)
-                   when v_itens is not null then greatest(coalesce(v_ped.valor_total, 0)
-                     - (select sum(i.quantidade * i.valor_unitario) from public.pedido_itens i where i.pedido_id = p_pedido_id), 0)
-                   else greatest(round(coalesce(v_ped.valor_total, 0)
-                     - (v_ped.total - v_final) * coalesce(v_preco, v_ped.valor_total / v_ped.total), 2), 0) end;
+  -- Sem nenhuma peca aprovada nada e devido, nem o frete; com parte aprovada, o frete vai inteiro.
+  v_devido := case when v_final = 0 then 0 else round(greatest(v_devido, 0), 2) end;
 
   update public.pedidos
      set encerrada_em = now(), encerrada_por = auth.uid(), encerramento_motivo = p_motivo,
          quantidade_final = v_final, valor_devido = v_devido
    where id = p_pedido_id;
 
-  select v_devido - coalesce(sum(coalesce(g.valor_pago, g.valor)), 0) into v_resta
+  -- Agendada ou paga em parte: conta inteira, como no Finance; so a paga conta o que saiu.
+  select v_devido - coalesce(sum(case when g.status = 'pago' then coalesce(nullif(g.valor_pago, 0), g.valor) else g.valor end), 0) into v_resta
     from public.pagamentos g where g.pedido_id = p_pedido_id and g.status in ('agendado', 'pago', 'parcial');
   for v_parc in select g.id, g.valor from public.pagamentos g
                  where g.pedido_id = p_pedido_id and g.status in ('pendente', 'aprovado', 'atrasado')
@@ -217,7 +248,13 @@ grant execute on function public.encerrar_compra(uuid, text) to authenticated;
 -- Ordem cancelada depois de sair do Supply: quem espera a mercadoria ou o pagamento fica sabendo.
 create or replace function public.compra_cancelada_encerra()
 returns trigger language plpgsql security definer set search_path = '' as $$
+declare v_aprovadas numeric := (select t.aprovada from public.triagem_somada(new.id) t);
 begin
+  -- Ordem cancelada nao deve nada. Com peca ja aprovada pelo Estoque o caminho e encerrar.
+  if new.encerrada_em is null and v_aprovadas > 0 then
+    raise exception 'A ordem % tem % peças aprovadas pelo Estoque. Em vez de cancelar, encerre a ordem: o Financeiro paga só essas peças.', new.numero, v_aprovadas
+      using errcode = '23514';
+  end if;
   if new.encerrada_em is null and coalesce(public.quantidade_da_compra(new.id), 0) > 0
      and exists (select 1 from public.outbox o where o.chave_unica in ('compra.emitida:' || new.id, 'pagamento.solicitado:' || new.id)) then
     perform public.compra_fechar(new.id, new.motivo_cancelamento, 'Compra cancelada');
@@ -700,6 +737,7 @@ BEGIN
   -- ativo assina `pagamento.solicitado`; nesse caso o rastro fica em
   -- `evento_publicacao_falha` e este RPC responde `evento_id: null` -- nao
   -- bloqueia a OC entregue, que e' quem chama pelo gatilho.
+  PERFORM public.compra_guardar_retrato(v_ped.id);
   v_evento_id := public.eventos_publicar(
     p_tipo        => 'pagamento.solicitado',
     p_origem      => 'supply',

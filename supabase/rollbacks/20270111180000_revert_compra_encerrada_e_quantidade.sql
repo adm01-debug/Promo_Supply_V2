@@ -518,3 +518,5 @@ END;
 $function$;
 
 drop function if exists public.quantidade_da_compra(uuid);
+drop function if exists public.compra_guardar_retrato(uuid);
+drop function if exists public.dados_da_compra(uuid);
