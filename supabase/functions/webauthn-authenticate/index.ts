@@ -7,6 +7,8 @@ import {
 import { WebauthnAuthenticateContract } from "../_shared/contracts.ts";
 
 const CONTRATO = { name: "webauthn-authenticate", version: "v1" };
+const POR_PAGINA = 1000;
+const MAX_PAGINAS = 10;
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -63,7 +65,9 @@ Deno.serve(async (req) => {
       await req.json().catch(() => ({})),
       CONTRATO,
     );
-    const { action, email, credential } = body;
+    const { action, credential } = body;
+    // O GoTrue e o gatilho `trg_normalize_email` guardam o e-mail em minúsculas.
+    const email = body.email.trim().toLowerCase();
 
     // Rate limit: mitiga brute-force / enumeração por IP+email
     const ip = clientIp(req);
@@ -81,9 +85,14 @@ Deno.serve(async (req) => {
 
     if (action === 'start') {
       // Get user by email first
-      const { data: userData, error: userError } = await supabase.auth.admin.listUsers();
-      
-      const user = userData?.users?.find(u => u.email === email);
+      // listUsers e paginado (50 por padrao): percorre ate achar o e-mail.
+      let user;
+      for (let pagina = 1; pagina <= MAX_PAGINAS && !user; pagina++) {
+        const { data: userData, error: userError } = await supabase.auth.admin.listUsers({ page: pagina, perPage: POR_PAGINA });
+        if (userError) break;
+        user = userData.users.find(u => u.email === email);
+        if (userData.users.length < POR_PAGINA) break;
+      }
       if (!user) {
         // Don't reveal if user exists or not
         console.log('User not found for email:', email);
@@ -190,6 +199,13 @@ Deno.serve(async (req) => {
       // challenge (evita usar o credential_id de outra conta).
       if (challengeData.user_id !== storedCred.user_id) {
         throw new Error('Credencial não pertence ao usuário do challenge');
+      }
+
+      // SECURITY: o link de sessao sai para o e-mail do pedido, entao ele tem de ser o da
+      // conta dona da credencial. O e-mail gravado no challenge nao basta como prova.
+      const { data: dono } = await supabase.auth.admin.getUserById(storedCred.user_id);
+      if (dono?.user?.email?.toLowerCase() !== email) {
+        throw new Error('Credencial não pertence a este e-mail');
       }
 
       if (typeof authResponse?.authenticatorData !== 'string' || typeof authResponse?.signature !== 'string') {

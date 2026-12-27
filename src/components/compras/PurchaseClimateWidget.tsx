@@ -19,6 +19,7 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
+import { isPastDay } from "@/lib/dateUtils";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/features/auth";
@@ -87,7 +88,9 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
       const totalPed = peds.length;
       const atrasados = peds.filter(p => {
         if (!p.data_previsao || p.status === 'entregue' || p.status === 'recebido') return false;
-        return new Date(p.data_previsao) < new Date();
+        // `data_previsao` e coluna DATE: `new Date()` ancorava em UTC (21h do dia
+        // anterior) e o pedido com previsao para hoje entrava como atrasado.
+        return isPastDay(p.data_previsao);
       }).length;
 
       // Lead Time real: horas medias entre abertura e conclusao das solicitacoes

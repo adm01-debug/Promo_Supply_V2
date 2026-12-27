@@ -34,7 +34,8 @@ const CatalogoXbz = () => {
   const permissions = status?.permissions;
   const showPrices = permissions?.WebExibePreco !== false;
   const canWrite = permissions?.WebCarrinhoInserir !== false;
-  const canGenerateOrders = Boolean(permissions?.WebPedidoEnviar);
+  // A edge só aceita gerar pedido e portador de admin/coordenador (ORDER_ROLES).
+  const canGenerateOrders = Boolean(permissions?.WebPedidoEnviar) && hasRole(['admin', 'coordinator']);
   const canAudit = hasRole(['admin', 'coordinator']);
 
 
@@ -119,11 +120,7 @@ const CatalogoXbz = () => {
             </TabsList>
 
             <TabsContent value="catalogo">
-              <XbzCatalogoTab
-                canAddToCart={canWrite}
-                showPrices={showPrices}
-                onCartChanged={() => setActiveTab('catalogo')}
-              />
+              <XbzCatalogoTab canAddToCart={canWrite} showPrices={showPrices} />
             </TabsContent>
 
             <TabsContent value="carrinho">

@@ -28,6 +28,8 @@ export interface PendingApprovalItem {
    */
   prioridade: 'baixa' | 'media' | 'alta' | 'urgente';
   escalado: boolean;
+  /** Solicitacao criada pelo proprio usuario: ele nao aprova nem rejeita. */
+  proprio?: boolean;
 }
 
 export type SortOption = 'prazo' | 'valor' | 'data';

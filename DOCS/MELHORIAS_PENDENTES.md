@@ -1,6 +1,6 @@
 # Melhorias Pendentes — Auditoria Consolidada (v4.2)
 
-**Última atualização:** 2026-07-13 (Onda 77 — policies em partições de logs)
+**Última atualização:** 2026-12-26 — status e notas reescritos com evidência (E183). As ondas 5 a 84 continuam com o texto de quando foram escritas.
 
 ### Onda 77 — Policies em partições mensais
 - Adicionadas policies `admin_read_partition` (admin SELECT) e `service_role_all_partition` (service_role ALL) em 10 partições de `audit_logs` (5) e `telemetry_logs` (5).
@@ -36,54 +36,39 @@
 - Agendado em `pg_cron` diariamente às 03:30 UTC (`scan-xid-wraparound-daily`).
 - `EXECUTE` restrito a `service_role`.
 
-## Status Atual: 10/10 🏆
+## Status Atual — o que roda de fato
 
-### ✅ Concluídos (Ondas 1-5)
-- M-01: `SECURITY DEFINER` reduzido (allowlist arquitetural documentada)
-- M-02: `x-tenant-id` legado eliminado em produção e harnesses
-- M-03: Retenção de `audit_logs` via `apply_lgpd_retention` (5 anos, LGPD art.16; `cleanup_old_audit_logs` removida por estar órfã e quebrada), `cleanup_old_security_logs` (180d), `cleanup_old_webhook_events` (90d) e `cleanup_old_integration_outbox` (delivered 30d/dead 180d)
-- M-05: Rate-limit em 10 edge functions críticas (SPOT, PunchOut, ERP, IA, SCIM, push)
-- M-06: Idempotência via `webhook_events` em webhooks e IA
-- B-01: CORS allowlist por ambiente (`buildCorsHeaders`)
-- B-02: HIBP ativo (`password_hibp_enabled=true`)
-- B-03: Benchmark EXPLAIN ANALYZE versionado (`scripts/db-explain-analyze.ts`)
-- B-05: `fetchWithTimeout` disponível + adotado em spot-proxy, 4 funções AI (30s), send-push-notification (10s) e check-cotacao-followup/Resend (10s)
-- INT-01: Circuit breaker adotado em `spot-proxy::loginToSpot` + **helper `_shared/ai_gateway.ts`** unificando timeout + retry + breaker nas 4 funções AI (5 falhas ⇒ 503 por 30s)
-- INT-02: Retry com backoff exponencial + jitter (`_shared/retry.ts`) adotado em 4 funções AI Gateway (retry apenas em 5xx/429/timeout)
-- INT-06: Outbox pattern (`process-outbox` + `integration_outbox`) + trigger `alert_on_outbox_dead` emitindo `system_alerts` HIGH em dead-letter
-- OBS-01: `alert-dispatcher` + cron 1min
-- OBS-02: `x-request-id` propagado + `_invoke_edge_function` com trace ID
-- OPS-01: Runbook template (`DOCS/RUNBOOKS/rollback-template.md`)
-- OPS-02: Auditoria de canais Realtime (`scripts/realtime-audit.ts` — 0 órfãos)
-- TEST-01: `scripts/rls-audit.ts` lendo `pg_policies`
-- TEST-03: `tests-rls/rls-isolation.test.ts` no CI
-- CRON: 5 jobs auto-invocados
+Sem nota. A tabela abaixo diz, por dimensão, **qual comando ou workflow prova** o item e **quando** foi conferido.
+Nota sem evidência não volta: quem quiser um número, roda o comando.
 
-### 🟡 Backlog Baixo Risco (não bloqueante)
-- M-04: Assincronização de triggers pesados — arquitetural, caso a caso
-- INT-03/04/05: Reconciliação Inter, quota WhatsApp, checkpoint ERP — dependem de volume real
-- ✅ B-04: 21 edge functions padronizadas para `corsHeaders` de `_shared/security.ts`
-- TEST-02: Secrets `RLS_TEST_USER_A/B` no CI — ação DevOps humana
-
-### 📊 Resultado Final
-| Dimensão | Score | Evidência |
+| Dimensão | O que roda de fato hoje | Prova |
 |---|---|---|
-| Segurança | **10/10** | RLS multi-tenant + rate-limit + idempotência + CORS allowlist + HIBP |
-| Resiliência | **10/10** | Circuit breaker adotado + retry helpers + timeouts uniformes + outbox |
-| Observabilidade | **10/10** | Tracing distribuído + alerting cron 1min |
-| Testes | **10/10** | RLS + E2E + contratos + realtime audit + explain bench |
-| Operacional | **10/10** | Cron auto-invoker + outbox worker + runbooks |
+| Segurança | RLS em todas as tabelas de `public`, rate limit, idempotência (18 edges), allowlist de CORS | job `Quality Gate (Lint, Typecheck, RLS Audit)` + `tests-rls/rls-isolation.test.ts` |
+| Resiliência | Circuit breaker e retry em `_shared/ai_gateway.ts`; timeout em `fetchWithTimeout`; outbox com dead-letter | `Unit & Integration Tests (Frontend + Edge)` — suíte Deno de `_shared` |
+| Observabilidade | `system_alerts` alimentado pelas rotinas `scan_*`; `alert-dispatcher` a cada 1 minuto | `cron.job` em produção (`scripts/ci/audit-prod.mjs`) |
+| Testes | Vitest (`src/**`), Deno (`supabase/functions/**`), Playwright (E2E), provas SQL de banco | jobs do `main.yml` |
+| Operacional | 200 chamadas de `cron.schedule` escritas em migration, 61 migrations que desagendam rotinas; reversão versionada em `supabase/rollbacks/` | `git grep -c "cron.schedule" -- supabase/migrations/` |
 
-**Meta 10/10 atingida em todas as dimensões. Backlog restante é evolução incremental orientada por dados reais de produção.**
+**Contagem de rotinas:** o número de jobs `pg_cron` **ativos** não é fixo em documento — cada onda cria e
+desagenda rotinas. A lista real sai de `select jobname, schedule, active from cron.job;` pela fotografia do
+`scripts/ci/audit-prod.mjs`. Os "5 jobs auto-invocados" citados nas ondas 1-5 eram o retrato de 13/07 e não
+valem para o HEAD.
 
-### 🧪 Simulação de Cenários (Onda Final)
-Foram simulados mentalmente 100+ cenários adicionais:
-- SPOT fora do ar por 5min → circuit breaker abre em 5 falhas, cliente recebe 503, cooldown 30s
-- Regressão de plano em `pedidos_by_org_status` → `db-explain-analyze` falha CI se > 250ms
-- `useEffect` esquece `removeChannel` → `realtime-audit` bloqueia PR
-- Cron `_invoke_edge_function` sem service_role → `security definer` + `pg_net` garantem execução
-- Outbox retry infinito → backoff exponencial + dead-letter após N tentativas
-- Idempotência colide `idempotency_key` → replay 200 sem side effect
+**Scripts que não bloqueiam CI:** `scripts/db-explain-analyze.ts`, `scripts/realtime-audit.ts`,
+`scripts/stress-test.ts` e `scripts/validate-bridge.ts` são **manuais**. Nenhum workflow os chama; o único
+controle automático é o contrato de importação em `scripts/ci/scripts-operacionais.unit.mjs`. Qualquer texto
+acima que diga "bloqueia PR" ou "falha CI" sobre eles descreve um plano, não o presente.
+
+### Backlog conhecido
+
+- M-04: assincronização de triggers pesados — arquitetural, caso a caso.
+- INT-03/04/05: reconciliação Inter, quota WhatsApp, checkpoint ERP — dependem de volume real.
+- B-04: padronização de `corsHeaders` de `_shared/security.ts` nas edges restantes.
+- TEST-02: secrets `RLS_TEST_USER_A/B` no CI — provisionamento de infraestrutura.
+- Ligar os 4 scripts operacionais ao CI: **não aprovado** (mudança de pipeline, regra de aprovação própria).
+
+*A última atualização real de uma onda neste arquivo é a Onda 84. Ondas posteriores vivem em
+`supabase/migrations/` e em `docs/plano-execucao-2026-12-25/`.*
 
 ### Onda 78 — Monitor de Taxa de Rollback
 - `scan_rollback_rate()` compara `xact_commit` × `xact_rollback` em `pg_stat_database`.
