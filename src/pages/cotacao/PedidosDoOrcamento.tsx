@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
-import { usePedidosDeCotacao, type PedidoDeCotacao, type RespostaDeCotacao } from "@/features/cotacoes";
+import { enderecoDaFoto, usePedidosDeCotacao, type PedidoDeCotacao, type RespostaDeCotacao } from "@/features/cotacoes";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useFornecedores } from "@/hooks/useFornecedores";
 import { toast } from "@/lib/feedbackToast";
@@ -113,12 +113,24 @@ export function PedidosDoOrcamento() {
   const [aberto, setAberto] = useState<{ pedido: PedidoDeCotacao; modo: "cotar" | "sem" } | null>(null);
   const [form, setForm] = useState<FormularioDeResposta>(VAZIO);
   const [motivo, setMotivo] = useState("");
+  const [foto, setFoto] = useState<{ pedido: PedidoDeCotacao; url: string | null } | null>(null);
   const mudar = (campo: keyof FormularioDeResposta) => (v: string) => setForm(f => ({ ...f, [campo]: v }));
 
   function abrir(pedido: PedidoDeCotacao, modo: "cotar" | "sem") {
     setForm({ ...VAZIO, quantidade_cotada: String(pedido.quantidade).replace(".", ",") });
     setMotivo("");
     setAberto({ pedido, modo });
+  }
+
+  async function verFoto(pedido: PedidoDeCotacao) {
+    setFoto({ pedido, url: null });
+    try {
+      const url = await enderecoDaFoto(pedido.id);
+      setFoto(atual => (atual?.pedido.id === pedido.id ? { pedido, url } : atual));
+    } catch (falha) {
+      setFoto(null);
+      toast.error((falha as Error).message);
+    }
   }
 
   async function enviar() {
@@ -159,16 +171,28 @@ export function PedidosDoOrcamento() {
                   {p.responder_ate && ` · cliente espera até ${format(parseISO(p.responder_ate), "dd/MM 'às' HH:mm")}`}
                 </p>
                 {p.observacao && <p className="text-sm">{p.observacao}</p>}
-                {p.foto_ref && <p className="text-sm text-muted-foreground">Tem foto no orçamento, no Gifts.</p>}
                 <div className="flex flex-wrap gap-2">
                   <EliteButton onClick={() => abrir(p, "cotar")}>Responder custo</EliteButton>
                   <EliteButton variant="outline" onClick={() => abrir(p, "sem")}>Não há fornecedor</EliteButton>
+                  {p.foto_ref && <EliteButton variant="outline" onClick={() => verFoto(p)}>Ver foto</EliteButton>}
                 </div>
               </CardContent>
             </Card>
           </li>
         ))}
       </ul>
+
+      <Dialog open={!!foto} onOpenChange={v => { if (!v) setFoto(null); }}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Foto do orçamento</DialogTitle>
+            <DialogDescription>{foto?.pedido.descricao}</DialogDescription>
+          </DialogHeader>
+          {foto?.url
+            ? <img src={foto.url} alt={`Foto enviada pelo vendedor: ${foto.pedido.descricao}`} className="max-h-[70vh] w-full object-contain" />
+            : <Loader2 className="mx-auto h-6 w-6 animate-spin" aria-label="Abrindo a foto" />}
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={!!aberto} onOpenChange={v => { if (!v && !respondendo) setAberto(null); }}>
         <DialogContent className="max-h-[90vh] overflow-y-auto">

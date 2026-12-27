@@ -9,7 +9,7 @@
 // (`x-webhook-signature` + `x-timestamp`, janela de 5 min). Cada emissor tem o seu segredo:
 // PROMO_EVENTOS_SUPPLY (Finance, `pagamento.efetuado`, e Promo Champions, `pedido.prazo_iniciado`)
 // PROMO_EVENTOS_SUPPLY_ESTOKI (Estoki, `triagem.ok`), PROMO_EVENTOS_SUPPLY_DESIGN (Promo Design,
-// `os.fechada`) e PROMO_EVENTOS_SUPPLY_GIFTS (Gifts, `cotacao.*`); varios separados por virgula = rotacao. Segredo ausente = aquele tipo recusa
+// `os.fechada`) e PROMO_EVENTOS_DE_GIFTS (Gifts, `cotacao.*`); varios separados por virgula = rotacao. Segredo ausente = aquele tipo recusa
 // tudo (500). Compartilhar um segredo so deixava o Finance assinar triagem e vice-versa.
 // `kit.rota.teste` (teste de rota do kit) entra com o segredo de qualquer emissor e so fica registrado.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
@@ -112,7 +112,7 @@ const segredosEstoki = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_ESTOKI'));
 /** Segredo do Promo Design (`os.fechada`): sem ele cadastrado, o tipo recusa tudo. */
 const segredosDesign = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_DESIGN'));
 /** Segredo do Gifts (`cotacao.solicitada` e `cotacao.cancelada`): sem ele, os dois recusam tudo. */
-const segredosGifts = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_GIFTS'));
+const segredosGifts = lerSegredos(Deno.env.get('PROMO_EVENTOS_DE_GIFTS'));
 const todosOsSegredos = [...new Set([...segredosFinance, ...segredosEstoki, ...segredosDesign, ...segredosGifts])];
 
 const bancoPrazo = {

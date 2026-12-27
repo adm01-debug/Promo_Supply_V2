@@ -2346,6 +2346,10 @@
     {
       "arquivo": "20270112090000_cotacao_de_item_fora_do_catalogo.sql",
       "sha256": "91893f08b373a68c441f0dea8a14fa4187ddf3e8edd0e8b7cc563ccc36ea1364"
+    },
+    {
+      "arquivo": "20270112100000_destino_gifts_desligado.sql",
+      "sha256": "486a1fe3a94eddc0446001e55d1785eb42bde9457db4db9647a8749e0e34d4e1"
     }
   ]
 }

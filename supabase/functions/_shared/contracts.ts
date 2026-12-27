@@ -518,6 +518,11 @@ export const CotacaoFollowupContract = z.object({
   cotacao_id: z.string().trim().uuid("cotacao_id precisa ser um uuid"),
 }).passthrough();
 
+/** `cotacao-foto`: a tela manda so o pedido; a foto, a revisao e a pessoa saem do banco. */
+export const CotacaoFotoContract = z.object({
+  pedido_id: z.string().trim().uuid("pedido_id precisa ser um uuid"),
+}).passthrough();
+
 /**
  * `run-audit`: relatorio de RLS (leitura) ou varredura SECURITY DEFINER (escreve).
  *
@@ -698,6 +703,7 @@ export const FunctionContracts: Record<string, z.ZodSchema> = {
   "webauthn-register": WebauthnRegisterContract,
   "escalate-solicitacao": EscalateSolicitacaoContract,
   "cotacao-followup-request": CotacaoFollowupContract,
+  "cotacao-foto": CotacaoFotoContract,
   "run-audit": RunAuditContract,
   "security-event": SecurityEventContract,
   "generate-contract-pdf": GenerateContractPdfContract,

@@ -8,7 +8,7 @@
  * traz cliente, preco de venda nem o custo que o vendedor digitou: campo a mais e
  * descartado aqui, antes de guardar.
  *
- * POST assinado (HMAC-SHA256, janela de 5 min) com PROMO_EVENTOS_SUPPLY_GIFTS.
+ * POST assinado (HMAC-SHA256, janela de 5 min) com PROMO_EVENTOS_DE_GIFTS.
  */
 import { z } from 'https://deno.land/x/zod@v3.22.4/mod.ts';
 import { recusaDeEvento, recusaDeVersao, VERSAO_ENVELOPE } from './recusaDeContrato.ts';

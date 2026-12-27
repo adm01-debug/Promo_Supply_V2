@@ -8,10 +8,11 @@ const m = vi.hoisted(() => ({
   rpc: vi.fn(),
   lista: vi.fn(),
   filtros: vi.fn(),
+  invoke: vi.fn(),
 }));
 
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { rpc: m.rpc, from: () => ({ select: () => ({ eq: () => ({ order: m.lista }) }) }) },
+  supabase: { rpc: m.rpc, functions: { invoke: m.invoke }, from: () => ({ select: () => ({ eq: () => ({ order: m.lista }) }) }) },
 }));
 vi.mock("@/features/auth", () => ({ useAuth: () => ({ user: { id: "u1" }, organizationId: "o1" }) }));
 vi.mock("@/lib/feedbackToast", () => ({ toast: m.toast }));
@@ -117,5 +118,27 @@ describe("PedidosDoOrcamento", () => {
     expect(m.rpc).toHaveBeenLastCalledWith("responder_pedido_de_cotacao", {
       p_pedido_id: "p1", p_resposta: { resultado: "sem_fornecedor", motivo: "ninguém faz" },
     });
+  });
+
+  it("a foto é pedida no clique, só com o código do pedido, e a recusa vira frase", async () => {
+    m.lista.mockResolvedValue({ data: [PEDIDO], error: null });
+    m.invoke.mockResolvedValueOnce({ data: { url: "https://x.supabase.co/foto.jpg" }, error: null });
+    montar();
+    fireEvent.click(await screen.findByRole("button", { name: "Ver foto" }));
+    expect(await screen.findByAltText("Foto enviada pelo vendedor: Caixa de madeira")).toHaveAttribute("src", "https://x.supabase.co/foto.jpg");
+    expect(m.invoke).toHaveBeenCalledWith("cotacao-foto", { body: { pedido_id: "p1" } });
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+
+    m.invoke.mockResolvedValueOnce({ data: null, error: { context: Response.json({ error: "A foto não está mais no orçamento." }) } });
+    fireEvent.click(await screen.findByRole("button", { name: "Ver foto" }));
+    await waitFor(() => expect(m.toast.error).toHaveBeenCalledWith("A foto não está mais no orçamento."));
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("pedido sem foto não oferece o botão", async () => {
+    m.lista.mockResolvedValue({ data: [{ ...PEDIDO, foto_ref: null }], error: null });
+    montar();
+    await screen.findByText("Caixa de madeira");
+    expect(screen.queryByRole("button", { name: "Ver foto" })).toBeNull();
   });
 });

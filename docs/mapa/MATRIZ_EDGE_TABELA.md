@@ -23,6 +23,7 @@
 | `check-expiry-alerts` | `contracts`, `cotacoes`, `pagamentos`, `profiles`, `user_roles` |
 | `check-sla-alerts` | `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
 | `cotacao-followup-request` | `cotacoes`, `notifications` |
+| `cotacao-foto` | `acesso_usuario`, `evento_destinos`, `pedidos_de_cotacao` |
 | `dependency-health` | `audit_logs`, `dependency_health`, `dependency_health_history` |
 | `erp-credential-encrypt` | `user_tenants` |
 | `erp-sync` | `erp_connections`, `erp_sync_log` |
@@ -67,6 +68,7 @@
 
 | Tabela | Funções |
 |---|---|
+| `acesso_usuario` | `cotacao-foto` |
 | `approval_history` | `check-approval-escalations`, `escalate-solicitacao` |
 | `approval_steps` | `check-approval-escalations` |
 | `approval_workflows` | `check-approval-escalations` |
@@ -79,6 +81,7 @@
 | `dependency_health_history` | `dependency-health` |
 | `erp_connections` | `erp-sync` |
 | `erp_sync_log` | `erp-sync` |
+| `evento_destinos` | `cotacao-foto` |
 | `fiscal_documents` | `fiscal-orchestrator` |
 | `fiscal_events` | `fiscal-orchestrator` |
 | `fornecedores` | `guided-buying-ai`, `sincronizar-cadastros-singu` |
@@ -87,6 +90,7 @@
 | `notifications` | `check-cotacao-followup`, `cotacao-followup-request` |
 | `pagamentos` | `check-expiry-alerts`, `check-sla-alerts`, `weekly-report` |
 | `pedidos` | `check-sla-alerts`, `escalate-solicitacao`, `weekly-report`, `weekly-summary-report` |
+| `pedidos_de_cotacao` | `cotacao-foto` |
 | `produtos` | `guided-buying-ai` |
 | `profiles` | `admin-usuarios`, `check-cotacao-followup`, `check-expiry-alerts`, `escalate-solicitacao`, `migrate-storage-paths`, `punchout-receive`, `receive-os-sync`, `send-push-notification` |
 | `punchout_catalogs` | `punchout-receive`, `punchout-setup` |

@@ -42,4 +42,10 @@ psql_ -f "$DIR/cotacao_fora_do_catalogo.stub.sql"
 psql_ -f "$MIGS/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
 psql_ -f "$MIGS/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
 psql_ -f "$DIR/cotacao_fora_do_catalogo.test.sql"
+# Destino da resposta: nasce desligado, reaplicar nao duplica e a volta nao apaga a linha.
+psql_ -f "$MIGS/20270112100000_destino_gifts_desligado.sql"
+psql_ -f "$MIGS/20270112100000_destino_gifts_desligado.sql"
+psql_ -f "$RAIZ/supabase/rollbacks/20270112100000_revert_destino_gifts_desligado.sql"
+[ "$(psql_ -tAc "select count(*) || ' ' || bool_or(ativo) from public.evento_destinos where nome = 'gifts'")" = "1 false" ] \
+  || { echo "destino gifts fora do esperado"; exit 1; }
 echo "OK cotacao_fora_do_catalogo"
