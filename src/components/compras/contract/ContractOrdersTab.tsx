@@ -34,8 +34,6 @@ interface ContractOrdersTabProps {
   links: OrderContractLink[];
   loadingLinks: boolean;
   linksError: boolean;
-  /** admin/coordenador/comprador: os papéis que a RLS de order_contracts deixa gravar. */
-  canManage: boolean;
   onChanged: () => void;
 }
 
@@ -51,7 +49,7 @@ const STATUS_PEDIDO: Record<string, string> = {
 };
 
 export function ContractOrdersTab({
-  contractId, supplierId, tenantId, links, loadingLinks, linksError, canManage, onChanged,
+  contractId, supplierId, tenantId, links, loadingLinks, linksError, onChanged,
 }: ContractOrdersTabProps) {
   const [pedidos, setPedidos] = useState<PedidoDoFornecedor[]>([]);
   const [loadingPedidos, setLoadingPedidos] = useState(true);
@@ -159,39 +157,33 @@ export function ContractOrdersTab({
 
   return (
     <div className="space-y-4">
-      {canManage ? (
-        disponiveis.length === 0 ? (
-          <p className="text-xs text-muted-foreground">
-            Não há outro pedido deste fornecedor nesta empresa para vincular.
-          </p>
-        ) : (
-          <div className="space-y-1">
-            <Label htmlFor="contrato-pedido">Vincular pedido deste fornecedor</Label>
-            <div className="flex gap-2">
-              <select
-                id="contrato-pedido"
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                value={selecionado}
-                onChange={(e) => setSelecionado(e.target.value)}
-                disabled={salvando}
-              >
-                <option value="">Selecione...</option>
-                {disponiveis.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.numero} · {formatCurrency(p.valor_total)} · {STATUS_PEDIDO[p.status] ?? p.status}
-                  </option>
-                ))}
-              </select>
-              <Button type="button" disabled={salvando || !selecionado} onClick={() => void vincular()}>
-                Vincular
-              </Button>
-            </div>
-          </div>
-        )
-      ) : (
+      {disponiveis.length === 0 ? (
         <p className="text-xs text-muted-foreground">
-          Somente administração, coordenação e compradores vinculam pedidos.
+          Não há outro pedido deste fornecedor nesta empresa para vincular.
         </p>
+      ) : (
+        <div className="space-y-1">
+          <Label htmlFor="contrato-pedido">Vincular pedido deste fornecedor</Label>
+          <div className="flex gap-2">
+            <select
+              id="contrato-pedido"
+              className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+              value={selecionado}
+              onChange={(e) => setSelecionado(e.target.value)}
+              disabled={salvando}
+            >
+              <option value="">Selecione...</option>
+              {disponiveis.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.numero} · {formatCurrency(p.valor_total)} · {STATUS_PEDIDO[p.status] ?? p.status}
+                </option>
+              ))}
+            </select>
+            <Button type="button" disabled={salvando || !selecionado} onClick={() => void vincular()}>
+              Vincular
+            </Button>
+          </div>
+        </div>
       )}
 
       {links.length === 0 ? (
@@ -211,7 +203,7 @@ export function ContractOrdersTab({
                 <TableHead>Emissão</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead className="text-right">Valor</TableHead>
-                {canManage && <TableHead className="text-right">Ações</TableHead>}
+                <TableHead className="text-right">Ações</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -231,21 +223,19 @@ export function ContractOrdersTab({
                     <TableCell>{pedido?.data_emissao ? formatDate(pedido.data_emissao) : "-"}</TableCell>
                     <TableCell>{pedido ? STATUS_PEDIDO[pedido.status] ?? pedido.status : "-"}</TableCell>
                     <TableCell className="text-right">{pedido ? formatCurrency(pedido.valor_total) : "-"}</TableCell>
-                    {canManage && (
-                      <TableCell className="text-right">
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant="ghost"
-                          className="text-destructive"
-                          disabled={salvando}
-                          aria-label={`Desvincular pedido ${nome}`}
-                          onClick={() => void desvincular(link.id)}
-                        >
-                          Desvincular
-                        </Button>
-                      </TableCell>
-                    )}
+                    <TableCell className="text-right">
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="ghost"
+                        className="text-destructive"
+                        disabled={salvando}
+                        aria-label={`Desvincular pedido ${nome}`}
+                        onClick={() => void desvincular(link.id)}
+                      >
+                        Desvincular
+                      </Button>
+                    </TableCell>
                   </TableRow>
                 );
               })}

@@ -99,6 +99,9 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
   // (20260317202549_...sql:41). O buyer so LE (buyer_le_contract_documents,
   // 20261112223906_comprador_le_contratos.sql:25).
   const podeGerenciar = hasRole(["admin", "coordinator", "finance"]);
+  // order_contracts so tem policy para estes papeis (leitura e escrita): para os
+  // demais o SELECT volta vazio sem erro, o que nao significa "sem vinculos".
+  const acessaPedidos = hasRole(["admin", "coordinator", "buyer"]);
 
   const fetchContractDetails = useCallback(async () => {
     setLoading(true);
@@ -324,7 +327,7 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
                 SLA
               </TabsTrigger>
               <TabsTrigger value="items">Itens ({items.length})</TabsTrigger>
-              <TabsTrigger value="orders">Pedidos ({linkedOrders.length})</TabsTrigger>
+              <TabsTrigger value="orders">Pedidos{acessaPedidos && ` (${linkedOrders.length})`}</TabsTrigger>
               <TabsTrigger value="docs" className="gap-1">
                 <Paperclip className="w-3 h-3" />
                 Docs ({documents.length})
@@ -453,16 +456,22 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
             </TabsContent>
 
             <TabsContent value="orders">
-              <ContractOrdersTab
-                contractId={contract.id}
-                supplierId={contract.supplier_id}
-                tenantId={contract.tenant_id}
-                links={linkedOrders}
-                loadingLinks={loading}
-                linksError={linksError}
-                canManage={hasRole(["admin", "coordinator", "buyer"])}
-                onChanged={fetchContractDetails}
-              />
+              {acessaPedidos ? (
+                <ContractOrdersTab
+                  contractId={contract.id}
+                  supplierId={contract.supplier_id}
+                  tenantId={contract.tenant_id}
+                  links={linkedOrders}
+                  loadingLinks={loading}
+                  linksError={linksError}
+                  onChanged={fetchContractDetails}
+                />
+              ) : (
+                <p className="text-sm text-muted-foreground text-center py-8">
+                  Seu perfil não tem acesso aos pedidos vinculados. Somente administração,
+                  coordenação e compradores veem e vinculam pedidos.
+                </p>
+              )}
             </TabsContent>
 
             <TabsContent value="docs" className="space-y-4">

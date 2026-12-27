@@ -153,10 +153,13 @@ describe('ContractDetailsModal - pedidos vinculados ao contrato', () => {
     expect(avisos.error).toHaveBeenCalledWith('Sem permissão para desvincular este pedido.');
   });
 
-  it('financeiro vê os vínculos sem poder alterar', async () => {
+  it('financeiro não lê order_contracts: avisa em vez de afirmar que não há vínculos', async () => {
     papeis.atuais = ['finance'];
+    banco.linhas.order_contracts = []; // a RLS devolve vazio, sem erro
     montar();
-    expect(await screen.findByText('Somente administração, coordenação e compradores vinculam pedidos.')).toBeInTheDocument();
+    expect(await screen.findByText(/Seu perfil não tem acesso aos pedidos vinculados/)).toBeInTheDocument();
+    expect(screen.queryByText('Nenhuma ordem de compra vinculada a este contrato')).not.toBeInTheDocument();
+    expect(screen.queryByText('Pedidos (0)')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Desvincular|^Vincular$/ })).not.toBeInTheDocument();
   });
 
