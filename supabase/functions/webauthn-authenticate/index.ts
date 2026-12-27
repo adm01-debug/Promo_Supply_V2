@@ -7,6 +7,8 @@ import {
 import { WebauthnAuthenticateContract } from "../_shared/contracts.ts";
 
 const CONTRATO = { name: "webauthn-authenticate", version: "v1" };
+const POR_PAGINA = 1000;
+const MAX_PAGINAS = 10;
 import { buildResponseHeaders } from "../_shared/http.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -81,9 +83,14 @@ Deno.serve(async (req) => {
 
     if (action === 'start') {
       // Get user by email first
-      const { data: userData, error: userError } = await supabase.auth.admin.listUsers();
-      
-      const user = userData?.users?.find(u => u.email === email);
+      // listUsers e paginado (50 por padrao): percorre ate achar o e-mail.
+      let user;
+      for (let pagina = 1; pagina <= MAX_PAGINAS && !user; pagina++) {
+        const { data: userData, error: userError } = await supabase.auth.admin.listUsers({ page: pagina, perPage: POR_PAGINA });
+        if (userError) break;
+        user = userData.users.find(u => u.email === email);
+        if (userData.users.length < POR_PAGINA) break;
+      }
       if (!user) {
         // Don't reveal if user exists or not
         console.log('User not found for email:', email);
