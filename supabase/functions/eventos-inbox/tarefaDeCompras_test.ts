@@ -24,21 +24,14 @@ const FORMALIZADO = {
   ids: { champions_pedido_id: 'P1', singu_empresa_id: 'E1', singu_contato_id: 'C1', dp_colaborador_id: 'V1' },
   dados: {
     numero: 'PED-1', valor_total: 453, cliente: { razao_social: 'Cliente', cnpj: '00000000000000' },
-<<<<<<< HEAD
     itens: [ITEM, { ...ITEM, champions_item_id: 'I2', nome: 'Caneca' }, { ...ITEM, champions_item_id: 'I3', fornecimento: 'fabricado', personalizacoes: [{ tecnica: 'laser', local: 'frente' }] }],
-=======
-    itens: [ITEM, { ...ITEM, champions_item_id: 'I2', nome: 'Caneca' }, { ...ITEM, champions_item_id: 'I3', fornecimento: 'fabricado' }],
->>>>>>> origin/main
   },
 };
 
 async function enviar(corpo: Record<string, unknown>, opts: { segredo?: string; falhaNa?: number; repetido?: boolean; semRegra?: boolean } = {}) {
   const chamadas: EventoDeCompras[] = [];
   const guardados: Array<{ e: EventoRecebido; motivo: string | null; depoisDe: number }> = [];
-<<<<<<< HEAD
   const falhas: Array<{ e: EventoRecebido; erro: string }> = [];
-=======
->>>>>>> origin/main
   const handler = criarHandlerTarefaDeCompras({
     tipo: corpo.tipo as TipoRecebido,
     segredos: [SEGREDO],
@@ -55,30 +48,20 @@ async function enviar(corpo: Record<string, unknown>, opts: { segredo?: string; 
         guardados.push({ e, motivo, depoisDe: chamadas.length });
         return Promise.resolve();
       },
-<<<<<<< HEAD
       anotarFalha(e, erro) {
         falhas.push({ e, erro });
         return Promise.resolve();
       },
-=======
->>>>>>> origin/main
     },
   });
   const texto = JSON.stringify(corpo);
   const res = await handler(new Request('https://supply.test/functions/v1/eventos-inbox', {
     method: 'POST', body: texto, headers: await cabecalhosAssinados(opts.segredo ?? SEGREDO, texto, AGORA),
   }));
-<<<<<<< HEAD
   return { status: res.status, corpo: await res.json(), chamadas, guardados, falhas };
 }
 
 Deno.test('pedido.formalizado v2: uma tarefa por item liso; o fabricado com gravacao espera a O.S.', async () => {
-=======
-  return { status: res.status, corpo: await res.json(), chamadas, guardados };
-}
-
-Deno.test('pedido.formalizado v2: uma tarefa por item liso; o fabricado espera a O.S.', async () => {
->>>>>>> origin/main
   const r = await enviar(FORMALIZADO);
   assertEquals([r.status, r.corpo], [200, { ok: true, repetido: false, tarefas_criadas: 2 }]);
   assertEquals(r.chamadas.map((c) => [c.tipo, c.dados.champions_pedido_id, c.dados.champions_item_id, c.dados.numero]), [
@@ -96,7 +79,6 @@ Deno.test('pedido.formalizado: preco de venda e dados do cliente nao entram na t
   for (const proibido of ['45.3', '453', 'cnpj', 'Cliente', 'E1', 'C1', 'V1']) assertEquals(tudo.includes(proibido), false, proibido);
 });
 
-<<<<<<< HEAD
 const descricaoDa = (c: EventoDeCompras) => (c.dados.item as Record<string, unknown>).descricao;
 
 Deno.test('fabricado sem gravacao se compra ja, com o aviso para conferir', async () => {
@@ -116,10 +98,6 @@ Deno.test('fabricado gravado pelo fornecedor espera a O.S.; liso gravado por for
 
 Deno.test('pedido so de fabricado com gravacao: guarda o evento com o motivo, sem tarefa', async () => {
   const r = await enviar({ ...FORMALIZADO, dados: { numero: 'PED-1', itens: [{ ...ITEM, fornecimento: 'fabricado', personalizacoes: [{ tecnica: 'laser' }] }] } });
-=======
-Deno.test('pedido so de fabricado: guarda o evento com o motivo, sem tarefa', async () => {
-  const r = await enviar({ ...FORMALIZADO, dados: { numero: 'PED-1', itens: [{ ...ITEM, fornecimento: 'fabricado' }] } });
->>>>>>> origin/main
   assertEquals([r.status, r.corpo], [200, { ok: true, repetido: false, tarefas_criadas: 0, motivo: 'aguarda_os' }]);
   assertEquals([r.chamadas.length, r.guardados[0].motivo], [0, 'aguarda_os']);
 });
@@ -127,10 +105,7 @@ Deno.test('pedido so de fabricado: guarda o evento com o motivo, sem tarefa', as
 Deno.test('pedido.formalizado que falha no segundo item: 500 e nada guardado, para o reenvio completar', async () => {
   const r = await enviar(FORMALIZADO, { falhaNa: 2 });
   assertEquals([r.status, r.corpo.erro, r.guardados.length], [500, 'falha_ao_registrar', 0]);
-<<<<<<< HEAD
   assertEquals(r.falhas.map((f) => [f.e.evento_id, f.e.tipo, f.erro]), [[EVENTO, 'pedido.formalizado', 'motor fora']]);
-=======
->>>>>>> origin/main
 });
 
 Deno.test('os.fechada de gravacao interna nao libera compra e fica guardada com o motivo', async () => {
@@ -160,17 +135,10 @@ Deno.test('pedido.criado vira tarefa, com os ids que formam a chave junto dos da
   assertEquals(r.chamadas[0].dados.champions_pedido_id, 'P1');
   assertEquals(r.chamadas[0].dados.champions_item_id, 'I1');
   assertEquals(r.chamadas[0].dados.numero, 'PED-1');
-<<<<<<< HEAD
   // O contrato so traz o codigo do produto, e nao diz se o item e liso ou fabricado.
   assertEquals(descricaoDa(r.chamadas[0]), 'item do pedido PED-1 - conferir se tem gravação');
   const comNome = await enviar({ ...PEDIDO, dados: { ...PEDIDO.dados, item: { nome: 'Caneca', quantidade: 1 } } });
   assertEquals(comNome.chamadas[0].dados.item, { nome: 'Caneca', quantidade: 1, descricao: 'Caneca - conferir se tem gravação' });
-=======
-  // O contrato so traz o codigo do produto: o titulo sai com o numero do pedido.
-  assertEquals((r.chamadas[0].dados.item as Record<string, unknown>).descricao, 'item do pedido PED-1');
-  const comNome = await enviar({ ...PEDIDO, dados: { ...PEDIDO.dados, item: { nome: 'Caneca', quantidade: 1 } } });
-  assertEquals(comNome.chamadas[0].dados.item, { nome: 'Caneca', quantidade: 1 });
->>>>>>> origin/main
 });
 
 Deno.test('os.fechada vira tarefa com o numero do pedido no lugar do id interno', async () => {
@@ -208,11 +176,7 @@ Deno.test('recusa assinatura errada, origem trocada, versao desconhecida e campo
   ];
   for (const [corpo, status, segredo] of casos) {
     const r = await enviar(corpo, { segredo });
-<<<<<<< HEAD
     assertEquals([r.status, r.chamadas.length, r.guardados.length, r.falhas.length], [status, 0, 0, 0], JSON.stringify(corpo));
-=======
-    assertEquals([r.status, r.chamadas.length, r.guardados.length], [status, 0, 0], JSON.stringify(corpo));
->>>>>>> origin/main
   }
 });
 

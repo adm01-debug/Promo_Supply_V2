@@ -32,11 +32,7 @@
  *    `compra.emitida` como `dados.itens[].sku` (o Estoki casa com `produtos.sku`).
  */
 
-<<<<<<< HEAD
 import { comAvisoDeGravacao, type EventoDeCompras } from "../_shared/tarefasDeCompras.ts";
-=======
-import type { EventoDeCompras } from "../_shared/tarefasDeCompras.ts";
->>>>>>> origin/main
 
 export interface OsPayload {
   os_id?: unknown;
@@ -328,11 +324,7 @@ export function chaveIdempotencia(payload: OsPayload): string {
  * O mesmo payload como evento do quadro Compras: pedido do Champions vira
  * `pedido.criado` (cotar e comprar); O.S. do Design vira `os.fechada` (liberar a
  * compra do fabricado). Quando nao ha tarefa a gerar, devolve o motivo: sem os ids que
-<<<<<<< HEAD
  * formam a chave ela duplicaria a cada reenvio; fabricado com gravacao espera a O.S.; e
-=======
- * formam a chave ela duplicaria a cada reenvio; fabricado espera a O.S. fechada; e
->>>>>>> origin/main
  * gravacao interna (feita no Fast) ou pronta entrega nao tem fabricado para comprar.
  */
 export function eventoDeCompras(
@@ -343,15 +335,10 @@ export function eventoDeCompras(
     const champions_pedido_id = uuidOuNull(payload.champions_pedido_id);
     const champions_item_id = uuidOuNull(payload.champions_item_id);
     if (!champions_pedido_id || !champions_item_id) return "sem_ids";
-<<<<<<< HEAD
     // So o fabricado com gravacao espera a O.S.; `fabricado_liso` se compra ja.
     if (grupo === "fabricado_personalizado") return "aguarda_os";
     const numero = text(payload.os_number, 60) ?? champions_pedido_id;
     const descricao = text(payload.produto, 200) ?? `item do pedido ${numero}`;
-=======
-    if (grupo?.startsWith("fabricado")) return "aguarda_os";
-    const numero = text(payload.os_number, 60) ?? champions_pedido_id;
->>>>>>> origin/main
     return {
       tipo: "pedido.criado",
       origem: "champions",
@@ -359,11 +346,7 @@ export function eventoDeCompras(
         champions_pedido_id,
         champions_item_id,
         numero,
-<<<<<<< HEAD
         item: { descricao: grupo ? descricao : comAvisoDeGravacao(descricao), quantidade: quantidade(payload.quantidade) },
-=======
-        item: { descricao: text(payload.produto, 200) ?? `item do pedido ${numero}`, quantidade: quantidade(payload.quantidade) },
->>>>>>> origin/main
       },
     };
   }
