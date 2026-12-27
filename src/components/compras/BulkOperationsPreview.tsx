@@ -60,7 +60,7 @@ import {
   type BulkOperationsPreviewProps,
   entityConfig,
 } from './bulk-operations/bulkOperationsTypes';
-import { montarSnapshotDeStatus } from './bulk-operations/bulkUndo';
+import { montarSnapshotDeStatus, voltaPermitida } from './bulk-operations/bulkUndo';
 
 export type { BulkItem, BulkAction, BulkPreviewChange };
 
@@ -194,6 +194,11 @@ export function BulkOperationsPreview({
       setExecutionProgress(100);
 
       if (success) {
+        // Na exclusão o aviso é de quem executa, que sabe quantas linhas saíram.
+        if (selectedAction.id === 'delete') {
+          onClose();
+          return;
+        }
         const enviados = Array.isArray(success)
           ? aMudar.filter(i => success.includes(i.id))
           : aMudar;
@@ -202,7 +207,11 @@ export function BulkOperationsPreview({
         // manda as cinco para o mesmo onUpdateStatus), entao as cinco tambem
         // tem estado anterior para voltar. Antes so `change-status` tinha
         // snapshot e o "Desfazer" das outras respondia "Nada para desfazer".
-        const snapshot = montarSnapshotDeStatus(selectedAction, targetStatus, enviados);
+        const anterior = montarSnapshotDeStatus(selectedAction, targetStatus, enviados);
+        const snapshot =
+          anterior && destino && voltaPermitida(entityType, destino, Object.values(anterior))
+            ? anterior
+            : null;
         setUndoSnapshot(snapshot);
         undoSnapshotRef.current = snapshot;
         // O botao "Desfazer" so aparece quando existe snapshot: oferecer o botao
@@ -211,9 +220,7 @@ export function BulkOperationsPreview({
         toast.success(
           `${enviados.length} ${config.label.toLowerCase()} atualizado(s) com sucesso!`,
           {
-            description: selectedAction.id === 'delete'
-              ? `Ação: ${selectedAction.label} (definitiva, sem desfazer)`
-              : `Ação: ${selectedAction.label}`,
+            description: `Ação: ${selectedAction.label}`,
             ...(snapshot
               ? {
                   action: {
