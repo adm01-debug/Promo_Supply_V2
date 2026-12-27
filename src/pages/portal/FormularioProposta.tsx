@@ -42,14 +42,17 @@ function lerNumero(texto: string): number {
 
 function lerPreco(texto: string): number {
   const n = lerNumero(texto);
-  const duasCasas = Math.abs(n * 100 - Math.round(n * 100)) < 1e-6;
+  // Folga acima do erro do ponto flutuante no teto de preço; uma terceira casa difere em pelo menos 0,1.
+  const duasCasas = Math.abs(n * 100 - Math.round(n * 100)) < 1e-4;
   return n >= 0 && n <= 999_999_999 && duasCasas ? n : NaN;
 }
 
 const lerDias = (texto: string): number =>
   /^\d+$/.test(texto.trim()) && Number(texto) <= 3650 ? Number(texto) : NaN;
 
-const arredondar2 = (n: number) => Math.round(n * 100) / 100;
+/** Em centavos e com o arredondamento do banco: em ponto flutuante, 0,35 x 0,3 daria um centavo a menos. */
+const centavosDaLinha = (preco: number, quantidade: number) =>
+  Math.round((Math.round(preco * 100) * Math.round(quantidade * 10_000)) / 10_000);
 
 const opcoesDa = (p: Pergunta): string[] =>
   Array.isArray(p.opcoes) ? p.opcoes.filter((o): o is string => typeof o === "string") : [];
@@ -82,12 +85,8 @@ export function FormularioProposta({ convite }: Props) {
   const total =
     lotes.length === 0
       ? lerPreco(campo(TOTAL).preco) || 0
-      : arredondar2(
-          lotes.reduce(
-            (soma, l) => soma + arredondar2((lerPreco(campo(l.id).preco) || 0) * (l.quantidade ?? 1)),
-            0,
-          ),
-        );
+      : lotes.reduce((soma, l) => soma + centavosDaLinha(lerPreco(campo(l.id).preco) || 0, l.quantidade ?? 1), 0) /
+        100;
 
   /** O envio pronto, ou a frase do primeiro problema. O banco confere tudo de novo. */
   const montar = (): EnvioDaProposta | string => {
@@ -118,7 +117,7 @@ export function FormularioProposta({ convite }: Props) {
       }
       if (p.tipo === "number") {
         const numero = lerNumero(valor as string);
-        if (Number.isNaN(numero)) return `Informe um número na pergunta: ${p.pergunta}`;
+        if (!Number.isFinite(numero)) return `Informe um número na pergunta: ${p.pergunta}`;
         respondidas[p.id] = numero;
       } else {
         respondidas[p.id] = valor;

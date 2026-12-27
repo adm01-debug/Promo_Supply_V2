@@ -402,6 +402,25 @@ describe("/portal/convites/:id — resposta do fornecedor", () => {
     expect(cenario.sucesso).not.toHaveBeenCalled();
   });
 
+  it("total com quantidade fracionada arredonda meio centavo para cima, como no banco", async () => {
+    const fracionado = { ...ABERTO, lotes: [{ ...ABERTO.lotes[0], quantidade: 0.3 }], perguntas: [] };
+    simularPortal(fracionado, fracionado, { data: null, error: null });
+    abrir("/portal/convites/c1");
+    const caneta = within(await screen.findByRole("group", { name: /Caneta azul/ }));
+    digitar(caneta.getByLabelText("Preço unitário"), "0,35");
+    expect(screen.getByText(/^Total: R\$\s0,11$/)).toBeTruthy();
+  });
+
+  it("aceita preço grande com duas casas decimais", async () => {
+    const semLotes = { ...ABERTO, lotes: [], perguntas: [] };
+    simularPortal(semLotes, semLotes, { data: null, error: null });
+    abrir("/portal/convites/c1");
+    digitar(await screen.findByLabelText("Valor total da proposta"), "142450930,14");
+    fireEvent.click(screen.getByLabelText(/Confirmo que os valores/));
+    revisar();
+    expect(within(screen.getByRole("dialog")).getByText(/R\$\s142\.450\.930,14/)).toBeTruthy();
+  });
+
   it("erro que não é recusa da função não é mostrado cru", async () => {
     const semLotes = { ...ABERTO, lotes: [], perguntas: [] };
     simularPortal(semLotes, semLotes, { data: null, error: { code: "42501", message: "permission denied for x" } });

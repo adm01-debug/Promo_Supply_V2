@@ -159,6 +159,7 @@ BEGIN
   FOR v_caso IN SELECT * FROM (VALUES
     ('{}', 'obrigatória: text'),
     ('{"00000000-0000-0000-0000-00000000d071":"   "}', 'obrigatória: text'),
+    ('{"00000000-0000-0000-0000-00000000d071":"\n\t \r\n"}', 'obrigatória: text'),
     ('[]', 'formato inválido'),
     ('{"00000000-0000-0000-0000-00000000d071":5}', 'inválida na pergunta: text'),
     ('{"00000000-0000-0000-0000-00000000d071":"ok","00000000-0000-0000-0000-00000000d072":"12"}', 'inválida na pergunta: number'),
