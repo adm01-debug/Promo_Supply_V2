@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `939cd07731` · branch `main` · 2026-12-27 04:21 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `37b8916207` · branch `main` · 2026-12-27 04:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -127,7 +127,7 @@
 | `rate_limit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `receiving_checklists` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `regras` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
-| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 25 colunas | migration |
+| `regras_tarefa` | _(sem COMMENT ON TABLE — significado não documentado)_ | 28 colunas | migration |
 | `repurchase_suggestions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `role_permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `saved_filters` | Filtros salvos por usuários para diferentes entidades | 8 colunas | migration |
@@ -175,6 +175,7 @@
 | `tarefa_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `tarefa_eventos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_feriados` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
+| `tarefa_ferias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_inbox` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `tarefa_modelos_aviso` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `tarefa_motivos_cancelamento` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -306,8 +307,7 @@
 | `FiltroEvento` (TS) | todos \| falha \| pendente |  | `src/pages/admin/webhookEvents.ts` |
 | `SeverityFilter` (TS) | all \| slow \| very_slow \| error |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
 | `TimeFilter` (TS) | 1h \| 6h \| 24h \| 7d \| custom |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
-| `SituacaoDoEspelho` (TS) | sem-espelho \| nunca \| atrasado \| em-dia |  | `src/pages/catalogo-produtos/espelhoDoGifts.ts` |
-| … +51 linhas — lista completa em `context.json` | | | |
+| … +53 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -355,7 +355,6 @@
 | status | valor `PARCIAL` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/KanbanBoard.tsx` |
 | status | valor `em_cotacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/NovaSolicitacaoModal.tsx`<br>`filtra:src/pages/negociacao-ia/NegociacaoIA.tsx` |
 | status | valor `overdue` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/PendingApprovalsList.tsx`<br>`escreve:src/components/compras/pending-approvals/pendingApprovalsData.ts` |
-| status | valor `cancelada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/PurchaseClimateWidget.tsx`<br>`compara:src/lib/kanbanSla.ts`<br>`compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql` |
 | status | valor `recebido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/PurchaseClimateWidget.tsx`<br>`compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
 | status | valor `ENTREGUE` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/SolicitacaoCard.tsx`<br>`compara:src/components/compras/SolicitacaoKanban.tsx` |
 | status | valor `EM_COTACAO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/SolicitacaoCard.tsx` |
@@ -401,7 +400,6 @@
 | status | valor `unmatched` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/documentos/conciliacaoFiscal.ts` |
 | status | valor `em_andamento` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`escreve:src/pages/gerar-ordem/GerarOrdem.tsx`<br>`escreve:src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
 | status | valor `publicada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`escreve:src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
-| status | valor `encerrada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`escreve:src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
 | status | valor `rascunho` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`escreve:supabase/functions/punchout-receive/solicitation.ts` |
 | status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/pagamentos/trilhaFinanceira.ts` |
 | status | valor `sugerido` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/recompra/RecompraInteligente.tsx`<br>`filtra:src/pages/recompra/RecompraInteligente.tsx` |
@@ -426,9 +424,7 @@
 | status | valor `suppressed_dedup` para `dispatch_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/alert-dispatcher/index.ts` |
 | status | valor `notificado` para `follow_up_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/check-cotacao-followup/index.ts`<br>`escreve:supabase/functions/cotacao-followup-request/index.ts` |
 | status | valor `dispatch_error` para `sefaz_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/fiscal-orchestrator/index.ts`<br>`escreve:supabase/functions/fiscal-orchestrator/index.ts` |
-| status | valor `cancelada` para `v_old_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>`compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql` |
 | status | valor `finalizada` para `v_old_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>`compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql` |
-| status | valor `cancelada` para `v_new_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>`compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql` |
 | status | valor `finalizada` para `v_new_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>`compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql` |
 | coluna | coluna `action` usada no código não existe no schema de `audit_logs` |  |
 | coluna | coluna `actor_id` usada no código não existe no schema de `audit_logs` |  |
@@ -550,7 +546,7 @@
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 203/222 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 204/223 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

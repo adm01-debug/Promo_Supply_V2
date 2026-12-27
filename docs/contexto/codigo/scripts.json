@@ -75,7 +75,7 @@
   {
    "arquivo": "scripts/check-migrations.mjs",
    "descricao": "* check-migrations — o repositorio continua sendo a verdade do banco.",
-   "linhas": 193,
+   "linhas": 196,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

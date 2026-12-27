@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `939cd07731` · branch `main` · 2026-12-27 04:21 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `37b8916207` · branch `main` · 2026-12-27 04:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -11,7 +11,7 @@
 - Tabelas de perfil/permissão: `user_roles`, `permissions`, `role_permissions`
 - Colunas de perfil: `user_roles.role` (public.app_role NOT NULL), `role_permissions.role` (app_role NOT NULL), `user_organizations.role` (TEXT DEFAULT 'member'), `user_tenants.role` (Database["public"]["Enums"]["app_role"] not null), `acesso_papeis.papel` (text not null check (length(btrim(papel)) between 1 and 120)), `tarefa_papeis_vagos.papel` (text not null)
 - Claims do JWT usados em políticas/funções: `role`
-- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)): `acesso_meu_colaborador_id`, `current_tenant_id`, `email`, `foldername`, `get_my_organization`, `get_user_grupo_id`, `has_role`, `is_supplier`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`, `tenant_in_my_group`, `uid`, `user_belongs_to_tenant`
+- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)): `acesso_meu_colaborador_id`, `acesso_meu_time_id`, `current_tenant_id`, `email`, `foldername`, `get_my_organization`, `get_user_grupo_id`, `has_role`, `is_supplier`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`, `tenant_in_my_group`, `uid`, `user_belongs_to_tenant`
 
 ## Matriz tabela × operação → quem pode (derivada das políticas RLS)
 
@@ -24,7 +24,7 @@
 | `acesso_auditoria` | não encontrado | ? | ? | ? | ? |
 | `acesso_delegacao` | não encontrado | ? | ? | ? | ? |
 | `acesso_papeis` | enabled | authenticated: colaborador_id = public.acesso_meu_colaborador_id() | — | — | — |
-| `acesso_usuario` | enabled | authenticated: user_id = auth.uid() or auth_user_id = auth.uid()<br>authenticated: time_id is not null and time_id = (select x.time_id from public.acesso_usuario x where x.user_id = auth.uid() or x.auth_user_ | — | authenticated: user_id = auth.uid() or auth_user_id = auth.uid() | — |
+| `acesso_usuario` | enabled | authenticated: user_id = auth.uid() or auth_user_id = auth.uid()<br>authenticated: time_id is not null and time_id = public.acesso_meu_time_id() | — | authenticated: user_id = auth.uid() or auth_user_id = auth.uid() | — |
 | `active_sessions` | enabled | public: auth.uid() = user_id<br>public: has_role(auth.uid(), 'admin')<br>authenticated: public.tenant_in_my_group(tenant_id) | public: auth.uid() = user_id<br>authenticated: public.tenant_in_my_group(tenant_id) | public: auth.uid() = user_id<br>authenticated: public.tenant_in_my_group(tenant_id) | public: auth.uid() = user_id<br>public: has_role(auth.uid(), 'admin')<br>authenticated: public.tenant_in_my_group(tenant_id) |
 | `alert_subscriptions` | enabled | authenticated: auth.uid() = user_id AND public.has_role(auth.uid(), 'admin') | authenticated: auth.uid() = user_id AND public.has_role(auth.uid(), 'admin') | authenticated: auth.uid() = user_id AND public.has_role(auth.uid(), 'admin') | authenticated: auth.uid() = user_id AND public.has_role(auth.uid(), 'admin') |
 | `aliquotas_tributarias` | enabled | authenticated: organization_id = get_user_grupo_id()<br>authenticated: organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_r | authenticated: organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_r | authenticated: organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_r | authenticated: organization_id = get_user_grupo_id() AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_r |
@@ -187,6 +187,7 @@
 | `tarefa_config` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | — | — | — |
 | `tarefa_eventos` | enabled | authenticated: public.tarefas_pode_na_tarefa('ler', tarefa_id) | — | — | — |
 | `tarefa_feriados` | enabled | authenticated: removido_em is null | — | — | — |
+| `tarefa_ferias` | enabled | — | — | — | — |
 | `tarefa_inbox` | enabled | — | — | — | — |
 | `tarefa_modelos_aviso` | enabled | authenticated: public.tarefas_meu_colaborador_id() is not null | — | — | — |
 | `tarefa_motivos_cancelamento` | enabled | authenticated: case when quadro_id is null then public.tarefas_meu_colaborador_id() is not null else public.tarefas_pode_ver_quadro(quadro_i | — | — | — |
@@ -339,6 +340,7 @@
 - `_invoke_sincronizar_singu`
 - `_invoke_spot_sync`
 - `_invoke_xbz_sync`
+- `acesso_meu_time_id`
 - `admin_scan_runs_sla_status`
 - `alert_on_outbox_dead`
 - `alert_subscribers_for`
@@ -408,6 +410,7 @@
 - `eventos_reenfileirar`
 - `eventos_reenviar_janela`
 - `eventos_reprocessar_entrada`
+- `eventos_reprocessar_sem_tratador`
 - `eventos_republicar_sem_destino`
 - `eventos_reservar_lote`
 - `eventos_rota_testar`
@@ -528,6 +531,7 @@
 - `tarefas_aplicar_acesso`
 - `tarefas_aplicar_carteira`
 - `tarefas_aplicar_colaborador`
+- `tarefas_aplicar_ferias`
 - `tarefas_avaliar_condicao`
 - `tarefas_avaliar_folha`
 - `tarefas_condicao_data`
@@ -553,12 +557,15 @@
 - `tarefas_pode_na_tarefa`
 - `tarefas_pode_no_anexo`
 - `tarefas_pode_ver_quadro`
+- `tarefas_prazo_da_regra`
 - `tarefas_prazo_horas_uteis`
 - `tarefas_processar_evento`
 - `tarefas_publicar_ponte`
 - `tarefas_registrar_evento`
 - `tarefas_regra_remover`
 - `tarefas_regra_salvar`
+- `tarefas_regras_ligar`
+- `tarefas_regras_semear`
 - `tarefas_resolver_responsavel`
 - `tarefas_robo_acao`
 - `tarefas_robo_antes_de_gravar`
@@ -572,6 +579,7 @@
 - `tarefas_robos_reprocessar`
 - `tarefas_robos_rodar`
 - `tarefas_rodizio_escolher`
+- `tarefas_trata_tipo`
 - `tarefas_varrer_atrasos`
 - `tarefas_varrer_prazos`
 - `tenant_in_my_group`
@@ -703,9 +711,9 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated, service_role | select | `cron_job_staleness`, `prazo_aceite_por_fornecedor`, `produtos` |
 | grant | ci_snapshot | execute | `_invoke_edge_function`, `_invoke_edge_function`, `_invoke_spot_sync`, `_invoke_xbz_sync`, `_invoke_sincronizar_singu`, `_invoke_sincronizar_produtos_gifts` |
 | grant | postgres | select | `mv_dashboard_kpis` |
-| grant | service_role | all | `telemetry_logs`, `system_alerts`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `erp_connections`, `punchout_catalogs`, `aliquotas_tributarias`, `webhook_events`, `integration_outbox`, `wal_rate_snapshots`, `checkpoint_snapshots` … +48 |
-| grant | service_role | execute | `update_estoque_saldo`, `exec_sql`, `exec_sql`, `log_security_event`, `log_audit_event`, `count_legacy_storage_urls`, `cleanup_expired_challenges`, `cleanup_old_telemetry`, `grant_tenant_access_on_insert`, `grant_tenant_access_on_insert`, `cleanup_old_security_logs`, `cleanup_old_audit_logs`, `_invoke_edge_function`, `cleanup_old_webhook_events`, `cleanup_old_integration_outbox` … +263 |
-| grant | service_role | select | `v_system_health_overview`, `evento_fila_saude`, `stale_alert_tolerancia`, `evento_fila_saude`, `evento_fila_saude`, `evento_fila_motivos`, `evento_fila_saude`, `evento_fila_motivos`, `evento_fila_saude`, `evento_fila_motivos`, `evento_rota_saude`, `evento_rota_entrada`, `vw_chaves_sem_dono`, `vw_chaves_sem_dono`, `evento_fila_saude` … +3 |
+| grant | service_role | all | `telemetry_logs`, `system_alerts`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `erp_connections`, `punchout_catalogs`, `aliquotas_tributarias`, `webhook_events`, `integration_outbox`, `wal_rate_snapshots`, `checkpoint_snapshots` … +49 |
+| grant | service_role | execute | `update_estoque_saldo`, `exec_sql`, `exec_sql`, `log_security_event`, `log_audit_event`, `count_legacy_storage_urls`, `cleanup_expired_challenges`, `cleanup_old_telemetry`, `grant_tenant_access_on_insert`, `grant_tenant_access_on_insert`, `cleanup_old_security_logs`, `cleanup_old_audit_logs`, `_invoke_edge_function`, `cleanup_old_webhook_events`, `cleanup_old_integration_outbox` … +270 |
+| grant | service_role | select | `v_system_health_overview`, `evento_fila_saude`, `stale_alert_tolerancia`, `evento_fila_saude`, `evento_fila_saude`, `evento_fila_motivos`, `evento_fila_saude`, `evento_fila_motivos`, `evento_fila_saude`, `evento_fila_motivos`, `evento_rota_saude`, `evento_rota_entrada`, `vw_chaves_sem_dono`, `vw_chaves_sem_dono`, `evento_fila_saude` … +5 |
 | grant | service_role | select, insert, delete | `fk_tenant_zero_movidas` |
 | grant | service_role | select, insert, update | `contratos_produzidos`, `contratos_produzidos`, `contratos_produzidos`, `contratos_produzidos` |
 | grant | service_role | select, insert, update, delete | `cron_watchdog_seen` |
@@ -726,7 +734,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | insert | `audit_logs` |
 | revoke | anon | select | `supplier_compliance_summary`, `v_system_health_overview`, `mv_dashboard_kpis` |
 | revoke | anon | update, delete, truncate | `budget_audit_logs`, `financial_audit_logs`, `qualification_history` |
-| revoke | anon, authenticated | all | `telemetry_logs_legacy_20260712`, `mv_dashboard_kpis`, `claim_outbox_batch`, `claim_alerts_batch`, `hook_password_verification_attempt`, `fk_tenant_zero_movidas`, `evento_publicacao_falha_id_seq`, `acesso_usuario`, `tarefa_feriados`, `tarefa_motivos_cancelamento`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `vw_chaves_sem_dono` … +7 |
+| revoke | anon, authenticated | all | `telemetry_logs_legacy_20260712`, `mv_dashboard_kpis`, `claim_outbox_batch`, `claim_alerts_batch`, `hook_password_verification_attempt`, `fk_tenant_zero_movidas`, `evento_publicacao_falha_id_seq`, `acesso_usuario`, `tarefa_feriados`, `tarefa_motivos_cancelamento`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `evento_publicacao_falha_id_seq`, `vw_chaves_sem_dono` … +8 |
 | revoke | anon, authenticated | delete, update, truncate, references, trigger | `audit_logs_legacy_20260712`, `telemetry_logs_legacy_20260712` |
 | revoke | anon, authenticated | update, delete, truncate | `audit_logs` |
 | revoke | authenticated | all | `exec_sql`, `user_tenants`, `scan_temp_files_spill` |
@@ -741,9 +749,9 @@ Middleware matcher (Next.js): nenhum
 | revoke | public | all | `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `scan_fk_without_cascade_listar`, `scan_fk_without_cascade_listar`, `scan_fk_orfaos_listar`, `fk_tenant_zero_movidas`, `tarefas_pode_configurar`, `tarefas_regra_salvar`, `tarefas_regra_remover`, `tarefas_robo_salvar`, `tarefas_robo_ligar`, `tarefas_pode_configurar_algum`, `tarefas_pode_aprovar_aviso`, `tarefas_modelo_aviso_salvar` … +15 |
 | revoke | public | execute | `get_pagamentos_kpis`, `get_fornecedores_kpis`, `get_compras_dashboard_metrics`, `get_pedidos_kpis`, `get_solicitacoes_kpis`, `log_security_event`, `log_audit_event` |
 | revoke | public | insert | `audit_logs` |
-| revoke | public, anon | all | `admin_fila_eventos_saude`, `admin_fila_eventos_travadas`, `admin_fila_eventos_reenfileirar`, `admin_outbox_reenfileirar`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_feriados_do_espelho`, `tarefas_dia_util`, `tarefas_proximo_dia_util`, `tarefas_ultimo_dia_util_ate`, `tarefas_andar_dias_uteis` … +43 |
+| revoke | public, anon | all | `admin_fila_eventos_saude`, `admin_fila_eventos_travadas`, `admin_fila_eventos_reenfileirar`, `admin_outbox_reenfileirar`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_feriados_do_espelho`, `tarefas_dia_util`, `tarefas_proximo_dia_util`, `tarefas_ultimo_dia_util_ate`, `tarefas_andar_dias_uteis` … +44 |
 | revoke | public, anon | execute | `get_pagamentos_kpis`, `get_fornecedores_kpis`, `get_compras_dashboard_metrics`, `get_pedidos_kpis`, `get_solicitacoes_kpis`, `update_estoque_saldo` |
-| revoke | public, anon, authenticated | all | `fill_tenant_id_from_profile`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `evento_fila_saude`, `tarefas_publicar_ponte`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_conferir_fechamento`, `tarefas_conferir_coluna`, `tarefas_varrer_atrasos` … +158 |
+| revoke | public, anon, authenticated | all | `fill_tenant_id_from_profile`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `evento_fila_saude`, `tarefas_publicar_ponte`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_conferir_fechamento`, `tarefas_conferir_coluna`, `tarefas_varrer_atrasos` … +167 |
 | revoke | public, anon, authenticated | execute | `scan_rollback_rate`, `scan_connection_saturation`, `scan_cache_hit_ratio`, `scan_long_running_queries`, `scan_unindexed_fks`, `sla_minutos_do_job`, `aprovador_pode_decidir_etapa`, `scan_pagamento_xbz_pendente`, `registrar_alerta_pagamento_xbz`, `scan_fk_without_cascade`, `scan_schema_hygiene`, `scan_slow_query_hotspots`, `scan_slow_query_hotspots` |
 | revoke | service_role | truncate | `audit_logs` |
 
@@ -943,6 +951,7 @@ Middleware matcher (Next.js): nenhum
 | `tarefa_robo_execucoes` | `criado_em` |
 | `tarefa_robo_passos` | `criado_em` |
 | `contratos_produzidos` | `criado_em` |
+| `tarefa_ferias` | `atualizado_em` |
 | `spot_produtos` | `created_at`, `updated_at` |
 | `spot_skus` | `created_at`, `updated_at` |
 | `spot_customization_options` | `created_at`, `updated_at` |

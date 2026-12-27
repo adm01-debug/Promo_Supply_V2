@@ -64,6 +64,7 @@
   "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
+  "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
   "supabase/functions/_shared/promo-tarefas/contrato.ts",
@@ -79,6 +80,9 @@
   "supabase/functions/_shared/promo-tarefas/inbox.ts",
   "supabase/functions/_shared/promo-tarefas/recebedor.dialeto.test.ts",
   "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
+  "supabase/functions/_shared/promo-tarefas/validacao.ts",
+  "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
+  "supabase/functions/_shared/promo-tarefas/versionamento.ts",
   "supabase/functions/_shared/punchout_crypto.test.ts",
   "supabase/functions/_shared/punchout_crypto.ts",
   "supabase/functions/_shared/rate_limit.ts",
@@ -1715,13 +1719,16 @@
    "nome": "tarefas-inbox",
    "entrada": "supabase/functions/tarefas-inbox/index.ts",
    "arquivos": 1,
-   "linhas": 23,
+   "linhas": 33,
    "verify_jwt": false,
    "metodos": [],
    "tabelas": [],
    "rpcs": [],
    "env": [
     "PROMO_EVENTOS_ASSINATURA",
+    "PROMO_TAREFAS_CONTRATO",
+    "PROMO_TAREFAS_ENVELOPE",
+    "PROMO_TAREFAS_ENVELOPE_SUNSET",
     "PROMO_TAREFAS_WEBHOOK_SECRETS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -1732,7 +1739,10 @@
    "usa_shared": [
     "assinatura.ts",
     "bancoSupabase.ts",
-    "inbox.ts"
+    "envelope.ts",
+    "eventos.ts",
+    "inbox.ts",
+    "versionamento.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],

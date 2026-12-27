@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "939cd077316d4ca6d1fc14a92cacb541d210a5fc",
+  "commit": "37b8916207923675a48084611da088bd661b5bf4",
   "branch": "main",
-  "data_commit": "2026-12-27T01:20:08-03:00",
+  "data_commit": "2026-12-27T01:35:05-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "37b8916",
+    "data": "2026-12-27",
+    "assunto": "feat(eventos): sobe o kit promo-tarefas da 0.20.1 para a 0.23.1 (#1478)"
+   },
    {
     "sha": "939cd07",
     "data": "2026-12-27",
@@ -126,14 +131,9 @@
     "sha": "4fc3ea8",
     "data": "2026-12-25",
     "assunto": "fix(sourcing): pedido sem itens inflava o preco medio da categoria (#1454)"
-   },
-   {
-    "sha": "014ff6e",
-    "data": "2026-12-25",
-    "assunto": "fix(kanban): solicitacao com prazo para hoje nascia vencida (#1453)"
    }
   ],
-  "arquivos_mudados_7d": 637,
+  "arquivos_mudados_7d": 648,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/vendor/promo-tarefas",
-    "mudancas": 207
+    "mudancas": 214
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 122
+    "mudancas": 137
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -278,10 +278,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "docs/agentes/catalogo-e-fornecedores.md",
-    "mudancas": 6
-   },
-   {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2633,
-  "arquivos_codigo": 1561,
-  "linhas_codigo": 289842,
+  "arquivos_total": 2638,
+  "arquivos_codigo": 1565,
+  "linhas_codigo": 292024,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 187,
   "migrations": 583,
   "cron_jobs": 98,
-  "testes": 737,
+  "testes": 739,
   "workflows": 21,
   "scripts": 61,
   "docs_md": 160
@@ -364,7 +364,7 @@
   },
   "scripts/check-migrations.mjs": {
    "arquivos": 1,
-   "linhas": 193
+   "linhas": 196
   },
   "scripts/check-promo-tarefas.d.mts": {
    "arquivos": 1,
@@ -499,8 +499,8 @@
    "linhas": 355
   },
   "supabase/functions": {
-   "arquivos": 232,
-   "linhas": 41101
+   "arquivos": 236,
+   "linhas": 43280
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -585,6 +585,10 @@
    "linhas": 1325
   },
   {
+   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
+   "linhas": 1321
+  },
+  {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 1247
   },
@@ -619,10 +623,6 @@
   {
    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
    "linhas": 851
-  },
-  {
-   "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-   "linhas": 840
   },
   {
    "arquivo": "src/pages/admin/WorkflowAdmin.tsx",
@@ -666,7 +666,7 @@
   }
  ],
  "qualidade": {
-  "any": 263,
+  "any": 264,
   "console_log": 113,
   "ts_ignore": 0,
   "eslint_disable": 1,
