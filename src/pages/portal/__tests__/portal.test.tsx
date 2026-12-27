@@ -310,6 +310,18 @@ describe("/portal/convites/:id — resposta do fornecedor", () => {
     cenario.user = FORNECEDOR;
   });
 
+  // `Input` tem borda branca fixa (`border-white/10`), invisivel no tema claro: o portal troca pelo token.
+  it("os campos do portal têm borda visível no tema claro", async () => {
+    simularPortal(ABERTO, ABERTO, { data: null, error: null });
+    abrir("/portal/convites/c1");
+    const grupo = await screen.findByRole("group", { name: /Caneta azul/ });
+    expect(grupo.closest("main")?.className).toContain("[&_input]:border-input");
+    cleanup();
+    cenario.user = null;
+    abrir(`/portal/entrar#convite=${TOKEN}`);
+    expect(screen.getByLabelText(/^Senha/).closest(".max-w-md")?.className).toContain("[&_input]:border-input");
+  });
+
   it("aponta o que falta e não envia", async () => {
     simularPortal(ABERTO, ABERTO, { data: null, error: null });
     abrir("/portal/convites/c1");
