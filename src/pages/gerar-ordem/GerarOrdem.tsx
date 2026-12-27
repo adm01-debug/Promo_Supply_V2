@@ -242,9 +242,12 @@ const GerarOrdem = () => {
 
   // RB-020: homologacao do fornecedor da OC. So avisa, nao bloqueia; a leitura e
   // liberada a quem compra pela policy `fornecedor_homologacao_leitura`.
+  // `isPending` (e nao `isLoading`): sem conexao a leitura fica pausada, sem
+  // dado e sem erro. Sem `placeholderData`, para um fornecedor nao herdar a
+  // homologacao do anterior.
   const {
     data: homologacao,
-    isLoading: homologacaoCarregando,
+    isPending: homologacaoCarregando,
     isError: homologacaoErro,
   } = useQuery({
     queryKey: ['gerar-ordem-homologacao', fornecedor.id],
@@ -258,6 +261,8 @@ const GerarOrdem = () => {
       return data;
     },
     enabled: !!fornecedor.id,
+    staleTime: 0,
+    placeholderData: undefined,
   });
 
   // O numero da OC e gerado por trigger no insert; so existe depois de gravar.

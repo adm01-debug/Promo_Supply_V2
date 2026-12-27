@@ -4,10 +4,13 @@
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider, onlineManager } from '@tanstack/react-query';
+import { queryClient } from '@/lib/query-client';
 
 let resposta: { data: Record<string, unknown> | null; error: Error | null };
 const filtro = vi.fn();
+let leitura: ((fornecedorId: string) => Promise<unknown>) | null = null;
+let cotacoes: Record<string, unknown>[] = [];
 
 const COTACAO = {
   id: 'cot-1', solicitacao_id: 's1', fornecedor_id: 'for-1',
@@ -16,6 +19,7 @@ const COTACAO = {
 };
 const FORNECEDORES = [
   { id: 'for-1', razao_social: 'Fornecedor Um', nome_fantasia: 'Um', cnpj: '1', email: 'a@a.com', telefone: '11', tipo: 'produto' },
+  { id: 'for-2', razao_social: 'Fornecedor Dois', nome_fantasia: 'Dois', cnpj: '2', email: 'b@b.com', telefone: '22', tipo: 'produto' },
 ];
 const SOLICITACAO = {
   id: 's1', numero: 'SOL-001', titulo: 'Canetas', descricao: 'Canetas', quantidade: 100, unidade: 'un',
@@ -30,7 +34,7 @@ vi.mock('@/features/auth', () => ({
   useAuth: () => ({ user: { id: 'u1' }, tenantId: 'org1', selectedEmpresaId: 'org1' }),
 }));
 vi.mock('@/features/pedidos', () => ({ usePedidos: () => ({ createPedido: vi.fn() }) }));
-vi.mock('@/features/cotacoes', () => ({ useCotacoes: () => ({ cotacoes: [COTACAO] }) }));
+vi.mock('@/features/cotacoes', () => ({ useCotacoes: () => ({ cotacoes }) }));
 vi.mock('@/hooks/use-toast', () => ({ toast: vi.fn() }));
 vi.mock('@/lib/pdfGenerator', () => ({ generateOrderPDF: vi.fn() }));
 vi.mock('@/hooks/useCatalogoPim', () => ({ buscarProdutoPorIdEstrito: vi.fn(async () => null) }));
@@ -42,7 +46,7 @@ vi.mock('@/integrations/supabase/client', () => ({
         eq: (coluna: string, valor: string) => {
           if (tabela === 'fornecedor_homologacao') {
             filtro(coluna, valor);
-            return { maybeSingle: () => Promise.resolve(resposta) };
+            return { maybeSingle: () => leitura?.(valor) ?? Promise.resolve(resposta) };
           }
           if (tabela === 'solicitacoes') return { single: () => Promise.resolve({ data: SOLICITACAO, error: null }) };
           if (tabela === 'tenants') return { maybeSingle: () => Promise.resolve({ data: null, error: null }) };
@@ -75,6 +79,8 @@ describe('GerarOrdem - aviso de homologacao do fornecedor', () => {
   beforeEach(() => {
     filtro.mockClear();
     resposta = { data: null, error: null };
+    leitura = null;
+    cotacoes = [COTACAO];
   });
 
   it('sem homologacao: avisa e nao bloqueia a emissao', async () => {
@@ -116,5 +122,61 @@ describe('GerarOrdem - aviso de homologacao do fornecedor', () => {
 
     await esperarAviso(/não foi possível conferir/i);
     expect(screen.queryByText(/sem homologação registrada/i)).not.toBeInTheDocument();
+  });
+
+  // Com os defaults reais do app (`src/lib/query-client.ts`).
+  const clienteDoApp = () => {
+    const defaults = queryClient.getDefaultOptions();
+    return new QueryClient({
+      defaultOptions: { queries: { ...defaults.queries, retryDelay: 0 } },
+    });
+  };
+  const tela = (cliente: QueryClient) => (
+    <QueryClientProvider client={cliente}>
+      <GerarOrdem />
+    </QueryClientProvider>
+  );
+
+  it('troca de fornecedor: nao herda a homologacao do anterior', async () => {
+    const homologado = Promise.resolve({ data: { desfecho: 'homologado' }, error: null });
+    leitura = (id) => (id === 'for-1' ? homologado : new Promise(() => {}));
+    const cliente = clienteDoApp();
+    const { rerender } = render(tela(cliente));
+    await waitFor(() => expect(filtro).toHaveBeenCalledWith('fornecedor_id', 'for-1'));
+    await waitFor(() =>
+      expect(screen.queryByTestId('gerar-ordem-aviso-homologacao')).not.toBeInTheDocument(),
+    );
+
+    cotacoes = [{ ...COTACAO, id: 'cot-2', fornecedor_id: 'for-2' }];
+    rerender(tela(cliente));
+
+    await esperarAviso(/conferindo a homologação/i);
+  });
+
+  it('volta a tela: le de novo em vez de repetir o que estava em cache', async () => {
+    const cliente = clienteDoApp();
+    const primeira = render(tela(cliente));
+    await esperarAviso(/sem homologação registrada/i);
+    primeira.unmount();
+
+    resposta = { data: { desfecho: 'nao_homologado' }, error: null };
+    render(tela(cliente));
+
+    await esperarAviso(/reprovado na homologação/i);
+  });
+
+  it('sem conexao: leitura pausada nao vira "sem homologacao"', async () => {
+    resposta = { data: null, error: new Error('Failed to fetch') };
+    onlineManager.setOnline(false);
+    try {
+      render(tela(clienteDoApp()));
+
+      await waitFor(() => expect(filtro).toHaveBeenCalled());
+      await esperarAviso(/conferindo a homologação/i);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(screen.queryByText(/sem homologação registrada/i)).not.toBeInTheDocument();
+    } finally {
+      onlineManager.setOnline(true);
+    }
   });
 });
