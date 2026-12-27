@@ -248,7 +248,75 @@ BEGIN
   RAISE NOTICE 'ok 17 - total calculado no banco, itens e convite gravados';
 END $$;
 
--- ============================ 6. Revogado e sessao interna =============================
+-- ============================ 6. O comprador reabre o convite recusado =================
+-- Sem DDL: a tela faz este UPDATE direto, sob as politicas de producao de sourcing_invitations.
+CREATE POLICY sourcing_invitations_select_grupo ON public.sourcing_invitations
+  FOR SELECT TO authenticated USING (public.tenant_in_my_group(tenant_id));
+CREATE POLICY tenant_isolation_sourcing_invitations ON public.sourcing_invitations
+  AS RESTRICTIVE FOR ALL TO authenticated
+  USING (public.tenant_in_my_group(tenant_id)) WITH CHECK (public.tenant_in_my_group(tenant_id));
+CREATE POLICY sourcing_invitations_escrita_ordem ON public.sourcing_invitations
+  FOR ALL TO authenticated
+  USING (public.tenant_in_my_group(tenant_id) AND (
+    public.has_role((SELECT auth.uid()), 'admin') OR public.has_role((SELECT auth.uid()), 'coordinator')
+    OR public.has_role((SELECT auth.uid()), 'buyer') OR public.has_role((SELECT auth.uid()), 'finance')))
+  WITH CHECK (public.tenant_in_my_group(tenant_id) AND (
+    public.has_role((SELECT auth.uid()), 'admin') OR public.has_role((SELECT auth.uid()), 'coordinator')
+    OR public.has_role((SELECT auth.uid()), 'buyer') OR public.has_role((SELECT auth.uid()), 'finance')));
+SET SESSION AUTHORIZATION supabase_auth_admin;
+SET search_path = auth;
+INSERT INTO auth.users (id, aud, email) VALUES
+  ('00000000-0000-0000-0000-0000000000ee', 'authenticated', 'comprador@promo.com'),
+  ('00000000-0000-0000-0000-0000000000ef', 'authenticated', 'leitura@promo.com');
+RESET SESSION AUTHORIZATION;
+RESET search_path;
+UPDATE public.profiles SET current_organization_id = '00000000-0000-0000-0000-0000000000a1'
+ WHERE user_id IN ('00000000-0000-0000-0000-0000000000ee', '00000000-0000-0000-0000-0000000000ef');
+INSERT INTO public.user_roles (user_id, role) VALUES ('00000000-0000-0000-0000-0000000000ee', 'buyer');
+
+CREATE FUNCTION public.t_reabrir() RETURNS int LANGUAGE plpgsql AS $$
+DECLARE
+  v_linhas int;
+BEGIN
+  UPDATE public.sourcing_invitations
+     SET status = 'viewed', declined_at = NULL, declined_reason = NULL
+   WHERE id = '00000000-0000-0000-0000-000000000c0c'
+     AND event_id = '00000000-0000-0000-0000-0000000000ec' AND status = 'declined';
+  GET DIAGNOSTICS v_linhas = ROW_COUNT;
+  RETURN v_linhas;
+END $$;
+GRANT EXECUTE ON FUNCTION public.t_reabrir() TO authenticated;
+
+SET SESSION AUTHORIZATION authenticator;
+SET ROLE authenticated;
+SET request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000ef","role":"authenticated"}';
+DO $$
+BEGIN
+  IF public.t_reabrir() <> 0 THEN RAISE EXCEPTION 'viewer reabriu o convite'; END IF;
+END $$;
+SET request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000ee","role":"authenticated"}';
+DO $$
+BEGIN
+  IF public.t_reabrir() <> 1 THEN RAISE EXCEPTION 'comprador nao reabriu o convite'; END IF;
+END $$;
+SET ROLE supplier;
+SET request.jwt.claims = '{"sub":"00000000-0000-0000-0000-0000000000cc","role":"supplier"}';
+DO $$
+DECLARE
+  v_r jsonb;
+BEGIN
+  EXECUTE public.t_envio('c0c', '[{"lot_id":"00000000-0000-0000-0000-00000000c0c1","preco_unitario":7,"prazo_dias":1}]') INTO v_r;
+  IF (v_r ->> 'total')::numeric <> 7 OR public.portal_convite('00000000-0000-0000-0000-000000000c0c') ->> 'status' <> 'submitted' THEN
+    RAISE EXCEPTION 'envio depois de reaberto falhou: %', v_r;
+  END IF;
+  RAISE NOTICE 'ok 18 - viewer nao reabre; comprador reabre e o fornecedor envia a proposta';
+END $$;
+RESET request.jwt.claims;
+RESET ROLE;
+RESET SESSION AUTHORIZATION;
+DROP FUNCTION public.t_reabrir();
+
+-- ============================ 7. Revogado e sessao interna =============================
 SET SESSION AUTHORIZATION authenticator;
 SET ROLE service_role;
 UPDATE public.fornecedor_usuarios SET ativo = false WHERE user_id = '00000000-0000-0000-0000-0000000000cc';
@@ -278,7 +346,7 @@ BEGIN
       RESET ROLE;
     END LOOP;
   END LOOP;
-  RAISE NOTICE 'ok 18 - revogado nao envia; anon e authenticated nao executam';
+  RAISE NOTICE 'ok 19 - revogado nao envia; anon e authenticated nao executam';
 END $$;
 RESET SESSION AUTHORIZATION;
 DROP FUNCTION public.t_recusa(text, text);

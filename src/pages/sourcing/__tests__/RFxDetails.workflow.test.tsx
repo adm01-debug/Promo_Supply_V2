@@ -35,6 +35,7 @@ const workflow = {
   registrarProposta: { mutate: vi.fn(), isPending: false },
   removerConvite: { mutate: vi.fn(), isPending: false },
   convidarFornecedor: { mutate: vi.fn(), isPending: false },
+  reabrirConvite: { mutate: vi.fn(), isPending: false },
 };
 
 vi.mock('@/hooks/useLicitacoes', () => ({
@@ -117,6 +118,8 @@ beforeEach(() => {
   estadoEvento.event = evento();
   workflow.convidarFornecedor.mutate.mockReset();
   workflow.convidarFornecedor.isPending = false;
+  workflow.reabrirConvite.mutate.mockReset();
+  workflow.reabrirConvite.isPending = false;
   estadoFornecedores.data = [];
 });
 
@@ -451,5 +454,58 @@ describe('RFxDetails — resposta pelo portal do fornecedor', () => {
     expect(screen.getByText('Convites recusados')).toBeInTheDocument();
     expect(screen.getByText('Fornecedor Gama')).toBeInTheDocument();
     expect(screen.getByText('Sem estoque')).toBeInTheDocument();
+  });
+
+  const recusado = {
+    id: 'inv9',
+    fornecedor_id: 'forn9',
+    status: 'declined',
+    viewed_at: '2026-12-02T09:00:00Z',
+    declined_at: '2026-12-02T10:00:00Z',
+    declined_reason: 'Sem estoque',
+    fornecedor: { razao_social: 'Fornecedor Gama' },
+  };
+  const aberto = (over: Record<string, unknown> = {}) =>
+    evento({ type: 'rfq', closes_at: '2099-01-01T00:00:00Z', invitations: [recusado], ...over });
+
+  it('reabrir convite recusado pede confirmacao e so entao chama a mutation', () => {
+    estadoEvento.event = aberto();
+    tela();
+    abrirAbaRespostas();
+
+    fireEvent.click(screen.getByText('Reabrir convite'));
+    expect(screen.getByText('Reabrir o convite de Fornecedor Gama?')).toBeInTheDocument();
+    expect(workflow.reabrirConvite.mutate).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByText('Confirmar reabertura'));
+    expect(workflow.reabrirConvite.mutate).toHaveBeenCalledWith(
+      { invitationId: 'inv9', viewedAt: '2026-12-02T09:00:00Z', razaoSocial: 'Fornecedor Gama' },
+      expect.objectContaining({ onSuccess: expect.any(Function) }),
+    );
+  });
+
+  it('manter a recusa fecha o dialogo sem chamar a mutation', () => {
+    estadoEvento.event = aberto();
+    tela();
+    abrirAbaRespostas();
+    fireEvent.click(screen.getByText('Reabrir convite'));
+    fireEvent.click(screen.getByText('Manter recusa'));
+    expect(workflow.reabrirConvite.mutate).not.toHaveBeenCalled();
+    expect(screen.queryByText('Reabrir o convite de Fornecedor Gama?')).toBeNull();
+  });
+
+  it.each([
+    ['em avaliação', { status: 'evaluation' }],
+    ['adjudicado', { status: 'awarded' }],
+    ['cancelado', { status: 'cancelled' }],
+    ['em rascunho', { status: 'draft' }],
+    ['com prazo vencido', { closes_at: '2020-01-01T00:00:00Z' }],
+    ['de leilão', { type: 'auction' }],
+  ])('processo %s não oferece reabrir', (_caso, over) => {
+    estadoEvento.event = aberto(over);
+    tela();
+    abrirAbaRespostas();
+    expect(screen.getByText('Convites recusados')).toBeInTheDocument();
+    expect(screen.queryByText('Reabrir convite')).toBeNull();
   });
 });
