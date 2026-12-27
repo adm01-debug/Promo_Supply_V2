@@ -1,5 +1,6 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { cn, formatCurrency } from "@/lib/utils";
+import { formatDateBR } from "@/lib/dateUtils";
 import {
   FileText, Search, Download, Building2, Calendar, Clock,
   CheckCircle2, Truck, Package, X, ArrowUpDown, ChevronDown, RefreshCw, Trash2, BarChart3,
@@ -448,7 +449,7 @@ const Pedidos = () => {
                             <TableCell>
                               <div className="flex flex-col">
                                 <span className="font-black text-violet-400 group-hover:text-violet-300 transition-colors tracking-widest text-sm">#{pedido.numero}</span>
-                                <span className="text-[10px] text-zinc-500 font-black uppercase mt-1">{format(new Date(pedido.data_emissao), 'dd MMM yyyy')}</span>
+                                <span className="text-[10px] text-zinc-500 font-black uppercase mt-1">{formatDateBR(pedido.data_emissao, 'dd MMM yyyy')}</span>
                               </div>
                             </TableCell>
                             <TableCell>

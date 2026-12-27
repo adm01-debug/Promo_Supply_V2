@@ -17,6 +17,7 @@ import {
 } from "@/types/legacyTypes";
 import { formatCurrency } from "@/lib/utils";
 import { toast } from "@/lib/feedbackToast";
+import { formatDateBR } from "@/lib/dateUtils";
 import { KANBAN_STATUS_SEM_ESCRITA } from "@/features/pedidos/statusTransitions";
 
 // ── Domain types ────────────────────────────────────────────────────────────
@@ -297,7 +298,7 @@ export const KanbanBoard = ({
                               <Calendar className="w-3 h-3" />
                               <span>
                                 {pedido.prazoEntrega
-                                  ? new Date(pedido.prazoEntrega).toLocaleDateString('pt-BR')
+                                  ? formatDateBR(pedido.prazoEntrega)
                                   : '—'}
                               </span>
                             </div>

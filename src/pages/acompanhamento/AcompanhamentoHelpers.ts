@@ -1,6 +1,5 @@
 import { differenceInDays } from "date-fns/differenceInDays";
 import { differenceInHours } from "date-fns/differenceInHours";
-import { isPast } from "date-fns/isPast";
 import { isToday } from "date-fns/isToday";
 import { isTomorrow } from "date-fns/isTomorrow";
 import { parseISO } from "date-fns/parseISO";
@@ -8,6 +7,7 @@ import { format } from "date-fns/format";
 import { isValid } from "date-fns/isValid";
 import { AlertTriangle, AlertCircle, CheckCircle2, Timer } from "lucide-react";
 import { EtapaPipeline } from "@/components/compras/PedidoTimeline";
+import { parseLocalDate, isPastDay } from "@/lib/dateUtils";
 import {
   transicaoDeStatusPermitida, KANBAN_TO_DB_STATUS, KANBAN_STATUS_SEM_ESCRITA,
 } from "@/features/pedidos/statusTransitions";
@@ -78,12 +78,17 @@ export const calcularSLA = (prazoEntrega: string | null | undefined, statusPedid
   if (!prazoEntrega) {
     return { status: 'sem_prazo', diasRestantes: 0, label: 'Sem prazo definido', color: 'text-muted-foreground', bgColor: 'bg-muted/20', icon: Timer };
   }
-  const prazo = parseISO(prazoEntrega);
+  // `prazoEntrega` e `pedidos.data_previsao`/`solicitacoes.data_necessidade`
+  // (colunas DATE): `parseISO` num AAAA-MM-DD ancora em UTC e, em Sao Paulo,
+  // vira meia-noite do dia anterior -- o pedido entrava como atrasado.
+  const prazo = parseLocalDate(prazoEntrega) ?? parseISO(prazoEntrega);
   const hoje = new Date();
   const diasRestantes = differenceInDays(prazo, hoje);
   const horasRestantes = differenceInHours(prazo, hoje);
 
-  if (isPast(prazo) && !isToday(prazo)) {
+  // Prazo e data, nao instante: so atrasa depois que o dia do prazo termina
+  // (`isPast` na meia-noite marcava atrasado no proprio dia do prazo).
+  if (isPastDay(prazoEntrega, hoje)) {
     return { status: 'atrasado', diasRestantes, label: `${Math.abs(diasRestantes)} dia${Math.abs(diasRestantes) !== 1 ? 's' : ''} atrasado`, color: 'text-destructive', bgColor: 'bg-destructive/10', icon: AlertCircle };
   }
   if (isToday(prazo)) {

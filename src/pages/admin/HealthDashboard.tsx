@@ -1,6 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { abrirCanalPostgres } from "@/lib/realtime";
+import { formatDateBR } from "@/lib/dateUtils";
 import type { Tables } from "@/integrations/supabase/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -465,7 +466,7 @@ export default function HealthDashboard() {
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                     <XAxis
                       dataKey="day"
-                      tickFormatter={(v: string) => new Date(v).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}
+                      tickFormatter={(v: string) => formatDateBR(v, "dd/MM")}
                       stroke="hsl(var(--muted-foreground))"
                       fontSize={12}
                     />
@@ -477,7 +478,7 @@ export default function HealthDashboard() {
                         borderRadius: 8,
                         fontSize: 12,
                       }}
-                      labelFormatter={(v) => new Date(String(v)).toLocaleDateString("pt-BR")}
+                      labelFormatter={(v) => formatDateBR(String(v))}
                     />
                     <Legend wrapperStyle={{ fontSize: 12 }} />
                     {["EMERGENCY", "CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"].map((sev) => (
