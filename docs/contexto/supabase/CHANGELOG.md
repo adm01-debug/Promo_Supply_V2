@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-27 05:12 UTC
+
+- **edge functions** alterado (16): `dependency-health`, `eventos-despachante`, `eventos-inbox`, `process-outbox`, `punchout-receive`, `receive-os-sync`, `run-audit`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `system-simulation`, `tarefas-api`, `tarefas-inbox`, `telemetry`, `webauthn-authenticate`
+
 ## 2026-12-26 22:49 UTC
 
 - **constraints** adicionado (4): `public.pedidos.pedidos_desconto_nao_negativo`, `public.pedidos.pedidos_taxa_conversao_positiva`, `public.pedidos.pedidos_valor_frete_nao_negativo`, `public.pedidos.pedidos_valor_total_nao_negativo`
