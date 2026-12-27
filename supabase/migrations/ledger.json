@@ -2342,6 +2342,10 @@
     {
       "arquivo": "20270110110000_fiscal_events_somente_servidor.sql",
       "sha256": "1ec27b44120d1e321e32bce8fe5ba06c3463c995248f0556631480aba5e67e6f"
+    },
+    {
+      "arquivo": "20270111100000_bloqueia_autoaprovacao.sql",
+      "sha256": "c0d01123c78cd5a184d82491e0d60e496c2ab6856fae8dc6c5b35aa1bbdcc62c"
     }
   ]
 }

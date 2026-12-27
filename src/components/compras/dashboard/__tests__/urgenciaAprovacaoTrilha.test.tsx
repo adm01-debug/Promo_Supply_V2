@@ -9,11 +9,13 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { UrgencyDetailsSheet } from '../UrgencyDetailsSheet';
+import { MENSAGEM_AUTOAPROVACAO } from '@/features/aprovacoes/decidirSolicitacao';
 
 const h = vi.hoisted(() => ({
   fluxosPendentes: [] as Array<Record<string, unknown>>,
   updates: [] as Array<{ tabela: string; payload: Record<string, unknown> }>,
   inserts: [] as Array<{ tabela: string; payload: Record<string, unknown> }>,
+  erroDaGravacao: null as null | { message: string; code: string },
   toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn(), info: vi.fn() },
 }));
 
@@ -50,7 +52,9 @@ vi.mock('@/integrations/supabase/client', () => {
     const resultado = () =>
       tabela === 'approval_workflows'
         ? { data: h.fluxosPendentes, error: null }
-        : { data: [{ id: SOLICITACAO.id }], error: null };
+        : h.erroDaGravacao
+          ? { data: null, error: h.erroDaGravacao }
+          : { data: [{ id: SOLICITACAO.id }], error: null };
     chain.update = (payload: Record<string, unknown>) => {
       h.updates.push({ tabela, payload });
       return chain;
@@ -89,6 +93,7 @@ describe('painel de urgencia: Aprovar/Rejeitar', () => {
     h.fluxosPendentes = [];
     h.updates.length = 0;
     h.inserts.length = 0;
+    h.erroDaGravacao = null;
     h.toast.success.mockClear();
     h.toast.error.mockClear();
     h.toast.warning.mockClear();
@@ -113,6 +118,19 @@ describe('painel de urgencia: Aprovar/Rejeitar', () => {
       tenant_id: 'tenant-1',
     });
     expect((trilha?.payload.detalhes as { valor_estimado?: number }).valor_estimado).toBe(18500);
+  });
+
+  it('quem criou a solicitacao ve o motivo da recusa e nada entra na trilha', async () => {
+    h.erroDaGravacao = {
+      message: 'autoaprovacao: quem criou a solicitação não pode aprová-la nem rejeitá-la',
+      code: '42501',
+    };
+    renderSheet();
+    fireEvent.click(await screen.findByRole('button', { name: /aprovar/i }));
+
+    await waitFor(() => expect(h.toast.error).toHaveBeenCalledWith(MENSAGEM_AUTOAPROVACAO));
+    expect(h.inserts).toHaveLength(0);
+    expect(h.toast.success).not.toHaveBeenCalled();
   });
 
   it('com fluxo de aprovacao pendente, nao aprova por fora do workflow', async () => {
