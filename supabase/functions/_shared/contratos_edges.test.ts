@@ -115,6 +115,10 @@ const VALIDOS: Record<string, { payload: Record<string, unknown>; obrigatorios: 
     payload: { cotacao_id: UUID },
     obrigatorios: ["cotacao_id"],
   },
+  "cotacao-foto": {
+    payload: { pedido_id: UUID },
+    obrigatorios: ["pedido_id"],
+  },
   "run-audit": {
     payload: { scan: "security_definer" },
     obrigatorios: [],

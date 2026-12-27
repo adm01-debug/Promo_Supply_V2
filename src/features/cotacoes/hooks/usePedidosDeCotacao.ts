@@ -51,6 +51,16 @@ const tabelaAusente = (code: string | undefined) => code === '42P01' || code ===
 /** O banco responde "codigo: frase para a pessoa"; a tela mostra só a frase. */
 export const fraseDoBanco = (mensagem: string) => mensagem.replace(/^[a-z_]+: /, '');
 
+/** Endereço da foto no Gifts, válido por 2 minutos: pede na hora do clique e não guarda. */
+export async function enderecoDaFoto(pedidoId: string): Promise<string> {
+  const { data, error } = await supabase.functions.invoke<{ url: string }>('cotacao-foto', { body: { pedido_id: pedidoId } });
+  if (error || !data?.url) {
+    const corpo = await (error as { context?: Response } | null)?.context?.json?.().catch(() => null);
+    throw new Error(corpo?.error ?? 'Não foi possível abrir a foto. Tente de novo.');
+  }
+  return data.url;
+}
+
 export function usePedidosDeCotacao() {
   const { user } = useAuth();
   const queryClient = useQueryClient();

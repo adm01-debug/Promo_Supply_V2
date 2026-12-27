@@ -59,6 +59,11 @@ create policy "Compras le os pedidos de cotacao" on public.pedidos_de_cotacao
 revoke all on public.pedidos_de_cotacao from public, anon, authenticated, service_role;
 grant select on public.pedidos_de_cotacao to authenticated, service_role;
 
+-- Para onde vai a resposta. Nasce desligado: liga quando a senha e o receptor do Gifts estiverem no ar.
+insert into public.evento_destinos (nome, url, tipos, segredo_env, ativo)
+values ('gifts', 'https://doufsxqlfjyuvxuezpln.supabase.co/functions/v1/eventos-inbox', array['cotacao.respondida'], 'PROMO_EVENTOS_GIFTS', false)
+on conflict (nome) do nothing;
+
 -- A regra da tarefa usa o quadro, a coluna e o time da "R-16 Cotar e comprar".
 insert into public.regras_tarefa (
   nome, sistema, evento, tipo, time_id, quadro_id, coluna_id, responsavel, chave_negocio,
