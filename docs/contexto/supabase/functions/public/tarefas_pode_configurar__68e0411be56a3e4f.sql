@@ -5,19 +5,16 @@ CREATE OR REPLACE FUNCTION public.tarefas_pode_configurar(p_time_id text)
  SET search_path TO ''
 AS $function$
 declare
-  v_eu uuid := public.acesso_meu_colaborador_id();
+  v_eu uuid := public.tarefas_meu_colaborador_id();
   v_papeis text[];
 begin
   if v_eu is null or p_time_id is null then
-    return false;
+    return false;                                   -- sem login, inativo, vencido ou sem time
   end if;
-
-  -- Gancho do promo-acessos: papel de configuracao do sistema de tarefas.
-  if public.acesso_pode('tarefa_regra', 'configurar', null, p_time_id, 'tarefa', 'T') then
-    return true;
+  if public.acesso_tem_papel('*', 'tarefa') or public.acesso_tem_papel('admin', 'tarefa') then
+    return true;                                    -- administrador do modulo
   end if;
-
-  -- Fallback: coordenador do time (chefia alguem lotado nele).
+  -- Coordenador do time: chefia ao menos uma pessoa lotada nesse departamento.
   if exists (
        select 1
          from public.acesso_usuario u

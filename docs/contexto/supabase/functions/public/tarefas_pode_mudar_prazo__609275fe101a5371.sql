@@ -5,7 +5,7 @@ CREATE OR REPLACE FUNCTION public.tarefas_pode_mudar_prazo(p_responsavel_id uuid
  SET search_path TO ''
 AS $function$
 declare
-  v_eu uuid := public.tarefas_meu_colaborador_id();
+  v_eu uuid := public.tarefas_meu_colaborador_id();   -- pessoa: e o que chefe_id guarda
 begin
   if v_eu is null then
     return false;

@@ -14,7 +14,13 @@ begin
     raise exception 'acesso_sem_colaborador_sistema_ou_perfil' using errcode = '22023';
   end if;
   if p_tipo = 'acesso.provisionar' then
-    insert into public.acesso_usuario (colaborador_id, email) values (v_id, '') on conflict (colaborador_id) do nothing;
+    -- `colaborador_id` e a pessoa (DP) e `auth_user_id`/`user_id` sao a conta desta
+    -- aplicacao (E027). O papel e da pessoa, entao `acesso_papeis.colaborador_id`
+    -- segue com o id do DP. A linha nasce pelo evento do DP (que traz e-mail e
+    -- situacao); aqui so garantir que ela exista sem apagar o que ja veio.
+    insert into public.acesso_usuario (colaborador_id, dp_colaborador_id, email)
+    values (v_id, v_id, '') on conflict (colaborador_id) do
+      update set dp_colaborador_id = coalesce(public.acesso_usuario.dp_colaborador_id, excluded.dp_colaborador_id);
     insert into public.acesso_papeis (colaborador_id, sistema, papel, ativo, desde, valido_ate, origem_evento_id)
     values (v_id, v_sistema, v_papel, true,
             nullif(p_dados #>> '{vigencia,inicio}', '')::timestamptz,

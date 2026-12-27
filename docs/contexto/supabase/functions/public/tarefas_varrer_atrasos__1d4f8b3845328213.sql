@@ -12,7 +12,7 @@ declare
   v_chave text;
   v_dias  int;
   v_horas numeric;
-  v_id    uuid;
+  v_id    text;                        -- id do outbox ou 'sem_destino_ativo'
   v_n     int := 0;
   t       public.tarefas%rowtype;
 begin
@@ -68,7 +68,7 @@ begin
         jsonb_strip_nulls(jsonb_build_object('tarefa_dono_id', t.id, 'dp_colaborador_id', t.responsavel_id)),
         v_chave,
         1);
-      if v_id is not null then
+      if v_id is not null and v_id <> 'sem_destino_ativo' then
         v_n := v_n + 1;
       end if;
     exception when others then

@@ -40,6 +40,10 @@
 | 22 | `criado_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 23 | `atualizado_em` | `timestamp with time zone` | não | `now()` |  |  |
 | 24 | `prazo_dias_uteis` | `integer` | sim |  |  | Prazo em dias uteis ate o fim do expediente (18:00 America/Sao_Paulo). Preenchido pelo gatilho supply_tarefa_prazo_dias_uteis quando a regra nao tem sla_horas_uteis. R-17 usa 0 (mesmo dia util). |
+| 25 | `chave_regra` | `text` | sim |  |  |  |
+| 26 | `prazo_horas_corridas` | `numeric` | sim |  |  |  |
+| 27 | `para_cada` | `text` | sim |  |  |  |
+| 28 | `condicao_conclusao` | `jsonb` | não | `'[]'::jsonb` |  |  |
 
 
 ## Constraints
@@ -51,9 +55,12 @@
 | regras_tarefa_checklist_modelo_check | CHECK | `CHECK (jsonb_typeof(checklist_modelo) = 'array'::text)` |  |  | sim |
 | regras_tarefa_coluna_id_fkey | FOREIGN KEY | `FOREIGN KEY (coluna_id) REFERENCES tarefa_colunas(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | regras_tarefa_conclusao_check | CHECK | `CHECK (conclusao = ANY (ARRAY['manual'::text, 'por_evento'::text, 'no_dono'::text]))` |  |  | sim |
+| regras_tarefa_condicao_conclusao_valida | CHECK | `CHECK (tarefas_condicao_valida(condicao_conclusao)) NOT VALID` |  |  | não |
 | regras_tarefa_condicao_valida | CHECK | `CHECK (tarefas_condicao_valida(condicao)) NOT VALID` |  |  | não |
+| regras_tarefa_para_cada_check | CHECK | `CHECK (para_cada IS NULL OR length(btrim(para_cada)) > 0 AND chave_negocio IS NOT NULL)` |  |  | sim |
 | regras_tarefa_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | regras_tarefa_prazo_dias_uteis_check | CHECK | `CHECK (prazo_dias_uteis IS NULL OR prazo_dias_uteis >= 0)` |  |  | sim |
+| regras_tarefa_prazo_horas_corridas_check | CHECK | `CHECK (prazo_horas_corridas IS NULL OR prazo_horas_corridas > 0::numeric)` |  |  | sim |
 | regras_tarefa_prioridade_check | CHECK | `CHECK (prioridade = ANY (ARRAY['low'::text, 'medium'::text, 'high'::text, 'urgent'::text]))` |  |  | sim |
 | regras_tarefa_quadro_id_fkey | FOREIGN KEY | `FOREIGN KEY (quadro_id) REFERENCES tarefa_quadros(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | regras_tarefa_responsavel_valido | CHECK | `CHECK (tarefas_responsavel_valido(responsavel)) NOT VALID` |  |  | não |
@@ -72,6 +79,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| regras_tarefa_chave_idx | btree | quadro_id, chave_regra | sim | sim | `(chave_regra IS NOT NULL)` | `CREATE UNIQUE INDEX regras_tarefa_chave_idx ON public.regras_tarefa USING btree (quadro_id, chave_regra) WHERE (chave_regra IS NOT NULL)` |
 | regras_tarefa_coluna_id_idx | btree | coluna_id | não | sim |  | `CREATE INDEX regras_tarefa_coluna_id_idx ON public.regras_tarefa USING btree (coluna_id)` |
 | regras_tarefa_conclusao_idx | btree | evento_conclusao | não | sim | `ativa` | `CREATE INDEX regras_tarefa_conclusao_idx ON public.regras_tarefa USING btree (evento_conclusao) WHERE ativa` |
 | regras_tarefa_evento_idx | btree | evento | não | sim | `ativa` | `CREATE INDEX regras_tarefa_evento_idx ON public.regras_tarefa USING btree (evento) WHERE ativa` |

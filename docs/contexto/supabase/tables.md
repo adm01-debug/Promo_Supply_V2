@@ -5,10 +5,10 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | tabela | tipo | RLS | policies | colunas | realtime | comentário |
 |---|---|---|---|---|---|---|
 | [public.account_lockouts](tables/public/account_lockouts.md) | table | sim | 2 | 8 | não |  |
-| [public.acesso_auditoria](tables/public/acesso_auditoria.md) | table | sim | 0 | 11 | não | E027: trilha append-only de permissao e identidade. ator_user_id vem de auth.uid(), nunca do corpo da chamada. |
+| [public.acesso_auditoria](tables/public/acesso_auditoria.md) | table | sim | 1 | 11 | não | E027: trilha append-only de permissao e identidade. ator_user_id vem de auth.uid(), nunca do corpo da chamada. |
 | [public.acesso_delegacao](tables/public/acesso_delegacao.md) | table | sim | 1 | 8 | não | E027: A empresta papeis para B entre inicio e fim (ferias, afastamento). papeis vazio = todos os papeis de A. revogada_em fecha antes do fim da janela. |
 | [public.acesso_papeis](tables/public/acesso_papeis.md) | table | sim | 1 | 9 | não |  |
-| [public.acesso_usuario](tables/public/acesso_usuario.md) | table | sim | 1 | 12 | não |  |
+| [public.acesso_usuario](tables/public/acesso_usuario.md) | table | sim | 1 | 14 | não |  |
 | [public.active_sessions](tables/public/active_sessions.md) | table | sim | 7 | 10 | não |  |
 | [public.alert_subscriptions](tables/public/alert_subscriptions.md) | table | sim | 1 | 13 | não |  |
 | [public.allowed_countries](tables/public/allowed_countries.md) | table | sim | 2 | 6 | não |  |
@@ -57,7 +57,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.estoque](tables/public/estoque.md) | table | sim | 4 | 12 | não |  |
 | [public.estoque_movimentacoes](tables/public/estoque_movimentacoes.md) | table | sim | 2 | 11 | não |  |
 | [public.evento_destinos](tables/public/evento_destinos.md) | table | sim | 0 | 8 | não | Destinos do barramento promo-tarefas (nome, url, segredo_env). RLS sem policy de proposito: so service_role (edge eventos-despachante) le e escreve; a tela do admin ve pela RPC admin_fila_eventos_saude. |
-| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 8 | não | Eventos recebidos de outros sistemas, por evento_id, para o consumo ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-inbox) escreve. |
+| [public.evento_inbox](tables/public/evento_inbox.md) | table | sim | 0 | 9 | não | Eventos recebidos de outros sistemas, por evento_id, para o consumo ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-inbox) escreve. |
 | [public.evento_inbox_erros](tables/public/evento_inbox_erros.md) | table | sim | 0 | 7 | não |  |
 | [public.evento_publicacao_falha](tables/public/evento_publicacao_falha.md) | table | sim | 0 | 11 | não | Evento publicado que nao achou destino ativo (motivo sem_destino) ou falhou ao ser enfileirado. RLS sem policy de proposito: so service_role; a contagem aparece na coluna sem_destino de evento_fila_saude e no painel Fila de eventos. |
 | [public.exchange_rates](tables/public/exchange_rates.md) | table | sim | 3 | 7 | não |  |
@@ -106,7 +106,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.query_telemetry](tables/public/query_telemetry.md) | table | sim | 2 | 13 | não |  |
 | [public.rate_limit_logs](tables/public/rate_limit_logs.md) | table | sim | 1 | 10 | não |  |
 | [public.receiving_checklists](tables/public/receiving_checklists.md) | table | sim | 3 | 19 | não |  |
-| [public.regras_tarefa](tables/public/regras_tarefa.md) | table | sim | 1 | 24 | não |  |
+| [public.regras_tarefa](tables/public/regras_tarefa.md) | table | sim | 1 | 28 | não |  |
 | [public.repurchase_suggestions](tables/public/repurchase_suggestions.md) | table | sim | 2 | 15 | não |  |
 | [public.role_permissions](tables/public/role_permissions.md) | table | sim | 2 | 5 | não |  |
 | [public.saved_filters](tables/public/saved_filters.md) | table | sim | 4 | 8 | não | Filtros salvos por usuários para diferentes entidades |
@@ -145,6 +145,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.tarefa_config](tables/public/tarefa_config.md) | table | sim | 1 | 4 | não |  |
 | [public.tarefa_eventos](tables/public/tarefa_eventos.md) | table | sim | 1 | 7 | não |  |
 | [public.tarefa_feriados](tables/public/tarefa_feriados.md) | table | sim | 1 | 9 | não |  |
+| [public.tarefa_ferias](tables/public/tarefa_ferias.md) | table | sim | 0 | 7 | não |  |
 | [public.tarefa_inbox](tables/public/tarefa_inbox.md) | table | sim | 0 | 7 | não |  |
 | [public.tarefa_modelos_aviso](tables/public/tarefa_modelos_aviso.md) | table | sim | 1 | 9 | não |  |
 | [public.tarefa_motivos_cancelamento](tables/public/tarefa_motivos_cancelamento.md) | table | sim | 1 | 6 | não |  |

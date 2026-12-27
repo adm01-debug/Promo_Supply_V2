@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.acesso_meu_colaborador_id()
 AS $function$
   select u.colaborador_id
     from public.acesso_usuario u
-   where (u.auth_user_id = auth.uid() or u.colaborador_id = auth.uid())
+   where (u.user_id = auth.uid() or u.auth_user_id = auth.uid())
      and u.ativo
      and (u.valido_ate is null or u.valido_ate > now())
 $function$

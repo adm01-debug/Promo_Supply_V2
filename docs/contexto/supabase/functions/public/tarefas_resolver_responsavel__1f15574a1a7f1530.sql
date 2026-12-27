@@ -38,7 +38,8 @@ begin
     v_base := coalesce(case when p_resp ? 'campo'
                             then nullif(public.tarefas_valor(p_dados, p_resp->>'campo') #>> '{}', '')::uuid end,
                        p_base);
-    select u.chefe_id into v_id from public.acesso_usuario u where u.colaborador_id = v_base;
+    select u.chefe_id into v_id from public.acesso_usuario u
+     where coalesce(u.dp_colaborador_id, u.colaborador_id) = v_base;
     if v_id is null or not public.tarefas_disponivel(v_id) then
       return jsonb_build_object('colaborador_id', null, 'origem', 'fila', 'motivo', 'sem_chefe');
     end if;

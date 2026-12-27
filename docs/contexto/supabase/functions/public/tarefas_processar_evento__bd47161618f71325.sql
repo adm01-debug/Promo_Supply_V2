@@ -13,6 +13,8 @@ declare
   v_criadas uuid[] := '{}';
   v_concluidas uuid[] := '{}';
   v_retidas jsonb := '[]'::jsonb;
+  v_avisos jsonb := '[]'::jsonb;
+  v_item jsonb;                                        -- dados desta tarefa (com `item`, na regra para_cada)
   v_coluna uuid;
   v_retida uuid;
   v_hint text;
@@ -39,7 +41,21 @@ begin
   values (p_evento_id, p_tipo, p_origem, coalesce(p_dados, '{}'::jsonb))
   on conflict (evento_id) do nothing;
   if not found then
-    return jsonb_build_object('repetido', true, 'criadas', '[]'::jsonb, 'concluidas', '[]'::jsonb);
+    -- 0.23.0: o que ninguém tratou da primeira vez pode ser processado de novo.
+    update public.tarefa_inbox set resultado = null
+     where evento_id = p_evento_id and processado_em is null and resultado->>'sem_tratador' = 'true';
+    if not found then
+      return jsonb_build_object('repetido', true, 'criadas', '[]'::jsonb, 'concluidas', '[]'::jsonb);
+    end if;
+  end if;
+
+  -- 0.23.0: tipo que nada aqui usa fica guardado COM motivo e sem processado_em
+  -- (tarefa_inbox_sem_tratador). Antes saía carimbado como processado, sem criar nada.
+  if not public.tarefas_trata_tipo(p_tipo) then
+    v_resultado := jsonb_build_object('repetido', false, 'criadas', '[]'::jsonb, 'concluidas', '[]'::jsonb,
+                                      'sem_tratador', true);
+    update public.tarefa_inbox set resultado = v_resultado where evento_id = p_evento_id;
+    return v_resultado;
   end if;
 
   -- Espelho do calendário do DP V3 (DD-89): o mesmo caminho assinado do inbox,
@@ -144,14 +160,16 @@ begin
 
   -- Quem é quem (A-08..A-10), pelo mesmo caminho assinado e com a mesma trava 1:
   -- cargo, chefe e situação do DP; papéis do promo-acessos; dono da carteira do Singu.
-  if p_tipo in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.desligado') then
+  if p_tipo in ('colaborador.criado', 'colaborador.atualizado', 'colaborador.cargo.alterado', 'colaborador.desligado') then
     v_aplicado := public.tarefas_aplicar_colaborador(p_tipo, p_dados);
+  elsif p_tipo like 'ferias.%' then
+    v_aplicado := public.tarefas_aplicar_ferias(p_tipo, p_dados);
   elsif p_tipo in ('acesso.provisionar', 'acesso.revogar') then
     v_aplicado := public.tarefas_aplicar_acesso(p_tipo, p_evento_id, p_dados);
   elsif p_tipo = 'singu.carteira.transferida' then
     v_aplicado := public.tarefas_aplicar_carteira(p_evento_id, p_dados);
   end if;
-  if p_tipo like 'colaborador.%' or p_tipo like 'acesso.%' then
+  if p_tipo like 'colaborador.%' or p_tipo like 'acesso.%' or p_tipo like 'ferias.%' then
     v_vagas_fechadas := public.tarefas_fechar_papeis_preenchidos(p_tipo);
   end if;
 
@@ -193,82 +211,83 @@ begin
 
   -- Criar
   for r in select * from public.regras_tarefa where ativa and evento = p_tipo order by criado_em, id loop
-    continue when not public.tarefas_avaliar_condicao(r.condicao, p_dados);
-    v_chave := r.id::text || ':' || coalesce(nullif(public.tarefas_preencher_modelo(r.chave_negocio, p_dados), ''), p_evento_id::text);
-    -- Mesmo fato já virou tarefa: nem resolve o responsável (o rodízio não anda à toa).
-    continue when exists (select 1 from public.tarefas t where t.chave_idempotencia = v_chave);
-    -- A-08..A-10: fixo, campo, papel, chefe imediato, rodízio, carteira ou fila
-    -- (e a distribuição do quadro, quando a regra manda para a fila).
-    v_quem := public.tarefas_resolver_responsavel(r.responsavel, p_dados, r.time_id, r.quadro_id);
-    v_resp := nullif(v_quem->>'colaborador_id', '')::uuid;
-    -- Prazo: data pronta no evento vence; senão, SLA da regra em horas úteis
-    -- (RB-005 · DD-89, §0.1). Antes desta linha a tarefa nascia sem prazo e sem SLA.
-    v_prazo := case
-                 when r.prazo_campo is not null
-                   then nullif(public.tarefas_valor(p_dados, r.prazo_campo) #>> '{}', '')::timestamptz
-                 when r.sla_horas_uteis is not null
-                   then public.tarefas_prazo_horas_uteis(now(), r.sla_horas_uteis)
-                 else null
-               end;
-
-    -- Trava 2: mesma chave de negócio por regra = mesma tarefa.
-    -- A-05: coluna cheia não perde o fato nem trava o remetente: a tarefa nasce
-    -- fora da coluna (coluna_id nulo, coluna_retida_id = a pedida) e entra em `retidas`.
-    v_coluna := r.coluna_id;
-    v_retida := null;
-    loop
-      begin
-        insert into public.tarefas (
-          sistema, tipo, titulo, descricao, responsavel_id, responsavel_origem, time_id, quadro_id, coluna_id, coluna_retida_id,
-          status, prioridade, prazo, sla_horas_uteis, origem_evento, origem_evento_id,
-          ref_tipo, ref_id, pedido_id, item_id, os_id, compra_id,
-          regra_id, conclusao, evento_conclusao, campos_travados, chave_idempotencia
-        ) values (
-          r.sistema, r.tipo,
-          public.tarefas_preencher_modelo(r.titulo_modelo, p_dados),
-          public.tarefas_preencher_modelo(r.descricao_modelo, p_dados),
-          v_resp, v_quem->>'origem', r.time_id, r.quadro_id, v_coluna, v_retida,
-          coalesce((select c.status from public.tarefa_colunas c where c.id = r.coluna_id), 'todo'),
-          r.prioridade, v_prazo, r.sla_horas_uteis, p_tipo, p_evento_id,
-          p_dados->>'ref_tipo',
-          nullif(p_dados->>'ref_id', '')::uuid, nullif(p_dados->>'pedido_id', '')::uuid,
-          nullif(p_dados->>'item_id', '')::uuid, nullif(p_dados->>'os_id', '')::uuid,
-          nullif(p_dados->>'compra_id', '')::uuid,
-          r.id, r.conclusao, r.evento_conclusao, r.campos_travados, v_chave
-        )
-        on conflict (chave_idempotencia) where chave_idempotencia is not null do nothing
-        returning id into v_id;
-        exit;
-      exception when sqlstate 'P0001' then
-        get stacked diagnostics v_hint = pg_exception_hint;
-        if v_hint is distinct from 'coluna_cheia' or v_coluna is null then
-          raise;
-        end if;
-        v_retida := v_coluna;
-        v_coluna := null;
-      end;
-    end loop;
-    if v_id is not null and v_retida is not null then
-      v_retidas := v_retidas || jsonb_build_object('tarefa_id', v_id, 'coluna_id', v_retida, 'motivo', 'coluna_cheia');
+    -- 0.23.0: uma tarefa por elemento da lista (para_cada). Lista que não veio não pode
+    -- passar calada: ex.: pedido.formalizado v1, que não traz itens.
+    if r.para_cada is not null and coalesce(jsonb_typeof(public.tarefas_valor(p_dados, r.para_cada)), '') <> 'array' then
+      v_avisos := v_avisos || jsonb_build_object('regra_id', r.id, 'motivo', 'lista_ausente', 'campo', r.para_cada);
     end if;
+    for v_item in select d from public.tarefas_dados_por_item(r.para_cada, p_dados) as d loop
+      continue when not public.tarefas_avaliar_condicao(r.condicao, v_item);
+      v_chave := r.id::text || ':' || coalesce(nullif(public.tarefas_preencher_modelo(r.chave_negocio, v_item), ''), p_evento_id::text);
+      -- Mesmo fato já virou tarefa: nem resolve o responsável (o rodízio não anda à toa).
+      continue when exists (select 1 from public.tarefas t where t.chave_idempotencia = v_chave);
+      -- A-08..A-10: fixo, campo, papel, chefe imediato, rodízio, carteira ou fila
+      -- (e a distribuição do quadro, quando a regra manda para a fila).
+      v_quem := public.tarefas_resolver_responsavel(r.responsavel, v_item, r.time_id, r.quadro_id);
+      v_resp := nullif(v_quem->>'colaborador_id', '')::uuid;
+      -- Prazo: data pronta no evento vence; senão, o prazo da regra (RB-005 · DD-89, §0.1).
+      v_prazo := public.tarefas_prazo_da_regra(r, v_item);
 
-    if v_id is not null then
-      insert into public.tarefa_checklist (tarefa_id, item, obrigatorio, posicao)
-      select v_id, i->>'item', coalesce((i->>'obrigatorio')::boolean, false), (ord - 1)::int
-        from jsonb_array_elements(r.checklist_modelo) with ordinality as t(i, ord);
-      v_criadas := v_criadas || v_id;
-      -- Papel vago (A-08): a tarefa fica na fila e o coordenador recebe (uma) "definir responsável".
-      if v_quem ? 'papel_vago' then
-        v_vagas := v_vagas || jsonb_build_object('tarefa_id', v_id, 'papel', v_quem->>'papel_vago',
-          'vaga_tarefa_id', public.tarefas_abrir_papel_vago(v_quem->>'papel_vago', v_quem->>'escopo',
-                                                            v_quem->>'sistema_papel', r.sistema, r.time_id, p_evento_id));
+      -- Trava 2: mesma chave de negócio por regra = mesma tarefa.
+      -- A-05: coluna cheia não perde o fato nem trava o remetente: a tarefa nasce
+      -- fora da coluna (coluna_id nulo, coluna_retida_id = a pedida) e entra em `retidas`.
+      v_coluna := r.coluna_id;
+      v_retida := null;
+      loop
+        begin
+          insert into public.tarefas (
+            sistema, tipo, titulo, descricao, responsavel_id, responsavel_origem, time_id, quadro_id, coluna_id, coluna_retida_id,
+            status, prioridade, prazo, sla_horas_uteis, origem_evento, origem_evento_id,
+            ref_tipo, ref_id, pedido_id, item_id, os_id, compra_id,
+            regra_id, conclusao, evento_conclusao, campos_travados, chave_idempotencia
+          ) values (
+            r.sistema, r.tipo,
+            public.tarefas_preencher_modelo(r.titulo_modelo, v_item),
+            public.tarefas_preencher_modelo(r.descricao_modelo, v_item),
+            v_resp, v_quem->>'origem', r.time_id, r.quadro_id, v_coluna, v_retida,
+            coalesce((select c.status from public.tarefa_colunas c where c.id = r.coluna_id), 'todo'),
+            r.prioridade, v_prazo, r.sla_horas_uteis, p_tipo, p_evento_id,
+            v_item->>'ref_tipo',
+            nullif(v_item->>'ref_id', '')::uuid, nullif(v_item->>'pedido_id', '')::uuid,
+            nullif(v_item->>'item_id', '')::uuid, nullif(v_item->>'os_id', '')::uuid,
+            nullif(v_item->>'compra_id', '')::uuid,
+            r.id, r.conclusao, r.evento_conclusao, r.campos_travados, v_chave
+          )
+          on conflict (chave_idempotencia) where chave_idempotencia is not null do nothing
+          returning id into v_id;
+          exit;
+        exception when sqlstate 'P0001' then
+          get stacked diagnostics v_hint = pg_exception_hint;
+          if v_hint is distinct from 'coluna_cheia' or v_coluna is null then
+            raise;
+          end if;
+          v_retida := v_coluna;
+          v_coluna := null;
+        end;
+      end loop;
+      if v_id is not null and v_retida is not null then
+        v_retidas := v_retidas || jsonb_build_object('tarefa_id', v_id, 'coluna_id', v_retida, 'motivo', 'coluna_cheia');
       end if;
-    end if;
+
+      if v_id is not null then
+        insert into public.tarefa_checklist (tarefa_id, item, obrigatorio, posicao)
+        select v_id, i->>'item', coalesce((i->>'obrigatorio')::boolean, false), (ord - 1)::int
+          from jsonb_array_elements(r.checklist_modelo) with ordinality as t(i, ord);
+        v_criadas := v_criadas || v_id;
+        -- Papel vago (A-08): a tarefa fica na fila e o coordenador recebe (uma) "definir responsável".
+        if v_quem ? 'papel_vago' then
+          v_vagas := v_vagas || jsonb_build_object('tarefa_id', v_id, 'papel', v_quem->>'papel_vago',
+            'vaga_tarefa_id', public.tarefas_abrir_papel_vago(v_quem->>'papel_vago', v_quem->>'escopo',
+                                                              v_quem->>'sistema_papel', r.sistema, r.time_id, p_evento_id));
+        end if;
+      end if;
+    end loop;
   end loop;
 
   -- Concluir (trava 3: tarefa já concluída ignora o evento repetido do mesmo fato).
   perform set_config('promo_tarefas.via_evento', 'sim', true);
   for r in select * from public.regras_tarefa where ativa and evento_conclusao = p_tipo loop
+    continue when not public.tarefas_avaliar_condicao(r.condicao_conclusao, p_dados);   -- 0.23.0
     v_chave := nullif(public.tarefas_preencher_modelo(r.chave_negocio, p_dados), '');
     continue when v_chave is null;
     v_chave := r.id::text || ':' || v_chave;
@@ -320,6 +339,9 @@ begin
                                     'concluidas', to_jsonb(v_concluidas));
   if jsonb_array_length(v_retidas) > 0 then
     v_resultado := v_resultado || jsonb_build_object('retidas', v_retidas);
+  end if;
+  if jsonb_array_length(v_avisos) > 0 then
+    v_resultado := v_resultado || jsonb_build_object('avisos', v_avisos);
   end if;
   if v_aplicado is not null then
     v_resultado := v_resultado || jsonb_build_object('aplicado', v_aplicado);

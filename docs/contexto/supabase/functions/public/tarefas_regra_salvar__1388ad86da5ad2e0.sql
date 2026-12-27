@@ -15,6 +15,11 @@ declare
   v_evento_concl text := nullif(btrim(coalesce(p_regra->>'evento_conclusao', '')), '');
   v_chave text := nullif(btrim(coalesce(p_regra->>'chave_negocio', '')), '');
   v_sla numeric := nullif(p_regra->>'sla_horas_uteis', '')::numeric;
+  -- 0.23.0. A tela antiga não manda estes quatro: ausente = fica como está.
+  v_dias integer := nullif(p_regra->>'prazo_dias_uteis', '')::integer;
+  v_corridas numeric := nullif(p_regra->>'prazo_horas_corridas', '')::numeric;
+  v_para_cada text := nullif(btrim(coalesce(p_regra->>'para_cada', '')), '');
+  v_cond_concl jsonb := coalesce(p_regra->'condicao_conclusao', '[]'::jsonb);
 begin
   if v_time is null then
     return jsonb_build_object('ok', false, 'error', 'time_obrigatorio');
@@ -57,14 +62,18 @@ begin
        not in ('low', 'medium', 'high', 'urgent') then
     return jsonb_build_object('ok', false, 'error', 'prioridade_invalida');
   end if;
-  if v_sla is not null and v_sla <= 0 then
+  if v_sla <= 0 or v_dias < 0 or v_corridas <= 0 then
     return jsonb_build_object('ok', false, 'error', 'sla_invalido');
+  end if;
+  if not public.tarefas_condicao_valida(v_cond_concl) then
+    return jsonb_build_object('ok', false, 'error', 'condicao_invalida');
   end if;
   -- Os dois checks de coerência da tabela, antecipados com nome de erro legível.
   if v_concl = 'por_evento' and v_evento_concl is null then
     return jsonb_build_object('ok', false, 'error', 'evento_conclusao_obrigatorio');
   end if;
-  if v_evento_concl is not null and v_chave is null then
+  if v_chave is null and (v_evento_concl is not null or v_para_cada is not null
+       or (not p_regra ? 'para_cada' and exists (select 1 from public.regras_tarefa r where r.id = v_id and r.para_cada is not null))) then
     return jsonb_build_object('ok', false, 'error', 'chave_negocio_obrigatoria');
   end if;
 
@@ -72,7 +81,8 @@ begin
     insert into public.regras_tarefa (
       sistema, nome, evento, condicao, tipo, titulo_modelo, descricao_modelo, time_id,
       quadro_id, coluna_id, responsavel, sla_horas_uteis, prazo_campo, checklist_modelo,
-      chave_negocio, conclusao, evento_conclusao, prioridade, campos_travados, ativa)
+      chave_negocio, conclusao, evento_conclusao, prioridade, campos_travados, ativa, chave_regra,
+      prazo_dias_uteis, prazo_horas_corridas, para_cada, condicao_conclusao)
     values (
       btrim(p_regra->>'sistema'), btrim(p_regra->>'nome'), btrim(p_regra->>'evento'),
       v_cond, btrim(p_regra->>'tipo'), btrim(p_regra->>'titulo_modelo'),
@@ -82,7 +92,9 @@ begin
       v_chave, v_concl, v_evento_concl,
       coalesce(nullif(p_regra->>'prioridade', ''), 'medium'),
       coalesce((select array(select jsonb_array_elements_text(p_regra->'campos_travados'))), '{}'),
-      coalesce((p_regra->>'ativa')::boolean, true))
+      coalesce((p_regra->>'ativa')::boolean, true),
+      nullif(btrim(coalesce(p_regra->>'chave_regra', '')), ''),
+      v_dias, v_corridas, v_para_cada, v_cond_concl)
     returning id into v_id;
   else
     update public.regras_tarefa set
@@ -107,6 +119,10 @@ begin
       campos_travados =
         coalesce((select array(select jsonb_array_elements_text(p_regra->'campos_travados'))), '{}'),
       ativa = coalesce((p_regra->>'ativa')::boolean, true),
+      prazo_dias_uteis = case when p_regra ? 'prazo_dias_uteis' then v_dias else prazo_dias_uteis end,
+      prazo_horas_corridas = case when p_regra ? 'prazo_horas_corridas' then v_corridas else prazo_horas_corridas end,
+      para_cada = case when p_regra ? 'para_cada' then v_para_cada else para_cada end,
+      condicao_conclusao = case when p_regra ? 'condicao_conclusao' then v_cond_concl else condicao_conclusao end,
       atualizado_em = now()
     where id = v_id;
   end if;

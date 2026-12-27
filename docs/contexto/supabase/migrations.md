@@ -587,3 +587,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270108090000 | [promo_acessos_gancho_permissao](migrations/20270108090000_promo_acessos_gancho_permissao.sql) | 45 |
 | 20270109090000 | [pausa_rotinas_de_expurgo](migrations/20270109090000_pausa_rotinas_de_expurgo.sql) | 2 |
 | 20270109120000 | [pedidos_valores_nao_negativos](migrations/20270109120000_pedidos_valores_nao_negativos.sql) | 2 |
+| 20270110100000 | [promo_kit_tarefas_0231](migrations/20270110100000_promo_kit_tarefas_0231.sql) | 604 |

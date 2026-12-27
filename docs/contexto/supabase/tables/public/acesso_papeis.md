@@ -41,6 +41,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | acesso_papeis_colaborador_id_sistema_papel_key | btree | colaborador_id, sistema, papel | sim | sim |  | `CREATE UNIQUE INDEX acesso_papeis_colaborador_id_sistema_papel_key ON public.acesso_papeis USING btree (colaborador_id, sistema, papel)` |
+| acesso_papeis_colaborador_idx | btree | colaborador_id | não | sim | `ativo` | `CREATE INDEX acesso_papeis_colaborador_idx ON public.acesso_papeis USING btree (colaborador_id) WHERE ativo` |
 | acesso_papeis_papel_idx | btree | papel | não | sim | `ativo` | `CREATE INDEX acesso_papeis_papel_idx ON public.acesso_papeis USING btree (papel) WHERE ativo` |
 | acesso_papeis_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX acesso_papeis_pkey ON public.acesso_papeis USING btree (id)` |
 
@@ -54,7 +55,7 @@
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(colaborador_id = tarefas_meu_colaborador_id())` |
+| USING | `(colaborador_id = acesso_meu_colaborador_id())` |
 | WITH CHECK |  |
 
 

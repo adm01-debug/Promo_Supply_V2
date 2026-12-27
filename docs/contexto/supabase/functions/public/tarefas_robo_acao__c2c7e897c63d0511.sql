@@ -13,7 +13,7 @@ declare
   v_dest uuid;
   v_chave text := 'robo:' || p_exec.id || ':' || p_ordem;
   v_sis text;
-  v_id uuid;
+  v_id text;                          -- eventos_publicar devolve TEXT (id ou 'sem_destino_ativo')
   v_base jsonb;
 begin
   select * into t from public.tarefas where id = p_exec.tarefa_id for update;
@@ -64,8 +64,9 @@ begin
         'sistema_dono', t.sistema, 'titulo', t.titulo, 'modelo_id', m.id, 'modelo_nome', m.nome, 'canal', m.canal,
         'texto', public.tarefas_preencher_modelo(m.texto, v_base), 'robo_id', p_robo.id, 'robo_nome', p_robo.nome)),
       jsonb_build_object('tarefa_dono_id', t.id, 'dp_colaborador_id', v_dest), v_chave, 1);
-    return jsonb_strip_nulls(jsonb_build_object('status', case when v_id is null then 'sem_destino' end,
-                                                'outbox_id', v_id, 'para', v_dest, 'canal', m.canal));
+    return jsonb_strip_nulls(jsonb_build_object('status', public.tarefas_status_publicacao(v_id),
+                                                'outbox_id', case when v_id = 'sem_destino_ativo' then null else v_id end,
+                                                'para', v_dest, 'canal', m.canal));
 
   elsif a->>'acao' = 'atribuir' then
     -- Trava K2: o vendedor da carteira só muda pelo Singu (singu.carteira.transferida).
@@ -132,8 +133,9 @@ begin
         'prioridade', nullif(a->>'prioridade', ''), 'prazo_horas_uteis', a->'prazo_horas_uteis',
         'robo_id', p_robo.id)),
       jsonb_strip_nulls(jsonb_build_object('tarefa_mae_id', t.id, 'pedido_id', t.pedido_id)), v_chave, 1);
-    return jsonb_strip_nulls(jsonb_build_object('status', case when v_id is null then 'sem_destino' end,
-                                                'outbox_id', v_id, 'sistema_destino', v_sis));
+    return jsonb_strip_nulls(jsonb_build_object('status', public.tarefas_status_publicacao(v_id),
+                                                'outbox_id', case when v_id = 'sem_destino_ativo' then null else v_id end,
+                                                'sistema_destino', v_sis));
   end if;
   raise exception 'ação de robô desconhecida: %', a->>'acao' using errcode = '22023', hint = 'robo_acao_desconhecida';
 end;

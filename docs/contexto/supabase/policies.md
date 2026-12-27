@@ -7,9 +7,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 |---|---|---|---|---|---|---|
 | public.account_lockouts | Admins can manage lockouts | ALL | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.account_lockouts | Users can check own lockout status | SELECT | PERMISSIVE | authenticated | `((email = ( SELECT auth.email() AS email)) OR has_role(( SELECT auth.uid() AS uid), 'admin'::app_role))` |  |
+| public.acesso_auditoria | acesso_auditoria_sem_app | SELECT | PERMISSIVE | authenticated | `false` |  |
 | public.acesso_delegacao | acesso_delegacao_ler_minhas | SELECT | PERMISSIVE | authenticated | `((para_colaborador = acesso_meu_colaborador_id()) OR (de_colaborador = acesso_meu_colaborador_id()))` |  |
-| public.acesso_papeis | acesso_papeis_ler_proprio | SELECT | PERMISSIVE | authenticated | `(colaborador_id = tarefas_meu_colaborador_id())` |  |
-| public.acesso_usuario | acesso_usuario_ler_proprio | SELECT | PERMISSIVE | authenticated | `(auth_user_id = auth.uid())` |  |
+| public.acesso_papeis | acesso_papeis_ler_proprio | SELECT | PERMISSIVE | authenticated | `(colaborador_id = acesso_meu_colaborador_id())` |  |
+| public.acesso_usuario | acesso_usuario_ler_proprio | SELECT | PERMISSIVE | authenticated | `((user_id = auth.uid()) OR (auth_user_id = auth.uid()))` |  |
 | public.active_sessions | Admins can delete any session | DELETE | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.active_sessions | Admins can view all sessions | SELECT | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.active_sessions | Users can create their own sessions | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |

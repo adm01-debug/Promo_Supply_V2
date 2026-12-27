@@ -425,15 +425,15 @@
       },
       {
         "created_at": 1785935910356,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/dependency-health/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/dependency-health/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1798346257741,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 161
+        "version": 162
       },
       {
         "created_at": 1795210713630,
@@ -473,27 +473,27 @@
       },
       {
         "created_at": 1797330000090,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-despachante/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-despachante/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1798346265729,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 49
+        "version": 50
       },
       {
         "created_at": 1796985734540,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798346268184,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 76
+        "version": 77
       },
       {
         "created_at": 1785935927495,
@@ -593,15 +593,15 @@
       },
       {
         "created_at": 1785935883056,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-outbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/process-outbox/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "process-outbox",
         "slug": "process-outbox",
         "status": "ACTIVE",
-        "updated_at": 1798346284811,
+        "updated_at": 1798375326061,
         "verify_jwt": true,
-        "version": 70
+        "version": 71
       },
       {
         "created_at": 1795183975258,
@@ -629,15 +629,15 @@
       },
       {
         "created_at": 1785935851193,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-receive/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/punchout-receive/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1798346290891,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 151
+        "version": 152
       },
       {
         "created_at": 1785935848102,
@@ -653,39 +653,39 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1798346295005,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 131
+        "version": 132
       },
       {
         "created_at": 1785935914012,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/run-audit/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "run-audit",
         "slug": "run-audit",
         "status": "ACTIVE",
-        "updated_at": 1798346297345,
+        "updated_at": 1798375326061,
         "verify_jwt": true,
-        "version": 76
+        "version": 77
       },
       {
         "created_at": 1785935900512,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/scim-v2/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/scim-v2/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1798346299706,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 154
+        "version": 155
       },
       {
         "created_at": 1796961668003,
@@ -713,39 +713,39 @@
       },
       {
         "created_at": 1797010584152,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-cadastros-singu/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1798346305718,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 96
+        "version": 97
       },
       {
         "created_at": 1797026436469,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-produtos-gifts/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1798346308091,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 79
+        "version": 80
       },
       {
         "created_at": 1794580657952,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-api/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/spot-api/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1798346310392,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 155
+        "version": 156
       },
       {
         "created_at": 1785935930982,
@@ -761,63 +761,63 @@
       },
       {
         "created_at": 1785935919139,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/system-simulation/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1798346314620,
+        "updated_at": 1798375326061,
         "verify_jwt": true,
-        "version": 89
+        "version": 90
       },
       {
         "created_at": 1797902623804,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-api/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/tarefas-api/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-api",
         "slug": "tarefas-api",
         "status": "ACTIVE",
-        "updated_at": 1798346317568,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 20
+        "version": 21
       },
       {
         "created_at": 1797902627793,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-inbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/tarefas-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-inbox",
         "slug": "tarefas-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798346320252,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 21
+        "version": 22
       },
       {
         "created_at": 1785935906684,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/telemetry/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/telemetry/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "telemetry",
         "slug": "telemetry",
         "status": "ACTIVE",
-        "updated_at": 1798346322716,
+        "updated_at": 1798375326061,
         "verify_jwt": true,
-        "version": 90
+        "version": 91
       },
       {
         "created_at": 1785935896372,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-authenticate/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/webauthn-authenticate/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1798346325144,
+        "updated_at": 1798375326061,
         "verify_jwt": false,
-        "version": 146
+        "version": 147
       },
       {
         "created_at": 1785935893295,
@@ -1649,6 +1649,32 @@
         "schema": "public",
         "table": "acesso_usuario",
         "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "acesso_usuario",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dp_colaborador_id",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "acesso_usuario",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -9157,6 +9183,19 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "evento_inbox",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "evento_id",
         "nullable": false,
         "position": 1,
@@ -9240,6 +9279,71 @@
         "position": 7,
         "schema": "public",
         "table": "evento_inbox_erros",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mais_antigo",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mais_recente",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "evento_inbox_sem_tratador",
         "type": "timestamp with time zone"
       },
       {
@@ -18162,6 +18266,58 @@
       },
       {
         "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "chave_regra",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "prazo_horas_corridas",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "para_cada",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'[]'::jsonb",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "condicao_conclusao",
+        "nullable": false,
+        "position": 28,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
         "identity": null,
@@ -24107,6 +24263,97 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "dp_ferias_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "colaborador_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "inicio",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "fim",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "situacao",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ocorrido_em",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "atualizado_em",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "evento_id",
         "nullable": false,
         "position": 1,
@@ -24191,6 +24438,71 @@
         "schema": "public",
         "table": "tarefa_inbox",
         "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "tarefa_inbox_sem_tratador",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "tarefa_inbox_sem_tratador",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "tarefa_inbox_sem_tratador",
+        "type": "bigint"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mais_antigo",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "tarefa_inbox_sem_tratador",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "mais_recente",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "tarefa_inbox_sem_tratador",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -37803,6 +38115,23 @@
       },
       {
         "columns": [
+          "condicao_conclusao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tarefas_condicao_valida(condicao_conclusao)) NOT VALID",
+        "name": "regras_tarefa_condicao_conclusao_valida",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "CHECK",
+        "validated": false
+      },
+      {
+        "columns": [
           "condicao"
         ],
         "deferrable": false,
@@ -37817,6 +38146,24 @@
         "table": "regras_tarefa",
         "type": "CHECK",
         "validated": false
+      },
+      {
+        "columns": [
+          "para_cada",
+          "chave_negocio"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (para_cada IS NULL OR length(btrim(para_cada)) > 0 AND chave_negocio IS NOT NULL)",
+        "name": "regras_tarefa_para_cada_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "CHECK",
+        "validated": true
       },
       {
         "columns": [
@@ -37842,6 +38189,23 @@
         "deferrable": false,
         "definition": "CHECK (prazo_dias_uteis IS NULL OR prazo_dias_uteis >= 0)",
         "name": "regras_tarefa_prazo_dias_uteis_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "regras_tarefa",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "prazo_horas_corridas"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (prazo_horas_corridas IS NULL OR prazo_horas_corridas > 0::numeric)",
+        "name": "regras_tarefa_prazo_horas_corridas_check",
         "on_delete": null,
         "on_update": null,
         "ref_columns": [],
@@ -40782,6 +41146,58 @@
         "schema": "public",
         "table": "tarefa_feriados",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "fim",
+          "inicio"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (fim >= inicio)",
+        "name": "tarefa_ferias_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "dp_ferias_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (dp_ferias_id)",
+        "name": "tarefa_ferias_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "situacao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (situacao = ANY (ARRAY['marcada'::text, 'encerrada'::text, 'cancelada'::text]))",
+        "name": "tarefa_ferias_situacao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "tarefa_ferias",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -44056,7 +44472,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "590e3e3d01b90957",
+        "definition_sha": "e5469612f378ef4c",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -44074,20 +44490,53 @@
       {
         "args": "",
         "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "27ac8e043b8b1ddf",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "acesso_colegas_do_time",
+        "owner": "postgres",
+        "returns": "TABLE(colaborador_id uuid, email text, cargo_id text, departamento_id text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
           "code": [
             {
               "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
               "hits": 8
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 8
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.acesso_auditar",
             "public.acesso_meus_papeis",
             "public.acesso_pode",
-            "public.tarefas_pode",
-            "public.tarefas_pode_configurar"
+            "public.tarefas_meu_colaborador_id"
           ],
           "triggers": [],
           "views": []
@@ -44097,7 +44546,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "2ae8cfd8f1ebfef7",
+        "definition_sha": "864454f3f95f8d4a",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -44113,15 +44562,56 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.acesso_colegas_do_time"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "90e14157115a2190",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "acesso_meu_time_id",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_sistema text",
         "callers": {
           "code": [
             {
               "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.acesso_tem_papel"
@@ -44169,7 +44659,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "6e84728f808a4413",
+        "definition_sha": "9471662e7f379d29",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -44195,13 +44685,16 @@
             {
               "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
               "hits": 9
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
-            "public.tarefas_pode",
-            "public.tarefas_pode_configurar"
+            "public.tarefas_pode"
           ],
           "triggers": [],
           "views": []
@@ -44211,7 +44704,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "60ea048814b90f03",
+        "definition_sha": "d286579c67a47912",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -44233,12 +44726,18 @@
             {
               "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
-            "public.acesso_pode"
+            "public.acesso_pode",
+            "public.tarefas_pode_configurar",
+            "public.tarefas_pode_ver_quadro"
           ],
           "triggers": [],
           "views": []
@@ -47656,9 +48155,13 @@
             {
               "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [
@@ -47705,14 +48208,19 @@
             {
               "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.evento_inbox_ao_receber",
             "public.eventos_receber",
-            "public.eventos_reprocessar_entrada"
+            "public.eventos_reprocessar_entrada",
+            "public.eventos_reprocessar_sem_tratador"
           ],
           "triggers": [],
           "views": []
@@ -47722,7 +48230,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "5e787986b04d0be4",
+        "definition_sha": "5d47d7b583369e87",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -47975,9 +48483,13 @@
             {
               "file": "supabase/migrations/20261231190000_coleta_aceita_retorno_text_do_publicar.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 11
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 13,
           "cron": [],
           "db": [
             "public.autorizar_coleta_pedido",
@@ -48043,9 +48555,13 @@
             {
               "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -48165,7 +48681,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "13faa87213404b52",
+        "definition_sha": "d32c2f9b1d4ee1d0",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -48175,6 +48691,41 @@
         "name": "eventos_reprocessar_entrada",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_desde timestamp with time zone, p_limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "312f76a5a126cb83",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "eventos_reprocessar_sem_tratador",
+        "owner": "postgres",
+        "returns": "integer",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -48203,9 +48754,13 @@
             {
               "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -48277,9 +48832,13 @@
             {
               "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -51551,9 +52110,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -51564,7 +52127,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "bfac2f9821230d70",
+        "definition_sha": "a62e62e4a8b2cf81",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -52283,7 +52846,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "7e2d13745d1da617",
+        "definition_sha": "0309564baa50dc9e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -54666,9 +55229,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -54734,9 +55301,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_somar_dias_uteis",
@@ -54772,9 +55343,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -54891,9 +55466,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -54906,7 +55485,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "68b7d01540aed4de",
+        "definition_sha": "998ccfbfdade998b",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -54932,9 +55511,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -54973,9 +55556,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -54988,7 +55575,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "a2c3c0535c4fdf6f",
+        "definition_sha": "0fe29fc622be9af4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -54996,6 +55583,43 @@
         "language": "plpgsql",
         "leakproof": false,
         "name": "tarefas_aplicar_colaborador",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.tarefas_processar_evento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "b00e97547f26ab34",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_aplicar_ferias",
         "owner": "postgres",
         "returns": "jsonb",
         "schema": "public",
@@ -55014,9 +55638,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -55056,9 +55684,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_avaliar_condicao"
@@ -55097,9 +55729,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_avaliar_folha"
@@ -55134,9 +55770,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_regra_salvar",
@@ -55176,9 +55816,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -55217,9 +55861,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_antes_de_gravar"
@@ -55260,9 +55908,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -55305,9 +55957,13 @@
             {
               "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 8
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
@@ -55379,15 +56035,56 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_para_cada text, p_dados jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.tarefas_processar_evento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "af6ae45c9fe2c628",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_dados_por_item",
+        "owner": "postgres",
+        "returns": "SETOF jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "p_data date, p_feriados date[]",
         "callers": {
           "code": [
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_ajustar_para_janela",
@@ -55427,9 +56124,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -55466,9 +56167,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_ocupantes",
@@ -55482,7 +56187,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "6c3e84abfda380ac",
+        "definition_sha": "ea91669a7121a52e",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -55512,9 +56217,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_horas_uteis_entre",
@@ -55556,9 +56265,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento"
@@ -55593,11 +56306,17 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
-          "db": [],
+          "db": [
+            "public.tarefas_prazo_da_regra"
+          ],
           "triggers": [],
           "views": []
         },
@@ -55632,9 +56351,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_publicar_ponte",
@@ -55674,14 +56397,20 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 24
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_cronometro",
             "public.tarefas_modelo_aviso_aprovar",
+            "public.tarefas_pode",
             "public.tarefas_pode_aprovar_aviso",
+            "public.tarefas_pode_configurar",
             "public.tarefas_pode_configurar_algum",
             "public.tarefas_pode_mudar_prazo",
             "public.tarefas_pode_ver_quadro",
@@ -55695,7 +56424,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "4802f8a12d6fae05",
+        "definition_sha": "d2c527b2cbf3127e",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -55826,9 +56555,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_fechar_papeis_preenchidos",
@@ -55842,7 +56575,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "2f1381b9a8691eb3",
+        "definition_sha": "81bcc8cef6d2d5f3",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -55864,9 +56597,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_publicar_ponte",
@@ -55914,9 +56651,13 @@
             {
               "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.tarefas_pode_na_tarefa",
@@ -55930,7 +56671,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "44dc90c531ff9523",
+        "definition_sha": "9de82fd04406225b",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -55956,9 +56697,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_modelo_aviso_aprovar"
@@ -56001,9 +56746,13 @@
             {
               "file": "supabase/migrations/20270108090000_promo_acessos_gancho_permissao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_regra_remover",
@@ -56019,7 +56768,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "2347678ab8209b9c",
+        "definition_sha": "ef1e510cf74446c4",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56045,9 +56794,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_modelo_aviso_ligar",
@@ -56087,9 +56840,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_antes_de_gravar"
@@ -56102,7 +56859,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "137d7935998af01a",
+        "definition_sha": "41a807b08774da3d",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56128,9 +56885,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 11
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_cronometro",
@@ -56170,9 +56931,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56209,9 +56974,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 4
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -56222,7 +56991,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "b45efa711320b1a6",
+        "definition_sha": "cb377be23e99961f",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56232,6 +57001,43 @@
         "name": "tarefas_pode_ver_quadro",
         "owner": "postgres",
         "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_regra regras_tarefa, p_dados jsonb, p_agora timestamp with time zone",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.tarefas_processar_evento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c1f517872c431ca3",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_prazo_da_regra",
+        "owner": "postgres",
+        "returns": "timestamp with time zone",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -56252,13 +57058,18 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
             "public.tarefas_condicao_data",
+            "public.tarefas_prazo_da_regra",
             "public.tarefas_processar_evento",
             "public.tarefas_robo_acao",
             "public.tarefas_robo_executar"
@@ -56293,9 +57104,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 11
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 11
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -56351,9 +57166,13 @@
             {
               "file": "supabase/migrations/20261231180000_promo_eventos_02001.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.evento_inbox_processar",
@@ -56367,7 +57186,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "96971a42f0fb8192",
+        "definition_sha": "f02acb39c80cb7f8",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56397,13 +57216,18 @@
             {
               "file": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.supply_tarefa_prazo_dias_uteis",
-            "public.tarefas_ajustar_para_janela"
+            "public.tarefas_ajustar_para_janela",
+            "public.tarefas_prazo_da_regra"
           ],
           "triggers": [],
           "views": []
@@ -56439,9 +57263,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_registrar_evento"
@@ -56454,7 +57282,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "489ec48832946ca2",
+        "definition_sha": "21da7597fe8c27db",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56463,7 +57291,7 @@
         "leakproof": false,
         "name": "tarefas_publicar_ponte",
         "owner": "postgres",
-        "returns": "uuid",
+        "returns": "text",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -56480,9 +57308,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -56565,7 +57397,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "06b868f159b3500d",
+        "definition_sha": "0370eccae94ede43",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56581,6 +57413,113 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_sistema text, p_chaves text[], p_ligar boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "9f16204b47345bad",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_regras_ligar",
+        "owner": "postgres",
+        "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_sistema text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "68e6470f7839d36f",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_regras_semear",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_sistema text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.tarefas_regras_semear"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "c9affe924425584b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "tarefas_regras_semente",
+        "owner": "postgres",
+        "returns": "SETOF jsonb",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "p_resp jsonb, p_dados jsonb, p_time_id text, p_quadro_id uuid, p_base uuid",
         "callers": {
           "code": [
@@ -56591,9 +57530,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 7
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_abrir_papel_vago",
@@ -56609,7 +57552,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "de84fab978c0f5b9",
+        "definition_sha": "e7fedde301beb464",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56631,9 +57574,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -56674,9 +57621,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_robo_executar"
@@ -56689,7 +57640,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "f2ae9550add7574c",
+        "definition_sha": "a7fc08912222fdef",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56711,9 +57662,13 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 11
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 11
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_robo_salvar"
@@ -56752,9 +57707,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -56793,9 +57752,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -56836,9 +57799,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_processar_evento",
@@ -56878,9 +57845,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -56989,9 +57960,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -57030,9 +58005,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -57106,9 +58085,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [
             "176:promo-tarefas-robos"
           ],
@@ -57147,9 +58130,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.tarefas_resolver_responsavel"
@@ -57192,13 +58179,18 @@
             {
               "file": "supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.prazo_reclamacao",
-            "public.supply_tarefa_prazo_dias_uteis"
+            "public.supply_tarefa_prazo_dias_uteis",
+            "public.tarefas_prazo_da_regra"
           ],
           "triggers": [],
           "views": []
@@ -57254,6 +58246,43 @@
         "volatility": "immutable"
       },
       {
+        "args": "p_retorno text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.tarefas_robo_acao"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "018788024e4b51b8",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "tarefas_status_publicacao",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
         "args": "p_fim date, p_n integer, p_feriados date[]",
         "callers": {
           "code": [],
@@ -57282,6 +58311,43 @@
         "security_definer": false,
         "strict": false,
         "volatility": "immutable"
+      },
+      {
+        "args": "p_tipo text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.tarefas_processar_evento"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "08e96637ca196b61",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "tarefas_trata_tipo",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
       },
       {
         "args": "p_data date, p_feriados date[]",
@@ -57320,12 +58386,18 @@
             {
               "file": "supabase/migrations/20261221100000_promo_tarefas_modelo.sql",
               "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 8
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.tarefas_avaliar_folha",
+            "public.tarefas_dados_por_item",
+            "public.tarefas_prazo_da_regra",
             "public.tarefas_preencher_modelo",
             "public.tarefas_processar_evento",
             "public.tarefas_resolver_responsavel"
@@ -57368,9 +58440,13 @@
             {
               "file": "supabase/migrations/20261223120000_baseline_secdef_aceita_68_funcoes_do_kit_01931.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [
             "175:promo-tarefas-varrer-atrasos"
           ],
@@ -57383,7 +58459,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "9e9c22e3f7048fc2",
+        "definition_sha": "26cde0ee16560032",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -60499,6 +61575,12 @@
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "evento_inbox_sem_tratador"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "evento_publicacao_falha"
         },
         {
@@ -61531,7 +62613,19 @@
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
+          "table": "tarefa_ferias"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
           "table": "tarefa_inbox"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "tarefa_inbox_sem_tratador"
         },
         {
           "grantee": "authenticated",
@@ -62317,6 +63411,20 @@
       },
       {
         "columns": [
+          "colaborador_id"
+        ],
+        "definition": "CREATE INDEX acesso_papeis_colaborador_idx ON public.acesso_papeis USING btree (colaborador_id) WHERE ativo",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_papeis_colaborador_idx",
+        "predicate": "ativo",
+        "schema": "public",
+        "table": "acesso_papeis"
+      },
+      {
+        "columns": [
           "papel"
         ],
         "definition": "CREATE INDEX acesso_papeis_papel_idx ON public.acesso_papeis USING btree (papel) WHERE ativo",
@@ -62359,6 +63467,20 @@
       },
       {
         "columns": [
+          "auth_user_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX acesso_usuario_auth_user_id_uidx ON public.acesso_usuario USING btree (auth_user_id) WHERE (auth_user_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_usuario_auth_user_id_uidx",
+        "predicate": "(auth_user_id IS NOT NULL)",
+        "schema": "public",
+        "table": "acesso_usuario"
+      },
+      {
+        "columns": [
           "chefe_id"
         ],
         "definition": "CREATE INDEX acesso_usuario_chefe_idx ON public.acesso_usuario USING btree (chefe_id)",
@@ -62373,6 +63495,32 @@
       },
       {
         "columns": [
+          "colaborador_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX acesso_usuario_colaborador_uidx ON public.acesso_usuario USING btree (colaborador_id) WHERE (colaborador_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_usuario_colaborador_uidx",
+        "predicate": "(colaborador_id IS NOT NULL)",
+        "schema": "public",
+        "table": "acesso_usuario"
+      },
+      {
+        "columns": [],
+        "definition": "CREATE UNIQUE INDEX acesso_usuario_conta_uidx ON public.acesso_usuario USING btree (COALESCE(user_id, auth_user_id)) WHERE (COALESCE(user_id, auth_user_id) IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_usuario_conta_uidx",
+        "predicate": "(COALESCE(user_id, auth_user_id) IS NOT NULL)",
+        "schema": "public",
+        "table": "acesso_usuario"
+      },
+      {
+        "columns": [
           "departamento_id"
         ],
         "definition": "CREATE INDEX acesso_usuario_departamento_idx ON public.acesso_usuario USING btree (departamento_id)",
@@ -62382,6 +63530,34 @@
         "method": "btree",
         "name": "acesso_usuario_departamento_idx",
         "predicate": null,
+        "schema": "public",
+        "table": "acesso_usuario"
+      },
+      {
+        "columns": [
+          "dp_colaborador_id"
+        ],
+        "definition": "CREATE INDEX acesso_usuario_dp_idx ON public.acesso_usuario USING btree (dp_colaborador_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_usuario_dp_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "acesso_usuario"
+      },
+      {
+        "columns": [
+          "dp_colaborador_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX acesso_usuario_dp_uidx ON public.acesso_usuario USING btree (dp_colaborador_id) WHERE (dp_colaborador_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_usuario_dp_uidx",
+        "predicate": "(dp_colaborador_id IS NOT NULL)",
         "schema": "public",
         "table": "acesso_usuario"
       },
@@ -62410,6 +63586,34 @@
         "method": "btree",
         "name": "acesso_usuario_time_id_idx",
         "predicate": "(time_id IS NOT NULL)",
+        "schema": "public",
+        "table": "acesso_usuario"
+      },
+      {
+        "columns": [
+          "time_id"
+        ],
+        "definition": "CREATE INDEX acesso_usuario_time_idx ON public.acesso_usuario USING btree (time_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_usuario_time_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "acesso_usuario"
+      },
+      {
+        "columns": [
+          "user_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX acesso_usuario_user_id_uidx ON public.acesso_usuario USING btree (user_id) WHERE (user_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "acesso_usuario_user_id_uidx",
+        "predicate": "(user_id IS NOT NULL)",
         "schema": "public",
         "table": "acesso_usuario"
       },
@@ -64975,6 +66179,22 @@
         "predicate": null,
         "schema": "public",
         "table": "evento_destinos"
+      },
+      {
+        "columns": [
+          "motivo",
+          "tipo",
+          "recebido_em"
+        ],
+        "definition": "CREATE INDEX evento_inbox_motivo_idx ON public.evento_inbox USING btree (motivo, tipo, recebido_em) WHERE (motivo IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "evento_inbox_motivo_idx",
+        "predicate": "(motivo IS NOT NULL)",
+        "schema": "public",
+        "table": "evento_inbox"
       },
       {
         "columns": [
@@ -68088,6 +69308,21 @@
       },
       {
         "columns": [
+          "quadro_id",
+          "chave_regra"
+        ],
+        "definition": "CREATE UNIQUE INDEX regras_tarefa_chave_idx ON public.regras_tarefa USING btree (quadro_id, chave_regra) WHERE (chave_regra IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "regras_tarefa_chave_idx",
+        "predicate": "(chave_regra IS NOT NULL)",
+        "schema": "public",
+        "table": "regras_tarefa"
+      },
+      {
+        "columns": [
           "coluna_id"
         ],
         "definition": "CREATE INDEX regras_tarefa_coluna_id_idx ON public.regras_tarefa USING btree (coluna_id)",
@@ -70146,6 +71381,36 @@
       },
       {
         "columns": [
+          "colaborador_id",
+          "inicio",
+          "fim"
+        ],
+        "definition": "CREATE INDEX tarefa_ferias_colaborador_idx ON public.tarefa_ferias USING btree (colaborador_id, inicio, fim) WHERE (situacao = 'marcada'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_ferias_colaborador_idx",
+        "predicate": "(situacao = 'marcada'::text)",
+        "schema": "public",
+        "table": "tarefa_ferias"
+      },
+      {
+        "columns": [
+          "dp_ferias_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX tarefa_ferias_pkey ON public.tarefa_ferias USING btree (dp_ferias_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "tarefa_ferias_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "tarefa_ferias"
+      },
+      {
+        "columns": [
           "evento_id"
         ],
         "definition": "CREATE UNIQUE INDEX tarefa_inbox_pkey ON public.tarefa_inbox USING btree (evento_id)",
@@ -71860,38 +73125,8 @@
       {
         "code": "view_security_definer",
         "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.evento_fila_motivos",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.evento_fila_saude",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.evento_rota_entrada",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
-        "object": "public.evento_rota_saude",
-        "severity": "ALTA"
-      },
-      {
-        "code": "view_security_definer",
-        "detail": "View em public sem security_invoker: executa como owner e ignora RLS das tabelas base.",
         "object": "public.vw_chaves_sem_dono",
         "severity": "ALTA"
-      },
-      {
-        "code": "rls_no_policies",
-        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
-        "object": "public.acesso_auditoria",
-        "severity": "MÉDIA"
       },
       {
         "code": "rls_no_policies",
@@ -71975,6 +73210,12 @@
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.tarefa_carteira",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.tarefa_ferias",
         "severity": "MÉDIA"
       },
       {
@@ -75407,6 +76648,12 @@
         "statements": 2,
         "statements_sha": "b54d5d8fd6b99d57",
         "version": "20270109120000"
+      },
+      {
+        "name": "promo_kit_tarefas_0231",
+        "statements": 604,
+        "statements_sha": "e40a4e42b218c034",
+        "version": "20270110100000"
       }
     ],
     "policies": [
@@ -75436,6 +76683,18 @@
       },
       {
         "cmd": "SELECT",
+        "name": "acesso_auditoria_sem_app",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "acesso_auditoria",
+        "using": "false",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
         "name": "acesso_delegacao_ler_minhas",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -75455,7 +76714,7 @@
         ],
         "schema": "public",
         "table": "acesso_papeis",
-        "using": "(colaborador_id = tarefas_meu_colaborador_id())",
+        "using": "(colaborador_id = acesso_meu_colaborador_id())",
         "with_check": null
       },
       {
@@ -75467,7 +76726,7 @@
         ],
         "schema": "public",
         "table": "acesso_usuario",
-        "using": "(auth_user_id = auth.uid())",
+        "using": "((user_id = auth.uid()) OR (auth_user_id = auth.uid()))",
         "with_check": null
       },
       {
@@ -83220,6 +84479,21 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "tarefa_ferias",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "tarefa_inbox",
         "owner": "postgres",
         "parent": null,
@@ -86938,19 +88212,22 @@
     "views": [
       {
         "comment": null,
-        "definition": " SELECT 'sem_destino'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(f.criado_em) AS mais_antiga\n   FROM evento_publicacao_falha f\n  WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL\n  GROUP BY 'sem_destino'::text\nUNION ALL\n SELECT 'entrega_morta'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'morto'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'entrega_com_erro'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'erro'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'inbox_com_erro'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(x.primeiro_em) AS mais_antiga\n   FROM evento_inbox_erros x\n  WHERE x.resolvido_em IS NULL;",
+        "definition": " SELECT 'sem_destino'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(f.criado_em) AS mais_antiga\n   FROM evento_publicacao_falha f\n  WHERE f.motivo = 'sem_destino'::text AND f.republicado_em IS NULL\n  GROUP BY 'sem_destino'::text\nUNION ALL\n SELECT 'entrega_morta'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'morto'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'entrega_com_erro'::text AS motivo,\n    e.destino,\n    count(*) AS quantidade,\n    min(e.proxima_tentativa_em) AS mais_antiga\n   FROM outbox_entregas e\n  WHERE e.status = 'erro'::text\n  GROUP BY e.destino\nUNION ALL\n SELECT 'inbox_com_erro'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(x.primeiro_em) AS mais_antiga\n   FROM evento_inbox_erros x\n  WHERE x.resolvido_em IS NULL\n HAVING count(*) > 0\nUNION ALL\n SELECT 'sem_tratador'::text AS motivo,\n    NULL::text AS destino,\n    count(*) AS quantidade,\n    min(i.recebido_em) AS mais_antiga\n   FROM evento_inbox i\n  WHERE i.processado_em IS NULL AND i.motivo = 'sem_tratador'::text\n HAVING count(*) > 0;",
         "depends_on": [
+          "public.evento_inbox",
           "public.evento_inbox_erros",
           "public.evento_publicacao_falha",
           "public.outbox_entregas"
         ],
         "kind": "view",
         "name": "evento_fila_motivos",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": null,
@@ -86963,11 +88240,30 @@
         ],
         "kind": "view",
         "name": "evento_fila_saude",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
+      },
+      {
+        "comment": null,
+        "definition": " SELECT tipo,\n    origem,\n    count(*) AS quantidade,\n    min(recebido_em) AS mais_antigo,\n    max(recebido_em) AS mais_recente\n   FROM evento_inbox i\n  WHERE processado_em IS NULL AND (motivo = 'sem_tratador'::text OR (EXISTS ( SELECT 1\n           FROM evento_inbox_erros x\n          WHERE x.evento_id = i.evento_id AND x.resolvido_em IS NULL AND x.erro ~~ 'tipo_nao_tratado%'::text)))\n  GROUP BY tipo, origem;",
+        "depends_on": [
+          "public.evento_inbox",
+          "public.evento_inbox_erros"
+        ],
+        "kind": "view",
+        "name": "evento_inbox_sem_tratador",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
       },
       {
         "comment": null,
@@ -86977,11 +88273,13 @@
         ],
         "kind": "view",
         "name": "evento_rota_entrada",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": null,
@@ -86993,11 +88291,13 @@
         ],
         "kind": "view",
         "name": "evento_rota_saude",
-        "options": null,
+        "options": [
+          "security_invoker=true"
+        ],
         "owner": "postgres",
         "populated": null,
         "schema": "public",
-        "security_invoker": false
+        "security_invoker": true
       },
       {
         "comment": null,
@@ -87042,6 +88342,23 @@
         ],
         "kind": "view",
         "name": "supplier_compliance_summary",
+        "options": [
+          "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
+        "comment": null,
+        "definition": " SELECT tipo,\n    origem,\n    count(*) AS quantidade,\n    min(recebido_em) AS mais_antigo,\n    max(recebido_em) AS mais_recente\n   FROM tarefa_inbox i\n  WHERE processado_em IS NULL AND (resultado ->> 'sem_tratador'::text) = 'true'::text AND NOT (EXISTS ( SELECT 1\n           FROM evento_inbox e\n          WHERE e.evento_id = i.evento_id AND e.processado_em IS NOT NULL))\n  GROUP BY tipo, origem;",
+        "depends_on": [
+          "public.evento_inbox",
+          "public.tarefa_inbox"
+        ],
+        "kind": "view",
+        "name": "tarefa_inbox_sem_tratador",
         "options": [
           "security_invoker=true"
         ],

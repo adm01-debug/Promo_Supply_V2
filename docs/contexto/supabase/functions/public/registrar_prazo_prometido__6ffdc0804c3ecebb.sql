@@ -60,6 +60,9 @@ BEGIN
       USING ERRCODE = 'P0002';
   END IF;
 
+  -- Este aviso tem quem trate: carimba, para nao aparecer como "ninguem trata".
+  UPDATE public.evento_inbox SET processado_em = now(), motivo = NULL WHERE evento_id = p_evento_id;
+
   v_resumo := jsonb_build_object(
     'entrega_prometida_ate', v_entrega,
     'despacho_limite_sugerido', v_despacho,

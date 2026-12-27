@@ -15,13 +15,21 @@ Uso e tamanho em `stats.md`.
 | public.acesso_delegacao | acesso_delegacao_para_idx | btree | para_colaborador, inicio, fim | não | sim | `(revogada_em IS NULL)` |
 | public.acesso_delegacao | acesso_delegacao_pkey | btree | id | sim | sim |  |
 | public.acesso_papeis | acesso_papeis_colaborador_id_sistema_papel_key | btree | colaborador_id, sistema, papel | sim | sim |  |
+| public.acesso_papeis | acesso_papeis_colaborador_idx | btree | colaborador_id | não | sim | `ativo` |
 | public.acesso_papeis | acesso_papeis_papel_idx | btree | papel | não | sim | `ativo` |
 | public.acesso_papeis | acesso_papeis_pkey | btree | id | sim | sim |  |
 | public.acesso_usuario | acesso_usuario_auth_user_id_key | btree | auth_user_id | sim | sim |  |
+| public.acesso_usuario | acesso_usuario_auth_user_id_uidx | btree | auth_user_id | sim | sim | `(auth_user_id IS NOT NULL)` |
 | public.acesso_usuario | acesso_usuario_chefe_idx | btree | chefe_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_colaborador_uidx | btree | colaborador_id | sim | sim | `(colaborador_id IS NOT NULL)` |
+| public.acesso_usuario | acesso_usuario_conta_uidx | btree |  | sim | sim | `(COALESCE(user_id, auth_user_id) IS NOT NULL)` |
 | public.acesso_usuario | acesso_usuario_departamento_idx | btree | departamento_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_dp_idx | btree | dp_colaborador_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_dp_uidx | btree | dp_colaborador_id | sim | sim | `(dp_colaborador_id IS NOT NULL)` |
 | public.acesso_usuario | acesso_usuario_pkey | btree | colaborador_id | sim | sim |  |
 | public.acesso_usuario | acesso_usuario_time_id_idx | btree | time_id | não | sim | `(time_id IS NOT NULL)` |
+| public.acesso_usuario | acesso_usuario_time_idx | btree | time_id | não | sim |  |
+| public.acesso_usuario | acesso_usuario_user_id_uidx | btree | user_id | sim | sim | `(user_id IS NOT NULL)` |
 | public.active_sessions | active_sessions_pkey | btree | id | sim | sim |  |
 | public.active_sessions | active_sessions_session_token_key | btree | session_token | sim | sim |  |
 | public.active_sessions | idx_active_sessions_tenant | btree | tenant_id | não | sim |  |
@@ -203,6 +211,7 @@ Uso e tamanho em `stats.md`.
 | public.estoque_movimentacoes | idx_movimentacoes_estoque | btree | estoque_id | não | sim |  |
 | public.estoque_movimentacoes | idx_movimentacoes_org | btree | organization_id | não | sim |  |
 | public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
+| public.evento_inbox | evento_inbox_motivo_idx | btree | motivo, tipo, recebido_em | não | sim | `(motivo IS NOT NULL)` |
 | public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
 | public.evento_inbox_erros | evento_inbox_erros_abertos_idx | btree | ultimo_em | não | sim | `(resolvido_em IS NULL)` |
@@ -422,6 +431,7 @@ Uso e tamanho em `stats.md`.
 | public.receiving_checklists | idx_receiving_checklists_pedido_id | btree | pedido_id | não | sim |  |
 | public.receiving_checklists | idx_receiving_checklists_tenant_id | btree | tenant_id | não | sim |  |
 | public.receiving_checklists | receiving_checklists_pkey | btree | id | sim | sim |  |
+| public.regras_tarefa | regras_tarefa_chave_idx | btree | quadro_id, chave_regra | sim | sim | `(chave_regra IS NOT NULL)` |
 | public.regras_tarefa | regras_tarefa_coluna_id_idx | btree | coluna_id | não | sim |  |
 | public.regras_tarefa | regras_tarefa_conclusao_idx | btree | evento_conclusao | não | sim | `ativa` |
 | public.regras_tarefa | regras_tarefa_evento_idx | btree | evento | não | sim | `ativa` |
@@ -567,6 +577,8 @@ Uso e tamanho em `stats.md`.
 | public.tarefa_feriados | tarefa_feriados_dp_feriado_id_uk | btree | dp_feriado_id | sim | sim | `(dp_feriado_id IS NOT NULL)` |
 | public.tarefa_feriados | tarefa_feriados_pkey | btree | id | sim | sim |  |
 | public.tarefa_feriados | tarefa_feriados_sem_id_uk | btree | data | sim | sim | `(dp_feriado_id IS NULL)` |
+| public.tarefa_ferias | tarefa_ferias_colaborador_idx | btree | colaborador_id, inicio, fim | não | sim | `(situacao = 'marcada'::text)` |
+| public.tarefa_ferias | tarefa_ferias_pkey | btree | dp_ferias_id | sim | sim |  |
 | public.tarefa_inbox | tarefa_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.tarefa_modelos_aviso | tarefa_modelos_aviso_pkey | btree | id | sim | sim |  |
 | public.tarefa_motivos_cancelamento | tarefa_motivos_cancelamento_pkey | btree | id | sim | sim |  |

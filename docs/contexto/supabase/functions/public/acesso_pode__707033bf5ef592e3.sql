@@ -5,34 +5,28 @@ CREATE OR REPLACE FUNCTION public.acesso_pode(p_entidade text, p_acao text, p_al
  SET search_path TO ''
 AS $function$
 declare
-  v_sistema text := coalesce(nullif(btrim(coalesce(p_sistema, '')), ''),
-                             nullif(btrim(coalesce(p_entidade, '')), ''));
+  v_sistema text := coalesce(nullif(btrim(coalesce(p_sistema, '')), ''), nullif(btrim(coalesce(p_entidade, '')), ''));
   v_eu      uuid := public.acesso_meu_colaborador_id();
-  v_meu_dep text;
+  v_time    text;
 begin
-  if nullif(btrim(coalesce(p_entidade, '')), '') is null
-     or nullif(btrim(coalesce(p_acao, '')), '') is null then
+  if p_entidade is null or btrim(p_entidade) = '' or p_acao is null or btrim(p_acao) = '' then
     raise exception 'acesso_pode_sem_entidade_ou_acao' using errcode = '22023';
   end if;
   if public.acesso_tem_papel('*', v_sistema) or public.acesso_tem_papel('admin', v_sistema) then
     return true;
   end if;
   if v_eu is null then
-    return false;
+    return false;                                   -- sem conta valida: negado
   end if;
   if p_escopo = 'P' then
-    if p_alvo is null or p_alvo = v_eu then
-      return p_alvo = v_eu;
-    end if;
-    -- delegacao cobre o caso de quem assumiu a fila de outra pessoa (ferias)
-    return public.acesso_pode(p_entidade, p_acao, p_alvo, p_time, v_sistema, 'D');
+    return p_alvo is not null and p_alvo = v_eu;
   end if;
   if p_escopo = 'T' then
-    select u.departamento_id into v_meu_dep from public.acesso_usuario u where u.colaborador_id = v_eu;
-    return v_meu_dep is not null and (p_time is null or p_time = v_meu_dep);
+    select u.time_id into v_time from public.acesso_usuario u where u.colaborador_id = v_eu;
+    return v_time is not null and (p_time is null or p_time = v_time);
   end if;
   if p_escopo = 'D' then
-    return p_alvo is not null and exists (
+    return exists (
       select 1 from public.acesso_delegacao d
        where d.para_colaborador = v_eu
          and d.de_colaborador = p_alvo

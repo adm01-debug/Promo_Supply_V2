@@ -4,9 +4,9 @@ CREATE OR REPLACE FUNCTION public.acesso_minha_conta_id()
  STABLE SECURITY DEFINER
  SET search_path TO ''
 AS $function$
-  select u.auth_user_id
+  select u.user_id
     from public.acesso_usuario u
-   where (u.auth_user_id = auth.uid() or u.colaborador_id = auth.uid())
+   where (u.user_id = auth.uid() or u.auth_user_id = auth.uid())
      and u.ativo
      and (u.valido_ate is null or u.valido_ate > now())
 $function$

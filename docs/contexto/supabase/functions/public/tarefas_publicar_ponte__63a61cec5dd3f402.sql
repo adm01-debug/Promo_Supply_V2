@@ -1,5 +1,5 @@
 CREATE OR REPLACE FUNCTION public.tarefas_publicar_ponte(t tarefas, p_status_anterior text, p_prazo_anterior timestamp with time zone)
- RETURNS uuid
+ RETURNS text
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO ''
@@ -10,7 +10,7 @@ declare
   v_chave  text;
   v_prazo  timestamptz;
   v_atraso numeric;
-  v_id     uuid;
+  v_id     text;                       -- eventos_publicar devolve TEXT (id ou 'sem_destino_ativo')
 begin
   if p_status_anterior is null or t.status = p_status_anterior
      or not (t.status in ('done', 'cancelled') or p_status_anterior in ('done', 'cancelled')) then
