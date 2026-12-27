@@ -111,8 +111,8 @@ describe('acao em massa: o aviso conta o que mudou', () => {
 
   it('desfazer que volta so parte nao diz que desfez tudo', async () => {
     h.linhas = linhas('pendente', 'pendente');
-    h.gravadas = [{ id: 's1' }, { id: 's2' }];
-    await executar('em_cotacao');
+    h.decidir.mockResolvedValue(decidida);
+    await executar('rejeitada');
 
     h.gravadas = [{ id: 's1' }];
     await act(async () => { h.toast.success.mock.calls[0]?.[1].action.onClick(); });
