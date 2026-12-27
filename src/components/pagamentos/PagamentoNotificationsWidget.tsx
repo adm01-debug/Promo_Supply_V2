@@ -6,6 +6,7 @@ import { differenceInDays } from "date-fns/differenceInDays";
 import { format } from "date-fns/format";
 import type { Pagamento } from "@/hooks/usePagamentos";
 import { formatCurrency } from "@/lib/utils";
+import { parseLocalDate } from "@/lib/dateUtils";
 
 interface Props {
   pagamentos: Pagamento[];
@@ -22,11 +23,18 @@ interface Notificacao {
 export const PagamentoNotificationsWidget = ({ pagamentos }: Props) => {
   const notifications = useMemo(() => {
     const hoje = new Date();
-    const hojeStr = hoje.toISOString().split('T')[0];
+    // `data_vencimento` e coluna DATE: comparar a string com o que
+    // `toISOString()` devolve (dia em UTC) fazia a conta que vence hoje, de
+    // madrugada, cair no aviso de vencida. A comparacao e entre dias locais.
+    const paraDia = (valor: string | null | undefined) => parseLocalDate(valor) ?? hoje;
+    const mesmoDia = (a: Date, b: Date) =>
+      a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+    const inicioDoDia = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const vencido = (valor: string | null | undefined) => paraDia(valor).getTime() < inicioDoDia(hoje).getTime();
     const pendentes = pagamentos.filter(p => !['pago', 'cancelado'].includes(p.status));
     const result: Notificacao[] = [];
     // Vencidos
-    const vencidos = pendentes.filter(p => p.data_vencimento < hojeStr);
+    const vencidos = pendentes.filter(p => vencido(p.data_vencimento));
     if (vencidos.length > 0) {
       const valor = vencidos.reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
       result.push({
@@ -37,7 +45,7 @@ export const PagamentoNotificationsWidget = ({ pagamentos }: Props) => {
     }
 
     // Vencem hoje
-    const venceHoje = pendentes.filter(p => p.data_vencimento === hojeStr);
+    const venceHoje = pendentes.filter(p => mesmoDia(paraDia(p.data_vencimento), hoje));
     if (venceHoje.length > 0) {
       const valor = venceHoje.reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
       result.push({
@@ -50,8 +58,7 @@ export const PagamentoNotificationsWidget = ({ pagamentos }: Props) => {
     // Vencem amanhã
     const amanha = new Date(hoje);
     amanha.setDate(amanha.getDate() + 1);
-    const amanhaStr = amanha.toISOString().split('T')[0];
-    const venceAmanha = pendentes.filter(p => p.data_vencimento === amanhaStr);
+    const venceAmanha = pendentes.filter(p => mesmoDia(paraDia(p.data_vencimento), amanha));
     if (venceAmanha.length > 0) {
       const valor = venceAmanha.reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
       result.push({
@@ -63,7 +70,7 @@ export const PagamentoNotificationsWidget = ({ pagamentos }: Props) => {
 
     // Vencem em 3 dias
     const vence3d = pendentes.filter(p => {
-      const d = differenceInDays(new Date(p.data_vencimento), hoje);
+      const d = differenceInDays(paraDia(p.data_vencimento), hoje);
       return d > 1 && d <= 3;
     });
     if (vence3d.length > 0) {
