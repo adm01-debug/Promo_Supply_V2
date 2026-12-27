@@ -178,18 +178,6 @@ function safeSerialize(value: object): string {
 }
 
 /**
- * @deprecated M-02: use `getAuthUser` + `getTenantId` (que resolvem tenant a partir do usuário).
- * Mantido apenas para não quebrar callers legados durante a migração.
- * A partir desta versão, o header `x-tenant-id` é ignorado — sempre lança se
- * chamado sem contexto autenticado prévio.
- */
-export const validateTenant = (_req: Request, _resourceTenantId?: string): string => {
-  throw new Error(
-    "validateTenant() está descontinuado (M-02). Use getAuthUser(req) + getTenantId(client, user) para resolver o tenant via user_tenants."
-  );
-};
-
-/**
  * Resolve the authenticated user from the request's Authorization bearer token.
  * Returns `null` if missing/invalid (callers decide whether to 401).
  */
