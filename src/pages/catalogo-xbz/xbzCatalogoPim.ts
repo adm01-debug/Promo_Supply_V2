@@ -56,7 +56,6 @@ export interface XbzProdutoPim {
   preco: number | null;
   quantidade: number | null;
   vendaMinima: number;
-  multiplos: number;
   disponivel: string;
   imagem: string | null;
   /** false quando o PIM não traz `supplier_external_id`: o carrinho não aceita. */
@@ -94,11 +93,8 @@ const inteiroPositivo = (v: unknown, padrao: number): number => {
  * - **id = `supplier_external_id`**, que é o `IdProduto` da XBZ. Sem ele o
  *   carrinho da XBZ não aceita o item, então `podeComprar` fica false e a tela
  *   desabilita o botão — antes a tela apenas não fazia nada no clique.
- * - **`multiplos` sai de `min_quantity`**, o mesmo campo de `vendaMinima`,
- *   porque **o PIM não expõe múltiplo separado hoje**. Medido: `min_quantity` e
- *   `min_order_quantity` são iguais em 10.680 de 10.705. Isto é uma limitação
- *   declarada, não uma suposição: quando o PIM ganhar a coluna de múltiplo,
- *   troca-se aqui, num só lugar.
+ * - **não há múltiplo aqui**: o PIM não expõe a coluna. A regra de múltiplo
+ *   vale no carrinho, com o `vendaEmMultiplos` que a própria XBZ devolve.
  * - **`disponivel`** usa o texto de confiabilidade de estoque que o PIM já
  *   calcula para a XBZ (`xbz_stock_reliability_text`); sem ele, cai para
  *   "Indisponível"/"Disponível" conforme `is_stockout` e a quantidade.
@@ -124,8 +120,6 @@ export function mapearProdutoPim(row: XbzPimRow): XbzProdutoPim {
     preco: numero(row.cost_price),
     quantidade: estoque,
     vendaMinima: minimo,
-    // Mesmo campo do mínimo: o PIM não tem múltiplo separado (ver nota acima).
-    multiplos: inteiroPositivo(row.min_quantity, 1),
     disponivel,
     imagem: texto(row.image_url),
     podeComprar: idNumerico > 0,

@@ -1,0 +1,43 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+
+const adicionarItem = vi.fn(async () => ({}));
+vi.mock('@/hooks/useXbzIntegration', () => ({
+  useXbzIntegration: () => ({ loading: false, adicionarItem }),
+}));
+vi.mock('@/hooks/useCatalogoPim', () => ({
+  invokeBridgeSelect: vi.fn(async () => [{
+    supplier_external_id: '23059', supplier_reference: '09182-CRE', name: 'Caneta', min_quantity: 50,
+  }]),
+}));
+
+import { XbzCatalogoTab } from '../XbzCatalogoTab';
+
+describe('XbzCatalogoTab: quantidade', () => {
+  it('começa no mínimo, bloqueia abaixo dele com o motivo e envia a quantidade digitada', async () => {
+    const user = userEvent.setup();
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <XbzCatalogoTab canAddToCart showPrices />
+      </QueryClientProvider>,
+    );
+    await user.type(screen.getByLabelText('Buscar produtos na XBZ'), 'caneta{Enter}');
+
+    const quantidade = await screen.findByLabelText('Quantidade de Caneta');
+    expect(quantidade).toHaveValue(50);
+    const botao = screen.getByRole('button', { name: 'Adicionar Caneta ao carrinho XBZ' });
+
+    await user.clear(quantidade);
+    await user.type(quantidade, '10');
+    expect(screen.getByText('A quantidade mínima é 50.')).toBeInTheDocument();
+    expect(botao).toBeDisabled();
+
+    await user.clear(quantidade);
+    await user.type(quantidade, '120');
+    await user.click(botao);
+
+    await waitFor(() => expect(adicionarItem).toHaveBeenCalledWith(23059, 120));
+  });
+});
