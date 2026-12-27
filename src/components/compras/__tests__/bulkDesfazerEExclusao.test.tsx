@@ -160,21 +160,13 @@ describe('pedidos: Desfazer so quando da para voltar', () => {
     ['entregar', 'entregue', 'enviado'],
     // O banco aceita voltar para entregue, mas regravaria a data de entrega.
     ['marcar entrega parcial', 'parcial', 'entregue'],
+    // Voltar para parcial deixaria a conta a pagar criada pela entrega.
+    ['entregar o que estava parcial', 'entregue', 'parcial'],
   ])('%s: sem botao', async (_nome, destino, status) => {
     await executar(JanelaPedidos, { id: 'approve', targetStatus: destino }, status);
 
+    expect(h.toast.success).toHaveBeenCalled();
     expect(botoesDesfazer()).toHaveLength(0);
-  });
-
-  it('entregar o que estava parcial: o botao aparece e volta para parcial', async () => {
-    await executar(JanelaPedidos, { id: 'approve', targetStatus: 'entregue' }, 'parcial');
-    expect(botoesDesfazer()).toHaveLength(1);
-
-    await desfazer();
-
-    expect(h.updates).toEqual([{ status: 'parcial' }]);
-    expect(h.toast.success.mock.calls.map((c) => c[0])).toContain('Operacao desfeita com sucesso');
-    expect(h.toast.error).not.toHaveBeenCalled();
   });
 });
 

@@ -368,13 +368,10 @@ export function usePedidos(filters?: PedidoFilters) {
   const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Pedido['status']) => {
     // A mudanca em lote passa pela mesma matriz de `updateStatus`: sem isso o
     // lote escrevia status que o fluxo individual (e o trigger) recusam.
-    const statusDe = (id: string) => pedidos.find((p) => p.id === id)?.status;
-    // Lista toda já no destino é o "Desfazer", que enxerga a lista de antes da ação
-    // (a janela barra o resto): aí quem decide é o banco.
-    const jaNoDestino = ids.every((id) => statusDe(id) === newStatus);
-    const idsPermitidos = ids.filter(
-      (id) => jaNoDestino || transicaoDeStatusPermitida(statusDe(id), newStatus),
-    );
+    const idsPermitidos = ids.filter((id) => {
+      const atual = pedidos.find((p) => p.id === id)?.status;
+      return transicaoDeStatusPermitida(atual, newStatus);
+    });
     if (idsPermitidos.length === 0) {
       toast.error(`Transicao invalida para ${newStatus}: nenhum dos pedidos selecionados pode mudar para este status.`);
       return false;
@@ -397,7 +394,10 @@ export function usePedidos(filters?: PedidoFilters) {
         return false;
       }
       if (atualizados < ids.length) {
-        toast.warning(`${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão.`);
+        // O que a matriz barrou já foi avisado acima: aqui é só o que o banco não devolveu.
+        if (atualizados < idsPermitidos.length) {
+          toast.warning(`${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão.`);
+        }
         return false;
       }
       toast.success(`${atualizados} pedido(s) atualizado(s)!`);

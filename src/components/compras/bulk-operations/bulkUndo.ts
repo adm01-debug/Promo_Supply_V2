@@ -18,8 +18,9 @@ const MATRIZ_DO_BANCO: Partial<Record<Entidade, Record<string, string[]>>> = {
 const VOLTA_QUE_NAO_DESFAZ: Partial<Record<Entidade, string[]>> = {
   // Decisão de alçada: grava nova decisão, e ninguém decide o próprio pedido.
   solicitacoes: ['aprovada', 'rejeitada'],
-  // Regrava `data_entrega` e reavalia a multa por atraso.
-  pedidos: ['entregue'],
+  // Entregar cria a conta a pagar, conclui a solicitação e regrava `data_entrega`
+  // e multa: voltar o status, num sentido ou no outro, não desfaz nada disso.
+  pedidos: ['entregue', 'parcial'],
 };
 
 /** True só quando todos os itens podem voltar de `destino` ao status que tinham. */
