@@ -2342,6 +2342,10 @@
     {
       "arquivo": "20270110110000_fiscal_events_somente_servidor.sql",
       "sha256": "1ec27b44120d1e321e32bce8fe5ba06c3463c995248f0556631480aba5e67e6f"
+    },
+    {
+      "arquivo": "20270111100000_cron_repara_comando_estatico.sql",
+      "sha256": "463a0a3373f6db72e7d16817343b34789124cbe98aa9c67eb96382421e03d893"
     }
   ]
 }
