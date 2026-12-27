@@ -29,10 +29,10 @@ function metrica(titulo: string): string {
 
 describe('PagamentoAdvancedKPIs — data sem hora conta no dia local', () => {
   beforeEach(() => {
-    // 01:30 de 27/12/2026 em Sao Paulo: em UTC ja e 27/12 04:30, mas o dia local
-    // e o mesmo. Virada de mes coberta pelo teste do calendario.
+    // 22h de 27/12/2026 em Sao Paulo (28/12 01:00 UTC): em dia UTC a conta com
+    // vencimento hoje ja entrava como vencida antes da meia-noite.
     vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-12-27T04:30:00.000Z'));
+    vi.setSystemTime(new Date('2026-12-28T01:00:00.000Z'));
   });
 
   afterEach(() => {
@@ -63,13 +63,29 @@ describe('PagamentoAdvancedKPIs — data sem hora conta no dia local', () => {
   });
 
   it('pago no dia 1o conta no mes atual', () => {
+    // 00:00 do dia 1o em Sao Paulo (03:00 UTC de 01/12): o dia local e o 1o.
+    vi.setSystemTime(new Date('2026-12-01T03:00:00.000Z'));
     render(
       <PagamentoAdvancedKPIs
         pagamentos={[pagamento({ status: 'pago', data_vencimento: '2026-12-01', data_pagamento: '2026-12-01' })]}
       />,
     );
 
-    // R$ 100,00 no cartao "Paid (Month)" - com dia UTC o dia 1o caia em novembro.
-    expect(metrica('Paid (Month)')).toContain('100');
+    // R$ 100,00 no cartao "Paid (Month)". `new Date('2026-12-01')` e meia-noite
+    // UTC: dentro do mes local, entao o cartao ja acertava; o defeito do dia 1o
+    // esta no eixo de meses abaixo.
+    expect(metrica('Paid (Month)').replace(/\s/g, '')).toContain('R$100,00');
+  });
+
+  it('vence hoje nao entra na faixa 8-15 do Aging', () => {
+    // 22h de 15/12/2026 em Sao Paulo: a conta venceu em 08/12, exatamente 7
+    // dias. Com o dia UTC a diferenca virava 8 e ela caia em "8-15 days".
+    vi.setSystemTime(new Date('2026-12-16T01:00:00.000Z'));
+    render(<PagamentoAdvancedKPIs pagamentos={[pagamento({ data_vencimento: '2026-12-08', valor: 250 })]} />);
+
+    const faixa = (rotulo: string) =>
+      screen.getByText(rotulo).parentElement?.textContent?.replace(/\s/g, '') ?? '';
+    expect(faixa('0-7 days')).toContain('250');
+    expect(faixa('8-15 days')).not.toContain('250');
   });
 });

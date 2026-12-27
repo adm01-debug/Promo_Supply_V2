@@ -19,10 +19,12 @@ describe('PagamentoNotificationsWidget — data sem hora conta no dia local', ()
     vi.useRealTimers();
   });
 
-  it('conta que vence hoje nao aparece como vencida', () => {
-    // 00:30 de 01/12/2026 em Sao Paulo (03:30 UTC): virada de mes, dia local 1o.
+  it('conta que vence hoje nao aparece como vencida (22h de Sao Paulo)', () => {
+    // 22h de 01/12/2026 em Sao Paulo (02/12 01:00 UTC): o dia UTC ja e o 2,
+    // entao `data_vencimento < hoje.toISOString()` dava a conta de hoje como
+    // vencida antes da meia-noite.
     vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-12-01T03:30:00.000Z'));
+    vi.setSystemTime(new Date('2026-12-02T01:00:00.000Z'));
     render(<PagamentoNotificationsWidget pagamentos={[pagamento({ data_vencimento: '2026-12-01' })]} />);
 
     expect(screen.queryByText(/vencido/i)).toBeNull();
@@ -31,9 +33,22 @@ describe('PagamentoNotificationsWidget — data sem hora conta no dia local', ()
 
   it('conta que venceu ontem continua aparecendo como vencida', () => {
     vi.useFakeTimers();
-    vi.setSystemTime(new Date('2026-12-01T03:30:00.000Z'));
+    vi.setSystemTime(new Date('2026-12-02T01:00:00.000Z'));
     render(<PagamentoNotificationsWidget pagamentos={[pagamento({ data_vencimento: '2026-11-30' })]} />);
 
     expect(screen.getByText(/vencido/i)).toBeTruthy();
+  });
+
+  it('conta que vence amanha aparece como "amanha", nao como "hoje" (22h de Sao Paulo)', () => {
+    // 22h de 01/12/2026 em Sao Paulo: `hoje.toISOString()` e 02/12, entao o
+    // "amanha" calculado virava 03/12 e a conta de 02/12 sumia do canal.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-02T01:00:00.000Z'));
+    render(<PagamentoNotificationsWidget pagamentos={[pagamento({ data_vencimento: '2026-12-02' })]} />);
+
+    // `amanha` saia de `hoje.toISOString() + 1 dia`: em dia UTC o 02/12 virava
+    // 01/12 e a conta entrava no bloco "vence hoje".
+    expect(screen.getByText(/vence\(m\) amanh/i)).toBeTruthy();
+    expect(screen.queryByText(/vence\(m\) hoje/i)).toBeNull();
   });
 });
