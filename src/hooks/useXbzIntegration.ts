@@ -3,6 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from '@/lib/feedbackToast';
 import { logger } from '@/lib/logger';
 import { type XbzPermissions, type XbzPortador } from '@/pages/catalogo-xbz/xbzHelpers';
+import { normalizarItensCarrinho, positivo } from '@/pages/catalogo-xbz/xbzCarrinho';
 
 /**
  * Tempo máximo (ms) que o cliente espera pelo `xbz-proxy`. O portal da XBZ é
@@ -23,6 +24,7 @@ const IDEMPOTENT_ACTIONS = new Set<string>([
   'carrinhoListar',
   'entregaTipos',
   'pagamentoTipos',
+  'empresasGrupo',
   'credentialsStatus',
   'portadorCarregar',
 ]);
@@ -118,12 +120,53 @@ export interface XbzCarrinhoResumo {
   [key: string]: unknown;
 }
 
+/**
+ * Item do carrinho (DOCS/INTEGRACOES/XBZ.md §4.5). Formato reconstruído do JS do
+ * portal e nunca visto ao vivo: todo campo é opcional.
+ */
 export interface XbzCarrinhoItem {
   id?: number;
   produtoId?: number;
   produtoNome?: string;
+  produtoCodigoSistema?: string;
+  produtoCodigoComposto?: string;
   quantidade?: number;
-  valorTotal?: number;
+  vendaMinima?: number;
+  vendaEmMultiplos?: number;
+  ignoraAcrescimoVendaAbaixoDoMinimo?: boolean;
+  acrescimoPercentualVendaAbaixoDoMinimo?: number;
+  precoTotalComTaxas?: number;
+  entregaTipoId?: number;
+  pagtoTipoSelecionadoId?: number;
+  pedidoPessoaId?: number;
+  clienteOC?: string | null;
+  pedidoDetalhes?: string | null;
+  /** "Selecionado para envio": só estes viram pedido. */
+  gerarPedido?: number | boolean;
+  sobEncomendaAviso?: string | boolean | null;
+  sobEncomendaCiente?: number | boolean;
+  duplicidadeDetectada?: boolean;
+  duplicidadeDetalhes?: string | null;
+  [key: string]: unknown;
+}
+
+/** Empresa emissora (`PessoasMesmoGrupoListar`). */
+export interface XbzEmpresaGrupo {
+  id: number;
+  textoCombo?: string;
+  razaoSocialNome?: string;
+  nomeFantasia?: string;
+  [key: string]: unknown;
+}
+
+/** Linha do `GerarPedidos`: um pedido por item; sucesso = `pedidoId > 0`. */
+export interface XbzPedidoGerado {
+  pedidoId?: number;
+  pedidoNumero?: string;
+  produtoNome?: string;
+  quantidade?: number;
+  duplicidadeDetectada?: boolean;
+  duplicidadeDetalhes?: string | null;
   [key: string]: unknown;
 }
 
@@ -219,7 +262,7 @@ function inFlightKey(action: string, params: Record<string, unknown>): string {
  */
 const STATIC_CACHE_TTL_MS = 5 * 60_000;
 // QA-166: 'cores' saiu junto com as acoes de catalogo (o PIM traz color_name).
-const STATIC_ACTIONS = new Set<string>(['entregaTipos', 'pagamentoTipos']);
+const STATIC_ACTIONS = new Set<string>(['entregaTipos', 'pagamentoTipos', 'empresasGrupo']);
 
 interface CacheEntry { expiresAt: number; envelope: XbzEnvelope<unknown> }
 const staticCache = new Map<string, CacheEntry>();
@@ -523,7 +566,11 @@ export function useXbzIntegration() {
 
   // -------------------------------------------------------------- carrinho
   const getCarrinhoResumo = useCallback(() => run<XbzCarrinhoResumo>('carrinhoResumo'), [run]);
-  const getCarrinhoItens = useCallback(() => run<XbzCarrinhoItem[]>('carrinhoListar'), [run]);
+  /** `[]` = carrinho vazio; `null` = não deu para ler (erro ou formato desconhecido). */
+  const getCarrinhoItens = useCallback(async () => {
+    const envelope = await runEnvelope<unknown>('carrinhoListar');
+    return envelope ? normalizarItensCarrinho(envelope.data) : null;
+  }, [runEnvelope]);
 
   const adicionarItem = useCallback(
     async (produtoId: number, quantidade: number) => {
@@ -537,6 +584,17 @@ export function useXbzIntegration() {
   const alterarQuantidade = useCallback(
     (item: Record<string, unknown>) => run<unknown>('itemAlterarQuantidade', { item }),
     [run],
+  );
+
+  /** Grava o item COMPLETO (não é patch), como o portal faz. */
+  const salvarItem = useCallback(
+    async (item: XbzCarrinhoItem) => {
+      const envelope = await runEnvelope<unknown>('itemAlterar', { item });
+      // No 425 a XBZ grava o item ajustado; o aviso já sai em `runEnvelope`.
+      if (envelope && !envelope.stockConflict) toast.success('Item salvo no carrinho XBZ');
+      return envelope !== null;
+    },
+    [runEnvelope],
   );
 
   const removerItem = useCallback(
@@ -558,14 +616,22 @@ export function useXbzIntegration() {
     [run],
   );
 
+  const getEmpresasGrupo = useCallback(
+    () => run<XbzEmpresaGrupo[]>('empresasGrupo'),
+    [run],
+  );
+
   /** ⚠️ Emite pedidos reais na XBZ — exige confirmação explícita. */
   const gerarPedidos = useCallback(
-    async () => {
-      const result = await run<unknown>('gerarPedidos', { confirm: true });
-      if (result !== null) toast.success('Pedidos gerados na XBZ');
-      return result;
+    async (): Promise<XbzPedidoGerado[] | null> => {
+      const envelope = await runEnvelope<unknown>('gerarPedidos', { confirm: true });
+      if (!envelope) return null;
+      const linhas = Array.isArray(envelope.data) ? (envelope.data.filter(Boolean) as XbzPedidoGerado[]) : [];
+      if (linhas.some((p) => positivo(p.pedidoId))) toast.success('Pedidos gerados na XBZ');
+      else toast.warning('A XBZ não devolveu número de pedido. Confira a aba Pedidos.');
+      return linhas;
     },
-    [run],
+    [runEnvelope],
   );
 
   return {
@@ -588,9 +654,11 @@ export function useXbzIntegration() {
     getCarrinhoItens,
     adicionarItem,
     alterarQuantidade,
+    salvarItem,
     removerItem,
     getEntregaTipos,
     getPagamentoTipos,
+    getEmpresasGrupo,
     gerarPedidos,
   };
 }

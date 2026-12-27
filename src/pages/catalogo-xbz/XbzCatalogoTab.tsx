@@ -8,7 +8,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Loader2, RefreshCw, Search, ShoppingCart, WifiOff } from 'lucide-react';
 import { useXbzIntegration } from '@/hooks/useXbzIntegration';
 import { invokeBridgeSelect } from '@/hooks/useCatalogoPim';
-import { formatBRL, isBuscaValida, XBZ_BUSCA_MIN } from './xbzHelpers';
+import { formatBRL, isBuscaValida, validarQuantidade, XBZ_BUSCA_MIN } from './xbzHelpers';
 import { lerCatalogoXbzNoPim, XBZ_PIM_LIMITE, type XbzProdutoPim } from './xbzCatalogoPim';
 
 interface XbzCatalogoTabProps {
@@ -28,6 +28,8 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
   const [termoBuscado, setTermoBuscado] = useState<string | null>(null);
 
   const buscaValida = isBuscaValida(term);
+  /** Quantidade digitada por linha; sem digitação vale o mínimo do produto. */
+  const [quantidades, setQuantidades] = useState<Record<string, string>>({});
 
   const consulta = useQuery({
     queryKey: ['xbz-catalogo-pim', termoBuscado],
@@ -47,9 +49,9 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
     void consulta.refetch();
   }, [term, consulta]);
 
-  const handleAdd = useCallback(async (produto: XbzProdutoPim) => {
+  const handleAdd = useCallback(async (produto: XbzProdutoPim, quantidade: number) => {
     if (!produto.podeComprar) return;
-    const added = await adicionarItem(produto.id, produto.vendaMinima);
+    const added = await adicionarItem(produto.id, quantidade);
     if (added !== null) onCartChanged?.();
   }, [adicionarItem, onCartChanged]);
 
@@ -123,49 +125,71 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
                 <TableHead>Cor</TableHead>
                 {showPrices ? <TableHead className="text-right">Preço</TableHead> : null}
                 <TableHead className="text-right">Estoque</TableHead>
-                <TableHead className="text-right">Mín. / Múltiplo</TableHead>
+                <TableHead className="text-right">Mínimo</TableHead>
                 <TableHead>Disponibilidade</TableHead>
-                {canAddToCart ? <TableHead className="w-24" /> : null}
+                {canAddToCart ? <TableHead className="w-40">Quantidade</TableHead> : null}
               </TableRow>
             </TableHeader>
             <TableBody>
-              {produtos.map((v) => (
-                <TableRow key={`${v.id}-${v.sku}-${v.cor ?? ''}`}>
-                  <TableCell>
-                    <span className="font-medium">{v.nome}</span>
-                    <span className="block text-xs text-muted-foreground">{v.sku}</span>
-                  </TableCell>
-                  <TableCell>{v.cor ?? '—'}</TableCell>
-                  {showPrices ? (
-                    <TableCell className="text-right">{formatBRL(v.preco)}</TableCell>
-                  ) : null}
-                  <TableCell className="text-right">
-                    {v.quantidade === null ? '—' : v.quantidade.toLocaleString('pt-BR')}
-                  </TableCell>
-                  <TableCell className="text-right">
-                    {v.vendaMinima} / {v.multiplos}
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={v.disponivel.toUpperCase() === 'SIM' ? 'default' : 'secondary'}>
-                      {v.disponivel}
-                    </Badge>
-                  </TableCell>
-                  {canAddToCart ? (
+              {produtos.map((v) => {
+                const chave = `${v.id}-${v.sku}-${v.cor ?? ''}`;
+                const digitado = quantidades[chave] ?? String(v.vendaMinima);
+                const erroQuantidade = v.podeComprar
+                  ? validarQuantidade(Number(digitado), v.vendaMinima, 1)
+                  : null;
+                return (
+                  <TableRow key={chave}>
                     <TableCell>
-                      <Button
-                        size="sm"
-                        variant="outline"
-                        onClick={() => handleAdd(v)}
-                        disabled={carrinhoOcupado || !v.podeComprar}
-                        title={v.podeComprar ? undefined : 'O PIM não tem o código da XBZ para este item, então o carrinho da XBZ não o aceita'}
-                        aria-label={`Adicionar ${v.nome} ao carrinho XBZ`}
-                      >
-                        <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-                      </Button>
+                      <span className="font-medium">{v.nome}</span>
+                      <span className="block text-xs text-muted-foreground">{v.sku}</span>
                     </TableCell>
-                  ) : null}
-                </TableRow>
-              ))}
+                    <TableCell>{v.cor ?? '—'}</TableCell>
+                    {showPrices ? (
+                      <TableCell className="text-right">{formatBRL(v.preco)}</TableCell>
+                    ) : null}
+                    <TableCell className="text-right">
+                      {v.quantidade === null ? '—' : v.quantidade.toLocaleString('pt-BR')}
+                    </TableCell>
+                    <TableCell className="text-right">{v.vendaMinima}</TableCell>
+                    <TableCell>
+                      <Badge variant={v.disponivel.toUpperCase() === 'SIM' ? 'default' : 'secondary'}>
+                        {v.disponivel}
+                      </Badge>
+                    </TableCell>
+                    {canAddToCart ? (
+                      <TableCell>
+                        <div className="flex items-center gap-2">
+                          <Input
+                            type="number"
+                            inputMode="numeric"
+                            min={v.vendaMinima}
+                            step={1}
+                            className="w-24"
+                            value={digitado}
+                            onChange={(e) => setQuantidades((atual) => ({ ...atual, [chave]: e.target.value }))}
+                            disabled={!v.podeComprar}
+                            aria-invalid={erroQuantidade !== null}
+                            aria-label={`Quantidade de ${v.nome}`}
+                          />
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleAdd(v, Number(digitado))}
+                            disabled={carrinhoOcupado || !v.podeComprar || erroQuantidade !== null}
+                            title={v.podeComprar ? undefined : 'O PIM não tem o código da XBZ para este item, então o carrinho da XBZ não o aceita'}
+                            aria-label={`Adicionar ${v.nome} ao carrinho XBZ`}
+                          >
+                            <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+                          </Button>
+                        </div>
+                        {erroQuantidade ? (
+                          <p className="mt-1 text-xs text-destructive">{erroQuantidade}</p>
+                        ) : null}
+                      </TableCell>
+                    ) : null}
+                  </TableRow>
+                );
+              })}
             </TableBody>
           </Table>
         ) : null}
