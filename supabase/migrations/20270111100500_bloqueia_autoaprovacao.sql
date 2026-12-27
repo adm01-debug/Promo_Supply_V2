@@ -3,15 +3,17 @@
 -- admin/coordinator aprovavam direto em solicitacoes/approval_steps/approval_workflows, e
 -- escolher a cotação vencedora também promovia a própria solicitação.
 --
--- O criador também não apaga o fluxo, não apaga, pula nem delega etapa da própria solicitação,
--- nem aumenta valor ou quantidade depois de aprovada.
+-- O criador também não apaga nem cancela o fluxo, não apaga, pula nem delega etapa da própria
+-- solicitação, não muda o prazo dela, não apaga o valor estimado e não aumenta valor ou
+-- quantidade depois de aprovada.
 --
 -- Só vale para requisição de usuário (auth.uid() preenchido): rotinas e service_role seguem.
 -- Se o aprovador da etapa é o criador, o banco passa a etapa a outro admin/coordinator.
 --
 -- Idempotente: CREATE OR REPLACE, DROP TRIGGER IF EXISTS e INSERT ... WHERE NOT EXISTS.
 
--- (1) solicitacoes: status, troca de solicitante e aumento de valor ou quantidade depois de aprovada.
+-- (1) solicitacoes: status, troca de solicitante, valor apagado e aumento de valor ou quantidade
+-- depois de aprovada.
 CREATE OR REPLACE FUNCTION public.guard_solicitacao_escrita()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -29,6 +31,11 @@ BEGIN
     ELSE
       IF OLD.solicitante_id = auth.uid() AND NEW.status IS DISTINCT FROM OLD.status AND NEW.status IN ('aprovada', 'rejeitada') THEN
         RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode aprová-la nem rejeitá-la' USING ERRCODE = '42501';
+      END IF;
+      -- Apagar e informar de novo refaria a alçada (b0_recalcular_ao_informar_valor) e aprovaria
+      -- a solicitação por cima do fluxo aberto ou da rejeição.
+      IF OLD.solicitante_id = auth.uid() AND OLD.valor_estimado IS NOT NULL AND NEW.valor_estimado IS NULL THEN
+        RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode apagar o valor estimado dela' USING ERRCODE = '42501';
       END IF;
       -- Sem isto o criador nascia abaixo do piso (auto-aprovada) e elevava o valor depois.
       IF OLD.solicitante_id = auth.uid() AND OLD.status IN ('aprovada', 'em_andamento')
@@ -70,8 +77,8 @@ BEGIN
 END;
 $$;
 
--- (2) etapas: nascem pendentes, o criador não decide, apaga, pula nem delega, e não ficam com o
--- criador nem com quem ele delegou.
+-- (2) etapas: nascem pendentes, o criador não decide, apaga, pula, delega nem muda o prazo (a
+-- escalada automática pula a vencida), e não ficam com o criador nem com quem ele delegou.
 -- SECURITY DEFINER para ler auth.users (banido/excluído). has_role() não serve aqui: em
 -- sessão de usuário ele devolve false para terceiros; por isso user_roles direto.
 CREATE OR REPLACE FUNCTION public.guard_autoaprovacao_etapa()
@@ -118,8 +125,9 @@ BEGIN
     ELSIF v_criador = auth.uid()
           AND (NEW.status IS DISTINCT FROM OLD.status
             OR NEW.aprovador_efetivo_id IS DISTINCT FROM OLD.aprovador_efetivo_id
-            OR NEW.delegacao_id IS DISTINCT FROM OLD.delegacao_id) THEN
-      RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode aprovar, rejeitar, pular nem delegar etapa dela' USING ERRCODE = '42501';
+            OR NEW.delegacao_id IS DISTINCT FROM OLD.delegacao_id
+            OR NEW.prazo_limite IS DISTINCT FROM OLD.prazo_limite) THEN
+      RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode aprovar, rejeitar, pular, delegar nem mudar o prazo de etapa dela' USING ERRCODE = '42501';
     END IF;
   END IF;
 
@@ -176,8 +184,8 @@ CREATE TRIGGER b_guard_autoaprovacao_etapa
   BEFORE INSERT OR UPDATE OR DELETE ON public.approval_steps
   FOR EACH ROW EXECUTE FUNCTION public.guard_autoaprovacao_etapa();
 
--- (3) fluxos: nascem pendentes e o criador não os fecha nem apaga. INVOKER: ele sempre enxerga
--- a própria.
+-- (3) fluxos: nascem pendentes e o criador não muda o status (cancelado, a decisão sairia das
+-- etapas) nem os apaga. INVOKER: ele sempre enxerga a própria.
 CREATE OR REPLACE FUNCTION public.guard_autoaprovacao_fluxo()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -200,10 +208,10 @@ BEGIN
     IF NEW.status <> 'pending' THEN
       RAISE EXCEPTION 'approval_workflows: o fluxo nasce pendente' USING ERRCODE = '42501';
     END IF;
-  ELSIF NEW.status IS DISTINCT FROM OLD.status AND NEW.status IN ('approved', 'rejected')
+  ELSIF NEW.status IS DISTINCT FROM OLD.status
         AND EXISTS (SELECT 1 FROM public.solicitacoes s
                      WHERE s.id = OLD.solicitacao_id AND s.solicitante_id = auth.uid()) THEN
-    RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode aprová-la nem rejeitá-la' USING ERRCODE = '42501';
+    RAISE EXCEPTION 'autoaprovacao: quem criou a solicitação não pode aprovar, rejeitar nem cancelar o fluxo dela' USING ERRCODE = '42501';
   END IF;
   RETURN NEW;
 END;

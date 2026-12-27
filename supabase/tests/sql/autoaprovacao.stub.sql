@@ -37,7 +37,7 @@ CREATE TABLE public.approval_workflows (
 CREATE TABLE public.approval_steps (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(), workflow_id uuid NOT NULL REFERENCES public.approval_workflows(id) ON DELETE CASCADE, etapa integer NOT NULL DEFAULT 1,
   aprovador_id uuid NOT NULL, aprovador_efetivo_id uuid, delegacao_id uuid, status text NOT NULL DEFAULT 'pending',
-  organization_id uuid, tenant_id uuid NOT NULL);
+  prazo_limite timestamptz, organization_id uuid, tenant_id uuid NOT NULL);
 CREATE TABLE public.cotacoes (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), solicitacao_id uuid, status text DEFAULT 'pendente', selecionada boolean DEFAULT false, justificativa_selecao text);
 CREATE TABLE public.security_definer_baseline (schema_name text, function_name text, function_signature text, approved_by text, approved_at timestamptz, justification text);
 
