@@ -422,7 +422,7 @@ async function anexarSolicitantes(
           toast.error('Segregação de funções: a solicitação não pode ser aprovada por quem a criou.');
           // A recusa precisa virar registro: o KPI "Violacoes Bloqueadas" de
           // Workflow & Compliance conta estas tentativas em audit_logs.
-          void supabase.from('audit_logs').insert({
+          const { error: auditError } = await supabase.from('audit_logs').insert({
             action_type: 'block',
             entity_type: 'configuracao',
             entity_description: 'SoD Violation: tentativa de aprovar a propria solicitacao',
@@ -430,6 +430,7 @@ async function anexarSolicitantes(
             metadata: { origem: 'useApprovalWorkflow', workflow_id: step.workflow_id, solicitacao_id: workflow.solicitacao_id },
             tenant_id: resolverTenantId(tenantId, organizationId),
           });
+          if (auditError) logger.error('Recusa por segregacao de funcao nao registrada', { stepId, error: auditError });
           return false;
         }
       }

@@ -1,4 +1,5 @@
 import { calcularSLA } from "@/pages/acompanhamento/AcompanhamentoHelpers";
+import { parseLocalDate } from "@/lib/dateUtils";
 
 /**
  * Saude do prazo de um pedido para a coluna da lista (QA 103, UI-06).
@@ -32,10 +33,11 @@ const APRESENTACAO: Record<SaudeDoPrazoStatus, { rotulo: string; barra: string; 
   sem_prazo: { rotulo: 'SEM PRAZO', barra: 'bg-zinc-600', texto: 'text-zinc-500' },
 };
 
+// `data_emissao`/`data_previsao` sao colunas DATE: `new Date("AAAA-MM-DD")` ancora
+// em UTC e, em Sao Paulo, vira 21h do dia anterior -- o prazo consumido saia um dia maior.
 const paraData = (valor: string | null | undefined): number | null => {
-  if (!valor) return null;
-  const quando = new Date(valor).getTime();
-  return Number.isFinite(quando) ? quando : null;
+  const data = parseLocalDate(valor);
+  return data === null ? null : data.getTime();
 };
 
 const montar = (status: SaudeDoPrazoStatus, largura: number, detalhe: string): SaudeDoPrazo => ({
