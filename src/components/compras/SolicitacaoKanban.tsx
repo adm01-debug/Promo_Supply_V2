@@ -155,6 +155,12 @@ const SolicitacaoKanbanCard = memo(function SolicitacaoKanbanCard({ solicitacao,
             <Building2 className="w-3 h-3 text-zinc-600" />
             <span className="truncate">{solicitacao.empresa}</span>
           </div>
+          {solicitacao.vendedorDaVenda && (
+            <div className="flex items-center gap-2">
+              <User className="w-3 h-3 text-zinc-600" />
+              <span className="truncate">Vendedor: {solicitacao.vendedorDaVenda.nome}</span>
+            </div>
+          )}
           <div className="flex items-center gap-2">
             <Package className="w-3 h-3 text-zinc-600" />
             <span>{solicitacao.quantidade} UNITS</span>

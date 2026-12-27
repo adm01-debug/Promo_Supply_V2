@@ -7,12 +7,15 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
  * servidor: `filters.id` -> `.eq('id', ...)`, com chave de cache propria.
  */
 
-const chamadas: { eq: [string, unknown][]; range: unknown[][] } = { eq: [], range: [] };
+const chamadas: { eq: [string, unknown][]; range: unknown[][]; select: string[] } = { eq: [], range: [], select: [] };
 
 const criarBuilder = () => {
   const builder: Record<string, unknown> = {};
   const encadear = () => builder;
-  builder.select = encadear;
+  builder.select = (colunas: string) => {
+    chamadas.select.push(colunas);
+    return builder;
+  };
   builder.order = encadear;
   builder.gte = encadear;
   builder.lte = encadear;
@@ -63,5 +66,14 @@ describe('recorte por id (QA J2-18)', () => {
     const umaSo = solicitacoesQueryKey('user-1', 'org-1', { id: 'sol-antiga' });
     expect(umaSo).not.toEqual(lista);
     expect(umaSo).toContain('sol-antiga');
+  });
+});
+
+describe('colunas do vendedor da venda', () => {
+  it('a lista pede vendedor_nome e vendedor_email ao banco', async () => {
+    chamadas.select = [];
+    await fetchSolicitacoesData('user-1', 'org-1');
+    expect(chamadas.select[0]).toContain('vendedor_nome');
+    expect(chamadas.select[0]).toContain('vendedor_email');
   });
 });

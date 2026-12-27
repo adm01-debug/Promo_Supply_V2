@@ -112,6 +112,19 @@ export const tipoLegadoDoGrupo = (
   return tipo === 'material' ? 'PE_LISO' : tipo === 'servico' ? 'FAB_LISO' : 'FAB_PERSONALIZADO';
 };
 
+/**
+ * Vendedor que fechou a venda (RB-071), que nao e o gestor aprovador. O `id`
+ * do filtro e o e-mail, que identifica a pessoa; sem e-mail, o nome.
+ */
+export const vendedorDaVenda = (
+  sol: { vendedor_nome?: string | null; vendedor_email?: string | null },
+): { id: string; nome: string } | null => {
+  const email = (sol.vendedor_email ?? '').trim().toLowerCase();
+  const nome = (sol.vendedor_nome ?? '').trim();
+  const id = email || nome;
+  return id ? { id, nome: nome || email } : null;
+};
+
 // Adapt DB solicitacao to legacy format for components.
 // Nullable DB columns (`departamento`, `data_necessidade`, `valor_estimado`)
 // are funnelled through `nullishStr` / `nullishNum` so `null` cleanly becomes
@@ -124,7 +137,7 @@ export const adaptToLegacyFormat = (
   organizationName?: string;
   prioridade: string | null;
   tenantId: string | null;
-  /** Id do gestor que responde -- e o que o filtro de vendedor compara. */
+  /** Id do gestor que responde -- e o que o filtro Gestor/Aprovador compara. */
   aprovadorId: string | null;
   /** Nome do gestor, sem a normalizacao de `vendedor` (`GESTOR_SEM_NOME`). */
   gestorNome: string;
@@ -146,6 +159,7 @@ export const adaptToLegacyFormat = (
   prioridade: sol.prioridade ?? null,
   tenantId: sol.tenant_id ?? null,
   vendedor: nomeDoGestor(sol, nomesDeGestor),
+  vendedorDaVenda: vendedorDaVenda(sol),
   // E052 (B3-452): o fornecedor vem no join da lista e o filtro avancado agora
   // tem campo. Sem join, a linha simplesmente nao casa o filtro de fornecedor.
   fornecedor: (sol.fornecedor?.nome_fantasia || sol.fornecedor?.razao_social || '').trim() || null,
