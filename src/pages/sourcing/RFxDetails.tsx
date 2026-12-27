@@ -39,6 +39,7 @@ import {
   type SourcingStatus,
 } from "@/hooks/useSourcingWorkflow";
 import { RegistrarPropostaDialog } from "./RegistrarPropostaDialog";
+import { ComparativoLotes } from "./ComparativoLotes";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 
@@ -382,6 +383,13 @@ const RFxDetails = memo(() => {
                       Nenhuma proposta recebida: não há o que comparar ainda.
                     </p>
                   </div>
+                )}
+                {respostasOrdenadas.length > 0 && (
+                  <ComparativoLotes
+                    lotes={event.lots ?? []}
+                    respostas={respostasOrdenadas}
+                    currency={event.currency}
+                  />
                 )}
               </TabsContent>
             </Tabs>
