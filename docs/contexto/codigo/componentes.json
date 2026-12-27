@@ -458,7 +458,7 @@
     "BulkOperationsPreview"
    ],
    "export_default": null,
-   "linhas": 574,
+   "linhas": 589,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -803,7 +803,7 @@
     "DemandPredictionPanel"
    ],
    "export_default": null,
-   "linhas": 424,
+   "linhas": 427,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -1521,7 +1521,7 @@
     "PurchaseClimateWidget"
    ],
    "export_default": null,
-   "linhas": 341,
+   "linhas": 344,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -1642,7 +1642,7 @@
     "Step3Values"
    ],
    "export_default": null,
-   "linhas": 590,
+   "linhas": 597,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -2410,7 +2410,7 @@
     "PagamentoAdvancedKPIs"
    ],
    "export_default": null,
-   "linhas": 164,
+   "linhas": 168,
    "dominio": "components/pagamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -2458,7 +2458,7 @@
     "PagamentoFinancialDashboard"
    ],
    "export_default": null,
-   "linhas": 169,
+   "linhas": 179,
    "dominio": "components/pagamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -2486,7 +2486,7 @@
     "PagamentoNotificationsWidget"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 111,
    "dominio": "components/pagamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -2571,7 +2571,7 @@
     "PedidoMobileCard"
    ],
    "export_default": null,
-   "linhas": 279,
+   "linhas": 280,
    "dominio": "components/pedidos",
    "hooks_locais": [],
    "tabelas": [],
@@ -6103,7 +6103,7 @@
     "PortalFornecedor"
    ],
    "export_default": "PortalFornecedor",
-   "linhas": 447,
+   "linhas": 454,
    "dominio": "pages/portal-fornecedor",
    "hooks_locais": [
     "useAuth",

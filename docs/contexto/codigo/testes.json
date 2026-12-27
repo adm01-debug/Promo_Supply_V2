@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 752,
+ "total": 761,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 689
+  "unit": 698
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 537
+   "arquivos": 541
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 77
+   "arquivos": 82
   },
   {
    "padrao": "tests-e2e/",
@@ -1395,6 +1395,26 @@
    "casos": 28
   },
   {
+   "arquivo": "src/components/pagamentos/__tests__/PagamentoAdvancedKPIs.fuso.test.tsx",
+   "tipo": "unit",
+   "linhas": 92,
+   "testa": [
+    "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
+    "src/hooks/usePagamentos.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/pagamentos/__tests__/PagamentoFinancialDashboard.fuso.test.tsx",
+   "tipo": "unit",
+   "linhas": 59,
+   "testa": [
+    "src/components/pagamentos/PagamentoFinancialDashboard.tsx",
+    "src/hooks/usePagamentos.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
    "tipo": "unit",
    "linhas": 79,
@@ -1403,6 +1423,16 @@
     "src/hooks/usePagamentos.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/pagamentos/__tests__/PagamentoNotificationsWidget.fuso.test.tsx",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [
+    "src/components/pagamentos/PagamentoNotificationsWidget.tsx",
+    "src/hooks/usePagamentos.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/components/pagamentos/__tests__/supplySoPedePagamento.test.ts",
@@ -2084,9 +2114,19 @@
    "casos": 5
   },
   {
+   "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+   "tipo": "unit",
+   "linhas": 153,
+   "testa": [
+    "src/components/compras/BulkOperationsPreview.tsx",
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
    "tipo": "unit",
-   "linhas": 164,
+   "linhas": 165,
    "testa": [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts"
    ],
@@ -5931,6 +5971,15 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/check-expiry-alerts/diaSaoPaulo_test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [
+    "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/check-sla-alerts/failures_test.ts",
    "tipo": "unit",
    "linhas": 62,
@@ -5942,11 +5991,11 @@
   {
    "arquivo": "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
    "tipo": "unit",
-   "linhas": 252,
+   "linhas": 298,
    "testa": [
     "supabase/functions/check-sla-alerts/prazoFornecedor.ts"
    ],
-   "casos": 11
+   "casos": 16
   },
   {
    "arquivo": "supabase/functions/cotacao-followup-request/followUpRules_test.ts",
@@ -6276,6 +6325,16 @@
    "casos": 17
   },
   {
+   "arquivo": "supabase/functions/scim-v2/escopo_test.ts",
+   "tipo": "unit",
+   "linhas": 243,
+   "testa": [
+    "supabase/functions/scim-v2/auth.ts",
+    "supabase/functions/scim-v2/index.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "supabase/functions/scim-v2/log_test.ts",
    "tipo": "unit",
    "linhas": 82,
@@ -6372,11 +6431,39 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/webauthn-authenticate/dono_credencial_test.ts",
+   "tipo": "unit",
+   "linhas": 119,
+   "testa": [
+    "supabase/functions/_shared/webauthn_verify.ts",
+    "supabase/functions/webauthn-authenticate/index.ts"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "supabase/functions/webauthn-authenticate/email_caixa_test.ts",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "supabase/functions/webauthn-authenticate/index.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "supabase/functions/webauthn-authenticate/paginacao_test.ts",
    "tipo": "unit",
    "linhas": 60,
    "testa": [
     "supabase/functions/webauthn-authenticate/index.ts"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "supabase/functions/webauthn-register/identidade_test.ts",
+   "tipo": "unit",
+   "linhas": 167,
+   "testa": [
+    "supabase/functions/webauthn-register/index.ts"
    ],
    "casos": 1
   },
@@ -6554,7 +6641,7 @@
   "src/components/atoms/EliteImage.tsx": 1,
   "src/components/auditoria/AuditIntegrityPanel.tsx": 1,
   "src/components/auditoria/securityDefinerDrift.ts": 1,
-  "src/components/compras/BulkOperationsPreview.tsx": 3,
+  "src/components/compras/BulkOperationsPreview.tsx": 4,
   "src/components/compras/BulkPlanningConsole.tsx": 1,
   "src/components/compras/BuscaAutomatica.tsx": 1,
   "src/components/compras/ComparadorCotacoes.tsx": 1,
@@ -6626,7 +6713,10 @@
   "src/components/onboarding/TourVisualComponents.tsx": 1,
   "src/components/onboarding/tourStepDefinitions.ts": 1,
   "src/components/pagamentos/PagamentoAdvancedFilters.tsx": 1,
+  "src/components/pagamentos/PagamentoAdvancedKPIs.tsx": 1,
+  "src/components/pagamentos/PagamentoFinancialDashboard.tsx": 1,
   "src/components/pagamentos/PagamentoMobileCard.tsx": 1,
+  "src/components/pagamentos/PagamentoNotificationsWidget.tsx": 1,
   "src/components/pagamentos/threeWayMatch.ts": 1,
   "src/components/pedidos/ComprovantesPagamentoPedido.tsx": 1,
   "src/components/pedidos/LiberarColetaDialog.tsx": 1,
@@ -6682,7 +6772,7 @@
   "src/features/solicitacoes/anexos.ts": 2,
   "src/features/solicitacoes/fluxoAprovacao.ts": 1,
   "src/features/solicitacoes/hooks/useNomesDeGestor.ts": 1,
-  "src/features/solicitacoes/hooks/useSolicitacoes.ts": 10,
+  "src/features/solicitacoes/hooks/useSolicitacoes.ts": 11,
   "src/features/solicitacoes/index.ts": 1,
   "src/features/solicitacoes/pessoasDaEmpresa.ts": 1,
   "src/features/solicitacoes/schemas/solicitacao.schemas.ts": 1,
@@ -6719,7 +6809,7 @@
   "src/hooks/useLicitacoes.ts": 5,
   "src/hooks/useLimiteAlcada.ts": 2,
   "src/hooks/useMFA.ts": 1,
-  "src/hooks/usePagamentos.ts": 5,
+  "src/hooks/usePagamentos.ts": 8,
   "src/hooks/usePasswordResetRequests.ts": 1,
   "src/hooks/usePedidoOcorrencias.ts": 1,
   "src/hooks/usePermissions.ts": 2,
@@ -6967,7 +7057,7 @@
   "supabase/functions/_shared/security.ts": 2,
   "supabase/functions/_shared/spot_api.ts": 1,
   "supabase/functions/_shared/validation.ts": 3,
-  "supabase/functions/_shared/webauthn_verify.ts": 1,
+  "supabase/functions/_shared/webauthn_verify.ts": 2,
   "supabase/functions/_shared/xbz_client.ts": 1,
   "supabase/functions/_shared/xbz_pedido_map.ts": 1,
   "supabase/functions/_shared/xbz_portador.ts": 1,
@@ -6977,6 +7067,7 @@
   "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts": 2,
   "supabase/functions/check-expiry-alerts/contractExpiry.ts": 1,
   "supabase/functions/check-expiry-alerts/destinatarios.ts": 1,
+  "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts": 1,
   "supabase/functions/check-sla-alerts/failures.ts": 1,
   "supabase/functions/check-sla-alerts/prazoFornecedor.ts": 1,
   "supabase/functions/cotacao-followup-request/followUpRules.ts": 1,
@@ -7003,16 +7094,17 @@
   "supabase/functions/receive-os-sync/mapping.ts": 2,
   "supabase/functions/run-audit/securityDefinerDrift.ts": 1,
   "supabase/functions/scim-v2/active.ts": 1,
-  "supabase/functions/scim-v2/auth.ts": 1,
+  "supabase/functions/scim-v2/auth.ts": 2,
   "supabase/functions/scim-v2/contrato.ts": 1,
-  "supabase/functions/scim-v2/index.ts": 1,
+  "supabase/functions/scim-v2/index.ts": 2,
   "supabase/functions/scim-v2/log.ts": 1,
   "supabase/functions/security-event/eventos.ts": 1,
   "supabase/functions/send-push-notification/webpush.ts": 1,
   "supabase/functions/sincronizar-cadastros-singu/contatos.ts": 1,
   "supabase/functions/spot-proxy/sessions.ts": 1,
   "supabase/functions/spot-proxy/tenantPedido.ts": 1,
-  "supabase/functions/webauthn-authenticate/index.ts": 1
+  "supabase/functions/webauthn-authenticate/index.ts": 3,
+  "supabase/functions/webauthn-register/index.ts": 1
  },
  "sem_teste": {
   "telas": [
@@ -7093,7 +7185,6 @@
    "system-simulation",
    "tarefas-api",
    "tarefas-inbox",
-   "webauthn-register",
    "weekly-report",
    "weekly-summary-report",
    "xbz-proxy",

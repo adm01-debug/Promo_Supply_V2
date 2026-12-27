@@ -79,7 +79,7 @@
    "hooks_exportados": [
     "useSupplierScorecardData"
    ],
-   "linhas": 159,
+   "linhas": 164,
    "dominio": "components/compras",
    "tabelas": [
     "devolucoes",
@@ -638,7 +638,7 @@
     "useSolicitacoes",
     "useSolicitacoesKPIs"
    ],
-   "linhas": 658,
+   "linhas": 661,
    "dominio": "features/solicitacoes",
    "tabelas": [
     "approval_history",
@@ -668,7 +668,7 @@
     "src/features/solicitacoes/index.ts",
     "src/hooks/usePrefetch.ts"
    ],
-   "coberto_por_testes": 10
+   "coberto_por_testes": 11
   },
   {
    "arquivo": "src/features/tarefas/useUsuarioTarefasId.ts",
@@ -1025,7 +1025,7 @@
    "hooks_exportados": [
     "useBuyerPerformanceData"
    ],
-   "linhas": 371,
+   "linhas": 375,
    "dominio": "hooks",
    "tabelas": [
     "categorias",
@@ -1442,7 +1442,7 @@
    "hooks_exportados": [
     "useExecutiveDashboardData"
    ],
-   "linhas": 701,
+   "linhas": 713,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2057,7 +2057,7 @@
     "src/components/pagamentos/ThreeWayMatchPanel.tsx",
     "src/pages/pagamentos/Pagamentos.tsx"
    ],
-   "coberto_por_testes": 5
+   "coberto_por_testes": 8
   },
   {
    "arquivo": "src/hooks/usePasswordResetRequests.ts",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "29b80e6d717b2e3455e670990cd6496b380c5749",
+  "sha": "4ee49428f06a7cf3f781069b9e05915b8fca8cc3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-27 20:11 UTC",
-  "files_total": 2664,
-  "code_files": 2393,
-  "code_lines": 404271,
+  "generated_at": "2026-12-27 21:26 UTC",
+  "files_total": 2674,
+  "code_files": 2403,
+  "code_lines": 405547,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "e9d770bc476cbad7",
+ "facts_hash": "77290399507ac7bd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,9 +326,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 817,
+   ".ts": 823,
    ".sql": 806,
-   ".tsx": 677,
+   ".tsx": 681,
    ".mjs": 85,
    ".py": 5,
    ".js": 3
@@ -52209,6 +52209,7 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "profiles",
      "scim_provisioning_log",
      "sso_configurations",
      "user_tenants"
@@ -52540,11 +52541,11 @@
      "Autenticação falhou",
      "Authentication challenge expired",
      "Challenge mismatch",
+     "Credencial não pertence a este e-mail",
      "Credencial não pertence ao usuário do challenge",
      "Credential not registered",
      "Failed to create authentication challenge",
-     "Failed to create session",
-     "Falha ao atualizar credencial"
+     "Failed to create session"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -52572,13 +52573,13 @@
     "doc": "",
     "errors": [
      "Challenge mismatch",
+     "Conta sem e-mail para registrar passkey",
      "Failed to create registration challenge",
      "Failed to store credential",
      "Invalid action",
      "Invalid credential type",
      "Não autorizado: token ausente",
-     "Não autorizado: token inválido",
-     "Não autorizado: userId não corresponde ao usuário autenticado"
+     "Não autorizado: token inválido"
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -53898,7 +53899,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 438,
+  "components_count": 441,
   "hooks": [
    {
     "name": "useContacts",
@@ -55193,8 +55194,8 @@
   },
   {
    "module": "src/components",
-   "files": 398,
-   "lines": 69068,
+   "files": 401,
+   "lines": 69329,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -55795,8 +55796,8 @@
   },
   {
    "module": "src/features/solicitacoes",
-   "files": 24,
-   "lines": 2769,
+   "files": 25,
+   "lines": 2926,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -55818,6 +55819,7 @@
    ],
    "docs": [
     "pessoasDaEmpresa.ts: Opcoes de \"Entidade Solicitante\" e \"Gestor Responsavel\" do formulario de solicitacao, montadas a partir do que existe no banco. Antes destas funcoes o formulario oferecia listas fixas (\"Promo Supply\", \"Joao Silva\", ...) e gravava o nome escolhido no lugar do vinculo real.",
+    "useSolicitacoes.contagemEmMassa.test.tsx: Acao em massa: a janela dizia \"N atualizadas\" com o N de tudo que foi enviado, mesmo quando so parte mudava. Aqui o hook real fica ligado na janela real e o teste cobra o numero que mudou, num aviso de sucesso so.",
     "useSolicitacoes.decisaoDeAlcada.test.tsx: QA J3-24: aprovar compra em um clique, sem fluxo de aprovacao e sem registro de quem decidiu. A lista de solicitacoes alcancava o furo por dois caminhos: `updateStatus` (acao do cartao, inclusive o swipe \"Aprovar\") e `bulkUpdateStatus` (acao em lote, que gravava `{ status }` em N linhas de uma vez). …",
     "useSolicitacoes.rls.test.tsx: Regressão (migration 20261113123738): comprador não altera/exclui solicitação de outro. O RLS do Postgres filtra a linha em silêncio — o PostgREST devolve 0 linhas e nenhum erro. Antes o hook mostrava \"Solicitação atualizada!\" mesmo sem gravar nada; agora tem de falhar."
    ],
@@ -55831,6 +55833,7 @@
     "zod"
    ],
    "imports_modules": [
+    "src/components",
     "src/features/aprovacoes",
     "src/features/auth",
     "src/features/empresas",
@@ -55854,6 +55857,7 @@
     "src/features/solicitacoes/hooks/__tests__/useNomesDeGestor.test.tsx",
     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.autoAprovacao.test.tsx",
     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts",
+    "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.kpisInvalidados.test.tsx",
@@ -55916,7 +55920,7 @@
   {
    "module": "src/hooks",
    "files": 168,
-   "lines": 27228,
+   "lines": 27255,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -56378,7 +56382,7 @@
   {
    "module": "src/pages",
    "files": 369,
-   "lines": 72622,
+   "lines": 72631,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -56830,8 +56834,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 240,
-   "lines": 43610,
+   "files": 246,
+   "lines": 44432,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -58512,6 +58516,7 @@
      "supabase/functions/migrate-storage-paths/index.ts",
      "supabase/functions/punchout-receive/index.ts",
      "supabase/functions/receive-os-sync/index.ts",
+     "supabase/functions/scim-v2/index.ts",
      "supabase/functions/send-push-notification/index.ts"
     ],
     "update": [
@@ -59189,6 +59194,7 @@
      "supabase/functions/punchout-encrypt/index.ts",
      "supabase/functions/punchout-setup/index.ts",
      "supabase/functions/receive-os-sync/index.ts",
+     "supabase/functions/scim-v2/index.ts",
      "supabase/functions/send-push-notification/index.ts",
      "supabase/functions/spot-api/index.ts",
      "supabase/functions/spot-proxy/index.ts",
@@ -59196,6 +59202,9 @@
     ],
     "ref": [
      "supabase/functions/punchout-setup/seguranca.test.ts"
+    ],
+    "upsert": [
+     "supabase/functions/scim-v2/index.ts"
     ]
    },
    "user_tour_preferences": {
@@ -60288,7 +60297,8 @@
     "email",
     "expires_at",
     "id",
-    "type"
+    "type",
+    "user_id"
    ],
    "webauthn_credentials": [
     "created_at",
@@ -64647,6 +64657,10 @@
    },
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "msg": "${ids.length - data.length} de ${ids.length} solicitação(ões) não atualizada(s): ${motivos.join("
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "msg": "Decisão registrada, mas a trilha de auditoria não foi gravada."
    },
    {
@@ -66750,6 +66764,14 @@
     "msg": "audit_rls_policies devolveu zero policies: public deve ter RLS"
    },
    {
+    "file": "supabase/functions/scim-v2/escopo_test.ts",
+    "msg": "A user with this email address has already been registered"
+   },
+   {
+    "file": "supabase/functions/scim-v2/escopo_test.ts",
+    "msg": "User not found"
+   },
+   {
     "file": "supabase/functions/send-push-notification/index.ts",
     "msg": "Não autorizado: token ausente"
    },
@@ -66826,6 +66848,14 @@
     "msg": "HTTP ${response.status} failure"
    },
    {
+    "file": "supabase/functions/webauthn-authenticate/dono_credencial_test.ts",
+    "msg": "chamada inesperada: ${req.method} ${url.pathname}"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/email_caixa_test.ts",
+    "msg": "chamada inesperada: ${req.method} ${url.pathname}"
+   },
+   {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
     "msg": "Autenticação falhou"
    },
@@ -66836,6 +66866,10 @@
    {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
     "msg": "Challenge mismatch"
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/index.ts",
+    "msg": "Credencial não pertence a este e-mail"
    },
    {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
@@ -66874,8 +66908,20 @@
     "msg": "Payload de passkey inválido"
    },
    {
+    "file": "supabase/functions/webauthn-register/identidade_test.ts",
+    "msg": "chamada inesperada: ${req.method} ${url.pathname}"
+   },
+   {
+    "file": "supabase/functions/webauthn-register/identidade_test.ts",
+    "msg": "invalid"
+   },
+   {
     "file": "supabase/functions/webauthn-register/index.ts",
     "msg": "Challenge mismatch"
+   },
+   {
+    "file": "supabase/functions/webauthn-register/index.ts",
+    "msg": "Conta sem e-mail para registrar passkey"
    },
    {
     "file": "supabase/functions/webauthn-register/index.ts",
@@ -67647,6 +67693,10 @@
    },
    {
     "file": "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
+    "text": "prazo de hoje ja aparecia como risco de atraso."
+   },
+   {
+    "file": "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
     "text": "B3-478: o limite de aprovacao automatica vem do banco (Matriz de Alcada +"
    },
    {
@@ -67728,6 +67778,10 @@
    {
     "file": "src/components/pagamentos/threeWayMatch.ts",
     "text": "lugar onde nao muda decisao nenhuma (QA J7-30). A regra fica aqui, pura, para"
+   },
+   {
+    "file": "src/components/pedidos/PedidoMobileCard.tsx",
+    "text": "vazio ou invalido continua caindo no \"Prazo invalido\"."
    },
    {
     "file": "src/components/pedidos/PedidoMobileCard.tsx",
@@ -68923,6 +68977,10 @@
    },
    {
     "file": "src/pages/pedidos/pedidosHelpers.ts",
+    "text": "em UTC e, em Sao Paulo, vira 21h do dia anterior -- o prazo consumido saia um dia maior."
+   },
+   {
+    "file": "src/pages/pedidos/pedidosHelpers.ts",
     "text": "% do prazo consumido entre a emissao e a previsao; 0 quando nao da para medir. */"
    },
    {
@@ -69518,6 +69576,18 @@
     "text": "J7-34: destinatarios do alerta de vencimento (papel 'finance' e isolamento por tenant)."
    },
    {
+    "file": "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts",
+    "text": "* Dia civil de Sao Paulo nas regras de vencimento da edge."
+   },
+   {
+    "file": "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts",
+    "text": "Paulo ja e o dia seguinte, entao a conta com vencimento hoje caia como"
+   },
+   {
+    "file": "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts",
+    "text": "Dias inteiros entre o dia civil de Sao Paulo e o vencimento. Negativo = ja venceu. */"
+   },
+   {
     "file": "supabase/functions/check-expiry-alerts/index.ts",
     "text": "pagamentos de outro cliente no aviso de quem nao pode ve-los."
    },
@@ -69556,6 +69626,10 @@
    {
     "file": "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
     "text": "Deno unit tests da cobranca de prazo do fornecedor (tarefa [28] da coordenacao)."
+   },
+   {
+    "file": "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
+    "text": "01:30 de 27/12 em Sao Paulo ainda e 27/12 (04:30Z): nao pode sair \"vencido\"."
    },
    {
     "file": "supabase/functions/cotacao-followup-request/index.ts",
@@ -69914,8 +69988,16 @@
     "text": "versões diferentes da lib; `SupabaseClientLike` é o mínimo usado)."
    },
    {
+    "file": "supabase/functions/webauthn-authenticate/dono_credencial_test.ts",
+    "text": "CBOR minimo: cabecalho com tamanho ate 255."
+   },
+   {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
     "text": "Rate limit: mitiga brute-force / enumeração por IP+email"
+   },
+   {
+    "file": "supabase/functions/webauthn-register/identidade_test.ts",
+    "text": "`order=created_at.desc&limit=1` + `.single()`: o mais recente ou PGRST116."
    },
    {
     "file": "supabase/functions/webauthn-register/index.ts",
@@ -79743,6 +79825,11 @@
     "value": "\"11111111-2222-3333-4444-555555555555\""
    },
    {
+    "file": "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts",
+    "name": "DIA_MS",
+    "value": "86_400_000"
+   },
+   {
     "file": "supabase/functions/check-sla-alerts/index.ts",
     "name": "INTEGRATION_FAILURE_THRESHOLD",
     "value": "3"
@@ -80078,6 +80165,26 @@
     "value": "\"876000h\""
    },
    {
+    "file": "supabase/functions/scim-v2/escopo_test.ts",
+    "name": "EMPRESA_A",
+    "value": "\"aaaaaaaa-0000-0000-0000-000000000000\""
+   },
+   {
+    "file": "supabase/functions/scim-v2/escopo_test.ts",
+    "name": "EMPRESA_B",
+    "value": "\"bbbbbbbb-0000-0000-0000-000000000000\""
+   },
+   {
+    "file": "supabase/functions/scim-v2/escopo_test.ts",
+    "name": "SEM_EMPRESA",
+    "value": "\"c1000000-0000-0000-0000-000000000000\""
+   },
+   {
+    "file": "supabase/functions/scim-v2/escopo_test.ts",
+    "name": "NOVO",
+    "value": "\"d1000000-0000-0000-0000-000000000000\""
+   },
+   {
     "file": "supabase/functions/scim-v2/index.ts",
     "name": "POR_PAGINA",
     "value": "1000"
@@ -80223,6 +80330,26 @@
     "value": "60_000"
    },
    {
+    "file": "supabase/functions/webauthn-authenticate/dono_credencial_test.ts",
+    "name": "OUTRO",
+    "value": "\"outro@exemplo.test\""
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/dono_credencial_test.ts",
+    "name": "CHALLENGE",
+    "value": "\"Y2hhbGxlbmdl\""
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/email_caixa_test.ts",
+    "name": "EMAIL",
+    "value": "\"fulano@exemplo.test\""
+   },
+   {
+    "file": "supabase/functions/webauthn-authenticate/email_caixa_test.ts",
+    "name": "DIGITADO",
+    "value": "\" Fulano@Exemplo.test\""
+   },
+   {
     "file": "supabase/functions/webauthn-authenticate/index.ts",
     "name": "POR_PAGINA",
     "value": "1000"
@@ -80231,6 +80358,11 @@
     "file": "supabase/functions/webauthn-authenticate/index.ts",
     "name": "MAX_PAGINAS",
     "value": "10"
+   },
+   {
+    "file": "supabase/functions/webauthn-register/identidade_test.ts",
+    "name": "ORIGEM",
+    "value": "\"https://app.exemplo.test\""
    },
    {
     "file": "supabase/functions/xbz-proxy/index.ts",
@@ -89413,7 +89545,7 @@
    },
    {
     "file": "src/components/compras/scorecard/supplierScorecardData.ts",
-    "line": "const diff = (new Date(p.data_entrega!).getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);"
+    "line": "const diff = entrega === null ? 0 : (entrega.getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);"
    },
    {
     "file": "src/components/compras/sla-analysis/slaAnalysisData.ts",
@@ -89424,20 +89556,12 @@
     "line": "const cutoff = new Date(Date.now() - periodDays * 24 * 60 * 60 * 1000)"
    },
    {
-    "file": "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
-    "line": "const diffDays = Math.ceil((date.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));"
-   },
-   {
     "file": "src/components/mobile/MobileRefreshWrapper.tsx",
     "line": "setTimeout(() => setShowSuccess(false), 1500);"
    },
    {
     "file": "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
-    "line": "const fimMesAnterior = endOfMonth(subMonths(hoje, 1));"
-   },
-   {
-    "file": "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
-    "line": "const mesAnterior = startOfMonth(subMonths(hoje, 1));"
+    "line": "const mesAnterior = subMonths(mesAtual, 1);"
    },
    {
     "file": "src/components/pagamentos/PagamentoDetailModal.tsx",
@@ -89473,7 +89597,7 @@
    },
    {
     "file": "src/hooks/useBuyerPerformanceData.ts",
-    "line": "const diff = (new Date(p.data_entrega!).getTime() - new Date(p.data_emissao).getTime()) / (1000 * 60 * 60 * 24);"
+    "line": "const diff = entrega === null || emissao === null ? 0 : (entrega.getTime() - emissao.getTime()) / (1000 * 60 * 60 * 24);"
    },
    {
     "file": "src/hooks/useExecutiveDashboardData.ts",
@@ -89481,19 +89605,15 @@
    },
    {
     "file": "src/hooks/useExecutiveDashboardData.ts",
-    "line": "const diff = (new Date().getTime() - new Date(p.data_previsao as string).getTime()) / (1000 * 60 * 60 * 24);"
+    "line": "const diff = entrega === null ? 0 : (entrega.getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);"
    },
    {
     "file": "src/hooks/useExecutiveDashboardData.ts",
-    "line": "const diff = (new Date().getTime() - new Date(p.data_previsao).getTime()) / (1000 * 60 * 60 * 24);"
+    "line": "const diff = previsao === null ? 0 : (new Date().getTime() - previsao.getTime()) / (1000 * 60 * 60 * 24);"
    },
    {
     "file": "src/hooks/useExecutiveDashboardData.ts",
-    "line": "const diff = (new Date(p.data_entrega!).getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);"
-   },
-   {
-    "file": "src/hooks/useExecutiveDashboardData.ts",
-    "line": "const in30Days = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];"
+    "line": "const in30Days = formatDateBR(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), 'yyyy-MM-dd', '');"
    },
    {
     "file": "src/hooks/useFlashHighlight.ts",
@@ -89665,15 +89785,7 @@
    },
    {
     "file": "supabase/functions/check-expiry-alerts/index.ts",
-    "line": "(new Date(pag.data_vencimento).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)"
-   },
-   {
-    "file": "supabase/functions/check-expiry-alerts/index.ts",
     "line": "const fortyEightHoursAgo = new Date(now.getTime() - 48 * 60 * 60 * 1000).toISOString();"
-   },
-   {
-    "file": "supabase/functions/check-expiry-alerts/index.ts",
-    "line": "const threeDaysFromNow = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);"
    },
    {
     "file": "supabase/functions/check-sla-alerts/failures_test.ts",
@@ -89686,14 +89798,6 @@
    {
     "file": "supabase/functions/check-sla-alerts/index.ts",
     "line": "const INTEGRATION_LOOKBACK_MS = 6 * 60 * 60 * 1000; // 6h: só alerta falhas numa janela recente"
-   },
-   {
-    "file": "supabase/functions/check-sla-alerts/index.ts",
-    "line": "const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];"
-   },
-   {
-    "file": "supabase/functions/check-sla-alerts/index.ts",
-    "line": "const twoDays = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];"
    },
    {
     "file": "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
@@ -95472,6 +95576,46 @@
     "name": "${nome}: todo alvo do tour existe como data-tour no código da página ou da casca"
    },
    {
+    "file": "src/components/pagamentos/__tests__/PagamentoAdvancedKPIs.fuso.test.tsx",
+    "name": "PagamentoAdvancedKPIs — data sem hora conta no dia local"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoAdvancedKPIs.fuso.test.tsx",
+    "name": "conta que vence hoje nao e vencida"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoAdvancedKPIs.fuso.test.tsx",
+    "name": "conta que venceu ontem continua vencida"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoAdvancedKPIs.fuso.test.tsx",
+    "name": "vence hoje nao entra no valor vencido"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoAdvancedKPIs.fuso.test.tsx",
+    "name": "pago no dia 1o conta no mes atual"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoAdvancedKPIs.fuso.test.tsx",
+    "name": "vence hoje nao entra na faixa 8-15 do Aging"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoFinancialDashboard.fuso.test.tsx",
+    "name": "PagamentoFinancialDashboard — calendario no dia local"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoFinancialDashboard.fuso.test.tsx",
+    "name": "hoje e o dia 1o: vencimento do dia 1o conta no mes certo, nao no dia 31"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoFinancialDashboard.fuso.test.tsx",
+    "name": "mes local ainda e novembro as 22h do dia 30: conta de 01/12 nao entra"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoFinancialDashboard.fuso.test.tsx",
+    "name": "vencimento de ontem (ultimo dia do mes anterior) nao aparece neste mes"
+   },
+   {
     "file": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
     "name": "PagamentoMobileCard — teclado (UX-05 / etapa 233)"
    },
@@ -95498,6 +95642,22 @@
    {
     "file": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
     "name": "sem onView o cartao NAO entra na ordem de tabulacao"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoNotificationsWidget.fuso.test.tsx",
+    "name": "PagamentoNotificationsWidget — data sem hora conta no dia local"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoNotificationsWidget.fuso.test.tsx",
+    "name": "conta que vence hoje nao aparece como vencida (22h de Sao Paulo)"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoNotificationsWidget.fuso.test.tsx",
+    "name": "conta que venceu ontem continua aparecendo como vencida"
+   },
+   {
+    "file": "src/components/pagamentos/__tests__/PagamentoNotificationsWidget.fuso.test.tsx",
+    "name": "conta que vence amanha aparece como "
    },
    {
     "file": "src/components/pagamentos/__tests__/abatimentoCreditoConcorrente.test.ts",
@@ -96917,7 +97077,7 @@
    },
    {
     "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
-    "name": "em lote, o aviso de sucesso e o desfazer contam so o que foi enviado"
+    "name": "em lote, o aviso de sucesso e o desfazer contam so o que mudou"
    },
    {
     "file": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
@@ -98734,6 +98894,38 @@
    {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts",
     "name": "mantem a busca no hook"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+    "name": "acao em massa: o aviso conta o que mudou"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+    "name": "aprovacao parcial: um sucesso com o numero real e um aviso do que ficou"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+    "name": "aprovacao de tudo: um aviso so"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+    "name": "quem ja esta aprovada nao e decidida de novo nem entra na conta"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+    "name": "selecao toda ja no destino: nada e gravado nem comemorado"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+    "name": "nada aprovado: so o erro"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+    "name": "desfazer que volta so parte nao diz que desfez tudo"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+    "name": "transicao invalida e linha recusada pelo banco ficam fora da conta"
    },
    {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
@@ -136995,6 +137187,7 @@
    "supabase/functions/run-audit/index.ts",
    "supabase/functions/run-audit/rls_test.ts",
    "supabase/functions/run-audit/securityDefinerDrift.ts",
+   "supabase/functions/scim-v2/escopo_test.ts",
    "supabase/functions/scim-v2/index.ts",
    "supabase/functions/scim-v2/paginacao_test.ts",
    "supabase/functions/security-event/index.ts",
@@ -137007,8 +137200,11 @@
    "supabase/functions/tarefas-api/index.ts",
    "supabase/functions/tarefas-inbox/index.ts",
    "supabase/functions/telemetry/index.ts",
+   "supabase/functions/webauthn-authenticate/dono_credencial_test.ts",
+   "supabase/functions/webauthn-authenticate/email_caixa_test.ts",
    "supabase/functions/webauthn-authenticate/index.ts",
    "supabase/functions/webauthn-authenticate/paginacao_test.ts",
+   "supabase/functions/webauthn-register/identidade_test.ts",
    "supabase/functions/webauthn-register/index.ts",
    "supabase/functions/weekly-report/index.ts",
    "supabase/functions/weekly-summary-report/index.ts",
@@ -157744,7 +157940,7 @@
   },
   "src/components/compras/BulkOperationsPreview.tsx": {
    "path": "src/components/compras/BulkOperationsPreview.tsx",
-   "lines": 574,
+   "lines": 589,
    "exports": [
     "function BulkOperationsPreview"
    ],
@@ -158361,7 +158557,7 @@
   },
   "src/components/compras/DemandPredictionPanel.tsx": {
    "path": "src/components/compras/DemandPredictionPanel.tsx",
-   "lines": 424,
+   "lines": 427,
    "exports": [
     "function DemandPredictionPanel"
    ],
@@ -159553,7 +159749,7 @@
   },
   "src/components/compras/PurchaseClimateWidget.tsx": {
    "path": "src/components/compras/PurchaseClimateWidget.tsx",
-   "lines": 341,
+   "lines": 344,
    "exports": [
     "const PurchaseClimateWidget"
    ],
@@ -163117,7 +163313,7 @@
   },
   "src/components/compras/scorecard/supplierScorecardData.ts": {
    "path": "src/components/compras/scorecard/supplierScorecardData.ts",
-   "lines": 159,
+   "lines": 164,
    "exports": [
     "interface SupplierScore",
     "function calcularNotaGeral",
@@ -163204,7 +163400,7 @@
    ],
    "temporal": [
     "const cutoff = new Date(Date.now() - periodDays * 24 * 60 * 60 * 1000).toISOString();",
-    "const diff = (new Date(p.data_entrega!).getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);"
+    "const diff = entrega === null ? 0 : (entrega.getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);"
    ]
   },
   "src/components/compras/scorecard/__tests__/supplierScorecardData.test.ts": {
@@ -163384,7 +163580,7 @@
   },
   "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx": {
    "path": "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
-   "lines": 590,
+   "lines": 597,
    "exports": [
     "function Step1Identification",
     "function Step2Specifications",
@@ -163412,10 +163608,8 @@
     }
    ],
    "rule_comments": [
+    "prazo de hoje ja aparecia como risco de atraso.",
     "B3-478: o limite de aprovacao automatica vem do banco (Matriz de Alcada +"
-   ],
-   "temporal": [
-    "const diffDays = Math.ceil((date.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));"
    ]
   },
   "src/components/compras/solicitacao/SolicitacaoReviewStep.tsx": {
@@ -164085,7 +164279,7 @@
   },
   "src/components/pagamentos/PagamentoAdvancedKPIs.tsx": {
    "path": "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
-   "lines": 164,
+   "lines": 168,
    "exports": [
     "const PagamentoAdvancedKPIs"
    ],
@@ -164097,8 +164291,7 @@
     }
    ],
    "temporal": [
-    "const fimMesAnterior = endOfMonth(subMonths(hoje, 1));",
-    "const mesAnterior = startOfMonth(subMonths(hoje, 1));"
+    "const mesAnterior = subMonths(mesAtual, 1);"
    ]
   },
   "src/components/pagamentos/PagamentoDetailModal.tsx": {
@@ -164200,7 +164393,7 @@
   },
   "src/components/pagamentos/PagamentoFinancialDashboard.tsx": {
    "path": "src/components/pagamentos/PagamentoFinancialDashboard.tsx",
-   "lines": 169,
+   "lines": 179,
    "exports": [
     "const PagamentoFinancialDashboard"
    ],
@@ -164255,7 +164448,7 @@
   },
   "src/components/pagamentos/PagamentoNotificationsWidget.tsx": {
    "path": "src/components/pagamentos/PagamentoNotificationsWidget.tsx",
-   "lines": 104,
+   "lines": 111,
    "exports": [
     "const PagamentoNotificationsWidget"
    ]
@@ -164314,6 +164507,39 @@
     "* 0.01 exato em ponto flutuante (da 0.01000000000005), entao a comparacao e'"
    ]
   },
+  "src/components/pagamentos/__tests__/PagamentoAdvancedKPIs.fuso.test.tsx": {
+   "path": "src/components/pagamentos/__tests__/PagamentoAdvancedKPIs.fuso.test.tsx",
+   "lines": 92,
+   "is_test": true,
+   "rule_comments": [
+    "vencimento hoje ja entrava como vencida antes da meia-noite."
+   ],
+   "doc": "Tarefa 221 (PM-E679, segunda parte): conta e comparacao com data sem hora. `data_vencimento`/`data_pagamento` sao colunas DATE. `new Date(\"AAAA-MM-DD\")` ancora em UTC e vira 21h do dia anterior em Sao Paulo, entao a conta que vence hoje entrava como vencida. Os testes rodam com TZ=America/Sao_Paulo …",
+   "tests": [
+    "PagamentoAdvancedKPIs — data sem hora conta no dia local",
+    "conta que vence hoje nao e vencida",
+    "conta que venceu ontem continua vencida",
+    "vence hoje nao entra no valor vencido",
+    "pago no dia 1o conta no mes atual",
+    "vence hoje nao entra na faixa 8-15 do Aging"
+   ]
+  },
+  "src/components/pagamentos/__tests__/PagamentoFinancialDashboard.fuso.test.tsx": {
+   "path": "src/components/pagamentos/__tests__/PagamentoFinancialDashboard.fuso.test.tsx",
+   "lines": 59,
+   "is_test": true,
+   "rule_comments": [
+    "30/11 e o vencimento do dia 1o nao aparecia em nenhum dia do mes.",
+    "O cabecalho do calendario diz dezembro; o dia 1o tem 1 vencimento."
+   ],
+   "doc": "Tarefa 221 (PM-E679): calendario de vencimentos e fluxo de caixa por dia local. `data_vencimento` e coluna DATE. Sem `parseLocalDate` a conta do dia 1o caia no dia 31 do mes anterior (meia-noite UTC) e o \"hoje\" do calendario marcava o dia errado ate as 21h em Sao Paulo. TZ=America/Sao_Paulo vem do v …",
+   "tests": [
+    "PagamentoFinancialDashboard — calendario no dia local",
+    "hoje e o dia 1o: vencimento do dia 1o conta no mes certo, nao no dia 31",
+    "mes local ainda e novembro as 22h do dia 30: conta de 01/12 nao entra",
+    "vencimento de ontem (ultimo dia do mes anterior) nao aparece neste mes"
+   ]
+  },
   "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx": {
    "path": "src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx",
    "lines": 79,
@@ -164330,6 +164556,21 @@
     "outra tecla nao abre nada",
     "o clique continua funcionando",
     "sem onView o cartao NAO entra na ordem de tabulacao"
+   ]
+  },
+  "src/components/pagamentos/__tests__/PagamentoNotificationsWidget.fuso.test.tsx": {
+   "path": "src/components/pagamentos/__tests__/PagamentoNotificationsWidget.fuso.test.tsx",
+   "lines": 55,
+   "is_test": true,
+   "rule_comments": [
+    "* Tarefa 221 (PM-E679): aviso \"vence hoje\" nao pode aparecer como vencido."
+   ],
+   "doc": "Tarefa 221 (PM-E679): aviso \"vence hoje\" nao pode aparecer como vencido. `data_vencimento` e coluna DATE. `new Date(\"AAAA-MM-DD\")` ancora em UTC e vira 21h do dia anterior em Sao Paulo, entao a conta que vence hoje entrava em \"Vencidas\". TZ=America/Sao_Paulo vem do vitest.config.ts.",
+   "tests": [
+    "PagamentoNotificationsWidget — data sem hora conta no dia local",
+    "conta que vence hoje nao aparece como vencida (22h de Sao Paulo)",
+    "conta que venceu ontem continua aparecendo como vencida",
+    "conta que vence amanha aparece como "
    ]
   },
   "src/components/pagamentos/__tests__/abatimentoCreditoConcorrente.test.ts": {
@@ -164577,7 +164818,7 @@
   },
   "src/components/pedidos/PedidoMobileCard.tsx": {
    "path": "src/components/pedidos/PedidoMobileCard.tsx",
-   "lines": 279,
+   "lines": 280,
    "exports": [
     "const PedidoMobileCard"
    ],
@@ -164629,6 +164870,7 @@
     }
    ],
    "rule_comments": [
+    "vazio ou invalido continua caindo no \"Prazo invalido\".",
     "Prazo e Valor */}"
    ]
   },
@@ -166616,7 +166858,7 @@
     "na lista, so o pedido alheio oferece Aprovar e Rejeitar",
     "em lote, aprovar deixa de fora o proprio pedido e avisa",
     "em lote, rejeitar so o proprio nao grava; cancelar continua",
-    "em lote, o aviso de sucesso e o desfazer contam so o que foi enviado",
+    "em lote, o aviso de sucesso e o desfazer contam so o que mudou",
     "SolicitacaoKanban: arrastar",
     "o proprio pedido nao vai para Aprovado",
     "gravacao recusada nao mostra sucesso",
@@ -169061,7 +169303,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 658,
+   "lines": 661,
    "exports": [
     "type CostCenter",
     "type GrupoProducao",
@@ -169154,6 +169396,7 @@
    ],
    "errors": [
     "${excluidos} de ${ids.length} solicitação(ões) excluída(s). ${MOTIVO_DEPENDENTES_SOLICITACAO}",
+    "${ids.length - data.length} de ${ids.length} solicitação(ões) não atualizada(s): ${motivos.join(",
     "Decisão registrada, mas a trilha de auditoria não foi gravada.",
     "Erro ao atualizar: ",
     "Erro ao criar solicitação: ",
@@ -169303,9 +169546,25 @@
     "mantem a busca no hook"
    ]
   },
+  "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx": {
+   "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+   "lines": 153,
+   "is_test": true,
+   "doc": "Acao em massa: a janela dizia \"N atualizadas\" com o N de tudo que foi enviado, mesmo quando so parte mudava. Aqui o hook real fica ligado na janela real e o teste cobra o numero que mudou, num aviso de sucesso so.",
+   "tests": [
+    "acao em massa: o aviso conta o que mudou",
+    "aprovacao parcial: um sucesso com o numero real e um aviso do que ficou",
+    "aprovacao de tudo: um aviso so",
+    "quem ja esta aprovada nao e decidida de novo nem entra na conta",
+    "selecao toda ja no destino: nada e gravado nem comemorado",
+    "nada aprovado: so o erro",
+    "desfazer que volta so parte nao diz que desfez tudo",
+    "transicao invalida e linha recusada pelo banco ficam fora da conta"
+   ]
+  },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx": {
    "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
-   "lines": 164,
+   "lines": 165,
    "is_test": true,
    "rule_comments": [
     "* Agora os dois passam por `decidirSolicitacao`, a mesma regra do Kanban e do"
@@ -169724,7 +169983,7 @@
   },
   "src/hooks/executiveDashboardDerive.ts": {
    "path": "src/hooks/executiveDashboardDerive.ts",
-   "lines": 305,
+   "lines": 316,
    "exports": [
     "const MONTH_LABELS",
     "const WINDOW_MONTHS",
@@ -170515,7 +170774,7 @@
   },
   "src/hooks/useBuyerPerformanceData.ts": {
    "path": "src/hooks/useBuyerPerformanceData.ts",
-   "lines": 371,
+   "lines": 375,
    "exports": [
     "interface BuyerData",
     "function useBuyerPerformanceData"
@@ -170618,7 +170877,7 @@
     "useBuyerPerformanceData"
    ],
    "temporal": [
-    "const diff = (new Date(p.data_entrega!).getTime() - new Date(p.data_emissao).getTime()) / (1000 * 60 * 60 * 24);"
+    "const diff = entrega === null || emissao === null ? 0 : (entrega.getTime() - emissao.getTime()) / (1000 * 60 * 60 * 24);"
    ]
   },
   "src/hooks/useCatalogoPim.ts": {
@@ -171449,7 +171708,7 @@
   },
   "src/hooks/useExecutiveDashboardData.ts": {
    "path": "src/hooks/useExecutiveDashboardData.ts",
-   "lines": 701,
+   "lines": 713,
    "exports": [
     "interface ExecutiveMetrics",
     "interface CategorySpendItem",
@@ -171532,10 +171791,9 @@
    ],
    "temporal": [
     "const days = Math.max(0, Math.round((new Date().getTime() - new Date(w.created_at || Date.now()).getTime()) / (1000 * 60 * 60 * 24)));",
-    "const diff = (new Date().getTime() - new Date(p.data_previsao as string).getTime()) / (1000 * 60 * 60 * 24);",
-    "const diff = (new Date().getTime() - new Date(p.data_previsao).getTime()) / (1000 * 60 * 60 * 24);",
-    "const diff = (new Date(p.data_entrega!).getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);",
-    "const in30Days = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];"
+    "const diff = entrega === null ? 0 : (entrega.getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);",
+    "const diff = previsao === null ? 0 : (new Date().getTime() - previsao.getTime()) / (1000 * 60 * 60 * 24);",
+    "const in30Days = formatDateBR(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), 'yyyy-MM-dd', '');"
    ],
    "percents": [
     "// Snapshot dos KPIs avançados, 100% derivado do banco (sem baseline fictício).",
@@ -187852,7 +188110,7 @@
   },
   "src/pages/pedidos/pedidosHelpers.ts": {
    "path": "src/pages/pedidos/pedidosHelpers.ts",
-   "lines": 79,
+   "lines": 81,
    "exports": [
     "type SaudeDoPrazoStatus",
     "interface SaudeDoPrazo",
@@ -187887,6 +188145,7 @@
     "olhar prazo, status ou data. Aqui o estado vem do dado: a mesma `calcularSLA`",
     "prazo (emissao -> previsao) ja foi consumido. Sem previsao nao ha medida -",
     "% do prazo ja consumido - 100 quando estourou, 0 quando nao da para medir. */",
+    "em UTC e, em Sao Paulo, vira 21h do dia anterior -- o prazo consumido saia um dia maior.",
     "% do prazo consumido entre a emissao e a previsao; 0 quando nao da para medir. */"
    ],
    "percents": [
@@ -188134,7 +188393,7 @@
   },
   "src/pages/portal-fornecedor/PortalFornecedor.tsx": {
    "path": "src/pages/portal-fornecedor/PortalFornecedor.tsx",
-   "lines": 447,
+   "lines": 454,
    "exports": [
     "function PortalFornecedor"
    ],
@@ -196535,9 +196794,35 @@
    ],
    "doc": "J7-34: destinatarios do alerta de vencimento (papel 'finance' e isolamento por tenant). Run: deno test --allow-net --allow-env --allow-read supabase/functions/check-expiry-alerts"
   },
+  "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts": {
+   "path": "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts",
+   "lines": 42,
+   "exports": [
+    "function diaEmSaoPaulo",
+    "function diaEmSaoPauloMais",
+    "function dataBR",
+    "function diasAteVencimento"
+   ],
+   "params": [
+    {
+     "name": "DIA_MS",
+     "value": "86_400_000"
+    }
+   ],
+   "rule_comments": [
+    "* Dia civil de Sao Paulo nas regras de vencimento da edge.",
+    "Paulo ja e o dia seguinte, entao a conta com vencimento hoje caia como",
+    "Dias inteiros entre o dia civil de Sao Paulo e o vencimento. Negativo = ja venceu. */"
+   ],
+   "doc": "Dia civil de Sao Paulo nas regras de vencimento da edge. Separado do handler para poder testar sem Supabase (diaSaoPaulo_test.ts)."
+  },
+  "supabase/functions/check-expiry-alerts/diaSaoPaulo_test.ts": {
+   "path": "supabase/functions/check-expiry-alerts/diaSaoPaulo_test.ts",
+   "lines": 30
+  },
   "supabase/functions/check-expiry-alerts/index.ts": {
    "path": "supabase/functions/check-expiry-alerts/index.ts",
-   "lines": 276,
+   "lines": 277,
    "tables": [
     {
      "table": "cotacoes",
@@ -196679,9 +196964,7 @@
    ],
    "temporal": [
     "(new Date(cotacao.validade_proposta!).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)",
-    "(new Date(pag.data_vencimento).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)",
-    "const fortyEightHoursAgo = new Date(now.getTime() - 48 * 60 * 60 * 1000).toISOString();",
-    "const threeDaysFromNow = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);"
+    "const fortyEightHoursAgo = new Date(now.getTime() - 48 * 60 * 60 * 1000).toISOString();"
    ],
    "uses_service_role": true
   },
@@ -196811,7 +197094,7 @@
   },
   "supabase/functions/check-sla-alerts/index.ts": {
    "path": "supabase/functions/check-sla-alerts/index.ts",
-   "lines": 364,
+   "lines": 365,
    "tables": [
     {
      "table": "pedidos",
@@ -196948,9 +197231,7 @@
     "6. Cobranca de prazo do fornecedor (tarefa [28] da coordenacao): pedido em"
    ],
    "temporal": [
-    "const INTEGRATION_LOOKBACK_MS = 6 * 60 * 60 * 1000; // 6h: só alerta falhas numa janela recente",
-    "const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];",
-    "const twoDays = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];"
+    "const INTEGRATION_LOOKBACK_MS = 6 * 60 * 60 * 1000; // 6h: só alerta falhas numa janela recente"
    ],
    "pagination": [
     "20",
@@ -196960,7 +197241,7 @@
   },
   "supabase/functions/check-sla-alerts/prazoFornecedor.ts": {
    "path": "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
-   "lines": 336,
+   "lines": 355,
    "exports": [
     "const JANELA_COBRANCA_HORAS",
     "const GRUPO_COMPRAS",
@@ -196970,8 +197251,10 @@
     "interface Logger",
     "interface ResultadoCobrancaPrazo",
     "type RegistrarAviso",
+    "function diaEmSaoPaulo",
     "function diasAte",
     "function dataBR",
+    "function somaDias",
     "function prazoEmPalavras",
     "function nomeDoFornecedor",
     "function textoParaFornecedor",
@@ -197037,7 +197320,7 @@
   },
   "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts": {
    "path": "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
-   "lines": 252,
+   "lines": 298,
    "errors": [
     "tabela inesperada no teste: ${tabela}"
    ],
@@ -197049,7 +197332,8 @@
     }
    ],
    "rule_comments": [
-    "Deno unit tests da cobranca de prazo do fornecedor (tarefa [28] da coordenacao)."
+    "Deno unit tests da cobranca de prazo do fornecedor (tarefa [28] da coordenacao).",
+    "01:30 de 27/12 em Sao Paulo ainda e 27/12 (04:30Z): nao pode sair \"vencido\"."
    ],
    "doc": "Deno unit tests da cobranca de prazo do fornecedor (tarefa [28] da coordenacao). Run: deno test --allow-env --allow-read supabase/functions/check-sla-alerts"
   },
@@ -199906,12 +200190,56 @@
    ],
    "doc": "Contrato SCIM do `scim-v2`: os schemas dos payloads que o IdP manda e a classificacao do erro. Mora fora do `index.ts` porque la o modulo chama `serve()` no import -- um teste que importasse o index subiria um servidor. Sao as mesmas definicoes que estavam em index.ts:12-28; nada mudou de regra, so …"
   },
+  "supabase/functions/scim-v2/escopo_test.ts": {
+   "path": "supabase/functions/scim-v2/escopo_test.ts",
+   "lines": 243,
+   "errors": [
+    "A user with this email address has already been registered",
+    "User not found"
+   ],
+   "params": [
+    {
+     "name": "EMPRESA_A",
+     "value": "\"aaaaaaaa-0000-0000-0000-000000000000\""
+    },
+    {
+     "name": "EMPRESA_B",
+     "value": "\"bbbbbbbb-0000-0000-0000-000000000000\""
+    },
+    {
+     "name": "SEM_EMPRESA",
+     "value": "\"c1000000-0000-0000-0000-000000000000\""
+    },
+    {
+     "name": "NOVO",
+     "value": "\"d1000000-0000-0000-0000-000000000000\""
+    }
+   ],
+   "doc": "O token SCIM de uma empresa opera so os usuarios dela. Roda o handler real contra um GoTrue/PostgREST falso com duas empresas.",
+   "uses_service_role": true
+  },
   "supabase/functions/scim-v2/index.ts": {
    "path": "supabase/functions/scim-v2/index.ts",
-   "lines": 332,
+   "lines": 396,
    "tables": [
     {
      "table": "sso_configurations",
+     "op": "select"
+    },
+    {
+     "table": "user_tenants",
+     "op": "upsert"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
+    },
+    {
+     "table": "user_tenants",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
      "op": "select"
     }
    ],
@@ -199921,6 +200249,14 @@
      "is_active",
      "scim_token_hash",
      "tenant_id"
+    ],
+    "profiles": [
+     "tenant_id",
+     "user_id"
+    ],
+    "user_tenants": [
+     "tenant_id",
+     "user_id"
     ]
    },
    "env": [
@@ -200919,9 +201255,50 @@
     "const timeoutId = setTimeout(() => controller.abort(), 3000);"
    ]
   },
+  "supabase/functions/webauthn-authenticate/dono_credencial_test.ts": {
+   "path": "supabase/functions/webauthn-authenticate/dono_credencial_test.ts",
+   "lines": 119,
+   "errors": [
+    "chamada inesperada: ${req.method} ${url.pathname}"
+   ],
+   "params": [
+    {
+     "name": "OUTRO",
+     "value": "\"outro@exemplo.test\""
+    },
+    {
+     "name": "CHALLENGE",
+     "value": "\"Y2hhbGxlbmdl\""
+    }
+   ],
+   "rule_comments": [
+    "CBOR minimo: cabecalho com tamanho ate 255."
+   ],
+   "doc": "O link de sessao do `finish` so pode sair para a conta dona da credencial. Roda o handler real, com assinatura ES256 de verdade, contra um GoTrue/PostgREST falso.",
+   "uses_service_role": true
+  },
+  "supabase/functions/webauthn-authenticate/email_caixa_test.ts": {
+   "path": "supabase/functions/webauthn-authenticate/email_caixa_test.ts",
+   "lines": 78,
+   "errors": [
+    "chamada inesperada: ${req.method} ${url.pathname}"
+   ],
+   "params": [
+    {
+     "name": "EMAIL",
+     "value": "\"fulano@exemplo.test\""
+    },
+    {
+     "name": "DIGITADO",
+     "value": "\" Fulano@Exemplo.test\""
+    }
+   ],
+   "doc": "O GoTrue e o gatilho `trg_normalize_email` guardam o e-mail em minusculas: quem digitava com maiuscula nao entrava por passkey. Roda o handler real contra um GoTrue/PostgREST falso que compara o e-mail como o de verdade.",
+   "uses_service_role": true
+  },
   "supabase/functions/webauthn-authenticate/index.ts": {
    "path": "supabase/functions/webauthn-authenticate/index.ts",
-   "lines": 289,
+   "lines": 298,
    "tables": [
     {
      "table": "webauthn_credentials",
@@ -200973,6 +201350,7 @@
     "Autenticação falhou",
     "Authentication challenge expired",
     "Challenge mismatch",
+    "Credencial não pertence a este e-mail",
     "Credencial não pertence ao usuário do challenge",
     "Credential not registered",
     "Failed to create authentication challenge",
@@ -201033,9 +201411,28 @@
    "doc": "`auth.admin.listUsers()` sem parametros devolve so 50 usuarios: o passkey de quem estava depois disso respondia \"Autenticacao falhou\". Roda o handler real contra um GoTrue/PostgREST falso que pagina como o de verdade.",
    "uses_service_role": true
   },
+  "supabase/functions/webauthn-register/identidade_test.ts": {
+   "path": "supabase/functions/webauthn-register/identidade_test.ts",
+   "lines": 167,
+   "errors": [
+    "chamada inesperada: ${req.method} ${url.pathname}",
+    "invalid"
+   ],
+   "params": [
+    {
+     "name": "ORIGEM",
+     "value": "\"https://app.exemplo.test\""
+    }
+   ],
+   "rule_comments": [
+    "`order=created_at.desc&limit=1` + `.single()`: o mais recente ou PGRST116."
+   ],
+   "doc": "O cadastro de passkey usa a identidade da sessao (user_id e e-mail da conta) no `start` e no `finish`; o e-mail do corpo so existe pelo contrato. Roda o handler real contra um GoTrue/PostgREST falso que aplica os filtros.",
+   "uses_service_role": true
+  },
   "supabase/functions/webauthn-register/index.ts": {
    "path": "supabase/functions/webauthn-register/index.ts",
-   "lines": 265,
+   "lines": 268,
    "tables": [
     {
      "table": "webauthn_challenges",
@@ -201068,7 +201465,8 @@
      "email",
      "expires_at",
      "id",
-     "type"
+     "type",
+     "user_id"
     ]
    },
    "env": [
@@ -201078,6 +201476,7 @@
    ],
    "errors": [
     "Challenge mismatch",
+    "Conta sem e-mail para registrar passkey",
     "Failed to create registration challenge",
     "Failed to store credential",
     "Invalid action",
@@ -205851,10 +206250,88 @@
   }
  },
  "git": {
-  "sha": "29b80e6d717b2e3455e670990cd6496b380c5749",
+  "sha": "4ee49428f06a7cf3f781069b9e05915b8fca8cc3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "4ee4942",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(datas): data sem hora passa a contar no dia de Sao Paulo, nao em UTC (#1509)",
+    "files": [
+     "src/components/compras/DemandPredictionPanel.tsx",
+     "src/components/compras/PurchaseClimateWidget.tsx",
+     "src/components/compras/scorecard/supplierScorecardData.ts",
+     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
+     "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
+     "src/components/pagamentos/PagamentoFinancialDashboard.tsx",
+     "src/components/pagamentos/PagamentoNotificationsWidget.tsx",
+     "src/components/pagamentos/__tests__/PagamentoAdvancedKPIs.fuso.test.tsx",
+     "src/components/pagamentos/__tests__/PagamentoFinancialDashboard.fuso.test.tsx",
+     "src/components/pagamentos/__tests__/PagamentoNotificationsWidget.fuso.test.tsx",
+     "src/components/pedidos/PedidoMobileCard.tsx",
+     "src/hooks/executiveDashboardDerive.ts",
+     "src/hooks/useBuyerPerformanceData.ts",
+     "src/hooks/useExecutiveDashboardData.ts",
+     "src/pages/pedidos/pedidosHelpers.ts",
+     "src/pages/portal-fornecedor/PortalFornecedor.tsx",
+     "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts",
+     "supabase/functions/check-expiry-alerts/diaSaoPaulo_test.ts",
+     "supabase/functions/check-expiry-alerts/index.ts",
+     "supabase/functions/check-sla-alerts/index.ts",
+     "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
+     "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts"
+    ]
+   },
+   {
+    "sha": "2016b6c",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(aprovacoes): aviso em massa conta só o que mudou, sem sucesso duplicado (#1515)",
+    "files": [
+     "src/components/compras/BulkOperationsPreview.tsx",
+     "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
+     "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/pages/solicitacoes/Solicitacoes.tsx"
+    ]
+   },
+   {
+    "sha": "b1cc1af",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(auth): usar a identidade da sessão no cadastro de passkey (#1518)",
+    "files": [
+     "supabase/functions/webauthn-register/identidade_test.ts",
+     "supabase/functions/webauthn-register/index.ts"
+    ]
+   },
+   {
+    "sha": "d69af1c",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(scim): aplica o escopo da empresa do token nas operações de usuário (#1506)",
+    "files": [
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "supabase/functions/scim-v2/escopo_test.ts",
+     "supabase/functions/scim-v2/index.ts"
+    ]
+   },
+   {
+    "sha": "7d74bb0",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(edge): reforça a conferência de identidade no login por passkey (#1512)",
+    "files": [
+     "supabase/functions/webauthn-authenticate/dono_credencial_test.ts",
+     "supabase/functions/webauthn-authenticate/email_caixa_test.ts",
+     "supabase/functions/webauthn-authenticate/index.ts"
+    ]
+   },
    {
     "sha": "29b80e6",
     "date": "2026-12-27",
@@ -206178,141 +206655,39 @@
      "supabase/migrations/ledger.json",
      "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql"
     ]
-   },
-   {
-    "sha": "37b8916",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(eventos): sobe o kit promo-tarefas da 0.20.1 para a 0.23.1 (#1478)",
-    "files": [
-     ".promo-tarefas.lock",
-     "scripts/check-migrations.mjs",
-     "src/vendor/promo-tarefas/adapters/supabaseTarefas.ts",
-     "src/vendor/promo-tarefas/adapters/supabaseTarefasPainel.ts",
-     "src/vendor/promo-tarefas/components/tasks/__tests__/NewTaskDialog.destino.test.tsx",
-     "src/vendor/promo-tarefas/components/tasks/exemplo/TarefasExemplo.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/CancelarTarefaDialog.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/new-task/TaskTitleField.tsx",
-     "src/vendor/promo-tarefas/components/tasks/shared/sheet/PainelColaboracao.tsx",
-     "supabase/functions/_shared/contratos_tarefas.test.ts",
-     "supabase/functions/_shared/promo-tarefas/api.ts",
-     "supabase/functions/_shared/promo-tarefas/banco.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-     "supabase/functions/_shared/promo-tarefas/contrato.ts",
-     "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
-     "supabase/functions/_shared/promo-tarefas/envelope.ts",
-     "supabase/functions/_shared/promo-tarefas/eventos.ts",
-     "supabase/functions/_shared/promo-tarefas/inbox.ts",
-     "supabase/functions/_shared/promo-tarefas/registrador.test.ts",
-     "supabase/functions/_shared/promo-tarefas/validacao.ts",
-     "supabase/functions/_shared/promo-tarefas/versionamento.test.ts",
-     "supabase/functions/_shared/promo-tarefas/versionamento.ts",
-     "supabase/functions/tarefas-inbox/index.ts",
-     "supabase/promo-tarefas/promo_acessos_modelo.sql",
-     "supabase/promo-tarefas/promo_eventos_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_modelo.sql",
-     "supabase/promo-tarefas/promo_tarefas_regras_semente.sql"
-    ]
-   },
-   {
-    "sha": "939cd07",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(datas): prazo sem hora deixa de voltar um dia na tela, no PDF e na mensagem ao fornecedor (#1481)",
-    "files": [
-     "src/components/compras/KanbanBoard.tsx",
-     "src/components/compras/SolicitacaoCard.tsx",
-     "src/components/compras/SolicitacaoKanban.tsx",
-     "src/components/compras/SourcingHistoryConsole.tsx",
-     "src/components/compras/solicitacao/SolicitacaoReviewStep.tsx",
-     "src/components/pagamentos/PagamentoDetailModal.tsx",
-     "src/components/pagamentos/PagamentoMobileCard.tsx",
-     "src/components/pedidos/PedidoMobileCard.tsx",
-     "src/lib/__tests__/dateUtils.test.ts",
-     "src/lib/dateUtils.ts",
-     "src/lib/solicitacoesHelpers.ts",
-     "src/pages/acompanhamento/Acompanhamento.tsx",
-     "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-     "src/pages/acompanhamento/__tests__/AcompanhamentoHelpers.test.ts",
-     "src/pages/admin/HealthDashboard.tsx",
-     "src/pages/gerar-ordem/GerarOrdem.tsx",
-     "src/pages/gerar-ordem/__tests__/GerarOrdem.dataSemHora.test.tsx",
-     "src/pages/gerar-ordem/__tests__/gerarOrdemHelpers.test.ts",
-     "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
-     "src/pages/pagamentos/Pagamentos.tsx",
-     "src/pages/pedidos/PedidoDetailsDialog.tsx",
-     "src/pages/pedidos/Pedidos.tsx",
-     "src/pages/qualificacao/QualificacaoFornecedores.tsx"
-    ]
-   },
-   {
-    "sha": "707835a",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(solicitacoes): filtro avancado aplica de verdade e ganha vendedor e fornecedor (E052) (#1449)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/etapas/onda-2-dados-na-tela-parte-2.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/compras/FiltrosAvancados.tsx",
-     "src/lib/solicitacoesHelpers.ts",
-     "src/pages/solicitacoes/Solicitacoes.tsx",
-     "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-     "src/types/legacyTypes.ts"
-    ]
-   },
-   {
-    "sha": "1587fb9",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "feat(solicitacoes): Fast Track pela alcada real + fix do CI vermelho da main (E054) (#1461)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/components/compras/NovaSolicitacaoModal.tsx",
-     "src/components/compras/__tests__/formulariosRotulos.test.tsx",
-     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
-     "src/components/compras/solicitacao/SolicitacaoReviewStep.tsx",
-     "src/hooks/__tests__/useLimiteAlcada.test.ts",
-     "src/hooks/useLimiteAlcada.ts"
-    ]
-   },
-   {
-    "sha": "c86e6a9",
-    "date": "2026-12-26",
-    "author": "adm01-debug",
-    "subject": "ci: cancela a rodada antiga da PR e pula o que não se aplica (#1475)",
-    "files": [
-     ".github/actions/escopo/action.yml",
-     ".github/workflows/automation-local.yml",
-     ".github/workflows/dependency-review.yml",
-     ".github/workflows/main.yml"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-    4
-   ],
-   [
-    "src/components/compras/SolicitacaoCard.tsx",
-    3
-   ],
-   [
-    "src/components/compras/SolicitacaoKanban.tsx",
-    3
-   ],
    [
     "src/pages/solicitacoes/Solicitacoes.tsx",
     3
    ],
    [
-    "src/lib/solicitacoesHelpers.ts",
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
     3
    ],
    [
-    ".github/workflows/main.yml",
+    "src/components/compras/BulkOperationsPreview.tsx",
+    2
+   ],
+   [
+    "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
+    2
+   ],
+   [
+    "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    2
+   ],
+   [
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    2
+   ],
+   [
+    "supabase/functions/scim-v2/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/webauthn-authenticate/index.ts",
     2
    ],
    [
@@ -206320,7 +206695,15 @@
     2
    ],
    [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "src/components/compras/SolicitacaoCard.tsx",
+    2
+   ],
+   [
+    "src/components/compras/SolicitacaoKanban.tsx",
+    2
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
     2
    ],
    [
@@ -206328,47 +206711,31 @@
     2
    ],
    [
-    "src/pages/gerar-ordem/GerarOrdem.tsx",
-    2
-   ],
-   [
-    "src/components/compras/FiltrosAvancados.tsx",
-    2
-   ],
-   [
-    "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-    2
-   ],
-   [
-    "src/types/legacyTypes.ts",
-    2
-   ],
-   [
     "supabase/migrations/ledger.json",
     2
    ],
    [
-    "src/components/compras/solicitacao/SolicitacaoReviewStep.tsx",
-    2
-   ],
-   [
-    "docs/ci/README.md",
+    "src/components/compras/DemandPredictionPanel.tsx",
     1
    ],
    [
-    "src/components/compras/BulkOperationsPreview.tsx",
+    "src/components/compras/PurchaseClimateWidget.tsx",
     1
    ],
    [
-    "src/components/compras/EnhancedBulkActionsBar.tsx",
+    "src/components/compras/scorecard/supplierScorecardData.ts",
     1
    ],
    [
-    "src/components/compras/PendingApprovalsList.tsx",
+    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
     1
    ],
    [
-    "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
+    "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
+    1
+   ],
+   [
+    "src/components/pagamentos/PagamentoFinancialDashboard.tsx",
     1
    ]
   ]

@@ -482,7 +482,7 @@
    "modulo": "components/compras",
    "arquivos": 123,
    "testes": 87,
-   "linhas": 32022,
+   "linhas": 32055,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -1451,8 +1451,8 @@
   {
    "modulo": "components/pagamentos",
    "arquivos": 10,
-   "testes": 7,
-   "linhas": 1876,
+   "testes": 10,
+   "linhas": 1897,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1540,7 +1540,7 @@
    "modulo": "components/pedidos",
    "arquivos": 8,
    "testes": 8,
-   "linhas": 1291,
+   "linhas": 1292,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2709,8 +2709,8 @@
   {
    "modulo": "features/solicitacoes",
    "arquivos": 9,
-   "testes": 15,
-   "linhas": 1146,
+   "testes": 16,
+   "linhas": 1149,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2913,7 +2913,7 @@
    "modulo": "hooks",
    "arquivos": 88,
    "testes": 0,
-   "linhas": 16617,
+   "linhas": 16644,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6610,7 +6610,7 @@
    "modulo": "pages/pedidos",
    "arquivos": 5,
    "testes": 11,
-   "linhas": 1747,
+   "linhas": 1749,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6810,7 +6810,7 @@
    "modulo": "pages/portal-fornecedor",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 573,
+   "linhas": 580,
    "itens_menu": [
     "Portal do Fornecedor"
    ],

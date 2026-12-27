@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `29b80e6d71` · branch `main` · 2026-12-27 20:11 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4ee49428f0` · branch `main` · 2026-12-27 21:26 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2992,6 +2992,7 @@ _nenhum item encontrado_
 | `DEFAULT_NOTICE_DAYS` | `30` | `supabase/functions/check-expiry-alerts/contractExpiry.ts` |
 | `TENANT_A` | `"39838251-a1d7-4437-b47a-7329efe8f68f"` | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | `TENANT_B` | `"11111111-2222-3333-4444-555555555555"` | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
+| `DIA_MS` | `86_400_000` | `supabase/functions/check-expiry-alerts/diaSaoPaulo.ts` |
 | `INTEGRATION_FAILURE_THRESHOLD` | `3` | `supabase/functions/check-sla-alerts/index.ts` |
 | `INTEGRATION_LOOKBACK_MS` | `6 * 60 * 60 * 1000` | `supabase/functions/check-sla-alerts/index.ts` |
 | `JANELA_COBRANCA_HORAS` | `48` | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
@@ -3039,8 +3040,7 @@ _nenhum item encontrado_
 | `PAGAMENTO` | `'e3a6a0f0-61a4-4c3a-b1d1-7f6c2b9d0001'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
 | `SEFAZ_TIMEOUT_MS` | `20_000` | `supabase/functions/fiscal-orchestrator/index.ts` |
 | `SEFAZ_RETRIES` | `4` | `supabase/functions/fiscal-orchestrator/index.ts` |
-| `PASTA_RAIZ` | `"uploads"` | `supabase/functions/process-invoice-idp/filePath.ts` |
-| … +52 linhas — lista completa em `context.json` | | |
+| … +62 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3080,13 +3080,11 @@ _nenhum item encontrado_
 | `return new Date(anchor + 24 * 60 * 60 * 1000).toISOString();` | `src/components/compras/pending-approvals/deadlineFallback.ts` |
 | `const diffHours = diffMs / (1000 * 60 * 60);` | `src/components/compras/pending-approvals/pendingApprovalsData.ts` |
 | `const cutoff = new Date(Date.now() - periodDays * 24 * 60 * 60 * 1000).toISOString();` | `src/components/compras/scorecard/supplierScorecardData.ts` |
-| `const diff = (new Date(p.data_entrega!).getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);` | `src/components/compras/scorecard/supplierScorecardData.ts` |
+| `const diff = entrega === null ? 0 : (entrega.getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);` | `src/components/compras/scorecard/supplierScorecardData.ts` |
 | `const cutoff = new Date(today.getTime() - periodDays * 24 * 60 * 60 * 1000);` | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
 | `const cutoff = new Date(Date.now() - periodDays * 24 * 60 * 60 * 1000)` | `src/components/compras/sla-analysis/useSupplierSlaData.ts` |
-| `const diffDays = Math.ceil((date.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));` | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
 | `setTimeout(() => setShowSuccess(false), 1500);` | `src/components/mobile/MobileRefreshWrapper.tsx` |
-| `const fimMesAnterior = endOfMonth(subMonths(hoje, 1));` | `src/components/pagamentos/PagamentoAdvancedKPIs.tsx` |
-| `const mesAnterior = startOfMonth(subMonths(hoje, 1));` | `src/components/pagamentos/PagamentoAdvancedKPIs.tsx` |
+| `const mesAnterior = subMonths(mesAtual, 1);` | `src/components/pagamentos/PagamentoAdvancedKPIs.tsx` |
 | `refetchInterval: 50 * 60 * 1000,` | `src/components/pagamentos/PagamentoDetailModal.tsx` |
 | `staleTime: 30 * 60 * 1000,` | `src/components/pagamentos/PagamentoDetailModal.tsx` |
 | `const weekEnd = addWeeks(weekStart, 1);` | `src/components/pagamentos/PagamentoFinancialDashboard.tsx` |
@@ -3095,12 +3093,11 @@ _nenhum item encontrado_
 | `staleTime: 5 * 60 * 1000,` | `src/features/solicitacoes/hooks/useNomesDeGestor.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/features/solicitacoes/hooks/usePessoasDaEmpresa.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/features/tarefas/useUsuarioTarefasId.ts` |
-| `const diff = (new Date(p.data_entrega!).getTime() - new Date(p.data_emissao).getTime()) / (1000 * 60 * 60 * 24);` | `src/hooks/useBuyerPerformanceData.ts` |
+| `const diff = entrega === null \|\| emissao === null ? 0 : (entrega.getTime() - emissao.getTime()) / (1000 * 60 * 60 * 24);` | `src/hooks/useBuyerPerformanceData.ts` |
 | `const days = Math.max(0, Math.round((new Date().getTime() - new Date(w.created_at \|\| Date.now()).getTime()) / (1000 * 60 * 60 * 24)));` | `src/hooks/useExecutiveDashboardData.ts` |
-| `const diff = (new Date().getTime() - new Date(p.data_previsao as string).getTime()) / (1000 * 60 * 60 * 24);` | `src/hooks/useExecutiveDashboardData.ts` |
-| `const diff = (new Date().getTime() - new Date(p.data_previsao).getTime()) / (1000 * 60 * 60 * 24);` | `src/hooks/useExecutiveDashboardData.ts` |
-| `const diff = (new Date(p.data_entrega!).getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);` | `src/hooks/useExecutiveDashboardData.ts` |
-| `const in30Days = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `src/hooks/useExecutiveDashboardData.ts` |
+| `const diff = entrega === null ? 0 : (entrega.getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);` | `src/hooks/useExecutiveDashboardData.ts` |
+| `const diff = previsao === null ? 0 : (new Date().getTime() - previsao.getTime()) / (1000 * 60 * 60 * 24);` | `src/hooks/useExecutiveDashboardData.ts` |
+| `const in30Days = formatDateBR(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), 'yyyy-MM-dd', '');` | `src/hooks/useExecutiveDashboardData.ts` |
 | `const timer = setTimeout(() => { setShouldFlash(true); const resetTimer = setTimeout(() => setShouldFlash(false), 1500);` | `src/hooks/useFlashHighlight.ts` |
 | `syncTimeoutRef.current = setTimeout(() => { syncPendingOperations(); }, 1000);` | `src/hooks/useOfflineSync.ts` |
 | `syncTimeoutRef.current = setTimeout(syncPendingOperations, 2000);` | `src/hooks/useOfflineSync.ts` |
@@ -3143,14 +3140,10 @@ _nenhum item encontrado_
 | `new Date(NOW.getTime() - (FOLLOW_UP_DEDUPE_HOURS + 1) * 60 * 60 * 1000).toISOString(),` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts` |
 | `new Date(NOW.getTime() - 2 * 60 * 60 * 1000).toISOString(),` | `supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts` |
 | `(new Date(cotacao.validade_proposta!).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)` | `supabase/functions/check-expiry-alerts/index.ts` |
-| `(new Date(pag.data_vencimento).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)` | `supabase/functions/check-expiry-alerts/index.ts` |
 | `const fortyEightHoursAgo = new Date(now.getTime() - 48 * 60 * 60 * 1000).toISOString();` | `supabase/functions/check-expiry-alerts/index.ts` |
-| `const threeDaysFromNow = new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000);` | `supabase/functions/check-expiry-alerts/index.ts` |
 | `assertEquals(detectConsecutiveFailures(rows, 3, 6 * 60 * 60 * 1000, Date.parse("2026-11-18T11:00:00Z")), []);` | `supabase/functions/check-sla-alerts/failures_test.ts` |
 | `const result = detectConsecutiveFailures(rows, 3, 6 * 60 * 60 * 1000, Date.parse("2026-11-18T11:00:00Z"));` | `supabase/functions/check-sla-alerts/failures_test.ts` |
 | `const INTEGRATION_LOOKBACK_MS = 6 * 60 * 60 * 1000; // 6h: só alerta falhas numa janela recente` | `supabase/functions/check-sla-alerts/index.ts` |
-| `const tomorrow = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `supabase/functions/check-sla-alerts/index.ts` |
-| `const twoDays = new Date(now.getTime() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];` | `supabase/functions/check-sla-alerts/index.ts` |
 | `const res = await handler(await post(envelope(), { ts: AGORA - 10 * 60 * 1000 }));` | `supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts` |
 | `const res = await handler(await post(envelope(), { ts: AGORA - 10 * 60 * 1000 }));` | `supabase/functions/eventos-inbox/triagemOk_test.ts` |
 | `.gte("created_at", new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString()),` | `supabase/functions/health-dashboard/index.ts` |
@@ -3346,7 +3339,14 @@ _nenhum item encontrado_
 | `AND s.captured_at <= now() - interval '10 minutes'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `AND s.captured_at >= now() - interval '3 hours'` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
 | `delete from public.temp_file_snapshots where captured_at >= now() - interval '3 hours';` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
-| … +118 linhas — lista completa em `context.json` | |
+| `values (current_database(), 1, v_bytes - 200::bigint*1024*1024, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
+| `values (current_database(), 1, v_bytes, null, now() - interval '20 minutes');` | `supabase/migrations/20261209140000_alerta_que_vira_obsoleto_fecha_sozinho.sql` |
+| `and s.created_at < now() - interval '24 hours'` | `supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql` |
+| `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/migrations/20261211160000_promo_eventos.sql` |
+| `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261211160000_promo_eventos.sql` |
+| `AND pp.sincronizado_em < now() - interval '1 minute';` | `supabase/migrations/20261212200000_espelho_gifts_tenant_id.sql` |
+| `AND pp.sincronizado_em < now() - interval '1 minute';` | `supabase/migrations/20261212202000_espelho_gifts_inativacao_catalogo.sql` |
+| … +111 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -3761,10 +3761,10 @@ _nenhum item encontrado_
 | Transição inválida: ${pedido.status} → ${newStatus} | `src/features/pedidos/hooks/usePedidos.ts` |
 | Você precisa estar logado em uma organização | `src/features/pedidos/hooks/usePedidos.ts` |
 | ${excluidos} de ${ids.length} solicitação(ões) excluída(s). ${MOTIVO_DEPENDENTES_SOLICITACAO} | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
+| ${ids.length - data.length} de ${ids.length} solicitação(ões) não atualizada(s): ${motivos.join( | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Decisão registrada, mas a trilha de auditoria não foi gravada. | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Erro ao atualizar:  | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| Erro ao criar solicitação:  | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| … +617 linhas — lista completa em `context.json` | |
+| … +626 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3825,7 +3825,7 @@ _nenhum item encontrado_
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 
-## K. Testes como especificação (6980 testes em 623 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7002 testes em 627 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4093,6 +4093,7 @@ _nenhum item encontrado_
 | `src/features/auth/__tests__/limparCachesPrivados.test.ts` | 8 | limparCachesPrivados (etapa 019) · apaga supabase-storage-cache, onde ficam nota fiscal e contrato baixados · nao apaga asset publico nem o shell da SPA (apagar so deixaria o app lento) · apaga tambem o supabase-rest-cache legado de dispositivos antigos … |
 | `src/features/layout/__tests__/AppSidebar.ativo.test.ts` | 8 | AppSidebar / isItemActive (AUT-10) · marca o Dashboard em /compras · marca o Dashboard tambem na raiz, antes do redirect · sobrevive ao href antigo  … |
 | `src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx` | 8 | usePedidos - escrita negada pelo RLS nao vira sucesso · updatePedido com 0 linhas afetadas retorna false e nao comemora · updatePedido com linha afetada continua atualizando · bulkUpdateStatus sem nenhuma linha afetada falha e explica … |
+| `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx` | 8 | acao em massa: o aviso conta o que mudou · aprovacao parcial: um sucesso com o numero real e um aviso do que ficou · aprovacao de tudo: um aviso so · quem ja esta aprovada nao e decidida de novo nem entra na conta … |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx` | 8 | useSolicitacoes - exclusao guardada por historico · recusa excluir solicitacao que tem cotacao de fornecedor · recusa excluir solicitacao que so tem historico de aprovacao · erro na contagem cancela a exclusao em vez de apagar … |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.solicitante.test.ts` | 8 | filtro  · a consulta filtra por solicitante_id e nao por status · sem o recorte a consulta nao filtra solicitante_id · status e solicitante coexistem quando os dois vem preenchidos … |
 | `src/hooks/__tests__/useAccountLockout.test.tsx` | 8 | useAccountLockout — normalizacao do e-mail e limpeza pela sessao · manda o e-mail normalizado para as RPCs de checagem e de tentativa falha · limpa o bloqueio do e-mail da sessao autenticada, e nao o do formulario · mantem o estado bloqueado quando o servidor recusa a limpeza … |
@@ -4128,8 +4129,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/produtoPersonalizacoes.test.tsx` | 7 | técnicas de gravação do produto (espelho do PIM) · lê produto_personalizacoes com recomendada primeiro · mostra preço, limites, posições e a origem do dado · sem técnica sincronizada mostra o estado vazio, nunca preço inventado … |
 | `src/components/compras/__tests__/solicitacaoAnexos.test.tsx` | 7 | SolicitacaoAnexos · nao consulta nada antes de abrir: um cartao por solicitacao nao vira N consultas · ao abrir, lista os anexos com nome sem carimbo, tamanho e data · abrir o anexo assina a URL do bucket documentos e abre em outra aba … |
 | `src/components/compras/executive/__tests__/KraljicMatrix.test.tsx` | 7 | Matriz de Kraljic sem dados fixos · sem linhas no banco mostra estado vazio e nenhuma categoria inventada · admin ve o CTA de cadastro; quem nao escreve so ve a orientacao · mostra a categoria real no quadrante do banco … |
-| `src/components/pagamentos/__tests__/PagamentoMobileCard.teclado.test.tsx` | 7 | PagamentoMobileCard — teclado (UX-05 / etapa 233) · com onView, o cartao e um botao focavel e rotulado · Enter abre o pagamento · Espaco abre o pagamento (e nao rola a pagina) … |
-| … +323 linhas — lista completa em `context.json` | | |
+| … +327 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4252,6 +4252,7 @@ _nenhum item encontrado_
 | tem `data_entrega` **e** `data_previsao`; está no prazo quando a entrega não | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
 | passou da previsão. Pedido sem previsão não vira "no prazo" nem "atrasado" — | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
 | taxa de entrega de cada fornecedor do ranking. Mantendo a regra neste módulo, | `src/components/compras/sla-analysis/slaAnalysisData.ts` |
+| prazo de hoje ja aparecia como risco de atraso. | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
 | B3-478: o limite de aprovacao automatica vem do banco (Matriz de Alcada + | `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx` |
 | * Limite efetivo de aprovacao automatica, vindo de `useLimiteAlcada` (mesma | `src/components/compras/solicitacao/SolicitacaoReviewStep.tsx` |
 | (radar / barras / prazo / donut de score) em recharts 3. | `src/components/compras/visual-comparador/VisualComparadorChartsHarness.tsx` |
@@ -4273,6 +4274,7 @@ _nenhum item encontrado_
 | e interativo e nao deve entrar na ordem de tabulacao. | `src/components/pagamentos/PagamentoMobileCard.tsx` |
 | Vencimento/Pagamento e Valor */} | `src/components/pagamentos/PagamentoMobileCard.tsx` |
 | lugar onde nao muda decisao nenhuma (QA J7-30). A regra fica aqui, pura, para | `src/components/pagamentos/threeWayMatch.ts` |
+| vazio ou invalido continua caindo no "Prazo invalido". | `src/components/pedidos/PedidoMobileCard.tsx` |
 | Prazo e Valor */} | `src/components/pedidos/PedidoMobileCard.tsx` |
 | recusa nao pode existir apenas no log do Postgres: Compras precisa ver, na propria OC, se o saldo | `src/components/pedidos/TriagemRecebimentoCard.tsx` |
 | Basic IP validation | `src/components/security/BlockedIPsPanel.tsx` |
@@ -4475,6 +4477,4 @@ _nenhum item encontrado_
 | comparacao nao deve ser feita. | `src/pages/aprovacoes/aprovacoesData.ts` |
 | Registra a visualização apenas para quem realmente enxerga a trilha (admin), | `src/pages/auditoria/Auditoria.tsx` |
 | Validation schemas | `src/pages/auth/Auth.tsx` |
-| do header, nao do cliente) e barra apenas bloqueio DELIBERADO -- o | `src/pages/auth/Auth.tsx` |
-| nao abre o app: a sessao continua em aal1 e, no limite de tentativas, cai em | `src/pages/auth/MfaDesafio.tsx` |
-| … +357 linhas — lista completa em `context.json` | |
+| … +366 linhas — lista completa em `context.json` | |

@@ -23,9 +23,9 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (537)",
+   "co-localizado (__tests__) (541)",
    "co-localizado (*.test) (83)",
-   "outro (77)"
+   "outro (82)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "ci: rascunho roda só o rápido e avisos guardam só o último (#1505)",
-   "feat(aprovacoes): telas tiram a decisão do pedido criado pelo próprio usuário (#1503)",
-   "docs(auditoria): veredito das 468 tags arquivo/* e bundle de 27/12 (#1507)",
-   "feat(xbz): tela do carrinho com quantidade, dados do pedido e confirmação antes de gerar (#1497)",
-   "fix(edge): passkey e SCIM passam a ler todas as páginas de usuários (#1502)"
+   "fix(datas): data sem hora passa a contar no dia de Sao Paulo, nao em UTC (#1509)",
+   "fix(aprovacoes): aviso em massa conta só o que mudou, sem sucesso duplicado (#1515)",
+   "fix(auth): usar a identidade da sessão no cadastro de passkey (#1518)",
+   "fix(scim): aplica o escopo da empresa do token nas operações de usuário (#1506)",
+   "fix(edge): reforça a conferência de identidade no login por passkey (#1512)"
   ]
  },
  "pr_template": null,

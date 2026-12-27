@@ -589,3 +589,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270109120000 | [pedidos_valores_nao_negativos](migrations/20270109120000_pedidos_valores_nao_negativos.sql) | 2 |
 | 20270110100000 | [promo_kit_tarefas_0231](migrations/20270110100000_promo_kit_tarefas_0231.sql) | 604 |
 | 20270110110000 | [fiscal_events_somente_servidor](migrations/20270110110000_fiscal_events_somente_servidor.sql) | 3 |
+| 20270110120000 | [evento_entra_carimbado](migrations/20270110120000_evento_entra_carimbado.sql) | 2 |

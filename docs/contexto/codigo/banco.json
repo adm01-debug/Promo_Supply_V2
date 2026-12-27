@@ -16457,6 +16457,7 @@
     "migrate-storage-paths",
     "punchout-receive",
     "receive-os-sync",
+    "scim-v2",
     "send-push-notification"
    ],
    "triggers": [
@@ -26201,6 +26202,7 @@
     "punchout-encrypt",
     "punchout-setup",
     "receive-os-sync",
+    "scim-v2",
     "send-push-notification",
     "spot-api",
     "spot-proxy"

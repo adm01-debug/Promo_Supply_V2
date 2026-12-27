@@ -370,6 +370,7 @@
    "src/features/auth/index.ts",
    "src/hooks/use-toast.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/logger.ts",
    "src/lib/paginatedFetch.ts",
    "src/lib/utils.ts"
@@ -757,6 +758,7 @@
    "src/components/ui/tooltip.tsx",
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/utils.ts"
   ],
   "src/components/compras/QualificationHistoryTimeline.tsx": [
@@ -1208,7 +1210,8 @@
   ],
   "src/components/compras/scorecard/supplierScorecardData.ts": [
    "src/features/auth/index.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/lib/dateUtils.ts"
   ],
   "src/components/compras/sla-analysis/useSupplierSlaData.ts": [
    "src/components/compras/sla-analysis/slaAnalysisData.ts",
@@ -1231,6 +1234,7 @@
    "src/hooks/useLimiteAlcada.ts",
    "src/hooks/usePersonalizacoesDoProduto.ts",
    "src/hooks/useProdutos.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/imageCompression.ts",
    "src/lib/utils.ts",
    "src/schemas/solicitacao.schema.ts"
@@ -1396,6 +1400,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/progress.tsx",
    "src/hooks/usePagamentos.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/utils.ts"
   ],
   "src/components/pagamentos/PagamentoDetailModal.tsx": [
@@ -1428,6 +1433,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/usePagamentos.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/utils.ts"
   ],
   "src/components/pagamentos/PagamentoMobileCard.tsx": [
@@ -1443,6 +1449,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/usePagamentos.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/utils.ts"
   ],
   "src/components/pagamentos/ThreeWayMatchPanel.tsx": [
@@ -2384,7 +2391,8 @@
   "src/hooks/useBuyerPerformanceData.ts": [
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
-   "src/lib/comprasKpis.ts"
+   "src/lib/comprasKpis.ts",
+   "src/lib/dateUtils.ts"
   ],
   "src/hooks/useCatalogoPim.ts": [
    "src/integrations/supabase/client.ts",
@@ -2473,6 +2481,7 @@
    "src/components/compras/procurement-kpis/deriveKpiSnapshot.ts",
    "src/features/auth/index.ts",
    "src/hooks/executiveDashboardDerive.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/paginatedFetch.ts"
   ],
   "src/hooks/useFeedback.ts": [
@@ -4213,6 +4222,7 @@
    "src/components/compras/executive/ExecutiveMetricCard.tsx"
   ],
   "src/pages/pedidos/pedidosHelpers.ts": [
+   "src/lib/dateUtils.ts",
    "src/pages/acompanhamento/AcompanhamentoHelpers.ts"
   ],
   "src/pages/perfil/MeuPerfil.tsx": [
@@ -4239,6 +4249,7 @@
    "src/components/ui/tabs.tsx",
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/utils.ts",
    "src/pages/portal-fornecedor/portalFornecedorData.ts"
@@ -4820,7 +4831,8 @@
    "supabase/functions/_shared/notifications.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/check-expiry-alerts/contractExpiry.ts",
-   "supabase/functions/check-expiry-alerts/destinatarios.ts"
+   "supabase/functions/check-expiry-alerts/destinatarios.ts",
+   "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts"
   ],
   "supabase/functions/check-sla-alerts/index.ts": [
    "supabase/functions/_shared/cronHealth.ts",

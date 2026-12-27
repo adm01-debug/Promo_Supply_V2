@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `29b80e6d717b2e3455e670990cd6496b380c5749` (2026-12-27T15:08:21-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4ee49428f06a7cf3f781069b9e05915b8fca8cc3` (2026-12-27T16:24:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1495), SQL (806), Markdown (161), JavaScript (88), Shell (29), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1505), SQL (806), Markdown (161), JavaScript (88), Shell (29), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2663 |
-| arquivos_codigo | 1586 |
-| linhas_codigo | 295879 |
+| arquivos_total | 2673 |
+| arquivos_codigo | 1596 |
+| linhas_codigo | 297155 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 188 |
 | migrations | 585 |
 | cron_jobs | 98 |
-| testes | 752 |
+| testes | 761 |
 | workflows | 21 |
 | scripts | 61 |
 | docs_md | 161 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (230), src/pages (116), src/features (33)
 - hooks: src/hooks (83), src/features (17), src/components (9)
 - servicos_logica: src/lib (58), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (537), co-localizado (*.test) (83), outro (77)
+- testes: co-localizado (__tests__) (541), co-localizado (*.test) (83), outro (82)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -217,7 +217,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `punchout-setup` — tabelas: punchout_catalogs, punchout_sessions, user_tenants; chamada por 1 arquivo(s) do front
 - `receive-os-sync` (verify_jwt=false) — tabelas: profiles, solicitacoes, tenants, user_tenants; chamada por 0 arquivo(s) do front
 - `run-audit` — tabelas: security_definer_baseline, system_alerts; chamada por 1 arquivo(s) do front
-- `scim-v2` (verify_jwt=false) — tabelas: scim_provisioning_log, sso_configurations; chamada por 1 arquivo(s) do front
+- `scim-v2` (verify_jwt=false) — tabelas: profiles, scim_provisioning_log, sso_configurations, user_tenants; chamada por 1 arquivo(s) do front
 - `security-event` — tabelas: -; chamada por 1 arquivo(s) do front
 - `send-push-notification` — tabelas: profiles, push_subscriptions, user_roles, user_tenants; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `sincronizar-cadastros-singu` (verify_jwt=false) — tabelas: audit_logs, fornecedores, system_alerts; chamada por 0 arquivo(s) do front, por SQL/cron
@@ -374,15 +374,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - supabase/migrations/ledger.json (33)
 - src/integrations/supabase/types.ts (17)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
-- bun.lock (11)
-- package-lock.json (11)
-- package.json (11)
+- bun.lock (10)
 - docs/ci/README.md (10)
+- package-lock.json (10)
+- package.json (10)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (10)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (8)
+- src/pages/solicitacoes/Solicitacoes.tsx (9)
 - src/components/compras/SolicitacaoCard.tsx (8)
-- src/pages/solicitacoes/Solicitacoes.tsx (8)
 - supabase/functions/spot-api/index.ts (8)
 - .github/workflows/main.yml (7)
 
@@ -462,6 +462,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-27 `4ee4942` fix(datas): data sem hora passa a contar no dia de Sao Paulo, nao em UTC (#1509)
+- 2026-12-27 `2016b6c` fix(aprovacoes): aviso em massa conta só o que mudou, sem sucesso duplicado (#1515)
+- 2026-12-27 `b1cc1af` fix(auth): usar a identidade da sessão no cadastro de passkey (#1518)
+- 2026-12-27 `d69af1c` fix(scim): aplica o escopo da empresa do token nas operações de usuário (#1506)
+- 2026-12-27 `7d74bb0` fix(edge): reforça a conferência de identidade no login por passkey (#1512)
 - 2026-12-27 `29b80e6` ci: rascunho roda só o rápido e avisos guardam só o último (#1505)
 - 2026-12-27 `f388359` feat(aprovacoes): telas tiram a decisão do pedido criado pelo próprio usuário (#1503)
 - 2026-12-27 `cddcaa1` docs(auditoria): veredito das 468 tags arquivo/* e bundle de 27/12 (#1507)
@@ -472,11 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `1af4119` docs(atlas): CI, provedor de IA e contratos descritos como o código real (E179, E187) (#1471)
 - 2026-12-27 `47e9456` feat(contratos): vincular e desvincular pedidos na tela do contrato (#1490)
 - 2026-12-27 `b49b75e` fix(ci): corta a cascata infinita do aviso de falha na main (#1493)
-- 2026-12-27 `99a068c` feat(sourcing): editar evento RFx enquanto não houver proposta (#1494)
-- 2026-12-27 `7de932a` chore(db): sincronizar types.ts com o banco [auto] (#1482)
-- 2026-12-27 `e199c06` chore(seguranca): remove codigo de seguranca que ninguem chamava (E188) (#1476)
-- 2026-12-27 `611468b` feat(pedidos): avisar homologação pendente do fornecedor ao gerar a ordem (#1492)
-- 2026-12-27 `28c87d6` fix(solicitacoes): filtro separa gestor aprovador do vendedor da venda (#1491)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
