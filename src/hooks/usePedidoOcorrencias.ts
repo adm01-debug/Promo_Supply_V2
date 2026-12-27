@@ -42,9 +42,9 @@ const chamarRpc = (fn: string, args: Record<string, unknown>) =>
 /** Por que o saldo do fabricado segue retido depois de encerrar (`saldo_retido_por` do banco). */
 const MOTIVO_DO_SALDO_RETIDO: Record<string, string> = {
   peca_reprovada: 'há peça reprovada na triagem. Ele sai quando a reposição for aprovada',
-  triagem_parcial: 'a triagem aprovou só uma parte',
   quantidade_menor: 'a quantidade aprovada não cobre a ordem',
   conferir_quantidade: 'a ordem tem mais de um item e falta conferir a quantidade de cada um',
+  triagem_repetida: 'a soma das triagens passa do que chegou no lote. Confira com o Estoque',
   sem_triagem: 'a triagem ainda não chegou',
   ordem_nao_aprovada: 'a ordem de compra ainda não foi aprovada',
 };
