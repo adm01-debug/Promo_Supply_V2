@@ -31,13 +31,13 @@ import {
   Sparkles
 } from "lucide-react";
 import { differenceInDays } from "date-fns/differenceInDays";
-import { isPast } from "date-fns/isPast";
 
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn, formatCurrency } from "@/lib/utils";
+import { parseLocalDate, formatDateBR, isPastDay } from "@/lib/dateUtils";
 import { Solicitacao, getTipoLabel } from "@/types/legacyTypes";
 import { toast } from "@/lib/feedbackToast";
 
@@ -104,9 +104,10 @@ const SortableItem = memo(function SortableItem({ solicitacao, isDragging, selec
 });
 
 const SolicitacaoKanbanCard = memo(function SolicitacaoKanbanCard({ solicitacao, isOverlay, selectable, selected, onSelectChange }: KanbanCardProps) {
-  const deadline = new Date(solicitacao.prazoEntrega);
-  const daysRemaining = differenceInDays(deadline, new Date());
-  const isOverdue = isPast(deadline) && solicitacao.status !== 'ENTREGUE';
+  const deadline = parseLocalDate(solicitacao.prazoEntrega);
+  const daysRemaining = deadline ? differenceInDays(deadline, new Date()) : 0;
+  // Prazo e data, nao instante: so atrasa depois que o dia do prazo termina.
+  const isOverdue = isPastDay(solicitacao.prazoEntrega) && solicitacao.status !== 'ENTREGUE';
   
   const getUrgencyInfo = () => {
     if (isOverdue) return { color: "text-rose-400", bg: "bg-rose-500/10", label: "Overdue" };
@@ -160,7 +161,7 @@ const SolicitacaoKanbanCard = memo(function SolicitacaoKanbanCard({ solicitacao,
           </div>
           <div className="flex items-center gap-2">
             <Calendar className="w-3 h-3 text-zinc-600" />
-            <span>DUE: {new Date(solicitacao.prazoEntrega).toLocaleDateString('pt-BR')}</span>
+            <span>DUE: {formatDateBR(solicitacao.prazoEntrega)}</span>
           </div>
         </div>
 

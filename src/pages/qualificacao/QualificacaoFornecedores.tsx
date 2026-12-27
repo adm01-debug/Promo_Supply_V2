@@ -24,6 +24,7 @@ import {
   aplicacaoDoRequisito, erroDoMotivoDeRecusa, MOTIVO_RECUSA_MAXIMO,
 } from './documentoQualificacao';
 import { toast } from '@/lib/feedbackToast';
+import { formatDateBR } from '@/lib/dateUtils';
 import {
   efeitoDaDesativacao, pesoPorTipo, type RequisitoDoBanco,
 } from './requisitoQualificacao';
@@ -259,7 +260,7 @@ const QualificacaoFornecedores = () => {
                             <span>❌ {score.documents_expired} expirados</span>
                             <span>🚫 {score.documents_rejected ?? 0} rejeitados</span>
                             {score.next_expiry_date && (
-                              <span>📅 Próx. venc: {new Date(score.next_expiry_date).toLocaleDateString('pt-BR')}</span>
+                              <span>📅 Próx. venc: {formatDateBR(score.next_expiry_date)}</span>
                             )}
                           </div>
                           {bloqueado && (
@@ -352,8 +353,8 @@ const QualificacaoFornecedores = () => {
                             <p className="text-xs text-muted-foreground">
                               {getSupplierName(doc.fornecedor_id)}
                               {' • '}{nomeDoRequisito(doc.requirement_id)}
-                              {doc.issue_date && ` • Emissão: ${new Date(doc.issue_date).toLocaleDateString('pt-BR')}`}
-                              {doc.expiry_date && ` • Validade: ${new Date(doc.expiry_date).toLocaleDateString('pt-BR')}`}
+                              {doc.issue_date && ` • Emissão: ${formatDateBR(doc.issue_date)}`}
+                              {doc.expiry_date && ` • Validade: ${formatDateBR(doc.expiry_date)}`}
                             </p>
                             {doc.status === 'rejected' && (
                               <p className="text-xs text-destructive mt-1">
