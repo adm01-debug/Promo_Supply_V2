@@ -10,6 +10,9 @@ import { render, screen } from '@testing-library/react';
 import { PagamentoFinancialDashboard } from '../PagamentoFinancialDashboard';
 import type { Pagamento } from '@/hooks/usePagamentos';
 
+// recharts ResponsiveContainer usa ResizeObserver, ausente no jsdom
+vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
+
 function pagamento(extra: Partial<Pagamento>): Pagamento {
   return { id: 'p1', status: 'pendente', valor: 100, valor_pago: 0, ...extra } as Pagamento;
 }
