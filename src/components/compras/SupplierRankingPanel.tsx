@@ -7,7 +7,6 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/comp
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
-import { formatDateBR } from '@/lib/dateUtils';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { motion, AnimatePresence } from "framer-motion";
@@ -155,9 +154,7 @@ export const SupplierRankingPanel = forwardRef<HTMLDivElement>((_props, ref) => 
       const { data, error } = await supabase
         .from('pedidos')
         .select('id, fornecedor_id, status, data_previsao, data_entrega')
-        // `toISOString()` devolve o dia em UTC: de madrugada em Sao Paulo a janela
-        // começava um dia antes. `formatDateBR` lê o dia local (`data_emissao` é DATE).
-        .gte('data_emissao', formatDateBR(since, 'yyyy-MM-dd', ''));
+        .gte('data_emissao', since.toISOString().split('T')[0]);
       if (error) throw error;
       return data || [];
     },

@@ -53,10 +53,13 @@ describe('PagamentoAdvancedKPIs — data sem hora conta no dia local', () => {
     expect(metrica('Due Today')).toContain('0');
   });
 
-  it('vence hoje nao entra no aging nem no valor vencido', () => {
+  it('vence hoje nao entra no valor vencido', () => {
     render(<PagamentoAdvancedKPIs pagamentos={[pagamento({ data_vencimento: '2026-12-27', valor: 250 })]} />);
 
-    expect(metrica('Overdue')).toContain('R$ 0,00');
+    // O subtitulo do cartao "Overdue" e o valor vencido; o espaco pode ser
+    // no-break dependendo do ICU instalado, entao comparamos sem espaco.
+    const semEspaco = metrica('Overdue').replace(/\s/g, '');
+    expect(semEspaco).toContain('R$0,00');
   });
 
   it('pago no dia 1o conta no mes atual', () => {
