@@ -60,7 +60,7 @@ export function podeDispararFollowUp(
 /** Texto da notificacao. O `#NUMERO ` delimitado e o mesmo marcador do cron. */
 export function mensagemFollowUpManual(numeroRef: string, titulo: string | null | undefined): string {
   const item = (titulo ?? '').trim() || 'item';
-  return `Follow-up manual: cobramos retorno do fornecedor sobre a cotacao #${numeroRef} do item "${item}".`;
+  return `Follow-up manual: a cotacao #${numeroRef} do item "${item}" segue sem resposta. Entre em contato com o fornecedor.`;
 }
 
 /** Mensagem da notificacao do cron, para o mesmo dedupe de numero inteiro. */

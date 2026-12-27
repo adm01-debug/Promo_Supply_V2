@@ -16,7 +16,7 @@ e acrescente a linha aqui.
 | (a) usada em policy, default, view ou check | `pg_policies.qual/with_check`, `pg_attrdef`, `pg_views`, `pg_constraint` (regex `\m<nome>\M`). Policies valem para `{public}` e `{authenticated}` → anon também avalia |
 | (b) RPC do front | `grep -rhoE "rpc\(['\"]<nome>" src` + `origin/contexto:docs/contexto/codigo/rotas.json` (campo `rpcs`) |
 | (c) edge | `grep rpc( supabase/functions` — todas usam `SUPABASE_SERVICE_ROLE_KEY` (`_shared/rate_limit.ts:24`, `alert-dispatcher/index.ts:241`, `webauthn-authenticate/index.ts:44`, `workflow-engine/index.ts:34`) |
-| (c) cron | `cron.job.command` (todos os 20 jobs rodam como `postgres`) |
+| (c) cron | `cron.job.command` — o número de jobs e o dono vigentes saem da fotografia de `cron.job` feita por `scripts/ci/audit-prod.mjs` (não de número escrito aqui; em 26/12/2026 eram 20, todos como `postgres`) |
 | (c) trigger | `pg_trigger.tgfoid` / retorno `trigger`/`event_trigger`. EXECUTE só é checado no `CREATE TRIGGER`, não no disparo |
 | sem chamador | nenhuma das fontes acima; nenhuma função `SECURITY INVOKER` as chama (consulta em `pg_proc.prosrc` voltou 0 linhas) |
 

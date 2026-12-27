@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 export interface Contract {
   id: string;
   contract_number: string;
+  tenant_id?: string;
   title: string;
   description: string | null;
   supplier_id: string;

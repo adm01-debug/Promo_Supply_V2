@@ -53,12 +53,21 @@ Esta função atua como um proxy seguro para bancos de dados externos (ERP, Lega
 }
 ```
 
-**Operações Suportadas:**
-- `select`: Busca registros.
-- `insert`: Cria novos registros (requer campo `data`).
-- `update`: Atualiza (requer `data` e `filters`).
-- `delete`: Remove (requer `filters`).
-- `rpc`: Executa funções no banco externo (requer `rpcName` e `params`).
+**Operações Suportadas — SOMENTE LEITURA.**
+A allowlist real está em `supabase/functions/_shared/external-bridge-allowlist.ts` e foi conferida em
+26/12/2026:
+
+- `ALLOWED_OPERATIONS = ["select"]` (`:36`) — **só `select`**. `insert`, `update` e `delete` não são
+  aceitos: retornam **403** com `operation "..." not allowed` (`:77`).
+- `ALLOWED_TABLES` (`:21`) é a única lista de tabelas/views alcançáveis; qualquer outra recebe 403 (`:88`).
+  A versão anterior deste guia mandava ler `legacy_orders`, tabela que não está na allowlist.
+- `ALLOWED_RPCS` (`:33`) está **vazia** — a operação `rpc` existe no código, mas nenhuma RPC é liberada, então
+  também recebe 403 (`:81-83`).
+- `MAX_SELECT_LIMIT = 500` (`:48`): todo `limit` é reduzido a, no máximo, 500 linhas.
+- Operadores de filtro e `countMode` também passam por allowlist (`:40`, `:45`); identificadores fora de
+  `/^[a-z0-9_]+$/` são rejeitados (`:50`).
+
+Para liberar uma tabela/RPC nova, a mudança é nesse arquivo e passa por PR — não pelo corpo da requisição.
 
 ### 2. Response Format
 ```json
