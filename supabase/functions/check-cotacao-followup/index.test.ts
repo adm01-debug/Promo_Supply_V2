@@ -45,7 +45,7 @@ async function rodar(c: Cenario) {
     const url = entrada instanceof Request ? entrada.url : String(entrada);
     const metodo = init?.method ?? (entrada instanceof Request ? entrada.method : "GET");
     const corpo = typeof init?.body === "string" ? JSON.parse(init.body) : null;
-    if (url.startsWith("https://api.resend.com")) {
+    if (new URL(url).hostname === "api.resend.com") {
       passos.push("email");
       remetente = corpo.from;
       if (c.resend === "cai") throw new Error("rede fora");
