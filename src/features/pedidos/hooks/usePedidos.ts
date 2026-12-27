@@ -400,15 +400,12 @@ export function usePedidos(filters?: PedidoFilters) {
         toast.error('Nenhum pedido foi atualizado: você não tem permissão para alterar estes pedidos.');
         return false;
       }
-      if (atualizados < ids.length) {
-        // O que a matriz barrou já foi avisado acima: aqui é só o que o banco não devolveu.
-        if (atualizados < idsPermitidos.length) {
-          toast.warning(`${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão.`);
-        }
-        return false;
+      // O que a matriz barrou já foi avisado acima: aqui é só o que o banco não devolveu.
+      if (atualizados < idsPermitidos.length) {
+        toast.warning(`${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão.`);
       }
-      // O aviso de sucesso é de quem chama (a janela de ações em massa).
-      return true;
+      // Devolve o que mudou; o aviso de sucesso é de quem chama (a janela de ações em massa).
+      return (data ?? []).map((linha) => linha.id);
     } catch (err: unknown) {
       const msg = (err as { message?: string } | null)?.message || 'Erro desconhecido';
       toast.error('Erro ao atualizar pedidos: ' + msg);
