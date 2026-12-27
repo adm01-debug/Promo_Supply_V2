@@ -2350,6 +2350,10 @@
     {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
+    },
+    {
+      "arquivo": "20270111120000_portal_fornecedor_isolamento.sql",
+      "sha256": "11da4ab6a10a9ae5afbfafa75ea47b811780cf7b74c70ddefdb70e3c52ba486a"
     }
   ]
 }

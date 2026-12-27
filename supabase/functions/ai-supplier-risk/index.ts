@@ -1,5 +1,6 @@
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
+import { ehSessaoInterna, recusarSessaoExterna } from "../_shared/sessao_interna.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
@@ -13,7 +14,7 @@ const getLogger = (req: Request) => {
 };
 
 
-async function verifyAuthUser(req: Request): Promise<string> {
+async function verifyAuthUser(req: Request): Promise<{ id: string; role?: string }> {
   const authHeader = req.headers.get("authorization") || req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
     throw new Error("Não autorizado: token ausente");
@@ -28,7 +29,7 @@ async function verifyAuthUser(req: Request): Promise<string> {
   });
   const { data: { user }, error } = await supabase.auth.getUser(token);
   if (error || !user) throw new Error("Não autorizado: token inválido");
-  return user.id;
+  return user;
 }
 
 Deno.serve(async (req) => {
@@ -40,7 +41,9 @@ Deno.serve(async (req) => {
   const logger = getLogger(req);
   try {
     // SECURITY: Validate user authentication
-    const userId = await verifyAuthUser(req);
+    const user = await verifyAuthUser(req);
+    if (!ehSessaoInterna(user)) return recusarSessaoExterna(cors);
+    const userId = user.id;
     // M-05: rate-limit por usuário (AI = custo de token elevado).
     const rl = await checkRateLimit({ identifier: userId, endpoint: "ai-supplier-risk", maxRequests: 20, windowSeconds: 60 });
     if (!rl.allowed) return rateLimitedResponse(rl.retryAfterSeconds, cors);
