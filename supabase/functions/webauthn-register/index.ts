@@ -32,8 +32,8 @@ function base64UrlDecode(str: string): Uint8Array {
   return bytes;
 }
 
-/** Verify auth and return the authenticated user ID */
-async function verifyAuthUser(req: Request): Promise<string> {
+/** Verify auth and return the authenticated user ID and account e-mail */
+async function verifyAuthUser(req: Request): Promise<{ id: string; email: string }> {
   const authHeader = req.headers.get("authorization") || req.headers.get("Authorization");
   if (!authHeader?.startsWith("Bearer ")) {
     throw new Error("Não autorizado: token ausente");
@@ -48,7 +48,8 @@ async function verifyAuthUser(req: Request): Promise<string> {
   });
   const { data: { user }, error } = await supabase.auth.getUser(token);
   if (error || !user) throw new Error("Não autorizado: token inválido");
-  return user.id;
+  if (!user.email) throw new Error("Conta sem e-mail para registrar passkey");
+  return { id: user.id, email: user.email };
 }
 
 Deno.serve(async (req) => {
@@ -65,7 +66,8 @@ Deno.serve(async (req) => {
 
   try {
     // SECURITY: Validate the caller's identity
-    const authenticatedUserId = await verifyAuthUser(req);
+    // O `email` do corpo continua no contrato, mas quem vale e o da conta.
+    const { id: authenticatedUserId, email: accountEmail } = await verifyAuthUser(req);
 
     // Rate limit por usuário para evitar registro em massa/enumeração
     const rl = await checkRateLimit({
@@ -88,7 +90,7 @@ Deno.serve(async (req) => {
       await req.json().catch(() => ({})),
       CONTRATO,
     );
-    const { action, userId, email, credential, credentialName } = body;
+    const { action, userId, credential, credentialName } = body;
     console.log(`WebAuthn register action: ${action}`);
 
     // SECURITY: Ensure the userId from the body matches the authenticated user
@@ -109,7 +111,7 @@ Deno.serve(async (req) => {
         .from('webauthn_challenges')
         .insert({
           user_id: safeUserId,
-          email: email,
+          email: accountEmail,
           challenge: challenge,
           type: 'registration',
           expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString(),
@@ -142,8 +144,8 @@ Deno.serve(async (req) => {
         },
         user: {
           id: base64UrlEncode(new TextEncoder().encode(safeUserId)),
-          name: email,
-          displayName: email.split('@')[0],
+          name: accountEmail,
+          displayName: accountEmail.split('@')[0],
         },
         pubKeyCredParams: [
           { alg: -7, type: 'public-key' },
@@ -171,7 +173,8 @@ Deno.serve(async (req) => {
       const { data: challengeData, error: challengeError } = await supabase
         .from('webauthn_challenges')
         .select('*')
-        .eq('email', email)
+        .eq('user_id', safeUserId)
+        .eq('email', accountEmail)
         .eq('type', 'registration')
         .gt('expires_at', new Date().toISOString())
         .order('created_at', { ascending: false })

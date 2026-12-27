@@ -22,6 +22,7 @@ import { fetchWithTimeout } from "../_shared/http.ts";
 import { retry } from "../_shared/retry.ts";
 import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
+import { resolveRemetente } from "../_shared/remetente.ts";
 import {
   classifyDispatch,
   previousAttempts,
@@ -32,7 +33,7 @@ import {
 
 const GLOBAL_SLACK_WEBHOOK_URL = Deno.env.get("SLACK_WEBHOOK_URL") ?? "";
 const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY") ?? "";
-const ALERT_EMAIL_FROM = Deno.env.get("ALERT_EMAIL_FROM") ?? "alerts@promo-supply.app";
+const ALERT_EMAIL_FROM = resolveRemetente(Deno.env.get("ALERT_EMAIL_FROM"));
 const APP_URL = Deno.env.get("APP_URL") ?? "https://hub-harmony-unite.lovable.app";
 
 interface Alert {
