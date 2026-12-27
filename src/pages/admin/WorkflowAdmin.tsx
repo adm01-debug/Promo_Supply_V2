@@ -449,6 +449,15 @@ const WorkflowAdmin = () => {
         </TabsList>
 
         <TabsContent value="templates" className="space-y-4">
+          <Alert>
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>Estes modelos ainda não são executados</AlertTitle>
+            <AlertDescription>
+              Nenhuma solicitação, cotação ou pedido inicia um destes fluxos: cadastrar ou ativar um modelo aqui
+              não muda quem aprova. A aprovação que vale é a da tela Aprovações, montada com o gestor do centro de
+              custo e os aprovadores da faixa de alçada do valor.
+            </AlertDescription>
+          </Alert>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Fluxos de Processos</CardTitle>
@@ -496,7 +505,15 @@ const WorkflowAdmin = () => {
           </Card>
         </TabsContent>
 
-        <TabsContent value="sod">
+        <TabsContent value="sod" className="space-y-4">
+          <Alert>
+            <AlertTriangle className="h-4 w-4" />
+            <AlertTitle>Estas regras não são cobradas pelo sistema</AlertTitle>
+            <AlertDescription>
+              A matriz abaixo é só um registro: nenhuma aprovação a consulta, mesmo com a regra marcada como Ativa.
+              O bloqueio que vale hoje é outro: quem criou a solicitação não pode aprová-la.
+            </AlertDescription>
+          </Alert>
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Matriz de Segregação de Funções</CardTitle>
