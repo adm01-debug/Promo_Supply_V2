@@ -59,7 +59,8 @@ INSERT INTO public.fornecedor_usuarios (tenant_id, fornecedor_id, email, convite
   ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000f1', ' Forn@Ext.com ', 'h1', now() + interval '7 days'),
   ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000f2', 'forn@ext.com', 'h2', now() + interval '7 days'),
   ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000f1', 'vencido@x.com', 'h3', now() - interval '1 minute'),
-  ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000f1', 'semtoken@x.com', NULL, NULL);
+  ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000f1', 'semtoken@x.com', NULL, NULL),
+  ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000f4', 'forn@ext.com', 'h7', now() - interval '1 minute');
 INSERT INTO public.fornecedor_usuarios (tenant_id, fornecedor_id, email, convite_hash, convite_expira_em) VALUES
   ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000f2', 'convidado2@x.com', 'h6', now() + interval '7 days');
 INSERT INTO public.fornecedor_usuarios (tenant_id, fornecedor_id, email, ativo, convite_hash, convite_expira_em) VALUES
@@ -151,6 +152,23 @@ BEGIN
                     AND convite_hash IS NULL AND convite_expira_em IS NULL) THEN
     RAISE EXCEPTION 'vinculo de conta existente deveria nascer ligado e SEM link de senha';
   END IF;
+  -- reconvite (convite vencido, a conta nasceu por outro fornecedor): liga em vez de gerar link.
+  UPDATE public.fornecedor_usuarios SET convite_hash = 'h8', convite_expira_em = now() + interval '7 days'
+   WHERE fornecedor_id = '00000000-0000-0000-0000-0000000000f4';
+  IF NOT EXISTS (SELECT 1 FROM public.fornecedor_usuarios
+                  WHERE fornecedor_id = '00000000-0000-0000-0000-0000000000f4'
+                    AND user_id = '00000000-0000-0000-0000-00000000000e' AND convite_hash IS NULL) THEN
+    RAISE EXCEPTION 'reconvite de conta existente deveria ligar a conta e nao deixar link de senha';
+  END IF;
+  -- reativar o vinculo de um e-mail que virou usuario interno: recusado.
+  BEGIN
+    UPDATE public.fornecedor_usuarios SET ativo = true WHERE email = 'revogado@x.com';
+    RAISE EXCEPTION 'reativacao ligou fornecedor a conta interna';
+  EXCEPTION WHEN insufficient_privilege THEN
+    IF SQLERRM NOT LIKE 'portal:%' THEN
+      RAISE EXCEPTION 'recusa por motivo errado: %', SQLERRM;
+    END IF;
+  END;
   -- revogar sempre pode.
   UPDATE public.fornecedor_usuarios SET ativo = false WHERE user_id = '00000000-0000-0000-0000-00000000000e';
   RAISE NOTICE 'ok 4 - conta existente: ligada na hora, sem link de senha, e revogavel';
@@ -213,8 +231,8 @@ DO $$
 DECLARE
   v_sql text;
 BEGIN
-  IF (SELECT count(id) FROM public.fornecedor_usuarios) <> 7 THEN
-    RAISE EXCEPTION 'compradora do grupo deveria ver os 7 vinculos, viu %', (SELECT count(id) FROM public.fornecedor_usuarios);
+  IF (SELECT count(id) FROM public.fornecedor_usuarios) <> 8 THEN
+    RAISE EXCEPTION 'compradora do grupo deveria ver os 8 vinculos, viu %', (SELECT count(id) FROM public.fornecedor_usuarios);
   END IF;
   IF NOT public.tenant_in_my_group('00000000-0000-0000-0000-0000000000b1') THEN
     RAISE EXCEPTION 'usuario interno perdeu a empresa';
