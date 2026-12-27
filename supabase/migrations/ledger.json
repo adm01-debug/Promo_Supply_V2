@@ -2342,6 +2342,10 @@
     {
       "arquivo": "20270110110000_fiscal_events_somente_servidor.sql",
       "sha256": "1ec27b44120d1e321e32bce8fe5ba06c3463c995248f0556631480aba5e67e6f"
+    },
+    {
+      "arquivo": "20270110120000_evento_entra_carimbado.sql",
+      "sha256": "18b009a6fc3aa8ec75149b5272bb153aca808cc5060ce9acd6bf7dc84d0a9c77"
     }
   ]
 }
