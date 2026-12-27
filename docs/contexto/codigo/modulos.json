@@ -482,7 +482,7 @@
    "modulo": "components/compras",
    "arquivos": 123,
    "testes": 87,
-   "linhas": 32055,
+   "linhas": 32060,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -1845,7 +1845,7 @@
   {
    "modulo": "components/ui",
    "arquivos": 57,
-   "testes": 7,
+   "testes": 8,
    "linhas": 6726,
    "itens_menu": [],
    "telas": [],
@@ -4959,8 +4959,8 @@
   {
    "modulo": "pages/catalogo-xbz",
    "arquivos": 19,
-   "testes": 12,
-   "linhas": 2973,
+   "testes": 13,
+   "linhas": 2969,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6610,7 +6610,7 @@
    "modulo": "pages/pedidos",
    "arquivos": 5,
    "testes": 11,
-   "linhas": 1749,
+   "linhas": 1750,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

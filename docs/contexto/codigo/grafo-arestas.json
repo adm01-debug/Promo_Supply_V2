@@ -4807,6 +4807,7 @@
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/notifications.ts",
+   "supabase/functions/_shared/remetente.ts",
    "supabase/functions/_shared/retry.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/alert-dispatcher/dispatchStatus.ts"
@@ -4816,6 +4817,9 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/notifications.ts",
    "supabase/functions/_shared/security.ts"
+  ],
+  "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts": [
+   "supabase/functions/_shared/remetente.ts"
   ],
   "supabase/functions/check-cotacao-followup/index.ts": [
    "supabase/functions/_shared/cronHealth.ts",
@@ -4899,10 +4903,12 @@
   "supabase/functions/eventos-inbox/index.ts": [
    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
    "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/tarefasDeCompras.ts",
    "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
    "supabase/functions/eventos-inbox/pagamentoEfetuado.ts",
    "supabase/functions/eventos-inbox/prazoIniciado.ts",
    "supabase/functions/eventos-inbox/roteador.ts",
+   "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
    "supabase/functions/eventos-inbox/triagemOk.ts"
   ],
   "supabase/functions/eventos-inbox/ocorrenciaAberta.ts": [
@@ -4931,6 +4937,13 @@
   ],
   "supabase/functions/eventos-inbox/roteador.ts": [
    "supabase/functions/_shared/promo-tarefas/http.ts"
+  ],
+  "supabase/functions/eventos-inbox/tarefaDeCompras.ts": [
+   "supabase/functions/_shared/promo-tarefas/envelope.ts",
+   "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "supabase/functions/_shared/promo-tarefas/http.ts",
+   "supabase/functions/_shared/tarefasDeCompras.ts",
+   "supabase/functions/eventos-inbox/recusaDeContrato.ts"
   ],
   "supabase/functions/eventos-inbox/triagemOk.ts": [
    "supabase/functions/_shared/promo-tarefas/envelope.ts",
@@ -5060,14 +5073,22 @@
   "supabase/functions/receive-os-sync/create-solicitacao.ts": [
    "supabase/functions/receive-os-sync/mapping.ts"
   ],
+  "supabase/functions/receive-os-sync/entrega.ts": [
+   "supabase/functions/_shared/tarefasDeCompras.ts",
+   "supabase/functions/receive-os-sync/create-solicitacao.ts",
+   "supabase/functions/receive-os-sync/mapping.ts"
+  ],
   "supabase/functions/receive-os-sync/index.ts": [
    "supabase/functions/_shared/contracts.ts",
    "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/security.ts",
-   "supabase/functions/receive-os-sync/create-solicitacao.ts",
+   "supabase/functions/receive-os-sync/entrega.ts",
    "supabase/functions/receive-os-sync/mapping.ts"
+  ],
+  "supabase/functions/receive-os-sync/mapping.ts": [
+   "supabase/functions/_shared/tarefasDeCompras.ts"
   ],
   "supabase/functions/run-audit/index.ts": [
    "supabase/functions/_shared/contracts.ts",

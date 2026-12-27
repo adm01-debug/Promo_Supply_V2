@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4ee49428f0` · branch `main` · 2026-12-27 21:26 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `63c1e81230` · branch `main` · 2026-12-27 22:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`admin`, `approver`, `assistente`, `buyer`, `c`, `coordenador_compras`, `coordinator`, `diretor`, `finance`, `supplier`, `viewer`
+`admin`, `approver`, `assistente`, `buyer`, `c`, `coordenador_compras`, `coordinator`, `diretor`, `estoki`, `finance`, `supplier`, `viewer`
 
 - Valores comparados em checagens de perfil/permissão no código que não constam de nenhum enum de perfil, rota ou política (podem não ser perfis — ex.: permissão do navegador, papel de mensagem de chat; veja `07` seção J): `denied`, `granted`, `user`
 - Tabelas de perfil/permissão: `user_roles`, `permissions`, `role_permissions`
@@ -245,7 +245,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo. `?` = nenhuma migration do repo liga ou desliga RLS nessa tabela (ex.: tabela conhecida só pelo arquivo de tipos) — NÃO VERIFICADO; política listada numa linha `não encontrado` só vale se o RLS estiver ligado no banco real.
 
-## Onde o RLS é IGNORADO (service_role) — 91 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 92 arquivo(s)
 
 - `scripts/ai-context/cenarios.mjs`
 - `scripts/ai-context/gerar.unit.mjs`
@@ -289,6 +289,7 @@
 - `supabase/functions/admin-usuarios/index.ts`
 - `supabase/functions/alert-dispatcher/index.ts`
 - `supabase/functions/check-approval-escalations/index.ts`
+- `supabase/functions/check-cotacao-followup/index.test.ts`
 - `supabase/functions/check-cotacao-followup/index.ts`
 - `supabase/functions/check-expiry-alerts/index.ts`
 - `supabase/functions/check-sla-alerts/index.ts`
@@ -477,6 +478,7 @@
 - `recalculate_saldo_comprometido`
 - `record_failed_login`
 - `refresh_mv_dashboard_kpis`
+- `registrar_ocorrencia_aberta`
 - `registrar_pedido_pagamento`
 - `registrar_triagem_ok`
 - `resolve_alert`

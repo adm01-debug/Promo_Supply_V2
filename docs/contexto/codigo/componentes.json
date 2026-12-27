@@ -1282,7 +1282,7 @@
     "ResumoFollowUp"
    ],
    "export_default": null,
-   "linhas": 182,
+   "linhas": 187,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -5172,7 +5172,7 @@
     "CatalogoXbz"
    ],
    "export_default": "CatalogoXbz",
-   "linhas": 159,
+   "linhas": 155,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useAuth",
@@ -6027,7 +6027,7 @@
     "PedidoDetailsDialog"
    ],
    "export_default": null,
-   "linhas": 938,
+   "linhas": 939,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useAuth",

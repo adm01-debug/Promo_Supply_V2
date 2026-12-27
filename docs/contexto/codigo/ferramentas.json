@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1505)",
-   "SQL (806)",
+   "TypeScript (1515)",
+   "SQL (808)",
    "Markdown (161)",
    "JavaScript (88)",
    "Shell (29)",
@@ -919,6 +919,7 @@
    "PROMO_EVENTOS_ASSINATURA",
    "PROMO_EVENTOS_CRON_SECRET",
    "PROMO_EVENTOS_SUPPLY",
+   "PROMO_EVENTOS_SUPPLY_DESIGN",
    "PROMO_EVENTOS_SUPPLY_ESTOKI",
    "PROMO_TAREFAS_CONTRATO",
    "PROMO_TAREFAS_ENVELOPE",

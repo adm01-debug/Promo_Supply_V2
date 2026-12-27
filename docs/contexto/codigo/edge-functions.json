@@ -86,6 +86,7 @@
   "supabase/functions/_shared/punchout_crypto.test.ts",
   "supabase/functions/_shared/punchout_crypto.ts",
   "supabase/functions/_shared/rate_limit.ts",
+  "supabase/functions/_shared/remetente.ts",
   "supabase/functions/_shared/request_id.test.ts",
   "supabase/functions/_shared/request_id.ts",
   "supabase/functions/_shared/retry.ts",
@@ -93,6 +94,7 @@
   "supabase/functions/_shared/security.ts",
   "supabase/functions/_shared/simulation-engine.ts",
   "supabase/functions/_shared/spot_api.ts",
+  "supabase/functions/_shared/tarefasDeCompras.ts",
   "supabase/functions/_shared/telemetry.ts",
   "supabase/functions/_shared/validation.error_response.test.ts",
   "supabase/functions/_shared/validation.log_body.test.ts",
@@ -304,7 +306,7 @@
    "nome": "alert-dispatcher",
    "entrada": "supabase/functions/alert-dispatcher/index.ts",
    "arquivos": 2,
-   "linhas": 636,
+   "linhas": 637,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -335,6 +337,7 @@
     "http.ts",
     "logger.ts",
     "notifications.ts",
+    "remetente.ts",
     "retry.ts",
     "security.ts"
    ],
@@ -342,7 +345,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "check-approval-escalations",
@@ -383,7 +386,7 @@
    "nome": "check-cotacao-followup",
    "entrada": "supabase/functions/check-cotacao-followup/index.ts",
    "arquivos": 2,
-   "linhas": 314,
+   "linhas": 321,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -410,13 +413,14 @@
     "http.ts",
     "logger.ts",
     "notifications.ts",
+    "remetente.ts",
     "security.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "check-expiry-alerts",
@@ -497,7 +501,7 @@
    "nome": "cotacao-followup-request",
    "entrada": "supabase/functions/cotacao-followup-request/index.ts",
    "arquivos": 2,
-   "linhas": 224,
+   "linhas": 225,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -730,13 +734,15 @@
   {
    "nome": "eventos-inbox",
    "entrada": "supabase/functions/eventos-inbox/index.ts",
-   "arquivos": 8,
-   "linhas": 1120,
+   "arquivos": 9,
+   "linhas": 1322,
    "verify_jwt": false,
    "metodos": [
     "POST"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "evento_inbox"
+   ],
    "rpcs": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
@@ -747,6 +753,7 @@
    ],
    "env": [
     "PROMO_EVENTOS_SUPPLY",
+    "PROMO_EVENTOS_SUPPLY_DESIGN",
     "PROMO_EVENTOS_SUPPLY_ESTOKI",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -760,13 +767,14 @@
     "contrato_versao.ts",
     "envelope.ts",
     "eventos.ts",
-    "http.ts"
+    "http.ts",
+    "tarefasDeCompras.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 7
+   "testes": 8
   },
   {
    "nome": "external-db-bridge",
@@ -1283,8 +1291,8 @@
   {
    "nome": "receive-os-sync",
    "entrada": "supabase/functions/receive-os-sync/index.ts",
-   "arquivos": 3,
-   "linhas": 972,
+   "arquivos": 4,
+   "linhas": 1039,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1313,13 +1321,14 @@
     "contrato_erro.ts",
     "http.ts",
     "idempotency.ts",
-    "security.ts"
+    "security.ts",
+    "tarefasDeCompras.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "run-audit",

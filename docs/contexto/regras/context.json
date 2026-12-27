@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4ee49428f06a7cf3f781069b9e05915b8fca8cc3",
+  "sha": "63c1e812303820a8e8d43675951ffc93edded35b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-27 21:26 UTC",
-  "files_total": 2674,
-  "code_files": 2403,
-  "code_lines": 405547,
+  "generated_at": "2026-12-27 22:15 UTC",
+  "files_total": 2686,
+  "code_files": 2415,
+  "code_lines": 407039,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "77290399507ac7bd",
+ "facts_hash": "6b97951d431a53e5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,9 +326,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 823,
-   ".sql": 806,
-   ".tsx": 681,
+   ".ts": 831,
+   ".sql": 808,
+   ".tsx": 683,
    ".mjs": 85,
    ".py": 5,
    ".js": 3
@@ -29118,10 +29118,10 @@
     ]
    },
    "registrar_pagamento_efetuado": {
-    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE c_prefixo constant text := 'pagamento.efetuado:'; v_ped record; v_pag record; v_comp record; v_id uuid; v_chave text := p_dados ->> 'idempotency_key'; v_parcela_chave text; BEGIN INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) VALUES (p_evento_id, 'pagamento.efetuado', p_origem, p_ocorrido_em, COALESCE(p_ids, '{}'::jsonb), COALESCE(p_dados, '{}'::jsonb)) ON CONFLICT (evento_id) DO NOTHING; IF NOT FOUND THEN SELECT c.* INTO v_comp FROM public.comprovantes_fornecedor c WHERE c.evento_id = p_evento_id; RETURN jsonb_build_object( 'repetido', true, 'comprovante_id', v_comp.id, 'pedido_id', v_comp.pedido_id, 'tenant_id', v_comp.tenant_id, 'envio_status', …",
@@ -29205,6 +29205,34 @@
      "v_pago",
      "v_ped",
      "v_singu"
+    ]
+   },
+   "registrar_ocorrencia_aberta": {
+    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_pedido_id uuid; v_pedido_id_text text; v_ped record; v_ocorrencia_id text; v_motivo text; v_quantidade numeric; v_ocorrencia_id_supply uuid; v_abertas integer := 0; v_parcela_liberada boolean := false; v_data_ocorrencia date; v_data_marco date; v_data_limite date; v_situacao_prazo text; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: ocorrencia.aberta so e aceito do Estoki (veio %).', p_origem USING ERRCODE = '22023'; END IF; v_pedido_id_text := nullif(btrim(coalesce(p_ids ->> 'supply_pedido_compra_id', '')), ''); IF v_pedido_id_text ~* v_uuid THEN v_pedido_id := lowe …",
+    "raises": [
+     "origem_invalida: ocorrencia.aberta so e aceito do Estoki (veio %).",
+     "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id em formato uuid.",
+     "ocorrencia_sem_id: o evento nao trouxe dados.ocorrencia_id.",
+     "ocorrencia_sem_motivo: o evento nao trouxe o motivo da ocorrencia.",
+     "pedido_desconhecido: a OC % nao existe no Supply."
+    ],
+    "tables": [
+     "evento_inbox",
+     "pagamentos",
+     "pedido_ocorrencias",
+     "pedidos",
+     "prazo_reclamacao",
+     "v_abertas",
+     "v_data_limite",
+     "v_ocorrencia_id_supply",
+     "v_parcela_liberada",
+     "v_ped"
     ]
    },
    "uid": {
@@ -29739,17 +29767,6 @@
     "tables": []
    },
    "registrar_falha_arquivo_comprovante": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "registrar_ocorrencia_aberta": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -36432,6 +36449,7 @@
    "supabase/migrations/20270109120000_pedidos_valores_nao_negativos.sql",
    "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
    "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql",
+   "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -36575,6 +36593,7 @@
    "supabase/rollbacks/20270108090000_revert_promo_acessos_gancho.sql",
    "supabase/rollbacks/20270109120000_revert_pedidos_valores.sql",
    "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql",
+   "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -50577,31 +50596,6 @@
     "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
    },
    {
-    "function": "registrar_pagamento_efetuado",
-    "msg": "pedido_desconhecido: OC % nao existe no Supply.",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
-   },
-   {
-    "function": "registrar_pagamento_efetuado",
-    "msg": "parcela_desconhecida: idempotency_key fora do padrao pagamento.efetuado:<parcela>.",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
-   },
-   {
-    "function": "registrar_pagamento_efetuado",
-    "msg": "parcela_desconhecida: a OC % nao tem a parcela %.",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
-   },
-   {
-    "function": "registrar_pagamento_efetuado",
-    "msg": "pagamento_divergente: supply_pagamento_id nao e o da parcela %.",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
-   },
-   {
-    "function": "registrar_pagamento_efetuado",
-    "msg": "pagamento_divergente: parcela do evento difere da parcela % da OC.",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
-   },
-   {
     "function": "registrar_triagem_ok",
     "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
     "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
@@ -50695,6 +50689,56 @@
     "function": "autorizar_coleta_pedido",
     "msg": "Nenhum sistema está ligado para receber a liberação da coleta. Nada foi gravado.",
     "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "registrar_ocorrencia_aberta",
+    "msg": "origem_invalida: ocorrencia.aberta so e aceito do Estoki (veio %).",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_ocorrencia_aberta",
+    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id em formato uuid.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_ocorrencia_aberta",
+    "msg": "ocorrencia_sem_id: o evento nao trouxe dados.ocorrencia_id.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_ocorrencia_aberta",
+    "msg": "ocorrencia_sem_motivo: o evento nao trouxe o motivo da ocorrencia.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_ocorrencia_aberta",
+    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pedido_desconhecido: OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "parcela_desconhecida: idempotency_key fora do padrao pagamento.efetuado:<parcela>.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "parcela_desconhecida: a OC % nao tem a parcela %.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pagamento_divergente: supply_pagamento_id nao e o da parcela %.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pagamento_divergente: parcela do evento difere da parcela % da OC.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
    },
    {
     "function": "recusa",
@@ -51762,9 +51806,12 @@
      "POST?"
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
-    "tables": [],
+    "tables": [
+     "evento_inbox"
+    ],
     "env": [
      "PROMO_EVENTOS_SUPPLY",
+     "PROMO_EVENTOS_SUPPLY_DESIGN",
      "PROMO_EVENTOS_SUPPLY_ESTOKI",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
@@ -53899,7 +53946,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 441,
+  "components_count": 442,
   "hooks": [
    {
     "name": "useContacts",
@@ -55194,8 +55241,8 @@
   },
   {
    "module": "src/components",
-   "files": 401,
-   "lines": 69329,
+   "files": 402,
+   "lines": 69365,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -56381,8 +56428,8 @@
   },
   {
    "module": "src/pages",
-   "files": 369,
-   "lines": 72631,
+   "files": 370,
+   "lines": 72710,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -56834,8 +56881,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 246,
-   "lines": 44432,
+   "files": 254,
+   "lines": 45219,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -56849,6 +56896,7 @@
     "dependency_health_history",
     "erp_connections",
     "erp_sync_log",
+    "evento_inbox",
     "fiscal_documents",
     "fiscal_events",
     "fornecedores",
@@ -56913,11 +56961,13 @@
     "notifications.ts: NotificationTarget, NotificationResult, insertNotification, insertNotificationsBatch",
     "punchout_crypto.ts: decryptPunchOutSecret",
     "rate_limit.ts: RateLimitResult, RateLimitOptions, checkRateLimit, rateLimitedResponse",
+    "remetente.ts: REMETENTE_PADRAO, resolveRemetente",
     "request_id.ts: REQUEST_ID_HEADER, resolveRequestId, requestIdHeaders",
     "retry.ts: RetryOptions, retry",
     "security.ts: SupabaseClientLike, buildCorsHeaders, validateAuth, responses, stripHtml, safeErrorMessage",
     "simulation-engine.ts: SimulationEngine",
     "spot_api.ts: SPOT_DAILY_LIMITS, SPOT_QUOTA_RESERVE, QuotaVerdict, evaluateQuota, SpotErrorInfo, describeSpotError",
+    "tarefasDeCompras.ts: TipoDeCompras, EventoDeCompras, SemTarefa, ResultadoTarefa, gerarTarefaDeCompras, eventoIdDe",
     "telemetry.ts: supabaseAdmin, logTelemetry, withTelemetry",
     "validation.ts: validateBody, errorResponse, validateMethod",
     "webauthn_verify.ts: CborValue, CborDecodeResult, decodeCborItem, base64UrlEncode, base64UrlDecode, asBufferSource",
@@ -56929,9 +56979,7 @@
     "zappMensagens.ts: TEXTO_MAX_ZAPP, DestinoZapp, ResultadoZapp, ConfiguracaoZapp, telefoneEntregavel, emailEntregavel",
     "api.ts: PedidoListarSchema, PedidoAtualizarSchema, PedidoApiSchema, PedidoApi, lerPedidoApi, criarHandlerApi",
     "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura",
-    "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro",
-    "bancoSupabase.ts: ClienteRpc, criarBancoSupabase",
-    "chaveNegocio.ts: TIPOS_COM_CICLO, conferirFormatoDeclarado, padraoDaChave, formatoDaChave, conferirChaveNegocio, chaveVenda"
+    "banco.ts: EventoRecebido, ResultadoDoEvento, ResultadoAtualizacao, BancoTarefas, travaDoErro"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao DeepSeek (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
@@ -56990,6 +57038,7 @@
     "supabase/functions/_shared/punchout_crypto.test.ts",
     "supabase/functions/_shared/punchout_crypto.ts",
     "supabase/functions/_shared/rate_limit.ts",
+    "supabase/functions/_shared/remetente.ts",
     "supabase/functions/_shared/request_id.test.ts",
     "supabase/functions/_shared/request_id.ts",
     "supabase/functions/_shared/retry.ts",
@@ -56997,6 +57046,7 @@
     "supabase/functions/_shared/security.ts",
     "supabase/functions/_shared/simulation-engine.ts",
     "supabase/functions/_shared/spot_api.ts",
+    "supabase/functions/_shared/tarefasDeCompras.ts",
     "supabase/functions/_shared/telemetry.ts",
     "supabase/functions/_shared/validation.error_response.test.ts",
     "supabase/functions/_shared/validation.log_body.test.ts",
@@ -57025,15 +57075,13 @@
     "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
     "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
     "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
-    "supabase/functions/_shared/promo-tarefas/contrato.test.ts",
-    "supabase/functions/_shared/promo-tarefas/contrato.ts",
-    "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts"
+    "supabase/functions/_shared/promo-tarefas/contrato.test.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 585,
-   "lines": 84134,
+   "files": 586,
+   "lines": 84433,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57141,8 +57189,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 138,
-   "lines": 10011,
+   "files": 139,
+   "lines": 10302,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57764,7 +57812,8 @@
     ],
     "ref": [
      "src/components/compras/SourcingIntelligenceWidget.tsx",
-     "src/hooks/usePriceVariance.ts"
+     "src/hooks/usePriceVariance.ts",
+     "supabase/functions/cotacao-followup-request/index.ts"
     ],
     "insert": [
      "src/features/cotacoes/hooks/useCotacoes.ts",
@@ -57773,8 +57822,7 @@
     "update": [
      "src/features/cotacoes/hooks/useCotacoes.ts",
      "supabase/functions/check-cotacao-followup/index.ts",
-     "supabase/functions/check-expiry-alerts/index.ts",
-     "supabase/functions/cotacao-followup-request/index.ts"
+     "supabase/functions/check-expiry-alerts/index.ts"
     ],
     "delete": [
      "src/features/cotacoes/hooks/useCotacoes.ts",
@@ -57950,6 +57998,11 @@
     "select": [
      "src/hooks/useEstoque.ts",
      "src/pages/recebimento/entradaEstoque.ts"
+    ]
+   },
+   "evento_inbox": {
+    "upsert": [
+     "supabase/functions/eventos-inbox/index.ts"
     ]
    },
    "exchange_rates": {
@@ -60627,6 +60680,9 @@
    "PROMO_EVENTOS_SUPPLY": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
+   "PROMO_EVENTOS_SUPPLY_DESIGN": [
+    "supabase/functions/eventos-inbox/index.ts"
+   ],
    "PROMO_EVENTOS_SUPPLY_ESTOKI": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
@@ -61266,6 +61322,9 @@
    "set_savings_goal": [
     "src/components/compras/SavingsGoalPanel.tsx"
    ],
+   "supply_processar_evento_tarefas": [
+    "supabase/functions/_shared/tarefasDeCompras.ts"
+   ],
    "tarefas_api_atualizar": [
     "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts"
    ],
@@ -61790,7 +61849,6 @@
    "erp_field_mappings",
    "etapas",
    "evento_destinos",
-   "evento_inbox",
    "evento_inbox_erros",
    "evento_publicacao_falha",
    "fk_tenant_zero_movidas",
@@ -62353,6 +62411,22 @@
     "name": "DadosSchema",
     "kind": "object",
     "body": "{ contagem_iniciada_em: instante, entrega_prometida_ate: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), despacho_limite_sugerido: z.string().regex(/^\\d{4}-\\d{2}-\\d{2}$/), prioridade: z.enum(['normal', 'prioridade', 'urgente']), dias_uteis_prometidos: z.number().int().min(0).optional(), }",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
+    "name": "texto",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
+    "name": "itemDoPedido",
+    "kind": "object",
+    "body": "{ champions_item_id: texto, nome: texto, fornecimento: z.enum(['liso', 'fabricado']), quantidade: z.number().nonnegative(), }",
     "refines": [],
     "chain": []
    },
@@ -63366,6 +63440,16 @@
     "values": "\"WAITING_ART_WORK\", \"PROCESSING\", \"WAITING_STOCK\", \"PROCESSED\", \"PENDING_MOCKUP_APPROVAL\", \"INVOICED\", \"SHIPPED\", \"CANCELED\","
    },
    {
+    "file": "supabase/functions/_shared/tarefasDeCompras.ts",
+    "name": "TipoDeCompras",
+    "values": "pedido.criado | os.fechada"
+   },
+   {
+    "file": "supabase/functions/_shared/tarefasDeCompras.ts",
+    "name": "SemTarefa",
+    "values": "gravacao_interna | aguarda_os | sem_regra_ativa"
+   },
+   {
     "file": "supabase/functions/_shared/xbz_auth.ts",
     "name": "Role",
     "values": "admin | coordinator | buyer | approver | viewer"
@@ -63424,6 +63508,11 @@
     "file": "supabase/functions/alert-dispatcher/dispatchStatus.ts",
     "name": "DispatchStatus",
     "values": "delivered | partial | failed | exhausted | no_subscribers"
+   },
+   {
+    "file": "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
+    "name": "SituacaoFollowUp",
+    "values": "notificado | so_no_sistema"
    },
    {
     "file": "supabase/functions/check-expiry-alerts/contractExpiry.ts",
@@ -69314,6 +69403,10 @@
    {
     "file": "supabase/functions/_shared/security.ts",
     "text": "alternar entre múltiplas empresas do grupo, deve passar `preferredTenantId`"
+   },
+   {
+    "file": "supabase/functions/_shared/tarefasDeCompras.ts",
+    "text": "Regra desligada no banco e escolha de quem administra o quadro, nao falha: recusar"
    },
    {
     "file": "supabase/functions/_shared/validation.ts",
@@ -79377,7 +79470,7 @@
    {
     "file": "src/pages/cotacao/transmissaoFornecedor.ts",
     "name": "EMAIL_COMPRAS_PADRAO",
-    "value": "\"compras@promosupply.com.br\""
+    "value": "\"compras@promobrindes.com.br\""
    },
    {
     "file": "src/pages/cotacao/transmissaoFornecedor.ts",
@@ -79625,6 +79718,11 @@
     "value": "\"aesgcm\""
    },
    {
+    "file": "supabase/functions/_shared/remetente.ts",
+    "name": "REMETENTE_PADRAO",
+    "value": "\"Promo Supply <nao-responda@promobrindes.com.br>\""
+   },
+   {
     "file": "supabase/functions/_shared/request_id.ts",
     "name": "REQUEST_ID_HEADER",
     "value": "\"x-request-id\""
@@ -79803,11 +79901,6 @@
     "file": "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
     "name": "FOLLOW_UP_DEDUPE_HOURS",
     "value": "24"
-   },
-   {
-    "file": "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
-    "name": "FOLLOW_UP_EMAIL_FROM_DEFAULT",
-    "value": "\"Promo Supply <nao-responda@promobrindes.com.br>\""
    },
    {
     "file": "supabase/functions/check-expiry-alerts/contractExpiry.ts",
@@ -79998,6 +80091,16 @@
     "file": "supabase/functions/eventos-inbox/roteador_test.ts",
     "name": "SEGREDO",
     "value": "'segredo-de-teste'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
+    "name": "SEGREDO",
+    "value": "'segredo-de-teste'"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
+    "name": "EVENTO",
+    "value": "'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'"
    },
    {
     "file": "supabase/functions/eventos-inbox/triagemOk.ts",
@@ -85979,6 +86082,12 @@
    },
    {
     "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
+    "field": "follow_up_status",
+    "value": "so_no_sistema",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "field": "status",
     "value": "cancelado",
     "kind": "compara"
@@ -87107,20 +87216,8 @@
    },
    {
     "file": "supabase/functions/check-cotacao-followup/index.ts",
-    "field": "follow_up_status",
-    "value": "notificado",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/check-cotacao-followup/index.ts",
     "field": "type",
     "value": "cotacao_followup",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/check-cotacao-followup/index.ts",
-    "field": "follow_up_status",
-    "value": "notificado",
     "kind": "escreve"
    },
    {
@@ -87504,7 +87601,7 @@
    {
     "file": "supabase/functions/cotacao-followup-request/index.ts",
     "field": "follow_up_status",
-    "value": "notificado",
+    "value": "so_no_sistema",
     "kind": "escreve"
    },
    {
@@ -89280,6 +89377,12 @@
     "body": ""
    },
    {
+    "file": "supabase/functions/_shared/tarefasDeCompras.ts",
+    "name": "gerarTarefaDeCompras",
+    "params": "cliente: ClienteRpc, e: EventoDeCompras",
+    "body": "const { data, error } = await cliente.rpc(\"supply_processar_evento_tarefas\", { p_evento_id: e.evento_id, p_tipo: e.tipo, p_origem: e.origem, p_dados: e.dados, }); if (error) throw new Error(error.message); /* A funcao do banco nao lanca: devolve `erro` para nao desfazer o evento de quem a chamou. */ const r = (data ?? {}) as { erro?: string; repetido?: boolean; sem_tratador?: boolean; criadas?: unknown[] }; if (r.erro) throw new Error(r.erro); /* Regra desligada no banco e escolha de quem admini …"
+   },
+   {
     "file": "supabase/functions/_shared/validation.ts",
     "name": "validateMethod",
     "params": "req: Request, methods: string[]",
@@ -89344,6 +89447,12 @@
     "name": "computePackageHealth",
     "params": "pkg: any, lockText: string, entry: TrackedEntry,",
     "body": "let spec: string = pkg?.[entry.location]?.[entry.npmName] ?? \"\"; if (!spec) { const altLoc: TrackedEntry[\"location\"] = entry.location === \"dependencies\" ? \"devDependencies\" : \"dependencies\"; spec = pkg?.[altLoc]?.[entry.npmName] ?? \"\"; } const locked = resolveLockedVersion(lockText, entry.npmName) ?? \"\"; const installed = locked; /* edge cannot read node_modules */ const exactPinned = /^\\d+\\.\\d+\\.\\d+$/.test(spec); const normalizedSpec = spec.replace(/^[\\^~]/, \"\"); const driftDetected = Boolean(s …"
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
+    "name": "gerar",
+    "params": "e",
+    "body": "chamadas.push(e); if (opts.falhaNa === chamadas.length) return Promise.reject(new Error('motor fora')); if (opts.semRegra) return Promise.resolve({ repetido: false, criadas: 0, motivo: 'sem_regra_ativa' as const }); return Promise.resolve({ repetido: opts.repetido ?? false, criadas: opts.repetido ? 0 : 1 });"
    },
    {
     "file": "supabase/functions/fiscal-orchestrator/regras.ts",
@@ -92842,6 +92951,10 @@
    {
     "file": "src/components/compras/__tests__/followUpReal.test.tsx",
     "name": "com follow-up registrado mostra status e latencia reais"
+   },
+   {
+    "file": "src/components/compras/__tests__/followUpReal.test.tsx",
+    "name": "aviso que ficou so no sistema nao aparece como enviado"
    },
    {
     "file": "src/components/compras/__tests__/followUpReal.test.tsx",
@@ -96434,6 +96547,14 @@
    {
     "file": "src/components/ui/__tests__/calendarDayPickerV10.test.tsx",
     "name": "marca o intervalo selecionado e navega para o proximo mes"
+   },
+   {
+    "file": "src/components/ui/__tests__/card.cliqueNoConteudo.test.tsx",
+    "name": "Card: o brilho de hover nao pode cobrir o conteudo"
+   },
+   {
+    "file": "src/components/ui/__tests__/card.cliqueNoConteudo.test.tsx",
+    "name": "a camada decorativa nao recebe o clique"
    },
    {
     "file": "src/components/ui/__tests__/celebrationConfigs.test.ts",
@@ -108544,6 +108665,14 @@
     "name": "le paginas no limite aceito pelo bridge"
    },
    {
+    "file": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
+    "name": "CatalogoXbz: inclusão no carrinho com a XBZ lenta"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
+    "name": "quando a XBZ responde, o usuário continua na aba para onde foi"
+   },
+   {
     "file": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.papel.test.tsx",
     "name": "CatalogoXbz: quem pode gerar pedido"
    },
@@ -108598,6 +108727,14 @@
    {
     "file": "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
     "name": "começa no mínimo, bloqueia abaixo dele com o motivo e envia a quantidade digitada"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
+    "name": "XbzCatalogoTab: busca"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
+    "name": "só consulta o PIM com o termo digitado, e Buscar de novo relê o mesmo termo"
    },
    {
     "file": "src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts",
@@ -112014,6 +112151,10 @@
    {
     "file": "src/pages/pedidos/__tests__/followUpPedido.test.tsx",
     "name": "usa a data e o status reais do follow-up gravado na cotacao"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/followUpPedido.test.tsx",
+    "name": "e-mail que nao saiu aparece como nao enviado"
    },
    {
     "file": "src/pages/pedidos/__tests__/followUpPedido.test.tsx",
@@ -118216,6 +118357,14 @@
     "name": "171/EDG-05: o limite de tentativas e o mesmo que produz "
    },
    {
+    "file": "supabase/functions/alert-dispatcher/remetente.test.ts",
+    "name": "alerta sai pelo dominio da empresa quando nao ha remetente configurado"
+   },
+   {
+    "file": "supabase/functions/alert-dispatcher/remetente.test.ts",
+    "name": "nenhuma funcao manda e-mail por dominio que nao existe"
+   },
+   {
     "file": "supabase/functions/check-approval-escalations/index.test.ts",
     "name": "nenhum status em portugues e usado como filtro ou como valor gravado"
    },
@@ -118668,6 +118817,18 @@
     "name": "nome do solicitante vira vendedor da linha no Champions"
    },
    {
+    "file": "supabase/functions/receive-os-sync/entrega.test.ts",
+    "name": "tarefa que falha derruba a entrega, e o reenvio cria a tarefa sem duplicar a solicitacao"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/entrega.test.ts",
+    "name": "sem fabricado para comprar: a solicitacao entra e o motor nem e chamado"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/entrega.test.ts",
+    "name": "so guarda a resposta de reenvio depois da entrega inteira"
+   },
+   {
     "file": "supabase/functions/receive-os-sync/mapping.test.ts",
     "name": "tipo material e status pendente: unicos valores aceitos pelo schema vivo"
    },
@@ -118890,6 +119051,10 @@
    {
     "file": "supabase/functions/receive-os-sync/mapping.test.ts",
     "name": "nome do vendedor: sem nome real devolve null (nao grava e-mail como nome)"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "eventoDeCompras: pedido do Champions pede cotacao; O.S. do Design libera o fabricado"
    },
    {
     "file": "supabase/functions/scim-v2/auth.test.ts",
@@ -129458,10 +129623,10 @@
     ]
    },
    "registrar_pagamento_efetuado": {
-    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamptz, p_ids jsonb, p_dados jsonb",
+    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
     "security_definer": false,
     "search_path": true,
     "body": "DECLARE c_prefixo constant text := 'pagamento.efetuado:'; v_ped record; v_pag record; v_comp record; v_id uuid; v_chave text := p_dados ->> 'idempotency_key'; v_parcela_chave text; BEGIN INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados) VALUES (p_evento_id, 'pagamento.efetuado', p_origem, p_ocorrido_em, COALESCE(p_ids, '{}'::jsonb), COALESCE(p_dados, '{}'::jsonb)) ON CONFLICT (evento_id) DO NOTHING; IF NOT FOUND THEN SELECT c.* INTO v_comp FROM public.comprovantes_fornecedor c WHERE c.evento_id = p_evento_id; RETURN jsonb_build_object( 'repetido', true, 'comprovante_id', v_comp.id, 'pedido_id', v_comp.pedido_id, 'tenant_id', v_comp.tenant_id, 'envio_status', …",
@@ -129545,6 +129710,34 @@
      "v_pago",
      "v_ped",
      "v_singu"
+    ]
+   },
+   "registrar_ocorrencia_aberta": {
+    "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+    "returns": "jsonb",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "DECLARE v_uuid text := '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'; v_pedido_id uuid; v_pedido_id_text text; v_ped record; v_ocorrencia_id text; v_motivo text; v_quantidade numeric; v_ocorrencia_id_supply uuid; v_abertas integer := 0; v_parcela_liberada boolean := false; v_data_ocorrencia date; v_data_marco date; v_data_limite date; v_situacao_prazo text; BEGIN IF p_origem IS DISTINCT FROM 'estoki' THEN RAISE EXCEPTION 'origem_invalida: ocorrencia.aberta so e aceito do Estoki (veio %).', p_origem USING ERRCODE = '22023'; END IF; v_pedido_id_text := nullif(btrim(coalesce(p_ids ->> 'supply_pedido_compra_id', '')), ''); IF v_pedido_id_text ~* v_uuid THEN v_pedido_id := lowe …",
+    "raises": [
+     "origem_invalida: ocorrencia.aberta so e aceito do Estoki (veio %).",
+     "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id em formato uuid.",
+     "ocorrencia_sem_id: o evento nao trouxe dados.ocorrencia_id.",
+     "ocorrencia_sem_motivo: o evento nao trouxe o motivo da ocorrencia.",
+     "pedido_desconhecido: a OC % nao existe no Supply."
+    ],
+    "tables": [
+     "evento_inbox",
+     "pagamentos",
+     "pedido_ocorrencias",
+     "pedidos",
+     "prazo_reclamacao",
+     "v_abertas",
+     "v_data_limite",
+     "v_ocorrencia_id_supply",
+     "v_parcela_liberada",
+     "v_ped"
     ]
    },
    "uid": {
@@ -130079,17 +130272,6 @@
     "tables": []
    },
    "registrar_falha_arquivo_comprovante": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "registrar_ocorrencia_aberta": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -131129,31 +131311,6 @@
     "src": "supabase/rollbacks/20261215120000_revert_outbox_do_kit_e_despachante.sql"
    },
    {
-    "function": "registrar_pagamento_efetuado",
-    "msg": "pedido_desconhecido: OC % nao existe no Supply.",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
-   },
-   {
-    "function": "registrar_pagamento_efetuado",
-    "msg": "parcela_desconhecida: idempotency_key fora do padrao pagamento.efetuado:<parcela>.",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
-   },
-   {
-    "function": "registrar_pagamento_efetuado",
-    "msg": "parcela_desconhecida: a OC % nao tem a parcela %.",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
-   },
-   {
-    "function": "registrar_pagamento_efetuado",
-    "msg": "pagamento_divergente: supply_pagamento_id nao e o da parcela %.",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
-   },
-   {
-    "function": "registrar_pagamento_efetuado",
-    "msg": "pagamento_divergente: parcela do evento difere da parcela % da OC.",
-    "src": "supabase/rollbacks/20261219130000_revert_comprovante_de_parcela_pendente.sql"
-   },
-   {
     "function": "registrar_triagem_ok",
     "msg": "origem_invalida: triagem.ok so e aceito do Estoki (veio %).",
     "src": "supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
@@ -131247,6 +131404,56 @@
     "function": "autorizar_coleta_pedido",
     "msg": "Nenhum sistema está ligado para receber a liberação da coleta. Nada foi gravado.",
     "src": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql"
+   },
+   {
+    "function": "registrar_ocorrencia_aberta",
+    "msg": "origem_invalida: ocorrencia.aberta so e aceito do Estoki (veio %).",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_ocorrencia_aberta",
+    "msg": "pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id em formato uuid.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_ocorrencia_aberta",
+    "msg": "ocorrencia_sem_id: o evento nao trouxe dados.ocorrencia_id.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_ocorrencia_aberta",
+    "msg": "ocorrencia_sem_motivo: o evento nao trouxe o motivo da ocorrencia.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_ocorrencia_aberta",
+    "msg": "pedido_desconhecido: a OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pedido_desconhecido: OC % nao existe no Supply.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "parcela_desconhecida: idempotency_key fora do padrao pagamento.efetuado:<parcela>.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "parcela_desconhecida: a OC % nao tem a parcela %.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pagamento_divergente: supply_pagamento_id nao e o da parcela %.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
+   },
+   {
+    "function": "registrar_pagamento_efetuado",
+    "msg": "pagamento_divergente: parcela do evento difere da parcela % da OC.",
+    "src": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql"
    },
    {
     "function": "recusa",
@@ -134022,15 +134229,15 @@
       "compara:src/pages/compliance/complianceHelpers.ts"
      ]
     },
+    "follow_up_status": {
+     "so_no_sistema": [
+      "compara:src/pages/pedidos/PedidoDetailsDialog.tsx",
+      "escreve:supabase/functions/cotacao-followup-request/index.ts"
+     ]
+    },
     "dispatch_status": {
      "suppressed_dedup": [
       "escreve:supabase/functions/alert-dispatcher/index.ts"
-     ]
-    },
-    "follow_up_status": {
-     "notificado": [
-      "escreve:supabase/functions/check-cotacao-followup/index.ts",
-      "escreve:supabase/functions/cotacao-followup-request/index.ts"
      ]
     },
     "sefaz_status": {
@@ -134075,6 +134282,7 @@
    "coordenador_compras",
    "coordinator",
    "diretor",
+   "estoki",
    "finance",
    "supplier",
    "viewer"
@@ -137160,6 +137368,7 @@
    "supabase/functions/admin-usuarios/index.ts",
    "supabase/functions/alert-dispatcher/index.ts",
    "supabase/functions/check-approval-escalations/index.ts",
+   "supabase/functions/check-cotacao-followup/index.test.ts",
    "supabase/functions/check-cotacao-followup/index.ts",
    "supabase/functions/check-expiry-alerts/index.ts",
    "supabase/functions/check-sla-alerts/index.ts",
@@ -137347,6 +137556,7 @@
    "recalculate_saldo_comprometido",
    "record_failed_login",
    "refresh_mv_dashboard_kpis",
+   "registrar_ocorrencia_aberta",
    "registrar_pedido_pagamento",
    "registrar_triagem_ok",
    "resolve_alert",
@@ -153241,14 +153451,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `notificado` para `follow_up_status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "escreve:supabase/functions/check-cotacao-followup/index.ts",
-     "escreve:supabase/functions/cotacao-followup-request/index.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `dispatch_error` para `sefaz_status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:supabase/functions/fiscal-orchestrator/index.ts"
@@ -159234,7 +159436,7 @@
   },
   "src/components/compras/NeuralFollowUpMonitor.tsx": {
    "path": "src/components/compras/NeuralFollowUpMonitor.tsx",
-   "lines": 182,
+   "lines": 187,
    "exports": [
     "interface ResumoFollowUp",
     "function formatarEnvio",
@@ -161240,7 +161442,7 @@
   },
   "src/components/compras/__tests__/followUpReal.test.tsx": {
    "path": "src/components/compras/__tests__/followUpReal.test.tsx",
-   "lines": 121,
+   "lines": 134,
    "is_test": true,
    "tests": [
     "descreverFollowUp",
@@ -161255,6 +161457,7 @@
     "NeuralFollowUpMonitor",
     "sem follow-up registrado nao exibe entrega",
     "com follow-up registrado mostra status e latencia reais",
+    "aviso que ficou so no sistema nao aparece como enviado",
     "os componentes nao tem mais texto fabricado nem timer",
     "SupplierInteractionLog perdeu a conversa e o botao sem handler",
     "a consulta de cotacoes traz as colunas de follow-up",
@@ -166252,6 +166455,15 @@
     "nao repassa chaves removidas na v10 (caption, table, head_row)",
     "renderiza os chevrons de navegacao pelo componente Chevron",
     "marca o intervalo selecionado e navega para o proximo mes"
+   ]
+  },
+  "src/components/ui/__tests__/card.cliqueNoConteudo.test.tsx": {
+   "path": "src/components/ui/__tests__/card.cliqueNoConteudo.test.tsx",
+   "lines": 18,
+   "is_test": true,
+   "tests": [
+    "Card: o brilho de hover nao pode cobrir o conteudo",
+    "a camada decorativa nao recebe o clique"
    ]
   },
   "src/components/ui/__tests__/celebrationConfigs.test.ts": {
@@ -183361,7 +183573,7 @@
   },
   "src/pages/catalogo-xbz/CatalogoXbz.tsx": {
    "path": "src/pages/catalogo-xbz/CatalogoXbz.tsx",
-   "lines": 159,
+   "lines": 155,
    "exports": [
     "default CatalogoXbz"
    ],
@@ -183831,6 +184043,15 @@
    ],
    "doc": "Onda 146 — detecção de tendência da eficiência de rede XBZ. O nível instantâneo (`xbzNetworkHealth`) só dispara alerta depois que a razão de economia já caiu. Aqui olhamos a série temporal das amostras para detectar degradação **antes** do rompimento do limiar, comparando a média da primeira metade …"
   },
+  "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx": {
+   "path": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
+   "lines": 49,
+   "is_test": true,
+   "tests": [
+    "CatalogoXbz: inclusão no carrinho com a XBZ lenta",
+    "quando a XBZ responde, o usuário continua na aba para onde foi"
+   ]
+  },
   "src/pages/catalogo-xbz/__tests__/CatalogoXbz.papel.test.tsx": {
    "path": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.papel.test.tsx",
    "lines": 44,
@@ -183869,11 +184090,13 @@
   },
   "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx": {
    "path": "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
-   "lines": 44,
+   "lines": 67,
    "is_test": true,
    "tests": [
     "XbzCatalogoTab: quantidade",
-    "começa no mínimo, bloqueia abaixo dele com o motivo e envia a quantidade digitada"
+    "começa no mínimo, bloqueia abaixo dele com o motivo e envia a quantidade digitada",
+    "XbzCatalogoTab: busca",
+    "só consulta o PIM com o termo digitado, e Buscar de novo relê o mesmo termo"
    ]
   },
   "src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts": {
@@ -184821,7 +185044,7 @@
     },
     {
      "name": "EMAIL_COMPRAS_PADRAO",
-     "value": "\"compras@promosupply.com.br\""
+     "value": "\"compras@promobrindes.com.br\""
     },
     {
      "name": "TEXTO_FRETE_COLETA",
@@ -187953,7 +188176,7 @@
   },
   "src/pages/pedidos/PedidoDetailsDialog.tsx": {
    "path": "src/pages/pedidos/PedidoDetailsDialog.tsx",
-   "lines": 938,
+   "lines": 939,
    "exports": [
     "interface NotificacaoFollowUp",
     "interface CotacaoFollowUpPedido",
@@ -188031,6 +188254,11 @@
     "Sem permissão para alterar o item"
    ],
    "status_values": [
+    {
+     "field": "follow_up_status",
+     "value": "so_no_sistema",
+     "kind": "compara"
+    },
     {
      "field": "status",
      "value": "cancelado",
@@ -188204,13 +188432,14 @@
   },
   "src/pages/pedidos/__tests__/followUpPedido.test.tsx": {
    "path": "src/pages/pedidos/__tests__/followUpPedido.test.tsx",
-   "lines": 154,
+   "lines": 164,
    "is_test": true,
    "tests": [
     "montarInteracoesPedido",
     "sem cotacao e sem notificacao devolve lista vazia, sem dialogo fabricado",
     "cotacao sem last_follow_up_at nao gera registro de follow-up",
     "usa a data e o status reais do follow-up gravado na cotacao",
+    "e-mail que nao saiu aparece como nao enviado",
     "traz a mensagem real da notificacao e marca leitura",
     "ordena do mais recente para o mais antigo",
     "resumoFollowUpDaCotacao",
@@ -194001,6 +194230,21 @@
    "doc": "Rate limit helper compartilhado para edge functions. Usa a função Postgres public.check_rate_limit() para janela uniforme.",
    "uses_service_role": true
   },
+  "supabase/functions/_shared/remetente.ts": {
+   "path": "supabase/functions/_shared/remetente.ts",
+   "lines": 11,
+   "exports": [
+    "const REMETENTE_PADRAO",
+    "function resolveRemetente"
+   ],
+   "params": [
+    {
+     "name": "REMETENTE_PADRAO",
+     "value": "\"Promo Supply <nao-responda@promobrindes.com.br>\""
+    }
+   ],
+   "doc": "Remetente dos e-mails do sistema. O Resend so entrega por dominio verificado na conta, entao o padrao e o dominio da empresa: `promo-supply.app` e `promosupply.com.br` nunca foram dela."
+  },
   "supabase/functions/_shared/request_id.test.ts": {
    "path": "supabase/functions/_shared/request_id.test.ts",
    "lines": 64,
@@ -194253,6 +194497,42 @@
      "name": "rank",
      "params": "[stamp, order]: readonly [string, Record<string, unknown>]",
      "body": ""
+    }
+   ]
+  },
+  "supabase/functions/_shared/tarefasDeCompras.ts": {
+   "path": "supabase/functions/_shared/tarefasDeCompras.ts",
+   "lines": 60,
+   "exports": [
+    "type TipoDeCompras",
+    "interface EventoDeCompras",
+    "type SemTarefa",
+    "interface ResultadoTarefa",
+    "function gerarTarefaDeCompras",
+    "function eventoIdDe"
+   ],
+   "rpc": [
+    "supply_processar_evento_tarefas"
+   ],
+   "enums": [
+    {
+     "name": "TipoDeCompras",
+     "values": "pedido.criado | os.fechada"
+    },
+    {
+     "name": "SemTarefa",
+     "values": "gravacao_interna | aguarda_os | sem_regra_ativa"
+    }
+   ],
+   "rule_comments": [
+    "Regra desligada no banco e escolha de quem administra o quadro, nao falha: recusar"
+   ],
+   "doc": "Entrada das regras R-16 (cotar e comprar o item do pedido, 8 h uteis) e R-17 (liberar a compra do fabricado) no quadro Compras. As regras e o quadro estao no banco desde a E076, mas nenhuma porta entregava `pedido.criado` nem `os.fechada` ao motor: a `eventos-inbox` respondia `tipo_nao_suportado` e …",
+   "calc_fns": [
+    {
+     "name": "gerarTarefaDeCompras",
+     "params": "cliente: ClienteRpc, e: EventoDeCompras",
+     "body": "const { data, error } = await cliente.rpc(\"supply_processar_evento_tarefas\", { p_evento_id: e.evento_id, p_tipo: e.tipo, p_origem: e.origem, p_dados: e.dados, }); if (error) throw new Error(error.message); /* A funcao do banco nao lanca: devolve `erro` para nao desfazer o evento de quem a chamou. */ const r = (data ?? {}) as { erro?: string; repetido?: boolean; sem_tratador?: boolean; criadas?: unknown[] }; if (r.erro) throw new Error(r.erro); /* Regra desligada no banco e escolha de quem admini …"
     }
    ]
   },
@@ -196263,7 +196543,7 @@
   },
   "supabase/functions/alert-dispatcher/index.ts": {
    "path": "supabase/functions/alert-dispatcher/index.ts",
-   "lines": 527,
+   "lines": 528,
    "tables": [
     {
      "table": "system_alerts",
@@ -196351,6 +196631,15 @@
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/alert-dispatcher/remetente.test.ts": {
+   "path": "supabase/functions/alert-dispatcher/remetente.test.ts",
+   "lines": 25,
+   "is_test": true,
+   "tests": [
+    "alerta sai pelo dominio da empresa quando nao ha remetente configurado",
+    "nenhuma funcao manda e-mail por dominio que nao existe"
+   ]
   },
   "supabase/functions/check-approval-escalations/index.test.ts": {
    "path": "supabase/functions/check-approval-escalations/index.test.ts",
@@ -196477,7 +196766,7 @@
   },
   "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts": {
    "path": "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
-   "lines": 104,
+   "lines": 105,
    "exports": [
     "const FOLLOW_UP_AFTER_HOURS",
     "const FOLLOW_UP_DEDUPE_HOURS",
@@ -196488,9 +196777,15 @@
     "function dedupePattern",
     "interface FollowUpDecision",
     "function shouldSendFollowUp",
-    "const FOLLOW_UP_EMAIL_FROM_DEFAULT",
-    "function resolveRemetente",
+    "type SituacaoFollowUp",
+    "function situacaoDoEnvio",
     "function isStale"
+   ],
+   "enums": [
+    {
+     "name": "SituacaoFollowUp",
+     "values": "notificado | so_no_sistema"
+    }
    ],
    "params": [
     {
@@ -196500,10 +196795,6 @@
     {
      "name": "FOLLOW_UP_DEDUPE_HOURS",
      "value": "24"
-    },
-    {
-     "name": "FOLLOW_UP_EMAIL_FROM_DEFAULT",
-     "value": "\"Promo Supply <nao-responda@promobrindes.com.br>\""
     }
    ],
    "calc_fns": [
@@ -196534,9 +196825,26 @@
     "assertEquals(p, \"%#COT-1 %\");"
    ]
   },
+  "supabase/functions/check-cotacao-followup/index.test.ts": {
+   "path": "supabase/functions/check-cotacao-followup/index.test.ts",
+   "lines": 141,
+   "is_test": true,
+   "errors": [
+    "rede fora"
+   ],
+   "doc": "E084: a tela so pode dizer \"notificado\" se o e-mail saiu. O carimbo era gravado ANTES do envio, entao falha do Resend, chave ausente ou pessoa sem e-mail apareciam como cobranca feita. Aqui roda o handler de verdade, com banco e Resend trocados por um `fetch` falso: nada sai da maquina.",
+   "calc_fns": [
+    {
+     "name": "aplicar",
+     "params": "valores: Record<string, string | undefined>",
+     "body": "for (const [k, v] of Object.entries(valores)) v === undefined ? Deno.env.delete(k) : Deno.env.set(k, v);"
+    }
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/check-cotacao-followup/index.ts": {
    "path": "supabase/functions/check-cotacao-followup/index.ts",
-   "lines": 210,
+   "lines": 216,
    "tables": [
     {
      "table": "cotacoes",
@@ -196551,12 +196859,12 @@
      "op": "update"
     },
     {
-     "table": "cotacoes",
-     "op": "update"
-    },
-    {
      "table": "profiles",
      "op": "select"
+    },
+    {
+     "table": "cotacoes",
+     "op": "update"
     }
    ],
    "table_cols": {
@@ -196590,18 +196898,8 @@
    ],
    "status_values": [
     {
-     "field": "follow_up_status",
-     "value": "notificado",
-     "kind": "escreve"
-    },
-    {
      "field": "type",
      "value": "cotacao_followup",
-     "kind": "escreve"
-    },
-    {
-     "field": "follow_up_status",
-     "value": "notificado",
      "kind": "escreve"
     },
     {
@@ -197361,7 +197659,7 @@
   },
   "supabase/functions/cotacao-followup-request/index.ts": {
    "path": "supabase/functions/cotacao-followup-request/index.ts",
-   "lines": 193,
+   "lines": 194,
    "tables": [
     {
      "table": "cotacoes",
@@ -197373,7 +197671,7 @@
     },
     {
      "table": "cotacoes",
-     "op": "update"
+     "op": "ref"
     }
    ],
    "table_cols": {
@@ -197405,7 +197703,7 @@
     },
     {
      "field": "follow_up_status",
-     "value": "notificado",
+     "value": "so_no_sistema",
      "kind": "escreve"
     },
     {
@@ -197920,7 +198218,13 @@
   },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
-   "lines": 181,
+   "lines": 206,
+   "tables": [
+    {
+     "table": "evento_inbox",
+     "op": "upsert"
+    }
+   ],
    "rpc": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
@@ -197931,6 +198235,7 @@
    ],
    "env": [
     "PROMO_EVENTOS_SUPPLY",
+    "PROMO_EVENTOS_SUPPLY_DESIGN",
     "PROMO_EVENTOS_SUPPLY_ESTOKI",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -198247,6 +198552,53 @@
    ],
    "rule_comments": [
     "entrada pelo recebedor padrao do kit, sem passar por handler de negocio."
+   ]
+  },
+  "supabase/functions/eventos-inbox/tarefaDeCompras.ts": {
+   "path": "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
+   "lines": 177,
+   "exports": [
+    "type TipoRecebido",
+    "interface EventoRecebido",
+    "interface BancoDeCompras",
+    "function criarHandlerTarefaDeCompras"
+   ],
+   "zod": [
+    {
+     "name": "texto",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "itemDoPedido",
+     "kind": "object",
+     "body": "{ champions_item_id: texto, nome: texto, fornecimento: z.enum(['liso', 'fabricado']), quantidade: z.number().nonnegative(), }",
+     "refines": [],
+     "chain": []
+    }
+   ]
+  },
+  "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts": {
+   "path": "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
+   "lines": 183,
+   "params": [
+    {
+     "name": "SEGREDO",
+     "value": "'segredo-de-teste'"
+    },
+    {
+     "name": "EVENTO",
+     "value": "'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "gerar",
+     "params": "e",
+     "body": "chamadas.push(e); if (opts.falhaNa === chamadas.length) return Promise.reject(new Error('motor fora')); if (opts.semRegra) return Promise.resolve({ repetido: false, criadas: 0, motivo: 'sem_regra_ativa' as const }); return Promise.resolve({ repetido: opts.repetido ?? false, criadas: opts.repetido ? 0 : 1 });"
+    }
    ]
   },
   "supabase/functions/eventos-inbox/triagemOk.ts": {
@@ -199723,9 +200075,40 @@
     }
    ]
   },
+  "supabase/functions/receive-os-sync/entrega.test.ts": {
+   "path": "supabase/functions/receive-os-sync/entrega.test.ts",
+   "lines": 65,
+   "is_test": true,
+   "params": [
+    {
+     "name": "PEDIDO",
+     "value": "\"5b0f3a52-8c1e-4a57-9d55-2f4f0b7c9a10\""
+    },
+    {
+     "name": "ITEM",
+     "value": "\"e21a7c34-0000-4000-8000-000000000077\""
+    },
+    {
+     "name": "TENANT",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    }
+   ],
+   "tests": [
+    "tarefa que falha derruba a entrega, e o reenvio cria a tarefa sem duplicar a solicitacao",
+    "sem fabricado para comprar: a solicitacao entra e o motor nem e chamado",
+    "so guarda a resposta de reenvio depois da entrega inteira"
+   ]
+  },
+  "supabase/functions/receive-os-sync/entrega.ts": {
+   "path": "supabase/functions/receive-os-sync/entrega.ts",
+   "lines": 24,
+   "exports": [
+    "function entregar"
+   ]
+  },
   "supabase/functions/receive-os-sync/index.ts": {
    "path": "supabase/functions/receive-os-sync/index.ts",
-   "lines": 261,
+   "lines": 262,
    "tables": [
     {
      "table": "profiles",
@@ -199800,7 +200183,7 @@
   },
   "supabase/functions/receive-os-sync/mapping.test.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.test.ts",
-   "lines": 524,
+   "lines": 548,
    "is_test": true,
    "errors": [
     "deveria ter lancado"
@@ -199875,17 +200258,19 @@
     "Design nunca desmembra: o os_id ja e a OS",
     "nome do vendedor: full_name igual ao e-mail nao esconde o display_name",
     "nome do vendedor: full_name valido vence o display_name",
-    "nome do vendedor: sem nome real devolve null (nao grava e-mail como nome)"
+    "nome do vendedor: sem nome real devolve null (nao grava e-mail como nome)",
+    "eventoDeCompras: pedido do Champions pede cotacao; O.S. do Design libera o fabricado"
    ]
   },
   "supabase/functions/receive-os-sync/mapping.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.ts",
-   "lines": 523,
+   "lines": 565,
    "exports": [
     "interface OsPayload",
     "interface OsEventBody",
     "interface PersonalizacaoEstruturada",
     "function chaveIdempotencia",
+    "function eventoDeCompras",
     "const GRUPOS_PRODUCAO",
     "type GrupoProducao",
     "function normalizarGrupoProducao",
@@ -205035,6 +205420,10 @@
    "path": "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql",
    "lines": 27
   },
+  "supabase/migrations/20270110120000_evento_entra_carimbado.sql": {
+   "path": "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
+   "lines": 299
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -205768,6 +206157,10 @@
    "path": "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql",
    "lines": 25
   },
+  "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql": {
+   "path": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
+   "lines": 291
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -206250,10 +206643,105 @@
   }
  },
  "git": {
-  "sha": "4ee49428f06a7cf3f781069b9e05915b8fca8cc3",
+  "sha": "63c1e812303820a8e8d43675951ffc93edded35b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "63c1e81",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(xbz): incluir não muda de aba e a busca não carrega o catálogo inteiro (#1523)",
+    "files": [
+     "src/pages/catalogo-xbz/CatalogoXbz.tsx",
+     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+     "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
+     "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx"
+    ]
+   },
+   {
+    "sha": "2d81390",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(ui): brilho do card nao cobre mais o clique no conteudo (#1522)",
+    "files": [
+     "src/components/ui/__tests__/card.cliqueNoConteudo.test.tsx",
+     "src/components/ui/card.tsx"
+    ]
+   },
+   {
+    "sha": "8a8b974",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(cotacao): aviso só diz enviado quando o e-mail saiu (#1516)",
+    "files": [
+     "src/components/compras/NeuralFollowUpMonitor.tsx",
+     "src/components/compras/__tests__/followUpReal.test.tsx",
+     "src/pages/cotacao/__tests__/followUpManual.test.ts",
+     "src/pages/cotacao/__tests__/followUpManualLigacao.test.ts",
+     "src/pages/cotacao/followUpManual.ts",
+     "src/pages/cotacao/transmissaoFornecedor.ts",
+     "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
+     "src/pages/pedidos/PedidoDetailsDialog.tsx",
+     "src/pages/pedidos/__tests__/followUpPedido.test.tsx",
+     "supabase/functions/_shared/remetente.ts",
+     "supabase/functions/alert-dispatcher/index.ts",
+     "supabase/functions/alert-dispatcher/remetente.test.ts",
+     "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
+     "supabase/functions/check-cotacao-followup/index.test.ts",
+     "supabase/functions/check-cotacao-followup/index.ts",
+     "supabase/functions/cotacao-followup-request/followUpRules.ts",
+     "supabase/functions/cotacao-followup-request/followUpRules_test.ts",
+     "supabase/functions/cotacao-followup-request/index.ts"
+    ]
+   },
+   {
+    "sha": "0c2d4cd",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "feat(tarefas): pedido formalizado e O.S. fechada viram tarefa em Compras (#1520)",
+    "files": [
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "supabase/functions/_shared/tarefasDeCompras.ts",
+     "supabase/functions/eventos-inbox/index.ts",
+     "supabase/functions/eventos-inbox/recusaDeContrato.ts",
+     "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
+     "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
+     "supabase/functions/receive-os-sync/entrega.test.ts",
+     "supabase/functions/receive-os-sync/entrega.ts",
+     "supabase/functions/receive-os-sync/index.ts",
+     "supabase/functions/receive-os-sync/mapping.test.ts",
+     "supabase/functions/receive-os-sync/mapping.ts"
+    ]
+   },
+   {
+    "sha": "7be5a8b",
+    "date": "2026-12-27",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1508)",
+    "files": []
+   },
+   {
+    "sha": "324d746",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "fix(db): evento do Finance e do Estoki entra na caixa já carimbado (#1521)",
+    "files": [
+     "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
+     "supabase/tests/sql/e076_tarefas_compras.sh"
+    ]
+   },
+   {
+    "sha": "4d37b7b",
+    "date": "2026-12-27",
+    "author": "adm01-debug",
+    "subject": "ci: provas de banco rodam mesmo quando um passo anterior reprova (#1525)",
+    "files": [
+     ".github/workflows/main.yml"
+    ]
+   },
    {
     "sha": "4ee4942",
     "date": "2026-12-27",
@@ -206580,91 +207068,32 @@
      "src/hooks/__tests__/useCriticalAlertsBadge.test.ts",
      "src/hooks/useCriticalAlertsBadge.ts"
     ]
-   },
-   {
-    "sha": "99c59ac",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(sourcing): comparativo de propostas com preço e prazo por lote (#1489)",
-    "files": [
-     "src/hooks/useSourcingWorkflow.ts",
-     "src/pages/sourcing/ComparativoLotes.tsx",
-     "src/pages/sourcing/RFxDetails.tsx",
-     "src/pages/sourcing/__tests__/RFxDetails.comparativoLotes.test.tsx"
-    ]
-   },
-   {
-    "sha": "44a2790",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(workflow): avisar que modelos e regras de SoD não são executados (#1486)",
-    "files": [
-     "src/pages/admin/WorkflowAdmin.tsx",
-     "src/pages/admin/__tests__/WorkflowAdmin.monitoramento.test.tsx"
-    ]
-   },
-   {
-    "sha": "e7b671e",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(teste): dependency-health nao reprova mais em partida a frio da edge (#1477)",
-    "files": [
-     "supabase/functions/dependency-health/index.test.ts"
-    ]
-   },
-   {
-    "sha": "a8571e6",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "security(db): trilha fiscal_events passa a ser gravada só pelo servidor (#1485)",
-    "files": [
-     "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql",
-     "supabase/migrations/ledger.json"
-    ]
-   },
-   {
-    "sha": "a262e1d",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(fiscal): mostrar na tela o motivo da recusa da manifestação (#1484)",
-    "files": [
-     "src/pages/documentos/DocumentosFiscais.tsx",
-     "src/pages/documentos/__tests__/manifestacaoFiscal.test.tsx"
-    ]
-   },
-   {
-    "sha": "75cf934",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(fiscal): trava no servidor quem emite e o que vai para a SEFAZ (#1472)",
-    "files": [
-     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-     "supabase/functions/_shared/contracts.ts",
-     "supabase/functions/fiscal-orchestrator/index.ts",
-     "supabase/functions/fiscal-orchestrator/regras.test.ts",
-     "supabase/functions/fiscal-orchestrator/regras.ts"
-    ]
-   },
-   {
-    "sha": "1ed3867",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(tarefas): banco do kit promo-tarefas na 0.23.1 [DDL] (#1480)",
-    "files": [
-     "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    3
+   ],
    [
     "src/pages/solicitacoes/Solicitacoes.tsx",
     3
    ],
    [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    3
+    "src/pages/catalogo-xbz/CatalogoXbz.tsx",
+    2
+   ],
+   [
+    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+    2
+   ],
+   [
+    "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx",
+    2
+   ],
+   [
+    ".github/workflows/main.yml",
+    2
    ],
    [
     "src/components/compras/BulkOperationsPreview.tsx",
@@ -206707,35 +207136,19 @@
     2
    ],
    [
-    "src/pages/sourcing/RFxDetails.tsx",
-    2
-   ],
-   [
-    "supabase/migrations/ledger.json",
-    2
-   ],
-   [
-    "src/components/compras/DemandPredictionPanel.tsx",
+    "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
     1
    ],
    [
-    "src/components/compras/PurchaseClimateWidget.tsx",
+    "src/components/ui/__tests__/card.cliqueNoConteudo.test.tsx",
     1
    ],
    [
-    "src/components/compras/scorecard/supplierScorecardData.ts",
+    "src/components/ui/card.tsx",
     1
    ],
    [
-    "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
-    1
-   ],
-   [
-    "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
-    1
-   ],
-   [
-    "src/components/pagamentos/PagamentoFinancialDashboard.tsx",
+    "src/components/compras/NeuralFollowUpMonitor.tsx",
     1
    ]
   ]

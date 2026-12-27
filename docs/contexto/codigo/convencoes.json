@@ -23,9 +23,9 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (541)",
-   "co-localizado (*.test) (83)",
-   "outro (82)"
+   "co-localizado (__tests__) (543)",
+   "co-localizado (*.test) (86)",
+   "outro (83)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "fix(datas): data sem hora passa a contar no dia de Sao Paulo, nao em UTC (#1509)",
-   "fix(aprovacoes): aviso em massa conta só o que mudou, sem sucesso duplicado (#1515)",
-   "fix(auth): usar a identidade da sessão no cadastro de passkey (#1518)",
-   "fix(scim): aplica o escopo da empresa do token nas operações de usuário (#1506)",
-   "fix(edge): reforça a conferência de identidade no login por passkey (#1512)"
+   "fix(xbz): incluir não muda de aba e a busca não carrega o catálogo inteiro (#1523)",
+   "fix(ui): brilho do card nao cobre mais o clique no conteudo (#1522)",
+   "fix(cotacao): aviso só diz enviado quando o e-mail saiu (#1516)",
+   "feat(tarefas): pedido formalizado e O.S. fechada viram tarefa em Compras (#1520)",
+   "chore(db): sincronizar types.ts com o banco [auto] (#1508)"
   ]
  },
  "pr_template": null,

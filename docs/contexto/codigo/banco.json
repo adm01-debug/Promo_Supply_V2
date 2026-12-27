@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 585,
+ "migrations": 586,
  "seeds": [],
  "avisos": [
   "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -9871,12 +9871,14 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "eventos-inbox"
+   ],
    "triggers": [
     "trg_evento_inbox_processar"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "evento_inbox_erros": {
    "colunas": {
@@ -29074,6 +29076,11 @@
   },
   {
    "nome": "set_savings_goal",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "supply_processar_evento_tarefas",
    "definida": true,
    "usada_em": 1
   },
