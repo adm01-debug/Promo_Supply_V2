@@ -187,6 +187,23 @@ describe('useCotacoes - escrita negada pelo RLS nao vira sucesso', () => {
     expect(h.audit.logApprove).not.toHaveBeenCalled();
   });
 
+  it('selectCotacao sem saldo mostra o motivo do orcamento e nao anuncia vencedor', async () => {
+    h.estado.rpcSelecao = {
+      data: null,
+      error: { message: 'orcamento_insuficiente: Saldo insuficiente. Disponível: 10', code: 'P0001' },
+    };
+    const { result } = renderHook(() => useCotacoes(), { wrapper });
+    await waitFor(() => expect(result.current.cotacoes).toHaveLength(1));
+
+    let ok: boolean | undefined;
+    await act(async () => { ok = await result.current.selectCotacao('cot-1', 'melhor preco'); });
+
+    expect(ok).toBe(false);
+    expect(h.toast.error).toHaveBeenCalledWith('Fornecedor não selecionado: Saldo insuficiente. Disponível: 10');
+    expect(h.toast.success).not.toHaveBeenCalled();
+    expect(h.audit.logApprove).not.toHaveBeenCalled();
+  });
+
   it('selectCotacao recusa cotacao expirada pelo cron sem tocar no banco', async () => {
     // check-expiry-alerts grava 'expirada' e o trigger do banco nao deixa sair
     // desse status: gravar so desmarcaria a vencedora anterior e falharia depois.
