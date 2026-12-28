@@ -2352,6 +2352,10 @@
       "sha256": "b4c13c1663658681c6308b6a123db6b49875a159613e14c4c4d943c759276507"
     },
     {
+      "arquivo": "20270111100000_cron_repara_comando_estatico.sql",
+      "sha256": "463a0a3373f6db72e7d16817343b34789124cbe98aa9c67eb96382421e03d893"
+    },
+    {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
     },
