@@ -70,12 +70,15 @@ describe('RN-34 · usePedidoOcorrencias', () => {
     const { result } = renderHook(() => usePedidoOcorrencias('ped1'), { wrapper });
 
     await act(async () => {
-      await result.current.encerrar('oc1', '  reposição enviada  ');
+      await result.current.encerrar('oc1', { desfecho: 'reposicao', resolucao: '  reposição enviada  ' });
     });
 
     expect(h.rpc).toHaveBeenCalledWith('fechar_ocorrencia_fornecedor', {
       p_ocorrencia_id: 'oc1',
       p_resolucao: 'reposição enviada',
+      p_desfecho: 'reposicao',
+      p_valor_abatimento: null,
+      p_ja_reprovadas: null,
     });
     expect(h.toast.success).toHaveBeenCalledWith(
       'Ocorrência encerrada: o saldo retido foi liberado para o pagamento.',
@@ -89,10 +92,13 @@ describe('RN-34 · usePedidoOcorrencias', () => {
     const { result } = renderHook(() => usePedidoOcorrencias('ped1'), { wrapper });
 
     await act(async () => {
-      await result.current.encerrar('oc1', '');
+      await result.current.encerrar('oc1', { desfecho: 'reposicao', resolucao: '' });
     });
 
-    expect(h.rpc).toHaveBeenCalledWith('fechar_ocorrencia_fornecedor', { p_ocorrencia_id: 'oc1', p_resolucao: null });
+    expect(h.rpc).toHaveBeenCalledWith('fechar_ocorrencia_fornecedor', {
+      p_ocorrencia_id: 'oc1', p_resolucao: null, p_desfecho: 'reposicao', p_valor_abatimento: null,
+      p_ja_reprovadas: null,
+    });
     expect(h.toast.success).toHaveBeenCalledWith(
       'Ocorrência encerrada. Ainda há outra aberta nesta OC, então o saldo segue retido.',
     );
@@ -106,7 +112,7 @@ describe('RN-34 · usePedidoOcorrencias', () => {
     const { result } = renderHook(() => usePedidoOcorrencias('ped1'), { wrapper });
 
     await act(async () => {
-      await result.current.encerrar('oc1', 'fornecedor vai repor');
+      await result.current.encerrar('oc1', { desfecho: 'reposicao', resolucao: 'fornecedor vai repor' });
     });
 
     expect(h.toast.success).not.toHaveBeenCalled();
@@ -119,7 +125,7 @@ describe('RN-34 · usePedidoOcorrencias', () => {
     const { result } = renderHook(() => usePedidoOcorrencias('ped1'), { wrapper });
 
     await act(async () => {
-      await result.current.encerrar('oc1', 'x');
+      await result.current.encerrar('oc1', { desfecho: 'reposicao', resolucao: 'x' });
     });
 
     expect(h.toast.info).toHaveBeenCalledWith('Esta ocorrência já estava encerrada. Nada foi alterado.');
@@ -131,10 +137,36 @@ describe('RN-34 · usePedidoOcorrencias', () => {
     const { result } = renderHook(() => usePedidoOcorrencias('ped1'), { wrapper });
 
     await act(async () => {
-      await result.current.encerrar('oc1', 'x');
+      await result.current.encerrar('oc1', { desfecho: 'reposicao', resolucao: 'x' });
     });
 
-    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('ocorrencia_de_outro_tenant'));
+    expect(h.toast.error).toHaveBeenCalledWith('Não foi possível encerrar a ocorrência: sem acesso');
     expect(result.current.encerrando).toBeNull();
+  });
+
+  it('desconto que não vale nada em ordem encerrada é explicado', async () => {
+    consultaFalsa([]);
+    h.rpc.mockResolvedValue({ data: { repetido: false, ocorrencias_abertas: 0, parcelas_liberadas: 0, desconto_aplicado: 0 }, error: null });
+    const { result } = renderHook(() => usePedidoOcorrencias('ped1'), { wrapper });
+
+    await act(async () => {
+      await result.current.encerrar('oc1', { desfecho: 'abatimento', resolucao: '', valorAbatimento: 50 });
+    });
+
+    expect(h.toast.info).toHaveBeenCalledWith(expect.stringMatching(/vale R\$\s0,00: a ordem já foi encerrada/));
+  });
+
+  it('desconto por peça reprovada diz que falta o Estoque aprovar', async () => {
+    consultaFalsa([]);
+    h.rpc.mockResolvedValue({
+      data: { repetido: false, ocorrencias_abertas: 0, parcelas_liberadas: 0, saldo_retido_por: 'aguarda_estoque_aprovar', aguarda_aprovacao_de: 10 }, error: null,
+    });
+    const { result } = renderHook(() => usePedidoOcorrencias('ped1'), { wrapper });
+
+    await act(async () => {
+      await result.current.encerrar('oc1', { desfecho: 'abatimento', resolucao: '', valorAbatimento: 50 });
+    });
+
+    expect(h.toast.info).toHaveBeenCalledWith(expect.stringMatching(/O desconto foi combinado; falta o Estoque aprovar as 10 peças/));
   });
 });
