@@ -9,6 +9,8 @@ vi.mock('../pausaCompraXbz', () => ({ COMPRA_XBZ_PAUSADA: null }));
 let responderXbz: () => void = () => {};
 const adicionarItem = vi.fn(() => new Promise((resolve) => { responderXbz = () => resolve({}); }));
 vi.mock('@/features/auth', () => ({ useAuth: () => ({ hasRole: () => false }) }));
+// Inclusão com a compra ligada; a pausa tem teste próprio.
+vi.mock('../pausaCompraXbz', () => ({ COMPRA_XBZ_PAUSADA: null }));
 vi.mock('@/hooks/useXbzIntegration', () => {
   const api = {
     loading: false,

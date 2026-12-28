@@ -45,9 +45,11 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
 
   const handleSearch = useCallback(() => {
     if (!isBuscaValida(term)) return;
-    setTermoBuscado(term.trim());
-    void consulta.refetch();
-  }, [term, consulta]);
+    // `refetch` roda com o termo do render atual: num termo novo ele repetiria a
+    // busca anterior (na primeira, o catálogo inteiro da XBZ, sem filtro).
+    if (term.trim() === termoBuscado) void consulta.refetch();
+    else setTermoBuscado(term.trim());
+  }, [term, termoBuscado, consulta]);
 
   const handleAdd = useCallback(async (produto: XbzProdutoPim, quantidade: number) => {
     if (!produto.podeComprar) return;
@@ -176,7 +178,7 @@ export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzC
                             variant="outline"
                             onClick={() => handleAdd(v, Number(digitado))}
                             disabled={carrinhoOcupado || !v.podeComprar || erroQuantidade !== null}
-                            title={v.podeComprar ? undefined : 'O PIM não tem o código da XBZ para este item, então o carrinho da XBZ não o aceita'}
+                            title={v.semCompraPor ?? undefined}
                             aria-label={`Adicionar ${v.nome} ao carrinho XBZ`}
                           >
                             <ShoppingCart className="h-4 w-4" aria-hidden="true" />

@@ -123,7 +123,7 @@ const CatalogoXbz = () => {
               <XbzCatalogoTab
                 canAddToCart={canWrite}
                 showPrices={showPrices}
-                onCartChanged={() => setActiveTab('catalogo')}
+                onCartChanged={() => setActiveTab('carrinho')}
               />
             </TabsContent>
 
