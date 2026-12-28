@@ -189,4 +189,10 @@ describe('RN-34 · o que o Estoki apontou na ocorrencia', () => {
     montar();
     expect(await screen.findByText(/Ficamos com desconto · desconto de R\$\s50,00/)).toBeInTheDocument();
   });
+
+  it('quantidade que o Estoque não sabe aparece como desconhecida, e não como zero', async () => {
+    h.linhas = [linha({ quantidade_divergente: null })];
+    montar();
+    expect(await screen.findByText(/quantidade desconhecida/)).toBeInTheDocument();
+  });
 });

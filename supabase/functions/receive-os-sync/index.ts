@@ -38,7 +38,7 @@ import {
   type OsPayload,
   OsPayloadError,
 } from "./mapping.ts";
-import { createSolicitacao } from "./create-solicitacao.ts";
+import { entregar } from "./entrega.ts";
 
 const SOURCE = "receive-os-sync";
 
@@ -233,12 +233,12 @@ serve(async (req) => {
     }
 
     const solicitante = await resolveSolicitante(admin, payload);
-    const { id, numero } = await createSolicitacao(
+    const { id, numero, tarefa } = await entregar(
       admin,
       payload,
       tenantId,
-      solicitante.id,
-      solicitante.nome,
+      solicitante,
+      `${SOURCE}:${idempotencyKey}`,
     );
 
     const response = {
@@ -247,6 +247,7 @@ serve(async (req) => {
       numero,
       os_id: osId,
       event: typeof body.event === "string" ? body.event : null,
+      tarefa,
     };
     await recordIdempotentResponse(SOURCE, idempotencyKey, response);
     return json(response, 201, cors);

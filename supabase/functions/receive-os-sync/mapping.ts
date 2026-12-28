@@ -32,6 +32,8 @@
  *    `compra.emitida` como `dados.itens[].sku` (o Estoki casa com `produtos.sku`).
  */
 
+import type { EventoDeCompras } from "../_shared/tarefasDeCompras.ts";
+
 export interface OsPayload {
   os_id?: unknown;
   os_number?: unknown;
@@ -76,6 +78,8 @@ export interface OsPayload {
    * aparecer como pronta-entrega liso na tela de compras.
    */
   grupo_producao?: unknown;
+  /** Como no contrato `os.fechada`: `interna` = gravada no Fast. O Design ainda nao manda aqui. */
+  execucao?: unknown;
   /**
    * Grupo de material do catalogo do Gifts (vidro, porcelana, madeira, metais,
    * tecidos, plastico flexivel/rigido). Decide a sobra de +3% em vidro e
@@ -314,6 +318,44 @@ export function chaveIdempotencia(payload: OsPayload): string {
     if (pedidoId && itemId && osId === pedidoId) return `${pedidoId}:${itemId}`;
   }
   return osId;
+}
+
+/**
+ * O mesmo payload como evento do quadro Compras: pedido do Champions vira
+ * `pedido.criado` (cotar e comprar); O.S. do Design vira `os.fechada` (liberar a
+ * compra do fabricado). Quando nao ha tarefa a gerar, devolve o motivo: sem os ids que
+ * formam a chave ela duplicaria a cada reenvio; fabricado espera a O.S. fechada; e
+ * gravacao interna (feita no Fast) ou pronta entrega nao tem fabricado para comprar.
+ */
+export function eventoDeCompras(
+  payload: OsPayload,
+): Omit<EventoDeCompras, "evento_id"> | "sem_ids" | "aguarda_os" | "sem_fabricado" {
+  const grupo = normalizarGrupoProducao(payload.grupo_producao);
+  if (origemDe(payload.source) === "promo_champions") {
+    const champions_pedido_id = uuidOuNull(payload.champions_pedido_id);
+    const champions_item_id = uuidOuNull(payload.champions_item_id);
+    if (!champions_pedido_id || !champions_item_id) return "sem_ids";
+    if (grupo?.startsWith("fabricado")) return "aguarda_os";
+    const numero = text(payload.os_number, 60) ?? champions_pedido_id;
+    return {
+      tipo: "pedido.criado",
+      origem: "champions",
+      dados: {
+        champions_pedido_id,
+        champions_item_id,
+        numero,
+        item: { descricao: text(payload.produto, 200) ?? `item do pedido ${numero}`, quantidade: quantidade(payload.quantidade) },
+      },
+    };
+  }
+  const design_os_id = text(payload.os_id, 64);
+  if (!design_os_id) return "sem_ids";
+  if (text(payload.execucao, 20) === "interna" || grupo === "pronta_entrega_liso") return "sem_fabricado";
+  return {
+    tipo: "os.fechada",
+    origem: "design",
+    dados: { design_os_id, os: text(payload.os_number, 60) ?? design_os_id },
+  };
 }
 
 /**

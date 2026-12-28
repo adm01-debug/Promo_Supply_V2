@@ -124,9 +124,14 @@ returns text language sql stable security definer set search_path = '' as $$
 $$;
 
 create or replace function public.compra_guardar_retrato(p_pedido_id uuid)
-returns void language sql security definer set search_path = '' set "request.jwt.claim.role" = 'service_role' as $$
+returns void language plpgsql security definer set search_path = '' as $$
+declare v_papel text := coalesce(current_setting('request.jwt.claim.role', true), '');
+begin
+  perform set_config('request.jwt.claim.role', 'service_role', true);
   update public.pedidos set compra_retrato = public.dados_da_compra(p_pedido_id)
    where id = p_pedido_id and compra_retrato is null and public.quantidade_da_compra(p_pedido_id) is not null;
+  perform set_config('request.jwt.claim.role', v_papel, true);
+end;
 $$;
 
 create or replace function public.situacao_da_compra(p_pedido_id uuid)
@@ -147,8 +152,9 @@ $$;
 
 create or replace function public.compra_fechar(p_pedido_id uuid, p_motivo text, p_motivo_do_aviso text)
 returns jsonb language plpgsql security definer
-set search_path = '' set "request.jwt.claim.role" = 'service_role' as $$
+set search_path = '' as $$
 declare
+  v_papel text := coalesce(current_setting('request.jwt.claim.role', true), '');
   v_ped record;
   v_parc record;
   v_compra jsonb;
@@ -161,6 +167,7 @@ declare
   v_resta numeric;
   v_nova numeric;
 begin
+  perform set_config('request.jwt.claim.role', 'service_role', true);
   select p.id, p.numero, p.tenant_id, p.encerrada_em, s.champions_item_id, public.quantidade_da_compra(p.id) total
     into v_ped
     from public.pedidos p left join public.solicitacoes s on s.id = p.solicitacao_id
@@ -247,6 +254,7 @@ begin
       'quantidade_total', v_ped.total, 'quantidade_final', v_final, 'motivo', p_motivo_do_aviso,
       'compra_numero', nullif(btrim(v_ped.numero), ''), 'preco_unitario', v_preco, 'itens', v_itens)));
 
+  perform set_config('request.jwt.claim.role', v_papel, true);
   return jsonb_build_object('pedido_id', p_pedido_id, 'quantidade_total', v_ped.total, 'quantidade_final', v_final,
                             'valor_devido', v_devido, 'valor_a_recuperar', greatest(-v_resta, 0));
 end;

@@ -91,9 +91,10 @@ export function montarInteracoesPedido(
     interacoes.push({
       id: `follow-up-${cotacao.id}`,
       origem: 'sistema',
-      texto: 'Follow-up automatico enviado ao fornecedor pelo agendador (cotacao sem resposta ha mais de 48h).',
+      // O aviso vai para quem pediu a compra; nada sai daqui para o fornecedor.
+      texto: 'Aviso do agendador a quem pediu a compra: cotacao sem resposta do fornecedor ha mais de 48h.',
       quando: cotacao.last_follow_up_at,
-      situacao: cotacao.follow_up_status ?? null,
+      situacao: cotacao.follow_up_status === 'so_no_sistema' ? 'e-mail nao enviado' : cotacao.follow_up_status ?? null,
     });
   }
 
