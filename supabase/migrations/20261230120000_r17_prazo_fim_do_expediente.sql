@@ -9,9 +9,9 @@
 -- calculado uma vez so': fim do expediente do dia util corrente; depois das
 -- 18:00, do proximo dia util. A versao anterior fica como esta.
 --
--- Sem gancho de teste: o gatilho usa sempre o relogio real (o gancho anterior
--- nao funcionava, porque a configuracao local da transacao expirava antes do
--- INSERT).
+-- A prova tem um gancho de teste (configuracao de sessao supplyprova.r17_adiado)
+-- para provar o caso "depois das 18:00" em qualquer hora: sem a configuracao o
+-- gatilho usa o relogio real e o gancho nao faz nada.
 create or replace function public.supply_tarefa_prazo_dias_uteis()
 returns trigger
 language plpgsql
@@ -35,6 +35,11 @@ begin
     return new;
   end if;
   v_agora := now() at time zone c_fuso;
+  -- So na prova (e076): relogio empurrado para depois das 18:00, para a prova
+  -- nao depender da hora em que o CI roda. Fora dela a configuracao nao existe.
+  if coalesce(current_setting('supplyprova.r17_adiado', true), '') = 'sim' then
+    v_agora := v_agora::date + time '18:30';
+  end if;
   -- Fim do expediente do dia util corrente. Depois das 18:00 o expediente ja
   -- acabou: o relogio anda UM dia util (nunca dois).
   v_dia := public.tarefas_proximo_dia_util(v_agora::date, null);
