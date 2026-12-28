@@ -8,6 +8,7 @@ import { ProcessInvoiceIdpContract } from "../_shared/contracts.ts";
 
 const CONTRATO = { name: "process-invoice-idp", version: "v1" };
 import { buildResponseHeaders } from "../_shared/http.ts";
+import { ehSessaoInterna, recusarSessaoExterna } from "../_shared/sessao_interna.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { EdgeLogger } from "../_shared/logger.ts";
@@ -43,6 +44,7 @@ serve(async (req) => {
         headers: buildResponseHeaders(cors),
       });
     }
+    if (!ehSessaoInterna(user)) return recusarSessaoExterna(cors);
 
     // Corpo que nao era JSON derrubava a funcao antes de qualquer checagem.
     const { filePath } = analisarTextoJson(ProcessInvoiceIdpContract, await req.text(), CONTRATO);
