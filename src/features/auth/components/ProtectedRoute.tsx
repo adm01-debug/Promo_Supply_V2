@@ -111,6 +111,11 @@ export const ProtectedRoute = ({ children, requiredRole }: ProtectedRouteProps) 
     );
   }
 
+  // Conta do portal do fornecedor: nenhuma tela da empresa e' dela (nem o Shell chega a montar).
+  if (user.role === 'supplier') {
+    return <Navigate to="/portal" replace />;
+  }
+
   // J13-09: a falha de LEITURA vem antes de tudo. `profile`/`tenantId` nulos por
   // erro de rede ou RLS sao indistinguiveis de "sem empresa" olhando so o valor.
   if (erroDadosDaConta) {

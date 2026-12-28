@@ -1,5 +1,6 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
+import { ehSessaoInterna, recusarSessaoExterna } from "../_shared/sessao_interna.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { validateBody, errorResponse } from "../_shared/validation.ts";
@@ -41,6 +42,7 @@ serve(async (req) => {
     if (authError || !user) {
       return errorResponse(new Error("Sessão inválida"), logger, cors);
     }
+    if (!ehSessaoInterna(user)) return recusarSessaoExterna(cors);
 
     // M-05: rate-limit — IA custa tokens; 20 req/min por usuário.
     const rl = await checkRateLimit({
