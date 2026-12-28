@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "da3c084dd08f9f9148140f4ab8258c6e35111aca",
+  "commit": "73e9dade65d30e65db6a891bcff6049a2087f9da",
   "branch": "main",
-  "data_commit": "2026-12-28T17:41:39-03:00",
+  "data_commit": "2026-12-28T18:56:24-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "73e9dad",
+    "data": "2026-12-28",
+    "assunto": "fix(provas): e076 destrava o caso adiado da R-17 sem tocar migration (#1543)"
+   },
+   {
+    "sha": "237d8d5",
+    "data": "2026-12-28",
+    "assunto": "test(solicitacoes): resgata o teste do filtro avancado que ficou fora da #1491 (E052) (#1541)"
+   },
    {
     "sha": "da3c084",
     "data": "2026-12-28",
@@ -121,19 +131,9 @@
     "sha": "abdb28e",
     "data": "2026-12-27",
     "assunto": "fix(aprovacao): registrar em audit_logs a recusa por segregacao de funcao (#1501)"
-   },
-   {
-    "sha": "7a75599",
-    "data": "2026-12-27",
-    "assunto": "chore(ci): sem prévia da Vercel em ramo de agente (#1479)"
-   },
-   {
-    "sha": "1af4119",
-    "data": "2026-12-27",
-    "assunto": "docs(atlas): CI, provedor de IA e contratos descritos como o código real (E179, E187) (#1471)"
    }
   ],
-  "arquivos_mudados_7d": 767,
+  "arquivos_mudados_7d": 550,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 86
+    "mudancas": 87
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 78
+    "mudancas": 77
    },
    {
     "pasta": "src/lib/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2691,
   "arquivos_codigo": 1609,
-  "linhas_codigo": 298497,
+  "linhas_codigo": 298436,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -468,7 +468,7 @@
   },
   "src/pages": {
    "arquivos": 372,
-   "linhas": 72750
+   "linhas": 72689
   },
   "src/routes": {
    "arquivos": 2,

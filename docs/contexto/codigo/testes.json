@@ -5217,11 +5217,11 @@
   {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
    "tipo": "unit",
-   "linhas": 215,
+   "linhas": 154,
    "testa": [
     "src/pages/solicitacoes/Solicitacoes.tsx"
    ],
-   "casos": 5
+   "casos": 2
   },
   {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",

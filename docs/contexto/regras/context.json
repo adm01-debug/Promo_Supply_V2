@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "da3c084dd08f9f9148140f4ab8258c6e35111aca",
+  "sha": "73e9dade65d30e65db6a891bcff6049a2087f9da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-28 21:28 UTC",
+  "generated_at": "2026-12-28 22:33 UTC",
   "files_total": 2692,
   "code_files": 2421,
-  "code_lines": 408459,
+  "code_lines": 408418,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "4813342ec72a85f7",
+ "facts_hash": "e1f2b5750ae303c8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56588,7 +56588,7 @@
   {
    "module": "src/pages",
    "files": 372,
-   "lines": 72750,
+   "lines": 72689,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -57441,7 +57441,7 @@
   {
    "module": "supabase/tests",
    "files": 45,
-   "lines": 5635,
+   "lines": 5655,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -113990,27 +113990,11 @@
    },
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-    "name": "marcar um gestor no painel remove da lista a solicitacao de outro gestor"
+    "name": "marcar um vendedor no painel remove da lista a solicitacao de outro vendedor"
    },
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
     "name": "reabrir o painel mostra o filtro que foi aplicado, e nao o estado da primeira abertura"
-   },
-   {
-    "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-    "name": "Solicitacoes - vendedor da venda nao e o gestor aprovador"
-   },
-   {
-    "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-    "name": "filtra pelo vendedor do Champions, mesmo com o mesmo gestor nas duas"
-   },
-   {
-    "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-    "name": "mostra o vendedor no kanban e, na lista, separado do gestor"
-   },
-   {
-    "file": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-    "name": "sem vendedor gravado o painel diz que nao ha e o card nao inventa um"
    },
    {
     "file": "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts",
@@ -190685,17 +190669,13 @@
   },
   "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-   "lines": 215,
+   "lines": 154,
    "is_test": true,
-   "doc": "E052 (B1-294, B3-370, B3-452): o painel de filtro avancado coletava empresas, prioridades, periodo e valor, mas \"Aplicar\" chamava `onApply={() => {}}` e nada era aplicado; vendedor e fornecedor existiam no contrato sem campo na interface. Este teste monta a pagina com duas solicitacoes de gestores d …",
+   "doc": "E052 (B1-294, B3-370, B3-452): o painel de filtro avancado coletava empresas, prioridades, periodo e valor, mas \"Aplicar\" chamava `onApply={() => {}}` e nada era aplicado; vendedor e fornecedor existiam no contrato sem campo na interface. Este teste monta a pagina com duas solicitacoes de vendedores …",
    "tests": [
     "Solicitacoes - filtro avancado aplica de verdade (E052)",
-    "marcar um gestor no painel remove da lista a solicitacao de outro gestor",
-    "reabrir o painel mostra o filtro que foi aplicado, e nao o estado da primeira abertura",
-    "Solicitacoes - vendedor da venda nao e o gestor aprovador",
-    "filtra pelo vendedor do Champions, mesmo com o mesmo gestor nas duas",
-    "mostra o vendedor no kanban e, na lista, separado do gestor",
-    "sem vendedor gravado o painel diz que nao ha e o card nao inventa um"
+    "marcar um vendedor no painel remove da lista a solicitacao de outro vendedor",
+    "reabrir o painel mostra o filtro que foi aplicado, e nao o estado da primeira abertura"
    ]
   },
   "src/pages/solicitacoes/__tests__/solicitacoesHelpers.test.ts": {
@@ -206704,7 +206684,7 @@
   },
   "supabase/tests/sql/e076_tarefas_compras.test.sql": {
    "path": "supabase/tests/sql/e076_tarefas_compras.test.sql",
-   "lines": 457,
+   "lines": 477,
    "is_test": true,
    "temporal": [
     "if public.tarefas_varrer_prazos((v_limite::timestamp - interval '1 day' + interval '9 hours') at time zone 'America/Sao_Paulo') <> 0 then",
@@ -207112,10 +207092,28 @@
   }
  },
  "git": {
-  "sha": "da3c084dd08f9f9148140f4ab8258c6e35111aca",
+  "sha": "73e9dade65d30e65db6a891bcff6049a2087f9da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "73e9dad",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(provas): e076 destrava o caso adiado da R-17 sem tocar migration (#1543)",
+    "files": [
+     "supabase/tests/sql/e076_tarefas_compras.test.sql"
+    ]
+   },
+   {
+    "sha": "237d8d5",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "test(solicitacoes): resgata o teste do filtro avancado que ficou fora da #1491 (E052) (#1541)",
+    "files": [
+     "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx"
+    ]
+   },
    {
     "sha": "da3c084",
     "date": "2026-12-28",
@@ -207527,27 +207525,6 @@
      "src/pages/sourcing/RFxDetails.tsx",
      "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx"
     ]
-   },
-   {
-    "sha": "7de932a",
-    "date": "2026-12-27",
-    "author": "github-actions[bot]",
-    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1482)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
-   },
-   {
-    "sha": "e199c06",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(seguranca): remove codigo de seguranca que ninguem chamava (E188) (#1476)",
-    "files": [
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "src/lib/__tests__/security.test.ts",
-     "src/lib/security.ts",
-     "supabase/functions/_shared/security.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -207578,6 +207555,10 @@
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
     3
+   ],
+   [
+    "supabase/tests/sql/e076_tarefas_compras.test.sql",
+    2
    ],
    [
     "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
@@ -207625,10 +207606,6 @@
    ],
    [
     "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
-    2
-   ],
-   [
-    "src/pages/solicitacoes/Solicitacoes.tsx",
     2
    ]
   ]

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `da3c084dd08f9f9148140f4ab8258c6e35111aca` (2026-12-28T17:41:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `73e9dade65d30e65db6a891bcff6049a2087f9da` (2026-12-28T18:56:24-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2691 |
 | arquivos_codigo | 1609 |
-| linhas_codigo | 298497 |
+| linhas_codigo | 298436 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -371,7 +371,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/migrations/ledger.json (36)
-- docs/pendencias/_indice.md (31)
+- docs/pendencias/_indice.md (30)
 - src/integrations/supabase/types.ts (17)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (11)
@@ -462,6 +462,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-28 `73e9dad` fix(provas): e076 destrava o caso adiado da R-17 sem tocar migration (#1543)
+- 2026-12-28 `237d8d5` test(solicitacoes): resgata o teste do filtro avancado que ficou fora da #1491 (E052) (#1541)
 - 2026-12-28 `da3c084` fix(triagem): a migration do saldo passa a aplicar sem superusuário (#1540)
 - 2026-12-27 `d29c5e7` fix(xbz): compra pela tela fica pausada até corrigir o código da cor (#1529)
 - 2026-12-27 `0f404df` fix(aprovacoes): desfazer em massa só quando dá para voltar, exclusão avisa uma vez (#1517)
@@ -475,8 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `324d746` fix(db): evento do Finance e do Estoki entra na caixa já carimbado (#1521)
 - 2026-12-27 `4d37b7b` ci: provas de banco rodam mesmo quando um passo anterior reprova (#1525)
 - 2026-12-27 `4ee4942` fix(datas): data sem hora passa a contar no dia de Sao Paulo, nao em UTC (#1509)
-- 2026-12-27 `2016b6c` fix(aprovacoes): aviso em massa conta só o que mudou, sem sucesso duplicado (#1515)
-- 2026-12-27 `b1cc1af` fix(auth): usar a identidade da sessão no cadastro de passkey (#1518)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
