@@ -87,29 +87,19 @@ vi.mock("@/features/solicitacoes/hooks/useNomesDeGestor", () => ({
   useNomesDeGestor: () => nomes,
 }));
 
-const base = (id: string, titulo: string, aprovador: string | null) => ({
-  id,
-  numero: id.toUpperCase(),
-  titulo,
-  quantidade: 10,
-  tipo: 'produto',
-  status: 'pendente',
-  departamento: 'Marketing',
-  observacoes: null,
-  data_necessidade: null,
-  valor_estimado: 1000,
-  tenant_id: 't1',
-  aprovador_id: aprovador,
-  solicitante_id: 'user-1',
-  created_at: '2026-12-01T10:00:00Z',
-  updated_at: '2026-12-01T10:00:00Z',
-  fornecedor: null,
+// `aprovador_id` e' o nome da coluna no banco e e' o que o filtro Gestor/Aprovador
+// da #1491 compara.
+const comGestor = (id: string, titulo: string, aprovador: string) => ({
+  id, numero: id.toUpperCase(), titulo, quantidade: 10, tipo: 'produto', status: 'pendente',
+  departamento: 'Marketing', observacoes: null, data_necessidade: null, valor_estimado: 1000,
+  tenant_id: 't1', aprovador_id: aprovador, solicitante_id: 'user-1', fornecedor: null,
+  created_at: '2026-12-01T10:00:00Z', updated_at: '2026-12-01T10:00:00Z',
 });
 
 beforeEach(() => {
   estado.solicitacoes = [
-    base('sol-a', 'Canecas do fornecedor A', 'u-ana'),
-    base('sol-b', 'Camisetas do fornecedor B', 'u-bruno'),
+    comGestor('sol-a', 'Canecas do fornecedor A', 'u-ana'),
+    comGestor('sol-b', 'Camisetas do fornecedor B', 'u-bruno'),
   ];
   estado.totalCount = 2;
   estado.loading = false;
@@ -132,7 +122,7 @@ describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
     expect(screen.getByText('Camisetas do fornecedor B')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Filtros Avançados' }));
-    await user.click(await screen.findByText('Vendedor'));
+    await user.click(await screen.findByText('Gestor/Aprovador'));
     await user.click(await screen.findByLabelText("Bruno"));
     await user.click(screen.getByRole("button", { name: /Apply Filters/i }));
 
@@ -147,7 +137,7 @@ describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
     renderPagina();
 
     await user.click(screen.getByRole('button', { name: 'Filtros Avançados' }));
-    await user.click(await screen.findByText('Vendedor'));
+    await user.click(await screen.findByText('Gestor/Aprovador'));
     await user.click(await screen.findByLabelText('Bruno'));
     await user.click(screen.getByRole('button', { name: /Apply Filters/i }));
 
@@ -156,7 +146,7 @@ describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
     });
 
     await user.click(screen.getByRole('button', { name: 'Filtros Avançados' }));
-    await user.click(await screen.findByText('Vendedor'));
+    await user.click(await screen.findByText('Gestor/Aprovador'));
     expect(await screen.findByLabelText('Bruno')).toBeChecked();
     expect(screen.getByLabelText('Ana')).not.toBeChecked();
   });
