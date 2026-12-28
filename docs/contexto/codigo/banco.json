@@ -9888,7 +9888,7 @@
    },
    "usada_no_front": 0,
    "usada_em_edges": [
-    "eventos-inbox"
+    "_shared"
    ],
    "triggers": [
     "trg_evento_inbox_processar"
@@ -9975,10 +9975,12 @@
     "so_no_types": []
    },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "_shared"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "evento_publicacao_falha": {
    "colunas": {

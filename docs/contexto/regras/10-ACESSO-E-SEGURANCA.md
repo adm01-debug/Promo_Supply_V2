@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `73e9dade65` · branch `main` · 2026-12-28 22:33 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `9e009a69a3` · branch `main` · 2026-12-28 23:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -770,6 +770,7 @@ Middleware matcher (Next.js): nenhum
 |---|---|---|
 | `blocked_countries` | acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/security/BlockedCountriesPanel.tsx` |
 | `comprovantes_fornecedor` | acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useComprovantesFornecedor.ts` |
+| `evento_inbox_erros` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `exchange_rates` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/pages/admin/CambioCotacoes.tsx` |
 | `exchange_rates` | front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/pages/admin/CambioCotacoes.tsx` |
 | `fornecedor_homologacao` | acessada do front (2 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useHomologacaoFornecedor.ts`<br>`src/pages/gerar-ordem/GerarOrdem.tsx` |

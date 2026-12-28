@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "73e9dade65d30e65db6a891bcff6049a2087f9da",
+  "commit": "9e009a69a375ea36a0617896a35e28eee304a4d3",
   "branch": "main",
-  "data_commit": "2026-12-28T18:56:24-03:00",
+  "data_commit": "2026-12-28T20:07:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "9e009a6",
+    "data": "2026-12-28",
+    "assunto": "fix(tarefas): só o fabricado com gravação espera a O.S., e a falha do motor aparece na lista (#1545)"
+   },
    {
     "sha": "73e9dad",
     "data": "2026-12-28",
@@ -126,11 +131,6 @@
     "sha": "7e5fbd3",
     "data": "2026-12-27",
     "assunto": "fix(edge): passkey e SCIM passam a ler todas as páginas de usuários (#1502)"
-   },
-   {
-    "sha": "abdb28e",
-    "data": "2026-12-27",
-    "assunto": "fix(aprovacao): registrar em audit_logs a recusa por segregacao de funcao (#1501)"
    }
   ],
   "arquivos_mudados_7d": 550,
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 142
+    "mudancas": 143
    },
    {
     "pasta": "src/pages/admin",
@@ -176,12 +176,12 @@
     "mudancas": 50
    },
    {
-    "pasta": "src/pages/cotacao",
-    "mudancas": 40
+    "pasta": "supabase/functions/eventos-inbox",
+    "mudancas": 41
    },
    {
-    "pasta": "supabase/functions/eventos-inbox",
-    "mudancas": 38
+    "pasta": "src/pages/cotacao",
+    "mudancas": 40
    },
    {
     "pasta": "src/components/security",
@@ -226,6 +226,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    "mudancas": 10
+   },
+   {
     "arquivo": "package-lock.json",
     "mudancas": 10
    },
@@ -234,15 +238,19 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/eventos-inbox/index.ts",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
     "mudancas": 9
    },
    {
@@ -254,11 +262,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/eventos-inbox/index.ts",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
     "mudancas": 8
    },
    {
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "src/tests/spot/spotApi.test.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2691,
   "arquivos_codigo": 1609,
-  "linhas_codigo": 298436,
+  "linhas_codigo": 298583,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -500,7 +500,7 @@
   },
   "supabase/functions": {
    "arquivos": 254,
-   "linhas": 45339
+   "linhas": 45486
   },
   "tailwind.config.ts": {
    "arquivos": 1,

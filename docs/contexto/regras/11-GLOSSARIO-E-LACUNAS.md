@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `73e9dade65` · branch `main` · 2026-12-28 22:33 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `9e009a69a3` · branch `main` · 2026-12-28 23:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -431,6 +431,7 @@
 | coluna | coluna `resource_type` usada no código não existe no schema de `audit_logs` |  |
 | rls | `blocked_countries`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/security/BlockedCountriesPanel.tsx` |
 | rls | `comprovantes_fornecedor`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useComprovantesFornecedor.ts` |
+| rls | `evento_inbox_erros`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `exchange_rates`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/pages/admin/CambioCotacoes.tsx` |
 | rls | `exchange_rates`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/pages/admin/CambioCotacoes.tsx` |
 | rls | `fornecedor_homologacao`: acessada do front (2 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useHomologacaoFornecedor.ts`<br>`src/pages/gerar-ordem/GerarOrdem.tsx` |

@@ -6163,13 +6163,13 @@
   {
    "arquivo": "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
    "tipo": "unit",
-   "linhas": 183,
+   "linhas": 206,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "supabase/functions/_shared/tarefasDeCompras.ts",
     "supabase/functions/eventos-inbox/tarefaDeCompras.ts"
    ],
-   "casos": 16
+   "casos": 18
   },
   {
    "arquivo": "supabase/functions/eventos-inbox/triagemOk_test.ts",
@@ -6338,7 +6338,7 @@
   {
    "arquivo": "supabase/functions/receive-os-sync/entrega.test.ts",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 84,
    "testa": [
     "supabase/functions/receive-os-sync/entrega.ts",
     "supabase/functions/receive-os-sync/mapping.ts"
@@ -6348,7 +6348,7 @@
   {
    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
    "tipo": "unit",
-   "linhas": 548,
+   "linhas": 552,
    "testa": [
     "supabase/functions/receive-os-sync/mapping.ts"
    ],

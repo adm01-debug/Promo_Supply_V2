@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `73e9dade65` · branch `main` · 2026-12-28 22:33 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `9e009a69a3` · branch `main` · 2026-12-28 23:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1828,7 +1828,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **itemDoPedido** (`supabase/functions/eventos-inbox/tarefaDeCompras.ts`, z.object):
   ```ts
-  { champions_item_id: texto, nome: texto, fornecimento: z.enum(['liso', 'fabricado']), quantidade: z.number().nonnegative(), }
+  { champions_item_id: texto, nome: texto, fornecimento: z.enum(['liso', 'fabricado']), quantidade: z.number().nonnegative(), personalizacoes: z.array(z.unknown()).nullish(), gravacao_externa: z.boolean().nullish(), }
   ```
 - **instante** (`supabase/functions/eventos-inbox/triagemOk.ts`, z.string, encadeia refine):
   ```ts
@@ -2981,6 +2981,7 @@ _nenhum item encontrado_
 | `MAX_REQUEST_ID_LEN` | `200` | `supabase/functions/_shared/request_id.ts` |
 | `SPOT_QUOTA_RESERVE` | `2` | `supabase/functions/_shared/spot_api.ts` |
 | `SPOT_ORDERS_PAGE` | `100` | `supabase/functions/_shared/spot_api.ts` |
+| `MOTOR_FALHOU` | `"motor_falhou"` | `supabase/functions/_shared/tarefasDeCompras.ts` |
 | `CBOR_MAX_DEPTH` | `16` | `supabase/functions/_shared/webauthn_verify.ts` |
 | `XBZ_BASE` | `"https://api.minhaxbz.com.br:5001"` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_NULL_DATE` | `"2000-01-01T00:00:00"` | `supabase/functions/_shared/xbz_client.ts` |
@@ -3063,8 +3064,7 @@ _nenhum item encontrado_
 | `TENANT` | `'11111111-2222-4333-8444-555555555555'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
 | `CONTA` | `'c1d2e3f4-0000-4000-8000-000000000001'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
 | `TRANSFERENCIA` | `'9a8b7c6d-0000-4000-8000-000000000002'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
-| `PAGAMENTO` | `'e3a6a0f0-61a4-4c3a-b1d1-7f6c2b9d0001'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
-| … +65 linhas — lista completa em `context.json` | | |
+| … +66 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 

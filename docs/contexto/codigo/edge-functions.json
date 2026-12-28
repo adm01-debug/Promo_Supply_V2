@@ -735,14 +735,12 @@
    "nome": "eventos-inbox",
    "entrada": "supabase/functions/eventos-inbox/index.ts",
    "arquivos": 9,
-   "linhas": 1322,
+   "linhas": 1325,
    "verify_jwt": false,
    "metodos": [
     "POST"
    ],
-   "tabelas": [
-    "evento_inbox"
-   ],
+   "tabelas": [],
    "rpcs": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
@@ -1292,7 +1290,7 @@
    "nome": "receive-os-sync",
    "entrada": "supabase/functions/receive-os-sync/index.ts",
    "arquivos": 4,
-   "linhas": 1039,
+   "linhas": 1050,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "73e9dade65d30e65db6a891bcff6049a2087f9da",
+  "sha": "9e009a69a375ea36a0617896a35e28eee304a4d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-28 22:33 UTC",
+  "generated_at": "2026-12-28 23:24 UTC",
   "files_total": 2692,
   "code_files": 2421,
-  "code_lines": 408418,
+  "code_lines": 408565,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "e1f2b5750ae303c8",
+ "facts_hash": "04279f22ff02696f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -51966,7 +51966,8 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
-     "evento_inbox"
+     "evento_inbox",
+     "evento_inbox_erros"
     ],
     "env": [
      "PROMO_EVENTOS_SUPPLY",
@@ -52357,6 +52358,8 @@
     ],
     "auth": "PÚBLICA (verify_jwt=false em config.toml)",
     "tables": [
+     "evento_inbox",
+     "evento_inbox_erros",
      "profiles",
      "solicitacoes",
      "tenants",
@@ -57041,7 +57044,7 @@
   {
    "module": "supabase/functions",
    "files": 254,
-   "lines": 45339,
+   "lines": 45486,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -57056,6 +57059,7 @@
     "erp_connections",
     "erp_sync_log",
     "evento_inbox",
+    "evento_inbox_erros",
     "fiscal_documents",
     "fiscal_events",
     "fornecedores",
@@ -57126,7 +57130,7 @@
     "security.ts: SupabaseClientLike, buildCorsHeaders, validateAuth, responses, stripHtml, safeErrorMessage",
     "simulation-engine.ts: SimulationEngine",
     "spot_api.ts: SPOT_DAILY_LIMITS, SPOT_QUOTA_RESERVE, QuotaVerdict, evaluateQuota, SpotErrorInfo, describeSpotError",
-    "tarefasDeCompras.ts: TipoDeCompras, EventoDeCompras, SemTarefa, ResultadoTarefa, gerarTarefaDeCompras, eventoIdDe",
+    "tarefasDeCompras.ts: TipoDeCompras, EventoDeCompras, SemTarefa, ResultadoTarefa, gerarTarefaDeCompras, comAvisoDeGravacao",
     "telemetry.ts: supabaseAdmin, logTelemetry, withTelemetry",
     "validation.ts: validateBody, errorResponse, validateMethod",
     "webauthn_verify.ts: CborValue, CborDecodeResult, decodeCborItem, base64UrlEncode, base64UrlDecode, asBufferSource",
@@ -58161,8 +58165,22 @@
     ]
    },
    "evento_inbox": {
+    "update": [
+     "supabase/functions/_shared/tarefasDeCompras.ts"
+    ],
     "upsert": [
-     "supabase/functions/eventos-inbox/index.ts"
+     "supabase/functions/_shared/tarefasDeCompras.ts"
+    ]
+   },
+   "evento_inbox_erros": {
+    "update": [
+     "supabase/functions/_shared/tarefasDeCompras.ts"
+    ],
+    "select": [
+     "supabase/functions/_shared/tarefasDeCompras.ts"
+    ],
+    "upsert": [
+     "supabase/functions/_shared/tarefasDeCompras.ts"
     ]
    },
    "exchange_rates": {
@@ -59911,6 +59929,16 @@
     "referencia_tipo",
     "tipo",
     "usuario_id"
+   ],
+   "evento_inbox": [
+    "evento_id",
+    "motivo",
+    "processado_em"
+   ],
+   "evento_inbox_erros": [
+    "evento_id",
+    "resolvido_em",
+    "tentativas"
    ],
    "exchange_rates": [
     "id"
@@ -62009,7 +62037,6 @@
    "erp_field_mappings",
    "etapas",
    "evento_destinos",
-   "evento_inbox_erros",
    "evento_publicacao_falha",
    "fk_tenant_zero_movidas",
    "historico_compras",
@@ -62586,7 +62613,7 @@
     "file": "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
     "name": "itemDoPedido",
     "kind": "object",
-    "body": "{ champions_item_id: texto, nome: texto, fornecimento: z.enum(['liso', 'fabricado']), quantidade: z.number().nonnegative(), }",
+    "body": "{ champions_item_id: texto, nome: texto, fornecimento: z.enum(['liso', 'fabricado']), quantidade: z.number().nonnegative(), personalizacoes: z.array(z.unknown()).nullish(), gravacao_externa: z.boolean().nullish(), }",
     "refines": [],
     "chain": []
    },
@@ -79937,6 +79964,11 @@
     "file": "supabase/functions/_shared/spot_api.ts",
     "name": "SPOT_ORDERS_PAGE",
     "value": "100"
+   },
+   {
+    "file": "supabase/functions/_shared/tarefasDeCompras.ts",
+    "name": "MOTOR_FALHOU",
+    "value": "\"motor_falhou\""
    },
    {
     "file": "supabase/functions/_shared/webauthn_verify.ts",
@@ -137593,6 +137625,11 @@
     ]
    },
    {
+    "table": "evento_inbox_erros",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
+   },
+   {
     "table": "exchange_rates",
     "issue": "front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
     "files": [
@@ -153893,6 +153930,11 @@
     "where": [
      "src/hooks/useComprovantesFornecedor.ts"
     ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`evento_inbox_erros`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
    },
    {
     "kind": "rls",
@@ -194917,15 +194959,58 @@
   },
   "supabase/functions/_shared/tarefasDeCompras.ts": {
    "path": "supabase/functions/_shared/tarefasDeCompras.ts",
-   "lines": 60,
+   "lines": 147,
    "exports": [
     "type TipoDeCompras",
     "interface EventoDeCompras",
     "type SemTarefa",
     "interface ResultadoTarefa",
     "function gerarTarefaDeCompras",
+    "const comAvisoDeGravacao",
+    "interface EventoDaCaixa",
+    "function guardarTratado",
+    "function fecharErro",
+    "function anotarFalha",
     "function eventoIdDe"
    ],
+   "tables": [
+    {
+     "table": "evento_inbox",
+     "op": "update"
+    },
+    {
+     "table": "evento_inbox_erros",
+     "op": "update"
+    },
+    {
+     "table": "evento_inbox",
+     "op": "update"
+    },
+    {
+     "table": "evento_inbox_erros",
+     "op": "select"
+    },
+    {
+     "table": "evento_inbox_erros",
+     "op": "upsert"
+    },
+    {
+     "table": "evento_inbox",
+     "op": "upsert"
+    }
+   ],
+   "table_cols": {
+    "evento_inbox": [
+     "evento_id",
+     "motivo",
+     "processado_em"
+    ],
+    "evento_inbox_erros": [
+     "evento_id",
+     "resolvido_em",
+     "tentativas"
+    ]
+   },
    "rpc": [
     "supply_processar_evento_tarefas"
    ],
@@ -194937,6 +195022,12 @@
     {
      "name": "SemTarefa",
      "values": "gravacao_interna | aguarda_os | sem_regra_ativa"
+    }
+   ],
+   "params": [
+    {
+     "name": "MOTOR_FALHOU",
+     "value": "\"motor_falhou\""
     }
    ],
    "rule_comments": [
@@ -198633,13 +198724,7 @@
   },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
-   "lines": 206,
-   "tables": [
-    {
-     "table": "evento_inbox",
-     "op": "upsert"
-    }
-   ],
+   "lines": 198,
    "rpc": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
@@ -198971,7 +199056,7 @@
   },
   "supabase/functions/eventos-inbox/tarefaDeCompras.ts": {
    "path": "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
-   "lines": 177,
+   "lines": 188,
    "exports": [
     "type TipoRecebido",
     "interface EventoRecebido",
@@ -198989,7 +199074,7 @@
     {
      "name": "itemDoPedido",
      "kind": "object",
-     "body": "{ champions_item_id: texto, nome: texto, fornecimento: z.enum(['liso', 'fabricado']), quantidade: z.number().nonnegative(), }",
+     "body": "{ champions_item_id: texto, nome: texto, fornecimento: z.enum(['liso', 'fabricado']), quantidade: z.number().nonnegative(), personalizacoes: z.array(z.unknown()).nullish(), gravacao_externa: z.boolean().nullish(), }",
      "refines": [],
      "chain": []
     }
@@ -198997,7 +199082,7 @@
   },
   "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts": {
    "path": "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
-   "lines": 183,
+   "lines": 206,
    "params": [
     {
      "name": "SEGREDO",
@@ -200492,7 +200577,7 @@
   },
   "supabase/functions/receive-os-sync/entrega.test.ts": {
    "path": "supabase/functions/receive-os-sync/entrega.test.ts",
-   "lines": 65,
+   "lines": 84,
    "is_test": true,
    "params": [
     {
@@ -200516,7 +200601,7 @@
   },
   "supabase/functions/receive-os-sync/entrega.ts": {
    "path": "supabase/functions/receive-os-sync/entrega.ts",
-   "lines": 24,
+   "lines": 33,
    "exports": [
     "function entregar"
    ]
@@ -200598,7 +200683,7 @@
   },
   "supabase/functions/receive-os-sync/mapping.test.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.test.ts",
-   "lines": 548,
+   "lines": 552,
    "is_test": true,
    "errors": [
     "deveria ter lancado"
@@ -200679,7 +200764,7 @@
   },
   "supabase/functions/receive-os-sync/mapping.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.ts",
-   "lines": 565,
+   "lines": 567,
    "exports": [
     "interface OsPayload",
     "interface OsEventBody",
@@ -207092,10 +207177,27 @@
   }
  },
  "git": {
-  "sha": "73e9dade65d30e65db6a891bcff6049a2087f9da",
+  "sha": "9e009a69a375ea36a0617896a35e28eee304a4d3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "9e009a6",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix(tarefas): só o fabricado com gravação espera a O.S., e a falha do motor aparece na lista (#1545)",
+    "files": [
+     "docs/mapa/MATRIZ_EDGE_TABELA.md",
+     "supabase/functions/_shared/tarefasDeCompras.ts",
+     "supabase/functions/eventos-inbox/index.ts",
+     "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
+     "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
+     "supabase/functions/receive-os-sync/entrega.test.ts",
+     "supabase/functions/receive-os-sync/entrega.ts",
+     "supabase/functions/receive-os-sync/mapping.test.ts",
+     "supabase/functions/receive-os-sync/mapping.ts"
+    ]
+   },
    {
     "sha": "73e9dad",
     "date": "2026-12-28",
@@ -207513,21 +207615,13 @@
     "files": [
      ".github/workflows/notifica-falha-main.yml"
     ]
-   },
-   {
-    "sha": "99a068c",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(sourcing): editar evento RFx enquanto não houver proposta (#1494)",
-    "files": [
-     "src/hooks/useEditarEventoSourcing.ts",
-     "src/pages/sourcing/EditarEventoDialog.tsx",
-     "src/pages/sourcing/RFxDetails.tsx",
-     "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    4
+   ],
    [
     "supabase/migrations/ledger.json",
     3
@@ -207553,8 +207647,36 @@
     3
    ],
    [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    3
+    "supabase/functions/_shared/tarefasDeCompras.ts",
+    2
+   ],
+   [
+    "supabase/functions/eventos-inbox/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
+    2
+   ],
+   [
+    "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
+    2
+   ],
+   [
+    "supabase/functions/receive-os-sync/entrega.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/receive-os-sync/entrega.ts",
+    2
+   ],
+   [
+    "supabase/functions/receive-os-sync/mapping.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/receive-os-sync/mapping.ts",
+    2
    ],
    [
     "supabase/tests/sql/e076_tarefas_compras.test.sql",
@@ -207574,38 +207696,6 @@
    ],
    [
     "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
-    2
-   ],
-   [
-    "src/pages/catalogo-xbz/__tests__/XbzCarrinhoTab.test.tsx",
-    2
-   ],
-   [
-    "src/pages/catalogo-xbz/__tests__/xbzCatalogoPim.test.ts",
-    2
-   ],
-   [
-    "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
-    2
-   ],
-   [
-    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    2
-   ],
-   [
-    "supabase/functions/scim-v2/escopo_test.ts",
-    2
-   ],
-   [
-    "src/pages/catalogo-xbz/CatalogoXbz.tsx",
-    2
-   ],
-   [
-    ".github/workflows/main.yml",
-    2
-   ],
-   [
-    "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
     2
    ]
   ]

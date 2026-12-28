@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `73e9dade65d30e65db6a891bcff6049a2087f9da` (2026-12-28T18:56:24-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9e009a69a375ea36a0617896a35e28eee304a4d3` (2026-12-28T20:07:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2691 |
 | arquivos_codigo | 1609 |
-| linhas_codigo | 298436 |
+| linhas_codigo | 298583 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -201,7 +201,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `erp-sync` — tabelas: erp_connections, erp_sync_log; chamada por 1 arquivo(s) do front
 - `escalate-solicitacao` — tabelas: approval_history, pedidos, profiles, solicitacoes, user_roles; chamada por 2 arquivo(s) do front
 - `eventos-despachante` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
-- `eventos-inbox` (verify_jwt=false) — tabelas: evento_inbox; chamada por 0 arquivo(s) do front, por SQL/cron
+- `eventos-inbox` (verify_jwt=false) — tabelas: -; chamada por 0 arquivo(s) do front, por SQL/cron
 - `external-db-bridge` — tabelas: query_telemetry; chamada por 2 arquivo(s) do front
 - `fiscal-orchestrator` — tabelas: fiscal_documents, fiscal_events, user_roles; chamada por 1 arquivo(s) do front
 - `generate-contract-pdf` — tabelas: contract_items, contract_penalties, contracts; chamada por 1 arquivo(s) do front
@@ -377,14 +377,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/pedidos/PedidoDetailsDialog.tsx (11)
 - bun.lock (10)
 - docs/ci/README.md (10)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - package-lock.json (10)
 - package.json (10)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (9)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
+- supabase/functions/eventos-inbox/index.ts (9)
+- supabase/functions/receive-os-sync/mapping.test.ts (9)
 - .github/workflows/main.yml (8)
-- src/components/compras/SolicitacaoCard.tsx (8)
-- supabase/functions/eventos-inbox/index.ts (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-28 `9e009a6` fix(tarefas): só o fabricado com gravação espera a O.S., e a falha do motor aparece na lista (#1545)
 - 2026-12-28 `73e9dad` fix(provas): e076 destrava o caso adiado da R-17 sem tocar migration (#1543)
 - 2026-12-28 `237d8d5` test(solicitacoes): resgata o teste do filtro avancado que ficou fora da #1491 (E052) (#1541)
 - 2026-12-28 `da3c084` fix(triagem): a migration do saldo passa a aplicar sem superusuário (#1540)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `7be5a8b` chore(db): sincronizar types.ts com o banco [auto] (#1508)
 - 2026-12-27 `324d746` fix(db): evento do Finance e do Estoki entra na caixa já carimbado (#1521)
 - 2026-12-27 `4d37b7b` ci: provas de banco rodam mesmo quando um passo anterior reprova (#1525)
-- 2026-12-27 `4ee4942` fix(datas): data sem hora passa a contar no dia de Sao Paulo, nao em UTC (#1509)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
