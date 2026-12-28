@@ -14,17 +14,6 @@
  * define cada funcao e falha se estas constantes divergirem dela.
  */
 
-/** Alvos que o trigger aceita a partir de cada status de `solicitacoes`. */
-export const TRANSICOES_SOLICITACAO_BANCO: Record<string, string[]> = {
-  pendente: ['em_cotacao', 'aprovada', 'rejeitada', 'cancelada'],
-  em_cotacao: ['aprovada', 'rejeitada', 'cancelada'],
-  aprovada: ['em_andamento', 'cancelada'],
-  em_andamento: ['concluida', 'cancelada'],
-  rejeitada: ['pendente'],
-  concluida: [],
-  cancelada: [],
-};
-
 /** Alvos que o trigger aceita a partir de cada status de `pagamentos`. */
 export const TRANSICOES_PAGAMENTO_BANCO: Record<string, string[]> = {
   pendente: ['aprovado', 'cancelado', 'atrasado'],

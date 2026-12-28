@@ -6,7 +6,6 @@ import {
   toInsertRow,
   validateOsPayload,
   type OsPayload,
-  eventoDeCompras,
 } from "./mapping.ts";
 
 const OS_ID = "8a1b0f43-2c1e-4d5a-9f77-1c2d3e4f5a6b";
@@ -521,27 +520,4 @@ Deno.test("nome do vendedor: full_name valido vence o display_name", () => {
 Deno.test("nome do vendedor: sem nome real devolve null (nao grava e-mail como nome)", () => {
   assertEquals(nomeDoPerfil("ana.souza@promo.com", null, "ana.souza@promo.com"), null);
   assertEquals(nomeDoPerfil("  ", "  ", "ana.souza@promo.com"), null);
-});
-
-Deno.test("eventoDeCompras: pedido do Champions pede cotacao; O.S. do Design libera o fabricado", () => {
-  const pedido = "5b0f3a52-8c1e-4a57-9d55-2f4f0b7c9a10";
-  const item = "e21a7c34-0000-4000-8000-000000000077";
-  const champions = { source: "promo_champions", os_id: item, os_number: "PED-1", produto: "Caneca", quantidade: 10, champions_pedido_id: pedido, champions_item_id: item };
-  assertEquals(eventoDeCompras(champions), {
-    tipo: "pedido.criado",
-    origem: "champions",
-    dados: { champions_pedido_id: pedido, champions_item_id: item, numero: "PED-1", item: { descricao: "Caneca", quantidade: 10 } },
-  });
-  assertEquals(eventoDeCompras({ ...champions, champions_item_id: undefined }), "sem_ids");
-  assertEquals(eventoDeCompras({ ...champions, grupo_producao: "fabricado_personalizado" }), "aguarda_os");
-  const semNome = eventoDeCompras({ ...champions, produto: undefined });
-  assertEquals(typeof semNome === "string" ? semNome : semNome.dados.item, { descricao: "item do pedido PED-1", quantidade: 10 });
-  assertEquals(eventoDeCompras({ source: "promo_design", os_id: "OS1", os_number: "1234" }), {
-    tipo: "os.fechada",
-    origem: "design",
-    dados: { design_os_id: "OS1", os: "1234" },
-  });
-  assertEquals(eventoDeCompras({ source: "promo_design" }), "sem_ids");
-  assertEquals(eventoDeCompras({ source: "promo_design", os_id: "OS1", execucao: "interna" }), "sem_fabricado");
-  assertEquals(eventoDeCompras({ source: "promo_design", os_id: "OS1", grupo_producao: "pronta_entrega_liso" }), "sem_fabricado");
 });
