@@ -43,6 +43,15 @@ function LinhaOcorrencia({
   const pronto = desfecho !== null && (!pedeValor || Number(valor) > 0) && (!devolucao || jaReprovadas !== null);
   const reais = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const aberta = ocorrencia.resolvida_em === null;
+  const desconto = ocorrencia.desconto_combinado ?? ocorrencia.valor_abatimento;
+  // Peça que faltou já não é paga: não há o que descontar.
+  const soFaltou = ocorrencia.detalhes?.quantidade_em_falta != null && ocorrencia.detalhes?.quantidade_recusada == null;
+  // Resolvida pelo aviso do Estoque: Compras ainda pode combinar um desconto.
+  const podeDecidir = aberta || (ocorrencia.resolucao_automatica === true && podeDescontar && !soFaltou);
+  const opcoes = DESFECHOS.filter((d) => {
+    if ("desconta" in d) return podeDescontar && !soFaltou;
+    return aberta && !(d.valor === "devolucao" && !podeDescontar && desconto);
+  });
   const referencias = referenciasDaOcorrencia(ocorrencia);
   const campos = camposDaOcorrencia(ocorrencia.detalhes);
 
@@ -62,6 +71,8 @@ function LinhaOcorrencia({
               {ocorrencia.desfecho && ` · ${rotuloDo(ocorrencia.desfecho)}`}
               {ocorrencia.valor_abatimento != null &&
                 ` · desconto de ${reais(ocorrencia.valor_abatimento)}`}
+              {desconto != null && desconto !== (ocorrencia.valor_abatimento ?? 0) &&
+                ` · combinado ${reais(desconto)}, vale só nas peças pagas`}
               {ocorrencia.resolucao && ` · ${ocorrencia.resolucao}`}
             </p>
           )}
@@ -96,10 +107,14 @@ function LinhaOcorrencia({
         </div>
       )}
 
-      {aberta && podeEncerrar && (
+      {podeDecidir && podeEncerrar && (
         <div className="space-y-2">
+          {soFaltou && podeDescontar && (
+            <p className="text-xs text-zinc-300">As peças que faltaram já não são pagas. Por isso não há desconto sobre elas.</p>
+          )}
+          {!aberta && <p className="text-xs text-zinc-300">Resolvida pelo Estoque. Se houve desconto combinado com o fornecedor, registre aqui.</p>}
           <div className="flex flex-wrap gap-2" role="group" aria-label="Como foi resolvido">
-            {DESFECHOS.filter((d) => podeDescontar || !("desconta" in d)).map((d) => (
+            {opcoes.map((d) => (
               <Button
                 key={d.valor}
                 type="button"
@@ -112,9 +127,9 @@ function LinhaOcorrencia({
               </Button>
             ))}
           </div>
-          {ocorrencia.valor_abatimento != null && (
+          {desconto != null && (
             <p className="text-xs text-amber-300">
-              Desconto atual: {reais(ocorrencia.valor_abatimento)}. Se você digitar outro valor, ele substitui este.
+              Desconto atual: {reais(desconto)}. Se você digitar outro valor, ele substitui este.
             </p>
           )}
           {devolucao && (
@@ -160,17 +175,17 @@ function LinhaOcorrencia({
             data-testid="ocorrencia-encerrar"
           >
             {encerrando ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
-            Encerrar ocorrência
+            {aberta ? "Encerrar ocorrência" : "Registrar desconto"}
           </Button>
         </div>
       )}
-      {!aberta && podeDescontar && ocorrencia.valor_abatimento != null && ocorrencia.desfecho !== "devolucao" && (
+      {!aberta && podeDescontar && desconto != null && ocorrencia.desfecho !== "devolucao" && (
         <div className="space-y-2">
           <Textarea
             value={resolucao}
             onChange={(e) => setResolucao(e.target.value)}
             aria-label="Motivo para tirar o desconto"
-            placeholder={`Para tirar o desconto atual de ${reais(ocorrencia.valor_abatimento)}, escreva o motivo`}
+            placeholder={`Para tirar o desconto atual de ${reais(desconto)}, escreva o motivo`}
             className="min-h-[60px] text-sm"
           />
           <Button size="sm" variant="outline" disabled={encerrando || resolucao.trim().length < 5} onClick={() => onTirarDesconto(ocorrencia.id, resolucao)}>

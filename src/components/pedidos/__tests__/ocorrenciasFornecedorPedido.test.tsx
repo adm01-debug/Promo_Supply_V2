@@ -190,6 +190,38 @@ describe('RN-34 · o que o Estoki apontou na ocorrencia', () => {
     expect(await screen.findByText(/Ficamos com desconto · desconto de R\$\s50,00/)).toBeInTheDocument();
   });
 
+  it('peça que só faltou não aceita desconto, e a tela diz por quê', async () => {
+    h.linhas = [linha({ detalhes: { quantidade_em_falta: 10 } })];
+    montar();
+    expect(await screen.findByText(/peças que faltaram já não são pagas/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Fornecedor vai repor' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Ficamos com desconto' })).toBeNull();
+  });
+
+  it('ocorrência que se resolveu sozinha ainda aceita desconto, e só isso', async () => {
+    h.linhas = [linha({ resolvida_em: '2026-12-20T10:00:00Z', desfecho: 'reposicao', resolucao_automatica: true })];
+    montar();
+    fireEvent.click(await screen.findByRole('button', { name: 'Ficamos com desconto' }));
+    expect(screen.queryByRole('button', { name: 'Peça devolvida' })).toBeNull();
+    fireEvent.change(screen.getByLabelText('Valor do desconto em reais'), { target: { value: '50' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Registrar desconto' }));
+    await waitFor(() => expect(h.rpc).toHaveBeenCalledWith('fechar_ocorrencia_fornecedor', expect.objectContaining({ p_desfecho: 'abatimento', p_valor_abatimento: 50 })));
+  });
+
+  it('o Financeiro não troca por devolução uma ocorrência com desconto', async () => {
+    h.papeis = ['finance'];
+    h.linhas = [linha({ desconto_combinado: 50, valor_abatimento: 50 })];
+    montar();
+    expect(await screen.findByRole('button', { name: 'Fornecedor vai repor' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Peça devolvida' })).toBeNull();
+  });
+
+  it('desconto que vale menos que o combinado diz os dois', async () => {
+    h.linhas = [linha({ resolvida_em: '2026-12-20T10:00:00Z', desfecho: 'abatimento', desconto_combinado: 50, valor_abatimento: 30 })];
+    montar();
+    expect(await screen.findByText(/desconto de R\$\s30,00 · combinado R\$\s50,00, vale só nas peças pagas/)).toBeInTheDocument();
+  });
+
   it('quantidade que o Estoque não sabe aparece como desconhecida, e não como zero', async () => {
     h.linhas = [linha({ quantidade_divergente: null })];
     montar();

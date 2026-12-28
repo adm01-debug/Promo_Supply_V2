@@ -19,7 +19,12 @@ export interface OcorrenciaFornecedor {
   resolvida_em: string | null;
   resolucao: string | null;
   desfecho?: DesfechoDaOcorrencia | null;
+  /** O desconto que vale: o combinado, só nas peças que são pagas. O banco calcula. */
   valor_abatimento?: number | null;
+  /** O que Compras digitou. */
+  desconto_combinado?: number | null;
+  /** Resolvida pelo aviso do Estoque, sem ninguém de Compras decidir. */
+  resolucao_automatica?: boolean;
 }
 
 /** Os cinco desfechos do contrato `ocorrencia.resolvida` v1; `desconta` pede o valor. */
@@ -56,7 +61,7 @@ const chamarRpc = (fn: string, args: Record<string, unknown>) =>
   (supabase as unknown as {
     rpc(fn: string, args: Record<string, unknown>): Resposta<{
       repetido: boolean; ocorrencias_abertas: number; parcelas_liberadas: number; saldo_retido_por?: string | null;
-      aguarda_aprovacao_de?: number | null;
+      aguarda_aprovacao_de?: number | null; desconto_aplicado?: number | null;
     }>;
   }).rpc(fn, args);
 
@@ -90,7 +95,8 @@ export function usePedidoOcorrencias(pedidoId: string | undefined) {
       const { data, error } = await tabela()
         .select(
           'id, ocorrencia_id, motivo, quantidade_divergente, champions_item_id, champions_pedido_id, ' +
-            'singu_fornecedor_id, detalhes, aberta_em, resolvida_em, resolucao, desfecho, valor_abatimento',
+            'singu_fornecedor_id, detalhes, aberta_em, resolvida_em, resolucao, desfecho, valor_abatimento, ' +
+            'desconto_combinado, resolucao_automatica',
         )
         .eq('pedido_id', pedidoId as string)
         .order('aberta_em', { ascending: false });
@@ -111,6 +117,8 @@ export function usePedidoOcorrencias(pedidoId: string | undefined) {
       });
       if (error) throw new Error(error.message);
       if (data?.repetido) toast.info('Esta ocorrência já estava encerrada. Nada foi alterado.');
+      else if (valorAbatimento && data?.desconto_aplicado != null && data.desconto_aplicado < valorAbatimento)
+        toast.info(`O desconto foi registrado, mas vale ${data.desconto_aplicado.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}: a ordem já foi encerrada, e peça que o Estoque não aprovou já não é paga.`);
       else if (data?.aguarda_aprovacao_de)
         toast.info(`${valorAbatimento ? 'O desconto foi combinado' : 'O aceite foi registrado'}; falta o Estoque aprovar as ${data.aguarda_aprovacao_de} peças. Ele recebe o pedido de nova triagem sozinho.`);
       else if ((data?.parcelas_liberadas ?? 0) > 0) toast.success('Ocorrência encerrada: o saldo retido foi liberado para o pagamento.');

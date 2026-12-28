@@ -144,6 +144,18 @@ describe('RN-34 · usePedidoOcorrencias', () => {
     expect(result.current.encerrando).toBeNull();
   });
 
+  it('desconto que não vale nada em ordem encerrada é explicado', async () => {
+    consultaFalsa([]);
+    h.rpc.mockResolvedValue({ data: { repetido: false, ocorrencias_abertas: 0, parcelas_liberadas: 0, desconto_aplicado: 0 }, error: null });
+    const { result } = renderHook(() => usePedidoOcorrencias('ped1'), { wrapper });
+
+    await act(async () => {
+      await result.current.encerrar('oc1', { desfecho: 'abatimento', resolucao: '', valorAbatimento: 50 });
+    });
+
+    expect(h.toast.info).toHaveBeenCalledWith(expect.stringMatching(/vale R\$\s0,00: a ordem já foi encerrada/));
+  });
+
   it('desconto por peça reprovada diz que falta o Estoque aprovar', async () => {
     consultaFalsa([]);
     h.rpc.mockResolvedValue({
