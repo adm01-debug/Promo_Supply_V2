@@ -18,8 +18,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Award, Plus, Loader2, Gift, Percent, Calendar, Ban, RotateCcw } from 'lucide-react';
 import { toast } from '@/lib/feedbackToast';
-import { format } from "date-fns/format";
-import { ptBR } from "date-fns/locale/pt-BR";
+import { formatDateBR } from "@/lib/dateUtils";
 
 const TYPE_LABELS: Record<string, string> = {
   discount: 'Desconto',
@@ -192,8 +191,8 @@ export const SupplierBonificationsPanel = () => {
                         {Number(b.value_percent).toFixed(1)}%
                       </TableCell>
                       <TableCell className="text-sm text-muted-foreground">
-                        {b.period_start ? format(new Date(b.period_start), 'dd/MM/yy', { locale: ptBR }) : '—'}
-                        {b.period_end ? ` — ${format(new Date(b.period_end), 'dd/MM/yy', { locale: ptBR })}` : ' →'}
+                        {b.period_start ? formatDateBR(b.period_start, 'dd/MM/yy') : '—'}
+                        {b.period_end ? ` — ${formatDateBR(b.period_end, 'dd/MM/yy')}` : ' →'}
                       </TableCell>
                       <TableCell className="text-sm max-w-[200px] truncate">{b.reason || '—'}</TableCell>
                       <TableCell>
