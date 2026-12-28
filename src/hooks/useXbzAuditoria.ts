@@ -48,10 +48,10 @@ export const fetchCarrinhoLogXbz = async (filtro: FiltroCarrinhoLog): Promise<Xb
   const ids = [...new Set(rows.map((r) => r.user_id).filter((id): id is string => Boolean(id)))];
   const nomes: Record<string, string> = {};
   if (ids.length > 0) {
-    const { data: perfis } = await supabase.from('profiles').select('user_id, full_name, display_name').in('user_id', ids);
+    const { data: perfis } = await supabase.from('profiles').select('id, full_name, display_name').in('id', ids);
     for (const p of perfis ?? []) {
       const nome = p.full_name?.trim() || p.display_name?.trim();
-      if (nome) nomes[p.user_id] = nome;
+      if (nome) nomes[p.id] = nome;
     }
   }
   return { rows, nomes };

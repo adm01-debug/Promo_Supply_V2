@@ -206,14 +206,14 @@ export function AdvancedSearch() {
           "bg-muted/30 hover:bg-muted/50 dark:bg-muted/10 dark:hover:bg-muted/20", 
           "rounded-2xl border border-border/10 hover:border-primary/20", 
           "transition-all duration-300 shadow-sm hover:shadow-md",
-          "w-full max-w-full overflow-hidden md:w-72 lg:w-96"
+          "w-full md:w-72 lg:w-96"
         )}
       >
         <div className="p-1 rounded-lg bg-primary/5 text-primary group-hover:bg-primary/10 transition-colors">
           <Search className="w-4 h-4" />
         </div>
         <span className="text-muted-foreground group-hover:text-foreground transition-colors flex-1 text-left truncate font-medium">Busca inteligente...</span>
-        <div className="hidden md:flex md:@max-[11rem]/busca:hidden items-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
+        <div className="hidden md:flex items-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
           <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-background rounded-md border border-border shadow-sm">⌘</kbd>
           <kbd className="px-1.5 py-0.5 text-[10px] font-bold bg-background rounded-md border border-border shadow-sm">K</kbd>
         </div>

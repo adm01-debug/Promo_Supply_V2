@@ -138,8 +138,8 @@ export const MainLayout = memo(({ children }: MainLayoutProps) => {
         sidebarCollapsed ? "md:ml-[68px]" : "md:ml-64"
       )}>
         <header className="sticky top-0 z-30 h-16 md:h-20 border-b border-white/5 shadow-sm bg-white/[0.01] backdrop-blur-2xl print:hidden flex items-center">
-          <div className="@container/cabecalho w-full px-4 md:px-8 flex items-center justify-between gap-4">
-            <div className="flex min-w-0 items-center gap-3 overflow-x-clip @max-[60rem]/cabecalho:shrink-0">
+          <div className="w-full px-4 md:px-8 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
               <div className="md:hidden flex items-center gap-2">
                 <Button
                   ref={menuButtonRef}
@@ -179,7 +179,7 @@ export const MainLayout = memo(({ children }: MainLayoutProps) => {
               )}
             </div>
 
-            <div className="@container/busca flex-1 min-w-[4.5rem] max-w-2xl hidden sm:block">
+            <div className="flex-1 max-w-2xl hidden sm:block">
               <AdvancedSearch />
             </div>
 

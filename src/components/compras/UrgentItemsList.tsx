@@ -143,7 +143,7 @@ export const UrgentItemsList = memo(({ items }: UrgentItemsListProps) => {
                 }
               }}
               className={cn(
-                "flex flex-wrap items-center gap-4 p-4 rounded-xl border transition-all duration-300 hover:shadow-lg group relative overflow-hidden bg-card/50 backdrop-blur-sm cursor-pointer",
+                "flex flex-col sm:flex-row items-start sm:items-center gap-4 p-4 rounded-xl border transition-all duration-300 hover:shadow-lg group relative overflow-hidden bg-card/50 backdrop-blur-sm cursor-pointer",
                 config.bg.replace('/10', '/5'),
                 config.border
               )}
@@ -155,8 +155,8 @@ export const UrgentItemsList = memo(({ items }: UrgentItemsListProps) => {
                 <Icon className={cn("w-5 h-5", config.text)} />
               </div>
               
-              <div className="flex-1 basis-56 min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2">
                   <span className="font-mono text-xs font-bold text-muted-foreground uppercase tracking-wider">
                     #{item.id}
                   </span>
@@ -186,7 +186,7 @@ export const UrgentItemsList = memo(({ items }: UrgentItemsListProps) => {
                 </div>
               </div>
               
-              <div className="flex flex-wrap items-center justify-end gap-2 ml-auto">
+              <div className="flex items-center gap-2 w-full sm:w-auto mt-2 sm:mt-0">
                 <Button 
                   variant="outline" 
                   size="sm" 
