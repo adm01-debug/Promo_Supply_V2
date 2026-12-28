@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(triagem): a migration do saldo passa a aplicar sem superusuário (#1540)",
    "fix(xbz): compra pela tela fica pausada até corrigir o código da cor (#1529)",
    "fix(aprovacoes): desfazer em massa só quando dá para voltar, exclusão avisa uma vez (#1517)",
    "fix(scim): aplica filter, startIndex e count na listagem de usuários (#1513)",
-   "fix(triagem): encerrar a ocorrência só libera o saldo com a mercadoria aprovada (#1524)",
-   "fix(xbz): incluir não muda de aba e a busca não carrega o catálogo inteiro (#1523)"
+   "fix(triagem): encerrar a ocorrência só libera o saldo com a mercadoria aprovada (#1524)"
   ]
  },
  "pr_template": null,

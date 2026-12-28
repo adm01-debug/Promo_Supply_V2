@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d29c5e714da32c798ded403c9457d157f8d0f8e7` (2026-12-27T19:10:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `da3c084dd08f9f9148140f4ab8258c6e35111aca` (2026-12-28T17:41:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2691 |
 | arquivos_codigo | 1609 |
-| linhas_codigo | 298496 |
+| linhas_codigo | 298497 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -370,8 +370,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/migrations/ledger.json (35)
-- docs/pendencias/_indice.md (32)
+- supabase/migrations/ledger.json (36)
+- docs/pendencias/_indice.md (31)
 - src/integrations/supabase/types.ts (17)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (11)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-28 `da3c084` fix(triagem): a migration do saldo passa a aplicar sem superusuário (#1540)
 - 2026-12-27 `d29c5e7` fix(xbz): compra pela tela fica pausada até corrigir o código da cor (#1529)
 - 2026-12-27 `0f404df` fix(aprovacoes): desfazer em massa só quando dá para voltar, exclusão avisa uma vez (#1517)
 - 2026-12-27 `e041623` fix(scim): aplica filter, startIndex e count na listagem de usuários (#1513)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `4ee4942` fix(datas): data sem hora passa a contar no dia de Sao Paulo, nao em UTC (#1509)
 - 2026-12-27 `2016b6c` fix(aprovacoes): aviso em massa conta só o que mudou, sem sucesso duplicado (#1515)
 - 2026-12-27 `b1cc1af` fix(auth): usar a identidade da sessão no cadastro de passkey (#1518)
-- 2026-12-27 `d69af1c` fix(scim): aplica o escopo da empresa do token nas operações de usuário (#1506)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

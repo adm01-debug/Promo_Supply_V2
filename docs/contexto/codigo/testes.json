@@ -4136,7 +4136,7 @@
   {
    "arquivo": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
    "tipo": "unit",
-   "linhas": 49,
+   "linhas": 50,
    "testa": [
     "src/pages/catalogo-xbz/CatalogoXbz.tsx"
    ],
