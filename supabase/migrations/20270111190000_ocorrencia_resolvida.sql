@@ -98,11 +98,34 @@ returns numeric language sql stable security definer set search_path = '' as $$
 $$;
 revoke all on function public.aceitas_aprovadas(public.pedido_ocorrencias) from public, anon, authenticated;
 
--- Pecas reprovadas que Compras aceitou e o Estoque ainda nao aprovou.
+-- Houve aprovacao, mas nao da para dizer se foi das pecas desta ocorrencia: outra do mesmo lote (ou
+-- sem o lote informado) tambem esperava. Aprovadas todas as aceitas, a duvida acaba.
+create or replace function public.aceite_sem_certeza(p_oc public.pedido_ocorrencias)
+returns boolean language sql stable security definer set search_path = '' as $$
+  select coalesce(e.novas > 0 and o.outras > 0 and (o.sem_conta or e.novas < e.pecas + o.pecas), false)
+    from (select p_oc.espera_aprovacao ->> 'lote' lote, (p_oc.espera_aprovacao ->> 'pecas')::numeric pecas,
+                 public.aprovadas_em_repescagem(p_oc.pedido_id, p_oc.espera_aprovacao ->> 'lote') - (p_oc.espera_aprovacao ->> 'aprovadas_antes')::numeric novas) e
+    cross join lateral (
+      select count(*) outras, coalesce(sum((x.espera_aprovacao ->> 'pecas')::numeric), 0) pecas, coalesce(bool_or(x.espera_aprovacao is null), false) sem_conta
+        from public.pedido_ocorrencias x
+       where x.pedido_id = p_oc.pedido_id and x.id <> p_oc.id
+         and (e.lote is null or coalesce(nullif(x.detalhes ->> 'estoki_lote_id', ''), e.lote) = e.lote)
+         -- Aceita antes da aprovacao, ou a espera de reposicao de peca reprovada (a que so faltou nao passa por nova triagem).
+         and case when x.espera_aprovacao is not null
+                  then public.aprovadas_em_repescagem(x.pedido_id, x.espera_aprovacao ->> 'lote') > (x.espera_aprovacao ->> 'aprovadas_antes')::numeric
+                  else coalesce(x.desfecho, 'reposicao') = 'reposicao' and (x.detalhes ? 'quantidade_recusada' or not x.detalhes ? 'quantidade_em_falta') end) o;
+$$;
+revoke all on function public.aceite_sem_certeza(public.pedido_ocorrencias) from public, anon, authenticated;
+
+-- Pecas reprovadas que Compras aceitou e o Estoque ainda nao aprovou, lote a lote.
 create or replace function public.aceitas_sem_aprovacao(p_pedido_id uuid)
 returns numeric language sql stable security definer set search_path = '' as $$
-  select trim_scale(coalesce(sum((o.espera_aprovacao ->> 'pecas')::numeric - public.aceitas_aprovadas(o)), 0)) from public.pedido_ocorrencias o
-   where o.pedido_id = p_pedido_id and o.resolvida_em is not null and o.espera_aprovacao is not null;
+  select trim_scale(coalesce(sum(greatest(l.pecas - l.novas, 0)), 0)) from (
+    select sum((o.espera_aprovacao ->> 'pecas')::numeric) pecas,
+           greatest(max(public.aprovadas_em_repescagem(p_pedido_id, o.espera_aprovacao ->> 'lote') - (o.espera_aprovacao ->> 'aprovadas_antes')::numeric), 0) novas
+      from public.pedido_ocorrencias o
+     where o.pedido_id = p_pedido_id and o.resolvida_em is not null and o.espera_aprovacao is not null
+     group by o.espera_aprovacao ->> 'lote') l;
 $$;
 revoke all on function public.aceitas_sem_aprovacao(uuid) from public, anon, authenticated;
 
@@ -567,15 +590,14 @@ begin
 
   -- Peca aceita que o Estoque nao aprovou nao e paga: o desconto fica so na proporcao das aprovadas,
   -- e o Finance e avisado do valor novo.
-  for v_oc in select o.*, public.aceitas_aprovadas(o) aprovadas from public.pedido_ocorrencias o
+  for v_oc in select o.*, public.aceitas_aprovadas(o) aprovadas, public.aceite_sem_certeza(o) sem_certeza from public.pedido_ocorrencias o
                where o.pedido_id = p_pedido_id and o.valor_abatimento > 0 and o.espera_aprovacao is not null and o.desfecho in ('abatimento', 'conserto_cobrado')
-                 and public.aceitas_aprovadas(o) < (o.espera_aprovacao ->> 'pecas')::numeric loop
-    -- Sem o lote e com outra ocorrencia na ordem, nao da para saber de quem foi a aprovacao: mantem e avisa.
-    if v_oc.espera_aprovacao ->> 'lote' is null
-       and exists (select 1 from public.pedido_ocorrencias x where x.pedido_id = p_pedido_id and x.id <> v_oc.id) then
+                 and (public.aceitas_aprovadas(o) < (o.espera_aprovacao ->> 'pecas')::numeric or public.aceite_sem_certeza(o)) loop
+    -- Nao da para saber de quem foi a aprovacao: mantem o desconto e avisa.
+    if v_oc.sem_certeza then
       insert into public.system_alerts (tenant_id, alert_type, severity, title, description, message, source, metadata)
       values (v_ped.tenant_id, 'compra_encerrada_confira_desconto', 'HIGH', 'Confira o desconto da OC ' || v_ped.numero,
-              'A ordem foi encerrada, e o Estoque não informou de qual lote eram as peças da ocorrência ' || v_oc.ocorrencia_id
+              'A ordem foi encerrada com parte das peças aprovada, e não dá para saber se eram as da ocorrência ' || v_oc.ocorrencia_id
                 || '. O desconto de R$ ' || replace(to_char(v_oc.valor_abatimento, 'FM999999990.00'), '.', ',')
                 || ' foi mantido. Se essas peças não foram aprovadas, tire o desconto na ocorrência.',
               'compra encerrada', 'supply', jsonb_build_object('pedido_id', p_pedido_id, 'ocorrencia_id', v_oc.ocorrencia_id));
