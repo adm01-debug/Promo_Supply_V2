@@ -419,6 +419,7 @@ drop function if exists public.ocorrencia_resolucao_atual(public.pedido_ocorrenc
 drop function if exists public.compra_recalcular(uuid);
 drop function if exists public.pecas_devolvidas(uuid);
 drop function if exists public.aceitas_sem_aprovacao(uuid);
-drop function if exists public.aprovadas_em_repescagem(uuid);
+drop function if exists public.aceitas_aprovadas(public.pedido_ocorrencias);
+drop function if exists public.aprovadas_em_repescagem(uuid, text);
 drop function if exists public.reprovadas_pendentes(uuid);
 drop function if exists public.linhas_da_compra(uuid);
