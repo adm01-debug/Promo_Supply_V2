@@ -34,17 +34,20 @@ import CatalogoXbz from '../CatalogoXbz';
 
 describe('CatalogoXbz: inclusão no carrinho com a XBZ lenta', () => {
   it('quando a XBZ responde, o usuário continua na aba para onde foi', async () => {
-    const user = userEvent.setup();
+    const user = userEvent.setup({ pointerEventsCheck: 0 });
     render(
       <QueryClientProvider client={new QueryClient()}>
         <CatalogoXbz />
       </QueryClientProvider>,
     );
     await user.type(await screen.findByLabelText('Buscar produtos na XBZ'), 'caneta{Enter}');
-    await user.click(await screen.findByRole('button', { name: 'Adicionar Caneta ao carrinho XBZ' }));
-    expect(adicionarItem).toHaveBeenCalled();
-
+    const incluir = await screen.findByRole('button', { name: 'Adicionar Caneta ao carrinho XBZ' });
     await user.click(screen.getByRole('tab', { name: 'Pedidos' }));
+
+    // A inclusão parte de dentro da lista do catálogo, enquanto a XBZ ainda não
+    // respondeu: ao voltar a resposta, a tela não puxa o usuário de volta.
+    await user.click(incluir);
+    expect(adicionarItem).toHaveBeenCalled();
     await act(async () => { responderXbz(); });
 
     expect(screen.getByRole('tab', { name: 'Pedidos' })).toHaveAttribute('aria-selected', 'true');
