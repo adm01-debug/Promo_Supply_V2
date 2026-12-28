@@ -21,6 +21,7 @@ vi.mock('@/hooks/useCatalogoPim', () => ({
     supplier_external_id: '23059', supplier_reference: '09182-CRE', name: 'Caneta', min_quantity: 50,
   }]),
 }));
+vi.mock('../pausaCompraXbz', () => ({ COMPRA_XBZ_PAUSADA: null }));
 vi.mock('../XbzPedidosTab', () => ({ XbzPedidosTab: () => <p>aba de pedidos</p> }));
 vi.mock('../XbzNetworkPanel', () => ({ XbzNetworkPanel: () => null }));
 vi.mock('../XbzCredenciaisDialog', () => ({ XbzCredenciaisDialog: () => null }));
