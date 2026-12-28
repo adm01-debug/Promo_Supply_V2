@@ -36,7 +36,7 @@ import {
   type ResultadoOcorrencia,
 } from './ocorrenciaAberta.ts';
 import { criarHandlerTarefaDeCompras, type BancoDeCompras } from './tarefaDeCompras.ts';
-import { gerarTarefaDeCompras } from '../_shared/tarefasDeCompras.ts';
+import { anotarFalha, gerarTarefaDeCompras, guardarTratado } from '../_shared/tarefasDeCompras.ts';
 
 const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false },
@@ -156,16 +156,8 @@ const bancoOcorrencia: BancoOcorrencia = {
 
 const bancoCompras: BancoDeCompras = {
   gerar: (e) => gerarTarefaDeCompras(supabase, e),
-  async guardar(e, motivo) {
-    const { error } = await supabase.from('evento_inbox').upsert(
-      {
-        evento_id: e.evento_id, tipo: e.tipo, origem: e.origem, ocorrido_em: e.ocorrido_em, ids: e.ids, dados: e.dados,
-        processado_em: new Date().toISOString(), motivo,
-      },
-      { onConflict: 'evento_id', ignoreDuplicates: true },
-    );
-    if (error) throw new Error(error.message);
-  },
+  guardar: (e, motivo) => guardarTratado(supabase, e, motivo),
+  anotarFalha: (e, erro) => anotarFalha(supabase, e, erro),
 };
 
 Deno.serve(criarRoteadorDeEventos({
