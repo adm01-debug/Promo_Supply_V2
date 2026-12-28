@@ -2353,11 +2353,11 @@
     },
     {
       "arquivo": "20270111180000_compra_encerrada_e_quantidade.sql",
-      "sha256": "6f77dfba1bf427d7f860ccd6835ebc4db8cdbc2a7c560ca7df4cffdb82c2e6cc"
+      "sha256": "5fc52d8315be05944c1012910a820b9983628f4cc4589326b70481fe60811332"
     },
     {
       "arquivo": "20270111190000_ocorrencia_resolvida.sql",
-      "sha256": "10394c24ba227b11547881693e924f9c0b010435f3a19b7e92f38c086db0305c"
+      "sha256": "da309fee50975c7fd79ab97fada1334c81b384317d6df04e129c8d24b989fbe0"
     }
   ]
 }

@@ -117,8 +117,20 @@ begin
   -- Duas linhas: mesmo preco, calcula; precos diferentes com falta, nao da para calcular.
   v := pg_temp.ordem(50, true, '[[40, 10], [60, 10]]'); perform pg_temp.triar(v, 'T1', 90, 100, 10);
   perform pg_temp.igual('duas linhas, mesmo preco', (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.saldo(v), '900.00 aprovado 400.00');
+  -- A 20270111190000 troca a recusa pelo desconto na linha mais cara; este arquivo roda antes e depois dela.
   v := pg_temp.ordem(50, true, '[[50, 5], [50, 15]]'); perform pg_temp.triar(v, 'T1', 90, 100, 10);
-  perform pg_temp.igual('precos diferentes com falta', pg_temp.encerrar(v) #>> '{}', 'compra_com_precos_diferentes');
+  if to_regprocedure('public.dados_da_compra(uuid)') is null then
+    perform pg_temp.igual('precos diferentes com falta', pg_temp.encerrar(v) #>> '{}', 'compra_com_precos_diferentes');
+  else
+    -- 1000 - 10 pecas que faltaram x 15 (a linha mais cara) = 850; nunca paga acima do aprovado.
+    perform pg_temp.igual('precos diferentes com falta: desconta pela mais cara', pg_temp.encerrar(v) ->> 'valor_devido', '850.00');
+    perform pg_temp.igual('precos diferentes com falta: peca a peca',
+      (select string_agg((i ->> 'quantidade_aceita')::numeric::int::text, ',' order by (i ->> 'preco_unitario')::numeric desc)
+         from jsonb_array_elements(pg_temp.aviso(v) -> 'itens') i), '40,50');
+    perform pg_temp.igual('precos diferentes com falta: avisa o Compras',
+      (select count(*)::text from public.system_alerts a where a.alert_type = 'compra_encerrada_precos_diferentes'
+         and a.metadata ->> 'pedido_id' = v::text), '1');
+  end if;
   v := pg_temp.ordem(50, true, '[[50, 5], [50, 15]]'); perform pg_temp.triar(v, 'T1', 100, 100, 0);
   perform pg_temp.igual('precos diferentes, completa', (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.saldo(v), '1000.00 aprovado 500.00');
   perform pg_temp.igual('itens no aviso', (select sum((i ->> 'quantidade_aceita')::numeric)::int::text from jsonb_array_elements(pg_temp.aviso(v) -> 'itens') i), '100');

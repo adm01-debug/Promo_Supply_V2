@@ -28,7 +28,8 @@ alter table public.pedidos
   add column if not exists quantidade_base numeric,
   add column if not exists devolvidas_descontadas numeric,
   add column if not exists valor_encerramento numeric,
-  add column if not exists encerramento_triagens jsonb;
+  add column if not exists encerramento_triagens jsonb,
+  add column if not exists compra_retrato jsonb;
 create index if not exists evento_inbox_ocorrencia_por_pedido on public.evento_inbox (lower(ids ->> 'supply_pedido_compra_id')) where tipo = 'ocorrencia.aberta';
 comment on column public.pedidos.valor_encerramento is 'Devido pelas pecas no encerramento, antes dos descontos das ocorrencias; valor_devido e o liquido.';
 comment on column public.pedidos.quantidade_base is 'Pecas aprovadas pelo Estoque no encerramento, antes de tirar as devolvidas.';
@@ -231,6 +232,23 @@ grant execute on function public.saldo_retido_por(uuid) to service_role;
 
 -- Linhas da compra com o preco que de fato se paga: desconto dado no total da ordem se reparte
 -- pelas pecas, para preco vezes quantidade nunca passar do total (o Finance recusa).
+-- Retrato da compra como ela foi pedida ao Financeiro: o total e as linhas (quantidade e preco).
+-- Congelado em `compra_retrato` no encerramento; sem retrato, sai do pedido e dos itens atuais.
+create or replace function public.dados_da_compra(p_pedido_id uuid)
+returns jsonb language sql stable security definer set search_path = '' as $$
+  with p as (select x.id, x.valor_total, x.compra_retrato from public.pedidos x where x.id = p_pedido_id),
+  itens as (select i.quantidade, i.valor_unitario preco from public.pedido_itens i where i.pedido_id = p_pedido_id
+             order by i.created_at, i.id)
+  select coalesce(p.compra_retrato,
+           jsonb_build_object('valor_total', p.valor_total,
+                              'linhas', coalesce((select jsonb_agg(jsonb_build_object('quantidade', it.quantidade,
+                                                                                     'preco', it.preco))
+                                                    from itens it), '[]'::jsonb)))
+    from p
+   where p.compra_retrato is not null or p.valor_total is not null or exists (select 1 from itens);
+$$;
+revoke all on function public.dados_da_compra(uuid) from public, anon, authenticated;
+
 create or replace function public.linhas_da_compra(p_pedido_id uuid)
 returns jsonb language sql stable security definer set search_path = '' as $$
   with compra as (select public.dados_da_compra(p_pedido_id) d),

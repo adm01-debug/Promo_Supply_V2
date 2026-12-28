@@ -78,7 +78,7 @@ $$;
 -- `pagamentos` recusam o usuario.
 create or replace function public.compra_fechar(p_pedido_id uuid, p_motivo text, p_motivo_do_aviso text)
 returns jsonb language plpgsql security definer
-set search_path = '' set "request.jwt.claim.role" = 'service_role' as $$
+set search_path = '' as $$
 declare
   v_ped record;
   v_parc record;
@@ -89,7 +89,9 @@ declare
   v_devido numeric;
   v_resta numeric;
   v_nova numeric;
+  v_papel text := coalesce(current_setting('request.jwt.claim.role', true), '');
 begin
+  perform set_config('request.jwt.claim.role', 'service_role', true);
   select p.id, p.numero, p.tenant_id, p.valor_total, p.encerrada_em, p.cotacao_id, s.champions_item_id,
          public.quantidade_da_compra(p.id) total
     into v_ped
@@ -167,6 +169,7 @@ begin
       'quantidade_total', v_ped.total, 'quantidade_final', v_final, 'motivo', p_motivo_do_aviso,
       'compra_numero', nullif(btrim(v_ped.numero), ''), 'preco_unitario', v_preco, 'itens', v_itens)));
 
+  perform set_config('request.jwt.claim.role', v_papel, true);
   return jsonb_build_object('pedido_id', p_pedido_id, 'quantidade_total', v_ped.total, 'quantidade_final', v_final,
                             'valor_devido', v_devido, 'valor_a_recuperar', greatest(-v_resta, 0));
 end;
