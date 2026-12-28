@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { useAuth } from '@/features/auth';
+import { formatDateBR, parseLocalDate } from '@/lib/dateUtils';
 import { fetchAllRows, resultadoFoiLimitado } from '@/lib/paginatedFetch';
 import {
   deriveKpiSnapshot,
@@ -93,7 +94,9 @@ const startOfMonth = () => {
   const d = new Date();
   d.setDate(1);
   d.setHours(0, 0, 0, 0);
-  return d.toISOString();
+  // `toISOString()` devolve o dia em UTC: em Sao Paulo o dia 1o virava o ultimo
+  // dia do mes anterior e o pedido emitido no dia 1o nao contava no mes.
+  return formatDateBR(d, 'yyyy-MM-dd', '');
 };
 
 export interface ExecutiveDashboardOptions {
@@ -257,13 +260,16 @@ export function useExecutiveDashboardData(options?: ExecutiveDashboardOptions) {
     const savings = totalEstimado > totalAprovado ? totalEstimado - totalAprovado : 0;
     const savingsPercent = totalEstimado > 0 ? (savings / totalEstimado) * 100 : 0;
 
-    const ordersThisMonth = ped.filter(p => p.data_emissao >= monthStart.split('T')[0]).length;
+    const ordersThisMonth = ped.filter(p => p.data_emissao >= monthStart).length;
 
     // Avg cycle time (days from creation to delivery)
     const delivered = ped.filter(p => p.data_entrega && p.created_at);
     const avgCycleTime = delivered.length > 0
       ? delivered.reduce((sum, p) => {
-          const diff = (new Date(p.data_entrega!).getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);
+          // `data_entrega` e DATE e `created_at` e timestamptz: sem o dia local a
+          // entrega no mesmo dia da criacao media quase um dia.
+          const entrega = parseLocalDate(p.data_entrega);
+          const diff = entrega === null ? 0 : (entrega.getTime() - new Date(p.created_at).getTime()) / (1000 * 60 * 60 * 24);
           return sum + diff;
         }, 0) / delivered.length
       : 0;
@@ -273,14 +279,17 @@ export function useExecutiveDashboardData(options?: ExecutiveDashboardOptions) {
     const pendingWf = wf.filter(w => w.status === 'pending');
     const urgentWf = pendingWf.filter(w => w.prazo_limite && w.prazo_limite < now);
 
-    const nowDate = new Date().toISOString().split('T')[0];
+    // `data_previsao` e coluna DATE: comparar com o dia de `toISOString()` (UTC)
+    // fazia o pedido com previsao para hoje entrar como atrasado de madrugada.
+    const nowDate = formatDateBR(new Date(), 'yyyy-MM-dd', '');
     const overdue = ped.filter(p => 
       p.data_previsao && p.data_previsao < nowDate && 
       !['entregue', 'cancelado'].includes(p.status)
     );
     const criticalOverdue = overdue.filter(p => {
       if (!p.data_previsao) return false;
-      const diff = (new Date().getTime() - new Date(p.data_previsao).getTime()) / (1000 * 60 * 60 * 24);
+      const previsao = parseLocalDate(p.data_previsao);
+      const diff = previsao === null ? 0 : (new Date().getTime() - previsao.getTime()) / (1000 * 60 * 60 * 24);
       return diff > 7;
     });
 
@@ -372,8 +381,8 @@ export function useExecutiveDashboardData(options?: ExecutiveDashboardOptions) {
     });
     const offContractByCategory = [...offContractByCategoryMap.entries()].map(([name, value]) => ({ name, value }));
 
-    const today = new Date().toISOString().split('T')[0];
-    const in30Days = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+    const today = formatDateBR(new Date(), 'yyyy-MM-dd', '');
+    const in30Days = formatDateBR(new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), 'yyyy-MM-dd', '');
 
     return {
       totalSpend,
@@ -569,7 +578,9 @@ export function useExecutiveDashboardData(options?: ExecutiveDashboardOptions) {
     const ped = pedidos || [];
     const fornMap = new Map((fornecedores || []).map(f => [f.id, f.razao_social]));
     const catMap = new Map((categorias || []).map(c => [c.id, c.nome]));
-    const nowDate = new Date().toISOString().split('T')[0];
+    // `data_previsao` e coluna DATE: comparar com o dia de `toISOString()` (UTC)
+    // fazia o pedido com previsao para hoje entrar como atrasado de madrugada.
+    const nowDate = formatDateBR(new Date(), 'yyyy-MM-dd', '');
     const items: PendingItem[] = [];
 
     wf.filter(w => w.status === 'pending').forEach(w => {
@@ -587,7 +598,8 @@ export function useExecutiveDashboardData(options?: ExecutiveDashboardOptions) {
     });
 
     ped.filter(p => p.data_previsao && p.data_previsao < nowDate && !['entregue', 'cancelado'].includes(p.status)).forEach(p => {
-      const diff = (new Date().getTime() - new Date(p.data_previsao as string).getTime()) / (1000 * 60 * 60 * 24);
+      const previsao = parseLocalDate(p.data_previsao);
+      const diff = previsao === null ? 0 : (new Date().getTime() - previsao.getTime()) / (1000 * 60 * 60 * 24);
       items.push({
         id: p.numero || p.id.slice(0, 8),
         type: 'Pedido Atrasado',
