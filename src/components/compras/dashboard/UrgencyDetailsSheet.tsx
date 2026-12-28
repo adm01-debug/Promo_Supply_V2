@@ -105,7 +105,11 @@ export const UrgencyDetailsSheet = ({
         .single();
         
       if (error) throw error;
-      return data;
+      if (!data.solicitante_id) return data;
+      // Sem FK para `profiles`: o nome vem numa segunda consulta, por `user_id`.
+      const { data: solicitante } = await supabase
+        .from('profiles').select('full_name').eq('user_id', data.solicitante_id).maybeSingle();
+      return { ...data, solicitante };
     },
     enabled: !!itemId && isOpen
   });
