@@ -22,6 +22,8 @@ const CatalogoXbz = () => {
   const [dashboard, setDashboard] = useState<XbzDashboard | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('catalogo');
+  // Muda a cada inclusão concluída, para o carrinho já aberto reler a lista.
+  const [versaoCarrinho, setVersaoCarrinho] = useState(0);
 
   const loadStatus = useCallback(async () => {
     const data = await getCredentialStatus();
@@ -120,11 +122,15 @@ const CatalogoXbz = () => {
             </TabsList>
 
             <TabsContent value="catalogo">
-              <XbzCatalogoTab canAddToCart={canWrite} showPrices={showPrices} />
+              <XbzCatalogoTab
+                canAddToCart={canWrite}
+                showPrices={showPrices}
+                onCartChanged={() => setVersaoCarrinho((v) => v + 1)}
+              />
             </TabsContent>
 
             <TabsContent value="carrinho">
-              <XbzCarrinhoTab canGenerateOrders={canGenerateOrders} canWrite={canWrite} />
+              <XbzCarrinhoTab canGenerateOrders={canGenerateOrders} canWrite={canWrite} versao={versaoCarrinho} />
             </TabsContent>
 
             <TabsContent value="pedidos">
