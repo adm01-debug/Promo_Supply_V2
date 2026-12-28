@@ -530,12 +530,16 @@ Deno.test("eventoDeCompras: pedido do Champions pede cotacao; O.S. do Design lib
   assertEquals(eventoDeCompras(champions), {
     tipo: "pedido.criado",
     origem: "champions",
-    dados: { champions_pedido_id: pedido, champions_item_id: item, numero: "PED-1", item: { descricao: "Caneca", quantidade: 10 } },
+    dados: { champions_pedido_id: pedido, champions_item_id: item, numero: "PED-1", item: { descricao: "Caneca - conferir se tem gravação", quantidade: 10 } },
   });
+  for (const grupo_producao of ["pronta_entrega_liso", "fabricado_liso", "gravacao_externa"]) {
+    const e = eventoDeCompras({ ...champions, grupo_producao });
+    assertEquals(typeof e === "string" ? e : e.dados.item, { descricao: "Caneca", quantidade: 10 }, grupo_producao);
+  }
   assertEquals(eventoDeCompras({ ...champions, champions_item_id: undefined }), "sem_ids");
   assertEquals(eventoDeCompras({ ...champions, grupo_producao: "fabricado_personalizado" }), "aguarda_os");
   const semNome = eventoDeCompras({ ...champions, produto: undefined });
-  assertEquals(typeof semNome === "string" ? semNome : semNome.dados.item, { descricao: "item do pedido PED-1", quantidade: 10 });
+  assertEquals(typeof semNome === "string" ? semNome : semNome.dados.item, { descricao: "item do pedido PED-1 - conferir se tem gravação", quantidade: 10 });
   assertEquals(eventoDeCompras({ source: "promo_design", os_id: "OS1", os_number: "1234" }), {
     tipo: "os.fechada",
     origem: "design",

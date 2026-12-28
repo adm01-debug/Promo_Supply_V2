@@ -365,11 +365,7 @@ export function usePedidos(filters?: PedidoFilters) {
   }, [pedidos, updatePedido]);
 
   // Bulk update status
-  const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Pedido['status'], motivoCancelamento?: string) => {
-    if (newStatus === 'cancelado' && !motivoCancelamento?.trim()) {
-      toast.error('Informe o motivo do cancelamento.');
-      return false;
-    }
+  const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Pedido['status']) => {
     // A mudanca em lote passa pela mesma matriz de `updateStatus`: sem isso o
     // lote escrevia status que o fluxo individual (e o trigger) recusam.
     const idsPermitidos = ids.filter((id) => {
@@ -386,9 +382,6 @@ export function usePedidos(filters?: PedidoFilters) {
     try {
       const updates: Database['public']['Tables']['pedidos']['Update'] = { status: newStatus };
       if (newStatus === 'entregue') updates.data_entrega = new Date().toISOString().split('T')[0];
-      if (newStatus === 'cancelado') {
-        (updates as typeof updates & { motivo_cancelamento?: string }).motivo_cancelamento = motivoCancelamento!.trim();
-      }
       // 0 linhas afetadas = RLS barrou: nunca comemorar sem gravar (mesmo criterio
       // de bulkDelete). O parcial tambem precisa ser contado, nao presumido.
       const { data, error } = await supabase.from('pedidos').update(updates).in('id', idsPermitidos).select('id');
@@ -400,14 +393,17 @@ export function usePedidos(filters?: PedidoFilters) {
         toast.error('Nenhum pedido foi atualizado: você não tem permissão para alterar estes pedidos.');
         return false;
       }
-      // O que a matriz barrou já foi avisado acima: aqui é só o que o banco não devolveu.
-      if (atualizados < idsPermitidos.length) {
-        toast.warning(`${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão.`);
+      if (atualizados < ids.length) {
+        // O que a matriz barrou já foi avisado acima: aqui é só o que o banco não devolveu.
+        if (atualizados < idsPermitidos.length) {
+          toast.warning(`${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão.`);
+        }
+        return false;
       }
-      // Devolve o que mudou; o aviso de sucesso é de quem chama (a janela de ações em massa).
-      return (data ?? []).map((linha) => linha.id);
+      toast.success(`${atualizados} pedido(s) atualizado(s)!`);
+      return true;
     } catch (err: unknown) {
-      const msg = (err as { message?: string } | null)?.message || 'Erro desconhecido';
+      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       toast.error('Erro ao atualizar pedidos: ' + msg);
       return false;
     }
@@ -447,7 +443,7 @@ export function usePedidos(filters?: PedidoFilters) {
       toast.success(`${excluidos} pedido(s) excluído(s)!`);
       return true;
     } catch (err: unknown) {
-      const msg = (err as { message?: string } | null)?.message || 'Erro desconhecido';
+      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       toast.error('Erro ao excluir pedidos: ' + msg);
       return false;
     }

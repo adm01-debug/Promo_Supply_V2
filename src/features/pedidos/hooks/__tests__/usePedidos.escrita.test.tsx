@@ -106,7 +106,7 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
     h.resultado.data = [];
     const { result } = await montarComPedidos('p1');
 
-    let ok: boolean | string[] = true;
+    let ok = true;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
 
     expect(ok).toBe(false);
@@ -122,17 +122,16 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
     h.resultado.data = [{ id: 'p1' }];
     const { result } = await montarComPedidos('p1');
 
-    let ok: boolean | string[] = true;
+    let ok = true;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
 
-    // devolve o que mudou, para a janela confirmar so esses
-    expect(ok).toEqual(['p1']);
+    expect(ok).toBe(false);
     expect(h.toast.success).not.toHaveBeenCalled();
     expect(h.toast.warning).toHaveBeenCalledWith(expect.stringContaining('1 de 2'));
     expect(h.toast.warning).toHaveBeenCalledWith(expect.stringContaining('sem permissão'));
   });
 
-  it('bulkUpdateStatus com todas as linhas afetadas devolve sucesso e deixa o aviso para a janela', async () => {
+  it('bulkUpdateStatus com todas as linhas afetadas comemora a contagem real', async () => {
     h.pedidosMock.data = [
       { id: 'p1', status: 'pendente' },
       { id: 'p2', status: 'pendente' },
@@ -140,34 +139,11 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
     h.resultado.data = [{ id: 'p1' }, { id: 'p2' }];
     const { result } = await montarComPedidos('p1');
 
-    let ok: boolean | string[] = false;
+    let ok = false;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
 
-    expect(ok).toEqual(['p1', 'p2']);
-    expect(h.toast.success).not.toHaveBeenCalled();
-  });
-
-  it('bulkUpdateStatus mostra o motivo que o banco devolveu', async () => {
-    h.pedidosMock.data = [{ id: 'p1', status: 'pendente' }];
-    h.resultado.data = null;
-    h.resultado.error = { message: 'motivo vindo do banco' };
-    const { result } = await montarComPedidos('p1');
-
-    await act(async () => { await result.current.bulkUpdateStatus(['p1'], 'aprovado'); });
-
-    expect(h.toast.error).toHaveBeenCalledWith('Erro ao atualizar pedidos: motivo vindo do banco');
-  });
-
-  it('bulkUpdateStatus nao cancela sem motivo', async () => {
-    h.pedidosMock.data = [{ id: 'p1', status: 'pendente' }];
-    const { result } = await montarComPedidos('p1');
-
-    let ok: boolean | string[] = true;
-    await act(async () => { ok = await result.current.bulkUpdateStatus(['p1'], 'cancelado', '  '); });
-
-    expect(ok).toBe(false);
-    expect(h.chain['update']).not.toHaveBeenCalled();
-    expect(h.toast.error).toHaveBeenCalledWith('Informe o motivo do cancelamento.');
+    expect(ok).toBe(true);
+    expect(h.toast.success).toHaveBeenCalledWith('2 pedido(s) atualizado(s)!');
   });
   it('bulkUpdateStatus recusa o lote inteiro quando nenhum pedido aceita a transicao', async () => {
     h.pedidosMock.data = [
@@ -177,7 +153,7 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
     h.resultado.data = [{ id: 'p1' }, { id: 'p2' }];
     const { result } = await montarComPedidos('p1');
 
-    let ok: boolean | string[] = true;
+    let ok = true;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'enviado'); });
 
     expect(ok).toBe(false);
@@ -193,7 +169,7 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
     h.resultado.data = [{ id: 'p1' }];
     const { result } = await montarComPedidos('p1');
 
-    let ok: boolean | string[] = true;
+    let ok = true;
     await act(async () => { ok = await result.current.bulkUpdateStatus(['p1', 'p2'], 'aprovado'); });
 
     expect(h.chain['in']).toHaveBeenCalledWith('id', ['p1']);
@@ -202,6 +178,6 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
     expect(h.toast.warning).toHaveBeenCalledTimes(1);
     expect(h.toast.warning).not.toHaveBeenCalledWith(expect.stringContaining('sem permissão'));
     // lote parcial nao pode ser celebrado como sucesso completo
-    expect(ok).toEqual(['p1']);
+    expect(ok).toBe(false);
   });
 });

@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/features/auth';
 import { logger } from '@/lib/logger';
+import { motivoOrcamento } from '@/lib/motivoOrcamento';
 import { toast } from '@/lib/feedbackToast';
 import { auditHelpers } from '@/services/auditService';
 import { useRealtimeSubscription } from '@/hooks/useRealtimeSubscription';
@@ -253,7 +254,9 @@ export function useCotacoes(filters?: CotacaoFilters) {
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       logger.error('Erro fatal ao selecionar cotação', { error: msg, cotacaoId: id });
-      toast.error('Erro ao selecionar: ' + msg);
+      // A selecao aprova a solicitacao: sem saldo o banco desfaz tudo.
+      const semSaldo = motivoOrcamento(err);
+      toast.error(semSaldo ? `Fornecedor não selecionado: ${semSaldo}` : 'Erro ao selecionar: ' + msg);
       return false;
     }
   }, [cotacoes, invalidate]);
