@@ -3,13 +3,13 @@
 // `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC.
 // `ocorrencia.aberta` do Estoki e retém o saldo enquanto a divergência estiver aberta (RN-34);
 // `pedido.formalizado` v2 (e `pedido.criado`, de reserva) do Champions e `os.fechada` do Promo Design
-// viram tarefa em Compras. Deploy
+// viram tarefa em Compras; `cotacao.solicitada` e `cotacao.cancelada` do Gifts, pedido de custo. Deploy
 // com verify_jwt = false (supabase/config.toml): quem chama é o despachante de cada sistema, sem
 // JWT do Supply; a autenticação é a assinatura HMAC-SHA256 do kit promo-tarefas
 // (`x-webhook-signature` + `x-timestamp`, janela de 5 min). Cada emissor tem o seu segredo:
 // PROMO_EVENTOS_SUPPLY (Finance, `pagamento.efetuado`, e Promo Champions, `pedido.prazo_iniciado`)
-// PROMO_EVENTOS_SUPPLY_ESTOKI (Estoki, `triagem.ok`) e PROMO_EVENTOS_SUPPLY_DESIGN (Promo Design,
-// `os.fechada`); varios separados por virgula = rotacao. Segredo ausente = aquele tipo recusa
+// PROMO_EVENTOS_SUPPLY_ESTOKI (Estoki, `triagem.ok`), PROMO_EVENTOS_SUPPLY_DESIGN (Promo Design,
+// `os.fechada`) e PROMO_EVENTOS_SUPPLY_GIFTS (Gifts, `cotacao.*`); varios separados por virgula = rotacao. Segredo ausente = aquele tipo recusa
 // tudo (500). Compartilhar um segredo so deixava o Finance assinar triagem e vice-versa.
 // `kit.rota.teste` (teste de rota do kit) entra com o segredo de qualquer emissor e so fica registrado.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
@@ -36,7 +36,8 @@ import {
   type ResultadoOcorrencia,
 } from './ocorrenciaAberta.ts';
 import { criarHandlerTarefaDeCompras, type BancoDeCompras } from './tarefaDeCompras.ts';
-import { anotarFalha, gerarTarefaDeCompras, guardarTratado } from '../_shared/tarefasDeCompras.ts';
+import { criarHandlerCotacaoDoGifts, RECUSAS as RECUSAS_COTACAO, type BancoCotacao } from './cotacaoDoGifts.ts';
+import { anotarFalha, fecharErro, gerarTarefaDeCompras, guardarTratado } from '../_shared/tarefasDeCompras.ts';
 
 const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false },
@@ -110,7 +111,9 @@ const segredosFinance = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY'));
 const segredosEstoki = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_ESTOKI'));
 /** Segredo do Promo Design (`os.fechada`): sem ele cadastrado, o tipo recusa tudo. */
 const segredosDesign = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_DESIGN'));
-const todosOsSegredos = [...new Set([...segredosFinance, ...segredosEstoki, ...segredosDesign])];
+/** Segredo do Gifts (`cotacao.solicitada` e `cotacao.cancelada`): sem ele, os dois recusam tudo. */
+const segredosGifts = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_GIFTS'));
+const todosOsSegredos = [...new Set([...segredosFinance, ...segredosEstoki, ...segredosDesign, ...segredosGifts])];
 
 const bancoPrazo = {
   async registrar(e: {
@@ -160,6 +163,30 @@ const bancoCompras: BancoDeCompras = {
   anotarFalha: (e, erro) => anotarFalha(supabase, e, erro),
 };
 
+const bancoCotacao: BancoCotacao = {
+
+const bancoCotacao: BancoCotacao = {
+  async registrar(tipo, e) {
+    const fn = tipo === 'cotacao.solicitada' ? 'registrar_cotacao_solicitada' : 'registrar_cotacao_cancelada';
+    const { data, error } = await supabase.rpc(fn, {
+      p_evento_id: e.evento_id,
+      p_origem: e.origem,
+      p_ocorrido_em: e.ocorrido_em,
+      p_ids: e.ids,
+      p_dados: e.dados,
+    });
+    if (error) {
+      const codigo = RECUSAS_COTACAO.find((r) => error.message?.startsWith(r));
+      if (codigo) throw new RecusaDeNegocio(codigo, error.message);
+      throw new Error(error.message);
+    }
+    // Reenvio que deu certo depois de uma falha: sai da lista de erros.
+    await fecharErro(supabase, e.evento_id);
+    return data as Record<string, unknown>;
+  },
+  anotarFalha: (e, erro) => anotarFalha(supabase, e, erro),
+};
+
 Deno.serve(criarRoteadorDeEventos({
   // So vale para o caminho "tipo sem receptor" da resposta 422; cada handler usa o seu conjunto.
   segredos: todosOsSegredos,
@@ -185,6 +212,8 @@ Deno.serve(criarRoteadorDeEventos({
     'pedido.formalizado': criarHandlerTarefaDeCompras({ tipo: 'pedido.formalizado', segredos: segredosFinance, banco: bancoCompras }),
     'pedido.criado': criarHandlerTarefaDeCompras({ tipo: 'pedido.criado', segredos: segredosFinance, banco: bancoCompras }),
     'os.fechada': criarHandlerTarefaDeCompras({ tipo: 'os.fechada', segredos: segredosDesign, banco: bancoCompras }),
+    'cotacao.solicitada': criarHandlerCotacaoDoGifts({ tipo: 'cotacao.solicitada', segredos: segredosGifts, banco: bancoCotacao }),
+    'cotacao.cancelada': criarHandlerCotacaoDoGifts({ tipo: 'cotacao.cancelada', segredos: segredosGifts, banco: bancoCotacao }),
     // Teste de rota do kit (0.20.0): quem envia prova que o aviso assinado chega aqui. Não é fato
     // de negócio: `eventos_receber` grava na `evento_inbox` já processado e nada mais acontece.
     // Aceita o segredo de qualquer emissor, porque todo emissor testa a própria rota.
