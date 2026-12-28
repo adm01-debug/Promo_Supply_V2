@@ -40,8 +40,8 @@ const chamarRpc = (fn: string, args: Record<string, unknown>) =>
   }).rpc(fn, args);
 
 /** Por que o saldo do fabricado segue retido depois de encerrar (`saldo_retido_por` do banco). */
-/** Os tres componentes que mostram o motivo importam o mapa. */
 export const MOTIVO_DO_SALDO_RETIDO: Record<string, string> = {
+  ocorrencia_aberta: 'há ocorrência aberta com o fornecedor',
   peca_reprovada: 'há peça reprovada na triagem. Ele sai quando a reposição for aprovada',
   quantidade_menor: 'a quantidade aprovada não cobre a ordem',
   conferir_quantidade: 'a ordem tem mais de um item e falta conferir a quantidade de cada um',
