@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-28 22:06 UTC
+
+- **edge functions** alterado (16): `dependency-health`, `eventos-despachante`, `eventos-inbox`, `process-outbox`, `punchout-receive`, `receive-os-sync`, `run-audit`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `system-simulation`, `tarefas-api`, `tarefas-inbox`, `telemetry`, `webauthn-authenticate`
+- **functions** adicionado (4): `public.guard_pedido_triagem_do_estoki()`, `public.saldo_do_fabricado_atualizar(p_pedido_id uuid, p_aprovar boolean)`, `public.saldo_retido_por(p_pedido_id uuid)`, `public.triagem_somada(p_pedido_id uuid)`
+- **functions** alterado (4): `public.fechar_ocorrencia_fornecedor(p_ocorrencia_id uuid, p_resolucao text)`, `public.ocorrencias_abertas_do_pedido(p_pedido_id uuid)`, `public.pedido_ocorrencias_segura_parcela()`, `public.registrar_triagem_ok(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`
+- **indexes** adicionado (1): `public.evento_inbox_triagem_por_pedido`
+- **migrations** adicionado (1): `20270111170000_saldo_so_com_mercadoria_aprovada`
+- **triggers** adicionado (1): `public.pedidos.a1_guard_pedido_triagem_do_estoki`
+
 ## 2026-12-27 23:09 UTC
 
 - **edge functions** alterado (19): `alert-dispatcher`, `check-cotacao-followup`, `cotacao-followup-request`, `dependency-health`, `eventos-despachante`, `eventos-inbox`, `process-outbox`, `punchout-receive`, `receive-os-sync`, `run-audit`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `system-simulation`, `tarefas-api`, `tarefas-inbox`, `telemetry`, `webauthn-authenticate`

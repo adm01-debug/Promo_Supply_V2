@@ -10,6 +10,7 @@ DECLARE
   v_liberacao text;
   v_status text;
   v_parcelas integer := 0;
+  v_retido text;
   v_uid uuid := auth.uid();
 BEGIN
   IF v_uid IS NULL THEN
@@ -38,6 +39,10 @@ BEGIN
       USING ERRCODE = '42501';
   END IF;
 
+  -- Duas ocorrencias da mesma ordem encerradas juntas: a segunda espera a primeira, senao
+  -- cada uma veria a outra aberta e o saldo ficaria preso.
+  PERFORM 1 FROM public.pedidos p WHERE p.id = v_oc.pedido_id FOR UPDATE;
+
   IF v_oc.resolvida_em IS NOT NULL THEN
     RETURN jsonb_build_object(
       'repetido', true, 'ocorrencia_id', v_oc.id, 'pedido_id', v_oc.pedido_id, 'parcelas_liberadas', 0
@@ -59,22 +64,10 @@ BEGIN
     FROM public.pedidos p
    WHERE p.id = v_oc.pedido_id;
 
-  -- Sem outra ocorrencia aberta, com triagem total E com a OC aprovada (mesma regra da
-  -- 20261219120000_triagem_ok_recusa_sem_aprovar_oc), o saldo do fabricado volta a sair.
-  -- OC pendente/cancelada mantem o saldo retido.
-  IF v_abertas = 0
-     AND v_liberacao = 'total'
-     AND v_status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN
-    WITH liberadas AS (
-      UPDATE public.pagamentos
-         SET status = 'aprovado'
-       WHERE pedido_id = v_oc.pedido_id
-         AND gatilho = 'triagem_aprovada'
-         AND status IN ('pendente', 'atrasado')
-       RETURNING 1
-    )
-    SELECT count(*) INTO v_parcelas FROM liberadas;
-  END IF;
+  -- Sem outra ocorrencia aberta e com a mercadoria aprovada (mesma conta da triagem), o saldo
+  -- do fabricado volta a sair. Encerrar a ocorrencia nao aprova peca reprovada.
+  v_retido := public.saldo_retido_por(v_oc.pedido_id);
+  v_parcelas := public.saldo_do_fabricado_atualizar(v_oc.pedido_id, true);
 
   RETURN jsonb_build_object(
     'repetido', false,
@@ -83,7 +76,8 @@ BEGIN
     'ocorrencias_abertas', v_abertas,
     'liberacao', v_liberacao,
     'status_pedido', v_status,
-    'parcelas_liberadas', v_parcelas
+    'parcelas_liberadas', v_parcelas,
+    'saldo_retido_por', v_retido
   );
 END;
 $function$

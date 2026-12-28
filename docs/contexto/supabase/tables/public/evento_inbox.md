@@ -52,6 +52,7 @@
 | evento_inbox_motivo_idx | btree | motivo, tipo, recebido_em | não | sim | `(motivo IS NOT NULL)` | `CREATE INDEX evento_inbox_motivo_idx ON public.evento_inbox USING btree (motivo, tipo, recebido_em) WHERE (motivo IS NOT NULL)` |
 | evento_inbox_pkey | btree | evento_id | sim | sim |  | `CREATE UNIQUE INDEX evento_inbox_pkey ON public.evento_inbox USING btree (evento_id)` |
 | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  | `CREATE INDEX evento_inbox_tipo_idx ON public.evento_inbox USING btree (tipo, recebido_em)` |
+| evento_inbox_triagem_por_pedido | btree |  | não | sim | `(tipo = 'triagem.ok'::text)` | `CREATE INDEX evento_inbox_triagem_por_pedido ON public.evento_inbox USING btree (lower((ids ->> 'supply_pedido_compra_id'::text))) WHERE (tipo = 'triagem.ok'::text)` |
 
 
 ## Policies (RLS)

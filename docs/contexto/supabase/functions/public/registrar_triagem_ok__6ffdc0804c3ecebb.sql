@@ -24,6 +24,7 @@ DECLARE
   v_total_consistente boolean := false;
   v_motivo text;
   v_ocorrencias_abertas integer := 0;
+  v_aprovada_somada numeric := 0;
   c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial'];
 BEGIN
   IF p_origem IS DISTINCT FROM 'estoki' THEN
@@ -126,14 +127,13 @@ BEGIN
     v_conferencia := true;
   END IF;
 
-  -- Achado 1+2 (PR #1219, nao corrigido na #1231): liberacao='total' so e'
-  -- consistente numa OC de 1 item, sem reprovada e com recebida/aprovada
-  -- cobrindo o total da OC. Multi-item (v_conferencia=true) nunca e' consistente
-  -- aqui porque o evento traz so um total agregado, sem a quebra por item.
-  v_total_consistente := v_itens = 1
-    AND v_qtd_reprovada = 0
-    AND v_qtd_recebida >= v_total_pedido
-    AND v_qtd_aprovada >= v_total_pedido;
+  -- So e' consistente numa OC de 1 item, com a soma das triagens (a original e as
+  -- reposicoes, que trazem so as pecas novas) cobrindo o total da OC. Multi-item
+  -- (v_conferencia=true) nunca e' consistente aqui porque o evento traz so um total
+  -- agregado, sem a quebra por item.
+  SELECT s.aprovada, v_itens = 1 AND NOT s.repetida AND s.aprovada >= v_total_pedido
+    INTO v_aprovada_somada, v_total_consistente
+    FROM public.triagem_somada(v_ped.id) s;
 
   -- Achado 3: nenhuma transicao de status. A OC so aparece como recebida quando o
   -- conferente/Compras marca; `data_entrega` tambem fica intocada.
@@ -146,6 +146,7 @@ BEGIN
            'resultado', p_dados ->> 'resultado',
            'liberacao', v_liberacao,
            'quantidade_aprovada', v_qtd_aprovada,
+           'quantidade_aprovada_somada', v_aprovada_somada,
            'quantidade_recebida', v_qtd_recebida,
            'quantidade_reprovada', p_dados ->> 'quantidade_reprovada',
            'quantidade_liberada', p_dados ->> 'quantidade_liberada',
@@ -163,26 +164,14 @@ BEGIN
   -- OC aprovada (o comprador encerra em fechar_ocorrencia_fornecedor).
   v_ocorrencias_abertas := public.ocorrencias_abertas_do_pedido(v_ped.id);
 
-  -- Achado 4 + fix de 21/12: saldo do fabricado so com liberacao TOTAL, OC ja
-  -- aprovada, sem ocorrencia aberta E com a quantidade/reprovada batendo
-  -- (v_total_consistente) -- nunca so porque o Estoki disse "total".
-  IF v_liberacao = 'total' AND v_status = ANY (c_ja_aprovada) AND v_ocorrencias_abertas = 0 AND v_total_consistente THEN
-    WITH liberadas AS (
-      UPDATE public.pagamentos
-         SET status = 'aprovado'
-       WHERE pedido_id = v_ped.id
-         AND gatilho = 'triagem_aprovada'
-         AND status IN ('pendente', 'atrasado')
-       RETURNING 1
-    )
-    SELECT count(*) INTO v_parcelas FROM liberadas;
-  END IF;
+  -- Saldo do fabricado: a mesma conta do encerramento da ocorrencia (saldo_retido_por).
+  v_parcelas := public.saldo_do_fabricado_atualizar(v_ped.id, true);
 
   UPDATE public.evento_inbox SET processado_em = now() WHERE evento_id = p_evento_id;
 
   -- Achado 5: o que ficou retido/ambiguo vira alerta na tela de Compras.
   v_motivo := CASE
-    WHEN v_liberacao <> 'total' THEN 'triagem_parcial'
+    WHEN v_liberacao <> 'total' AND NOT v_total_consistente THEN 'triagem_parcial'
     WHEN v_status NOT IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN 'triagem_retenida'
     WHEN v_conferencia THEN 'triagem_conferir_quantidade'
     WHEN NOT v_total_consistente THEN 'triagem_total_inconsistente'

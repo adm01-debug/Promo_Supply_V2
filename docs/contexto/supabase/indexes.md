@@ -214,6 +214,7 @@ Uso e tamanho em `stats.md`.
 | public.evento_inbox | evento_inbox_motivo_idx | btree | motivo, tipo, recebido_em | não | sim | `(motivo IS NOT NULL)` |
 | public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
+| public.evento_inbox | evento_inbox_triagem_por_pedido | btree |  | não | sim | `(tipo = 'triagem.ok'::text)` |
 | public.evento_inbox_erros | evento_inbox_erros_abertos_idx | btree | ultimo_em | não | sim | `(resolvido_em IS NULL)` |
 | public.evento_inbox_erros | evento_inbox_erros_pkey | btree | evento_id | sim | sim |  |
 | public.evento_publicacao_falha | evento_publicacao_falha_aberta_idx | btree | tipo, id | não | sim | `(republicado_em IS NULL)` |
