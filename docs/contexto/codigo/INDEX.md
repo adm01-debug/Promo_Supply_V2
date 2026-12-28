@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9e009a69a375ea36a0617896a35e28eee304a4d3` (2026-12-28T20:07:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2528b8eddd27201edd45b9d667a02fb5d9db86b7` (2026-12-28T20:09:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1518), SQL (811), Markdown (161), JavaScript (88), Shell (29), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1521), SQL (811), Markdown (161), JavaScript (88), Shell (29), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2691 |
-| arquivos_codigo | 1609 |
-| linhas_codigo | 298583 |
+| arquivos_total | 2694 |
+| arquivos_codigo | 1612 |
+| linhas_codigo | 298811 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 188 |
 | migrations | 587 |
 | cron_jobs | 98 |
-| testes | 770 |
+| testes | 773 |
 | workflows | 21 |
 | scripts | 61 |
 | docs_md | 161 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (230), src/pages (116), src/features (33)
 - hooks: src/hooks (83), src/features (17), src/components (9)
 - servicos_logica: src/lib (58), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (545), co-localizado (*.test) (86), outro (83)
+- testes: co-localizado (__tests__) (548), co-localizado (*.test) (86), outro (83)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -371,7 +371,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/migrations/ledger.json (36)
-- docs/pendencias/_indice.md (30)
+- docs/pendencias/_indice.md (29)
 - src/integrations/supabase/types.ts (17)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (11)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-28 `2528b8e` fix: resgate de 5 correções de UI sem PR (cabeçalho, girar tela, auditoria XBZ, urgências, carrinho) (#1546)
 - 2026-12-28 `9e009a6` fix(tarefas): só o fabricado com gravação espera a O.S., e a falha do motor aparece na lista (#1545)
 - 2026-12-28 `73e9dad` fix(provas): e076 destrava o caso adiado da R-17 sem tocar migration (#1543)
 - 2026-12-28 `237d8d5` test(solicitacoes): resgata o teste do filtro avancado que ficou fora da #1491 (E052) (#1541)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `0c2d4cd` feat(tarefas): pedido formalizado e O.S. fechada viram tarefa em Compras (#1520)
 - 2026-12-27 `7be5a8b` chore(db): sincronizar types.ts com o banco [auto] (#1508)
 - 2026-12-27 `324d746` fix(db): evento do Finance e do Estoki entra na caixa já carimbado (#1521)
-- 2026-12-27 `4d37b7b` ci: provas de banco rodam mesmo quando um passo anterior reprova (#1525)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

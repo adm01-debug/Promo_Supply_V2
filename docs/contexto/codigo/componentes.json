@@ -4126,7 +4126,7 @@
     "HeaderActions"
    ],
    "export_default": null,
-   "linhas": 149,
+   "linhas": 182,
    "dominio": "features/layout",
    "hooks_locais": [],
    "tabelas": [],
@@ -5172,7 +5172,7 @@
     "CatalogoXbz"
    ],
    "export_default": "CatalogoXbz",
-   "linhas": 155,
+   "linhas": 161,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useAuth",
@@ -5236,7 +5236,7 @@
     "XbzCarrinhoTab"
    ],
    "export_default": null,
-   "linhas": 297,
+   "linhas": 300,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useCooldown",
@@ -5253,7 +5253,7 @@
     "XbzCatalogoTab"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 202,
    "dominio": "pages/catalogo-xbz",
    "hooks_locais": [
     "useXbzIntegration"

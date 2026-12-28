@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "9e009a69a375ea36a0617896a35e28eee304a4d3",
+  "sha": "2528b8eddd27201edd45b9d667a02fb5d9db86b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-28 23:24 UTC",
-  "files_total": 2692,
-  "code_files": 2421,
-  "code_lines": 408565,
+  "generated_at": "2026-12-28 23:45 UTC",
+  "files_total": 2695,
+  "code_files": 2424,
+  "code_lines": 408793,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "04279f22ff02696f",
+ "facts_hash": "85145a401460dee6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -328,7 +328,7 @@
   "languages": {
    ".ts": 833,
    ".sql": 811,
-   ".tsx": 684,
+   ".tsx": 687,
    ".mjs": 85,
    ".py": 5,
    ".js": 3
@@ -54108,7 +54108,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 443,
+  "components_count": 445,
   "hooks": [
    {
     "name": "useContacts",
@@ -55403,8 +55403,8 @@
   },
   {
    "module": "src/components",
-   "files": 403,
-   "lines": 69596,
+   "files": 405,
+   "lines": 69701,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -55825,8 +55825,8 @@
   },
   {
    "module": "src/features/layout",
-   "files": 49,
-   "lines": 7296,
+   "files": 50,
+   "lines": 7385,
    "tables": [
     "fornecedores"
    ],
@@ -55899,6 +55899,7 @@
     "src/features/layout/__tests__/AppSidebar.a11y.test.tsx",
     "src/features/layout/__tests__/AppSidebar.ativo.test.ts",
     "src/features/layout/__tests__/AppSidebar.badgeErro.test.tsx",
+    "src/features/layout/__tests__/cabecalhoNotebook.test.tsx",
     "src/features/layout/__tests__/destinoNotificacao.test.ts",
     "src/features/layout/__tests__/menuMobile.test.tsx",
     "src/features/layout/__tests__/menuPapeisCasamComRotas.test.ts",
@@ -56129,7 +56130,7 @@
   {
    "module": "src/hooks",
    "files": 168,
-   "lines": 27284,
+   "lines": 27285,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -56591,7 +56592,7 @@
   {
    "module": "src/pages",
    "files": 372,
-   "lines": 72689,
+   "lines": 72722,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -94273,6 +94274,14 @@
     "name": "marca quem ja cotou"
    },
    {
+    "file": "src/components/compras/__tests__/urgentItemsListLayout.test.tsx",
+    "name": "UrgentItemsList — título não é espremido em card estreito"
+   },
+   {
+    "file": "src/components/compras/__tests__/urgentItemsListLayout.test.tsx",
+    "name": "quebra linha entre conteúdo e ações em vez de depender da largura da janela"
+   },
+   {
     "file": "src/components/compras/__tests__/visualComparadorParecer.test.tsx",
     "name": "VisualComparadorCotacoes - parecer"
    },
@@ -95791,6 +95800,18 @@
    {
     "file": "src/components/licitacoes/__tests__/salaLeilaoLance.test.ts",
     "name": "a pagina passa a lista de fornecedores com loading e erro para a sala"
+   },
+   {
+    "file": "src/components/mobile/__tests__/mobileRefreshWrapperGirar.test.tsx",
+    "name": "MobileRefreshWrapper ao girar a tela"
+   },
+   {
+    "file": "src/components/mobile/__tests__/mobileRefreshWrapperGirar.test.tsx",
+    "name": "mantém o texto digitado e a seleção (%s)"
+   },
+   {
+    "file": "src/components/mobile/__tests__/mobileRefreshWrapperGirar.test.tsx",
+    "name": "puxar para atualizar segue funcionando no celular, inclusive depois de girar"
    },
    {
     "file": "src/components/molecules/__tests__/EliteFormField.test.tsx",
@@ -98151,6 +98172,18 @@
    {
     "file": "src/features/layout/__tests__/AppSidebar.badgeErro.test.tsx",
     "name": "com contagem zero nao mostra marcador nem numero"
+   },
+   {
+    "file": "src/features/layout/__tests__/cabecalhoNotebook.test.tsx",
+    "name": "cabecalho em notebook: nenhuma acao fica fora da tela"
+   },
+   {
+    "file": "src/features/layout/__tests__/cabecalhoNotebook.test.tsx",
+    "name": "as acoes secundarias continuam acessiveis pelo menu Mais acoes"
+   },
+   {
+    "file": "src/features/layout/__tests__/cabecalhoNotebook.test.tsx",
+    "name": "o container mede a propria largura e a busca pode encolher"
    },
    {
     "file": "src/features/layout/__tests__/destinoNotificacao.test.ts",
@@ -108939,6 +108972,10 @@
    {
     "file": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
     "name": "quando a XBZ responde, o usuário continua na aba para onde foi"
+   },
+   {
+    "file": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
+    "name": "quem já está no carrinho vê a lista relida quando a inclusão termina"
    },
    {
     "file": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.papel.test.tsx",
@@ -162511,6 +162548,15 @@
     "marca quem ja cotou"
    ]
   },
+  "src/components/compras/__tests__/urgentItemsListLayout.test.tsx": {
+   "path": "src/components/compras/__tests__/urgentItemsListLayout.test.tsx",
+   "lines": 41,
+   "is_test": true,
+   "tests": [
+    "UrgentItemsList — título não é espremido em card estreito",
+    "quebra linha entre conteúdo e ações em vez de depender da largura da janela"
+   ]
+  },
   "src/components/compras/__tests__/visualComparadorParecer.test.tsx": {
    "path": "src/components/compras/__tests__/visualComparadorParecer.test.tsx",
    "lines": 29,
@@ -164634,6 +164680,16 @@
      "value": "spring",
      "kind": "escreve"
     }
+   ]
+  },
+  "src/components/mobile/__tests__/mobileRefreshWrapperGirar.test.tsx": {
+   "path": "src/components/mobile/__tests__/mobileRefreshWrapperGirar.test.tsx",
+   "lines": 64,
+   "is_test": true,
+   "tests": [
+    "MobileRefreshWrapper ao girar a tela",
+    "mantém o texto digitado e a seleção (%s)",
+    "puxar para atualizar segue funcionando no celular, inclusive depois de girar"
    ]
   },
   "src/components/molecules/EliteFormField.tsx": {
@@ -168451,6 +168507,16 @@
     "com contagem zero nao mostra marcador nem numero"
    ]
   },
+  "src/features/layout/__tests__/cabecalhoNotebook.test.tsx": {
+   "path": "src/features/layout/__tests__/cabecalhoNotebook.test.tsx",
+   "lines": 56,
+   "is_test": true,
+   "tests": [
+    "cabecalho em notebook: nenhuma acao fica fora da tela",
+    "as acoes secundarias continuam acessiveis pelo menu Mais acoes",
+    "o container mede a propria largura e a busca pode encolher"
+   ]
+  },
   "src/features/layout/__tests__/destinoNotificacao.test.ts": {
    "path": "src/features/layout/__tests__/destinoNotificacao.test.ts",
    "lines": 92,
@@ -168644,7 +168710,7 @@
   },
   "src/features/layout/components/HeaderActions.tsx": {
    "path": "src/features/layout/components/HeaderActions.tsx",
-   "lines": 149,
+   "lines": 182,
    "exports": [
     "const HeaderActions"
    ]
@@ -175204,7 +175270,7 @@
     "profiles": [
      "display_name",
      "full_name",
-     "id"
+     "user_id"
     ]
    },
    "rule_comments": [
@@ -176582,7 +176648,7 @@
   },
   "src/hooks/__tests__/useXbzAuditoria.test.ts": {
    "path": "src/hooks/__tests__/useXbzAuditoria.test.ts",
-   "lines": 69,
+   "lines": 70,
    "is_test": true,
    "tests": [
     "fetchHistoricoStatusXbz",
@@ -184017,7 +184083,7 @@
   },
   "src/pages/catalogo-xbz/CatalogoXbz.tsx": {
    "path": "src/pages/catalogo-xbz/CatalogoXbz.tsx",
-   "lines": 155,
+   "lines": 161,
    "exports": [
     "default CatalogoXbz"
    ],
@@ -184062,14 +184128,14 @@
   },
   "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx": {
    "path": "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
-   "lines": 297,
+   "lines": 300,
    "exports": [
     "function XbzCarrinhoTab"
    ]
   },
   "src/pages/catalogo-xbz/XbzCatalogoTab.tsx": {
    "path": "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
-   "lines": 200,
+   "lines": 202,
    "exports": [
     "function XbzCatalogoTab"
    ],
@@ -184497,11 +184563,12 @@
   },
   "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx": {
    "path": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
-   "lines": 50,
+   "lines": 72,
    "is_test": true,
    "tests": [
     "CatalogoXbz: inclusão no carrinho com a XBZ lenta",
-    "quando a XBZ responde, o usuário continua na aba para onde foi"
+    "quando a XBZ responde, o usuário continua na aba para onde foi",
+    "quem já está no carrinho vê a lista relida quando a inclusão termina"
    ]
   },
   "src/pages/catalogo-xbz/__tests__/CatalogoXbz.papel.test.tsx": {
@@ -207177,10 +207244,35 @@
   }
  },
  "git": {
-  "sha": "9e009a69a375ea36a0617896a35e28eee304a4d3",
+  "sha": "2528b8eddd27201edd45b9d667a02fb5d9db86b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "2528b8e",
+    "date": "2026-12-28",
+    "author": "adm01-debug",
+    "subject": "fix: resgate de 5 correções de UI sem PR (cabeçalho, girar tela, auditoria XBZ, urgências, carrinho) (#1546)",
+    "files": [
+     "src/components/compras/UrgentItemsList.tsx",
+     "src/components/compras/__tests__/urgentItemsListLayout.test.tsx",
+     "src/components/mobile/MobileRefreshWrapper.tsx",
+     "src/components/mobile/__tests__/mobileRefreshWrapperGirar.test.tsx",
+     "src/components/navigation/SmartBackButton.tsx",
+     "src/features/empresas/components/EmpresaSelector.tsx",
+     "src/features/layout/__tests__/cabecalhoNotebook.test.tsx",
+     "src/features/layout/components/AdvancedSearch.tsx",
+     "src/features/layout/components/HeaderActions.tsx",
+     "src/features/layout/components/MainLayout.tsx",
+     "src/features/layout/components/UserMenu.tsx",
+     "src/hooks/__tests__/useXbzAuditoria.test.ts",
+     "src/hooks/useXbzAuditoria.ts",
+     "src/pages/catalogo-xbz/CatalogoXbz.tsx",
+     "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
+     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+     "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx"
+    ]
+   },
    {
     "sha": "9e009a6",
     "date": "2026-12-28",
@@ -207606,28 +207698,31 @@
      "src/components/compras/contract/ContractOrdersTab.tsx",
      "src/types/contract.ts"
     ]
-   },
-   {
-    "sha": "b49b75e",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(ci): corta a cascata infinita do aviso de falha na main (#1493)",
-    "files": [
-     ".github/workflows/notifica-falha-main.yml"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+    4
+   ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
     4
    ],
    [
-    "supabase/migrations/ledger.json",
+    "src/pages/catalogo-xbz/CatalogoXbz.tsx",
     3
    ],
    [
-    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+    "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
+    3
+   ],
+   [
+    "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
+    3
+   ],
+   [
+    "supabase/migrations/ledger.json",
     3
    ],
    [
@@ -207683,19 +207778,7 @@
     2
    ],
    [
-    "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
-    2
-   ],
-   [
     "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
-    2
-   ],
-   [
-    "supabase/tests/sql/triagem_ok.sh",
-    2
-   ],
-   [
-    "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
     2
    ]
   ]

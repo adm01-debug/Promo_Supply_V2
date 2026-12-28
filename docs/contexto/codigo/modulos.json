@@ -481,7 +481,7 @@
   {
    "modulo": "components/compras",
    "arquivos": 123,
-   "testes": 88,
+   "testes": 89,
    "linhas": 32108,
    "itens_menu": [],
    "telas": [
@@ -1128,7 +1128,7 @@
   {
    "modulo": "components/mobile",
    "arquivos": 3,
-   "testes": 0,
+   "testes": 1,
    "linhas": 832,
    "itens_menu": [],
    "telas": [],
@@ -2318,8 +2318,8 @@
   {
    "modulo": "features/layout",
    "arquivos": 33,
-   "testes": 16,
-   "linhas": 5553,
+   "testes": 17,
+   "linhas": 5586,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4960,7 +4960,7 @@
    "modulo": "pages/catalogo-xbz",
    "arquivos": 20,
    "testes": 14,
-   "linhas": 2986,
+   "linhas": 2997,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

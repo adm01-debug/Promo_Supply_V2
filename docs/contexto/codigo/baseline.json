@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9e009a69a375ea36a0617896a35e28eee304a4d3",
+  "commit": "2528b8eddd27201edd45b9d667a02fb5d9db86b7",
   "branch": "main",
-  "data_commit": "2026-12-28T20:07:51-03:00",
+  "data_commit": "2026-12-28T20:09:19-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "2528b8e",
+    "data": "2026-12-28",
+    "assunto": "fix: resgate de 5 correções de UI sem PR (cabeçalho, girar tela, auditoria XBZ, urgências, carrinho) (#1546)"
+   },
    {
     "sha": "9e009a6",
     "data": "2026-12-28",
@@ -126,18 +131,13 @@
     "sha": "7fdcad4",
     "data": "2026-12-27",
     "assunto": "feat(xbz): tela do carrinho com quantidade, dados do pedido e confirmação antes de gerar (#1497)"
-   },
-   {
-    "sha": "7e5fbd3",
-    "data": "2026-12-27",
-    "assunto": "fix(edge): passkey e SCIM passam a ler todas as páginas de usuários (#1502)"
    }
   ],
-  "arquivos_mudados_7d": 550,
+  "arquivos_mudados_7d": 563,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 286
+    "mudancas": 288
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 84
+    "mudancas": 85
    },
    {
     "pasta": "src/components/ui",
@@ -169,11 +169,11 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 56
+    "mudancas": 61
    },
    {
     "pasta": "src/pages/catalogo-xbz",
-    "mudancas": 50
+    "mudancas": 54
    },
    {
     "pasta": "supabase/functions/eventos-inbox",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2691,
-  "arquivos_codigo": 1609,
-  "linhas_codigo": 298583,
+  "arquivos_total": 2694,
+  "arquivos_codigo": 1612,
+  "linhas_codigo": 298811,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 188,
   "migrations": 587,
   "cron_jobs": 98,
-  "testes": 770,
+  "testes": 773,
   "workflows": 21,
   "scripts": 61,
   "docs_md": 161
@@ -439,16 +439,16 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 403,
-   "linhas": 69596
+   "arquivos": 405,
+   "linhas": 69701
   },
   "src/features": {
-   "arquivos": 134,
-   "linhas": 17585
+   "arquivos": 135,
+   "linhas": 17674
   },
   "src/hooks": {
    "arquivos": 168,
-   "linhas": 27284
+   "linhas": 27285
   },
   "src/i18n": {
    "arquivos": 4,
@@ -468,7 +468,7 @@
   },
   "src/pages": {
    "arquivos": 372,
-   "linhas": 72689
+   "linhas": 72722
   },
   "src/routes": {
    "arquivos": 2,

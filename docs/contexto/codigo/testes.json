@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 770,
+ "total": 773,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 706
+  "unit": 709
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 545
+   "arquivos": 548
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1130,6 +1130,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/compras/__tests__/urgentItemsListLayout.test.tsx",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/components/compras/UrgentItemsList.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/components/compras/__tests__/visualComparadorParecer.test.tsx",
    "tipo": "unit",
    "linhas": 29,
@@ -1348,6 +1357,15 @@
     "src/components/licitacoes/ReverseAuctionRoom.tsx"
    ],
    "casos": 16
+  },
+  {
+   "arquivo": "src/components/mobile/__tests__/mobileRefreshWrapperGirar.test.tsx",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "src/components/mobile/MobileRefreshWrapper.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/molecules/__tests__/EliteFormField.test.tsx",
@@ -1870,6 +1888,16 @@
    "testa": [
     "src/components/ui/tooltip.tsx",
     "src/features/layout/components/AppSidebar.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/features/layout/__tests__/cabecalhoNotebook.test.tsx",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/components/ui/tooltip.tsx",
+    "src/features/layout/components/HeaderActions.tsx"
    ],
    "casos": 2
   },
@@ -2952,7 +2980,7 @@
   {
    "arquivo": "src/hooks/__tests__/useXbzAuditoria.test.ts",
    "tipo": "unit",
-   "linhas": 69,
+   "linhas": 70,
    "testa": [
     "src/hooks/useXbzAuditoria.ts"
    ],
@@ -4136,11 +4164,11 @@
   {
    "arquivo": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
    "tipo": "unit",
-   "linhas": 50,
+   "linhas": 72,
    "testa": [
     "src/pages/catalogo-xbz/CatalogoXbz.tsx"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.papel.test.tsx",
@@ -6758,6 +6786,7 @@
   "src/components/compras/SupplierInteractionLog.tsx": 1,
   "src/components/compras/TransmissaoCotacaoDialog.tsx": 1,
   "src/components/compras/TrendAnalysisCharts.tsx": 1,
+  "src/components/compras/UrgentItemsList.tsx": 1,
   "src/components/compras/VisualComparadorCotacoes.tsx": 1,
   "src/components/compras/approval/ApprovalDelegationModal.tsx": 1,
   "src/components/compras/approval/ApprovalRuleModal.tsx": 1,
@@ -6790,6 +6819,7 @@
   "src/components/filtros/SavedFiltersMenu.tsx": 1,
   "src/components/fornecedores/CategoriasDialog.tsx": 1,
   "src/components/licitacoes/ReverseAuctionRoom.tsx": 1,
+  "src/components/mobile/MobileRefreshWrapper.tsx": 1,
   "src/components/molecules/EliteFormField.tsx": 1,
   "src/components/onboarding/TourVisualComponents.tsx": 1,
   "src/components/onboarding/tourStepDefinitions.ts": 1,
@@ -6822,7 +6852,7 @@
   "src/components/ui/enhanced-search-helpers.ts": 1,
   "src/components/ui/indicators/ProgressAndTrend.tsx": 1,
   "src/components/ui/indicators/StatusIndicator.tsx": 2,
-  "src/components/ui/tooltip.tsx": 3,
+  "src/components/ui/tooltip.tsx": 4,
   "src/features/aprovacoes/alcadaSolicitacao.ts": 1,
   "src/features/aprovacoes/components/ApprovalStats.tsx": 1,
   "src/features/aprovacoes/decidirSolicitacao.ts": 1,
@@ -6840,6 +6870,7 @@
   "src/features/layout/components/AdvancedSearch.tsx": 1,
   "src/features/layout/components/AppSidebar.tsx": 3,
   "src/features/layout/components/CommandPalette.tsx": 1,
+  "src/features/layout/components/HeaderActions.tsx": 1,
   "src/features/layout/components/chat/ChatArea.tsx": 4,
   "src/features/layout/components/search/searchConfig.ts": 1,
   "src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx": 1,
