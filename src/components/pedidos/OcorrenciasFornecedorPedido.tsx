@@ -53,7 +53,7 @@ function LinhaOcorrencia({
           <p className="text-sm font-semibold text-white">{ocorrencia.motivo}</p>
           <p className="text-xs text-muted-foreground">
             Aberta em {format(parseISO(ocorrencia.aberta_em), "dd/MM/yyyy HH:mm")}
-            {ocorrencia.quantidade_divergente !== null && ` · ${ocorrencia.quantidade_divergente} un. divergentes`}
+            {ocorrencia.quantidade_divergente === null ? " · quantidade desconhecida" : ` · ${ocorrencia.quantidade_divergente} un. divergentes`}
             {` · Estoki ${ocorrencia.ocorrencia_id}`}
           </p>
           {!aberta && ocorrencia.resolvida_em && (
