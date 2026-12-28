@@ -2,7 +2,10 @@
 -- ordens possiveis e e comparado com o gabarito e com a conta do Finance:
 --   total - pecas nao pagas x preco - ultimo desconto publicado de cada ocorrencia.
 -- Ordem de 100 pecas a R$ 10, sinal de 50% pago. Os horarios do Estoki sao fixos; so muda a chegada.
+-- Cenario com muitas ordens roda uma amostra espalhada de `maximo`; `-v maximo=0` roda todas.
+\if :{?maximo} \else \set maximo 40 \endif
 begin;
+select set_config('prova.maximo', :'maximo', true) \g /dev/null
 create function pg_temp.papel(p text) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('role', p)::text, true) $$;
 create function pg_temp.ordem() returns uuid language plpgsql as $$
 declare v uuid := gen_random_uuid(); f uuid := gen_random_uuid(); v_ten uuid := (select id from public.tenants);
@@ -63,8 +66,10 @@ insert into cenario values
   {"a":"D","oc":"B","desfecho":"abatimento","valor":30,"apos":[4]},{"a":"E","apos":[1,2,3,4,5,6,7]}]'),
 ('3 desconto sobre 10 que faltaram, dito antes ou depois', 900, 0, '[{"a":"T","id":"T1","lote":"LA","apr":90,"rec":90,"rep":0,"min":1},{"a":"O","oc":"A","qtd":10,"min":2},{"a":"O","oc":"A","qtd":10,"mais":{"quantidade_em_falta":10},"min":3},
   {"a":"D","oc":"A","desfecho":"abatimento","valor":100,"apos":[2]},{"a":"E","apos":[1,2,4]}]'),
-('4 ocorrencia antes ou depois de a ordem encerrar', 900, 0, '[{"a":"T","id":"T1","lote":"LA","apr":90,"rec":100,"rep":10,"min":1},{"a":"E","apos":[1]},{"a":"O","oc":"T1","qtd":10,"mais":{"quantidade_recusada":10,"estoki_lote_id":"LA"},"min":2},
+('4a ocorrencia so depois de a ordem encerrar', 900, 0, '[{"a":"T","id":"T1","lote":"LA","apr":90,"rec":100,"rep":10,"min":1},{"a":"E","apos":[1]},{"a":"O","oc":"T1","qtd":10,"mais":{"quantidade_recusada":10,"estoki_lote_id":"LA"},"min":2,"apos":[2]},
   {"a":"D","oc":"T1","desfecho":"conserto_cobrado","valor":50,"apos":[3]}]'),
+('4b a mesma, resolvida antes de encerrar', 900, 0, '[{"a":"T","id":"T1","lote":"LA","apr":90,"rec":100,"rep":10,"min":1},{"a":"O","oc":"T1","qtd":10,"mais":{"quantidade_recusada":10,"estoki_lote_id":"LA"},"min":2},
+  {"a":"D","oc":"T1","desfecho":"conserto_cobrado","valor":50,"apos":[2]},{"a":"E","apos":[1,3]}]'),
 ('5 aprovou 6 de 10 e o Estoki reenviou as 4', 930, 0, '[{"a":"T","id":"T1","lote":"LA","apr":90,"rec":100,"rep":10,"min":1},{"a":"O","oc":"T1","qtd":10,"mais":{"quantidade_recusada":10,"estoki_lote_id":"LA","estoki_triagem_id":"xT1"},"min":2},
   {"a":"T","id":"T2","lote":"LA","apr":6,"rec":10,"rep":4,"origem":"T1","min":3},{"a":"O","oc":"T1","qtd":4,"mais":{"quantidade_recusada":4,"estoki_lote_id":"LA"},"min":4},{"a":"D","oc":"T1","desfecho":"abatimento","valor":50,"apos":[2]},{"a":"E","apos":[1,2,3,4,5]}]'),
 ('6 aprovadas em tres rodadas, ordem completa', 950, 0, '[{"a":"T","id":"T1","lote":"LA","apr":90,"rec":100,"rep":10,"min":1},{"a":"O","oc":"T1","qtd":10,"mais":{"quantidade_recusada":10,"estoki_lote_id":"LA"},"min":2},{"a":"T","id":"T2","lote":"LA","apr":2,"rec":10,"rep":8,"origem":"T1","min":3},
@@ -87,7 +92,8 @@ begin
     k := 0;
     for o in with recursive e as (select p.passo, p.n::int n, array(select jsonb_array_elements_text(coalesce(p.passo -> 'apos', '[]'))::int) apos from jsonb_array_elements(c.passos) with ordinality p(passo, n)),
                   ordens as (select '{}'::int[] feitos union all select ordens.feitos || e.n from ordens join e on not e.n = any (ordens.feitos) and e.apos <@ ordens.feitos)
-             select feitos from ordens where cardinality(feitos) = jsonb_array_length(c.passos) loop
+             select feitos from (select feitos, row_number() over (order by feitos) r, count(*) over () total from ordens where cardinality(feitos) = jsonb_array_length(c.passos)) x
+              where r % greatest(total / nullif(current_setting('prova.maximo')::int, 0), 1) = 0 order by feitos loop
       n := n + 1; k := k + 1; x := 'S' || n || '-'; v := pg_temp.ordem();
       foreach i in array o.feitos loop
         v_passo := replace((c.passos -> (i - 1))::text, '"xT1"', to_jsonb(x || 'T1')::text)::jsonb;
@@ -113,6 +119,17 @@ begin
   perform pg_temp.passo(v, 'R-', '{"a":"O","oc":"A","qtd":9,"min":3000}'); perform pg_temp.passo(v, 'R-', '{"a":"O","oc":"A","qtd":9,"mais":{"quantidade_em_falta":9},"min":3001}');
   if (select concat_ws(' ', count(*), (select o2.resolvida_em is null and o2.valor_abatimento is null from public.pedido_ocorrencias o2 where o2.ocorrencia_id = 'R-A')) from public.outbox where tipo = 'ocorrencia.resolvida' and dados ->> 'ocorrencia_id' = 'R-A') <> '1 t' then
     raise exception 'reaberta publicou, ou o desconto da falta ficou'; end if;
+  -- O Estoki corrige de 5 para 8 as 10h, Compras resolve as 11h sem ter visto, e a correcao chega depois:
+  -- o aviso diz ate onde ela tinha visto. Correcao mais velha que chega atrasada nao muda nada.
+  v := pg_temp.ordem(); perform pg_temp.passo(v, 'Q-', '{"a":"T","id":"T1","apr":100,"rec":100,"rep":0,"min":1}'); perform pg_temp.passo(v, 'Q-', '{"a":"O","oc":"A","qtd":5,"min":2}');
+  perform pg_temp.passo(v, 'Q-', '{"a":"D","oc":"A","desfecho":"abatimento","valor":50}'); perform pg_temp.passo(v, 'Q-', '{"a":"O","oc":"A","qtd":8,"min":10}'); perform pg_temp.passo(v, 'Q-', '{"a":"O","oc":"A","qtd":6,"min":4}');
+  if public.saldo_retido_por(v) is distinct from 'ocorrencia_aberta' then raise exception 'a correcao que atrasou nao reabriu'; end if;
+  perform pg_temp.passo(v, 'Q-', '{"a":"D","oc":"A","desfecho":"abatimento","valor":80}'); perform pg_temp.passo(v, 'Q-', '{"a":"O","oc":"A","qtd":0,"mais":{"zerada_por":"reposicao_aprovada"},"min":20}');
+  if (select string_agg(concat_ws('/', dados ->> 'quantidade_considerada', (dados ->> 'valor_abatimento')::numeric::int), ' ' order by (dados ->> 'resolvida_em')::timestamptz) from public.outbox
+       where tipo = 'ocorrencia.resolvida' and dados ->> 'ocorrencia_id' = 'Q-A') is distinct from '5/50 8/80 0/80' then raise exception 'quantidade considerada errada'; end if;
+  v := pg_temp.ordem(); perform pg_temp.passo(v, 'N-', '{"a":"O","oc":"A","qtd":null,"min":2}'); perform pg_temp.passo(v, 'N-', '{"a":"D","oc":"A","desfecho":"reposicao"}');
+  if (select dados ? 'quantidade_considerada' and dados ->> 'quantidade_considerada' is null from public.outbox where tipo = 'ocorrencia.resolvida' and dados ->> 'ocorrencia_id' = 'N-A') is not true then
+    raise exception 'quantidade desconhecida tem de ir nula, e nao sumir'; end if;
   -- O Financeiro nao tira, com uma devolucao, o desconto que Compras combinou.
   v := pg_temp.ordem(); perform pg_temp.passo(v, 'F-', '{"a":"T","id":"T1","apr":100,"rec":100,"rep":0,"min":1}'); perform pg_temp.passo(v, 'F-', '{"a":"O","oc":"A","qtd":5,"min":2}');
   perform pg_temp.passo(v, 'F-', '{"a":"D","oc":"A","desfecho":"abatimento","valor":50}'); perform pg_temp.passo(v, 'F-', '{"a":"O","oc":"A","qtd":6,"min":3000}');
