@@ -82,16 +82,17 @@ export function shouldSendFollowUp(
   return { shouldNotify: true };
 }
 
-/**
- * Remetente dos e-mails. `promosupply.com.br` nunca existiu (sem DNS), e o
- * Resend so entrega por dominio verificado na conta — por isso o padrao e o
- * dominio da empresa. `FOLLOW_UP_EMAIL_FROM` troca sem deploy.
- */
-export const FOLLOW_UP_EMAIL_FROM_DEFAULT = "Promo Supply <nao-responda@promobrindes.com.br>";
+/** `FOLLOW_UP_EMAIL_FROM` troca o remetente sem deploy. */
+export { REMETENTE_PADRAO as FOLLOW_UP_EMAIL_FROM_DEFAULT, resolveRemetente } from "../_shared/remetente.ts";
 
-export function resolveRemetente(valor: string | null | undefined): string {
-  const limpo = (valor ?? "").trim();
-  return limpo || FOLLOW_UP_EMAIL_FROM_DEFAULT;
+/**
+ * Valor de `cotacoes.follow_up_status`, que a tela mostra. `notificado` afirma que
+ * o e-mail saiu; aviso que ficou so dentro do sistema tem nome proprio.
+ */
+export type SituacaoFollowUp = "notificado" | "so_no_sistema";
+
+export function situacaoDoEnvio(emailSaiu: boolean): SituacaoFollowUp {
+  return emailSaiu ? "notificado" : "so_no_sistema";
 }
 
 /** Cotacao antiga o bastante para cobrar resposta. Datas invalidas sao ignoradas. */

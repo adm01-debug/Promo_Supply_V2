@@ -22,6 +22,7 @@
  *     dois são IGUAIS em 10.680 dos 10.705 casos em que ambos existem
  */
 
+import { COMPRA_XBZ_PAUSADA } from './pausaCompraXbz';
 import { escapeIlike } from '@/lib/supabaseQuery';
 
 /** Código do fornecedor XBZ no PIM. */
@@ -60,6 +61,8 @@ export interface XbzProdutoPim {
   imagem: string | null;
   /** false quando o PIM não traz `supplier_external_id`: o carrinho não aceita. */
   podeComprar: boolean;
+  /** Por que não dá para comprar; null = pode. */
+  semCompraPor: string | null;
 }
 
 const numero = (v: unknown): number | null => {
@@ -110,6 +113,9 @@ export function mapearProdutoPim(row: XbzPimRow): XbzProdutoPim {
     texto(row.xbz_stock_reliability_text) ??
     (semReposicao || (estoque !== null && estoque <= 0) ? 'Indisponível' : 'Disponível');
 
+  const semCompraPor = COMPRA_XBZ_PAUSADA
+    ?? (idNumerico > 0 ? null : 'O PIM não tem o código da XBZ para este item, então o carrinho da XBZ não o aceita');
+
   const minimo = inteiroPositivo(row.min_order_quantity ?? row.min_quantity, 1);
 
   return {
@@ -122,7 +128,8 @@ export function mapearProdutoPim(row: XbzPimRow): XbzProdutoPim {
     vendaMinima: minimo,
     disponivel,
     imagem: texto(row.image_url),
-    podeComprar: idNumerico > 0,
+    podeComprar: semCompraPor === null,
+    semCompraPor,
   };
 }
 
