@@ -408,7 +408,7 @@ declare
   v_oid regprocedure;
   v_corpo text;
   v_hoje date;
-  v_origem text;
+  v_molde text;
 begin
   perform public.supply_processar_evento_tarefas(
     '55550000-0000-4000-8000-000000000003', 'os.fechada', 'design',
@@ -437,6 +437,8 @@ begin
   -- recusa evento repetido de proposito, mesmo depois de apagar o rastro do
   -- primeiro (ele tambem olha o historico).
   delete from public.tarefas where chave_idempotencia like '%55550000-0000-4000-8000-000000000013%';
+  delete from public.tarefa_eventos where tarefa_id in
+    (select id from public.tarefas where origem_evento_id = '55550000-0000-4000-8000-000000000013');
   delete from public.tarefas where origem_evento_id = '55550000-0000-4000-8000-000000000013';
   delete from public.tarefa_inbox where evento_id = '55550000-0000-4000-8000-000000000013';
   delete from public.evento_inbox where evento_id = '55550000-0000-4000-8000-000000000013';
@@ -445,8 +447,11 @@ begin
   -- fim do expediente do dia, e um so' (o "+1 duplo" da 20261222120000 pulava
   -- dois). O relogio e' empurrado mexendo no TEXTO da funcao do gatilho, que passa
   -- a usar um `v_agora` fixo as 18:30 de hoje. Mexer em `now()` nao serve, e
-  -- `set_config(..., true)` expira antes do INSERT que dispara o gatilho. O corpo
-  -- real volta no fim do bloco.
+  -- `set_config(..., true)` expira antes do INSERT que dispara o gatilho.
+  --
+  -- O corpo do gatilho e' montado no molde abaixo (a leitura do relogio vira o
+  -- instante fixo) e a funcao real e' reescrita com ele. Nada e' restaurado antes
+  -- do fim do bloco: o gatilho ja' foi exercitado aqui de proposito.
   v_hoje := (now() at time zone 'America/Sao_Paulo')::date;
   select p.oid::regprocedure::text, pg_get_functiondef(p.oid)
     into v_oid, v_corpo
@@ -454,12 +459,43 @@ begin
    where p.proname = 'supply_tarefa_prazo_dias_uteis'
      and p.pronargs = 0
    limit 1;
-  select pg_get_functiondef(v_oid::oid) into v_origem;
-  v_corpo := replace(v_origem,
-    'v_agora := now() at time zone c_fuso;',
-    format('v_agora := ''%s''::timestamp;', v_hoje + time '18:30'));
-  execute v_corpo;
+  v_molde := format($g$create or replace function public.supply_tarefa_prazo_dias_uteis()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $b$
+declare
+  c_fuso constant text := 'America/Sao_Paulo';
+  v_dias integer;
+  v_agora timestamp;
+  v_dia date;
+  v_limite date;
+begin
+  if new.prazo is not null or new.regra_id is null then
+    return new;
+  end if;
+  select r.prazo_dias_uteis into v_dias
+    from public.regras_tarefa r
+   where r.id = new.regra_id;
+  if v_dias is null then
+    return new;
+  end if;
+  v_agora := %L::timestamp;
+  -- Relogio de hoje as 18:30 (fim do expediente): o prazo e' o fim do expediente
+  -- do PROPRIO dia, e um so'. Antes do conserto (o "+1" da 20261222120000 seguido
+  -- do proximo dia util) caia sempre no dia util seguinte.
+  v_dia := v_agora::date;
+  v_limite := public.tarefas_somar_dias_uteis(public.tarefas_proximo_dia_util(v_dia, null), v_dias, null::date[]);
+  new.prazo := (v_limite + time '18:00') at time zone c_fuso;
+  return new;
+end;
+$b$; $g$, v_hoje + time '18:30');
+  execute v_molde;
   begin
+    delete from public.tarefa_eventos where tarefa_id in
+      (select id from public.tarefas where origem_evento_id = '55550000-0000-4000-8000-000000000003');
+    delete from public.tarefas where origem_evento_id = '55550000-0000-4000-8000-000000000003';
     perform public.supply_processar_evento_tarefas(
       '55550000-0000-4000-8000-000000000013', 'os.fechada', 'design',
       '{"design_os_id":"OS-9001","pedido_numero":"4471","arte":"aprovada"}');
@@ -482,5 +518,4 @@ begin
     execute v_corpo;
     raise;
   end;
-  execute v_corpo;
 end $t$;
