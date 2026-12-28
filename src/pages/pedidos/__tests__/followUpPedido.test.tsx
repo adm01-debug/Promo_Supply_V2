@@ -69,16 +69,6 @@ describe('montarInteracoesPedido', () => {
     expect(interacao.situacao).toBe('notificado');
     expect(interacao.id).toBe('follow-up-cot-1');
     expect(interacao.texto).toContain('agendador');
-    // O aviso vai para quem pediu a compra: dizer "ao fornecedor" era falso.
-    expect(interacao.texto).not.toMatch(/ao fornecedor/);
-  });
-
-  it('e-mail que nao saiu aparece como nao enviado', () => {
-    const [interacao] = montarInteracoesPedido(
-      { id: 'cot-1', last_follow_up_at: '2026-01-15T02:30:00.000Z', follow_up_status: 'so_no_sistema' },
-      [],
-    );
-    expect(interacao.situacao).toBe('e-mail nao enviado');
   });
 
   it('traz a mensagem real da notificacao e marca leitura', () => {

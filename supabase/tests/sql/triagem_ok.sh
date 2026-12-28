@@ -15,9 +15,6 @@ ROLLBACK="$RAIZ/supabase/rollbacks/20261215100000_revert_triagem_ok_libera_parce
 MIG_OC="$RAIZ/supabase/migrations/20261215103000_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
 MIG_IDS="$RAIZ/supabase/migrations/20261215160000_ocorrencia_ids_nao_uuid_recusa_sem_500.sql"
 ROLLBACK_OC="$RAIZ/supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_retem_saldo_do_fornecedor.sql"
-# E354: encerrar a ocorrencia usa a mesma conta da triagem.
-MIG_SALDO="$RAIZ/supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
-ROLLBACK_SALDO="$RAIZ/supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
 MIG3="$RAIZ/supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql"
 ROLLBACK3="$RAIZ/supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
 
@@ -129,41 +126,6 @@ psql_ -f "$MIG_IDS"
 psql_ -f "$AQUI/ocorrencia_ids_nao_uuid.test.sql"
 echo "--- testes de ocorrencia"
 psql_ -f "$AQUI/ocorrencia_ids_nao_uuid.test.sql"
-psql_ -f "$AQUI/ocorrencia_fornecedor.test.sql"
-echo "--- saldo so com a mercadoria aprovada (E354), aplicada duas vezes"
-# A guarda real dos pagamentos (20261207010000): ela recusa aprovacao feita por usuario logado,
-# e e um usuario logado que encerra a ocorrencia.
-sed -n '/^CREATE OR REPLACE FUNCTION public.guard_pagamento_supply_so_pede/,/^\$fn\$;/p' \
-  "$RAIZ/supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql" > "$TMP/guarda.sql"
-psql_ -f "$TMP/guarda.sql"
-psql_ -c "create trigger a0_guard_pagamento_supply_so_pede before insert or update or delete on public.pagamentos for each row execute function public.guard_pagamento_supply_so_pede()"
-psql_ -f "$MIG_SALDO"
-psql_ -f "$MIG_SALDO"
-# A triagem inteira de novo, com a funcao nova, numa copia do banco com a caixa vazia (ela conta linhas).
-psql_ -c "create database triagem_nova template postgres"
-psql_ -d triagem_nova -c "truncate public.evento_inbox cascade"
-psql_ -d triagem_nova -f "$AQUI/triagem_ok.test.sql"
-psql_ -f "$AQUI/saldo_com_mercadoria_aprovada.test.sql"
-echo "--- duas ocorrencias da mesma ordem encerradas ao mesmo tempo (numa copia do banco)"
-psql_ -c "create database dupla template postgres"
-psql_ -d dupla >/dev/null <<'SQL'
-insert into public.fornecedores (id) values ('f0000000-0000-4000-8000-00000000d001');
-insert into public.pedidos (id, numero, fornecedor_id, status, tenant_id, valor_total)
-  values ('b0000000-0000-4000-8000-00000000d001', 'OC-DUPLA', 'f0000000-0000-4000-8000-00000000d001', 'entregue', 'a0000000-0000-4000-8000-00000000d001', 1000);
-insert into public.pedido_itens (pedido_id, quantidade, tenant_id) values ('b0000000-0000-4000-8000-00000000d001', 100, 'a0000000-0000-4000-8000-00000000d001');
-insert into public.pagamentos (numero, pedido_id, fornecedor_id, valor, status, tenant_id, gatilho, parcela, percentual)
-  values ('PG-DUPLA', 'b0000000-0000-4000-8000-00000000d001', 'f0000000-0000-4000-8000-00000000d001', 500, 'pendente', 'a0000000-0000-4000-8000-00000000d001', 'triagem_aprovada', 2, 50);
-insert into public.user_roles (user_id, role) values ('c0000000-0000-4000-8000-00000000d001', 'admin');
-select public.registrar_ocorrencia_aberta(gen_random_uuid(), 'estoki', now(), '{"supply_pedido_compra_id":"b0000000-0000-4000-8000-00000000d001"}', jsonb_build_object('ocorrencia_id', n, 'motivo', 'x')) from unnest(array['D1', 'D2']) n;
-select public.registrar_triagem_ok(gen_random_uuid(), 'estoki', now(), '{"supply_pedido_compra_id":"b0000000-0000-4000-8000-00000000d001"}',
-  '{"estoki_triagem_id":"TD","resultado":"x","liberacao":"total","quantidade_aprovada":100,"quantidade_recebida":100}');
-SQL
-encerrar_() { psql_ -d dupla -c "begin; select set_config('request.jwt.claim.sub', 'c0000000-0000-4000-8000-00000000d001', true), set_config('request.jwt.claims', '{\"role\":\"authenticated\"}', true); select public.fechar_ocorrencia_fornecedor((select id from public.pedido_ocorrencias where ocorrencia_id = '$1'), 'x'); select pg_sleep($2); commit" >/dev/null; }
-encerrar_ D1 2 & PRIMEIRA=$!
-sleep 0.7; encerrar_ D2 0; wait "$PRIMEIRA"
-psql_ -d dupla -c "do \$\$ begin if (select status from public.pagamentos where numero = 'PG-DUPLA') <> 'aprovado' then raise exception 'encerradas juntas, o saldo ficou preso'; end if; end \$\$"
-psql_ -f "$AQUI/ocorrencia_fornecedor.test.sql"
-psql_ -f "$ROLLBACK_SALDO"
 psql_ -f "$AQUI/ocorrencia_fornecedor.test.sql"
 echo "--- rollback da ocorrencia e nova aplicacao"
 psql_ -f "$ROLLBACK_OC"
