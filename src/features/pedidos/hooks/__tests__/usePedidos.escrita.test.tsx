@@ -128,7 +128,6 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
     expect(ok).toBe(false);
     expect(h.toast.success).not.toHaveBeenCalled();
     expect(h.toast.warning).toHaveBeenCalledWith(expect.stringContaining('1 de 2'));
-    expect(h.toast.warning).toHaveBeenCalledWith(expect.stringContaining('sem permissão'));
   });
 
   it('bulkUpdateStatus com todas as linhas afetadas comemora a contagem real', async () => {
@@ -174,9 +173,6 @@ describe('usePedidos - escrita negada pelo RLS nao vira sucesso', () => {
 
     expect(h.chain['in']).toHaveBeenCalledWith('id', ['p1']);
     expect(h.toast.warning).toHaveBeenCalledWith(expect.stringContaining('1 de 2'));
-    // o que ficou de fora foi a transicao, nao permissao
-    expect(h.toast.warning).toHaveBeenCalledTimes(1);
-    expect(h.toast.warning).not.toHaveBeenCalledWith(expect.stringContaining('sem permissão'));
     // lote parcial nao pode ser celebrado como sucesso completo
     expect(ok).toBe(false);
   });

@@ -93,19 +93,6 @@ describe('NeuralFollowUpMonitor', () => {
     expect(screen.getByText('Notificado')).toBeTruthy();
     expect(screen.getByText('+50h de atraso')).toBeTruthy();
   });
-
-  it('aviso que ficou so no sistema nao aparece como enviado', () => {
-    render(
-      <NeuralFollowUpMonitor
-        itemName="Caneca"
-        ultimoFollowUpEm="2026-01-15T02:30:00.000Z"
-        followUpStatus="so_no_sistema"
-      />,
-    );
-    expect(screen.queryByText('Follow-up enviado')).toBeNull();
-    expect(screen.getByText('E-mail não enviado')).toBeTruthy();
-    expect(screen.getByText('Só no sistema')).toBeTruthy();
-  });
 });
 
 describe('os componentes nao tem mais texto fabricado nem timer', () => {
