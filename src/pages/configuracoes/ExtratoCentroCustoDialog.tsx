@@ -21,16 +21,29 @@ import { formatCurrency, formatDateTime } from '@/lib/utils';
 
 const LIMITE_LANCAMENTOS = 100;
 
+const TIPOS_DE_LANCAMENTO: Record<string, string> = {
+  commitment: 'Reserva',
+  actual: 'Pagamento',
+  release: 'Liberação',
+  adjustment: 'Ajuste',
+};
+
+/** O razao guarda `release` positivo; na tela ele sai com sinal negativo. */
+const valorComSinal = (tipo: string, valor: number) => {
+  const comSinal = tipo === 'release' ? -valor : valor;
+  return `${comSinal > 0 ? '+' : ''}${formatCurrency(comSinal)}`;
+};
+
 type Props = {
   centro: { id: string; code?: string | null; name: string } | null;
   onClose: () => void;
 };
 
 /**
- * Extrato de `budget_transactions` do centro de custo (o gatilho
- * `tr_budget_transaction_update` soma esses lancamentos em
- * `cost_centers.committed_amount/used_amount`). Hoje a tabela pode estar vazia:
- * mostra "sem lancamentos", nunca valor inventado.
+ * Extrato de `budget_transactions` do centro de custo: a reserva feita na
+ * aprovacao, o consumo no pagamento e as liberacoes. O banco grava os
+ * lancamentos e soma nos saldos (`tr_budget_transaction_update`). Centro sem
+ * movimento mostra "sem lancamentos", nunca valor inventado.
  */
 export const ExtratoCentroCustoDialog = ({ centro, onClose }: Props) => {
   const { data, isLoading, error } = useQuery({
@@ -84,9 +97,9 @@ export const ExtratoCentroCustoDialog = ({ centro, onClose }: Props) => {
                 {data.map((t) => (
                   <TableRow key={t.id}>
                     <TableCell className="whitespace-nowrap">{t.created_at ? formatDateTime(t.created_at) : '-'}</TableCell>
-                    <TableCell>{t.type}</TableCell>
+                    <TableCell>{TIPOS_DE_LANCAMENTO[t.type] ?? t.type}</TableCell>
                     <TableCell>{t.description || t.reference_type || '-'}</TableCell>
-                    <TableCell className="text-right">{formatCurrency(Number(t.amount))}</TableCell>
+                    <TableCell className="text-right">{valorComSinal(t.type, Number(t.amount))}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
