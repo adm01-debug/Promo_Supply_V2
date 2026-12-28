@@ -403,7 +403,7 @@ end $t$;
 -- 20261230120000, que empurra o relogio para depois das 18:00, para a prova dos dois
 -- lados nao depender da hora em que o CI roda.
 do $t$
-declare v_t public.tarefas;
+declare v_t public.tarefas; v_oid regprocedure; v_corpo text; v_molde text;
 begin
   perform public.supply_processar_evento_tarefas(
     '55550000-0000-4000-8000-000000000003', 'os.fechada', 'design',
@@ -427,6 +427,51 @@ begin
   end if;
 
   -- Mesma regra com o relogio depois das 18:00: expediente acabado, o prazo e' o
+  -- fim do expediente do proximo dia util, e um so' (o +1 duplo pulava dois).
+  -- O gatilho le now() (o relogio real nao se empurra de fora: configuracao de
+  -- transacao expira antes do INSERT). A prova reescreve a funcao do gatilho com
+  -- o relogio literal de hoje as 18:30; o molde e' a propria funcao, com a
+  -- atribuicao do v_agora trocada.
+  v_oid := 'public.supply_tarefa_prazo_dias_uteis()'::regprocedure;
+  select pg_get_functiondef(v_oid::oid) into v_corpo;
+  v_molde := v_corpo;
+  v_molde := replace(v_molde,
+    'v_agora := now() at time zone c_fuso;',
+    format('v_agora := %L::timestamp;', ((now() at time zone 'America/Sao_Paulo')::date + time '18:30')));
+  if v_molde = v_corpo then
+    raise exception 'i: corpo do gatilho mudou, molde do caso adiado quebrou';
+  end if;
+  execute v_molde;
+  begin
+    delete from public.tarefa_eventos
+     where tarefa_id in (select id from public.tarefas where chave_idempotencia like '%:os:OS-9001');
+    delete from public.tarefas where chave_idempotencia like '%:os:OS-9001';
+    delete from public.tarefa_inbox where evento_id = '55550000-0000-4000-8000-000000000013';
+    delete from public.evento_inbox where evento_id = '55550000-0000-4000-8000-000000000013';
+    perform public.supply_processar_evento_tarefas(
+      '55550000-0000-4000-8000-000000000013', 'os.fechada', 'design',
+      '{"design_os_id":"OS-9001","pedido_numero":"4471","arte":"aprovada"}');
+
+    select t.* into v_t from public.tarefas t
+     where t.tipo = 'liberar_compra_fabricado'
+     order by t.created_at desc, t.id desc limit 1;
+    if not found then raise exception 'i: R-17 nao criou tarefa adiada'; end if;
+    if position('OS-9001' in v_t.titulo) = 0 then
+      raise exception 'i: titulo sem a O.S. adiada: %', v_t.titulo; end if;
+    -- Relogio de hoje as 18:30: o prazo e' o fim do expediente do primeiro dia util
+    -- DEPOIS de hoje. `tarefas_proximo_dia_util` devolve o proprio dia quando ele e'
+    -- util, por isso conta de amanha: segunda da terca; sexta, sabado e domingo dao segunda.
+    if (v_t.prazo at time zone 'America/Sao_Paulo')::date <>
+         public.tarefas_proximo_dia_util((now() at time zone 'America/Sao_Paulo')::date + 1, null::date[]) then
+      raise exception 'i: R-17 adiada deveria cair no proximo dia util, veio %', v_t.prazo; end if;
+    if (v_t.prazo at time zone 'America/Sao_Paulo')::time <> time '18:00' then
+      raise exception 'i: R-17 adiada deveria vencer no fim do expediente: %', v_t.prazo; end if;
+  exception when others then
+    execute v_corpo;
+    raise;
+  end;
+  execute v_corpo;
+end $t$;esma regra com o relogio depois das 18:00: expediente acabado, o prazo e' o
   -- fim do expediente do proximo dia util, e um so' (o +1 duplo pulava dois).
   -- O mesmo evento e' processado uma vez so' (tres travas de idempotencia): o
   -- caso adiado desfaz o fato e o registro das travas, e reemite o evento.
