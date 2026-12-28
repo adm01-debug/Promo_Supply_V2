@@ -2350,6 +2350,14 @@
     {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
+    },
+    {
+      "arquivo": "20270111180000_compra_encerrada_e_quantidade.sql",
+      "sha256": "6f77dfba1bf427d7f860ccd6835ebc4db8cdbc2a7c560ca7df4cffdb82c2e6cc"
+    },
+    {
+      "arquivo": "20270111190000_ocorrencia_resolvida.sql",
+      "sha256": "10394c24ba227b11547881693e924f9c0b010435f3a19b7e92f38c086db0305c"
     }
   ]
 }

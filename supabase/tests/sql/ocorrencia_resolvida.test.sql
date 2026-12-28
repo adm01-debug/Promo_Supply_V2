@@ -154,11 +154,11 @@ begin
   v := pg_temp.mesmo_lote('OC42', 'OC43'); perform pg_temp.resolver('OC42', 'abatimento', 30); perform pg_temp.resolver('OC43', 'abatimento', 50);
   perform pg_temp.triar_lote(v, 'LA', 'OC42-T2', 10, 10, 0, 'OC42-T1'); perform pg_temp.triar_lote(v, 'LA', 'OC43-T2', 10, 10, 0, 'OC43-T1');
   perform pg_temp.igual('mesmo lote, as duas aprovadas', public.aceitas_sem_aprovacao(v) || ' ' || pg_temp.saldo(v)
-    || ' ' || (select bool_or(public.aceite_sem_certeza(o))::text from public.pedido_ocorrencias o where o.pedido_id = v), '0 aprovado 420.00 false');
-  -- A segunda foi aceita depois da aprovacao da primeira: cada uma tem a sua conta.
+    || ' ' || (select bool_and(d.certo)::text from public.descontos_da_compra(v) d), '0 aprovado 420.00 true');
+  -- A segunda foi aceita depois da aprovacao: a hora do aceite nao diz de quem foi a aprovacao. Segura e avisa.
   v := pg_temp.mesmo_lote('OC44', 'OC45'); perform pg_temp.resolver('OC44', 'abatimento', 30);
   perform pg_temp.triar_lote(v, 'LA', 'OC44-T2', 10, 10, 0, 'OC44-T1'); perform pg_temp.resolver('OC45', 'abatimento', 50);
-  perform pg_temp.igual('aceita depois', public.aceitas_sem_aprovacao(v) || ' ' || (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.conferir('OC44') || pg_temp.conferir('OC45'), '10 870.00 00');
+  perform pg_temp.igual('aceita depois', public.aceitas_sem_aprovacao(v) || ' ' || (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.conferir('OC44') || pg_temp.conferir('OC45'), '10 820.00 11');
   -- Reprovada e falta no mesmo lote: a falta nao passa por nova triagem e nao deixa duvida.
   v := pg_temp.ordem(50); perform pg_temp.triar_lote(v, 'LA', 'OC46-T1', 80, 90, 10); perform pg_temp.estoki(v, 'OC46', 10, '{"quantidade_recusada":10,"estoki_lote_id":"LA"}', now());
   perform pg_temp.estoki(v, 'OC47', 10, '{"quantidade_em_falta":10,"estoki_lote_id":"LA"}', now());
@@ -313,7 +313,7 @@ begin
   perform pg_temp.abrir(v, 'OC6', 0, now() + interval '3 hours'); perform pg_temp.abrir(v, 'OC6', 0, now() + interval '4 hours');
   perform pg_temp.igual('zero avisa uma vez e nao encerra', (select count(*) || ' ' || public.ocorrencias_abertas_do_pedido(v) from public.system_alerts where alert_type = 'ocorrencia_sem_divergencia' and metadata ->> 'pedido_id' = v::text), '1 1');
 
-  if has_function_privilege('authenticated', 'public.compra_recalcular(uuid)', 'execute') or has_function_privilege('service_role', 'public.compra_recalcular(uuid)', 'execute')
+  if has_function_privilege('authenticated', 'public.compra_recalcular(uuid,uuid)', 'execute') or has_function_privilege('service_role', 'public.compra_recalcular(uuid,uuid)', 'execute')
      or has_function_privilege('authenticated', 'public.ocorrencia_publicar_resolvida(uuid,boolean)', 'execute') or has_function_privilege('anon', 'public.tirar_desconto_da_ocorrencia(uuid,text)', 'execute')
      or has_function_privilege('anon', 'public.fechar_ocorrencia_fornecedor(uuid,text,text,numeric,boolean)', 'execute')
      or to_regprocedure('public.fechar_ocorrencia_fornecedor(uuid,text)') is not null then raise exception 'permissao sobrando'; end if;
