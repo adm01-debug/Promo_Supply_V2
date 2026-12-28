@@ -88,7 +88,7 @@ export interface ContextoTransmissao {
   emailCompras?: string | null;
 }
 
-const EMAIL_COMPRAS_PADRAO = "compras@promobrindes.com.br";
+const EMAIL_COMPRAS_PADRAO = "compras@promosupply.com.br";
 
 const textoLimpo = (valor?: string | null): string | null => {
   if (typeof valor !== "string") return null;

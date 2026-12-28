@@ -31,7 +31,7 @@ export interface BulkOperationsPreviewProps {
   selectedItems: BulkItem[];
   availableActions: BulkAction[];
   statusOptions: { value: string; label: string; color?: string }[];
-  /** Devolver ids = só esses mudaram; o aviso de sucesso e o desfazer contam só eles. */
+  /** Devolver ids = só esses foram enviados (o resto ficou de fora da ação). */
   onExecute: (action: BulkAction, itemIds: string[], options?: Record<string, unknown>) => Promise<boolean | string[]>;
   onClose: () => void;
   onExport?: (format: 'pdf' | 'excel', itemIds: string[]) => void;

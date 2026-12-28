@@ -24,7 +24,7 @@ describe('disparo manual de follow-up ligado de ponta a ponta', () => {
   it('edge grava notificacao e carimba o follow-up', () => {
     const fonte = ler(join('supabase', 'functions', 'cotacao-followup-request', 'index.ts'));
     expect(fonte).toContain('insertNotification(admin');
-    expect(fonte).toContain('last_follow_up_at: now.toISOString(), follow_up_status: "so_no_sistema"');
+    expect(fonte).toContain('last_follow_up_at: now.toISOString(), follow_up_status: "notificado"');
     expect(fonte).toContain('auth.getUser(token)');
   });
 });

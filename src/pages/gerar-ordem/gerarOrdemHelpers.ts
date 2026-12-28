@@ -169,7 +169,7 @@ Por favor, confirme o recebimento desta ordem e a disponibilidade do prazo infor
 Atenciosamente,
 Equipe de Compras
 Promo Supply
-compras@promobrindes.com.br`;
+compras@promosupply.com.br`;
 
   return { assunto, corpo };
 }

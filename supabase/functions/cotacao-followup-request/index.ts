@@ -175,8 +175,7 @@ Deno.serve(async (req) => {
 
     const { error: stampError } = await admin
       .from("cotacoes")
-      // Este caminho nao manda e-mail: `notificado` afirmaria um envio que nao houve.
-      .update({ last_follow_up_at: now.toISOString(), follow_up_status: "so_no_sistema" })
+      .update({ last_follow_up_at: now.toISOString(), follow_up_status: "notificado" })
       .eq("id", cotacao.id);
     if (stampError) {
       logger.warn("follow-up manual: carimbo de envio falhou", { error: String(stampError) });
