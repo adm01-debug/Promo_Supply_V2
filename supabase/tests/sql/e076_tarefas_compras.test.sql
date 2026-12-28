@@ -444,11 +444,11 @@ begin
   if not found then raise exception 'i: R-17 nao criou tarefa adiada'; end if;
   if position('OS-9001' in v_t.titulo) = 0 then
     raise exception 'i: titulo sem a O.S. adiada: %', v_t.titulo; end if;
-  -- O relogio adiado e' o de hoje as 18:30. Depois das 18:00 o expediente acabou e o
-  -- prazo e' o fim do expediente do PROXIMO dia util. O gatilho ja comeca do dia util
-  -- seguinte (`tarefas_proximo_dia_util`), entao aqui anda UM dia util, nao dois.
+  -- O relogio adiado e' o de hoje as 18:30: o prazo e' o fim do expediente do primeiro
+  -- dia util DEPOIS de hoje. `tarefas_proximo_dia_util` devolve o proprio dia quando ele
+  -- e' util, por isso conta de amanha: segunda da terca; sexta, sabado e domingo dao segunda.
   if (v_t.prazo at time zone 'America/Sao_Paulo')::date <>
-       public.tarefas_proximo_dia_util((now() at time zone 'America/Sao_Paulo')::date, null::date[]) then
+       public.tarefas_proximo_dia_util((now() at time zone 'America/Sao_Paulo')::date + 1, null::date[]) then
     raise exception 'i: R-17 adiada deveria cair no proximo dia util, veio %', v_t.prazo; end if;
   if (v_t.prazo at time zone 'America/Sao_Paulo')::time <> time '18:00' then
     raise exception 'i: R-17 adiada deveria vencer no fim do expediente: %', v_t.prazo; end if;

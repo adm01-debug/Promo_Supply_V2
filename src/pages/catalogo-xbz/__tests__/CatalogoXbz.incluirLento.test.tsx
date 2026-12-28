@@ -21,6 +21,7 @@ vi.mock('@/hooks/useCatalogoPim', () => ({
     supplier_external_id: '23059', supplier_reference: '09182-CRE', name: 'Caneta', min_quantity: 50,
   }]),
 }));
+vi.mock('../pausaCompraXbz', () => ({ COMPRA_XBZ_PAUSADA: null }));
 vi.mock('../XbzPedidosTab', () => ({ XbzPedidosTab: () => <p>aba de pedidos</p> }));
 vi.mock('../XbzNetworkPanel', () => ({ XbzNetworkPanel: () => null }));
 vi.mock('../XbzCredenciaisDialog', () => ({ XbzCredenciaisDialog: () => null }));
@@ -36,15 +37,8 @@ describe('CatalogoXbz: inclusão no carrinho com a XBZ lenta', () => {
       </QueryClientProvider>,
     );
     await user.type(await screen.findByLabelText('Buscar produtos na XBZ'), 'caneta{Enter}');
-    // A compra está pausada (#1529): o botão fica desligado e o teste segue para provar que a
-    // aba escolhida não muda. Sem a pausa, o clique abaixo entra no caminho de verdade.
-    const incluir = await screen.findByRole('button', { name: 'Adicionar Caneta ao carrinho XBZ' });
-    if (!(incluir as HTMLButtonElement).disabled) {
-      await user.click(incluir);
-      expect(adicionarItem).toHaveBeenCalled();
-    } else {
-      act(() => { responderXbz(); });
-    }
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Caneta ao carrinho XBZ' }));
+    expect(adicionarItem).toHaveBeenCalled();
 
     await user.click(screen.getByRole('tab', { name: 'Pedidos' }));
     await act(async () => { responderXbz(); });
