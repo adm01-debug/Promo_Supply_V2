@@ -23,6 +23,8 @@ import { COMPRA_XBZ_PAUSADA } from './pausaCompraXbz';
 interface XbzCarrinhoTabProps {
   canGenerateOrders: boolean;
   canWrite: boolean;
+  /** Muda quando algo foi incluído fora desta aba: relê os itens sem perder edições. */
+  versao?: number;
 }
 
 interface Opcoes {
@@ -48,7 +50,7 @@ function motivoBloqueio(itens: XbzCarrinhoItem[], edicoes: Record<string, XbzIte
 const nomeDaOpcao = (opcoes: XbzOpcao[] | null, id: unknown): string =>
   opcoes?.find((o) => o.id === positivo(id))?.nome ?? `Código ${positivo(id)}`;
 
-export function XbzCarrinhoTab({ canGenerateOrders, canWrite }: XbzCarrinhoTabProps) {
+export function XbzCarrinhoTab({ canGenerateOrders, canWrite, versao }: XbzCarrinhoTabProps) {
   const {
     loading, getCarrinhoResumo, getCarrinhoItens, salvarItem, removerItem, gerarPedidos,
     getEntregaTipos, getPagamentoTipos, getEmpresasGrupo,
@@ -85,7 +87,8 @@ export function XbzCarrinhoTab({ canGenerateOrders, canWrite }: XbzCarrinhoTabPr
     });
   }, [getEntregaTipos, getPagamentoTipos, getEmpresasGrupo]);
 
-  useEffect(() => { void load(); void loadOpcoes(); }, [load, loadOpcoes]);
+  useEffect(() => { void load(); }, [load, versao]);
+  useEffect(() => { void loadOpcoes(); }, [loadOpcoes]);
 
   const descartar = useCallback((chave: string) => {
     setEdicoes(({ [chave]: _descartada, ...resto }) => resto);
