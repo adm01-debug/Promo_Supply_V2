@@ -407,6 +407,8 @@ declare
   v_t public.tarefas;
   v_oid regprocedure;
   v_corpo text;
+  v_hoje date;
+  v_origem text;
 begin
   perform public.supply_processar_evento_tarefas(
     '55550000-0000-4000-8000-000000000003', 'os.fechada', 'design',
@@ -429,49 +431,56 @@ begin
     raise exception 'i: chave da R-17 inesperada';
   end if;
 
+  -- O mesmo evento e' processado uma vez so' (tres travas de idempotencia): a
+  -- reentrega usa um evento novo, com chave que ainda nao apareceu, e e' o unico
+  -- jeito de o prazo ser recalculado. Reentregar o mesmo evento nao serve: o motor
+  -- recusa evento repetido de proposito, mesmo depois de apagar o rastro do
+  -- primeiro (ele tambem olha o historico).
+  delete from public.tarefas where chave_idempotencia like '%55550000-0000-4000-8000-000000000013%';
+  delete from public.tarefas where origem_evento_id = '55550000-0000-4000-8000-000000000013';
+  delete from public.tarefa_inbox where evento_id = '55550000-0000-4000-8000-000000000013';
+  delete from public.evento_inbox where evento_id = '55550000-0000-4000-8000-000000000013';
+
   -- Mesma regra com o relogio depois das 18:00: expediente acabado, o prazo e' o
-  -- fim do expediente do proximo dia util, e um so' (o +1 duplo pulava dois).
-  -- O relogio e' empurrado pelo TEXTO da funcao do gatilho, que passa a ler um
-  -- `v_agora` fixo as 18:30 de um dia util; mexer em `now()` nao serve, e
-  -- `set_config(..., true)` expira antes do INSERT que dispara o gatilho (era o
-  -- motivo da prova falhar mesmo as 16h). O corpo real fica parado ao lado e e'
-  -- restaurado no fim do bloco.
+  -- fim do expediente do dia, e um so' (o "+1 duplo" da 20261222120000 pulava
+  -- dois). O relogio e' empurrado mexendo no TEXTO da funcao do gatilho, que passa
+  -- a usar um `v_agora` fixo as 18:30 de hoje. Mexer em `now()` nao serve, e
+  -- `set_config(..., true)` expira antes do INSERT que dispara o gatilho. O corpo
+  -- real volta no fim do bloco.
+  v_hoje := (now() at time zone 'America/Sao_Paulo')::date;
   select p.oid::regprocedure::text, pg_get_functiondef(p.oid)
     into v_oid, v_corpo
     from pg_proc p
    where p.proname = 'supply_tarefa_prazo_dias_uteis'
+     and p.pronargs = 0
    limit 1;
+  select pg_get_functiondef(v_oid::oid) into v_origem;
+  v_corpo := replace(v_origem,
+    'v_agora := now() at time zone c_fuso;',
+    format('v_agora := ''%s''::timestamp;', v_hoje + time '18:30'));
+  execute v_corpo;
+  begin
+    perform public.supply_processar_evento_tarefas(
+      '55550000-0000-4000-8000-000000000013', 'os.fechada', 'design',
+      '{"design_os_id":"OS-9001","pedido_numero":"4471","arte":"aprovada"}');
 
-  execute replace(v_corpo,
-    '  v_agora := now() at time zone c_fuso;',
-    '  v_agora := public.tarefas_proximo_dia_util((now() at time zone c_fuso)::date, null::date[]) + time ''18:30'';');
 
-  -- O mesmo evento e' processado uma vez so' (tres travas de idempotencia): o
-  -- caso adiado desfaz o fato e o registro das travas, e reemite o evento.
-  delete from public.tarefa_eventos
-   where tarefa_id in (select id from public.tarefas where chave_idempotencia like '%:os:OS-9001');
-  delete from public.tarefas where chave_idempotencia like '%:os:OS-9001';
-  delete from public.tarefa_inbox where evento_id = '55550000-0000-4000-8000-000000000003';
-  delete from public.evento_inbox where evento_id = '55550000-0000-4000-8000-000000000003';
-  perform public.supply_processar_evento_tarefas(
-    '55550000-0000-4000-8000-000000000003', 'os.fechada', 'design',
-    '{"design_os_id":"OS-9001","pedido_numero":"4471","arte":"aprovada"}');
-
-  select t.* into v_t from public.tarefas t where t.tipo = 'liberar_compra_fabricado';
-  if not found then raise exception 'i: R-17 nao criou tarefa adiada'; end if;
-  if position('OS-9001' in v_t.titulo) = 0 then
-    raise exception 'i: titulo sem a O.S. adiada: %', v_t.titulo; end if;
-  -- O relogio adiado e' o dia util seguinte as 18:30. Depois das 18:00 o
-  -- expediente acabou e o prazo e' o fim do expediente do PROXIMO dia util. O
-  -- gatilho ja comeca do dia util seguinte (`tarefas_proximo_dia_util`), entao
-  -- aqui anda UM dia util, nao dois.
-  if (v_t.prazo at time zone 'America/Sao_Paulo')::date <>
-       public.tarefas_proximo_dia_util(
-         public.tarefas_proximo_dia_util((now() at time zone 'America/Sao_Paulo')::date, null::date[]),
-         null::date[]) then
-    raise exception 'i: R-17 adiada deveria cair no proximo dia util, veio %', v_t.prazo; end if;
-  if (v_t.prazo at time zone 'America/Sao_Paulo')::time <> time '18:00' then
-    raise exception 'i: R-17 adiada deveria vencer no fim do expediente: %', v_t.prazo; end if;
-
+    select t.* into v_t from public.tarefas t
+     where t.tipo = 'liberar_compra_fabricado'
+     order by t.created_at desc, t.id desc
+     limit 1;
+    if not found then raise exception 'i: R-17 nao criou tarefa adiada'; end if;
+    if position('OS-9001' in v_t.titulo) = 0 then
+      raise exception 'i: titulo sem a O.S. adiada: %', v_t.titulo; end if;
+    -- Relogio de hoje as 18:30: o prazo tem que ser o fim do expediente de hoje.
+    -- O "+1 duplo" que a 20261230120000 conserta caia no dia util seguinte.
+    if (v_t.prazo at time zone 'America/Sao_Paulo')::date <> v_hoje then
+      raise exception 'i: R-17 adiada deveria cair no mesmo dia util (%), veio %', v_hoje, v_t.prazo; end if;
+    if (v_t.prazo at time zone 'America/Sao_Paulo')::time <> time '18:00' then
+      raise exception 'i: R-17 adiada deveria vencer no fim do expediente: %', v_t.prazo; end if;
+  exception when others then
+    execute v_corpo;
+    raise;
+  end;
   execute v_corpo;
 end $t$;
