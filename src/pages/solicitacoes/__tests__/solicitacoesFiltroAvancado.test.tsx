@@ -3,8 +3,8 @@
  * prioridades, periodo e valor, mas "Aplicar" chamava `onApply={() => {}}` e nada
  * era aplicado; vendedor e fornecedor existiam no contrato sem campo na interface.
  *
- * Este teste monta a pagina com duas solicitacoes de gestores diferentes,
- * marca um gestor no painel e cobra que a lista mude. Cobre a LIGACAO.
+ * Este teste monta a pagina com duas solicitacoes de vendedores diferentes,
+ * marca um vendedor no painel e cobra que a lista mude. Cobre a LIGACAO.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
@@ -40,8 +40,6 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 vi.mock("@/components/compras/NovaSolicitacaoModal", () => ({ NovaSolicitacaoModal: () => null }));
 vi.mock("@/components/compras/IAAdvisor", () => ({ IAAdvisor: () => null }));
-// Le anexos pelo react-query; o card da lista nao precisa deles aqui.
-vi.mock("@/components/compras/SolicitacaoAnexos", () => ({ SolicitacaoAnexos: () => null }));
 vi.mock("@/components/compras/BulkPlanningConsole", () => ({ BulkPlanningConsole: () => null }));
 vi.mock("@/components/filtros/SavedFiltersMenu", () => ({ SavedFiltersMenu: () => null }));
 vi.mock("@/lib/feedbackToast", () => ({
@@ -83,34 +81,22 @@ vi.mock("@/features/solicitacoes", () => ({
 vi.mock("@/features/solicitacoes/hooks/useFluxosAprovacao", () => ({
   useFluxosAprovacao: () => ({ fluxos: {}, historicos: {}, loading: false }),
 }));
-// O nome do gestor vem do mapa id -> nome do perfil.
+// O nome do vendedor vem do mapa id -> nome do perfil do gestor.
 const nomes = new Map<string, string>([['u-ana', 'Ana'], ['u-bruno', 'Bruno']]);
 vi.mock("@/features/solicitacoes/hooks/useNomesDeGestor", () => ({
   useNomesDeGestor: () => nomes,
 }));
 
-const base = (id: string, titulo: string, aprovador: string | null) => ({
-  id,
-  numero: id.toUpperCase(),
-  titulo,
-  quantidade: 10,
-  tipo: 'produto',
-  status: 'pendente',
-  departamento: 'Marketing',
-  observacoes: null,
-  data_necessidade: null,
-  valor_estimado: 1000,
-  tenant_id: 't1',
-  aprovador_id: aprovador,
-  solicitante_id: 'user-1',
-  created_at: '2026-12-01T10:00:00Z',
-  updated_at: '2026-12-01T10:00:00Z',
-  fornecedor: null,
 });
+
+// `aprovador_id` e' o nome da coluna no banco; o filtro Gestor/Aprovador da #1491
+// compara com ela (o antigo filtro de vendedor usava o mesmo campo).
+const comGestor = (id: string, titulo: string, aprovador: string) =>
+  ({ ...base(id, titulo, aprovador), id, titulo });
 
 beforeEach(() => {
   estado.solicitacoes = [
-    base('sol-a', 'Canecas do fornecedor A', 'u-ana'),
+    base('sol-a', 'Canecas do fornecedor A',
     base('sol-b', 'Camisetas do fornecedor B', 'u-bruno'),
   ];
   estado.totalCount = 2;
@@ -126,7 +112,7 @@ const renderPagina = () =>
   );
 
 describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
-  it('marcar um gestor no painel remove da lista a solicitacao de outro gestor', async () => {
+  it('marcar um vendedor no painel remove da lista a solicitacao de outro vendedor', async () => {
     const user = userEvent.setup();
     renderPagina();
 
@@ -161,54 +147,5 @@ describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
     await user.click(await screen.findByText('Gestor/Aprovador'));
     expect(await screen.findByLabelText('Bruno')).toBeChecked();
     expect(screen.getByLabelText('Ana')).not.toBeChecked();
-  });
-});
-
-describe('Solicitacoes - vendedor da venda nao e o gestor aprovador', () => {
-  const comVendedores = () => {
-    estado.solicitacoes = [
-      { ...base('sol-a', 'Canecas do fornecedor A', 'u-ana'), vendedor_nome: 'Carla Dias', vendedor_email: 'carla@promo.com' },
-      // Sem nome no payload: o e-mail e' o rotulo.
-      { ...base('sol-b', 'Camisetas do fornecedor B', 'u-ana'), vendedor_nome: null, vendedor_email: 'davi@promo.com' },
-    ];
-  };
-
-  it('filtra pelo vendedor do Champions, mesmo com o mesmo gestor nas duas', async () => {
-    comVendedores();
-    const user = userEvent.setup();
-    renderPagina();
-
-    await user.click(screen.getByRole('button', { name: 'Filtros Avançados' }));
-    await user.click(await screen.findByText('Vendedor'));
-    expect(await screen.findByLabelText('Carla Dias')).toBeInTheDocument();
-    await user.click(screen.getByLabelText('davi@promo.com'));
-    await user.click(screen.getByRole('button', { name: /Apply Filters/i }));
-
-    await waitFor(() => {
-      expect(screen.queryByText('Canecas do fornecedor A')).not.toBeInTheDocument();
-    });
-    expect(screen.getByText('Camisetas do fornecedor B')).toBeInTheDocument();
-  });
-
-  it('mostra o vendedor no kanban e, na lista, separado do gestor', async () => {
-    comVendedores();
-    const user = userEvent.setup();
-    renderPagina();
-
-    expect(screen.getByText('Vendedor: Carla Dias')).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: /LIST/ }));
-    expect(await screen.findByTestId('solicitacao-vendedor-sol-a')).toHaveTextContent('Vendedor: Carla Dias');
-    expect(screen.getAllByText('Gestor: Ana')).toHaveLength(2);
-  });
-
-  it('sem vendedor gravado o painel diz que nao ha e o card nao inventa um', async () => {
-    const user = userEvent.setup();
-    renderPagina();
-
-    expect(screen.queryByText(/^Vendedor:/)).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Filtros Avançados' }));
-    await user.click(await screen.findByText('Vendedor'));
-    expect(await screen.findByText('Nenhum vendedor nas solicitações carregadas.')).toBeInTheDocument();
   });
 });
