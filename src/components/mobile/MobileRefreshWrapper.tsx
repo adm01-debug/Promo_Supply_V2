@@ -45,11 +45,6 @@ export const MobileRefreshWrapper = React.forwardRef<HTMLDivElement, MobileRefre
       threshold: 70
     });
 
-  // Only render the pull-to-refresh UI on mobile
-  if (!isMobile) {
-    return <div className={className}>{children}</div>;
-  }
-
   const variantStyles = {
     default: {
       indicator: 'bg-card border-2 shadow-lg',
@@ -73,12 +68,16 @@ export const MobileRefreshWrapper = React.forwardRef<HTMLDivElement, MobileRefre
 
   const styles = variantStyles[variant];
 
+  // Celular e desktop usam a mesma árvore: trocar de árvore ao cruzar 768px (girar o
+  // celular) remontava `children` e perdia o texto digitado e a seleção.
   return (
     <div
       ref={containerRef}
-      className={cn('relative overflow-auto', className)}
-      {...handlers}
+      className={cn(isMobile && 'relative overflow-auto', className)}
+      {...(isMobile ? handlers : {})}
     >
+      {/* Only render the pull-to-refresh UI on mobile */}
+      {isMobile && (<>
       {/* Background effect when pulling */}
       <AnimatePresence>
         {pulling && (
@@ -234,11 +233,12 @@ export const MobileRefreshWrapper = React.forwardRef<HTMLDivElement, MobileRefre
           </motion.div>
         )}
       </AnimatePresence>
+      </>)}
 
       {/* Content with offset when pulling */}
       <motion.div
-        animate={{ 
-          y: refreshing || showSuccess ? 80 : pulling ? pullDistance : 0 
+        animate={{
+          y: !isMobile ? 0 : refreshing || showSuccess ? 80 : pulling ? pullDistance : 0
         }}
         transition={{ 
           type: 'spring', 
