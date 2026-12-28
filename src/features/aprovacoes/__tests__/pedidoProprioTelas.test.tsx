@@ -45,9 +45,14 @@ vi.mock('@/integrations/supabase/client', () => {
   const criarChain = (tabela: string) => {
     const chain: Record<string, unknown> = {};
     for (const m of ['select', 'eq', 'in', 'order', 'range', 'limit']) chain[m] = () => chain;
-    chain.single = async () => ({ data: h.linhas[0], error: null });
+    // `profiles`/`solicitacoes` fora da lista: `single` devolve o que a tela pediu, nao a linha da lista.
+    chain.single = async () => ({ data: tabela === 'solicitacoes' ? h.linhas[0] : null, error: null });
+    chain.maybeSingle = async () => ({ data: tabela === 'solicitacoes' ? h.linhas[0] : { full_name: 'Carla Dias' }, error: null });
     chain.then = (ok: (v: unknown) => unknown, falha?: (e: unknown) => unknown) =>
-      Promise.resolve({ data: tabela === 'solicitacoes' ? h.linhas : [], error: null }).then(ok, falha);
+      Promise.resolve({
+        data: tabela === 'solicitacoes' ? h.linhas : tabela === 'profiles' ? [{ full_name: 'Carla Dias' }] : [],
+        error: null,
+      }).then(ok, falha);
     return chain;
   };
   return { supabase: { from: criarChain } };

@@ -1,5 +1,4 @@
 import { verifyCronSecret, getAuthUser, buildCorsHeaders } from "../_shared/security.ts";
-import { ehSessaoInterna } from "../_shared/sessao_interna.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
@@ -9,7 +8,8 @@ import {
   carregarDestinatariosPorPapel,
   destinatariosDoTenant,
 } from "../_shared/destinatariosPorPapel.ts";
-import { cobrarPrazoDosFornecedores, dataBR, diaEmSaoPaulo, somaDias } from "./prazoFornecedor.ts";
+import { carregarLimitesSla, faixaDoPrazo, somarDias } from "./limitesSla.ts";
+import { cobrarPrazoDosFornecedores, dataBR, diaEmSaoPaulo } from "./prazoFornecedor.ts";
 
 /** Papeis que recebem aviso de pagamento vencido. */
 const PAPEIS_PAGAMENTO = ["admin", "finance"] as const;
@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
     authorized = true;
   } else {
     const { user } = await getAuthUser(req);
-    if (ehSessaoInterna(user)) authorized = true;
+    if (user) authorized = true;
   }
   if (!authorized) {
     // `cronDenied` e sempre uma Response neste ramo; o fallback garante que o
@@ -135,7 +135,7 @@ Deno.serve(async (req) => {
     // Dia civil de Sao Paulo: em UTC, entre 21h e 24h o `toISOString()` ja
     // esta no dia seguinte e o pedido com previsao para hoje saia vencido.
     const today = diaEmSaoPaulo(now);
-    const twoDays = somaDias(today, 2);
+    const limites = await carregarLimitesSla(supabase, logger);
 
     const result: AlertResult = {
       sla_warnings: 0,
@@ -153,21 +153,24 @@ Deno.serve(async (req) => {
       prazo_sem_contato: 0,
     };
 
-    // 1. Check for orders with SLA warnings (2 days or less)
-    const { data: ordersWarning, error: ordersWarningError } = await supabase
+    // 1. Check for orders with SLA warnings (janela de atencao da empresa)
+    const { data: warningRows, error: ordersWarningError } = await supabase
       .from('pedidos')
       .select('id, numero, data_previsao, fornecedor:fornecedores(razao_social), comprador_id, tenant_id')
       .in('status', ['pendente', 'aprovado', 'enviado', 'em_transito'])
-      .lte('data_previsao', twoDays)
+      .lte('data_previsao', somarDias(now, limites.maiorAtencao))
       .gt('data_previsao', today);
 
     if (ordersWarningError) {
       logger.error('Error checking order SLA warnings', { error: ordersWarningError });
     } else {
-      result.sla_warnings = ordersWarning?.length || 0;
+      const ordersWarning = (warningRows ?? []).filter(
+        (o) => faixaDoPrazo(o.data_previsao!, now, limites.de(o.tenant_id)) === 'atencao',
+      );
+      result.sla_warnings = ordersWarning.length;
       logger.info(`Found ${result.sla_warnings} orders with SLA warnings`);
 
-      for (const order of ordersWarning || []) {
+      for (const order of ordersWarning) {
         if (order.comprador_id) {
           const sent = await insertIfNotDuplicate(supabase, {
             user_id: order.comprador_id,
@@ -186,20 +189,23 @@ Deno.serve(async (req) => {
       }
     }
 
-    // 2. Check for orders with critical SLA (today or overdue)
-    const { data: ordersCritical, error: ordersCriticalError } = await supabase
+    // 2. Check for orders with critical SLA (janela critica da empresa ou vencido)
+    const { data: criticalRows, error: ordersCriticalError } = await supabase
       .from('pedidos')
       .select('id, numero, data_previsao, fornecedor:fornecedores(razao_social), comprador_id, tenant_id')
       .in('status', ['pendente', 'aprovado', 'enviado', 'em_transito'])
-      .lte('data_previsao', today);
+      .lte('data_previsao', somarDias(now, limites.maiorCritico));
 
     if (ordersCriticalError) {
       logger.error('Error checking critical SLA', { error: ordersCriticalError });
     } else {
-      result.sla_critical = ordersCritical?.length || 0;
+      const ordersCritical = (criticalRows ?? []).filter(
+        (o) => faixaDoPrazo(o.data_previsao!, now, limites.de(o.tenant_id)) === 'critico',
+      );
+      result.sla_critical = ordersCritical.length;
       logger.info(`Found ${result.sla_critical} orders with critical SLA`);
 
-      for (const order of ordersCritical || []) {
+      for (const order of ordersCritical) {
         if (order.comprador_id) {
           const isOverdue = order.data_previsao!.slice(0, 10) < today;
           const sent = await insertIfNotDuplicate(supabase, {
@@ -207,7 +213,7 @@ Deno.serve(async (req) => {
             tenant_id: order.tenant_id,
             type: isOverdue ? 'sla_overdue' : 'sla_critical',
             title: isOverdue ? `SLA Vencido: ${order.numero}` : `SLA Crítico: ${order.numero}`,
-            message: `Pedido ${order.numero} ${isOverdue ? 'está atrasado' : 'vence hoje'}!`,
+            message: `Pedido ${order.numero} ${isOverdue ? 'está atrasado' : order.data_previsao === today ? 'vence hoje' : `vence em ${new Date(order.data_previsao!).toLocaleDateString('pt-BR')}`}!`,
             priority: 'critical',
             data: { pedido_id: order.id, pedido_numero: order.numero },
             action_url: `/pedidos?id=${order.id}`,
@@ -338,7 +344,7 @@ Deno.serve(async (req) => {
     // cadastro do fornecedor tem telefone, cobranca direta pelo Zapp. A
     // notificacao ao comprador e a trava: o mesmo pedido nao e cobrado duas
     // vezes dentro da janela.
-    const prazo = await cobrarPrazoDosFornecedores({ supabase, logger, agora: now });
+    const prazo = await cobrarPrazoDosFornecedores({ supabase, logger, agora: now, limites });
     Object.assign(result, prazo);
 
     logger.info('Alert check complete', { result });

@@ -29,7 +29,7 @@ interface SLASettingsStore {
 }
 
 const DEFAULT_SETTINGS: SLASettings = {
-  warningThresholdDays: 3,
+  warningThresholdDays: 2,
   criticalThresholdDays: 1,
   checkIntervalMinutes: 1,
   enableBrowserNotifications: true,

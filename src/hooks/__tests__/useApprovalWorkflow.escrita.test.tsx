@@ -161,6 +161,35 @@ describe('useApprovalWorkflow - escrita negada pelo RLS nao vira sucesso', () =>
     expect(h.toast.error).not.toHaveBeenCalled();
   });
 
+  it('sem saldo, mostra o motivo e nao manda para a DLQ (reprocessar nao adianta)', async () => {
+    h.estado.atualizado['approval_steps'] = {
+      data: null,
+      error: { code: 'P0001', message: 'orcamento_insuficiente: Saldo insuficiente. Disponível: 10' },
+    };
+    const { result } = renderHook(() => useApprovalWorkflow(), { wrapper: criarWrapper() });
+
+    let ok = true;
+    await act(async () => { ok = await result.current.approveStep('step-1'); });
+
+    expect(ok).toBe(false);
+    expect(h.toast.error).toHaveBeenCalledWith('Saldo insuficiente. Disponível: 10');
+    expect(h.toast.success).not.toHaveBeenCalled();
+    expect(h.dlq.pushToDLQ).not.toHaveBeenCalled();
+  });
+
+  it('fluxo ja fechado pelo banco na ultima etapa ainda anuncia a liberacao', async () => {
+    h.estado.single['approval_workflows'] = { data: { status: 'approved' }, error: null };
+    h.estado.atualizado['approval_steps'] = { data: [{ id: 'step-1' }], error: null };
+    h.estado.lista['approval_steps'] = { data: [{ id: 'step-1', status: 'approved', etapa: 1 }], error: null };
+    const { result } = renderHook(() => useApprovalWorkflow(), { wrapper: criarWrapper() });
+
+    let ok = false;
+    await act(async () => { ok = await result.current.approveStep('step-1'); });
+
+    expect(ok).toBe(true);
+    expect(h.toast.success).toHaveBeenCalledWith('Aprovação finalizada! Solicitação liberada.');
+  });
+
   it('aprovar etapa fora de ordem e recusado e nao fecha o workflow', async () => {
     h.estado.single['approval_steps'] = {
       data: {

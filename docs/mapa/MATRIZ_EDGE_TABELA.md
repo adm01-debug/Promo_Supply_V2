@@ -21,7 +21,7 @@
 | `check-approval-escalations` | `approval_history`, `approval_steps`, `approval_workflows`, `solicitacoes` |
 | `check-cotacao-followup` | `cotacoes`, `notifications`, `profiles` |
 | `check-expiry-alerts` | `contracts`, `cotacoes`, `pagamentos`, `profiles`, `user_roles` |
-| `check-sla-alerts` | `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
+| `check-sla-alerts` | `pagamentos`, `pedidos`, `sla_config`, `solicitacoes`, `user_roles` |
 | `cotacao-followup-request` | `cotacoes`, `notifications` |
 | `dependency-health` | `audit_logs`, `dependency_health`, `dependency_health_history` |
 | `erp-credential-encrypt` | `user_tenants` |
@@ -98,6 +98,7 @@
 | `scim_provisioning_log` | `scim-v2` |
 | `security_definer_baseline` | `run-audit` |
 | `security_logs` | `admin-usuarios` |
+| `sla_config` | `check-sla-alerts` |
 | `solicitacoes` | `check-approval-escalations`, `check-sla-alerts`, `escalate-solicitacao`, `punchout-receive`, `receive-os-sync`, `weekly-report`, `weekly-summary-report` |
 | `sourcing_events` | `portal-fornecedor-convite` |
 | `sourcing_invitations` | `portal-fornecedor-convite` |
