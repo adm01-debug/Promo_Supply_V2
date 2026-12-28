@@ -21,6 +21,9 @@ vi.mock('@/hooks/useCatalogoPim', () => ({
     supplier_external_id: '23059', supplier_reference: '09182-CRE', name: 'Caneta', min_quantity: 50,
   }]),
 }));
+// A compra pela tela esta pausada (`COMPRA_XBZ_PAUSADA` nao e' nulo): sem destravar
+// aqui, o botao de incluir fica desabilitado e o teste mediria a pausa, nao o carrinho.
+vi.mock('../pausaCompraXbz', () => ({ COMPRA_XBZ_PAUSADA: null }));
 vi.mock('../XbzPedidosTab', () => ({ XbzPedidosTab: () => <p>aba de pedidos</p> }));
 vi.mock('../XbzNetworkPanel', () => ({ XbzNetworkPanel: () => null }));
 vi.mock('../XbzCredenciaisDialog', () => ({ XbzCredenciaisDialog: () => null }));
