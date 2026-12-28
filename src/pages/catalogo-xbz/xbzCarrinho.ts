@@ -5,35 +5,7 @@
  * vivo. Por isso nada aqui presume campo presente: campo ausente não quebra a
  * tela e nunca conta como preenchido na hora de gerar pedido.
  */
-/**
- * Item do carrinho (DOCS/INTEGRACOES/XBZ.md §4.5). Formato reconstruído do JS do
- * portal e nunca visto ao vivo: todo campo é opcional.
- */
-export interface XbzCarrinhoItem {
-  id?: number;
-  produtoId?: number;
-  produtoNome?: string;
-  produtoCodigoSistema?: string;
-  produtoCodigoComposto?: string;
-  quantidade?: number;
-  vendaMinima?: number;
-  vendaEmMultiplos?: number;
-  ignoraAcrescimoVendaAbaixoDoMinimo?: boolean;
-  acrescimoPercentualVendaAbaixoDoMinimo?: number;
-  precoTotalComTaxas?: number;
-  entregaTipoId?: number;
-  pagtoTipoSelecionadoId?: number;
-  pedidoPessoaId?: number;
-  clienteOC?: string | null;
-  pedidoDetalhes?: string | null;
-  /** "Selecionado para envio": só estes viram pedido. */
-  gerarPedido?: number | boolean;
-  sobEncomendaAviso?: string | boolean | null;
-  sobEncomendaCiente?: number | boolean;
-  duplicidadeDetectada?: boolean;
-  duplicidadeDetalhes?: string | null;
-  [key: string]: unknown;
-}
+import type { XbzCarrinhoItem } from '@/hooks/useXbzIntegration';
 
 /** Número finito maior que zero, ou 0 para ausente, booleano ou lixo. */
 export function positivo(valor: unknown): number {

@@ -2,9 +2,6 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
-// Estes casos valem para a compra ligada; a pausa tem teste próprio.
-vi.mock('../pausaCompraXbz', () => ({ COMPRA_XBZ_PAUSADA: null }));
-
 const invoke = vi.fn();
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { functions: { invoke: (...args: unknown[]) => invoke(...args) } },

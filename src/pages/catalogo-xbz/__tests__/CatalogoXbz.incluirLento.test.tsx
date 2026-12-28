@@ -3,6 +3,9 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
+// Inclusão com a compra ligada; a pausa tem teste próprio.
+vi.mock('../pausaCompraXbz', () => ({ COMPRA_XBZ_PAUSADA: null }));
+
 let responderXbz: () => void = () => {};
 const adicionarItem = vi.fn(() => new Promise((resolve) => { responderXbz = () => resolve({}); }));
 vi.mock('@/features/auth', () => ({ useAuth: () => ({ hasRole: () => false }) }));

@@ -14,9 +14,10 @@ import { lerCatalogoXbzNoPim, XBZ_PIM_LIMITE, type XbzProdutoPim } from './xbzCa
 interface XbzCatalogoTabProps {
   canAddToCart: boolean;
   showPrices: boolean;
+  onCartChanged?: () => void;
 }
 
-export function XbzCatalogoTab({ canAddToCart, showPrices }: XbzCatalogoTabProps) {
+export function XbzCatalogoTab({ canAddToCart, showPrices, onCartChanged }: XbzCatalogoTabProps) {
   // Etapa 166: o catalogo vem do PIM (view v_compras_catalogo via
   // external-db-bridge), nao mais dos endpoints de catalogo da XBZ -- o AGENTS.md
   // proibe raspar catalogo de fornecedor. O que continua na API da XBZ e so
@@ -44,16 +45,15 @@ export function XbzCatalogoTab({ canAddToCart, showPrices }: XbzCatalogoTabProps
 
   const handleSearch = useCallback(() => {
     if (!isBuscaValida(term)) return;
-    // `refetch` roda com o termo do render atual: num termo novo ele repetiria a
-    // busca anterior (na primeira, o catálogo inteiro da XBZ, sem filtro).
-    if (term.trim() === termoBuscado) void consulta.refetch();
-    else setTermoBuscado(term.trim());
-  }, [term, termoBuscado, consulta]);
+    setTermoBuscado(term.trim());
+    void consulta.refetch();
+  }, [term, consulta]);
 
   const handleAdd = useCallback(async (produto: XbzProdutoPim, quantidade: number) => {
     if (!produto.podeComprar) return;
-    await adicionarItem(produto.id, quantidade);
-  }, [adicionarItem]);
+    const added = await adicionarItem(produto.id, quantidade);
+    if (added !== null) onCartChanged?.();
+  }, [adicionarItem, onCartChanged]);
 
   return (
     <Card>
@@ -176,7 +176,7 @@ export function XbzCatalogoTab({ canAddToCart, showPrices }: XbzCatalogoTabProps
                             variant="outline"
                             onClick={() => handleAdd(v, Number(digitado))}
                             disabled={carrinhoOcupado || !v.podeComprar || erroQuantidade !== null}
-                            title={v.semCompraPor ?? undefined}
+                            title={v.podeComprar ? undefined : 'O PIM não tem o código da XBZ para este item, então o carrinho da XBZ não o aceita'}
                             aria-label={`Adicionar ${v.nome} ao carrinho XBZ`}
                           >
                             <ShoppingCart className="h-4 w-4" aria-hidden="true" />

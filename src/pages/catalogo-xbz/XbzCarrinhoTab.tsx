@@ -18,7 +18,6 @@ import {
   type XbzItemEdicao,
 } from './xbzCarrinho';
 import { XbzCarrinhoItemRow, type XbzOpcao } from './XbzCarrinhoItemRow';
-import { COMPRA_XBZ_PAUSADA } from './pausaCompraXbz';
 
 interface XbzCarrinhoTabProps {
   canGenerateOrders: boolean;
@@ -33,7 +32,6 @@ interface Opcoes {
 
 /** Por que não dá para gerar pedido agora; `null` = pode. */
 function motivoBloqueio(itens: XbzCarrinhoItem[], edicoes: Record<string, XbzItemEdicao>): string | null {
-  if (COMPRA_XBZ_PAUSADA) return COMPRA_XBZ_PAUSADA;
   if (itens.some((item, i) => itemAlterado(item, edicoes[chaveItem(item, i)]))) {
     return 'Salve ou descarte as alterações antes de gerar pedidos.';
   }
@@ -249,7 +247,7 @@ export function XbzCarrinhoTab({ canGenerateOrders, canWrite }: XbzCarrinhoTabPr
             >
               {cooldownActive ? `Aguarde ${cooldown}s…` : 'Gerar pedidos na XBZ'}
             </Button>
-            {bloqueio && itens && (itens.length > 0 || COMPRA_XBZ_PAUSADA) ? (
+            {bloqueio && itens && itens.length > 0 ? (
               <p className="text-sm text-muted-foreground">{bloqueio}</p>
             ) : null}
           </>
