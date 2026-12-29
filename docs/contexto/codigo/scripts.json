@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 61,
+ "total": 62,
  "scripts": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -704,6 +704,15 @@
    "npm_scripts": [
     "test:bridge"
    ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/varrer-orfaos.cjs",
+   "descricao": "Varredura de orfaos em src/ pelo caminho REAL do import. Entrada unica: index.html -> src/main.tsx. Resolve alias @/*, lazy(),",
+   "linhas": 80,
+   "env": [],
+   "npm_scripts": [],
    "workflows": [],
    "orfao": false
   }

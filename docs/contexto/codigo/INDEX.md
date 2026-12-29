@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `27d562d352dcf227a4c1627350d20812b41f7abb` (2026-12-29T09:42:38-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `287984f859f664c1ca8d882ba24a12e4944c57f7` (2026-12-29T12:13:51-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1527), SQL (811), Markdown (161), JavaScript (88), Shell (29), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1528), SQL (811), Markdown (162), JavaScript (89), Shell (29), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2700 |
-| arquivos_codigo | 1618 |
-| linhas_codigo | 299324 |
+| arquivos_total | 2703 |
+| arquivos_codigo | 1620 |
+| linhas_codigo | 299528 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,17 +48,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 188 |
 | migrations | 587 |
 | cron_jobs | 98 |
-| testes | 779 |
+| testes | 780 |
 | workflows | 21 |
-| scripts | 61 |
-| docs_md | 161 |
+| scripts | 62 |
+| docs_md | 162 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
 - componentes: src/components (230), src/pages (116), src/features (33)
 - hooks: src/hooks (83), src/features (17), src/components (9)
 - servicos_logica: src/lib (58), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (554), co-localizado (*.test) (86), outro (83)
+- testes: co-localizado (__tests__) (554), co-localizado (*.test) (87), outro (83)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -371,7 +371,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/migrations/ledger.json (36)
-- docs/pendencias/_indice.md (28)
+- docs/pendencias/_indice.md (27)
 - src/integrations/supabase/types.ts (17)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (11)
@@ -384,7 +384,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
 - supabase/functions/eventos-inbox/index.ts (9)
 - supabase/functions/receive-os-sync/mapping.test.ts (9)
-- .github/workflows/main.yml (8)
+- supabase/functions/spot-api/index.ts (9)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -458,10 +458,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
-- subpastas de docs/: docs/plano-execucao-2026-12-25 (29), docs/pendencias (19), docs/agentes (11), docs/qa (9), docs/auditoria (7), docs/arsenal-auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/integracao (2), docs/ci (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
+- subpastas de docs/: docs/plano-execucao-2026-12-25 (29), docs/pendencias (20), docs/agentes (11), docs/qa (9), docs/auditoria (7), docs/arsenal-auditoria (5), docs/auditoria-design (4), docs/contexto (2), docs/conventions (2), docs/integracao (2), docs/ci (1), docs/mapa (1), docs/planos (1), docs/resgate-bd-docker (1)
 
 
 ## Últimos commits
+- 2026-12-29 `287984f` fix(spot): o log volta a contar pedidos e o ciclo deixa de morrer no erro 22 (#1554)
+- 2026-12-29 `58b3afb` chore(docs): versiona a varredura de orfaos e classifica os 21 achados (#1555)
 - 2026-12-29 `27d562d` fix(auth): declara no config que o cadastro de passkey exige login (#1551)
 - 2026-12-29 `13dc49d` fix(compras): ações em massa, kanban e aprovações (pedidos cancelam com motivo) (#1519)
 - 2026-12-29 `15d0d67` fix(eventos): aviso de ocorrência com quantidade vazia passa a ser aceito (#1549)
@@ -475,8 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `e041623` fix(scim): aplica filter, startIndex e count na listagem de usuários (#1513)
 - 2026-12-27 `d2ead27` fix(triagem): encerrar a ocorrência só libera o saldo com a mercadoria aprovada (#1524)
 - 2026-12-27 `63c1e81` fix(xbz): incluir não muda de aba e a busca não carrega o catálogo inteiro (#1523)
-- 2026-12-27 `2d81390` fix(ui): brilho do card nao cobre mais o clique no conteudo (#1522)
-- 2026-12-27 `8a8b974` fix(cotacao): aviso só diz enviado quando o e-mail saiu (#1516)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

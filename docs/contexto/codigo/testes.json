@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 779,
+ "total": 780,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 715
+  "unit": 716
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 86
+   "arquivos": 87
   },
   {
    "padrao": "outro",
@@ -5958,6 +5958,16 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/_shared/spot_retry.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "supabase/functions/_shared/retry.ts",
+    "supabase/functions/_shared/spot_api.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/validation.error_response.test.ts",
    "tipo": "unit",
    "linhas": 31,
@@ -7224,8 +7234,9 @@
   "supabase/functions/_shared/punchout_crypto.ts": 1,
   "supabase/functions/_shared/remetente.ts": 1,
   "supabase/functions/_shared/request_id.ts": 1,
+  "supabase/functions/_shared/retry.ts": 1,
   "supabase/functions/_shared/security.ts": 2,
-  "supabase/functions/_shared/spot_api.ts": 1,
+  "supabase/functions/_shared/spot_api.ts": 2,
   "supabase/functions/_shared/tarefasDeCompras.ts": 1,
   "supabase/functions/_shared/validation.ts": 3,
   "supabase/functions/_shared/webauthn_verify.ts": 2,

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "27d562d352dcf227a4c1627350d20812b41f7abb",
+  "commit": "287984f859f664c1ca8d882ba24a12e4944c57f7",
   "branch": "main",
-  "data_commit": "2026-12-29T09:42:38-03:00",
+  "data_commit": "2026-12-29T12:13:51-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "287984f",
+    "data": "2026-12-29",
+    "assunto": "fix(spot): o log volta a contar pedidos e o ciclo deixa de morrer no erro 22 (#1554)"
+   },
+   {
+    "sha": "58b3afb",
+    "data": "2026-12-29",
+    "assunto": "chore(docs): versiona a varredura de orfaos e classifica os 21 achados (#1555)"
+   },
    {
     "sha": "27d562d",
     "data": "2026-12-29",
@@ -121,23 +131,13 @@
     "sha": "d69af1c",
     "data": "2026-12-27",
     "assunto": "fix(scim): aplica o escopo da empresa do token nas operações de usuário (#1506)"
-   },
-   {
-    "sha": "7d74bb0",
-    "data": "2026-12-27",
-    "assunto": "fix(edge): reforça a conferência de identidade no login por passkey (#1512)"
-   },
-   {
-    "sha": "29b80e6",
-    "data": "2026-12-27",
-    "assunto": "ci: rascunho roda só o rápido e avisos guardam só o último (#1505)"
    }
   ],
-  "arquivos_mudados_7d": 563,
+  "arquivos_mudados_7d": 568,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 294
+    "mudancas": 291
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 143
+    "mudancas": 145
    },
    {
     "pasta": "src/pages/admin",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -254,7 +254,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/functions/spot-api/index.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": ".github/workflows/main.yml",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 8
    },
    {
@@ -270,15 +278,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/spot-api/index.ts",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/agentes/github-ci.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2700,
-  "arquivos_codigo": 1618,
-  "linhas_codigo": 299324,
+  "arquivos_total": 2703,
+  "arquivos_codigo": 1620,
+  "linhas_codigo": 299528,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 188,
   "migrations": 587,
   "cron_jobs": 98,
-  "testes": 779,
+  "testes": 780,
   "workflows": 21,
-  "scripts": 61,
-  "docs_md": 161
+  "scripts": 62,
+  "docs_md": 162
  },
  "por_pasta": {
   "eslint.config.js": {
@@ -434,6 +434,10 @@
    "arquivos": 1,
    "linhas": 265
   },
+  "scripts/varrer-orfaos.cjs": {
+   "arquivos": 1,
+   "linhas": 80
+  },
   "src/App.tsx": {
    "arquivos": 1,
    "linhas": 90
@@ -499,8 +503,8 @@
    "linhas": 359
   },
   "supabase/functions": {
-   "arquivos": 254,
-   "linhas": 45507
+   "arquivos": 255,
+   "linhas": 45631
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -667,7 +671,7 @@
  ],
  "qualidade": {
   "any": 278,
-  "console_log": 113,
+  "console_log": 115,
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,

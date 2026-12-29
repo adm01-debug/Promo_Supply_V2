@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "27d562d352dcf227a4c1627350d20812b41f7abb",
+  "sha": "287984f859f664c1ca8d882ba24a12e4944c57f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-29 12:58 UTC",
-  "files_total": 2701,
-  "code_files": 2430,
-  "code_lines": 409306,
+  "generated_at": "2026-12-29 15:52 UTC",
+  "files_total": 2705,
+  "code_files": 2432,
+  "code_lines": 409510,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c15177bc6532bf5f",
+ "facts_hash": "8bc84c277d2f9980",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,12 +326,13 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 833,
+   ".ts": 834,
    ".sql": 811,
    ".tsx": 693,
    ".mjs": 85,
    ".py": 5,
-   ".js": 3
+   ".js": 3,
+   ".cjs": 1
   },
   "monorepo_packages": [],
   "supabase_config": {
@@ -55135,8 +55136,8 @@
   },
   {
    "module": "scripts",
-   "files": 98,
-   "lines": 33273,
+   "files": 99,
+   "lines": 33353,
    "tables": [
     "a",
     "a_tabela",
@@ -55238,8 +55239,8 @@
     "check-migrations.mjs: !/usr/bin/env node",
     "check-promo-tarefas.mjs: !/usr/bin/env node",
     "graphify-local.mjs: !/usr/bin/env node",
-    "cenarios.mjs: Simulação de cenários do gerador: monta centenas de repositórios sintéticos (variantes de SQL, rotas, menus, edges, workflows, monorepo, Python, arquivos corrompidos, fuzz) e confere: não trava, erros_do_gerador vazio, saída determinística e extração esperada. Rodar: node scripts/ai-context/cenarios …",
-    "gerar.mjs: !/usr/bin/env node Gera o contexto de projeto para agentes de IA (padrão: inventario/ia/*). Zero dependências. Node >= 18. Genérico: funciona em qualquer repositório. JS/TS (React, Next, Vue, Svelte, Nuxt, Remix, Astro, Express/Hono/Fastify/Nest), Python (FastAPI/Flask/Django), e qualquer outra ling …"
+    "varrer-orfaos.cjs: Varredura de orfaos em src/ pelo caminho REAL do import. Entrada unica: index.html -> src/main.tsx. Resolve alias @/*, lazy(), import() dinamico, import.meta.glob e new Worker(new URL(...)). Parser: ts.preProcessFile (nao regex: import de efeito colateral e invisivel).",
+    "cenarios.mjs: Simulação de cenários do gerador: monta centenas de repositórios sintéticos (variantes de SQL, rotas, menus, edges, workflows, monorepo, Python, arquivos corrompidos, fuzz) e confere: não trava, erros_do_gerador vazio, saída determinística e extração esperada. Rodar: node scripts/ai-context/cenarios …"
    ],
    "deps": [
     "#",
@@ -55294,6 +55295,7 @@
     "scripts/rls-audit.ts",
     "scripts/stress-test.ts",
     "scripts/validate-bridge.ts",
+    "scripts/varrer-orfaos.cjs",
     "scripts/ai-context/cenarios.mjs",
     "scripts/ai-context/gerar.mjs",
     "scripts/ai-context/gerar.unit.mjs",
@@ -55361,8 +55363,7 @@
     "scripts/inventario/banco.sql",
     "scripts/inventario/gerar-banco.mjs",
     "scripts/inventario/gerar-repo.mjs",
-    "scripts/inventario/gerar-rotas.mjs",
-    "scripts/inventario/mudou-conteudo.mjs"
+    "scripts/inventario/gerar-rotas.mjs"
    ]
   },
   {
@@ -57044,8 +57045,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 254,
-   "lines": 45507,
+   "files": 255,
+   "lines": 45631,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -57210,6 +57211,7 @@
     "supabase/functions/_shared/security.ts",
     "supabase/functions/_shared/simulation-engine.ts",
     "supabase/functions/_shared/spot_api.ts",
+    "supabase/functions/_shared/spot_retry.test.ts",
     "supabase/functions/_shared/tarefasDeCompras.ts",
     "supabase/functions/_shared/telemetry.ts",
     "supabase/functions/_shared/validation.error_response.test.ts",
@@ -57238,8 +57240,7 @@
     "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
     "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts",
     "supabase/functions/_shared/promo-tarefas/contrato.endpoints.test.ts",
-    "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts",
-    "supabase/functions/_shared/promo-tarefas/contrato.test.ts"
+    "supabase/functions/_shared/promo-tarefas/contrato.receptor.test.ts"
    ]
   },
   {
@@ -60420,6 +60421,7 @@
     "id"
    ],
    "spot_api_sync_log": [
+    "action",
     "called_at",
     "endpoint",
     "error_message",
@@ -69636,6 +69638,10 @@
    {
     "file": "supabase/functions/_shared/security.ts",
     "text": "alternar entre múltiplas empresas do grupo, deve passar `preferredTenantId`"
+   },
+   {
+    "file": "supabase/functions/_shared/spot_api.ts",
+    "text": "* Decide se a chamada ao SPOT deve ser repetida."
    },
    {
     "file": "supabase/functions/_shared/tarefasDeCompras.ts",
@@ -88269,6 +88275,12 @@
     "kind": "filtra"
    },
    {
+    "file": "supabase/functions/spot-api/index.ts",
+    "field": "status",
+    "value": "success",
+    "kind": "filtra"
+   },
+   {
     "file": "supabase/functions/spot-proxy/index.ts",
     "field": "status",
     "value": "rejected",
@@ -89613,6 +89625,12 @@
     "name": "rank",
     "params": "[stamp, order]: readonly [string, Record<string, unknown>]",
     "body": ""
+   },
+   {
+    "file": "supabase/functions/_shared/spot_api.ts",
+    "name": "shouldRetrySpot",
+    "params": "error: unknown",
+    "body": "const spot = (error as { spot?: ReturnType<typeof describeSpotError> }).spot; if (spot) return spot.retryable; return /timeout|network|fetch failed|5\\d\\d/i.test((error as Error)?.message ?? \"\");"
    },
    {
     "file": "supabase/functions/_shared/tarefasDeCompras.ts",
@@ -117639,6 +117657,18 @@
     "name": "scim-v2 nao mantem copia propria da comparacao de tempo constante"
    },
    {
+    "file": "supabase/functions/_shared/spot_retry.test.ts",
+    "name": "spot 22: o erro cru nao e retentado antes de reautenticar"
+   },
+   {
+    "file": "supabase/functions/_shared/spot_retry.test.ts",
+    "name": "spot 22: apos reautenticar, o retry repete a chamada"
+   },
+   {
+    "file": "supabase/functions/_shared/spot_retry.test.ts",
+    "name": "spot 22: relancar sem retryable derruba o ciclo (regressao)"
+   },
+   {
     "file": "supabase/functions/_shared/validation.error_response.test.ts",
     "name": "errorResponse: "
    },
@@ -133660,7 +133690,8 @@
       "escreve:supabase/functions/scim-v2/log.ts",
       "escreve:supabase/functions/scim-v2/log_test.ts",
       "escreve:supabase/functions/spot-api/index.ts",
-      "escreve:supabase/functions/workflow-engine/index.ts"
+      "escreve:supabase/functions/workflow-engine/index.ts",
+      "filtra:supabase/functions/spot-api/index.ts"
      ],
      "critical": [
       "compara:src/components/compras/AdvancedProcurementKPIs.tsx",
@@ -155109,6 +155140,11 @@
      "body": "const checks: Check[] = []; const opt = await pedir(\"OPTIONS\", { bearer: anonKey }); checks.push(espera(\"OPTIONS responde 2xx (preflight CORS)\", opt, opt.status >= 200 && opt.status < 300)); const get = await pedir(\"GET\", { bearer: anonKey }); checks.push(espera(\"GET é recusado com 405\", get, get.status === 405 && /method not allowed/i.test(erroDe(get)))); const anon = await pedir(\"POST\", { bearer: anonKey, corpo: { operation: \"select\", table: tabela, limit: 1 } }); checks.push(espera(\"POST só c …"
     }
    ]
+  },
+  "scripts/varrer-orfaos.cjs": {
+   "path": "scripts/varrer-orfaos.cjs",
+   "lines": 80,
+   "doc": "Varredura de orfaos em src/ pelo caminho REAL do import. Entrada unica: index.html -> src/main.tsx. Resolve alias @/*, lazy(), import() dinamico, import.meta.glob e new Worker(new URL(...)). Parser: ts.preProcessFile (nao regex: import de efeito colateral e invisivel)."
   },
   "scripts/ai-context/cenarios.mjs": {
    "path": "scripts/ai-context/cenarios.mjs",
@@ -195127,7 +195163,7 @@
   },
   "supabase/functions/_shared/spot_api.ts": {
    "path": "supabase/functions/_shared/spot_api.ts",
-   "lines": 413,
+   "lines": 444,
    "exports": [
     "const SPOT_DAILY_LIMITS",
     "const SPOT_QUOTA_RESERVE",
@@ -195155,7 +195191,9 @@
     "class SpotUpsertError",
     "interface SpotUpsertClient",
     "interface SpotUpsertLogger",
-    "function chunk"
+    "function chunk",
+    "function shouldRetrySpot",
+    "function erroAposReautenticacao"
    ],
    "dyn_from": 3,
    "errors": [
@@ -195180,6 +195218,9 @@
      "value": "100"
     }
    ],
+   "rule_comments": [
+    "* Decide se a chamada ao SPOT deve ser repetida."
+   ],
    "doc": "Helpers puros da integração com a API oficial SPOT / Stricker (https://ws.spotgifts.com.br/api/v1SSL/). Este módulo NÃO importa nada do runtime Deno de propósito: assim ele pode ser coberto por testes unitários com Vitest (ver src/tests/spot/spotApi.test.ts). Referência: API_SPOT_STRICKER_v2_1 — dad …",
    "calc_fns": [
     {
@@ -195196,7 +195237,23 @@
      "name": "rank",
      "params": "[stamp, order]: readonly [string, Record<string, unknown>]",
      "body": ""
+    },
+    {
+     "name": "shouldRetrySpot",
+     "params": "error: unknown",
+     "body": "const spot = (error as { spot?: ReturnType<typeof describeSpotError> }).spot; if (spot) return spot.retryable; return /timeout|network|fetch failed|5\\d\\d/i.test((error as Error)?.message ?? \"\");"
     }
+   ]
+  },
+  "supabase/functions/_shared/spot_retry.test.ts": {
+   "path": "supabase/functions/_shared/spot_retry.test.ts",
+   "lines": 64,
+   "is_test": true,
+   "doc": "Ciclo do spot-api com erro 22: o retry TEM de acontecer depois de reautenticar. Historia (29/12/2026): em 8 ciclos do dia a unica chamada registrada foi o erro 22 e o ciclo morreu ali. Causa: ao reautenticar, callSpot relancava o erro sem a marca `retryable`, entao shouldRetrySpot caia no teste de m …",
+   "tests": [
+    "spot 22: o erro cru nao e retentado antes de reautenticar",
+    "spot 22: apos reautenticar, o retry repete a chamada",
+    "spot 22: relancar sem retryable derruba o ciclo (regressao)"
    ]
   },
   "supabase/functions/_shared/tarefasDeCompras.ts": {
@@ -201908,7 +201965,7 @@
   },
   "supabase/functions/spot-api/index.ts": {
    "path": "supabase/functions/spot-api/index.ts",
-   "lines": 683,
+   "lines": 712,
    "tables": [
     {
      "table": "tenants",
@@ -201961,6 +202018,14 @@
     {
      "table": "spot_pedidos",
      "op": "upsert"
+    },
+    {
+     "table": "spot_api_sync_log",
+     "op": "select"
+    },
+    {
+     "table": "spot_api_sync_log",
+     "op": "update"
     }
    ],
    "table_cols": {
@@ -201983,8 +202048,10 @@
      "session_cookie"
     ],
     "spot_api_sync_log": [
+     "action",
      "endpoint",
-     "id"
+     "id",
+     "status"
     ]
    },
    "env": [
@@ -202062,6 +202129,11 @@
     {
      "field": "status",
      "value": "quota_blocked",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "success",
      "kind": "filtra"
     }
    ],
@@ -207419,10 +207491,33 @@
   }
  },
  "git": {
-  "sha": "27d562d352dcf227a4c1627350d20812b41f7abb",
+  "sha": "287984f859f664c1ca8d882ba24a12e4944c57f7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "287984f",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(spot): o log volta a contar pedidos e o ciclo deixa de morrer no erro 22 (#1554)",
+    "files": [
+     "supabase/functions/_shared/spot_api.ts",
+     "supabase/functions/_shared/spot_retry.test.ts",
+     "supabase/functions/spot-api/index.ts"
+    ]
+   },
+   {
+    "sha": "58b3afb",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(docs): versiona a varredura de orfaos e classifica os 21 achados (#1555)",
+    "files": [
+     ".orfaos.json",
+     "docs/pendencias/orfaos-src-2026-12-29.md",
+     "scripts/automation.config.json",
+     "scripts/varrer-orfaos.cjs"
+    ]
+   },
    {
     "sha": "27d562d",
     "date": "2026-12-29",
@@ -207835,28 +207930,6 @@
      "src/pages/catalogo-xbz/xbzCatalogoPim.ts",
      "src/pages/catalogo-xbz/xbzHelpers.ts"
     ]
-   },
-   {
-    "sha": "7e5fbd3",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(edge): passkey e SCIM passam a ler todas as páginas de usuários (#1502)",
-    "files": [
-     "supabase/functions/scim-v2/index.ts",
-     "supabase/functions/scim-v2/paginacao_test.ts",
-     "supabase/functions/webauthn-authenticate/index.ts",
-     "supabase/functions/webauthn-authenticate/paginacao_test.ts"
-    ]
-   },
-   {
-    "sha": "abdb28e",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(aprovacao): registrar em audit_logs a recusa por segregacao de funcao (#1501)",
-    "files": [
-     "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
-     "src/hooks/useApprovalWorkflow.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -207901,10 +207974,6 @@
     3
    ],
    [
-    "supabase/functions/scim-v2/index.ts",
-    3
-   ],
-   [
     "src/components/compras/SolicitacaoKanban.tsx",
     2
    ],
@@ -207925,10 +207994,6 @@
     2
    ],
    [
-    "src/hooks/useApprovalWorkflow.ts",
-    2
-   ],
-   [
     "src/pages/kanban/KanbanWorkflow.tsx",
     2
    ],
@@ -207938,6 +208003,14 @@
    ],
    [
     "supabase/functions/eventos-inbox/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
+    2
+   ],
+   [
+    "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
     2
    ]
   ]

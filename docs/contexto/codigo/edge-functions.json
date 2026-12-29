@@ -94,6 +94,7 @@
   "supabase/functions/_shared/security.ts",
   "supabase/functions/_shared/simulation-engine.ts",
   "supabase/functions/_shared/spot_api.ts",
+  "supabase/functions/_shared/spot_retry.test.ts",
   "supabase/functions/_shared/tarefasDeCompras.ts",
   "supabase/functions/_shared/telemetry.ts",
   "supabase/functions/_shared/validation.error_response.test.ts",
@@ -1572,7 +1573,7 @@
    "nome": "spot-api",
    "entrada": "supabase/functions/spot-api/index.ts",
    "arquivos": 1,
-   "linhas": 683,
+   "linhas": 712,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",

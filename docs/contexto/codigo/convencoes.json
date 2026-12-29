@@ -24,7 +24,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (554)",
-   "co-localizado (*.test) (86)",
+   "co-localizado (*.test) (87)",
    "outro (83)"
   ],
   "edge_functions": "supabase/functions",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(spot): o log volta a contar pedidos e o ciclo deixa de morrer no erro 22 (#1554)",
+   "chore(docs): versiona a varredura de orfaos e classifica os 21 achados (#1555)",
    "fix(auth): declara no config que o cadastro de passkey exige login (#1551)",
    "fix(compras): ações em massa, kanban e aprovações (pedidos cancelam com motivo) (#1519)",
-   "fix(eventos): aviso de ocorrência com quantidade vazia passa a ser aceito (#1549)",
-   "fix: resgate de 5 correções de UI sem PR (cabeçalho, girar tela, auditoria XBZ, urgências, carrinho) (#1546)",
-   "fix(tarefas): só o fabricado com gravação espera a O.S., e a falha do motor aparece na lista (#1545)"
+   "fix(eventos): aviso de ocorrência com quantidade vazia passa a ser aceito (#1549)"
   ]
  },
  "pr_template": null,

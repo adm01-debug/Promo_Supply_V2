@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `27d562d352` · branch `main` · 2026-12-29 12:58 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `287984f859` · branch `main` · 2026-12-29 15:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1389,7 +1389,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `string` | compara | `src/pages/catalogo-xbz/xbzEspelho.ts` |
 | `status` | `submitted` | escreve | `src/hooks/useSourcingWorkflow.ts` |
 | `status` | `succeeded` | compara | `supabase/migrations/20260711183343_43dc2b31-4f1c-4e2d-bea9-1da967fe29e5.sql` |
-| `status` | `success` | compara, escreve | `src/components/compras/AdvancedProcurementKPIs.tsx`<br>`src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/admin-telemetria/AdminTelemetria.tsx`<br>`src/pages/admin/ERPConnections.tsx`<br>`src/pages/admin/scimProvisioningLog.ts`<br>… +14 |
+| `status` | `success` | compara, escreve, filtra | `src/components/compras/AdvancedProcurementKPIs.tsx`<br>`src/pages/acompanhamento/Acompanhamento.tsx`<br>`src/pages/admin-telemetria/AdminTelemetria.tsx`<br>`src/pages/admin/ERPConnections.tsx`<br>`src/pages/admin/scimProvisioningLog.ts`<br>… +14 |
 | `status` | `sucess` | compara | `src/pages/acompanhamento/Acompanhamento.tsx` |
 | `status` | `sucesso` | compara | `src/pages/acompanhamento/Acompanhamento.tsx` |
 | `status` | `sugerido` | escreve, filtra | `src/pages/recompra/RecompraInteligente.tsx` |
@@ -2594,6 +2594,10 @@ _nenhum item encontrado_
 - **rank([stamp, order]: readonly [string, Record<string, unknown>])** — `supabase/functions/_shared/spot_api.ts`
   ```
   
+  ```
+- **shouldRetrySpot(error: unknown)** — `supabase/functions/_shared/spot_api.ts`
+  ```
+  const spot = (error as { spot?: ReturnType<typeof describeSpotError> }).spot; if (spot) return spot.retryable; return /timeout|network|fetch failed|5\d\d/i.test((error as Error)?.message ?? "");
   ```
 - **gerarTarefaDeCompras(cliente: ClienteRpc, e: EventoDeCompras)** — `supabase/functions/_shared/tarefasDeCompras.ts`
   ```
@@ -3857,7 +3861,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 | `finance` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 
-## K. Testes como especificação (7053 testes em 642 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7056 testes em 643 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4161,7 +4165,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/fornecedorModalCategorias.test.tsx` | 7 | FornecedorModal — categorias atendidas · falha ao salvar expõe mensagem viva e mantém o modal aberto · o campo obrigatório vazio é marcado como inválido e a marcação sai ao digitar · sem a prop  … |
 | `src/components/compras/__tests__/produtoPersonalizacoes.test.tsx` | 7 | técnicas de gravação do produto (espelho do PIM) · lê produto_personalizacoes com recomendada primeiro · mostra preço, limites, posições e a origem do dado · sem técnica sincronizada mostra o estado vazio, nunca preço inventado … |
 | `src/components/compras/__tests__/solicitacaoAnexos.test.tsx` | 7 | SolicitacaoAnexos · nao consulta nada antes de abrir: um cartao por solicitacao nao vira N consultas · ao abrir, lista os anexos com nome sem carimbo, tamanho e data · abrir o anexo assina a URL do bucket documentos e abre em outra aba … |
-| … +342 linhas — lista completa em `context.json` | | |
+| … +343 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4509,4 +4513,4 @@ _nenhum item encontrado_
 | * Traduz "usuario deve ficar com o papel X" em operacoes minimas sobre as linhas | `src/pages/admin/usuariosAdmin.ts` |
 | * As leituras trazem apenas as N linhas mais recentes (ver LIMITE_HISTORICO_APROVACOES | `src/pages/aprovacoes/aprovacoesData.ts` |
 | comparacao nao deve ser feita. | `src/pages/aprovacoes/aprovacoesData.ts` |
-| … +369 linhas — lista completa em `context.json` | |
+| … +370 linhas — lista completa em `context.json` | |
