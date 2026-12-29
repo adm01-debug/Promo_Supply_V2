@@ -2350,6 +2350,10 @@
     {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
+    },
+    {
+      "arquivo": "20270111173000_alcada_de_compra_por_papel.sql",
+      "sha256": "e67bc79b70c65e83bef334823165f05ff2bafb24d9f095aac5d331036e667606"
     }
   ]
 }

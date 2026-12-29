@@ -131,7 +131,7 @@ export const PendingApprovalsList = () => {
     if (!organizationId) return;
     setReprocessando(true);
     try {
-      const criadas = await reprocessarSemAprovador(organizationId, resolverTenantId(tenantId, organizationId));
+      const criadas = await reprocessarSemAprovador();
       if (criadas > 0) {
         toast.success(`${criadas} solicitacao(oes) agora tem aprovador designado`);
         await fetchPendingWorkflows();

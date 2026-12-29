@@ -1,6 +1,6 @@
 /**
  * Limite efetivo da aprovacao automatica, lido das mesmas fontes que o gatilho
- * do banco (`auto_aprovar_solicitacao_abaixo_da_alcada`, migration
+ * do banco (`auto_approve_low_value_solicitacao`, migration
  * 20261128200000).
  *
  * A tela de nova solicitacao dizia "Fast Track: aprovacao automatica
@@ -9,7 +9,7 @@
  *
  *   1. `min(approval_rules.valor_min)` das regras ativas do tenant/organizacao;
  *   2. `cost_centers.approval_threshold` do centro de custo da solicitacao;
- *   3. R$ 1.000 (legado, quando nada esta' configurado).
+ *   3. R$ 1.000, so' quando nenhum dos dois esta' configurado.
  *
  * Com a Matriz de Alcada configurada abaixo de mil, a tela prometia aprovacao
  * automatica para um valor que o banco mandaria para a escada de aprovacao.
@@ -53,7 +53,7 @@ export function calcularLimiteAlcada({ pisoDaMatriz, limiteDoCentroDeCusto }: Fo
   if (centroValido !== null) {
     candidatos.push({ valor: centroValido, origem: "centro-de-custo" });
   }
-  candidatos.push({ valor: LIMITE_LEGADO, origem: "legado" });
+  if (candidatos.length === 0) candidatos.push({ valor: LIMITE_LEGADO, origem: "legado" });
 
   const vencedor = candidatos.reduce((menor, atual) => (atual.valor < menor.valor ? atual : menor));
   return {
