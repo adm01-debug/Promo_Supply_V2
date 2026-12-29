@@ -299,9 +299,9 @@
         "name": "admin-usuarios",
         "slug": "admin-usuarios",
         "status": "ACTIVE",
-        "updated_at": 1798499529299,
+        "updated_at": 1798557861206,
         "verify_jwt": true,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1785935820451,
@@ -311,9 +311,9 @@
         "name": "ai-demand-prediction",
         "slug": "ai-demand-prediction",
         "status": "ACTIVE",
-        "updated_at": 1798499532041,
+        "updated_at": 1798557867221,
         "verify_jwt": true,
-        "version": 91
+        "version": 92
       },
       {
         "created_at": 1785935824160,
@@ -323,9 +323,9 @@
         "name": "ai-negotiation",
         "slug": "ai-negotiation",
         "status": "ACTIVE",
-        "updated_at": 1798499534735,
+        "updated_at": 1798557870223,
         "verify_jwt": true,
-        "version": 93
+        "version": 94
       },
       {
         "created_at": 1785935827299,
@@ -335,9 +335,9 @@
         "name": "ai-supplier-risk",
         "slug": "ai-supplier-risk",
         "status": "ACTIVE",
-        "updated_at": 1798499537757,
+        "updated_at": 1798557873082,
         "verify_jwt": true,
-        "version": 77
+        "version": 78
       },
       {
         "created_at": 1785935830982,
@@ -347,9 +347,9 @@
         "name": "ai-supplier-suggestion",
         "slug": "ai-supplier-suggestion",
         "status": "ACTIVE",
-        "updated_at": 1798499540414,
+        "updated_at": 1798557876331,
         "verify_jwt": true,
-        "version": 92
+        "version": 93
       },
       {
         "created_at": 1785935866015,
@@ -419,21 +419,21 @@
         "name": "cotacao-followup-request",
         "slug": "cotacao-followup-request",
         "status": "ACTIVE",
-        "updated_at": 1798499552888,
+        "updated_at": 1798557888680,
         "verify_jwt": true,
-        "version": 44
+        "version": 45
       },
       {
         "created_at": 1785935910356,
-        "entrypoint_path": "file:///app/supabase/functions/dependency-health/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/dependency-health/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798557891435,
         "verify_jwt": false,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1795210713630,
@@ -443,9 +443,9 @@
         "name": "erp-credential-encrypt",
         "slug": "erp-credential-encrypt",
         "status": "ACTIVE",
-        "updated_at": 1798499557886,
+        "updated_at": 1798557894498,
         "verify_jwt": true,
-        "version": 57
+        "version": 58
       },
       {
         "created_at": 1785935841869,
@@ -455,9 +455,9 @@
         "name": "erp-sync",
         "slug": "erp-sync",
         "status": "ACTIVE",
-        "updated_at": 1798499560550,
+        "updated_at": 1798557897302,
         "verify_jwt": true,
-        "version": 88
+        "version": 89
       },
       {
         "created_at": 1795374141517,
@@ -467,33 +467,33 @@
         "name": "escalate-solicitacao",
         "slug": "escalate-solicitacao",
         "status": "ACTIVE",
-        "updated_at": 1798499563174,
+        "updated_at": 1798557900211,
         "verify_jwt": true,
-        "version": 60
+        "version": 61
       },
       {
         "created_at": 1797330000090,
-        "entrypoint_path": "file:///app/supabase/functions/eventos-despachante/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-despachante/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798557903554,
         "verify_jwt": false,
-        "version": 62
+        "version": 63
       },
       {
         "created_at": 1796985734540,
-        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798543138380,
+        "updated_at": 1798557907211,
         "verify_jwt": false,
-        "version": 91
+        "version": 92
       },
       {
         "created_at": 1785935927495,
@@ -503,9 +503,9 @@
         "name": "external-db-bridge",
         "slug": "external-db-bridge",
         "status": "ACTIVE",
-        "updated_at": 1798499571588,
+        "updated_at": 1798557910097,
         "verify_jwt": true,
-        "version": 76
+        "version": 77
       },
       {
         "created_at": 1785935838150,
@@ -515,9 +515,9 @@
         "name": "fiscal-orchestrator",
         "slug": "fiscal-orchestrator",
         "status": "ACTIVE",
-        "updated_at": 1798499574211,
+        "updated_at": 1798557913348,
         "verify_jwt": true,
-        "version": 90
+        "version": 91
       },
       {
         "created_at": 1785935858385,
@@ -527,9 +527,9 @@
         "name": "generate-contract-pdf",
         "slug": "generate-contract-pdf",
         "status": "ACTIVE",
-        "updated_at": 1798499576676,
+        "updated_at": 1798557916439,
         "verify_jwt": true,
-        "version": 74
+        "version": 75
       },
       {
         "created_at": 1785935862710,
@@ -539,9 +539,9 @@
         "name": "guided-buying-ai",
         "slug": "guided-buying-ai",
         "status": "ACTIVE",
-        "updated_at": 1798499579360,
+        "updated_at": 1798557919635,
         "verify_jwt": true,
-        "version": 92
+        "version": 93
       },
       {
         "created_at": 1794580652434,
@@ -743,9 +743,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798557268106,
         "verify_jwt": false,
-        "version": 170
+        "version": 172
       },
       {
         "created_at": 1785935930982,
