@@ -20,7 +20,8 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { cn, parseDateValue } from "@/lib/utils";
+import { cn } from "@/lib/utils";
+import { formatDateBR } from "@/lib/dateUtils";
 import { SolicitacaoCard } from "@/components/compras/SolicitacaoCard";
 import { SolicitacaoKanban } from "@/components/compras/SolicitacaoKanban";
 import { NovaSolicitacaoModal } from "@/components/compras/NovaSolicitacaoModal";
@@ -285,9 +286,10 @@ const Solicitacoes = () => {
         : statusFilter === "todas" || s.status === statusFilter;
       const matchesTipo = tipoFilter === "todos" || s.tipo === tipoFilter;
 
-      const solicitacaoDate = parseDateValue(s.prazoEntrega);
-      const matchesDateFrom = !advancedFilters.dateRange.from || solicitacaoDate >= new Date(advancedFilters.dateRange.from);
-      const matchesDateTo = !advancedFilters.dateRange.to || solicitacaoDate <= new Date(advancedFilters.dateRange.to);
+      // Compara dia com dia (AAAA-MM-DD). Sem prazo, `prazoEntrega` e a criacao, que tem hora: vale o dia local dela.
+      const dia = formatDateBR(s.prazoEntrega, 'yyyy-MM-dd', '');
+      const matchesDateFrom = !advancedFilters.dateRange.from || dia >= advancedFilters.dateRange.from;
+      const matchesDateTo = !advancedFilters.dateRange.to || dia <= advancedFilters.dateRange.to;
 
       const solicitacaoValor = s.valorTotal || 0;
       const matchesValorMin = solicitacaoValor >= advancedFilters.valorMin;
