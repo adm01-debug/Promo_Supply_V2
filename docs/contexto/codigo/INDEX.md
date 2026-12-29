@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2762ca467d0428ccec1fc48027b684b3a2eec13d` (2026-12-29T12:56:42-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `bd002293ddb868a4660ba83587326624dd417b4d` (2026-12-29T14:35:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `bd00229` chore(deps): une os 3 bumps do Dependabot numa entrega (#1557)
 - 2026-12-29 `2762ca4` fix: bloquear injeção de fórmula nos 4 exportadores de CSV (E098) (#1556)
 - 2026-12-29 `287984f` fix(spot): o log volta a contar pedidos e o ciclo deixa de morrer no erro 22 (#1554)
 - 2026-12-29 `58b3afb` chore(docs): versiona a varredura de orfaos e classifica os 21 achados (#1555)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `d29c5e7` fix(xbz): compra pela tela fica pausada até corrigir o código da cor (#1529)
 - 2026-12-27 `0f404df` fix(aprovacoes): desfazer em massa só quando dá para voltar, exclusão avisa uma vez (#1517)
 - 2026-12-27 `e041623` fix(scim): aplica filter, startIndex e count na listagem de usuários (#1513)
-- 2026-12-27 `d2ead27` fix(triagem): encerrar a ocorrência só libera o saldo com a mercadoria aprovada (#1524)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

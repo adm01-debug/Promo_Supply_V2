@@ -88,27 +88,27 @@
   "dependencias": 70,
   "dev_dependencias": 37,
   "principais": {
-   "@supabase/supabase-js": "^2.120.1",
+   "@supabase/supabase-js": "^2.121.0",
    "@tanstack/query-sync-storage-persister": "^5.108.9",
    "@tanstack/react-query": "^5.108.9",
    "@tanstack/react-query-persist-client": "^5.108.9",
    "date-fns": "4.4.0",
    "framer-motion": "^15.0.3",
-   "i18next": "^27.2.15",
+   "i18next": "^27.2.17",
    "i18next-browser-languagedetector": "^8.3.2",
    "next-themes": "^0.4.6",
    "react": "^19.3.1",
    "react-day-picker": "^10.0.3",
    "react-dom": "^19.3.1",
    "react-error-boundary": "^6.1.7",
-   "react-hook-form": "^7.93.0",
-   "react-i18next": "^17.1.13",
+   "react-hook-form": "^7.94.0",
+   "react-i18next": "^18.0.5",
    "react-markdown": "^10.1.0",
    "react-router-dom": "^7.18.8",
    "recharts": "^3.11.3",
    "tailwindcss-animate": "^1.0.7",
    "zod": "^4.6.7",
-   "zustand": "^5.1.0"
+   "zustand": "^5.1.1"
   },
   "engines": null,
   "packageManager": null
@@ -1011,12 +1011,12 @@
    {
     "pacote": "i18next",
     "servico": "i18next",
-    "versao": "^27.2.15"
+    "versao": "^27.2.17"
    },
    {
     "pacote": "react-i18next",
     "servico": "i18next",
-    "versao": "^17.1.13"
+    "versao": "^18.0.5"
    },
    {
     "pacote": "@tanstack/react-query",
@@ -1031,7 +1031,7 @@
    {
     "pacote": "@supabase/supabase-js",
     "servico": "Supabase",
-    "versao": "^2.120.1"
+    "versao": "^2.121.0"
    },
    {
     "pacote": "zod",

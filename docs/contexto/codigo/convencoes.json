@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore(deps): une os 3 bumps do Dependabot numa entrega (#1557)",
    "fix: bloquear injeção de fórmula nos 4 exportadores de CSV (E098) (#1556)",
    "fix(spot): o log volta a contar pedidos e o ciclo deixa de morrer no erro 22 (#1554)",
    "chore(docs): versiona a varredura de orfaos e classifica os 21 achados (#1555)",
-   "fix(auth): declara no config que o cadastro de passkey exige login (#1551)",
-   "fix(compras): ações em massa, kanban e aprovações (pedidos cancelam com motivo) (#1519)"
+   "fix(auth): declara no config que o cadastro de passkey exige login (#1551)"
   ]
  },
  "pr_template": null,

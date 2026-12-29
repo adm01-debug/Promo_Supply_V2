@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2762ca467d0428ccec1fc48027b684b3a2eec13d",
+  "sha": "bd002293ddb868a4660ba83587326624dd417b4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-29 16:21 UTC",
+  "generated_at": "2026-12-29 17:50 UTC",
   "files_total": 2706,
   "code_files": 2433,
   "code_lines": 409550,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "45051eddcac48d9b",
+ "facts_hash": "5adaa1bfd0a8ab33",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -23,7 +23,7 @@
     "in": "package.json"
    },
    "@supabase/supabase-js": {
-    "version": "^2.120.1",
+    "version": "^2.121.0",
     "role": "Supabase (DB/Auth/Storage/Functions)",
     "in": "package.json"
    },
@@ -38,7 +38,7 @@
     "in": "package.json"
    },
    "i18next": {
-    "version": "^27.2.15",
+    "version": "^27.2.17",
     "role": "i18n",
     "in": "package.json"
    },
@@ -48,7 +48,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.94.0",
+    "version": "^1.96.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -58,7 +58,7 @@
     "in": "package.json"
    },
    "react-hook-form": {
-    "version": "^7.93.0",
+    "version": "^7.94.0",
     "role": "Forms (react-hook-form)",
     "in": "package.json"
    },
@@ -78,7 +78,7 @@
     "in": "package.json"
    },
    "zustand": {
-    "version": "^5.1.0",
+    "version": "^5.1.1",
     "role": "Estado Zustand",
     "in": "package.json"
    },
@@ -93,7 +93,7 @@
     "in": "package.json"
    },
    "vite": {
-    "version": "^8.4.4",
+    "version": "^8.4.6",
     "role": "Bundler Vite",
     "in": "package.json"
    },
@@ -207534,10 +207534,21 @@
   }
  },
  "git": {
-  "sha": "2762ca467d0428ccec1fc48027b684b3a2eec13d",
+  "sha": "bd002293ddb868a4660ba83587326624dd417b4d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "bd00229",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "chore(deps): une os 3 bumps do Dependabot numa entrega (#1557)",
+    "files": [
+     "bun.lock",
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "2762ca4",
     "date": "2026-12-29",
@@ -207956,15 +207967,6 @@
      "src/features/aprovacoes/pedidoProprio.ts",
      "src/pages/kanban/KanbanWorkflow.tsx",
      "src/pages/solicitacoes/Solicitacoes.tsx"
-    ]
-   },
-   {
-    "sha": "cddcaa1",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): veredito das 468 tags arquivo/* e bundle de 27/12 (#1507)",
-    "files": [
-     "docs/auditoria/VEREDITO_TAGS_261227.md"
     ]
    }
   ],
