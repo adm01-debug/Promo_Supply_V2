@@ -232,6 +232,23 @@ describe('useApprovalWorkflow - escrita negada pelo RLS nao vira sucesso', () =>
     expect(h.toast.success).not.toHaveBeenCalled();
   });
 
+  it('quem criou a solicitacao nao rejeita: nada e gravado nem vai para a DLQ', async () => {
+    h.estado.single['solicitacoes'] = { data: { solicitante_id: 'u1' }, error: null };
+    const { result } = renderHook(() => useApprovalWorkflow(), { wrapper: criarWrapper() });
+    h.estado.enviados = [];
+
+    let ok = true;
+    await act(async () => { ok = await result.current.rejectStep('step-1', 'sem verba'); });
+
+    expect(ok).toBe(false);
+    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('Segregação de funções'));
+    expect(h.toast.success).not.toHaveBeenCalled();
+    expect(h.dlq.pushToDLQ).not.toHaveBeenCalled();
+    // Unica gravacao permitida: a trilha da tentativa recusada. Nenhuma escrita
+    // em approval_steps, approval_workflows ou solicitacoes.
+    expect(h.estado.enviados.map((e) => e.tabela)).toEqual(['audit_logs']);
+  });
+
   it('a ultima etapa nao fecha o workflow enquanto houver etapa anterior pendente', async () => {
     h.estado.single['approval_steps'] = {
       data: {
