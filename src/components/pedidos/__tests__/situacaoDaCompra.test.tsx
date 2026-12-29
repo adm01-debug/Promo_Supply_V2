@@ -12,7 +12,7 @@ vi.mock("@/lib/feedbackToast", () => ({ toast }));
 
 const BASE = {
   quantidade_total: 100, quantidade_aprovada: 90, triagens: 1, saldo_retido_por: "peca_reprovada", encerrada_em: null,
-  encerramento_motivo: null, quantidade_final: null, valor_devido: null, pode_encerrar: true,
+  encerramento_motivo: null, quantidade_final: null, valor_devido: null, pode_encerrar: true, ha_pecas_nao_aprovadas: true,
 };
 
 function montar(situacao: unknown, pedido: Record<string, unknown> = {}) {
@@ -76,5 +76,10 @@ describe("SituacaoDaCompra", () => {
   it("quem não é de Compras nem do Financeiro não vê a conta", async () => {
     montar(null);
     expect(await screen.findByText("Disponível para Compras e Financeiro.")).toBeInTheDocument();
+  });
+
+  it('mostra as peças aceitas que o Estoque ainda não aprovou', async () => {
+    montar({ ...BASE, saldo_retido_por: "aguarda_estoque_aprovar", aguarda_aprovacao_de: 10 });
+    expect(await screen.findByText(/Falta o Estoque aprovar as 10 peças que Compras aceitou/)).toBeInTheDocument();
   });
 });

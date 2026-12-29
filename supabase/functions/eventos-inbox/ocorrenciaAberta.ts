@@ -37,13 +37,14 @@ export const IdsSchema = z.object({
 
 export const DadosSchema = z.object({
   ocorrencia_id: z.string().min(1),
-  quantidade_divergente: z.number(),
+  // Nulo = o Estoque ainda nao sabe quantas.
+  quantidade_divergente: z.number().nullable(),
   motivo: z.string().min(1),
   aberta_em: instante.optional(),
 }).passthrough();
 
 /** Recusas de negocio do banco: 422 (reenviar nao conserta). */
-export const RECUSAS = ['pedido_desconhecido', 'ocorrencia_sem_id', 'ocorrencia_sem_motivo', 'origem_invalida'];
+export const RECUSAS = ['pedido_desconhecido', 'ocorrencia_sem_id', 'ocorrencia_sem_motivo', 'origem_invalida', 'ocorrencia_de_outra_ordem'];
 
 export interface ResultadoOcorrencia {
   repetido: boolean;

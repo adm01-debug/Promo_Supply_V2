@@ -64,6 +64,12 @@ export function SituacaoDaCompra({
                 </p>
               )
             )}
+            {!data.encerrada_em && (data.aguarda_aprovacao_de ?? 0) > 0 && (
+              <p className="text-sm text-amber-300">
+                Falta o Estoque aprovar as {data.aguarda_aprovacao_de} peças que Compras aceitou. O pedido de nova triagem vai sozinho; sem a
+                aprovação, elas não são pagas.
+              </p>
+            )}
             {data.pode_encerrar && (
               <Button size="sm" variant="outline" onClick={() => setAberto(true)} data-testid="compra-encerrar">
                 O fornecedor não vai completar
