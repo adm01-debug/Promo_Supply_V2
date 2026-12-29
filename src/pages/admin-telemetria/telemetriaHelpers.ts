@@ -1,6 +1,7 @@
 import { format } from "date-fns/format";
 import { toast } from '@/lib/feedbackToast';
 import { logger } from '@/lib/logger';
+import { escapeCSV as escapeCSVLib } from '@/lib/exportData';
 
 export interface TelemetryRow {
   id: string;
@@ -90,8 +91,7 @@ export function exportCSV(rows: TelemetryRow[], timeFilter: string) {
     r.count_mode ?? "-",
     (r.error_message || "").replace(/"/g, '""'),
   ]);
-  const escapeCSV = (v: string) =>
-    v.includes(",") || v.includes('"') || v.includes("\n") ? `"${v}"` : v;
+  const escapeCSV = (v: string) => escapeCSVLib(v, ";");
   const content = [headers.map(escapeCSV).join(";"), ...csvRows.map(r => r.map(escapeCSV).join(";"))].join("\r\n");
   const blob = new Blob(["\uFEFF" + content], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
