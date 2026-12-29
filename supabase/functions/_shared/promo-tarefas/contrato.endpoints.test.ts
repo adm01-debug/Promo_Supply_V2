@@ -35,10 +35,21 @@ import {
   type ModoContrato,
 } from './eventos.ts';
 import type { ModoEnvelope } from './envelope.ts';
+import { ehRetirada } from './dataDaRetirada.ts';
 import { criarHandlerInbox } from './inbox.ts';
 import { ErroDeValidacaoSchema, MENSAGENS, MOTIVOS_DE_CAMPO, type MotivoDoCampo } from './validacao.ts';
 
 const SEGREDO = 'segredo-de-teste-sem-valor-em-producao';
+/** Aviso `so_identificado` só entra com a chave própria de quem o publica (0.23.3 e 0.23.4, remetente.ts). */
+const CHAVE_DO_DONO: Record<string, string> = { dp: 'chave-de-teste-do-dp', supply: 'chave-de-teste-do-supply' };
+const REMETENTES = Object.fromEntries(Object.entries(CHAVE_DO_DONO).map(([s, c]) => [s, [c]]));
+function chaveDe(texto: string): string {
+  const ev = REGISTRO.eventos.find((e) => e.so_identificado && texto.includes(`"tipo":"${e.tipo}"`));
+  if (!ev) return SEGREDO;
+  const curto = Object.entries(REGISTRO.sistemas ?? {}).find(([, nome]) => ev.dono === nome)?.[0];
+  assert(curto && CHAVE_DO_DONO[curto], `${ev.tipo}: falta a chave de teste de ${ev.dono}`);
+  return CHAVE_DO_DONO[curto];
+}
 const UUID_A = '11111111-1111-4111-8111-111111111111';
 const UUID_B = '22222222-2222-4222-8222-222222222222';
 const EV = '33333333-3333-4333-8333-333333333333';
@@ -88,7 +99,7 @@ async function postar(handler: (r: Request) => Promise<Response>, corpo: unknown
   const texto = typeof corpo === 'string' ? corpo : JSON.stringify(corpo);
   const res = await handler(new Request('http://local/edge', {
     method: 'POST',
-    headers: await cabecalhosAssinados(SEGREDO, texto),
+    headers: await cabecalhosAssinados(chaveDe(texto), texto),
     body: texto,
   }));
   const bruto = await res.text();
@@ -107,7 +118,7 @@ function tarefasInbox(modoContrato: ModoContrato = 'off') {
   const { banco, chamadas } = bancoFalso();
   const avisos: string[] = [];
   const handler = criarHandlerInbox({
-    segredos: [SEGREDO], banco, modoContrato, registro: EM_DIA, logErro: (...a) => avisos.push(a.map(String).join(' ')),
+    segredos: [SEGREDO], remetentes: REMETENTES, banco, modoContrato, registro: EM_DIA, logErro: (...a) => avisos.push(a.map(String).join(' ')),
   });
   return { handler, chamadas, avisos };
 }
@@ -116,7 +127,7 @@ function eventosInbox(modoContrato: ModoContrato = 'off', modoEnvelope: ModoEnve
   const { caixa, recebidos } = caixaFalsa();
   const avisos: string[] = [];
   const handler = criarHandlerRecebedor({
-    segredos: [SEGREDO], caixa, modoContrato, modoEnvelope, registro: EM_DIA, logErro: (...a) => avisos.push(a.map(String).join(' ')),
+    segredos: [SEGREDO], remetentes: REMETENTES, caixa, modoContrato, modoEnvelope, registro: EM_DIA, logErro: (...a) => avisos.push(a.map(String).join(' ')),
   });
   return { handler, recebidos, avisos };
 }
@@ -533,6 +544,20 @@ Deno.test('tarefas-inbox exigir: apelido de id (pedido_id) é conferido como uni
   assertEquals(dados.pedido_id, champions_pedido_id);
 });
 
+Deno.test('tarefas-inbox: a hora do fato vai junto dos dados (0.23.3); sem ela, nenhum campo a mais', async () => {
+  const { banco } = bancoFalso();
+  let dados: Record<string, unknown> = {};
+  const handler = criarHandlerInbox({
+    segredos: [SEGREDO],
+    banco: { ...banco, processarEvento: (e) => { dados = e.dados; return banco.processarEvento(e); } },
+  });
+  const aviso = { evento_id: EV, tipo: 'credito.decidido', origem: 'finance', ids: { champions_pedido_id: UUID_A }, dados: { _ocorrido_em: 'forjada' } };
+  assertEquals((await postar(handler, { ...aviso, ocorrido_em: '2027-01-11T09:05:00Z' })).status, 200);
+  assertEquals(dados._ocorrido_em, '2027-01-11T09:05:00Z');   // a do envelope vence a que vier nos dados
+  assertEquals((await postar(handler, { ...aviso, dados: {} })).status, 200);
+  assertEquals('_ocorrido_em' in dados, false);
+});
+
 // =============================================================================
 // Envelope v2 (eventos-inbox): cada falta no formato único
 // =============================================================================
@@ -660,6 +685,7 @@ function amostra(e: Esquema): unknown {
       if (e.format === 'uuid') return UUID_A;
       if (e.format === 'date-time') return '2026-12-25T12:00:00Z';
       if (e.format === 'date') return '2026-12-25';
+      if (e.pattern) return ['a'.repeat(64), 'gifts:materiais/a.png'].find((v) => new RegExp(e.pattern as string).test(v)) ?? 'sem amostra para o padrao';
       return 'x'.repeat(Math.max(1, Number(e.minLength ?? 1)));
     case 'integer':
       return Math.max(1, Number(e.minimum ?? 1));
@@ -721,7 +747,7 @@ Deno.test('todos os contratos registrados: cada obrigatório ausente, null, de t
       const campo = caminho.join('.');
       const casos: Array<{ nome: string; valor: unknown; motivo: MotivoDoCampo }> = [
         { nome: 'ausente', valor: AUSENTE, motivo: 'obrigatorio' },
-        { nome: 'null', valor: null, motivo: 'obrigatorio' },
+        ...(tiposDo(sub).includes('null') ? [] : [{ nome: 'null', valor: null, motivo: 'obrigatorio' as const }]),
       ];
       const errado = tipoErrado(sub);
       // ids só carregam texto (Zod do envelope): tipo errado em ids é 422 do envelope, coberto acima.
@@ -731,6 +757,11 @@ Deno.test('todos os contratos registrados: cada obrigatório ausente, null, de t
         const payload = alterar(valido, caminho, c.valor) as { ids: Record<string, string>; dados: Record<string, unknown> };
         const e = eventosInbox('exigir');
         const r = await postar(e.handler, { evento_id: EV, tipo: ev.tipo, versao: ev.versao, ids: payload.ids, dados: payload.dados });
+        // 0.23.4: data que falta ou não se lê não segura retirada de acesso (dataDaRetirada.ts).
+        if (ehRetirada(ev.tipo, payload.dados) && ['dados.vigencia', 'dados.vigencia.inicio', 'dados.atualizado_em'].includes(campo)) {
+          assertEquals([r.status, e.recebidos.length], [200, 1], `${ev.tipo} ${campo} ${c.nome}: ${r.texto}`);
+          continue;
+        }
         // null num id para no envelope (ids só carregam texto): mesmo campo e motivo, código do envelope.
         const codigo = caminho[0] === 'ids' && c.valor === null ? 'ids_invalidos' : 'contrato_invalido';
         conferirRecusa(r, { codigo, campo, motivo: c.motivo }, `${ev.tipo}@${ev.versao} ${campo} ${c.nome}`);

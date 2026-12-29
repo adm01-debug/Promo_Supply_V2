@@ -31,6 +31,8 @@ import {
   CABECALHO_DESCONTINUADO,
   comAvisos,
 } from './versionamento.ts';
+import { corrigirDatasDaRetirada, dataLegivel } from './dataDaRetirada.ts';
+import { type ChavesPorRemetente, conferirRemetente, type ModoRemetente } from './remetente.ts';
 
 export interface Envelope {
   evento_id: string;
@@ -40,6 +42,8 @@ export interface Envelope {
   ocorrido_em?: string | null;
   ids: Record<string, string>;
   dados: Record<string, unknown>;
+  /** 0.23.4: aviso de antes de o destino ser ligado. Atualiza espelho; não cria tarefa nem avisa ninguém. */
+  historico?: boolean;
   /** Correlação de ponta a ponta (v2). Aceita no topo ou dentro de `ids`. */
   correlacao_id?: string;
 }
@@ -70,9 +74,11 @@ export const EnvelopeSchema = z.object({
     ),
   ocorrido_em: z.unknown()
     .transform((v) => v ?? null)
-    .pipe(z.string().refine((s) => !Number.isNaN(Date.parse(s))).nullable()),
+    // "2026-02-30" e a data por extenso passam no Date.parse e caem no Postgres: era 500, e o remetente insistia à toa (0.23.4).
+    .pipe(z.string().refine(dataLegivel).nullable()),
   versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)),
   origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)),
+  historico: z.unknown().transform((v) => (v === true ? true : undefined)),
   correlacao_id: z.unknown().transform((v) => (typeof v === 'string' && v.trim() ? v.trim() : undefined)),
 });
 
@@ -102,6 +108,13 @@ export function lerEnvelope(
   const validado = EnvelopeSchema.safeParse(corpo);
   if (!validado.success) return { erro: codigoDoErro(validado.error), campos: camposDoZod(validado.error, corpo) };
   return { envelope: validado.data };
+}
+
+/** 0.23.4: papel de acesso antigo não pode voltar, e aviso antigo sem a data passaria por atual. */
+export function recusaDoHistorico(e: Envelope): Response | null {
+  if (!e.historico) return null;
+  if (e.tipo.startsWith('acesso.')) return json({ erro: 'acesso_nao_vai_como_historico' }, 422);
+  return e.ocorrido_em ? null : json({ erro: 'historico_sem_data' }, 422);
 }
 
 /** O 422 do envelope recusado, no formato único. */
@@ -263,8 +276,8 @@ export function criarHandlerDespachante(opts: {
 // Recebedor genérico
 // -----------------------------------------------------------------------------
 export interface CaixaDeEntrada {
-  /** true = novo; false = repetido. */
-  receber(envelope: Envelope): Promise<boolean>;
+  /** true = novo; false = repetido. `remetente`: sistema que a chave identificou (remetente.ts). */
+  receber(envelope: Envelope, remetente?: string | null): Promise<boolean>;
 }
 
 /**
@@ -351,6 +364,10 @@ export function registrarAvisos(log: LogErro, rotulo: string, avisos: AvisoDeDes
 
 export function criarHandlerRecebedor(opts: {
   segredos: string[];
+  /** 0.23.3: chave de cada sistema; a que conferir diz quem mandou (remetente.ts). */
+  remetentes?: ChavesPorRemetente;
+  /** `transicao` (padrão) aceita a chave comum no que não dá poder a ninguém | `exigir`. */
+  modoRemetente?: ModoRemetente;
   caixa: CaixaDeEntrada;
   modoContrato?: ModoContrato;
   modoEnvelope?: ModoEnvelope;
@@ -364,16 +381,25 @@ export function criarHandlerRecebedor(opts: {
   logErro?: LogErro;
 }): (req: Request) => Promise<Response> {
   return async (req) => {
-    const lido = await lerPostAssinado(req, opts.segredos, opts.agoraMs?.(), opts.modoAssinatura);
+    const lido = await lerPostAssinado(req, opts.segredos, opts.agoraMs?.(), opts.modoAssinatura, opts.remetentes);
     if ('resposta' in lido) return lido.resposta;
-    const r = lerEnvelope(lido.corpo);
+    const { corpo, corrigidas } = corrigirDatasDaRetirada(lido.corpo, { agoraMs: opts.agoraMs?.(), exigirHora: opts.modoEnvelope === 'v2' });
+    const r = lerEnvelope(corpo);
     if ('erro' in r) return recusaDoEnvelope(r);
+    const semDireito = conferirRemetente({ remetente: lido.remetente, tipo: r.envelope.tipo, origem: r.envelope.origem, modo: opts.modoRemetente, registro: opts.registro });
+    if (semDireito) {
+      registradorDe(opts.logErro)('eventos-inbox: remetente recusado', lido.remetente ?? 'chave comum', r.envelope.tipo);
+      return semDireito;
+    }
+    const historicoRuim = recusaDoHistorico(r.envelope);
+    if (historicoRuim) return historicoRuim;
     // Apelidos: aceita o nome curto do contrato antigo e grava o universal.
     r.envelope.ids = normalizarIds(r.envelope.ids);
     const correlacao = correlacaoDe(r.envelope);
     const log = registradorDe(opts.logErro);
+    if (Object.keys(corrigidas).length) log('eventos-inbox: retirada com data ilegível, vale a hora de chegada', r.envelope.tipo, r.envelope.evento_id, JSON.stringify(corrigidas));
     const versao = conferirVersaoDoEnvelope({
-      corpo: lido.corpo,
+      corpo,
       envelope: r.envelope,
       modo: opts.modoEnvelope ?? 'v1',
       sunsetV1: opts.sunsetEnvelopeV1,
@@ -391,7 +417,7 @@ export function criarHandlerRecebedor(opts: {
     if (recusa) return comAvisos(recusa, avisos);
     if (correlacao) r.envelope.ids = { ...r.envelope.ids, correlacao_id: correlacao };
     try {
-      const novo = await opts.caixa.receber(r.envelope);
+      const novo = await opts.caixa.receber(r.envelope, lido.remetente);
       return comAvisos(json({ ok: true, repetido: !novo }), avisos);
     } catch (erro) {
       log('eventos-inbox: falha', r.envelope.tipo, r.envelope.evento_id, motivoDoErro(erro));
@@ -426,8 +452,12 @@ export function criarFilaSupabase(cliente: ClienteRpcEventos): FilaDeSaida {
 
 export function criarCaixaSupabase(cliente: ClienteRpcEventos): CaixaDeEntrada {
   return {
-    async receber(e) {
-      const { data, error } = await cliente.rpc('eventos_receber', {
+    async receber(e, remetente) {
+      // Papel de acesso só entra dizendo quem mandou (0.23.3). Histórico tem porta própria (0.23.4):
+      // banco que ainda não a tem responde erro, em vez de tratar aviso velho como de agora.
+      const acesso = e.tipo.startsWith('acesso.');
+      const { data, error } = await cliente.rpc(e.historico ? 'eventos_receber_historico' : acesso ? 'eventos_receber_identificado' : 'eventos_receber', {
+        ...(acesso || e.historico ? { p_remetente: remetente ?? null } : {}),
         p_evento_id: e.evento_id, p_tipo: e.tipo, p_origem: e.origem,
         p_ocorrido_em: e.ocorrido_em ?? null, p_ids: e.ids, p_dados: e.dados,
       });

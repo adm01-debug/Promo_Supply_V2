@@ -22,7 +22,7 @@ export type { EventoRegistrado };
 export const KEYWORDS_SUPORTADAS = [
   '$schema', '$id', 'title', 'description',
   'type', 'required', 'properties', 'additionalProperties',
-  'items', 'minItems', 'enum', 'minLength', 'minimum', 'format',
+  'items', 'minItems', 'enum', 'minLength', 'maxLength', 'pattern', 'minimum', 'format',
 ] as const;
 
 /** Formatos conferidos; qualquer outro valor de `format` e reprovado pelo check. */
@@ -95,6 +95,12 @@ function conferir(esquema: Esquema, valor: unknown, caminho: string, c: Coletor)
   if (typeof esquema.minLength === 'number' && typeof valor === 'string' && valor.length < esquema.minLength) {
     falhar(c, caminho, valor.length === 0 ? 'vazio' : 'menor_que_minimo', 'texto vazio ou curto demais');
   }
+  if (typeof esquema.maxLength === 'number' && typeof valor === 'string' && valor.length > esquema.maxLength) {
+    falhar(c, caminho, 'valor_invalido', `texto com mais de ${esquema.maxLength} caracteres`);
+  }
+  if (typeof esquema.pattern === 'string' && typeof valor === 'string' && !new RegExp(esquema.pattern).test(valor)) {
+    falhar(c, caminho, 'formato_invalido', 'fora do formato combinado');
+  }
   if (typeof esquema.minimum === 'number' && typeof valor === 'number' && valor < esquema.minimum) {
     falhar(c, caminho, 'menor_que_minimo', `menor que o minimo ${esquema.minimum}`);
   }
@@ -108,9 +114,10 @@ function conferir(esquema: Esquema, valor: unknown, caminho: string, c: Coletor)
     const obj = valor as Record<string, unknown>;
     const props = (esquema.properties ?? {}) as Record<string, Esquema>;
     for (const nome of (esquema.required ?? []) as string[]) {
-      // `null` nao satisfaz campo obrigatorio: e exatamente o buraco que o
-      // contrato existe para fechar (custo_incorrido: 0 vale, null nao).
-      if (obj[nome] === undefined || obj[nome] === null) falhar(c, `${caminho}.${nome}`, 'obrigatorio', 'obrigatorio e ausente');
+      // `null` nao satisfaz campo obrigatorio, a nao ser que o contrato o aceite por escrito
+      // no tipo (0.23.4: custo_incorrido null = quem mandou nao sabe; ausente continua recusado).
+      const aceitaNulo = ([] as unknown[]).concat(props[nome]?.type ?? []).includes('null');
+      if (obj[nome] === undefined || (obj[nome] === null && !aceitaNulo)) falhar(c, `${caminho}.${nome}`, 'obrigatorio', 'obrigatorio e ausente');
     }
     if (esquema.additionalProperties === false) {
       for (const nome of Object.keys(obj)) {

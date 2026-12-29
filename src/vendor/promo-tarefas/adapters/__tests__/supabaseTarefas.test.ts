@@ -331,4 +331,16 @@ describe('A-06 — painel na fonte `tarefas`', () => {
     expect(criarPainelTarefas(cliente).listarColegas).toBeUndefined();
     expect(await criarFonteTarefas(cliente, { sistema: 'finance', colegas }).painel!.listarColegas!()).toEqual([{ id: 'c', nome: 'Carla' }]);
   });
+
+  it('sem colegas do hospedeiro, vêm do time da pessoa; sem nome fica fora, e banco antigo dá lista vazia', async () => {
+    const rpc = vi.fn(async () => ({
+      data: [{ colaborador_id: 'a', nome: 'Ana' }, { colaborador_id: 'b', nome: null }], error: null as unknown,
+    }));
+    const { cliente } = clienteCompleto({});
+    const painel = criarFonteTarefas({ ...cliente, rpc } as never, { sistema: 'finance' }).painel!;
+    expect(await painel.listarColegas!()).toEqual([{ id: 'a', nome: 'Ana' }]);
+    expect(rpc).toHaveBeenCalledWith('acesso_colegas_do_time');
+    rpc.mockResolvedValueOnce({ data: null as never, error: { code: 'PGRST202' } });
+    expect(await painel.listarColegas!()).toEqual([]);
+  });
 });

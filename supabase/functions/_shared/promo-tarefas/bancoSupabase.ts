@@ -11,11 +11,14 @@ export interface ClienteRpc {
 export function criarBancoSupabase(cliente: ClienteRpc): BancoTarefas {
   return {
     async processarEvento(e) {
-      const { data, error } = await cliente.rpc('tarefas_processar_evento', {
+      // Papel de acesso só entra dizendo quem mandou: o banco confere de novo (0.23.3).
+      const acesso = e.tipo.startsWith('acesso.');
+      const { data, error } = await cliente.rpc(acesso ? 'tarefas_processar_acesso' : 'tarefas_processar_evento', {
         p_evento_id: e.evento_id,
         p_tipo: e.tipo,
         p_origem: e.origem,
         p_dados: e.dados,
+        ...(acesso ? { p_remetente: e.remetente ?? null } : {}),
       });
       if (error) throw error;
       return data as ResultadoDoEvento;

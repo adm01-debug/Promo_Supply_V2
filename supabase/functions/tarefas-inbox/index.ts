@@ -12,6 +12,7 @@ import { criarBancoSupabase } from '../_shared/promo-tarefas/bancoSupabase.ts';
 import { lerModoContrato } from '../_shared/promo-tarefas/eventos.ts';
 import { lerModoEnvelope } from '../_shared/promo-tarefas/envelope.ts';
 import { criarHandlerInbox } from '../_shared/promo-tarefas/inbox.ts';
+import { lerModoRemetente, lerRemetentes } from '../_shared/promo-tarefas/remetente.ts';
 import { lerData } from '../_shared/promo-tarefas/versionamento.ts';
 
 // Dentro do guarda: assim o módulo pode ser importado em teste sem subir porta
@@ -23,6 +24,9 @@ if (import.meta.main) {
 
   Deno.serve(criarHandlerInbox({
     segredos: lerSegredos(Deno.env.get('PROMO_TAREFAS_WEBHOOK_SECRETS')),
+    // PROMO_EVENTOS_DE_<SISTEMA>: a chave de cada remetente. acesso.* só entra por ela.
+    remetentes: lerRemetentes(Deno.env.toObject()),
+    modoRemetente: lerModoRemetente(Deno.env.get('PROMO_EVENTOS_REMETENTE')),
     banco: criarBancoSupabase(supabase),
     modoAssinatura: lerModoAssinatura(Deno.env.get('PROMO_EVENTOS_ASSINATURA')),
     modoContrato: lerModoContrato(Deno.env.get('PROMO_TAREFAS_CONTRATO')),
