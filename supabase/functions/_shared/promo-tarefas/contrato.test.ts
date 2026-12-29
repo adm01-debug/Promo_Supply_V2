@@ -215,7 +215,8 @@ Deno.test('ocorrencia.aberta exige a quantidade divergente e o motivo', () => {
 });
 
 Deno.test('material: o arquivo vai so por referencia interna; link, caminho que sobe de pasta e texto longo sao recusados', () => {
-  const valido = JSON.parse(Deno.readTextFileSync(new URL('../../../contratos/exemplos/material.envio_solicitado/v1.json', import.meta.url))).valido;
+  // Escrito aqui, e não lido de contratos/exemplos: este teste também roda na cópia de cada sistema, que não tem essa pasta.
+  const valido = {"ids": {"champions_envio_id": "2b6f1c1e-90aa-4d3a-8a55-1f4f0b7c9a10", "gifts_envio_id": "7d1c0a52-3b1e-4a57-9d55-2f4f0b7c9a10", "gifts_material_id": "material-1", "singu_empresa_id": "empresa-1", "singu_contato_id": "contato-1", "dp_colaborador_id": "vendedor-1"}, "dados": {"tipo": "revista", "titulo": "Revista de brindes de fim de ano", "mensagem": "Segue a selecao que combinamos.", "arquivos": [{"ref": "gifts:materiais-privados/2027/01/revista-1.pdf", "nome": "Revista Empresa Exemplo.pdf", "mime": "application/pdf", "bytes": 1048576, "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}], "canal": "whatsapp", "solicitado_em": "2027-01-11T13:05:00Z"}};
   assertEquals(validarContrato('material.envio_solicitado', 1, valido).ok, true);
   const com = (muda: (p: typeof valido) => void) => {
     const p = structuredClone(valido);

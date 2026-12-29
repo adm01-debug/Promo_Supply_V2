@@ -74,8 +74,8 @@ export const EnvelopeSchema = z.object({
     ),
   ocorrido_em: z.unknown()
     .transform((v) => v ?? null)
-    // "2026-02-30" passa no Date.parse e cai no Postgres: era 500, e o remetente insistia à toa (0.23.4).
-    .pipe(z.string().refine((s) => !Number.isNaN(Date.parse(s)) && (dataLegivel(s) || !/^\d{4}-\d{2}-\d{2}/.test(s))).nullable()),
+    // "2026-02-30" e a data por extenso passam no Date.parse e caem no Postgres: era 500, e o remetente insistia à toa (0.23.4).
+    .pipe(z.string().refine(dataLegivel).nullable()),
   versao: z.unknown().transform((v) => (typeof v === 'number' ? v : 1)),
   origem: z.unknown().transform((v) => (typeof v === 'string' ? v : null)),
   historico: z.unknown().transform((v) => (v === true ? true : undefined)),

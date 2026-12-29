@@ -1,7 +1,7 @@
 {
   "aviso": "Gerado pelo vendor-sync do adm01-debug/promo-tarefas. Não edite a cópia nem este arquivo.",
   "versao": "0.23.4",
-  "commit": "cee1cd6c4ea1ef9fa61c443bb8894b4f534d0ea8",
+  "commit": "1e387847bf444128f3743d9d9b191c914728dbe5",
   "pastas": {
     "src": {
       "destino": "src/vendor/promo-tarefas",
@@ -214,7 +214,7 @@
     },
     "edge/_shared/promo-tarefas": {
       "destino": "supabase/functions/_shared/promo-tarefas",
-      "hash": "392be5ad66c884f75d3ebdc82332626121c8345baf42079324cc46ceb49331cf",
+      "hash": "d1a0322bb5929bfd6c28fe194594fc4def722846c11cfd3233683351335749b4",
       "arquivos": {
         "api.ts": "3580c8b752bf56c98e890f7dfb6ca99a841453c6e58f829a7dbb72880f46ada5",
         "assinatura.compativel.test.ts": "c8c9b11787eb89cd1a0a6feb87b350ccb90a23fc435779f4de732d221048c3b2",
@@ -225,16 +225,16 @@
         "chaveNegocio.ts": "696d0a9ef4aaedf6bf8a5da00de4c1654d15e71fe15935dec85887b70a08b265",
         "contrato.endpoints.test.ts": "60ef87a719a64a23fd2d0da6ded8e2a11e6383056d8b96eeee91196316f4eec6",
         "contrato.receptor.test.ts": "ca0bccb083ae9424eb731f6ae83e7709d32064cffc7aea238ee302e793d23cf0",
-        "contrato.test.ts": "b1a25a8a1c01d6d8e5df5ecad5d98d166540a39283e98fad6748eaa6db2707eb",
+        "contrato.test.ts": "bed19f0950fadaff0ba28508ef210ef68ec07d09ca118864ff6e1c570dd9c406",
         "contrato.ts": "9e66d5cdeda74a5e4be1e4d1b113a8641042caaf4eacd5983c74de02fbeb8a9f",
         "contratos.gerado.ts": "d3d086c7e40f796709d4364d053f6936ee137e1c6282c83a1204c89fd2720d53",
-        "dataDaRetirada.test.ts": "eaba584cb314f1db0f25ccd8a54166d282939027e7e2c57fc9a83bd375f6fcf4",
+        "dataDaRetirada.test.ts": "85f3c1d247ead9b8569865b6c5f6c16ffeb57b6d5f632f80b8f5d7316f6c96fb",
         "dataDaRetirada.ts": "0391c06feb6f22b1634e6d9257e0f802b4231f5a0cbceb26d4129ac382fad518",
         "despachante-cron.test.ts": "8378ee55af43f21ff3bb9ac916294ec80285aee2c443fc2c6bb77340403d60f8",
         "despachante-segredo-destino.test.ts": "3c46b068ba3ad076a6796f868671815fbcfe6510078d255f95bfdc0bb0494f3a",
         "envelope.test.ts": "b53629c48dbcc72606cf2a4726680ac5a221a9295394dfc99d5efa59ae76e6f1",
         "envelope.ts": "a07076ca9aa19d942471083471dfd2f100d6df990b5fa6b72de9ea469bf48b88",
-        "eventos.ts": "db18b6af63c8aa552d826e51930c139839eba1af3d1b3f091f99270211f1eef8",
+        "eventos.ts": "c25ef9722603151b9cc2b1939396e3207c49e505ce24ca2a86f9e2a761f2390c",
         "horasUteis.test.ts": "894400c89602e31f29e708faf4d883d783e773b7a4588d168b595544546298d0",
         "horasUteis.ts": "4cb79050c5a8d0f88942cf801432e53375bbda79b8d1d343749bd5cd23d994a5",
         "http.ts": "805b89ada70d44d63d5115f243a60022121ace8c11930c8c02a7ff0318f3724a",

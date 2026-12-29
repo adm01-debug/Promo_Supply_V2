@@ -64,8 +64,8 @@ Deno.test('retirada com data ruim entra pelas duas portas, em off e em exigir, v
   }
 });
 
-Deno.test('os outros avisos seguem recusados com data ruim, e data que não existe é 422, não 500', async () => {
-  for (const ocorrido_em of ['ontem', '2026-02-30']) {
+Deno.test('os outros avisos seguem recusados com data ruim; data que não existe ou por extenso é 422, não 500', async () => {
+  for (const ocorrido_em of ['ontem', '2026-02-30', 'Tue Dec 29 2026 10:00:00 GMT-0300 (Horário Padrão de Brasília)', '29 Dec 2026']) {
     const r = await manda('eventos', { ...base, tipo: 'acesso.provisionar', ocorrido_em, dados: { sistema: 'x', perfil: 'y', vigencia: { inicio: '2026-12-29' } } }, 'off', 'v1');
     assertEquals([r.status, JSON.parse(r.corpo).erro, r.chegou], [422, 'ocorrido_em_invalido', []]);
   }
