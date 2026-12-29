@@ -187,7 +187,7 @@ export function SmartBackButton({ className, compact = false }: SmartBackButtonP
       </motion.div>
 
       {!compact && (
-        <div className="hidden lg:flex items-center gap-6 ml-2">
+        <div className="hidden lg:flex lg:@max-[60rem]/cabecalho:hidden items-center gap-6 ml-2">
           <div className="w-[1px] h-4 bg-gradient-to-b from-transparent via-white/10 to-transparent" />
           <ModernBreadcrumbs />
         </div>

@@ -11,10 +11,11 @@ const CHAMPIONS: OsPayload = {
   champions_pedido_id: PEDIDO, champions_item_id: ITEM,
 };
 
-/** Banco falso que lembra a solicitacao gravada e as tarefas por evento, como o real. */
+/** Banco falso que lembra a solicitacao, as tarefas por evento e a lista de erros, como o real. */
 function banco(falhasDoMotor: number) {
-  const estado = { solicitacoes: 0, chamadasAoMotor: 0, eventos: new Set<string>() };
+  const estado = { solicitacoes: 0, chamadasAoMotor: 0, eventos: new Set<string>(), errosAbertos: [] as string[] };
   const linha = { id: "sol-1", numero: "SOL-1" };
+  const ok = { data: null, error: null };
   const cliente = {
     rpc: (_fn: string, args: Record<string, unknown>) => {
       estado.chamadasAoMotor += 1;
@@ -23,7 +24,7 @@ function banco(falhasDoMotor: number) {
       estado.eventos.add(String(args.p_evento_id));
       return Promise.resolve({ data: { repetido, criadas: repetido ? [] : ["t1"] }, error: null });
     },
-    from: () => ({
+    from: (tabela: string) => ({
       insert: () => ({
         select: () => ({
           single: () => {
@@ -34,8 +35,24 @@ function banco(falhasDoMotor: number) {
         }),
       }),
       select: () => ({
-        eq: () => ({ maybeSingle: () => Promise.resolve({ data: estado.solicitacoes > 0 ? linha : null, error: null }) }),
+        eq: () => ({
+          maybeSingle: () => Promise.resolve({ data: tabela === "solicitacoes" && estado.solicitacoes > 0 ? linha : null, error: null }),
+        }),
       }),
+      upsert: (row: Record<string, unknown>) => {
+        if (tabela === "evento_inbox_erros") estado.errosAbertos.push(String(row.erro));
+        return Promise.resolve(ok);
+      },
+      update: () => {
+        const fim = Object.assign(Promise.resolve(ok), {
+          eq: () => fim,
+          is: () => {
+            if (tabela === "evento_inbox_erros") estado.errosAbertos = [];
+            return fim;
+          },
+        });
+        return fim;
+      },
     }),
   };
   return { cliente: cliente as unknown as SupabaseClient, estado };
@@ -46,9 +63,11 @@ const enviar = (b: ReturnType<typeof banco>, payload = CHAMPIONS) =>
 Deno.test("tarefa que falha derruba a entrega, e o reenvio cria a tarefa sem duplicar a solicitacao", async () => {
   const b = banco(1);
   await assertRejects(() => enviar(b), Error, "motor fora");
+  assertEquals(b.estado.errosAbertos, ["motor fora"]);
   assertEquals(await enviar(b), { id: "sol-1", numero: "SOL-1", tarefa: "criada" });
   assertEquals(await enviar(b), { id: "sol-1", numero: "SOL-1", tarefa: "ja_existia" });
   assertEquals([b.estado.solicitacoes, b.estado.eventos.size], [1, 1]);
+  assertEquals(b.estado.errosAbertos, []);
 });
 
 Deno.test("sem fabricado para comprar: a solicitacao entra e o motor nem e chamado", async () => {
