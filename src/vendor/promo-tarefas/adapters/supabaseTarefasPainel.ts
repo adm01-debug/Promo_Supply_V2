@@ -29,6 +29,18 @@ function falhou(error: unknown): never {
   throw error instanceof Error ? error : Object.assign(new Error((error as { message?: string })?.message ?? 'erro'), error as object);
 }
 
+/**
+ * Colegas do time, com o nome que o DP mandou (0.23.2). Quem ainda não tem nome fica fora da
+ * lista e aparece como "Colega". Banco sem a função: lista vazia, como antes.
+ */
+export async function colegasDoTime(supabase: ClienteSupabase): Promise<Array<{ id: string; nome: string }>> {
+  if (!supabase.rpc) return [];
+  const { data, error } = await supabase.rpc('acesso_colegas_do_time');
+  if (error) return [];
+  return ((data ?? []) as Array<{ colaborador_id: string; nome: string | null }>)
+    .flatMap((c) => (c.nome ? [{ id: c.colaborador_id, nome: c.nome }] : []));
+}
+
 export function criarPainelTarefas(
   supabase: ClienteSupabase,
   colegas?: () => Promise<Array<{ id: string; nome: string }>>,

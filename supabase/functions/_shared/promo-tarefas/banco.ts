@@ -7,6 +7,8 @@ export interface EventoRecebido {
   evento_id: string;
   tipo: string;
   origem: string | null;
+  /** Sistema identificado pela chave (remetente.ts); nulo = chave comum. */
+  remetente?: string | null;
   dados: Record<string, unknown>;
 }
 
@@ -23,6 +25,10 @@ export interface ResultadoDoEvento {
   sem_tratador?: boolean;
   /** 0.23.0: regra `para_cada` cuja lista não veio no evento (ex.: pedido.formalizado v1, sem itens). */
   avisos?: Array<{ regra_id: string; motivo: 'lista_ausente'; campo: string }>;
+  /** 0.23.3: efeitos que falharam sem derrubar os outros; o banco guarda o erro e tenta de novo. */
+  efeitos_com_erro?: string[];
+  /** 0.23.3: tarefa que não nasceu porque o aviso que a concluiria já tinha chegado, com hora posterior. */
+  ja_fechadas?: Array<{ regra_id: string; evento_id: string }>;
   /** A-08..A-10: o que o evento colaborador.*, ferias.*, acesso.* ou singu.carteira.transferida gravou. */
   aplicado?: Record<string, unknown>;
   /** A-08: tarefas que ficaram na fila porque o papel pedido está vago, e a tarefa "definir responsável". */

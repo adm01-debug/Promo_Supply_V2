@@ -42,6 +42,8 @@ export {
 // adaptador precisa das duas para que as abas apareçam na tela.
 export { criarFonteDeRobos, type FonteDeRobos } from './adapters/supabaseRobosTarefa';
 export { criarFonteDeAvisos, type FonteDeAvisos } from './adapters/supabaseModelosAviso';
+export { criarFonteDeLogins, type FonteDeLogins, type LinhaLogin } from './adapters/supabaseLogins';
+export { LoginsDaEquipe } from './components/acessos/LoginsDaEquipe';
 // Fonte da tabela `tarefas` do modelo SQL (A-01), com quadros e colunas (A-03)
 export { criarFonteTarefas, type OpcoesFonteTarefas } from './adapters/supabaseTarefas';
 export { useQuadros, quadrosKey, type QuadrosDoUsuario } from './hooks/tasks/useQuadros';

@@ -43,6 +43,25 @@ alter table public.evento_destinos add column if not exists nome_chave text not 
 -- E016: 7 tentativas (1, 2, 4, 8, 16, 32 min) e a 7a falha mata a entrega. Linha
 -- que ja existe mantem o valor dela: so o padrao de destino novo muda.
 alter table public.evento_destinos alter column max_tentativas set default 7;
+-- 0.23.4: quando passou a receber. Aviso de antes disso só sai como histórico, e só para destino que
+-- já entende a marca (kit 0.23.4 lá): o anterior a ignoraria e criaria tarefa de coisa velha.
+alter table public.evento_destinos add column if not exists ligado_em timestamptz;
+alter table public.evento_destinos add column if not exists aceita_historico boolean not null default false;
+create or replace function public.evento_destino_ligou()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+begin
+  if new.ativo and (tg_op = 'INSERT' or not old.ativo or not new.tipos <@ old.tipos) then
+    new.ligado_em := now();
+  end if;
+  return new;
+end;
+$$;
+drop trigger if exists trg_evento_destino_ligou on public.evento_destinos;
+create trigger trg_evento_destino_ligou before insert or update of ativo, tipos on public.evento_destinos
+  for each row execute function public.evento_destino_ligou();
 
 -- -----------------------------------------------------------------------------
 -- 2. Outbox: o evento nasce na MESMA transação do fato (um INSERT, barato).
@@ -65,6 +84,8 @@ create table if not exists public.outbox (
   --   compra:{oc}:parcela:{k}:pagamento:{pagamento_id}
   chave_unica  text not null
 );
+-- 0.23.4: aviso de antes de o destino ser ligado; vai com a data original e a marca no envelope.
+alter table public.outbox add column if not exists historico boolean not null default false;
 create index if not exists outbox_tipo_idx on public.outbox (tipo, ocorrido_em);
 -- Única por TIPO, não global: dois tipos podem usar a mesma chave sem se atropelar
 -- (e 'venda:4471' do Champions não colide com 'venda:4471' de outro domínio).
@@ -133,6 +154,11 @@ create index if not exists evento_inbox_tipo_idx on public.evento_inbox (tipo, r
 -- isso era silencio: 200 para quem enviou, linha parada aqui, nenhum motivo.
 -- Falha de tratador continua em evento_inbox_erros.
 alter table public.evento_inbox add column if not exists motivo text;
+-- 0.23.3: sistema que a edge identificou pela chave (remetente.ts); nulo = chave comum. Nunca
+-- vem do corpo do aviso: `origem` é texto que o remetente escreve e não prova nada.
+alter table public.evento_inbox add column if not exists remetente text;
+-- 0.23.4: aviso de antes de este sistema passar a receber. Atualiza espelho; não cria tarefa nem avisa.
+alter table public.evento_inbox add column if not exists historico boolean not null default false;
 create index if not exists evento_inbox_motivo_idx
   on public.evento_inbox (motivo, tipo, recebido_em) where motivo is not null;
 
@@ -181,7 +207,7 @@ create index if not exists evento_inbox_erros_abertos_idx
 --     (contratos/registro.json) e do kit e vive no Git; cada emissor precisa
 --     provar, no proprio banco, que todo tipo que ele publica tem destino ativo.
 --     A linha e gravada pelo emissor na migration de adocao (uma por tipo) e o
---     aceite confere `contratos_produzidos left join evento_destinos` = 0.
+--     aceite confere `contratos_produzidos` ATIVO `left join evento_destinos` = 0.
 --     `dono` e `versao` espelham o registro; `chave_negocio` sai do registro
 --     quando ele declara (o formato e conferido pelo check-contratos.mjs).
 -- -----------------------------------------------------------------------------
@@ -192,6 +218,11 @@ create table if not exists public.contratos_produzidos (
   chave_negocio text,                                 -- formato do registro, quando declarado
   criado_em     timestamptz not null default now()
 );
+-- 0.23.3: contrato que o sistema deixou de produzir se DESLIGA, nao se apaga (o historico do
+-- que ja foi publicado aponta para ele). Quem mudou e quando ficam na linha.
+alter table public.contratos_produzidos add column if not exists ativo boolean not null default true;
+alter table public.contratos_produzidos add column if not exists ativo_mudou_em timestamptz;
+alter table public.contratos_produzidos add column if not exists ativo_mudou_por text;
 -- 0.19.1: a tentativa guardava só tipo e chave; o FATO (dados e ids) ia embora, e
 -- quem publicou antes de o destino existir não tinha como reenviar. Agora o
 -- conteúdo fica junto e eventos_republicar_sem_destino() o devolve para a fila
@@ -201,7 +232,9 @@ alter table public.evento_publicacao_falha
   add column if not exists versao         int,
   add column if not exists dados          jsonb,
   add column if not exists ids            jsonb,
-  add column if not exists republicado_em timestamptz;
+  add column if not exists republicado_em timestamptz,
+  add column if not exists repeticoes     int not null default 0,        -- 0.23.4: a mesma chave tentada de novo
+  add column if not exists ultima_em      timestamptz;
 create index if not exists evento_publicacao_falha_aberta_idx
   on public.evento_publicacao_falha (tipo, id) where republicado_em is null;
 
@@ -225,13 +258,17 @@ create index if not exists evento_publicacao_falha_aberta_idx
 -- CREATE OR REPLACE nao muda o tipo de retorno.
 drop function if exists public.eventos_publicar(text, text, jsonb, jsonb, text);
 drop function if exists public.eventos_publicar(text, text, jsonb, jsonb, text, int);
-create or replace function public.eventos_publicar(
+-- 0.23.4: o miolo, com a data e a marca de histórico já na gravação. Gatilho do próprio sistema na
+-- outbox roda no insert: marcar depois era tarde, e o aviso velho virava tarefa nova.
+create or replace function public.eventos_publicar_em(
   p_tipo text,
   p_origem text,
-  p_dados jsonb default '{}'::jsonb,
-  p_ids jsonb default '{}'::jsonb,
-  p_chave_unica text default null,
-  p_versao int default 1
+  p_dados jsonb,
+  p_ids jsonb,
+  p_chave_unica text,
+  p_versao int,
+  p_ocorrido_em timestamptz,
+  p_historico boolean
 )
 returns text
 language plpgsql
@@ -260,15 +297,22 @@ begin
     select 1 from public.evento_destinos d
      where d.ativo and (p_tipo = any (d.tipos) or '*' = any (d.tipos))
   ) then
-    insert into public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo, versao, dados, ids)
-    values (p_tipo, v_chave, p_origem, 'sem_destino', p_versao,
-            coalesce(p_dados, '{}'::jsonb), coalesce(p_ids, '{}'::jsonb));
+    -- A mesma chave é o mesmo fato (0.23.4): conta a repetição e guarda a primeira tentativa.
+    update public.evento_publicacao_falha f set repeticoes = f.repeticoes + 1, ultima_em = now()
+     where f.tipo = p_tipo and f.chave_negocio = v_chave and f.motivo = 'sem_destino'
+       and f.republicado_em is null and f.dados is not null;
+    if not found then
+      insert into public.evento_publicacao_falha (tipo, chave_negocio, origem, motivo, versao, dados, ids)
+      values (p_tipo, v_chave, p_origem, 'sem_destino', p_versao,
+              coalesce(p_dados, '{}'::jsonb), coalesce(p_ids, '{}'::jsonb));
+    end if;
     raise warning 'sem_destino_ativo: %', p_tipo;
     return 'sem_destino_ativo';
   end if;
 
-  insert into public.outbox (tipo, versao, origem, dados, ids, chave_unica)
-  values (p_tipo, p_versao, p_origem, coalesce(p_dados, '{}'::jsonb), coalesce(p_ids, '{}'::jsonb), v_chave)
+  insert into public.outbox (tipo, versao, origem, dados, ids, chave_unica, ocorrido_em, historico)
+  values (p_tipo, p_versao, p_origem, coalesce(p_dados, '{}'::jsonb), coalesce(p_ids, '{}'::jsonb), v_chave,
+          coalesce(p_ocorrido_em, now()), coalesce(p_historico, false))
   on conflict (tipo, chave_unica) where chave_unica is not null do nothing
   returning evento_id::text into v_id;
 
@@ -284,6 +328,24 @@ begin
    where d.ativo and (p_tipo = any (d.tipos) or '*' = any (d.tipos));
   return v_id;
 end;
+$$;
+revoke all on function public.eventos_publicar_em(text, text, jsonb, jsonb, text, int, timestamptz, boolean) from public, anon, authenticated;
+grant execute on function public.eventos_publicar_em(text, text, jsonb, jsonb, text, int, timestamptz, boolean) to service_role;
+
+create or replace function public.eventos_publicar(
+  p_tipo text,
+  p_origem text,
+  p_dados jsonb default '{}'::jsonb,
+  p_ids jsonb default '{}'::jsonb,
+  p_chave_unica text default null,
+  p_versao int default 1
+)
+returns text
+language sql
+security definer
+set search_path = ''
+as $$
+  select public.eventos_publicar_em(p_tipo, p_origem, p_dados, p_ids, p_chave_unica, p_versao, null, false)
 $$;
 -- O grant e por assinatura de ENTRADA (sem o tipo de retorno): nao precisa mudar,
 -- mas a linha fica aqui para a reaplicacao conferir o que espera.
@@ -313,6 +375,7 @@ begin
     select e.evento_id, e.destino
       from public.outbox_entregas e
       join public.evento_destinos d on d.nome = e.destino and d.ativo
+      join public.outbox o on o.evento_id = e.evento_id and (d.aceita_historico or not o.historico)
      where (e.status in ('pendente', 'erro') and e.proxima_tentativa_em <= now())
         or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')
      order by e.proxima_tentativa_em
@@ -335,6 +398,7 @@ begin
            'envelope', jsonb_build_object(
              'evento_id', o.evento_id, 'tipo', o.tipo, 'versao', o.versao, 'origem', o.origem,
              'ocorrido_em', o.ocorrido_em, 'ids', o.ids, 'dados', o.dados)
+             || case when o.historico then '{"historico": true}'::jsonb else '{}'::jsonb end
          ) order by o.ocorrido_em), '[]'::jsonb)
     into v
     from reservadas r
@@ -424,11 +488,24 @@ begin
     on conflict (evento_id) do nothing;
     return found;
   end if;
-  insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
-  values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb))
+  -- Papel de acesso só entra dizendo que foi o DP que assinou (0.23.3). A recusa vem ANTES de guardar:
+  -- guardado e recusado depois, quem mandou recebia "ok", não tentava de novo, e a pessoa ficava com
+  -- o acesso que o DP tirou. Acontece com função de borda antiga e banco novo.
+  if p_tipo in ('acesso.provisionar', 'acesso.revogar')
+     and coalesce(current_setting('promo_eventos.remetente', true), '') <> 'dp' then
+    raise exception 'acesso_so_pelo_dp' using errcode = '42501',
+      hint = 'suba as funções de borda da 0.23.3 e cadastre PROMO_EVENTOS_DE_DP antes de aplicar o banco';
+  end if;
+  insert into public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados, remetente, historico)
+  values (p_evento_id, p_tipo, p_origem, p_ocorrido_em, coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb),
+          nullif(current_setting('promo_eventos.remetente', true), ''),
+          coalesce(current_setting('promo_eventos.historico', true), '') = 'sim')
   on conflict (evento_id) do nothing;
   v_novo := found;
-  if v_novo then
+  -- O gatilho da caixa ja tratou o aviso na hora. Se falhou, nao repete no mesmo instante (0.23.3): o
+  -- tratador rodaria duas vezes a cada falha. Volta por eventos_reprocessar_erros.
+  if v_novo and (p_processar is not null
+                 or not exists (select 1 from public.evento_inbox_erros x where x.evento_id = p_evento_id)) then
     begin
       perform public.evento_inbox_processar(p_evento_id, p_processar);
     exception when others then
@@ -443,6 +520,68 @@ end;
 $$;
 revoke all on function public.eventos_receber(uuid, text, text, timestamptz, jsonb, jsonb, text) from public, anon, authenticated;
 grant execute on function public.eventos_receber(uuid, text, text, timestamptz, jsonb, jsonb, text) to service_role;
+
+-- O mesmo recebimento, dizendo quem assinou (0.23.3). A edge usa nos avisos que dão poder a
+-- alguém (acesso.*): sem isso o motor de tarefas os recusa.
+create or replace function public.eventos_receber_identificado(
+  p_remetente text,
+  p_evento_id uuid,
+  p_tipo text,
+  p_origem text,
+  p_ocorrido_em timestamptz,
+  p_ids jsonb,
+  p_dados jsonb
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_novo boolean;
+begin
+  perform set_config('promo_eventos.remetente', coalesce(p_remetente, ''), true);
+  v_novo := public.eventos_receber(p_evento_id, p_tipo, p_origem, p_ocorrido_em, p_ids, p_dados);
+  perform set_config('promo_eventos.remetente', '', true);
+  return v_novo;
+end;
+$$;
+revoke all on function public.eventos_receber_identificado(text, uuid, text, text, timestamptz, jsonb, jsonb) from public, anon, authenticated;
+grant execute on function public.eventos_receber_identificado(text, uuid, text, text, timestamptz, jsonb, jsonb) to service_role;
+
+-- O recebimento de aviso antigo, marcado como histórico (0.23.4). Papel de acesso nunca vai assim:
+-- liberação antiga não pode voltar.
+create or replace function public.eventos_receber_historico(
+  p_remetente text,
+  p_evento_id uuid,
+  p_tipo text,
+  p_origem text,
+  p_ocorrido_em timestamptz,
+  p_ids jsonb,
+  p_dados jsonb
+)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_novo boolean;
+begin
+  if p_tipo like 'acesso.%' then
+    raise exception 'acesso_nao_vai_como_historico' using errcode = '22023';
+  end if;
+  if p_ocorrido_em is null then
+    raise exception 'historico_sem_data' using errcode = '22023';   -- sem a data original, passaria por atual
+  end if;
+  perform set_config('promo_eventos.historico', 'sim', true);
+  v_novo := public.eventos_receber_identificado(p_remetente, p_evento_id, p_tipo, p_origem, p_ocorrido_em, p_ids, p_dados);
+  perform set_config('promo_eventos.historico', '', true);
+  return v_novo;
+end;
+$$;
+revoke all on function public.eventos_receber_historico(text, uuid, text, text, timestamptz, jsonb, jsonb) from public, anon, authenticated;
+grant execute on function public.eventos_receber_historico(text, uuid, text, text, timestamptz, jsonb, jsonb) to service_role;
 
 -- Roteador do evento recebido (E074/E077). `processar` e o NOME da funcao do
 -- sistema que trata a inbox (o promo-tarefas e `tarefas_processar_evento`); a
@@ -496,13 +635,20 @@ begin
     return null;
   end if;
   begin
+    -- Quem assinou vai junto, para qualquer tratador: o motor só dá papel de acesso a alguém
+    -- se foi o Departamento Pessoal (0.23.3). Falhou, a configuração volta com o resto.
+    perform set_config('promo_tarefas.remetente', coalesce(i.remetente, ''), true);
     if v_fn = 'public.tarefas_processar_evento' then
       -- Os ids universais entram nas regras como campos de `dados` (mesma
-      -- mescla que a edge tarefas-inbox faz em inbox.ts); os de `dados` vencem.
-      v_ret := public.tarefas_processar_evento(p_evento_id, i.tipo, i.origem, coalesce(i.ids, '{}'::jsonb) || coalesce(i.dados, '{}'::jsonb));
+      -- mescla que a edge tarefas-inbox faz em inbox.ts); os de `dados` vencem. A hora
+      -- do fato vai em `_ocorrido_em` (0.23.3), para o motor saber o que veio antes.
+      v_ret := public.tarefas_processar_evento(p_evento_id, i.tipo, i.origem, coalesce(i.ids, '{}'::jsonb) || coalesce(i.dados, '{}'::jsonb)
+                 - '_historico' || jsonb_strip_nulls(jsonb_build_object('_ocorrido_em', i.ocorrido_em,
+                                                       '_historico', case when i.historico then true end)));
     else
       execute format('select to_jsonb(%s($1))', v_fn) into v_ret using p_evento_id;
     end if;
+    perform set_config('promo_tarefas.remetente', '', true);
   exception when others then
     insert into public.evento_inbox_erros (evento_id, tipo, erro)
     values (i.evento_id, i.tipo, left(SQLERRM, 2000))
@@ -515,6 +661,22 @@ begin
     update public.evento_inbox set motivo = null where evento_id = p_evento_id and motivo is not null;
     return null;
   end;
+  -- Falha em parte (0.23.3): o tratador do sistema fez o que deu e devolveu
+  -- {"falhas": [{"efeito": "venda", "erro": "..."}]}. O que deu certo fica; o evento segue aberto e
+  -- volta inteiro ao tratador, que por isso tem de aguentar repetir o que ja fez. As falhas do kit
+  -- de tarefas nao vem por aqui: ele guarda e refaz as dele (tarefa_inbox_erros).
+  if jsonb_typeof(v_ret) = 'object' and jsonb_typeof(v_ret->'falhas') = 'array' and jsonb_array_length(v_ret->'falhas') > 0 then
+    insert into public.evento_inbox_erros (evento_id, tipo, erro)
+    select i.evento_id, i.tipo, left(string_agg(coalesce(f->>'efeito', '?') || ': ' || coalesce(f->>'erro', '?'), ' | '), 2000)
+      from jsonb_array_elements(v_ret->'falhas') f
+    on conflict (evento_id) do update
+      set erro = excluded.erro,
+          tentativas = public.evento_inbox_erros.tentativas + 1,
+          ultimo_em = now(),
+          resolvido_em = null;
+    update public.evento_inbox set motivo = null where evento_id = p_evento_id and motivo is not null;
+    return v_ret;
+  end if;
   update public.evento_inbox_erros set resolvido_em = now()
    where evento_id = p_evento_id and resolvido_em is null;
   if jsonb_typeof(v_ret) = 'object' and v_ret->>'sem_tratador' = 'true' then
@@ -614,6 +776,39 @@ $$;
 revoke all on function public.eventos_reprocessar_entrada(uuid) from public, anon, authenticated;
 grant execute on function public.eventos_reprocessar_entrada(uuid) to service_role;
 
+-- Nova tentativa sozinha (0.23.3) para o que esta em evento_inbox_erros: 5 min, 10, 20... ate 6 horas
+-- de espera, 12 vezes (cerca de dois dias). Quem tem o kit de tarefas ja chama pela rotina dos
+-- robos; os demais chamam do proprio agendamento. acesso.* fica de fora: refeito tarde, devolveria
+-- um papel ja revogado; quem decide e gente, com eventos_reprocessar_entrada.
+create or replace function public.eventos_reprocessar_erros(p_limite int default 50)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_id uuid;
+  v_n int := 0;
+begin
+  for v_id in
+    select x.evento_id
+      from public.evento_inbox_erros x
+      join public.evento_inbox i on i.evento_id = x.evento_id and i.processado_em is null
+     where x.resolvido_em is null and x.tentativas < 12 and x.tipo not like 'acesso.%'
+       and x.ultimo_em + least(interval '5 minutes' * power(2, x.tentativas - 1), interval '6 hours') <= now()
+     order by x.ultimo_em
+     limit p_limite
+     for update of x skip locked
+  loop
+    perform public.evento_inbox_processar(v_id, null);
+    v_n := v_n + 1;
+  end loop;
+  return v_n;
+end;
+$$;
+revoke all on function public.eventos_reprocessar_erros(int) from public, anon, authenticated;
+grant execute on function public.eventos_reprocessar_erros(int) to service_role;
+
 -- 0.23.0: o que chegou antes de haver quem tratasse. Chame depois de ligar a regra
 -- ou criar o tratador; devolve quantos passaram a ser tratados. `p_desde` evita
 -- trazer o acumulado antigo (tarefa nasce com prazo a partir de AGORA).
@@ -693,9 +888,18 @@ grant execute on function public.eventos_reenviar_janela(text, timestamptz, time
 -- continua valendo: a mesma tentativa registrada duas vezes vira UM evento. Só
 -- pega o que já tem destino ativo; o resto fica esperando. Devolve quantos
 -- registros foram resolvidos. p_tipo nulo = todos os tipos.
-create or replace function public.eventos_republicar_sem_destino(
-  p_tipo text default null,
-  p_limite int default 500
+--
+-- 0.23.4: o que é de antes de o destino ser ligado sai como HISTÓRICO, com a data original, e só se
+-- todos os destinos do tipo aceitam (aceita_historico); senão fica esperando, com aviso no registro
+-- do banco. Chame à mão, uma vez, ao ligar o destino. NUNCA por rotina: ligar um destino despejaria
+-- o acumulado. `eventos_republicar_como_atual` diz, de propósito, "trate como de agora" (cria tarefa e avisa).
+-- As duas portas têm nome próprio, e a antiga guarda a assinatura de sempre: reaplicar um modelo de
+-- versão anterior troca a função, em vez de deixar duas e a chamada ambígua.
+drop function if exists public.eventos_republicar_sem_destino(text, int, boolean);
+create or replace function public.eventos_republicar(
+  p_tipo text,
+  p_limite int,
+  p_historico boolean
 )
 returns int
 language plpgsql
@@ -706,12 +910,17 @@ declare
   r record;
   v_id text;
   v_n int := 0;
+  v_ja_publicado boolean;
+  v_historico boolean;
+  v_presos text;
+  v_retidos int := 0;
+  v_motivo text;
 begin
   if p_limite is null or p_limite < 1 then
     raise exception 'limite_invalido' using errcode = '22023';
   end if;
   for r in
-    select f.id, f.tipo, f.origem, f.dados, f.ids, f.chave_negocio, f.versao
+    select f.id, f.tipo, f.origem, f.dados, f.ids, f.chave_negocio, f.versao, f.criado_em
       from public.evento_publicacao_falha f
      where f.motivo = 'sem_destino'
        and f.republicado_em is null
@@ -720,10 +929,24 @@ begin
        and exists (select 1 from public.evento_destinos d
                     where d.ativo and (f.tipo = any (d.tipos) or '*' = any (d.tipos)))
      order by f.id
-     limit p_limite
        for update of f skip locked
   loop
-    v_id := public.eventos_publicar(r.tipo, r.origem, r.dados, r.ids, r.chave_negocio, coalesce(r.versao, 1));
+    exit when v_n >= p_limite;                         -- o que ficou retido não gasta o limite
+    v_ja_publicado := exists (select 1 from public.outbox o where o.tipo = r.tipo and o.chave_unica = r.chave_negocio);
+    select coalesce(p_historico, bool_or(r.criado_em < coalesce(d.ligado_em, d.criado_em))),
+           string_agg(d.nome, ', ') filter (where not d.aceita_historico)
+      into v_historico, v_presos
+      from public.evento_destinos d
+     where d.ativo and (r.tipo = any (d.tipos) or '*' = any (d.tipos));
+    if v_historico and not v_ja_publicado and (v_presos is not null or r.tipo like 'acesso.%') then
+      v_retidos := v_retidos + 1;
+      v_motivo := r.tipo || case when r.tipo like 'acesso.%' then ' não vai como histórico' else ', destino sem aceita_historico: ' || v_presos end;
+      continue;
+    end if;
+    -- 0.23.3: a hora do fato e a da primeira tentativa, nao a de agora. Quem recebe decide por
+    -- ela o que veio antes: com a hora de agora, um "na fila" antigo passaria por mais novo
+    -- que o "entregue" que ja saiu, e abriria uma tarefa que nunca fecha.
+    v_id := public.eventos_publicar_em(r.tipo, r.origem, r.dados, r.ids, r.chave_negocio, coalesce(r.versao, 1), r.criado_em, v_historico);
     -- 0.19.30: o retorno e texto; 'sem_destino_ativo' nao conta como republicado.
     if v_id is not null and v_id <> 'sem_destino_ativo' then
       update public.evento_publicacao_falha
@@ -732,11 +955,29 @@ begin
       v_n := v_n + 1;
     end if;
   end loop;
+  if v_retidos > 0 then
+    raise warning 'historico_retido: % aviso(s) seguem guardados (ex.: %)', v_retidos, v_motivo;
+  end if;
   return v_n;
 end;
 $$;
+create or replace function public.eventos_republicar_sem_destino(p_tipo text default null, p_limite int default 500)
+returns int
+language sql
+security definer
+set search_path = ''
+as $$ select public.eventos_republicar(p_tipo, p_limite, null) $$;
+create or replace function public.eventos_republicar_como_atual(p_tipo text, p_limite int default 500)
+returns int
+language sql
+security definer
+set search_path = ''
+as $$ select public.eventos_republicar(p_tipo, p_limite, false) $$;
+revoke all on function public.eventos_republicar(text, int, boolean) from public, anon, authenticated, service_role;
 revoke all on function public.eventos_republicar_sem_destino(text, int) from public, anon, authenticated;
+revoke all on function public.eventos_republicar_como_atual(text, int) from public, anon, authenticated;
 grant execute on function public.eventos_republicar_sem_destino(text, int) to service_role;
+grant execute on function public.eventos_republicar_como_atual(text, int) to service_role;
 
 -- -----------------------------------------------------------------------------
 -- 4.1b Segredo do cron do despachante conferido no Vault. O job do pg_cron manda
@@ -884,6 +1125,54 @@ end;
 $$;
 revoke all on function public.eventos_destino_ativar(text, boolean) from public, anon, authenticated;
 grant execute on function public.eventos_destino_ativar(text, boolean) to service_role;
+
+-- O destino já está na 0.23.4 e entende a marca de histórico (0.23.4). Só o servidor, depois de conferir lá.
+create or replace function public.eventos_destino_aceitar_historico(p_nome text, p_aceita boolean)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  update public.evento_destinos set aceita_historico = p_aceita where nome = btrim(p_nome) and p_aceita is not null;
+  if not found then
+    raise exception 'destino_inexistente: %', p_nome using errcode = '22023';
+  end if;
+  return p_aceita;
+end;
+$$;
+revoke all on function public.eventos_destino_aceitar_historico(text, boolean) from public, anon, authenticated;
+grant execute on function public.eventos_destino_aceitar_historico(text, boolean) to service_role;
+
+-- Liga ou desliga um contrato produzido, dizendo quem mudou (0.23.3). Nao mexe no que ja foi
+-- publicado nem nos destinos: e o registro de que este sistema produz, ou nao, aquele tipo.
+create or replace function public.eventos_contrato_ativar(p_tipo text, p_ativo boolean, p_por text)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_tipo text := nullif(btrim(coalesce(p_tipo, '')), '');
+  v_por  text := nullif(btrim(coalesce(p_por, '')), '');
+begin
+  if v_tipo is null or p_ativo is null then
+    raise exception 'parametro_invalido' using errcode = '22023';
+  end if;
+  if v_por is null then
+    raise exception 'quem_mudou_obrigatorio' using errcode = '22023';
+  end if;
+  if not exists (select 1 from public.contratos_produzidos c where c.tipo = v_tipo) then
+    raise exception 'contrato_inexistente: %', v_tipo using errcode = '22023';
+  end if;
+  update public.contratos_produzidos
+     set ativo = p_ativo, ativo_mudou_em = now(), ativo_mudou_por = v_por
+   where tipo = v_tipo and ativo is distinct from p_ativo;   -- repetir nao troca quem mudou
+  return p_ativo;
+end;
+$$;
+revoke all on function public.eventos_contrato_ativar(text, boolean, text) from public, anon, authenticated;
+grant execute on function public.eventos_contrato_ativar(text, boolean, text) to service_role;
 
 -- -----------------------------------------------------------------------------
 -- 4.2 Saúde da fila (E016): uma linha por destino. `sem_destino` é o total de
@@ -1116,3 +1405,15 @@ grant all on public.evento_destinos, public.outbox, public.outbox_entregas, publ
 grant select, insert, update on public.contratos_produzidos to service_role;
 grant usage on sequence public.evento_publicacao_falha_id_seq to service_role;
 -- Sem policy para anon/authenticated = nenhuma linha (deny por padrão); service_role ignora RLS.
+
+-- -----------------------------------------------------------------------------
+-- Ajustes do proprio sistema (0.23.4). Quem muda uma funcao, visao ou regra do kit guarda a mudanca em
+-- `public.promo_kit_ajustes_do_sistema()`; cada modelo a chama no fim, e subir de versao nao a desfaz.
+-- O kit nunca cria essa funcao. Ela roda com quem aplica a migration, nunca com o app.
+-- -----------------------------------------------------------------------------
+do $$ begin
+  if to_regprocedure('public.promo_kit_ajustes_do_sistema()') is not null then
+    revoke all on function public.promo_kit_ajustes_do_sistema() from public, anon, authenticated, service_role;
+    perform public.promo_kit_ajustes_do_sistema();
+  end if;
+end $$;

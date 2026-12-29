@@ -15,9 +15,9 @@ function erro(r: { erros: string[] }): string {
   return r.erros.join(' | ');
 }
 
-Deno.test('o registro tem os 98 contratos da espinha e dos acrescimos', () => {
+Deno.test('o registro tem os 117 contratos da espinha e dos acrescimos', () => {
   const tipos = tiposRegistrados();
-  assertEquals(tipos.length, 98);   // 64 até a 0.22.0 + 33 da 0.23.0 + 1 da 0.23.1 (contratos/exemplos/)
+  assertEquals(tipos.length, 117);   // 64 até a 0.22.0 + 33 da 0.23.0 + 20 da 0.23.1 à 0.23.4 (contratos/exemplos/)
   for (
     const t of [
       'orcamento.criado', 'pedido.criado', 'os.aberta', 'os.fechada', 'compra.emitida',
@@ -166,7 +166,7 @@ Deno.test('pedido.cancelado sem custo_incorrido e reprovado', () => {
   assert(erro(r).includes('custo_incorrido'), erro(r));
 });
 
-Deno.test('pedido.cancelado com custo zero e aprovado (0 vale; ausente e nulo nao)', () => {
+Deno.test('pedido.cancelado com custo zero e aprovado (0 vale; nulo = nao sei, desde a 0.23.4; ausente nao)', () => {
   const dados = {
     fase_em_que_cancelou: 'arte', motivo: 'cliente desistiu',
     custo_incorrido: 0, destino_do_sinal: 'devolver',
@@ -174,7 +174,12 @@ Deno.test('pedido.cancelado com custo zero e aprovado (0 vale; ausente e nulo na
   const ids = { champions_pedido_id: UUID_A, champions_item_id: UUID_B };
   assertEquals(validarContrato('pedido.cancelado', 1, { ids, dados }).ok, true);
   const comNulo = validarContrato('pedido.cancelado', 1, { ids, dados: { ...dados, custo_incorrido: null } });
-  assertEquals(comNulo.ok, false);
+  assertEquals(comNulo.ok, true, erro(comNulo));
+  // Onde o contrato nao escreve null, ele continua recusado: chave PIX sem quem validou.
+  const pix = validarContrato('fornecedor.chave_pix.validada', 1, { ids: {}, dados: { validada_por: null, titular_documento: null } });
+  for (const campo of ['dados.validada_por', 'dados.titular_documento']) {
+    assert(pix.falhas.some((f) => f.campo === campo && f.motivo === 'obrigatorio'), campo);
+  }
 });
 
 Deno.test('pedido.cancelado com destino do sinal fora da lista e reprovado', () => {
@@ -207,6 +212,21 @@ Deno.test('ocorrencia.aberta exige a quantidade divergente e o motivo', () => {
   assertEquals(r.ok, false);
   assert(erro(r).includes('quantidade_divergente'), erro(r));
   assert(erro(r).includes('motivo'), erro(r));
+});
+
+Deno.test('material: o arquivo vai so por referencia interna; link, caminho que sobe de pasta e texto longo sao recusados', () => {
+  const valido = JSON.parse(Deno.readTextFileSync(new URL('../../../contratos/exemplos/material.envio_solicitado/v1.json', import.meta.url))).valido;
+  assertEquals(validarContrato('material.envio_solicitado', 1, valido).ok, true);
+  const com = (muda: (p: typeof valido) => void) => {
+    const p = structuredClone(valido);
+    muda(p);
+    return validarContrato('material.envio_solicitado', 1, p).falhas.map((f) => `${f.campo} ${f.motivo}`);
+  };
+  for (const ref of ['https://x.invalid/a.pdf', 'gifts:https://x.invalid/a.pdf', 'veja gifts:b/a.pdf', 'gifts:b/../segredo.pdf', 'gifts:b/a.pdf\nhttps://x.invalid', 'gifts:b/a b.pdf', 'supply:b/a.pdf']) {
+    assertEquals(com((p) => { p.dados.arquivos[0].ref = ref; }), ['dados.arquivos[0].ref formato_invalido'], ref);
+  }
+  assertEquals(com((p) => { p.dados.mensagem = 'x'.repeat(1001); }), ['dados.mensagem valor_invalido']);
+  assertEquals(com((p) => { p.dados.arquivos[0].sha256 = 'A'.repeat(64); }), ['dados.arquivos[0].sha256 formato_invalido']);
 });
 
 Deno.test('acesso.revogar sem dp_colaborador_id e reprovado', () => {
@@ -1087,13 +1107,18 @@ Deno.test('ocorrencia.resolvida: Supply avisa Finance e Estoki para tirar a rete
     dados: { ...base.dados, desfecho: 'abatimento', valor_abatimento: 120.5 },
   });
   assertEquals(completo.ok, true, erro(completo));
+  // 0.23.4: ate qual correcao do Estoque o Compras tinha visto; opcional, e pode ser desconhecida.
+  for (const quantidade_considerada of [0, 12, null]) {
+    const r = validarContrato('ocorrencia.resolvida', 1, { ...base, dados: { ...base.dados, quantidade_considerada } });
+    assertEquals(r.ok, true, erro(r));
+  }
   assertEquals(validarContrato('ocorrencia.resolvida', 1, { ...base, ids: {} }).ok, false);
   for (const falta of ['ocorrencia_id', 'resolvida_em', 'desfecho']) {
     const dados: Record<string, unknown> = { ...base.dados };
     delete dados[falta];
     assertEquals(validarContrato('ocorrencia.resolvida', 1, { ...base, dados }).ok, false, falta);
   }
-  for (const ruim of [{ desfecho: 'outro' }, { valor_abatimento: -1 }, { resolucao: 'fornecedor aceitou' }, { contato_nome: 'x' }]) {
+  for (const ruim of [{ desfecho: 'outro' }, { valor_abatimento: -1 }, { quantidade_considerada: -1 }, { quantidade_considerada: '3' }, { resolucao: 'fornecedor aceitou' }, { contato_nome: 'x' }]) {
     const r = validarContrato('ocorrencia.resolvida', 1, { ...base, dados: { ...base.dados, ...ruim } });
     assertEquals(r.ok, false, JSON.stringify(ruim));
   }

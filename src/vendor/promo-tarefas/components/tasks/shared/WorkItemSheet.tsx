@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, CalendarIcon, CheckCircle2, Maximize2, Minimize2, PauseCircle, X } from 'lucide-react';
+import { ArrowUpRight, CalendarIcon, Maximize2, Minimize2, PauseCircle } from 'lucide-react';
 import {
   Sheet,
   SheetContent,

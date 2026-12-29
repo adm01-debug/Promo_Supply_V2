@@ -35,6 +35,7 @@ create table if not exists public.acesso_usuario (
   user_id         uuid unique,                            -- espelho canonico de auth_user_id
   colaborador_id  uuid unique,                            -- pessoa (DP V3)
   dp_colaborador_id uuid unique,                          -- nome canonico da pessoa no E027
+  nome            text,                                   -- o que se mostra: social, ou o de cadastro (DP V3, 0.23.2)
   email           text not null default '',
   ativo           boolean not null default true,
   valido_ate      timestamptz,
@@ -57,6 +58,7 @@ begin
   execute 'alter table public.acesso_usuario add column if not exists user_id uuid';
   execute 'alter table public.acesso_usuario add column if not exists auth_user_id uuid';
   execute 'alter table public.acesso_usuario add column if not exists dp_colaborador_id uuid';
+  execute 'alter table public.acesso_usuario add column if not exists nome text';
   execute 'alter table public.acesso_usuario add column if not exists departamento_id text';
   execute 'alter table public.acesso_usuario add column if not exists time_id text';
   execute 'alter table public.acesso_usuario add column if not exists chefe_id uuid';
@@ -125,6 +127,10 @@ create table if not exists public.acesso_papeis (
   atualizado_em   timestamptz not null default now(),
   unique (colaborador_id, sistema, papel)
 );
+-- 0.23.3: quando o DP deu ou tirou o papel (hora do fato, não a de chegada). Aviso atrasado não
+-- passa por cima do mais novo. Papel '#tudo' (e sistema '#tudo', no desligamento) é só a marca de que
+-- tudo foi tirado naquela hora: nunca fica ativo. Não confundir com o papel curinga '*', que é real.
+alter table public.acesso_papeis add column if not exists fato_em timestamptz;
 create index if not exists acesso_papeis_papel_idx on public.acesso_papeis (papel) where ativo;
 create index if not exists acesso_papeis_colaborador_idx on public.acesso_papeis (colaborador_id) where ativo;
 
@@ -222,7 +228,8 @@ as $$
 $$;
 
 -- Papeis ativos do colaborador, com a delegacao somada (quem esta de ferias
--- empresta os papeis). `p_sistema` nulo = todos.
+-- empresta os papeis). `p_sistema` nulo = todos. Quem emprestou tem de continuar ativo e no
+-- prazo (0.23.2): com a pessoa desligada, o que ela delegou cai junto, na hora.
 create or replace function public.acesso_meus_papeis(p_sistema text default null)
 returns table (sistema text, papel text, origem text)
 language sql
@@ -242,6 +249,9 @@ as $$
   delegado as (
     select p.sistema, p.papel, 'delegado'::text as origem
       from public.acesso_delegacao d
+      join public.acesso_usuario dono on dono.colaborador_id = d.de_colaborador
+                                     and dono.ativo
+                                     and (dono.valido_ate is null or dono.valido_ate > now())
       join public.acesso_papeis p on p.colaborador_id = d.de_colaborador
       , eu
      where d.para_colaborador = eu.id
@@ -316,6 +326,9 @@ begin
   if p_escopo = 'D' then
     return exists (
       select 1 from public.acesso_delegacao d
+        join public.acesso_usuario dono on dono.colaborador_id = d.de_colaborador
+                                       and dono.ativo
+                                       and (dono.valido_ate is null or dono.valido_ate > now())
        where d.para_colaborador = v_eu
          and d.de_colaborador = p_alvo
          and d.revogada_em is null
@@ -326,7 +339,9 @@ end;
 $$;
 
 -- Auditoria a partir do app/edge. Devolve o id gravado. `antes`/`depois` vao como
--- jsonb; a conta vem do login, nunca do corpo da chamada.
+-- jsonb. Quem fez sai do login, nunca do corpo da chamada (0.23.3): para quem esta logado,
+-- `p_colaborador_id` e `p_origem` sao ignorados. So o sistema (service_role ou rotina do
+-- banco, sem login) grava em nome de alguem ou de um robo.
 create or replace function public.acesso_auditar(
   p_entidade text,
   p_entidade_id text,
@@ -344,6 +359,7 @@ set search_path = ''
 as $$
 declare
   v_id bigint;
+  v_logado boolean := auth.uid() is not null;
 begin
   if nullif(btrim(coalesce(p_entidade, '')), '') is null
      or nullif(btrim(coalesce(p_acao, '')), '') is null then
@@ -353,8 +369,8 @@ begin
     (tenant_id, entidade, entidade_id, acao, colaborador_id, ator_user_id, antes, depois, origem)
   values
     (p_tenant_id, btrim(p_entidade), p_entidade_id, btrim(p_acao),
-     coalesce(p_colaborador_id, public.acesso_meu_colaborador_id()), auth.uid(),
-     p_antes, p_depois, coalesce(p_origem, 'app'))
+     case when v_logado then public.acesso_meu_colaborador_id() else p_colaborador_id end, auth.uid(),
+     p_antes, p_depois, case when v_logado then 'app' else coalesce(p_origem, 'app') end)
   returning id into v_id;
   return v_id;
 end;
@@ -417,15 +433,31 @@ create policy acesso_usuario_ler_time on public.acesso_usuario
     time_id is not null and time_id = public.acesso_meu_time_id()
   );
 
--- O app atualiza apenas contato proprio (email/apelido do perfil); ativo, papel,
--- chefe e time sao do DP.
+-- Colegas do meu time, com nome, para a tela citar e mostrar quem e quem (0.23.2). Vale
+-- tambem para o sistema que fecha a leitura da tabela a so a propria linha. O drop e porque
+-- `create or replace` nao muda as colunas devolvidas (o Supply ja tinha uma, sem o nome).
+drop function if exists public.acesso_colegas_do_time();
+create function public.acesso_colegas_do_time()
+returns table (colaborador_id uuid, nome text, email text, cargo_id text, departamento_id text)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select u.colaborador_id, u.nome, u.email, u.cargo_id, u.departamento_id
+    from public.acesso_usuario u
+   where u.ativo
+     and u.time_id is not null
+     and u.time_id = public.acesso_meu_time_id()
+$$;
+revoke all on function public.acesso_colegas_do_time() from public, anon;
+grant execute on function public.acesso_colegas_do_time() to authenticated, service_role;
+
+-- Ninguem muda o proprio cadastro: tudo aqui e do DP. Ate a 0.23.3 o e-mail podia; ele virou a
+-- chave que liga o login a pessoa (secao 3.5).
 drop policy if exists acesso_usuario_atualizar_proprio on public.acesso_usuario;
-create policy acesso_usuario_atualizar_proprio on public.acesso_usuario
-  for update to authenticated
-  using (user_id = auth.uid() or auth_user_id = auth.uid())
-  with check (user_id = auth.uid() or auth_user_id = auth.uid());
 revoke update on public.acesso_usuario from authenticated;
-grant update (email) on public.acesso_usuario to authenticated;
+revoke update (email) on public.acesso_usuario from authenticated;
 
 drop policy if exists acesso_papeis_ler_proprio on public.acesso_papeis;
 create policy acesso_papeis_ler_proprio on public.acesso_papeis
@@ -446,6 +478,394 @@ create policy acesso_auditoria_sem_app on public.acesso_auditoria
   using (false);
 
 -- -----------------------------------------------------------------------------
+-- 3.5 Login e pessoa (0.23.4)
+--
+-- A pessoa nasce no Departamento Pessoal; o login nasce em cada sistema. Sem ligar os dois, a
+-- pessoa entra e nenhum papel vale. Liga sozinho so quando nao ha duvida nenhuma, e so no sistema
+-- que ligou isso (nasce desligado). Todo o resto e lista para o administrador de acessos (papel
+-- `admin` do sistema `acesso`). Quem pediu, quem ligou e quem desligou ficam em acesso_auditoria.
+-- -----------------------------------------------------------------------------
+create table if not exists public.acesso_login_config (
+  unica      boolean primary key default true check (unica),
+  automatico boolean not null default false,
+  dominios   text[] not null default '{}',                -- o que e "e-mail da empresa"
+  cadastro_fechado_visto_por text,                        -- quem conferiu que ninguem cria login sozinho aqui
+  mudou_em   timestamptz not null default now(),
+  mudou_por  text,
+  constraint acesso_login_config_trava check (
+    not automatico or (cardinality(dominios) > 0 and btrim(coalesce(cadastro_fechado_visto_por, '')) <> ''))
+);
+insert into public.acesso_login_config (unica) values (true) on conflict (unica) do nothing;
+
+-- Quem entrou e nao foi reconhecido pede a ligacao. Uma linha por login.
+create table if not exists public.acesso_login_pedidos (
+  conta        uuid primary key,
+  recado       text,
+  pedido_em    timestamptz not null default now(),
+  atendido_em  timestamptz,
+  atendido_por uuid                                        -- pessoa que ligou; nulo = sistema
+);
+alter table public.acesso_login_config  enable row level security;
+alter table public.acesso_login_pedidos enable row level security;
+revoke all on public.acesso_login_config, public.acesso_login_pedidos from public, anon, authenticated;
+grant all on public.acesso_login_config, public.acesso_login_pedidos to service_role;
+
+-- O que falta para esta pessoa ter login aqui, e com qual conta. `pode_ligar` = nenhuma duvida.
+create or replace function public.acesso_login_situacao(p_colaborador uuid, out motivo text, out conta uuid)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  n public.acesso_usuario%rowtype;
+  c public.acesso_login_config%rowtype;
+  d public.acesso_usuario%rowtype;
+  v_email text;
+  v_contas uuid[];
+begin
+  select * into n from public.acesso_usuario u where u.colaborador_id = p_colaborador;
+  if not found or not n.ativo or n.valido_ate <= now() then
+    motivo := 'pessoa_inativa'; return;
+  end if;
+  conta := coalesce(n.auth_user_id, n.user_id);
+  if conta is not null then
+    motivo := 'ja_ligada'; return;
+  end if;
+  v_email := lower(btrim(n.email));
+  if v_email = '' then
+    motivo := 'sem_email'; return;
+  end if;
+  select coalesce(array_agg(a.id), '{}') into v_contas from auth.users a where lower(btrim(a.email)) = v_email;
+  if cardinality(v_contas) <> 1 then
+    motivo := case when cardinality(v_contas) = 0 then 'sem_login_com_este_email' else 'mais_de_um_login' end; return;
+  end if;
+  conta := v_contas[1];
+  -- Ficha antiga de desligado nao conta: e o caso de quem foi recontratado.
+  if (select count(*) from public.acesso_usuario u
+       where lower(btrim(u.email)) = v_email and (u.ativo or u.situacao is distinct from 'desligado')) > 1 then
+    motivo := 'email_de_mais_de_uma_pessoa'; return;
+  end if;
+  select * into d from public.acesso_usuario u where coalesce(u.auth_user_id, u.user_id) = conta;
+  if found and (d.ativo or d.situacao is distinct from 'desligado') then
+    motivo := 'login_de_outra_pessoa'; return;
+  end if;
+  -- A caixa de e-mail pode ter sido de outra pessoa, que saiu: a senha e a sessao seriam dela. So passa
+  -- sozinho para ficha com o mesmo nome (recontratado); o resto quem liga e gente.
+  if exists (select 1 from public.acesso_usuario u
+              where u.colaborador_id is distinct from p_colaborador
+                and (lower(btrim(u.email)) = v_email or coalesce(u.auth_user_id, u.user_id) = conta)
+                and (btrim(coalesce(n.nome, '')) = ''
+                     or lower(regexp_replace(btrim(coalesce(u.nome, '')), '\s+', ' ', 'g'))
+                        <> lower(regexp_replace(btrim(n.nome), '\s+', ' ', 'g')))) then
+    motivo := 'login_de_quem_saiu'; return;
+  end if;
+  select * into c from public.acesso_login_config where unica;
+  if not split_part(v_email, '@', 2) = any (c.dominios) then
+    motivo := 'email_fora_da_empresa'; return;
+  end if;
+  if not public.acesso_login_vale(conta) then
+    motivo := 'login_nao_confirmado'; return;
+  end if;
+  if exists (select 1 from public.acesso_papeis p
+              where p.colaborador_id = p_colaborador and p.ativo and p.papel in ('admin', '*')
+                and (p.valido_ate is null or p.valido_ate > now())) then
+    motivo := 'papel_de_administrador'; return;           -- administrador quem liga e gente
+  end if;
+  motivo := case when c.automatico then 'pode_ligar' else 'automatico_desligado' end;
+end;
+$$;
+
+-- Login que existe, com e-mail confirmado e sem bloqueio.
+create or replace function public.acesso_login_vale(p_conta uuid)
+returns boolean
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select exists (select 1 from auth.users a
+                  where a.id = p_conta and a.email_confirmed_at is not null and a.deleted_at is null
+                    and (a.banned_until is null or a.banned_until <= now()))
+$$;
+
+-- Grava a ligacao e a auditoria. Interna: quem chama ja conferiu.
+create or replace function public.acesso_login_gravar(p_colaborador uuid, p_conta uuid, p_pedido_por text, p_motivo text, p_origem text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_antes uuid;
+begin
+  update public.acesso_usuario set auth_user_id = null, user_id = null, atualizado_em = now()
+   where coalesce(auth_user_id, user_id) = p_conta and colaborador_id is distinct from p_colaborador
+  returning colaborador_id into v_antes;
+  update public.acesso_usuario set auth_user_id = p_conta, user_id = p_conta, atualizado_em = now()
+   where colaborador_id = p_colaborador;
+  update public.acesso_login_pedidos set atendido_em = now(), atendido_por = public.acesso_meu_colaborador_id()
+   where conta = p_conta and atendido_em is null;
+  perform public.acesso_auditar('acesso_login', p_colaborador::text, 'ligou', null,
+    case when v_antes is not null then jsonb_build_object('colaborador_id', v_antes) end,
+    jsonb_build_object('colaborador_id', p_colaborador, 'conta', p_conta, 'pedido_por', p_pedido_por, 'motivo', p_motivo), p_origem);
+end;
+$$;
+
+-- Liga sozinho, se nao houver duvida. Devolve o que aconteceu ('ligado') ou o que falta.
+create or replace function public.acesso_ligar_login(p_colaborador uuid)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  s record;
+begin
+  perform 1 from public.acesso_usuario where colaborador_id = p_colaborador for update;
+  select * into s from public.acesso_login_situacao(p_colaborador);
+  if s.motivo <> 'pode_ligar' then
+    return s.motivo;
+  end if;
+  perform public.acesso_login_gravar(p_colaborador, s.conta, 'Departamento Pessoal', 'e-mail da empresa igual ao do login', 'automatico');
+  return 'ligado';
+end;
+$$;
+
+-- O login pode nascer depois da pessoa: a rotina passa de novo por quem esta sem.
+create or replace function public.acesso_ligar_logins(p_limite int default 200)
+returns int
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_id uuid;
+  v_n int := 0;
+begin
+  if not exists (select 1 from public.acesso_login_config where automatico) then
+    return 0;
+  end if;
+  for v_id in select u.colaborador_id from public.acesso_usuario u
+               join auth.users a on lower(btrim(a.email)) = lower(btrim(u.email))
+              where u.ativo and u.colaborador_id is not null and coalesce(u.auth_user_id, u.user_id) is null
+              order by u.atualizado_em limit p_limite loop
+    if public.acesso_ligar_login(v_id) = 'ligado' then
+      v_n := v_n + 1;
+    end if;
+  end loop;
+  return v_n;
+end;
+$$;
+
+-- Virou administrador depois de o login ter sido ligado sozinho: a ligacao se solta e vai para a lista ate
+-- uma pessoa confirmar. Vale para qualquer caminho que de o papel. Ligacao feita por gente nao muda.
+create or replace function public.acesso_login_virou_administrador()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_conta uuid;
+begin
+  if not new.ativo or new.papel not in ('admin', '*') or new.valido_ate <= now() then
+    return null;
+  end if;
+  select coalesce(u.auth_user_id, u.user_id) into v_conta
+    from public.acesso_usuario u where u.colaborador_id = new.colaborador_id for update;
+  if v_conta is null
+     or (select a.origem from public.acesso_auditoria a
+          where a.entidade = 'acesso_login' and a.entidade_id = new.colaborador_id::text and a.acao = 'ligou'
+          order by a.id desc limit 1) is distinct from 'automatico' then
+    return null;
+  end if;
+  update public.acesso_usuario set auth_user_id = null, user_id = null, atualizado_em = now()
+   where colaborador_id = new.colaborador_id;
+  perform public.acesso_auditar('acesso_login', new.colaborador_id::text, 'desligou', null,
+    jsonb_build_object('colaborador_id', new.colaborador_id, 'conta', v_conta),
+    jsonb_build_object('motivo', 'recebeu papel de administrador: uma pessoa precisa confirmar o login'), 'automatico');
+  return null;
+end;
+$$;
+drop trigger if exists acesso_papeis_administrador on public.acesso_papeis;
+create trigger acesso_papeis_administrador
+  after insert or update of ativo, papel, valido_ate, colaborador_id on public.acesso_papeis
+  for each row execute function public.acesso_login_virou_administrador();
+
+-- Administrador de acessos, ou o proprio sistema (sem login).
+create or replace function public.acesso_login_exigir_admin()
+returns void
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is not null and not public.acesso_tem_papel('admin', 'acesso') then
+    raise exception 'sem_permissao' using errcode = '42501';
+  end if;
+end;
+$$;
+
+-- A lista do administrador: pessoa sem login, com o motivo, e login que pediu e ninguem reconhece.
+-- `p_ligadas` = as que ja tem login, para poder desligar.
+create or replace function public.acesso_login_pendencias(p_ligadas boolean default false)
+returns table (colaborador_id uuid, nome text, email text, motivo text, conta uuid, conta_email text,
+               login_esta_com uuid, recado text, pedido_em timestamptz)
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+begin
+  perform public.acesso_login_exigir_admin();
+  return query
+  select u.colaborador_id, u.nome, u.email, s.motivo, s.conta, a.email::text, d.colaborador_id, p.recado, p.pedido_em
+    from public.acesso_usuario u
+    cross join lateral public.acesso_login_situacao(u.colaborador_id) s
+    left join auth.users a on a.id = s.conta
+    left join public.acesso_usuario d on coalesce(d.auth_user_id, d.user_id) = s.conta
+    left join public.acesso_login_pedidos p on p.conta = s.conta and p.atendido_em is null
+   where u.colaborador_id is not null and s.motivo <> 'pessoa_inativa' and (s.motivo = 'ja_ligada') = p_ligadas
+  union all
+  select null, null, null, 'login_sem_pessoa', p.conta, a.email::text, null, p.recado, p.pedido_em
+    from public.acesso_login_pedidos p
+    join auth.users a on a.id = p.conta
+   where not p_ligadas and p.atendido_em is null
+     and not exists (select 1 from public.acesso_usuario u where coalesce(u.auth_user_id, u.user_id) = p.conta)
+     and not exists (select 1 from public.acesso_usuario u where u.ativo and coalesce(u.auth_user_id, u.user_id) is null
+                       and lower(btrim(u.email)) = lower(btrim(a.email)));
+end;
+$$;
+
+-- Quem entrou e nao foi reconhecido pede. Pedir de novo so atualiza o recado.
+create or replace function public.acesso_login_pedir(p_recado text default null)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'sem_login' using errcode = '42501';
+  end if;
+  if exists (select 1 from public.acesso_usuario u where coalesce(u.auth_user_id, u.user_id) = auth.uid()) then
+    return 'ja_ligada';
+  end if;
+  insert into public.acesso_login_pedidos (conta, recado) values (auth.uid(), left(nullif(btrim(p_recado), ''), 500))
+  on conflict (conta) do update set recado = excluded.recado, pedido_em = now(), atendido_em = null, atendido_por = null;
+  return 'pedido';
+end;
+$$;
+
+-- O administrador liga: pode ser com e-mail diferente, por isso diz quem pediu. Nunca a si mesmo.
+create or replace function public.acesso_login_ligar(p_colaborador uuid, p_conta uuid, p_pedido_por text, p_motivo text default null)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  n public.acesso_usuario%rowtype;
+  d public.acesso_usuario%rowtype;
+begin
+  perform public.acesso_login_exigir_admin();
+  if p_conta = auth.uid() or p_colaborador = public.acesso_meu_colaborador_id() then
+    raise exception 'nao_ligue_a_si_mesmo' using errcode = '42501';
+  end if;
+  if nullif(btrim(coalesce(p_pedido_por, '')), '') is null then
+    raise exception 'diga_quem_pediu' using errcode = '22023';
+  end if;
+  select * into n from public.acesso_usuario where colaborador_id = p_colaborador for update;
+  if not found or not n.ativo then
+    raise exception 'pessoa_inativa' using errcode = '22023';
+  end if;
+  if coalesce(n.auth_user_id, n.user_id) is not null then
+    raise exception 'pessoa_ja_tem_login' using errcode = '22023';
+  end if;
+  if not public.acesso_login_vale(p_conta) then
+    raise exception 'login_nao_confirmado' using errcode = '22023';
+  end if;
+  select * into d from public.acesso_usuario where coalesce(auth_user_id, user_id) = p_conta for update;
+  if found and (d.ativo or d.situacao is distinct from 'desligado') then
+    raise exception 'login_de_outra_pessoa' using errcode = '22023';
+  end if;
+  perform public.acesso_login_gravar(p_colaborador, p_conta, left(btrim(p_pedido_por), 200), left(p_motivo, 500), 'app');
+end;
+$$;
+
+create or replace function public.acesso_login_desligar(p_colaborador uuid, p_motivo text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_conta uuid;
+begin
+  perform public.acesso_login_exigir_admin();
+  if p_colaborador = public.acesso_meu_colaborador_id() then
+    raise exception 'nao_desligue_a_si_mesmo' using errcode = '42501';
+  end if;
+  if nullif(btrim(coalesce(p_motivo, '')), '') is null then
+    raise exception 'diga_o_motivo' using errcode = '22023';
+  end if;
+  select coalesce(auth_user_id, user_id) into v_conta from public.acesso_usuario where colaborador_id = p_colaborador for update;
+  if v_conta is null then
+    raise exception 'pessoa_sem_login' using errcode = '22023';
+  end if;
+  update public.acesso_usuario set auth_user_id = null, user_id = null, atualizado_em = now() where colaborador_id = p_colaborador;
+  perform public.acesso_auditar('acesso_login', p_colaborador::text, 'desligou', null,
+    jsonb_build_object('colaborador_id', p_colaborador, 'conta', v_conta), jsonb_build_object('motivo', left(btrim(p_motivo), 500)), 'app');
+end;
+$$;
+
+-- Ligar o automatico neste sistema: so o sistema (service_role), dizendo quem conferiu que o
+-- cadastro de login e fechado. Com cadastro aberto, quem criasse um login com o e-mail de outra
+-- pessoa herdaria os papeis dela.
+create or replace function public.acesso_login_configurar(p_automatico boolean, p_dominios text[], p_cadastro_fechado_visto_por text, p_por text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  v_antes jsonb;
+begin
+  if nullif(btrim(coalesce(p_por, '')), '') is null then
+    raise exception 'diga_quem_mudou' using errcode = '22023';
+  end if;
+  select to_jsonb(c) into v_antes from public.acesso_login_config c where unica for update;
+  update public.acesso_login_config
+     set automatico = p_automatico, mudou_em = now(), mudou_por = btrim(p_por),
+         dominios = (select coalesce(array_agg(distinct lower(btrim(d))), '{}') from unnest(p_dominios) d where btrim(d) <> ''),
+         cadastro_fechado_visto_por = nullif(btrim(p_cadastro_fechado_visto_por), '')
+   where unica;
+  perform public.acesso_auditar('acesso_login', 'config', 'configurou', null, v_antes,
+    (select to_jsonb(c) from public.acesso_login_config c where unica), 'sistema');
+end;
+$$;
+
+do $$
+declare
+  f text;
+begin
+  foreach f in array array['acesso_login_situacao(uuid)', 'acesso_login_vale(uuid)', 'acesso_login_gravar(uuid,uuid,text,text,text)',
+                           'acesso_ligar_login(uuid)', 'acesso_ligar_logins(int)', 'acesso_login_virou_administrador()', 'acesso_login_configurar(boolean,text[],text,text)'] loop
+    execute format('revoke all on function public.%s from public, anon, authenticated', f);
+  end loop;
+  foreach f in array array['acesso_login_exigir_admin()', 'acesso_login_pendencias(boolean)', 'acesso_login_pedir(text)',
+                           'acesso_login_ligar(uuid,uuid,text,text)', 'acesso_login_desligar(uuid,text)'] loop
+    execute format('revoke all on function public.%s from public, anon', f);
+    execute format('grant execute on function public.%s to authenticated, service_role', f);
+  end loop;
+end
+$$;
+grant execute on function public.acesso_ligar_logins(int) to service_role;
+grant execute on function public.acesso_login_configurar(boolean, text[], text, text) to service_role;
+
+-- -----------------------------------------------------------------------------
 -- 4. Verificacao (o teste do kit roda estas linhas; falha = migration quebrada)
 -- -----------------------------------------------------------------------------
 do $$
@@ -464,3 +884,15 @@ begin
   end if;
 end
 $$;
+
+-- -----------------------------------------------------------------------------
+-- Ajustes do proprio sistema (0.23.4). Quem muda uma funcao, visao ou regra do kit guarda a mudanca em
+-- `public.promo_kit_ajustes_do_sistema()`; cada modelo a chama no fim, e subir de versao nao a desfaz.
+-- O kit nunca cria essa funcao. Ela roda com quem aplica a migration, nunca com o app.
+-- -----------------------------------------------------------------------------
+do $$ begin
+  if to_regprocedure('public.promo_kit_ajustes_do_sistema()') is not null then
+    revoke all on function public.promo_kit_ajustes_do_sistema() from public, anon, authenticated, service_role;
+    perform public.promo_kit_ajustes_do_sistema();
+  end if;
+end $$;

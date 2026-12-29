@@ -28,7 +28,7 @@ import type {
 } from '../adapter';
 import type { ClienteSupabase } from './supabaseConversationTasks';
 import type { ColunaConfig, ConfigQuadros, QuadroConfig } from '../hooks/tasks/colunasPorTime';
-import { criarPainelTarefas } from './supabaseTarefasPainel';
+import { colegasDoTime, criarPainelTarefas } from './supabaseTarefasPainel';
 
 const TABELA = 'tarefas';
 const COLUNAS =
@@ -129,7 +129,7 @@ export function patchParaBanco(patch: PatchTarefa): Record<string, unknown> {
 export interface OpcoesFonteTarefas {
   /** Nome do sistema dono (`tarefas.sistema`), ex.: `'promo-supply-v2'`. */
   sistema: string;
-  /** A-06: colegas citáveis com `@nome` no comentário (os nomes vêm do DP, pelo hospedeiro). */
+  /** A-06: colegas citáveis com `@nome` no comentário. Sem isto, vêm do time da pessoa (`acesso_colegas_do_time`). */
   colegas?: () => Promise<Array<{ id: string; nome: string }>>;
 }
 
@@ -278,7 +278,7 @@ export function criarFonteTarefas(supabase: ClienteSupabase, opcoes: OpcoesFonte
       return rows.map(linhaDoBanco);
     },
 
-    painel: criarPainelTarefas(supabase, opcoes.colegas),
+    painel: criarPainelTarefas(supabase, opcoes.colegas ?? (() => colegasDoTime(supabase))),
 
     async listarQuadros(): Promise<ConfigQuadros> {
       // A-03: a RLS (`tarefas_pode_ver_quadro`) já devolve só os quadros que a
