@@ -23,6 +23,7 @@ const OUTRA_BARREIRA: Record<string, string> = {
   "_shared/security.ts": "e' o getAuthUser/requireAdmin em si; quem chama e' que entra nesta varredura",
   "_shared/xbz_auth.ts": "exige user_tenants + user_roles",
   "admin-usuarios/index.ts": "exige has_role admin",
+  "check-sla-alerts/index.ts": "aceita CRON_SECRET (pg_net) ou sessao valida de usuario logado",
   "cotacao-followup-request/index.ts": "le a cotacao com o JWT do chamador (sem privilegio para supplier)",
   "erp-credential-encrypt/index.ts": "exige user_tenants + has_role",
   "erp-sync/index.ts": "getTenantId: exige user_tenants",
