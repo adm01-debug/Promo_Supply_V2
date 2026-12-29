@@ -248,7 +248,7 @@ begin
   perform pg_temp.abrir(v, 'OC6', 8, now() + interval '1 hour');
   perform pg_temp.igual('quantidade corrigida', (select trunc(quantidade_divergente)::text from public.pedido_ocorrencias where ocorrencia_id = 'OC6'), '4');
   perform pg_temp.abrir(v, 'OC6', 0, now() + interval '3 hours'); perform pg_temp.abrir(v, 'OC6', 0, now() + interval '4 hours');
-  perform pg_temp.igual('zero avisa uma vez e nao encerra', (select count(*) || ' ' || public.ocorrencias_abertas_do_pedido(v) from public.system_alerts where alert_type = 'ocorrencia_sem_divergencia'), '1 1');
+  perform pg_temp.igual('zero avisa uma vez e nao encerra', (select count(*) || ' ' || public.ocorrencias_abertas_do_pedido(v) from public.system_alerts where alert_type = 'ocorrencia_sem_divergencia' and metadata ->> 'pedido_id' = v::text), '1 1');
 
   if has_function_privilege('authenticated', 'public.compra_recalcular(uuid)', 'execute') or has_function_privilege('service_role', 'public.compra_recalcular(uuid)', 'execute')
      or has_function_privilege('authenticated', 'public.ocorrencia_publicar_resolvida(uuid,boolean)', 'execute') or has_function_privilege('anon', 'public.tirar_desconto_da_ocorrencia(uuid,text)', 'execute')

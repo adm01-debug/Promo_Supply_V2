@@ -46,6 +46,8 @@ vi.mock('@/integrations/supabase/client', () => {
     const chain: Record<string, unknown> = {};
     for (const m of ['select', 'eq', 'in', 'order', 'range', 'limit']) chain[m] = () => chain;
     chain.single = async () => ({ data: h.linhas[0], error: null });
+    // So `profiles`: responder pelas outras tabelas abre o tour, que o jsdom nao sustenta.
+    if (tabela === 'profiles') chain.maybeSingle = async () => ({ data: null, error: null });
     chain.then = (ok: (v: unknown) => unknown, falha?: (e: unknown) => unknown) =>
       Promise.resolve({ data: tabela === 'solicitacoes' ? h.linhas : [], error: null }).then(ok, falha);
     return chain;

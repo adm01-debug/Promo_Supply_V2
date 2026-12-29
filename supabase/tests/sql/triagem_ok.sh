@@ -37,6 +37,9 @@ trap '"$PGBIN/pg_ctl" -D "$TMP/dados" -m immediate stop >/dev/null 2>&1 || true;
 "$PGBIN/initdb" -D "$TMP/dados" -A trust -U postgres >/dev/null
 "$PGBIN/pg_ctl" -D "$TMP/dados" -o "-c listen_addresses='' -c unix_socket_directories='$TMP'" -w -l "$TMP/log" start >/dev/null
 psql_() { "$PGBIN/psql" -h "$TMP" -U postgres -d postgres -v ON_ERROR_STOP=1 -q "$@"; }
+# Como em producao: quem aplica a migration e dono das tabelas, mas nao e superusuario. Com o
+# superusuario daqui passaria o que la e recusado (foi o que travou a 20270111170000 em 27/12/2026).
+aplicar_() { { echo 'set session authorization aplicador;'; cat "${@: -1}"; } | psql_ "${@:1:$#-1}" -f -; }
 
 psql_ -f "$AQUI/comprovante_fornecedor.stub.sql"
 psql_ -f "$AQUI/triagem_ok.stub.sql"
@@ -141,8 +144,9 @@ sed -n '/^CREATE OR REPLACE FUNCTION public.guard_pagamento_supply_so_pede/,/^\$
   "$RAIZ/supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql" > "$TMP/guarda.sql"
 psql_ -f "$TMP/guarda.sql"
 psql_ -c "create trigger a0_guard_pagamento_supply_so_pede before insert or update or delete on public.pagamentos for each row execute function public.guard_pagamento_supply_so_pede()"
-psql_ -f "$MIG_SALDO"
-psql_ -f "$MIG_SALDO"
+psql_ -c "create role aplicador nosuperuser; grant postgres to aplicador; grant create on schema public to aplicador"
+aplicar_ "$MIG_SALDO"
+aplicar_ "$MIG_SALDO"
 # A triagem inteira de novo, com a funcao nova, numa copia do banco com a caixa vazia (ela conta linhas).
 psql_ -c "create database triagem_nova template postgres"
 psql_ -d triagem_nova -c "truncate public.evento_inbox cascade"
@@ -184,7 +188,7 @@ encerrar_ D1 2 & PRIMEIRA=$!
 sleep 0.7; encerrar_ D2 0; wait "$PRIMEIRA"
 psql_ -d dupla -c "do \$\$ begin if (select status from public.pagamentos where numero = 'PG-DUPLA') <> 'aprovado' then raise exception 'encerradas juntas, o saldo ficou preso'; end if; end \$\$"
 psql_ -f "$AQUI/ocorrencia_fornecedor.test.sql"
-psql_ -f "$ROLLBACK_SALDO"
+aplicar_ "$ROLLBACK_SALDO"
 psql_ -f "$AQUI/ocorrencia_fornecedor.test.sql"
 echo "--- rollback da ocorrencia e nova aplicacao"
 psql_ -f "$ROLLBACK_OC"
