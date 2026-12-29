@@ -4,7 +4,7 @@
 |---|---|
 | nome | scim-v2 |
 | status | ACTIVE |
-| versão | 173 |
+| versão | 175 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/scim-v2/index.ts |
 | import_map |  |

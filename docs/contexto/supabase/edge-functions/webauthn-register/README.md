@@ -4,7 +4,7 @@
 |---|---|
 | nome | webauthn-register |
 | status | ACTIVE |
-| versão | 73 |
+| versão | 75 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/webauthn-register/index.ts |
 | import_map |  |

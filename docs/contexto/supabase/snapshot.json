@@ -425,15 +425,15 @@
       },
       {
         "created_at": 1785935910356,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/dependency-health/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/dependency-health/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1798557891435,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1795210713630,
@@ -473,27 +473,27 @@
       },
       {
         "created_at": 1797330000090,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-despachante/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-despachante/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1798557903554,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 63
+        "version": 64
       },
       {
         "created_at": 1796985734540,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798557907211,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 92
+        "version": 93
       },
       {
         "created_at": 1785935927495,
@@ -575,9 +575,9 @@
         "name": "migrate-storage-paths",
         "slug": "migrate-storage-paths",
         "status": "ACTIVE",
-        "updated_at": 1798499585779,
+        "updated_at": 1798557926892,
         "verify_jwt": true,
-        "version": 69
+        "version": 70
       },
       {
         "created_at": 1785935855305,
@@ -587,9 +587,9 @@
         "name": "process-invoice-idp",
         "slug": "process-invoice-idp",
         "status": "ACTIVE",
-        "updated_at": 1798499588380,
+        "updated_at": 1798557930373,
         "verify_jwt": true,
-        "version": 77
+        "version": 78
       },
       {
         "created_at": 1785935883056,
@@ -599,9 +599,9 @@
         "name": "process-outbox",
         "slug": "process-outbox",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": true,
-        "version": 84
+        "version": 86
       },
       {
         "created_at": 1795183975258,
@@ -611,9 +611,9 @@
         "name": "process-solicitacao-neural",
         "slug": "process-solicitacao-neural",
         "status": "ACTIVE",
-        "updated_at": 1798499593536,
+        "updated_at": 1798557936948,
         "verify_jwt": true,
-        "version": 80
+        "version": 81
       },
       {
         "created_at": 1795005314879,
@@ -623,9 +623,9 @@
         "name": "punchout-encrypt",
         "slug": "punchout-encrypt",
         "status": "ACTIVE",
-        "updated_at": 1798499596198,
+        "updated_at": 1798557939994,
         "verify_jwt": true,
-        "version": 69
+        "version": 70
       },
       {
         "created_at": 1785935851193,
@@ -635,9 +635,9 @@
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 165
+        "version": 167
       },
       {
         "created_at": 1785935848102,
@@ -647,9 +647,9 @@
         "name": "punchout-setup",
         "slug": "punchout-setup",
         "status": "ACTIVE",
-        "updated_at": 1798499601643,
+        "updated_at": 1798557946041,
         "verify_jwt": true,
-        "version": 70
+        "version": 71
       },
       {
         "created_at": 1795462093958,
@@ -659,9 +659,9 @@
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 148
+        "version": 150
       },
       {
         "created_at": 1785935914012,
@@ -671,9 +671,9 @@
         "name": "run-audit",
         "slug": "run-audit",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": true,
-        "version": 91
+        "version": 93
       },
       {
         "created_at": 1785935900512,
@@ -683,9 +683,9 @@
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 173
+        "version": 175
       },
       {
         "created_at": 1796961668003,
@@ -695,9 +695,9 @@
         "name": "security-event",
         "slug": "security-event",
         "status": "ACTIVE",
-        "updated_at": 1798499612241,
+        "updated_at": 1798557958394,
         "verify_jwt": true,
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1785935903898,
@@ -707,9 +707,9 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1798499614762,
+        "updated_at": 1798557961133,
         "verify_jwt": true,
-        "version": 90
+        "version": 91
       },
       {
         "created_at": 1797010584152,
@@ -719,9 +719,9 @@
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 110
+        "version": 112
       },
       {
         "created_at": 1797026436469,
@@ -731,9 +731,9 @@
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 92
+        "version": 94
       },
       {
         "created_at": 1794580657952,
@@ -743,9 +743,9 @@
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1798557268106,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 172
+        "version": 174
       },
       {
         "created_at": 1785935930982,
@@ -755,9 +755,9 @@
         "name": "spot-proxy",
         "slug": "spot-proxy",
         "status": "ACTIVE",
-        "updated_at": 1798499625137,
+        "updated_at": 1798557972651,
         "verify_jwt": true,
-        "version": 75
+        "version": 76
       },
       {
         "created_at": 1785935919139,
@@ -767,9 +767,9 @@
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": true,
-        "version": 104
+        "version": 106
       },
       {
         "created_at": 1797902623804,
@@ -779,9 +779,9 @@
         "name": "tarefas-api",
         "slug": "tarefas-api",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 33
+        "version": 35
       },
       {
         "created_at": 1797902627793,
@@ -791,9 +791,9 @@
         "name": "tarefas-inbox",
         "slug": "tarefas-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 33
+        "version": 35
       },
       {
         "created_at": 1785935906684,
@@ -803,9 +803,9 @@
         "name": "telemetry",
         "slug": "telemetry",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": true,
-        "version": 105
+        "version": 107
       },
       {
         "created_at": 1785935896372,
@@ -815,9 +815,9 @@
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1798541679192,
+        "updated_at": 1798559850365,
         "verify_jwt": false,
-        "version": 167
+        "version": 169
       },
       {
         "created_at": 1785935893295,
@@ -827,9 +827,9 @@
         "name": "webauthn-register",
         "slug": "webauthn-register",
         "status": "ACTIVE",
-        "updated_at": 1798548204564,
+        "updated_at": 1798559850365,
         "verify_jwt": true,
-        "version": 73
+        "version": 75
       },
       {
         "created_at": 1785935886703,
@@ -863,9 +863,9 @@
         "name": "workflow-engine",
         "slug": "workflow-engine",
         "status": "ACTIVE",
-        "updated_at": 1798499648388,
+        "updated_at": 1798557999867,
         "verify_jwt": true,
-        "version": 92
+        "version": 93
       },
       {
         "created_at": 1794580660511,
@@ -875,9 +875,9 @@
         "name": "xbz-proxy",
         "slug": "xbz-proxy",
         "status": "ACTIVE",
-        "updated_at": 1798499650879,
+        "updated_at": 1798558002643,
         "verify_jwt": true,
-        "version": 85
+        "version": 86
       },
       {
         "created_at": 1794580663042,
