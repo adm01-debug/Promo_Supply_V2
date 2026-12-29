@@ -1023,7 +1023,16 @@
     },
     "url": "https://lmypcdfsrgfftzhxawao.supabase.co"
   },
-  "carried": [],
+  "carried": [
+    "api.edge_functions",
+    "api.secrets",
+    "api.auth_config",
+    "api.postgrest_config",
+    "api.storage_config",
+    "api.ssl_enforcement",
+    "api.branches",
+    "api.backups"
+  ],
   "db": {
     "columns": [
       {
@@ -88631,8 +88640,44 @@
   },
   "errors": [
     {
-      "error": "HTTP 400 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/functions",
+      "section": "api.edge_functions"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/secrets",
+      "section": "api.secrets"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/config/auth",
+      "section": "api.auth_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/postgrest",
+      "section": "api.postgrest_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/config/storage",
+      "section": "api.storage_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/ssl-enforcement",
+      "section": "api.ssl_enforcement"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
       "section": "api.custom_hostname"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/branches",
+      "section": "api.branches"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/database/backups",
+      "section": "api.backups"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/health?services=auth,db,pooler,realtime,rest,storage",
+      "section": "api.health"
     }
   ],
   "format_version": 2
