@@ -1,6 +1,13 @@
 -- 20270111190000: ocorrencia encerrada com desfecho, desconto no saldo e aviso ao Financeiro.
 -- Roda pelo triagem_ok.sh, depois do compra_encerrada.test.sql; desfaz tudo.
 begin;
+-- Em producao um gatilho entrega ao motor de tarefas o aviso que entra sem carimbo, antes da ponte.
+create function pg_temp.entra_carimbado() returns trigger language plpgsql as $$
+begin
+  if new.tipo = 'ocorrencia.aberta' and new.processado_em is null then raise exception 'ocorrencia.aberta entrou sem carimbo'; end if;
+  return null;
+end $$;
+create trigger teste_entra_carimbado after insert on public.evento_inbox for each row execute function pg_temp.entra_carimbado();
 create function pg_temp.papel(p text) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('role', p)::text, true) $$;
 create function pg_temp.triar(p_ped uuid, p_triagem text, p_apr int, p_rec int, p_rep int, p_origem text default null) returns jsonb language sql as $$
   select public.registrar_triagem_ok(gen_random_uuid(), 'estoki', clock_timestamp(), jsonb_build_object('supply_pedido_compra_id', p_ped),

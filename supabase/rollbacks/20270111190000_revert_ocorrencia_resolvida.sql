@@ -308,10 +308,10 @@ BEGIN
       USING ERRCODE = '22023';
   END IF;
 
-  INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
+  INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados, processado_em)
   VALUES (
     p_evento_id, 'ocorrencia.aberta', p_origem, p_ocorrido_em,
-    coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb)
+    coalesce(p_ids, '{}'::jsonb), coalesce(p_dados, '{}'::jsonb), now()
   )
   ON CONFLICT (evento_id) DO NOTHING;
 
