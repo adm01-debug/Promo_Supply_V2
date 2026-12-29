@@ -6138,13 +6138,13 @@
   {
    "arquivo": "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
    "tipo": "unit",
-   "linhas": 199,
+   "linhas": 219,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
     "supabase/functions/eventos-inbox/pagamentoEfetuado.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/eventos-inbox/pagamentoEfetuado_test.ts",

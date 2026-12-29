@@ -735,7 +735,7 @@
    "nome": "eventos-inbox",
    "entrada": "supabase/functions/eventos-inbox/index.ts",
    "arquivos": 9,
-   "linhas": 1325,
+   "linhas": 1326,
    "verify_jwt": false,
    "metodos": [
     "POST"

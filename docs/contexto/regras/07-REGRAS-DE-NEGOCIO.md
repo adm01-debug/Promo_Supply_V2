@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `2528b8eddd` · branch `main` · 2026-12-28 23:45 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `15d0d67fce` · branch `main` · 2026-12-29 11:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1790,7 +1790,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **DadosSchema** (`supabase/functions/eventos-inbox/ocorrenciaAberta.ts`, z.object):
   ```ts
-  { ocorrencia_id: z.string().min(1), quantidade_divergente: z.number(), motivo: z.string().min(1), aberta_em: instante.optional(), }
+  { ocorrencia_id: z.string().min(1), /* Nulo = o Estoque ainda nao sabe quantas pecas; o campo vem sempre. */ quantidade_divergente: z.number().nullable(), motivo: z.string().min(1), aberta_em: instante.optional(), }
   ```
 - **uuid** (`supabase/functions/eventos-inbox/pagamentoEfetuado.ts`, z.string):
   ```ts

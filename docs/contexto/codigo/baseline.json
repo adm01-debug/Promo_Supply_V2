@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2528b8eddd27201edd45b9d667a02fb5d9db86b7",
+  "commit": "15d0d67fcee2d8ac4c41a105fb1d98065a0b6dd5",
   "branch": "main",
-  "data_commit": "2026-12-28T20:09:19-03:00",
+  "data_commit": "2026-12-29T07:53:49-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "15d0d67",
+    "data": "2026-12-29",
+    "assunto": "fix(eventos): aviso de ocorrência com quantidade vazia passa a ser aceito (#1549)"
+   },
    {
     "sha": "2528b8e",
     "data": "2026-12-28",
@@ -126,14 +131,9 @@
     "sha": "cddcaa1",
     "data": "2026-12-27",
     "assunto": "docs(auditoria): veredito das 468 tags arquivo/* e bundle de 27/12 (#1507)"
-   },
-   {
-    "sha": "7fdcad4",
-    "data": "2026-12-27",
-    "assunto": "feat(xbz): tela do carrinho com quantidade, dados do pedido e confirmação antes de gerar (#1497)"
    }
   ],
-  "arquivos_mudados_7d": 563,
+  "arquivos_mudados_7d": 556,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "supabase/functions/eventos-inbox",
-    "mudancas": 41
+    "mudancas": 43
    },
    {
     "pasta": "src/pages/cotacao",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 29
+    "mudancas": 28
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2694,
   "arquivos_codigo": 1612,
-  "linhas_codigo": 298811,
+  "linhas_codigo": 298832,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -500,7 +500,7 @@
   },
   "supabase/functions": {
    "arquivos": 254,
-   "linhas": 45486
+   "linhas": 45507
   },
   "tailwind.config.ts": {
    "arquivos": 1,

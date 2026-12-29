@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "2528b8eddd27201edd45b9d667a02fb5d9db86b7",
+  "sha": "15d0d67fcee2d8ac4c41a105fb1d98065a0b6dd5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-28 23:45 UTC",
+  "generated_at": "2026-12-29 11:11 UTC",
   "files_total": 2695,
   "code_files": 2424,
-  "code_lines": 408793,
+  "code_lines": 408814,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "85145a401460dee6",
+ "facts_hash": "13fbda0fd4e60f4c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -57045,7 +57045,7 @@
   {
    "module": "supabase/functions",
    "files": 254,
-   "lines": 45486,
+   "lines": 45507,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -62534,7 +62534,7 @@
     "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
     "name": "DadosSchema",
     "kind": "object",
-    "body": "{ ocorrencia_id: z.string().min(1), quantidade_divergente: z.number(), motivo: z.string().min(1), aberta_em: instante.optional(), }",
+    "body": "{ ocorrencia_id: z.string().min(1), /* Nulo = o Estoque ainda nao sabe quantas pecas; o campo vem sempre. */ quantidade_divergente: z.number().nullable(), motivo: z.string().min(1), aberta_em: instante.optional(), }",
     "refines": [],
     "chain": []
    },
@@ -198815,7 +198815,7 @@
   },
   "supabase/functions/eventos-inbox/ocorrenciaAberta.ts": {
    "path": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
-   "lines": 122,
+   "lines": 123,
    "exports": [
     "const TIPO_EVENTO",
     "const ORIGEM",
@@ -198848,7 +198848,7 @@
     {
      "name": "DadosSchema",
      "kind": "object",
-     "body": "{ ocorrencia_id: z.string().min(1), quantidade_divergente: z.number(), motivo: z.string().min(1), aberta_em: instante.optional(), }",
+     "body": "{ ocorrencia_id: z.string().min(1), /* Nulo = o Estoque ainda nao sabe quantas pecas; o campo vem sempre. */ quantidade_divergente: z.number().nullable(), motivo: z.string().min(1), aberta_em: instante.optional(), }",
      "refines": [],
      "chain": []
     }
@@ -198871,7 +198871,7 @@
   },
   "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts": {
    "path": "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
-   "lines": 199,
+   "lines": 219,
    "params": [
     {
      "name": "SEGREDO",
@@ -207244,10 +207244,20 @@
   }
  },
  "git": {
-  "sha": "2528b8eddd27201edd45b9d667a02fb5d9db86b7",
+  "sha": "15d0d67fcee2d8ac4c41a105fb1d98065a0b6dd5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "15d0d67",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(eventos): aviso de ocorrência com quantidade vazia passa a ser aceito (#1549)",
+    "files": [
+     "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
+     "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts"
+    ]
+   },
    {
     "sha": "2528b8e",
     "date": "2026-12-28",
@@ -207684,19 +207694,6 @@
      "inventario/estado/rotas.json",
      "scripts/ci/gerar-matriz-edge-tabela.mjs",
      "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
-    ]
-   },
-   {
-    "sha": "47e9456",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(contratos): vincular e desvincular pedidos na tela do contrato (#1490)",
-    "files": [
-     "src/components/compras/ContractDetailsModal.tsx",
-     "src/components/compras/__tests__/contratoAbasItensDocs.test.tsx",
-     "src/components/compras/__tests__/contratoPedidosVinculados.test.tsx",
-     "src/components/compras/contract/ContractOrdersTab.tsx",
-     "src/types/contract.ts"
     ]
    }
   ],
