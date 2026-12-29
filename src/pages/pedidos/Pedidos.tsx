@@ -133,7 +133,8 @@ const Pedidos = () => {
     if (action.id === 'change-status' || action.targetStatus) {
       const targetStatus = (options?.['targetStatus'] as Pedido['status']) || action.targetStatus as Pedido['status'];
       if (targetStatus) {
-        const success = await bulkUpdateStatus(itemIds, targetStatus);
+        const motivo = options?.['motivoCancelamento'] as string | undefined;
+        const success = await bulkUpdateStatus(itemIds, targetStatus, motivo);
         if (success) setSelectedIds([]);
         return success;
       }
