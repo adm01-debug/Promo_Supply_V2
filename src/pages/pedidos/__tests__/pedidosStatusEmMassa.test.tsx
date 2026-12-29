@@ -127,6 +127,9 @@ describe('Pedidos: cancelar em massa exige motivo', () => {
     expect(textos(h.toast.warning)).toEqual([
       '1 de 2 pedido(s) seguem para cancelado; os demais nao aceitam essa transicao.',
     ]);
+    // O que mudou e confirmado e a janela fecha: aberta, parecia que nada foi feito.
+    await waitFor(() => expect(textos(h.toast.success)).toEqual(['1 pedidos atualizado(s) com sucesso!']));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
   it('outros status nao pedem motivo nem o enviam', async () => {

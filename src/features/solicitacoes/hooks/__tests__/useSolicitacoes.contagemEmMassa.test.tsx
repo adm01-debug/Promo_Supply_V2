@@ -10,6 +10,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 const h = vi.hoisted(() => ({
   linhas: [] as Array<{ id: string; status: string }>,
   gravadas: [] as Array<{ id: string }>,
+  erroDeGravacao: null as { message: string } | null,
   toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warning: vi.fn() },
   decidir: vi.fn(),
 }));
@@ -27,7 +28,11 @@ vi.mock('@/integrations/supabase/client', () => {
     for (const m of ['select', 'eq', 'in', 'order', 'range', 'limit']) chain[m] = () => chain;
     chain.update = () => { gravando = true; return chain; };
     chain.then = (ok: (v: unknown) => unknown) =>
-      Promise.resolve({ data: gravando ? h.gravadas : h.linhas, error: null, count: h.linhas.length }).then(ok);
+      Promise.resolve({
+        data: gravando ? h.gravadas : h.linhas,
+        error: gravando ? h.erroDeGravacao : null,
+        count: h.linhas.length,
+      }).then(ok);
     return chain;
   };
   return { supabase: { from: criarChain } };
@@ -72,6 +77,7 @@ const decidida = { situacao: 'decidida', trilhaGravada: true };
 beforeEach(() => {
   h.decidir.mockReset();
   h.gravadas = [];
+  h.erroDeGravacao = null;
   Object.values(h.toast).forEach((f) => f.mockClear());
 });
 
@@ -148,5 +154,24 @@ describe('acao em massa: o aviso conta o que mudou', () => {
     expect(textos(h.toast.warning)).toEqual([
       '2 de 3 solicitação(ões) não atualizada(s): 1 com transição inválida a partir do status atual; 1 sem permissão.',
     ]);
+  });
+
+  it('aprovar ou rejeitar em lote nao manda o que o status atual nao permite', async () => {
+    h.linhas = linhas('aprovada', 'pendente', 'concluida');
+    h.decidir.mockResolvedValue(decidida);
+    await executar('rejeitada');
+
+    expect(h.decidir.mock.calls.map((c) => c[0].solicitacaoId)).toEqual(['s2']);
+    expect(textos(h.toast.warning)).toEqual([
+      '2 de 3 solicitação(ões) não atualizada(s): 2 com transição inválida a partir do status atual.',
+    ]);
+  });
+
+  it('recusa do banco (objeto do PostgREST, nao Error) mostra o motivo', async () => {
+    h.linhas = linhas('pendente');
+    h.erroDeGravacao = { message: 'motivo vindo do banco' };
+    await executar('cancelada');
+
+    expect(textos(h.toast.error)).toEqual(['Erro ao atualizar: motivo vindo do banco']);
   });
 });
