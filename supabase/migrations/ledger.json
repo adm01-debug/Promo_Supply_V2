@@ -2944,14 +2944,14 @@
       "sha256": "5749820456c813ceda962b4985be9b1bb73fb532c4d71dca20b852e2fe48e1c5"
     },
     {
-<<<<<<< HEAD
+      "arquivo": "20270111150000_portal_fornecedor_proposta.sql",
+      "aplicada_em": null,
+      "sha256": "61aca1e73c5e57617751f2a1b21927bb65de532a251b390093a7a9a318b10171"
+    },
+    {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "aplicada_em": null,
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
-=======
-      "arquivo": "20270111150000_portal_fornecedor_proposta.sql",
-      "sha256": "0104a51422fe3c84f1bf6f76ad4e25f0f41c8961ed53fcd5c4dfbfce9204fb88"
->>>>>>> aa15c826c (feat(portal): fornecedor envia a proposta ou recusa o convite pelo portal)
     }
   ]
 }
