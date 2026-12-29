@@ -2350,6 +2350,10 @@
     {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
+    },
+    {
+      "arquivo": "20270111200000_aviso_recusado_pelo_financeiro.sql",
+      "sha256": "18e6c81fc7c343722a3e673e9e3d7b6784dc8b6050a48b7541e099e3cd880661"
     }
   ]
 }

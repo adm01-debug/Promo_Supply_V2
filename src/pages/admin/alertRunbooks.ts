@@ -397,6 +397,18 @@ const RUNBOOKS_POR_PREFIXO: Record<string, Runbook> = {
       "Tabela em publicacao (in_publication=true) e' prioridade: ate ela ter identity valida, alteracao nela nao replica.",
     ],
   },
+  financeiro_recusou_aviso: {
+    title: "Financeiro recusou um aviso de Compras",
+    symptom:
+      "O Finance recebeu o pedido de pagamento, o encerramento ou a solução de ocorrência desta OC e não aceitou o conteúdo (evento compra.aviso_recusado).",
+    impact:
+      "Nada mudou no Financeiro: as parcelas e o saldo continuam como estavam antes do aviso recusado. O pagamento pode atrasar até Compras corrigir.",
+    steps: [
+      "Abrir a OC pelo metadata.pedido_id e ler a frase do Financeiro na aba de pagamentos.",
+      "Corrigir o que ela pede e enviar de novo. O alerta fecha sozinho quando o Financeiro aceitar.",
+      "Se a frase pedir o TI, olhar evento_inbox_erros no Finance pelo metadata.aviso_id.",
+    ],
+  },
   triagem_: {
     title: "Triagem do fabricante nao liberou o saldo da OC",
     symptom:
