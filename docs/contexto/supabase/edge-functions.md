@@ -48,7 +48,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | tarefas-inbox | tarefas-inbox | ACTIVE | 33 | não | file:///app/supabase/functions/tarefas-inbox/index.ts |
 | telemetry | telemetry | ACTIVE | 105 | sim | file:///app/supabase/functions/telemetry/index.ts |
 | webauthn-authenticate | webauthn-authenticate | ACTIVE | 167 | não | file:///app/supabase/functions/webauthn-authenticate/index.ts |
-| webauthn-register | webauthn-register | ACTIVE | 72 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-register/index.ts |
+| webauthn-register | webauthn-register | ACTIVE | 73 | sim | file:///app/supabase/functions/webauthn-register/index.ts |
 | weekly-report | weekly-report | ACTIVE | 76 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/weekly-report/index.ts |
 | weekly-summary-report | weekly-summary-report | ACTIVE | 75 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/weekly-summary-report/index.ts |
 | workflow-engine | workflow-engine | ACTIVE | 92 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/workflow-engine/index.ts |

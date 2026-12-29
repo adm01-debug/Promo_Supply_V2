@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-29 13:13 UTC
+
+- **edge functions** alterado (1): `webauthn-register`
+
 ## 2026-12-29 12:30 UTC
 
 - **edge functions** alterado (16): `dependency-health`, `eventos-despachante`, `eventos-inbox`, `process-outbox`, `punchout-receive`, `receive-os-sync`, `run-audit`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `system-simulation`, `tarefas-api`, `tarefas-inbox`, `telemetry`, `webauthn-authenticate`

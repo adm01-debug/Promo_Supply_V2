@@ -821,15 +821,15 @@
       },
       {
         "created_at": 1785935893295,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-register/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/webauthn-register/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webauthn-register",
         "slug": "webauthn-register",
         "status": "ACTIVE",
-        "updated_at": 1798499641854,
-        "verify_jwt": false,
-        "version": 72
+        "updated_at": 1798548204564,
+        "verify_jwt": true,
+        "version": 73
       },
       {
         "created_at": 1785935886703,
