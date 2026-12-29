@@ -75,7 +75,7 @@ function montar(contract?: Partial<Contract>) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <ContractModal open onOpenChange={() => {}} onSuccess={() => {}} contract={contract} />
+      <ContractModal open onOpenChange={() => {}} onSuccess={() => {}} contract={contract as Contract | undefined} />
     </QueryClientProvider>,
   );
 }
