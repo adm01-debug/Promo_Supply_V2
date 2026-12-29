@@ -112,14 +112,14 @@ async function anexarSolicitantes(
   ];
   if (ids.length === 0) return linhas;
 
-  const { data, error } = await supabase.from('profiles').select('id, full_name').in('id', ids);
+  const { data, error } = await supabase.from('profiles').select('user_id, full_name').in('user_id', ids);
   if (error) {
     // O nome e complemento: sem ele o card ainda mostra numero, valor e prazo.
     logger.warn('Nao foi possivel resolver o nome dos solicitantes da fila', { error });
     return linhas;
   }
 
-  const nomePorId = new Map((data ?? []).map((perfil) => [perfil.id, perfil.full_name]));
+  const nomePorId = new Map((data ?? []).map((perfil) => [perfil.user_id, perfil.full_name]));
   return linhas.map((linha) => {
     const id = linha.solicitacoes?.solicitante_id;
     if (!id || !linha.solicitacoes) return linha;
