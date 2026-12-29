@@ -2956,6 +2956,10 @@
       "arquivo": "20270112110000_sla_config_por_empresa.sql",
       "aplicada_em": null,
       "sha256": "23361672b39037ede1aab4cd90c0d851016ef5e1e96c3597a5b445307783dd2f"
+    },
+    {
+      "arquivo": "20270112150000_aviso_recusado_pelo_financeiro.sql",
+      "sha256": "18e6c81fc7c343722a3e673e9e3d7b6784dc8b6050a48b7541e099e3cd880661"
     }
   ]
 }
