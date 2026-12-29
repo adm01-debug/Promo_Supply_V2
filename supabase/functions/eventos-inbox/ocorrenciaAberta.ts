@@ -37,7 +37,8 @@ export const IdsSchema = z.object({
 
 export const DadosSchema = z.object({
   ocorrencia_id: z.string().min(1),
-  quantidade_divergente: z.number(),
+  // Nulo = o Estoque ainda nao sabe quantas pecas; o campo vem sempre.
+  quantidade_divergente: z.number().nullable(),
   motivo: z.string().min(1),
   aberta_em: instante.optional(),
 }).passthrough();
