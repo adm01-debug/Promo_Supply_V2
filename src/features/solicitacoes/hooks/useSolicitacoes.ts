@@ -471,7 +471,7 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
       toast.success(`${excluidos} de ${ids.length} solicitação(ões) excluída(s)!`);
       return true;
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      const msg = (err as { message?: string } | null)?.message || 'Erro desconhecido';
       toast.error('Erro ao excluir: ' + msg);
       return false;
     }
@@ -485,8 +485,15 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
     // decidiu. Decisão de alçada vai item por item pela mesma regra das outras
     // telas; o resumo diz quantas passaram e por que as demais não.
     if (ehDecisaoDeAlcada(newStatus)) {
+      // Mesma matriz da acao individual: o que o trigger recusaria nem sai daqui.
+      const aDecidir = ids.filter((id) => {
+        const atual = solicitacoes.find((s) => s.id === id)?.status;
+        const permitidos = atual ? TRANSICOES_SOLICITACAO_BANCO[atual] : undefined;
+        return !permitidos || permitidos.includes(newStatus);
+      });
+      const invalidas = ids.length - aDecidir.length;
       const resultados = await Promise.all(
-        ids.map(async (id) => ({
+        aDecidir.map(async (id) => ({
           id,
           r: await decidirSolicitacao({
             solicitacaoId: id,
@@ -509,6 +516,7 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
       if (comFluxo > 0) motivos.push(`${comFluxo} com fluxo de aprovação aberto (decida em Aprovações)`);
       if (semPermissao > 0) motivos.push(`${semPermissao} sem permissão`);
       if (comErro > 0) motivos.push(`${comErro} com erro`);
+      if (invalidas > 0) motivos.push(`${invalidas} com transição inválida a partir do status atual`);
 
       const avisos: string[] = [];
       if (motivos.length > 0) {
@@ -550,7 +558,7 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
       invalidate();
       return data.map((linha) => linha.id);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
+      const msg = (err as { message?: string } | null)?.message || 'Erro desconhecido';
       toast.error('Erro ao atualizar: ' + msg);
       return false;
     }
