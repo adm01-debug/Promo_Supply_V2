@@ -539,6 +539,30 @@ async function createOrder(
   return { internalReference, details };
 }
 
+/**
+ * Grava em `records_processed` quantos pedidos o ciclo sincronizou.
+ *
+ * `closeAttempt` fecha a linha quando a resposta da SPOT chega, e nesse momento
+ * o volume ainda nao existe (o upsert acontece depois, com todos os status
+ * juntos). Sem isso a coluna ficava sempre em 0 e o painel nao distinguia
+ * "rodada vazia" de "rodada com 30 pedidos". Atualiza a tentativa mais recente
+ * de `OrdersV1`, que e a ultima chamada da serie.
+ */
+async function registrarRegistrosDaRodada(db: SupabaseClient, total: number): Promise<void> {
+  const { data } = await db
+    .from("spot_api_sync_log")
+    .select("id")
+    .eq("endpoint", "OrdersV1")
+    .eq("action", "getOrders")
+    .eq("status", "success")
+    .order("called_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const id = (data as { id?: string } | null)?.id;
+  if (!id) return;
+  await db.from("spot_api_sync_log").update({ records_processed: total }).eq("id", id);
+}
+
 async function getOrders(db: SupabaseClient, logger: EdgeLogger, tenantId: string | null) {
   // OrdersV1 exige `status` e nao tem valor para "todos": uma consulta por status (ver SPOT_ORDER_STATUSES).
   //
@@ -595,6 +619,10 @@ async function getOrders(db: SupabaseClient, logger: EdgeLogger, tenantId: strin
       if (error instanceof SpotUpsertError) throw new HttpError(500, error.message);
       throw error;
     }
+    // Fecha o log do ciclo com o volume real. A ultima chamada da serie e a
+    // unica linha que o operador olha como "a rodada", e ate 29/12/2026 ela
+    // dizia `records_processed = 0` mesmo gravando 30 pedidos.
+    await registrarRegistrosDaRodada(db, rows.length);
   }
   return { orders: rows.length };
 }
