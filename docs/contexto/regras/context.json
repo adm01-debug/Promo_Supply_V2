@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "13dc49db3083ad546b69526fc11c3c2864ddd58f",
+  "sha": "27d562d352dcf227a4c1627350d20812b41f7abb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-29 12:00 UTC",
+  "generated_at": "2026-12-29 12:58 UTC",
   "files_total": 2701,
   "code_files": 2430,
-  "code_lines": 409278,
+  "code_lines": 409306,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "d8a62a0f3b0ff5c7",
+ "facts_hash": "c15177bc6532bf5f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -55136,7 +55136,7 @@
   {
    "module": "scripts",
    "files": 98,
-   "lines": 33245,
+   "lines": 33273,
    "tables": [
     "a",
     "a_tabela",
@@ -156111,7 +156111,7 @@
   },
   "scripts/ci/deploy-edge-no-jwt.unit.mjs": {
    "path": "scripts/ci/deploy-edge-no-jwt.unit.mjs",
-   "lines": 128,
+   "lines": 156,
    "exports": [
     "function arrayDoBash",
     "function isencoesDoConfig",
@@ -207419,10 +207419,20 @@
   }
  },
  "git": {
-  "sha": "13dc49db3083ad546b69526fc11c3c2864ddd58f",
+  "sha": "27d562d352dcf227a4c1627350d20812b41f7abb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "27d562d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(auth): declara no config que o cadastro de passkey exige login (#1551)",
+    "files": [
+     "scripts/ci/deploy-edge-no-jwt.unit.mjs",
+     "supabase/config.toml"
+    ]
+   },
    {
     "sha": "13dc49d",
     "date": "2026-12-29",
@@ -207846,15 +207856,6 @@
     "files": [
      "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
      "src/hooks/useApprovalWorkflow.ts"
-    ]
-   },
-   {
-    "sha": "7a75599",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "chore(ci): sem prévia da Vercel em ramo de agente (#1479)",
-    "files": [
-     "vercel.json"
     ]
    }
   ],

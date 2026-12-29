@@ -165,9 +165,9 @@
   {
    "arquivo": "scripts/ci/deploy-edge-no-jwt.unit.mjs",
    "tipo": "unit",
-   "linhas": 128,
+   "linhas": 156,
    "testa": [],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "scripts/ci/edge-tenant-guard.unit.mjs",

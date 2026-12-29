@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `13dc49db3083ad546b69526fc11c3c2864ddd58f` (2026-12-29T08:18:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `27d562d352dcf227a4c1627350d20812b41f7abb` (2026-12-29T09:42:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2700 |
 | arquivos_codigo | 1618 |
-| linhas_codigo | 299296 |
+| linhas_codigo | 299324 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `27d562d` fix(auth): declara no config que o cadastro de passkey exige login (#1551)
 - 2026-12-29 `13dc49d` fix(compras): ações em massa, kanban e aprovações (pedidos cancelam com motivo) (#1519)
 - 2026-12-29 `15d0d67` fix(eventos): aviso de ocorrência com quantidade vazia passa a ser aceito (#1549)
 - 2026-12-28 `2528b8e` fix: resgate de 5 correções de UI sem PR (cabeçalho, girar tela, auditoria XBZ, urgências, carrinho) (#1546)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `63c1e81` fix(xbz): incluir não muda de aba e a busca não carrega o catálogo inteiro (#1523)
 - 2026-12-27 `2d81390` fix(ui): brilho do card nao cobre mais o clique no conteudo (#1522)
 - 2026-12-27 `8a8b974` fix(cotacao): aviso só diz enviado quando o e-mail saiu (#1516)
-- 2026-12-27 `0c2d4cd` feat(tarefas): pedido formalizado e O.S. fechada viram tarefa em Compras (#1520)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
