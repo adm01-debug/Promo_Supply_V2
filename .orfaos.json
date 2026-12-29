@@ -1,0 +1,29 @@
+{
+  "srcFiles": 1452,
+  "reachable": 782,
+  "orphansReal": 21,
+  "orphansTest": 653,
+  "list": [
+    "./src/components/animations/MotionComponents.tsx",
+    "./src/components/animations/motionVariants.ts",
+    "./src/components/compras/MainLayout.tsx",
+    "./src/components/molecules/EliteFormField.tsx",
+    "./src/components/ui/chart.tsx",
+    "./src/components/ui/indicators/ProgressAndTrend.tsx",
+    "./src/hooks/useBulkOperations.ts",
+    "./src/hooks/useFormDataProtection.ts",
+    "./src/lib/types/browser-extensions.d.ts",
+    "./src/test/setup.ts",
+    "./src/vendor/promo-tarefas/components/tasks/list/prazoCompleto.ts",
+    "./src/vendor/promo-tarefas/components/tasks/list/taskRowCells.tsx",
+    "./src/vendor/promo-tarefas/components/tasks/shared/DateLabel.tsx",
+    "./src/vendor/promo-tarefas/components/tasks/shared/TaskCheckbox.tsx",
+    "./src/vendor/promo-tarefas/hooks/tasks/useMyTasks.ts",
+    "./src/vendor/promo-tarefas/hooks/tasks/useWorkItemDraft.ts",
+    "./src/vendor/promo-tarefas/hooks/tasks/workItemBoardGroups.ts",
+    "./src/vendor/promo-tarefas/test/cssDoHospedeiro.ts",
+    "./src/vendor/promo-tarefas/test/mocks/supabase.ts",
+    "./src/vendor/promo-tarefas/test/mocks/tarefas.ts",
+    "./src/vite-env.d.ts"
+  ]
+}
