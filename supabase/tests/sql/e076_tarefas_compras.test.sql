@@ -403,7 +403,7 @@ end $t$;
 -- 20261230120000, que empurra o relogio para depois das 18:00, para a prova dos dois
 -- lados nao depender da hora em que o CI roda.
 do $t$
-declare v_t public.tarefas; v_oid regprocedure; v_corpo text; v_molde text;
+declare v_t public.tarefas;
 begin
   perform public.supply_processar_evento_tarefas(
     '55550000-0000-4000-8000-000000000003', 'os.fechada', 'design',
@@ -428,20 +428,12 @@ begin
 
   -- Mesma regra com o relogio depois das 18:00: expediente acabado, o prazo e' o
   -- fim do expediente do proximo dia util, e um so' (o +1 duplo pulava dois).
-  -- O gatilho le now(): nao da para empurrar o relogio de fora, porque a
-  -- configuracao local de transacao expira antes do INSERT. A prova reescreve a
-  -- funcao do gatilho com o relogio literal de hoje as 18:30 (molde = a propria
-  -- funcao com a atribuicao do v_agora trocada) e a restaura no fim.
-  v_oid := 'public.supply_tarefa_prazo_dias_uteis()'::regprocedure;
-  select pg_get_functiondef(v_oid::oid) into v_corpo;
-  v_molde := replace(v_corpo,
-    'v_agora := now() at time zone c_fuso;',
-    format('v_agora := %L::timestamp;',
-           (now() at time zone 'America/Sao_Paulo')::date + time '18:30'));
-  if v_molde = v_corpo then
-    raise exception 'i: corpo do gatilho mudou, molde do caso adiado quebrou';
-  end if;
-  execute v_molde;
+  -- O gatilho le o gancho `supplyprova.agora` (20270110130000) e so' cai no
+  -- now() quando ele nao existe. Empurrar o relogio por ali dispensa reescrever a
+  -- funcao: a prova nao quebra quando o corpo do gatilho muda e nao corre o risco
+  -- de ficar sem restaurar.
+  perform set_config('supplyprova.agora',
+    ((now() at time zone 'America/Sao_Paulo')::date + time '18:30')::text, true);
 
   -- O mesmo evento e' processado uma vez so' (tres travas de idempotencia): o
   -- caso adiado desfaz o fato e o registro das travas, e reemite com evento novo.
@@ -464,14 +456,17 @@ begin
     -- Relogio de hoje as 18:30: o prazo e' o fim do expediente do primeiro dia util
     -- DEPOIS de hoje. `tarefas_proximo_dia_util` devolve o proprio dia quando ele e'
     -- util, por isso conta de amanha: segunda da terca; sexta, sabado e domingo dao segunda.
+    -- Decisao de 27/12/2026 (20270110130000): fechada a partir das 17:00, o prazo e' o
+    -- meio-dia do proximo dia util. Depois das 18:00 vale o mesmo, para quem fecha mais
+    -- tarde nao ganhar prazo maior do que quem fecha as 17:30.
     if (v_t.prazo at time zone 'America/Sao_Paulo')::date <>
          public.tarefas_proximo_dia_util((now() at time zone 'America/Sao_Paulo')::date + 1, null::date[]) then
       raise exception 'i: R-17 adiada deveria cair no proximo dia util, veio %', v_t.prazo; end if;
-    if (v_t.prazo at time zone 'America/Sao_Paulo')::time <> time '18:00' then
-      raise exception 'i: R-17 adiada deveria vencer no fim do expediente: %', v_t.prazo; end if;
+    if (v_t.prazo at time zone 'America/Sao_Paulo')::time <> time '12:00' then
+      raise exception 'i: R-17 adiada depois do expediente deveria vencer ao meio-dia: %', v_t.prazo; end if;
   exception when others then
-    execute v_corpo;
+    perform set_config('supplyprova.agora', '', true);
     raise;
   end;
-  execute v_corpo;
+  perform set_config('supplyprova.agora', '', true);
 end $t$;
