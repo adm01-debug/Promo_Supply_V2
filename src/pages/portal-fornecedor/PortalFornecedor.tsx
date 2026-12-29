@@ -1,6 +1,5 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { format } from "date-fns/format";
 import { formatDateBR, parseLocalDate } from "@/lib/dateUtils";
 import {
   Building2, Package, FileText, TrendingUp, Clock,
