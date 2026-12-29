@@ -44,7 +44,7 @@
 | `punchout-setup` | `punchout_catalogs`, `punchout_sessions`, `user_tenants` |
 | `receive-os-sync` | `profiles`, `solicitacoes`, `tenants`, `user_tenants` |
 | `run-audit` | `security_definer_baseline`, `system_alerts` |
-| `scim-v2` | `scim_provisioning_log`, `sso_configurations` |
+| `scim-v2` | `profiles`, `scim_provisioning_log`, `sso_configurations`, `user_tenants` |
 | `security-event` | — |
 | `send-push-notification` | `profiles`, `push_subscriptions`, `user_roles`, `user_tenants` |
 | `sincronizar-cadastros-singu` | `audit_logs`, `fornecedores`, `system_alerts` |
@@ -88,7 +88,7 @@
 | `pagamentos` | `check-expiry-alerts`, `check-sla-alerts`, `weekly-report` |
 | `pedidos` | `check-sla-alerts`, `escalate-solicitacao`, `weekly-report`, `weekly-summary-report` |
 | `produtos` | `guided-buying-ai` |
-| `profiles` | `admin-usuarios`, `check-cotacao-followup`, `check-expiry-alerts`, `escalate-solicitacao`, `migrate-storage-paths`, `punchout-receive`, `receive-os-sync`, `send-push-notification` |
+| `profiles` | `admin-usuarios`, `check-cotacao-followup`, `check-expiry-alerts`, `escalate-solicitacao`, `migrate-storage-paths`, `punchout-receive`, `receive-os-sync`, `scim-v2`, `send-push-notification` |
 | `punchout_catalogs` | `punchout-receive`, `punchout-setup` |
 | `punchout_sessions` | `punchout-receive`, `punchout-setup` |
 | `push_subscriptions` | `send-push-notification` |
@@ -105,7 +105,7 @@
 | `telemetry_logs` | `telemetry` |
 | `tenants` | `admin-usuarios`, `receive-os-sync`, `spot-api`, `spot-proxy`, `xbz-sync-pedidos` |
 | `user_roles` | `admin-usuarios`, `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `fiscal-orchestrator`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |
-| `user_tenants` | `erp-credential-encrypt`, `punchout-encrypt`, `punchout-setup`, `receive-os-sync`, `send-push-notification`, `spot-api`, `spot-proxy` |
+| `user_tenants` | `erp-credential-encrypt`, `punchout-encrypt`, `punchout-setup`, `receive-os-sync`, `scim-v2`, `send-push-notification`, `spot-api`, `spot-proxy` |
 | `v_system_health_overview` | `health-dashboard` |
 | `webauthn_challenges` | `webauthn-authenticate`, `webauthn-register` |
 | `webauthn_credentials` | `webauthn-authenticate`, `webauthn-register` |

@@ -65,7 +65,9 @@ Deno.serve(async (req) => {
       await req.json().catch(() => ({})),
       CONTRATO,
     );
-    const { action, email, credential } = body;
+    const { action, credential } = body;
+    // O GoTrue e o gatilho `trg_normalize_email` guardam o e-mail em minúsculas.
+    const email = body.email.trim().toLowerCase();
 
     // Rate limit: mitiga brute-force / enumeração por IP+email
     const ip = clientIp(req);
@@ -197,6 +199,13 @@ Deno.serve(async (req) => {
       // challenge (evita usar o credential_id de outra conta).
       if (challengeData.user_id !== storedCred.user_id) {
         throw new Error('Credencial não pertence ao usuário do challenge');
+      }
+
+      // SECURITY: o link de sessao sai para o e-mail do pedido, entao ele tem de ser o da
+      // conta dona da credencial. O e-mail gravado no challenge nao basta como prova.
+      const { data: dono } = await supabase.auth.admin.getUserById(storedCred.user_id);
+      if (dono?.user?.email?.toLowerCase() !== email) {
+        throw new Error('Credencial não pertence a este e-mail');
       }
 
       if (typeof authResponse?.authenticatorData !== 'string' || typeof authResponse?.signature !== 'string') {

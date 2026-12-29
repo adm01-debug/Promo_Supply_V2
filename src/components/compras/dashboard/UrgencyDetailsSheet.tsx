@@ -13,6 +13,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { StatusTimeline } from "@/components/compras/StatusTimeline";
+import { AVISO_PEDIDO_PROPRIO, ehPedidoProprio } from "@/features/aprovacoes/pedidoProprio";
 import { 
   Clock, 
   Calendar, 
@@ -104,7 +105,11 @@ export const UrgencyDetailsSheet = ({
         .single();
         
       if (error) throw error;
-      return data;
+      if (!data.solicitante_id) return data;
+      // Sem FK para `profiles`: o nome vem numa segunda consulta, por `user_id`.
+      const { data: solicitante } = await supabase
+        .from('profiles').select('full_name').eq('user_id', data.solicitante_id).maybeSingle();
+      return { ...data, solicitante };
     },
     enabled: !!itemId && isOpen
   });
@@ -355,6 +360,7 @@ export const UrgencyDetailsSheet = ({
                       variant="outline" 
                       className="flex-1 h-11 font-bold text-xs gap-2 border-primary/20 hover:bg-primary/5"
                       onClick={() => handleUpdateStatus('aprovada')}
+                      disabled={ehPedidoProprio(item.solicitante_id, user?.id)}
                     >
                       <CheckCircle2 className="w-4 h-4 text-success" />
                       Aprovar
@@ -363,11 +369,15 @@ export const UrgencyDetailsSheet = ({
                       variant="outline" 
                       className="flex-1 h-11 font-bold text-xs gap-2 border-destructive/20 hover:bg-destructive/5"
                       onClick={() => handleUpdateStatus('rejeitada')}
+                      disabled={ehPedidoProprio(item.solicitante_id, user?.id)}
                     >
                       <XCircle className="w-4 h-4 text-destructive" />
                       Rejeitar
                     </Button>
                   </div>
+                  {ehPedidoProprio(item.solicitante_id, user?.id) && (
+                    <p className="text-xs text-warning">{AVISO_PEDIDO_PROPRIO}</p>
+                  )}
                   
                   <Button 
                     variant="ghost" 
