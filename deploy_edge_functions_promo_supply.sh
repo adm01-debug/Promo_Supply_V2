@@ -118,6 +118,8 @@ FUNCTIONS=(
   # promo-tarefas (E076): api de tarefas e inbox de eventos, ambas com HMAC proprio.
   "tarefas-api"
   "tarefas-inbox"
+  # Portal do fornecedor: o convite por link chega sem sessao de usuario (token na URL).
+  "portal-fornecedor-convite"
   "escalate-solicitacao"
   "health-dashboard"
   "admin-usuarios"
