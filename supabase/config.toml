@@ -145,3 +145,9 @@ verify_jwt = true
 # Cadastrar passkey e acao de quem ja entrou; so `webauthn-authenticate` roda antes do login.
 [functions.webauthn-register]
 verify_jwt = true
+
+# Portal do fornecedor: o "aceitar" e anonimo (o fornecedor ainda nao tem
+# senha; o token de uso unico e o limite por IP fazem a seguranca). O "criar"
+# e o "revogar" conferem o JWT dentro da funcao antes de deixar passar.
+[functions.portal-fornecedor-convite]
+verify_jwt = false
