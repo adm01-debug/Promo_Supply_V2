@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ContractModal } from '../ContractModal';
+import type { Contract } from '@/types/contract';
 
 /**
  * Etapa 239 - o modal de contrato era o ultimo do fluxo central com `<Label>`
@@ -70,11 +71,11 @@ vi.mock('@/components/ui/select', () => {
   return { Select, SelectTrigger, SelectValue, SelectContent, SelectItem };
 });
 
-function montar(contract?: any) {
+function montar(contract?: Partial<Contract>) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <ContractModal open onOpenChange={() => {}} onSuccess={() => {}} contract={contract} />
+      <ContractModal open onOpenChange={() => {}} onSuccess={() => {}} contract={contract as Contract | undefined} />
     </QueryClientProvider>,
   );
 }
