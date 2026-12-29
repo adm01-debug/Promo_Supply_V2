@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `15d0d67fcee2d8ac4c41a105fb1d98065a0b6dd5` (2026-12-29T07:53:49-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `13dc49db3083ad546b69526fc11c3c2864ddd58f` (2026-12-29T08:18:19-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1521), SQL (811), Markdown (161), JavaScript (88), Shell (29), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1527), SQL (811), Markdown (161), JavaScript (88), Shell (29), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2694 |
-| arquivos_codigo | 1612 |
-| linhas_codigo | 298832 |
+| arquivos_total | 2700 |
+| arquivos_codigo | 1618 |
+| linhas_codigo | 299296 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 188 |
 | migrations | 587 |
 | cron_jobs | 98 |
-| testes | 773 |
+| testes | 779 |
 | workflows | 21 |
 | scripts | 61 |
 | docs_md | 161 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (230), src/pages (116), src/features (33)
 - hooks: src/hooks (83), src/features (17), src/components (9)
 - servicos_logica: src/lib (58), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (548), co-localizado (*.test) (86), outro (83)
+- testes: co-localizado (__tests__) (554), co-localizado (*.test) (86), outro (83)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `13dc49d` fix(compras): ações em massa, kanban e aprovações (pedidos cancelam com motivo) (#1519)
 - 2026-12-29 `15d0d67` fix(eventos): aviso de ocorrência com quantidade vazia passa a ser aceito (#1549)
 - 2026-12-28 `2528b8e` fix: resgate de 5 correções de UI sem PR (cabeçalho, girar tela, auditoria XBZ, urgências, carrinho) (#1546)
 - 2026-12-28 `9e009a6` fix(tarefas): só o fabricado com gravação espera a O.S., e a falha do motor aparece na lista (#1545)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `2d81390` fix(ui): brilho do card nao cobre mais o clique no conteudo (#1522)
 - 2026-12-27 `8a8b974` fix(cotacao): aviso só diz enviado quando o e-mail saiu (#1516)
 - 2026-12-27 `0c2d4cd` feat(tarefas): pedido formalizado e O.S. fechada viram tarefa em Compras (#1520)
-- 2026-12-27 `7be5a8b` chore(db): sincronizar types.ts com o banco [auto] (#1508)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

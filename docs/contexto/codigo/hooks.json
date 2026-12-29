@@ -534,7 +534,7 @@
     "usePedidos",
     "usePedidosKPIs"
    ],
-   "linhas": 560,
+   "linhas": 564,
    "dominio": "features/pedidos",
    "tabelas": [
     "pedido_itens",
@@ -638,7 +638,7 @@
     "useSolicitacoes",
     "useSolicitacoesKPIs"
    ],
-   "linhas": 652,
+   "linhas": 660,
    "dominio": "features/solicitacoes",
    "tabelas": [
     "approval_history",
@@ -972,7 +972,7 @@
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "src/pages/aprovacoes/Aprovacoes.tsx"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/hooks/useBudgetManagement.ts",

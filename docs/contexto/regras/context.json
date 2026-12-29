@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "15d0d67fcee2d8ac4c41a105fb1d98065a0b6dd5",
+  "sha": "13dc49db3083ad546b69526fc11c3c2864ddd58f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-29 11:11 UTC",
-  "files_total": 2695,
-  "code_files": 2424,
-  "code_lines": 408814,
+  "generated_at": "2026-12-29 12:00 UTC",
+  "files_total": 2701,
+  "code_files": 2430,
+  "code_lines": 409278,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "13fbda0fd4e60f4c",
+ "facts_hash": "d8a62a0f3b0ff5c7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -328,7 +328,7 @@
   "languages": {
    ".ts": 833,
    ".sql": 811,
-   ".tsx": 687,
+   ".tsx": 693,
    ".mjs": 85,
    ".py": 5,
    ".js": 3
@@ -54108,7 +54108,7 @@
     "file": ".github/workflows/types-sync.yml"
    }
   ],
-  "components_count": 445,
+  "components_count": 448,
   "hooks": [
    {
     "name": "useContacts",
@@ -55403,8 +55403,8 @@
   },
   {
    "module": "src/components",
-   "files": 405,
-   "lines": 69701,
+   "files": 408,
+   "lines": 69846,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -55628,7 +55628,7 @@
   {
    "module": "src/features/aprovacoes",
    "files": 11,
-   "lines": 1497,
+   "lines": 1499,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -55950,7 +55950,7 @@
   {
    "module": "src/features/pedidos",
    "files": 15,
-   "lines": 1732,
+   "lines": 1760,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -56007,7 +56007,7 @@
   {
    "module": "src/features/solicitacoes",
    "files": 25,
-   "lines": 2917,
+   "lines": 2950,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -56129,8 +56129,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 168,
-   "lines": 27285,
+   "files": 169,
+   "lines": 27339,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -56591,8 +56591,8 @@
   },
   {
    "module": "src/pages",
-   "files": 372,
-   "lines": 72722,
+   "files": 374,
+   "lines": 72924,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -58720,6 +58720,7 @@
      "src/components/compras/DynamicApprovalMatrix.tsx",
      "src/components/compras/approval/ApprovalDelegationModal.tsx",
      "src/components/compras/approval/ApprovalRuleModal.tsx",
+     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
      "src/components/security/SecretRotationPanel.tsx",
      "src/features/auth/hooks/useAuth.tsx",
      "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
@@ -66354,6 +66355,10 @@
    },
    {
     "file": "src/pages/kanban/KanbanWorkflow.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/pages/kanban/KanbanWorkflow.tsx",
     "msg": "Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações."
    },
    {
@@ -67739,6 +67744,10 @@
    {
     "file": "src/components/auditoria/securityDefinerDrift.ts",
     "text": "orfa (2 pontos): a primeira e' superficie de ataque nova, a segunda e' apenas"
+   },
+   {
+    "file": "src/components/compras/BulkOperationsPreview.tsx",
+    "text": "Mesma regra do cancelamento individual: pedido só é cancelado com motivo (o banco recusa sem)."
    },
    {
     "file": "src/components/compras/BulkPlanningConsole.tsx",
@@ -94118,6 +94127,22 @@
     "name": "solicitacao normal nao mostra o aviso"
    },
    {
+    "file": "src/components/compras/__tests__/solicitacaoKanbanArrasteNoBody.test.tsx",
+    "name": "SolicitacaoKanban: copia arrastada"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoKanbanArrasteNoBody.test.tsx",
+    "name": "e desenhada fora do conteudo da pagina"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoKanbanColunaVazia.test.tsx",
+    "name": "SolicitacaoKanban: colunas vazias aceitam o cartao"
+   },
+   {
+    "file": "src/components/compras/__tests__/solicitacaoKanbanColunaVazia.test.tsx",
+    "name": "cada coluna visivel se registra como alvo"
+   },
+   {
     "file": "src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx",
     "name": "SourcingIntelligenceBanner - LISTAR/CONECTAR deixa de ser botao morto (QA 253)"
    },
@@ -94468,6 +94493,14 @@
    {
     "file": "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
     "name": "com fluxo de aprovacao pendente, nao aprova por fora do workflow"
+   },
+   {
+    "file": "src/components/compras/dashboard/__tests__/urgenciaNomeSolicitante.test.tsx",
+    "name": "painel de urgencia: quem pediu"
+   },
+   {
+    "file": "src/components/compras/dashboard/__tests__/urgenciaNomeSolicitante.test.tsx",
+    "name": "mostra o nome do solicitante"
    },
    {
     "file": "src/components/compras/delivery-calendar/__tests__/deliveryCalendarHelpers.test.ts",
@@ -98951,7 +98984,15 @@
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
-    "name": "bulkUpdateStatus com todas as linhas afetadas comemora a contagem real"
+    "name": "bulkUpdateStatus com todas as linhas afetadas devolve sucesso e deixa o aviso para a janela"
+   },
+   {
+    "file": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
+    "name": "bulkUpdateStatus mostra o motivo que o banco devolveu"
+   },
+   {
+    "file": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
+    "name": "bulkUpdateStatus nao cancela sem motivo"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
@@ -99336,6 +99377,14 @@
    {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
     "name": "transicao invalida e linha recusada pelo banco ficam fora da conta"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+    "name": "aprovar ou rejeitar em lote nao manda o que o status atual nao permite"
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+    "name": "recusa do banco (objeto do PostgREST, nao Error) mostra o motivo"
    },
    {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
@@ -100612,6 +100661,14 @@
    {
     "file": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
     "name": "rejectStep nao alarma quando a solicitacao ja estava rejeitada"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.solicitante.test.tsx",
+    "name": "fila de aprovacoes: nome de quem pediu"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.solicitante.test.tsx",
+    "name": "casa o solicitante pelo id do usuario"
    },
    {
     "file": "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts",
@@ -112054,6 +112111,14 @@
     "name": "status desconhecido cai em neutral em vez de lancar"
    },
    {
+    "file": "src/pages/kanban/__tests__/kanbanErroDaLista.test.tsx",
+    "name": "KanbanWorkflow: erro do servidor"
+   },
+   {
+    "file": "src/pages/kanban/__tests__/kanbanErroDaLista.test.tsx",
+    "name": "avisa que a consulta falhou"
+   },
+   {
     "file": "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts",
     "name": "Kanban nao aprova por fora da regra de alcada (QA J3-24)"
    },
@@ -112672,6 +112737,30 @@
    {
     "file": "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx",
     "name": "anuncia a direcao da ordenacao no cabecalho da coluna"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosStatusEmMassa.test.tsx",
+    "name": "Pedidos: cancelar em massa exige motivo"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosStatusEmMassa.test.tsx",
+    "name": "so confirma com motivo preenchido e grava o motivo nos pedidos do lote"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosStatusEmMassa.test.tsx",
+    "name": "mantem o aviso de quem ficou de fora"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosStatusEmMassa.test.tsx",
+    "name": "outros status nao pedem motivo nem o enviam"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosStatusEmMassa.test.tsx",
+    "name": "Pedidos: um aviso de sucesso so no status em massa"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/pedidosStatusEmMassa.test.tsx",
+    "name": "conta so o que mudou"
    },
    {
     "file": "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts",
@@ -158607,7 +158696,7 @@
   },
   "src/components/compras/BulkOperationsPreview.tsx": {
    "path": "src/components/compras/BulkOperationsPreview.tsx",
-   "lines": 596,
+   "lines": 620,
    "exports": [
     "function BulkOperationsPreview"
    ],
@@ -158615,6 +158704,9 @@
     "Erro ao desfazer a operacao",
     "Erro ao executar ação em massa",
     "Falha ao desfazer parte da operacao"
+   ],
+   "rule_comments": [
+    "Mesma regra do cancelamento individual: pedido só é cancelado com motivo (o banco recusa sem)."
    ]
   },
   "src/components/compras/BulkPlanningConsole.tsx": {
@@ -160741,7 +160833,7 @@
   },
   "src/components/compras/SolicitacaoKanban.tsx": {
    "path": "src/components/compras/SolicitacaoKanban.tsx",
-   "lines": 336,
+   "lines": 343,
    "exports": [
     "function SolicitacaoKanban"
    ],
@@ -162463,6 +162555,26 @@
     "solicitacao normal nao mostra o aviso"
    ]
   },
+  "src/components/compras/__tests__/solicitacaoKanbanArrasteNoBody.test.tsx": {
+   "path": "src/components/compras/__tests__/solicitacaoKanbanArrasteNoBody.test.tsx",
+   "lines": 29,
+   "is_test": true,
+   "doc": "A transicao de pagina deixa `filter`/`will-change` no conteudo, e isso vira o bloco de referencia de `position: fixed`: a copia arrastada aparecia deslocada do ponteiro e o cartao caia na coluna errada. Ela precisa morar no body.",
+   "tests": [
+    "SolicitacaoKanban: copia arrastada",
+    "e desenhada fora do conteudo da pagina"
+   ]
+  },
+  "src/components/compras/__tests__/solicitacaoKanbanColunaVazia.test.tsx": {
+   "path": "src/components/compras/__tests__/solicitacaoKanbanColunaVazia.test.tsx",
+   "lines": 34,
+   "is_test": true,
+   "doc": "Coluna sem cartao precisa ser alvo de arraste: sem isso o cartao so podia ir para uma coluna que ja tivesse outro, e soltar numa vazia nao fazia nada.",
+   "tests": [
+    "SolicitacaoKanban: colunas vazias aceitam o cartao",
+    "cada coluna visivel se registra como alvo"
+   ]
+  },
   "src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx": {
    "path": "src/components/compras/__tests__/sourcingIntelligenceBanner.test.tsx",
    "lines": 110,
@@ -163018,7 +163130,7 @@
   },
   "src/components/compras/dashboard/UrgencyDetailsSheet.tsx": {
    "path": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
-   "lines": 407,
+   "lines": 411,
    "exports": [
     "const UrgencyDetailsSheet"
    ],
@@ -163026,6 +163138,10 @@
     {
      "table": "solicitacoes",
      "op": "ref"
+    },
+    {
+     "table": "profiles",
+     "op": "select"
     },
     {
      "table": "approval_workflows",
@@ -163041,6 +163157,10 @@
     }
    ],
    "table_cols": {
+    "profiles": [
+     "full_name",
+     "user_id"
+    ],
     "approval_workflows": [
      "id",
      "solicitacao_id",
@@ -163094,6 +163214,16 @@
     "painel de urgencia: Aprovar/Rejeitar",
     "sem fluxo aberto, grava quem decidiu e o valor na trilha de aprovacao",
     "com fluxo de aprovacao pendente, nao aprova por fora do workflow"
+   ]
+  },
+  "src/components/compras/dashboard/__tests__/urgenciaNomeSolicitante.test.tsx": {
+   "path": "src/components/compras/dashboard/__tests__/urgenciaNomeSolicitante.test.tsx",
+   "lines": 47,
+   "is_test": true,
+   "doc": "O painel de urgencia mostrava \"Solicitante: Desconhecido\" em todo pedido: a consulta nunca buscava o nome, e sem FK para `profiles` ele nao vem embutido.",
+   "tests": [
+    "painel de urgencia: quem pediu",
+    "mostra o nome do solicitante"
    ]
   },
   "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts": {
@@ -167561,7 +167691,7 @@
   },
   "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx": {
    "path": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
-   "lines": 299,
+   "lines": 301,
    "is_test": true,
    "doc": "Quem criou a solicitacao nao aprova nem rejeita a propria: as telas escondem ou desabilitam a decisao e dizem quem precisa decidir. Cancelar continua.",
    "tests": [
@@ -169478,7 +169608,7 @@
   },
   "src/features/pedidos/hooks/usePedidos.ts": {
    "path": "src/features/pedidos/hooks/usePedidos.ts",
-   "lines": 560,
+   "lines": 564,
    "exports": [
     "type Pedido",
     "type PedidoItem",
@@ -169636,7 +169766,7 @@
   },
   "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx": {
    "path": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
-   "lines": 184,
+   "lines": 208,
    "is_test": true,
    "rule_comments": [
     "o que ficou de fora foi a transicao, nao permissao",
@@ -169649,7 +169779,9 @@
     "updatePedido com linha afetada continua atualizando",
     "bulkUpdateStatus sem nenhuma linha afetada falha e explica",
     "bulkUpdateStatus parcial avisa quantos ficaram de fora",
-    "bulkUpdateStatus com todas as linhas afetadas comemora a contagem real",
+    "bulkUpdateStatus com todas as linhas afetadas devolve sucesso e deixa o aviso para a janela",
+    "bulkUpdateStatus mostra o motivo que o banco devolveu",
+    "bulkUpdateStatus nao cancela sem motivo",
     "bulkUpdateStatus recusa o lote inteiro quando nenhum pedido aceita a transicao",
     "bulkUpdateStatus envia ao banco apenas os pedidos com transicao permitida"
    ]
@@ -170027,7 +170159,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 652,
+   "lines": 660,
    "exports": [
     "type CostCenter",
     "type GrupoProducao",
@@ -170266,7 +170398,7 @@
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx": {
    "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
-   "lines": 153,
+   "lines": 178,
    "is_test": true,
    "doc": "Acao em massa: a janela dizia \"N atualizadas\" com o N de tudo que foi enviado, mesmo quando so parte mudava. Aqui o hook real fica ligado na janela real e o teste cobra o numero que mudou, num aviso de sucesso so.",
    "tests": [
@@ -170277,7 +170409,9 @@
     "selecao toda ja no destino: nada e gravado nem comemorado",
     "nada aprovado: so o erro",
     "desfazer que volta so parte nao diz que desfez tudo",
-    "transicao invalida e linha recusada pelo banco ficam fora da conta"
+    "transicao invalida e linha recusada pelo banco ficam fora da conta",
+    "aprovar ou rejeitar em lote nao manda o que o status atual nao permite",
+    "recusa do banco (objeto do PostgREST, nao Error) mostra o motivo"
    ]
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx": {
@@ -171270,7 +171404,7 @@
    "table_cols": {
     "profiles": [
      "full_name",
-     "id"
+     "user_id"
     ],
     "approval_workflows": [
      "id",
@@ -175711,6 +175845,16 @@
     "rejectStep com erro explicito do banco manda para a DLQ e nao escreve o resto do fluxo",
     "rejectStep avisa quando a etapa e rejeitada mas a solicitacao nao pode ser atualizada",
     "rejectStep nao alarma quando a solicitacao ja estava rejeitada"
+   ]
+  },
+  "src/hooks/__tests__/useApprovalWorkflow.solicitante.test.tsx": {
+   "path": "src/hooks/__tests__/useApprovalWorkflow.solicitante.test.tsx",
+   "lines": 54,
+   "is_test": true,
+   "doc": "`solicitacoes.solicitante_id` guarda o id do usuario (`profiles.user_id`), nao `profiles.id`: a fila de aprovacoes mostrava \"Sistema\" em todo pedido.",
+   "tests": [
+    "fila de aprovacoes: nome de quem pediu",
+    "casa o solicitante pelo id do usuario"
    ]
   },
   "src/hooks/__tests__/useCatalogoPim.congelamento.test.ts": {
@@ -187946,7 +188090,7 @@
   },
   "src/pages/kanban/KanbanWorkflow.tsx": {
    "path": "src/pages/kanban/KanbanWorkflow.tsx",
-   "lines": 250,
+   "lines": 256,
    "exports": [
     "default KanbanWorkflow"
    ],
@@ -187978,6 +188122,7 @@
     "/aprovacoes"
    ],
    "errors": [
+    " className=",
     "Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações.",
     "Sem permissão para alterar esta solicitação",
     "Status atualizado, mas a trilha de auditoria não foi gravada."
@@ -188023,6 +188168,22 @@
    ],
    "pagination": [
     "200"
+   ]
+  },
+  "src/pages/kanban/__tests__/kanbanErroDaLista.test.tsx": {
+   "path": "src/pages/kanban/__tests__/kanbanErroDaLista.test.tsx",
+   "lines": 36,
+   "is_test": true,
+   "errors": [
+    ")).toHaveTextContent("
+   ],
+   "rule_comments": [
+    "* Consulta que falha nao pode virar quadro vazio: as sete colunas diziam"
+   ],
+   "doc": "Consulta que falha nao pode virar quadro vazio: as sete colunas diziam \"Nenhum item\" com o servidor respondendo 500.",
+   "tests": [
+    "KanbanWorkflow: erro do servidor",
+    "avisa que a consulta falhou"
    ]
   },
   "src/pages/kanban/__tests__/kanbanNaoAprovaSemTrilha.test.ts": {
@@ -188839,7 +189000,7 @@
   },
   "src/pages/pedidos/Pedidos.tsx": {
    "path": "src/pages/pedidos/Pedidos.tsx",
-   "lines": 568,
+   "lines": 569,
    "exports": [
     "default Pedidos"
    ],
@@ -189061,6 +189222,20 @@
     "comeca pela data de emissao decrescente",
     "ordena por volume total ao clicar no cabecalho e inverte no segundo clique",
     "anuncia a direcao da ordenacao no cabecalho da coluna"
+   ]
+  },
+  "src/pages/pedidos/__tests__/pedidosStatusEmMassa.test.tsx": {
+   "path": "src/pages/pedidos/__tests__/pedidosStatusEmMassa.test.tsx",
+   "lines": 159,
+   "is_test": true,
+   "doc": "Mudanca de status em massa na tela real de Pedidos, ate o update no banco. O update falso recusa o que o gatilho guard_pedido_cancelamento_exige_motivo recusa.",
+   "tests": [
+    "Pedidos: cancelar em massa exige motivo",
+    "so confirma com motivo preenchido e grava o motivo nos pedidos do lote",
+    "mantem o aviso de quem ficou de fora",
+    "outros status nao pedem motivo nem o enviam",
+    "Pedidos: um aviso de sucesso so no status em massa",
+    "conta so o que mudou"
    ]
   },
   "src/pages/pedidos/__tests__/previsaoProducaoItem.test.ts": {
@@ -207244,10 +207419,35 @@
   }
  },
  "git": {
-  "sha": "15d0d67fcee2d8ac4c41a105fb1d98065a0b6dd5",
+  "sha": "13dc49db3083ad546b69526fc11c3c2864ddd58f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "13dc49d",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(compras): ações em massa, kanban e aprovações (pedidos cancelam com motivo) (#1519)",
+    "files": [
+     "src/components/compras/BulkOperationsPreview.tsx",
+     "src/components/compras/SolicitacaoKanban.tsx",
+     "src/components/compras/__tests__/solicitacaoKanbanArrasteNoBody.test.tsx",
+     "src/components/compras/__tests__/solicitacaoKanbanColunaVazia.test.tsx",
+     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+     "src/components/compras/dashboard/__tests__/urgenciaNomeSolicitante.test.tsx",
+     "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+     "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
+     "src/features/pedidos/hooks/usePedidos.ts",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/hooks/__tests__/useApprovalWorkflow.solicitante.test.tsx",
+     "src/hooks/useApprovalWorkflow.ts",
+     "src/pages/kanban/KanbanWorkflow.tsx",
+     "src/pages/kanban/__tests__/kanbanErroDaLista.test.tsx",
+     "src/pages/pedidos/Pedidos.tsx",
+     "src/pages/pedidos/__tests__/pedidosStatusEmMassa.test.tsx"
+    ]
+   },
    {
     "sha": "15d0d67",
     "date": "2026-12-29",
@@ -207656,55 +207856,24 @@
     "files": [
      "vercel.json"
     ]
-   },
-   {
-    "sha": "1af4119",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "docs(atlas): CI, provedor de IA e contratos descritos como o código real (E179, E187) (#1471)",
-    "files": [
-     "AGENTS.md",
-     "DOCS/ADR/0001-feature-based-architecture.md",
-     "DOCS/ADR/0002-auth-strategy.md",
-     "DOCS/ARCHITECTURE_GUIDE.md",
-     "DOCS/AUDIT-COMPREHENSIVE-SYSTEM-REPORT.md",
-     "DOCS/AUDITORIA_BACKEND.md",
-     "DOCS/AUDITORIA_BACKEND_V2.md",
-     "DOCS/AUDITORIA_BACKEND_V3.md",
-     "DOCS/AUDITORIA_CODIGO_2026Q3.md",
-     "DOCS/AUDITORIA_QA_2026Q3.md",
-     "DOCS/CODEBASE_ATLAS/00_INDEX.md",
-     "DOCS/CODEBASE_ATLAS/01_ARQUITETURA_GERAL.md",
-     "DOCS/CODEBASE_ATLAS/03_FRONTEND_MAP.md",
-     "DOCS/CODEBASE_ATLAS/04_BACKEND_MAP.md",
-     "DOCS/CODEBASE_ATLAS/05_EDGE_FUNCTIONS.md",
-     "DOCS/CODEBASE_ATLAS/10_TESTES_CI.md",
-     "DOCS/ENGINEERING_EXCELLENCE.md",
-     "DOCS/MELHORIAS_PENDENTES.md",
-     "DOCS/RUNBOOKS/rollback-template.md",
-     "DOCS/page-transitions.md",
-     "docs/agentes/catalogo-e-fornecedores.md",
-     "docs/agentes/mapa-repo.md",
-     "docs/agentes/secdef-classificacao.md",
-     "docs/arsenal-auditoria/README.md",
-     "docs/conventions/pages-directory.md",
-     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
-     "inventario/README.md",
-     "inventario/estado/rotas.json",
-     "scripts/ci/gerar-matriz-edge-tabela.mjs",
-     "scripts/ci/gerar-matriz-edge-tabela.unit.mjs"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/components/compras/BulkOperationsPreview.tsx",
+    4
+   ],
+   [
+    "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    4
+   ],
    [
     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
     4
    ],
    [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    4
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    3
    ],
    [
     "src/pages/catalogo-xbz/CatalogoXbz.tsx",
@@ -207719,6 +207888,10 @@
     3
    ],
    [
+    "docs/mapa/MATRIZ_EDGE_TABELA.md",
+    3
+   ],
+   [
     "supabase/migrations/ledger.json",
     3
    ],
@@ -207727,16 +207900,36 @@
     3
    ],
    [
-    "src/components/compras/BulkOperationsPreview.tsx",
-    3
-   ],
-   [
-    "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
-    3
-   ],
-   [
     "supabase/functions/scim-v2/index.ts",
     3
+   ],
+   [
+    "src/components/compras/SolicitacaoKanban.tsx",
+    2
+   ],
+   [
+    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+    2
+   ],
+   [
+    "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
+    2
+   ],
+   [
+    "src/features/pedidos/hooks/usePedidos.ts",
+    2
+   ],
+   [
+    "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+    2
+   ],
+   [
+    "src/hooks/useApprovalWorkflow.ts",
+    2
+   ],
+   [
+    "src/pages/kanban/KanbanWorkflow.tsx",
+    2
    ],
    [
     "supabase/functions/_shared/tarefasDeCompras.ts",
@@ -207744,38 +207937,6 @@
    ],
    [
     "supabase/functions/eventos-inbox/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
-    2
-   ],
-   [
-    "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
-    2
-   ],
-   [
-    "supabase/functions/receive-os-sync/entrega.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/receive-os-sync/entrega.ts",
-    2
-   ],
-   [
-    "supabase/functions/receive-os-sync/mapping.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/receive-os-sync/mapping.ts",
-    2
-   ],
-   [
-    "supabase/tests/sql/e076_tarefas_compras.test.sql",
-    2
-   ],
-   [
-    "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
     2
    ]
   ]

@@ -481,8 +481,8 @@
   {
    "modulo": "components/compras",
    "arquivos": 123,
-   "testes": 89,
-   "linhas": 32108,
+   "testes": 92,
+   "linhas": 32143,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -2622,7 +2622,7 @@
    "modulo": "features/pedidos",
    "arquivos": 5,
    "testes": 10,
-   "linhas": 674,
+   "linhas": 678,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2710,7 +2710,7 @@
    "modulo": "features/solicitacoes",
    "arquivos": 9,
    "testes": 16,
-   "linhas": 1140,
+   "linhas": 1148,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3450,7 +3450,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 80,
+   "testes": 81,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -6148,8 +6148,8 @@
   {
    "modulo": "pages/kanban",
    "arquivos": 1,
-   "testes": 1,
-   "linhas": 250,
+   "testes": 2,
+   "linhas": 256,
    "itens_menu": [
     "Kanban"
    ],
@@ -6609,8 +6609,8 @@
   {
    "modulo": "pages/pedidos",
    "arquivos": 5,
-   "testes": 11,
-   "linhas": 1750,
+   "testes": 12,
+   "linhas": 1751,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

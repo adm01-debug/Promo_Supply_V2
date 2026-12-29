@@ -458,7 +458,7 @@
     "BulkOperationsPreview"
    ],
    "export_default": null,
-   "linhas": 596,
+   "linhas": 620,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -743,7 +743,7 @@
     "UrgencyDetailsSheet"
    ],
    "export_default": null,
-   "linhas": 407,
+   "linhas": 411,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -751,6 +751,7 @@
    "tabelas": [
     "approval_history",
     "approval_workflows",
+    "profiles",
     "solicitacoes"
    ],
    "edges": [
@@ -1707,7 +1708,7 @@
     "SolicitacaoKanban"
    ],
    "export_default": null,
-   "linhas": 336,
+   "linhas": 343,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -3822,7 +3823,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 41,
+   "usado_por": 42,
    "orfao": false
   },
   {
@@ -5868,7 +5869,7 @@
     "KanbanWorkflow"
    ],
    "export_default": "KanbanWorkflow",
-   "linhas": 250,
+   "linhas": 256,
    "dominio": "pages/kanban",
    "hooks_locais": [
     "useAuth"
@@ -6050,7 +6051,7 @@
     "Pedidos"
    ],
    "export_default": "Pedidos",
-   "linhas": 568,
+   "linhas": 569,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useEmpresaFilter",

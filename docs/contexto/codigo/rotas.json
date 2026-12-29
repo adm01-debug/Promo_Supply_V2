@@ -2593,6 +2593,7 @@
     "useCatalogoPim",
     "useClearFiltersFlow",
     "useContext",
+    "useDroppable",
     "useEffect",
     "useEmpresaFilter",
     "useFeedback",

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `15d0d67fce` · branch `main` · 2026-12-29 11:11 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `13dc49db30` · branch `main` · 2026-12-29 12:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3788,7 +3788,7 @@ _nenhum item encontrado_
 | ${ids.length - data.length} de ${ids.length} solicitação(ões) não atualizada(s): ${motivos.join( | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Decisão registrada, mas a trilha de auditoria não foi gravada. | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Erro ao atualizar:  | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| … +626 linhas — lista completa em `context.json` | |
+| … +627 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3857,7 +3857,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 | `finance` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 
-## K. Testes como especificação (7033 testes em 636 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7053 testes em 642 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4062,6 +4062,8 @@ _nenhum item encontrado_
 | `src/components/compras/approval/__tests__/alcadaListasReais.test.tsx` | 10 | ApprovalRuleModal usa pessoas e categorias reais · oferece profiles.user_id e nomes do banco, sem id ficticio · grava o user_id escolhido no aprovador da regra · sem pessoas visiveis avisa em vez de mostrar lista ficticia … |
 | `src/features/auth/__tests__/useAuth.test.tsx` | 10 | useAuth · should throw error when used outside AuthProvider · should provide initial loading state · should sign in successfully … |
 | `src/features/layout/__tests__/menuMobile.test.tsx` | 10 | o menu do celular fechado nao fica na ordem de tabulacao · o estado fechado esconde e desliga o ponteiro, nao so desloca o drawer · o drawer fechado sai da arvore de acessibilidade · a solucao nao e tabIndex -1 no container, que nao alcanca os filhos focaveis … |
+| `src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx` | 10 | usePedidos - escrita negada pelo RLS nao vira sucesso · updatePedido com 0 linhas afetadas retorna false e nao comemora · updatePedido com linha afetada continua atualizando · bulkUpdateStatus sem nenhuma linha afetada falha e explica … |
+| `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx` | 10 | acao em massa: o aviso conta o que mudou · aprovacao parcial: um sucesso com o numero real e um aviso do que ficou · aprovacao de tudo: um aviso so · quem ja esta aprovada nao e decidida de novo nem entra na conta … |
 | `src/hooks/__tests__/useExecutiveDashboardData.dadosReais.test.tsx` | 10 | useExecutiveDashboardData - dados reais, sem multiplicador fixo · fornecedor: periodo anterior, economia, conformidade vem dos pedidos (nao 0.9 / 0.08 / 90) · comprador: ciclo medio e conformidade reais; sem entrega fica null (nao 4 dias / 96%) · categoria: valor anterior real da janela anterior, null quando nao ha (nao valor * 0.92) … |
 | `src/hooks/__tests__/useExecutiveDashboardData.periodo.test.tsx` | 10 | useExecutiveDashboardData - recorte de periodo no SQL (etapa 215) · empurra o corte de data de solicitacoes, fiscal_documents e savings_tracker para o SQL · nao filtra pedidos por created_at (o recorte local usa data_emissao com fallback) · sem periodo definido nenhuma tabela recebe corte de data … |
 | `src/hooks/__tests__/useFornecedores.unicidade.test.tsx` | 10 | useFornecedores · createFornecedor (VAL-09) · consulta o CNPJ sem mascara e barra antes do insert quando ja existe · traduz o 23505 de CNPJ quando o conflito vem de outra empresa (RLS esconde) · mantem o cadastro funcionando quando nao ha duplicidade … |
@@ -4125,8 +4127,6 @@ _nenhum item encontrado_
 | `src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts` | 8 | decidirSolicitacao (QA J3-24) · com fluxo de aprovacao aberto, NAO decide pela tela · sem fluxo aberto, decide E grava a trilha com origem, usuario e valor · rejeicao grava acao  … |
 | `src/features/auth/__tests__/limparCachesPrivados.test.ts` | 8 | limparCachesPrivados (etapa 019) · apaga supabase-storage-cache, onde ficam nota fiscal e contrato baixados · nao apaga asset publico nem o shell da SPA (apagar so deixaria o app lento) · apaga tambem o supabase-rest-cache legado de dispositivos antigos … |
 | `src/features/layout/__tests__/AppSidebar.ativo.test.ts` | 8 | AppSidebar / isItemActive (AUT-10) · marca o Dashboard em /compras · marca o Dashboard tambem na raiz, antes do redirect · sobrevive ao href antigo  … |
-| `src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx` | 8 | usePedidos - escrita negada pelo RLS nao vira sucesso · updatePedido com 0 linhas afetadas retorna false e nao comemora · updatePedido com linha afetada continua atualizando · bulkUpdateStatus sem nenhuma linha afetada falha e explica … |
-| `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx` | 8 | acao em massa: o aviso conta o que mudou · aprovacao parcial: um sucesso com o numero real e um aviso do que ficou · aprovacao de tudo: um aviso so · quem ja esta aprovada nao e decidida de novo nem entra na conta … |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx` | 8 | useSolicitacoes - exclusao guardada por historico · recusa excluir solicitacao que tem cotacao de fornecedor · recusa excluir solicitacao que so tem historico de aprovacao · erro na contagem cancela a exclusao em vez de apagar … |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.solicitante.test.ts` | 8 | filtro  · a consulta filtra por solicitante_id e nao por status · sem o recorte a consulta nao filtra solicitante_id · status e solicitante coexistem quando os dois vem preenchidos … |
 | `src/hooks/__tests__/useAccountLockout.test.tsx` | 8 | useAccountLockout — normalizacao do e-mail e limpeza pela sessao · manda o e-mail normalizado para as RPCs de checagem e de tentativa falha · limpa o bloqueio do e-mail da sessao autenticada, e nao o do formulario · mantem o estado bloqueado quando o servidor recusa a limpeza … |
@@ -4161,7 +4161,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/fornecedorModalCategorias.test.tsx` | 7 | FornecedorModal — categorias atendidas · falha ao salvar expõe mensagem viva e mantém o modal aberto · o campo obrigatório vazio é marcado como inválido e a marcação sai ao digitar · sem a prop  … |
 | `src/components/compras/__tests__/produtoPersonalizacoes.test.tsx` | 7 | técnicas de gravação do produto (espelho do PIM) · lê produto_personalizacoes com recomendada primeiro · mostra preço, limites, posições e a origem do dado · sem técnica sincronizada mostra o estado vazio, nunca preço inventado … |
 | `src/components/compras/__tests__/solicitacaoAnexos.test.tsx` | 7 | SolicitacaoAnexos · nao consulta nada antes de abrir: um cartao por solicitacao nao vira N consultas · ao abrir, lista os anexos com nome sem carimbo, tamanho e data · abrir o anexo assina a URL do bucket documentos e abre em outra aba … |
-| … +336 linhas — lista completa em `context.json` | | |
+| … +342 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4219,6 +4219,7 @@ _nenhum item encontrado_
 | * Regras puras do inventario de funcoes com permissao elevada (SECURITY DEFINER). | `src/components/auditoria/securityDefinerDrift.ts` |
 | * Funcao com permissao elevada que ninguem aprovou e' o caso grave: ela roda | `src/components/auditoria/securityDefinerDrift.ts` |
 | orfa (2 pontos): a primeira e' superficie de ataque nova, a segunda e' apenas | `src/components/auditoria/securityDefinerDrift.ts` |
+| Mesma regra do cancelamento individual: pedido só é cancelado com motivo (o banco recusa sem). | `src/components/compras/BulkOperationsPreview.tsx` |
 | react-query (src/hooks/useApprovalWorkflow.ts:557-566, dois com limit(500) e | `src/components/compras/BulkPlanningConsole.tsx` |
 | Falha de carga nao e lista vazia (mesma regra de src/pages/solicitacoes/Solicitacoes.tsx:293-308). | `src/components/compras/BulkPlanningConsole.tsx` |
 | Numeric validation: reject empty/NaN; reject decimals on integer fields | `src/components/compras/CotacaoManualModal.tsx` |
@@ -4508,5 +4509,4 @@ _nenhum item encontrado_
 | * Traduz "usuario deve ficar com o papel X" em operacoes minimas sobre as linhas | `src/pages/admin/usuariosAdmin.ts` |
 | * As leituras trazem apenas as N linhas mais recentes (ver LIMITE_HISTORICO_APROVACOES | `src/pages/aprovacoes/aprovacoesData.ts` |
 | comparacao nao deve ser feita. | `src/pages/aprovacoes/aprovacoesData.ts` |
-| Registra a visualização apenas para quem realmente enxerga a trilha (admin), | `src/pages/auditoria/Auditoria.tsx` |
-| … +368 linhas — lista completa em `context.json` | |
+| … +369 linhas — lista completa em `context.json` | |
