@@ -2377,6 +2377,7 @@
     },
     {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
+<<<<<<< HEAD
       "sha256": "946f2dd519bd3a3d9bbba0717d2e623ae889186444e7ab12a5e48e0cfdf2ff05"
     },
     {
@@ -2386,6 +2387,9 @@
     {
       "arquivo": "20270111190000_ocorrencia_resolvida.sql",
       "sha256": "85286fc0fb58897d0da66c3630b6dcd2819f93fc40a444d14aedb697d94a767e"
+=======
+      "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
+>>>>>>> origin/main
     }
   ]
 }

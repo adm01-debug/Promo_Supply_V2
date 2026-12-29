@@ -41,7 +41,7 @@ export const UserMenu = () => {
                 {initials}
               </AvatarFallback>
             </Avatar>
-            <div className="hidden md:flex flex-col items-start">
+            <div className="hidden md:flex md:@max-[80rem]/cabecalho:hidden flex-col items-start">
               <span className="text-sm font-medium truncate max-w-[120px]">{displayName}</span>
               {role && (
                 <Badge variant="outline" className={cn("text-[10px] py-0 px-1.5", roleColors[role])}>
