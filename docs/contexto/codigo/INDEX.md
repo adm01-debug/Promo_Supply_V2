@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `287984f859f664c1ca8d882ba24a12e4944c57f7` (2026-12-29T12:13:51-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2762ca467d0428ccec1fc48027b684b3a2eec13d` (2026-12-29T12:56:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1528), SQL (811), Markdown (162), JavaScript (89), Shell (29), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1529), SQL (811), Markdown (162), JavaScript (89), Shell (29), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2703 |
-| arquivos_codigo | 1620 |
-| linhas_codigo | 299528 |
+| arquivos_total | 2704 |
+| arquivos_codigo | 1621 |
+| linhas_codigo | 299568 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 188 |
 | migrations | 587 |
 | cron_jobs | 98 |
-| testes | 780 |
+| testes | 781 |
 | workflows | 21 |
 | scripts | 62 |
 | docs_md | 162 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (230), src/pages (116), src/features (33)
 - hooks: src/hooks (83), src/features (17), src/components (9)
 - servicos_logica: src/lib (58), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (554), co-localizado (*.test) (87), outro (83)
+- testes: co-localizado (__tests__) (555), co-localizado (*.test) (87), outro (83)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -383,8 +383,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
 - supabase/functions/eventos-inbox/index.ts (9)
-- supabase/functions/receive-os-sync/mapping.test.ts (9)
 - supabase/functions/spot-api/index.ts (9)
+- .github/workflows/main.yml (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `2762ca4` fix: bloquear injeção de fórmula nos 4 exportadores de CSV (E098) (#1556)
 - 2026-12-29 `287984f` fix(spot): o log volta a contar pedidos e o ciclo deixa de morrer no erro 22 (#1554)
 - 2026-12-29 `58b3afb` chore(docs): versiona a varredura de orfaos e classifica os 21 achados (#1555)
 - 2026-12-29 `27d562d` fix(auth): declara no config que o cadastro de passkey exige login (#1551)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-27 `0f404df` fix(aprovacoes): desfazer em massa só quando dá para voltar, exclusão avisa uma vez (#1517)
 - 2026-12-27 `e041623` fix(scim): aplica filter, startIndex e count na listagem de usuários (#1513)
 - 2026-12-27 `d2ead27` fix(triagem): encerrar a ocorrência só libera o saldo com a mercadoria aprovada (#1524)
-- 2026-12-27 `63c1e81` fix(xbz): incluir não muda de aba e a busca não carrega o catálogo inteiro (#1523)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

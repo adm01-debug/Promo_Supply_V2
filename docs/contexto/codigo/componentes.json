@@ -2445,7 +2445,7 @@
     "PagamentoExportPanel"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 86,
    "dominio": "components/pagamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -4655,7 +4655,7 @@
     "HealthDashboard"
    ],
    "export_default": "HealthDashboard",
-   "linhas": 905,
+   "linhas": 906,
    "dominio": "pages/admin",
    "hooks_locais": [],
    "tabelas": [
@@ -5043,7 +5043,7 @@
     "PERIOD_MAP"
    ],
    "export_default": null,
-   "linhas": 83,
+   "linhas": 84,
    "dominio": "pages/buyer",
    "hooks_locais": [],
    "tabelas": [],

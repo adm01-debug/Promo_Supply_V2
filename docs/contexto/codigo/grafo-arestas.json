@@ -1430,7 +1430,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/hooks/use-toast.ts",
-   "src/hooks/usePagamentos.ts"
+   "src/hooks/usePagamentos.ts",
+   "src/lib/exportData.ts"
   ],
   "src/components/pagamentos/PagamentoFinancialDashboard.tsx": [
    "src/components/ui/badge.tsx",
@@ -2904,6 +2905,7 @@
    "src/pages/admin-telemetria/telemetriaHelpers.ts"
   ],
   "src/pages/admin-telemetria/telemetriaHelpers.ts": [
+   "src/lib/exportData.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts"
   ],
@@ -3038,6 +3040,7 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/dateUtils.ts",
+   "src/lib/exportData.ts",
    "src/lib/realtime.ts",
    "src/pages/admin/AlertSubscriptionsPanel.tsx",
    "src/pages/admin/CronHeartbeatsPanel.tsx",
@@ -3332,6 +3335,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useBuyerPerformanceData.ts",
+   "src/lib/exportData.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/utils.ts"
   ],

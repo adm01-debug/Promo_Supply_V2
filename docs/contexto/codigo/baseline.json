@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "287984f859f664c1ca8d882ba24a12e4944c57f7",
+  "commit": "2762ca467d0428ccec1fc48027b684b3a2eec13d",
   "branch": "main",
-  "data_commit": "2026-12-29T12:13:51-03:00",
+  "data_commit": "2026-12-29T12:56:42-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "2762ca4",
+    "data": "2026-12-29",
+    "assunto": "fix: bloquear injeção de fórmula nos 4 exportadores de CSV (E098) (#1556)"
+   },
    {
     "sha": "287984f",
     "data": "2026-12-29",
@@ -126,14 +131,9 @@
     "sha": "b1cc1af",
     "data": "2026-12-27",
     "assunto": "fix(auth): usar a identidade da sessão no cadastro de passkey (#1518)"
-   },
-   {
-    "sha": "d69af1c",
-    "data": "2026-12-27",
-    "assunto": "fix(scim): aplica o escopo da empresa do token nas operações de usuário (#1506)"
    }
   ],
-  "arquivos_mudados_7d": 568,
+  "arquivos_mudados_7d": 573,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/pages/admin",
-    "mudancas": 88
+    "mudancas": 89
    },
    {
     "pasta": "supabase/tests/sql",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/lib/__tests__",
-    "mudancas": 68
+    "mudancas": 69
    },
    {
     "pasta": "src/features/layout",
@@ -250,10 +250,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/functions/spot-api/index.ts",
     "mudancas": 9
    },
@@ -274,7 +270,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
+    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
     "mudancas": 8
    },
    {
@@ -287,6 +283,10 @@
    },
    {
     "arquivo": "src/tests/spot/spotApi.test.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2703,
-  "arquivos_codigo": 1620,
-  "linhas_codigo": 299528,
+  "arquivos_total": 2704,
+  "arquivos_codigo": 1621,
+  "linhas_codigo": 299568,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 188,
   "migrations": 587,
   "cron_jobs": 98,
-  "testes": 780,
+  "testes": 781,
   "workflows": 21,
   "scripts": 62,
   "docs_md": 162
@@ -444,7 +444,7 @@
   },
   "src/components": {
    "arquivos": 408,
-   "linhas": 69846
+   "linhas": 69847
   },
   "src/features": {
    "arquivos": 135,
@@ -463,8 +463,8 @@
    "linhas": 13048
   },
   "src/lib": {
-   "arquivos": 118,
-   "linhas": 12210
+   "arquivos": 119,
+   "linhas": 12247
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -472,7 +472,7 @@
   },
   "src/pages": {
    "arquivos": 374,
-   "linhas": 72924
+   "linhas": 72926
   },
   "src/routes": {
    "arquivos": 2,
@@ -618,7 +618,7 @@
   },
   {
    "arquivo": "src/pages/admin/HealthDashboard.tsx",
-   "linhas": 905
+   "linhas": 906
   },
   {
    "arquivo": "scripts/maintenance/run.mjs",

@@ -478,7 +478,7 @@
    "papeis": [
     "admin"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -876,7 +876,7 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [],
-   "arquivos_puxados": 30
+   "arquivos_puxados": 32
   },
   {
    "protegida": true,

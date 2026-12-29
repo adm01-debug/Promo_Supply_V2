@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 780,
+ "total": 781,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 716
+  "unit": 717
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 554
+   "arquivos": 555
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3174,6 +3174,15 @@
     "src/lib/exportData.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/lib/__tests__/exportData.injecao.test.ts",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "src/lib/exportData.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/lib/__tests__/exportData.test.ts",
@@ -7019,7 +7028,7 @@
   "src/lib/devolucaoAceite.ts": 1,
   "src/lib/devolucaoFotos.ts": 1,
   "src/lib/devolucaoRastreio.ts": 1,
-  "src/lib/exportData.ts": 3,
+  "src/lib/exportData.ts": 4,
   "src/lib/feedbackToast.ts": 16,
   "src/lib/filterClearReporter.ts": 1,
   "src/lib/haptics.ts": 1,

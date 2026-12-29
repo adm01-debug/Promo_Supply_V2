@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 885,
- "arestas": 3979,
+ "arestas": 3983,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -157,11 +157,11 @@
    "importado_por": 17
   },
   {
-   "arquivo": "src/features/layout/components/ModuleErrorBoundary.tsx",
-   "importado_por": 16
+   "arquivo": "src/lib/exportData.ts",
+   "importado_por": 17
   },
   {
-   "arquivo": "src/hooks/use-toast.ts",
+   "arquivo": "src/features/layout/components/ModuleErrorBoundary.tsx",
    "importado_por": 16
   }
  ],
