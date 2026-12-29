@@ -30,6 +30,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { Progress } from '@/components/ui/progress';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Textarea } from '@/components/ui/textarea';
 import {
   Select,
   SelectContent,
@@ -75,6 +76,7 @@ export function BulkOperationsPreview({
 }: BulkOperationsPreviewProps) {
   const [selectedAction, setSelectedAction] = useState<BulkAction | null>(null);
   const [targetStatus, setTargetStatus] = useState<string>('');
+  const [motivoCancelamento, setMotivoCancelamento] = useState('');
   const [isExecuting, setIsExecuting] = useState(false);
   const [executionProgress, setExecutionProgress] = useState(0);
   const [showPreview, setShowPreview] = useState(false);
@@ -87,6 +89,11 @@ export function BulkOperationsPreview({
 
   const config = entityConfig[entityType];
   const EntityIcon = config.icon;
+
+  // Mesma regra do cancelamento individual: pedido só é cancelado com motivo (o banco recusa sem).
+  const pedeMotivo =
+    entityType === 'pedidos' &&
+    (selectedAction?.id === 'change-status' ? targetStatus : selectedAction?.targetStatus) === 'cancelado';
 
   // Items that will be affected (not excluded)
   const affectedItems = useMemo(() => 
@@ -187,7 +194,7 @@ export function BulkOperationsPreview({
       const success = await onExecute(
         selectedAction,
         aMudar.map(i => i.id),
-        { targetStatus }
+        { targetStatus, ...(pedeMotivo ? { motivoCancelamento } : {}) }
       );
 
       clearInterval(progressInterval);
@@ -411,6 +418,7 @@ export function BulkOperationsPreview({
                     setShowPreview(false);
                     setSelectedAction(null);
                     setTargetStatus('');
+                    setMotivoCancelamento('');
                   }}
                   className="w-fit"
                 >
@@ -445,6 +453,21 @@ export function BulkOperationsPreview({
                           ))}
                         </SelectContent>
                       </Select>
+                    </div>
+                  )}
+
+                  {pedeMotivo && (
+                    <div className="space-y-2">
+                      <p className="text-xs text-muted-foreground">
+                        Pedido cancelado nao pode mais ser excluido. O motivo fica registrado no pedido.
+                      </p>
+                      <Textarea
+                        value={motivoCancelamento}
+                        onChange={(e) => setMotivoCancelamento(e.target.value)}
+                        placeholder="Motivo do cancelamento"
+                        aria-label="Motivo do cancelamento"
+                        disabled={isExecuting}
+                      />
                     </div>
                   )}
                 </div>
@@ -570,7 +593,8 @@ export function BulkOperationsPreview({
               disabled={
                 isExecuting || 
                 affectedItems.length === 0 ||
-                (selectedAction.id === 'change-status' && !targetStatus)
+                (selectedAction.id === 'change-status' && !targetStatus) ||
+                (pedeMotivo && !motivoCancelamento.trim())
               }
               variant={selectedAction.variant === 'destructive' ? 'destructive' : 'default'}
               className="gap-2"
