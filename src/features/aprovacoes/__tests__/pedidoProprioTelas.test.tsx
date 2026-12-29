@@ -192,13 +192,13 @@ describe('Solicitacoes: lista, lote e Kanban', () => {
       <BulkOperationsPreview
         entityType="solicitacoes"
         selectedItems={['sol-meu', 'sol-outro'].map((id) => ({ id, title: id, status: 'AGUARDANDO_COTACAO' }))}
-        availableActions={[{ id: 'approve', label: 'Aprovar em lote', icon: () => null, targetStatus: 'FORNECEDOR_SELECIONADO' }]}
+        availableActions={[{ id: 'approve', label: 'Rejeitar em lote', icon: () => null, targetStatus: 'REJEITADA' }]}
         statusOptions={[]}
         onExecute={(a, ids, o) => h.onExecute!(a, ids, o)}
         onClose={() => {}}
       />,
     );
-    fireEvent.click(screen.getByRole('button', { name: /aprovar em lote/i }));
+    fireEvent.click(screen.getByRole('button', { name: /rejeitar em lote/i }));
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /confirmar \(2\)/i }));
     });
