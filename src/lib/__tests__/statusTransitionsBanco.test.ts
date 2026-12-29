@@ -17,6 +17,7 @@ import { describe, expect, it } from 'vitest';
 import {
   TRANSICOES_PAGAMENTO_BANCO,
   TRANSICOES_PEDIDO_BANCO,
+  TRANSICOES_SOLICITACAO_BANCO,
   transicaoPermitidaNaTela,
 } from '@/lib/statusTransitionsBanco';
 import { statusAbatimentoAlcancavel } from '@/lib/creditoFornecedor';
@@ -33,12 +34,13 @@ function corpoDaUltimaDefinicao(nomeFuncao: string): string {
     const sql = readFileSync(join(MIGRATIONS_DIR, arquivos[i]), 'utf8');
     const inicio = sql.indexOf(marcador);
     if (inicio < 0) continue;
-    const corpoInicio = sql.indexOf('AS $function$', inicio);
-    const fim = sql.indexOf('$function$;', corpoInicio);
-    if (corpoInicio < 0 || fim < 0) {
-      throw new Error(`${arquivos[i]}: corpo de ${nomeFuncao} sem delimitador $function$`);
+    const abre = /AS (\$\w*\$)/.exec(sql.slice(inicio));
+    const corpoInicio = abre ? inicio + abre.index + abre[0].length : -1;
+    const fim = abre ? sql.indexOf(`${abre[1]};`, corpoInicio) : -1;
+    if (fim < 0) {
+      throw new Error(`${arquivos[i]}: corpo de ${nomeFuncao} sem delimitador de funcao`);
     }
-    return sql.slice(corpoInicio + 'AS $function$'.length, fim);
+    return sql.slice(corpoInicio, fim);
   }
   throw new Error(`nenhuma migration define public.${nomeFuncao}()`);
 }
@@ -101,6 +103,15 @@ describe('matriz de pedidos (src/lib/statusTransitionsBanco.ts)', () => {
   it('mantem cancelado como estado terminal', () => {
     expect(TRANSICOES_PEDIDO_BANCO.cancelado).toEqual([]);
     expect(PEDIDO_DO_TRIGGER.cancelado).toEqual([]);
+  });
+});
+
+describe('matriz de solicitacoes (src/lib/statusTransitionsBanco.ts)', () => {
+  it('bate com a ultima migration que define o trigger', () => {
+    conferirParidade(
+      TRANSICOES_SOLICITACAO_BANCO,
+      matrizDoTrigger('validate_solicitacao_status_transition'),
+    );
   });
 });
 

@@ -1,6 +1,6 @@
 /**
- * O token SCIM de uma empresa opera so os usuarios dela. Roda o handler real contra um
- * GoTrue/PostgREST falso com duas empresas.
+ * O token SCIM de uma empresa opera so os usuarios dela, inclusive na busca (filter) e na
+ * paginacao do GET /Users. Roda o handler real contra um GoTrue/PostgREST falso com duas empresas.
  */
 import { assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
 import { sha256Hex } from "./auth.ts";
@@ -141,7 +141,7 @@ type Chamar = (
   corpo?: unknown,
   token?: string,
   // deno-lint-ignore no-explicit-any
-) => Promise<{ status: number; corpo: any }>;
+) => Promise<{ status: number; corpo: any; location: string | null }>;
 
 const chamar: Chamar = async (metodo, caminho = "", corpo, token = TOKEN_A) => {
   const res = await pedirAoServidor(
@@ -152,7 +152,7 @@ const chamar: Chamar = async (metodo, caminho = "", corpo, token = TOKEN_A) => {
     }),
   );
   const texto = await res.text();
-  return { status: res.status, corpo: texto ? JSON.parse(texto) : null };
+  return { status: res.status, corpo: texto ? JSON.parse(texto) : null, location: res.headers.get("Location") };
 };
 
 function cenario(name: string, fn: () => Promise<void>): void {
@@ -239,4 +239,78 @@ cenario("vinculo de grupo nao tira o usuario da empresa do cadastro", async () =
 cenario("token global legado: sem empresa, segue alcancando todos", async () => {
   const { corpo } = await chamar("GET", "", undefined, TOKEN_GLOBAL);
   assertEquals(corpo.totalResults, 4);
+});
+
+const ERRO_SCIM = "urn:ietf:params:scim:api:messages:2.0:Error";
+const busca = (filter: string, token?: string) =>
+  chamar("GET", `?${new URLSearchParams({ filter })}`, undefined, token);
+const ids = (corpo: { Resources: { id: string }[] }) => corpo.Resources.map((u) => u.id);
+
+cenario("GET /Users?filter: devolve so o usuario procurado, sem diferenciar maiusculas", async () => {
+  for (const filtro of ['userName eq "a2@exemplo.test"', 'USERNAME EQ "A2@Exemplo.TEST"', 'emails.value eq "a2@exemplo.test"']) {
+    const { status, corpo } = await busca(filtro);
+    assertEquals(status, 200, JSON.stringify(corpo));
+    assertEquals([corpo.totalResults, corpo.itemsPerPage, corpo.startIndex], [1, 1, 1], filtro);
+    assertEquals(ids(corpo), [A2], filtro);
+  }
+});
+
+cenario("GET /Users?filter: usuario de outra empresa ou inexistente volta vazio", async () => {
+  for (const email of ["b1@exemplo.test", "c1@exemplo.test", "ninguem@exemplo.test", ""]) {
+    const { status, corpo } = await busca(`userName eq "${email}"`);
+    assertEquals(status, 200, JSON.stringify(corpo));
+    assertEquals([corpo.totalResults, corpo.Resources], [0, []], email);
+  }
+  assertEquals(ids((await busca('userName eq "b1@exemplo.test"', TOKEN_GLOBAL)).corpo), [B1]);
+});
+
+cenario("GET /Users?filter: filtro nao suportado responde 400 invalidFilter", async () => {
+  for (
+    const filtro of [
+      "",
+      'externalId eq "x"',
+      'displayName eq "x"',
+      'userName co "a1"',
+      "userName eq a1@exemplo.test",
+      'userName eq "a1@exemplo.test" or userName eq "a2@exemplo.test"',
+      'userName eq "\\x"',
+    ]
+  ) {
+    const { status, corpo } = await busca(filtro);
+    assertEquals([status, corpo.scimType, corpo.schemas[0]], [400, "invalidFilter", ERRO_SCIM], filtro);
+  }
+});
+
+cenario("GET /Users: startIndex e count paginam dentro da empresa", async () => {
+  const casos: [string, number, string[]][] = [
+    ["", 1, [A1, A2]],
+    ["?count=1", 1, [A1]],
+    ["?startIndex=2&count=1", 2, [A2]],
+    ["?startIndex=2", 2, [A2]],
+    ["?startIndex=0&count=5", 1, [A1, A2]],
+    ["?startIndex=-3&count=1", 1, [A1]],
+    ["?startIndex=3", 3, []],
+    ["?count=0", 1, []],
+    ["?count=-1", 1, []],
+  ];
+  for (const [consulta, inicio, esperados] of casos) {
+    const { status, corpo } = await chamar("GET", consulta);
+    assertEquals(status, 200, JSON.stringify(corpo));
+    assertEquals([corpo.totalResults, corpo.startIndex, corpo.itemsPerPage], [2, inicio, esperados.length], consulta);
+    assertEquals(ids(corpo), esperados, consulta);
+  }
+});
+
+cenario("GET /Users: startIndex ou count nao inteiro responde 400 invalidValue", async () => {
+  for (const consulta of ["?count=abc", "?count=", "?startIndex=1.5"]) {
+    const { status, corpo } = await chamar("GET", consulta);
+    assertEquals([status, corpo.scimType], [400, "invalidValue"], consulta);
+  }
+});
+
+cenario("POST /Users: Location aponta para o recurso criado", async () => {
+  const novo = { displayName: "Novo", emails: [{ value: "novo@exemplo.test" }] };
+  const { status, location } = await chamar("POST", "", novo);
+  assertEquals(status, 201);
+  assertEquals(location, `http://edge.falso/scim-v2/Users/${NOVO}`);
 });

@@ -39,13 +39,14 @@ describe('fetchCarrinhoLogXbz', () => {
 
   it('aplica filtros no servidor e resolve nomes dos usuarios', async () => {
     resposta.xbz_carrinho_log = { data: [row('1', 'u1'), row('2', 'u1'), row('3', null)], error: null };
-    resposta.profiles = { data: [{ id: 'u1', full_name: ' Ana ', display_name: null }], error: null };
+    // `profiles.id` e' a chave da linha do perfil; o `user_id` do log casa com `profiles.user_id`.
+    resposta.profiles = { data: [{ id: 'perfil-1', user_id: 'u1', full_name: ' Ana ', display_name: null }], error: null };
     const out = await fetchCarrinhoLogXbz({ acao: 'gerarPedidos', resultado: 'erro' });
     expect(out.rows).toHaveLength(3);
     expect(out.nomes).toEqual({ u1: 'Ana' });
     expect(chamadas).toContainEqual({ metodo: 'xbz_carrinho_log.eq', args: ['action', 'gerarPedidos'] });
     expect(chamadas).toContainEqual({ metodo: 'xbz_carrinho_log.eq', args: ['success', false] });
-    expect(chamadas).toContainEqual({ metodo: 'profiles.in', args: ['id', ['u1']] });
+    expect(chamadas).toContainEqual({ metodo: 'profiles.in', args: ['user_id', ['u1']] });
   });
   it('sem filtro nao restringe e sem usuario nao consulta perfis', async () => {
     resposta.xbz_carrinho_log = { data: [row('3', null)], error: null };

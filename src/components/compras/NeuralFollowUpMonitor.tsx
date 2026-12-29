@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils";
 
 export interface ResumoFollowUp {
   registrado: boolean;
+  /** `false` quando o aviso ficou so dentro do sistema: nenhum e-mail saiu. */
+  enviado: boolean;
   situacao: string;
   latencia: string;
   linhas: string[];
@@ -13,6 +15,7 @@ export interface ResumoFollowUp {
 
 const SITUACOES: Record<string, string> = {
   notificado: 'Notificado',
+  so_no_sistema: 'Só no sistema',
   respondido: 'Respondido',
   expirado: 'Expirado',
   aguardando: 'Aguardando',
@@ -45,6 +48,7 @@ export function descreverFollowUp(
   if (!registrado) {
     return {
       registrado: false,
+      enviado: false,
       situacao: followUpStatus ? (SITUACOES[followUpStatus] || followUpStatus) : 'Sem registro',
       latencia: 'Sem registro',
       linhas: ['[REG] Nenhum follow-up registrado para esta cotacao.'],
@@ -58,6 +62,7 @@ export function descreverFollowUp(
 
   return {
     registrado: true,
+    enviado: followUpStatus !== 'so_no_sistema',
     situacao,
     latencia,
     linhas: [
@@ -113,7 +118,7 @@ export const NeuralFollowUpMonitor = ({
         </div>
 
         <Badge variant="outline" className="text-[9px] font-black uppercase px-4 py-1.5 rounded-full border-white/10 text-zinc-400">
-          {resumo.registrado ? 'Follow-up enviado' : 'Sem envio'}
+          {resumo.enviado ? 'Follow-up enviado' : resumo.registrado ? 'E-mail não enviado' : 'Sem envio'}
         </Badge>
       </div>
 

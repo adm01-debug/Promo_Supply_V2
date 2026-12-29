@@ -131,6 +131,7 @@
 | `_shared/logger.ts` | `telemetry_logs` |
 | `_shared/notifications.ts` | `notification_preferences`, `notifications`, `profiles`, `push_subscriptions` |
 | `_shared/security.ts` | `user_tenants` |
+| `_shared/tarefasDeCompras.ts` | `evento_inbox`, `evento_inbox_erros` |
 | `_shared/telemetry.ts` | `telemetry_logs` |
 | `_shared/xbz_auth.ts` | `user_roles`, `user_tenants`, `xbz_carrinho_log`, `xbz_credentials` |
 | `_shared/zappMensagens.ts` | `profiles` |
