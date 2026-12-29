@@ -27,6 +27,8 @@ import {
   assignInternalReferences,
   buildInternalReference,
   describeSpotError,
+  erroAposReautenticacao,
+  shouldRetrySpot,
   upsertBatchedSpotPedidos,
   SpotUpsertError,
   evaluateQuota,
@@ -443,9 +445,12 @@ async function callSpot<T = Record<string, unknown>>(
             // Reaproveita o retry do backoff exponencial em vez de reexecutar na
             // hora: a SPOT rejeita a chamada seguinte quando o token trocou ha
             // milissegundos, e a reautenticacao em rajada devolvia HTTP 502.
-            const authError = error as Error & { spot?: unknown };
-            authError.spot = undefined;
-            throw authError;
+            // `retryable: true` e obrigatorio: sem `spot`, `shouldRetry` cai
+            // no teste de mensagem (timeout|network|5xx) e a mensagem do 22
+            // ("Sessao SPOT invalida - reautenticando") nao casa, entao a
+            // chamada morria aqui e derrubava o resto do ciclo. O token ja foi
+            // trocado acima, repetir e exatamente o comportamento certo.
+            throw erroAposReautenticacao(error, spot);
           }
           throw error;
         }
@@ -454,11 +459,7 @@ async function callSpot<T = Record<string, unknown>>(
         retries: 3,
         baseDelayMs: 500,
         maxDelayMs: 8000,
-        shouldRetry: (error: unknown) => {
-          const spot = (error as { spot?: ReturnType<typeof describeSpotError> }).spot;
-          if (spot) return spot.retryable; // só w2
-          return /timeout|network|fetch failed|5\d\d/i.test((error as Error)?.message ?? "");
-        },
+        shouldRetry: shouldRetrySpot,
       },
     );
   } catch (error: unknown) {
