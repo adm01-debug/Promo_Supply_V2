@@ -2358,6 +2358,10 @@
     {
       "arquivo": "20270111190000_ocorrencia_resolvida.sql",
       "sha256": "d40608d9865013313008f94244f660e2ed935dee99007f7da5e69833ecf9adf4"
+    },
+    {
+      "arquivo": "20270111200000_aviso_recusado_pelo_financeiro.sql",
+      "sha256": "18e6c81fc7c343722a3e673e9e3d7b6784dc8b6050a48b7541e099e3cd880661"
     }
   ]
 }
