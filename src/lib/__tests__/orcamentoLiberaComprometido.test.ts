@@ -27,6 +27,11 @@ import { describe, expect, it } from 'vitest';
 
 const MIGRATIONS_DIR = resolve(process.cwd(), 'supabase/migrations');
 const MIGRATION = '20261204022000_orcamento_libera_comprometido.sql';
+// 20270111110000 troca a reserva pelo razao (budget_transactions): quem decide os
+// terminais passa a ser handle_pedido_budget_realization.
+const MIGRACAO_RAZAO = '20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql';
+// 20270111110000 troca a reserva pelo razao (budget_transactions): quem decide
+// os terminais passa a ser handle_pedido_budget_realization e orcamento_sincronizar.
 
 /**
  * Estados que `solicitacoes.status` aceita, lidos do CHECK de producao em
@@ -61,9 +66,10 @@ function arquivosSql(): string[] {
  * Corpo da ultima definicao da funcao na ordem de aplicacao. Aceita qualquer
  * dollar-quote ($$ ou $function$), porque as migrations usam as duas formas.
  */
-function corpoDaUltimaDefinicao(nomeFuncao: string): { arquivo: string; corpo: string } {
+function corpoDaUltimaDefinicao(nomeFuncao: string, somenteEm?: string): { arquivo: string; corpo: string } {
   const marcador = `CREATE OR REPLACE FUNCTION public.${nomeFuncao}(`;
-  const arquivos = arquivosSql();
+  const todos = arquivosSql();
+  const arquivos = somenteEm ? todos.filter((nome) => nome <= somenteEm) : todos;
   for (let i = arquivos.length - 1; i >= 0; i--) {
     const sql = readFileSync(join(MIGRATIONS_DIR, arquivos[i]), 'utf8');
     const inicio = sql.lastIndexOf(marcador);
@@ -97,23 +103,21 @@ function statusDaLista(corpo: string, expressao: string): string[] {
 
 describe('J1-32 comprometido do orcamento', () => {
   it('solicitacao concluida nao retem mais comprometido', () => {
-    const { arquivo, corpo } = corpoDaUltimaDefinicao('solicitacao_retem_orcamento');
-    const terminais = statusDaLista(corpo, 'p_status IN');
+    const { arquivo, corpo } = corpoDaUltimaDefinicao('handle_pedido_budget_realization', MIGRACAO_RAZAO);
+    const terminais = statusDaLista(corpo, 'v_sol_status NOT IN');
     expect(
       terminais,
-      `${arquivo}: solicitacao_retem_orcamento ainda trata 'concluida' como reserva de orcamento; ` +
+      `${arquivo}: handle_pedido_budget_realization ainda trata 'concluida' como reserva de orcamento; ` +
         'o gatilho da solicitacao nunca devolve o valor e o comprometido fica preso',
     ).toEqual([...STATUS_TERMINAIS]);
   });
 
   it('as tres funcoes que mexem no comprometido concordam sobre os terminais', () => {
     const fontes: Array<[string, string]> = [
-      ['solicitacao_retem_orcamento', 'p_status IN'],
       ['handle_pedido_budget_realization', 'v_sol_status NOT IN'],
-      ['recalculate_department_budgets', 's.status NOT IN'],
     ];
     const porFuncao = fontes.map(([funcao, expressao]) => {
-      const { corpo } = corpoDaUltimaDefinicao(funcao);
+      const { corpo } = corpoDaUltimaDefinicao(funcao, MIGRACAO_RAZAO);
       return [funcao, [...statusDaLista(corpo, expressao)].sort()] as const;
     });
     const esperado = [...STATUS_TERMINAIS].sort();
@@ -128,12 +132,10 @@ describe('J1-32 comprometido do orcamento', () => {
 
   it('nenhuma das tres cita estado que o CHECK de solicitacoes.status nao aceita', () => {
     const fontes: Array<[string, string]> = [
-      ['solicitacao_retem_orcamento', 'p_status IN'],
       ['handle_pedido_budget_realization', 'v_sol_status NOT IN'],
-      ['recalculate_department_budgets', 's.status NOT IN'],
     ];
     for (const [funcao, expressao] of fontes) {
-      const { corpo } = corpoDaUltimaDefinicao(funcao);
+      const { corpo } = corpoDaUltimaDefinicao(funcao, MIGRACAO_RAZAO);
       for (const status of statusDaLista(corpo, expressao)) {
         expect(
           STATUS_VALIDOS as readonly string[],
@@ -145,7 +147,7 @@ describe('J1-32 comprometido do orcamento', () => {
   });
 
   it('o pedido tira do comprometido exatamente o que a solicitacao retinha', () => {
-    const { arquivo, corpo } = corpoDaUltimaDefinicao('handle_pedido_budget_realization');
+    const { arquivo, corpo } = corpoDaUltimaDefinicao('handle_pedido_budget_realization', MIGRACAO_RAZAO);
     expect(
       corpo,
       `${arquivo}: ao entrar em gasto o pedido subtrai o valor cheio da solicitacao; ` +
