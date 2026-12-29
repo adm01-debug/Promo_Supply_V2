@@ -165,6 +165,19 @@ psql_ -d encerra -f "$AQUI/ocorrencia_resolvida.stub.sql"
 aplicar_ -d encerra "$MIG_RESOLVIDA"
 aplicar_ -d encerra "$MIG_RESOLVIDA"
 psql_ -d encerra -f "$AQUI/ocorrencia_resolvida.test.sql"
+echo "--- o valor devido em qualquer ordem de chegada"
+psql_ -d encerra -f "$AQUI/ocorrencia_qualquer_ordem.test.sql"
+echo "--- aprovacao, descontos, aviso com zero e encerramento ao mesmo tempo (numa copia do banco)"
+psql_ -c "create database junto template encerra"
+psql_ -d junto -f "$AQUI/ocorrencia_ao_mesmo_tempo.sql"
+junto_() { psql_ -d junto -At -c "select prova.$1" >/dev/null 2>"$TMP/junto.$2"; }
+for n in 1 2 3 4 5 6 7 8; do
+  psql_ -d junto -c "select prova.comeca('J$n')" >/dev/null
+  junto_ "aprova('J$n')" 1 & junto_ "zera('J$n')" 2 & junto_ "desconta('J$n-T1', 50)" 3 & junto_ "desconta('J$n-T9', 30)" 4 & wait
+  junto_ "encerra('J$n')" 5 & junto_ "encerra('J$n')" 6 & wait
+  if grep -hv 'compra_ja_encerrada\|^CONTEXT\|^PL/pgSQL\|^SQL ' "$TMP"/junto.[1-6] | grep .; then echo "rodada $n: erro que nao devia"; exit 1; fi
+  psql_ -d junto -c "select prova.confere('J$n', 850)" >/dev/null
+done
 psql_ -d encerra -f "$AQUI/compra_encerrada.test.sql"
 aplicar_ -d encerra "$ROLLBACK_RESOLVIDA"
 aplicar_ -d encerra "$ROLLBACK_ENCERRA"
