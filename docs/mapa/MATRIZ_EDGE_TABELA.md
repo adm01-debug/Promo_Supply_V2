@@ -28,7 +28,7 @@
 | `erp-sync` | `erp_connections`, `erp_sync_log` |
 | `escalate-solicitacao` | `approval_history`, `pedidos`, `profiles`, `solicitacoes`, `user_roles` |
 | `eventos-despachante` | — |
-| `eventos-inbox` | `evento_inbox` |
+| `eventos-inbox` | — |
 | `external-db-bridge` | `query_telemetry` |
 | `fiscal-orchestrator` | `fiscal_documents`, `fiscal_events`, `user_roles` |
 | `generate-contract-pdf` | `contract_items`, `contract_penalties`, `contracts` |
@@ -80,7 +80,6 @@
 | `dependency_health_history` | `dependency-health` |
 | `erp_connections` | `erp-sync` |
 | `erp_sync_log` | `erp-sync` |
-| `evento_inbox` | `eventos-inbox` |
 | `fiscal_documents` | `fiscal-orchestrator` |
 | `fiscal_events` | `fiscal-orchestrator` |
 | `fornecedor_usuarios` | `portal-fornecedor-convite`, `scim-v2` |
@@ -136,6 +135,7 @@
 | `_shared/logger.ts` | `telemetry_logs` |
 | `_shared/notifications.ts` | `notification_preferences`, `notifications`, `profiles`, `push_subscriptions` |
 | `_shared/security.ts` | `user_tenants` |
+| `_shared/tarefasDeCompras.ts` | `evento_inbox`, `evento_inbox_erros` |
 | `_shared/telemetry.ts` | `telemetry_logs` |
 | `_shared/xbz_auth.ts` | `user_roles`, `user_tenants`, `xbz_carrinho_log`, `xbz_credentials` |
 | `_shared/zappMensagens.ts` | `profiles` |

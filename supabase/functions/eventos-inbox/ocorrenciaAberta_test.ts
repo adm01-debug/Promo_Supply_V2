@@ -163,6 +163,26 @@ Deno.test('ocorrencia.aberta: payload fora do contrato e 422 sem chamar o banco'
   assertEquals(chamadas.length, 0);
 });
 
+Deno.test('ocorrencia.aberta com quantidade vazia: o Estoque ainda nao sabe quantas, e o saldo ja espera', async () => {
+  const chamadas: unknown[] = [];
+  const handler = criarHandlerOcorrenciaAberta({ segredos: [SEGREDO], banco: bancoFalso(OK, chamadas), agoraMs: () => AGORA });
+
+  const vazia = await handler(await post(envelope({
+    dados: { quantidade_divergente: null, quantidade_desconhecida_motivo: 'volume ausente' },
+  })));
+  assertEquals(vazia.status, 200);
+  assertEquals(chamadas.length, 1);
+  const dados = (chamadas[0] as { dados: Record<string, unknown> }).dados;
+  assertEquals(dados.quantidade_divergente, null);
+  assertEquals(dados.quantidade_desconhecida_motivo, 'volume ausente');
+
+  // Campo ausente continua sendo aviso incompleto, nao "ninguem sabe".
+  const corpo = envelope();
+  delete (corpo.dados as Record<string, unknown>).quantidade_divergente;
+  assertEquals((await handler(await post(corpo))).status, 422);
+  assertEquals(chamadas.length, 1);
+});
+
 Deno.test('ocorrencia.aberta sem assinatura valida: 401 e nada e registrado', async () => {
   const chamadas: unknown[] = [];
   const handler = criarHandlerOcorrenciaAberta({ segredos: [SEGREDO], banco: bancoFalso(OK, chamadas), agoraMs: () => AGORA });
