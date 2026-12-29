@@ -36,12 +36,8 @@ import {
   type ResultadoOcorrencia,
 } from './ocorrenciaAberta.ts';
 import { criarHandlerTarefaDeCompras, type BancoDeCompras } from './tarefaDeCompras.ts';
-<<<<<<< HEAD
 import { criarHandlerCotacaoDoGifts, RECUSAS as RECUSAS_COTACAO, type BancoCotacao } from './cotacaoDoGifts.ts';
 import { anotarFalha, fecharErro, gerarTarefaDeCompras, guardarTratado } from '../_shared/tarefasDeCompras.ts';
-=======
-import { anotarFalha, gerarTarefaDeCompras, guardarTratado } from '../_shared/tarefasDeCompras.ts';
->>>>>>> origin/main
 
 const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, {
   auth: { persistSession: false },
@@ -165,7 +161,6 @@ const bancoCompras: BancoDeCompras = {
   gerar: (e) => gerarTarefaDeCompras(supabase, e),
   guardar: (e, motivo) => guardarTratado(supabase, e, motivo),
   anotarFalha: (e, erro) => anotarFalha(supabase, e, erro),
-<<<<<<< HEAD
 };
 
 const bancoCotacao: BancoCotacao = {
@@ -188,8 +183,6 @@ const bancoCotacao: BancoCotacao = {
     return data as Record<string, unknown>;
   },
   anotarFalha: (e, erro) => anotarFalha(supabase, e, erro),
-=======
->>>>>>> origin/main
 };
 
 Deno.serve(criarRoteadorDeEventos({
