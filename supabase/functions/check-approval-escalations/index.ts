@@ -75,7 +75,8 @@ Deno.serve(async (req) => {
       const rule = workflow.rule;
       
       // Check if automatic escalation is enabled
-      if (rule?.escalacao_automatica && rule?.escalacao_para) {
+      // Etapa de papel sobe no banco (alcada_subir_vencidas); aqui ela so recebe o lembrete.
+      if (!step.papel && rule?.escalacao_automatica && rule?.escalacao_para) {
         logger.info(`Escalating workflow`, { workflowId: workflow.id, escalateTo: rule.escalacao_para });
         
         // A etapa nova precisa ser DECIDIVEL, e e isso que o `status` governa.
