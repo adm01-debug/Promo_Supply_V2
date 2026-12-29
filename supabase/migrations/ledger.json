@@ -2348,6 +2348,10 @@
       "sha256": "18b009a6fc3aa8ec75149b5272bb153aca808cc5060ce9acd6bf7dc84d0a9c77"
     },
     {
+      "arquivo": "20270111165000_destino_finance_ocorrencia_e_encerramento.sql",
+      "sha256": "cbe21f54cd520f9dfb42176b92dccdb4b0a3497c9bb1cddff09a9f03f1a44bb7"
+    },
+    {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
     }
