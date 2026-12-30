@@ -38,7 +38,6 @@ import {
   MoreHorizontal
 } from "lucide-react";
 import { format } from "date-fns/format";
-import { differenceInDays } from "date-fns/differenceInDays";
 import { ptBR } from "date-fns/locale/pt-BR";
 import { useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -48,7 +47,7 @@ import type { Contract } from "@/types/contract";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion } from "framer-motion";
-import { cn, formatCurrency , formatCurrencyCompact} from "@/lib/utils";
+import { cn, diasAteData, formatCurrency , formatCurrencyCompact, parseDateValue} from "@/lib/utils";
 
 const statusConfig: Record<string, { label: string; color: string; icon: LucideIcon }> = {
   draft: { label: "Rascunho", color: "bg-muted text-muted-foreground", icon: FileText },
@@ -92,7 +91,7 @@ export default function Contratos() {
     // usado pelo link `/contratos?status=expiring` das notificações.
     const matchesStatus = statusFilter === "all" ||
       (statusFilter === "expiring"
-        ? contract.status === "active" && differenceInDays(new Date(contract.end_date), new Date()) <= 30
+        ? contract.status === "active" && diasAteData(contract.end_date) <= 30
         : contract.status === statusFilter);
     const matchesType = typeFilter === "all" || contract.contract_type === typeFilter;
     return matchesSearch && matchesStatus && matchesType;
@@ -100,7 +99,7 @@ export default function Contratos() {
 
   const getExpiryBadge = (endDate: string, status: string) => {
     if (status !== 'active') return null;
-    const days = differenceInDays(new Date(endDate), new Date());
+    const days = diasAteData(endDate);
     if (days < 0) return <Badge variant="destructive" className="text-[9px] font-black uppercase">Expirado</Badge>;
     if (days <= 30) return <Badge className="bg-warning/10 text-warning border-none text-[9px] font-black uppercase">Expira em {days}d</Badge>;
     return null;
@@ -261,7 +260,7 @@ export default function Contratos() {
                       </TableCell>
                       <TableCell>
                         <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-tighter">
-                          Até {format(new Date(contract.end_date), "dd MMM yyyy", { locale: ptBR })}
+                          Até {format(parseDateValue(contract.end_date), "dd MMM yyyy", { locale: ptBR })}
                         </p>
                       </TableCell>
                       <TableCell className="text-right">

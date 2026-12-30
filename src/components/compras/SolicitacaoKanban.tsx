@@ -31,7 +31,7 @@ import {
   TrendingUp,
   Sparkles
 } from "lucide-react";
-import { differenceInDays } from "date-fns/differenceInDays";
+import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
 
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -114,7 +114,7 @@ const SortableItem = memo(function SortableItem({ solicitacao, isDragging, selec
 
 const SolicitacaoKanbanCard = memo(function SolicitacaoKanbanCard({ solicitacao, isOverlay, selectable, selected, onSelectChange, aguardaOutroAprovador }: KanbanCardProps) {
   const deadline = parseLocalDate(solicitacao.prazoEntrega);
-  const daysRemaining = deadline ? differenceInDays(deadline, new Date()) : 0;
+  const daysRemaining = deadline ? differenceInCalendarDays(deadline, new Date()) : 0;
   // Prazo e data, nao instante: so atrasa depois que o dia do prazo termina.
   const isOverdue = isPastDay(solicitacao.prazoEntrega) && solicitacao.status !== 'ENTREGUE';
   
