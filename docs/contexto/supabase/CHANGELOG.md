@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 01:22 UTC
+
+- **edge functions** alterado (1): `receive-os-sync`
+- **functions** alterado (4): `public.tarefas_eh_dia_util(p_data date)`, `public.tarefas_feriados_do_espelho(p_uf text, p_cidade text)`, `public.tarefas_proximo_dia_util(p_data date, p_feriados date[])`, `public.tarefas_somar_dias_uteis(p_inicio date, p_n integer, p_feriados date[])`
+
 ## 2026-12-30 00:37 UTC
 
 - **colunas** adicionado (1): `public.solicitacoes.papel_compra`

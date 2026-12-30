@@ -653,15 +653,15 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1798590901673,
+        "updated_at": 1798592660592,
         "verify_jwt": false,
-        "version": 153
+        "version": 154
       },
       {
         "created_at": 1785935914012,
@@ -1023,12 +1023,7 @@
     },
     "url": "https://lmypcdfsrgfftzhxawao.supabase.co"
   },
-  "carried": [
-    "api.storage_config",
-    "api.network_restrictions",
-    "api.ssl_enforcement",
-    "api.backups"
-  ],
+  "carried": [],
   "db": {
     "columns": [
       {
@@ -56387,9 +56382,13 @@
             {
               "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.supply_tarefa_prazo_dias_uteis",
@@ -56477,9 +56476,13 @@
             {
               "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.supply_tarefa_prazo_dias_uteis",
@@ -57388,9 +57391,13 @@
             {
               "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.supply_tarefa_prazo_dias_uteis",
@@ -58351,9 +58358,13 @@
             {
               "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.prazo_reclamacao",
@@ -88695,28 +88706,8 @@
   },
   "errors": [
     {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/config/storage",
-      "section": "api.storage_config"
-    },
-    {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/network-restrictions",
-      "section": "api.network_restrictions"
-    },
-    {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/ssl-enforcement",
-      "section": "api.ssl_enforcement"
-    },
-    {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
+      "error": "HTTP 400 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
       "section": "api.custom_hostname"
-    },
-    {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/database/backups",
-      "section": "api.backups"
-    },
-    {
-      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/health?services=auth,db,pooler,realtime,rest,storage",
-      "section": "api.health"
     }
   ],
   "format_version": 2

@@ -18,12 +18,12 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.produto_personalizacoes | ~16k | 17.5 MB | 14.3 MB | 3.2 MB | 0 | ~20 | ~481.3k | 2026-12-29 |
 | public.produtos | ~8.2k | 14.4 MB | 9.2 MB | 5.2 MB | 0 | ~1.7k | ~788.1k | 2026-12-29 |
 | public.fornecedores | ~2k | 4.3 MB | 1.4 MB | 2.8 MB | 1 | ~23.9k | ~231.2k | 2026-12-29 |
-| public.edge_function_calls | ~10k | 2.3 MB | 856.0 KB | 1.4 MB | ~1.8k | ~2.7k | ~47.6k | 2026-12-28 |
+| public.edge_function_calls | ~10k | 2.3 MB | 856.0 KB | 1.4 MB | ~1.8k | ~2.7k | ~47.7k | 2026-12-28 |
 | public.notifications | ~2.3k | 1.9 MB | 1.1 MB | 744.0 KB | 1 | ~370 | ~24.8k | 2026-12-16 |
-| public.spot_api_sync_log | ~5.6k | 1.7 MB | 744.0 KB | 952.0 KB | ~100 | ~1.3k | ~8.4k | 2026-12-25 |
-| public.xbz_pedidos | ~260 | 1.6 MB | 1.3 MB | 160.0 KB | 0 | ~2k | ~242.5k | 2026-12-30 |
+| public.spot_api_sync_log | ~5.6k | 1.7 MB | 744.0 KB | 952.0 KB | ~80 | ~1.3k | ~8.4k | 2026-12-25 |
+| public.xbz_pedidos | ~260 | 1.6 MB | 1.3 MB | 160.0 KB | 0 | ~2k | ~242.6k | 2026-12-30 |
 | public.login_attempts | ~3.9k | 1.5 MB | 816.0 KB | 656.0 KB | ~50 | ~150 | ~3.3k | 2026-12-07 |
-| public.system_alerts | ~740 | 1.2 MB | 424.0 KB | 624.0 KB | ~60 | ~29.8k | ~1M | 2026-12-29 |
+| public.system_alerts | ~740 | 1.2 MB | 424.0 KB | 624.0 KB | 0 | ~29.8k | ~1M | 2026-12-30 |
 | public.health_scan_runs | ~650 | 1.2 MB | 680.0 KB | 464.0 KB | ~50 | ~820 | ~4.2k | 2026-12-27 |
 | public.solicitacoes | ~300 | 976.0 KB | 472.0 KB | 464.0 KB | 2 | ~13.7k | ~71.1k | 2026-12-21 |
 | public.geo_access_logs | ~1.3k | 472.0 KB | 240.0 KB | 192.0 KB | 0 | ~50 | ~280 | 2026-12-28 |
@@ -31,23 +31,23 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.security_logs | ~800 | 408.0 KB | 232.0 KB | 144.0 KB | 6 | ~80 | ~190 |  |
 | public.spot_sessions | ~1.4k | 400.0 KB | 272.0 KB | 88.0 KB | ~160 | ~7.9k | 4 | 2026-12-19 |
 | public.webhook_events | ~280 | 360.0 KB | 200.0 KB | 128.0 KB | 3 | ~100 | ~700 |  |
-| public.xbz_api_cache | 2 | 360.0 KB | 8.0 KB | 32.0 KB | ~20 | ~226.4k | ~18.9k | 2026-12-29 |
+| public.xbz_api_cache | 2 | 360.0 KB | 8.0 KB | 32.0 KB | ~20 | ~226.6k | ~18.9k | 2026-12-29 |
 | public.approval_steps | ~290 | 312.0 KB | 112.0 KB | 160.0 KB | 0 | ~5.4k | ~16.9k | 2026-12-06 |
 | public.audit_logs | ~90 | 272.0 KB | 88.0 KB | 144.0 KB | ~30 | ~190 | ~800 | 2026-11-17 |
 | public.pedidos | ~30 | 248.0 KB | 16.0 KB | 192.0 KB | 0 | ~13.6k | ~13.6k | 2026-12-29 |
 | public.cotacoes | ~60 | 232.0 KB | 40.0 KB | 152.0 KB | ~60 | ~4.5k | ~10.3k | 2026-11-21 |
 | public.pagamentos | 3 | 224.0 KB | 8.0 KB | 176.0 KB | ~50 | ~5.2k | ~10.1k | 2026-11-13 |
-| public.approval_workflows | ~290 | 216.0 KB | 56.0 KB | 128.0 KB | ~50 | ~2k | ~646.5k | 2026-11-13 |
+| public.approval_workflows | ~290 | 216.0 KB | 56.0 KB | 128.0 KB | ~50 | ~2k | ~647.4k | 2026-11-13 |
 | public.security_definer_baseline | ~260 | 216.0 KB | 104.0 KB | 72.0 KB | ~50 | ~1k | ~220 | 2026-12-06 |
 | public.acesso_usuario | 2 | 208.0 KB | 8.0 KB | 192.0 KB | 4 | ~80 | ~40 |  |
-| public.deadlock_snapshots | ~240 | 184.0 KB | 32.0 KB | 112.0 KB | 0 | ~830 | ~880 | 2026-12-25 |
+| public.deadlock_snapshots | ~240 | 184.0 KB | 32.0 KB | 112.0 KB | 0 | ~840 | ~880 | 2026-12-25 |
 | public.fiscal_documents | ~20 | 168.0 KB | 16.0 KB | 112.0 KB | 0 | ~240 | ~20 | 2026-11-12 |
 | public.licitacoes | 7 | 168.0 KB | 16.0 KB | 112.0 KB | 0 | ~200 | ~290 | 2026-11-13 |
 | public.profiles | ~10 | 160.0 KB | 8.0 KB | 112.0 KB | ~30 | ~4.2M | ~78.4k | 2026-11-13 |
+| public.temp_file_snapshots | ~570 | 160.0 KB | 56.0 KB | 72.0 KB | ~20 | ~70 | ~2.6k | 2026-12-06 |
 | public.tenants | 1 | 160.0 KB | 8.0 KB | 112.0 KB | ~20 | ~4.1M | ~88.2k | 2026-12-08 |
-| public.spot_pedidos | ~30 | 152.0 KB | 48.0 KB | 64.0 KB | ~40 | ~130 | ~11.6k | 2026-12-29 |
-| public.temp_file_snapshots | ~570 | 152.0 KB | 48.0 KB | 72.0 KB | ~20 | ~70 | ~2.6k | 2026-12-06 |
-| public.approval_rules | 1 | 144.0 KB | 16.0 KB | 96.0 KB | ~30 | ~635.1k | ~24.7k |  |
+| public.spot_pedidos | ~30 | 152.0 KB | 48.0 KB | 64.0 KB | ~50 | ~130 | ~11.6k | 2026-12-29 |
+| public.approval_rules | 1 | 144.0 KB | 16.0 KB | 96.0 KB | ~30 | ~635.9k | ~24.7k |  |
 | public.pedido_itens | 7 | 144.0 KB | 8.0 KB | 96.0 KB | ~10 | ~860 | ~640 | 2026-11-13 |
 | public.rate_limit_logs | 3 | 144.0 KB | 8.0 KB | 112.0 KB | ~40 | ~3.7k | ~420 | 2026-12-17 |
 | public.devolucoes | 3 | 128.0 KB | 8.0 KB | 112.0 KB | ~10 | ~160 | ~140 |  |
@@ -59,13 +59,13 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.licitacao_propostas | ~10 | 120.0 KB | 16.0 KB | 64.0 KB | ~20 | ~140 | 7 | 2026-11-12 |
 | public.xbz_pedido_status_history | ~260 | 120.0 KB | 40.0 KB | 48.0 KB | 0 | ~70 | 0 |  |
 | public.account_lockouts | 4 | 112.0 KB | 8.0 KB | 64.0 KB | ~50 | ~11.7k | 1 | 2026-11-12 |
-| public.active_sessions | 2 | 112.0 KB | 8.0 KB | 64.0 KB | ~40 | ~2.3k | ~310 | 2026-12-28 |
+| public.active_sessions | 2 | 112.0 KB | 8.0 KB | 64.0 KB | ~50 | ~2.3k | ~310 | 2026-12-28 |
 | public.budget_audit_logs | ~30 | 112.0 KB | 24.0 KB | 48.0 KB | 0 | ~50 | ~160 | 2026-11-13 |
 | public.categorias | 9 | 112.0 KB | 8.0 KB | 64.0 KB | ~10 | ~9k | ~1.7k | 2026-11-12 |
 | public.cost_centers | 7 | 112.0 KB | 8.0 KB | 64.0 KB | ~10 | ~2.1k | ~290 | 2026-11-13 |
 | public.creditos_fornecedor | 0 | 112.0 KB | 8.0 KB | 96.0 KB | ~20 | ~110 | ~100 |  |
 | public.estoque_movimentacoes | ~70 | 112.0 KB | 16.0 KB | 64.0 KB | 0 | ~270 | 7 |  |
-| public.outbox_entregas | 4 | 112.0 KB | 8.0 KB | 64.0 KB | ~30 | ~7.2k | ~27.4k | 2026-12-25 |
+| public.outbox_entregas | 4 | 112.0 KB | 8.0 KB | 64.0 KB | ~30 | ~7.2k | ~27.5k | 2026-12-25 |
 | public.punchout_sessions | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 3 | ~80 | ~50 |  |
 | public.sourcing_events | 0 | 112.0 KB | 8.0 KB | 96.0 KB | 0 | ~120 | ~100 |  |
 | public.approval_history | 0 | 104.0 KB | 8.0 KB | 88.0 KB | ~10 | ~140 | ~190 |  |
@@ -103,7 +103,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.contract_documents | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 7 | ~120 | ~20 |  |
 | public.contract_history | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~20 | ~70 | ~30 |  |
 | public.contract_items | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~30 | ~100 | ~40 |  |
-| public.cron_heartbeats | ~10 | 64.0 KB | 8.0 KB | 16.0 KB | 0 | ~80 | ~92.9k | 2026-12-30 |
+| public.cron_heartbeats | ~10 | 64.0 KB | 8.0 KB | 16.0 KB | ~40 | ~80 | ~93k | 2026-12-30 |
 | public.evento_publicacao_falha | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 1 | ~90 | ~20 |  |
 | public.outbox | 0 | 64.0 KB | 8.0 KB | 48.0 KB | ~10 | ~150 | ~160 |  |
 | public.payment_history | 0 | 64.0 KB | 8.0 KB | 48.0 KB | 5 | ~90 | ~40 |  |
@@ -125,8 +125,8 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.checkpoint_snapshots | 0 | 56.0 KB | 8.0 KB | 32.0 KB | 1 | ~50 | ~310 | 2026-08-30 |
 | public.comprovantes_fornecedor | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~40 | 1 |  |
 | public.fornecedor_categorias | 2 | 56.0 KB | 8.0 KB | 48.0 KB | 2 | ~90 | 2 |  |
-| public.tarefa_robo_execucoes | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~20 | ~12.4k |  |
-| public.tarefa_robos | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~30 | ~12.4k |  |
+| public.tarefa_robo_execucoes | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~20 | ~12.5k |  |
+| public.tarefa_robos | 0 | 56.0 KB | 0 B | 48.0 KB | 0 | ~30 | ~12.5k |  |
 | public.chave_mestra_alvo | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~10 | 3 |  |
 | public.dashboard_layouts | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~30 | ~670 |  |
 | public.notification_preferences | 2 | 48.0 KB | 8.0 KB | 32.0 KB | 2 | ~5.6k | 2 |  |
@@ -134,7 +134,7 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.sourcing_responses | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~60 | 5 |  |
 | public.tarefa_colunas | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~30 | 7 |  |
 | public.user_filter_preferences | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 1 | ~30 | ~490 |  |
-| public.user_tour_preferences | 1 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~560 | 3 |  |
+| public.user_tour_preferences | 1 | 48.0 KB | 8.0 KB | 32.0 KB | 0 | ~570 | 3 |  |
 | public.webauthn_challenges | 0 | 48.0 KB | 8.0 KB | 32.0 KB | 4 | ~80 | ~10 |  |
 | public.workflow_approvals | 0 | 48.0 KB | 0 B | 40.0 KB | 0 | ~2.1k | ~30 |  |
 | public.workflow_sod_rules | 2 | 48.0 KB | 8.0 KB | 32.0 KB | 7 | ~200 | 2 |  |
@@ -150,13 +150,13 @@ Valores aproximados de propósito, para não gerar commits a cada coleta. Fora d
 | public.signature_records | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | 1 |  |
 | public.signature_requests | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~40 | ~20 |  |
 | public.sourcing_response_items | 0 | 40.0 KB | 0 B | 32.0 KB | 0 | ~60 | 0 |  |
-| public.user_roles | 0 | 40.0 KB | 8.0 KB | 32.0 KB | ~40 | ~170 | ~718.8k |  |
+| public.user_roles | 0 | 40.0 KB | 8.0 KB | 32.0 KB | ~40 | ~170 | ~722.7k |  |
 | public.acesso_auditoria | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~10 | 0 |  |
 | public.acesso_delegacao | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~20 | 0 |  |
 | public.allowed_countries | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 9 |  |
 | public.blocked_countries | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | 8 |  |
 | public.chave_mestra_registro | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | 8 | ~10 |  |
-| public.cron_watchdog_seen | ~40 | 32.0 KB | 8.0 KB | 16.0 KB | ~20 | ~3.9k | ~177.9k |  |
+| public.cron_watchdog_seen | ~40 | 32.0 KB | 8.0 KB | 16.0 KB | ~20 | ~3.9k | ~178k |  |
 | public.currencies | 0 | 32.0 KB | 8.0 KB | 16.0 KB | 0 | ~40 | ~5.8k |  |
 | public.dependency_health_history | 0 | 32.0 KB | 0 B | 24.0 KB | 0 | ~40 | ~1.9k |  |
 | public.evento_destinos | 0 | 32.0 KB | 8.0 KB | 16.0 KB | ~20 | ~180 | ~210 |  |
@@ -231,29 +231,82 @@ _nenhum_
 ## Consultas mais custosas (pg_stat_statements, desde o último reset)
 | role | chamadas (~) | total ms (~) | média ms | query |
 |---|---|---|---|---|
-| postgres | ~180 | ~431.5k | 2465.81 | `SELECT public.cron_watchdog()` |
-| postgres | ~520 | ~192.4k | 367.15 | `select public.edge_sync_check_respostas()` |
-| ci_snapshot | ~2.9k | ~91k | 31.53 | `SELECT public._invoke_edge_function('?')` |
-| postgres | ~2.6k | ~84.2k | 32.16 | `select public.tarefas_robos_rodar()` |
-| ci_snapshot | ~40 | ~52.8k | 1256.84 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
-| postgres | ~40 | ~49.2k | 1117.39 | `SELECT public.run_all_health_scans()` |
-| postgres | ~2.6k | ~42.4k | 16.19 | `SELECT net.http_post( url := '?', headers := jsonb_build_object( '?', '?', '?', ( SELECT decrypted_secret FROM` |
-| service_role | ~2.6k | ~34k | 12.98 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_batch_size" integer) LIMIT $4) pgrst_body , LAT` |
-| service_role | ~2.6k | ~28k | 10.71 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_limite" FROM json_to_record(pgrst_payload.json_data) AS _("p_limite" integer) LIMIT $4) pgrst_body , LA` |
-| authenticated | ~20 | ~19.8k | 1164.36 | `WITH pgrst_source AS ( SELECT "public"."fornecedores"."id", "public"."fornecedores"."codigo", "public"."fornecedores"."razao_social", "public"."fornecedores"."nome_fantasia", "public"."fornecedores"."cnpj", "public"."for` |
+| postgres | ~180 | ~439k | 2466.14 | `SELECT public.cron_watchdog()` |
+| postgres | ~530 | ~196.1k | 367.87 | `select public.edge_sync_check_respostas()` |
+| ci_snapshot | ~2.9k | ~92.4k | 31.46 | `SELECT public._invoke_edge_function('?')` |
+| postgres | ~2.7k | ~85.3k | 32.05 | `select public.tarefas_robos_rodar()` |
+| ci_snapshot | ~40 | ~54.3k | 1262.49 | `SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE` |
+| postgres | ~40 | ~50.1k | 1112.65 | `SELECT public.run_all_health_scans()` |
+| postgres | ~2.7k | ~43.1k | 16.17 | `SELECT net.http_post( url := '?', headers := jsonb_build_object( '?', '?', '?', ( SELECT decrypted_secret FROM` |
+| service_role | ~2.7k | ~34.4k | 12.93 | `WITH pgrst_source AS (SELECT "pgrst_call".* FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_batch_size" FROM json_to_record(pgrst_payload.json_data) AS _("p_batch_size" integer) LIMIT $4) pgrst_body , LAT` |
+| service_role | ~2.7k | ~28.4k | 10.67 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_limite" FROM json_to_record(pgrst_payload.json_data) AS _("p_limite" integer) LIMIT $4) pgrst_body , LA` |
+| authenticated | ~20 | ~22.1k | 1164.18 | `WITH pgrst_source AS ( SELECT "public"."fornecedores"."id", "public"."fornecedores"."codigo", "public"."fornecedores"."razao_social", "public"."fornecedores"."nome_fantasia", "public"."fornecedores"."cnpj", "public"."for` |
 | service_role | ~160 | ~18.2k | 112.56 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_organization_id", "p_lote", "p_tecnicas", "p_inativar_ausentes" FROM json_to_record(pgrst_payload.json_` |
-| service_role | ~5.8k | ~17.2k | 2.99 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_job_name", "p_status", "p_error" FROM json_to_record(pgrst_payload.json_data) AS _("p_job_name" text, "` |
-| service_role | ~2.6k | ~14.6k | 5.56 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_token" FROM json_to_record(pgrst_payload.json_data) AS _("p_token" text) LIMIT $4) pgrst_body , LATERAL` |
-| ci_snapshot | ~40 | ~14.5k | 345.85 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
-| ci_snapshot | ~50 | ~14.4k | 294.62 | `SELECT json_build_object( $1, ( SELECT coalesce(json_agg(p ORDER BY p.tablename, p.policyname), $2::json) FROM ( SELECT tablename, policyname, permissive, roles::text[] AS roles, cmd, qual, with_check FROM pg_catalog.pg_` |
+| service_role | ~5.9k | ~17.4k | 2.97 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_job_name", "p_status", "p_error" FROM json_to_record(pgrst_payload.json_data) AS _("p_job_name" text, "` |
+| ci_snapshot | ~50 | ~15.1k | 290.49 | `SELECT json_build_object( $1, ( SELECT coalesce(json_agg(p ORDER BY p.tablename, p.policyname), $2::json) FROM ( SELECT tablename, policyname, permissive, roles::text[] AS roles, cmd, qual, with_check FROM pg_catalog.pg_` |
+| service_role | ~2.7k | ~14.7k | 5.53 | `WITH pgrst_source AS (SELECT pgrst_call.pgrst_scalar FROM (SELECT $1 AS json_data) pgrst_payload, LATERAL (SELECT "p_token" FROM json_to_record(pgrst_payload.json_data) AS _("p_token" text) LIMIT $4) pgrst_body , LATERAL` |
+| ci_snapshot | ~40 | ~14.6k | 339.06 | `SELECT n.nspname AS schema, c.relname AS "table", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS "default", NULLIF(` |
 
 
 ## Conexões
 | usuário | estado | n |
 |---|---|---|
-| authenticator | idle | 4 |
+| authenticator | idle | 8 |
 | ci_snapshot | active | 1 |
-| pgbouncer | idle | 2 |
-| supabase_admin | idle | 3 |
+| pgbouncer | idle | 1 |
+| supabase_admin | active | 1 |
+| supabase_admin | idle | 9 |
 | supabase_admin |  | 1 |
-| supabase_storage_admin | idle | 1 |
+
+
+## Saúde dos serviços
+```json
+[
+  {
+    "healthy": true,
+    "info": {
+      "description": "GoTrue is a user registration and authentication API",
+      "name": "GoTrue",
+      "version": "v2.201.0"
+    },
+    "name": "auth",
+    "status": "ACTIVE_HEALTHY"
+  },
+  {
+    "healthy": true,
+    "name": "db",
+    "status": "ACTIVE_HEALTHY"
+  },
+  {
+    "healthy": true,
+    "name": "pooler",
+    "status": "ACTIVE_HEALTHY"
+  },
+  {
+    "healthy": true,
+    "info": {
+      "connected_cluster": 0,
+      "db_connected": true,
+      "healthy": true,
+      "node": "realtime@2600:1f1c:c90:ad00:e4f:182d:ac37:33df",
+      "region": "us-west-1",
+      "replication_connected": true
+    },
+    "name": "realtime",
+    "status": "ACTIVE_HEALTHY"
+  },
+  {
+    "healthy": true,
+    "info": {
+      "db_schema": "public,graphql_public"
+    },
+    "name": "rest",
+    "status": "ACTIVE_HEALTHY"
+  },
+  {
+    "healthy": true,
+    "name": "storage",
+    "status": "ACTIVE_HEALTHY"
+  }
+]
+```

@@ -34,7 +34,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | punchout-encrypt | punchout-encrypt | ACTIVE | 70 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-encrypt/index.ts |
 | punchout-receive | punchout-receive | ACTIVE | 167 | não | file:///app/supabase/functions/punchout-receive/index.ts |
 | punchout-setup | punchout-setup | ACTIVE | 71 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-setup/index.ts |
-| receive-os-sync | receive-os-sync | ACTIVE | 153 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts |
+| receive-os-sync | receive-os-sync | ACTIVE | 154 | não | file:///app/supabase/functions/receive-os-sync/index.ts |
 | run-audit | run-audit | ACTIVE | 93 | sim | file:///app/supabase/functions/run-audit/index.ts |
 | scim-v2 | scim-v2 | ACTIVE | 175 | não | file:///app/supabase/functions/scim-v2/index.ts |
 | security-event | security-event | ACTIVE | 38 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/security-event/index.ts |
