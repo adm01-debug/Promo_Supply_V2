@@ -2939,6 +2939,11 @@
       "sha256": "b4c13c1663658681c6308b6a123db6b49875a159613e14c4c4d943c759276507"
     },
     {
+      "arquivo": "20270111100000_cron_repara_comando_estatico.sql",
+      "aplicada_em": null,
+      "sha256": "463a0a3373f6db72e7d16817343b34789124cbe98aa9c67eb96382421e03d893"
+    },
+    {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "aplicada_em": null,
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
@@ -2946,6 +2951,16 @@
     {
       "arquivo": "20270111172000_uma_compra_por_item.sql",
       "sha256": "3ee06712cf35ed8e74c2a089c13ba8aad1f8cbb9728aea56a2b8421edecf2266"
+    },
+    {
+      "arquivo": "20270111180000_compra_encerrada_e_quantidade.sql",
+      "aplicada_em": null,
+      "sha256": "22f5e399e8cf0b86b73670261e97e1b7b23732529e9793eff762f34ad929311e"
+    },
+    {
+      "arquivo": "20270111190000_ocorrencia_resolvida.sql",
+      "aplicada_em": null,
+      "sha256": "85286fc0fb58897d0da66c3630b6dcd2819f93fc40a444d14aedb697d94a767e"
     }
   ]
 }

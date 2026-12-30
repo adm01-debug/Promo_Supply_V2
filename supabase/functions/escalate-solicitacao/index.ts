@@ -26,6 +26,7 @@ import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
 import { insertNotification } from "../_shared/notifications.ts";
 import { enviarParaGrupo } from "../_shared/zappMensagens.ts";
 import { buildResponseHeaders } from "../_shared/http.ts";
+import { ehSessaoInterna, recusarSessaoExterna } from "../_shared/sessao_interna.ts";
 import {
   acaoAprovacao,
   buildMensagem,
@@ -73,6 +74,7 @@ Deno.serve(async (req) => {
 
   const { data: userData, error: userErr } = await userClient.auth.getUser(token);
   if (userErr || !userData?.user) return json({ error: "Unauthorized" }, cors, 401);
+  if (!ehSessaoInterna(userData.user)) return recusarSessaoExterna(cors);
   const actorId = userData.user.id;
 
   const rl = await checkRateLimit({

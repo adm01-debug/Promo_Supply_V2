@@ -51,12 +51,11 @@ export type SaldoDoCentroCusto = {
 };
 
 /**
- * `cost_centers.committed_amount/used_amount` sao colunas mortas: o unico
- * gatilho que as alimenta dispara em `budget_transactions`, tabela que nunca
- * recebeu uma linha. Lidas direto, mostravam 100% do teto como disponivel.
- * A fonte certa e `check_budget_availability`, a MESMA funcao que trava a
- * solicitacao (linha anual de `department_budgets`, teto mensal quando existe,
- * fallback para o cadastro quando nao ha orcamento do periodo).
+ * `cost_centers.committed_amount/used_amount` acumulam o razao de todos os
+ * anos e nao conhecem o orcamento do periodo: nao servem de saldo. A fonte
+ * certa e `check_budget_availability`, a MESMA funcao que trava a solicitacao
+ * (linha anual de `department_budgets`, teto mensal quando existe, fallback
+ * para o cadastro quando nao ha orcamento do periodo).
  */
 export const saldoExibidoDoCentroCusto = (
   saldo: SaldoDoCentroCusto | undefined,

@@ -5,23 +5,43 @@ import { AlertTriangle, CheckCircle2, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/features/auth";
-import { usePedidoOcorrencias, type OcorrenciaFornecedor } from "@/hooks/usePedidoOcorrencias";
+import {
+  DESFECHOS, usePedidoOcorrencias, type DesfechoDaOcorrencia, type OcorrenciaFornecedor, type ResolucaoDaOcorrencia,
+} from "@/hooks/usePedidoOcorrencias";
+import { useSituacaoDaCompra } from "@/hooks/useSituacaoDaCompra";
 import { camposDaOcorrencia, referenciasDaOcorrencia } from "./detalhesDaOcorrencia";
 
 function LinhaOcorrencia({
   ocorrencia,
   podeEncerrar,
+  podeDescontar,
+  perguntaReprovadas,
   encerrando,
   onEncerrar,
+  onTirarDesconto,
 }: {
   ocorrencia: OcorrenciaFornecedor;
   podeEncerrar: boolean;
+  /** Desconto é de Compras; o Financeiro encerra sem desconto. */
+  podeDescontar: boolean;
+  /** Há peça não aprovada na ordem: ao devolver, alguém diz se são essas. */
+  perguntaReprovadas: boolean;
   encerrando: boolean;
-  onEncerrar: (id: string, resolucao: string) => void;
+  onEncerrar: (id: string, resolucao: ResolucaoDaOcorrencia) => void;
+  onTirarDesconto: (id: string, motivo: string) => void;
 }) {
   const [resolucao, setResolucao] = useState("");
+  const [desfecho, setDesfecho] = useState<DesfechoDaOcorrencia | null>(null);
+  const [valor, setValor] = useState("");
+  const [jaReprovadas, setJaReprovadas] = useState<boolean | null>(null);
+  const rotuloDo = (d: string) => DESFECHOS.find((x) => x.valor === d)?.rotulo ?? d;
+  const pedeValor = DESFECHOS.some((d) => d.valor === desfecho && "desconta" in d);
+  const devolucao = desfecho === "devolucao" && perguntaReprovadas;
+  const pronto = desfecho !== null && (!pedeValor || Number(valor) > 0) && (!devolucao || jaReprovadas !== null);
+  const reais = (n: number) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   const aberta = ocorrencia.resolvida_em === null;
   const referencias = referenciasDaOcorrencia(ocorrencia);
   const campos = camposDaOcorrencia(ocorrencia.detalhes);
@@ -39,6 +59,9 @@ function LinhaOcorrencia({
           {!aberta && ocorrencia.resolvida_em && (
             <p className="text-xs text-muted-foreground">
               Encerrada em {format(parseISO(ocorrencia.resolvida_em), "dd/MM/yyyy HH:mm")}
+              {ocorrencia.desfecho && ` · ${rotuloDo(ocorrencia.desfecho)}`}
+              {ocorrencia.valor_abatimento != null &&
+                ` · desconto de ${reais(ocorrencia.valor_abatimento)}`}
               {ocorrencia.resolucao && ` · ${ocorrencia.resolucao}`}
             </p>
           )}
@@ -75,22 +98,83 @@ function LinhaOcorrencia({
 
       {aberta && podeEncerrar && (
         <div className="space-y-2">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Como foi resolvido">
+            {DESFECHOS.filter((d) => podeDescontar || !("desconta" in d)).map((d) => (
+              <Button
+                key={d.valor}
+                type="button"
+                size="sm"
+                variant={desfecho === d.valor ? "default" : "outline"}
+                aria-pressed={desfecho === d.valor}
+                onClick={() => setDesfecho(d.valor)}
+              >
+                {d.rotulo}
+              </Button>
+            ))}
+          </div>
+          {ocorrencia.valor_abatimento != null && (
+            <p className="text-xs text-amber-300">
+              Desconto atual: {reais(ocorrencia.valor_abatimento)}. Se você digitar outro valor, ele substitui este.
+            </p>
+          )}
+          {devolucao && (
+            <div className="space-y-1">
+              <p className="text-xs text-zinc-300">Essas peças já tinham sido reprovadas na triagem?</p>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="As peças já tinham sido reprovadas">
+                {[true, false].map((r) => (
+                  <Button key={String(r)} type="button" size="sm" variant={jaReprovadas === r ? "default" : "outline"}
+                    aria-pressed={jaReprovadas === r} onClick={() => setJaReprovadas(r)}>
+                    {r ? "Sim, estavam reprovadas" : "Não, o defeito apareceu depois"}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
+          {pedeValor && (
+            <Input
+              type="number"
+              min="0.01"
+              step="0.01"
+              value={valor}
+              onChange={(e) => setValor(e.target.value)}
+              aria-label="Valor do desconto em reais"
+              placeholder="Valor do desconto em reais"
+              className="max-w-xs"
+            />
+          )}
           <Textarea
             value={resolucao}
             onChange={(e) => setResolucao(e.target.value)}
-            placeholder="Como foi resolvido com o fornecedor (ex.: reposição enviada, desconto na parcela)"
+            placeholder="Observação, se precisar (ex.: chega na sexta-feira)"
             className="min-h-[60px] text-sm"
             data-testid="ocorrencia-resolucao"
           />
           <Button
             size="sm"
             className="gap-2"
-            disabled={encerrando}
-            onClick={() => onEncerrar(ocorrencia.id, resolucao)}
+            disabled={encerrando || !pronto}
+            onClick={() =>
+              desfecho && onEncerrar(ocorrencia.id, {
+                desfecho, resolucao, valorAbatimento: pedeValor ? Number(valor) : undefined, jaReprovadas: devolucao ? jaReprovadas ?? undefined : undefined,
+              })}
             data-testid="ocorrencia-encerrar"
           >
             {encerrando ? <Loader2 className="h-4 w-4 animate-spin" /> : <CheckCircle2 className="h-4 w-4" />}
             Encerrar ocorrência
+          </Button>
+        </div>
+      )}
+      {!aberta && podeDescontar && ocorrencia.valor_abatimento != null && ocorrencia.desfecho !== "devolucao" && (
+        <div className="space-y-2">
+          <Textarea
+            value={resolucao}
+            onChange={(e) => setResolucao(e.target.value)}
+            aria-label="Motivo para tirar o desconto"
+            placeholder={`Para tirar o desconto atual de ${reais(ocorrencia.valor_abatimento)}, escreva o motivo`}
+            className="min-h-[60px] text-sm"
+          />
+          <Button size="sm" variant="outline" disabled={encerrando || resolucao.trim().length < 5} onClick={() => onTirarDesconto(ocorrencia.id, resolucao)}>
+            Tirar o desconto
           </Button>
         </div>
       )}
@@ -106,7 +190,8 @@ function LinhaOcorrencia({
  */
 export function OcorrenciasFornecedorPedido({ pedidoId }: { pedidoId: string }) {
   const { hasRole } = useAuth();
-  const { data, isLoading, isError, encerrar, encerrando } = usePedidoOcorrencias(pedidoId);
+  const { data, isLoading, isError, encerrar, encerrando, tirarDesconto } = usePedidoOcorrencias(pedidoId);
+  const situacao = useSituacaoDaCompra(pedidoId);
   const podeEncerrar = hasRole(["buyer", "coordinator", "finance", "admin"]);
   const lista = data ?? [];
   const abertas = lista.filter((o) => o.resolvida_em === null).length;
@@ -133,8 +218,11 @@ export function OcorrenciasFornecedorPedido({ pedidoId }: { pedidoId: string }) 
             key={o.id}
             ocorrencia={o}
             podeEncerrar={podeEncerrar}
+            podeDescontar={hasRole(["buyer", "coordinator", "admin"])}
+            perguntaReprovadas={situacao.data?.ha_pecas_nao_aprovadas ?? false}
             encerrando={encerrando === o.id}
             onEncerrar={encerrar}
+            onTirarDesconto={tirarDesconto}
           />
         ))}
       </ul>
