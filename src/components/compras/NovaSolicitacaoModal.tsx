@@ -1,7 +1,6 @@
 import { useState, useCallback, useEffect, useMemo, useRef } from "react";
 import { logger } from '@/lib/logger';
 import { mensagemDeErroDaEdge } from '@/lib/invokeEdge';
-import { motivoOrcamento } from '@/lib/motivoOrcamento';
 import { SolicitacaoReviewStep } from "./solicitacao/SolicitacaoReviewStep";
 import { useUnsavedChangesWarning } from "@/hooks/useUnsavedChangesWarning";
 import { 
@@ -136,8 +135,17 @@ export const motivoParaNaoEnviarSolicitacao = (
  * recorte o comprador lia "tente novamente" para um estouro de teto -- e
  * tentava de novo, com o mesmo valor, para sempre.
  */
-export const mensagemDeFalhaAoGravarValor = (erro: unknown): string =>
-  motivoOrcamento(erro) ?? 'Nao foi possivel gravar o valor. Tente novamente.';
+export const mensagemDeFalhaAoGravarValor = (erro: unknown): string => {
+  // O `throw error` do supabase-js joga um PostgrestError, que NAO e Error:
+  // `String(obj)` daria "[object Object]" e a mensagem do banco se perderia.
+  const texto =
+    typeof erro === 'object' && erro !== null && 'message' in erro
+      ? String((erro as { message?: unknown }).message ?? '')
+      : String(erro ?? '');
+  const motivoOrcamento = /orcamento_insuficiente:\s*(.+)/i.exec(texto);
+  if (motivoOrcamento) return motivoOrcamento[1].trim();
+  return 'Nao foi possivel gravar o valor. Tente novamente.';
+};
 
 export function NovaSolicitacaoModal({ onSuccess, solicitacaoParaCorrigir }: { onSuccess?: () => void; solicitacaoParaCorrigir?: { id: string; valorEstimado: number | null } | null }) {
   const { user, organizationId, tenantId, availableEmpresas, selectedEmpresaId } = useAuth();

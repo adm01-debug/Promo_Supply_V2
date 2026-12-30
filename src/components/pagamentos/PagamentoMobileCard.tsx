@@ -1,4 +1,3 @@
-import { differenceInDays } from "date-fns/differenceInDays";
 import { motion } from "framer-motion";
 import { 
   CreditCard, 
@@ -20,7 +19,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SwipeableListItem } from "@/components/mobile/SwipeableListItem";
-import { cn, formatCurrency } from "@/lib/utils";
+import { cn, diasAteData, formatCurrency } from "@/lib/utils";
 import type { Pagamento } from "@/hooks/usePagamentos";
 import { formatDateBR } from "@/lib/dateUtils";
 
@@ -43,7 +42,7 @@ const getVencimentoStatus = (vencimento: string, status: string) => {
     };
   }
   
-  const dias = differenceInDays(new Date(vencimento), new Date());
+  const dias = diasAteData(vencimento);
   
   if (dias < 0) return { 
     label: "Vencido", 
