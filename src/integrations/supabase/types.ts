@@ -5185,7 +5185,6 @@ export type Database = {
       pedidos: {
         Row: {
           aprovador_id: string | null
-          arquivado_em: string | null
           codigo_rastreamento: string | null
           coleta_autorizada_em: string | null
           coleta_autorizada_por: string | null
@@ -5223,7 +5222,6 @@ export type Database = {
         ComputedFields: never
         Insert: {
           aprovador_id?: string | null
-          arquivado_em?: string | null
           codigo_rastreamento?: string | null
           coleta_autorizada_em?: string | null
           coleta_autorizada_por?: string | null
@@ -5260,7 +5258,6 @@ export type Database = {
         }
         Update: {
           aprovador_id?: string | null
-          arquivado_em?: string | null
           codigo_rastreamento?: string | null
           coleta_autorizada_em?: string | null
           coleta_autorizada_por?: string | null
@@ -6939,7 +6936,6 @@ export type Database = {
         Row: {
           anexos: Json | null
           aprovador_id: string | null
-          arquivado_em: string | null
           categoria_id: string | null
           centro_custo: string | null
           champions_item_id: string | null
@@ -6988,7 +6984,6 @@ export type Database = {
         Insert: {
           anexos?: Json | null
           aprovador_id?: string | null
-          arquivado_em?: string | null
           categoria_id?: string | null
           centro_custo?: string | null
           champions_item_id?: string | null
@@ -7036,7 +7031,6 @@ export type Database = {
         Update: {
           anexos?: Json | null
           aprovador_id?: string | null
-          arquivado_em?: string | null
           categoria_id?: string | null
           centro_custo?: string | null
           champions_item_id?: string | null
@@ -11890,6 +11884,11 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      saldo_do_fabricado_atualizar: {
+        Args: { p_aprovar: boolean; p_pedido_id: string }
+        Returns: number
+      }
+      saldo_retido_por: { Args: { p_pedido_id: string }; Returns: string }
       scan_autovacuum_starvation: {
         Args: {
           crit_dead_pct?: number
@@ -12535,6 +12534,15 @@ export type Database = {
       tarefas_varrer_atrasos: { Args: { p_agora?: string }; Returns: number }
       tarefas_varrer_prazos: { Args: { p_agora?: string }; Returns: number }
       tenant_in_my_group: { Args: { _tenant_id: string }; Returns: boolean }
+      triagem_somada: {
+        Args: { p_pedido_id: string }
+        Returns: {
+          aprovada: number
+          avisos: number
+          repetida: boolean
+          teve_reprovada: boolean
+        }[]
+      }
       upsert_cron_heartbeat: {
         Args: { p_error?: string; p_job_name: string; p_status: string }
         Returns: undefined
