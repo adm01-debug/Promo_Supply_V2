@@ -461,6 +461,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/lib/dateUtils.ts",
    "src/lib/utils.ts"
   ],
   "src/components/compras/EnviarDocumentoQualificacao.tsx": [
@@ -922,6 +923,7 @@
    "src/components/ui/textarea.tsx",
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/tenant.ts"
   ],
@@ -1120,6 +1122,7 @@
   ],
   "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/deliveryType.ts"
   ],
   "src/components/compras/enhanced-kpi/EnhancedKpiHelpers.tsx": [
@@ -4472,6 +4475,7 @@
    "src/hooks/useAccountFilters.ts",
    "src/hooks/useClearFiltersFlow.tsx",
    "src/hooks/useRealtimeSubscription.ts",
+   "src/lib/dateUtils.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/paginacao.ts",
    "src/lib/solicitacoesHelpers.ts",

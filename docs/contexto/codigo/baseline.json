@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "20a2f60ecdc510bc9621b5c5647fd7e44e0dc60e",
+  "commit": "3ae2680508de2e0f372fc98ec47f76230fd2804c",
   "branch": "main",
-  "data_commit": "2026-12-29T21:28:07-03:00",
+  "data_commit": "2026-12-29T22:03:12-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3ae2680",
+    "data": "2026-12-29",
+    "assunto": "fix(datas): prazo conta por dia do calendário em pagamentos, contratos, pedidos e entregas (#1553)"
+   },
    {
     "sha": "20a2f60",
     "data": "2026-12-29",
@@ -126,18 +131,13 @@
     "sha": "324d746",
     "data": "2026-12-27",
     "assunto": "fix(db): evento do Finance e do Estoki entra na caixa já carimbado (#1521)"
-   },
-   {
-    "sha": "4d37b7b",
-    "data": "2026-12-27",
-    "assunto": "ci: provas de banco rodam mesmo quando um passo anterior reprova (#1525)"
    }
   ],
-  "arquivos_mudados_7d": 551,
+  "arquivos_mudados_7d": 560,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 291
+    "mudancas": 300
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -188,12 +188,12 @@
     "mudancas": 38
    },
    {
-    "pasta": "supabase/functions/receive-os-sync",
+    "pasta": "supabase/migrations/ledger.json",
     "mudancas": 38
    },
    {
-    "pasta": "supabase/migrations/ledger.json",
-    "mudancas": 38
+    "pasta": "src/components/security",
+    "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -238,19 +238,19 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "src/components/compras/SolicitacaoCard.tsx",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "supabase/functions/eventos-inbox/index.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
     "mudancas": 9
    },
    {
@@ -266,15 +266,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/compras/SolicitacaoCard.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
+    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
     "mudancas": 8
    },
    {
@@ -287,6 +283,10 @@
    },
    {
     "arquivo": "src/tests/spot/spotApi.test.ts",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2710,
-  "arquivos_codigo": 1623,
-  "linhas_codigo": 300033,
+  "arquivos_total": 2711,
+  "arquivos_codigo": 1624,
+  "linhas_codigo": 300127,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 188,
   "migrations": 589,
   "cron_jobs": 98,
-  "testes": 782,
+  "testes": 783,
   "workflows": 21,
   "scripts": 62,
   "docs_md": 162
@@ -443,8 +443,8 @@
    "linhas": 90
   },
   "src/components": {
-   "arquivos": 408,
-   "linhas": 69847
+   "arquivos": 409,
+   "linhas": 69914
   },
   "src/features": {
    "arquivos": 135,
@@ -472,7 +472,7 @@
   },
   "src/pages": {
    "arquivos": 374,
-   "linhas": 72926
+   "linhas": 72953
   },
   "src/routes": {
    "arquivos": 2,

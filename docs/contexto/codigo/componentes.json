@@ -645,7 +645,7 @@
     "ContractDetailsModal"
    ],
    "export_default": null,
-   "linhas": 651,
+   "linhas": 650,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -943,7 +943,7 @@
     "EnhancedPedidoTimeline"
    ],
    "export_default": null,
-   "linhas": 536,
+   "linhas": 532,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -1819,7 +1819,7 @@
     "SupplierBonificationsPanel"
    ],
    "export_default": null,
-   "linhas": 326,
+   "linhas": 325,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -2473,7 +2473,7 @@
     "PagamentoMobileCard"
    ],
    "export_default": null,
-   "linhas": 297,
+   "linhas": 296,
    "dominio": "components/pagamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -5437,7 +5437,7 @@
     "Contratos"
    ],
    "export_default": "Contratos",
-   "linhas": 319,
+   "linhas": 318,
    "dominio": "pages/contratos",
    "hooks_locais": [],
    "tabelas": [
@@ -5989,7 +5989,7 @@
     "Pagamentos"
    ],
    "export_default": "Pagamentos",
-   "linhas": 345,
+   "linhas": 344,
    "dominio": "pages/pagamentos",
    "hooks_locais": [
     "useAuth",
@@ -6104,7 +6104,7 @@
     "PortalFornecedor"
    ],
    "export_default": "PortalFornecedor",
-   "linhas": 454,
+   "linhas": 453,
    "dominio": "pages/portal-fornecedor",
    "hooks_locais": [
     "useAuth",
@@ -6279,7 +6279,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 769,
+   "linhas": 771,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",

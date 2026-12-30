@@ -52,7 +52,7 @@
    "usado_por_arquivos": [
     "src/components/compras/DeliveryCalendar.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/components/compras/price-history/priceHistoryHelpers.ts",
@@ -2057,7 +2057,7 @@
     "src/components/pagamentos/ThreeWayMatchPanel.tsx",
     "src/pages/pagamentos/Pagamentos.tsx"
    ],
-   "coberto_por_testes": 8
+   "coberto_por_testes": 9
   },
   {
    "arquivo": "src/hooks/usePasswordResetRequests.ts",

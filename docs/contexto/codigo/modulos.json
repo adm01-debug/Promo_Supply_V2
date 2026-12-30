@@ -482,7 +482,7 @@
    "modulo": "components/compras",
    "arquivos": 123,
    "testes": 92,
-   "linhas": 32143,
+   "linhas": 32137,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -1451,8 +1451,8 @@
   {
    "modulo": "components/pagamentos",
    "arquivos": 10,
-   "testes": 10,
-   "linhas": 1898,
+   "testes": 11,
+   "linhas": 1897,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5201,7 +5201,7 @@
    "modulo": "pages/contratos",
    "arquivos": 1,
    "testes": 1,
-   "linhas": 319,
+   "linhas": 318,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6520,7 +6520,7 @@
    "modulo": "pages/pagamentos",
    "arquivos": 3,
    "testes": 6,
-   "linhas": 803,
+   "linhas": 802,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6810,7 +6810,7 @@
    "modulo": "pages/portal-fornecedor",
    "arquivos": 2,
    "testes": 2,
-   "linhas": 580,
+   "linhas": 579,
    "itens_menu": [
     "Portal do Fornecedor"
    ],
@@ -6881,7 +6881,6 @@
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
-    "date-fns",
     "lucide-react"
    ]
   },
@@ -7404,7 +7403,7 @@
    "modulo": "pages/solicitacoes",
    "arquivos": 2,
    "testes": 7,
-   "linhas": 870,
+   "linhas": 872,
    "itens_menu": [
     "Solicitações"
    ],

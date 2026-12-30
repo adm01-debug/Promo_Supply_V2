@@ -508,7 +508,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 37,
+   "usado_por": 41,
    "usado_por_modulos": [
     "components/auditoria",
     "components/compras",
@@ -523,7 +523,8 @@
     "pages/pagamentos",
     "pages/pedidos",
     "pages/portal-fornecedor",
-    "pages/qualificacao"
+    "pages/qualificacao",
+    "pages/solicitacoes"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -2161,7 +2162,7 @@
     "schemas",
     "stores"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

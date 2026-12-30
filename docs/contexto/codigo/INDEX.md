@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `20a2f60ecdc510bc9621b5c5647fd7e44e0dc60e` (2026-12-29T21:28:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3ae2680508de2e0f372fc98ec47f76230fd2804c` (2026-12-29T22:03:12-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1531), SQL (815), Markdown (162), JavaScript (89), Shell (29), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1532), SQL (815), Markdown (162), JavaScript (89), Shell (29), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2710 |
-| arquivos_codigo | 1623 |
-| linhas_codigo | 300033 |
+| arquivos_total | 2711 |
+| arquivos_codigo | 1624 |
+| linhas_codigo | 300127 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 188 |
 | migrations | 589 |
 | cron_jobs | 98 |
-| testes | 782 |
+| testes | 783 |
 | workflows | 21 |
 | scripts | 62 |
 | docs_md | 162 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (230), src/pages (116), src/features (33)
 - hooks: src/hooks (83), src/features (17), src/components (9)
 - servicos_logica: src/lib (58), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (555), co-localizado (*.test) (88), outro (83)
+- testes: co-localizado (__tests__) (556), co-localizado (*.test) (88), outro (83)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -380,10 +380,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - package-lock.json (10)
 - package.json (10)
+- src/pages/solicitacoes/Solicitacoes.tsx (10)
+- src/components/compras/SolicitacaoCard.tsx (9)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
-- src/pages/solicitacoes/Solicitacoes.tsx (9)
 - supabase/functions/eventos-inbox/index.ts (9)
-- supabase/functions/receive-os-sync/mapping.test.ts (9)
 - supabase/functions/spot-api/index.ts (9)
 
 ## Workflows
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-29 `3ae2680` fix(datas): prazo conta por dia do calendário em pagamentos, contratos, pedidos e entregas (#1553)
 - 2026-12-29 `20a2f60` feat(tarefas): O.S. fechada no fim do expediente vence na manhã seguinte (#1528)
 - 2026-12-29 `d1a4b7b` fix(compras): uma compra por item do pedido, venha do vendedor ou do Design (#1559)
 - 2026-12-29 `bd00229` chore(deps): une os 3 bumps do Dependabot numa entrega (#1557)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-28 `73e9dad` fix(provas): e076 destrava o caso adiado da R-17 sem tocar migration (#1543)
 - 2026-12-28 `237d8d5` test(solicitacoes): resgata o teste do filtro avancado que ficou fora da #1491 (E052) (#1541)
 - 2026-12-28 `da3c084` fix(triagem): a migration do saldo passa a aplicar sem superusuário (#1540)
-- 2026-12-27 `d29c5e7` fix(xbz): compra pela tela fica pausada até corrigir o código da cor (#1529)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

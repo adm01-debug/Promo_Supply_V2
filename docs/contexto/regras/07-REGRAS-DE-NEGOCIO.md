@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `20a2f60ecd` · branch `main` · 2026-12-30 00:52 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3ae2680508` · branch `main` · 2026-12-30 01:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2027,7 +2027,7 @@ _nenhum item encontrado_
   ```
 - **calcularPrazo(prazo: string)** — `src/components/compras/EnhancedPedidoTimeline.tsx`
   ```
-  const prazoDate = parseISO(prazo); const hoje = new Date(); const diasRestantes = differenceInDays(prazoDate, hoje); const horasRestantes = differenceInHours(prazoDate, hoje); const atrasado = isPast(prazoDate); if (atrasado) { return { label: `${Math.abs(diasRestantes)} dia(s) atrasado`, color: "text-destructive", bgColor: "bg-destructive/10", icon: AlertTriangle, }; } if (diasRestantes === 0) { return { label: `Vence hoje (${horasRestantes}h)`, color: "text-warning", bgColor: "bg-warning/10", …
+  /* Prazo é um dia, sem hora: só atrasa quando o dia termina. */ const diasRestantes = diasAteData(prazo); const atrasado = isPastDay(prazo); if (atrasado) { return { label: `${Math.abs(diasRestantes)} dia(s) atrasado`, color: "text-destructive", bgColor: "bg-destructive/10", icon: AlertTriangle, }; } if (diasRestantes === 0) { return { label: "Vence hoje", color: "text-warning", bgColor: "bg-warning/10", icon: Timer, }; } if (diasRestantes <= 3) { return { label: `${diasRestantes} dia(s) restant …
   ```
 - **applyFilter(filter: DashboardFilter)** — `src/components/compras/ExecutiveDashboard.tsx`
   ```
@@ -3863,7 +3863,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 | `finance` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 
-## K. Testes como especificação (7078 testes em 645 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7085 testes em 646 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4167,7 +4167,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx` | 7 | EnhancedBulkActionsBar - nome acess\u00edvel das a\u00e7\u00f5es · nomeia o gatilho s\u00f3-\u00edcone do menu de a\u00e7\u00f5es da sele\u00e7\u00e3o · nomeia o gatilho s\u00f3-\u00edcone que expande e recolhe a pr\u00e9via · n\u00e3o deixa nenhum bot\u00e3o da barra sem nome acess\u00edvel … |
 | `src/components/compras/__tests__/fornecedorModalCategorias.test.tsx` | 7 | FornecedorModal — categorias atendidas · falha ao salvar expõe mensagem viva e mantém o modal aberto · o campo obrigatório vazio é marcado como inválido e a marcação sai ao digitar · sem a prop  … |
 | `src/components/compras/__tests__/produtoPersonalizacoes.test.tsx` | 7 | técnicas de gravação do produto (espelho do PIM) · lê produto_personalizacoes com recomendada primeiro · mostra preço, limites, posições e a origem do dado · sem técnica sincronizada mostra o estado vazio, nunca preço inventado … |
-| … +345 linhas — lista completa em `context.json` | | |
+| … +346 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4236,6 +4236,7 @@ _nenhum item encontrado_
 | Solicitacoes que entraram na fila de aprovacao sem regra (regra criada depois, | `src/components/compras/DynamicApprovalMatrix.tsx` |
 | ou regra gravada por SQL sem `user_id`) ficam sem etapa e ninguem aprova. | `src/components/compras/DynamicApprovalMatrix.tsx` |
 | checagem a regra nascia com aprovador em branco e o insert em | `src/components/compras/DynamicApprovalMatrix.tsx` |
+| Prazo é um dia, sem hora: só atrasa quando o dia termina. | `src/components/compras/EnhancedPedidoTimeline.tsx` |
 | O `required` do HTML bloqueia o submit antes do estado; aqui ele marca o | `src/components/compras/FornecedorModal.tsx` |
 | * Status (de UI) cujas colunas apenas exibem cards: arrastar para elas não grava nada. | `src/components/compras/KanbanBoard.tsx` |
 | * A solicitacao ja foi gravada e isso continua verdade: o aviso fala apenas dos | `src/components/compras/NovaSolicitacaoModal.tsx` |
@@ -4514,5 +4515,4 @@ _nenhum item encontrado_
 | regra existe no banco e nao tem a quem atribuir. | `src/pages/admin/usuariosAdmin.ts` |
 | * Traduz "usuario deve ficar com o papel X" em operacoes minimas sobre as linhas | `src/pages/admin/usuariosAdmin.ts` |
 | * As leituras trazem apenas as N linhas mais recentes (ver LIMITE_HISTORICO_APROVACOES | `src/pages/aprovacoes/aprovacoesData.ts` |
-| comparacao nao deve ser feita. | `src/pages/aprovacoes/aprovacoesData.ts` |
-| … +372 linhas — lista completa em `context.json` | |
+| … +374 linhas — lista completa em `context.json` | |
