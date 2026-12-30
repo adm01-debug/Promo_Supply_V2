@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3ae2680508` · branch `main` · 2026-12-30 01:11 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `481458e9d2` · branch `main` · 2026-12-30 10:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -24,6 +24,7 @@
 | `approval_steps` | _(sem COMMENT ON TABLE — significado não documentado)_ | 15 colunas | migration |
 | `approval_workflows` | _(sem COMMENT ON TABLE — significado não documentado)_ | 17 colunas | migration |
 | `auction_bids` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
+| `audit_log` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `audit_logs_202605` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
 | `audit_logs_202606` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
@@ -139,7 +140,7 @@
 | `sessoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `signature_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `signature_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `solicitacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 45 colunas | migration |
+| `solicitacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 46 colunas | migration |
 | `sourcing_awards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `sourcing_event_criteria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sourcing_event_lots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -162,6 +163,7 @@
 | `sso_configurations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `stale_alert_tolerancia` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | types.ts |
 | `storage.objects` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `supabase_migrations.schema_migrations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `supplier_bonifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `supplier_documents` | Documentos de qualificacao enviados pelo fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. | 17 colunas | migration |
 | `supplier_qualification_scores` | Nota consolidada de qualificacao do fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. | 19 colunas | migration |
@@ -305,9 +307,7 @@
 | `PAPEIS_ATRIBUIVEIS` (TS) | 'admin', 'diretor', 'coordinator', 'assistente', 'buyer', 'finance', 'viewer' |  | `src/pages/admin/usuariosAdmin.ts` |
 | `SeveridadeEvento` (TS) | falha \| pendente \| ok |  | `src/pages/admin/webhookEvents.ts` |
 | `FiltroEvento` (TS) | todos \| falha \| pendente |  | `src/pages/admin/webhookEvents.ts` |
-| `SeverityFilter` (TS) | all \| slow \| very_slow \| error |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
-| `TimeFilter` (TS) | 1h \| 6h \| 24h \| 7d \| custom |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
-| … +58 linhas — lista completa em `context.json` | | | |
+| … +60 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -368,6 +368,7 @@
 | status | valor `contested` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/contract/contractPenaltyActions.ts` |
 | status | valor `scheduled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts`<br>`escreve:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
 | status | valor `cancelado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/pagamentos/PagamentoFinancialDashboard.tsx`<br>`compara:src/components/pedidos/PedidoMobileCard.tsx`<br>`compara:src/components/pedidos/SolicitarPagamentoDialog.tsx`<br>`compara:src/lib/pedidoPagamento.ts` |
+| status | valor `skipped` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/settings/TourSettingsPanel.tsx`<br>`compara:src/features/solicitacoes/fluxoAprovacao.ts`<br>`compara:src/hooks/useApprovalWorkflow.ts`<br>`compara:src/pages/admin/DependencyHealth.tsx` |
 | status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx`<br>`escreve:src/components/ui/indicators/MiscIndicators.tsx` |
 | status | valor `connecting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx` |
 | status | valor `read` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/layout/components/chat/MessageBubble.tsx`<br>`escreve:src/features/layout/components/SupplierChat.tsx` |
@@ -509,7 +510,9 @@
 - `contracts.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `pedidos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `pagamentos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `approval_workflows.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `approval_steps.etapa` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `approval_steps.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `spot_pedidos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `fiscal_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `fiscal_documents.reconciliation_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -547,7 +550,7 @@
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 204/223 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 206/225 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3ae2680508` · branch `main` · 2026-12-30 01:11 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `481458e9d2` · branch `main` · 2026-12-30 10:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -387,6 +387,16 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `workflow_tasks` | workflow_tasks_escrita_gestao | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` |
 | `storage.objects` | storage_tenant_dono_select | SELECT | authenticated | permissive | `bucket_id = ANY (ARRAY['documentos','comprovantes']) AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1]):: …` |  |
 | `storage.objects` | storage_tenant_gestor_select | SELECT | authenticated | permissive | `(((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((bucket_id = 'comprovantes') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'finance')))) AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9 …` |  |
+| `solicitacoes` | sol_solicitante_le | SELECT | authenticated | permissive | `true` |  |
+| `solicitacoes` | sol_solicitante_cria | INSERT | authenticated | permissive |  | `solicitante_id = auth.uid()` |
+| `solicitacoes` | sol_solicitante_atualiza | UPDATE | authenticated | permissive | `solicitante_id = auth.uid() OR public.has_role(auth.uid(),'admin'::app_role)` |  |
+| `approval_workflows` | wf_solicitante_cria | INSERT | authenticated | permissive |  | `true` |
+| `approval_workflows` | wf_envolvido_le | SELECT | authenticated | permissive | `true` |  |
+| `approval_workflows` | wf_aprovador_atualiza | UPDATE | authenticated | permissive | `true` |  |
+| `approval_steps` | st_aprovador_le | SELECT | authenticated | permissive | `true` |  |
+| `approval_steps` | st_aprovador_insere | INSERT | authenticated | permissive |  | `true` |
+| `pedidos` | ped_comprador_le | SELECT | authenticated | permissive | `true` |  |
+| `pedidos` | ped_comprador_cria | INSERT | authenticated | permissive |  | `true` |
 | `exchange_rates` | exchange_rates_authenticated_read | SELECT | authenticated | permissive | `true` |  |
 | `produtos` | tenant_isolation_produtos | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `produtos` | produtos_select | SELECT | authenticated | permissive | `true` |  |
@@ -413,16 +423,17 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `saved_filters` | `created_at` | default NOW() |
 | `saved_filters` | `updated_at` | default NOW() |
 | `saved_filters` | `(tabela)` | CONSTRAINT unique_filter_name_per_user_entity UNIQUE (user_id, entity_type, name) |
-| `solicitacoes` | `id` | PK |
-| `solicitacoes` | `created_at` | obrigatório |
-| `solicitacoes` | `papel_compra` | obrigatório |
-| `solicitacoes` | `prioridade` | obrigatório |
-| `solicitacoes` | `quantidade` | obrigatório |
-| `solicitacoes` | `status` | obrigatório |
-| `solicitacoes` | `tipo` | obrigatório |
+| `solicitacoes` | `id` | PK; default gen_random_uuid() |
+| `solicitacoes` | `numero` | default ('E384-' |
 | `solicitacoes` | `titulo` | obrigatório |
-| `solicitacoes` | `updated_at` | obrigatório |
-| `solicitacoes` | `(tabela)` | constraint solicitacoes_origem_sistema_check CHECK (origem_sistema IS NULL OR origem_sistema IN ('promo_design', 'promo_champions')) |
+| `solicitacoes` | `tipo` | default 'compra' |
+| `solicitacoes` | `status` | default 'pendente' |
+| `solicitacoes` | `prioridade` | default 'media' |
+| `solicitacoes` | `quantidade` | default 1 |
+| `solicitacoes` | `tenant_id` | obrigatório |
+| `solicitacoes` | `created_at` | default now() |
+| `solicitacoes` | `updated_at` | default now() |
+| `solicitacoes` | `papel_compra` | obrigatório |
 | `cotacoes` | `id` | PK; default gen_random_uuid() |
 | `cotacoes` | `numero` | obrigatório; único |
 | `cotacoes` | `solicitacao_id` | obrigatório; FK → solicitacoes.id ON DELETE CASCADE |
@@ -703,8 +714,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `password_reset_requests` | `reviewed_by` | FK → users.id |
 | `password_reset_requests` | `expires_at` | default (now() |
 | `password_reset_requests` | `reset_token` | único |
-| `account_lockouts` | `id` | PK; default gen_random_uuid() |
-| … +1402 linhas — lista completa em `context.json` | | |
+| … +1399 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -724,9 +734,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | update_contact_notes_updated_at | BEFORE UPDATE | `contact_notes` | `update_updated_at_column` |  |
 | update_approval_rules_updated_at | BEFORE UPDATE | `approval_rules` | `update_approval_updated_at` |  |
 | update_approval_delegations_updated_at | BEFORE UPDATE | `approval_delegations` | `update_approval_updated_at` |  |
-| update_approval_workflows_updated_at | BEFORE UPDATE | `approval_workflows` | `update_approval_updated_at` |  |
-| validate_solicitacao_status | BEFORE UPDATE OF STATUS | `solicitacoes` | `validate_solicitacao_status_transition` |  |
-| validate_pedido_status | BEFORE UPDATE OF STATUS | `pedidos` | `validate_pedido_status_transition` |  |
 | update_department_budgets_updated_at | BEFORE UPDATE | `department_budgets` | `update_updated_at_column` |  |
 | update_fiscal_documents_updated_at | BEFORE UPDATE | `fiscal_documents` | `update_updated_at_column` |  |
 | update_repurchase_suggestions_updated_at | BEFORE UPDATE | `repurchase_suggestions` | `update_updated_at_column` |  |
@@ -796,10 +803,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trigger_check_telemetry_alerts | AFTER INSERT | `telemetry_logs` | `check_telemetry_alerts` |  |
 | trg_xbz_credentials_updated | BEFORE UPDATE | `xbz_credentials` | `update_updated_at_column` |  |
 | trg_xbz_pedidos_updated | BEFORE UPDATE | `xbz_pedidos` | `update_updated_at_column` |  |
-| trg_pedido_created_status | AFTER INSERT | `pedidos` | `auto_transition_solicitacao_on_pedido_created` |  |
 | trg_validate_cnpj | BEFORE INSERT OR UPDATE OF CNPJ | `fornecedores` | `tg_fornecedores_validate_cnpj` |  |
 | a0_guard_profile_org_change | BEFORE INSERT OR UPDATE OF TENANT_ID, CURRENT_ORGANIZATION_ID | `profiles` | `guard_profile_org_change` |  |
-| a0_guard_solicitacao_escrita | BEFORE INSERT OR UPDATE | `solicitacoes` | `guard_solicitacao_escrita` |  |
 | on_auth_user_created | AFTER INSERT | `auth.users` | `handle_new_user` |  |
 | trg_sanitize_audit_metadata | BEFORE INSERT | `audit_logs` | `sanitize_audit_metadata` |  |
 | tr_enforce_audit_integrity | BEFORE INSERT | `audit_logs` | `enforce_audit_integrity` |  |
@@ -807,7 +812,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | z_audit_logs_hash | BEFORE INSERT | `audit_logs` | `audit_logs_encadear_hash` |  |
 | z_audit_logs_append_only | BEFORE UPDATE OR DELETE | `audit_logs` | `audit_logs_bloquear_alteracao` |  |
 | z_audit_logs_no_truncate | BEFORE TRUNCATE | `audit_logs` | `audit_logs_bloquear_truncate` |  |
-| trg_workflow_approved_promotes_solicitacao | AFTER UPDATE OF STATUS | `approval_workflows` | `auto_transition_solicitacao_on_workflow_approved` | `NEW.status = 'approved'` |
 | a1_guard_licitacao_lance | BEFORE INSERT OR UPDATE OR DELETE | `licitacao_lances` | `guard_licitacao_lance` |  |
 | b0_recalcular_ao_informar_valor | BEFORE UPDATE OF VALOR_ESTIMADO | `solicitacoes` | `recalcular_solicitacao_ao_informar_valor` |  |
 | trg_xbz_pedidos_sync_heartbeat | AFTER UPDATE OF LAST_SYNCED_AT | `xbz_pedidos` | `xbz_watchdog_resolve_por_tenant` |  |
@@ -846,12 +850,23 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | guard_solicitacao_exige_orcamento | BEFORE INSERT | `solicitacoes` | `guard_solicitacao_exige_orcamento` |  |
 | trg_assign_numero_solicitacao | BEFORE INSERT | `solicitacoes` | `assign_numero_solicitacao` |  |
 | a2_publica_compra_emitida | AFTER UPDATE OF STATUS | `pedidos` | `publicar_compra_emitida` |  |
+| a_fill_tenant_id | BEFORE INSERT | `solicitacoes` | `fill_tenant_id_from_profile` |  |
+| a_fill_tenant_id | BEFORE INSERT | `pedidos` | `fill_tenant_id_from_profile` |  |
+| a_fill_tenant_id | BEFORE INSERT | `approval_workflows` | `fill_tenant_id_from_profile` |  |
+| a0_guard_solicitacao_escrita | BEFORE INSERT OR UPDATE | `solicitacoes` | `guard_solicitacao_escrita` |  |
+| validate_solicitacao_status | BEFORE UPDATE OF STATUS | `solicitacoes` | `validate_solicitacao_status_transition` |  |
+| a1_guard_pedido_exige_solicitacao_aprovada | BEFORE INSERT | `pedidos` | `guard_pedido_exige_solicitacao_aprovada` |  |
+| validate_pedido_status | BEFORE UPDATE OF STATUS | `pedidos` | `validate_pedido_status_transition` |  |
+| trg_pedido_created_status | AFTER INSERT | `pedidos` | `auto_transition_solicitacao_on_pedido_created` |  |
+| a1_guard_workflow_status_legitimo | BEFORE UPDATE | `approval_workflows` | `guard_workflow_status_legitimo` |  |
+| trg_workflow_approved_promotes_solicitacao | AFTER UPDATE OF STATUS | `approval_workflows` | `auto_transition_solicitacao_on_workflow_approved` | `NEW.status = 'approved'` |
+| update_approval_workflows_updated_at | BEFORE UPDATE | `approval_workflows` | `update_approval_updated_at` |  |
+| trg_approval_steps_decisao | BEFORE UPDATE | `approval_steps` | `validar_decisao_approval_step` |  |
 
 Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banco):
 
 | Função | Mensagem | Origem |
 |---|---|---|
-| `validate_solicitacao_status_transition` | Transição de status inválida: % → % | `supabase/migrations/20260315150226_a87f820e-b073-45d2-8637-5fbb0dc5fbb9.sql` |
 | `count_legacy_storage_urls` | Forbidden: admin only | `supabase/migrations/20260619192533_d21a4e4f-4249-4d39-9182-edb3f6ed11ce.sql` |
 | `get_db_health_snapshot` | access denied: admin role required | `supabase/migrations/20260713110420_3e5900b4-7895-405f-8107-826f60c20a6a.sql` |
 | `tg_fornecedores_validate_cnpj` | new row for relation "fornecedores" violates check constraint "fornecedores_cnpj_valid" | `supabase/migrations/20261113123212_fornecedores_cnpj_valida_so_no_cadastro.sql` |
@@ -972,7 +987,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefas_robo_acao` | kit de eventos ausente: pedido a % não sai | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `tarefas_robo_acao` | ação de robô desconhecida: % | `supabase/promo-tarefas/promo_tarefas_modelo.sql` |
 | `validate_pagamento_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
-| `validate_pedido_status_transition` | Transição de status inválida: % → % | `supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql` |
 | `verificar_integridade_audit_logs` | Apenas administradores podem verificar a integridade da auditoria | `supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql` |
 | `execute_read_query` | Somente EXPLAIN e permitido | `supabase/rollbacks/20261126183000_revert_dropa_sql_arbitrario.sql` |
 | `execute_read_query` | EXPLAIN somente para SELECT/WITH (leitura) | `supabase/rollbacks/20261126183000_revert_dropa_sql_arbitrario.sql` |
@@ -1043,6 +1057,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_triagem_ok` | triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 | `recusa` | motivo errado: % (esperado %) | `supabase/tests/sql/coleta_autorizada.test.sql` |
 | `recusa` | deveria recusar: % | `supabase/tests/sql/coleta_autorizada.test.sql` |
+| `validate_solicitacao_status_transition` | Transicao de status invalida: % -> % | `supabase/tests/sql/e384_fluxo_compra.test.sql` |
+| `validate_pedido_status_transition` | Transicao de status invalida: % -> % | `supabase/tests/sql/e384_fluxo_compra.test.sql` |
 | `espera_excecao` | %: excecao errada (%) | `supabase/tests/sql/prazo_prometido.test.sql` |
 | `espera_excecao` | %: deveria recusar com % | `supabase/tests/sql/prazo_prometido.test.sql` |
 | `confere` | %: parcela % selo % (esperava solto=%) | `supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql` |
@@ -1053,7 +1069,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 
 | Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
 |---|---|---|---|
-| `solicitacoes` | `status` | **livre (sem enum/CHECK)** |  |
+| `solicitacoes` | `status` | **livre (sem enum/CHECK)** | `pendente` |
 | `cotacoes` | `status` | `analisando`, `aprovada`, `expirada`, `pendente`, `rejeitada` | `pendente` |
 | `cotacoes` | `follow_up_status` | **livre (sem enum/CHECK)** |  |
 | `fornecedores` | `status` | **livre (sem enum/CHECK)** |  |
@@ -1062,9 +1078,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pedido_itens` | `status_producao` | `pendente`, `primeira_peca`, `em_producao`, `personalizando`, `concluido` | `pendente` |
 | `pagamentos` | `status` | **livre (sem enum/CHECK)** |  |
 | `password_reset_requests` | `status` | `approved`, `completed`, `expired`, `pending`, `rejected` | `pending` |
-| `approval_workflows` | `status` | `approved`, `cancelled`, `escalated`, `pending`, `rejected` | `pending` |
-| `approval_steps` | `etapa` | **livre (sem enum/CHECK)** | `1` |
-| `approval_steps` | `status` | `approved`, `pending`, `rejected`, `skipped` | `pending` |
+| `approval_workflows` | `status` | **livre (sem enum/CHECK)** | `pending` |
+| `approval_steps` | `etapa` | **livre (sem enum/CHECK)** |  |
+| `approval_steps` | `status` | **livre (sem enum/CHECK)** | `pending` |
 | `spot_pedidos` | `status` | **livre (sem enum/CHECK)** | `Submetida` |
 | `fiscal_documents` | `status` | **livre (sem enum/CHECK)** | `pendente` |
 | `fiscal_documents` | `reconciliation_status` | **livre (sem enum/CHECK)** | `pending` |
@@ -1080,7 +1096,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `sourcing_events` | `status` | `draft`, `published`, `in_progress`, `evaluation`, `awarded`, `cancelled` | `draft` |
 | `sourcing_invitations` | `status` | `pending`, `viewed`, `declined`, `submitted`, `expired` | `pending` |
 | `auction_bids` | `status` | `valid`, `rejected`, `withdrawn`, `winning` | `valid` |
-| `tenants` | `status` | `active`, `suspended`, `trial`, `churned` | `trial` |
+| `tenants` | `status` | `active`, `suspended`, `trial`, `churned` |  |
 | `scim_provisioning_log` | `status` | **livre (sem enum/CHECK)** |  |
 | `punchout_catalogs` | `last_test_status` | **livre (sem enum/CHECK)** |  |
 | `punchout_sessions` | `status` | `cancelled`, `completed`, `error`, `opened` | `opened` |

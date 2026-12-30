@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "3ae2680508de2e0f372fc98ec47f76230fd2804c",
+  "sha": "481458e9d24919e64e7448974f2edaabff0ac848",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-30 01:11 UTC",
-  "files_total": 2713,
-  "code_files": 2440,
-  "code_lines": 410223,
+  "generated_at": "2026-12-30 10:37 UTC",
+  "files_total": 2716,
+  "code_files": 2442,
+  "code_lines": 410662,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "76b45e340ba7e6e9",
+ "facts_hash": "cc22122f61ab7092",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -327,7 +327,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 837,
-   ".sql": 815,
+   ".sql": 817,
    ".tsx": 694,
    ".mjs": 85,
    ".py": 5,
@@ -427,38 +427,94 @@
     "columns": [
      {
       "name": "id",
-      "type": "uuid PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "numero",
-      "type": "text",
+      "type": "text NOT NULL DEFAULT ('E384-' || substr(gen_random_uuid()::text, 1, 8))",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
-      "name": "tenant_id",
-      "type": "uuid",
+      "name": "titulo",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "tipo",
+      "type": "text NOT NULL DEFAULT 'compra'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "status",
+      "type": "text NOT NULL DEFAULT 'pendente'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "prioridade",
+      "type": "text NOT NULL DEFAULT 'media'",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "quantidade",
+      "type": "numeric NOT NULL DEFAULT 1",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "valor_total",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "solicitante_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
-      "name": "produto_id",
+      "name": "tenant_id",
+      "type": "uuid NOT NULL",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "organization_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/compra_emitida_malha.stub.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "anexos",
@@ -505,13 +561,6 @@
      {
       "name": "cost_center_id",
       "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "created_at",
-      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -594,13 +643,6 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "organization_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
       "name": "origem_sistema",
       "type": "string | null",
       "fk": "",
@@ -636,8 +678,8 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "prioridade",
-      "type": "string not null",
+      "name": "produto_id",
+      "type": "string | null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -650,36 +692,8 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "quantidade",
-      "type": "number not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
       "name": "quantidade_compra",
       "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "status",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "tipo",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "titulo",
-      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -701,13 +715,6 @@
      {
       "name": "unidade",
       "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "updated_at",
-      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -741,10 +748,8 @@
       "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [
-     "constraint solicitacoes_origem_sistema_check CHECK (origem_sistema IS NULL OR origem_sistema IN ('promo_design', 'promo_champions'))"
-    ],
-    "src": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
+    "constraints": [],
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -4554,126 +4559,126 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "solicitacao_id",
-      "type": "UUID REFERENCES public.solicitacoes(id) ON DELETE CASCADE",
-      "fk": "solicitacoes.id ON DELETE CASCADE",
+      "type": "uuid REFERENCES public.solicitacoes(id)",
+      "fk": "solicitacoes.id",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "rule_id",
-      "type": "UUID REFERENCES public.approval_rules(id)",
-      "fk": "approval_rules.id",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "status",
-      "type": "TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'escalated', 'cancelled'))",
+      "type": "text NOT NULL DEFAULT 'pending'",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "etapa_atual",
-      "type": "INTEGER NOT NULL DEFAULT 1",
+      "type": "integer NOT NULL DEFAULT 1",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "total_etapas",
-      "type": "INTEGER NOT NULL DEFAULT 1",
+      "type": "integer NOT NULL DEFAULT 1",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "valor",
-      "type": "NUMERIC NOT NULL",
+      "type": "numeric NOT NULL CHECK (valor >= 0)",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "categoria_id",
-      "type": "UUID REFERENCES public.categorias(id)",
-      "fk": "categorias.id",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "prazo_limite",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "escalado_em",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "escalado_para",
-      "type": "UUID",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "organization_id",
-      "type": "UUID REFERENCES public.organizations(id)",
-      "fk": "organizations.id",
-      "generated": "",
-      "src": "supabase/migrations/20260512213414_0607a750-ce7a-4453-bf59-25e2cbaf4f68.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) DEFAULT '00000000-0000-0000-0000-000000000000' not null",
-      "fk": "tenants.id",
-      "generated": "",
-      "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
-     },
-     {
-      "name": "motivo_sem_alcada",
-      "type": "text",
+      "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261205150000_alcada_pendente_e_policy_admin.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
-      "name": "sem_alcada_registrado_por",
+      "name": "organization_id",
       "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261205150000_alcada_pendente_e_policy_admin.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "updated_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "categoria_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "escalado_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "escalado_para",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "motivo_sem_alcada",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "prazo_limite",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "rule_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "sem_alcada_registrado_por",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -4681,112 +4686,114 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "workflow_id",
-      "type": "UUID NOT NULL REFERENCES public.approval_workflows(id) ON DELETE CASCADE",
+      "type": "uuid NOT NULL REFERENCES public.approval_workflows(id) ON DELETE CASCADE",
       "fk": "approval_workflows.id ON DELETE CASCADE",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "etapa",
-      "type": "INTEGER NOT NULL DEFAULT 1",
+      "type": "integer NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "aprovador_id",
-      "type": "UUID NOT NULL",
+      "type": "uuid NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "aprovador_efetivo_id",
-      "type": "UUID",
+      "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "delegacao_id",
-      "type": "UUID REFERENCES public.approval_delegations(id)",
-      "fk": "approval_delegations.id",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "status",
-      "type": "TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'skipped'))",
+      "type": "text NOT NULL DEFAULT 'pending'",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "comentario",
-      "type": "TEXT",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "decidido_em",
-      "type": "TIMESTAMP WITH TIME ZONE",
+      "type": "timestamptz",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "prazo_limite",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "notificado_em",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "lembrete_enviado",
-      "type": "BOOLEAN NOT NULL DEFAULT false",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "organization_id",
-      "type": "UUID REFERENCES public.organizations(id)",
-      "fk": "organizations.id",
-      "generated": "",
-      "src": "supabase/migrations/20260512213414_0607a750-ce7a-4453-bf59-25e2cbaf4f68.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) DEFAULT '00000000-0000-0000-0000-000000000000' not null",
-      "fk": "tenants.id",
+      "type": "uuid NOT NULL",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "delegacao_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "lembrete_enviado",
+      "type": "boolean not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "notificado_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "organization_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "prazo_limite",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [],
-    "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql",
+    "constraints": [
+     "UNIQUE (workflow_id, etapa)"
+    ],
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -8618,163 +8625,161 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
-      "name": "slug",
-      "type": "TEXT UNIQUE NOT NULL",
+      "name": "nome",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
-     },
-     {
-      "name": "name",
-      "type": "TEXT NOT NULL",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
-     },
-     {
-      "name": "cnpj",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
-     },
-     {
-      "name": "status",
-      "type": "tenant_status NOT NULL DEFAULT 'trial'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
-     },
-     {
-      "name": "plan",
-      "type": "TEXT NOT NULL DEFAULT 'starter'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
-     },
-     {
-      "name": "settings",
-      "type": "JSONB NOT NULL DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
-     },
-     {
-      "name": "created_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
-     },
-     {
-      "name": "updated_at",
-      "type": "TIMESTAMPTZ NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql"
-     },
-     {
-      "name": "default_currency",
-      "type": "CHAR(3) NOT NULL DEFAULT 'BRL' REFERENCES public.currencies(code)",
-      "fk": "currencies.code",
-      "generated": "",
-      "src": "supabase/migrations/20260513191304_f777d7e2-3bc7-42c3-b3a7-69a9e25a6a61.sql"
-     },
-     {
-      "name": "default_locale",
-      "type": "TEXT NOT NULL DEFAULT 'pt-BR'",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260513191304_f777d7e2-3bc7-42c3-b3a7-69a9e25a6a61.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
       "name": "organization_id",
-      "type": "uuid REFERENCES public.organizations(id) ON DELETE SET NULL",
-      "fk": "organizations.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "regime_tributario",
-      "type": "public.regime_tributario",
+      "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
-      "name": "inscricao_estadual",
-      "type": "text",
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
      },
      {
-      "name": "inscricao_municipal",
-      "type": "text",
+      "name": "cnpj",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "razao_social",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "nome_fantasia",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "uf",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
-     },
-     {
-      "name": "endereco_fiscal",
-      "type": "jsonb DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "cor_identificacao",
-      "type": "text DEFAULT '#6366f1'",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "default_currency",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "default_locale",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "empresa_codigo",
-      "type": "text",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "endereco_fiscal",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "inscricao_estadual",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "inscricao_municipal",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "name",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "nome_fantasia",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "plan",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "razao_social",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "settings",
+      "type": "NonNullable<Json> not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "slug",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "status",
+      "type": "Database[\"public\"][\"Enums\"][\"tenant_status\"] not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "uf",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "xbz_last_sync_at",
-      "type": "timestamptz",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261205100000_xbz_watchdog_por_credencial.sql"
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
-    "constraints": [
-     "constraint tenants_cnpj_valid CHECK (cnpj IS NULL OR public.is_valid_cnpj(cnpj)) NOT VALID"
-    ],
-    "src": "supabase/migrations/20260512191725_886f1f1b-2960-4b94-8879-2a00183c438d.sql",
+    "constraints": [],
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -17586,6 +17591,99 @@
     "comment": "",
     "origin": "migration"
    },
+   "audit_log": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "user_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "action",
+      "type": "public.audit_action_type",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "entity_type",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "entity_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "details",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "created_at",
+      "type": "timestamptz NOT NULL DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "supabase_migrations.schema_migrations": {
+    "columns": [
+     {
+      "name": "version",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "name",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "statements",
+      "type": "text[]",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     },
+     {
+      "name": "applied_at",
+      "type": "timestamptz DEFAULT now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql",
+    "comment": "",
+    "origin": "migration"
+   },
    "integration_outbox": {
     "columns": [
      {
@@ -22866,6 +22964,106 @@
     "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
    },
    {
+    "name": "sol_solicitante_le",
+    "table": "solicitacoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "sol_solicitante_cria",
+    "table": "solicitacoes",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "solicitante_id = auth.uid()",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "sol_solicitante_atualiza",
+    "table": "solicitacoes",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "solicitante_id = auth.uid() OR public.has_role(auth.uid(),'admin'::app_role)",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "wf_solicitante_cria",
+    "table": "approval_workflows",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "true",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "wf_envolvido_le",
+    "table": "approval_workflows",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "wf_aprovador_atualiza",
+    "table": "approval_workflows",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "st_aprovador_le",
+    "table": "approval_steps",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "st_aprovador_insere",
+    "table": "approval_steps",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "true",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "ped_comprador_le",
+    "table": "pedidos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "ped_comprador_cria",
+    "table": "pedidos",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "true",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
     "name": "exchange_rates_authenticated_read",
     "table": "exchange_rates",
     "cmd": "SELECT",
@@ -23112,33 +23310,6 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-   },
-   {
-    "name": "update_approval_workflows_updated_at",
-    "when": "BEFORE UPDATE",
-    "table": "approval_workflows",
-    "function": "update_approval_updated_at",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-   },
-   {
-    "name": "validate_solicitacao_status",
-    "when": "BEFORE UPDATE OF STATUS",
-    "table": "solicitacoes",
-    "function": "validate_solicitacao_status_transition",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260315150226_a87f820e-b073-45d2-8637-5fbb0dc5fbb9.sql"
-   },
-   {
-    "name": "validate_pedido_status",
-    "when": "BEFORE UPDATE OF STATUS",
-    "table": "pedidos",
-    "function": "validate_pedido_status_transition",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260315150226_a87f820e-b073-45d2-8637-5fbb0dc5fbb9.sql"
    },
    {
     "name": "update_department_budgets_updated_at",
@@ -23762,15 +23933,6 @@
     "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
    },
    {
-    "name": "trg_pedido_created_status",
-    "when": "AFTER INSERT",
-    "table": "pedidos",
-    "function": "auto_transition_solicitacao_on_pedido_created",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261113122616_compra_completa_scores_e_status.sql"
-   },
-   {
     "name": "trg_validate_cnpj",
     "when": "BEFORE INSERT OR UPDATE OF CNPJ",
     "table": "fornecedores",
@@ -23784,15 +23946,6 @@
     "when": "BEFORE INSERT OR UPDATE OF TENANT_ID, CURRENT_ORGANIZATION_ID",
     "table": "profiles",
     "function": "guard_profile_org_change",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql"
-   },
-   {
-    "name": "a0_guard_solicitacao_escrita",
-    "when": "BEFORE INSERT OR UPDATE",
-    "table": "solicitacoes",
-    "function": "guard_solicitacao_escrita",
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql"
@@ -23859,15 +24012,6 @@
     "condition": "",
     "each": "statement",
     "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
-   },
-   {
-    "name": "trg_workflow_approved_promotes_solicitacao",
-    "when": "AFTER UPDATE OF STATUS",
-    "table": "approval_workflows",
-    "function": "auto_transition_solicitacao_on_workflow_approved",
-    "condition": "NEW.status = 'approved'",
-    "each": "row",
-    "src": "supabase/migrations/20261120120000_fio2_workflow_approved_promove_solicitacao.sql"
    },
    {
     "name": "a1_guard_licitacao_lance",
@@ -24210,6 +24354,114 @@
     "condition": "",
     "each": "row",
     "src": "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql"
+   },
+   {
+    "name": "a_fill_tenant_id",
+    "when": "BEFORE INSERT",
+    "table": "solicitacoes",
+    "function": "fill_tenant_id_from_profile",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "a_fill_tenant_id",
+    "when": "BEFORE INSERT",
+    "table": "pedidos",
+    "function": "fill_tenant_id_from_profile",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "a_fill_tenant_id",
+    "when": "BEFORE INSERT",
+    "table": "approval_workflows",
+    "function": "fill_tenant_id_from_profile",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "a0_guard_solicitacao_escrita",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "solicitacoes",
+    "function": "guard_solicitacao_escrita",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "validate_solicitacao_status",
+    "when": "BEFORE UPDATE OF STATUS",
+    "table": "solicitacoes",
+    "function": "validate_solicitacao_status_transition",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "a1_guard_pedido_exige_solicitacao_aprovada",
+    "when": "BEFORE INSERT",
+    "table": "pedidos",
+    "function": "guard_pedido_exige_solicitacao_aprovada",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "validate_pedido_status",
+    "when": "BEFORE UPDATE OF STATUS",
+    "table": "pedidos",
+    "function": "validate_pedido_status_transition",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "trg_pedido_created_status",
+    "when": "AFTER INSERT",
+    "table": "pedidos",
+    "function": "auto_transition_solicitacao_on_pedido_created",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "a1_guard_workflow_status_legitimo",
+    "when": "BEFORE UPDATE",
+    "table": "approval_workflows",
+    "function": "guard_workflow_status_legitimo",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "trg_workflow_approved_promotes_solicitacao",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "approval_workflows",
+    "function": "auto_transition_solicitacao_on_workflow_approved",
+    "condition": "NEW.status = 'approved'",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "update_approval_workflows_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "approval_workflows",
+    "function": "update_approval_updated_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "trg_approval_steps_decisao",
+    "when": "BEFORE UPDATE",
+    "table": "approval_steps",
+    "function": "validar_decisao_approval_step",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
    }
   ],
   "functions": {
@@ -24281,12 +24533,12 @@
    },
    "update_updated_at_column": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260513175257_6b8b4baf-fe4e-416d-b20d-607fa2ef944c.sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql",
     "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN NEW.updated_at = now(); RETURN NEW; END;",
+    "search_path": false,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END",
     "raises": [],
     "tables": []
    },
@@ -24456,12 +24708,12 @@
    },
    "update_approval_updated_at": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql",
     "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN NEW.updated_at = now(); RETURN NEW; END;",
+    "search_path": false,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END",
     "raises": [],
     "tables": []
    },
@@ -24469,12 +24721,12 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260315150226_a87f820e-b073-45d2-8637-5fbb0dc5fbb9.sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE valid_targets text[]; BEGIN IF OLD.status = NEW.status THEN RETURN NEW; END IF; CASE OLD.status WHEN 'pendente' THEN valid_targets := ARRAY['em_cotacao', 'aprovada', 'rejeitada', 'cancelada']; WHEN 'em_cotacao' THEN valid_targets := ARRAY['aprovada', 'rejeitada', 'cancelada']; WHEN 'aprovada' THEN valid_targets := ARRAY['em_andamento', 'cancelada']; WHEN 'em_andamento' THEN valid_targets := ARRAY['concluida', 'cancelada']; WHEN 'rejeitada' THEN valid_targets := ARRAY['pendente']; WHEN 'concluida' THEN valid_targets := ARRAY[]::text[]; WHEN 'cancelada' THEN valid_targets := ARRAY[]::text[]; ELSE valid_targets := ARRAY[]::text[]; END CASE; IF NOT (NEW.status = ANY(valid_targets)) THEN …",
+    "body": "DECLARE validos text[]; BEGIN IF OLD.status = NEW.status THEN RETURN NEW; END IF; CASE OLD.status WHEN 'pendente' THEN validos := ARRAY['em_cotacao','aprovada','rejeitada','cancelada']; WHEN 'em_cotacao' THEN validos := ARRAY['aprovada','rejeitada','cancelada']; WHEN 'aprovada' THEN validos := ARRAY['em_andamento','cancelada']; WHEN 'em_andamento' THEN validos := ARRAY['concluida','cancelada']; WHEN 'rejeitada' THEN validos := ARRAY['pendente']; ELSE validos := ARRAY[]::text[]; END CASE; IF NOT (NEW.status = ANY(validos)) THEN RAISE EXCEPTION 'Transicao de status invalida: % -> %', OLD.status, NEW.status; END IF; RETURN NEW; END",
     "raises": [
-     "Transição de status inválida: % → %"
+     "Transicao de status invalida: % -> %"
     ],
     "tables": []
    },
@@ -24482,12 +24734,12 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE valid_targets text[]; BEGIN IF OLD.status = NEW.status THEN RETURN NEW; END IF; CASE OLD.status WHEN 'pendente' THEN valid_targets := ARRAY['aprovado', 'cancelado']; WHEN 'aprovado' THEN valid_targets := ARRAY['enviado', 'em_transito', 'cancelado']; WHEN 'enviado' THEN valid_targets := ARRAY['em_transito', 'entregue', 'cancelado']; WHEN 'em_transito' THEN valid_targets := ARRAY['entregue', 'parcial', 'cancelado']; WHEN 'entregue' THEN valid_targets := ARRAY['parcial']; WHEN 'parcial' THEN valid_targets := ARRAY['entregue']; WHEN 'cancelado' THEN valid_targets := ARRAY[]::text[]; WHEN 'concluido' THEN valid_targets := ARRAY[]::text[]; ELSE valid_targets := ARRAY[]::text[]; END CASE; I …",
+    "body": "DECLARE validos text[]; BEGIN IF OLD.status = NEW.status THEN RETURN NEW; END IF; CASE OLD.status WHEN 'pendente' THEN validos := ARRAY['aprovado','cancelado']; WHEN 'aprovado' THEN validos := ARRAY['enviado','em_transito','cancelado']; ELSE validos := ARRAY[]::text[]; END CASE; IF NOT (NEW.status = ANY(validos)) THEN RAISE EXCEPTION 'Transicao de status invalida: % -> %', OLD.status, NEW.status; END IF; RETURN NEW; END",
     "raises": [
-     "Transição de status inválida: % → %"
+     "Transicao de status invalida: % -> %"
     ],
     "tables": []
    },
@@ -26141,10 +26393,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261113122616_compra_completa_scores_e_status.sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.solicitacao_id IS NOT NULL THEN UPDATE public.solicitacoes SET status = 'em_andamento', updated_at = now() WHERE id = NEW.solicitacao_id AND status = 'aprovada'; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF NEW.solicitacao_id IS NOT NULL THEN UPDATE public.solicitacoes SET status = 'em_andamento', updated_at = now() WHERE id = NEW.solicitacao_id AND status = 'aprovada'; END IF; RETURN NEW; END",
     "raises": [],
     "tables": [
      "solicitacoes"
@@ -29413,6 +29665,17 @@
      "net",
      "v_id"
     ]
+   },
+   "role": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'anon')",
+    "raises": [],
+    "tables": []
    },
    "espera_excecao": {
     "args": "rotulo text, esperado text, comando text",
@@ -36729,6 +36992,8 @@
    "supabase/tests/sql/documento_qualificacao.test.sql",
    "supabase/tests/sql/e076_tarefas_compras.stub.sql",
    "supabase/tests/sql/e076_tarefas_compras.test.sql",
+   "supabase/tests/sql/e384_fluxo_compra.stub.sql",
+   "supabase/tests/sql/e384_fluxo_compra.test.sql",
    "supabase/tests/sql/fila_eventos_admin.stub.sql",
    "supabase/tests/sql/fila_eventos_admin.test.sql",
    "supabase/tests/sql/fk_sem_indice.stub.sql",
@@ -36938,6 +37203,7 @@
    "spend_forecasts": "enabled",
    "workflow_tasks": "enabled",
    "storage.objects": "enabled",
+   "audit_log": "enabled",
    "sessoes": "enabled",
    "delegacoes": "enabled",
    "regras": "enabled",
@@ -49828,6 +50094,54 @@
    },
    {
     "kind": "grant",
+    "privs": "select, update",
+    "object": "user_roles",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "approval_steps",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select",
     "object": "exchange_rates",
     "objkind": "table",
@@ -49964,11 +50278,6 @@
    }
   ],
   "raises": [
-   {
-    "function": "validate_solicitacao_status_transition",
-    "msg": "Transição de status inválida: % → %",
-    "src": "supabase/migrations/20260315150226_a87f820e-b073-45d2-8637-5fbb0dc5fbb9.sql"
-   },
    {
     "function": "count_legacy_storage_urls",
     "msg": "Forbidden: admin only",
@@ -50570,11 +50879,6 @@
     "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql"
    },
    {
-    "function": "validate_pedido_status_transition",
-    "msg": "Transição de status inválida: % → %",
-    "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql"
-   },
-   {
     "function": "verificar_integridade_audit_logs",
     "msg": "Apenas administradores podem verificar a integridade da auditoria",
     "src": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql"
@@ -50923,6 +51227,16 @@
     "function": "recusa",
     "msg": "deveria recusar: %",
     "src": "supabase/tests/sql/coleta_autorizada.test.sql"
+   },
+   {
+    "function": "validate_solicitacao_status_transition",
+    "msg": "Transicao de status invalida: % -> %",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "function": "validate_pedido_status_transition",
+    "msg": "Transicao de status invalida: % -> %",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
    },
    {
     "function": "espera_excecao",
@@ -57469,8 +57783,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 45,
-   "lines": 5627,
+   "files": 47,
+   "lines": 6066,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57494,6 +57808,8 @@
     "supabase/tests/sql/documento_qualificacao.test.sql",
     "supabase/tests/sql/e076_tarefas_compras.stub.sql",
     "supabase/tests/sql/e076_tarefas_compras.test.sql",
+    "supabase/tests/sql/e384_fluxo_compra.stub.sql",
+    "supabase/tests/sql/e384_fluxo_compra.test.sql",
     "supabase/tests/sql/fila_eventos_admin.stub.sql",
     "supabase/tests/sql/fila_eventos_admin.test.sql",
     "supabase/tests/sql/fk_sem_indice.stub.sql",
@@ -61874,9 +62190,7 @@
     "alert_subscriptions"
    ],
    "solicitacoes": [
-    "cotacoes",
-    "approval_workflows",
-    "approval_steps"
+    "cotacoes"
    ],
    "contracts": [
     "contract_items",
@@ -62052,6 +62366,7 @@
    "acesso_papeis",
    "aliquotas_tributarias",
    "approval_hierarchy",
+   "audit_log",
    "audit_logs_202605",
    "audit_logs_202606",
    "audit_logs_202607",
@@ -62082,6 +62397,7 @@
    "outbox_entregas",
    "regras",
    "regras_tarefa",
+   "schema_migrations",
    "secrets",
    "sessoes",
    "sourcing_pipeline",
@@ -70504,37 +70820,12 @@
    {
     "table": "solicitacoes",
     "column": "id",
-    "rule": "PK"
+    "rule": "PK; default gen_random_uuid()"
    },
    {
     "table": "solicitacoes",
-    "column": "created_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "papel_compra",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "prioridade",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "quantidade",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "status",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "solicitacoes",
-    "column": "tipo",
-    "rule": "obrigatório"
+    "column": "numero",
+    "rule": "default ('E384-'"
    },
    {
     "table": "solicitacoes",
@@ -70543,13 +70834,43 @@
    },
    {
     "table": "solicitacoes",
-    "column": "updated_at",
+    "column": "tipo",
+    "rule": "default 'compra'"
+   },
+   {
+    "table": "solicitacoes",
+    "column": "status",
+    "rule": "default 'pendente'"
+   },
+   {
+    "table": "solicitacoes",
+    "column": "prioridade",
+    "rule": "default 'media'"
+   },
+   {
+    "table": "solicitacoes",
+    "column": "quantidade",
+    "rule": "default 1"
+   },
+   {
+    "table": "solicitacoes",
+    "column": "tenant_id",
     "rule": "obrigatório"
    },
    {
     "table": "solicitacoes",
-    "column": "(tabela)",
-    "rule": "constraint solicitacoes_origem_sistema_check CHECK (origem_sistema IS NULL OR origem_sistema IN ('promo_design', 'promo_champions'))"
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "solicitacoes",
+    "column": "updated_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "solicitacoes",
+    "column": "papel_compra",
+    "rule": "obrigatório"
    },
    {
     "table": "cotacoes",
@@ -72194,17 +72515,12 @@
    {
     "table": "approval_workflows",
     "column": "solicitacao_id",
-    "rule": "FK → solicitacoes.id ON DELETE CASCADE"
-   },
-   {
-    "table": "approval_workflows",
-    "column": "rule_id",
-    "rule": "FK → approval_rules.id"
+    "rule": "FK → solicitacoes.id"
    },
    {
     "table": "approval_workflows",
     "column": "status",
-    "rule": "default 'pending'; CHECK status IN ('pending', 'approved', 'rejected', 'escalated', 'cancelled')"
+    "rule": "default 'pending'"
    },
    {
     "table": "approval_workflows",
@@ -72219,12 +72535,12 @@
    {
     "table": "approval_workflows",
     "column": "valor",
-    "rule": "obrigatório"
+    "rule": "obrigatório; CHECK valor >= 0"
    },
    {
     "table": "approval_workflows",
-    "column": "categoria_id",
-    "rule": "FK → categorias.id"
+    "column": "tenant_id",
+    "rule": "obrigatório"
    },
    {
     "table": "approval_workflows",
@@ -72235,16 +72551,6 @@
     "table": "approval_workflows",
     "column": "updated_at",
     "rule": "default now()"
-   },
-   {
-    "table": "approval_workflows",
-    "column": "organization_id",
-    "rule": "FK → organizations.id"
-   },
-   {
-    "table": "approval_workflows",
-    "column": "tenant_id",
-    "rule": "default '00000000-0000-0000-0000-000000000000'; FK → tenants.id"
    },
    {
     "table": "approval_steps",
@@ -72259,7 +72565,7 @@
    {
     "table": "approval_steps",
     "column": "etapa",
-    "rule": "default 1"
+    "rule": "obrigatório"
    },
    {
     "table": "approval_steps",
@@ -72268,18 +72574,13 @@
    },
    {
     "table": "approval_steps",
-    "column": "delegacao_id",
-    "rule": "FK → approval_delegations.id"
-   },
-   {
-    "table": "approval_steps",
     "column": "status",
-    "rule": "default 'pending'; CHECK status IN ('pending', 'approved', 'rejected', 'skipped')"
+    "rule": "default 'pending'"
    },
    {
     "table": "approval_steps",
-    "column": "lembrete_enviado",
-    "rule": "default false"
+    "column": "tenant_id",
+    "rule": "obrigatório"
    },
    {
     "table": "approval_steps",
@@ -72288,13 +72589,13 @@
    },
    {
     "table": "approval_steps",
-    "column": "organization_id",
-    "rule": "FK → organizations.id"
+    "column": "lembrete_enviado",
+    "rule": "obrigatório"
    },
    {
     "table": "approval_steps",
-    "column": "tenant_id",
-    "rule": "default '00000000-0000-0000-0000-000000000000'; FK → tenants.id"
+    "column": "(tabela)",
+    "rule": "UNIQUE (workflow_id, etapa)"
    },
    {
     "table": "approval_history",
@@ -74253,8 +74554,18 @@
    },
    {
     "table": "tenants",
-    "column": "slug",
-    "rule": "obrigatório; único"
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "tenants",
+    "column": "default_currency",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "tenants",
+    "column": "default_locale",
+    "rule": "obrigatório"
    },
    {
     "table": "tenants",
@@ -74263,58 +74574,28 @@
    },
    {
     "table": "tenants",
-    "column": "status",
-    "rule": "default 'trial'"
-   },
-   {
-    "table": "tenants",
     "column": "plan",
-    "rule": "default 'starter'"
+    "rule": "obrigatório"
    },
    {
     "table": "tenants",
     "column": "settings",
-    "rule": "default '{}'::jsonb"
+    "rule": "obrigatório"
    },
    {
     "table": "tenants",
-    "column": "created_at",
-    "rule": "default now()"
+    "column": "slug",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "tenants",
+    "column": "status",
+    "rule": "obrigatório"
    },
    {
     "table": "tenants",
     "column": "updated_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "tenants",
-    "column": "default_currency",
-    "rule": "default 'BRL'; FK → currencies.code"
-   },
-   {
-    "table": "tenants",
-    "column": "default_locale",
-    "rule": "default 'pt-BR'"
-   },
-   {
-    "table": "tenants",
-    "column": "organization_id",
-    "rule": "FK → organizations.id ON DELETE SET NULL"
-   },
-   {
-    "table": "tenants",
-    "column": "endereco_fiscal",
-    "rule": "default '{}'::jsonb"
-   },
-   {
-    "table": "tenants",
-    "column": "cor_identificacao",
-    "rule": "default '#6366f1'"
-   },
-   {
-    "table": "tenants",
-    "column": "(tabela)",
-    "rule": "constraint tenants_cnpj_valid CHECK (cnpj IS NULL OR public.is_valid_cnpj(cnpj)) NOT VALID"
+    "rule": "obrigatório"
    },
    {
     "table": "user_tenants",
@@ -78340,6 +78621,26 @@
     "table": "comprovantes_fornecedor",
     "column": "valor_solicitado",
     "rule": "obrigatório"
+   },
+   {
+    "table": "audit_log",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "audit_log",
+    "column": "created_at",
+    "rule": "default now()"
+   },
+   {
+    "table": "supabase_migrations.schema_migrations",
+    "column": "version",
+    "rule": "PK"
+   },
+   {
+    "table": "supabase_migrations.schema_migrations",
+    "column": "applied_at",
+    "rule": "default now()"
    },
    {
     "table": "integration_outbox",
@@ -123979,6 +124280,106 @@
     "src": "supabase/tests/sql/documento_qualificacao.stub.sql"
    },
    {
+    "name": "sol_solicitante_le",
+    "table": "solicitacoes",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "sol_solicitante_cria",
+    "table": "solicitacoes",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "solicitante_id = auth.uid()",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "sol_solicitante_atualiza",
+    "table": "solicitacoes",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "solicitante_id = auth.uid() OR public.has_role(auth.uid(),'admin'::app_role)",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "wf_solicitante_cria",
+    "table": "approval_workflows",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "true",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "wf_envolvido_le",
+    "table": "approval_workflows",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "wf_aprovador_atualiza",
+    "table": "approval_workflows",
+    "cmd": "UPDATE",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "st_aprovador_le",
+    "table": "approval_steps",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "st_aprovador_insere",
+    "table": "approval_steps",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "true",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "ped_comprador_le",
+    "table": "pedidos",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "true",
+    "check": "",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "ped_comprador_cria",
+    "table": "pedidos",
+    "cmd": "INSERT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "",
+    "check": "true",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
     "name": "exchange_rates_authenticated_read",
     "table": "exchange_rates",
     "cmd": "SELECT",
@@ -124225,33 +124626,6 @@
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-   },
-   {
-    "name": "update_approval_workflows_updated_at",
-    "when": "BEFORE UPDATE",
-    "table": "approval_workflows",
-    "function": "update_approval_updated_at",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-   },
-   {
-    "name": "validate_solicitacao_status",
-    "when": "BEFORE UPDATE OF STATUS",
-    "table": "solicitacoes",
-    "function": "validate_solicitacao_status_transition",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260315150226_a87f820e-b073-45d2-8637-5fbb0dc5fbb9.sql"
-   },
-   {
-    "name": "validate_pedido_status",
-    "when": "BEFORE UPDATE OF STATUS",
-    "table": "pedidos",
-    "function": "validate_pedido_status_transition",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20260315150226_a87f820e-b073-45d2-8637-5fbb0dc5fbb9.sql"
    },
    {
     "name": "update_department_budgets_updated_at",
@@ -124875,15 +125249,6 @@
     "src": "supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
    },
    {
-    "name": "trg_pedido_created_status",
-    "when": "AFTER INSERT",
-    "table": "pedidos",
-    "function": "auto_transition_solicitacao_on_pedido_created",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261113122616_compra_completa_scores_e_status.sql"
-   },
-   {
     "name": "trg_validate_cnpj",
     "when": "BEFORE INSERT OR UPDATE OF CNPJ",
     "table": "fornecedores",
@@ -124897,15 +125262,6 @@
     "when": "BEFORE INSERT OR UPDATE OF TENANT_ID, CURRENT_ORGANIZATION_ID",
     "table": "profiles",
     "function": "guard_profile_org_change",
-    "condition": "",
-    "each": "row",
-    "src": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql"
-   },
-   {
-    "name": "a0_guard_solicitacao_escrita",
-    "when": "BEFORE INSERT OR UPDATE",
-    "table": "solicitacoes",
-    "function": "guard_solicitacao_escrita",
     "condition": "",
     "each": "row",
     "src": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql"
@@ -124972,15 +125328,6 @@
     "condition": "",
     "each": "statement",
     "src": "supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql"
-   },
-   {
-    "name": "trg_workflow_approved_promotes_solicitacao",
-    "when": "AFTER UPDATE OF STATUS",
-    "table": "approval_workflows",
-    "function": "auto_transition_solicitacao_on_workflow_approved",
-    "condition": "NEW.status = 'approved'",
-    "each": "row",
-    "src": "supabase/migrations/20261120120000_fio2_workflow_approved_promove_solicitacao.sql"
    },
    {
     "name": "a1_guard_licitacao_lance",
@@ -125323,6 +125670,114 @@
     "condition": "",
     "each": "row",
     "src": "supabase/rollbacks/20261215180000_revert_compra_emitida_ao_abrir_oc.sql"
+   },
+   {
+    "name": "a_fill_tenant_id",
+    "when": "BEFORE INSERT",
+    "table": "solicitacoes",
+    "function": "fill_tenant_id_from_profile",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "a_fill_tenant_id",
+    "when": "BEFORE INSERT",
+    "table": "pedidos",
+    "function": "fill_tenant_id_from_profile",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "a_fill_tenant_id",
+    "when": "BEFORE INSERT",
+    "table": "approval_workflows",
+    "function": "fill_tenant_id_from_profile",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "a0_guard_solicitacao_escrita",
+    "when": "BEFORE INSERT OR UPDATE",
+    "table": "solicitacoes",
+    "function": "guard_solicitacao_escrita",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "validate_solicitacao_status",
+    "when": "BEFORE UPDATE OF STATUS",
+    "table": "solicitacoes",
+    "function": "validate_solicitacao_status_transition",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "a1_guard_pedido_exige_solicitacao_aprovada",
+    "when": "BEFORE INSERT",
+    "table": "pedidos",
+    "function": "guard_pedido_exige_solicitacao_aprovada",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "validate_pedido_status",
+    "when": "BEFORE UPDATE OF STATUS",
+    "table": "pedidos",
+    "function": "validate_pedido_status_transition",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "trg_pedido_created_status",
+    "when": "AFTER INSERT",
+    "table": "pedidos",
+    "function": "auto_transition_solicitacao_on_pedido_created",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "a1_guard_workflow_status_legitimo",
+    "when": "BEFORE UPDATE",
+    "table": "approval_workflows",
+    "function": "guard_workflow_status_legitimo",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "trg_workflow_approved_promotes_solicitacao",
+    "when": "AFTER UPDATE OF STATUS",
+    "table": "approval_workflows",
+    "function": "auto_transition_solicitacao_on_workflow_approved",
+    "condition": "NEW.status = 'approved'",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "update_approval_workflows_updated_at",
+    "when": "BEFORE UPDATE",
+    "table": "approval_workflows",
+    "function": "update_approval_updated_at",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "name": "trg_approval_steps_decisao",
+    "when": "BEFORE UPDATE",
+    "table": "approval_steps",
+    "function": "validar_decisao_approval_step",
+    "condition": "",
+    "each": "row",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
    }
   ],
   "db_functions": {
@@ -125394,12 +125849,12 @@
    },
    "update_updated_at_column": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260513175257_6b8b4baf-fe4e-416d-b20d-607fa2ef944c.sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql",
     "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN NEW.updated_at = now(); RETURN NEW; END;",
+    "search_path": false,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END",
     "raises": [],
     "tables": []
    },
@@ -125569,12 +126024,12 @@
    },
    "update_approval_updated_at": {
     "args": "",
-    "returns": "TRIGGER",
+    "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql",
     "security_definer": false,
-    "search_path": true,
-    "body": "BEGIN NEW.updated_at = now(); RETURN NEW; END;",
+    "search_path": false,
+    "body": "BEGIN NEW.updated_at := now(); RETURN NEW; END",
     "raises": [],
     "tables": []
    },
@@ -125582,12 +126037,12 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20260315150226_a87f820e-b073-45d2-8637-5fbb0dc5fbb9.sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE valid_targets text[]; BEGIN IF OLD.status = NEW.status THEN RETURN NEW; END IF; CASE OLD.status WHEN 'pendente' THEN valid_targets := ARRAY['em_cotacao', 'aprovada', 'rejeitada', 'cancelada']; WHEN 'em_cotacao' THEN valid_targets := ARRAY['aprovada', 'rejeitada', 'cancelada']; WHEN 'aprovada' THEN valid_targets := ARRAY['em_andamento', 'cancelada']; WHEN 'em_andamento' THEN valid_targets := ARRAY['concluida', 'cancelada']; WHEN 'rejeitada' THEN valid_targets := ARRAY['pendente']; WHEN 'concluida' THEN valid_targets := ARRAY[]::text[]; WHEN 'cancelada' THEN valid_targets := ARRAY[]::text[]; ELSE valid_targets := ARRAY[]::text[]; END CASE; IF NOT (NEW.status = ANY(valid_targets)) THEN …",
+    "body": "DECLARE validos text[]; BEGIN IF OLD.status = NEW.status THEN RETURN NEW; END IF; CASE OLD.status WHEN 'pendente' THEN validos := ARRAY['em_cotacao','aprovada','rejeitada','cancelada']; WHEN 'em_cotacao' THEN validos := ARRAY['aprovada','rejeitada','cancelada']; WHEN 'aprovada' THEN validos := ARRAY['em_andamento','cancelada']; WHEN 'em_andamento' THEN validos := ARRAY['concluida','cancelada']; WHEN 'rejeitada' THEN validos := ARRAY['pendente']; ELSE validos := ARRAY[]::text[]; END CASE; IF NOT (NEW.status = ANY(validos)) THEN RAISE EXCEPTION 'Transicao de status invalida: % -> %', OLD.status, NEW.status; END IF; RETURN NEW; END",
     "raises": [
-     "Transição de status inválida: % → %"
+     "Transicao de status invalida: % -> %"
     ],
     "tables": []
    },
@@ -125595,12 +126050,12 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql",
     "security_definer": false,
     "search_path": true,
-    "body": "DECLARE valid_targets text[]; BEGIN IF OLD.status = NEW.status THEN RETURN NEW; END IF; CASE OLD.status WHEN 'pendente' THEN valid_targets := ARRAY['aprovado', 'cancelado']; WHEN 'aprovado' THEN valid_targets := ARRAY['enviado', 'em_transito', 'cancelado']; WHEN 'enviado' THEN valid_targets := ARRAY['em_transito', 'entregue', 'cancelado']; WHEN 'em_transito' THEN valid_targets := ARRAY['entregue', 'parcial', 'cancelado']; WHEN 'entregue' THEN valid_targets := ARRAY['parcial']; WHEN 'parcial' THEN valid_targets := ARRAY['entregue']; WHEN 'cancelado' THEN valid_targets := ARRAY[]::text[]; WHEN 'concluido' THEN valid_targets := ARRAY[]::text[]; ELSE valid_targets := ARRAY[]::text[]; END CASE; I …",
+    "body": "DECLARE validos text[]; BEGIN IF OLD.status = NEW.status THEN RETURN NEW; END IF; CASE OLD.status WHEN 'pendente' THEN validos := ARRAY['aprovado','cancelado']; WHEN 'aprovado' THEN validos := ARRAY['enviado','em_transito','cancelado']; ELSE validos := ARRAY[]::text[]; END CASE; IF NOT (NEW.status = ANY(validos)) THEN RAISE EXCEPTION 'Transicao de status invalida: % -> %', OLD.status, NEW.status; END IF; RETURN NEW; END",
     "raises": [
-     "Transição de status inválida: % → %"
+     "Transicao de status invalida: % -> %"
     ],
     "tables": []
    },
@@ -127254,10 +127709,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261113122616_compra_completa_scores_e_status.sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "BEGIN IF NEW.solicitacao_id IS NOT NULL THEN UPDATE public.solicitacoes SET status = 'em_andamento', updated_at = now() WHERE id = NEW.solicitacao_id AND status = 'aprovada'; END IF; RETURN NEW; END;",
+    "body": "BEGIN IF NEW.solicitacao_id IS NOT NULL THEN UPDATE public.solicitacoes SET status = 'em_andamento', updated_at = now() WHERE id = NEW.solicitacao_id AND status = 'aprovada'; END IF; RETURN NEW; END",
     "raises": [],
     "tables": [
      "solicitacoes"
@@ -130527,6 +130982,17 @@
      "v_id"
     ]
    },
+   "role": {
+    "args": "",
+    "returns": "text",
+    "lang": "sql",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT coalesce(nullif(current_setting('request.jwt.claim.role', true), ''), 'anon')",
+    "raises": [],
+    "tables": []
+   },
    "espera_excecao": {
     "args": "rotulo text, esperado text, comando text",
     "returns": "void",
@@ -131233,11 +131699,6 @@
   },
   "db_raises": [
    {
-    "function": "validate_solicitacao_status_transition",
-    "msg": "Transição de status inválida: % → %",
-    "src": "supabase/migrations/20260315150226_a87f820e-b073-45d2-8637-5fbb0dc5fbb9.sql"
-   },
-   {
     "function": "count_legacy_storage_urls",
     "msg": "Forbidden: admin only",
     "src": "supabase/migrations/20260619192533_d21a4e4f-4249-4d39-9182-edb3f6ed11ce.sql"
@@ -131838,11 +132299,6 @@
     "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql"
    },
    {
-    "function": "validate_pedido_status_transition",
-    "msg": "Transição de status inválida: % → %",
-    "src": "supabase/rollbacks/20261126120000_revert_alinha_transicoes_pagamento_pedido.sql"
-   },
-   {
     "function": "verificar_integridade_audit_logs",
     "msg": "Apenas administradores podem verificar a integridade da auditoria",
     "src": "supabase/rollbacks/20261126170000_revert_ancora_cadeia_audit_logs.sql"
@@ -132191,6 +132647,16 @@
     "function": "recusa",
     "msg": "deveria recusar: %",
     "src": "supabase/tests/sql/coleta_autorizada.test.sql"
+   },
+   {
+    "function": "validate_solicitacao_status_transition",
+    "msg": "Transicao de status invalida: % -> %",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
+   },
+   {
+    "function": "validate_pedido_status_transition",
+    "msg": "Transicao de status invalida: % -> %",
+    "src": "supabase/tests/sql/e384_fluxo_compra.test.sql"
    },
    {
     "function": "espera_excecao",
@@ -132710,8 +133176,8 @@
      "column": "status",
      "enum": "",
      "allowed": [],
-     "default": "",
-     "type": "string not null"
+     "default": "pendente",
+     "type": "text NOT NULL DEFAULT 'pendente'"
     },
     {
      "table": "cotacoes",
@@ -132799,36 +133265,25 @@
      "table": "approval_workflows",
      "column": "status",
      "enum": "",
-     "allowed": [
-      "approved",
-      "cancelled",
-      "escalated",
-      "pending",
-      "rejected"
-     ],
+     "allowed": [],
      "default": "pending",
-     "type": "TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'escalated', 'cancelled'))"
+     "type": "text NOT NULL DEFAULT 'pending'"
     },
     {
      "table": "approval_steps",
      "column": "etapa",
      "enum": "",
      "allowed": [],
-     "default": "1",
-     "type": "INTEGER NOT NULL DEFAULT 1"
+     "default": "",
+     "type": "integer NOT NULL"
     },
     {
      "table": "approval_steps",
      "column": "status",
      "enum": "",
-     "allowed": [
-      "approved",
-      "pending",
-      "rejected",
-      "skipped"
-     ],
+     "allowed": [],
      "default": "pending",
-     "type": "TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'approved', 'rejected', 'skipped'))"
+     "type": "text NOT NULL DEFAULT 'pending'"
     },
     {
      "table": "spot_pedidos",
@@ -132978,8 +133433,8 @@
       "trial",
       "churned"
      ],
-     "default": "trial",
-     "type": "tenant_status NOT NULL DEFAULT 'trial'"
+     "default": "",
+     "type": "Database[\"public\"][\"Enums\"][\"tenant_status\"] not null"
     },
     {
      "table": "scim_provisioning_log",
@@ -135303,13 +135758,15 @@
      "authenticated: auth.uid() = aprovador_id OR auth.uid() = aprovador_efetivo_id OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.ui",
      "authenticated: public.tenant_in_my_group(tenant_id)",
      "authenticated: public.tenant_in_my_group(tenant_id)",
-     "authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)"
+     "authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)",
+     "authenticated: true"
     ],
     "INSERT": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)",
      "authenticated: public.tenant_in_my_group(tenant_id)",
      "authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)",
-     "authenticated: EXISTS ( SELECT 1 FROM public.approval_workflows w JOIN public.solicitacoes s ON s.id = w.solicitacao_id WHERE w.id = approva"
+     "authenticated: EXISTS ( SELECT 1 FROM public.approval_workflows w JOIN public.solicitacoes s ON s.id = w.solicitacao_id WHERE w.id = approva",
+     "authenticated: true"
     ],
     "UPDATE": [
      "authenticated: public.tenant_in_my_group(tenant_id)",
@@ -135328,17 +135785,20 @@
      "authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')",
      "public: organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())",
      "authenticated: public.tenant_in_my_group(tenant_id)",
-     "authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p"
+     "authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p",
+     "authenticated: true"
     ],
     "INSERT": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)",
      "authenticated: public.tenant_in_my_group(tenant_id)",
-     "authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p"
+     "authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p",
+     "authenticated: true"
     ],
     "UPDATE": [
      "authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)",
      "authenticated: public.tenant_in_my_group(tenant_id)",
-     "authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p"
+     "authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p",
+     "authenticated: true"
     ],
     "DELETE": [
      "authenticated: public.tenant_in_my_group(tenant_id)",
@@ -135360,6 +135820,13 @@
     "DELETE": [
      "authenticated: public.tenant_in_my_group(tenant_id)"
     ]
+   },
+   "audit_log": {
+    "rls": "enabled",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "audit_logs": {
     "rls": "enabled",
@@ -136520,11 +136987,13 @@
     "SELECT": [
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: public.tenant_in_my_group(tenant_id)",
+     "authenticated: true"
     ],
     "INSERT": [
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: public.tenant_in_my_group(tenant_id)",
+     "authenticated: true"
     ],
     "UPDATE": [
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
@@ -136933,17 +137402,20 @@
      "public: auth.uid() = solicitante_id OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)",
      "public: organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())",
      "authenticated: public.tenant_in_my_group(tenant_id)",
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: public.tenant_in_my_group(tenant_id)",
+     "authenticated: true"
     ],
     "INSERT": [
      "public: auth.uid() = solicitante_id",
-     "authenticated: public.tenant_in_my_group(tenant_id)"
+     "authenticated: public.tenant_in_my_group(tenant_id)",
+     "authenticated: solicitante_id = auth.uid()"
     ],
     "UPDATE": [
      "authenticated: public.tenant_in_my_group(tenant_id)",
      "authenticated: solicitante_id = auth.uid() AND status IN ('pendente', 'rejeitada')",
      "authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)",
-     "authenticated: public.has_role(auth.uid(), 'buyer'::app_role) AND status = 'aprovada'"
+     "authenticated: public.has_role(auth.uid(), 'buyer'::app_role) AND status = 'aprovada'",
+     "authenticated: solicitante_id = auth.uid() OR public.has_role(auth.uid(),'admin'::app_role)"
     ],
     "DELETE": [
      "public: has_role(auth.uid(), 'admin'::app_role)",
@@ -137264,6 +137736,13 @@
      "authenticated: bucket_id = 'fiscal-documents' AND (storage.foldername(name))[1] = 'uploads' AND (storage.foldername(name))[2] = (auth.uid())",
      "authenticated: bucket_id = 'product-images' AND (owner = auth.uid() OR owner_id = (auth.uid())::text)"
     ]
+   },
+   "supabase_migrations.schema_migrations": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "supplier_bonifications": {
     "rls": "enabled",
@@ -151333,6 +151812,54 @@
    },
    {
     "kind": "grant",
+    "privs": "select, update",
+    "object": "user_roles",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update",
+    "object": "approval_steps",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "public",
+    "objkind": "tables",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/e384_fluxo_compra.stub.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "select",
     "object": "exchange_rates",
     "objkind": "table",
@@ -152971,6 +153498,10 @@
     "created_at",
     "updated_at"
    ],
+   "audit_log": [
+    "created_at"
+   ],
+   "supabase_migrations.schema_migrations": [],
    "integration_outbox": [
     "created_at",
     "created_by",
@@ -153151,6 +153682,11 @@
   "money_cols": [
    [
     "solicitacoes",
+    "valor_total",
+    "numeric"
+   ],
+   [
+    "solicitacoes",
     "valor_aprovado",
     "number"
    ],
@@ -153272,12 +153808,12 @@
    [
     "approval_workflows",
     "total_etapas",
-    "INTEGER"
+    "integer"
    ],
    [
     "approval_workflows",
     "valor",
-    "NUMERIC"
+    "numeric"
    ],
    [
     "spot_pedidos",
@@ -153825,6 +154361,16 @@
      "compara:src/components/pedidos/PedidoMobileCard.tsx",
      "compara:src/components/pedidos/SolicitarPagamentoDialog.tsx",
      "compara:src/lib/pedidoPagamento.ts"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `skipped` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:src/components/settings/TourSettingsPanel.tsx",
+     "compara:src/features/solicitacoes/fluxoAprovacao.ts",
+     "compara:src/hooks/useApprovalWorkflow.ts",
+     "compara:src/pages/admin/DependencyHealth.tsx"
     ]
    },
    {
@@ -154781,7 +155327,9 @@
    "`contracts.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`pedidos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`pagamentos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`approval_workflows.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`approval_steps.etapa` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
+   "`approval_steps.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`spot_pedidos.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`fiscal_documents.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`fiscal_documents.reconciliation_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
@@ -154819,7 +155367,7 @@
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "204/223 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
+   "206/225 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -207460,6 +208008,16 @@
     "v_qtd := public.tarefas_varrer_prazos((v_limite::timestamp - interval '1 day' + interval '9 hours') at time zone 'America/Sao_Paulo');"
    ]
   },
+  "supabase/tests/sql/e384_fluxo_compra.stub.sql": {
+   "path": "supabase/tests/sql/e384_fluxo_compra.stub.sql",
+   "lines": 157,
+   "is_test": true
+  },
+  "supabase/tests/sql/e384_fluxo_compra.test.sql": {
+   "path": "supabase/tests/sql/e384_fluxo_compra.test.sql",
+   "lines": 282,
+   "is_test": true
+  },
   "supabase/tests/sql/fila_eventos_admin.stub.sql": {
    "path": "supabase/tests/sql/fila_eventos_admin.stub.sql",
    "lines": 102,
@@ -207857,10 +208415,21 @@
   }
  },
  "git": {
-  "sha": "3ae2680508de2e0f372fc98ec47f76230fd2804c",
+  "sha": "481458e9d24919e64e7448974f2edaabff0ac848",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "481458e",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "test: prova E384 do fluxo solicitacao -> aprovacao -> compra em banco descartavel (#1563)",
+    "files": [
+     "supabase/tests/sql/e384_fluxo_compra.sh",
+     "supabase/tests/sql/e384_fluxo_compra.stub.sql",
+     "supabase/tests/sql/e384_fluxo_compra.test.sql"
+    ]
+   },
    {
     "sha": "3ae2680",
     "date": "2026-12-29",
@@ -208301,17 +208870,6 @@
      "supabase/functions/webauthn-register/identidade_test.ts",
      "supabase/functions/webauthn-register/index.ts"
     ]
-   },
-   {
-    "sha": "d69af1c",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(scim): aplica o escopo da empresa do token nas operações de usuário (#1506)",
-    "files": [
-     "docs/mapa/MATRIZ_EDGE_TABELA.md",
-     "supabase/functions/scim-v2/escopo_test.ts",
-     "supabase/functions/scim-v2/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -208360,10 +208918,6 @@
     3
    ],
    [
-    "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    3
-   ],
-   [
     "src/components/compras/SolicitacaoKanban.tsx",
     2
    ],
@@ -208393,6 +208947,10 @@
    ],
    [
     "supabase/functions/receive-os-sync/index.ts",
+    2
+   ],
+   [
+    "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
     2
    ]
   ]

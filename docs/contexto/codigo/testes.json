@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 783,
+ "total": 785,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
@@ -6781,6 +6781,8 @@
   "supabase/tests/sql/documento_qualificacao.test.sql",
   "supabase/tests/sql/e076_tarefas_compras.stub.sql",
   "supabase/tests/sql/e076_tarefas_compras.test.sql",
+  "supabase/tests/sql/e384_fluxo_compra.stub.sql",
+  "supabase/tests/sql/e384_fluxo_compra.test.sql",
   "supabase/tests/sql/fila_eventos_admin.stub.sql",
   "supabase/tests/sql/fila_eventos_admin.test.sql",
   "supabase/tests/sql/fk_sem_indice.stub.sql",
