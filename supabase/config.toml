@@ -42,6 +42,11 @@ verify_jwt = false
 [functions.eventos-inbox]
 verify_jwt = false
 
+# Convite do portal do fornecedor: quem esta de fora recebe um link e nao tem JWT; o proprio
+# convite e' a credencial (token conferido dentro da funcao).
+[functions.portal-fornecedor-convite]
+verify_jwt = false
+
 # Despachante da outbox do kit (RB-004): e o que esvazia `outbox_entregas`. Quem chama
 # e o cron `eventos-despachante-1min` (migration 20261215120000) com `x-cron-secret`
 # lido de `vault.decrypted_secrets` em tempo de execucao; crons que usam
