@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "test(e353): prova que a segunda origem do mesmo item e recusada pelo banco (#1567)",
    "test: prova E384 do fluxo solicitacao -> aprovacao -> compra em banco descartavel (#1563)",
    "fix(datas): prazo conta por dia do calendário em pagamentos, contratos, pedidos e entregas (#1553)",
    "feat(tarefas): O.S. fechada no fim do expediente vence na manhã seguinte (#1528)",
-   "fix(compras): uma compra por item do pedido, venha do vendedor ou do Design (#1559)",
-   "chore(deps): une os 3 bumps do Dependabot numa entrega (#1557)"
+   "fix(compras): uma compra por item do pedido, venha do vendedor ou do Design (#1559)"
   ]
  },
  "pr_template": null,

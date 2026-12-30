@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 785,
+ "total": 787,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
@@ -6810,7 +6810,9 @@
   "supabase/tests/sql/rls_auth_subselect.test.sql",
   "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
   "supabase/tests/sql/triagem_ok.stub.sql",
-  "supabase/tests/sql/triagem_ok.test.sql"
+  "supabase/tests/sql/triagem_ok.test.sql",
+  "supabase/tests/sql/uma_compra_por_item.stub.sql",
+  "supabase/tests/sql/uma_compra_por_item.test.sql"
  ],
  "cobertura_por_arquivo": {
   "scripts/automation.mjs": 1,

@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "481458e9d24919e64e7448974f2edaabff0ac848",
+  "sha": "e7c73259a48851297700dfb839b120c3bb434365",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-30 10:37 UTC",
-  "files_total": 2716,
-  "code_files": 2442,
-  "code_lines": 410662,
+  "generated_at": "2026-12-30 13:51 UTC",
+  "files_total": 2719,
+  "code_files": 2444,
+  "code_lines": 410789,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "cc22122f61ab7092",
+ "facts_hash": "18888cc9b93f390f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -327,7 +327,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 837,
-   ".sql": 817,
+   ".sql": 819,
    ".tsx": 694,
    ".mjs": 85,
    ".py": 5,
@@ -37022,6 +37022,8 @@
    "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
    "supabase/tests/sql/triagem_ok.stub.sql",
    "supabase/tests/sql/triagem_ok.test.sql",
+   "supabase/tests/sql/uma_compra_por_item.stub.sql",
+   "supabase/tests/sql/uma_compra_por_item.test.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -57783,8 +57785,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 47,
-   "lines": 6066,
+   "files": 49,
+   "lines": 6193,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57837,7 +57839,9 @@
     "supabase/tests/sql/rls_auth_subselect.test.sql",
     "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
     "supabase/tests/sql/triagem_ok.stub.sql",
-    "supabase/tests/sql/triagem_ok.test.sql"
+    "supabase/tests/sql/triagem_ok.test.sql",
+    "supabase/tests/sql/uma_compra_por_item.stub.sql",
+    "supabase/tests/sql/uma_compra_por_item.test.sql"
    ]
   },
   {
@@ -208169,6 +208173,16 @@
     "gen_random_uuid(), 'estoki', now() + interval '1 hour',"
    ]
   },
+  "supabase/tests/sql/uma_compra_por_item.stub.sql": {
+   "path": "supabase/tests/sql/uma_compra_por_item.stub.sql",
+   "lines": 13,
+   "is_test": true
+  },
+  "supabase/tests/sql/uma_compra_por_item.test.sql": {
+   "path": "supabase/tests/sql/uma_compra_por_item.test.sql",
+   "lines": 114,
+   "is_test": true
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -208415,10 +208429,21 @@
   }
  },
  "git": {
-  "sha": "481458e9d24919e64e7448974f2edaabff0ac848",
+  "sha": "e7c73259a48851297700dfb839b120c3bb434365",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "e7c7325",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "test(e353): prova que a segunda origem do mesmo item e recusada pelo banco (#1567)",
+    "files": [
+     "supabase/tests/sql/uma_compra_por_item.sh",
+     "supabase/tests/sql/uma_compra_por_item.stub.sql",
+     "supabase/tests/sql/uma_compra_por_item.test.sql"
+    ]
+   },
    {
     "sha": "481458e",
     "date": "2026-12-30",
@@ -208859,16 +208884,6 @@
      "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
      "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/pages/solicitacoes/Solicitacoes.tsx"
-    ]
-   },
-   {
-    "sha": "b1cc1af",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(auth): usar a identidade da sessão no cadastro de passkey (#1518)",
-    "files": [
-     "supabase/functions/webauthn-register/identidade_test.ts",
-     "supabase/functions/webauthn-register/index.ts"
     ]
    }
   ],
