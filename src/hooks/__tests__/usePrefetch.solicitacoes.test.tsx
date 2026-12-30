@@ -12,8 +12,11 @@ vi.mock('@/features/auth', () => ({
   useAuth: () => ({ user: { id: 'u1' }, organizationId: 'org1' }),
 }));
 
+// Etapa E181: a listagem passou a excluir arquivadas (`.is('arquivado_em', null)`),
+// entao `eq` devolve `{ range, is }` e `is` encadeia no `range`.
 const range = vi.fn(() => Promise.resolve({ data: [{ id: 's1' }], error: null, count: 1 }));
-const eq = vi.fn(() => ({ range }));
+const is = vi.fn(() => ({ range }));
+const eq = vi.fn(() => ({ range, is }));
 const order = vi.fn(() => ({ eq }));
 
 vi.mock('@/integrations/supabase/client', () => ({
