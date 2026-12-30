@@ -1,6 +1,13 @@
 -- 20270111190000: ocorrencia encerrada com desfecho, desconto no saldo e aviso ao Financeiro.
 -- Roda pelo triagem_ok.sh, depois do compra_encerrada.test.sql; desfaz tudo.
 begin;
+-- Em producao um gatilho entrega ao motor de tarefas o aviso que entra sem carimbo, antes da ponte.
+create function pg_temp.entra_carimbado() returns trigger language plpgsql as $$
+begin
+  if new.tipo = 'ocorrencia.aberta' and new.processado_em is null then raise exception 'ocorrencia.aberta entrou sem carimbo'; end if;
+  return null;
+end $$;
+create trigger teste_entra_carimbado after insert on public.evento_inbox for each row execute function pg_temp.entra_carimbado();
 create function pg_temp.papel(p text) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('role', p)::text, true) $$;
 create function pg_temp.triar(p_ped uuid, p_triagem text, p_apr int, p_rec int, p_rep int, p_origem text default null) returns jsonb language sql as $$
   select public.registrar_triagem_ok(gen_random_uuid(), 'estoki', clock_timestamp(), jsonb_build_object('supply_pedido_compra_id', p_ped),
@@ -40,6 +47,29 @@ create function pg_temp.abrir(p_ped uuid, p_oc text, p_qtd numeric, p_quando tim
 create function pg_temp.estoki(p_ped uuid, p_oc text, p_qtd numeric, p_mais jsonb, p_quando timestamptz) returns jsonb language sql as $$
   select public.registrar_ocorrencia_aberta(gen_random_uuid(), 'estoki', p_quando, jsonb_build_object('supply_pedido_compra_id', p_ped),
     jsonb_build_object('ocorrencia_id', p_oc, 'motivo', 'mancha', 'quantidade_divergente', p_qtd) || p_mais) $$;
+create function pg_temp.triar_lote(p_ped uuid, p_lote text, p_triagem text, p_apr int, p_rec int, p_rep int, p_origem text default null) returns jsonb language sql as $$
+  select public.registrar_triagem_ok(gen_random_uuid(), 'estoki', clock_timestamp(), jsonb_build_object('supply_pedido_compra_id', p_ped),
+    jsonb_strip_nulls(jsonb_build_object('estoki_triagem_id', p_triagem, 'estoki_lote_id', p_lote, 'triagem_origem_id', p_origem, 'resultado', 'x', 'liberacao', 'parcial',
+      'quantidade_aprovada', p_apr, 'quantidade_recebida', p_rec, 'quantidade_reprovada', p_rep))) $$;
+-- Dois lotes de 50, com 10 reprovadas em cada um.
+create function pg_temp.dois_lotes(p_a text, p_b text, p_com_lote boolean default true) returns uuid language plpgsql as $$
+declare v uuid := pg_temp.ordem(50);
+begin
+  perform pg_temp.triar_lote(v, 'LA', p_a || '-T1', 40, 50, 10); perform pg_temp.triar_lote(v, 'LB', p_b || '-T1', 40, 50, 10);
+  perform pg_temp.estoki(v, p_a, 10, jsonb_build_object('quantidade_recusada', 10) || case when p_com_lote then '{"estoki_lote_id":"LA"}' else '{}' end::jsonb, now());
+  perform pg_temp.estoki(v, p_b, 10, jsonb_build_object('quantidade_recusada', 10) || case when p_com_lote then '{"estoki_lote_id":"LB"}' else '{}' end::jsonb, now());
+  return v;
+end $$;
+-- Um lote so de 100, triado em duas partes com 10 reprovadas cada.
+create function pg_temp.mesmo_lote(p_a text, p_b text) returns uuid language plpgsql as $$
+declare v uuid := pg_temp.ordem(50);
+begin
+  perform pg_temp.triar_lote(v, 'LA', p_a || '-T1', 40, 100, 10); perform pg_temp.triar_lote(v, 'LA', p_b || '-T1', 40, 100, 10);
+  perform pg_temp.estoki(v, p_a, 10, '{"quantidade_recusada":10,"estoki_lote_id":"LA"}', now()); perform pg_temp.estoki(v, p_b, 10, '{"quantidade_recusada":10,"estoki_lote_id":"LA"}', now());
+  return v;
+end $$;
+create function pg_temp.conferir(p_oc text) returns text language sql as $$
+  select count(*)::text from public.system_alerts where alert_type = 'compra_encerrada_confira_desconto' and metadata ->> 'ocorrencia_id' = p_oc $$;
 create function pg_temp.resolver(p_oc text, p_desfecho text, p_valor numeric default null, p_ja boolean default null) returns jsonb language plpgsql as $$
 declare r jsonb; v_id uuid := (select o.id from public.pedido_ocorrencias o where o.ocorrencia_id = p_oc);
 begin
@@ -101,6 +131,46 @@ begin
   perform pg_temp.triar(v, 'T1', 60, 60, 0);
   r := pg_temp.resolver('OC20', 'aceito_sem_ajuste');
   perform pg_temp.igual('aceite nao aprova', (r ->> 'aguarda_aprovacao_de') || ' ' || public.saldo_retido_por(v), '40 aguarda_estoque_aprovar');
+
+  -- Dois lotes: a aprovacao de um nao serve ao aceite do outro.
+  v := pg_temp.dois_lotes('OC30', 'OC31'); perform pg_temp.resolver('OC30', 'abatimento', 50); perform pg_temp.resolver('OC31', 'reposicao');
+  perform pg_temp.triar_lote(v, 'LB', 'OC31-T2', 10, 10, 0, 'OC31-T1');
+  perform pg_temp.igual('aceite num lote, reposicao no outro', public.aceitas_sem_aprovacao(v) || ' ' || (pg_temp.encerrar(v) ->> 'valor_devido'), '10 900.00');
+  v := pg_temp.dois_lotes('OC32', 'OC33'); perform pg_temp.resolver('OC32', 'abatimento', 30); perform pg_temp.resolver('OC33', 'abatimento', 50);
+  perform pg_temp.triar_lote(v, 'LA', 'OC32-T2', 10, 10, 0, 'OC32-T1');
+  perform pg_temp.igual('dois aceites, um aprovado', pg_temp.encerrar(v) ->> 'valor_devido', '870.00');
+  -- O Estoque aprova 6 das 10: o desconto fica na proporcao.
+  v := pg_temp.ordem(50); perform pg_temp.triar_lote(v, 'LA', 'OC34-T1', 90, 100, 10); perform pg_temp.estoki(v, 'OC34', 10, '{"quantidade_recusada":10,"estoki_lote_id":"LA"}', now());
+  perform pg_temp.resolver('OC34', 'abatimento', 50); perform pg_temp.triar_lote(v, 'LA', 'OC34-T2', 6, 10, 4, 'OC34-T1');
+  perform pg_temp.igual('aprovou 6 de 10', public.aceitas_sem_aprovacao(v) || ' ' || (pg_temp.encerrar(v) ->> 'valor_devido'), '4 930.00');
+  perform pg_temp.igual('desconto proporcional avisado', (select (o.dados ->> 'valor_abatimento')::numeric::numeric(10,2)::text from public.outbox o where o.chave_unica = 'ocorrencia:OC34:resolvida:r2'), '30.00');
+  -- Sem o lote, com outra ocorrencia na ordem: nao adivinha, mantem o desconto e avisa.
+  v := pg_temp.dois_lotes('OC35', 'OC36', false); perform pg_temp.resolver('OC35', 'abatimento', 50); perform pg_temp.resolver('OC36', 'reposicao');
+  perform pg_temp.triar_lote(v, 'LB', 'OC36-T2', 10, 10, 0, 'OC36-T1');
+  perform pg_temp.igual('sem lote', pg_temp.encerrar(v) ->> 'valor_devido', '850.00');
+  perform pg_temp.igual('sem lote avisa', pg_temp.conferir('OC35'), '1');
+  -- Nenhuma aprovacao: nao ha o que adivinhar, o desconto cai.
+  v := pg_temp.dois_lotes('OC37', 'OC38', false); perform pg_temp.resolver('OC37', 'abatimento', 50); perform pg_temp.resolver('OC38', 'reposicao');
+  perform pg_temp.igual('sem lote e sem aprovacao', (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.conferir('OC37'), '800.00 0');
+  -- Duas triagens reprovadas no MESMO lote, as duas aceitas, e o Estoque aprova so uma: nao adivinha.
+  v := pg_temp.mesmo_lote('OC40', 'OC41'); perform pg_temp.resolver('OC40', 'abatimento', 30); perform pg_temp.resolver('OC41', 'abatimento', 50);
+  perform pg_temp.triar_lote(v, 'LA', 'OC40-T2', 10, 10, 0, 'OC40-T1');
+  perform pg_temp.igual('mesmo lote, uma aprovada', public.aceitas_sem_aprovacao(v) || ' ' || (pg_temp.encerrar(v) ->> 'valor_devido'), '10 820.00');
+  perform pg_temp.igual('mesmo lote avisa nas duas', pg_temp.conferir('OC40') || pg_temp.conferir('OC41'), '11');
+  -- Aprovadas as duas: paga com os dois descontos, sem aviso.
+  v := pg_temp.mesmo_lote('OC42', 'OC43'); perform pg_temp.resolver('OC42', 'abatimento', 30); perform pg_temp.resolver('OC43', 'abatimento', 50);
+  perform pg_temp.triar_lote(v, 'LA', 'OC42-T2', 10, 10, 0, 'OC42-T1'); perform pg_temp.triar_lote(v, 'LA', 'OC43-T2', 10, 10, 0, 'OC43-T1');
+  perform pg_temp.igual('mesmo lote, as duas aprovadas', public.aceitas_sem_aprovacao(v) || ' ' || pg_temp.saldo(v)
+    || ' ' || (select bool_and(d.certo)::text from public.descontos_da_compra(v) d), '0 aprovado 420.00 true');
+  -- A segunda foi aceita depois da aprovacao: a hora do aceite nao diz de quem foi a aprovacao. Segura e avisa.
+  v := pg_temp.mesmo_lote('OC44', 'OC45'); perform pg_temp.resolver('OC44', 'abatimento', 30);
+  perform pg_temp.triar_lote(v, 'LA', 'OC44-T2', 10, 10, 0, 'OC44-T1'); perform pg_temp.resolver('OC45', 'abatimento', 50);
+  perform pg_temp.igual('aceita depois', public.aceitas_sem_aprovacao(v) || ' ' || (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.conferir('OC44') || pg_temp.conferir('OC45'), '10 820.00 11');
+  -- Reprovada e falta no mesmo lote: a falta nao passa por nova triagem e nao deixa duvida.
+  v := pg_temp.ordem(50); perform pg_temp.triar_lote(v, 'LA', 'OC46-T1', 80, 90, 10); perform pg_temp.estoki(v, 'OC46', 10, '{"quantidade_recusada":10,"estoki_lote_id":"LA"}', now());
+  perform pg_temp.estoki(v, 'OC47', 10, '{"quantidade_em_falta":10,"estoki_lote_id":"LA"}', now());
+  perform pg_temp.resolver('OC46', 'abatimento', 50); perform pg_temp.resolver('OC47', 'reposicao'); perform pg_temp.triar_lote(v, 'LA', 'OC46-T2', 6, 10, 4, 'OC46-T1');
+  perform pg_temp.igual('falta no mesmo lote', (pg_temp.encerrar(v) ->> 'valor_devido') || ' ' || pg_temp.conferir('OC46'), '830.00 0');
 
   -- Reposicao aprovada: o Estoki manda zero com o motivo, e a ocorrencia se resolve sozinha.
   v := pg_temp.ordem(50); perform pg_temp.triar(v, 'T1', 90, 100, 10); perform pg_temp.estoki(v, 'OC21', 10, '{"quantidade_recusada":10}', now() - interval '2 hours');
@@ -248,9 +318,9 @@ begin
   perform pg_temp.abrir(v, 'OC6', 8, now() + interval '1 hour');
   perform pg_temp.igual('quantidade corrigida', (select trunc(quantidade_divergente)::text from public.pedido_ocorrencias where ocorrencia_id = 'OC6'), '4');
   perform pg_temp.abrir(v, 'OC6', 0, now() + interval '3 hours'); perform pg_temp.abrir(v, 'OC6', 0, now() + interval '4 hours');
-  perform pg_temp.igual('zero avisa uma vez e nao encerra', (select count(*) || ' ' || public.ocorrencias_abertas_do_pedido(v) from public.system_alerts where alert_type = 'ocorrencia_sem_divergencia'), '1 1');
+  perform pg_temp.igual('zero avisa uma vez e nao encerra', (select count(*) || ' ' || public.ocorrencias_abertas_do_pedido(v) from public.system_alerts where alert_type = 'ocorrencia_sem_divergencia' and metadata ->> 'ocorrencia_id' = 'OC6'), '1 1');
 
-  if has_function_privilege('authenticated', 'public.compra_recalcular(uuid)', 'execute') or has_function_privilege('service_role', 'public.compra_recalcular(uuid)', 'execute')
+  if has_function_privilege('authenticated', 'public.compra_recalcular(uuid,uuid)', 'execute') or has_function_privilege('service_role', 'public.compra_recalcular(uuid,uuid)', 'execute')
      or has_function_privilege('authenticated', 'public.ocorrencia_publicar_resolvida(uuid,boolean)', 'execute') or has_function_privilege('anon', 'public.tirar_desconto_da_ocorrencia(uuid,text)', 'execute')
      or has_function_privilege('anon', 'public.fechar_ocorrencia_fornecedor(uuid,text,text,numeric,boolean)', 'execute')
      or to_regprocedure('public.fechar_ocorrencia_fornecedor(uuid,text)') is not null then raise exception 'permissao sobrando'; end if;
