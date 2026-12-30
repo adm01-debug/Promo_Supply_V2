@@ -875,9 +875,9 @@
         "name": "xbz-proxy",
         "slug": "xbz-proxy",
         "status": "ACTIVE",
-        "updated_at": 1798558002643,
+        "updated_at": 1798671229396,
         "verify_jwt": true,
-        "version": 86
+        "version": 87
       },
       {
         "created_at": 1794580663042,

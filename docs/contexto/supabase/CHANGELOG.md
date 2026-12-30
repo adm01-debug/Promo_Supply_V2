@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 23:10 UTC
+
+- **edge functions** alterado (1): `xbz-proxy`
+
 ## 2026-12-30 22:18 UTC
 
 - **colunas** adicionado (5): `public.sla_config.created_at`, `public.sla_config.critical_days`, `public.sla_config.tenant_id`, `public.sla_config.updated_at`, `public.sla_config.warning_days`
