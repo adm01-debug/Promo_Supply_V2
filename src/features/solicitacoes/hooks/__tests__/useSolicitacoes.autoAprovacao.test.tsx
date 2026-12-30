@@ -88,7 +88,7 @@ describe('createSolicitacao com auto aprovacao do banco', () => {
     expect(String(h.sucesso.mock.calls[0][0])).toContain('aprovada automaticamente');
   });
 
-  it('cria o workflow quando o banco devolve a solicitacao pendente', async () => {
+  it('nao duplica o workflow quando o banco ja o abriu (solicitacao pendente)', async () => {
     h.inserir.mockResolvedValue({
       data: { id: 'sol-2', numero: 'SOL-0002', status: 'pendente' },
       error: null,
@@ -97,8 +97,9 @@ describe('createSolicitacao com auto aprovacao do banco', () => {
     await criar(entrada);
     await waitFor(() => expect(h.sucesso).toHaveBeenCalled());
 
-    expect(h.criarWorkflow).toHaveBeenCalledTimes(1);
-    expect(h.criarWorkflow).toHaveBeenCalledWith('sol-2', 500, undefined);
+    // O fluxo nasce no banco (migration 20270111173000); abrir de novo aqui criaria
+    // uma aprovacao pendente que ninguem consegue concluir.
+    expect(h.criarWorkflow).not.toHaveBeenCalled();
     expect(String(h.sucesso.mock.calls[0][0])).toContain('enviada para aprova');
   });
 });

@@ -3,71 +3,69 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 
 /**
- * QA-073/074 — "o controle de alçada não existe na prática".
+ * QA-073/074 -- "o controle de alcada nao existe na pratica", versao de 30/12/2026.
  *
- * A cadeia real é: `useSolicitacoes.criar` chama `createWorkflow`, que precisa de
- * uma `approval_rules` aplicável OU de um `manager_id` no centro de custo. Sem
- * nenhum dos dois, `createWorkflow` fazia `toast.error` + `return null` **seco**:
+ * A versao original deste arquivo travava `createWorkflow` no JS: sem regra e sem
+ * gestor, a tela empilhava a solicitacao na DLQ e avisava que a compra seguia sem
+ * aprovacao. Com a alcada por papel (migration 20270111173000) quem abre o fluxo,
+ * escolhe a regra e resolve a delegacao passou a ser o banco -- nao existe mais
+ * `if (!rule && !ccManagerId)` para empilhar na DLQ.
  *
- * - era o único caminho de falha que NÃO ia para a DLQ (todos os outros passam
- *   por `pushToDLQ` no `catch`);
- * - a solicitação já estava criada e seguia sem workflow nenhum;
- * - e aí aprovar a cotação promovia a solicitação direto, porque o trigger só
- *   se protege de workflow **existente e não aprovado**.
+ * O problema que o QA-073/074 descreve continua valendo e agora e resolvido no
+ * banco: compra sem regra aplicavel abre fluxo com a etapa sem regra (rule_id
+ * nulo), e o escalonamento acha essa etapa e avisa a gestao em vez de deixar a
+ * solicitacao para tras sem rastro. O que se cobra aqui:
  *
- * Resultado: nenhuma alçada, nenhum rastro, nenhuma fila para reprocessar. Este
- * teste trava as duas correções que não dependem de decisão de negócio.
+ * 1. a tela nao abre fluxo por conta propria (nem orfao, nem duplicado);
+ * 2. a auditoria da criacao nao depende do workflow;
+ * 3. o banco trata a compra sem aprovador (a parte que sobrou para o SQL).
  */
 
 const ler = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf-8");
 
-describe("QA-073/074 — falha de alçada fica recuperável", () => {
-  const fonte = ler("src/hooks/useApprovalWorkflow.ts");
+describe("QA-073/074 -- compra sem regra nao some sem rastro", () => {
+  const hook = ler("src/hooks/useApprovalWorkflow.ts");
+  const solicitacoes = ler("src/features/solicitacoes/hooks/useSolicitacoes.ts");
+  const migration = ler("supabase/migrations/20270111173000_alcada_de_compra_por_papel.sql");
 
-  it("sem regra e sem gestor, o item vai para a DLQ em vez de sumir", () => {
-    const i = fonte.indexOf("if (!rule && !ccManagerId) {");
-    expect(i).toBeGreaterThan(0);
-    const bloco = fonte.slice(i, i + 1200);
-    expect(bloco).toContain("pushToDLQ('create_workflow'");
-    expect(bloco).toContain("if (!fromDLQ)");
+  it("a tela pede ao banco que abra o fluxo em vez de montar a alcada", () => {
+    expect(hook).toContain("supabase.rpc('alcada_reprocessar'");
+    // O laco em JS que resolvia regra e delegacao na tela saiu.
+    expect(hook).not.toContain("getEffectiveApprover");
   });
 
-  it("o aviso diz a consequencia, nao so o motivo tecnico", () => {
-    expect(fonte).toContain("A solicitação segue SEM aprovação de alçada");
+  it("a tela diz a consequencia quando o banco nao abre fluxo", () => {
+    expect(hook).toContain("Nenhuma regra de aprova");
   });
 
-  it("o retry pela DLQ nao reenfileira o mesmo item (fromDLQ respeitado)", () => {
-    const i = fonte.indexOf("if (!rule && !ccManagerId) {");
-    const bloco = fonte.slice(i, i + 1200);
-    const posGuarda = bloco.indexOf("if (!fromDLQ)");
-    const posPush = bloco.indexOf("pushToDLQ");
-    expect(posGuarda).toBeGreaterThan(0);
-    expect(posPush).toBeGreaterThan(posGuarda);
+  it("o banco avisa a gestao quando o fluxo fica sem para quem subir", () => {
+    // Etapa sem regra entra na varredura: e ela que denuncia a compra sem aprovador.
+    expect(migration).toContain("OR f.rule_id IS NULL");
+    expect(migration).toContain("sem_para_quem");
+    expect(migration).toContain("alcada_avisar_gestao");
   });
 
-  it("a falha tambem fica no log, com a solicitacao identificada", () => {
-    const i = fonte.indexOf("if (!rule && !ccManagerId) {");
-    const bloco = fonte.slice(i, i + 1200);
-    expect(bloco).toContain("logger.error(");
-    expect(bloco).toContain("solicitacaoId, valor, categoriaId");
+  it("o banco consulta a alcada uma vez por solicitacao, nao uma por aprovador", () => {
+    // Uma unica chamada a RPC no caminho de abrir o fluxo.
+    const trecho = hook.slice(hook.indexOf("const createWorkflow"), hook.indexOf("const approveStep"));
+    expect(trecho.match(/supabase\.rpc\(/g)).toHaveLength(1);
   });
 });
 
-describe("QA-073/074 — criacao de solicitacao sempre audita", () => {
-  const fonte = ler("src/features/solicitacoes/hooks/useSolicitacoes.ts");
+describe("QA-073/074 -- criacao de solicitacao sempre audita", () => {
+  const solicitacoes = ler("src/features/solicitacoes/hooks/useSolicitacoes.ts");
 
-  it("o log de auditoria saiu de dentro do if do workflow", () => {
-    const iWorkflow = fonte.indexOf("await createWorkflow(solData.id");
-    const iAudit = fonte.indexOf("auditHelpers.logCreate(");
-    expect(iWorkflow).toBeGreaterThan(0);
-    expect(iAudit).toBeGreaterThan(iWorkflow);
-    // O `if` que guarda a auditoria agora e' só `if (solData)`.
-    const antes = fonte.slice(0, iAudit);
-    const ultimoIf = antes.lastIndexOf("if (");
-    expect(fonte.slice(ultimoIf, ultimoIf + 20)).toContain("if (solData)");
+  it("o log de auditoria nao depende do workflow", () => {
+    const iAudit = solicitacoes.indexOf("auditHelpers.logCreate(");
+    expect(iAudit).toBeGreaterThan(0);
+    // A auditoria fica dentro de `if (solData)`, fora de qualquer bloco de fluxo.
+    const antes = solicitacoes.slice(0, iAudit);
+    const ultimoIf = antes.lastIndexOf("if (solData)");
+    expect(ultimoIf).toBeGreaterThan(0);
   });
 
-  it("solicitacao auto-aprovada nao cria workflow pendente orfao", () => {
-    expect(fonte).toContain("&& !autoAprovada) {");
+  it("a tela nao cria workflow pendente orfao na criacao", () => {
+    // Quem abre o fluxo e o gatilho do banco; a tela so reprocessa por acao.
+    expect(solicitacoes).not.toContain("createWorkflow(");
   });
 });

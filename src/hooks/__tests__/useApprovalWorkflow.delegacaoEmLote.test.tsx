@@ -1,9 +1,17 @@
 /**
- * QA-217: `getEffectiveApprover` era chamada dentro do laco de aprovadores, uma
- * ida ao banco por aprovador, cada uma esperando a anterior (N+1 sequencial).
- * Com 5 aprovadores e 150 ms de ida e volta, criar o workflow custava ~900 ms de
- * espera so em delegacao. Estes testes cobram UMA rodada paralela, sem repetir
- * aprovador, e garantem que as etapas continuam identicas.
+ * QA-217 / alcada por papel (migration 20270111173000): a resolucao da delegacao
+ * (quem aprova por quem) saiu do laco em JS e passou a acontecer dentro de
+ * `alcada_reprocessar`, numa unica chamada ao banco -- a versao anterior deste
+ * arquivo cobrava a rodada paralela do N+1 em `getEffectiveApprover`, que deixou
+ * de existir no caminho da tela.
+ *
+ * O que se cobra aqui e o contrato que sobrou: o banco e consultado UMA vez com a
+ * solicitacao certa, nenhuma etapa e montada na tela, a lista e recarregada quando
+ * o banco abre o fluxo, e a recusa (sem regra / sem gestor / erro) vira aviso sem
+ * fluxo inventado.
+ *
+ * A resolucao da delegacao em si (quem recebeu decide) e provada no banco, em
+ * supabase/tests/sql/alcada_por_papel.test.sql.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act } from '@testing-library/react';
@@ -13,15 +21,16 @@ import React from 'react';
 const h = vi.hoisted(() => {
   const semEfeito = async () => {};
   const estado = {
-    /** ids pedidos a `getEffectiveApprover`, na ordem em que chegaram. */
-    pedidos: [] as string[],
-    /** quantas chamadas estavam em voo ao mesmo tempo (pico). */
-    emVooMax: 0,
-    emVoo: 0,
-    /** delegacoes vigentes: aprovador -> efetivo. */
-    delegacoes: {} as Record<string, { approver_id: string; delegation_id: string | null }>,
-    /** linhas inseridas em approval_steps. */
+    /** argumentos de cada chamada a alcada_reprocessar. */
+    chamadas: [] as { p_solicitacao: string }[],
+    /** o que o banco devolve: true = abriu o fluxo. */
+    reprocessa: true as boolean,
+    /** true = o banco responde com erro. */
+    comErro: false,
+    /** linhas inseridas em approval_steps pela tela (deve ficar sempre vazio). */
     etapasInseridas: [] as Record<string, unknown>[],
+    /** quantas vezes a lista de fluxos pendentes foi recarregada. */
+    recarregou: 0,
     managerId: null as string | null,
     regra: null as { id: string; tempo_limite_horas: number; aprovadores: { user_id: string }[] } | null,
   };
@@ -54,17 +63,6 @@ vi.mock('../useApprovalRules', () => {
     fetchRules: semEfeito, fetchDelegations: semEfeito,
     findApplicableRule: () => null,
     findApplicableRuleRPC: async () => h.estado.regra?.id ?? null,
-    getEffectiveApprover: async (id: string) => {
-      h.estado.pedidos.push(id);
-      h.estado.emVoo += 1;
-      h.estado.emVooMax = Math.max(h.estado.emVooMax, h.estado.emVoo);
-      // Dois ticks: se as chamadas fossem sequenciais, emVooMax ficaria em 1.
-      await Promise.resolve();
-      await Promise.resolve();
-      h.estado.emVoo -= 1;
-      const d = h.estado.delegacoes[id];
-      return d ? [d] : [];
-    },
     saveRule: semEfeito, deleteRule: semEfeito, saveDelegation: semEfeito, deleteDelegation: semEfeito,
   };
   return { useApprovalRules: () => api };
@@ -72,28 +70,24 @@ vi.mock('../useApprovalRules', () => {
 
 vi.mock('@/integrations/supabase/client', () => {
   const criarChain = (tabela: string) => {
-    let mutando = false;
     const chain: Record<string, unknown> = {};
     chain['insert'] = vi.fn((linhas: unknown) => {
-      mutando = true;
       if (tabela === 'approval_steps') {
         const lista = Array.isArray(linhas) ? linhas : [linhas];
         h.estado.etapasInseridas.push(...(lista as Record<string, unknown>[]));
       }
       return chain;
     });
-    chain['update'] = vi.fn(() => { mutando = true; return chain; });
-    chain['delete'] = vi.fn(() => { mutando = true; return chain; });
-    for (const m of ['eq', 'in', 'neq', 'order', 'range', 'limit', 'or', 'filter', 'match', 'is', 'gte', 'lte', 'contains']) {
+    for (const m of ['update', 'delete', 'eq', 'in', 'neq', 'order', 'range', 'limit', 'or', 'filter', 'match', 'is', 'gte', 'lte', 'contains']) {
       chain[m] = vi.fn(() => chain);
     }
-    chain['select'] = vi.fn(() => chain);
+    chain['select'] = vi.fn(() => {
+      if (tabela === 'approval_workflows') h.estado.recarregou += 1;
+      return chain;
+    });
     chain['single'] = vi.fn(async () => {
       if (tabela === 'solicitacoes') {
         return { data: { id: 'sol-1', cost_center: { manager_id: h.estado.managerId } }, error: null };
-      }
-      if (tabela === 'approval_workflows' && mutando) {
-        return { data: { id: 'wf-1', status: 'pending', solicitacao_id: 'sol-1' }, error: null };
       }
       return { data: null, error: null };
     });
@@ -105,7 +99,14 @@ vi.mock('@/integrations/supabase/client', () => {
   return {
     supabase: {
       from: vi.fn((tabela: string) => criarChain(tabela)),
-      rpc: vi.fn(async () => ({ data: null, error: null })),
+      rpc: vi.fn(async (funcao: string, args: Record<string, unknown>) => {
+        if (funcao === 'alcada_reprocessar') {
+          h.estado.chamadas.push({ p_solicitacao: String(args?.['p_solicitacao']) });
+          if (h.estado.comErro) return { data: null, error: new Error('banco fora') };
+          return { data: h.estado.reprocessa, error: null };
+        }
+        return { data: null, error: null };
+      }),
       channel: vi.fn(() => ({ on: vi.fn().mockReturnThis(), subscribe: vi.fn() })),
     },
   };
@@ -126,91 +127,82 @@ const regraCom = (ids: string[]) => ({
   aprovadores: ids.map((user_id) => ({ user_id })),
 });
 
-async function criar() {
+async function criar(): Promise<boolean> {
   const { result } = renderHook(() => useApprovalWorkflow(), { wrapper: criarWrapper() });
-  await act(async () => { await result.current.createWorkflow('sol-1'); });
+  let devolveu = false;
+  await act(async () => { devolveu = await result.current.createWorkflow('sol-1'); });
+  return devolveu;
 }
 
-describe('useApprovalWorkflow.createWorkflow — delegacao resolvida em lote (QA-217)', () => {
+describe('useApprovalWorkflow.createWorkflow -- delegacao resolvida no banco', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    h.estado.pedidos = [];
-    h.estado.emVoo = 0;
-    h.estado.emVooMax = 0;
-    h.estado.delegacoes = {};
+    h.estado.chamadas = [];
+    h.estado.reprocessa = true;
+    h.estado.comErro = false;
     h.estado.etapasInseridas = [];
+    h.estado.recarregou = 0;
     h.estado.managerId = null;
     h.estado.regra = null;
   });
 
-  it('5 aprovadores + gestor: as 6 consultas saem na MESMA rodada, nao em fila', async () => {
+  it('5 aprovadores + gestor: o banco e consultado uma vez so, nao uma vez por aprovador', async () => {
     h.estado.managerId = 'gestor';
     h.estado.regra = regraCom(['a1', 'a2', 'a3', 'a4', 'a5']);
-    await criar();
 
-    expect(h.estado.pedidos).toHaveLength(6);
-    // Era 1 (cada await esperava o anterior). Agora todas em voo juntas.
-    expect(h.estado.emVooMax).toBe(6);
+    const ok = await criar();
+
+    expect(ok).toBe(true);
+    expect(h.estado.chamadas).toHaveLength(1);
+    expect(h.estado.chamadas[0]).toEqual({ p_solicitacao: 'sol-1' });
   });
 
-  it('aprovador repetido na regra nao e consultado duas vezes', async () => {
-    h.estado.managerId = 'gestor';
-    h.estado.regra = regraCom(['a1', 'a1', 'a2']);
-    await criar();
-
-    expect([...h.estado.pedidos].sort()).toEqual(['a1', 'a2', 'gestor']);
-  });
-
-  it('gestor que tambem esta na regra e consultado uma vez so', async () => {
-    h.estado.managerId = 'a1';
-    h.estado.regra = regraCom(['a1', 'a2']);
-    await criar();
-
-    expect([...h.estado.pedidos].sort()).toEqual(['a1', 'a2']);
-  });
-
-  it('as etapas saem na ordem e com os mesmos campos de antes', async () => {
+  it('a tela nao monta etapa nenhuma: quem grava as etapas e o banco', async () => {
     h.estado.managerId = 'gestor';
     h.estado.regra = regraCom(['a1', 'a2']);
-    h.estado.delegacoes = { a1: { approver_id: 'subst-a1', delegation_id: 'del-1' } };
+
     await criar();
 
-    const etapas = h.estado.etapasInseridas;
-    expect(etapas.map((e) => [e.etapa, e.aprovador_id])).toEqual([
-      [1, 'gestor'],
-      [2, 'a1'],
-      [3, 'a2'],
-    ]);
-    // Delegacao aplicada so em quem tem delegacao.
-    expect(etapas[1].aprovador_efetivo_id).toBe('subst-a1');
-    expect(etapas[1].delegacao_id).toBe('del-1');
-    expect(etapas[0].aprovador_efetivo_id).toBeNull();
-    expect(etapas[0].delegacao_id).toBeNull();
-    expect(etapas[2].aprovador_efetivo_id).toBeNull();
+    expect(h.estado.etapasInseridas).toHaveLength(0);
   });
 
-  it('delegacao que aponta para o proprio aprovador nao grava efetivo', async () => {
-    h.estado.managerId = 'gestor';
+  it('quando o banco abre o fluxo, a lista de pendentes e recarregada', async () => {
     h.estado.regra = regraCom(['a1']);
-    h.estado.delegacoes = { a1: { approver_id: 'a1', delegation_id: null } };
-    await criar();
 
-    const etapaA1 = h.estado.etapasInseridas.find((e) => e.aprovador_id === 'a1');
-    expect(etapaA1?.aprovador_efetivo_id).toBeNull();
+    const ok = await criar();
+
+    expect(ok).toBe(true);
+    expect(h.estado.recarregou).toBeGreaterThan(0);
   });
 
-  it('so o gestor, sem regra: uma consulta e uma etapa', async () => {
-    h.estado.managerId = 'gestor';
-    await criar();
+  it('sem regra para o valor: avisa e nao inventa fluxo na tela', async () => {
+    h.estado.reprocessa = false;
 
-    expect(h.estado.pedidos).toEqual(['gestor']);
-    expect(h.estado.etapasInseridas.map((e) => e.aprovador_id)).toEqual(['gestor']);
+    const ok = await criar();
+
+    expect(ok).toBe(false);
+    expect(h.toast.error).toHaveBeenCalled();
+    expect(h.estado.etapasInseridas).toHaveLength(0);
   });
 
-  it('sem gestor e sem regra nao consulta delegacao nenhuma (vai para a DLQ)', async () => {
-    await criar();
+  it('sem gestor e sem regra: nao abre fluxo e avisa', async () => {
+    h.estado.reprocessa = false;
+    h.estado.managerId = null;
+    h.estado.regra = null;
 
-    expect(h.estado.pedidos).toEqual([]);
-    expect(h.dlq.pushToDLQ).toHaveBeenCalled();
+    const ok = await criar();
+
+    expect(ok).toBe(false);
+    expect(h.toast.error).toHaveBeenCalledTimes(1);
+  });
+
+  it('erro do banco vira aviso de erro, nao fluxo pela metade', async () => {
+    h.estado.comErro = true;
+
+    const ok = await criar();
+
+    expect(ok).toBe(false);
+    expect(h.toast.error).toHaveBeenCalled();
+    expect(h.estado.etapasInseridas).toHaveLength(0);
   });
 });
