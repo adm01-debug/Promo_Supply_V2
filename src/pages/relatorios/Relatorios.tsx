@@ -19,7 +19,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
-import { exportToCSV, pedidoColumns } from "@/lib/exportData";
+import { usePedidoExportacao } from "@/features/exportacao/estadoPedidoExportacao";
 import { subMonths } from "date-fns/subMonths";
 import { format } from "date-fns/format";
 import { parseISO } from "date-fns/parseISO";
@@ -59,6 +59,7 @@ const LazyReportPanel = ({ children }: { children: React.ReactNode }) => (
 );
 
 const Relatorios = () => {
+  const pedirExportacao = usePedidoExportacao((s) => s.pedir);
   const [periodo, setPeriodo] = useState("6m");
   const [activeTab, setActiveTab] = useState("geral");
   const dateFrom = useMemo(() => subMonths(new Date(), periodo === '1m' ? 1 : periodo === '3m' ? 3 : periodo === '12m' ? 12 : 6).toISOString(), [periodo]);
@@ -94,17 +95,20 @@ const Relatorios = () => {
     },
   });
 
-  const handleExportCSV = () => {
+  // Etapa E181: relatorio com dado de pedido nao sai por botao; o botao abre o
+  // pedido de exportacao, com periodo e motivo registrados.
+  const handlePedirExportacao = () => {
     if (!pedidos || pedidos.length === 0) {
-      toast.info("Nenhum pedido no período para exportar.");
+      toast.info("Nenhum pedido no per?odo para pedir exporta??o.");
       return;
     }
-    const nomes = new Map((fornecedores || []).map((f) => [f.id, f.nome_fantasia || f.razao_social]));
-    const linhas = pedidos.map((p) => ({ ...p, fornecedor: nomes.get(p.fornecedor_id) ?? "" }));
-    const colunas = pedidoColumns.filter((c) => c.key !== "condicao_pagamento" && c.key !== "observacoes");
-    exportToCSV(linhas, colunas, `relatorio-pedidos-${periodo}`);
+    pedirExportacao({
+      origem: 'relatorios',
+      entidade: 'pedido',
+      quantidade: pedidos.length,
+      filtros: { periodo },
+    });
   };
-
   const stats = useMemo(() => {
     const peds = pedidos || [];
     const sols = solicitacoes || [];
@@ -221,8 +225,8 @@ const Relatorios = () => {
                   <SelectItem value="12m">12 Meses</SelectItem>
                 </SelectContent>
               </Select>
-              <EliteButton variant="outline" onClick={handleExportCSV} disabled={loadingPedidos} className="h-11 px-4">
-                <Download className="w-4 h-4 mr-2" /> CSV
+              <EliteButton variant="outline" onClick={handlePedirExportacao} disabled={loadingPedidos} className="h-11 px-4">
+                <Download className="w-4 h-4 mr-2" /> Pedir exporta??o
               </EliteButton>
             </div>
           </div>
