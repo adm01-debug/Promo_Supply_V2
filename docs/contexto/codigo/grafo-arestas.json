@@ -5080,11 +5080,16 @@
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/security.ts"
   ],
+  "supabase/functions/receive-os-sync/aviso-compra-existente.ts": [
+   "supabase/functions/_shared/notifications.ts",
+   "supabase/functions/receive-os-sync/mapping.ts"
+  ],
   "supabase/functions/receive-os-sync/create-solicitacao.ts": [
    "supabase/functions/receive-os-sync/mapping.ts"
   ],
   "supabase/functions/receive-os-sync/entrega.ts": [
    "supabase/functions/_shared/tarefasDeCompras.ts",
+   "supabase/functions/receive-os-sync/aviso-compra-existente.ts",
    "supabase/functions/receive-os-sync/create-solicitacao.ts",
    "supabase/functions/receive-os-sync/mapping.ts"
   ],

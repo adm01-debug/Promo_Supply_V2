@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `bd002293dd` · branch `main` · 2026-12-29 17:50 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `20a2f60ecd` · branch `main` · 2026-12-30 00:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -415,6 +415,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `saved_filters` | `(tabela)` | CONSTRAINT unique_filter_name_per_user_entity UNIQUE (user_id, entity_type, name) |
 | `solicitacoes` | `id` | PK |
 | `solicitacoes` | `created_at` | obrigatório |
+| `solicitacoes` | `papel_compra` | obrigatório |
 | `solicitacoes` | `prioridade` | obrigatório |
 | `solicitacoes` | `quantidade` | obrigatório |
 | `solicitacoes` | `status` | obrigatório |
@@ -703,8 +704,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `password_reset_requests` | `expires_at` | default (now() |
 | `password_reset_requests` | `reset_token` | único |
 | `account_lockouts` | `id` | PK; default gen_random_uuid() |
-| `account_lockouts` | `email` | obrigatório; único |
-| … +1401 linhas — lista completa em `context.json` | | |
+| … +1402 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1231,7 +1231,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `section` | escreve | `supabase/functions/alert-dispatcher/index.ts` |
 | `type` | `sine` | escreve | `src/hooks/useFeedback.ts` |
 | `type` | `sla_warning` | escreve | `supabase/functions/check-sla-alerts/index.ts` |
-| `type` | `solicitacao` | escreve | `src/components/ui/enhanced-search-helpers.ts`<br>`src/hooks/useRecentlyViewed.ts` |
+| `type` | `solicitacao` | escreve | `src/components/ui/enhanced-search-helpers.ts`<br>`src/hooks/useRecentlyViewed.ts`<br>`supabase/functions/receive-os-sync/aviso-compra-existente.ts` |
 | `type` | `solicitacoes` | compara, escreve | `src/features/layout/components/AdvancedSearch.tsx`<br>`src/features/layout/components/search/SearchResultsList.tsx` |
 | `type` | `spring` | escreve | `src/components/animations/motionVariants.ts`<br>`src/components/compras/EnhancedPedidoTimeline.tsx`<br>`src/components/compras/StrategicQuoteTable.tsx`<br>`src/components/compras/VisualComparadorCotacoes.tsx`<br>`src/components/fornecedores/FornecedorMobileCard.tsx`<br>… +19 |
 | `type` | `start` | compara, filtra | `src/lib/workflowEtapas.ts`<br>`supabase/functions/workflow-engine/index.ts` |
@@ -1440,7 +1440,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `admin` | compara, escreve, filtra | `src/components/security/PermissionMatrix.tsx`<br>`src/features/auth/hooks/useAuth.tsx`<br>`supabase/functions/admin-usuarios/index.ts`<br>`supabase/functions/check-expiry-alerts/destinatarios.ts`<br>`supabase/functions/check-expiry-alerts/destinatarios_test.ts`<br>… +4 |
 | `role` | `assistant` | escreve | `src/hooks/useGuidedBuying.ts` |
 | `role` | `button` | escreve | `src/components/compras/executive/KraljicMatrix.tsx` |
-| `role` | `buyer` | escreve | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
+| `role` | `buyer` | escreve, filtra | `supabase/functions/check-expiry-alerts/destinatarios_test.ts`<br>`supabase/functions/receive-os-sync/aviso-compra-existente.ts` |
 | `role` | `finance` | escreve | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | `role` | `system` | escreve | `supabase/functions/ai-demand-prediction/index.ts`<br>`supabase/functions/ai-negotiation/index.ts`<br>`supabase/functions/ai-supplier-risk/index.ts`<br>`supabase/functions/ai-supplier-suggestion/index.ts`<br>`supabase/functions/guided-buying-ai/index.ts`<br>… +2 |
 | `role` | `user` | compara, escreve | `src/features/layout/components/GuidedBuyingAssistant.tsx`<br>`src/hooks/useGuidedBuying.ts`<br>`supabase/functions/ai-demand-prediction/index.ts`<br>`supabase/functions/ai-negotiation/index.ts`<br>`supabase/functions/ai-supplier-risk/index.ts`<br>… +4 |
@@ -1580,6 +1580,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | STATUS_DO_FORNECEDOR | "aprovado", "enviado", "em_transito" | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
 | EscalationTarget | gerencia \| comprador | `supabase/functions/escalate-solicitacao/recipients.ts` |
 | ACOES_APROVACAO_VALIDAS | "created", "approved", "rejected", "escalated", "delegated", "reminder_sent", "cancelled", | `supabase/functions/escalate-solicitacao/recipients.ts` |
+| Execucao | interna \| externa | `supabase/functions/receive-os-sync/mapping.ts` |
+| PapelCompra | principal \| gravacao | `supabase/functions/receive-os-sync/mapping.ts` |
 | GRUPOS_PRODUCAO | "pronta_entrega_liso", "fabricado_liso", "fabricado_personalizado", "gravacao_externa", | `supabase/functions/receive-os-sync/mapping.ts` |
 | ScimType | invalidValue \| invalidSyntax \| uniqueness \| mutability \| noTarget \| invalidFilter | `supabase/functions/scim-v2/contrato.ts` |
 | ScimOperacao | create \| update \| deactivate \| activate \| delete | `supabase/functions/scim-v2/log.ts` |
@@ -3792,7 +3794,7 @@ _nenhum item encontrado_
 | ${ids.length - data.length} de ${ids.length} solicitação(ões) não atualizada(s): ${motivos.join( | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Decisão registrada, mas a trilha de auditoria não foi gravada. | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | Erro ao atualizar:  | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| … +627 linhas — lista completa em `context.json` | |
+| … +630 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3861,7 +3863,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 | `finance` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 
-## K. Testes como especificação (7063 testes em 644 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7078 testes em 645 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -3874,7 +3876,7 @@ _nenhum item encontrado_
 | `src/features/layout/components/search/__tests__/searchConfig.test.ts` | 61 | fuseOptions · isCaseSensitive is false · includeScore and includeMatches are true · threshold is 0.4 … |
 | `src/lib/__tests__/dbMapping.test.ts` | 59 | dbMapping · nullToUndefined · converts null to undefined · passes through undefined … |
 | `src/stores/__tests__/undoStore.test.ts` | 58 | undoStore · initial state · starts with empty stacks · has maxActions = 10 … |
-| `supabase/functions/receive-os-sync/mapping.test.ts` | 57 | tipo material e status pendente: unicos valores aceitos pelo schema vivo · external_ref = os_id: chave de idempotencia da origem · numero e tenant vem do chamador, nao do payload · titulo cita a OS e o produto … |
+| `supabase/functions/receive-os-sync/mapping.test.ts` | 58 | tipo material e status pendente: unicos valores aceitos pelo schema vivo · external_ref = os_id: chave de idempotencia da origem · numero e tenant vem do chamador, nao do payload · titulo cita a OS e o produto … |
 | `src/lib/__tests__/clearFiltersShortcut.test.ts` | 55 | DEFAULT_CLEAR_FILTERS_SHORTCUT · uses key  · requires ctrl · requires shift … |
 | `src/stores/__tests__/kpiTargetsStore.test.ts` | 53 | kpiTargetsStore · initial state · has 8 default targets · all default targets are enabled … |
 | `src/hooks/__tests__/hookConstants.test.ts` | 52 | solicitacoesStatusOptions · has 7 status options · covers all expected status values · every option has value, label, color … |
@@ -4023,6 +4025,7 @@ _nenhum item encontrado_
 | `src/pages/recebimento/__tests__/entradaEstoque.test.ts` | 14 | itensElegiveis · deixa de fora item sem produto e item com quantidade zero · usa o produto escolhido na tela quando o item do pedido nao tem vinculo · somarPorProduto … |
 | `supabase/functions/_shared/contrato_versao.test.ts` | 14 | normalizarVersao aceita 2, v2, V2 e espaco · versaoPedida: header vence o corpo · versaoPedida: sem header, le do corpo (emissor sem controle de header) · versaoPedida: nada pedido e null, e ai vale o padrao … |
 | `supabase/functions/_shared/contratos_edges.test.ts` | 14 | todo contrato registrado tem payload valido conhecido neste teste · ${nome}: payload valido passa · ${nome}: campo obrigatorio ausente reprova e aponta o campo · ${nome}: tipo incorreto reprova … |
+| `supabase/functions/receive-os-sync/compra-unica.test.ts` | 14 | fabricado que ja vem gravado: a O.S. externa e a MESMA compra do pedido · pedido sem o grupo de producao: na duvida nao compra de novo, e avisa quem compra · reenvio da mesma O.S. nao avisa de novo · liso com gravacao fora: sao duas compras, uma de cada … |
 | `src/components/compras/__tests__/dadosReaisScorecardPrevisaoRisco.test.tsx` | 13 | scorecard de fornecedores: sem nota inventada · fornecedor sem entrega, sem avaliacao e sem qualificacao fica  · nao existem mais metricas comunicacao/flexibilidade/preco nem tendencia · usa a avaliacao real do cadastro quando e o unico dado, e ordena sem-avaliacao por ultimo … |
 | `src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx` | 13 | SupplierIntelligenceConsole — nenhuma métrica inventada · não renderiza eixo de  · declara no subtítulo a conta que o código executa e diz que previsão de preço não existe · não promete mais do que garante: sem  … |
 | `src/features/layout/__tests__/destinoNotificacao.test.ts` | 13 | resolverDestinoNotificacao (QA-032/033) · caminho relativo vira navegacao interna (era 100% dos links em producao) · vazio, nulo e espaco em branco nao viram destino nenhum · URL absoluta do proprio host navega por dentro, sem abrir aba … |
@@ -4164,8 +4167,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx` | 7 | EnhancedBulkActionsBar - nome acess\u00edvel das a\u00e7\u00f5es · nomeia o gatilho s\u00f3-\u00edcone do menu de a\u00e7\u00f5es da sele\u00e7\u00e3o · nomeia o gatilho s\u00f3-\u00edcone que expande e recolhe a pr\u00e9via · n\u00e3o deixa nenhum bot\u00e3o da barra sem nome acess\u00edvel … |
 | `src/components/compras/__tests__/fornecedorModalCategorias.test.tsx` | 7 | FornecedorModal — categorias atendidas · falha ao salvar expõe mensagem viva e mantém o modal aberto · o campo obrigatório vazio é marcado como inválido e a marcação sai ao digitar · sem a prop  … |
 | `src/components/compras/__tests__/produtoPersonalizacoes.test.tsx` | 7 | técnicas de gravação do produto (espelho do PIM) · lê produto_personalizacoes com recomendada primeiro · mostra preço, limites, posições e a origem do dado · sem técnica sincronizada mostra o estado vazio, nunca preço inventado … |
-| `src/components/compras/__tests__/solicitacaoAnexos.test.tsx` | 7 | SolicitacaoAnexos · nao consulta nada antes de abrir: um cartao por solicitacao nao vira N consultas · ao abrir, lista os anexos com nome sem carimbo, tamanho e data · abrir o anexo assina a URL do bucket documentos e abre em outra aba … |
-| … +344 linhas — lista completa em `context.json` | | |
+| … +345 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4513,4 +4515,4 @@ _nenhum item encontrado_
 | * Traduz "usuario deve ficar com o papel X" em operacoes minimas sobre as linhas | `src/pages/admin/usuariosAdmin.ts` |
 | * As leituras trazem apenas as N linhas mais recentes (ver LIMITE_HISTORICO_APROVACOES | `src/pages/aprovacoes/aprovacoesData.ts` |
 | comparacao nao deve ser feita. | `src/pages/aprovacoes/aprovacoesData.ts` |
-| … +370 linhas — lista completa em `context.json` | |
+| … +372 linhas — lista completa em `context.json` | |

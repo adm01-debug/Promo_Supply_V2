@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `bd002293dd` · branch `main` · 2026-12-29 17:50 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `20a2f60ecd` · branch `main` · 2026-12-30 00:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -139,7 +139,7 @@
 | `sessoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `signature_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `signature_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `solicitacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 44 colunas | migration |
+| `solicitacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 45 colunas | migration |
 | `sourcing_awards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `sourcing_event_criteria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sourcing_event_lots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -307,7 +307,7 @@
 | `FiltroEvento` (TS) | todos \| falha \| pendente |  | `src/pages/admin/webhookEvents.ts` |
 | `SeverityFilter` (TS) | all \| slow \| very_slow \| error |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
 | `TimeFilter` (TS) | 1h \| 6h \| 24h \| 7d \| custom |  | `src/pages/admin-telemetria/telemetriaHelpers.ts` |
-| … +56 linhas — lista completa em `context.json` | | | |
+| … +58 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

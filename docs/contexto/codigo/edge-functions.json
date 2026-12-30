@@ -1290,8 +1290,8 @@
   {
    "nome": "receive-os-sync",
    "entrada": "supabase/functions/receive-os-sync/index.ts",
-   "arquivos": 4,
-   "linhas": 1050,
+   "arquivos": 5,
+   "linhas": 1268,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -1320,6 +1320,7 @@
     "contrato_erro.ts",
     "http.ts",
     "idempotency.ts",
+    "notifications.ts",
     "security.ts",
     "tarefasDeCompras.ts"
    ],
@@ -1327,7 +1328,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 4
+   "testes": 5
   },
   {
    "nome": "run-audit",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "bd002293ddb868a4660ba83587326624dd417b4d",
+  "commit": "20a2f60ecdc510bc9621b5c5647fd7e44e0dc60e",
   "branch": "main",
-  "data_commit": "2026-12-29T14:35:04-03:00",
+  "data_commit": "2026-12-29T21:28:07-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "20a2f60",
+    "data": "2026-12-29",
+    "assunto": "feat(tarefas): O.S. fechada no fim do expediente vence na manhã seguinte (#1528)"
+   },
+   {
+    "sha": "d1a4b7b",
+    "data": "2026-12-29",
+    "assunto": "fix(compras): uma compra por item do pedido, venha do vendedor ou do Design (#1559)"
+   },
    {
     "sha": "bd00229",
     "data": "2026-12-29",
@@ -121,19 +131,9 @@
     "sha": "4d37b7b",
     "data": "2026-12-27",
     "assunto": "ci: provas de banco rodam mesmo quando um passo anterior reprova (#1525)"
-   },
-   {
-    "sha": "4ee4942",
-    "data": "2026-12-27",
-    "assunto": "fix(datas): data sem hora passa a contar no dia de Sao Paulo, nao em UTC (#1509)"
-   },
-   {
-    "sha": "2016b6c",
-    "data": "2026-12-27",
-    "assunto": "fix(aprovacoes): aviso em massa conta só o que mudou, sem sucesso duplicado (#1515)"
    }
   ],
-  "arquivos_mudados_7d": 566,
+  "arquivos_mudados_7d": 551,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -148,12 +148,12 @@
     "mudancas": 145
    },
    {
-    "pasta": "src/pages/admin",
+    "pasta": "supabase/tests/sql",
     "mudancas": 89
    },
    {
-    "pasta": "supabase/tests/sql",
-    "mudancas": 87
+    "pasta": "src/pages/admin",
+    "mudancas": 88
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -188,26 +188,26 @@
     "mudancas": 38
    },
    {
-    "pasta": "src/components/security",
-    "mudancas": 36
+    "pasta": "supabase/functions/receive-os-sync",
+    "mudancas": 38
    },
    {
-    "pasta": "src/features/solicitacoes",
-    "mudancas": 36
+    "pasta": "supabase/migrations/ledger.json",
+    "mudancas": 38
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 36
+    "mudancas": 38
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 17
+    "mudancas": 18
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -250,6 +250,10 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "supabase/functions/spot-api/index.ts",
     "mudancas": 9
    },
@@ -270,7 +274,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
     "mudancas": 8
    },
    {
@@ -286,16 +290,12 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
+    "arquivo": "supabase/tests/sql/e076_tarefas_compras.test.sql",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/tests/sql/triagem_ok.sh",
     "mudancas": 7
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2704,
-  "arquivos_codigo": 1621,
-  "linhas_codigo": 299568,
+  "arquivos_total": 2710,
+  "arquivos_codigo": 1623,
+  "linhas_codigo": 300033,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 118,
   "edge_functions": 50,
   "tabelas": 188,
-  "migrations": 587,
+  "migrations": 589,
   "cron_jobs": 98,
-  "testes": 781,
+  "testes": 782,
   "workflows": 21,
   "scripts": 62,
   "docs_md": 162
@@ -460,7 +460,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 13048
+   "linhas": 13051
   },
   "src/lib": {
    "arquivos": 119,
@@ -503,8 +503,8 @@
    "linhas": 359
   },
   "supabase/functions": {
-   "arquivos": 255,
-   "linhas": 45631
+   "arquivos": 257,
+   "linhas": 46093
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -570,7 +570,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 12902
+   "linhas": 12905
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

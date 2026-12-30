@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 587,
+ "migrations": 589,
  "seeds": [],
  "avisos": [
   "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -19464,6 +19464,13 @@
      "default": null,
      "ref": null
     },
+    "papel_compra": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'principal'",
+     "ref": null
+    },
     "personalizacao": {
      "tipo": "jsonb",
      "nn": false,
@@ -19781,6 +19788,11 @@
      "nome": "idx_solicitacoes_vendedor_email",
      "colunas": "vendedor_email",
      "unico": false
+    },
+    {
+     "nome": "uq_solicitacoes_item_papel",
+     "colunas": "champions_item_id, papel_compra",
+     "unico": true
     }
    ],
    "fks": [
@@ -19818,6 +19830,7 @@
     "observacoes": "string | null",
     "organization_id": "string | null",
     "origem_sistema": "string | null",
+    "papel_compra": "string",
     "personalizacao": "Json | null",
     "pim_product_id": "string | null",
     "pim_variant_id": "string | null",

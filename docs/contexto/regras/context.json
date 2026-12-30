@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "bd002293ddb868a4660ba83587326624dd417b4d",
+  "sha": "20a2f60ecdc510bc9621b5c5647fd7e44e0dc60e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-29 17:50 UTC",
-  "files_total": 2706,
-  "code_files": 2433,
-  "code_lines": 409550,
+  "generated_at": "2026-12-30 00:52 UTC",
+  "files_total": 2712,
+  "code_files": 2439,
+  "code_lines": 410129,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "5adaa1bfd0a8ab33",
+ "facts_hash": "5aa275b7f655dce9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,8 +326,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 835,
-   ".sql": 811,
+   ".ts": 837,
+   ".sql": 815,
    ".tsx": 693,
    ".mjs": 85,
    ".py": 5,
@@ -603,6 +603,13 @@
      {
       "name": "origem_sistema",
       "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "papel_compra",
+      "type": "string not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -28138,10 +28145,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
+    "src": "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare c_fuso constant text := 'America/Sao_Paulo'; v_dias integer; v_agora timestamp; v_dia date; v_limite date; begin if new.prazo is not null or new.regra_id is null then return new; end if; select r.prazo_dias_uteis into v_dias from public.regras_tarefa r where r.id = new.regra_id; if v_dias is null then return new; end if; v_agora := now() at time zone c_fuso; v_dia := v_agora::date; if v_agora::time > time '18:00' then v_dia := v_dia + 1; end if; v_limite := public.tarefas_somar_dias_uteis(public.tarefas_proximo_dia_util(v_dia, null), v_dias, null::date[]); new.prazo := (v_limite + time '18:00') at time zone c_fuso; return new; end;",
+    "body": "declare c_fuso constant text := 'America/Sao_Paulo'; v_dias integer; v_agora timestamp; v_dia date; v_limite date; begin if new.prazo is not null or new.regra_id is null then return new; end if; select r.prazo_dias_uteis into v_dias from public.regras_tarefa r where r.id = new.regra_id; if v_dias is null then return new; end if; v_agora := now() at time zone c_fuso; if coalesce(current_setting('supplyprova.r17_adiado', true), '') = 'sim' then v_agora := v_agora::date + time '18:30'; end if; v_dia := public.tarefas_proximo_dia_util(v_agora::date, null); if v_dia = v_agora::date and v_agora::time > time '18:00' then v_dia := public.tarefas_somar_dias_uteis(v_dia, 1, null::date[]); end if; v_li …",
     "raises": [],
     "tables": [
      "regras_tarefa",
@@ -34697,6 +34704,14 @@
     "src": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql"
    },
    {
+    "name": "uq_solicitacoes_item_papel",
+    "table": "solicitacoes",
+    "columns": "champions_item_id, papel_compra",
+    "unique": true,
+    "where": "WHERE champions_item_id IS NOT NULL",
+    "src": "supabase/migrations/20270111172000_uma_compra_por_item.sql"
+   },
+   {
     "name": "acesso_usuario_user_id_uidx",
     "table": "acesso_usuario",
     "columns": "user_id",
@@ -36547,7 +36562,9 @@
    "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
    "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql",
    "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
+   "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
    "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
+   "supabase/migrations/20270111172000_uma_compra_por_item.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -36692,7 +36709,9 @@
    "supabase/rollbacks/20270109120000_revert_pedidos_valores.sql",
    "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql",
    "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
+   "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql",
    "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
+   "supabase/rollbacks/20270111172000_revert_uma_compra_por_item.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/catalogo_produtos_resumo.stub.sql",
@@ -51114,7 +51133,8 @@
    "table:chave_mestra_registro": "Catálogo das chaves do dono (E039). Uma linha por entidade do ecossistema: qual coluna leva a chave, de que tipo e de qual sistema-dono.",
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo.",
    "table:acesso_delegacao": "E027: A empresta papeis para B entre inicio e fim (ferias, afastamento). papeis vazio = todos os papeis de A. revogada_em fecha antes do fim da janela.",
-   "table:acesso_auditoria": "E027: trilha append-only de permissao e identidade. ator_user_id vem de auth.uid(), nunca do corpo da chamada."
+   "table:acesso_auditoria": "E027: trilha append-only de permissao e identidade. ator_user_id vem de auth.uid(), nunca do corpo da chamada.",
+   "column:solicitacoes.papel_compra": "O que se compra para o item do pedido: principal (o produto) ou gravacao (so a gravacao feita fora, com o produto liso comprado a parte)."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -52361,7 +52381,10 @@
     "tables": [
      "evento_inbox",
      "evento_inbox_erros",
+     "notification_preferences",
+     "notifications",
      "profiles",
+     "push_subscriptions",
      "solicitacoes",
      "tenants",
      "user_tenants",
@@ -56400,7 +56423,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 13048,
+   "lines": 13051,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -57045,8 +57068,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 255,
-   "lines": 45631,
+   "files": 257,
+   "lines": 46093,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -57245,8 +57268,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 587,
-   "lines": 84883,
+   "files": 589,
+   "lines": 84978,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57354,8 +57377,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 140,
-   "lines": 10704,
+   "files": 142,
+   "lines": 10751,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57447,7 +57470,7 @@
   {
    "module": "supabase/tests",
    "files": 45,
-   "lines": 5655,
+   "lines": 5627,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59019,6 +59042,7 @@
      "supabase/functions/check-approval-escalations/index.ts",
      "supabase/functions/check-sla-alerts/index.ts",
      "supabase/functions/escalate-solicitacao/index.ts",
+     "supabase/functions/receive-os-sync/aviso-compra-existente.ts",
      "supabase/functions/receive-os-sync/create-solicitacao.ts",
      "supabase/functions/weekly-report/index.ts",
      "supabase/functions/weekly-summary-report/index.ts"
@@ -59036,7 +59060,9 @@
      "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/useApprovalWorkflow.ts",
      "src/pages/gerar-ordem/GerarOrdem.tsx",
-     "src/pages/kanban/KanbanWorkflow.tsx"
+     "src/pages/kanban/KanbanWorkflow.tsx",
+     "supabase/functions/receive-os-sync/aviso-compra-existente.ts",
+     "supabase/functions/receive-os-sync/create-solicitacao.ts"
     ],
     "ref": [
      "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
@@ -59427,6 +59453,7 @@
      "supabase/functions/erp-credential-encrypt/index.ts",
      "supabase/functions/punchout-encrypt/index.ts",
      "supabase/functions/punchout-setup/index.ts",
+     "supabase/functions/receive-os-sync/aviso-compra-existente.ts",
      "supabase/functions/receive-os-sync/index.ts",
      "supabase/functions/scim-v2/index.ts",
      "supabase/functions/send-push-notification/index.ts",
@@ -60348,7 +60375,6 @@
     "aprovador_id",
     "categoria_id",
     "centro_custo",
-    "champions_item_id",
     "cost_center_id",
     "created_at",
     "data_necessidade",
@@ -60357,7 +60383,9 @@
     "external_ref",
     "id",
     "numero",
+    "observacoes",
     "organization_id",
+    "papel_compra",
     "prioridade",
     "produto_id",
     "quantidade",
@@ -60522,6 +60550,7 @@
    ],
    "user_tenants": [
     "is_default",
+    "role",
     "tenant_id",
     "user_id"
    ],
@@ -63724,6 +63753,16 @@
     "file": "supabase/functions/escalate-solicitacao/recipients.ts",
     "name": "ACOES_APROVACAO_VALIDAS",
     "values": "\"created\", \"approved\", \"rejected\", \"escalated\", \"delegated\", \"reminder_sent\", \"cancelled\","
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.ts",
+    "name": "Execucao",
+    "values": "interna | externa"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.ts",
+    "name": "PapelCompra",
+    "values": "principal | gravacao"
    },
    {
     "file": "supabase/functions/receive-os-sync/mapping.ts",
@@ -67020,6 +67059,14 @@
     "msg": "PunchOut cart has no items"
    },
    {
+    "file": "supabase/functions/receive-os-sync/aviso-compra-existente.ts",
+    "msg": "ninguem de compras para avisar"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/create-solicitacao.ts",
+    "msg": "compras do item: ${error.message}"
+   },
+   {
     "file": "supabase/functions/receive-os-sync/create-solicitacao.ts",
     "msg": "insert solicitacoes: ${error.message}"
    },
@@ -67030,6 +67077,10 @@
    {
     "file": "supabase/functions/receive-os-sync/create-solicitacao.ts",
     "msg": "numero: ${erroNumero.message}"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/create-solicitacao.ts",
+    "msg": "papel da compra: ${error.message}"
    },
    {
     "file": "supabase/functions/receive-os-sync/mapping.ts",
@@ -70172,6 +70223,10 @@
     "text": "The PunchOut shared secret must never be returned to the browser."
    },
    {
+    "file": "supabase/functions/receive-os-sync/aviso-compra-existente.ts",
+    "text": "* Nao lanca: a compra ja existe, e a entrega nao pode voltar por causa do aviso. A falha"
+   },
+   {
     "file": "supabase/functions/receive-os-sync/index.ts",
     "text": "erro transitorio nao pode envenenar a chave, senao o retry do dispatcher"
    },
@@ -70186,6 +70241,10 @@
    {
     "file": "supabase/functions/receive-os-sync/mapping.ts",
     "text": "- `prioridade` = 'alta' para OS ja fechada: o material tem prazo de entrega"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.ts",
+    "text": "* O item do pedido tem no maximo duas compras: a do produto (`principal`) e, so quando a"
    },
    {
     "file": "supabase/functions/receive-os-sync/mapping.ts",
@@ -70442,6 +70501,11 @@
    {
     "table": "solicitacoes",
     "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "solicitacoes",
+    "column": "papel_compra",
     "rule": "obrigatório"
    },
    {
@@ -88123,6 +88187,18 @@
     "field": "status",
     "value": "opened",
     "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/aviso-compra-existente.ts",
+    "field": "type",
+    "value": "solicitacao",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/aviso-compra-existente.ts",
+    "field": "role",
+    "value": "buyer",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/receive-os-sync/index.ts",
@@ -119157,6 +119233,62 @@
     "name": "punchout-setup escopa a chave de idempotencia por usuario"
    },
    {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "fabricado que ja vem gravado: a O.S. externa e a MESMA compra do pedido"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "pedido sem o grupo de producao: na duvida nao compra de novo, e avisa quem compra"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "reenvio da mesma O.S. nao avisa de novo"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "liso com gravacao fora: sao duas compras, uma de cada"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "gravacao feita no Fast nao abre compra, mesmo com o pedido marcado como externa"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "a O.S. chega antes do pedido: o pedido recebe a compra que ja existe"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "liso com gravacao fora, na ordem trocada: termina igual a ordem certa"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "O.S. interna antes do pedido nunca vira gravacao externa"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "as duas origens ao mesmo tempo: o indice recusa e a segunda recebe a primeira"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "solicitacao antiga, so com a referencia do item, tambem conta"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "sem conseguir ler o que ja existe, nao compra: a origem tenta de novo"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "aviso que falha nao derruba a entrega, e o reenvio tenta avisar de novo"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "O.S. do Design sem o item do pedido e recusada"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+    "name": "itens diferentes do mesmo pedido seguem separados"
+   },
+   {
     "file": "supabase/functions/receive-os-sync/contrato.test.ts",
     "name": "evento do Promo Design atravessa com o payload inteiro"
    },
@@ -119366,7 +119498,11 @@
    },
    {
     "file": "supabase/functions/receive-os-sync/mapping.test.ts",
-    "name": "origem Design nunca grava id do Champions, mesmo que o payload mande"
+    "name": "origem Design grava o pedido e o item: e a chave da compra unica"
+   },
+   {
+    "file": "supabase/functions/receive-os-sync/mapping.test.ts",
+    "name": "execucao da O.S. fica na personalizacao; o Champions nao a informa"
    },
    {
     "file": "supabase/functions/receive-os-sync/mapping.test.ts",
@@ -129086,10 +129222,10 @@
     "args": "",
     "returns": "trigger",
     "lang": "plpgsql",
-    "src": "supabase/rollbacks/20261230120000_revert_r17_prazo_fim_do_expediente.sql",
+    "src": "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql",
     "security_definer": true,
     "search_path": true,
-    "body": "declare c_fuso constant text := 'America/Sao_Paulo'; v_dias integer; v_agora timestamp; v_dia date; v_limite date; begin if new.prazo is not null or new.regra_id is null then return new; end if; select r.prazo_dias_uteis into v_dias from public.regras_tarefa r where r.id = new.regra_id; if v_dias is null then return new; end if; v_agora := now() at time zone c_fuso; v_dia := v_agora::date; if v_agora::time > time '18:00' then v_dia := v_dia + 1; end if; v_limite := public.tarefas_somar_dias_uteis(public.tarefas_proximo_dia_util(v_dia, null), v_dias, null::date[]); new.prazo := (v_limite + time '18:00') at time zone c_fuso; return new; end;",
+    "body": "declare c_fuso constant text := 'America/Sao_Paulo'; v_dias integer; v_agora timestamp; v_dia date; v_limite date; begin if new.prazo is not null or new.regra_id is null then return new; end if; select r.prazo_dias_uteis into v_dias from public.regras_tarefa r where r.id = new.regra_id; if v_dias is null then return new; end if; v_agora := now() at time zone c_fuso; if coalesce(current_setting('supplyprova.r17_adiado', true), '') = 'sim' then v_agora := v_agora::date + time '18:30'; end if; v_dia := public.tarefas_proximo_dia_util(v_agora::date, null); if v_dia = v_agora::date and v_agora::time > time '18:00' then v_dia := public.tarefas_somar_dias_uteis(v_dia, 1, null::date[]); end if; v_li …",
     "raises": [],
     "tables": [
      "regras_tarefa",
@@ -133341,7 +133477,8 @@
      ],
      "solicitacao": [
       "escreve:src/components/ui/enhanced-search-helpers.ts",
-      "escreve:src/hooks/useRecentlyViewed.ts"
+      "escreve:src/hooks/useRecentlyViewed.ts",
+      "escreve:supabase/functions/receive-os-sync/aviso-compra-existente.ts"
      ],
      "error": [
       "escreve:src/components/ui/undo-toast.tsx"
@@ -134663,7 +134800,8 @@
       "escreve:supabase/functions/check-expiry-alerts/destinatarios_test.ts"
      ],
      "buyer": [
-      "escreve:supabase/functions/check-expiry-alerts/destinatarios_test.ts"
+      "escreve:supabase/functions/check-expiry-alerts/destinatarios_test.ts",
+      "filtra:supabase/functions/receive-os-sync/aviso-compra-existente.ts"
      ]
     },
     "qualification_status": {
@@ -134845,6 +134983,8 @@
    "diretor",
    "estoki",
    "finance",
+   "gravacao",
+   "principal",
    "supplier",
    "viewer"
   ],
@@ -176979,7 +177119,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12902,
+   "lines": 12905,
    "exports": [
     "type Json",
     "type Database",
@@ -200813,6 +200953,92 @@
     "punchout-setup escopa a chave de idempotencia por usuario"
    ]
   },
+  "supabase/functions/receive-os-sync/aviso-compra-existente.ts": {
+   "path": "supabase/functions/receive-os-sync/aviso-compra-existente.ts",
+   "lines": 69,
+   "exports": [
+    "function avisarCompraExistente"
+   ],
+   "tables": [
+    {
+     "table": "solicitacoes",
+     "op": "select"
+    },
+    {
+     "table": "user_tenants",
+     "op": "select"
+    },
+    {
+     "table": "solicitacoes",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "solicitacoes": [
+     "id",
+     "observacoes"
+    ],
+    "user_tenants": [
+     "role",
+     "tenant_id",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "ninguem de compras para avisar"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "solicitacao",
+     "kind": "escreve"
+    },
+    {
+     "field": "role",
+     "value": "buyer",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "* Nao lanca: a compra ja existe, e a entrega nao pode voltar por causa do aviso. A falha"
+   ]
+  },
+  "supabase/functions/receive-os-sync/compra-unica.test.ts": {
+   "path": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+   "lines": 230,
+   "is_test": true,
+   "params": [
+    {
+     "name": "PEDIDO",
+     "value": "\"5b0f3a52-8c1e-4a57-9d55-2f4f0b7c9a10\""
+    },
+    {
+     "name": "ITEM",
+     "value": "\"e21a7c34-0000-4000-8000-000000000077\""
+    },
+    {
+     "name": "TENANT",
+     "value": "\"11111111-1111-4111-8111-111111111111\""
+    }
+   ],
+   "doc": "Uma compra por item do pedido, venha do vendedor (Champions) ou do Design, em qualquer ordem. O banco e falso, mas guarda as linhas e recusa como o indice unico de verdade (`uq_solicitacoes_item_papel` e o do `external_ref`).",
+   "tests": [
+    "fabricado que ja vem gravado: a O.S. externa e a MESMA compra do pedido",
+    "pedido sem o grupo de producao: na duvida nao compra de novo, e avisa quem compra",
+    "reenvio da mesma O.S. nao avisa de novo",
+    "liso com gravacao fora: sao duas compras, uma de cada",
+    "gravacao feita no Fast nao abre compra, mesmo com o pedido marcado como externa",
+    "a O.S. chega antes do pedido: o pedido recebe a compra que ja existe",
+    "liso com gravacao fora, na ordem trocada: termina igual a ordem certa",
+    "O.S. interna antes do pedido nunca vira gravacao externa",
+    "as duas origens ao mesmo tempo: o indice recusa e a segunda recebe a primeira",
+    "solicitacao antiga, so com a referencia do item, tambem conta",
+    "sem conseguir ler o que ja existe, nao compra: a origem tenta de novo",
+    "aviso que falha nao derruba a entrega, e o reenvio tenta avisar de novo",
+    "O.S. do Design sem o item do pedido e recusada",
+    "itens diferentes do mesmo pedido seguem separados"
+   ]
+  },
   "supabase/functions/receive-os-sync/contrato.test.ts": {
    "path": "supabase/functions/receive-os-sync/contrato.test.ts",
    "lines": 119,
@@ -200840,7 +201066,7 @@
   },
   "supabase/functions/receive-os-sync/create-solicitacao.test.ts": {
    "path": "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
-   "lines": 341,
+   "lines": 344,
    "is_test": true,
    "params": [
     {
@@ -200876,14 +201102,19 @@
   },
   "supabase/functions/receive-os-sync/create-solicitacao.ts": {
    "path": "supabase/functions/receive-os-sync/create-solicitacao.ts",
-   "lines": 188,
+   "lines": 237,
    "exports": [
+    "interface SolicitacaoDaEntrega",
     "function createSolicitacao"
    ],
    "tables": [
     {
      "table": "solicitacoes",
      "op": "select"
+    },
+    {
+     "table": "solicitacoes",
+     "op": "update"
     },
     {
      "table": "solicitacoes",
@@ -200896,19 +201127,21 @@
    ],
    "table_cols": {
     "solicitacoes": [
-     "champions_item_id",
      "external_ref",
      "id",
-     "numero"
+     "numero",
+     "papel_compra"
     ]
    },
    "rpc": [
     "generate_sequential_number"
    ],
    "errors": [
+    "compras do item: ${error.message}",
     "insert solicitacoes: ${error.message}",
     "insert solicitacoes: ${error.message} (apos ${tentativa} tentativas)",
-    "numero: ${erroNumero.message}"
+    "numero: ${erroNumero.message}",
+    "papel da compra: ${error.message}"
    ],
    "params": [
     {
@@ -200919,7 +201152,7 @@
   },
   "supabase/functions/receive-os-sync/entrega.test.ts": {
    "path": "supabase/functions/receive-os-sync/entrega.test.ts",
-   "lines": 84,
+   "lines": 87,
    "is_test": true,
    "params": [
     {
@@ -200943,14 +201176,14 @@
   },
   "supabase/functions/receive-os-sync/entrega.ts": {
    "path": "supabase/functions/receive-os-sync/entrega.ts",
-   "lines": 33,
+   "lines": 41,
    "exports": [
     "function entregar"
    ]
   },
   "supabase/functions/receive-os-sync/index.ts": {
    "path": "supabase/functions/receive-os-sync/index.ts",
-   "lines": 262,
+   "lines": 266,
    "tables": [
     {
      "table": "profiles",
@@ -201025,7 +201258,7 @@
   },
   "supabase/functions/receive-os-sync/mapping.test.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.test.ts",
-   "lines": 552,
+   "lines": 560,
    "is_test": true,
    "errors": [
     "deveria ter lancado"
@@ -201068,7 +201301,8 @@
     "origem Champions grava origem_sistema e os ids do pedido e do item",
     "payload antigo do Champions (sem os ids novos) continua valendo, ids nulos",
     "id do Champions fora do formato UUID vira null em vez de derrubar o insert",
-    "origem Design nunca grava id do Champions, mesmo que o payload mande",
+    "origem Design grava o pedido e o item: e a chave da compra unica",
+    "execucao da O.S. fica na personalizacao; o Champions nao a informa",
     "SKU do Gifts vai para a coluna produto_sku (sai em compra.emitida)",
     "payload sem SKU nasce com produto_sku null",
     "cor, local e pecas personalizadas entram na descricao",
@@ -201106,11 +201340,17 @@
   },
   "supabase/functions/receive-os-sync/mapping.ts": {
    "path": "supabase/functions/receive-os-sync/mapping.ts",
-   "lines": 567,
+   "lines": 655,
    "exports": [
     "interface OsPayload",
     "interface OsEventBody",
     "interface PersonalizacaoEstruturada",
+    "type Execucao",
+    "type PapelCompra",
+    "interface CompraDoItem",
+    "type DecisaoDeCompra",
+    "function decidirCompra",
+    "function itemDoPedido",
     "function chaveIdempotencia",
     "function eventoDeCompras",
     "const GRUPOS_PRODUCAO",
@@ -201129,6 +201369,14 @@
     "quantidade"
    ],
    "enums": [
+    {
+     "name": "Execucao",
+     "values": "interna | externa"
+    },
+    {
+     "name": "PapelCompra",
+     "values": "principal | gravacao"
+    },
     {
      "name": "GRUPOS_PRODUCAO",
      "values": "\"pronta_entrega_liso\", \"fabricado_liso\", \"fabricado_personalizado\", \"gravacao_externa\","
@@ -201159,6 +201407,7 @@
    "rule_comments": [
     "* Regras de negocio que este arquivo garante:",
     "- `prioridade` = 'alta' para OS ja fechada: o material tem prazo de entrega",
+    "* O item do pedido tem no maximo duas compras: a do produto (`principal`) e, so quando a",
     "quando esse e-mail nao tem perfil neste banco -- a entrega nao pode"
    ],
    "calc_fns": [
@@ -206287,6 +206536,10 @@
    "path": "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
    "lines": 299
   },
+  "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql": {
+   "path": "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
+   "lines": 57
+  },
   "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql": {
    "path": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
    "lines": 450,
@@ -206296,6 +206549,10 @@
     "coordinator",
     "finance"
    ]
+  },
+  "supabase/migrations/20270111172000_uma_compra_por_item.sql": {
+   "path": "supabase/migrations/20270111172000_uma_compra_por_item.sql",
+   "lines": 38
   },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -207034,6 +207291,10 @@
    "path": "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
    "lines": 291
   },
+  "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql": {
+   "path": "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql",
+   "lines": 42
+  },
   "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql": {
    "path": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
    "lines": 402,
@@ -207043,6 +207304,10 @@
     "coordinator",
     "finance"
    ]
+  },
+  "supabase/rollbacks/20270111172000_revert_uma_compra_por_item.sql": {
+   "path": "supabase/rollbacks/20270111172000_revert_uma_compra_por_item.sql",
+   "lines": 5
   },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
@@ -207126,7 +207391,7 @@
   },
   "supabase/tests/sql/e076_tarefas_compras.test.sql": {
    "path": "supabase/tests/sql/e076_tarefas_compras.test.sql",
-   "lines": 477,
+   "lines": 449,
    "is_test": true,
    "temporal": [
     "if public.tarefas_varrer_prazos((v_limite::timestamp - interval '1 day' + interval '9 hours') at time zone 'America/Sao_Paulo') <> 0 then",
@@ -207534,10 +207799,44 @@
   }
  },
  "git": {
-  "sha": "bd002293ddb868a4660ba83587326624dd417b4d",
+  "sha": "20a2f60ecdc510bc9621b5c5647fd7e44e0dc60e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "20a2f60",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "feat(tarefas): O.S. fechada no fim do expediente vence na manhã seguinte (#1528)",
+    "files": [
+     "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql",
+     "supabase/tests/sql/e076_tarefas_compras.sh",
+     "supabase/tests/sql/e076_tarefas_compras.test.sql"
+    ]
+   },
+   {
+    "sha": "d1a4b7b",
+    "date": "2026-12-29",
+    "author": "adm01-debug",
+    "subject": "fix(compras): uma compra por item do pedido, venha do vendedor ou do Design (#1559)",
+    "files": [
+     "src/integrations/supabase/types.ts",
+     "supabase/functions/receive-os-sync/aviso-compra-existente.ts",
+     "supabase/functions/receive-os-sync/compra-unica.test.ts",
+     "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
+     "supabase/functions/receive-os-sync/create-solicitacao.ts",
+     "supabase/functions/receive-os-sync/entrega.test.ts",
+     "supabase/functions/receive-os-sync/entrega.ts",
+     "supabase/functions/receive-os-sync/index.ts",
+     "supabase/functions/receive-os-sync/mapping.test.ts",
+     "supabase/functions/receive-os-sync/mapping.ts",
+     "supabase/migrations/20270111172000_uma_compra_por_item.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270111172000_revert_uma_compra_por_item.sql"
+    ]
+   },
    {
     "sha": "bd00229",
     "date": "2026-12-29",
@@ -207937,47 +208236,40 @@
      "supabase/functions/webauthn-authenticate/email_caixa_test.ts",
      "supabase/functions/webauthn-authenticate/index.ts"
     ]
-   },
-   {
-    "sha": "29b80e6",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "ci: rascunho roda só o rápido e avisos guardam só o último (#1505)",
-    "files": [
-     ".github/workflows/main.yml",
-     ".github/workflows/notifica-falha-main.yml",
-     "docs/ci/README.md"
-    ]
-   },
-   {
-    "sha": "f388359",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "feat(aprovacoes): telas tiram a decisão do pedido criado pelo próprio usuário (#1503)",
-    "files": [
-     "src/components/compras/BulkOperationsPreview.tsx",
-     "src/components/compras/EnhancedBulkActionsBar.tsx",
-     "src/components/compras/PendingApprovalsList.tsx",
-     "src/components/compras/SolicitacaoCard.tsx",
-     "src/components/compras/SolicitacaoKanban.tsx",
-     "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
-     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
-     "src/components/compras/pending-approvals/pendingApprovalsData.ts",
-     "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
-     "src/features/aprovacoes/pedidoProprio.ts",
-     "src/pages/kanban/KanbanWorkflow.tsx",
-     "src/pages/solicitacoes/Solicitacoes.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
+    "supabase/migrations/ledger.json",
+    5
+   ],
+   [
+    "supabase/tests/sql/e076_tarefas_compras.test.sql",
+    3
+   ],
+   [
+    "supabase/functions/receive-os-sync/entrega.test.ts",
+    3
+   ],
+   [
+    "supabase/functions/receive-os-sync/entrega.ts",
+    3
+   ],
+   [
+    "supabase/functions/receive-os-sync/mapping.test.ts",
+    3
+   ],
+   [
+    "supabase/functions/receive-os-sync/mapping.ts",
+    3
+   ],
+   [
     "src/components/compras/BulkOperationsPreview.tsx",
-    4
+    3
    ],
    [
     "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
-    4
+    3
    ],
    [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -207996,15 +208288,11 @@
     3
    ],
    [
-    "supabase/migrations/ledger.json",
-    3
-   ],
-   [
-    "src/components/compras/SolicitacaoKanban.tsx",
+    "supabase/tests/sql/e076_tarefas_compras.sh",
     2
    ],
    [
-    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+    "supabase/functions/receive-os-sync/index.ts",
     2
    ],
    [
@@ -208020,10 +208308,6 @@
     2
    ],
    [
-    "src/pages/kanban/KanbanWorkflow.tsx",
-    2
-   ],
-   [
     "src/pages/catalogo-xbz/CatalogoXbz.tsx",
     2
    ],
@@ -208033,22 +208317,6 @@
    ],
    [
     "supabase/functions/_shared/tarefasDeCompras.ts",
-    2
-   ],
-   [
-    "supabase/functions/eventos-inbox/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/eventos-inbox/tarefaDeCompras.ts",
-    2
-   ],
-   [
-    "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
-    2
-   ],
-   [
-    "supabase/functions/receive-os-sync/entrega.test.ts",
     2
    ]
   ]

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 781,
+ "total": 782,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 717
+  "unit": 718
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 87
+   "arquivos": 88
   },
   {
    "padrao": "outro",
@@ -6418,6 +6418,16 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/receive-os-sync/compra-unica.test.ts",
+   "tipo": "unit",
+   "linhas": 230,
+   "testa": [
+    "supabase/functions/receive-os-sync/entrega.ts",
+    "supabase/functions/receive-os-sync/mapping.ts"
+   ],
+   "casos": 14
+  },
+  {
    "arquivo": "supabase/functions/receive-os-sync/contrato.test.ts",
    "tipo": "unit",
    "linhas": 119,
@@ -6430,7 +6440,7 @@
   {
    "arquivo": "supabase/functions/receive-os-sync/create-solicitacao.test.ts",
    "tipo": "unit",
-   "linhas": 341,
+   "linhas": 344,
    "testa": [
     "supabase/functions/receive-os-sync/create-solicitacao.ts",
     "supabase/functions/receive-os-sync/mapping.ts"
@@ -6440,7 +6450,7 @@
   {
    "arquivo": "supabase/functions/receive-os-sync/entrega.test.ts",
    "tipo": "unit",
-   "linhas": 84,
+   "linhas": 87,
    "testa": [
     "supabase/functions/receive-os-sync/entrega.ts",
     "supabase/functions/receive-os-sync/mapping.ts"
@@ -6450,11 +6460,11 @@
   {
    "arquivo": "supabase/functions/receive-os-sync/mapping.test.ts",
    "tipo": "unit",
-   "linhas": 552,
+   "linhas": 560,
    "testa": [
     "supabase/functions/receive-os-sync/mapping.ts"
    ],
-   "casos": 57
+   "casos": 58
   },
   {
    "arquivo": "supabase/functions/run-audit/rls_test.ts",
@@ -7284,8 +7294,8 @@
   "supabase/functions/punchout-receive/session.ts": 1,
   "supabase/functions/punchout-receive/solicitation.ts": 1,
   "supabase/functions/receive-os-sync/create-solicitacao.ts": 1,
-  "supabase/functions/receive-os-sync/entrega.ts": 1,
-  "supabase/functions/receive-os-sync/mapping.ts": 3,
+  "supabase/functions/receive-os-sync/entrega.ts": 2,
+  "supabase/functions/receive-os-sync/mapping.ts": 4,
   "supabase/functions/run-audit/securityDefinerDrift.ts": 1,
   "supabase/functions/scim-v2/active.ts": 1,
   "supabase/functions/scim-v2/auth.ts": 2,
