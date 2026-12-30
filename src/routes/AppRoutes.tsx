@@ -70,6 +70,11 @@ const RFxCreate = lazy(() => import("@/pages/sourcing/RFxCreate"));
 const RFxDetails = lazy(() => import("@/pages/sourcing/RFxDetails"));
 const AuctionRoom = lazy(() => import("@/pages/sourcing/AuctionRoom"));
 const PortalFornecedor = lazy(() => import("@/pages/portal-fornecedor/PortalFornecedor"));
+// Portal externo do fornecedor (conta `supplier`), fora do Shell da empresa.
+const PortalEntrar = lazy(() => import("@/pages/portal/PortalEntrar"));
+const PortalShell = lazy(() => import("@/pages/portal/PortalShell"));
+const PortalConvites = lazy(() => import("@/pages/portal/PortalConvites"));
+const PortalConvite = lazy(() => import("@/pages/portal/PortalConvite"));
 const ConfiguracoesCentroCusto = lazy(() => import("@/pages/configuracoes/ConfiguracoesCentroCusto"));
 const FiscalDashboard = lazy(() => import("@/pages/admin/FiscalDashboard"));
 const SourcingPipeline = lazy(() => import("@/pages/admin/SourcingPipeline"));
@@ -121,6 +126,18 @@ export const AnimatedRoutes = () => {
               <Legal />
             </Suspense>
           } />
+
+          <Route path="/portal/entrar" element={
+            <Suspense fallback={<PageLoader />}>
+              <PortalEntrar />
+            </Suspense>
+          } />
+
+          {/* Portal do fornecedor: o PortalShell exige a conta `supplier` */}
+          <Route element={<Suspense fallback={<PageLoader />}><PortalShell /></Suspense>}>
+            <Route path="/portal" element={<PortalConvites />} />
+            <Route path="/portal/convites/:id" element={<PortalConvite />} />
+          </Route>
 
           {/* Protected Routes wrapped in Shell */}
           <Route element={<ProtectedRoute><Shell /></ProtectedRoute>}>

@@ -189,7 +189,8 @@ export const QuestionarioRFxTab = ({ eventId }: QuestionarioRFxTabProps) => {
                 <Select value={form.type} onValueChange={(v) => setForm((f) => ({ ...f, type: v as TipoDePergunta }))}>
                   <SelectTrigger id="pergunta-tipo"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    {TIPOS_DE_PERGUNTA.map((t) => (
+                    {/* O portal do fornecedor não recebe arquivo: 'file' só aparece em pergunta antiga. */}
+                    {TIPOS_DE_PERGUNTA.filter((t) => t.id !== 'file' || form.type === 'file').map((t) => (
                       <SelectItem key={t.id} value={t.id}>{t.rotulo}</SelectItem>
                     ))}
                   </SelectContent>
