@@ -370,10 +370,6 @@ export function BulkOperationsPreview({
                   );
                 })}
               </div>
-
-            </div>
-                </>
-              )}
             </motion.div>
           )}
 

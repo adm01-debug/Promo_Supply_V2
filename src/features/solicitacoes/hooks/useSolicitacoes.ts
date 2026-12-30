@@ -186,6 +186,8 @@ export async function fetchSolicitacoesData(userId: string | undefined, organiza
       .select(colunas, { count: 'exact' })
       .order('created_at', { ascending: false })
       .eq('organization_id', organizationId)
+      // Etapa E181: arquivada sai da lista padrao, mas continua no banco.
+      .is('arquivado_em', null)
       .range(from, to);
 
     if (filters?.id) query = query.eq('id', filters.id);

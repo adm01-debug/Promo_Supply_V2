@@ -136,6 +136,8 @@ async function fetchPedidosData(userId: string | undefined, tenantId: string | n
     `, { count: 'exact' })
     .order('created_at', { ascending: false })
     .eq('organization_id', tenantId)
+    // Etapa E181: arquivado sai da lista padrao, mas continua no banco.
+    .is('arquivado_em', null)
     .range(from, to);
 
   if (filters?.status && filters.status !== 'todos') {

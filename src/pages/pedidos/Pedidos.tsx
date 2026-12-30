@@ -96,7 +96,7 @@ const Pedidos = () => {
     // os entregues que coubessem na pagina atual. `search` segue local porque o
     // termo tambem casa com a razao social do fornecedor, que o `.or` do hook nao
     // consulta (so' `numero`).
-    const { pedidos, totalCount, loading, error, refetch, bulkUpdateStatus, bulkDelete } = usePedidos({
+    const { pedidos, totalCount, loading, error, refetch, bulkUpdateStatus, bulkArquivar } = usePedidos({
     empresaIds,
     page,
     pageSize: PEDIDOS_PAGE_SIZE,
@@ -125,10 +125,9 @@ const Pedidos = () => {
       }));
   }, [pedidos, selectedIds]);
 
-  const acoesPedido = useMemo(() => {
-    const acoes = defaultBulkActions.pedidos ?? [];
-    return selecaoTemExclusaoBloqueada(bulkItems) ? acoes.filter(a => a.id !== 'delete') : acoes;
-  }, [bulkItems]);
+  // Etapa E181: a barra nao apaga mais nada. Arquivar vale para qualquer status
+  // -- o pedido sai da lista sem perder itens, checklist, devolucao ou motivo.
+  const acoesPedido = useMemo(() => defaultBulkActions.pedidos ?? [], []);
 
   const handleBulkExecute = async (action: BulkAction, itemIds: string[], options?: Record<string, unknown>) => {
     if (action.id === 'change-status' || action.targetStatus) {
@@ -140,8 +139,8 @@ const Pedidos = () => {
         return success;
       }
     }
-    if (action.id === 'delete') {
-      const success = await bulkDelete(itemIds);
+    if (action.id === 'archive') {
+      const success = await bulkArquivar(itemIds);
       if (success) setSelectedIds([]);
       return success;
     }

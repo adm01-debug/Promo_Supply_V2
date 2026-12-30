@@ -1,4 +1,4 @@
-﻿import { useState, useCallback, useMemo, useEffect, useRef, useReducer } from "react";
+import { useState, useCallback, useMemo, useEffect, useRef, useReducer } from "react";
 import { useAccountFilters } from "@/hooks/useAccountFilters";
 import { useClearFiltersFlow } from "@/hooks/useClearFiltersFlow";
 import { SavedFiltersMenu } from "@/components/filtros/SavedFiltersMenu";
@@ -190,7 +190,7 @@ const Solicitacoes = () => {
   // "Meus Itens" e um recorte por solicitante, nao um status: mandar 'OWN' em
   // `status` fazia a consulta virar status=pendente.
   const apenasMeus = statusFilter === "OWN";
-  const { solicitacoes, totalCount, loading, error, updateStatus, bulkDelete, bulkUpdateStatus, refetch } = useSolicitacoes({
+  const { solicitacoes, totalCount, loading, error, updateStatus, bulkArquivar, bulkUpdateStatus, refetch } = useSolicitacoes({
     search: searchTerm || undefined,
     status: statusFilter !== 'todas' && !apenasMeus ? mapLegacyStatusToDb(statusFilter) : undefined,
     solicitanteId: apenasMeus ? user?.id : undefined,
@@ -387,8 +387,10 @@ const Solicitacoes = () => {
   }, [bulkUpdateStatus, solicitantePorId, user?.id]);
 
   const handleBulkExecute = useCallback(async (action: BulkAction, itemIds: string[], options?: Record<string, unknown>) => {
-    if (action.id === 'delete') {
-      return await bulkDelete(itemIds);
+    // Etapa E181: arquivar em vez de apagar. A solicitacao e a origem de toda
+    // compra; apagada, o pedido emitido fica sem rastro de quem pediu e aprovou.
+    if (action.id === 'archive') {
+      return await bulkArquivar(itemIds);
     }
     const targetStatusOption = options?.['targetStatus'] as string | undefined;
     if (action.id === 'change-status' && targetStatusOption) {
@@ -400,7 +402,7 @@ const Solicitacoes = () => {
       return await executarStatusEmLote(itemIds, dbStatus);
     }
     return false;
-  }, [bulkDelete, executarStatusEmLote]);
+  }, [bulkArquivar, executarStatusEmLote]);
 
   const bulkSelectedItems = useMemo((): BulkItem[] => {
     return filteredSolicitacoes
