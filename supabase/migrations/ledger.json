@@ -2956,6 +2956,10 @@
       "arquivo": "20270112110000_sla_config_por_empresa.sql",
       "aplicada_em": null,
       "sha256": "23361672b39037ede1aab4cd90c0d851016ef5e1e96c3597a5b445307783dd2f"
+    },
+    {
+      "arquivo": "20270112140000_ocorrencia_resolvida.sql",
+      "sha256": "7efff6f30e4c2f03a511ce24d11e710f1b9d8a25aaef90ca24f4865503b06d32"
     }
   ]
 }
