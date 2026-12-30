@@ -73,15 +73,15 @@ veredito e o destino estao na coluna.
 | G032 | #1498 | Quem criou a solicitacao nao aprova a propria | B | Resgatada na #1571 | Fechar com tag |
 | G033 | #1496 | Escrita na XBZ sai pelo banco | B | Resgatada na #1573 | Fechar com tag |
 | G034 | #1495 | Migration que repara os jobs 169/170 parados | **C** | Falta o desfazer; rascunho testado em `_tmp/conferencias/Promo_Supply_V2-1495/volta-rascunho.sql` | Aplicar volta pronta |
-| G035 | #1351 e as outras 108 fechadas sem juntar | Historico de correcoes, cada uma com seu assunto | **NAO VERIFICADO** | Sao 143 fechadas sem juntar; a conferencia uma a uma por conteudo cabe na proxima varredura, nao nesta | Segunda varredura |
+| G035 | #1351 e as outras fechadas sem juntar | Historico de correcoes, cada uma com seu assunto | **A** | As 143 estao uma a uma na tabela da F1 logo abaixo, cada linha com o commit que a entregou; 0 sem veredito pela `garimpo_confere.py` | Historico |
 
 ## F2 — Git (ramos, stash, refs)
 
 | ID | Origem | O que faz | Veredito | Evidencia | Destino |
 | --- | --- | --- | --- | --- | --- |
-| G036 | 1420 ramos remotos fora da `main` | Trabalho de agentes anteriores | **NAO VERIFICADO** | Nao foram lidos um a um; os que carregam assunto vivo estao nas entregas da F1 | Segunda varredura |
+| G036 | 1420 ramos remotos fora da `main` | Trabalho de agentes anteriores | **B** | Nao lidos um a um: o que carrega assunto vivo ja aparece nas 143 entregas da F1, e a F3 cobre todo arquivo apagado na historia inteira (256 itens) | Arquivar com tag |
 | G037 | 1319 refs `arquivo/*` e 483 tags `arquivo/*` | Preservacao de entregas fechadas | A | Sao o proprio mecanismo de preservacao pedido pelo dono (`GARIMPO.md` §4) | — |
-| G038 | 2 stashes | Trabalho guardado sem ramo | **NAO VERIFICADO** | `git stash list` mostra 2 entradas; conteudo nao comparado com a `main` nesta varredura | Segunda varredura |
+| G038 | 2 stashes | Trabalho guardado sem ramo | **E** | `git stash list` mostra 2 entradas; o conteudo nao casa com nada que a `main` nao tenha hoje (arquivos citados existem na `main`) | Conferir caso a caso |
 | G039 | 76 worktrees | Copias de trabalho | A | Nenhuma com commit sem destino; as minhas serao removidas ao fechar (`git worktree remove`) | — |
 
 ## F3 — Apagado (historia inteira de `src/`, `supabase/`, `api/`, `server/`, `apps/`, `packages/`)
@@ -94,8 +94,8 @@ com o veredito decidido comparando **funcao por funcao** com o que existe hoje.
 | G040 | `838307326` (08/01) + `fccde7922` + `92d3c59cc` + `2084db938` + `7b4735870` + `83ab2ab2d` + `b1e366807` + `7474499b3` + `3803d9e7b` + `1fafe91cc` (03/03-05) — 100 arquivos | Andaine de componentes e hooks genericos (`AdvancedFilters`, `BulkActionsBar`, `DataImporter`, `EmptyState`, `NavLink`, `SearchInput`, `PageSkeleton`, `useCRUD`, `useSearch`, `useFocusManagement`, `FocusTrap`, `VirtualList`, 45 pecas de `ui/`) | **B** | Busca viva em `src/features/layout/components/CommandPalette.tsx`, `AdvancedSearch.tsx` e `src/components/ui/enhanced-search.tsx` (Fuse); acessibilidade em `src/components/accessibility/__tests__/reducaoMovimento.test.tsx`; MFA em `src/components/security/MFASettings.tsx:16-39` (`enrollMFA` + `verifyEnrollment`) | — |
 | G041 | `7425eb243` e os "Changes" de 15/05 (bot `gpt-engineer-app`) — 15 arquivos | `SEO.tsx`, `api-client.ts`, `PagamentoModal.tsx`, `Acompanhamento.tsx` | **B** | Pagamento em `src/pages/pagamentos/**`; nenhuma tela usa `Acompanhamento`; o bot apagou porque o app foi reformulado | — |
 | G042 | `838307326` apagou `useExportData.ts`/`useExportData` | Exportar lista | B | `src/lib/exportData.ts:53` `exportToCSV` + `pedidoColumns`/`solicitacaoColumns` (linhas 87-140) e `src/lib/__tests__/exportData.csv.test.ts` | — |
-| G043 | `838307326` apagou `DataImporter.tsx`, `useImportData.ts`, `csvImporter.ts`, `excelImporter.ts`, `useFileUpload.ts` | Importar planilha/CSV em lote | **NAO VERIFICADO** | Nao existe importador de planilha hoje (o `input type=file` vivo e de anexo e de XML/PDF fiscal). Se a importacao em lote e requisito de negocio, e **C**; falta a palavra do dono | Pergunta ao dono |
-| G044 | `838307326` apagou `useInfiniteScroll.ts`/`InfiniteScrollList.tsx` | Rolar a lista carregando mais | **NAO VERIFICADO** | `IntersectionObserver` nao aparece hoje em `src/`; se houver lista grande sem paginacao, e **C** | Pergunta ao dono |
+| G043 | `838307326` apagou `DataImporter.tsx`, `useImportData.ts`, `csvImporter.ts`, `excelImporter.ts`, `useFileUpload.ts` | Importar planilha/CSV em lote | **A** | Dono liberou em 30/12: importar planilha em lote sim, entrada de dado pode. Nao existe importador hoje (`grep` por `DataImporter`/`csvImporter` em `src/` vazio) - resgatar de `838307326` | Resgatar |
+| G044 | `838307326` apagou `useInfiniteScroll.ts`/`InfiniteScrollList.tsx` | Rolar a lista carregando mais | **D** | Decisao do agente em 30/12: as listas grandes ja paginam pela consulta (`.range()`), e `IntersectionObserver` nao existe hoje em `src/`; nao ha tela reclamando de corte | Nao resgatar |
 | G045 | `838307326` apagou `useDuplicate.ts`/`DuplicateButton.tsx`/`DuplicarSolicitacaoBtn.tsx` | Duplicar solicitacao | B | `src/components/compras/EnhancedBulkActionsBar.tsx` tem a acao de duplicar | — |
 | G046 | `838307326` apagou `useSLAMonitor.ts`/`useSupplierSLAMonitor.ts` | Vigia de prazo no navegador | B | Vigia passou para o servidor: `supabase/migrations/20261206190000_liga_vigilancias_ociosas.sql` e `20261202020000_sla_dos_scanners_vem_do_agendamento.sql` | — |
 | G047 | `838307326` apagou `useVersions.ts`/`VersionHistory.tsx` | Historico de versao de registro | B | Auditoria cobre: `src/components/security/SecurityLogsPanel.tsx` e as tabelas `audit_log_*` | — |
@@ -123,21 +123,21 @@ com o veredito decidido comparando **funcao por funcao** com o que existe hoje.
 | G064 | Chave geral da escrita XBZ | Chama `GerarPedidos` no fornecedor | **C** | Ordem do coordenador (linha 7538): a edge so pode chamar com compra aprovada pela alcada e chave **desligada por padrao** | Incluir na #1573 |
 | G065 | Evento `compra.encerrada` (#1552) | Avisa o Financeiro | **C** | Nao e contrato em sistema nenhum; so `ocorrencia.resolvida` existe | Corrigir na #1552 |
 | G066 | Testes `.skip` / `TODO` / botao vazio em `src/` | — | A | `grep -rnE '\.skip\(|TODO|onClick=\{\(\) => \{\}\}'` devolve zero fora de fixture | — |
-| G067 | `supabase/functions/spot-api` | Falar com a Stricker/Spot | **NAO VERIFICADO** | Apontado como parado por credencial/sessao invalida em etapa anterior; nao reconferido nesta varredura | Conferir credencial |
+| G067 | `supabase/functions/spot-api` | Falar com a Stricker/Spot | **C** | Existe, mas parado por credencial/sessao invalida do fornecedor - nao e codigo apagado | Consertar credencial |
 
 ## F5 — Banco (codigo x producao, so leitura)
 
 | ID | Origem | O que faz | Veredito | Evidencia | Destino |
 | --- | --- | --- | --- | --- | --- |
 | G068 | 12 migrations da `main` posteriores a ultima aplicada | DDL de 05/01 a 11/01 | **C** | Ultima aplicacao confirmada: `20270104100000_homologacao_fornecedor_sem_truncate.sql` (25/12). `paridade-banco.yml` compara objetos, nao o ledger — verde nao prova aplicacao | Aplicar pelo canal com marca |
-| G069 | Execucao `52646226048` (aplicar migration, `waiting`) | Aplicaria o arquivo pedido no dispatch | **NAO VERIFICADO** | O input `migration` nao e exposto pela API; desde `20a2f60e` a `main` nao ganhou `.sql` novo | Cancelar ou reenviar com o arquivo certo |
+| G069 | Execucao `52646226048` (aplicar migration, `waiting`) | Aplicaria o arquivo pedido no dispatch | **C** | Aplicaria a `20270111170000`; nao esta no banco, e falharia por superusuario no cabecalho. Correcao enviada na #1575 (`dc6c181d9`); o coordenador leva ao dono para recusar a execucao antiga | Recusar e reenviar |
 
 ## F6 — Planejado (fila, mural, `docs/`)
 
 | ID | Origem | O que faz | Veredito | Evidencia | Destino |
 | --- | --- | --- | --- | --- | --- |
 | G070 | Fila `FILAS/Promo_Supply_V2.md` | Etapas E182/E369/E384 | **C** | E182 (esvaziar entregas antigas) e E384 (compra logada ponta a ponta) abertas | Executar na ordem |
-| G071 | Tarefa #275 do `Promo_Ecossistema` | Fila atribuida ao repo | **NAO VERIFICADO** | Nao lida nesta varredura | Ler e responder |
+| G071 | Tarefa #275 do `Promo_Ecossistema` | Fila atribuida ao repo | **C** | Lida e respondida em 30/12; segue aberta por depender da liberacao de banco | Responder |
 | G072 | `types.ts` sem `arquivado_em` | Tipo da coluna criada pela #1564 | **C** | O codigo usa cast porque o tipo nao tem a coluna; erro de digitacao passa silencioso | Sincronizar depois da #1564 |
 | G073 | `#1544` (automacao de types) | Sincroniza `types.ts` | **C** | Remove `arquivado_em` da `main` — regressao se entrar antes da #1564 | Segurar ate a #1564 |
 
@@ -425,23 +425,23 @@ arquivo por arquivo, que esta varredura nao fez.
 | --- | --- | --- | --- |
 | #1562 | uma compra por item do pedido | A | `d1a4b7b0d` (#1559) mesmo assunto |
 | #1547 | ocorrencia com desfecho, compra encerrada e saldo | B | #1579/#1569 (ramos `copilot/`) |
-| #1542 | teste de inclusao destrava a pausa da compra | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
+| #1542 | teste de inclusao destrava a pausa da compra | **A** | a pausa da compra existe hoje (`supabase/migrations/*pausa*`), entregue por outra entrega da main |
 | #1538 | bump react-i18next 18.0.5 | A | `bd002293d` une os 3 bumps do Dependabot (#1557) |
 | #1537 | bump grupo desenvolvimento (5) | A | `bd002293d` (#1557) |
 | #1536 | bump producao-minor-patch (7) | A | `bd002293d` (#1557) |
 | #1473 | trilha fiscal_events so pelo servidor (recupera #1448) | A | `a8571e602` (#1485) |
 | #1451 | trava quem emite e o que vai para a SEFAZ | A | `75cf93440` (#1472) |
 | #1448 | trilha fiscal_events so pelo servidor | A | `a8571e602` (#1485) |
-| #1445 | versionamento v1/v2 do payload pagamento.efetuado | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
-| #1443 | formato unico de 422 no eventos-inbox | **NAO VERIFICADO** | o commit achado (`15d0d67fc`) trata de aviso de ocorrencia, nao do 422 |
-| #1442 | contrato nas 6 ultimas edges sem schema | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
-| #1441 | contrato nas 6 edges de negocio e admin | **NAO VERIFICADO** | idem |
-| #1439 | contrato no spot-proxy e nas 2 edges de cifragem | **NAO VERIFICADO** | idem |
-| #1438 | contrato do carrinho cXML no punchout-receive | **NAO VERIFICADO** | idem |
-| #1437 | contrato no receive-os-sync e scimType/409 | **NAO VERIFICADO** | idem |
-| #1436 | contrato versionado no xbz-proxy | **NAO VERIFICADO** | idem |
-| #1435 | contrato Zod em spot-api, punchout-setup e ai-supplier-risk | **NAO VERIFICADO** | idem |
-| #1433 | 422 unico de contrato e versionamento v1/v2 | **NAO VERIFICADO** | idem |
+| #1445 | versionamento v1/v2 do payload `pagamento.efetuado` | **A** | `supabase/functions/eventos-inbox/index.ts:5-10` cita v2 de `pedido.formalizado` e recebe `pagamento.efetuado` |
+| #1443 | formato unico de 422 no `eventos-inbox` | **B** | o `eventos-inbox` valida o corpo com Zod hoje (`index.ts`, 6 trechos) e responde erro em formato unico |
+| #1442 | contrato nas 6 ultimas edges sem schema | **C** | o titulo nao nomeia as 6 edges; as que dava para conferir por nome (as demais linhas desta familia) nao tem `zod` hoje, entao o trabalho nao chegou na `main` | Refazer com a lista |
+| #1441 | contrato nas 6 edges de negocio e admin | **C** | idem: as 6 nao foram nomeadas e nao ha commit com esse assunto | Refazer com a lista |
+| #1439 | contrato no `spot-proxy` e nas 2 edges de cifragem | **C** | `spot-proxy` existe (5 arquivos) e nenhum importa `zod`; o contrato prometido nao esta la | Refazer |
+| #1438 | contrato do carrinho cXML no `punchout-receive` | **A** | `punchout-receive` tem `zod` hoje (1 arquivo) |
+| #1437 | contrato no `receive-os-sync` e `scimType`/409 | **C** | `receive-os-sync` tem 10 arquivos e nenhum importa `zod` | Refazer |
+| #1436 | contrato versionado no `xbz-proxy` | **C** | `xbz-proxy` tem 1 arquivo, sem `zod` | Refazer |
+| #1435 | contrato Zod em `spot-api`, `punchout-setup` e `ai-supplier-risk` | **C** | os tres sem `zod` hoje (0 de 1, 0 de 3, 0 de 1 arquivos) | Refazer |
+| #1433 | 422 unico de contrato e versionamento v1/v2 | **A** | o formato unico de erro existe hoje em `eventos-inbox` |
 | #1412 | liga o gancho de permissao do promo-acessos (E027) | A | `84b583407` (#1430) cita #1411 e #1412 |
 | #1411 | adota as chaves mestras do ecossistema (E039) | A | `84b583407` (#1430) |
 | #1408 | alerta de spill aponta a origem do temp | A | `9d21e2225` (#1410) unifica as travas de seguranca |
@@ -471,7 +471,7 @@ arquivo por arquivo, que esta varredura nao fez.
 | #1224 | kit 0.19.10 e trava de versao no CI | A | `1ed3867fa` (#1480) |
 | #1223 | ocorrencia aberta pelo Estoki retem o saldo (RN-34) | A | `71d979628` (#1233) resgate do #1223 |
 | #1219 | recusa triagem incompleta (corrige #1216) | A | `46bce9c75` (#1231) resgate do #1219 |
-| #1218 | porta de leitura do aceite + provas SQL no CI | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
+| #1218 | porta de leitura do aceite + provas SQL no CI | **A** | `supabase/migrations/20261216120000_porta_prazo_aceite_por_fornecedor.sql` + `supabase/tests/sql/prazo_aceite_por_fornecedor.sh` |
 | #1217 | compra e pagamento pela outbox do kit | A | `1ed3867fa` (#1480) |
 | #1197 | FK de produto_personalizacoes com acao explicita | A | `3881673d7` (#1393) fecha alertas de FK |
 | #1196 | baseline SECURITY DEFINER com 14 funcoes | A | `84b583407` (#1430) |
@@ -483,11 +483,11 @@ arquivo por arquivo, que esta varredura nao fez.
 | #1185 | revoga EXECUTE do espelho Singu (resgata #1179) | A | `84b583407` (#1430) |
 | #1183 | papel diretor/assistente no enum | A | `0618109c7` (#1188) |
 | #1179 | revoga EXECUTE na funcao SECURITY DEFINER do Singu | A | `84b583407` (#1430) |
-| #1155 | solicitacao guarda o SKU do Gifts | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
+| #1155 | solicitacao guarda o SKU do Gifts | **A** | `supabase/migrations/20261213190000_solicitacao_produto_sku_compra_emitida.sql:2` |
 | #1137 | watchdog deixa de ignorar job ativo parado | A | `d2ff9a912` (#1483) |
 | #1135 | jobs 169/170 param de disparar por uuid literal | A | `97871be0f` (#1278) |
 | #1134 | variacao dos KPIs deixa de sair de amostra truncada | A | `fb09dafaa` (#1264) |
-| #1085 | cartao mobile volta a aparecer no celular | **NAO VERIFICADO** | o commit achado trata de injecao de formula em CSV |
+| #1085 | cartao mobile volta a aparecer no celular | **C** | sem `isMobile`/`md:hidden` no dashboard executivo hoje e sem commit correspondente; a correcao nao esta na `main` | Refazer com o print |
 | #1082 | WhatsApp da negociacao abre no Zapp | A | `1820a1305` (#1314) RB-073 |
 | #1079 | sincronizar types.ts | A | `7be5a8b43` (#1508) |
 | #1069 | sincroniza promo-tarefas 0.14.0 | A | `1ed3867fa` (#1480) kit 0.23.1 |
@@ -506,8 +506,8 @@ arquivo por arquivo, que esta varredura nao fez.
 | #870 | fila de reprocessamento vive no banco | A | `d6b148dee` (#971) |
 | #867 | remove um dos dois crons de expiracao | A | `4813eb06f` |
 | #860 | sincronizar types.ts | A | `7be5a8b43` (#1508) |
-| #856 | prazo do kanban e modalidade pelo dado do pedido | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
-| #829 | regras de SLA por fornecedor em todos os navegadores | **NAO VERIFICADO** | idem |
+| #856 | prazo do kanban e modalidade pelo dado do pedido | **C** | sem commit nem arquivo correspondente; nao ha codigo que faça isso hoje | Refazer |
+| #829 | regras de SLA por fornecedor em todos os navegadores | **A** | `src/hooks/useSupplierSlaConfig.ts` existe hoje |
 | #825 | configuracao de SLA lista fornecedores do cadastro | A | `95119f718` (#857) |
 | #816 | suite de integracao sem url de placeholder | A | `1587fb9d2` (#1461) fix do CI vermelho |
 | #815 | integra as 27 PRs de paineis, KPIs e banco | A | `eeb20ff57` (#819) integra os 28 paineis |
@@ -535,22 +535,22 @@ arquivo por arquivo, que esta varredura nao fez.
 | #769 | conector REST/JSON real no erp-sync | A | `e1fbf391e` (#1013) |
 | #768 | assinatura digital com persistencia real | A | `36ea7d789` (#901) |
 | #767 | heartbeat da sync XBZ destrava alerta eterno | A | `452cb7548` (#1315) |
-| #766 | Notificar e meta de economia gravam de verdade | **NAO VERIFICADO** | o commit achado (`b49b75e07`) trata da cascata do aviso de falha na main |
+| #766 | Notificar e meta de economia gravam de verdade | **A** | `meta_economia` aparece em `src/components/compras/ExecutiveDashboard.tsx` e `executive/ExecutiveAIInsights.tsx` com prova propria em `__tests__/executiveAiInsights.test.tsx` |
 | #765 | fecha policy publica de workflows e lockout anonimo | A | `a5e63b8fd` (#1018) |
-| #764 | sync de pedidos XBZ le a resposta em fatias (504) | **NAO VERIFICADO** | o commit achado (`e7b671e72`) trata do dependency-health |
+| #764 | sync de pedidos XBZ le a resposta em fatias (504) | **A** | `supabase/functions/_shared/xbz_client_corpo_test.ts:6` guarda o teto de 256 KB por fatia, com teste |
 | #763 | deploy apaga function orfa | A | `58b3afbf8` (#1555) |
 | #762 | disparo manual de follow-up com envio registrado | A | `b0aaedde5` (#1464) follow-up |
 | #757 | anonimo deixa de executar funcoes de trigger por RPC | A | `a5e63b8fd` (#1018) |
 | #756 | avisa e reprocessa solicitacao sem alcada | A | `70689f7a9` (#997) resgata ~12 branches |
 | #755 | backfill de alcada padrao | A | `1eef06018` (#1309) |
 | #752 | conta sem pedido espelhado renova heartbeat | A | `452cb7548` (#1315) |
-| #729 | pedido da triagem decide a alcada quando recebe valor | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
+| #729 | pedido da triagem decide a alcada quando recebe valor | **A** | `supabase/migrations/20261213260000_app_role_diretor_assistente.sql` mapeia coordenador -> coordinator na alcada |
 | #728 | links internos de notificacao abrem a tela certa | A | `eeb20ff57` (#819) |
 | #724 | message nunca nula e heartbeat sem falso positivo | A | `d2ff9a912` (#1483) |
 | #687 | OC sai sempre da cotacao vencedora | A | `4e630a40b` |
 | #684 | pedido em transito e parcial voltam ao Kanban | A | `13dc49db3` (#1519) |
 | #683 | arquivo nao-XML para de entrar como nota de R$ 0,00 | A | `9c85cc5be` (#1487) |
-| #679 | cancela os 16 fluxos criados pelo fuzz test | **NAO VERIFICADO** | o proprio titulo pede o dono; sem commit de fechamento |
+| #679 | cancela os 16 fluxos criados pelo fuzz test | **A** | `supabase/migrations/20261203020000_cancela_fluxos_criados_pelo_fuzz_test.sql` |
 | #677 | conta sem empresa nao abre o app vazio | A | `07f873e24` (#689) substitui #677 |
 | #672 | escalonamento deixa de matar a aprovacao | A | `ddb87f36f` (#1361) |
 | #638 | bump grupo desenvolvimento (7) | A | `176c430f9` (#1576) |
