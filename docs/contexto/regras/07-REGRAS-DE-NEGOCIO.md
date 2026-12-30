@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `109ddc9f42` · branch `main` · 2026-12-30 23:13 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `22088afb50` · branch `main` · 2026-12-30 23:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -30,9 +30,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `notifications` | Users can view their own notifications | SELECT | public | permissive | `auth.uid() = user_id` |  |
 | `notifications` | Users can update their own notifications | UPDATE | public | permissive | `auth.uid() = user_id` |  |
 | `categorias` | Admins can manage categories | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| `solicitacoes` | Users can view their own requests | SELECT | public | permissive | `auth.uid() = solicitante_id OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)` |  |
-| `solicitacoes` | Users can create requests | INSERT | public | permissive |  | `auth.uid() = solicitante_id` |
-| `solicitacoes` | Only admins can delete requests | DELETE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `permissions` | Admins can manage permissions | ALL | public | permissive | `has_role(auth.uid(), 'admin')` |  |
 | `role_permissions` | Admins can manage role permissions | ALL | public | permissive | `has_role(auth.uid(), 'admin')` |  |
 | `mfa_settings` | Users can manage their own MFA settings | ALL | public | permissive | `auth.uid() = user_id` |  |
@@ -79,8 +76,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `account_lockouts` | Users can check own lockout status | SELECT | authenticated | permissive | `(email = auth.email()) OR has_role(auth.uid(), 'admin'::app_role)` |  |
 | `login_attempts` | Authenticated can insert login attempts | INSERT | authenticated | permissive |  | `(auth.uid() IS NOT NULL) AND (auth.email() = email)` |
 | `login_attempts` | Admins can view login attempts | SELECT | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
-| `approval_workflows` | Admins and coordinators can create workflows | INSERT | authenticated | permissive |  | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)` |
-| `approval_workflows` | Admins and coordinators can update workflows | UPDATE | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)` |  |
 | `approval_steps` | Admins and coordinators can create steps | INSERT | authenticated | permissive |  | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)` |
 | `contract_documents` | Admin coordinator finance can manage contract documents | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role)` | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role)` |
 | `contract_items` | Admin coordinator finance can manage contract items | ALL | authenticated | permissive | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role)` | `has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role) OR has_role(auth.uid(), 'finance'::app_role)` |
@@ -103,7 +98,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `fiscal_documents` | Role-restricted fiscal document access | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'buyer') OR public.has_role(auth.uid(), 'finance')` |  |
 | `department_budgets` | Role-restricted budget access | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')` |  |
 | `contract_history` | Role-restricted contract history access | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')` |  |
-| `approval_workflows` | Role-restricted workflow access | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')` |  |
 | `pedido_itens` | Role-restricted order items access | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'buyer') OR public.has_role(auth.uid(), 'finance')` |  |
 | `negotiation_analyses` | Role-restricted negotiation analysis access | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'buyer')` |  |
 | `contact_notes` | Author and privileged roles can view contact notes | SELECT | authenticated | permissive | `auth.uid() = author_id OR public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')` |  |
@@ -134,7 +128,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_filter_preferences` | ufp_own_update | UPDATE | public | permissive | `auth.uid() = user_id` | `auth.uid() = user_id` |
 | `user_filter_preferences` | ufp_own_delete | DELETE | public | permissive | `auth.uid() = user_id` |  |
 | `user_organizations` | Users can see their own memberships | SELECT | public | permissive | `user_id = auth.uid()` |  |
-| `solicitacoes` | Tenant isolation for solicitacoes | SELECT | public | permissive | `organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())` |  |
 | `category_strategies` | Tenant isolation for category_strategies | SELECT | public | permissive | `organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())` |  |
 | `financial_audit_logs` | Admins can view all audit logs | SELECT | public | permissive | `EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = auth.uid() AND role::text IN ('admin', 'coordinator'))` |  |
 | `dashboard_layouts` | Users can view their own dashboard layouts | SELECT | public | permissive | `auth.uid() = user_id` |  |
@@ -142,7 +135,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `dashboard_layouts` | Users can update their own dashboard layouts | UPDATE | public | permissive | `auth.uid() = user_id` |  |
 | `approval_rules` | Users can view their organization rules | SELECT | public | permissive | `organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())` |  |
 | `approval_delegations` | Users can view their organization delegations | SELECT | public | permissive | `organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())` |  |
-| `approval_workflows` | Users can view their organization workflows | SELECT | public | permissive | `organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())` |  |
 | `categorias` | Users can view their organization categories | SELECT | public | permissive | `organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())` |  |
 | `department_budgets` | Users can view their organization budgets | SELECT | public | permissive | `organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())` |  |
 | `tenants` | tenants visible to members | SELECT | authenticated | permissive | `public.user_belongs_to_tenant(auth.uid(), id)` |  |
@@ -210,7 +202,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `approval_delegations` | tenant_isolation_approval_delegations | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `approval_history` | tenant_isolation_approval_history | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `approval_rules` | tenant_isolation_approval_rules | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
-| `approval_workflows` | tenant_isolation_approval_workflows | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `audit_logs` | tenant_isolation_audit_logs | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `budget_transactions` | tenant_isolation_budget_transactions | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `categorias` | tenant_isolation_categorias | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
@@ -239,21 +230,11 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `receiving_checklists` | tenant_isolation_receiving_checklists | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `supplier_bonifications` | tenant_isolation_supplier_bonifications | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `profiles` | profiles_tenant_isolation | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
-| `solicitacoes` | tenant_isolation_solicitacoes | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
-| `solicitacoes` | solicitacoes_select_grupo | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
-| `solicitacoes` | solicitacoes_update_proprias_nao_aprovadas | UPDATE | authenticated | permissive | `solicitante_id = auth.uid() AND status IN ('pendente', 'rejeitada')` | `solicitante_id = auth.uid() AND status IN ('pendente', 'cancelada')` |
-| `solicitacoes` | solicitacoes_update_admin_coord | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)` | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)` |
-| `solicitacoes` | solicitacoes_update_comprador_gera_ordem | UPDATE | authenticated | permissive | `public.has_role(auth.uid(), 'buyer'::app_role) AND status = 'aprovada'` | `public.has_role(auth.uid(), 'buyer'::app_role) AND status = 'em_andamento'` |
 | `estoque` | estoque_insert_papeis | INSERT | authenticated | permissive |  | `organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) OR public.has_role(auth.uid(), 'buyer'::app_role))` |
 | `estoque` | estoque_update_papeis | UPDATE | authenticated | permissive | `organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) OR public.has_role(auth.uid(), 'buyer'::app_role))` | `organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) OR public.has_role(auth.uid(), 'buyer'::app_role))` |
 | `estoque` | estoque_delete_admin_coord | DELETE | authenticated | permissive | `organization_id = public.get_user_grupo_id() AND (public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role))` |  |
 | `categorias` | categorias_escrita_admin_coord | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)` | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)` |
 | `approval_rules` | approval_rules_escrita_admin_coord | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)` | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)` |
-| `approval_steps` | tenant_isolation_approval_steps | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
-| `approval_steps` | approval_steps_select_grupo | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
-| `approval_steps` | approval_steps_escrita_admin_coord | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)` | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)` |
-| `approval_steps` | approval_steps_insert_workflow_proprio | INSERT | authenticated | permissive |  | `EXISTS ( SELECT 1 FROM public.approval_workflows w JOIN public.solicitacoes s ON s.id = w.solicitacao_id WHERE w.id = approval_steps.workflow_id AND s.solicitante_id = auth.uid() )` |
-| `approval_steps` | approval_steps_skip_workflow_rejeitado | UPDATE | authenticated | permissive | `status = 'pending' AND EXISTS ( SELECT 1 FROM public.approval_workflows w WHERE w.id = approval_steps.workflow_id AND w.status = 'rejected' )` | `status = 'skipped'` |
 | `cost_centers` | tenant_isolation_cost_centers | ALL | authenticated | restrictive | `public.tenant_in_my_group(tenant_id)` | `public.tenant_in_my_group(tenant_id)` |
 | `cost_centers` | cost_centers_select_grupo | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id)` |  |
 | `cost_centers` | cost_centers_escrita_admin_coord | ALL | authenticated | permissive | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)` | `public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)` |
@@ -271,7 +252,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `storage.objects` | storage_produtos_dono_delete | DELETE | authenticated | permissive | `bucket_id = 'product-images' AND (owner = auth.uid() OR owner_id = (auth.uid())::text)` |  |
 | `user_tenants` | user_tenants_sem_insert_cliente | INSERT | anon, authenticated | permissive |  | `false` |
 | `user_tenants` | user_tenants_sem_delete_cliente | DELETE | anon, authenticated | permissive | `false` |  |
-| `approval_workflows` | Admins and coordinators can delete workflows | DELETE | authenticated | permissive | `(has_role(auth.uid(), 'admin'::public.app_role) OR has_role(auth.uid(), 'coordinator'::public.app_role)) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p.user_id = auth.uid() )` |  |
 | `signature_requests` | tenant_isolation_signature_requests | ALL | public | restrictive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | `signature_records` | tenant_isolation_signature_records | ALL | public | restrictive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | `signature_requests` | assinatura_leitura_autenticada_requests | SELECT | public | permissive | `auth.uid() IS NOT NULL` |  |
@@ -382,6 +362,29 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `workflow_tasks` | tenant_isolation_workflow_tasks | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | `workflow_tasks` | workflow_tasks_select_grupo | SELECT | authenticated | permissive | `tenant_in_my_group(tenant_id)` |  |
 | `workflow_tasks` | workflow_tasks_escrita_gestao | ALL | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` | `tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role))` |
+| `solicitacoes` | tenant_isolation_solicitacoes | ALL | authenticated | restrictive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
+| `solicitacoes` | Users can create requests | INSERT | public | permissive |  | `(SELECT auth.uid()) = solicitante_id` |
+| `solicitacoes` | Tenant isolation for solicitacoes | SELECT | public | permissive | `organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = (SELECT auth.uid()))` |  |
+| `solicitacoes` | Users can view their own requests | SELECT | public | permissive | `((SELECT auth.uid()) = solicitante_id) OR has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')` |  |
+| `solicitacoes` | solicitacoes_select_grupo | SELECT | authenticated | permissive | `tenant_in_my_group(tenant_id)` |  |
+| `solicitacoes` | solicitacoes_update_admin_coord | UPDATE | authenticated | permissive | `has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')` | `has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')` |
+| `solicitacoes` | solicitacoes_update_comprador_gera_ordem | UPDATE | authenticated | permissive | `has_role((SELECT auth.uid()), 'buyer') AND status = 'aprovada'` | `has_role((SELECT auth.uid()), 'buyer') AND status = 'em_andamento'` |
+| `solicitacoes` | solicitacoes_update_proprias_nao_aprovadas | UPDATE | authenticated | permissive | `(solicitante_id = (SELECT auth.uid())) AND status = ANY (ARRAY['pendente', 'rejeitada'])` | `(solicitante_id = (SELECT auth.uid())) AND status = ANY (ARRAY['pendente', 'cancelada'])` |
+| `solicitacoes` | Only admins can delete requests | DELETE | public | permissive | `has_role((SELECT auth.uid()), 'admin')` |  |
+| `approval_steps` | tenant_isolation_approval_steps | ALL | authenticated | restrictive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
+| `approval_steps` | approval_steps_escrita_admin_coord | ALL | authenticated | permissive | `has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')` | `has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')` |
+| `approval_steps` | approval_steps_insert_workflow_proprio | INSERT | authenticated | permissive |  | `EXISTS (SELECT 1 FROM public.approval_workflows w JOIN public.solicitacoes s ON s.id = w.solicitacao_id WHERE w.id = approval_steps.workflow_id AND s.solicitante_id = (SELECT auth.uid()))` |
+| `approval_steps` | approval_steps_select_grupo | SELECT | authenticated | permissive | `tenant_in_my_group(tenant_id)` |  |
+| `approval_steps` | approval_steps_aprovador_decide_etapa | UPDATE | authenticated | permissive | `status = 'pending' AND (((SELECT auth.uid()) = aprovador_id) OR ((SELECT auth.uid()) = aprovador_efetivo_id) OR has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator'))` | `status = ANY (ARRAY['approved', 'rejected']) AND aprovador_pode_decidir_etapa(workflow_id, etapa, status, aprovador_id, aprovador_efetivo_id, (SELECT auth.uid()))` |
+| `approval_steps` | approval_steps_skip_workflow_rejeitado | UPDATE | authenticated | permissive | `status = 'pending' AND EXISTS (SELECT 1 FROM public.approval_workflows w WHERE w.id = approval_steps.workflow_id AND w.status = 'rejected')` | `status = 'skipped'` |
+| `approval_workflows` | tenant_isolation_approval_workflows | ALL | authenticated | restrictive | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
+| `approval_workflows` | Admins and coordinators can create workflows | INSERT | authenticated | permissive |  | `has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')` |
+| `approval_workflows` | approval_workflows_insert_solicitacao_propria | INSERT | authenticated | permissive |  | `tenant_in_my_group(tenant_id) AND EXISTS (SELECT 1 FROM public.solicitacoes s WHERE s.id = approval_workflows.solicitacao_id AND s.solicitante_id = (SELECT auth.uid()))` |
+| `approval_workflows` | Admins and coordinators can delete workflows | DELETE | authenticated | permissive | `(has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')) AND organization_id IN (SELECT p.current_organization_id FROM public.profiles p WHERE p.user_id = (SELECT auth.uid()))` |  |
+| `approval_workflows` | Role-restricted workflow access | SELECT | authenticated | permissive | `has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator') OR has_role((SELECT auth.uid()), 'finance')` |  |
+| `approval_workflows` | Users can view their organization workflows | SELECT | public | permissive | `organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = (SELECT auth.uid()))` |  |
+| `approval_workflows` | Admins and coordinators can update workflows | UPDATE | authenticated | permissive | `has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')` |  |
+| `approval_workflows` | approval_workflows_update_envolvido | UPDATE | authenticated | permissive | `tenant_in_my_group(tenant_id) AND (has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator') OR EXISTS (SELECT 1 FROM public.approval_steps st WHERE st.workflow_id = approval_workflows.id AND ((SELECT auth.uid()) = st.aprovador_id OR (SELECT auth.uid()) = st.aprovador_ef …` | `tenant_in_my_group(tenant_id) AND (has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator') OR EXISTS (SELECT 1 FROM public.approval_steps st WHERE st.workflow_id = approval_workflows.id AND ((SELECT auth.uid()) = st.aprovador_id OR (SELECT auth.uid()) = st.aprovador_ef …` |
 | `storage.objects` | storage_tenant_dono_select | SELECT | authenticated | permissive | `bucket_id = ANY (ARRAY['documentos','comprovantes']) AND (storage.foldername(name))[2] = (auth.uid())::text AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' THEN public.user_belongs_to_tenant(auth.uid(), ((storage.foldername(name))[1]):: …` |  |
 | `storage.objects` | storage_tenant_gestor_select | SELECT | authenticated | permissive | `(((bucket_id = 'documentos') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'coordinator'))) OR ((bucket_id = 'comprovantes') AND (public.has_role(auth.uid(),'admin') OR public.has_role(auth.uid(),'finance')))) AND CASE WHEN (storage.foldername(name))[1] ~* '^[0-9a-f]{8}-[0-9 …` |  |
 | `solicitacoes` | sol_solicitante_le | SELECT | authenticated | permissive | `true` |  |
@@ -435,31 +438,18 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `solicitacoes` | `updated_at` | default now() |
 | `solicitacoes` | `papel_compra` | obrigatório |
 | `cotacoes` | `id` | PK; default gen_random_uuid() |
-| `cotacoes` | `numero` | obrigatório; único |
-| `cotacoes` | `solicitacao_id` | obrigatório; FK → solicitacoes.id ON DELETE CASCADE |
-| `cotacoes` | `fornecedor_id` | FK → fornecedores.id |
-| `cotacoes` | `valor_unitario` | obrigatório |
-| `cotacoes` | `quantidade` | default 1 |
-| `cotacoes` | `valor_total` | obrigatório |
-| `cotacoes` | `valor_frete` | default 0 |
-| `cotacoes` | `desconto_percentual` | default 0 |
-| `cotacoes` | `prazo_entrega` | default 7 |
-| `cotacoes` | `status` | default 'pendente'; CHECK status IN ('pendente', 'analisando', 'aprovada', 'rejeitada', 'expirada') |
+| `cotacoes` | `status` | default 'pendente' |
 | `cotacoes` | `selecionada` | default false |
-| `cotacoes` | `score_preco` | default 0 |
-| `cotacoes` | `score_prazo` | default 0 |
-| `cotacoes` | `score_qualidade` | default 0 |
-| `cotacoes` | `score_total` | default 0 |
-| `cotacoes` | `anexos` | default '[]'::jsonb |
-| `cotacoes` | `avaliador_id` | FK → users.id |
-| `cotacoes` | `created_at` | default now() |
-| `cotacoes` | `updated_at` | default now() |
-| `cotacoes` | `moeda` | default 'BRL' |
-| `cotacoes` | `taxa_conversao` | default 1.0 |
-| `cotacoes` | `organization_id` | FK → organizations.id |
-| `cotacoes` | `tenant_id` | obrigatório; FK → tenants.id |
-| `cotacoes` | `currency` | default 'BRL'; FK → currencies.code |
+| `cotacoes` | `created_at` | obrigatório |
+| `cotacoes` | `currency` | obrigatório |
+| `cotacoes` | `numero` | obrigatório |
+| `cotacoes` | `prazo_entrega` | obrigatório |
+| `cotacoes` | `quantidade` | obrigatório |
+| `cotacoes` | `tenant_id` | obrigatório |
 | `cotacoes` | `tipo` | obrigatório |
+| `cotacoes` | `updated_at` | obrigatório |
+| `cotacoes` | `valor_total` | obrigatório |
+| `cotacoes` | `valor_unitario` | obrigatório |
 | `fornecedores` | `id` | PK; default gen_random_uuid() |
 | `fornecedores` | `codigo` | obrigatório |
 | `fornecedores` | `created_at` | obrigatório |
@@ -714,7 +704,20 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `password_reset_requests` | `expires_at` | default (now() |
 | `password_reset_requests` | `reset_token` | único |
 | `account_lockouts` | `id` | PK; default gen_random_uuid() |
-| … +1398 linhas — lista completa em `context.json` | | |
+| `account_lockouts` | `email` | obrigatório; único |
+| `account_lockouts` | `failed_attempts` | default 0 |
+| `account_lockouts` | `lockout_count` | default 0 |
+| `account_lockouts` | `created_at` | default now() |
+| `account_lockouts` | `updated_at` | default now() |
+| `user_tour_preferences` | `id` | PK; default gen_random_uuid() |
+| `user_tour_preferences` | `user_id` | obrigatório; FK → users.id ON DELETE CASCADE |
+| `user_tour_preferences` | `tour_key` | obrigatório |
+| `user_tour_preferences` | `completed` | default false |
+| `user_tour_preferences` | `skipped` | default false |
+| `user_tour_preferences` | `created_at` | default now() |
+| `user_tour_preferences` | `updated_at` | default now() |
+| `user_tour_preferences` | `(tabela)` | UNIQUE(user_id, tour_key) |
+| … +1364 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -737,8 +740,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | update_department_budgets_updated_at | BEFORE UPDATE | `department_budgets` | `update_updated_at_column` |  |
 | update_fiscal_documents_updated_at | BEFORE UPDATE | `fiscal_documents` | `update_updated_at_column` |  |
 | update_repurchase_suggestions_updated_at | BEFORE UPDATE | `repurchase_suggestions` | `update_updated_at_column` |  |
-| trg_auto_approve_low_value | BEFORE INSERT | `solicitacoes` | `auto_approve_low_value_solicitacao` |  |
-| trg_auto_transition_on_cotacao_approval | AFTER UPDATE | `cotacoes` | `auto_transition_solicitacao_on_cotacao_approval` |  |
 | trg_auto_create_pagamento_on_delivery | AFTER UPDATE | `pedidos` | `auto_create_pagamento_on_delivery` |  |
 | trg_auto_update_supplier_score | AFTER UPDATE | `pedidos` | `auto_update_supplier_score_on_delivery` |  |
 | trg_update_saldo_on_pedido | AFTER INSERT OR UPDATE OR DELETE | `pedidos` | `trigger_update_saldo_on_pedido` |  |
@@ -756,7 +757,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_auto_block_low_score | AFTER UPDATE | `fornecedores` | `auto_block_low_score_supplier` |  |
 | trg_calc_checklist_score | BEFORE INSERT OR UPDATE | `receiving_checklists` | `calc_checklist_overall_score` |  |
 | trg_apply_penalty_escalation | BEFORE INSERT | `contract_penalties` | `apply_penalty_escalation` |  |
-| trg_cotacao_approved_status | AFTER UPDATE | `cotacoes` | `trg_cotacao_approved_transition` |  |
 | trg_pedido_entregue_status | AFTER UPDATE | `pedidos` | `trg_pedido_entregue_transition` |  |
 | set_devolucoes_updated_at | BEFORE UPDATE | `devolucoes` | `update_updated_at_column` |  |
 | set_creditos_updated_at | BEFORE UPDATE | `creditos_fornecedor` | `update_updated_at_column` |  |
@@ -813,7 +813,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | z_audit_logs_append_only | BEFORE UPDATE OR DELETE | `audit_logs` | `audit_logs_bloquear_alteracao` |  |
 | z_audit_logs_no_truncate | BEFORE TRUNCATE | `audit_logs` | `audit_logs_bloquear_truncate` |  |
 | a1_guard_licitacao_lance | BEFORE INSERT OR UPDATE OR DELETE | `licitacao_lances` | `guard_licitacao_lance` |  |
-| b0_recalcular_ao_informar_valor | BEFORE UPDATE OF VALOR_ESTIMADO | `solicitacoes` | `recalcular_solicitacao_ao_informar_valor` |  |
 | trg_xbz_pedidos_sync_heartbeat | AFTER UPDATE OF LAST_SYNCED_AT | `xbz_pedidos` | `xbz_watchdog_resolve_por_tenant` |  |
 | trg_system_alerts_message | BEFORE INSERT | `system_alerts` | `tg_system_alerts_preenche_message` |  |
 | trg_tenants_xbz_last_sync | AFTER UPDATE OF XBZ_LAST_SYNC_AT | `tenants` | `xbz_watchdog_resolve_por_tenant_tenant` |  |
@@ -834,7 +833,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | trg_fornecedores_recusa_cadastro_manual | BEFORE INSERT | `fornecedores` | `fornecedores_recusa_cadastro_manual` |  |
 | a0_guard_pagamento_supply_so_pede | BEFORE INSERT OR UPDATE OR DELETE | `pagamentos` | `guard_pagamento_supply_so_pede` |  |
 | trg_update_produto_personalizacoes_updated_at | BEFORE UPDATE | `produto_personalizacoes` | `update_updated_at_column` |  |
-| trg_solicitacao_quantidade_compra | BEFORE INSERT OR UPDATE OF QUANTIDADE, GRUPO_MATERIAL, GRUPO_PRODUCAO, QUANTIDADE_COMPRA | `solicitacoes` | `tg_solicitacao_quantidade_compra` |  |
 | supply_tarefa_prazo_dias_uteis | BEFORE INSERT | `tarefas` | `supply_tarefa_prazo_dias_uteis` |  |
 | tarefas_antes_de_gravar | BEFORE INSERT OR UPDATE | `tarefas` | `tarefas_antes_de_gravar` |  |
 | tarefas_registrar_evento | AFTER INSERT OR UPDATE | `tarefas` | `tarefas_registrar_evento` |  |
@@ -850,6 +848,12 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | guard_solicitacao_exige_orcamento | BEFORE INSERT | `solicitacoes` | `guard_solicitacao_exige_orcamento` |  |
 | trg_assign_numero_solicitacao | BEFORE INSERT | `solicitacoes` | `assign_numero_solicitacao` |  |
 | a2_publica_compra_emitida | AFTER UPDATE OF STATUS | `pedidos` | `publicar_compra_emitida` |  |
+| trg_solicitacao_quantidade_compra | BEFORE INSERT OR UPDATE OF QUANTIDADE, GRUPO_MATERIAL, GRUPO_PRODUCAO, QUANTIDADE_COMPRA | `solicitacoes` | `tg_solicitacao_quantidade_compra` |  |
+| b0_recalcular_ao_informar_valor | BEFORE UPDATE OF VALOR_ESTIMADO | `solicitacoes` | `recalcular_solicitacao_ao_informar_valor` |  |
+| trg_auto_approve_low_value | BEFORE INSERT | `solicitacoes` | `auto_approve_low_value_solicitacao` |  |
+| a_fill_tenant_id | BEFORE INSERT | `approval_steps` | `fill_tenant_id_from_profile` |  |
+| trg_auto_transition_on_cotacao_approval | AFTER UPDATE | `cotacoes` | `auto_transition_solicitacao_on_cotacao_approval` |  |
+| trg_cotacao_approved_status | AFTER UPDATE | `cotacoes` | `trg_cotacao_approved_transition` |  |
 | a_fill_tenant_id | BEFORE INSERT | `solicitacoes` | `fill_tenant_id_from_profile` |  |
 | a_fill_tenant_id | BEFORE INSERT | `pedidos` | `fill_tenant_id_from_profile` |  |
 | a_fill_tenant_id | BEFORE INSERT | `approval_workflows` | `fill_tenant_id_from_profile` |  |
@@ -872,9 +876,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tg_fornecedores_validate_cnpj` | new row for relation "fornecedores" violates check constraint "fornecedores_cnpj_valid" | `supabase/migrations/20261113123212_fornecedores_cnpj_valida_so_no_cadastro.sql` |
 | `guard_profile_org_change` | Usuário sem vínculo com o tenant % | `supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql` |
 | `guard_profile_org_change` | Usuário sem vínculo com a organização % | `supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql` |
-| `guard_solicitacao_escrita` | Solicitação deve ser criada como pendente (recebido: %) | `supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql` |
-| `guard_solicitacao_escrita` | Organização da solicitação não é a do usuário | `supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql` |
-| `guard_solicitacao_escrita` | Sem permissão para alterar esta solicitação | `supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql` |
 | `audit_logs_bloquear_alteracao` | audit_logs e append-only: UPDATE bloqueado (ISO 27001 A.8.15 / LGPD art.16) | `supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql` |
 | `audit_logs_bloquear_alteracao` | audit_logs e append-only: DELETE permitido apenas pela retencao legal de 5 anos (apply_lgpd_retention) | `supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql` |
 | `audit_logs_bloquear_truncate` | audit_logs e append-only: TRUNCATE bloqueado (ISO 27001 A.8.15) | `supabase/migrations/20261117210000_audit_logs_append_only_hash_encadeado.sql` |
@@ -914,9 +915,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `aplicar_espelho_singu_fornecedores` | organization_id e tenant_id sao obrigatorios | `supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql` |
 | `aplicar_espelho_singu_fornecedores` | p_lote precisa ser um array json | `supabase/migrations/20261212233000_singu_reativa_fornecedor_que_retorna.sql` |
 | `tarefas_varrer_prazos` | varrer_prazos_sem_data | `supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql` |
-| `selecionar_cotacao_vencedora` | Cotacao % inexistente ou sem permissao | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
-| `selecionar_cotacao_vencedora` | Cotacao expirada: renove a validade com o fornecedor antes de selecionar. | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
-| `selecionar_cotacao_vencedora` | Cotacao % nao gravada: sem permissao de escrita | `supabase/migrations/20261231140000_cotacao_vencedora_unica.sql` |
 | `criar_funcao_trava_acl` | apenas postgres/supabase_admin | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
 | `criar_funcao_trava_acl` | funcao % nao existe | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
 | `criar_funcao_trava_acl` | papel inesperado: % | `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` |
@@ -999,11 +997,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `get_pedidos_kpis` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
 | `get_solicitacoes_kpis` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
 | `get_fornecedores_kpis` | forbidden | `supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql` |
-| `guard_workflow_status_legitimo` | A solicitacao de um fluxo de aprovacao nao pode ser trocada | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
-| `guard_workflow_status_legitimo` | O valor de um fluxo de aprovacao nao pode ser alterado (mudaria a alcada aplicada) | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
-| `guard_workflow_status_legitimo` | Fluxo nao pode ser aprovado: ainda ha % etapa(s) pendente(s) | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
-| `guard_workflow_status_legitimo` | Fluxo nao pode ser aprovado: ha % etapa(s) rejeitada(s) | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
-| `guard_workflow_status_legitimo` | Fluxo nao pode ser rejeitado: nenhuma etapa foi rejeitada | `supabase/rollbacks/20261207030000_revert_approval_workflows_escrita_por_papel.sql` |
 | `get_pagamentos_kpis` | forbidden | `supabase/rollbacks/20261207310000_revert_kpis_pagamentos_exige_papel.sql` |
 | `record_failed_login` | e-mail invalido | `supabase/rollbacks/20261207320000_revert_record_failed_login_so_o_proprio_email.sql` |
 | `resolve_alert` | auth required | `supabase/rollbacks/20261207350000_revert_resolve_alert_e_get_effective_approver_escopo_tenant.sql` |
@@ -1055,6 +1048,23 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `registrar_triagem_ok` | triagem_incompleta: `quantidade_recebida` = % e negativo. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 | `registrar_triagem_ok` | pedido_desconhecido: a OC % nao existe no Supply. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 | `registrar_triagem_ok` | triagem_de_outro_item: o item % do evento nao e o item % da OC %; nada foi registrado nem liberado. | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
+| `guard_solicitacao_escrita` | Solicitação deve ser criada como pendente (recebido: %) | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `guard_solicitacao_escrita` | Organização da solicitação não é a do usuário | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `guard_solicitacao_escrita` | Sem permissão para alterar esta solicitação | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `validar_decisao_approval_step` | approval_steps: workflow_id, etapa e aprovador_id sao imutaveis (etapa %) | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `validar_decisao_approval_step` | approval_steps: etapa % ja decidida (status %) nao pode virar % | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `validar_decisao_approval_step` | approval_steps: status % invalido para a etapa % | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `guard_workflow_status_legitimo` | A solicitacao de um fluxo de aprovacao nao pode ser trocada | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `guard_workflow_status_legitimo` | O valor de um fluxo de aprovacao nao pode ser alterado (mudaria a alcada aplicada) | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `guard_workflow_status_legitimo` | Fluxo nao pode ser aprovado: ainda ha % etapa(s) pendente(s) | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `guard_workflow_status_legitimo` | Fluxo nao pode ser aprovado: ha % etapa(s) rejeitada(s) | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `guard_workflow_status_legitimo` | Fluxo nao pode ser aprovado: nenhuma etapa de aprovacao foi aprovada | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `guard_workflow_status_legitimo` | Fluxo nao pode ser rejeitado: nenhuma etapa foi rejeitada | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `selecionar_cotacao_vencedora` | Cotacao % inexistente ou sem permissao | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `selecionar_cotacao_vencedora` | Cotacao expirada: renove a validade com o fornecedor antes de selecionar. | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `selecionar_cotacao_vencedora` | Cotacao % nao gravada: sem permissao de escrita | `supabase/tests/sql/autoaprovacao.stub.sql` |
+| `deve_bloquear` | NAO bloqueou: % | `supabase/tests/sql/autoaprovacao.test.sql` |
+| `deve_gravar` | FALHOU: % gravou % linha(s) | `supabase/tests/sql/autoaprovacao.test.sql` |
 | `recusa` | motivo errado: % (esperado %) | `supabase/tests/sql/coleta_autorizada.test.sql` |
 | `recusa` | deveria recusar: % | `supabase/tests/sql/coleta_autorizada.test.sql` |
 | `validate_solicitacao_status_transition` | Transicao de status invalida: % -> % | `supabase/tests/sql/e384_fluxo_compra.test.sql` |
@@ -1070,7 +1080,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Tabela | Coluna | Valores permitidos (enum/CHECK) | Default |
 |---|---|---|---|
 | `solicitacoes` | `status` | **livre (sem enum/CHECK)** | `pendente` |
-| `cotacoes` | `status` | `analisando`, `aprovada`, `expirada`, `pendente`, `rejeitada` | `pendente` |
+| `cotacoes` | `status` | **livre (sem enum/CHECK)** | `pendente` |
 | `cotacoes` | `follow_up_status` | **livre (sem enum/CHECK)** |  |
 | `fornecedores` | `status` | **livre (sem enum/CHECK)** |  |
 | `contracts` | `status` | **livre (sem enum/CHECK)** | `draft` |

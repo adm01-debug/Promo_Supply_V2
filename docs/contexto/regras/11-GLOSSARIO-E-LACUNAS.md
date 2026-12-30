@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `109ddc9f42` · branch `main` · 2026-12-30 23:13 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `22088afb50` · branch `main` · 2026-12-30 23:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -33,6 +33,7 @@
 | `audit_logs_202609` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
 | `audit_logs_ancora` | Linha unica (id = true) com a ponta da cadeia de hash de public.audit_logs: ultima sequencia e seu registro_hash (migration 20261126170000). RLS sem policy de proposito: so o trigger audit_logs_encadear_hash(), que e SECURITY DEFINER, a mantem; nenhum papel da API escreve aqui. | 4 colunas | migration |
 | `audit_logs_legacy_20260712` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
+| `auth.users` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `blocked_countries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `blocked_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `budget_audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
@@ -306,8 +307,7 @@
 | `SeveridadeSessao` (TS) | ok \| falha \| aberta \| neutra |  | `src/pages/admin/punchoutSessions.ts` |
 | `PAPEIS_ATRIBUIVEIS` (TS) | 'admin', 'diretor', 'coordinator', 'assistente', 'buyer', 'finance', 'viewer' |  | `src/pages/admin/usuariosAdmin.ts` |
 | `SeveridadeEvento` (TS) | falha \| pendente \| ok |  | `src/pages/admin/webhookEvents.ts` |
-| `FiltroEvento` (TS) | todos \| falha \| pendente |  | `src/pages/admin/webhookEvents.ts` |
-| … +60 linhas — lista completa em `context.json` | | | |
+| … +61 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -371,6 +371,7 @@
 | status | valor `skipped` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/settings/TourSettingsPanel.tsx`<br>`compara:src/features/solicitacoes/fluxoAprovacao.ts`<br>`compara:src/hooks/useApprovalWorkflow.ts`<br>`compara:src/pages/admin/DependencyHealth.tsx` |
 | status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx`<br>`escreve:src/components/ui/indicators/MiscIndicators.tsx` |
 | status | valor `connecting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx` |
+| status | valor `expirada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/cotacoes/hooks/useCotacoes.ts`<br>`compara:src/pages/cotacao/Cotacao.tsx`<br>`escreve:supabase/functions/check-expiry-alerts/index.ts` |
 | status | valor `read` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/layout/components/chat/MessageBubble.tsx`<br>`escreve:src/features/layout/components/SupplierChat.tsx` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/features/layout/components/SupplierChat.tsx` |
 | status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/admin/FiscalDashboard.tsx`<br>`compara:src/pages/documentos/DocumentosFiscais.tsx`<br>`escreve:src/features/layout/components/chat/ChatArea.tsx`<br>`escreve:src/features/layout/components/chat/MessageBubble.tsx` |
@@ -506,6 +507,7 @@
 
 - Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.
 - `solicitacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `cotacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `cotacoes.follow_up_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `fornecedores.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `contracts.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -551,7 +553,7 @@
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 206/225 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 207/226 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

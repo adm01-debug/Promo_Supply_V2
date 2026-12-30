@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `109ddc9f42` · branch `main` · 2026-12-30 23:13 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `22088afb50` · branch `main` · 2026-12-30 23:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -9,9 +9,9 @@
 
 - Valores comparados em checagens de perfil/permissão no código que não constam de nenhum enum de perfil, rota ou política (podem não ser perfis — ex.: permissão do navegador, papel de mensagem de chat; veja `07` seção J): `denied`, `granted`, `user`
 - Tabelas de perfil/permissão: `user_roles`, `permissions`, `role_permissions`
-- Colunas de perfil: `user_roles.role` (public.app_role NOT NULL), `role_permissions.role` (app_role NOT NULL), `user_organizations.role` (TEXT DEFAULT 'member'), `user_tenants.role` (Database["public"]["Enums"]["app_role"] not null), `acesso_papeis.papel` (text not null check (length(btrim(papel)) between 1 and 120)), `tarefa_papeis_vagos.papel` (text not null)
+- Colunas de perfil: `user_roles.role` (public.app_role NOT NULL), `role_permissions.role` (app_role NOT NULL), `user_organizations.role` (string | null), `user_tenants.role` (Database["public"]["Enums"]["app_role"] not null), `acesso_papeis.papel` (text not null check (length(btrim(papel)) between 1 and 120)), `tarefa_papeis_vagos.papel` (text not null)
 - Claims do JWT usados em políticas/funções: `role`
-- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)): `acesso_meu_colaborador_id`, `acesso_meu_time_id`, `current_tenant_id`, `email`, `foldername`, `get_my_organization`, `get_user_grupo_id`, `has_role`, `is_supplier`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`, `tenant_in_my_group`, `uid`, `user_belongs_to_tenant`
+- Funções usadas dentro de políticas RLS (a regra real está no corpo delas — veja `context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)): `acesso_meu_colaborador_id`, `acesso_meu_time_id`, `aprovador_pode_decidir_etapa`, `current_tenant_id`, `email`, `foldername`, `get_my_organization`, `get_user_grupo_id`, `has_role`, `is_supplier`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_na_tarefa`, `tarefas_pode_ver_quadro`, `tenant_in_my_group`, `uid`, `user_belongs_to_tenant`
 
 ## Matriz tabela × operação → quem pode (derivada das políticas RLS)
 
@@ -33,8 +33,8 @@
 | `approval_hierarchy` | enabled | authenticated: tenant_in_my_group(tenant_id)<br>authenticated: tenant_in_my_group(tenant_id)<br>authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role)) | authenticated: tenant_in_my_group(tenant_id)<br>authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role)) | authenticated: tenant_in_my_group(tenant_id)<br>authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role)) | authenticated: tenant_in_my_group(tenant_id)<br>authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role)) |
 | `approval_history` | enabled | authenticated: auth.uid() = usuario_id OR public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')<br>authenticated: public.tenant_in_my_group(tenant_id) | authenticated: auth.uid() = usuario_id OR public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')<br>authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) |
 | `approval_rules` | enabled | public: auth.uid() IS NOT NULL<br>public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator')<br>public: organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) |
-| `approval_steps` | enabled | authenticated: auth.uid() = aprovador_id OR auth.uid() = aprovador_efetivo_id OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.ui<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: true | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: EXISTS ( SELECT 1 FROM public.approval_workflows w JOIN public.solicitacoes s ON s.id = w.solicitacao_id WHERE w.id = approva<br>authenticated: true | authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: status = 'pending' AND EXISTS ( SELECT 1 FROM public.approval_workflows w WHERE w.id = approval_steps.workflow_id AND w.statu<br>public: auth.uid() = aprovador_id OR auth.uid() = aprovador_efetivo_id OR has_role(auth.uid(), 'admin'::app_role) | authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role) |
-| `approval_workflows` | enabled | authenticated: public.has_role(auth.uid(), 'admin') OR public.has_role(auth.uid(), 'coordinator') OR public.has_role(auth.uid(), 'finance')<br>public: organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = auth.uid())<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p<br>authenticated: true | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p<br>authenticated: true | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p<br>authenticated: true | authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: (has_role(auth.uid(), 'admin'::public.app_role) OR has_role(auth.uid(), 'coordinator'::public.app_role)) AND organization_id <br>authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p |
+| `approval_steps` | enabled | authenticated: auth.uid() = aprovador_id OR auth.uid() = aprovador_efetivo_id OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.ui<br>authenticated: tenant_in_my_group(tenant_id)<br>authenticated: has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')<br>authenticated: tenant_in_my_group(tenant_id)<br>authenticated: true | authenticated: has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: tenant_in_my_group(tenant_id)<br>authenticated: has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')<br>authenticated: EXISTS (SELECT 1 FROM public.approval_workflows w JOIN public.solicitacoes s ON s.id = w.solicitacao_id WHERE w.id = approval<br>authenticated: true | public: auth.uid() = aprovador_id OR auth.uid() = aprovador_efetivo_id OR has_role(auth.uid(), 'admin'::app_role)<br>authenticated: tenant_in_my_group(tenant_id)<br>authenticated: has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')<br>authenticated: status = 'pending' AND (((SELECT auth.uid()) = aprovador_id) OR ((SELECT auth.uid()) = aprovador_efetivo_id) OR has_role((SEL<br>authenticated: status = 'pending' AND EXISTS (SELECT 1 FROM public.approval_workflows w WHERE w.id = approval_steps.workflow_id AND w.status | authenticated: tenant_in_my_group(tenant_id)<br>authenticated: has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator') |
+| `approval_workflows` | enabled | authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p<br>authenticated: tenant_in_my_group(tenant_id)<br>authenticated: has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator') OR has_role((SELECT auth.uid()), 'fina<br>public: organization_id IN (SELECT current_organization_id FROM public.profiles WHERE user_id = (SELECT auth.uid()))<br>authenticated: true | authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p<br>authenticated: tenant_in_my_group(tenant_id)<br>authenticated: has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')<br>authenticated: tenant_in_my_group(tenant_id) AND EXISTS (SELECT 1 FROM public.solicitacoes s WHERE s.id = approval_workflows.solicitacao_id <br>authenticated: true | authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p<br>authenticated: tenant_in_my_group(tenant_id)<br>authenticated: has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')<br>authenticated: tenant_in_my_group(tenant_id) AND (has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator') OR <br>authenticated: true | authenticated: public.tenant_in_my_group(tenant_id) AND organization_id IN ( SELECT p.current_organization_id FROM public.profiles p WHERE p<br>authenticated: tenant_in_my_group(tenant_id)<br>authenticated: (has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')) AND organization_id IN (SELECT p.cur |
 | `auction_bids` | enabled | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) |
 | `audit_log` | enabled | — | — | — | — |
 | `audit_logs` | enabled | authenticated: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id) | authenticated: tenant_in_my_group(tenant_id) AND auth.uid() IS NOT NULL<br>authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) |
@@ -45,6 +45,7 @@
 | `audit_logs_202609` | não encontrado | ? | ? | ? | ? |
 | `audit_logs_ancora` | não encontrado | ? | ? | ? | ? |
 | `audit_logs_legacy_20260712` | não encontrado | ? | ? | ? | ? |
+| `auth.users` | não encontrado | ? | ? | ? | ? |
 | `blocked_countries` | não encontrado | ? | ? | ? | ? |
 | `blocked_ips` | enabled | public: has_role(auth.uid(), 'admin')<br>authenticated: has_role(auth.uid(), 'admin'::app_role) | public: has_role(auth.uid(), 'admin') | public: has_role(auth.uid(), 'admin') | public: has_role(auth.uid(), 'admin') |
 | `budget_audit_logs` | enabled | authenticated: public.has_role(auth.uid(), 'admin') | — | — | — |
@@ -152,7 +153,7 @@
 | `sessoes` | enabled | public: auth.uid() = user_id | public: auth.uid() = user_id | — | — |
 | `signature_records` | enabled | public: tenant_in_my_group(tenant_id)<br>public: auth.uid() IS NOT NULL | public: tenant_in_my_group(tenant_id)<br>public: auth.uid() IS NOT NULL AND signed_by = auth.uid() | public: tenant_in_my_group(tenant_id) | public: tenant_in_my_group(tenant_id) |
 | `signature_requests` | enabled | public: tenant_in_my_group(tenant_id)<br>public: auth.uid() IS NOT NULL | public: tenant_in_my_group(tenant_id)<br>public: auth.uid() IS NOT NULL AND requested_by = auth.uid() | public: tenant_in_my_group(tenant_id)<br>public: auth.uid() IS NOT NULL | public: tenant_in_my_group(tenant_id) |
-| `solicitacoes` | enabled | public: auth.uid() = solicitante_id OR has_role(auth.uid(), 'admin'::app_role) OR has_role(auth.uid(), 'coordinator'::app_role)<br>public: organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = auth.uid())<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: true | public: auth.uid() = solicitante_id<br>authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: solicitante_id = auth.uid() | authenticated: public.tenant_in_my_group(tenant_id)<br>authenticated: solicitante_id = auth.uid() AND status IN ('pendente', 'rejeitada')<br>authenticated: public.has_role(auth.uid(), 'admin'::app_role) OR public.has_role(auth.uid(), 'coordinator'::app_role)<br>authenticated: public.has_role(auth.uid(), 'buyer'::app_role) AND status = 'aprovada'<br>authenticated: solicitante_id = auth.uid() OR public.has_role(auth.uid(),'admin'::app_role) | public: has_role(auth.uid(), 'admin'::app_role)<br>authenticated: public.tenant_in_my_group(tenant_id) |
+| `solicitacoes` | enabled | authenticated: tenant_in_my_group(tenant_id)<br>public: organization_id IN (SELECT organization_id FROM public.user_organizations WHERE user_id = (SELECT auth.uid()))<br>public: ((SELECT auth.uid()) = solicitante_id) OR has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')<br>authenticated: tenant_in_my_group(tenant_id)<br>authenticated: true | authenticated: tenant_in_my_group(tenant_id)<br>public: (SELECT auth.uid()) = solicitante_id<br>authenticated: solicitante_id = auth.uid() | authenticated: tenant_in_my_group(tenant_id)<br>authenticated: has_role((SELECT auth.uid()), 'admin') OR has_role((SELECT auth.uid()), 'coordinator')<br>authenticated: has_role((SELECT auth.uid()), 'buyer') AND status = 'aprovada'<br>authenticated: (solicitante_id = (SELECT auth.uid())) AND status = ANY (ARRAY['pendente', 'rejeitada'])<br>authenticated: solicitante_id = auth.uid() OR public.has_role(auth.uid(),'admin'::app_role) | authenticated: tenant_in_my_group(tenant_id)<br>public: has_role((SELECT auth.uid()), 'admin') |
 | `sourcing_awards` | enabled | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) |
 | `sourcing_event_criteria` | enabled | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) |
 | `sourcing_event_lots` | enabled | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) | authenticated: public.tenant_in_my_group(tenant_id) |
@@ -359,6 +360,7 @@
 - `aplicar_espelho_gifts_produtos`
 - `aplicar_espelho_singu_fornecedores`
 - `apply_lgpd_retention`
+- `aprovador_pode_decidir_etapa`
 - `archive_audit_logs_older_than`
 - `archive_telemetry_logs_older_than`
 - `assign_numero_solicitacao`
@@ -605,6 +607,7 @@
 - `update_licitacao_best_bid`
 - `upsert_cron_heartbeat`
 - `user_belongs_to_tenant`
+- `validar_decisao_approval_step`
 - `verifica_acl_secdef`
 - `verificar_integridade_audit_logs`
 - `verify_xbz_cron_key`
@@ -739,7 +742,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC | execute | `check_rate_limit`, `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `grant_tenant_access_on_insert`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group`, `tenants_in_my_group`, `cleanup_old_security_logs`, `cleanup_old_audit_logs`, `_invoke_edge_function`, `cleanup_old_webhook_events`, `cleanup_old_integration_outbox` … +41 |
 | revoke | PUBLIC, anon | all | `cron_job_staleness`, `verificar_integridade_audit_logs`, `assign_numero_solicitacao`, `aprovador_pode_decidir_etapa`, `get_solicitacoes_compradores`, `assinar_documento`, `set_savings_goal`, `solicitar_pagamento_pedido`, `resolve_alert`, `get_effective_approver`, `marcar_comprovante_enviado`, `log_audit_event`, `fechar_ocorrencia_fornecedor`, `prazo_aceite_por_fornecedor`, `autorizar_coleta_pedido` … +2 |
 | revoke | PUBLIC, anon | execute | `generate_sequential_number`, `normalize_email_lowercase`, `is_valid_cnpj`, `normalize_cnpj_digits`, `get_cron_job_staleness`, `get_dashboard_kpis`, `get_compras_dashboard_metrics`, `get_compras_dashboard_metrics`, `user_belongs_to_tenant`, `get_compras_dashboard_metrics`, `auto_transition_solicitacao_on_workflow_approved`, `get_cost_center_performance_report`, `get_cost_center_performance_report`, `clear_login_lockout`, `check_budget_availability` … +4 |
-| revoke | PUBLIC, anon, authenticated | all | `exec_sql`, `scan_stale_statistics`, `scan_cache_hit_ratio`, `xbz_cron_key_get`, `verify_xbz_cron_key`, `_invoke_xbz_sync`, `xbz_sync_watchdog`, `exec_sql`, `xbz_cron_key_get`, `verify_xbz_cron_key`, `_invoke_edge_function`, `_invoke_xbz_sync`, `_invoke_spot_sync`, `xbz_sync_watchdog`, `cron_watchdog` … +69 |
+| revoke | PUBLIC, anon, authenticated | all | `exec_sql`, `scan_stale_statistics`, `scan_cache_hit_ratio`, `xbz_cron_key_get`, `verify_xbz_cron_key`, `_invoke_xbz_sync`, `xbz_sync_watchdog`, `exec_sql`, `xbz_cron_key_get`, `verify_xbz_cron_key`, `_invoke_edge_function`, `_invoke_xbz_sync`, `_invoke_spot_sync`, `xbz_sync_watchdog`, `cron_watchdog` … +71 |
 | revoke | PUBLIC, anon, authenticated | execute | `apply_penalty_escalation`, `calc_checklist_overall_score`, `check_telemetry_alerts`, `cleanup_old_telemetry`, `mask_sensitive_data`, `cleanup_expired_challenges`, `cleanup_old_query_telemetry`, `audit_user_roles_changes`, `scan_dangerous_statements`, `pg_activity_watchdog`, `scan_unused_indexes`, `scan_table_bloat`, `scan_sequence_exhaustion`, `scan_fk_without_cascade`, `scan_duplicate_indexes` … +37 |
 | revoke | PUBLIC, anon, authenticated | insert, update, delete | `fiscal_events` |
 | revoke | anon | all | `exec_sql`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `supplier_compliance_summary`, `v_system_health_overview`, `signature_requests`, `signature_records`, `workflow_dlq`, `get_db_health_snapshot`, `perfil_no_meu_grupo`, `audit_logs_sequencia_seq`, `checkpoint_snapshots_id_seq`, `deadlock_snapshots_id_seq`, `temp_file_snapshots_id_seq` … +8 |
@@ -791,7 +794,7 @@ Middleware matcher (Next.js): nenhum
 ## Multi-tenancy
 
 - Chave de tenant: **`tenant_id`** presente em 98 tabela(s): `solicitacoes`, `cotacoes`, `fornecedores`, `profiles`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts`, `notifications`, `categorias`, `produtos`, `pedidos`, `pedido_itens`, `pagamentos`, `active_sessions`, `contact_notes`, `approval_rules`, `approval_delegations`, `approval_workflows`, `approval_steps`, `approval_history`, `spot_pedidos`, `department_budgets`, `fiscal_documents`, `repurchase_suggestions`, `contract_penalties`, `receiving_checklists`, `penalty_escalation_config`, `supplier_bonifications`, `devolucoes`, `devolucao_itens`, `creditos_fornecedor`, `payment_history`, `licitacoes`, `licitacao_propostas`, `licitacao_lances`, `category_strategies`, `sourcing_events`, `sourcing_event_lots`, `sourcing_event_questions`, `sourcing_event_criteria`, `sourcing_invitations`, `sourcing_responses`, `sourcing_response_items`, `auction_bids`, `sourcing_awards`, `cost_centers`, `budget_transactions`, `user_tenants`, `unspsc_codes`, `sso_configurations`, `scim_provisioning_log`, `punchout_catalogs`, `punchout_sessions`, `erp_connections`, `erp_sync_log`, `fiscal_events`, `sourcing_projects`, `savings_tracker`, `workflow_templates`, `workflow_nodes`, `workflow_edges`, `workflow_instances`, `workflow_approvals`, `workflow_logs`, `workflow_sod_rules`, `workflow_audit_log`, `fornecedor_categorias`, `produto_fornecedores`, `system_alerts`, `telemetry_logs`, `audit_logs`, `xbz_credentials`, `xbz_pedidos`, `xbz_pedido_status_history`, `xbz_carrinho_log`, `signature_requests`, `signature_records`, `pedido_ocorrencias`, `xbz_produtos`, `xbz_produto_fiscal`, `approval_hierarchy`, `sourcing_pipeline`, `sourcing_response_answers`, `spend_forecasts`, `workflow_tasks`, `comprovantes_fornecedor`, `integration_outbox`, `supplier_documents`, `supplier_qualification_scores`, `vinculo_usuario_tenant`, `delegacoes`, `travas`, `acesso_auditoria`, `fornecedor_homologacao`, `fornecedor_homologacao_checklist`, `workflow_dlq`
-- Cobertura: 44% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
+- Cobertura: 43% das tabelas. Abaixo de 60% — isolamento provavelmente por usuário (auth.uid()) ou misto; não flagado por tabela.
 
 ## Soft delete (registros 'apagados' continuam na tabela — filtre!)
 
@@ -821,6 +824,7 @@ Middleware matcher (Next.js): nenhum
 | `acesso_papeis` | `ativo` |
 | `tarefa_modelos_aviso` | `ativo` |
 | `tarefa_robos` | `ativo` |
+| `auth.users` | `deleted_at` |
 | `cron.job` | `active` |
 | `qualification_requirements` | `is_active` |
 | `blocked_countries` | `is_active` |
@@ -1039,11 +1043,11 @@ Middleware matcher (Next.js): nenhum
 | `solicitacoes` | `valor_total` | `numeric` |
 | `solicitacoes` | `valor_aprovado` | `number` |
 | `solicitacoes` | `valor_estimado` | `number` |
-| `cotacoes` | `valor_unitario` | `NUMERIC(12,2)` |
-| `cotacoes` | `valor_total` | `NUMERIC(12,2)` |
-| `cotacoes` | `valor_frete` | `NUMERIC(12,2)` |
-| `cotacoes` | `desconto_percentual` | `NUMERIC(5,2)` |
-| `cotacoes` | `taxa_conversao` | `NUMERIC` |
+| `cotacoes` | `desconto_percentual` | `number` |
+| `cotacoes` | `taxa_conversao` | `number` |
+| `cotacoes` | `valor_frete` | `number` |
+| `cotacoes` | `valor_total` | `number` |
+| `cotacoes` | `valor_unitario` | `number` |
 | `fornecedores` | `saldo_comprometido` | `number` |
 | `contracts` | `total_value` | `DECIMAL(15,2)` |
 | `contract_items` | `total_price` | `DECIMAL(15,2)` |
@@ -1058,8 +1062,8 @@ Middleware matcher (Next.js): nenhum
 | `pedido_itens` | `valor_total` | `NUMERIC(12,2)` |
 | `pagamentos` | `valor` | `number` |
 | `pagamentos` | `valor_pago` | `number` |
-| `approval_rules` | `valor_min` | `NUMERIC` |
-| `approval_rules` | `valor_max` | `NUMERIC` |
+| `approval_rules` | `valor_min` | `numeric` |
+| `approval_rules` | `valor_max` | `numeric` |
 | `approval_delegations` | `valor_maximo` | `number` |
 | `approval_workflows` | `total_etapas` | `integer` |
 | `approval_workflows` | `valor` | `numeric` |
@@ -1093,7 +1097,7 @@ Middleware matcher (Next.js): nenhum
 | `sourcing_response_items` | `preco_total` | `numeric(15,2)` |
 | `auction_bids` | `amount` | `numeric(15,2)` |
 | `sourcing_awards` | `valor_adjudicado` | `numeric(15,2)` |
-| `cost_centers` | `total_budget` | `DECIMAL(15` |
+| `cost_centers` | `total_budget` | `number` |
 | `budget_transactions` | `amount` | `DECIMAL(15,2)` |
 | `produto_fornecedores` | `preco_custo` | `NUMERIC(15,` |
 | `health_scan_runs` | `total_scanners` | `int` |

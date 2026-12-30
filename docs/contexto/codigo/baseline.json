@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "109ddc9f42aa082d5c8c116b886d1b8d5933917b",
+  "commit": "22088afb50e9facd5edf722f77ffb5629004ddde",
   "branch": "main",
-  "data_commit": "2026-12-30T20:12:50-03:00",
+  "data_commit": "2026-12-30T20:52:18-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "22088af",
+    "data": "2026-12-30",
+    "assunto": "fix(aprovacoes): quem criou a solicitacao nao aprova nem aumenta depois (#1585)"
+   },
    {
     "sha": "109ddc9",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "da3c084",
     "data": "2026-12-28",
     "assunto": "fix(triagem): a migration do saldo passa a aplicar sem superusuário (#1540)"
-   },
-   {
-    "sha": "d29c5e7",
-    "data": "2026-12-27",
-    "assunto": "fix(xbz): compra pela tela fica pausada até corrigir o código da cor (#1529)"
    }
   ],
-  "arquivos_mudados_7d": 544,
+  "arquivos_mudados_7d": 549,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 98
+    "mudancas": 101
    },
    {
     "pasta": "src/pages/admin",
@@ -176,11 +176,11 @@
     "mudancas": 54
    },
    {
-    "pasta": "supabase/functions/eventos-inbox",
-    "mudancas": 41
+    "pasta": "supabase/migrations/ledger.json",
+    "mudancas": 42
    },
    {
-    "pasta": "supabase/migrations/ledger.json",
+    "pasta": "supabase/functions/eventos-inbox",
     "mudancas": 41
    },
    {
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2731,
+  "arquivos_total": 2736,
   "arquivos_codigo": 1628,
   "linhas_codigo": 300593,
   "rotas": 65,
@@ -326,9 +326,9 @@
   "hooks": 119,
   "edge_functions": 50,
   "tabelas": 189,
-  "migrations": 592,
+  "migrations": 593,
   "cron_jobs": 98,
-  "testes": 791,
+  "testes": 793,
   "workflows": 21,
   "scripts": 62,
   "docs_md": 163
