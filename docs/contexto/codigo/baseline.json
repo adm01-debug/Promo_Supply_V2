@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e7c73259a48851297700dfb839b120c3bb434365",
+  "commit": "45d95e3546ef3f4194702e6f816528f421b32035",
   "branch": "main",
-  "data_commit": "2026-12-30T10:51:17-03:00",
+  "data_commit": "2026-12-30T11:46:42-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "45d95e3",
+    "data": "2026-12-30",
+    "assunto": "chore(types): declara arquivado_em em pedidos e solicitacoes (#1570)"
+   },
    {
     "sha": "e7c7325",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "8a8b974",
     "data": "2026-12-27",
     "assunto": "fix(cotacao): aviso só diz enviado quando o e-mail saiu (#1516)"
-   },
-   {
-    "sha": "0c2d4cd",
-    "data": "2026-12-27",
-    "assunto": "feat(tarefas): pedido formalizado e O.S. fechada viram tarefa em Compras (#1520)"
    }
   ],
   "arquivos_mudados_7d": 560,
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 25
+    "mudancas": 24
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2717,
   "arquivos_codigo": 1624,
-  "linhas_codigo": 300127,
+  "linhas_codigo": 300133,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -460,7 +460,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 13051
+   "linhas": 13057
   },
   "src/lib": {
    "arquivos": 119,
@@ -570,7 +570,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 12905
+   "linhas": 12911
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

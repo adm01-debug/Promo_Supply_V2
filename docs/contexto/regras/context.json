@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "e7c73259a48851297700dfb839b120c3bb434365",
+  "sha": "45d95e3546ef3f4194702e6f816528f421b32035",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-30 13:51 UTC",
+  "generated_at": "2026-12-30 14:48 UTC",
   "files_total": 2719,
   "code_files": 2444,
-  "code_lines": 410789,
+  "code_lines": 410795,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "18888cc9b93f390f",
+ "facts_hash": "a09dfe826654118f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -525,6 +525,13 @@
      },
      {
       "name": "aprovador_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "arquivado_em",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -2669,6 +2676,13 @@
      },
      {
       "name": "aprovador_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "arquivado_em",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -56739,7 +56753,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 13051,
+   "lines": 13057,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -177727,7 +177741,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12905,
+   "lines": 12911,
    "exports": [
     "type Json",
     "type Database",
@@ -208429,10 +208443,19 @@
   }
  },
  "git": {
-  "sha": "e7c73259a48851297700dfb839b120c3bb434365",
+  "sha": "45d95e3546ef3f4194702e6f816528f421b32035",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "45d95e3",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "chore(types): declara arquivado_em em pedidos e solicitacoes (#1570)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "e7c7325",
     "date": "2026-12-30",
@@ -208869,22 +208892,6 @@
      "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
      "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts"
     ]
-   },
-   {
-    "sha": "2016b6c",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(aprovacoes): aviso em massa conta só o que mudou, sem sucesso duplicado (#1515)",
-    "files": [
-     "src/components/compras/BulkOperationsPreview.tsx",
-     "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
-     "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
-     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
-     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.decisaoDeAlcada.test.tsx",
-     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-     "src/pages/solicitacoes/Solicitacoes.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -208913,24 +208920,16 @@
     3
    ],
    [
-    "src/components/compras/BulkOperationsPreview.tsx",
-    3
-   ],
-   [
-    "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
-    3
-   ],
-   [
-    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    3
-   ],
-   [
     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
     3
    ],
    [
     "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
     3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
    ],
    [
     "src/components/compras/SolicitacaoKanban.tsx",
@@ -208949,10 +208948,6 @@
     2
    ],
    [
-    "src/pages/solicitacoes/Solicitacoes.tsx",
-    2
-   ],
-   [
     "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
     2
    ],
@@ -208965,7 +208960,19 @@
     2
    ],
    [
+    "src/components/compras/BulkOperationsPreview.tsx",
+    2
+   ],
+   [
+    "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+    2
+   ],
+   [
     "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
+    2
+   ],
+   [
+    "src/features/pedidos/hooks/usePedidos.ts",
     2
    ]
   ]

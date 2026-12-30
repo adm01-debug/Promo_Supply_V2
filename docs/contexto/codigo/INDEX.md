@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e7c73259a48851297700dfb839b120c3bb434365` (2026-12-30T10:51:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `45d95e3546ef3f4194702e6f816528f421b32035` (2026-12-30T11:46:42-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2717 |
 | arquivos_codigo | 1624 |
-| linhas_codigo | 300127 |
+| linhas_codigo | 300133 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -371,8 +371,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/migrations/ledger.json (38)
-- docs/pendencias/_indice.md (25)
-- src/integrations/supabase/types.ts (18)
+- docs/pendencias/_indice.md (24)
+- src/integrations/supabase/types.ts (19)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (11)
 - bun.lock (10)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `45d95e3` chore(types): declara arquivado_em em pedidos e solicitacoes (#1570)
 - 2026-12-30 `e7c7325` test(e353): prova que a segunda origem do mesmo item e recusada pelo banco (#1567)
 - 2026-12-30 `481458e` test: prova E384 do fluxo solicitacao -> aprovacao -> compra em banco descartavel (#1563)
 - 2026-12-29 `3ae2680` fix(datas): prazo conta por dia do calendário em pagamentos, contratos, pedidos e entregas (#1553)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `15d0d67` fix(eventos): aviso de ocorrência com quantidade vazia passa a ser aceito (#1549)
 - 2026-12-28 `2528b8e` fix: resgate de 5 correções de UI sem PR (cabeçalho, girar tela, auditoria XBZ, urgências, carrinho) (#1546)
 - 2026-12-28 `9e009a6` fix(tarefas): só o fabricado com gravação espera a O.S., e a falha do motor aparece na lista (#1545)
-- 2026-12-28 `73e9dad` fix(provas): e076 destrava o caso adiado da R-17 sem tocar migration (#1543)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
