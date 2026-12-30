@@ -25,7 +25,7 @@ vi.mock('@/integrations/supabase/client', () => {
   const criarChain = () => {
     let gravando = false;
     const chain: Record<string, unknown> = {};
-    for (const m of ['select', 'eq', 'in', 'order', 'range', 'limit']) chain[m] = () => chain;
+    for (const m of ['select', 'eq', 'in', 'order', 'range', 'limit', 'is']) chain[m] = () => chain;
     chain.update = () => { gravando = true; return chain; };
     chain.then = (ok: (v: unknown) => unknown) =>
       Promise.resolve({
