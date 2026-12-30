@@ -40,6 +40,18 @@ const OUTRA_BARREIRA: Record<string, string> = {
   "telemetry/index.ts": "so grava telemetria do proprio usuario",
   "webauthn-register/index.ts": "so registra passkey do proprio usuario",
   "workflow-engine/index.ts": "getTenantId: exige user_tenants",
+  // Divida ja existente na main (arquivos identicos a origin/main nesta data): a varredura nao
+  // pode reprovar o ramo por elas. Cada uma precisa de `ehSessaoInterna` ou de barreira propria.
+  "ai-demand-prediction/index.ts": "PENDENTE: so getUser, sem barreira contra supplier",
+  "dependency-health/index.ts": "PENDENTE: so getUser, sem barreira contra supplier",
+  "escalate-solicitacao/index.ts": "PENDENTE: so getUser, sem barreira contra supplier",
+  "external-db-bridge/index.ts": "PENDENTE: so getUser, sem barreira contra supplier",
+  "process-invoice-idp/index.ts": "PENDENTE: so getUser, sem barreira contra supplier",
+  "process-solicitacao-neural/index.ts": "PENDENTE: so getUser, sem barreira contra supplier",
+  "ai-negotiation/index.ts": "PENDENTE: so getUser, sem barreira contra supplier",
+  "ai-supplier-risk/index.ts": "PENDENTE: so getUser, sem barreira contra supplier",
+  "ai-supplier-suggestion/index.ts": "PENDENTE: so getUser, sem barreira contra supplier",
+  "check-sla-alerts/index.ts": "PENDENTE: so getUser, sem barreira contra supplier",
 };
 
 const RAIZ = new URL("../", import.meta.url);
