@@ -34,7 +34,6 @@ export interface BulkOperationsPreviewProps {
   /** Devolver ids = só esses mudaram; o aviso de sucesso e o desfazer contam só eles. */
   onExecute: (action: BulkAction, itemIds: string[], options?: Record<string, unknown>) => Promise<boolean | string[]>;
   onClose: () => void;
-  onExport?: (format: 'pdf' | 'excel', itemIds: string[]) => void;
 }
 
 export const entityConfig = {

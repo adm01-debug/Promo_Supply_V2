@@ -1,10 +1,13 @@
 import { describe, it, expect } from 'vitest';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { pedidoColumns } from '@/lib/exportData';
 
 // QA 104: o clique em "exportar" gerava um CSV so com o cabecalho em branco
 // porque a lista de colunas ia vazia, e mesmo assim anunciava sucesso.
+//
+// Etapa E181: a lista nao gera mais arquivo no navegador. O botao abre o pedido
+// de exportacao (motivo + recorte vao para a trilha) e o arquivo sai por quem
+// tem permissao. Estes testes guardam o contrato novo.
 const FONTE = join(process.cwd(), 'src/pages/pedidos/Pedidos.tsx');
 
 async function fonte() {
@@ -12,24 +15,23 @@ async function fonte() {
 }
 
 describe('exportacao de pedidos', () => {
-  it('usa o conjunto canonico de colunas em vez de lista vazia', async () => {
+  it('nao gera arquivo no navegador a partir da lista', async () => {
     const src = await fonte();
-    expect(src).toContain("exportToCSV(exportData, pedidoColumns, 'pedidos')");
-    expect(src).not.toMatch(/exportToCSV\(exportData,\s*\[/);
+    expect(src).not.toMatch(/exportToCSV\(/);
+    expect(src).not.toMatch(/downloadCSV\(/);
   });
 
-  it('o objeto exportado declara todas as chaves de pedidoColumns', async () => {
+  it('o botao pede a exportacao com a origem e o recorte da tela', async () => {
     const src = await fonte();
-    const bloco = src.match(/const exportData = filteredPedidos\.map\(p => \(\{([\s\S]*?)\}\)\);/);
-    expect(bloco).not.toBeNull();
-    const corpo = bloco ? bloco[1] : '';
-    const faltando = pedidoColumns.filter(c => !corpo.includes(`${c.key}:`)).map(c => c.key);
-    expect(faltando).toEqual([]);
+    expect(src).toContain('usePedidoExportacao');
+    expect(src).toMatch(/pedirExportacao\(\{[\s\S]*?origem: 'pedidos'/);
+    expect(src).toMatch(/pedirExportacao\(\{[\s\S]*?entidade: 'pedido'/);
+    expect(src).toMatch(/pedirExportacao\(\{[\s\S]*?filtros: \{/);
   });
 
   it('nao anuncia sucesso quando nao ha pedido para exportar', async () => {
     const src = await fonte();
-    const bloco = src.match(/const handleExportPDF[\s\S]*?\n {2}\};/);
+    const bloco = src.match(/const handlePedirExportacao[\s\S]*?\n {2}\};/);
     expect(bloco).not.toBeNull();
     const corpo = bloco ? bloco[0] : '';
     expect(corpo).toMatch(/filteredPedidos\.length === 0/);

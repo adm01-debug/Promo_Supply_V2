@@ -170,7 +170,7 @@ const Pagamentos = () => {
               <EliteButton variant="outline" onClick={() => setShowDashboard(!showDashboard)} className="h-11 px-4">
                 <BarChart3 className="w-4 h-4 mr-2" /> {showDashboard ? 'OCULTAR STATS' : 'VER DASHBOARD'}
               </EliteButton>
-              <PagamentoExportPanel pagamentos={filteredPagamentos} />
+              <PagamentoExportPanel pagamentos={filteredPagamentos} filtros={filters as unknown as Record<string, unknown>} />
               <EliteButton variant="default" onClick={() => refetch()} className="h-11 px-6">
                 <RefreshCw className="w-4 h-4 mr-2" /> ATUALIZAR
               </EliteButton>

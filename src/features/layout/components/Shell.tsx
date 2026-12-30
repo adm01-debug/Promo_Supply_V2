@@ -1,5 +1,6 @@
 import { Suspense, useEffect } from "react";
 import { Outlet } from "react-router-dom";
+import { DialogoPedidoExportacao } from "@/features/exportacao/DialogoPedidoExportacao";
 import { MainLayout } from "./MainLayout";
 import { PageLoader } from "./PageLoader";
 import { warmTopRoutes } from "@/lib/routePrefetch";
@@ -15,6 +16,8 @@ export const Shell = () => {
       <Suspense fallback={<PageLoader />}>
         <Outlet />
       </Suspense>
+      {/* Etapa E181: pedido de exportacao e um so para todas as telas. */}
+      <DialogoPedidoExportacao />
     </MainLayout>
   );
 };

@@ -34,7 +34,7 @@ vi.mock('@/integrations/supabase/client', () => {
     let dados: Record<string, unknown> | null = null;
     let ids: string[] = [];
     const chain: Record<string, unknown> = {};
-    for (const m of ['select', 'eq', 'order', 'range', 'limit', 'or', 'gte', 'lte']) chain[m] = () => chain;
+    for (const m of ['select', 'eq', 'order', 'range', 'limit', 'or', 'gte', 'lte', 'is']) chain[m] = () => chain;
     chain.in = (coluna: string, valores: string[]) => { if (coluna === 'id') ids = valores; return chain; };
     chain.update = (novos: Record<string, unknown>) => { dados = novos; return chain; };
     chain.then = (ok: (v: unknown) => unknown) => {
