@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 589,
+ "migrations": 590,
  "seeds": [],
  "avisos": [
   "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -26505,26 +26505,7 @@
     }
    },
    "rls": true,
-   "policies": [
-    {
-     "nome": "Users can create their own challenges",
-     "comando": "insert",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can delete their own challenges",
-     "comando": "delete",
-     "para": "public",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "Users can view their own challenges",
-     "comando": "select",
-     "para": "public",
-     "tipo": "permissive"
-    }
-   ],
+   "policies": [],
    "indices": [
     {
      "nome": "idx_webauthn_challenges_user_id",

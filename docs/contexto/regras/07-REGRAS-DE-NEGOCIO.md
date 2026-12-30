@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `176c430f9a` · branch `main` · 2026-12-30 19:10 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `64ce6c8d43` · branch `main` · 2026-12-30 20:28 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -62,9 +62,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `active_sessions` | Users can update their own sessions | UPDATE | public | permissive | `auth.uid() = user_id` |  |
 | `rate_limit_logs` | Authenticated can insert rate limit logs | INSERT | public | permissive |  | `(auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())) OR user_id IS NULL` |
 | `security_logs` | Authenticated can insert security logs | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())` |
-| `webauthn_challenges` | Users can view their own challenges | SELECT | public | permissive | `(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())` |  |
-| `webauthn_challenges` | Users can create their own challenges | INSERT | public | permissive |  | `(auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())) OR (auth.email() IS NOT NULL AND (email IS NULL OR email = auth.email()))` |
-| `webauthn_challenges` | Users can delete their own challenges | DELETE | public | permissive | `(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())` |  |
 | `account_lockouts` | Admins can manage lockouts | ALL | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `password_reset_requests` | Admins can update any reset request | UPDATE | public | permissive | `has_role(auth.uid(), 'admin'::app_role)` |  |
 | `contact_notes` | Authenticated users can create contact notes | INSERT | public | permissive |  | `auth.uid() IS NOT NULL AND auth.uid() = author_id` |
@@ -409,6 +406,9 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `travas` | Users can check own lockout status | SELECT | public | permissive | `(email = auth.email()) OR has_role(auth.uid(), 'admin'::app_role)` |  |
 | `travas` | tenant_isolation_travas | ALL | authenticated | restrictive | `tenant_id = (SELECT p.tenant_id FROM profiles p WHERE p.user_id = auth.uid())` | `tenant_id = (SELECT p.tenant_id FROM profiles p WHERE p.user_id = auth.uid())` |
 | `mistas` | dono_ou_revisor_misto | SELECT | public | permissive | `user_id = ( SELECT auth.uid() AS uid) OR revisor_id = auth.uid()` |  |
+| `webauthn_challenges` | Users can view their own challenges | SELECT | public | permissive | `(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())` |  |
+| `webauthn_challenges` | Users can create their own challenges | INSERT | public | permissive |  | `(auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())) OR (auth.email() IS NOT NULL AND (email IS NULL OR email = auth.email()))` |
+| `webauthn_challenges` | Users can delete their own challenges | DELETE | public | permissive | `(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())` |  |
 
 ## C. Restrições de dados (obrigatório / único / default / CHECK / FK / calculada)
 
@@ -690,7 +690,6 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `webauthn_credentials` | `created_at` | default now() |
 | `webauthn_credentials` | `updated_at` | default now() |
 | `webauthn_challenges` | `id` | PK; default gen_random_uuid() |
-| `webauthn_challenges` | `user_id` | FK → users.id ON DELETE CASCADE |
 | `webauthn_challenges` | `challenge` | obrigatório |
 | `webauthn_challenges` | `type` | obrigatório |
 | `webauthn_challenges` | `expires_at` | obrigatório |
@@ -714,7 +713,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `password_reset_requests` | `reviewed_by` | FK → users.id |
 | `password_reset_requests` | `expires_at` | default (now() |
 | `password_reset_requests` | `reset_token` | único |
-| … +1399 linhas — lista completa em `context.json` | | |
+| `account_lockouts` | `id` | PK; default gen_random_uuid() |
+| … +1398 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 

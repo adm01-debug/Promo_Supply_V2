@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "176c430f9a51184ba2d857826694d6107b002c7b",
+  "sha": "64ce6c8d4307fc231c10118b3c14bdfdfac0728a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-30 19:10 UTC",
-  "files_total": 2719,
-  "code_files": 2444,
-  "code_lines": 410795,
+  "generated_at": "2026-12-30 20:28 UTC",
+  "files_total": 2724,
+  "code_files": 2448,
+  "code_lines": 410976,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "a09dfe826654118f",
+ "facts_hash": "270bf2fea06ab078",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -327,7 +327,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 837,
-   ".sql": 819,
+   ".sql": 823,
    ".tsx": 694,
    ".mjs": 85,
    ".py": 5,
@@ -3869,56 +3869,56 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231124623_0e87b288-4dd1-4c9f-a749-9521063fc8e9.sql"
+      "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
      },
      {
       "name": "user_id",
-      "type": "UUID REFERENCES auth.users(id) ON DELETE CASCADE",
-      "fk": "users.id ON DELETE CASCADE",
+      "type": "uuid",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231124623_0e87b288-4dd1-4c9f-a749-9521063fc8e9.sql"
+      "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
      },
      {
       "name": "email",
-      "type": "TEXT",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231124623_0e87b288-4dd1-4c9f-a749-9521063fc8e9.sql"
+      "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
      },
      {
       "name": "challenge",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231124623_0e87b288-4dd1-4c9f-a749-9521063fc8e9.sql"
+      "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
      },
      {
       "name": "type",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231124623_0e87b288-4dd1-4c9f-a749-9521063fc8e9.sql"
+      "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
      },
      {
       "name": "expires_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL",
+      "type": "timestamptz NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231124623_0e87b288-4dd1-4c9f-a749-9521063fc8e9.sql"
+      "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
      },
      {
       "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
+      "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20251231124623_0e87b288-4dd1-4c9f-a749-9521063fc8e9.sql"
+      "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20251231124623_0e87b288-4dd1-4c9f-a749-9521063fc8e9.sql",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -19728,36 +19728,6 @@
     "src": "supabase/migrations/20260108121914_c65220f2-3087-4c98-8977-516da335701e.sql"
    },
    {
-    "name": "Users can view their own challenges",
-    "table": "webauthn_challenges",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())",
-    "check": "",
-    "src": "supabase/migrations/20260108121914_c65220f2-3087-4c98-8977-516da335701e.sql"
-   },
-   {
-    "name": "Users can create their own challenges",
-    "table": "webauthn_challenges",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())) OR (auth.email() IS NOT NULL AND (email IS NULL OR email = auth.email()))",
-    "src": "supabase/migrations/20260108121914_c65220f2-3087-4c98-8977-516da335701e.sql"
-   },
-   {
-    "name": "Users can delete their own challenges",
-    "table": "webauthn_challenges",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())",
-    "check": "",
-    "src": "supabase/migrations/20260108121914_c65220f2-3087-4c98-8977-516da335701e.sql"
-   },
-   {
     "name": "Admins can manage lockouts",
     "table": "account_lockouts",
     "cmd": "ALL",
@@ -23196,6 +23166,36 @@
     "using": "user_id = ( SELECT auth.uid() AS uid) OR revisor_id = auth.uid()",
     "check": "",
     "src": "supabase/tests/sql/rls_auth_subselect.stub.sql"
+   },
+   {
+    "name": "Users can view their own challenges",
+    "table": "webauthn_challenges",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())",
+    "check": "",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
+   },
+   {
+    "name": "Users can create their own challenges",
+    "table": "webauthn_challenges",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "(auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())) OR (auth.email() IS NOT NULL AND (email IS NULL OR email = auth.email()))",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
+   },
+   {
+    "name": "Users can delete their own challenges",
+    "table": "webauthn_challenges",
+    "cmd": "DELETE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())",
+    "check": "",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
    }
   ],
   "triggers": [
@@ -24641,7 +24641,7 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251231124623_0e87b288-4dd1-4c9f-a749-9521063fc8e9.sql",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN DELETE FROM public.webauthn_challenges WHERE expires_at < now(); END;",
@@ -29554,10 +29554,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/sql/rls_auth_subselect.stub.sql",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
+    "body": "SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid",
     "raises": [],
     "tables": []
    },
@@ -29709,10 +29709,10 @@
     "args": "",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/sql/rls_auth_subselect.stub.sql",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT NULLIF(current_setting('request.jwt.claim.email', true), '')",
+    "body": "SELECT nullif(current_setting('request.jwt.claim.email', true), '')",
     "raises": [],
     "tables": []
    },
@@ -36840,6 +36840,7 @@
    "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql",
    "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
    "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
+   "supabase/migrations/20270111160000_webauthn_challenges_somente_servidor.sql",
    "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
    "supabase/migrations/20270111172000_uma_compra_por_item.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
@@ -36987,6 +36988,7 @@
    "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql",
    "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
    "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql",
+   "supabase/rollbacks/20270111160000_revert_webauthn_challenges_somente_servidor.sql",
    "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
    "supabase/rollbacks/20270111172000_revert_uma_compra_por_item.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
@@ -37038,6 +37040,8 @@
    "supabase/tests/sql/triagem_ok.test.sql",
    "supabase/tests/sql/uma_compra_por_item.stub.sql",
    "supabase/tests/sql/uma_compra_por_item.test.sql",
+   "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
+   "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -47719,6 +47723,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270111160000_webauthn_challenges_somente_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "triagem_somada",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -49982,6 +49994,22 @@
    },
    {
     "kind": "grant",
+    "privs": "select, insert, update, delete, references, trigger",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270111160000_revert_webauthn_challenges_somente_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "maintain",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270111160000_revert_webauthn_challenges_somente_servidor.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "execute",
     "object": "auth.uid",
     "objkind": "function",
@@ -50291,6 +50319,38 @@
     "objkind": "tables",
     "roles": "anon, authenticated, service_role",
     "src": "supabase/tests/sql/triagem_ok.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "anon, service_role",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete, references, trigger",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "cleanup_expired_challenges",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_expired_challenges",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
    }
   ],
   "raises": [
@@ -57598,8 +57658,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 589,
-   "lines": 84978,
+   "files": 590,
+   "lines": 85017,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57707,8 +57767,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 142,
-   "lines": 10751,
+   "files": 143,
+   "lines": 10792,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57799,8 +57859,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 49,
-   "lines": 6193,
+   "files": 51,
+   "lines": 6294,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57855,7 +57915,9 @@
     "supabase/tests/sql/triagem_ok.stub.sql",
     "supabase/tests/sql/triagem_ok.test.sql",
     "supabase/tests/sql/uma_compra_por_item.stub.sql",
-    "supabase/tests/sql/uma_compra_por_item.test.sql"
+    "supabase/tests/sql/uma_compra_por_item.test.sql",
+    "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
+    "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql"
    ]
   },
   {
@@ -62198,7 +62260,6 @@
     "mfa_settings",
     "active_sessions",
     "webauthn_credentials",
-    "webauthn_challenges",
     "password_reset_requests",
     "user_tour_preferences",
     "user_filter_preferences",
@@ -72169,11 +72230,6 @@
     "table": "webauthn_challenges",
     "column": "id",
     "rule": "PK; default gen_random_uuid()"
-   },
-   {
-    "table": "webauthn_challenges",
-    "column": "user_id",
-    "rule": "FK → users.id ON DELETE CASCADE"
    },
    {
     "table": "webauthn_challenges",
@@ -121048,36 +121104,6 @@
     "src": "supabase/migrations/20260108121914_c65220f2-3087-4c98-8977-516da335701e.sql"
    },
    {
-    "name": "Users can view their own challenges",
-    "table": "webauthn_challenges",
-    "cmd": "SELECT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())",
-    "check": "",
-    "src": "supabase/migrations/20260108121914_c65220f2-3087-4c98-8977-516da335701e.sql"
-   },
-   {
-    "name": "Users can create their own challenges",
-    "table": "webauthn_challenges",
-    "cmd": "INSERT",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "",
-    "check": "(auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())) OR (auth.email() IS NOT NULL AND (email IS NULL OR email = auth.email()))",
-    "src": "supabase/migrations/20260108121914_c65220f2-3087-4c98-8977-516da335701e.sql"
-   },
-   {
-    "name": "Users can delete their own challenges",
-    "table": "webauthn_challenges",
-    "cmd": "DELETE",
-    "roles": "public",
-    "mode": "permissive",
-    "using": "(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())",
-    "check": "",
-    "src": "supabase/migrations/20260108121914_c65220f2-3087-4c98-8977-516da335701e.sql"
-   },
-   {
     "name": "Admins can manage lockouts",
     "table": "account_lockouts",
     "cmd": "ALL",
@@ -124516,6 +124542,36 @@
     "using": "user_id = ( SELECT auth.uid() AS uid) OR revisor_id = auth.uid()",
     "check": "",
     "src": "supabase/tests/sql/rls_auth_subselect.stub.sql"
+   },
+   {
+    "name": "Users can view their own challenges",
+    "table": "webauthn_challenges",
+    "cmd": "SELECT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())",
+    "check": "",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
+   },
+   {
+    "name": "Users can create their own challenges",
+    "table": "webauthn_challenges",
+    "cmd": "INSERT",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "",
+    "check": "(auth.uid() IS NOT NULL AND (user_id IS NULL OR user_id = auth.uid())) OR (auth.email() IS NOT NULL AND (email IS NULL OR email = auth.email()))",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
+   },
+   {
+    "name": "Users can delete their own challenges",
+    "table": "webauthn_challenges",
+    "cmd": "DELETE",
+    "roles": "public",
+    "mode": "permissive",
+    "using": "(auth.uid() IS NOT NULL AND user_id = auth.uid()) OR (auth.email() IS NOT NULL AND email = auth.email())",
+    "check": "",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
    }
   ],
   "db_triggers": [
@@ -125961,7 +126017,7 @@
     "args": "",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20251231124623_0e87b288-4dd1-4c9f-a749-9521063fc8e9.sql",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
     "security_definer": true,
     "search_path": true,
     "body": "BEGIN DELETE FROM public.webauthn_challenges WHERE expires_at < now(); END;",
@@ -130874,10 +130930,10 @@
     "args": "",
     "returns": "uuid",
     "lang": "sql",
-    "src": "supabase/tests/sql/rls_auth_subselect.stub.sql",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT NULLIF(current_setting('request.jwt.claim.sub', true), '')::uuid",
+    "body": "SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid",
     "raises": [],
     "tables": []
    },
@@ -131029,10 +131085,10 @@
     "args": "",
     "returns": "text",
     "lang": "sql",
-    "src": "supabase/tests/sql/rls_auth_subselect.stub.sql",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT NULLIF(current_setting('request.jwt.claim.email', true), '')",
+    "body": "SELECT nullif(current_setting('request.jwt.claim.email', true), '')",
     "raises": [],
     "tables": []
    },
@@ -149439,6 +149495,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270111160000_webauthn_challenges_somente_servidor.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "triagem_somada",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -151702,6 +151766,22 @@
    },
    {
     "kind": "grant",
+    "privs": "select, insert, update, delete, references, trigger",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270111160000_revert_webauthn_challenges_somente_servidor.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "maintain",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/rollbacks/20270111160000_revert_webauthn_challenges_somente_servidor.sql"
+   },
+   {
+    "kind": "grant",
     "privs": "execute",
     "object": "auth.uid",
     "objkind": "function",
@@ -152011,6 +152091,38 @@
     "objkind": "tables",
     "roles": "anon, authenticated, service_role",
     "src": "supabase/tests/sql/triagem_ok.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "all",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "anon, service_role",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select, insert, update, delete, references, trigger",
+    "object": "webauthn_challenges",
+    "objkind": "table",
+    "roles": "authenticated",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "execute",
+    "object": "cleanup_expired_challenges",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "cleanup_expired_challenges",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql"
    }
   ],
   "guards": [
@@ -207164,6 +207276,10 @@
    "path": "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
    "lines": 57
   },
+  "supabase/migrations/20270111160000_webauthn_challenges_somente_servidor.sql": {
+   "path": "supabase/migrations/20270111160000_webauthn_challenges_somente_servidor.sql",
+   "lines": 39
+  },
   "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql": {
    "path": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
    "lines": 450,
@@ -207919,6 +208035,10 @@
    "path": "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql",
    "lines": 42
   },
+  "supabase/rollbacks/20270111160000_revert_webauthn_challenges_somente_servidor.sql": {
+   "path": "supabase/rollbacks/20270111160000_revert_webauthn_challenges_somente_servidor.sql",
+   "lines": 41
+  },
   "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql": {
    "path": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
    "lines": 402,
@@ -208197,6 +208317,21 @@
    "lines": 114,
    "is_test": true
   },
+  "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql": {
+   "path": "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
+   "lines": 52,
+   "is_test": true
+  },
+  "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql": {
+   "path": "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql",
+   "lines": 49,
+   "is_test": true,
+   "temporal": [
+    "(auth.uid(), auth.email(), 'valido', 'authentication', now() + interval '5 minutes'),",
+    "(auth.uid(), auth.email(), 'vencido', 'authentication', now() - interval '1 minute');",
+    "VALUES (auth.uid(), auth.email(), 'x', 'registration', now() + interval '5 minutes')$q$,"
+   ]
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -208443,10 +208578,24 @@
   }
  },
  "git": {
-  "sha": "176c430f9a51184ba2d857826694d6107b002c7b",
+  "sha": "64ce6c8d4307fc231c10118b3c14bdfdfac0728a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "64ce6c8",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "security(db): desafios de passkey passam a ser acessados so pelo servidor (#1572)",
+    "files": [
+     "supabase/migrations/20270111160000_webauthn_challenges_somente_servidor.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270111160000_revert_webauthn_challenges_somente_servidor.sql",
+     "supabase/tests/sql/webauthn_challenges_somente_servidor.sh",
+     "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
+     "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql"
+    ]
+   },
    {
     "sha": "176c430",
     "date": "2026-12-30",
@@ -208862,21 +209011,12 @@
      "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
      "supabase/tests/sql/e076_tarefas_compras.sh"
     ]
-   },
-   {
-    "sha": "4d37b7b",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "ci: provas de banco rodam mesmo quando um passo anterior reprova (#1525)",
-    "files": [
-     ".github/workflows/main.yml"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    5
+    6
    ],
    [
     "supabase/tests/sql/e076_tarefas_compras.test.sql",

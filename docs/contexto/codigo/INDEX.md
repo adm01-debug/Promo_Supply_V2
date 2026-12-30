@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `176c430f9a51184ba2d857826694d6107b002c7b` (2026-12-30T15:38:53-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `64ce6c8d4307fc231c10118b3c14bdfdfac0728a` (2026-12-30T17:27:45-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1532), SQL (819), Markdown (162), JavaScript (89), Shell (31), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1532), SQL (823), Markdown (162), JavaScript (89), Shell (32), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2717 |
+| arquivos_total | 2722 |
 | arquivos_codigo | 1624 |
 | linhas_codigo | 300133 |
 | rotas | 65 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 118 |
 | edge_functions | 50 |
 | tabelas | 188 |
-| migrations | 589 |
+| migrations | 590 |
 | cron_jobs | 98 |
-| testes | 787 |
+| testes | 789 |
 | workflows | 21 |
 | scripts | 62 |
 | docs_md | 162 |
@@ -370,7 +370,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/migrations/ledger.json (38)
+- supabase/migrations/ledger.json (39)
 - docs/pendencias/_indice.md (23)
 - src/integrations/supabase/types.ts (19)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `64ce6c8` security(db): desafios de passkey passam a ser acessados so pelo servidor (#1572)
 - 2026-12-30 `176c430` chore(deps-dev): bump minimatch from 11.0.12 to 11.0.31 (#1576)
 - 2026-12-30 `45d95e3` chore(types): declara arquivado_em em pedidos e solicitacoes (#1570)
 - 2026-12-30 `e7c7325` test(e353): prova que a segunda origem do mesmo item e recusada pelo banco (#1567)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `27d562d` fix(auth): declara no config que o cadastro de passkey exige login (#1551)
 - 2026-12-29 `13dc49d` fix(compras): ações em massa, kanban e aprovações (pedidos cancelam com motivo) (#1519)
 - 2026-12-29 `15d0d67` fix(eventos): aviso de ocorrência com quantidade vazia passa a ser aceito (#1549)
-- 2026-12-28 `2528b8e` fix: resgate de 5 correções de UI sem PR (cabeçalho, girar tela, auditoria XBZ, urgências, carrinho) (#1546)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
