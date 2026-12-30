@@ -446,6 +446,38 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
     }
   }, [invalidate]);
 
+  /**
+   * Arquiva solicitacoes em vez de apaga-las (etapa E181). Solicitacao e o
+   * inicio do rastro de uma compra: apagada, o pedido emitido fica sem origem
+   * e a aprovacao sem registro. Arquivar tira da lista sem perder nada.
+   */
+  const bulkArquivar = useCallback(async (ids: string[]) => {
+    try {
+      const { data, error } = await supabase
+        .from('solicitacoes')
+        .update({ arquivado_em: new Date().toISOString() } as unknown as never)
+        .in('id', ids)
+        .is('arquivado_em', null)
+        .select('id');
+      if (error) throw error;
+      const arquivadas = data?.length ?? 0;
+      if (arquivadas > 0) invalidate();
+      if (arquivadas === 0) {
+        toast.error(`Nenhuma solicitacao foi arquivada: ${SEM_PERMISSAO}.`);
+        return false;
+      }
+      if (arquivadas < ids.length) {
+        toast.warning(`${arquivadas} de ${ids.length} solicitacao(oes) arquivada(s). As demais ja estavam arquivadas ou fora do seu alcance.`);
+        return false;
+      }
+      toast.success(`${arquivadas} solicitacao(oes) arquivada(s)!`);
+      return true;
+    } catch (err: unknown) {
+      const msg = (err as { message?: string } | null)?.message || 'Erro desconhecido';
+      toast.error('Erro ao arquivar: ' + msg);
+      return false;
+    }
+  }, [invalidate]);
   const bulkDelete = useCallback(async (ids: string[]) => {
     let bloqueados: Set<string>;
     try {
@@ -608,7 +640,7 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
     solicitacoes, totalCount, loading: isLoading, error: error?.message || null,
     costCenters, loadingCostCenters,
     refetch, createSolicitacao, updateSolicitacao, updateStatus,
-    deleteSolicitacao, bulkDelete, bulkUpdateStatus, duplicateSolicitacao,
+    deleteSolicitacao, bulkArquivar, bulkDelete, bulkUpdateStatus, duplicateSolicitacao,
   };
 }
 
