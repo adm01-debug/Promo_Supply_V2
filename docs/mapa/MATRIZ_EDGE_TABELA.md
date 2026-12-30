@@ -60,7 +60,7 @@
 | `weekly-report` | `cotacoes`, `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
 | `weekly-summary-report` | `cotacoes`, `pedidos`, `solicitacoes`, `user_roles` |
 | `workflow-engine` | `workflow_approvals`, `workflow_edges`, `workflow_instances`, `workflow_logs`, `workflow_nodes` |
-| `xbz-proxy` | `xbz_carrinho_log`, `xbz_credentials` |
+| `xbz-proxy` | `approval_workflows`, `xbz_carrinho_log`, `xbz_credentials` |
 | `xbz-sync-pedidos` | `tenants`, `xbz_credentials`, `xbz_pedido_status_history`, `xbz_pedidos` |
 
 ## Por tabela
@@ -69,7 +69,7 @@
 |---|---|
 | `approval_history` | `check-approval-escalations`, `escalate-solicitacao` |
 | `approval_steps` | `check-approval-escalations` |
-| `approval_workflows` | `check-approval-escalations` |
+| `approval_workflows` | `check-approval-escalations`, `xbz-proxy` |
 | `audit_logs` | `admin-usuarios`, `dependency-health`, `health-dashboard`, `sincronizar-cadastros-singu` |
 | `contract_items` | `generate-contract-pdf` |
 | `contract_penalties` | `generate-contract-pdf` |
