@@ -4227,7 +4227,8 @@
    },
    "usada_no_front": 8,
    "usada_em_edges": [
-    "check-approval-escalations"
+    "check-approval-escalations",
+    "xbz-proxy"
    ],
    "triggers": [
     "a1_guard_workflow_status_legitimo",

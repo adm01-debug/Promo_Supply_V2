@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(xbz): pedido ao fornecedor exige chave ligada e alcada aprovada (#1584)",
    "feat(sla): limites de prazo configurados por empresa (#1575)",
    "docs(garimpo): inventario do trabalho descartado (onda 3, primeira varredura) (#1580)",
    "security(db): desafios de passkey passam a ser acessados so pelo servidor (#1572)",
-   "chore(deps-dev): bump minimatch from 11.0.12 to 11.0.31 (#1576)",
-   "chore(types): declara arquivado_em em pedidos e solicitacoes (#1570)"
+   "chore(deps-dev): bump minimatch from 11.0.12 to 11.0.31 (#1576)"
   ]
  },
  "pr_template": null,

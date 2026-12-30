@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b92919a41930cdf0ccdd25ccab9da8e5e0e57614` (2026-12-30T18:50:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `60ec5b640f8d5d0837972a6e8be68cccc3a31890` (2026-12-30T19:51:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2729 |
 | arquivos_codigo | 1628 |
-| linhas_codigo | 300536 |
+| linhas_codigo | 300593 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -233,7 +233,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `weekly-report` — tabelas: cotacoes, pagamentos, pedidos, solicitacoes, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `weekly-summary-report` — tabelas: cotacoes, pedidos, solicitacoes, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `workflow-engine` — tabelas: workflow_approvals, workflow_edges, workflow_instances, workflow_logs, workflow_nodes; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `xbz-proxy` — tabelas: xbz_carrinho_log, xbz_credentials; chamada por 1 arquivo(s) do front
+- `xbz-proxy` — tabelas: approval_workflows, xbz_carrinho_log, xbz_credentials; chamada por 1 arquivo(s) do front
 - `xbz-sync-pedidos` — tabelas: tenants, xbz_credentials, xbz_pedido_status_history, xbz_pedidos; chamada por 0 arquivo(s) do front, por SQL/cron
 
 ## Cron jobs (pg_cron / vercel)
@@ -374,7 +374,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/pendencias/_indice.md (23)
 - src/integrations/supabase/types.ts (18)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (11)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - package-lock.json (11)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (11)
 - bun.lock (10)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `60ec5b6` fix(xbz): pedido ao fornecedor exige chave ligada e alcada aprovada (#1584)
 - 2026-12-30 `b92919a` feat(sla): limites de prazo configurados por empresa (#1575)
 - 2026-12-30 `ce90a10` docs(garimpo): inventario do trabalho descartado (onda 3, primeira varredura) (#1580)
 - 2026-12-30 `64ce6c8` security(db): desafios de passkey passam a ser acessados so pelo servidor (#1572)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `2762ca4` fix: bloquear injeção de fórmula nos 4 exportadores de CSV (E098) (#1556)
 - 2026-12-29 `287984f` fix(spot): o log volta a contar pedidos e o ciclo deixa de morrer no erro 22 (#1554)
 - 2026-12-29 `58b3afb` chore(docs): versiona a varredura de orfaos e classifica os 21 achados (#1555)
-- 2026-12-29 `27d562d` fix(auth): declara no config que o cadastro de passkey exige login (#1551)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

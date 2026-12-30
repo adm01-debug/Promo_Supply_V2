@@ -949,7 +949,8 @@
    "SYNC_CRON_KEY",
    "VAPID_PRIVATE_KEY",
    "VAPID_PUBLIC_KEY",
-   "XBZ_ENCRYPTION_KEY"
+   "XBZ_ENCRYPTION_KEY",
+   "XBZ_GERAR_PEDIDOS"
   ],
   "usadas_no_python": [
    "AI_CONTEXT_INDEX",

@@ -2933,7 +2933,7 @@
    "hooks_exportados": [
     "useXbzIntegration"
    ],
-   "linhas": 641,
+   "linhas": 644,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

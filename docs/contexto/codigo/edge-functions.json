@@ -1996,18 +1996,21 @@
    "nome": "xbz-proxy",
    "entrada": "supabase/functions/xbz-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 472,
+   "linhas": 526,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
    "tabelas": [
+    "approval_workflows",
     "xbz_carrinho_log",
     "xbz_credentials"
    ],
    "rpcs": [],
-   "env": [],
+   "env": [
+    "XBZ_GERAR_PEDIDOS"
+   ],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],

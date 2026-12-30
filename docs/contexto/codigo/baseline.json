@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b92919a41930cdf0ccdd25ccab9da8e5e0e57614",
+  "commit": "60ec5b640f8d5d0837972a6e8be68cccc3a31890",
   "branch": "main",
-  "data_commit": "2026-12-30T18:50:02-03:00",
+  "data_commit": "2026-12-30T19:51:02-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "60ec5b6",
+    "data": "2026-12-30",
+    "assunto": "fix(xbz): pedido ao fornecedor exige chave ligada e alcada aprovada (#1584)"
+   },
    {
     "sha": "b92919a",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "0f404df",
     "data": "2026-12-27",
     "assunto": "fix(aprovacoes): desfazer em massa só quando dá para voltar, exclusão avisa uma vez (#1517)"
-   },
-   {
-    "sha": "e041623",
-    "data": "2026-12-27",
-    "assunto": "fix(scim): aplica filter, startIndex e count na listagem de usuários (#1513)"
    }
   ],
-  "arquivos_mudados_7d": 562,
+  "arquivos_mudados_7d": 550,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "docs/mapa/MATRIZ_EDGE_TABELA.md",
-    "mudancas": 11
+    "mudancas": 12
    },
    {
     "arquivo": "package-lock.json",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 275
+    "commits": 276
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 19
+    "commits": 18
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2729,
   "arquivos_codigo": 1628,
-  "linhas_codigo": 300536,
+  "linhas_codigo": 300593,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -452,7 +452,7 @@
   },
   "src/hooks": {
    "arquivos": 170,
-   "linhas": 27414
+   "linhas": 27417
   },
   "src/i18n": {
    "arquivos": 4,
@@ -504,7 +504,7 @@
   },
   "supabase/functions": {
    "arquivos": 259,
-   "linhas": 46226
+   "linhas": 46280
   },
   "tailwind.config.ts": {
    "arquivos": 1,
@@ -675,7 +675,7 @@
   "ts_ignore": 0,
   "eslint_disable": 1,
   "todos": 9,
-  "arquivos_acima_500_linhas": 65
+  "arquivos_acima_500_linhas": 66
  },
  "todos": [
   {
