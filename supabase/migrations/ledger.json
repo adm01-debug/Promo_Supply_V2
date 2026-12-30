@@ -2939,6 +2939,10 @@
       "sha256": "b4c13c1663658681c6308b6a123db6b49875a159613e14c4c4d943c759276507"
     },
     {
+      "arquivo": "20270111100500_bloqueia_autoaprovacao.sql",
+      "sha256": "cb3b4eecd4e441f8f3d83400c310b39caad2a8da9a918590f9d2b3d22088fa28"
+    },
+    {
       "arquivo": "20270111160000_webauthn_challenges_somente_servidor.sql",
       "aplicada_em": null,
       "sha256": "99914bd66f34a0d3a71aac7d73545d11461e76c8a4717b27c2c41418e460f908"
