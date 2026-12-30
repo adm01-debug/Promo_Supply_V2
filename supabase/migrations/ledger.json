@@ -2946,6 +2946,11 @@
     {
       "arquivo": "20270111172000_uma_compra_por_item.sql",
       "sha256": "3ee06712cf35ed8e74c2a089c13ba8aad1f8cbb9728aea56a2b8421edecf2266"
+    },
+    {
+      "arquivo": "20270111180000_compra_encerrada_e_quantidade.sql",
+      "aplicada_em": null,
+      "sha256": "7aaa865c9fbf52f90325ec24fcc872bddcd2cfb73206bddf018e4c55384f5023"
     }
   ]
 }
